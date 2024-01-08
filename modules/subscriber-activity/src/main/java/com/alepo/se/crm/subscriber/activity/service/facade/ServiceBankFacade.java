@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.service.facade;
+package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import java.text.ParseException;
 import java.util.Date;
@@ -13,7 +13,6 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.constants.ServiceState;
 import com.alepo.constants.SubscriberState;
 import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.delegate.vo.CreditLine;
 import com.alepo.delegate.vo.RefillBank;
 import com.alepo.product.ase.common.utils.ConfUtil;
@@ -34,6 +33,7 @@ import com.alepo.product.ase.service.ServiceTransactionsBankMappingLocalServiceU
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

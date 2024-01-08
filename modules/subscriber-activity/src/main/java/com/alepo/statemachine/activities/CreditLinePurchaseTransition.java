@@ -5,11 +5,11 @@ package com.alepo.statemachine.activities;
 
 import com.alepo.constants.SubscriberEvents;
 import com.alepo.constants.SubscriberState;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.CreditLineStatement;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.CreditLineStatementLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.context.StateFullContext;
 import com.liferay.portal.AlepoRollBackException;

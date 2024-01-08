@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.post.service;
+package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
 import java.util.Arrays;
 import java.util.ArrayList;
@@ -19,8 +19,6 @@ import org.apache.commons.lang.StringUtils;
 import com.alepo.constants.FeesTypeGLCodeConstant;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.FeesType;
 import com.alepo.product.ase.model.InventoryRepository;
@@ -43,6 +41,8 @@ import com.alepo.product.ase.service.ServicesLocalServiceUtil;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

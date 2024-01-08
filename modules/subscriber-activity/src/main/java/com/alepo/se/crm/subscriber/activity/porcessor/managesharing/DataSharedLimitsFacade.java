@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.managesharing;
+package com.alepo.se.crm.subscriber.activity.porcessor.managesharing;
 
 import java.util.List;
 import java.util.Map;
@@ -12,12 +12,12 @@ import org.json.JSONObject;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.service.facade.ExternalAPIMethodCallFacade;
 import com.alepo.product.ase.NoSuchProvisioningTargetsException;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.service.facade.ExternalAPIMethodCallFacade;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

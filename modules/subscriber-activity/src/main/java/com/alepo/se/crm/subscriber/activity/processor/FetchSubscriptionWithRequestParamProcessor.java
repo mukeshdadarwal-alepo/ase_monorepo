@@ -1,17 +1,17 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.lang.reflect.InvocationTargetException;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
 import com.alepo.product.ase.model.Subscriptions;
 import com.alepo.product.ase.service.SubscriptionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessorAbstract;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.SystemException;
 

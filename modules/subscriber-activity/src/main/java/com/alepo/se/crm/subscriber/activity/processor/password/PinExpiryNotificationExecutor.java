@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber.password;
+package com.alepo.se.crm.subscriber.activity.processor.password;
 
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;

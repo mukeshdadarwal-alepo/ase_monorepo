@@ -1,14 +1,14 @@
-package com.alepo.delegate.processor.change.eop;
+package com.alepo.se.crm.subscriber.activity.porcessor.switchproduct.eop;
 
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_INVALID_OPERATION;
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_INVALID_OPERATION;
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.kernel.util.GetterUtil;
 

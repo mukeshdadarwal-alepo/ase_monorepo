@@ -1,16 +1,16 @@
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.util.List;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.model.Bills;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.BillsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;

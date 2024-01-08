@@ -1,18 +1,18 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.subscriber;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
-import static com.alepo.delegate.processor.base.SubscriberActivityErrorKeys.KEY_FAILED_TO_GENERATE_SUBSCRIBERID;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import org.apache.commons.lang.StringUtils;
 
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_FAILED_TO_GENERATE_SUBSCRIBERID;
+
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 

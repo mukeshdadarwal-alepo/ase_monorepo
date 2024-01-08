@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.change.eop;
+package com.alepo.se.crm.subscriber.activity.porcessor.switchproduct.eop;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,9 +12,6 @@ import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandlerThreadLocal;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.service.facade.ServiceFacade;
 import com.alepo.product.ase.model.InventoryRepository;
 import com.alepo.product.ase.model.ServiceOptions;
 import com.alepo.product.ase.model.ServiceParameters;
@@ -25,6 +22,9 @@ import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.product.ase.service.ServiceParametersLocalServiceUtil;
 import com.alepo.product.ase.service.ServicesLocalServiceUtil;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.alepo.threadlocal.CanceledInventoriesThreadLocal;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.AlepoRollBackException;

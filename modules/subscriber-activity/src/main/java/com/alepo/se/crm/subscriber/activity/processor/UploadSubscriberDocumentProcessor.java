@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.io.File;
 import java.util.ArrayList;
@@ -9,11 +9,11 @@ import java.util.Map;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.UserDocumentsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.model.User;

@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.credittransfer;
+package com.alepo.se.crm.subscriber.activity.porcessor.credittransfer;
 
 import java.util.List;
 
@@ -13,7 +13,6 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchProvisioningTargetsException;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.common.utils.ConfUtil;
@@ -28,6 +27,7 @@ import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.product.ase.utils.DataConversionUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

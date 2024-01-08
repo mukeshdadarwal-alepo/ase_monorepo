@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.time.LocalDateTime;
 import java.time.Month;

@@ -1,4 +1,4 @@
-package com.alepo.delegate.handler.listener.operations;
+package com.alepo.se.crm.subscriber.activity.listener.operations;
 
 import java.util.Arrays;
 import java.util.List;
@@ -7,12 +7,12 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.listener.DelegatePreOperationListener;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.SubscriberDetail;
 import com.alepo.product.ase.processor.AffiliateHierarchyCollaborator;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

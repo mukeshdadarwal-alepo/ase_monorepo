@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.service;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.util.List;
 
@@ -11,8 +11,6 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchProvisioningTargetsException;
 import com.alepo.product.ase.model.BankInstances;
 import com.alepo.product.ase.model.ProvisioningTargets;
@@ -23,6 +21,8 @@ import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
 import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.product.ase.service.ServiceTransactionsBankMappingLocalServiceUtil;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;

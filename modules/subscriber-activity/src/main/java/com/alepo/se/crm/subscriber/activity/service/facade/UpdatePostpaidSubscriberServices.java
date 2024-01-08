@@ -1,4 +1,4 @@
-package com.alepo.delegate.service.facade;
+package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import java.util.ArrayList;
 import java.util.Collections;

@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.service.facade;
+package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -9,14 +9,14 @@ import java.util.concurrent.Executors;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.service.schedulers.MauticUpdateSubscriberExecutor;
 import com.alepo.product.ase.NoSuchProvisioningTargetsException;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.ProvisioningTargets;
 import com.alepo.product.ase.provisioning.helper.ProvisioningHelper;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.service.schedulers.MauticUpdateSubscriberExecutor;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

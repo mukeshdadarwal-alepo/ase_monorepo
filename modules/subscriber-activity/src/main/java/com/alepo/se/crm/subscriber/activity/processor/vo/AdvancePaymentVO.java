@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.vo;
+package com.alepo.se.crm.subscriber.activity.processor.vo;
 
 /**
  * @author alepo

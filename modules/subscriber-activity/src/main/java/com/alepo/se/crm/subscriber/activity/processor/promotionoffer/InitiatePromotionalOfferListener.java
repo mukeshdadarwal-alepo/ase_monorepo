@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.promotionoffer;
+package com.alepo.se.crm.subscriber.activity.processor.promotionoffer;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -9,7 +9,7 @@ import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.handler.listener.DelegatePostOperationListener;
-import com.alepo.delegate.handler.listener.operations.OperationHistoryListener;
+import com.alepo.se.crm.subscriber.activity.listener.operations.OperationHistoryListener;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

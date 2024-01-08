@@ -1,14 +1,14 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.handler.listener.rollback;
+package com.alepo.se.crm.subscriber.activity.listener.rollback;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.listener.DelegatePreOperationListener;
-import com.alepo.delegate.processor.subscriber.SubscriberUtil;
 import com.alepo.product.ase.model.OperationsEvent;
+import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

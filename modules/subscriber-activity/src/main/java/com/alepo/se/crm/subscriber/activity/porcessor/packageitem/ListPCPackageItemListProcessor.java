@@ -1,12 +1,12 @@
-package com.alepo.delegate.processor.packageitem;
+package com.alepo.se.crm.subscriber.activity.porcessor.packageitem;
 
 import org.json.JSONObject;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 
 
 public class ListPCPackageItemListProcessor extends RequestProcessor

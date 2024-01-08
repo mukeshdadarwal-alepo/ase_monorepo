@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -18,10 +18,10 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.utils.CommonUtils;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.liferay.portal.kernel.language.LanguageUtil;

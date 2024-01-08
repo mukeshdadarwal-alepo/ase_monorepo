@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.billing;
+package com.alepo.se.crm.subscriber.activity.porcessor.billing;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -15,17 +15,12 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.billing.BillingExecutor;
-import com.alepo.billing.BillingExecutorFactory;
-import com.alepo.billing.BillingResponse;
 import com.alepo.constants.SubscriberState;
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.model.Bills;
 import com.alepo.product.ase.model.Payments;
@@ -36,6 +31,11 @@ import com.alepo.product.ase.service.BillsLocalServiceUtil;
 import com.alepo.product.ase.service.PaymentsLocalServiceUtil;
 import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.billing.BillingExecutor;
+import com.alepo.se.crm.subscriber.activity.billing.BillingExecutorFactory;
+import com.alepo.se.crm.subscriber.activity.billing.BillingResponse;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

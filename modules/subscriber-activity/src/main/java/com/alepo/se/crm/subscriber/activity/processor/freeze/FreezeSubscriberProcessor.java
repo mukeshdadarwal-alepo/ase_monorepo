@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.subscriber.freeze;
+package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import java.util.concurrent.TimeUnit;
 
@@ -10,16 +10,16 @@ import org.apache.commons.lang.StringUtils;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.ProvisioningErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.service.facade.ExternalAPIMethodCallFacade;
 import com.alepo.product.ase.NoSuchProvisioningTargetsException;
 import com.alepo.product.ase.model.FreezeRequests;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.ProvisioningErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.service.facade.ExternalAPIMethodCallFacade;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

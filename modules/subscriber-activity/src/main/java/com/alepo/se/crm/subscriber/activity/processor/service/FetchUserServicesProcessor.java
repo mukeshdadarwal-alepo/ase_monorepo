@@ -1,9 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.add.service;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -16,10 +14,10 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.apache.commons.lang.StringUtils;
 
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
+
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.InventoryType;
 import com.alepo.product.ase.model.ServiceOptions;
 import com.alepo.product.ase.model.ServiceParameters;
@@ -30,6 +28,8 @@ import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.product.ase.service.ServiceParametersLocalServiceUtil;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.AjaxHelper;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.PortalException;

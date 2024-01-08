@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.userhierarchy;
+package com.alepo.se.crm.subscriber.activity.processor.userhierarchy;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
@@ -7,13 +7,13 @@ import java.util.concurrent.Executors;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.ProductCatalogErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.SystemConfigurations;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.product.ase.service.persistence.SystemConfigurationsPK;
+import com.alepo.se.crm.subscriber.activity.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

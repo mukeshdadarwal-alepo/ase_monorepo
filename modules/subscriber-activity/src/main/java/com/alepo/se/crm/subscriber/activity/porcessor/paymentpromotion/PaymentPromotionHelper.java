@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.paymentpromotion;
+package com.alepo.se.crm.subscriber.activity.porcessor.paymentpromotion;
 
 import java.text.DecimalFormat;
 import java.time.LocalDateTime;

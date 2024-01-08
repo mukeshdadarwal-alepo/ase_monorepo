@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -8,11 +8,11 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.context.ContextHelperUtil;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.SubscriberRewardPointHistory;
 import com.alepo.product.ase.model.impl.SubscriberRewardPointHistoryImpl;
 import com.alepo.product.ase.service.SubscriberRewardPointHistoryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

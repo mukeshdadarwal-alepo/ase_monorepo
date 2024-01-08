@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.pin;
+package com.alepo.se.crm.subscriber.activity.porcessor.pin;
 
 import java.util.Comparator;
 import java.util.List;

@@ -1,14 +1,15 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.io.File;
+
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
+
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 

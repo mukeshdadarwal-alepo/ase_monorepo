@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.util.List;
 
@@ -9,8 +9,6 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.BankInstances;
 import com.alepo.product.ase.model.Bills;
@@ -20,6 +18,8 @@ import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
 import com.alepo.product.ase.service.BillsLocalServiceUtil;
 import com.alepo.product.ase.service.PaymentAllocationLocalServiceUtil;
 import com.alepo.product.ase.service.PaymentsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.util.GetterUtil;

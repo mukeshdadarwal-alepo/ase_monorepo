@@ -1,16 +1,16 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.utils;
+package com.alepo.se.crm.subscriber.activity.processor.utils;
 
 import org.apache.commons.lang.StringUtils;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.BillingErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.BillingErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessorAbstract;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.kernel.util.GetterUtil;
 

@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.packageitem;
+package com.alepo.se.crm.subscriber.activity.porcessor.packageitem;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
@@ -12,11 +12,11 @@ import org.json.JSONObject;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchProvisioningTargetsException;
 import com.alepo.product.ase.model.ProvisioningTargets;
 import com.alepo.product.ase.provisioning.helper.ProvisioningHelper;
 import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

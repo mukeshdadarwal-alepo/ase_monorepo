@@ -1,8 +1,8 @@
-package com.alepo.delegate.processor.subscriber.affiliate;
+package com.alepo.se.crm.subscriber.activity.processor.affiliate;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 

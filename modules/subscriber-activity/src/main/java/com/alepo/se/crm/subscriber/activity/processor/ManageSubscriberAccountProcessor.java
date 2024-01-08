@@ -1,6 +1,4 @@
-package com.alepo.delegate.processor.subscriber;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.lang.reflect.InvocationTargetException;
 import java.text.DateFormat;
@@ -9,16 +7,18 @@ import java.util.Date;
 import java.util.Map;
 import java.util.TreeMap;
 
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
+
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.GenericEntityProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.model.SubscriberAccount;
 import com.alepo.product.ase.service.SubscriberAccountLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.GenericEntityProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.AjaxHelper;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;

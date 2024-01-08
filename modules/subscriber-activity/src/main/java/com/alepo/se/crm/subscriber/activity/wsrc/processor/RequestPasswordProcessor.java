@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.wsrc.processor;
+package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import java.time.LocalDateTime;
 
@@ -11,10 +11,10 @@ import org.apache.commons.lang.math.NumberUtils;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.SubscriberDetail;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.security.EncoderAlgo;
 import com.alepo.security.EncoderFactory;
 

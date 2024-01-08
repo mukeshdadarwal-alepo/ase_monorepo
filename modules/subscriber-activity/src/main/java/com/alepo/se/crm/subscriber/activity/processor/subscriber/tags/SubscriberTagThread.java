@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber.tags;
+package com.alepo.se.crm.subscriber.activity.processor.subscriber.tags;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -14,13 +14,13 @@ import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandlerThreadLocal;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.SubscriberDetail;
 import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
 import com.alepo.product.ase.provisioning.executor.ProvisioningCommandExecutor;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
-import com.alepo.subscriber.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.utils.SqlQueriesUtil;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.SystemException;

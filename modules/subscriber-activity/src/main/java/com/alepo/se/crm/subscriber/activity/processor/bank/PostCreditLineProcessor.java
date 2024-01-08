@@ -1,16 +1,16 @@
-package com.alepo.delegate.processor.subscriber.bank;
+package com.alepo.se.crm.subscriber.activity.processor.bank;
 
 import java.util.List;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.service.facade.ServiceBankFacade;
 import com.alepo.delegate.vo.CreditLine;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.vo.helper.PostCreditLineUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceBankFacade;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

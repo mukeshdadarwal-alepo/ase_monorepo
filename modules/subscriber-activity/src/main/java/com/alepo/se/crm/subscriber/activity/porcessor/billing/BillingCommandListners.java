@@ -1,11 +1,11 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.billing;
+package com.alepo.se.crm.subscriber.activity.porcessor.billing;
 
 import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.billing.BillingResponse;
 import com.alepo.delegate.handler.DelegateContext;
+import com.alepo.se.crm.subscriber.activity.billing.BillingResponse;
 
 
 // TODO: Auto-generated Javadoc

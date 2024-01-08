@@ -1,18 +1,18 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.service.delete;
+package com.alepo.se.crm.subscriber.activity.processor.service.delete;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.delegate.vo.ServiceRequest;
 import com.alepo.product.ase.model.ServiceOptions;
 import com.alepo.product.ase.model.ServicesTransactions;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

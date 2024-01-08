@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber.tags;
+package com.alepo.se.crm.subscriber.activity.processor.subscriber.tags;
 
 import java.util.ArrayList;
 import java.util.List;

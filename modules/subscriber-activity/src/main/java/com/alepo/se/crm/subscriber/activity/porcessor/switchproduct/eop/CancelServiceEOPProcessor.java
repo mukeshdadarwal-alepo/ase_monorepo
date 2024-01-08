@@ -1,13 +1,13 @@
-package com.alepo.delegate.processor.change.eop;
+package com.alepo.se.crm.subscriber.activity.porcessor.switchproduct.eop;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.service.facade.ServiceFacade;
 import com.alepo.product.ase.model.ServicesTransactions;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.alepo.threadlocal.CanceledBankInstancesThreadLocal;
 import com.alepo.threadlocal.CanceledInventoriesThreadLocal;
 import com.liferay.portal.AlepoRollBackException;

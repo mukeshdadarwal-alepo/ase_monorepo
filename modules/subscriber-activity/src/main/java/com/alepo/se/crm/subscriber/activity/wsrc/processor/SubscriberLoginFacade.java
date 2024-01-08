@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.wsrc.processor;
+package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -19,10 +19,6 @@ import org.springframework.util.CollectionUtils;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.subscriber.SubscriberUtil;
-import com.alepo.delegate.processor.subscriber.password.CustomerPasswordPolicyDurationUnitEnum;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.CustomerPasswordPolicy;
 import com.alepo.product.ase.model.Subscriber;
@@ -30,6 +26,10 @@ import com.alepo.product.ase.model.SubscriberDetail;
 import com.alepo.product.ase.service.CustomerPasswordPolicyLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.password.CustomerPasswordPolicyDurationUnitEnum;
+import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.alepo.security.EncoderAlgo;
 import com.alepo.security.EncoderFactory;
 import com.liferay.portal.AlepoRollBackException;

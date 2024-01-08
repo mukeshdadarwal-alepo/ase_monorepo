@@ -1,17 +1,17 @@
-package com.alepo.delegate.processor.dunning;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.INVALID_ACTION;
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+package com.alepo.se.crm.subscriber.activity.porcessor.dunning;
 
 import org.apache.commons.lang.StringUtils;
+
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.INVALID_ACTION;
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.service.facade.DunningFacade;
 import com.alepo.product.ase.model.Subscriber;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.service.facade.DunningFacade;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

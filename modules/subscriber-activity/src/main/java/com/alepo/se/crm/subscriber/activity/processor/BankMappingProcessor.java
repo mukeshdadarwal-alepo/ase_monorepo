@@ -1,15 +1,15 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RatingErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
 import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RatingErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessorAbstract;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;

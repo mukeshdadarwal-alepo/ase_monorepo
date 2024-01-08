@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.credittransfer;
+package com.alepo.se.crm.subscriber.activity.porcessor.credittransfer;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -7,7 +7,6 @@ import java.util.Map;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.constants.SubscriberState;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.model.BankInstances;
 import com.alepo.product.ase.model.BankTypes;
@@ -19,6 +18,7 @@ import com.alepo.product.ase.service.CreditTransferPolicyLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.product.ase.utils.BankTypesHelper;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

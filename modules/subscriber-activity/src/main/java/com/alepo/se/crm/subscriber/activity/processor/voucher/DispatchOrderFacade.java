@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.voucher;
+package com.alepo.se.crm.subscriber.activity.processor.voucher;
 
 import java.io.File;
 import java.text.DateFormat;
@@ -13,7 +13,6 @@ import com.alepo.delegate.context.ContextHelperUtil;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.SubscriberRewardPoint;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.common.utils.RoleBasedAccessUtility;
@@ -32,6 +31,7 @@ import com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.product.ase.service.InventoryTypeLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.service.SubscriberRewardPointLocalServiceUtil;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.counter.service.CounterLocalServiceUtil;

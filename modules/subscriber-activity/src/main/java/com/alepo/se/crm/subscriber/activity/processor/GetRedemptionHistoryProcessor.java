@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -10,9 +10,6 @@ import org.springframework.core.CollectionFactory;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.OperationsEvent;
 import com.alepo.product.ase.model.RewardPointsStatement;
 import com.alepo.product.ase.model.ServiceOptions;
@@ -22,6 +19,9 @@ import com.alepo.product.ase.service.OperationsEventLocalServiceUtil;
 import com.alepo.product.ase.service.RewardPointsStatementLocalServiceUtil;
 import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberRewardPointHistoryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 

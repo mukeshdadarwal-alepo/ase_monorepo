@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.service.cancel;
+package com.alepo.se.crm.subscriber.activity.processor.service.cancel;
 
 import java.util.Arrays;
 
@@ -10,10 +10,10 @@ import org.apache.commons.lang.StringUtils;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.service.facade.ServiceFacade;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.liferay.portal.SystemException;
 
 

@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.billing.impl;
+package com.alepo.se.crm.subscriber.activity.billing.impl;
 
 import java.io.BufferedInputStream;
 import java.io.ByteArrayOutputStream;
@@ -13,9 +13,9 @@ import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.billing.AbstractBillingExecutor;
-import com.alepo.billing.BillingResponse;
 import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.se.crm.subscriber.activity.billing.AbstractBillingExecutor;
+import com.alepo.se.crm.subscriber.activity.billing.BillingResponse;
 import com.liferay.portal.kernel.util.StringPool;
 
 

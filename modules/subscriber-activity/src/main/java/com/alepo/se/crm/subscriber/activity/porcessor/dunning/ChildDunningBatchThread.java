@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.dunning;
+package com.alepo.se.crm.subscriber.activity.porcessor.dunning;
 
 import java.util.List;
 

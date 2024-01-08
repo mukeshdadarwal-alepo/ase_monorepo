@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.paymentpromotion;
+package com.alepo.se.crm.subscriber.activity.porcessor.paymentpromotion;
 
 import java.util.HashMap;
 import java.util.List;
@@ -16,10 +16,6 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.AdminErrorCodes;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchCashRegisterException;
 import com.alepo.product.ase.common.utils.LiferayExtensionHelper;
 import com.alepo.product.ase.model.AffiliateAllowances;
@@ -39,7 +35,11 @@ import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.OperationsEventLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberRewardPointLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.subscriber.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.constants.AdminErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;

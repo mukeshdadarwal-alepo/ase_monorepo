@@ -1,14 +1,14 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.InventoryErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.InventoryRepositoryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.InventoryErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

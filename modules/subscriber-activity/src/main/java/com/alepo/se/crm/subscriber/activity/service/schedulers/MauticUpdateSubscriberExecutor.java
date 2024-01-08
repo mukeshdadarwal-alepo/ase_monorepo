@@ -1,4 +1,4 @@
-package com.alepo.delegate.service.schedulers;
+package com.alepo.se.crm.subscriber.activity.service.schedulers;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -13,7 +13,6 @@ import org.json.simple.parser.ParseException;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
-import com.alepo.delegate.processor.base.BankCategory;
 import com.alepo.product.ase.model.BankInstances;
 import com.alepo.product.ase.model.BankTypes;
 import com.alepo.product.ase.model.ProvisioningTargets;
@@ -31,6 +30,7 @@ import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BankCategory;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;

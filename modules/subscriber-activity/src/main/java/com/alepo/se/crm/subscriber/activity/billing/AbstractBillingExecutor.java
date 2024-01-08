@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.billing;
+package com.alepo.se.crm.subscriber.activity.billing;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -14,7 +14,7 @@ import org.apache.commons.lang.StringUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-import com.alepo.billing.utils.BillUtil;
+import com.alepo.se.crm.subscriber.activity.billing.utils.BillUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.DateUtil;

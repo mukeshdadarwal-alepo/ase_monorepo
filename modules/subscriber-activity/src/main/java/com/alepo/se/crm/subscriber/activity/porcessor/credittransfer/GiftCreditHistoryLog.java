@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.credittransfer;
+package com.alepo.se.crm.subscriber.activity.porcessor.credittransfer;
 
 import org.json.JSONException;
 import org.json.simple.parser.ParseException;
@@ -6,8 +6,8 @@ import org.json.simple.parser.ParseException;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.NoSuchOperationsEventException;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.portal.AlepoException;
 import com.liferay.portal.SystemException;
 

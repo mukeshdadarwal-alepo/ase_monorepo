@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.utils;
+package com.alepo.se.crm.subscriber.activity.processor.utils;
 
 import java.util.Calendar;
 import java.util.Date;

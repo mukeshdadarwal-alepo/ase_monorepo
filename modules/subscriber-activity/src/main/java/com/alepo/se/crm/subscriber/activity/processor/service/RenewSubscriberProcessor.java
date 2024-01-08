@@ -1,18 +1,18 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.add.service;
+package com.alepo.se.crm.subscriber.activity.processor.service;
 
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
-import static com.alepo.delegate.processor.base.SubscriberActivityErrorKeys.KEY_TO_FAILED_RENEW_SERVICE;
-import static com.alepo.delegate.processor.base.SubscriberActivityErrorKeys.KEY_NO_SERVICE_TO_RENEW;
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_NO_SERVICE_TO_RENEW;
+import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_TO_FAILED_RENEW_SERVICE;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.service.facade.ServiceFacade;
 import com.alepo.product.ase.model.Subscriber;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

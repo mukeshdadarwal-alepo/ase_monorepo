@@ -1,4 +1,4 @@
-package com.alepo.delegate.service.schedulers;
+package com.alepo.se.crm.subscriber.activity.service.schedulers;
 
 import java.util.List;
 

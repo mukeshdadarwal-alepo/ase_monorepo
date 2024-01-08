@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.base;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.util.HashMap;
 import java.util.Map;

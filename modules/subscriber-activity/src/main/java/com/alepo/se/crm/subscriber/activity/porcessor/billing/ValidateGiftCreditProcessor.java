@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.billing;
+package com.alepo.se.crm.subscriber.activity.porcessor.billing;
 
 import java.text.SimpleDateFormat;
 import java.time.LocalDate;
@@ -10,10 +10,6 @@ import com.alepo.delegate.context.ContextHelperUtil;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BankCategory;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
 import com.alepo.product.ase.NoSuchBankTypesException;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.common.utils.ConfUtil;
@@ -31,6 +27,10 @@ import com.alepo.product.ase.service.CreditTransferPolicyLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BankCategory;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

@@ -1,12 +1,10 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.onetimecharge;
+package com.alepo.se.crm.subscriber.activity.processor.onetimecharge;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.NoSuchChargePolicyException;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.model.ChargePolicy;
@@ -17,6 +15,8 @@ import com.alepo.product.ase.service.ManualBillingLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.TaxTypesLocalServiceUtil;
 import com.alepo.product.ase.service.persistence.ChargePolicyUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber.password;
+package com.alepo.se.crm.subscriber.activity.processor.password;
 
 import java.util.Comparator;
 import java.util.Date;
@@ -12,13 +12,13 @@ import org.apache.commons.collections.CollectionUtils;
 import com.alepo.delegate.context.ContextHelperUtil;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.CustomerPasswordPolicy;
 import com.alepo.product.ase.model.PasswordHistory;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
 import com.alepo.product.ase.service.CustomerPasswordPolicyLocalServiceUtil;
 import com.alepo.product.ase.service.PasswordHistoryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

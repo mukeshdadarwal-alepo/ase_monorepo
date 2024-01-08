@@ -1,21 +1,21 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.service.validate;
+package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import java.util.List;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.SystemException;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys;
 
 
 // TODO: Auto-generated Javadoc

@@ -1,9 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.subscriber.freeze;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Date;
@@ -11,12 +9,12 @@ import java.util.List;
 
 import org.apache.commons.lang.time.DateUtils;
 
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
+
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.FreezeRequests;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.model.SubscriberDetail;
@@ -24,6 +22,8 @@ import com.alepo.product.ase.model.impl.FreezeRequestsImpl;
 import com.alepo.product.ase.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.UIHelper;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.PortalException;

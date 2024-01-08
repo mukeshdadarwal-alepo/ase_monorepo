@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.subscriber.history;
+package com.alepo.se.crm.subscriber.activity.porcessor.history;
 
 import java.util.Date;
 
@@ -11,10 +11,10 @@ import org.apache.log4j.MDC;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.handler.Subsystem;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
 import com.alepo.product.ase.model.OperationsErrorHistory;
 import com.alepo.product.ase.model.OperationsEvent;
 import com.alepo.product.ase.service.OperationsErrorHistoryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
 import com.alepo.utils.UIHelper;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;

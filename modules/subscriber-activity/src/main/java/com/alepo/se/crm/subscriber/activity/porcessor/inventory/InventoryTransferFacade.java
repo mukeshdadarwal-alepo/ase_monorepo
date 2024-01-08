@@ -1,4 +1,4 @@
-package com.alepo.delegate.facade;
+package com.alepo.se.crm.subscriber.activity.porcessor.inventory;
 
 import java.text.DecimalFormat;
 import java.util.ArrayList;
@@ -19,9 +19,6 @@ import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.InventoryTransferData;
 import com.alepo.delegate.processor.InventoryTransferHelper;
-import com.alepo.delegate.processor.base.InventoryErrorKeys;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.Affiliates;
@@ -50,6 +47,9 @@ import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.product.ase.service.persistence.StockTransferNoteDetailUtil;
 import com.alepo.product.ase.util.InventoryTransferTask;
 import com.alepo.product.ase.util.InventoryTransferTaskData;
+import com.alepo.se.crm.subscriber.activity.constants.InventoryErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.ResellerErrorCode;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;

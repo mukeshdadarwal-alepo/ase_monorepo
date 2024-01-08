@@ -1,20 +1,20 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import org.apache.commons.lang.StringUtils;
 
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
+
 import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.facade.InventoryTransferFacade;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.InventoryErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.ResellerErrorCode;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.InventoryErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.ResellerErrorCode;
+import com.alepo.se.crm.subscriber.activity.porcessor.inventory.InventoryTransferFacade;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.dao.orm.ORMException;

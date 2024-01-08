@@ -1,13 +1,12 @@
-package com.alepo.delegate.processor.inventory;
+package com.alepo.se.crm.subscriber.activity.porcessor.inventory;
 
 import org.apache.commons.lang.StringUtils;
 
 import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.facade.InventoryTransferFacade;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 
 
 public class InventoryLockProcessor extends RequestProcessor

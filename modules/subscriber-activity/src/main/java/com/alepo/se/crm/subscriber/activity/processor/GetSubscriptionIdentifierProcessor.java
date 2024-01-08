@@ -1,9 +1,9 @@
-package com.alepo.delegate.processor.service;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 
 
 public class GetSubscriptionIdentifierProcessor extends RequestProcessor

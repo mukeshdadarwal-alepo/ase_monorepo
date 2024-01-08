@@ -1,8 +1,8 @@
-package com.alepo.delegate.processor.airtimetransfer;
+package com.alepo.se.crm.subscriber.activity.porcessor.airtimetransfer;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 
 
 /**

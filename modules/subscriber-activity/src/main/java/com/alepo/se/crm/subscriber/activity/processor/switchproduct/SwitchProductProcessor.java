@@ -1,19 +1,19 @@
-package com.alepo.delegate.processor.switchproduct;
+package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
-import static com.alepo.delegate.processor.base.SubscriberActivityErrorKeys.KEY_TO_FAILED_ADD_SERVICE;
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_TO_FAILED_ADD_SERVICE;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.ProductCatalogErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.BillingPolicy;
 import com.alepo.product.ase.model.Plan;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.BillingPolicyLocalServiceUtil;
 import com.alepo.product.ase.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.threadlocal.CanceledBankInstancesThreadLocal;
 import com.alepo.threadlocal.CanceledInventoriesThreadLocal;
 import com.alepo.threadlocal.CanceledServiceOptionThreadLocal;

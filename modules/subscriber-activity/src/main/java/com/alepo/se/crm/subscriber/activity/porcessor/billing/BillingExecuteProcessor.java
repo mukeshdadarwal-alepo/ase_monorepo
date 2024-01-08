@@ -1,20 +1,20 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.billing;
+package com.alepo.se.crm.subscriber.activity.porcessor.billing;
 
 import org.apache.commons.lang.StringUtils;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.utils.PipelineOperationsConstants;
-import com.alepo.billing.BillingResponse;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.model.Subscriber;
+import com.alepo.se.crm.subscriber.activity.billing.BillingResponse;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

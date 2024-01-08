@@ -1,4 +1,4 @@
-package com.alepo.batch.billing.processor.crm;
+package com.alepo.se.crm.subscriber.activity.porcessor;
 
 import java.text.SimpleDateFormat;
 import java.util.concurrent.TimeUnit;
@@ -7,10 +7,10 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.exception.LicenseValidationException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.license.LicenseValidator;
 import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 
 import net.padlocksoftware.padlock.license.License;
 

@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber.bonusPoint;
+package com.alepo.se.crm.subscriber.activity.processor.bonusPoint;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -12,14 +12,14 @@ import org.json.JSONObject;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.voucher.ListOfferFacade;
-import com.alepo.delegate.processor.voucher.ListPCOfferProcessor;
 import com.alepo.product.ase.NoSuchTagsAndTokensException;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.model.TagsAndTokens;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.voucher.ListOfferFacade;
+import com.alepo.se.crm.subscriber.activity.processor.voucher.ListPCOfferProcessor;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;

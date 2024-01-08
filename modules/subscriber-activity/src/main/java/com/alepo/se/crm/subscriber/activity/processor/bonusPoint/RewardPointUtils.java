@@ -1,10 +1,9 @@
-package com.alepo.delegate.processor.subscriber.bonusPoint;
+package com.alepo.se.crm.subscriber.activity.processor.bonusPoint;
 
 import java.util.Arrays;
 import java.util.List;
 
 import com.alepo.delegate.handler.DelegateContext;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.delegate.vo.ServiceRequest;
 import com.alepo.product.ase.NoSuchServiceOptionsException;
 import com.alepo.product.ase.model.ServiceOptions;
@@ -15,6 +14,7 @@ import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberRewardPointLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.product.ase.vo.helper.ServiceRequestUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

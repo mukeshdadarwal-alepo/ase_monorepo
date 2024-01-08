@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.pin;
+package com.alepo.se.crm.subscriber.activity.porcessor.pin;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
@@ -6,15 +6,15 @@ import org.apache.commons.lang.math.NumberUtils;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.LiferayExtensionErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.subscriber.password.PINHistoryValidateUtil;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.LiferayExtensionErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.password.PINHistoryValidateUtil;
 import com.alepo.security.EncoderAlgo;
 import com.alepo.security.EncoderFactory;
 import com.liferay.portal.SystemException;

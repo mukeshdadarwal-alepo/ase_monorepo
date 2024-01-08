@@ -1,11 +1,9 @@
-package com.alepo.delegate.processor;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import org.apache.commons.lang.StringUtils;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.AirtimeReversals;
 import com.alepo.product.ase.model.DispatchOrder;
@@ -16,6 +14,8 @@ import com.alepo.product.ase.service.AirtimeReversalsLocalServiceUtil;
 import com.alepo.product.ase.service.DispatchOrderLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 

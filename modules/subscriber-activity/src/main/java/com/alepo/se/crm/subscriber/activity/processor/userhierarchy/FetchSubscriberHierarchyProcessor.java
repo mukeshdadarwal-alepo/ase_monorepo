@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.userhierarchy;
+package com.alepo.se.crm.subscriber.activity.processor.userhierarchy;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -12,13 +12,13 @@ import org.json.JSONObject;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.ProductCatalogErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.model.SubscriberDetail;
 import com.alepo.product.ase.model.SubscriberHierarchy;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberHierarchyLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.ProductCatalogErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

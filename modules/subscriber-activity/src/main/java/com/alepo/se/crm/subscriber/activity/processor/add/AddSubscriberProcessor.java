@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.add;
+package com.alepo.se.crm.subscriber.activity.processor.add;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -13,9 +13,6 @@ import com.alepo.ase.exception.LicenseValidationException;
 import com.alepo.constants.SubscriberAccountState;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.subscriber.password.PasswordHistoryManagementUtil;
 import com.alepo.product.ase.NoSuchPlanException;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.Plan;
@@ -25,6 +22,9 @@ import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
 import com.alepo.product.ase.model.impl.SubscriberImpl;
 import com.alepo.product.ase.service.PlanLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryManagementUtil;
 import com.alepo.utils.UIHelper;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.AlepoRollBackException;

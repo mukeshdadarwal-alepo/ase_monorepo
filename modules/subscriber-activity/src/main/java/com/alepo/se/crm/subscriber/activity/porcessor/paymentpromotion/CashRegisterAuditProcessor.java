@@ -1,23 +1,23 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.paymentpromotion;
+package com.alepo.se.crm.subscriber.activity.porcessor.paymentpromotion;
 
 import java.util.Date;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.AdminErrorCodes;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchCashRegisterException;
 import com.alepo.product.ase.common.utils.LiferayExtensionHelper;
 import com.alepo.product.ase.model.CashRegister;
 import com.alepo.product.ase.model.CashRegisterAudit;
 import com.alepo.product.ase.service.CashRegisterAuditLocalServiceUtil;
 import com.alepo.product.ase.service.CashRegisterLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.AdminErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.counter.service.persistence.CounterUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

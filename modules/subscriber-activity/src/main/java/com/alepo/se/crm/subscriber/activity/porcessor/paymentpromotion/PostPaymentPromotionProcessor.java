@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.paymentpromotion;
+package com.alepo.se.crm.subscriber.activity.porcessor.paymentpromotion;
 
 import java.util.Map;
 
@@ -12,10 +12,6 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.AdminErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.utils.PostAmountHelper;
 import com.alepo.product.ase.NoSuchOperationsEventException;
 import com.alepo.product.ase.NoSuchPaymentPromotionPolicyException;
 import com.alepo.product.ase.common.utils.ConfUtil;
@@ -29,7 +25,11 @@ import com.alepo.product.ase.service.OperationsEventLocalServiceUtil;
 import com.alepo.product.ase.service.PaymentPromotionPolicyLocalServiceUtil;
 import com.alepo.product.ase.service.PaymentsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
-import com.alepo.subscriber.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.constants.AdminErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.processor.utils.PostAmountHelper;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;

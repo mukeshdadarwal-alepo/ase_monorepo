@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.service;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.text.DecimalFormat;
 
@@ -11,12 +11,6 @@ import org.apache.commons.lang.math.NumberUtils;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.BillingErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.subscriber.SubscriberUtil;
-import com.alepo.delegate.processor.subscriber.affiliate.AffiliateManageBalanceFacade;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.Bills;
@@ -33,7 +27,13 @@ import com.alepo.product.ase.service.PaymentsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.subscriber.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.BillingErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.processor.affiliate.AffiliateManageBalanceFacade;
+import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.alepo.utils.UIHelper;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.AlepoRollBackException;

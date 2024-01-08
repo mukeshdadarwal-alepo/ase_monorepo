@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.credittransfer;
+package com.alepo.se.crm.subscriber.activity.porcessor.credittransfer;
 
 import java.text.SimpleDateFormat;
 import java.text.DateFormat;
@@ -7,9 +7,9 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-import com.alepo.billing.utils.BillingHelper;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.billing.utils.BillingHelper;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

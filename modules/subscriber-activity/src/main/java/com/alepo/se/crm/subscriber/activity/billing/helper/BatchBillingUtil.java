@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.batch.billing.helper;
+package com.alepo.se.crm.subscriber.activity.billing.helper;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -13,8 +13,8 @@ import com.alepo.delegate.context.ContextHelperUtil;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.ProvisioningTransaction;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.AjaxHelper;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.kernel.util.StringPool;

@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.chatbotlog;
+package com.alepo.se.crm.subscriber.activity.porcessor.chatbotlog;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;

@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.voucher;
+package com.alepo.se.crm.subscriber.activity.processor.voucher;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
@@ -21,7 +21,6 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandlerThreadLocal;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchProvisioningTargetsException;
 import com.alepo.product.ase.NoSuchTagsAndTokensException;
 import com.alepo.product.ase.model.ProvisioningTargets;
@@ -31,6 +30,7 @@ import com.alepo.product.ase.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.product.ase.service.RewardPointPoliciesLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.product.ase.service.TagsAndTokensLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.UIHelper;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.SystemException;

@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.userhierarchy;
+package com.alepo.se.crm.subscriber.activity.processor.userhierarchy;
 
 import java.math.BigInteger;
 import java.util.List;

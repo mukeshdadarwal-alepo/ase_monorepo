@@ -1,10 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.subscriber;
-
-import static com.alepo.delegate.processor.base.BasicErrorCodes.KEY_SUCCESS;
-import static com.alepo.delegate.processor.base.SubscriberManagementErrorKeys.KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -19,15 +16,15 @@ import java.util.stream.Stream;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 
+import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
+import static com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys.KEY_OPERATION_NOT_ALLOWED_AFFILIATE_NOT_ACTIVE;
+
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.utils.DateUtil;
 import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.constants.AffiliateState;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.Bills;
@@ -38,6 +35,9 @@ import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
 import com.alepo.product.ase.service.BillsLocalServiceUtil;
 import com.alepo.product.ase.service.OperationsEventLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys;
 import com.alepo.security.EncoderAlgo;
 import com.alepo.security.EncoderFactory;
 import com.alepo.utils.UIHelper;

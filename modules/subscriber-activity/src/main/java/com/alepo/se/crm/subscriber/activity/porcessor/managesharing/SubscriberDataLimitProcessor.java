@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.managesharing;
+package com.alepo.se.crm.subscriber.activity.porcessor.managesharing;
 
 import java.util.Iterator;
 import java.util.Map;
@@ -11,18 +11,18 @@ import org.apache.commons.lang.StringUtils;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.AdminErrorCodes;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.delegate.service.facade.ExternalAPIMethodCallFacade;
 import com.alepo.product.ase.model.OperationsEvent;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.OperationsEventLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.subscriber.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.constants.AdminErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.service.facade.ExternalAPIMethodCallFacade;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

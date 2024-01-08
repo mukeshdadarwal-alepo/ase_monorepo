@@ -1,4 +1,4 @@
-package com.alepo.delegate.handler.listener.subscriberoperations;
+package com.alepo.se.crm.subscriber.activity.listener.subscriberoperations;
 
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;

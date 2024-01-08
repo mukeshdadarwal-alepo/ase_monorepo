@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.list;
+package com.alepo.se.crm.subscriber.activity.porcessor.list;
 
 import java.util.List;
 
@@ -6,7 +6,6 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.constants.FeesTypeGLCodeConstant;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchAccountsSwitchFeesException;
 import com.alepo.product.ase.model.AccountsSwitchFees;
 import com.alepo.product.ase.model.Plan;
@@ -17,6 +16,7 @@ import com.alepo.product.ase.service.BillingPolicyLocalServiceUtil;
 import com.alepo.product.ase.service.PlanLocalServiceUtil;
 import com.alepo.product.ase.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

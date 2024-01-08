@@ -13,13 +13,13 @@ import org.apache.commons.lang.StringUtils;
 
 import com.alepo.constants.SubscriberEvents;
 import com.alepo.constants.SubscriberState;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.BankInstances;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.context.StateFullContext;
 import com.liferay.portal.AlepoRollBackException;

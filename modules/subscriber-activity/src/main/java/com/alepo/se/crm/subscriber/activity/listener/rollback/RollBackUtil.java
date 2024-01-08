@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.handler.listener.rollback;
+package com.alepo.se.crm.subscriber.activity.listener.rollback;
 
 import java.io.IOException;
 import java.sql.SQLException;

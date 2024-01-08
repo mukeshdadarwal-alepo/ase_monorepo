@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriptions;
+package com.alepo.se.crm.subscriber.activity.processor.subscriptions;
 
 import java.util.Arrays;
 import java.util.Iterator;
@@ -16,8 +16,8 @@ import org.json.JSONObject;
 import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.Subscriptions;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

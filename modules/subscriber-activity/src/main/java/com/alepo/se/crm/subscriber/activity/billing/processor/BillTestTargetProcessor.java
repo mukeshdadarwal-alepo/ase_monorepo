@@ -1,13 +1,10 @@
-package com.alepo.batch.billing.processor;
+package com.alepo.se.crm.subscriber.activity.billing.processor;
 
 import java.util.Date;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
 import com.alepo.product.ase.NoSuchBillTestTargetException;
 import com.alepo.product.ase.NoSuchBillTestUsersException;
 import com.alepo.product.ase.NoSuchSubscriberException;
@@ -19,6 +16,9 @@ import com.alepo.product.ase.model.impl.BillTestUsersImpl;
 import com.alepo.product.ase.service.BillTestTargetLocalServiceUtil;
 import com.alepo.product.ase.service.BillTestUsersLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessorAbstract;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.model.User;
 

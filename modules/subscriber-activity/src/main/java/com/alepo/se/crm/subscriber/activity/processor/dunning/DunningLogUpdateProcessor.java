@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber.dunning;
+package com.alepo.se.crm.subscriber.activity.processor.dunning;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -7,11 +7,11 @@ import java.util.List;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.DunningNotificationLogs;
 import com.alepo.product.ase.model.impl.DunningNotificationLogsImpl;
 import com.alepo.product.ase.service.DunningNotificationLogsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;

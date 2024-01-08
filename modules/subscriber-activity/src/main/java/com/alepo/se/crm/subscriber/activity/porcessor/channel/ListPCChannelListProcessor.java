@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.channel;
+package com.alepo.se.crm.subscriber.activity.porcessor.channel;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,9 +13,9 @@ import org.json.JSONException;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.channel.ListChannelFacade;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.channel.ListChannelFacade;
 import com.liferay.portal.SystemException;
 
 

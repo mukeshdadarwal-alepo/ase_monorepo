@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.subscriber.activity;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.util.HashSet;
 import java.util.List;
@@ -12,14 +12,14 @@ import org.apache.commons.lang.StringUtils;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.AdminErrorCodes;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
-import com.alepo.delegate.service.facade.ServiceFacade;
 import com.alepo.product.ase.model.ServicesTransactions;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.AdminErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessorAbstract;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

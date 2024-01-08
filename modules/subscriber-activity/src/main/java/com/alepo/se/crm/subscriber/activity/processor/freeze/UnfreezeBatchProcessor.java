@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.subscriber.freeze;
+package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -9,11 +9,11 @@ import java.util.List;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.FreezeRequests;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

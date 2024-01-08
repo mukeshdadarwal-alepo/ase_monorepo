@@ -1,13 +1,13 @@
-package com.alepo.delegate.processor.chatbotlog;
+package com.alepo.se.crm.subscriber.activity.porcessor.chatbotlog;
 
 import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 import com.alepo.ase.exception.AlepoCustomException;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

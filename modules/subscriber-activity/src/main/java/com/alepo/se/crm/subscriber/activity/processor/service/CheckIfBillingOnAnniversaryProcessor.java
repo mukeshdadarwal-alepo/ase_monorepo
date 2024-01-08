@@ -1,17 +1,17 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.add.service;
+package com.alepo.se.crm.subscriber.activity.processor.service;
 
-import static com.alepo.delegate.processor.base.SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE;
+import static com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.constants.SubscriberState;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.model.Subscriber;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

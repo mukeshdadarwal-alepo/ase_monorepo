@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.otp;
+package com.alepo.se.crm.subscriber.activity.processor.otp;
 
 import java.time.LocalDateTime;
 
@@ -9,11 +9,11 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.utils.CommonUtils;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.model.SubscriberDetail;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.security.EncoderAlgo;
 import com.alepo.security.EncoderFactory;
 import com.liferay.portal.kernel.log.Log;

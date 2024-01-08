@@ -1,4 +1,4 @@
-package com.alepo.delegate.service.validate;
+package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import java.util.Date;
 import java.util.SortedMap;
@@ -8,9 +8,6 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.context.ContextHelperUtil;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.GenericEntityProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.BankInstances;
 import com.alepo.product.ase.model.BankTypes;
@@ -18,6 +15,9 @@ import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
 import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.GenericEntityProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.AjaxHelper;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;

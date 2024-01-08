@@ -1,4 +1,4 @@
-package com.alepo.delegate.service.schedulers;
+package com.alepo.se.crm.subscriber.activity.service.schedulers;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
@@ -15,7 +15,7 @@ import org.json.JSONObject;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.product.ase.model.OperationsEvent;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.subscriber.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.StringPool;

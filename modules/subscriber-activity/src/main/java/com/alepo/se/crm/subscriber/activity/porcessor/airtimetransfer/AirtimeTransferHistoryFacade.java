@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.airtimetransfer;
+package com.alepo.se.crm.subscriber.activity.porcessor.airtimetransfer;
 
 import java.text.DecimalFormat;
 import java.util.Map;
@@ -10,7 +10,6 @@ import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.InventoryTransferData;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.AffiliateAllowances;
 import com.alepo.product.ase.model.Affiliates;
@@ -26,7 +25,8 @@ import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.product.ase.service.persistence.AirtimeTransactionUtil;
 import com.alepo.product.ase.service.persistence.AirtimeTransferHistoryUtil;
-import com.alepo.subscriber.history.SubscriberOperationsErrorHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsErrorHistoryUtil;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.counter.service.persistence.CounterUtil;
 import com.liferay.portal.PortalException;

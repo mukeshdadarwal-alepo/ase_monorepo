@@ -1,21 +1,21 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.paymentpromotion;
+package com.alepo.se.crm.subscriber.activity.porcessor.paymentpromotion;
 
 import org.apache.commons.lang.StringUtils;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.AdminErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchPaymentPromotionPolicyException;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.PaymentPromotionPolicy;
 import com.alepo.product.ase.service.CurrencyExchangeRatesLocalServiceUtil;
 import com.alepo.product.ase.service.PaymentPromotionPolicyLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.AdminErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

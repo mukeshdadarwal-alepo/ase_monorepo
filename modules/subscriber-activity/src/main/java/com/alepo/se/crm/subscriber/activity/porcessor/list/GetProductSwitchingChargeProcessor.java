@@ -1,9 +1,9 @@
-package com.alepo.delegate.processor.list;
+package com.alepo.se.crm.subscriber.activity.porcessor.list;
 
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 
 
 public class GetProductSwitchingChargeProcessor extends RequestProcessor

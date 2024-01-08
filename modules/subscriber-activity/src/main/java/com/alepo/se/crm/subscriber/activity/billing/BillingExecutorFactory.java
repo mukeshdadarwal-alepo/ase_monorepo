@@ -1,15 +1,15 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.billing;
+package com.alepo.se.crm.subscriber.activity.billing;
 
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 
-import com.alepo.billing.impl.BillingCommandLineExecutorImpl;
-import com.alepo.billing.impl.BillingSoapExecutorImpl;
 import com.alepo.product.ase.common.utils.ConfUtil;
+import com.alepo.se.crm.subscriber.activity.billing.impl.BillingCommandLineExecutorImpl;
+import com.alepo.se.crm.subscriber.activity.billing.impl.BillingSoapExecutorImpl;
 
 
 // TODO: Auto-generated Javadoc

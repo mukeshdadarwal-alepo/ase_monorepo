@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.billing;
+package com.alepo.se.crm.subscriber.activity.billing;
 
 import java.util.Date;
 

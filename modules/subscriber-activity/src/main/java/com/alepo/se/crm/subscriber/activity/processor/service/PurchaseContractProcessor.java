@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.add.service;
+package com.alepo.se.crm.subscriber.activity.processor.service;
 
 import java.util.Date;
 import java.util.List;
@@ -7,14 +7,14 @@ import org.apache.commons.lang.StringUtils;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.billing.BillingExecuteProcessor;
-import com.alepo.delegate.processor.billing.BillingExecutionFactory;
 import com.alepo.product.ase.model.Contract;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.ContractLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.porcessor.billing.BillingExecuteProcessor;
+import com.alepo.se.crm.subscriber.activity.porcessor.billing.BillingExecutionFactory;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

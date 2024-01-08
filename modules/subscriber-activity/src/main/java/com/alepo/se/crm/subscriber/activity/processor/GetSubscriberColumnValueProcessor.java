@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.processor.subscriber.activity;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -10,15 +10,15 @@ import java.util.Map;
 import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.AdminErrorCodes;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessorAbstract;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.model.SubscriberAccount;
 import com.alepo.product.ase.model.SubscriberDetail;
 import com.alepo.product.ase.service.SubscriberAccountLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.AdminErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessorAbstract;
 import com.alepo.utils.AjaxHelper;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.handler.listener.subscriberlock;
+package com.alepo.se.crm.subscriber.activity.listener.subscriberlock;
 
 import java.math.BigInteger;
 import java.util.ArrayList;
@@ -16,7 +16,6 @@ import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.handler.listener.DelegatePostOperationListener;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchSubscriberException;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.OperationsEvent;
@@ -27,6 +26,7 @@ import com.alepo.product.ase.provisioning.model.ProvisioningCommandThreadObject;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

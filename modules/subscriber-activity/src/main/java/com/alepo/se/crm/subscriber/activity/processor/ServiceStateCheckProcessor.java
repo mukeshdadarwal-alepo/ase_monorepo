@@ -1,14 +1,14 @@
-package com.alepo.delegate.processor.service;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.util.Arrays;
 import java.util.List;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberManagementErrorKeys;
-import com.alepo.delegate.service.facade.ServiceFacade;
 import com.alepo.product.ase.model.Subscriber;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 
 
 /**

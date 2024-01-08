@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.credittransfer;
+package com.alepo.se.crm.subscriber.activity.porcessor.credittransfer;
 
 import java.text.DecimalFormat;
 import java.util.List;
@@ -13,8 +13,6 @@ import org.json.simple.parser.ParseException;
 import com.alepo.ase.utils.CommonUtils;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.NoSuchBankTypesException;
 import com.alepo.product.ase.NoSuchOperationsEventException;
 import com.alepo.product.ase.NoSuchSubscriberException;
@@ -27,7 +25,9 @@ import com.alepo.product.ase.service.CreditTransferHistoryLocalServiceUtil;
 import com.alepo.product.ase.service.OperationsEventLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
-import com.alepo.subscriber.history.SubscriberOperationsErrorHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsErrorHistoryUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

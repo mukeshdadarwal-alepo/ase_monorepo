@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.subscriber.bank;
+package com.alepo.se.crm.subscriber.activity.processor.bank;
 
 import java.util.HashMap;
 import java.util.List;
@@ -10,9 +10,6 @@ import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.constants.ServiceOptionType;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.utils.RolloverPolicyUtility;
 import com.alepo.product.ase.model.AccountsSwitchFees;
 import com.alepo.product.ase.model.BankInstances;
 import com.alepo.product.ase.model.BankTypes;
@@ -26,6 +23,9 @@ import com.alepo.product.ase.service.ServiceAllowanceLocalServiceUtil;
 import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.UserBankLogLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.processor.utils.RolloverPolicyUtility;
 import com.alepo.threadlocal.CanceledBankInstancesThreadLocal;
 import com.alepo.threadlocal.CanceledServiceOptionThreadLocal;
 import com.liferay.portal.AlepoRollBackException;

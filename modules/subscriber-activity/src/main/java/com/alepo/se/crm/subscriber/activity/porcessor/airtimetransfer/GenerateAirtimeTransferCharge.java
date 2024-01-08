@@ -1,20 +1,20 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.airtimetransfer;
+package com.alepo.se.crm.subscriber.activity.porcessor.airtimetransfer;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.processor.InventoryTransferData;
 import com.alepo.delegate.processor.InventoryTransferHelper;
-import com.alepo.delegate.processor.base.InventoryErrorKeys;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.model.Affiliates;
 import com.alepo.product.ase.model.StockTransferPolicy;
 import com.alepo.product.ase.model.StockTransferPolicyDetail;
 import com.alepo.product.ase.service.AffiliatesLocalServiceUtil;
 import com.alepo.product.ase.service.StockTransferPolicyDetailLocalServiceUtil;
 import com.alepo.product.ase.service.StockTransferPolicyLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.InventoryErrorKeys;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

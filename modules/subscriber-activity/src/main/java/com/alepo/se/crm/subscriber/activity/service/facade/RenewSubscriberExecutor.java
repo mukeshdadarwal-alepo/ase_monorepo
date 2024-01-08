@@ -1,4 +1,4 @@
-package com.alepo.delegate.service.facade;
+package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import java.text.DateFormat;
 import java.text.ParseException;
@@ -14,7 +14,6 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
 
 import com.alepo.ase.utils.DateUtil;
-import com.alepo.delegate.processor.utils.RolloverPolicyUtility;
 import com.alepo.product.ase.common.utils.LiferayExtensionHelper;
 import com.alepo.product.ase.model.RewardPointsStatement;
 import com.alepo.product.ase.model.RolloverPolicies;
@@ -27,6 +26,7 @@ import com.alepo.product.ase.service.RewardPointsStatementLocalServiceUtil;
 import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberRewardPointHistoryLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberRewardPointLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.processor.utils.RolloverPolicyUtility;
 import com.liferay.counter.service.CounterLocalServiceUtil;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;

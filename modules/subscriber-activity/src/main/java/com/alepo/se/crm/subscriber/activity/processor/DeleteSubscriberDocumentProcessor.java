@@ -1,15 +1,15 @@
-package com.alepo.delegate.processor;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.model.UserDocuments;
 import com.alepo.product.ase.service.UserDocumentsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 
 public class DeleteSubscriberDocumentProcessor extends RequestProcessor {
 

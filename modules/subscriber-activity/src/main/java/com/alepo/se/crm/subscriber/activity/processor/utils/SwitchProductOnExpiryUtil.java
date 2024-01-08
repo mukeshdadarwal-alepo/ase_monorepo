@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.utils;
+package com.alepo.se.crm.subscriber.activity.processor.utils;
 
 import java.util.List;
 import java.util.Map;
@@ -7,8 +7,6 @@ import com.alepo.ase.exception.AlepoCustomException;
 import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.switchproduct.SwitchProductEOPFacade;
 import com.alepo.product.ase.NoSuchPlanServiceOptionsException;
 import com.alepo.product.ase.model.PlanServiceOptions;
 import com.alepo.product.ase.model.ServiceAllowance;
@@ -22,6 +20,8 @@ import com.alepo.product.ase.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.processor.switchproduct.SwitchProductEOPFacade;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

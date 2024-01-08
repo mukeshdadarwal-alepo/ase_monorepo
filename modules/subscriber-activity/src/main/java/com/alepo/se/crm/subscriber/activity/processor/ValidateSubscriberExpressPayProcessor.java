@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.delegate.processor.subscriber;
+package com.alepo.se.crm.subscriber.activity.processor;
 
 import java.util.List;
 
@@ -9,13 +9,14 @@ import org.apache.commons.lang.StringUtils;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.BasicErrorCodes;
-import com.alepo.delegate.processor.base.RequestProcessor;
 import com.alepo.product.ase.model.ServicesTransactions;
 import com.alepo.product.ase.model.SubscriptionIdentifier;
 import com.alepo.product.ase.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.product.ase.service.impl.ServicesTransactionsLocalServiceImpl;
+import com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes;
+import com.alepo.se.crm.subscriber.activity.constants.RequestProcessor;
+import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.SystemException;
 

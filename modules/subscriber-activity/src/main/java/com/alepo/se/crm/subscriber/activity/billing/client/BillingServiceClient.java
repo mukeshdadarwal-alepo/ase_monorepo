@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.billing.client;
+package com.alepo.se.crm.subscriber.activity.billing.client;
 
 import java.net.MalformedURLException;
 import java.net.URL;
@@ -12,6 +12,8 @@ import javax.xml.rpc.ServiceException;
 import org.apache.axis.client.Stub;
 import org.apache.commons.lang.StringUtils;
 
+import com.alepo.billing.client.AlepoBillingWebServiceLocator;
+import com.alepo.billing.client.BillingWebService;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

@@ -1,7 +1,7 @@
 /**
  * 
  */
-package com.alepo.delegate.service.facade;
+package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -17,7 +17,7 @@ import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandler;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.product.ase.service.CustomQueryLocalServiceUtil;
-import com.alepo.subscriber.history.SubscriberOperationsErrorHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsErrorHistoryUtil;
 import com.alepo.utils.SqlQueriesUtil;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.SystemException;

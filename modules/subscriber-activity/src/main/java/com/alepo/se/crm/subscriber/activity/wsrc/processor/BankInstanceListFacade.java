@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.wsrc.processor;
+package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -16,13 +16,13 @@ import org.apache.commons.lang.StringUtils;
 
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.model.BankInstances;
 import com.alepo.product.ase.model.Subscriber;
 import com.alepo.product.ase.service.BankInstancesLocalServiceUtil;
 import com.alepo.product.ase.service.BankTypesLocalServiceUtil;
 import com.alepo.product.ase.utils.BankTypesHelper;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.AjaxHelper;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;

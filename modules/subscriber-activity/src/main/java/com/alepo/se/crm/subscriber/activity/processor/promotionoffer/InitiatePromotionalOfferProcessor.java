@@ -1,4 +1,4 @@
-package com.alepo.delegate.processor.promotionoffer;
+package com.alepo.se.crm.subscriber.activity.processor.promotionoffer;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -18,8 +18,6 @@ import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateHandlerThreadLocal;
 import com.alepo.delegate.handler.DelegateResponse;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
-import com.alepo.delegate.processor.voucher.RefillAccountFacade;
 import com.alepo.product.ase.NoSuchOperationsEventException;
 import com.alepo.product.ase.model.OperationsEvent;
 import com.alepo.product.ase.model.ProvisioningTargets;
@@ -36,8 +34,10 @@ import com.alepo.product.ase.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.subscriber.history.SubscriberOperationsErrorHistoryUtil;
-import com.alepo.subscriber.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsErrorHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.processor.voucher.RefillAccountFacade;
 import com.liferay.portal.AlepoRollBackException;
 import com.liferay.portal.PortalException;
 import com.liferay.portal.SystemException;

@@ -1,7 +1,7 @@
 /*
  * Alepo Copyright
  */
-package com.alepo.subscriber.history;
+package com.alepo.se.crm.subscriber.activity.porcessor.history;
 
 import java.lang.reflect.Method;
 import java.util.Arrays;
@@ -23,7 +23,6 @@ import com.alepo.ase.utils.PipelineOperationsConstants;
 import com.alepo.delegate.handler.DelegateContext;
 import com.alepo.delegate.handler.DelegateResponse;
 import com.alepo.delegate.handler.Subsystem;
-import com.alepo.delegate.processor.base.SubscriberActivityErrorKeys;
 import com.alepo.filter.hooks.UserThreadUtil;
 import com.alepo.product.ase.common.utils.ConfUtil;
 import com.alepo.product.ase.common.utils.RoleBasedAccessUtility;
@@ -38,6 +37,7 @@ import com.alepo.product.ase.service.OperationsHistoryLocalServiceUtil;
 import com.alepo.product.ase.service.PlanLocalServiceUtil;
 import com.alepo.product.ase.service.ServicesLocalServiceUtil;
 import com.alepo.product.ase.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.utils.AjaxHelper;
 import com.alepo.utils.UIHelper;
 import com.liferay.counter.service.CounterLocalServiceUtil;
