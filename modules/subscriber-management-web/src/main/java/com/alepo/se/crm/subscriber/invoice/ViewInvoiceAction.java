@@ -38,7 +38,9 @@ public class ViewInvoiceAction extends GenericPortlet
 
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException
-    {/*
+    {
+        //TODO: resolve following code
+        /*
         HttpServletResponse response = PortalUtil.getHttpServletResponse(actionResponse);
         String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
         if (cmd.equals("sendInvoice") || cmd.equals("downloadFile"))
