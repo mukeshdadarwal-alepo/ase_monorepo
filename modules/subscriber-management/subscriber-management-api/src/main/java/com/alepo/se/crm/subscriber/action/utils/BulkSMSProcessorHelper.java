@@ -236,7 +236,7 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
         }
         List<String> sColumns = new ArrayList<String>();
         logger.debug("sCoumns=" + sColumns);
-        String newQuery = buildQuery(request, sColumns, query);
+        String newQuery = buildQuery(request, sColumns, query, null);
         logger.debug("newQuery=" + newQuery);
         if (newQuery != null)
         {
