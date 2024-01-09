@@ -4,11 +4,11 @@
 package com.alepo.se.crm.provisioning.facade;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.CorrelationIds;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
@@ -291,9 +291,7 @@ public class ExternalRestCall
 
     private AlepoRESTClient getAuthClient(ProvisioningTargets provisioningTargets)
     {
-        alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),
-                provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName(),
-                GetterUtil.getString(this.authType, "auth2"));
+        alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         return alepoRest;
     }
 

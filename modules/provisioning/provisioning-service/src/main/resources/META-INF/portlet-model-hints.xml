@@ -57,6 +57,7 @@
 		<field name="webServiceEndPointUser" type="String" />
 		<field name="encryptedWebServiceEndPointPassword" type="String" />
 		<field name="passwordEncryptionMethod" type="int" />
+		<field name="basicAuth" type="boolean" />
 		<field name="async" type="boolean" />
 		<field name="active" type="boolean" />
 		<field name="dateFormat" type="String" />

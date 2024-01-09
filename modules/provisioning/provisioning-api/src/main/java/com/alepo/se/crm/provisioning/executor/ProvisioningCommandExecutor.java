@@ -32,23 +32,22 @@ public class ProvisioningCommandExecutor {
 	public void executeProvisioning(ProvisioningCommandThreadObject threadObject) {
 		ProvisioningList asyncCommandList = null;
 		ProvisioningList syncCommandList = null;
-		logger.debug("threadObject.getCommandList :" + threadObject.getCommandList());
+		logger.debug("thread Object Command List : " + threadObject.getCommandList());
 		if (!threadObject.getCommandList().isEmpty()) {
 			asyncCommandList = (ProvisioningList) threadObject.getCommandList().stream().filter(pro -> pro.isAsync())
 					.collect(Collectors.toCollection(ProvisioningList::new));
 			syncCommandList = (ProvisioningList) threadObject.getCommandList().stream().filter(pro -> !pro.isAsync())
 					.collect(Collectors.toCollection(ProvisioningList::new));
 			threadObject.resetCommandList();
-			logger.debug("threadObject.asyncCommandList  :" + asyncCommandList);
-			logger.debug("threadObject.syncCommandList  :" + syncCommandList);
+			logger.debug("Thread Object async Command List : " + asyncCommandList);
+			logger.debug("Thread Object sync Command List : " + syncCommandList);
 			// Executing async provisioning command list
 			IExecutor asyncExecutor = ExecutorFactory.getInstance(true);
 			asyncExecutor.execute(asyncCommandList);
 			// Executing sync provisioning command list
 			IExecutor syncExecutor = ExecutorFactory.getInstance(false);
 			syncExecutor.execute(syncCommandList);
-			logger.info("asyncCommandList size :" + asyncCommandList.size() + ", syncCommandList size :"
-					+ syncCommandList.size());
+			logger.info("async Command List size : " + asyncCommandList.size() + ", sync Command List size : " + syncCommandList.size());
 		}
 	}
 }

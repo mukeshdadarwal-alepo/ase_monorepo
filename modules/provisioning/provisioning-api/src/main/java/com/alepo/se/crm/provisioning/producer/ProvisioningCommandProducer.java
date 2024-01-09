@@ -76,12 +76,13 @@ public class ProvisioningCommandProducer {
 
 	private void createQueueCommand(List<ServiceParameters> serviceParametersList,
 			boolean fromUpdateSubscriberOperation) throws AlepoCustomException, PortalException, SystemException {
-		ProvisioningUtil util = new ProvisioningUtil(this.provisioningTargets, this.provisioningHook);
 		//
 		ServicesTransactions servicesTransactions = (ServicesTransactions) entityMap
 				.get(ServicesTransactions.class.getSimpleName());
+		//
+        ProvisioningUtil util = new ProvisioningUtil(this.provisioningTargets, this.provisioningHook, servicesTransactions.getServiceIndex());
 		// Get Command File Name
-		String scriptFilePath = util.getScriptFilePath(servicesTransactions.getServiceIndex());
+        String scriptFilePath = util.getScriptFilePath();
 		if (scriptFilePath.isEmpty()) {
 			return;
 		}
@@ -159,6 +160,7 @@ public class ProvisioningCommandProducer {
 		ProvisioningCommandVO.setDateOfProvisioning(this.context.getDateStamp());
 		ProvisioningCommandVO.setTargetServerUser(provisioningTargets.getWebServiceEndPointUser());
 		ProvisioningCommandVO.setTargetServerPassword(provisioningTargets.getWebServiceEndPointPassword());
+		ProvisioningCommandVO.setBasicAuth(provisioningTargets.getBasicAuth());
 		ProvisioningCommandVO.setTargetServerURL(provisioningTargets.getWebServiceEndPoint());
 		ProvisioningCommandVO.setScriptFilePath(scriptFilePath);
 		return ProvisioningCommandVO;

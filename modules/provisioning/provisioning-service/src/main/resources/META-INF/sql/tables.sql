@@ -41,6 +41,7 @@ create table ProvisioningTargets (
 	webServiceEndPointUser VARCHAR(75) null,
 	webServiceEndPointPassword VARCHAR(75) null,
 	passwordEncryptionMethod INTEGER,
+	BasicAuth BOOLEAN,
 	async BOOLEAN,
 	active BOOLEAN,
 	dateFormat VARCHAR(75) null

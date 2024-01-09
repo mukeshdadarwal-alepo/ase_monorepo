@@ -29,9 +29,11 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
@@ -48,7 +50,7 @@ public class ProvisioningAdviceUtil
 
     /** The _log. */
     static Log logger = LogFactoryUtil.getLog(ProvisioningAdviceUtil.class);
-
+    private static Set<String> PROVISIONING_IDENTIFIER_KEY_SET = new HashSet<>(Arrays.asList("MSISDN", "IMSI", "SIP_URI", "USER_NAI"));
 
     /** The Constant EXPIRE_SERVICETRANSACTION and ACTIVE_SERVICETRANSACTION. */
     /**
@@ -83,11 +85,14 @@ public class ProvisioningAdviceUtil
                 {
                     Map<String, Object> entityMap = new LinkedHashMap<String, Object>();
                     entityMap.put(ServicesTransactions.class.getSimpleName(), servicesTransactions);
-                    List<ServiceParameters> serviceParametersList = ServiceParametersServiceUtil
+                    List<ServiceParameters> serviceParametersList = ServiceParametersLocalServiceUtil
                             .getAllParameters(servicesTransactions.getServiceIndex(), servicesTransactions.getServiceOptionIndex()).stream()
                             .filter(parameter -> {
-                                return parameter.getValidation().contains("required") || (StringUtils.isNotEmpty(parameter.getStoreValueIn())
-                                        && detailedCompareResult.containsKey(parameter.getStoreValueIn().toUpperCase()));
+                                return parameter.getValidation().contains("required")
+                                        || (StringUtils.isNotEmpty(parameter.getStoreValueIn())
+                                                && detailedCompareResult.containsKey(parameter.getStoreValueIn().toUpperCase()))
+                                        || (StringUtils.isNotBlank(parameter.getParameterName())
+                                                && PROVISIONING_IDENTIFIER_KEY_SET.contains(parameter.getParameterName()));
                             }).collect(Collectors.toList());
                     //
                     ProvisioningAdviceUtil.commonHelper(provisioningTargets, servicesTransactions, ProvisioningConstants.SERVICESONUPDATECOMMAND,

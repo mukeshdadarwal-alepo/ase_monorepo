@@ -78,6 +78,7 @@
 		<column name="webServiceEndPointUser" type="String" db-name="webServiceEndPointUser" />
 		<column name="encryptedWebServiceEndPointPassword" type="String" db-name="webServiceEndPointPassword" />
 		<column name="passwordEncryptionMethod" type="int" db-name="passwordEncryptionMethod" />
+		<column name="basicAuth" type="boolean" db-name="BasicAuth" />
 		<column name="async" type="boolean" db-name="async" />
 		<column name="active" type="boolean" db-name="active" />
 		<column name="dateFormat" type="String" db-name="dateFormat" />

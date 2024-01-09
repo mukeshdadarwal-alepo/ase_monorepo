@@ -53,6 +53,7 @@ public class ProvisioningTargetsWrapper
 			getEncryptedWebServiceEndPointPassword());
 		attributes.put(
 			"passwordEncryptionMethod", getPasswordEncryptionMethod());
+		attributes.put("basicAuth", isBasicAuth());
 		attributes.put("async", isAsync());
 		attributes.put("active", isActive());
 		attributes.put("dateFormat", getDateFormat());
@@ -124,6 +125,12 @@ public class ProvisioningTargetsWrapper
 			setPasswordEncryptionMethod(passwordEncryptionMethod);
 		}
 
+		Boolean basicAuth = (Boolean)attributes.get("basicAuth");
+
+		if (basicAuth != null) {
+			setBasicAuth(basicAuth);
+		}
+
 		Boolean async = (Boolean)attributes.get("async");
 
 		if (async != null) {
@@ -161,6 +168,16 @@ public class ProvisioningTargetsWrapper
 	@Override
 	public boolean getAsync() {
 		return model.getAsync();
+	}
+
+	/**
+	 * Returns the basic auth of this provisioning targets.
+	 *
+	 * @return the basic auth of this provisioning targets
+	 */
+	@Override
+	public boolean getBasicAuth() {
+		return model.getBasicAuth();
 	}
 
 	/**
@@ -298,6 +315,16 @@ public class ProvisioningTargetsWrapper
 		return model.isAsync();
 	}
 
+	/**
+	 * Returns <code>true</code> if this provisioning targets is basic auth.
+	 *
+	 * @return <code>true</code> if this provisioning targets is basic auth; <code>false</code> otherwise
+	 */
+	@Override
+	public boolean isBasicAuth() {
+		return model.isBasicAuth();
+	}
+
 	@Override
 	public void persist() {
 		model.persist();
@@ -321,6 +348,16 @@ public class ProvisioningTargetsWrapper
 	@Override
 	public void setAsync(boolean async) {
 		model.setAsync(async);
+	}
+
+	/**
+	 * Sets whether this provisioning targets is basic auth.
+	 *
+	 * @param basicAuth the basic auth of this provisioning targets
+	 */
+	@Override
+	public void setBasicAuth(boolean basicAuth) {
+		model.setBasicAuth(basicAuth);
 	}
 
 	/**

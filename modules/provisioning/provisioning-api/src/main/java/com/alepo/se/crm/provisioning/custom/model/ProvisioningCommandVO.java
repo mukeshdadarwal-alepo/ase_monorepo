@@ -30,6 +30,7 @@ public class ProvisioningCommandVO implements Cloneable
     private String provisioningTransactionID;
     private Date dateOfProvisioning;
     private boolean async = true;
+    private boolean basicAuth = false;
     private String targetServerUser;
     private String targetServerPassword;
     private String targetServerURL;
@@ -194,6 +195,18 @@ public class ProvisioningCommandVO implements Cloneable
     }
 
 
+    public boolean isBasicAuth()
+    {
+        return basicAuth;
+    }
+
+
+    public void setBasicAuth(boolean basicAuth)
+    {
+        this.basicAuth = basicAuth;
+    }
+
+
     public String getScriptFilePath()
     {
         return scriptFilePath;
@@ -298,7 +311,9 @@ public class ProvisioningCommandVO implements Cloneable
         buff.append("{ provisioningTargetName: " + provisioningTargetName + ", subscriberIndex: " + subscriberIndex + ", provisioningHook: "
                 + provisioningHook + ", serviceTransactionIndex: " + serviceTransactionIndex + ", provisioningParameterMap: "
                 + provisioningParameterMap + ", operationName: " + operationName + ", provisioningTargetIndex : " + provisioningTargetIndex
-                + ", provisioningTransactionID : " + provisioningTransactionID + ", async : " + async + ", scriptFilePath: " + scriptFilePath + " }");
+                + ", provisioningTransactionID : " + provisioningTransactionID + ", async : " + async + ", basicAuth : " + basicAuth
+                + ", targetServerUser : " + targetServerUser + ", targetServerPassword : " + targetServerPassword + ", scriptFilePath: "
+                + scriptFilePath + " }");
         return buff.toString();
     }
 
@@ -310,11 +325,17 @@ public class ProvisioningCommandVO implements Cloneable
          * Map<String, String> provisioningParameterMapCloned = new
          * ConcurrentHashMap<>(this.provisioningParameterMap);
          */
-        ProvisioningCommandVO provisioningItem = new ProvisioningCommandVO(subscriberIndex, provisioningHook, serviceTransactionIndex, operationName,
-                provisioningTargetIndex, provisioningTargetName);
+        ProvisioningCommandVO provisioningItem = (ProvisioningCommandVO) super.clone();
         // provisioningCommandVO.setUser(user);
         // provisioningItem.setParsedCommad(null);
         provisioningItem.setAsync(async);
+        provisioningItem.setBasicAuth(basicAuth);;
+        provisioningItem.setSubscriberIndex(subscriberIndex);
+        provisioningItem.setProvisioningHook(provisioningHook);
+        provisioningItem.setServiceTransactionIndex(serviceTransactionIndex);
+        provisioningItem.setOperationName(operationName);
+        provisioningItem.setProvisioningTargetIndex(provisioningTargetIndex);
+        provisioningItem.setProvisioningTargetName(provisioningTargetName);
         provisioningItem.setProvisioningLogIndex(provisioningLogIndex);
         provisioningItem.setProvisioningTransactionID(provisioningTransactionID);
         provisioningItem.setTargetServerUser(targetServerUser);
