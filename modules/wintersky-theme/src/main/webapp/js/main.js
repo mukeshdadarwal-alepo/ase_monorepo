@@ -42,6 +42,7 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.aleposewrapper select').addClass('form-control');
 	jQuery('.aleposewrapper input[type="text"]').addClass('form-control');
 	jQuery('.aleposewrapper input[type="password"]').addClass('form-control');
+	jQuery('.aleposewrapper input[type="number"]').addClass('form-control');
 	jQuery('.aleposewrapper textarea').addClass('form-control');
 	jQuery('.aleposewrapper .multiSelect').addClass('form-control');
 	//
@@ -76,6 +77,7 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.notificationwrapper select').addClass('form-control');
 	jQuery('.notificationwrapper input[type="text"]').addClass('form-control');
 	jQuery('.notificationwrapper input[type="password"]').addClass('form-control');
+	jQuery('.notificationwrapper input[type="number"]').addClass('form-control');
 	jQuery('.notificationwrapper textarea').addClass('form-control');
 	jQuery('.notificationwrapper .multiSelect').addClass('form-control');
 	//
