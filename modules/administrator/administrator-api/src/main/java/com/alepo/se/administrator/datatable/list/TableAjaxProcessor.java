@@ -1,18 +1,18 @@
 package com.alepo.se.administrator.datatable.list;
 
+import static com.alepo.se.utils.constants.StringPoolExt.*;
+
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
-import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -76,7 +76,7 @@ public abstract class TableAjaxProcessor
         String resultValue = value;
         if (!StringUtils.isEmpty(resultValue))
         {
-            resultValue = resultValue.replace("@COMMA@", ",");
+            resultValue = resultValue.replace(AT + COMMA + AT, COMMA);
         }
         return resultValue;
     }
@@ -95,18 +95,18 @@ public abstract class TableAjaxProcessor
         String replaceValues = ParamUtil.getString(request, "replaceValues", null);
         if (!StringUtils.isEmpty(replaceValues))
         {
-            String[] arrKeyValues = replaceValues.split(",", -1);
+            String[] arrKeyValues = replaceValues.split(COMMA, -1);
             for (String keyValues : arrKeyValues)
             {
                 String[] keyValue = keyValues.split("=", -1);
                 String key = keyValue[0];
-                String value = "";
+                String value = BLANK;
                 if (keyValue.length > 1)
                 {
                     value = keyValue[1];
                 }
                 logger.trace("replacing " + key + ", by: " + value);
-                resultQuery = resultQuery.replaceAll("@" + key + "@", value);
+                resultQuery = resultQuery.replaceAll(AT + key + AT, value);
             }
         }
         return resultQuery;
@@ -125,70 +125,66 @@ public abstract class TableAjaxProcessor
     {
         String resultCriteria = criteria;
         String appFilter = null;
-        String filter = ParamUtil.getString(request, "appFilter");
+        String filter = ParamUtil.getString(request, APP_FILTER);
         if (StringUtils.isEmpty(filter))
         {
             logger.trace("Application Filter Not Required.. Returning");
             return resultCriteria;
         }
-        List<String> filterList = Arrays.asList(filter.split(","));
+        List<String> filterList = Arrays.asList(filter.split(COMMA));
         logger.info("appFilter List=" + filterList);
-        Iterator<String> itr = filterList.iterator();
-        while (itr.hasNext())
+        for (String filterString : filterList)
         {
-            String filterString = itr.next();
-            String[] keyVal = filterString.split(":");
-            if (keyVal != null && keyVal.length > 0)
+            String[] keyVal = filterString.split(COLON);
+            if (keyVal.length > 0)
             {
                 String column = keyVal[0];
                 String entityAttr = column;
-                if (entityAttr.startsWith("table.") && keyVal.length > 1)
+                if (entityAttr.startsWith("table.") && keyVal.length > 1 && !StringUtils.isEmpty(keyVal[1]))
                 {
-                    if (!StringUtils.isEmpty(keyVal[1]))
+                    // WIND-45 - To support ipv6 address search
+                    // input format should be
+                    // <column-name>:[ipv6]<search-string>:<condition>
+                    // This code snippet taken from EMS - start
+                    if (keyVal[1].startsWith("[ipv6]") && keyVal.length > 2)
                     {
-                        // WIND-45 - To support ipv6 address search
-                        // input format should be
-                        // <column-name>:[ipv6]<search-string>:<condition>
-                        /// This code snippet taken from EMS - start
-                        if (keyVal[1].startsWith("[ipv6]") && keyVal.length > 2)
+                        keyVal[1] = filterString.substring(filterString.indexOf(COLON) + 1, filterString.lastIndexOf(COLON));
+                        keyVal[2] = filterString.substring(filterString.lastIndexOf(COLON) + 1);
+                        keyVal[2] = keyVal[2].equalsIgnoreCase(EQ) ? " = " : keyVal[2];
+                    }
+                    // This code snippet taken from EMS - end
+                    String value = valueToSearch(entityAttr, keyVal[1]);
+                    logger.trace("AppFilter Key Value key=" + keyVal[0] + ", value=" + value);
+                    String condition = EQ;
+                    if (keyVal.length > 2)
+                    {
+                        condition = SPACE + keyVal[2] + SPACE;
+                    }
+                    if (IN.equalsIgnoreCase(condition.trim()))
+                    {
+                        value = value.replace(AT, COMMA);
+                        value = value.replace(APOSTROPHE, BLANK);
+                    }
+                    else if (condition.trim().startsWith("customFilter"))
+                    {
+                        value = value.replace(APOSTROPHE, BLANK);
+                        value = executeAndDerive(value);
+                        condition = SPACE + condition.split("\\$")[1] + SPACE;
+                    }
+                    entityAttr = entityAttr.replace("table.", BLANK);
+                    if (appFilter == null)
+                    {
+                        appFilter = StringEscapeUtils.escapeSql(entityAttr) + condition + value;
+                    }
+                    else
+                    {
+                        if (OR.equalsIgnoreCase(condition.trim()))
                         {
-                            keyVal[1] = filterString.substring(filterString.indexOf(":") + 1, filterString.lastIndexOf(":"));
-                            keyVal[2] = filterString.substring(filterString.lastIndexOf(":") + 1);
-                            keyVal[2] = (keyVal[2].equalsIgnoreCase("eq")) ? " = " : keyVal[2];
-                        }
-                        /// This code snippet taken from EMS - start
-                        String value = valueToSearch(entityAttr, keyVal[1]);
-                        logger.trace("AppFilter Key Value key=" + keyVal[0] + ", value=" + value);
-                        String condition = " = ";
-                        if (keyVal.length > 2)
-                        {
-                            condition = " " + keyVal[2] + " ";
-                        }
-                        if (condition.trim().equalsIgnoreCase("in"))
-                        {
-                            value = value.replace("@", ",");
-                            value = value.replace("'", "");
-                        }
-                        else if (condition.trim().startsWith("customFilter"))
-                        {
-                            value = value.replace("'", "");
-                            value = executeAndDerive(value);
-                            condition = " " + condition.split("\\$")[1] + " ";
-                        }
-                        if (appFilter == null)
-                        {
-                            appFilter = StringEscapeUtils.escapeSql(entityAttr.replace("table.", "")) + condition + value;
+                            appFilter += " or " + StringEscapeUtils.escapeSql(entityAttr) + EQ + value;
                         }
                         else
                         {
-                            if (condition.trim().equalsIgnoreCase("or"))
-                            {
-                                appFilter = appFilter + " or " + StringEscapeUtils.escapeSql(entityAttr.replace("table.", "")) + "=" + value;
-                            }
-                            else
-                            {
-                                appFilter = appFilter + " and " + StringEscapeUtils.escapeSql(entityAttr.replace("table.", "")) + condition + value;
-                            }
+                            appFilter += " and " + StringEscapeUtils.escapeSql(entityAttr) + condition + value;
                         }
                     }
                 }
@@ -196,7 +192,7 @@ public abstract class TableAjaxProcessor
         }
         if (appFilter != null)
         {
-            resultCriteria = resultCriteria + " and (" + appFilter + ")";
+            resultCriteria += " and (" + appFilter + ")";
         }
         return resultCriteria;
     }
@@ -206,7 +202,7 @@ public abstract class TableAjaxProcessor
     {
         try
         {
-            String[] executeInfo = value.split("@");
+            String[] executeInfo = value.split(AT);
             if (executeInfo.length == 3)
             {
                 return (String) Class.forName(executeInfo[0]).getMethod(executeInfo[1], String.class).invoke(null, executeInfo[2]);
@@ -217,7 +213,7 @@ public abstract class TableAjaxProcessor
         {
             logger.debug(e.getMessage());
         }
-        return StringPool.BLANK;
+        return BLANK;
     }
 
 
@@ -237,9 +233,9 @@ public abstract class TableAjaxProcessor
         String aColumn = ParamUtil.getString(request, "searchColumns");
         String aValues = ParamUtil.getString(request, "searchValues");
         String aCondition = ParamUtil.getString(request, "searchConditions");
-        List<String> searchColumns = Arrays.asList(aColumn.split(","));
-        List<String> searchValues = Arrays.asList(aValues.split(","));
-        List<String> searchConditions = Arrays.asList(aCondition.split(","));
+        List<String> searchColumns = Arrays.asList(aColumn.split(COMMA));
+        List<String> searchValues = Arrays.asList(aValues.split(COMMA));
+        List<String> searchConditions = Arrays.asList(aCondition.split(COMMA));
         logger.info("searchColumns=" + searchColumns + "\n searchConditions=" + searchConditions + "\n" + "searchValues=" + searchValues);
         if (searchValues == null || searchValues.size() == 0)
         {
@@ -250,7 +246,7 @@ public abstract class TableAjaxProcessor
         {
             String columnName = searchColumns.get(i);
             String entityAttr = columnName;
-            String searchValue = "";
+            String searchValue = BLANK;
             if (searchValues.size() > i)
             {
                 searchValue = searchValues.get(i);
@@ -279,7 +275,7 @@ public abstract class TableAjaxProcessor
                     {
                         throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1, entityAttr);
                     }
-                    String searchKeys = "";
+                    String searchKeys = BLANK;
                     try
                     {
                         searchKeys = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "search Filters",
@@ -291,7 +287,7 @@ public abstract class TableAjaxProcessor
                     }
                     if (!StringUtils.isEmpty(searchKeys))
                     {
-                        String[] orKeys = searchKeys.split(",");
+                        String[] orKeys = searchKeys.split(COMMA);
                         if (orKeys.length > 0)
                         {
                             StringBuilder phoneFilter = new StringBuilder(" ( ");
@@ -300,7 +296,7 @@ public abstract class TableAjaxProcessor
                                 logger.debug("columnFilter : " + columnFilter);
                                 if (!phoneFilter.toString().equals(" ( "))
                                 {
-                                    phoneFilter.append("OR");
+                                    phoneFilter.append(OR);
                                 }
                                 phoneFilter.append(AjaxHelper.getValueWithCondition(orKeys[k], searchCondition, value));
                             }
@@ -329,9 +325,9 @@ public abstract class TableAjaxProcessor
     private String getDateInBetween(String columnName, String valueToSearch) throws AlepoCustomException
     {
         String[] values = valueToSearch.split("&&");
-        columnName = columnName.replace("table.", StringPool.BLANK);
+        columnName = columnName.replace("table.", BLANK);
         String whereCondition = columnName + " BETWEEN '" + valueToSearch(columnName, values[0]) + "' AND '" + valueToSearch(columnName, values[1])
-                + "'";
+                + APOSTROPHE;
         return whereCondition;
     }
 
@@ -348,22 +344,22 @@ public abstract class TableAjaxProcessor
         String resultValue = value;
         if (resultValue.trim().startsWith("[d]"))
         {
-            resultValue = resultValue.replace("[d]", "").trim();
+            resultValue = resultValue.replace("[d]", BLANK).trim();
             return AjaxHelper.getDbDateFormat(resultValue);
         }
         if (resultValue.trim().startsWith("[dib]"))
         {
-            resultValue = resultValue.replace("[dib]", "").trim();
+            resultValue = resultValue.replace("[dib]", BLANK).trim();
             return AjaxHelper.getSQLdbDateFormate(AjaxHelper.convertStringToDate(resultValue));
         }
         if (resultValue.trim().startsWith("[ms]"))
         {
-            resultValue = resultValue.replace("[ms]", "").trim();
+            resultValue = resultValue.replace("[ms]", BLANK).trim();
             return AjaxHelper.getDbDateFormat(resultValue);
         }
         if (resultValue.trim().startsWith("[ip]"))
         {
-            resultValue = resultValue.replace("[ip]", "");
+            resultValue = resultValue.replace("[ip]", BLANK);
             try
             {
                 resultValue = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(resultValue));
@@ -376,7 +372,7 @@ public abstract class TableAjaxProcessor
         }
         if (resultValue.trim().startsWith("[aip]"))
         {
-            resultValue = resultValue.replace("[aip]", "");
+            resultValue = resultValue.replace("[aip]", BLANK);
             try
             {
                 resultValue = String.valueOf(CommonUtils.getInstance().ipToLong(resultValue));
@@ -389,9 +385,9 @@ public abstract class TableAjaxProcessor
         }
         else if (resultValue.trim().startsWith("[ipv6]"))
         {
-            return "'" + resultValue.replace("[ipv6]", "") + "'";
+            return APOSTROPHE + resultValue.replace("[ipv6]", BLANK) + APOSTROPHE;
         }
-        return "'" + StringEscapeUtils.escapeSql(resultValue) + "'";
+        return APOSTROPHE + StringEscapeUtils.escapeSql(resultValue) + APOSTROPHE;
     }
 
 
@@ -405,7 +401,7 @@ public abstract class TableAjaxProcessor
     protected String valueToDisplay(String key, String value)
     {
         String resultValue = value;
-        String resulrKey = key.trim().replace("table.", "");
+        String resulrKey = key.trim().replace("table.", BLANK);
         try
         {
             if (resulrKey.startsWith("[ip]") || resulrKey.startsWith("[aip]"))
@@ -417,7 +413,7 @@ public abstract class TableAjaxProcessor
                 }
                 else
                 {
-                    resultValue = "";
+                    resultValue = BLANK;
                 }
             }
             if (resulrKey.startsWith("[ms]"))
@@ -429,7 +425,7 @@ public abstract class TableAjaxProcessor
                 }
                 else
                 {
-                    resultValue = "";
+                    resultValue = BLANK;
                 }
             }
         }
@@ -449,24 +445,24 @@ public abstract class TableAjaxProcessor
      */
     protected String getSearchColumn(String coumnName)
     {
-        String resultCoumnName = coumnName.trim().replace("table.", "");
+        String resultCoumnName = coumnName.trim().replace("table.", BLANK);
         if (resultCoumnName.startsWith("[d]"))
         {
-            resultCoumnName = resultCoumnName.trim().replace("[d]", "");
+            resultCoumnName = resultCoumnName.trim().replace("[d]", BLANK);
             resultCoumnName = AjaxHelper.convertDateToString(resultCoumnName);
         }
         if (resultCoumnName.startsWith("[ms]"))
         {
-            resultCoumnName = resultCoumnName.trim().replace("[ms]", "");
+            resultCoumnName = resultCoumnName.trim().replace("[ms]", BLANK);
             // resultCoumnName = AjaxHelper.convertMStoStringDate(resultCoumnName);
         }
         if (resultCoumnName.startsWith("[ip]"))
         {
-            resultCoumnName = resultCoumnName.trim().replace("[ip]", "");
+            resultCoumnName = resultCoumnName.trim().replace("[ip]", BLANK);
         }
         if (resultCoumnName.startsWith("[aip]"))
         {
-            resultCoumnName = resultCoumnName.trim().replace("[aip]", "");
+            resultCoumnName = resultCoumnName.trim().replace("[aip]", BLANK);
         }
         return resultCoumnName;
     }
@@ -486,10 +482,10 @@ public abstract class TableAjaxProcessor
         if (StringUtils.isEmpty(query))
         {
             logger.error("No Query Found for QueryId : " + queryId);
-            return "";
+            return BLANK;
         }
         String sColumnList = request.getParameter("sColumns");
-        List<String> sColumns = Arrays.asList(sColumnList.split(","));
+        List<String> sColumns = Arrays.asList(sColumnList.split(COMMA));
         logger.trace("sCoumns=" + sColumns);
         String newQuery = buildQuery(request, sColumns, query, null);
         logger.trace("newQuery=" + newQuery);
@@ -505,7 +501,7 @@ public abstract class TableAjaxProcessor
                 {
                     if (entityAttr.startsWith("table.") || entityAttr.startsWith("[d]table.") || entityAttr.startsWith("[ip]table."))
                     {
-                        selectClause.append(getSearchColumn(entityAttr).replace("@", " AS ") + ", ");
+                        selectClause.append(getSearchColumn(entityAttr).replace(AT, " AS ") + ", ");
                     }
                 }
                 query = query.replaceFirst("(?i)select", selectClause.toString());
@@ -530,9 +526,9 @@ public abstract class TableAjaxProcessor
             {
                 orderBy = orderBy + ", " + AjaxHelper.getActualEntity(entityAttr);
             }
-            if (!StringUtils.isEmpty(orderBy) && orderBy != null && orderBy.contains("@"))
+            if (!StringUtils.isEmpty(orderBy) && orderBy != null && orderBy.contains(AT))
             {
-                String[] arr = orderBy.split("@");
+                String[] arr = orderBy.split(AT);
                 orderBy = arr[0];
             }
             if (sSortDir.equalsIgnoreCase("asc"))
