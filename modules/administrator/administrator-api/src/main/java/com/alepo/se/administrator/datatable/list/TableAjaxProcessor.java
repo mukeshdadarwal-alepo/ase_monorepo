@@ -23,6 +23,7 @@ import org.apache.commons.lang.StringEscapeUtils;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
 
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
@@ -155,7 +156,7 @@ public abstract class TableAjaxProcessor
                     // This code snippet taken from EMS - end
                     String value = valueToSearch(entityAttr, keyVal[1]);
                     logger.trace("AppFilter Key Value key=" + keyVal[0] + ", value=" + value);
-                    String condition = EQ;
+                    String condition = EQUALS_TO;
                     if (keyVal.length > 2)
                     {
                         condition = SPACE + keyVal[2] + SPACE;
@@ -180,7 +181,7 @@ public abstract class TableAjaxProcessor
                     {
                         if (OR.equalsIgnoreCase(condition.trim()))
                         {
-                            appFilter += " or " + StringEscapeUtils.escapeSql(entityAttr) + EQ + value;
+                            appFilter += " or " + StringEscapeUtils.escapeSql(entityAttr) + EQUAL + value;
                         }
                         else
                         {
@@ -518,7 +519,7 @@ public abstract class TableAjaxProcessor
         if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[aip]table.")
                 || entityAttr.startsWith("[d]table."))
         {
-            if (orderBy == null)
+            if (orderBy == null || orderBy == StringPool.BLANK)
             {
                 orderBy = "order by " + AjaxHelper.getActualEntity(entityAttr);
             }
