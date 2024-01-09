@@ -269,7 +269,8 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         searchColumnArray = mergeSearchConditions(searchColumnArray, prefString);
         String searchColumns = StringUtils.join(searchColumnArray, ",");
         int searchColumnCountLocal = getSearchColumnCount();
-        int dateFieldCount = StringUtils.countMatches(searchColumns, dtConstant) + StringUtils.countMatches(searchColumns, "[ms]");
+        int dateFieldCount = StringUtils.countMatches(searchColumns, dtConstant) + StringUtils.countMatches(searchColumns, "[ms]")
+                + StringUtils.countMatches(searchColumns, "[dib]");
         int hiddenFieldCount = StringUtils.countMatches(searchColumns, "[hidden]");
         int defaultFieldsCount = searchColumnArray.length - dateFieldCount - hiddenFieldCount;
         if (autoAlignDates && dateFieldCount > 0)
@@ -286,7 +287,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 String searchColumnNameTmp[] = searchColumnArray[i].split("=", -1);
                 String searchColumnName = searchColumnNameTmp[0];
                 if (StringUtils.countMatches(searchColumnName, "[hidden]") <= 0 && !searchColumnName.startsWith(dtConstant)
-                        && !searchColumnName.startsWith("[ms]"))
+                        && !searchColumnName.startsWith("[ms]") && !searchColumnName.startsWith("[dib]"))
                 {
                     String[] tmp = searchColumnName.split("\\.");
                     String searchColumnLanguage = StringPool.BLANK;
@@ -304,8 +305,8 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                     }
                     if (searchFieldHTML.containsKey(searchColumnName))
                     {
-                        out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br>%s</div>", getLanguageValue(searchColumnLanguage),
-                                searchFieldHTML.get(searchColumnName)));
+                        out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br>%s</div>", searchColumnName,
+                                getLanguageValue(searchColumnLanguage), searchFieldHTML.get(searchColumnName)));
                     }
                     else
                     {
@@ -391,15 +392,15 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                                 hiddenTextTmp = "style=\"display:none \"";
                             }
                             out.append(String.format(
-                                    "<div class=\"col-md-4\"><label>%s</label><br/> <div class=\"form-group search-field-group input-group \"><div class=\"input-group-prepend\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select></div> %s</div></div>",
-                                    getLanguageValue(searchColumnLanguage), searchColumnId, hiddenTextTmp, selectTextBuilder.toString(),
-                                    selectValueText.toString()));
+                                    "<div class=\"col-md-4\"><label for='%s'>%s</label><br/> <div class=\"form-group search-field-group input-group \"><div class=\"input-group-prepend\"> <select class=\"search-condition-select\" id=\"%s\" %s >%s</select></div> %s</div></div>",
+                                    searchColumnName, getLanguageValue(searchColumnLanguage), searchColumnId, hiddenTextTmp,
+                                    selectTextBuilder.toString(), selectValueText.toString()));
                         }
                         else
                         {
                             selectValueText = new StringBuilder(selectValueText.toString().replace("size=\"25\"", "size=\"39\""));
-                            out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>%s</div>", getLanguageValue(searchColumnLanguage),
-                                    selectValueText.toString()));
+                            out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/>%s</div>", searchColumnName,
+                                    getLanguageValue(searchColumnLanguage), selectValueText.toString()));
                         }
                     }
                 }
@@ -437,23 +438,34 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 {
                     searchColumnLanguage = tmp[0];
                 }
+                String cssClass = "";
+                if (searchColumnName.trim().startsWith("[dib]"))
+                {
+                    cssClass = "sqlDateInBetween";
+                }
+                else
+                {
+                    cssClass = "sqlDate";
+                }
                 searchColumnName = searchColumnName.replaceAll("\\[d\\]", StringPool.BLANK);
                 searchColumnName = searchColumnName.replaceAll("\\[ms\\]", StringPool.BLANK);
+                searchColumnName = searchColumnName.replaceAll("\\[dib\\]", "");
                 if (searchFieldHTML.containsKey(searchColumnName))
                 {
                     out.append(String.format("<div class=\"col-md-4\">%s</div>", searchFieldHTML.get(searchColumnName)));
                 }
                 else
                 {
-                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>", getLanguageValue(searchColumnLanguage + "_FROM")));
+                    out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/>", searchColumnName,
+                            getLanguageValue(searchColumnLanguage + "_FROM")));
                     out.append(String.format(
                             "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate inp-bdr-rad\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\"></div></div>",
                             searchColumnFromId, searchColumnName, searchColumnFromId));
-                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/>"
+                    out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/>"
                             + "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\">"
-                            + "<option value=\"le\">Less Than Equals</option>" + "</select><input type=\"text\" class=\"toDate search"
+                            + "<option value=\"le\">Less Than Equals</option>" + "</select><input type=\"text\" class=\"toDate search " + cssClass
                             + " sqlDate inp-bdr-rad\" readonly=\"readonly\"  name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></div></div>",
-                            getLanguageValue(searchColumnLanguage + "_TO"), searchColumnToId, searchColumnName, searchColumnToId));
+                            searchColumnName, getLanguageValue(searchColumnLanguage + "_TO"), searchColumnToId, searchColumnName, searchColumnToId));
                     if (getDefaultDate() != null && !getDefaultDate().equalsIgnoreCase(StringPool.BLANK)
                             && getDataColumnToAddDefaultDateSerach() != null
                             && getDataColumnToAddDefaultDateSerach().equalsIgnoreCase(searchColumnName))
@@ -531,8 +543,9 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                         }
                         selectValueText.append("</select>");
                     }
-                    out.append(String.format("<div class=\"col-md-4\"><label>%s</label><br/> <select id=\"%s\">%s</select> %s</div>",
-                            getLanguageValue(searchColumnLanguage), searchColumnId, selectText.toString(), selectValueText.toString()));
+                    out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/> <select id=\"%s\">%s</select> %s</div>",
+                            searchColumnName, getLanguageValue(searchColumnLanguage), searchColumnId, selectText.toString(),
+                            selectValueText.toString()));
                 }
             }
             out.append("</div></div></div>");
@@ -733,12 +746,13 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         // Buttons can be added here, as per requirement in futture
         // out.append("'buttons': [ 'copy', 'excel', 'pdf', 'colvis'],");
         out.append("'buttons': [" + "{extend:'excel',text:'Excel',titleAttr:'Excel'}");
-        if(showSearchColumnPreferences() == true)
+        if (showSearchColumnPreferences() == true)
         {
-        	out.append(",{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
-                    + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + "," + themeDisplay.getUserId()
-                    + " , '" + getSearchColumns().replaceAll("\\p{Cc}", "").strip() + "','"
-                    + GetterUtil.getString(preferenceSearchConditions(), StringPool.BLANK) + "')}}");
+            out.append(
+                    ",{extend:'colvis',text:'Columns',titleAttr:'Columns', action: function ( e, dt, node, config ) {extendVisibility(e, dt, node, config, '"
+                            + tableId + "', '" + themeDisplay.getPortletDisplay().getId() + "'," + themeDisplay.getPlid() + ","
+                            + themeDisplay.getUserId() + " , '" + getSearchColumns().replaceAll("\\p{Cc}", "").strip() + "','"
+                            + GetterUtil.getString(preferenceSearchConditions(), StringPool.BLANK) + "')}}");
         }
         out.append("],");
         out.append("'colReorder': true,");
@@ -1224,7 +1238,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         if (Boolean.valueOf(addVisible))
         {
             addButtonHTML = "<span " + getDisplay(tableIdentifier + "-" + "addbutton") + "><input id=\"add-button\" class=\"add-button float-right "
-            		+ formId + "_addbutton\" onclick=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getId()
+                    + formId + "_addbutton\" onclick=\"" + serviceContext.getThemeDisplay().getPortletDisplay().getId()
                     + "addRecord()\" type=\"button\" value=\"" + getLanguageValue(languageKeyPrefix + "_ADD") + "\" /></span>";
         }
         if (!StringUtils.isEmpty(enableImportExport))
