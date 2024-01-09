@@ -172,6 +172,10 @@ function renderStringUrl(){
 	var returnurl = location.href='<%=renderURL.toString()%>';
 	return returnurl;
 }
+function closeForm()
+{
+	location.href='<%=renderURL.toString()%>';
+}
 </script>
 
 <alepo-core:div class="card">
@@ -1294,7 +1298,7 @@ function renderStringUrl(){
 							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="goInventoryConfigListPage()" />
 						</c:when>
 						<c:otherwise>
-							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="oTableTaxPolicy_cancelPage()" />
+							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="closeForm()" />
 						</c:otherwise>
 					 </c:choose>
                 </c:when>
