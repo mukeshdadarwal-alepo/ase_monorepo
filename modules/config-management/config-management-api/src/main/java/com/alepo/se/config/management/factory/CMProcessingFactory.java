@@ -43,6 +43,7 @@ import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
+import java.io.FileReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
@@ -55,6 +56,7 @@ import java.net.NetworkInterface;
 import java.net.SocketException;
 import java.nio.charset.Charset;
 import java.util.ArrayList;
+import java.util.Base64;
 import java.util.Date;
 import java.util.Enumeration;
 import java.util.HashMap;
@@ -124,16 +126,58 @@ public final class CMProcessingFactory
         if (!connectionMap.containsKey(connectUrl) || clean)
         {
             JMXServiceURL url = new JMXServiceURL(connectUrl);
-            Map<String, String> arg = new HashMap<String, String>();
+            Map<String, Object> arg = new HashMap<>();
             String timeout = "100";
-            arg.put("jmx.remote.x.request.waiting.timeout", timeout);
-            JMXConnector jmxc = JMXConnectorFactory.connect(url, null);
+            //arg.put("jmx.remote.credentials", new String[]{"admin","password123"});// TODO: make credentials configurable
+            arg.put("jmx.remote.credentials", getJMXAgentCredentials());
+            JMXConnector jmxc = JMXConnectorFactory.connect(url, arg);
             MBeanServerConnection mbsc = jmxc.getMBeanServerConnection();
             connectionMap.put(connectUrl, mbsc);
         }
         return connectionMap.get(connectUrl);
     }
-
+    
+    /**
+     * Return JMX Agent credentinal from file in enviroment variable
+     *  
+     * */
+    
+    private String[] getJMXAgentCredentials() throws CMException{
+    	BufferedReader br=null;
+    	FileReader fileReader=null; 
+    	try {
+    		String path = System.getProperty("com.sun.management.jmxremote.password.file");
+    		String[] credentailArray;
+    		_log.info("JMX remote credential file path " + path);
+    		fileReader=new FileReader(path);
+    		br = new BufferedReader(fileReader);
+			String line;
+    		line = br.readLine();
+			_log.info("Reading JMX remote credential file " + line);
+			if(!line.isEmpty() && line.split(" ").length == 2) {
+				credentailArray = line.split(" ");
+				credentailArray[1] = new String(Base64.getDecoder().decode(credentailArray[1]));
+				return credentailArray;
+			}else {
+				//throw new ("No Credential prensent in file "+path);
+				throw new CMException(new Exception("No Credential prensent in file"+path));
+			}
+		}catch(IOException e) {
+			throw new CMException(e);
+    	}finally {
+    		try {
+	    		if(br != null) {
+	    			br.close();
+	    		}
+	    		if(fileReader != null) {
+	    			fileReader.close();
+	    		}
+    		}catch(IOException e) {
+    			throw new CMException(e);
+        	}
+    	}
+    	
+    }
 
     /**
      * Returns the configuration bean.
