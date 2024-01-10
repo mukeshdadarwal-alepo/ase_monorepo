@@ -430,6 +430,9 @@
 				</div>
 				<div class="row">
 					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
+					<%if(!createUser &&  selecteUserMobile.getNumber().isEmpty()){%>
+                       	<liferay-ui:icon-help message="phoneNumber3-help" />
+                    <%}%>
                     <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("mobile-phone") %>" />
                 	<input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selecteUserMobile.getPhoneId() %>" />
                     <input type="hidden" name="<portlet:namespace/>phoneExtension3"  value="0" />
