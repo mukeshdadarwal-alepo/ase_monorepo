@@ -99,4 +99,5 @@ public interface ProvisioningConstants
     String SERVICETYPE = "SERVICETYPE";
     String SERVICEINDEX = "SERVICEINDEX";
     String PROVISIONING_HOOK = "PROVISIONING_HOOK";
+    String TARGETSYSTEM = "TARGETSYSTEM";
 }
