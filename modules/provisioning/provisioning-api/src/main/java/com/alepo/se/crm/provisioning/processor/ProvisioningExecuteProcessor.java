@@ -270,8 +270,6 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
         //
         ProvisioningTargets provisioningTarget = ProvisioningTargetsLocalServiceUtil
                 .getProvisioningTargets(provisioningLog.getProvisioningTargetIndex());
-        //
-        ProvisioningUtil util = new ProvisioningUtil(provisioningTarget, provisioningLog.getCommandName());
         ProvisioningCommandVO provisioningCommandVO = null;
         ServicesTransactions servicesTransactions = null;
         // Create provisioning command
@@ -287,7 +285,10 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
             serviceIndex = GetterUtil.getInteger(jsonObject.getString("servicesIndex"));
         }
         //
-        String scriptFilePath = util.getScriptFilePath(serviceIndex);
+        ProvisioningUtil util = new ProvisioningUtil(provisioningTarget, provisioningLog.getCommandName(), servicesTransactions.getServiceIndex());
+        //
+        String scriptFilePath = util.getScriptFilePath();
+        //String scriptFilePath = util.getScriptFilePath(serviceIndex);
         // Get service parameter list
         Map<String, Object> entityMap = new LinkedHashMap<String, Object>();
         List<ServiceParameters> serviceParametersList = null;
@@ -337,6 +338,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
                 provisioningTarget.getProvisioningTargetName());
         provisioningCommandVO.setAsync(provisioningTarget.getAsync());
         // TODO:CRM - to be tested
+        provisioningCommandVO.setBasicAuth(provisioningTarget.getBasicAuth());
         provisioningCommandVO.setDateOfProvisioning(provisioningLog.getDateOfProvisioning());
         provisioningCommandVO.setProvisioningTransactionID(provisioningLog.getProvisioningTransactionId());
         provisioningCommandVO.setTargetServerUser(provisioningTarget.getWebServiceEndPointUser());

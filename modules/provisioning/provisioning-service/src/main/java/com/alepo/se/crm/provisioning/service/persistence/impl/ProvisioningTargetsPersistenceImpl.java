@@ -1349,6 +1349,7 @@ public class ProvisioningTargetsPersistenceImpl
 		dbColumnNames.put(
 			"encryptedWebServiceEndPointPassword",
 			"webServiceEndPointPassword");
+		dbColumnNames.put("basicAuth", "BasicAuth");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -2013,7 +2014,8 @@ public class ProvisioningTargetsPersistenceImpl
 
 	private static final Set<String> _badColumnNames = SetUtil.fromArray(
 		new String[] {
-			"targetDescription", "encryptedWebServiceEndPointPassword"
+			"targetDescription", "encryptedWebServiceEndPointPassword",
+			"basicAuth"
 		});
 
 	@Override

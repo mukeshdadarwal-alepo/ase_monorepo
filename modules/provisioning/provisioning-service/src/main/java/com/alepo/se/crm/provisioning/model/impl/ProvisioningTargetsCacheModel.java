@@ -63,7 +63,7 @@ public class ProvisioningTargetsCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(25);
+		StringBundler sb = new StringBundler(27);
 
 		sb.append("{provisioningTargetIndex=");
 		sb.append(provisioningTargetIndex);
@@ -83,6 +83,8 @@ public class ProvisioningTargetsCacheModel
 		sb.append(encryptedWebServiceEndPointPassword);
 		sb.append(", passwordEncryptionMethod=");
 		sb.append(passwordEncryptionMethod);
+		sb.append(", basicAuth=");
+		sb.append(basicAuth);
 		sb.append(", async=");
 		sb.append(async);
 		sb.append(", active=");
@@ -152,6 +154,7 @@ public class ProvisioningTargetsCacheModel
 
 		provisioningTargetsImpl.setPasswordEncryptionMethod(
 			passwordEncryptionMethod);
+		provisioningTargetsImpl.setBasicAuth(basicAuth);
 		provisioningTargetsImpl.setAsync(async);
 		provisioningTargetsImpl.setActive(active);
 
@@ -180,6 +183,8 @@ public class ProvisioningTargetsCacheModel
 		encryptedWebServiceEndPointPassword = objectInput.readUTF();
 
 		passwordEncryptionMethod = objectInput.readInt();
+
+		basicAuth = objectInput.readBoolean();
 
 		async = objectInput.readBoolean();
 
@@ -237,6 +242,8 @@ public class ProvisioningTargetsCacheModel
 
 		objectOutput.writeInt(passwordEncryptionMethod);
 
+		objectOutput.writeBoolean(basicAuth);
+
 		objectOutput.writeBoolean(async);
 
 		objectOutput.writeBoolean(active);
@@ -258,6 +265,7 @@ public class ProvisioningTargetsCacheModel
 	public String webServiceEndPointUser;
 	public String encryptedWebServiceEndPointPassword;
 	public int passwordEncryptionMethod;
+	public boolean basicAuth;
 	public boolean async;
 	public boolean active;
 	public String dateFormat;

@@ -1,7 +1,6 @@
 package com.alepo.se.crm.provisioning.facade;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -13,6 +12,7 @@ import com.alepo.se.crm.pc.model.AccountsSwitchFees;
 import com.alepo.se.crm.pc.service.AccountsSwitchFeesLocalServiceUtil;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
@@ -67,8 +67,7 @@ public class PCRFDataRolloverFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(externalSystem);
-            this.restClient = AlepoRestClientFactory.getInstance().getClient(provisioningTargets.getWebServiceEndPointUser(),
-                    provisioningTargets.getWebServiceEndPointPassword(), provisioningTargets.getProvisioningTargetName());
+            this.restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         }
         catch (NoSuchProvisioningTargetsException | SystemException e)
         {

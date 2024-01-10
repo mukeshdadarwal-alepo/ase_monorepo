@@ -7,7 +7,7 @@ import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.service.ParameterMappingLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.provisioning.custom.model.Tokens;
-import com.alepo.se.crm.subscriber.constants.ServiceState;
+import com.alepo.se.crm.subscriber.enums.ServiceState;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -43,7 +44,7 @@ public final class TokensProvisioningUtil
         {
             String key = serviceTransaction.getServiceIndex() + "_" + serviceTransaction.getServiceOptionIndex();
             Map<String, ServicesTransactions> transactionMap = ServicesTransactionsLocalServiceUtil
-                    .getTransactionsForProvisioningToken(serviceTransaction);
+                    .getTransactionsForProvisioning(serviceTransaction);
             if (serviceTransaction.getState() != ServiceState.CANCELLED.getIntValue()
                     && serviceTransaction.getState() != ServiceState.EXPIRED.getIntValue())
             {
@@ -68,17 +69,19 @@ public final class TokensProvisioningUtil
         StringBuilder subscriptionTokens = new StringBuilder();
         //
         transactionMap.forEach((K, transaction) -> {
-            List<String> provisionedTokenList = null;
+            List<String> provisionedTokenList = new ArrayList<String>();
             try
             {
                 List<ServiceParameters> serviceParametersList = ServiceParametersLocalServiceUtil.getAllParameters(transaction.getServiceIndex(),
                         transaction.getServiceOptionIndex());
-                provisionedTokenList = serviceParametersList.stream().filter(serviceParameter -> {
+                List<String> provisionedToken = serviceParametersList.stream().filter(serviceParameter -> {
                     return ((serviceParameter.getStoreValueIn().trim().equalsIgnoreCase("Tokens.PRIORITYTOKENS")
                             || serviceParameter.getStoreValueIn().trim().equalsIgnoreCase("Tokens.RATINGTOKENS")
                             || serviceParameter.getStoreValueIn().trim().equalsIgnoreCase("Tokens.SUBSCRIPTIONTOKENS"))
                             && isTokenMappingExist(provisioningTargetIndex, serviceParameter));
                 }).map(mapper -> mapper.getStoreValueIn().replace("Tokens.", "")).collect(Collectors.toList());
+                provisionedTokenList.clear();
+                provisionedTokenList.addAll(provisionedToken);
             }
             catch (SystemException e1)
             {

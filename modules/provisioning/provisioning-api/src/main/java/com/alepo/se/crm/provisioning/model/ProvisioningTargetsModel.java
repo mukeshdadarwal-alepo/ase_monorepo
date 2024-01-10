@@ -188,6 +188,27 @@ public interface ProvisioningTargetsModel
 	public void setPasswordEncryptionMethod(int passwordEncryptionMethod);
 
 	/**
+	 * Returns the basic auth of this provisioning targets.
+	 *
+	 * @return the basic auth of this provisioning targets
+	 */
+	public boolean getBasicAuth();
+
+	/**
+	 * Returns <code>true</code> if this provisioning targets is basic auth.
+	 *
+	 * @return <code>true</code> if this provisioning targets is basic auth; <code>false</code> otherwise
+	 */
+	public boolean isBasicAuth();
+
+	/**
+	 * Sets whether this provisioning targets is basic auth.
+	 *
+	 * @param basicAuth the basic auth of this provisioning targets
+	 */
+	public void setBasicAuth(boolean basicAuth);
+
+	/**
 	 * Returns the async of this provisioning targets.
 	 *
 	 * @return the async of this provisioning targets

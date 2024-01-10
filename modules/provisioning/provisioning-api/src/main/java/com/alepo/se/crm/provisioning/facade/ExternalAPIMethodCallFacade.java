@@ -4,11 +4,11 @@
 package com.alepo.se.crm.provisioning.facade;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.constants.ProvisioningErrorKeys;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
@@ -45,14 +45,12 @@ public class ExternalAPIMethodCallFacade
     private ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
 
 
-    public ExternalAPIMethodCallFacade(String externalSystem, String authType) throws AlepoCustomException, NoSuchProvisioningTargetsException
+    public ExternalAPIMethodCallFacade(String externalSystem) throws NoSuchProvisioningTargetsException, AlepoCustomException
     {
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(externalSystem);
-            alepoRest = AlepoRestClientFactory.getInstance().getClient(getProvisioningTargets().getWebServiceEndPointUser(),
-                    getProvisioningTargets().getWebServiceEndPointPassword(), getProvisioningTargets().getProvisioningTargetName(),
-                    GetterUtil.getString(authType, "auth2"));
+            alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         }
         catch (NoSuchProvisioningTargetsException e)
         {

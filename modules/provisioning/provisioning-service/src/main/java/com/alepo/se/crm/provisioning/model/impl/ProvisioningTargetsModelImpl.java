@@ -77,7 +77,8 @@ public class ProvisioningTargetsModelImpl
 		{"webServiceEndPoint", Types.VARCHAR},
 		{"webServiceEndPointUser", Types.VARCHAR},
 		{"webServiceEndPointPassword", Types.VARCHAR},
-		{"passwordEncryptionMethod", Types.INTEGER}, {"async", Types.BOOLEAN},
+		{"passwordEncryptionMethod", Types.INTEGER},
+		{"BasicAuth", Types.BOOLEAN}, {"async", Types.BOOLEAN},
 		{"active", Types.BOOLEAN}, {"dateFormat", Types.VARCHAR}
 	};
 
@@ -94,13 +95,14 @@ public class ProvisioningTargetsModelImpl
 		TABLE_COLUMNS_MAP.put("webServiceEndPointUser", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("webServiceEndPointPassword", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("passwordEncryptionMethod", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("BasicAuth", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("async", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("active", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("dateFormat", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table ProvisioningTargets (provisioningTargetIndex LONG not null primary key,provisioningTargetName VARCHAR(75) null,provisioningTargetLabel VARCHAR(75) null,description VARCHAR(75) null,executionOrder INTEGER,webServiceEndPoint VARCHAR(75) null,webServiceEndPointUser VARCHAR(75) null,webServiceEndPointPassword VARCHAR(75) null,passwordEncryptionMethod INTEGER,async BOOLEAN,active BOOLEAN,dateFormat VARCHAR(75) null)";
+		"create table ProvisioningTargets (provisioningTargetIndex LONG not null primary key,provisioningTargetName VARCHAR(75) null,provisioningTargetLabel VARCHAR(75) null,description VARCHAR(75) null,executionOrder INTEGER,webServiceEndPoint VARCHAR(75) null,webServiceEndPointUser VARCHAR(75) null,webServiceEndPointPassword VARCHAR(75) null,passwordEncryptionMethod INTEGER,BasicAuth BOOLEAN,async BOOLEAN,active BOOLEAN,dateFormat VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table ProvisioningTargets";
@@ -186,6 +188,7 @@ public class ProvisioningTargetsModelImpl
 			soapModel.getEncryptedWebServiceEndPointPassword());
 		model.setPasswordEncryptionMethod(
 			soapModel.getPasswordEncryptionMethod());
+		model.setBasicAuth(soapModel.isBasicAuth());
 		model.setAsync(soapModel.isAsync());
 		model.setActive(soapModel.isActive());
 		model.setDateFormat(soapModel.getDateFormat());
@@ -405,6 +408,12 @@ public class ProvisioningTargetsModelImpl
 			"passwordEncryptionMethod",
 			(BiConsumer<ProvisioningTargets, Integer>)
 				ProvisioningTargets::setPasswordEncryptionMethod);
+		attributeGetterFunctions.put(
+			"basicAuth", ProvisioningTargets::getBasicAuth);
+		attributeSetterBiConsumers.put(
+			"basicAuth",
+			(BiConsumer<ProvisioningTargets, Boolean>)
+				ProvisioningTargets::setBasicAuth);
 		attributeGetterFunctions.put("async", ProvisioningTargets::getAsync);
 		attributeSetterBiConsumers.put(
 			"async",
@@ -607,6 +616,27 @@ public class ProvisioningTargetsModelImpl
 
 	@JSON
 	@Override
+	public boolean getBasicAuth() {
+		return _basicAuth;
+	}
+
+	@JSON
+	@Override
+	public boolean isBasicAuth() {
+		return _basicAuth;
+	}
+
+	@Override
+	public void setBasicAuth(boolean basicAuth) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_basicAuth = basicAuth;
+	}
+
+	@JSON
+	@Override
 	public boolean getAsync() {
 		return _async;
 	}
@@ -757,6 +787,7 @@ public class ProvisioningTargetsModelImpl
 			getEncryptedWebServiceEndPointPassword());
 		provisioningTargetsImpl.setPasswordEncryptionMethod(
 			getPasswordEncryptionMethod());
+		provisioningTargetsImpl.setBasicAuth(isBasicAuth());
 		provisioningTargetsImpl.setAsync(isAsync());
 		provisioningTargetsImpl.setActive(isActive());
 		provisioningTargetsImpl.setDateFormat(getDateFormat());
@@ -925,6 +956,8 @@ public class ProvisioningTargetsModelImpl
 		provisioningTargetsCacheModel.passwordEncryptionMethod =
 			getPasswordEncryptionMethod();
 
+		provisioningTargetsCacheModel.basicAuth = isBasicAuth();
+
 		provisioningTargetsCacheModel.async = isAsync();
 
 		provisioningTargetsCacheModel.active = isActive();
@@ -1019,6 +1052,7 @@ public class ProvisioningTargetsModelImpl
 	private String _webServiceEndPointUser;
 	private String _encryptedWebServiceEndPointPassword;
 	private int _passwordEncryptionMethod;
+	private boolean _basicAuth;
 	private boolean _async;
 	private boolean _active;
 	private String _dateFormat;
@@ -1067,6 +1101,7 @@ public class ProvisioningTargetsModelImpl
 			"webServiceEndPointPassword", _encryptedWebServiceEndPointPassword);
 		_columnOriginalValues.put(
 			"passwordEncryptionMethod", _passwordEncryptionMethod);
+		_columnOriginalValues.put("BasicAuth", _basicAuth);
 		_columnOriginalValues.put("async", _async);
 		_columnOriginalValues.put("active", _active);
 		_columnOriginalValues.put("dateFormat", _dateFormat);
@@ -1081,6 +1116,7 @@ public class ProvisioningTargetsModelImpl
 		attributeNames.put(
 			"webServiceEndPointPassword",
 			"encryptedWebServiceEndPointPassword");
+		attributeNames.put("BasicAuth", "basicAuth");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
@@ -1114,11 +1150,13 @@ public class ProvisioningTargetsModelImpl
 
 		columnBitmasks.put("passwordEncryptionMethod", 256L);
 
-		columnBitmasks.put("async", 512L);
+		columnBitmasks.put("BasicAuth", 512L);
 
-		columnBitmasks.put("active", 1024L);
+		columnBitmasks.put("async", 1024L);
 
-		columnBitmasks.put("dateFormat", 2048L);
+		columnBitmasks.put("active", 2048L);
+
+		columnBitmasks.put("dateFormat", 4096L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

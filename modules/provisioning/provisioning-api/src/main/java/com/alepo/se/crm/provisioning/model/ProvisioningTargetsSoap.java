@@ -47,6 +47,7 @@ public class ProvisioningTargetsSoap implements Serializable {
 			model.getEncryptedWebServiceEndPointPassword());
 		soapModel.setPasswordEncryptionMethod(
 			model.getPasswordEncryptionMethod());
+		soapModel.setBasicAuth(model.isBasicAuth());
 		soapModel.setAsync(model.isAsync());
 		soapModel.setActive(model.isActive());
 		soapModel.setDateFormat(model.getDateFormat());
@@ -187,6 +188,18 @@ public class ProvisioningTargetsSoap implements Serializable {
 		_passwordEncryptionMethod = passwordEncryptionMethod;
 	}
 
+	public boolean getBasicAuth() {
+		return _basicAuth;
+	}
+
+	public boolean isBasicAuth() {
+		return _basicAuth;
+	}
+
+	public void setBasicAuth(boolean basicAuth) {
+		_basicAuth = basicAuth;
+	}
+
 	public boolean getAsync() {
 		return _async;
 	}
@@ -228,6 +241,7 @@ public class ProvisioningTargetsSoap implements Serializable {
 	private String _webServiceEndPointUser;
 	private String _encryptedWebServiceEndPointPassword;
 	private int _passwordEncryptionMethod;
+	private boolean _basicAuth;
 	private boolean _async;
 	private boolean _active;
 	private String _dateFormat;

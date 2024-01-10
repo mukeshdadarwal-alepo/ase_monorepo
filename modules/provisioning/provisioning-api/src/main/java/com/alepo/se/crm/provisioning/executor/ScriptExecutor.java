@@ -63,6 +63,7 @@ public class ScriptExecutor
     private Long subscriberIndex;
     private static Map<String, ExecutionInstance> executors = new HashMap<String, ExecutionInstance>();
     private static Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
+    private boolean basicAuth = false;
     private int retryInterval = GetterUtil.getInteger(provisionConfMap.get("retryInterval"), 200);
     String scriptFilePath;
     Date currentDate;
@@ -108,6 +109,7 @@ public class ScriptExecutor
             this.setTargetServerURL(provisioningCommandVO.getTargetServerURL());
             this.setTargetServerUser(provisioningCommandVO.getTargetServerUser());
             this.setTargetServerPassword(provisioningCommandVO.getTargetServerPassword());
+            this.setBasicAuth(provisioningCommandVO.isBasicAuth());
             this.setOperationName(provisioningCommandVO.getOperationName());
             this.setSubscriberIndex(provisioningCommandVO.getSubscriberIndex());
             //
@@ -178,7 +180,7 @@ public class ScriptExecutor
             logger.debug("Script Input Arguments: " + Arrays.toString(arguments_));
             Script executionScript = getExecutionScript();
             Object[] arguments = new Object[]{soapResponse, getTargetServerURL(), getTargetServerUser(), getTargetServerPassword(),
-                    getOperationName(), getSubscriberIndex(), arguments_, provisioningCommandVO.getProvisioningParameterMap()};
+                    getOperationName(), getBasicAuth(), getSubscriberIndex(), arguments_, provisioningCommandVO.getProvisioningParameterMap()};
             soapResponse = (SoapResponse) executionScript.invokeMethod("execute", arguments);
             MDC.put("RequestId", requestId);
         }
@@ -199,7 +201,8 @@ public class ScriptExecutor
         {
             ProvisioningTargets provisioningTarget = ProvisioningTargetsLocalServiceUtil
                     .getProvisioningTargets(provisioningVO.getProvisioningTargetIndex());
-            ProvisioningUtil util = new ProvisioningUtil(provisioningTarget, provisioningVO.getProvisioningHook());
+            long serviceIndex = Long.parseLong(provisioningVO.getProvisioningParameterMap().get("servicesIndex"));
+            ProvisioningUtil util = new ProvisioningUtil(provisioningTarget, provisioningVO.getProvisioningHook(), serviceIndex);
             //
             boolean hasSubscriptionIdentifier = provisioningVO.getProvisioningParameterMap().keySet().stream().anyMatch(key -> {
                 key = key.toUpperCase();
@@ -325,7 +328,8 @@ public class ScriptExecutor
             String scriptContents = FileUtils.readFileToString(file);
             String methodDefinition = " def execute(" + SoapResponse.class.getName() + " response," + String.class.getName() + " targetServerURL, "
                     + String.class.getName() + " targetServerUser, " + String.class.getName() + " targetServerPassword, " + String.class.getName()
-                    + " operationName, " + Long.class.getName() + " subscriberIndex, String[] arguments, Map<String, String> provisioningParam)";
+                    + " operationName, " + Boolean.class.getName() + " basicAuth, " + Long.class.getName()
+                    + " subscriberIndex, String[] arguments, Map<String, String> provisioningParam)";
             String returnStatement = "return response;";
             String convertContents = GroovyConverter.convertContents(scriptContents, methodDefinition, returnStatement);
             logger.debug("Converted Contents" + convertContents);
@@ -464,5 +468,17 @@ public class ScriptExecutor
     public void setSubscriberIndex(Long subscriberIndex)
     {
         this.subscriberIndex = subscriberIndex;
+    }
+
+
+    public boolean getBasicAuth()
+    {
+        return basicAuth;
+    }
+
+
+    public void setBasicAuth(boolean basicAuth)
+    {
+        this.basicAuth = basicAuth;
     }
 }

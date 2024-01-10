@@ -1,9 +1,10 @@
 package com.alepo.se.crm.provisioning.executor.factory;
 
+import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
+import com.alepo.crm.provisioning.client.threadlocal.TokenThreadObject;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningCommandVO;
 import com.alepo.se.crm.provisioning.custom.model.ProvisioningList;
 import com.alepo.se.crm.provisioning.executor.ScriptExecutor;
-import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.petra.string.StringPool;
@@ -20,13 +21,14 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     String requestId;
     UserThreadObject userThreadObject;
     private static Log logger = LogFactoryUtil.getLog(AsyncProvisioningThreadExecutor.class);
+    TokenThreadObject tokenThreadObject;
 
 
-    public AsyncProvisioningThreadExecutor(ProvisioningList commandList, String requestId, UserThreadObject userThreadObject)
+    public AsyncProvisioningThreadExecutor(ProvisioningList commandList, String requestId, TokenThreadObject tokenThreadObject)
     {
         this.commandList = commandList;
         this.requestId = requestId;
-        this.userThreadObject = userThreadObject;
+        this.tokenThreadObject = tokenThreadObject;
     }
 
 
@@ -34,7 +36,7 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     public void run()
     {
         MDC.put("RequestId", requestId);
-        UserObjectThreadLocal.setObject(this.userThreadObject);
+        TokenObjectThreadLocal.setObject(this.tokenThreadObject);
         while (!commandList.isEmpty())
         {
             try

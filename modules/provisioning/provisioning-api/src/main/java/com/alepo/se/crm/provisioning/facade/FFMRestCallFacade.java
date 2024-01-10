@@ -4,10 +4,10 @@
 package com.alepo.se.crm.provisioning.facade;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.crm.provisioning.rest.client.AlepoRestClientFactory;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -55,9 +55,7 @@ public class FFMRestCallFacade
             jsonParameters = obj.getString("jsonParameters");
             String authType = GetterUtil.getString(obj.getString("authType"), "auth2");
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(obj.getString("externalSystem"));
-            alepoRest = AlepoRestClientFactory.getInstance().getClient(provisioningTarget.getWebServiceEndPointUser(),
-                    provisioningTarget.getWebServiceEndPointPassword(), provisioningTarget.getProvisioningTargetName(),
-                    GetterUtil.getString(authType, "auth2"));
+            alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
         }
         catch (JSONException | NoSuchProvisioningTargetsException | SystemException ex)
         {

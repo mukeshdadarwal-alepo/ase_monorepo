@@ -74,12 +74,21 @@ public class ProvisioningUtil
     private ProvisioningTargets provisioningTargets;
     private Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
     private static Set<String> SERVICE_TOKEN_KEY_SET = new HashSet<>(Arrays.asList("SUBSCRIPTIONTOKENS", "RATINGTOKENS", "PRIORITYTOKENS"));
+    private Services service = null;
 
-
-    public ProvisioningUtil(ProvisioningTargets provisioningTargets, String provisioningHook)
+    public ProvisioningUtil(ProvisioningTargets provisioningTargets, String provisioningHook, long serviceIndex)
     {
         this.provisioningHook = provisioningHook;
         this.provisioningTargets = provisioningTargets;
+        try
+        {
+            service = ServicesLocalServiceUtil.getServices(serviceIndex);
+        }
+        catch (PortalException | SystemException e)
+        {
+            // skipped to handle exception , as this is very rare condition. If found null
+            // the other part of code is assigining blank string values
+        }
     }
 
 
@@ -122,30 +131,20 @@ public class ProvisioningUtil
     }
 
 
-    public String getCommandFileName(long serviceIndex)
+    public String getCommandFileName()
     {
         String commandFileName = StringPool.BLANK;
-        Services service;
-        try
+        switch (provisioningHook)
         {
-            service = ServicesLocalServiceUtil.getServices(serviceIndex);
-            switch (provisioningHook)
-            {
-                case ProvisioningConstants.SERVICESONADDCOMMAND :
-                    commandFileName = service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
-                    break;
-                case ProvisioningConstants.SERVICESONUPDATECOMMAND :
-                    commandFileName = service.getUpdateCommmandByTarget(provisioningTargets.getProvisioningTargetName());
-                    break;
-                case ProvisioningConstants.SERVICESONREMOVECOMMAND :
-                    commandFileName = service.getRemoveCommmandByTarget(provisioningTargets.getProvisioningTargetName());
-                    break;
-            }
-        }
-        catch (PortalException | SystemException e)
-        {
-            commandFileName = "";
-            logger.warn("Provisioning command will not be produced as provisioning file is not configured!");
+            case ProvisioningConstants.SERVICESONADDCOMMAND :
+                commandFileName = service == null ? "" : service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
+                break;
+            case ProvisioningConstants.SERVICESONUPDATECOMMAND :
+                commandFileName = service == null ? "" : service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
+                break;
+            case ProvisioningConstants.SERVICESONREMOVECOMMAND :
+                commandFileName = service == null ? "" : service.getAddCommmandByTarget(provisioningTargets.getProvisioningTargetName());
+                break;
         }
         return commandFileName;
     }
@@ -424,14 +423,33 @@ public class ProvisioningUtil
             provisioningParameterMap.put(ProvisioningConstants.SERVICENAME, String.valueOf(servicesTransactions.fetchService().getServiceName()));
             provisioningParameterMap.put(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX,
                     String.valueOf(servicesTransactions.getLastHistoryIndex()));
+            provisioningParameterMap.put(ProvisioningConstants.TARGETSYSTEM, getCommandWiseTarget());
         }
         return provisioningParameterMap;
     }
-
-
-    public String getScriptFilePath(int serviceIndex)
+    
+    private String getCommandWiseTarget()
     {
-        String fileName = getCommandFileName(serviceIndex);
+        String commandWiseTarget = StringPool.BLANK;
+        switch (provisioningHook)
+        {
+            case ProvisioningConstants.SERVICESONADDCOMMAND :
+                commandWiseTarget = service == null ? "" : service.getOnAddCommand();
+                break;
+            case ProvisioningConstants.SERVICESONUPDATECOMMAND :
+                commandWiseTarget = service == null ? "" : service.getOnUpdateCommand();
+                break;
+            case ProvisioningConstants.SERVICESONREMOVECOMMAND :
+                commandWiseTarget = service == null ? "" : service.getOnRemoveCommand();
+                break;
+        }
+        return commandWiseTarget;
+    }
+
+
+    public String getScriptFilePath()
+    {
+        String fileName = getCommandFileName();
         return fileName.isEmpty() ? StringPool.BLANK : provisionConfMap.get("ProvisionExecPath") + File.separator + fileName;
     }
 

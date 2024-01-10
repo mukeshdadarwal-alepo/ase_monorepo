@@ -51,10 +51,9 @@ public class ExternalSystemCallProcessor extends RequestProcessorAbstract
         DelegateResponse response = getNewResponseObject();
         String configuration = getConfigurationParamName();
         String externalSystem = GetterUtil.getString(configuration.split(",")[0], configuration);
-        String authType = GetterUtil.getString(configuration.split(",")[1], "auth2");
         try
         {
-            ExternalAPIMethodCallFacade methodCall = new ExternalAPIMethodCallFacade(externalSystem, authType);
+            ExternalAPIMethodCallFacade methodCall = new ExternalAPIMethodCallFacade(externalSystem);
             response = methodCall.processMethodCall(ctx);
             response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         }

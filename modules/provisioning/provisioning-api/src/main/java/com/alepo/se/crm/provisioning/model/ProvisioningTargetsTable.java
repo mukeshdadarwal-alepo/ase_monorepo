@@ -67,6 +67,9 @@ public class ProvisioningTargetsTable
 		passwordEncryptionMethod = createColumn(
 			"passwordEncryptionMethod", Integer.class, Types.INTEGER,
 			Column.FLAG_DEFAULT);
+	public final Column<ProvisioningTargetsTable, Boolean> basicAuth =
+		createColumn(
+			"BasicAuth", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
 	public final Column<ProvisioningTargetsTable, Boolean> async = createColumn(
 		"async", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
 	public final Column<ProvisioningTargetsTable, Boolean> active =
