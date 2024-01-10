@@ -212,11 +212,21 @@
 			    <alepo-core:div class="col-md-6 pb-2">
 			        <alepo-core:div class="row" dependson="dateFormat">
 			            <label>
+			            	<liferay-ui:icon-help message="dateFormat-help" />
 			                <alepo-core:message key="p_dateFormat" /><liferay-ui:icon-help message="dateFormat-help" />
 			            </label>
 			        </alepo-core:div>
 			        <alepo-core:div class="row" dependson="dateFormat">
 			            <alepo-core:input type="text" id="dateFormat" size="20" maxlength="20" name="dateFormat" value="${provisioningTargets.dateFormat}" />
+			        </alepo-core:div>
+			    </alepo-core:div>
+			    
+			    <alepo-core:div class="col-md-6 pb-2" dependson="basicauth">
+			        <alepo-core:div class="row" dependson="basicauth">
+			        	<alepo-core:check checked="${provisioningTargets.active eq true}" name="active" />
+			            <label>
+			                <alepo-core:message key="p_basicauth" />
+			            </label>
 			        </alepo-core:div>
 			    </alepo-core:div>
 			    
