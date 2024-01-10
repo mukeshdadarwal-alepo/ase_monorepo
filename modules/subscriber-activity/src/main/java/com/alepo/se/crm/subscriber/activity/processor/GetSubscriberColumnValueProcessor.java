@@ -101,13 +101,13 @@ public class GetSubscriberColumnValueProcessor extends RequestProcessorAbstract
                         callingMethod = subscriberDetailsMethods.get(entityColumn);
                         if (callingMethod != null)
                         {
-                            requiredValue = callingMethod.invoke(subscriberDetail, null);
+                            requiredValue = callingMethod.invoke(subscriberDetail);
                             logger_.info("Column found in Sunscriber detail entity." + requiredValue);
                         }
                     }
                     else
                     {
-                        requiredValue = callingMethod.invoke(subscriber, null);
+                        requiredValue = callingMethod.invoke(subscriber);
                         logger_.info("Column found in Sunscriber entity." + requiredValue);
                     }
                 }

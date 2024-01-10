@@ -153,7 +153,7 @@ public class FreezeSubscriberProcessor extends RequestProcessor
         ExternalAPIMethodCallFacade methodCall;
         try
         {
-            methodCall = new ExternalAPIMethodCallFacade("PCRF","Basic");
+            methodCall = new ExternalAPIMethodCallFacade("PCRF");
         }
         catch (NoSuchProvisioningTargetsException e)
         {

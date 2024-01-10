@@ -6,7 +6,7 @@ import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
-import com.alepo.se.crm.reseller.affiliate.AffiliateAllowanceTransferProcessor;
+import com.alepo.se.crm.reseller.processor.AffiliateAllowanceTransferProcessor;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.AffiliateAllowances;
 import com.alepo.se.crm.reseller.model.Affiliates;

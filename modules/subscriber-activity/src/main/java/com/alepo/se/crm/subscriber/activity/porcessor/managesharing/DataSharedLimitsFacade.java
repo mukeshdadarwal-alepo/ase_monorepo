@@ -197,7 +197,7 @@ public class DataSharedLimitsFacade
         JSONObject subscriberJSON = null;
         try
         {
-            externalAPIMethodCallFacade = new ExternalAPIMethodCallFacade(externalSystem, "Basic");
+            externalAPIMethodCallFacade = new ExternalAPIMethodCallFacade(externalSystem);
         }
         catch (NoSuchProvisioningTargetsException e)
         {
