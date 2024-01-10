@@ -340,7 +340,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
             returnElement += "<input type='text'  maxchars='" + fieldLenth + "' size='30' name='" + entity.getFieldName() + "' class='" + " "
                     + fieldClasses + "' " + " value=\"" + recordValue + "\"" + expressionString + "/>";
         }
-        String returnString = "<div class=\"row\"><label>" + LanguageUtil.get(request.getLocale(), entity.getFieldlabel()) + requiredFont
+        String returnString = "<div class=\"row\"><label for='" + entity.getFieldlabel() + "'>" + LanguageUtil.get(request.getLocale(), entity.getFieldlabel()) + requiredFont
                 + " </label></div> ";
         returnString += "<div class=\"row pb-2\">" + returnElement + "</div>";
         return returnString;
