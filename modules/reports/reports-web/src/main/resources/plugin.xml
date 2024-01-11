@@ -2385,5 +2385,21 @@
       <emitter class="uk.co.spudsoft.birt.emitters.excel.XlsEmitter" format="xls_spudsoft" id="uk.co.spudsoft.birt.emitters.excel.XlsEmitter" mimeType="application/vnd.ms-excel" pagination="page-break-pagination">
       </emitter>
    </extension>
+	<extension-point id="driverBridge" name="DTP ODA Consumer Helper Driver Bridge" schema="schema/driverBridge.exsd"/>
+    <extension-point id="propertyProvider" name="DTP ODA Consumer Data Source Property Service Provider" schema="schema/propertyProvider.exsd"/>
+	<extension-point id="connectionProfile" name="%extension-point.name.connectionProfile" schema="schema/connectionProfile.exsd"/>
+   <extension-point id="driverExtension" name="%extension-point.name.driverExtension" schema="schema/driverExtension.exsd"/>
+   <extension-point id="ProfileManagerInitializationProvider" name="%extension-point.name.ProfileManagerInitializationProvider" schema="schema/ProfileManagerInitializationProvider.exsd"/>
+   <extension-point id="cipherProvider" name="%extension-point.name.cipherProvider" schema="schema/cipherProvider.exsd"/> 
 
+   <extension
+         point="org.eclipse.datatools.connectivity.connectionProfile">
+      <category
+            name="%ConnectionProfileRepository.Category.Name"
+            id="org.eclipse.datatools.connectivity.connectionProfileRepositoryCategory">
+      </category>
+   </extension>
+<extension-point id="dataSource" name="Open Data Access Design and Run-time Extension" schema="schema/datasource.exsd"/>
+     <extension-point id="dynamicResultSet" name="ODA Dynamic Result Set" schema="schema/dynamicResultSet.exsd"/>
+<extension-point id="org.eclipse.datatools.connectivity.oda.dynamicResultSet" name="Dynamic Result Set Extension" schema="schema/dynamicResultSet.exsd" />
 </plugin>

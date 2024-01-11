@@ -28,10 +28,10 @@ jar {
 sourceSets {
     main {
         java {
-            exclude 'src/main/resources/platform/plugins/**'
+            exclude 'src/main/resources/platform/**'
         }
         resources {
-            exclude 'platform/plugins/**'
+            exclude 'platform/**'
         }
     }
 }
