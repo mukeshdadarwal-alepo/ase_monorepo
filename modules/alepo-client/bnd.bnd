@@ -3,8 +3,11 @@ Bundle-SymbolicName: com.alepo.se.crm.web.client
 Bundle-Version: 12.2.1
 Revision: HEAD
 Branch: main
-Export-Package: com.alepo.crm.provisioning.rest.client,\
+Export-Package: com.alepo.crm.encoder,\
+	com.alepo.crm.provisioning.rest.client,\
 	com.alepo.crm.provisioning.client,\
+	com.alepo.crm.provisioning.client.threadlocal,\
+	com.alepo.se.crm.web.client.api,\
 	com.alepo.websevice.generic
 Import-Package: \
 	javax.ws.rs.core.*,\
