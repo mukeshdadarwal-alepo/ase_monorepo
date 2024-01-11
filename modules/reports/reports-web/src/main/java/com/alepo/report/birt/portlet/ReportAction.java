@@ -173,7 +173,7 @@ public class ReportAction extends MVCPortlet
         try
         {
             // Open report design
-            design = birtReportEngine.openReportDesign(pc.getRealPath("/Reports/" + loc) + "/" + reportName);
+            design = null;// birtReportEngine.openReportDesign(pc.getRealPath("/Reports/" + loc) + "/" + reportName);
             logger.info("Report file path after mapping databse vender : " + pc.getRealPath("/Reports/" + loc + ""));
             // create task to run and render report
             IRunAndRenderTask task = birtReportEngine.createRunAndRenderTask(design);
