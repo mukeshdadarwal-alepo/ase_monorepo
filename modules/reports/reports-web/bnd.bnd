@@ -589,7 +589,8 @@ Export-Package: com.alepo.report.birt*,\
 	org.apache.fop.complexscripts.util,\
 	org.apache.fop.fonts.apps,\
 	org.apache.fop.fonts.truetype,\
-	org.w3c.dom.svg
+	org.w3c.dom.svg,\
+	com.bea.jvm*
 Import-Package: !com.sun*,\
 	org.eclipse.birt.runtime;version="4.13.0",\
 	org.eclipse.core.runtime;version="3.26.0",\
@@ -630,6 +631,7 @@ Import-Package: !com.sun*,\
 	org.osgi.service.startlevel*,\
 	org.osgi.service.url*,\
 	org.osgi.util.tracker*,\
+	!org.osgi.service.prefs*,\
 	com.alepo.report.birt*,\
 	com.alepo.se.administrator*,\
 	com.alepo.se.workflow*,\
@@ -653,9 +655,9 @@ Import-Package: !com.sun*,\
 	!org.gjt*,\
 	!org.mozilla*,\
 	!org.apache.xml*,\
-	!org.osgi.service.prefs,\
 	!org.relaxng*,\
 	!org.tukaani*,\
 	!org.xmlpull*,\
+	!com.bea.jvm*,\
 	!schemasMicrosoftComOfficePowerpoint*,\
 	*
