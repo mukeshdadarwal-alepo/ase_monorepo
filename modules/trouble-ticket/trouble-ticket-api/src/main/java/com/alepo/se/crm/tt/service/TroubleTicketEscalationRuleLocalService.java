@@ -14,9 +14,8 @@
 
 package com.alepo.se.crm.tt.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.tt.exception.*;
 import com.alepo.se.crm.tt.model.TroubleTicketEscalationRule;
+import com.alepo.se.crm.tt.model.TroubleTickets;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
@@ -54,10 +53,7 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {
-		PortalException.class, SystemException.class,
-		AlepoRollBackException.class
-	}
+	rollbackFor = {PortalException.class, SystemException.class}
 )
 public interface TroubleTicketEscalationRuleLocalService
 	extends BaseLocalService, PersistedModelLocalService {
@@ -216,13 +212,31 @@ public interface TroubleTicketEscalationRuleLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TroubleTicketEscalationRule>
+		getAppropriateEscalationRuleByCategoryAndSubCategory(
+			TroubleTickets ticket, long categoryIndex, long subCategoryIndex);
+
 	/**
-	 * @return Escalation rule with combination of Category & Sub category and Category & any.
+	 * @return Escalation rule with combination of Category & Sub category and Category &
+	 any.
 	 * @throws SystemException
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public List<TroubleTicketEscalationRule>
 			getEscalationRuleByCategoryAndSubCategory(
+				long categoryIndex, long subCategoryIndex)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TroubleTicketEscalationRule>
+			getEscalationRuleByCategoryAndSubCategoryForAffiliate(
+				long categoryIndex, long subCategoryIndex)
+		throws SystemException;
+
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<TroubleTicketEscalationRule>
+			getEscalationRuleByCategoryAndSubCategoryForDepartment(
 				long categoryIndex, long subCategoryIndex)
 		throws SystemException;
 

@@ -39,6 +39,9 @@ public class TTStandardReplyTable extends BaseTable<TTStandardReplyTable> {
 		"title", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<TTStandardReplyTable, Integer> status = createColumn(
 		"status", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<TTStandardReplyTable, Boolean> forAffiliates =
+		createColumn(
+			"ForAffiliates", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
 	public final Column<TTStandardReplyTable, String> replyText = createColumn(
 		"replyText", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<TTStandardReplyTable, Integer> visibility =

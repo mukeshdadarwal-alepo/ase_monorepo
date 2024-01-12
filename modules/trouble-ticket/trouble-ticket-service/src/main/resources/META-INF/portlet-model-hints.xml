@@ -201,6 +201,7 @@
 		<field name="ttStandardReplyIndex" type="long" />
 		<field name="title" type="String" />
 		<field name="status" type="int" />
+		<field name="forAffiliates" type="boolean" />
 		<field name="replyText" type="String" />
 		<field name="visibility" type="int" />
 	</model>

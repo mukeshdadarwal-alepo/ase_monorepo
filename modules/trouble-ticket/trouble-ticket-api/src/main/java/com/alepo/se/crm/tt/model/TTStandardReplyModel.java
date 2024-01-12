@@ -97,6 +97,27 @@ public interface TTStandardReplyModel extends BaseModel<TTStandardReply> {
 	public void setStatus(int status);
 
 	/**
+	 * Returns the for affiliates of this tt standard reply.
+	 *
+	 * @return the for affiliates of this tt standard reply
+	 */
+	public boolean getForAffiliates();
+
+	/**
+	 * Returns <code>true</code> if this tt standard reply is for affiliates.
+	 *
+	 * @return <code>true</code> if this tt standard reply is for affiliates; <code>false</code> otherwise
+	 */
+	public boolean isForAffiliates();
+
+	/**
+	 * Sets whether this tt standard reply is for affiliates.
+	 *
+	 * @param forAffiliates the for affiliates of this tt standard reply
+	 */
+	public void setForAffiliates(boolean forAffiliates);
+
+	/**
 	 * Returns the reply text of this tt standard reply.
 	 *
 	 * @return the reply text of this tt standard reply

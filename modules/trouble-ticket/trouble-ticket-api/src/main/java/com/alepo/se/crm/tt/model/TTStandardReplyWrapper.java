@@ -44,6 +44,7 @@ public class TTStandardReplyWrapper
 		attributes.put("ttStandardReplyIndex", getTtStandardReplyIndex());
 		attributes.put("title", getTitle());
 		attributes.put("status", getStatus());
+		attributes.put("forAffiliates", isForAffiliates());
 		attributes.put("replyText", getReplyText());
 		attributes.put("visibility", getVisibility());
 
@@ -71,6 +72,12 @@ public class TTStandardReplyWrapper
 			setStatus(status);
 		}
 
+		Boolean forAffiliates = (Boolean)attributes.get("forAffiliates");
+
+		if (forAffiliates != null) {
+			setForAffiliates(forAffiliates);
+		}
+
 		String replyText = (String)attributes.get("replyText");
 
 		if (replyText != null) {
@@ -82,6 +89,16 @@ public class TTStandardReplyWrapper
 		if (visibility != null) {
 			setVisibility(visibility);
 		}
+	}
+
+	/**
+	 * Returns the for affiliates of this tt standard reply.
+	 *
+	 * @return the for affiliates of this tt standard reply
+	 */
+	@Override
+	public boolean getForAffiliates() {
+		return model.getForAffiliates();
 	}
 
 	/**
@@ -144,9 +161,29 @@ public class TTStandardReplyWrapper
 		return model.getVisibility();
 	}
 
+	/**
+	 * Returns <code>true</code> if this tt standard reply is for affiliates.
+	 *
+	 * @return <code>true</code> if this tt standard reply is for affiliates; <code>false</code> otherwise
+	 */
+	@Override
+	public boolean isForAffiliates() {
+		return model.isForAffiliates();
+	}
+
 	@Override
 	public void persist() {
 		model.persist();
+	}
+
+	/**
+	 * Sets whether this tt standard reply is for affiliates.
+	 *
+	 * @param forAffiliates the for affiliates of this tt standard reply
+	 */
+	@Override
+	public void setForAffiliates(boolean forAffiliates) {
+		model.setForAffiliates(forAffiliates);
 	}
 
 	/**

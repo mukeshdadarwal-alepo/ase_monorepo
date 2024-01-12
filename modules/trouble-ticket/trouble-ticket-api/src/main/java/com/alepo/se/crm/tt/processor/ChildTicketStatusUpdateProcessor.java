@@ -3,24 +3,21 @@ package com.alepo.se.crm.tt.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.exception.NoSuchTicketHierarchyException;
 import com.alepo.se.crm.tt.model.TicketHierarchy;
 import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.service.TicketHierarchyLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.persistence.TicketHierarchyUtil;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -28,6 +25,14 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import org.apache.commons.lang.StringUtils;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 public class ChildTicketStatusUpdateProcessor extends RequestProcessor
@@ -46,16 +51,19 @@ public class ChildTicketStatusUpdateProcessor extends RequestProcessor
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = new DelegateResponse();
-        delegateResponse.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_SUCCESS);
+        delegateResponse.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_SUCCESS);
         try
         {
-            if (ctx.containsKey("updateChildrenStatus") && "1".equals(ctx.getStringValue("updateChildrenStatus")))
+            String operationCode = ctx.getOperationCode();
+            boolean updateChildTicketStatus = ctx.containsKey("updateChildrenStatus") && "1".equals(ctx.getStringValue("updateChildrenStatus"))
+                    && ctx.containsKey("status") && !StringUtils.isEmpty(ctx.getStringValue("status"));
+            if (updateChildTicketStatus)
             {
-                if ("updateTroubleTicket".equals(ctx.getOperationCode()))
+                if (PipelineOperationsConstants.UPDATETROUBLETICKET.equals(operationCode))
                 {
                     processForUpdate(ctx, delegateResponse);
                 }
-                else if ("bulkModifyTickets".equals(ctx.getOperationCode()))
+                else if (PipelineOperationsConstants.BULKMODIFYTICKETS.equals(operationCode))
                 {
                     processForBulk(ctx, delegateResponse);
                 }

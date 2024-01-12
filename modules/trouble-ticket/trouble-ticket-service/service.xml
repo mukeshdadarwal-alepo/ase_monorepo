@@ -117,6 +117,7 @@
 		<column name="ttStandardReplyIndex" type="long" primary="true" />
 		<column name="title" type="String" />
 		<column name="status" type="int" />
+		<column name="forAffiliates" type="boolean" db-name="ForAffiliates" />
 		<column name="replyText" type="String" />
 		<column name="visibility" type="int" />
 		<finder name="Title" return-type="TTStandardReply" unique="true">
