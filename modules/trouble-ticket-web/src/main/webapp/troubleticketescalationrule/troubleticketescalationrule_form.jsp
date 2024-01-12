@@ -1,19 +1,37 @@
+<%@page import="java.util.Date"%>
+<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.liferay.portal.kernel.log.Log"%>
+<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+<%@page import="com.liferay.portal.model.User"%>
+<%@page import="com.liferay.portal.model.UserGroup"%>
+<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
+<%@page import="com.alepo.utils.AjaxHelper"%>
+<%@page import="java.text.DateFormat"%>
 <jsp:directive.include file="../init.jsp" />
+<jsp:directive.page isELIgnored="false"/>
+
+<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
+
 <%! Log logger = LogFactoryUtil.getLog("troubleticketescalationrule_form_jsp"); %>
+
 <%
 	String strutsActionPath = "/ase/troubleticketescalationrule_action";
+	
 	actionURL.setParameter("struts_action", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketEscalationRule.class.getName());
+	
 	TroubleTicketEscalationRule troubleTicketEscalationRule = null;
+	
 	List<TroubleTicketCategory> ttCategoryList = TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategories(0, TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategoriesCount());
 	List<TroubleTicketSubcategory> ttSubCategoryList = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategories(0, TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategoriesCount());
+	
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
+	
 	if(recordId == 0L)
 	{
 		actionURL.setParameter("CMD", "addTroubleTicketEscalationRule");
 		actionURL.setParameter("generatePrimaryKey", "true");
 		troubleTicketEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil.createTroubleTicketEscalationRule(recordId);
-		troubleTicketEscalationRule.setCreateDate(new Date());
 		troubleTicketEscalationRule.setActive(true);
 	}
 	else
@@ -21,29 +39,44 @@
 	    actionURL.setParameter("CMD", "updateTroubleTicketEscalationRule");
 	    troubleTicketEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil.getTroubleTicketEscalationRule(recordId);
 	}
+	
 	PortletURL getSubCagegoryURL = renderResponse.createActionURL();
 	getSubCagegoryURL.setParameter("struts_action", strutsActionPath);
 	getSubCagegoryURL.setParameter("CMD", "GetTroubleTicketSubCategory");
+	
 	PortletURL getSubCagegoryDetailURL = renderResponse.createActionURL();
 	getSubCagegoryDetailURL.setParameter("struts_action", strutsActionPath);
 	getSubCagegoryDetailURL.setParameter("CMD", "GetTroubleTicketSubCategoryDetail");
+	
 	request.setAttribute("recordId", recordId);
     request.setAttribute("ttCategoryList", ttCategoryList);
     request.setAttribute("ttSubCategoryList", ttSubCategoryList);
 %>
+
 <script type="text/javascript">	
+
 	jQuery(document).ready(function() {
+		
 		var recordId = "${recordId}";
 		if (recordId!=0) {
 			makeAjaxSubmit('troubleTicketEscalationRule-fm', false, true);
 			changeCategory();
 			changeSubCategory();
+			if(<%=troubleTicketEscalationRule.getAssignedTo()%>){
+				$("#toAffiliate").attr('checked', true);
+				assignedToRadioButtonValidation();
+			}else{
+				$("#toDepartment").attr('checked', true);
+			}
+			$("#toDepartment").hide();
+			$("#toAffiliate").hide();
 		}
 		else 
 		{
 			makeAjaxSubmit('troubleTicketEscalationRule-fm', true, true);
 		}
 	});
+	
 	function onSuccessExecute(data){
 		$('#subCategoryIndex').html('');
 		$('#autoAssignTo').html('');
@@ -55,6 +88,7 @@
 		$("#userRoles").val("");
 		$('.submitbutton').hide();
 	}
+	
 	function changeCategory()
 	{
 		var categoryIndex = $("#categoryIndex").val();
@@ -108,6 +142,7 @@
 			$('#subCategoryIndex').html('');
 		}
 	}
+	
 	function changeSubCategory()
 	{
 		var categoryIndex = $("#categoryIndex").val();
@@ -169,6 +204,7 @@
 			});
 		}
 	}
+	
 	function setUserRoles()
 	{
 		var autoAssignTo = $("#autoAssignTo").val();
@@ -180,6 +216,7 @@
 			$("#userRoles").val(roleJSON[autoAssignTo]);
 		}
 	}
+	
 	function getRoleData(roleData)
 	{
 		if(roleData !== "")
@@ -195,7 +232,35 @@
 			return '';
 		}
 	}
+	
+	function assignedToRadioButtonValidation(){
+		if($('input[name=assignedTo]:checked').val()=="0"){
+			$(".userGroup").show();
+			$('.autoAssignTo').show();
+			changeSubCategory();
+			
+		}else{
+			$("label[for=userGroup]").html("");
+			$(".userGroup").hide();
+			$('#autoAssignTo').html('');
+			$("label[for=userRoles]").html("");
+			$("#userRoles").val("");
+			$('.autoAssignTo').hide();
+		}
+	}
+	
+	function formValidation(){
+		if($('input[name=assignedTo]:checked').val()=="1"){
+			$("label[for=userGroup]").html("");
+			$('#autoAssignTo').html('');
+			$("#autoAssignTo").append($("<option value='0' selected>none</option>"));
+			$("#userRoles").val("");
+		}else{
+			$("#autoAssignTo").attr('class', "required");
+		}
+	}
 </script>
+
 <div id="troubleTicketEscalationRule">		
 	<form id="troubleTicketEscalationRule-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 		<fieldset>
@@ -206,11 +271,45 @@
 			<input type="hidden" id="userRoles" name="<portlet:namespace/>userRoleNames" value="<%=troubleTicketEscalationRule.getUserRoleNames()%>"/>
 			<input type="hidden" name="<portlet:namespace/>active" value="<%=troubleTicketEscalationRule.getActive()%>"/>
 			<input type="hidden" id="tempUserRoleJSON"/>
-			<input type="hidden" name="<portlet:namespace/>compositeUniqueCheckColumns" value="categoryIndex,subCategoryIndex,escalationTime"/>
+			<input type="hidden" name="<portlet:namespace/>compositeUniqueCheckColumns" value="categoryIndex,subCategoryIndex,escalationTime,assignedTo"/>
+			<% if(recordId==0){%><input type="hidden" name="createDate" value="<%=AjaxHelper.formatDate(new Date()) %>"/><%}%>
 			<table class="taglib-search-iterator" style="width:100%">
 				<tr valign="top">
 					<alepo-core:td width="50%">
 						<table class="taglib-search-iterator">
+						
+							<alepo-core:tr dependson="assignedTo">
+								<alepo-core:td>
+									<alepo-core:span class="assignedTo">
+										<label><alepo-core:message key="ASSIGNED_TO" dependson="assignedTo"/></label>
+									</alepo-core:span>
+								</alepo-core:td>
+								<alepo-core:td>
+									<input type="radio" id="toDepartment" name="assignedTo" value="0" onchange="assignedToRadioButtonValidation()" checked="checked"/>
+									<% if(recordId==0){%>
+									&nbsp;&nbsp; <alepo-core:message key="DEPARTMENT" dependson="assignedTo"/>&nbsp;&nbsp;
+									<%}else{
+										if(!troubleTicketEscalationRule.getAssignedTo()){
+										    %>
+										    &nbsp;&nbsp; <alepo-core:message key="DEPARTMENT" dependson="assignedTo"/>&nbsp;&nbsp;
+										    <%
+									    	}
+									}
+									%>
+									<input type="radio" id="toAffiliate" name="assignedTo" value="1" onchange="assignedToRadioButtonValidation()"/>
+									<% if(recordId==0){%>
+									 &nbsp;&nbsp;<alepo-core:message key="AFFILIATE" dependson="assignedTo"/>
+									<%}else{
+										if(troubleTicketEscalationRule.getAssignedTo()){
+										    %>
+										     &nbsp;&nbsp;<alepo-core:message key="AFFILIATE" dependson="assignedTo"/>
+										    <%
+									    	}
+									}
+									%>
+								</alepo-core:td>
+							</alepo-core:tr>
+						
 							<alepo-core:tr dependson="categoryIndex">
 								<alepo-core:td>
 									<alepo-core:span class="categoryIndex">
@@ -238,6 +337,7 @@
 									</c:choose>
 								</alepo-core:td>
 							</alepo-core:tr>
+							
 							<alepo-core:tr dependson="subCategoryIndex">
 								<alepo-core:td>
 									<alepo-core:span class="subCategoryIndex">
@@ -261,6 +361,7 @@
 									</c:choose>
 								</alepo-core:td>
 							</alepo-core:tr>
+							
 							<alepo-core:tr dependson="ttSubcategoryPriority">
 								<alepo-core:td>
 									<alepo-core:span class="ttSubcategoryPriority">
@@ -271,6 +372,7 @@
 									<label for="ttSubcategoryPriority" style="text-align:left;"></label>
 								</alepo-core:td>
 							</alepo-core:tr>
+							
 							<alepo-core:tr dependson="ttSubcategorySeverity">
 								<alepo-core:td>
 									<alepo-core:span class="ttSubcategorySeverity">
@@ -281,7 +383,8 @@
 									<label for="ttSubcategorySeverity" style="text-align:left;"></label>
 								</alepo-core:td>
 							</alepo-core:tr>
-							<alepo-core:tr dependson="userGroup">
+							
+							<alepo-core:tr dependson="userGroup" class="userGroup">
 								<alepo-core:td>
 									<alepo-core:span class="userGroup">
 										<label><alepo-core:message key="ETESCALATION_USERGROUP" dependson="userGroup"/></label>
@@ -291,6 +394,7 @@
 									<label for="userGroup" style="text-align:left;"></label>
 								</alepo-core:td>
 							</alepo-core:tr>
+							
 							<alepo-core:tr dependson="escalationTime">
 								<alepo-core:td>
 									<alepo-core:span class="escalationTime">
@@ -300,24 +404,25 @@
 								<alepo-core:td>
 									<c:choose>
 										<c:when test="${recordId!=0}">
-											<alepo-core:input name="escalationTime" id="escalationTime" value="<%=troubleTicketEscalationRule.getEscalationTime()%>" class="digits escalationTime"/>
+											<alepo-core:input name="escalationTime" id="escalationTime" value="<%=troubleTicketEscalationRule.getEscalationTime()%>" class="digits escalationTime" min="1"/>
 										</c:when>
 										<c:otherwise>
-											<alepo-core:input name="escalationTime" id="escalationTime" size="39" class="digits escalationTime"/>
+											<alepo-core:input name="escalationTime" id="escalationTime" size="39" class="digits escalationTime" min="1"/>
 										</c:otherwise>
 									</c:choose>
 								</alepo-core:td>
 							</alepo-core:tr>
-							<alepo-core:tr dependson="autoAssignTo">
+							
+							<alepo-core:tr dependson="autoAssignTo" class="autoAssignTo">
 								<alepo-core:td>
 									<alepo-core:span class="autoAssignTo">
-										<label><alepo-core:message key="ETESCALATION_AUTOASSIGNTO" dependson="autoAssignTo"/></label>
+										<label><alepo-core:message key="ETESCALATION_AUTOASSIGNTO" dependson="autoAssignTo"/><font color="red">*</font></label>
 									</alepo-core:span>
 								</alepo-core:td>
 								<alepo-core:td>
 									<c:choose>
 										<c:when test="${recordId!=0}">
-											<select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo required" 
+											<select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo" 
 											onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TROUBLETICK_AUTOASSIGNTO"/></font>')">
 											</select>
 										</c:when>
@@ -328,7 +433,8 @@
 									</c:choose>
 								</alepo-core:td>
 							</alepo-core:tr>
-							<alepo-core:tr dependson="autoAssignTo">
+							
+							<alepo-core:tr dependson="autoAssignTo" class="autoAssignTo">
 								<alepo-core:td>
 									<alepo-core:span>
 										<label><alepo-core:message key="ETESCALATION_USER_ROLE" dependson="autoAssignTo"/></label>
@@ -338,6 +444,7 @@
 									<label for="userRoles" style="text-align:left;"></label>
 								</alepo-core:td>
 							</alepo-core:tr>
+							
 						</table>
 					</alepo-core:td>
 					<td width="50%">
@@ -350,11 +457,11 @@
 			<alepo-core:div class="actions">
             	<c:choose>
             		<c:when test="${recordId==0}">
-            			<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton"/>
+            			<alepo-core:submit id="save-button" languageKey="SAVE" dependson="save" class="submitbutton" onclick="formValidation();"/>
                     	<input id="reset-button" type="button" onclick="resetForm('troubleTicketEscalationRule-fm');" value="<liferay-ui:message key="RESET" />"/>
             		</c:when>
             		<c:otherwise>
-            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" class="submitbutton"/>
+            			<alepo-core:submit id="update-button" languageKey="UPDATE" dependson="update" class="submitbutton" onclick="formValidation();"/>
 					</c:otherwise>
             	</c:choose>
             	<alepo-core:button class="cancel-button"  languageKey="CANCEL" onclick="oTableTroubleTicketEscalationRule_cancelPage()"/>
@@ -363,6 +470,7 @@
 	</form>
 </div>
 <script type="text/javascript">	
+
 	jQuery(document).ready(function() {
 		$("select[multiple]").each(function(){
 			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" multiselect");

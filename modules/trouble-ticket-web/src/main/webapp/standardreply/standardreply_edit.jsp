@@ -36,11 +36,72 @@
 	List<Object> groupList = UserGroupLocalServiceUtil.dynamicQuery(query);
 %>
 <script>
-	jQuery(document).ready(function() {
-		makeAjaxSubmit('alepo-troubleticketkb-fm', false, true);
-		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-		$('#titleKey').val('<%=replyObj.getTitle()%>');
-	});
+	jQuery(document).ready(function() 
+{
+	makeAjaxSubmit('alepo-troubleticketkb-fm', false, true);
+	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+});
+
+function setResetValues()
+{
+    <%if(replyObj.getStatus()==1)
+    {%>
+        document.getElementById('active').setAttribute('checked', 'checked');
+    <%}
+    else
+    {%>
+        document.getElementById('offline').setAttribute('checked', 'checked');
+    <%}
+    if(replyObj.getForAffiliates())
+    {%>
+        document.getElementById('forAffiliates_checkBox').setAttribute('checked', 'checked');
+    <%}%>
+ 
+    $("input[name='forAffiliates']").val('<%=replyObj.getForAffiliates()%>');
+     	     
+    resetDepartmentData();	     
+}
+	
+function resetDepartmentData()
+{
+   	const userIndexList = [];
+   	<%for (Map.Entry<String, String> entry : replyDeptMap.entrySet()) 
+   	{
+   	    if (!"0".equals(entry.getKey()))
+   	    {%>
+   	    	userIndexList.push('<%=entry.getKey()%>');
+   	    <%}
+   	}%>
+    
+   	if(userIndexList.length>0)
+   	{
+		var portletNamespace = '<portlet:namespace/>';
+		var userIndexes = '';
+ 		var departmentNames = '';
+		var noOfDepartments = 0;
+   
+		let labelsCheckbox = document.getElementsByName(portletNamespace+'userGroupIndex_Check');
+	
+		for(var i=0; i<labelsCheckbox.length; i++)
+		{
+   			if(userIndexList.includes(labelsCheckbox[i].value))
+			{
+   				labelsCheckbox[i].setAttribute('checked', 'checked');
+   				labelsCheckbox[i].parentElement.setAttribute('class', 'checked');
+     				
+   				userIndexes = userIndexes.concat(labelsCheckbox[i].value+",");
+   				departmentNames = departmentNames.concat(labelsCheckbox[i].getAttribute("optionval")+", ");
+     
+   				noOfDepartments++;
+			}              
+		}
+   
+	   	document.getElementsByName(portletNamespace+'userGroupIndex')[0].setAttribute('value', userIndexes.slice(0,-1));
+		document.getElementById(portletNamespace+'userGroupIndex').setAttribute('value', userIndexes.slice(0,-1));
+   
+		document.getElementById(portletNamespace+'userGroupIndex_display').setAttribute('value', departmentNames.slice(0,-2));
+	} 
+}
 </script>
 <form id="alepo-troubleticketkb-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" onsuccess="onSuccessReplyList">
 	<input type="hidden" id="replyListIndex" name="<portlet:namespace/>ttStandardReplyIndex" value="<%=replyObj.getTtStandardReplyIndex() %>" />
@@ -48,15 +109,15 @@
 		<table class="taglib-search-iterator">
 			<tr <%=getDisplay("title")%>>
 				<td><label><liferay-ui:message key="TITLE"/><%=getRequiredFont("title")%></label></td>
-				<td><input type="text"  id= "titleKey" name="<portlet:namespace/>title" size="30" maxchars="56" class="<%=getRequiredClass("title")%>"  value="" ></td>
+				<td><input type="text"  id= "titleKey" name="<portlet:namespace/>title" size="30" maxchars="56" class="<%=getRequiredClass("title")%>"  value="<%=replyObj.getTitle()%>" ></td>
 			</tr>
 			<tr <%=getDisplay("status")%>>
 				<td><label><liferay-ui:message key="STATUS"/></label></td>
 				<td>
-					<span class="status"><liferay-ui:message key="ACTIVE"/></span> &nbsp;
-					<input type="radio" name="status" value="1" <%if(replyObj.getStatus()==1){%>checked="checked" <%} %>>&nbsp;&nbsp;&nbsp;
-					<span class="status"><liferay-ui:message key="INACTIVE"/></span>&nbsp;
-					<input type="radio"  name="status" value="0" <%if(replyObj.getStatus()==0){%>checked="checked" <%} %>>
+					<span class="status"><b><liferay-ui:message key="ACTIVE"/></b></span> &nbsp;
+					<input type="radio" id="active" name="status" value="1" <%if(replyObj.getStatus()==1){%>checked="checked" <%} %>/>&nbsp;&nbsp;&nbsp;
+					<span class="status"><b><liferay-ui:message key="INACTIVE"/></b></span>&nbsp;
+					<input type="radio" id="offline" name="status" value="0" <%if(replyObj.getStatus()==0){%>checked="checked" <%} %>/>
 				</td>
 			</tr>
 			<tr <%=getDisplay("visibility")%>>
@@ -65,7 +126,7 @@
 					<select name="<portlet:namespace/>visibility" id="visibility">
 				        <option value="1"  <%if(replyObj.getVisibility()==1){%> selected="selected" <%} %>><liferay-ui:message key="INTERNAL_NOTES" /></option>
 				        <option value="2" <%if(replyObj.getVisibility()==2){%> selected="selected" <%} %>><liferay-ui:message key="EXTERNAL_NOTES"/></option>
-				        <option value="0" <%if(replyObj.getVisibility()==0){%> selected="selected" <%} %>><liferay-ui:message key="BOTH"/></option>
+				        <option value="0" <%if(replyObj.getVisibility()==0){%> selected="selected" <%} %>><liferay-ui:message key="Both"/></option>
 					</select>
 				</td>
 			</tr>
@@ -85,6 +146,15 @@
 					</select>
 				</td>
 			</tr>
+      
+      	<tr <%=getDisplay("forAffiliates")%>>
+      		<td><label><liferay-ui:message key="STANDARDREPLY_FORAFFILIATES"/><%=getRequiredFont("forAffiliates")%></label></td>
+      		<td>
+      			<input type="checkbox" name="forAffiliates_checkBox" id="forAffiliates_checkBox" onchange="setHiddenFiledValue('forAffiliates')" class="<%=getRequiredClass("forAffiliates")%>" <%if(replyObj.getForAffiliates()){%>checked="checked" <%} %>>
+      			<input type="hidden" value="<%=replyObj.getForAffiliates()%>" name="forAffiliates">
+      		</td>
+      	</tr>	
+                
 			<tr <%=getDisplay("replyText")%>>
 				<td><label><liferay-ui:message key="REPLY_TEXT"/><%=getRequiredFont("replyText")%></label></td>
 				<td><textarea class="<%=getRequiredClass("replyText")%>" <%=getDisabled("replyText")%>  style="height:30px" name="<portlet:namespace/>replyText" maxchars="6500"><%=replyObj.getReplyText()%></textarea></td>
@@ -95,7 +165,7 @@
 		<br/>
 		<div class="actions">
 			<input class="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />">
-			<input class="reset-button" type="reset" value="<liferay-ui:message key='RESET'/>">	
+			<input class="reset-button" type="reset" value="<liferay-ui:message key='RESET'/>" onClick="resetForm('alepo-troubleticketkb-fm'); setResetValues();" />	
 			<input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL'/>" onclick="Liferay.Popup.close(this);"/>
 		</div>
 	</fieldset>
