@@ -1,4 +1,4 @@
-
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 <%@ include file="../init.jsp" %>
 <script>	
 	var oTablePaymentsHistory;
@@ -69,7 +69,7 @@
 			<th><liferay-ui:message key="PAYMENT_NUMBER" /></th>
 			<th><liferay-ui:message key="HISTORY_DATE" /></th> 
 			<th><liferay-ui:message key="USER_ID" /></th> 
-			<th><liferay-ui:message key="INVOICE_GENERATED_ON" /></th> 
+			<th><liferay-ui:message key="PAYMENTS_DATE" /></th> 
 			<th><liferay-ui:message key="CUSTOMER_NAME" /></th>
 			<th><liferay-ui:message key="LAST_NAME" /></th>
 			<th><liferay-ui:message key="INVOIVE_AMOUNT" /></th>

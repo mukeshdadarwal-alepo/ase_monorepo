@@ -1,5 +1,5 @@
 <%@ include file="../init.jsp" %>
-
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 <%
 ResourceURL resourceURL = renderResponse.createResourceURL();
 resourceURL.setParameter("BLOCK_MODE", "true");
@@ -57,9 +57,6 @@ resourceURL.setParameter("queryId", "accounthistory_deleted.list");
 		TableToolsInit.oFeatures.bCopy = false;
 		TableToolsInit.oFeatures.bXls = false;
 		oTablehistoryDeletedLog = jQuery('#alepo-usershistory-deleted-users-table').dataTable({
-			"oColVis": {
-                            "aiExclude": [6]
-                     },
 			"bProcessing": true,
 			"bServerSide": true,
 			"sAjaxSource": '<%=resourceURL%>',
@@ -105,7 +102,7 @@ resourceURL.setParameter("queryId", "accounthistory_deleted.list");
 								
 								},
 								{"sName" : "table.OPERATIONSEVENT.commandname", "bVisible": false, "bSortable": false,  "aTargets": [5]},
-								{"sName" : "table.operationshistory.SOURCE", "bVisible": false, "bSortable": false,  "aTargets": [6]},
+								{"sName" : "table.operationshistory.SOURCE", "bVisible": true, "bSortable": false,  "aTargets": [6]},
 								{"sName" : "table.operationshistory.OPERATORID" , "bVisible": true, "bSortable": false,  "aTargets": [7]},
 								{"sName" : "table.operationshistory.COMMENTS" , "bVisible": false, "bSortable": false, "aTargets": [8],
 									"fnRender": function ( oObj ) {

@@ -1,11 +1,11 @@
-
-
-<%@ include file="../init.jsp" %>
-
-
-
-
-
+<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+<%@page import="com.liferay.portlet.PortletURLImpl"%>
+<%@page import="org.apache.commons.lang.StringUtils"%><%@ include file="../init.jsp" %>
+<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
+<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+<%@page import="com.alepo.product.ase.model.BankInstances"%>
+<%@page import="com.alepo.product.ase.model.BankTypes"%>
+<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
 
 
 <alepo-datatable:datatable tableIdentifier="oTableBL"	
@@ -25,11 +25,9 @@
 	queryId="PCRFUSERBANKLOGHistory"	
 	languageKeyPrefix="BankCrDbHistory"
 	addVisible="false"
-	entityClass="<%=UserBankLog.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""	
+	entityClass="<%=UserBankLog.class.getName() %>"	
     hidddenColumnsIndex="5"
+	sortedColumnIndex="0,1,2,4"
 	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.ublh.historydate">
 	
 	<searchColumnCriterias columnName="table.ublh.TRANSACTIONVALUE">

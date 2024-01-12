@@ -1,12 +1,12 @@
 <%@include file="../init.jsp"%>
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.product.ase.model.Subscriptions"%>
+<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.log.Log"%>
+<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
 <%
 	Log logger=LogFactoryUtil.getLog(Subscriptions.class);
 
@@ -78,12 +78,10 @@
 		[d]table.S.EXPIRYDATE"
 	queryId="SUBSCRIPTIONSHISTORY_LIST"
 	entityClass="<%=Subscriptions.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	languageKeyPrefix=""
 	hidddenColumnsIndex="2,7,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31"
-	addVisible="false"
-	sortedColumnIndex="1"
-	aaSorting="[[1,'asc']]">
+	addVisible="false"		
+	>
 	<searchColumnCriterias columnName="table.S.SUBSCRIBERID">
         eq=Is,like=Contains
 	</searchColumnCriterias>

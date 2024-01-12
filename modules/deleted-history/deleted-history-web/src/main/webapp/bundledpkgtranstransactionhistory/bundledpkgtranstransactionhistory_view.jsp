@@ -5,3 +5,4 @@
 <fieldset><legend><liferay-ui:message key="BUNDLE_PACKAGE_TRANSACTION_HISTORY" /></legend>	
 		<jsp:include page="bundledpkgtranstransactionhistory_list.jsp" />
 </fieldset>
+

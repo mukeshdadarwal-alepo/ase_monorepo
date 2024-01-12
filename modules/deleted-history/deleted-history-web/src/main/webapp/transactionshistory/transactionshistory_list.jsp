@@ -1,8 +1,8 @@
+<%@page import="java.util.Date"%>
 
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-
-
-
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 
 <%@include file="../init.jsp"%>
 
@@ -106,7 +106,7 @@
 				{"sName" : "table.b.userpaymentbalance", "bVisible": true, "bSortable": true,  "aTargets": [<%=countColumn++%>]},<%countColumns++;%>
 				{"sName" : "table.b.userindex", "bVisible": false, "bSortable": true, "aTargets": [<%=countColumn++%>]},<%countColumns++;%>
 				{"sName" : "table.s.configvalue", "bVisible": true, "bSortable": true, "aTargets": [<%=countColumn++%>]},<%countColumns++;%>
-				{"sName" : "table.a.transtype ttype1", "bVisible": true, "bSortable": true, "aTargets": [<%=countColumn++%>],
+				{"sName" : "table.a.transtype", "bVisible": true, "bSortable": true, "aTargets": [<%=countColumn++%>],
 					"fnRender": function(oObj)
 					{
 						if(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 10)] == 1)

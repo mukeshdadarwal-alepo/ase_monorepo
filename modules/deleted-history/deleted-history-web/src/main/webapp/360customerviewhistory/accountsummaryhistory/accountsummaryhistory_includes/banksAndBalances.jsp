@@ -1,26 +1,26 @@
+<%@page import="javax.portlet.PortletRequest"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
+<%@page import="com.liferay.portlet.PortletURLImpl"%>
 
+<%@page import="com.alepo.product.ase.service.BankInstancesLocalServiceUtil"%>
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
+<%@page import="com.alepo.delegate.handler.DelegateContext"%>
+<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="javax.portlet.PortletURL"%>
+<%@page import="java.util.Date"%>
+<%@page import="java.util.List"%>
+<%@page import="java.util.Map"%>
+<%@page import="com.alepo.product.ase.service.BankInstancesHistoryLocalServiceUtil"%>
+<%@page import="com.alepo.product.ase.model.BankInstancesHistory"%>
 
 <%@include file="banktypes.js.jsp" %>
 

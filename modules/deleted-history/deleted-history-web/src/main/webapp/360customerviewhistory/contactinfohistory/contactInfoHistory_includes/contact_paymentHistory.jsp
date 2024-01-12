@@ -1,8 +1,8 @@
 
 
-
-
-
+<%@page import="java.util.HashMap"%>
+<%@page import="com.liferay.portal.model.Role"%>
+<%@page import="java.util.List"%>
 <%
 
 /*
@@ -19,7 +19,7 @@
 
 %>
 
-
+<%@page import="javax.portlet.PortletURL"%>
 <div id="paymentdetails<%=updatePage%>">
 <fieldset>
 	<legend><liferay-ui:message key="PAYMENT_DETAILS"/></legend>

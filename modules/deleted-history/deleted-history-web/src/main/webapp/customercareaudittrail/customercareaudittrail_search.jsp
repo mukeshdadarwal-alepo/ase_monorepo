@@ -1,10 +1,10 @@
 
-
-
-
+<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.alepo.product.ase.model.OperationsEvent"%>
+<%@page import="com.alepo.product.ase.service.OperationsEventLocalServiceUtil"%>
 <%@ include file="../init.jsp" %>
-
-
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
  <% 
  
  	Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
@@ -145,7 +145,7 @@ function popupRenderURL()
 	function onChangeEvent(obj){
 	var eventMap = new Object();
 	<%	
-		DynamicQuery query = OperationsEventLocalServiceUtil.dynamicQuery();
+		DynamicQuery query = DynamicQueryFactoryUtil.forClass(OperationsEvent.class);
 		List<Object> events = OperationsEventLocalServiceUtil.dynamicQuery(query); 
 		for (Object event : events){
 	%>

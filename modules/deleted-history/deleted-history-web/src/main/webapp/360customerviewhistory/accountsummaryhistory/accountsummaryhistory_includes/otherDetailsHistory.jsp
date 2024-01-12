@@ -1,13 +1,13 @@
-
-
-
-
-
-
-
-
-<%@page import="com.alepo.se.crm.pc.model.*"%>
-<%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
+<%@page import="com.alepo.product.ase.model.BillingPolicy"%>
+<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="javax.portlet.PortletURL"%>
+<%@page import="java.util.Map"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
+<%@page import="java.util.List"%>
 <%
 	String userId = usersHistoryObject.getUserId();
 	
@@ -15,6 +15,7 @@
 <%
 		Map<String, String> objMap1 = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
 		String currencySymbol = objMap1.get("CurrencySymbol");
+		
 		
 		
 		// max debt 
@@ -33,47 +34,19 @@
 %>
 
 
-<alepo-core:div  id="block2" class="card customer360card content-tab">
-	<alepo-core:div class="alepo-card-header generic-text-color">
-			<h4><liferay-ui:message key="ADDITIONAL_INFORMATION"/></h4>	
-			
-	</alepo-core:div>
-	<alepo-core:div class="alepo-card-body">
-		<alepo-core:div>
-				<alepo-core:div class="row nowrap">
-					<div class="col-lg-6 col-md-6 col-xs-6"><label class="pull-text-right"><liferay-ui:message key="STC_ID"/></label></div>
-					<div class="col-lg-6 col-md-6 col-xs-6 ">  
-                    <%=userDetailsHistoryObject.getEncryptedCustomInfo2() %>
-					</div>
-				</alepo-core:div>
-				
-				<alepo-core:div class="row nowrap">
-					<div class="col-lg-6 col-md-6 col-xs-6"><label class="pull-text-right"><liferay-ui:message key="ICMS_NUMBER"/></label></div>
-					<div class="col-lg-6 col-md-6 col-xs-6">  
-							<%=usersHistoryObject.getCustomField10()%>
-					</div>			
-				</alepo-core:div>	
-
-				<alepo-core:div class="row nowrap" >
-					<div class="col-lg-6 col-md-6 col-xs-6 "<label class="pull-text-right"><liferay-ui:message key="DSL_SUBSCRIBER_NO"/></label></div>
-					<div class="col-lg-6 col-md-6 col-xs-6 ">  
-						<%=userDetailsHistoryObject.getEncryptedCustomInfo4() %>
-					</div>
-				</alepo-core:div>
-				
-				<alepo-core:div class="row nowrap">
-					<div class="col-lg-6 col-md-6 col-xs-6 "><label class="pull-text-right"><liferay-ui:message key="CUSTOMER_DETAILS_CALLERID"/></label></div>
-					<div class="col-lg-6 col-md-6 col-xs-6">  
-						<%=usersHistoryObject.getCustomField6()%>
-					</div>
-				</alepo-core:div>
-				
-				<!--<alepo-core:div class="row nowrap" >
-					<div class="col-lg-6 col-md-6 col-xs-6 "><label class="pull-text-right"><liferay-ui:message key="DATABASE_INFO"/></label></div>
-					<div class="col-lg-6 col-md-6 col-xs-6">  
-						<a href="#" onClick="modalPopup('Database Info', '<%=databaseInfoURL.toString()%>');  return false;">(<liferay-ui:message key="Show" />)</a>
-					</div>
-				</alepo-core:div>-->
-		</alepo-core:div>
-	</alepo-core:div>
-</alepo-core:div>
+<div class="content-tab">
+	<h2><liferay-ui:message key="ADDITIONAL_INFORMATION"/></h2>
+			<table  class="taglib-search-iterator">
+			<tr>
+				<td >
+					<table class="taglib-search-iterator">
+						<tr>
+							<td width="5%"><label><liferay-ui:message key="DATABASE_INFO"/></label></td>
+							<td ><a href="#" onClick="modalPopup('Database Info', '<%=databaseInfoURL.toString()%>');  return false;">(<liferay-ui:message key="Show" />)</a>						
+							</td>
+						</tr>
+				</table>
+				</td>
+			</tr>
+		</table>
+</div>

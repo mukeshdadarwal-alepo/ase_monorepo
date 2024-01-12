@@ -1,15 +1,15 @@
+<%@page language="java" import="java.util.*" pageEncoding="ISO-8859-1"%>
 
+<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
+<%@page import="com.liferay.portal.service.PortletLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
+<%@page import="com.liferay.portal.model.Portlet"%>
 
-
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.product.ase.service.PortletFieldsPermissionLocalServiceUtil"%>
+<%@page import="com.alepo.product.ase.service.PortletFieldsTableLocalServiceUtil"%>
+<%@page import="com.alepo.product.ase.model.PortletFieldsPermission"%>
+<%@page import="com.alepo.product.ase.model.PortletFieldsTable"%>
 
 <%@ include file="../init.jsp" %>
 
@@ -145,7 +145,7 @@
 		<% 	List<PortletFieldsTable> listPortletFields = new ArrayList<PortletFieldsTable>();
 			Map<Long, String> fieldTypeMap = new HashMap<Long, String>();
 			TreeMap<Long, String> fieldMap = new TreeMap<Long, String>();
-			DynamicQuery queryPortletFieldsTable = PortletFieldsTableLocalServiceUtil.dynamicQuery()
+			DynamicQuery queryPortletFieldsTable = DynamicQueryFactoryUtil.forClass(PortletFieldsTable.class)
 			        .add(PropertyFactoryUtil.forName("portletName").eq(portletNameVar)).addOrder(OrderFactoryUtil.asc("controllType"));
 			List<Object> listPortletFieldsTable = new ArrayList<Object>();
 			listPortletFieldsTable = PortletFieldsTableLocalServiceUtil.dynamicQuery(queryPortletFieldsTable);
@@ -163,7 +163,7 @@
 			} 
 				
 			Map<String, String> fieldPermissionMap = new HashMap<String, String>();
-			DynamicQuery queryPortletFieldsPermission = PortletFieldsPermissionLocalServiceUtil.dynamicQuery()
+			DynamicQuery queryPortletFieldsPermission = DynamicQueryFactoryUtil.forClass(PortletFieldsPermission.class)
 			        .add(PropertyFactoryUtil.forName("portletName").eq(portletNameVar));
 			List<Object> listPortletFieldsPermission = new ArrayList<Object>();
 			listPortletFieldsPermission = PortletFieldsPermissionLocalServiceUtil.dynamicQuery(queryPortletFieldsPermission);

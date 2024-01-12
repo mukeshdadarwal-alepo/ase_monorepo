@@ -3,3 +3,4 @@
 <%@ include file="../init.jsp"%>
 <jsp:include page="customercareaudittrail_search.jsp" />
 <jsp:include page="customercareaudittrail_list.jsp" />
+<alepo-core:help name="customerCareAuditTrail-guide"/>

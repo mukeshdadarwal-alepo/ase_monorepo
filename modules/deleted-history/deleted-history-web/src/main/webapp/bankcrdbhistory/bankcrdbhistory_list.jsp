@@ -1,4 +1,4 @@
-
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 <%@ include file="../init.jsp" %>
 <%@include file="banktypes.js.jsp" %>
 
@@ -29,13 +29,8 @@ select[name="table.BANKCATEGORY.CONFIGVALUE"]{
 	deleteVisible="false"
     languageKeyPrefix="BankCrDbHistory"
     entityClass="<%=Subscriber.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
     hidddenColumnsIndex="6,7,8"
-	addVisible="false"
-	sortedColumnIndex="1"
-	aaSorting="[[1,'asc']]">
+	addVisible="false">
 		
 	<searchColumnCriterias columnName="table.BANKCATEGORY.CONFIGVALUE">
            
@@ -86,7 +81,7 @@ select[name="table.BANKCATEGORY.CONFIGVALUE"]{
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-        return removeLastZeroOfDate(oObj.aData[0]);
+        return toDateTimeFormat(oObj.aData[0]);
     </fnrender>	
 
 	<fnrender columnIndex="5"> 

@@ -1,4 +1,4 @@
-
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 <%@ include file="../init.jsp" %>
 <style>
 #B_USERID,#A_CHARGE,#USER__SCREENNAME{
@@ -30,13 +30,9 @@ input[name=table.b.userid]{
 	deleteVisible="false"
     languageKeyPrefix="BalanceCrDbHistory"
     entityClass="<%=Subscriber.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
     hidddenColumnsIndex="6,7,8,9,10"
-	addVisible="false"
-	sortedColumnIndex="1"
-	aaSorting="[[1,'asc']]">
+	sortedColumnIndex="0,1,2,3,4,10"
+	addVisible="false">
 	
 	<searchColumnCriterias columnName="table.a.charge">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
@@ -51,11 +47,11 @@ input[name=table.b.userid]{
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-        return removeLastZeroOfDate(oObj.aData[0]);
+        return toDateTimeFormat(oObj.aData[0]);
     </fnrender>	
 		
 	<fnrender columnIndex="2"> 
-        return removeLastZeroOfDate(oObj.aData[2]);				
+        return toDateTimeFormat(oObj.aData[2]);				
     </fnrender>	
 		
 	<fnrender columnIndex="4"> 

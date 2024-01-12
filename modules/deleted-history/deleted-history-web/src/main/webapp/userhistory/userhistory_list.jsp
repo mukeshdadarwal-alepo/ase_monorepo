@@ -1,10 +1,8 @@
+<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
+<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+<%@page import="com.liferay.portlet.PortletURLImpl"%>
 
-
-
-
-
-
-
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 
 <%@ include file="../init.jsp" %>
 
@@ -12,22 +10,16 @@
 	int affIndex = 0;
 	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
 		affIndex = (Integer) session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
-	
-	String sessionListDays = "5";
-	if(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "") != null && !StringUtils.isEmpty(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "")))
-	{
-	    sessionListDays = ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "");
-	}
 %>
 
 <script type="text/javascript">
 	function renderURL(userId, userIndex) {
 	<%
-		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerviewhistory_WAR_deletedhistory");
-		String pName = "customerviewhistory_WAR_deletedhistory";
+		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerviewhistory_WAR_deletedhistory5231");
+		String pName = "customerviewhistory_WAR_deletedhistory5231";
 		PortletURL pURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pURL.setWindowState(WindowState.NORMAL);
-		pURL.setParameter("mvcpath", "/360customerviewhistory/viewHistory.jsp");
+		pURL.setParameter("struts_action", "/history/customerviewhistory_action");
 		pURL.setParameter("CMD", "view");
 		String currentTime = String.valueOf(System.currentTimeMillis());
 	%>
@@ -57,14 +49,12 @@
 			"bServerSide": true,
 			"sAjaxSource": serverProcessingPath,
 			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				var search = validateAndGetSearchData('searchCustomerDetails','fromUserDateCheck','toUserDateCheck','<%=sessionListDays%>');
 				aoData.push( 
 						{ "name": "processorType",		"value": '<%=SQLTableAjaxProcessor.class.getName()%>'},
    						{ "name": "queryId",			"value": "deletedhistory.usershistory"},
-   						{ "name": "DISPLAY_ALL", 		"value":  false},
-   						{ "name": "searchColumns", 		"value": search['SEARCH_COLUMNS']},
-						{ "name": "searchValues", 		"value": search['SEARCH_VALUES']},
-						{ "name": "searchConditions", 	"value": search['SEARCH_CONDITIONS']}
+						{ "name": "searchColumns", 		"value": searchColumns},
+						{ "name": "searchValues", 		"value": searchValues},
+						{ "name": "searchConditions", 	"value": searchConditions}
 						<%	if(affIndex != 0) { %>
 						,{ "name": "appFilter", 		"value": 'table.userdetails.affiliateIndex:'+'<%=affIndex%>' }
 						<%	}	%>
@@ -76,7 +66,7 @@
 			"sPaginationType": "full_numbers",
 			"sDom": 'lCTrRtip',
 			"bAutoWidth": false,
-			"aaSorting": [[ 1, "asc" ]],
+			"aaSorting": [[ 6, "asc" ]],
 			"aoColumnDefs": [
 								{"sName" : "table.Users.UserID", "bVisible": true, "bSortable": true ,"aTargets": [0],
 								    "fnRender": function ( oObj ) {									

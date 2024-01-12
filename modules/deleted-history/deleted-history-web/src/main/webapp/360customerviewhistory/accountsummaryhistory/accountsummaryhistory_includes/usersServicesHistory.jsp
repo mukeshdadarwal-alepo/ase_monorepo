@@ -1,28 +1,28 @@
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="java.util.Arrays"%>
+<%@page import="java.util.List"%>
+<%@page import="java.util.Iterator"%>
+<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="java.util.Set"%>
+<%@page import="java.util.HashMap"%>
+<%@page import="com.alepo.product.customclass.Operations"%>
+<%@page import="java.util.HashSet"%>
+<%@page import="java.util.Map"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="javax.portlet.PortletURL"%>
+<%@page import="com.alepo.delegate.handler.DelegateContext"%>
+<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.log.Log"%>
+<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
+<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
 <%@ page language="Java"%>
 
 <html>
 
 
 <%
-	final Log logger = LogFactoryUtil.getLog("com.alepo.se.crm.subscriber.activity.processor.service.usersservices.jsp");
+	final Log logger = LogFactoryUtil.getLog("com.alepo.delegate.processor.service.usersservices.jsp");
 	String otherServices = "";
 	String strutsPath = "/ase/managedaddonservices_action";	                    
 	

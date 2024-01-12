@@ -1,6 +1,6 @@
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-
-
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 
 <%@ include file="../init.jsp" %>
 
@@ -139,7 +139,7 @@
 						return removeLastZeroOfDate(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 5)]);
 					}
 				},<%countColumns++;%>
-				{"sName" : "table.a.Emailed e12" ,"bVisible": false, "bSortable": true,  "aTargets": [<%=countColumn++%>],
+				{"sName" : "table.a.Emailed" ,"bVisible": false, "bSortable": true,  "aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 
 					{
 						if (oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 6)] == 0)
@@ -153,7 +153,7 @@
 						return oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 6)];
 					}
 				},<%countColumns++;%>
-				{"sName" : "table.(Select Sum(c.charge) From BillsSectionsHistory c Where a.BillIndex  = c.BillIndex And a.HistoryDate = c.HistoryDate) total" ,"bVisible": true, "bSortable": true,  "aTargets": [<%=countColumn++%>]},<%countColumns++;%>
+				{"sName" : "table.(Select Sum(c.charge) From BillsSectionsHistory c Where a.BillIndex  = c.BillIndex And a.HistoryDate = c.HistoryDate)" ,"bVisible": true, "bSortable": true,  "aTargets": [<%=countColumn++%>]},<%countColumns++;%>
 				{"sName" : "table.b.userIndex" ,"bVisible": false, "bSortable": true,  "aTargets": [<%=countColumn++%>]},<%countColumns++;%>
 				{"sName" : "table.a.billtype" ,"bVisible": true, "bSortable": true,  "aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 

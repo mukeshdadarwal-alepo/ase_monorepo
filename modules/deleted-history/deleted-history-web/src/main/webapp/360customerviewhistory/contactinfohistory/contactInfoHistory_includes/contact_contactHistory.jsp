@@ -1,7 +1,7 @@
 
 
 
-
+<%@page import="javax.portlet.PortletURL"%>
 
 <script type="text/javascript">
 	function validateForm(){
@@ -62,51 +62,111 @@
 	
 </script>
 
+<style type="text/css">
+.contactdetails-fm input[type="text"],input[type="password"] {
+	width: 185px;
+}
+.contactdetails-fm textarea 
+{
+    height: 30px;
+	width: 185px;
+    min-width: 80px;
+}
+.contactdetails-fm select {
+ min-width: 192px;
+ width: 185px;
+ max-width: 192px;
+}
+</style>
 <div id="contactdetails<%=updatePage%>">
 <fieldset>
 	<legend><liferay-ui:message key="CONTACT_DETAILS"/></legend>
 	<form id="contactdetails-fm<%=updatePage%>" name="<portlet:namespace/>fm" method="POST" class="contactdetails-fm">
 		<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=usersHistoryObject.getUserIndex()%>" />
-		<div class="container-fluid">
-			<div class="row">
-				<div class="col-md-6">
-						<alepo-core:div class="row  pb-2">
-									<label><liferay-ui:message key="PHONE_HOME" /></label><%=getRequiredFont("phoneHome")%>
-									<input type="text" name="<portlet:namespace/>phoneHome" id="phonehome" class="<%=getRequiredClass("phoneHome")%> " <%=getDisabled("phoneHome")%> value="<%=userDetailsHistoryObject.getEncryptedPhoneHome()%>" />
-						</alepo-core:div>
-						<alepo-core:div class="row  pb-2">
-									<label><liferay-ui:message key="PHONE_WORK" /></label><%=getRequiredFont("phoneWork")%>
-									<input type="text" name="<portlet:namespace/>phoneWork" id="phonework" class="<%=getRequiredClass("phoneWork")%>" <%=getDisabled("phoneWork")%> value="<%=userDetailsHistoryObject.getEncryptedPhoneWork()%>" />
-						</alepo-core:div>
-						<alepo-core:div class="row  pb-2">
-									<label><liferay-ui:message key="PHONE_FAX" /></label><%=getRequiredFont("phoneFax")%>
-									<input type="text" name="<portlet:namespace/>phoneFax" id="phonefax" class="<%=getRequiredClass("phoneFax")%>" <%=getDisabled("phoneFax")%> value="<%=userDetailsHistoryObject.getEncryptedPhoneFax()%>" />
-						</alepo-core:div>
-						<alepo-core:div class="row  pb-2">
-									<label><liferay-ui:message key="FAX_HOME" /></label><%=getRequiredFont("faxHome")%>
-									<input type="text" name="<portlet:namespace/>faxHome" id="faxHome" class="<%=getRequiredClass("faxHome")%>" <%=getDisabled("faxHome")%> value="<%=userDetailsHistoryObject.getEncryptedFaxHome()%>" />
-						</alepo-core:div>
-					</div>
-					<div class="col-md-6">
-						<alepo-core:div class="row  pb-2">
-									<label><liferay-ui:message key="EMAIL" /></label><%=getRequiredFont("email")%>
-									<input type="text" name="<portlet:namespace/>email" maxlength="128" id="email" class="<%=getRequiredClass("email")%>" <%=getDisabled("email")%> value="<%=userDetailsHistoryObject.getEncryptedEmail()%>" />
-						</alepo-core:div>
-						<alepo-core:div class="row  pb-2">
-									<label><liferay-ui:message key="CUSTOM_INFO5" /></label><%=getRequiredFont("customInfo5")%>
-									<input type="text" name="<portlet:namespace/>customInfo5" id="customInfo5" class="<%=getRequiredClass("customInfo5")%>" <%=getDisabled("customInfo5")%> value="<%=userDetailsHistoryObject.getEncryptedCustomInfo5()%>" />
-						</alepo-core:div>
-						<alepo-core:div class="row  pb-2">
-									<label><liferay-ui:message key="CUSTOM_INFO6" /></label><%=getRequiredFont("customInfo6")%>
-									<input type="text" name="<portlet:namespace/>customInfo6" id="customInfo6" class="<%=getRequiredClass("customInfo6")%>" <%=getDisabled("customInfo6")%> value="<%=userDetailsHistoryObject.getEncryptedCustomInfo6()%>" />
-						</alepo-core:div>
-						<alepo-core:div class="row  pb-2">
-									<label><liferay-ui:message key="CUSTOMER_DETAILS_MOBILE" /></label><%=getRequiredFont("mobile")%>
-									<input type="text" name="<portlet:namespace/>mobile" id="mobile" class="<%=getRequiredClass("mobile")%> digits mobile" <%=getDisabled("mobile")%> value="<%=userDetailsHistoryObject.getEncryptedMobile()%>" />
-						</alepo-core:div>
-					</div>
-			</div>
-		</div>
+		<table class="taglib-search-iterator" width="100%">
+			<tr>
+				<td width="50%" >
+					<table>
+						<tr>
+							<td width="25%"><label><liferay-ui:message key="PHONE_HOME" /></label><%=getRequiredFont("phoneHome")%></td>
+							<td width="25%">
+								<input type="text" name="<portlet:namespace/>phoneHome"
+									id="phonehome" class="<%=getRequiredClass("phoneHome")%> "
+									<%=getDisabled("phoneHome")%>
+									value="<%=userDetailsHistoryObject.getPhoneHome()%>" />
+							</td>
+						</tr>
+						<tr>
+							<td><label><liferay-ui:message key="PHONE_WORK" /></label><%=getRequiredFont("phoneWork")%></td>
+							<td>
+								<input type="text" name="<portlet:namespace/>phoneWork"
+									id="phonework" class="<%=getRequiredClass("phoneWork")%>"
+									<%=getDisabled("phoneWork")%>
+									value="<%=userDetailsHistoryObject.getPhoneWork()%>" />
+							</td>
+						</tr>
+						<tr>
+							<td><label><liferay-ui:message key="PHONE_FAX" /></label><%=getRequiredFont("phoneFax")%></td>
+							<td>
+								<input type="text" name="<portlet:namespace/>phoneFax"
+									id="phonefax" class="<%=getRequiredClass("phoneFax")%>"
+									<%=getDisabled("phoneFax")%>
+									value="<%=userDetailsHistoryObject.getPhoneFax()%>" />
+							</td>
+						</tr>
+						<tr>
+							<td><label><liferay-ui:message key="FAX_HOME" /></label><%=getRequiredFont("faxHome")%></td>
+							<td>
+								<input type="text" name="<portlet:namespace/>faxHome"
+									id="faxHome" class="<%=getRequiredClass("faxHome")%>"
+									<%=getDisabled("faxHome")%>
+									value="<%=userDetailsHistoryObject.getFaxHome()%>" />
+							</td>
+						</tr>
+					</table>
+				</td>
+				<td width="50%">
+					<table>
+						<tr>
+							<td width="25%"><label><liferay-ui:message key="EMAIL" /></label><%=getRequiredFont("email")%></td>
+							<td width="25%">
+								<input type="text" name="<portlet:namespace/>email" maxlength="128" id="email" 
+									class="<%=getRequiredClass("email")%>" <%=getDisabled("email")%>
+									value="<%=userDetailsHistoryObject.getEmail()%>" />
+							</td>
+						</tr>
+						<tr>
+							<td><label><liferay-ui:message key="CUSTOM_INFO5" /></label><%=getRequiredFont("customInfo5")%></td>
+							<td>
+								<input type="text" name="<portlet:namespace/>customInfo5"
+									id="customInfo5" class="<%=getRequiredClass("customInfo5")%>"
+									<%=getDisabled("customInfo5")%>
+									value="<%=userDetailsHistoryObject.getCustomInfo5()%>" />
+							</td>
+						</tr>
+						<tr>
+							<td><label><liferay-ui:message key="CUSTOM_INFO6" /></label><%=getRequiredFont("customInfo6")%></td>
+							<td>
+								<input type="text" name="<portlet:namespace/>customInfo6"
+									id="customInfo6" class="<%=getRequiredClass("customInfo6")%>"
+									<%=getDisabled("customInfo6")%>
+									value="<%=userDetailsHistoryObject.getCustomInfo6()%>" />
+							</td>
+						</tr>
+						<tr>
+							<td><label><liferay-ui:message key="CUSTOMER_DETAILS_MOBILE" /></label><%=getRequiredFont("mobile")%></td>
+							<td>
+								<input type="text" name="<portlet:namespace/>mobile" id="mobile"
+									class="<%=getRequiredClass("mobile")%> digits"
+									<%=getDisabled("mobile")%>
+									value="<%=userDetailsHistoryObject.getMobile()%>"
+									class="mobile" />
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
 	</form>
 </fieldset>
 
@@ -145,4 +205,5 @@ $("#contactdetails-fm<%=updatePage%> select").each(function(){
 });	
 <% }%>
 </script>
+
 

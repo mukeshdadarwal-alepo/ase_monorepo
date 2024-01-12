@@ -1,4 +1,4 @@
-
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 <%@ include file="../init.jsp" %>
 <script>	
 	var oTableBundledPkgTransHistory;
