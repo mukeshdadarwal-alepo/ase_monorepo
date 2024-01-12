@@ -1,4 +1,3 @@
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
 <jsp:directive.page isELIgnored="false"/>
 <jsp:directive.include file="../init.jsp" />
 
