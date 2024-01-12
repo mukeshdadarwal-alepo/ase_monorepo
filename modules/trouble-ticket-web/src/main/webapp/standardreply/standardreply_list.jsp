@@ -30,12 +30,14 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 		table.STANDARDREPLY.visibility,
 		table.STANDARDREPLY.REPLYTEXT,
 		table.DEPARTMENT.NAME,
+		table.STANDARDREPLY.FORAFFILIATES,
 		checkbox"
 	queryId="TTSTANDARDREPLY.REPLYLISTQUERY"	
 	searchColumns="table.STANDARDREPLY.REPLYTEXT,
 		table.STANDARDREPLY.status,
 		table.STANDARDREPLY.title,
 		table.DEPARTMENT.NAME,
+		table.STANDARDREPLY.FORAFFILIATES,
 		table.STANDARDREPLY.visibility"
 	languageKeyPrefix="TROUBLETICKET_STANDARDREPLY"
 	entityClass="<%=TTStandardReply.class.getName() %>"
@@ -65,6 +67,27 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 	<fnrender columnIndex="4"> 
 	   return '<div style="word-wrap: break-word; width: 200px" >'+oObj.aData[4]+'</div>';
 	</fnrender>
+	<fnrender columnIndex="5">
+		if((oObj.aData[5] != null) && (oObj.aData[5] != ""))
+		{
+			return oObj.aData[5];
+		}
+		else
+		{
+			return "N/A";
+		}
+		</fnrender>
+		
+		 <fnrender columnIndex="6"> 
+			if(oObj.aData[6] ==1)
+			{
+				return "Yes";
+			}
+			else if(oObj.aData[6] ==0)
+			{
+				return "No";
+			}
+		</fnrender>
 	<searchColumnValues columnName="table.STANDARDREPLY.status">
 			 =All,1=Active,0=Inactive
 	</searchColumnValues>
@@ -75,13 +98,11 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 	</searchColumnValues>
 	<searchColumnCriterias columnName="table.STANDARDREPLY.visibility">
 	</searchColumnCriterias>
-	<rowGroupingJS>
-			rowGrouping({
-			iGroupingColumnIndex: 5,
-			bExpandableGrouping:true,
-			sEmptyGroupLabel:'N/A',
-		});
-	</rowGroupingJS>
+	<searchColumnValues columnName="table.STANDARDREPLY.FORAFFILIATES">
+			=All,1=Yes,0=No
+	</searchColumnValues>
+	<searchColumnCriterias columnName="table.STANDARDREPLY.FORAFFILIATES">
+	</searchColumnCriterias>
 	<actionHTML> 
 		<input id="add-button"  class="add-button" type="Button" value="<liferay-ui:message key="ADD"/>" onClick="popup('Add Reply','<%=addReplay.toString()%>');" />
 	</actionHTML>

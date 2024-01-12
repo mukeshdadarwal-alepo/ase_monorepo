@@ -1,14 +1,21 @@
+<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%@ include file="../init.jsp" %>
 <% 
 String recId = request.getParameter("recId");
 Map<String, String> statusMap = null;
 statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.properties");
 %>
+
+<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
 <script type="text/javascript">
+
 <%
+
 	ResourceURL resourceURL = renderResponse.createResourceURL();
 	resourceURL.setParameter("BLOCK_MODE", "true");
 %>
+
 	function getStatusName(statusNumber){
 		<% for (String s : statusMap.keySet()){%>
 	   		if(statusNumber=='<%=s%>'){
@@ -16,6 +23,7 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 	   		}
 		<%}%>
 	}
+
 	function fnFormatDetails ( key )
 	{
 	    var sOut = '<table id="active-sessions-' + escape(key[1]) + '" class="taglib-search-iterator">';
@@ -36,6 +44,7 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 	    	sOut +='</table>';
 	    return sOut;
 	}
+	
 	/* Add event listener for opening and closing details
 	    * Note that the indicator for showing which row is open is not controlled by DataTables,
 	    * rather it is done here
@@ -63,7 +72,7 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 	var searchColumns='';
 	var searchValues='';
 	var searchConditions='';
-	jQuery(document).ready(function() {
+	function viewHistory() {
 		TableToolsInit.sSwfPath = swfPath;
 		TableToolsInit.oFeatures.bPrint = false;
 		TableToolsInit.oFeatures.bCopy = false;
@@ -71,6 +80,7 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 		oTableTroubleTicketsHistory = jQuery('#alepo-troubleticketshistory-table').dataTable({
 			"bProcessing": true,
 			"bServerSide": true,
+			"bRetrieve":true,
 			"sAjaxSource": '<%=resourceURL.toString()%>',
 			"serverProcessing": true,
 			"fnServerData": function ( sSource, aoData, fnCallback ) {
@@ -169,7 +179,7 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 								{"sName" : "table.TROUBLETICKETS.externalComments", "bVisible": false , "bSortable": false , "aTargets": [41]}
 							]
 		});
-	});
+	}
 </script>
 <fieldset id="history-table">
 		<table id="alepo-troubleticketshistory-table" class="display">
@@ -198,6 +208,7 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 					<th>
 						<liferay-ui:message key="STATUS_SINCE" />
 					</th>
+
 					<th>
 						<liferay-ui:message key="OPEN_SINCE" />
 					</th>
@@ -300,6 +311,7 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 					<th>
 						<liferay-ui:message key="TT_EXTERNALCOMMENTS" />
 					</th>
+					
 				</tr>
 			</thead>
 			<tbody>

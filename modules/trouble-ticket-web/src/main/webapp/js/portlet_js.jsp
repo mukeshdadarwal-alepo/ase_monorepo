@@ -13,8 +13,14 @@
 	 	url.setParameter("CMD","getGroupMembers");
 	 	url.setParameter("recId", troubleTicketIndex);
 	 	url.setParameter("assignedTo",$('input[name=<portlet:namespace/>assignedTo]:checked').val());
-	 	url.setParameter("userGroupIndex",$('[name=<portlet:namespace/>userGroupIndex]').val());
-	 	url.setParameter("assignedAffiliateIndex",$('[name=<portlet:namespace/>assignedAffiliateIndex]').val());
+	 	if($('[name=<portlet:namespace/>userGroupIndex]').val()>0){
+			url.setParameter("userGroupIndex",$('[name=<portlet:namespace/>userGroupIndex]').val());
+		}
+		if($('[name=<portlet:namespace/>assignedAffiliateIndex]').val()>0){
+			$('[name=<portlet:namespace/>userGroupIndex]').empty();
+			$('[name=<portlet:namespace/>userGroupIndex]').val(null);
+			url.setParameter("assignedAffiliateIndex",$('[name=<portlet:namespace/>assignedAffiliateIndex]').val());
+		}
 	 	$.ajax({
 			type: "POST",
 			url: url,

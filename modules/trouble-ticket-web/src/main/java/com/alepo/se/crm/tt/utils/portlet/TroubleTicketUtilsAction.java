@@ -13,8 +13,6 @@ import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
@@ -22,6 +20,7 @@ import com.alepo.se.crm.tt.exception.NoSuchEscalationJobException;
 import com.alepo.se.crm.tt.model.AppliedEscalationRule;
 import com.alepo.se.crm.tt.model.EntityLocks;
 import com.alepo.se.crm.tt.model.EscalationJob;
+import com.alepo.se.crm.tt.model.TTReplyDept;
 import com.alepo.se.crm.tt.model.TTStandardReply;
 import com.alepo.se.crm.tt.model.TTSubcategoryDept;
 import com.alepo.se.crm.tt.model.TicketAttachments;
@@ -46,9 +45,8 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -73,6 +71,12 @@ import javax.portlet.PortletURL;
 import javax.servlet.http.HttpSession;
 
 import org.apache.commons.lang.StringUtils;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 public class TroubleTicketUtilsAction extends GenericCRUDPortlet
@@ -591,6 +595,35 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
                     .add(PropertyFactoryUtil.forName("ttStandardReplyIndex")
                             .in(TTReplyDeptLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userGroupIndex").eq(userGroupIndex))
                                     .setProjection(PropertyFactoryUtil.forName("ttStandardReplyIndex"))));
+            List<Object> automatedReply = TTStandardReplyLocalServiceUtil.dynamicQuery(query);
+            JSONObject replyJSON = JSONFactoryUtil.createJSONObject();
+            for (Object object : automatedReply)
+            {
+                TTStandardReply reply = (TTStandardReply) object;
+                replyJSON.put(String.valueOf(reply.getPrimaryKey()), UIHelper.getJSONObject(reply));
+            }
+            obj.put("reply", replyJSON);
+        }
+        catch (Exception e)
+        {
+            logger.error("Exception while getting department reply: " + e.getMessage());
+            logger.trace(e);
+        }
+        try
+        {
+            DynamicQuery query;
+            if (assignedTo.equals("Affiliate"))
+            {
+                query = DynamicQueryFactoryUtil.forClass(TTStandardReply.class).add(PropertyFactoryUtil.forName("forAffiliates").eq(true));
+            }
+            else
+            {
+                query = DynamicQueryFactoryUtil.forClass(TTStandardReply.class)
+                        .add(PropertyFactoryUtil.forName("ttStandardReplyIndex")
+                                .in(DynamicQueryFactoryUtil.forClass(TTReplyDept.class)
+                                        .add(PropertyFactoryUtil.forName("userGroupIndex").eq(userGroupIndex))
+                                        .setProjection(PropertyFactoryUtil.forName("ttStandardReplyIndex"))));
+            }
             List<Object> automatedReply = TTStandardReplyLocalServiceUtil.dynamicQuery(query);
             JSONObject replyJSON = JSONFactoryUtil.createJSONObject();
             for (Object object : automatedReply)
