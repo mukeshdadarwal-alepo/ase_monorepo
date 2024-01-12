@@ -16,7 +16,7 @@ import com.alepo.se.crm.pg.service.WebPaymentLogsLocalServiceUtil;
 import com.alepo.se.crm.pg.service.WebPaymentResponseParamsLocalServiceUtil;
 import com.alepo.se.crm.pg.util.PaymentGatewayUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.constants.SubscriberState;
+import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
