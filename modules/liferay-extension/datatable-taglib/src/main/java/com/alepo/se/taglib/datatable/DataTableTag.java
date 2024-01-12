@@ -782,7 +782,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             Map<String, String> map = getKeyValues(getPushVariables());
             for (Entry<String, String> entry : map.entrySet())
             {
-                out.append(" data['" + entry.getKey() + "']  = " + entry.getValue() + ";");
+                out.append(" data['" + entry.getKey() + "']  = '" + entry.getValue() + "';");
             }
         }
         StringBuffer dateRestrictionBuffer = new StringBuffer();
