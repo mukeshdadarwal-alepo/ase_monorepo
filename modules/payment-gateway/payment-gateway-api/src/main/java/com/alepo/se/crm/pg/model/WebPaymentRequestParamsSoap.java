@@ -15,6 +15,7 @@
 package com.alepo.se.crm.pg.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.List;
 
