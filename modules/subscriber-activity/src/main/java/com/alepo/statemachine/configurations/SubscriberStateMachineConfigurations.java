@@ -3,9 +3,9 @@
  */
 package com.alepo.statemachine.configurations;
 
-import com.alepo.product.ase.model.impl.SubscriberImpl;
 import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.stateful.Transition;
 import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.config.factory.FsmBuilder;
@@ -43,7 +43,7 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
      */
     private FsmBuilder<Subscriber, SubscriberState, SubscriberEvents> getSubscriberFSM()
     {
-        return new FsmBuilder<Subscriber, SubscriberState, SubscriberEvents>(SubscriberImpl.class);
+        return new FsmBuilder<Subscriber, SubscriberState, SubscriberEvents>(Subscriber.class);
     }
 
 

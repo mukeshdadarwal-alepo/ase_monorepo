@@ -3,8 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.add;
 
-import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
-import com.alepo.product.ase.model.impl.SubscriberImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -15,6 +13,7 @@ import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryManagementUtil;
 import com.alepo.se.crm.subscriber.enums.SubscriberAccountState;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -24,6 +23,7 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashSet;
@@ -73,7 +73,7 @@ public class AddSubscriberProcessor extends RequestProcessor
             }
             plan.validatePlanForPurchase();
             plan.checkIfBillingPolicyIsWithdrawn();
-            Subscriber subscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberImpl.class);
+            Subscriber subscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), Subscriber.class);
             if (ctx.getKeyparamMap().containsKey("subscriberIndex"))
             {
                 subscriber.setSubscriberIndex(Long.parseLong((String) ctx.getKeyparamMap().get("subscriberIndex")));
@@ -99,7 +99,7 @@ public class AddSubscriberProcessor extends RequestProcessor
             	validateTags(ctx.getStringValue("tags"), response);
             }
             // subscriber = SubscriberLocalServiceUtil.addSubscriber(subscriber);
-            SubscriberDetail subscriberDetail = (SubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberDetailImpl.class);
+            SubscriberDetail subscriberDetail = (SubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberDetail.class);
             boolean paymentResponsible = subscriberDetail.getMbrUserIndex() > 0
                     ? GetterUtil.getBoolean(String.valueOf(ctx.getValue("paymentResponsible")))
                     : true;
@@ -182,7 +182,7 @@ public class AddSubscriberProcessor extends RequestProcessor
             try
             {
                 Subscriber referredSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("referredByUserId"));
-                subscriber.setReferredByUserIndex(referredSubscriber.getSubscriberIndex().intValue());
+                subscriber.setReferredByUserIndex((int)referredSubscriber.getSubscriberIndex());
                 ctx.setValue("referredByUserIndex", referredSubscriber.getSubscriberIndex());
             }
             catch (PortalException | SystemException e)

@@ -2,16 +2,19 @@ package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.enums.DunningActionStatus;
 import com.alepo.se.crm.subscriber.enums.ServiceState;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -135,7 +138,7 @@ public class DunningFacade
                     	ServicesTransactionsLocalServiceUtil.suspendService(serviceTransaction, ctx.getDateStamp());
                     }
         			long ServiceIndex = serviceTransaction.getServiceIndex();
-                    Services services = ServicesLocalServiceUtil.getServices(ServiceIndex);
+                    Services services = null; // TODO : Create method " Services.getServices(ServiceIndex);
                     serviceName.add(String.valueOf(services.getServiceName()));
                     long ServiceOptionIndex = serviceTransaction.getServiceOptionIndex();
                     ServiceOptions ServiceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(ServiceOptionIndex);

@@ -1,9 +1,9 @@
 package com.alepo.se.crm.subscriber.activity.processor.password;
 
-import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
 import com.alepo.se.crm.subscriber.model.PasswordHistory;
 import com.alepo.se.crm.subscriber.service.PasswordHistoryLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -17,7 +17,7 @@ public class PasswordHistoryManagementUtil {
 
 	public static void addSubscriberPasswordHistory(Long subscriberIndex, String password) {
 		logger.info("Adding password history for : " + subscriberIndex);
-		PasswordHistory passwordHistory = new PasswordHistoryImpl();
+		PasswordHistory passwordHistory = PasswordHistoryLocalServiceUtil.createPasswordHistory(0L);
 		passwordHistory.setSubscriberIndex(subscriberIndex);
 		passwordHistory.setPassword(passwordHistory.enryptPassword(password));
 		passwordHistory.setUpdatedTimeStamp(new Date());

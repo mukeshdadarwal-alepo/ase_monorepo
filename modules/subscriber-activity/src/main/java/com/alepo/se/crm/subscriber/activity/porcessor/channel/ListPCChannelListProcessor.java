@@ -8,12 +8,13 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 
 import java.util.List;
 import java.util.Map;
-
-import org.json.JSONArray;
-import org.json.JSONException;
 
 
 /**
@@ -49,17 +50,17 @@ public class ListPCChannelListProcessor extends RequestProcessor
         try
         {
             ListChannelFacade facade = new ListChannelFacade(ctx.getOperationCode());
-            JSONArray jsonArray = new JSONArray();
+            JSONArray jsonArray = JSONFactoryUtil.createJSONArray();
             List<Map<String, String>> mapObj = null;
-            if(ctx.containsKey("offerName")) 
+            if (ctx.containsKey("offerName"))
             {
                 jsonArray = facade.listChannelByOffer(ctx);
-                mapObj  = facade.convertJSONOfferInChannelData(jsonArray);
+                mapObj = facade.convertJSONOfferInChannelData(jsonArray);
             }
             else
             {
                 jsonArray = facade.listChannel();
-                mapObj  = facade.convertJSONArrayInRowMap(jsonArray);
+                mapObj = facade.convertJSONArrayInRowMap(jsonArray);
             }
             response.setValue("rowMap", mapObj.toArray(new Map[mapObj.size()]));
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);

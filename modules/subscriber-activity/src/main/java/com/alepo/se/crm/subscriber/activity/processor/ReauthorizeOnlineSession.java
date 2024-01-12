@@ -3,10 +3,9 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -20,13 +19,13 @@ import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 
 import org.apache.commons.lang.StringUtils;
-
-import sun.misc.BASE64Encoder;
 
 
 // TODO: Auto-generated Javadoc
@@ -38,6 +37,7 @@ public class ReauthorizeOnlineSession extends RequestProcessor
 
     private static Log logger = LogFactoryUtil.getLog(ReauthorizeOnlineSession.class);
     private static ExecutorService executor = Executors.newSingleThreadExecutor(new ReauthorizeSessionAsyncThreadFactory());
+
 
     /**
      * Instantiates a new processor.
@@ -79,7 +79,7 @@ public class ReauthorizeOnlineSession extends RequestProcessor
     private DelegateResponse processAuthorization(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+        response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         InputStream inStream = null;
         String jsonData = "";
         BufferedReader rd = null;
@@ -100,7 +100,8 @@ public class ReauthorizeOnlineSession extends RequestProcessor
                 {
                     userpass = provisioningTargets.getWebServiceEndPointUser() + ":" + provisioningTargets.getWebServiceEndPointPassword();
                 }
-                String basicAuth = "Basic " + new String(new BASE64Encoder().encode(userpass.getBytes("utf-8")));
+                String encodedAuth = Base64.getEncoder().encodeToString((userpass).getBytes(StandardCharsets.UTF_8));
+                String basicAuth = "Basic " + new String(encodedAuth);
                 uCon.setRequestProperty("Authorization", basicAuth);
                 uCon.setRequestProperty("Accept", "application/json");
                 uCon.setRequestProperty("Content-Type", "application/x-www-form-urlencoded");
@@ -141,6 +142,7 @@ public class ReauthorizeOnlineSession extends RequestProcessor
     {
 
         DelegateContext ctx;
+
 
         public ReauthorizeSessionAsync(DelegateContext ctx)
         {

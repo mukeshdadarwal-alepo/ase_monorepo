@@ -1,7 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.billing.processor;
 
-import com.alepo.product.ase.model.impl.BillTestTargetImpl;
-import com.alepo.product.ase.model.impl.BillTestUsersImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
@@ -10,6 +8,7 @@ import com.alepo.se.crm.subscriber.exception.NoSuchBillTestUsersException;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.BillTestTarget;
 import com.alepo.se.crm.subscriber.model.BillTestUsers;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.BillTestTargetLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.BillTestUsersLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -17,14 +16,13 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.portal.kernel.model.User;
 
 import java.util.Date;
 
 
 public class BillTestTargetProcessor extends RequestProcessorAbstract
 {
-
-
 
     public BillTestTargetProcessor() throws AlepoCustomException
     {
@@ -75,7 +73,7 @@ public class BillTestTargetProcessor extends RequestProcessorAbstract
             catch (NoSuchBillTestTargetException noSuchBillTestTargetException)
             {
                 logger_.info(noSuchBillTestTargetException.getMessage());
-                BillTestTarget newBillTestTarget = new BillTestTargetImpl();
+                BillTestTarget newBillTestTarget = BillTestTargetLocalServiceUtil.createBillTestTarget(0L);
                 newBillTestTarget.setBillTestTargetIndex(CounterLocalServiceUtil.increment(BillTestTarget.class.getName()));
                 newBillTestTarget.setBillTestTargetName(targetListName);
                 newBillTestTarget.setBillTestTargetDescription((String) ctx.getValue("description"));
@@ -105,7 +103,7 @@ public class BillTestTargetProcessor extends RequestProcessorAbstract
                 }
                 catch (NoSuchBillTestUsersException noSuchBillTestUsersException)
                 {
-                    billTestUsers = new BillTestUsersImpl();
+                    billTestUsers = BillTestUsersLocalServiceUtil.createBillTestUsers(0L);
                     billTestUsers.setId(CounterLocalServiceUtil.increment(BillTestUsers.class.getName()));
                     billTestUsers.setBillTestTargetIndex(index);
                     billTestUsers.setUserIndex(subscriber.getSubscriberIndex());

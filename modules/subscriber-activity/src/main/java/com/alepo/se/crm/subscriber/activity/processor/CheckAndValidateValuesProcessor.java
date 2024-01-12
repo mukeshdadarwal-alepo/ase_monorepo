@@ -25,6 +25,7 @@ public class CheckAndValidateValuesProcessor extends RequestProcessor
 
     private static Log logger_ = LogFactoryUtil.getLog(CheckAndValidateValuesProcessor.class);
 
+
     public CheckAndValidateValuesProcessor() throws Exception
     {
         super(null, false);
@@ -103,7 +104,8 @@ public class CheckAndValidateValuesProcessor extends RequestProcessor
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION);
                 return response;
             }
-            if(isAPIUser){
+            if (isAPIUser)
+            {
                 if (ctx.containsKey("userSubCategory"))
                 {
                     if (StringUtils.isBlank(ctx.getStringValue("userSubCategory")))
@@ -133,12 +135,13 @@ public class CheckAndValidateValuesProcessor extends RequestProcessor
                         }
                         if (!category.equals(subCategoryKey))
                         {
-                            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_USER_SUBCATEGORY_NOT_CONFIGURED_WITH_CATAGORY);
+                            response.setStatusKey(ctx.getOperationCode(),
+                                    SubscriberActivityErrorKeys.KEY_USER_SUBCATEGORY_NOT_CONFIGURED_WITH_CATAGORY);
                             return response;
                         }
                     }
                 }
-            }   
+            }
         }
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         return response;

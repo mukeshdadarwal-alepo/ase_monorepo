@@ -12,12 +12,14 @@ import com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil;
 import com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.LocaleUtil;
@@ -147,7 +149,7 @@ public class AllocatePaymentProcessor extends RequestProcessor
                 if (payments.getUnAllocatedAmount() >= unpaidAmount)
                 {
                     bill.setUnpaidAmount(0);
-                    bill.setPaymentNumber(payments.getPaymentNumber().intValue());
+                    bill.setPaymentNumber((int) payments.getPaymentNumber());
                     logger_.debug("payments unAllocatedAmout:" + payments.getUnAllocatedAmount());
                     // update UNALLOCATEDAMOUNT to
                     payments.setUnAllocatedAmount(payments.getUnAllocatedAmount() - unpaidAmount);
@@ -161,7 +163,7 @@ public class AllocatePaymentProcessor extends RequestProcessor
                 {
                     unpaidAmount = unpaidAmount - payments.getUnAllocatedAmount();
                     bill.setUnpaidAmount(unpaidAmount);
-                    bill.setPaymentNumber(payments.getPaymentNumber().intValue());
+                    bill.setPaymentNumber((int) payments.getPaymentNumber());
                     logger_.debug("payments unAllocatedAmout:" + payments.getUnAllocatedAmount());
                     // create paymentAllocation record
                     PaymentAllocationLocalServiceUtil.addAgingPaymentAllocation(payments, bill, payments.getUnAllocatedAmount());

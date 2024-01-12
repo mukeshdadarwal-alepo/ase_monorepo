@@ -7,12 +7,14 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.password.PINHistoryValidateUtil;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -88,11 +90,10 @@ public class GeneratePinProcessor extends RequestProcessor
                 subscriber.setPushNotificationToken(ctx.getStringValue("pushNotificationToken"));
             }
             subscriber.setPin(encryptPIN(ctx.getStringValue("PIN")));
-            
-            if(!PINHistoryValidateUtil.validateUpdatePIN(ctx, response)) {
-            	return response;
+            if (!PINHistoryValidateUtil.validateUpdatePIN(ctx, response))
+            {
+                return response;
             }
-            
             SubscriberLocalServiceUtil.updateSubscriber(subscriber);
             logger_.info("PIN set for subscriber " + subscriberId);
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);

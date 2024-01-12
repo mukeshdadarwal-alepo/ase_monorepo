@@ -19,6 +19,7 @@ import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.CreditLineStatement;
 import com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.pojo.CreditLine;
 import com.alepo.se.crm.subscriber.pojo.RefillBank;
@@ -29,6 +30,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -42,7 +44,8 @@ import org.apache.commons.lang.StringUtils;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class ServiceBankFacade is used to perform operations associated with service banks for a subscriber.
+ * The class ServiceBankFacade is used to perform operations associated with service banks
+ * for a subscriber.
  */
 public final class ServiceBankFacade
 {
@@ -202,7 +205,8 @@ public final class ServiceBankFacade
 
 
     /**
-     * Allocates banks to the subscriber based on service allowance, service transaction index and service end date.
+     * Allocates banks to the subscriber based on service allowance, service transaction
+     * index and service end date.
      * 
      * @param serviceAllowance the service allowance
      * @param serviceTransactionIndex the service transaction index
@@ -426,7 +430,7 @@ public final class ServiceBankFacade
                 creditLineStatement = CreditLineStatementLocalServiceUtil.getUnrecoveredCreditLine(subscriber.getSubscriberIndex(), false);
             }
         }
-        catch (SystemException | AlepoRollBackException | PortalException e)
+        catch (AlepoCustomException | AlepoRollBackException | PortalException e)
         {
             e.printStackTrace();
         }
@@ -526,13 +530,14 @@ public final class ServiceBankFacade
     }
 
 
-    public void resetSubscriberBankCreditLine(long statementIndex, String resetBy,boolean skipResetCreditLine) throws PortalException, SystemException, AlepoRollBackException
+    public void resetSubscriberBankCreditLine(long statementIndex, String resetBy, boolean skipResetCreditLine)
+            throws PortalException, SystemException, AlepoRollBackException
     {
         CreditLineStatement statement = CreditLineStatementLocalServiceUtil.getCreditLineStatement(statementIndex);
         if (!statement.isReset())
         {
             BankInstancesLocalServiceUtil.resetCreditLine(statement.getBankInstanceIndex(), statement.getCreditLine());
-            if(!skipResetCreditLine || statement.getChargeToRecover() <= 0) 
+            if (!skipResetCreditLine || statement.getChargeToRecover() <= 0)
             {
                 CreditLineStatementLocalServiceUtil.resetCreditLine(statement, resetBy);
             }
@@ -636,7 +641,8 @@ public final class ServiceBankFacade
 
 
     /**
-     * This method adjust the bank validity but not check the adjusted validity date with current date.
+     * This method adjust the bank validity but not check the adjusted validity date with
+     * current date.
      * 
      * @param subscriberIndex
      * @param bankName
@@ -712,7 +718,8 @@ public final class ServiceBankFacade
 
 
     /**
-     * Allocates banks to the subscriber based on service allowance, service transaction index and service end date.
+     * Allocates banks to the subscriber based on service allowance, service transaction
+     * index and service end date.
      * 
      * @param serviceAllowance the service allowance
      * @param serviceTransactionIndex the service transaction index

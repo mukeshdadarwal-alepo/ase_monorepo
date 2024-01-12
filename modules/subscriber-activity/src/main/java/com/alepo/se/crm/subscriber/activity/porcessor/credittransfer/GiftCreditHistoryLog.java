@@ -5,6 +5,7 @@ import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import org.json.JSONException;
 import org.json.simple.parser.ParseException;

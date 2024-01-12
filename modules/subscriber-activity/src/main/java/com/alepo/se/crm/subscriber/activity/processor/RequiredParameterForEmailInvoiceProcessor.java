@@ -13,6 +13,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -21,7 +22,8 @@ import java.io.File;
 
 
 /**
- * This processor collect all the required parameter to generate the subscriber invoice based on billindex parameter.
+ * This processor collect all the required parameter to generate the subscriber invoice
+ * based on billindex parameter.
  * 
  * @author kailas.chougule
  *
@@ -42,7 +44,9 @@ public class RequiredParameterForEmailInvoiceProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

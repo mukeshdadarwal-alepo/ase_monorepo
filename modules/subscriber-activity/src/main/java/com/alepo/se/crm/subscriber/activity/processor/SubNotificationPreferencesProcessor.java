@@ -2,17 +2,18 @@ package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
-import com.alepo.product.ase.model.impl.ProvisioningTargetsImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.NoRecordFoundException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberNotificationPreferencesLocalServiceUtil;
+import com.alepo.se.notification.model.Event;
+import com.alepo.se.notification.model.EventType;
 import com.alepo.se.notification.service.EventLocalServiceUtil;
 import com.alepo.se.notification.service.EventTypeLocalServiceUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
@@ -22,6 +23,11 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -33,9 +39,6 @@ import java.util.TreeMap;
 import java.util.UUID;
 
 import org.apache.commons.lang.StringUtils;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
 
 
 /**
@@ -54,8 +57,8 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
     private static Map<String, String> eventCategories;
     private static AlepoRESTClient alepoRest = null;
     private static AlepoRESTClient ffmClient = null;
-    private static ProvisioningTargets provisioningTargets = new ProvisioningTargetsImpl();
-    private static ProvisioningTargets ffmProvisioningTarget = new ProvisioningTargetsImpl();
+    private static ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
+    private static ProvisioningTargets ffmProvisioningTarget = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
     private static String promotionalNotificationCategory;
     private static String mauticUrl;
     private static String promotionalNotChannels;
@@ -90,10 +93,14 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
                 promotionalNotChannels = ConfUtil.getInstance().getKeyValue("NotificationPreferences", "promotionalNotificationChannels", null);
                 eventCategories = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "NotificationCategories");
                 provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("CampaignApp");
-                alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+                // TODO: resolve compilation issues
+                // alepoRest =
+                // ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
                 mauticUrl = provisioningTargets.getWebServiceEndPoint() + "contacts/";
                 ffmProvisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("Mautic");
-                ffmClient = ProvisioningHelper.getProvisioningRestClient(ffmProvisioningTarget);
+                // TODO: resolve compilation issues
+                // ffmClient =
+                // ProvisioningHelper.getProvisioningRestClient(ffmProvisioningTarget);
                 isInitialized = true;
             }
             catch (SystemException | NoSuchProvisioningTargetsException e)
@@ -123,13 +130,13 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
             Map<String, JSONObject> map = new HashMap<String, JSONObject>();
             for (String channel : allChs)
             {
-                JSONObject newObj = new JSONObject();
+                JSONObject newObj = JSONFactoryUtil.createJSONObject();
                 newObj.put("isNotificationEnabled", true);
                 newObj.put("channel", channel);
                 newObj.put("category", promotionalNotificationCategory);
                 map.put(channel, newObj);
             }
-            JSONArray arr = new JSONArray();
+            JSONArray arr = JSONFactoryUtil.createJSONArray();
             if (null != res)
                 arr = res.getResponseObject().getJSONObject("contact").getJSONArray("doNotContact");
             for (int i = 0; i < arr.length(); i++)
@@ -205,7 +212,7 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
                 processPreferences(ctx);
             }
         }
-        catch (SystemException | PortalException | JSONException e)
+        catch (SystemException | PortalException e)
         {
             response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_FAILED_TO_UPDATE_NOTIFICATION_PREFERENCES);
         }
@@ -244,7 +251,7 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
         }
         if (StringUtils.isNotBlank(mauticPreferences))
         {
-            JSONArray arr = new JSONArray(mauticPreferences);
+            JSONArray arr = JSONFactoryUtil.createJSONArray(mauticPreferences);
             processMauticPreferences(arr, sub);
         }
     }
@@ -259,9 +266,9 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
     private void parseAndprocessPreferences(DelegateContext ctx) throws JSONException, SystemException, PortalException
     {
         long subscriberIndex = GetterUtil.getLong(ctx.getStringValue("subscriberIndex"));
-        JSONArray jarr = new JSONArray(ctx.getStringValue("notificationPreferences"));
+        JSONArray jarr = JSONFactoryUtil.createJSONArray(ctx.getStringValue("notificationPreferences"));
         Subscriber sub = (Subscriber) ctx.getValue(Subscriber.class.getName());
-        JSONArray arr = new JSONArray();
+        JSONArray arr = JSONFactoryUtil.createJSONArray();
         for (int i = 0; i < jarr.length(); i++)
         {
             JSONObject obj = jarr.getJSONObject(i);
@@ -294,7 +301,7 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
      */
     private void processMauticPreferences(JSONArray jArr, Subscriber sub) throws JSONException, NoSuchProvisioningTargetsException, SystemException
     {
-        JSONObject obj = new JSONObject();
+        JSONObject obj = JSONFactoryUtil.createJSONObject();
         obj.put("definition", "MauticUpdateUserId");
         obj.put("userId", sub.getSubscriberId());
         obj.put("mauticid", sub.getMauticId());

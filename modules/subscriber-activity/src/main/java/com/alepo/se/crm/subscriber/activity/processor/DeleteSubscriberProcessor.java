@@ -8,6 +8,7 @@ import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.porcessor.pin.PinHistoryManagementUtil;
 import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryManagementUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
@@ -16,6 +17,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 // TODO: Auto-generated Javadoc

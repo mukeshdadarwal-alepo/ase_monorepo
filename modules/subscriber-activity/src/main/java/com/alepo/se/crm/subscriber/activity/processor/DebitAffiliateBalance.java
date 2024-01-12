@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import com.alepo.product.ase.model.impl.PaymentsImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.billing.constants.BillingErrorKeys;
@@ -13,6 +12,7 @@ import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.affiliate.AffiliateManageBalanceFacade;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -21,6 +21,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
@@ -89,7 +90,7 @@ public class DebitAffiliateBalance extends RequestProcessor
                 logger_.info("Debiting Amount [" + postedAmount + "] from Affilate Balance of [" + affSubscriber.getUserPaymentBalance() + "]");
                 SubscriberLocalServiceUtil.updateSubscriberPaymentBalance(affSubscriber, postedAmount * -1);
                 // code to log payment History for affiliate
-                logPayments(ctx, affSubscriber.getSubscriberIndex().intValue(), postedAmount);
+                logPayments(ctx, (int) affSubscriber.getSubscriberIndex(), postedAmount);
             }
         }
         catch (AlepoRollBackException e)
@@ -115,7 +116,7 @@ public class DebitAffiliateBalance extends RequestProcessor
     {
         try
         {
-            Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), PaymentsImpl.class);
+            Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
             payment.setUserIndex(subscriberIndex);
             payment.setAmount(amountToPost);
             payment.setPaymentInfo2(ctx.getStringValue("invoiceNumber"));

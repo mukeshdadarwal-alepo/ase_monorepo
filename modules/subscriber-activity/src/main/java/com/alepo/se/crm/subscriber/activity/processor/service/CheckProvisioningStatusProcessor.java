@@ -7,11 +7,13 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
 
@@ -105,7 +107,8 @@ public class CheckProvisioningStatusProcessor extends RequestProcessor
         List<Object> provisioningParameters = CustomQueryLocalServiceUtil
                 .queryResultSet("SELECT PROVISIONINGTARGETINDEX  FROM provisioningtargets where ACTIVE=1", 50);        
         String provisioningStatusQuery = SqlQueriesUtil.getInstance().getQuery("PROVISIONINGSTATUS.COMMAND");
-        provisioningStatusQuery = provisioningStatusQuery.replace("@USERINDEX@", subscriber.getSubscriberIndex().toString());
+        long subscriberIndex = subscriber.getSubscriberIndex();
+        provisioningStatusQuery = provisioningStatusQuery.replace("@USERINDEX@", "" + subscriberIndex);
         provisioningStatusQuery = provisioningStatusQuery.replace("@PROVISIONINGCOMMAND@", provisioningCommand);
         logger_.info(provisioningStatusQuery);
         List<Object> provisioningFailureLogs = CustomQueryLocalServiceUtil.queryResultSet(provisioningStatusQuery, provisioningParameters.size());        

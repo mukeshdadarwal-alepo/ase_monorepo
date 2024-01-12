@@ -1,11 +1,10 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberAccount;
 import com.alepo.se.crm.subscriber.service.SubscriberAccountLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -15,6 +14,7 @@ import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
@@ -68,7 +68,8 @@ public class ManageSubscriberAccountProcessor extends GenericEntityProcessor
                 logger_.debug("Payment type is updated successfully. Pyment type after update : " + subscriber.getPaymentType());
             }
             ctx.overRideOldObjectValue("oldObject", StringPool.BLANK);
-            ctx.setValue("newObject", subscriberAccount);ctx.getValue("oldObject");
+            ctx.setValue("newObject", subscriberAccount);
+            ctx.getValue("oldObject");
         }
         catch (SystemException | PortalException | AlepoRollBackException e)
         {
@@ -160,7 +161,8 @@ public class ManageSubscriberAccountProcessor extends GenericEntityProcessor
             ctx.setValue("status", subscriberAccount.getStatus());
             ctx.setValue("newObject", subscriberAccount);
         }
-        catch (SystemException | PortalException | AlepoRollBackException | IllegalAccessException | InstantiationException | InvocationTargetException | NoSuchMethodException e)
+        catch (SystemException | PortalException | AlepoRollBackException | IllegalAccessException | InstantiationException
+                | InvocationTargetException | NoSuchMethodException e)
         {
             logger_.error(e);
             logger_.debug("Fail to update Bank Account Details : " + e.getCause());
@@ -175,7 +177,7 @@ public class ManageSubscriberAccountProcessor extends GenericEntityProcessor
     private DelegateResponse verifyAccountTypeAndBankName(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
-        response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+        response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         try
         {
             String[] accountTypeList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "AccountType")

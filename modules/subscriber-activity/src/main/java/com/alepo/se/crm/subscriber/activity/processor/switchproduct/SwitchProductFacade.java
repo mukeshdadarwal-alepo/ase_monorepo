@@ -8,6 +8,7 @@ import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
 import com.alepo.se.crm.pc.model.BillingPolicy;
 import com.alepo.se.crm.pc.model.Plan;
 import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
@@ -18,6 +19,7 @@ import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.alepo.se.crm.subscriber.helper.ServiceCancelRequestExecutionOrder;
 import com.alepo.se.crm.subscriber.helper.ServiceRequestUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
@@ -30,6 +32,7 @@ import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -330,7 +333,7 @@ public class SwitchProductFacade
         SubscriberLocalServiceUtil.updateSubscriber(subscriber);
         // Setting new plan index for reading in billing
         SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-        subscriberDetail.setNewPlanIndex(destPlan.getPlanIndex().intValue());
+        subscriberDetail.setNewPlanIndex((int)destPlan.getPlanIndex());
         logger_.debug("subscriberDetail updated " + subscriberDetail);
         SubscriberDetailLocalServiceUtil.updateSubscriberDetail(subscriberDetail);
     }

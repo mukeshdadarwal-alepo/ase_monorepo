@@ -14,6 +14,7 @@ import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
@@ -22,6 +23,7 @@ import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -34,6 +36,7 @@ import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -86,7 +89,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessor
         }
         ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionName);
         List<ServicesTransactions> list = ServicesTransactionsLocalServiceUtil.getServicesTransactions(subscriber.getSubscriberIndex(),
-                serviceOptions.getServiceOptionIndex().intValue(), 2);
+                (int)serviceOptions.getServiceOptionIndex(), 2);
         Map<String, String> parameterValueMap = new ConcurrentHashMap<String, String>();
         boolean serviceAlreadyPurchased = false;
         String serviceName = ServicesLocalServiceUtil.getServices((long) serviceOptions.getServiceIndex()).getServiceName();
@@ -511,7 +514,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessor
             {
                 InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(bundledInventoryName);
                 List<InventoryRepository> inventoryItemList = InventoryRepositoryLocalServiceUtil
-                        .getSubscriberInventoryByType(users.getSubscriberIndex(), inventoryType.getInventoryTypeIndex().intValue());
+                        .getSubscriberInventoryByType(users.getSubscriberIndex(), (int)inventoryType.getInventoryTypeIndex());
                 logger_.trace("Inventory List  : " + inventoryItemList);
                 if (inventoryItemList.size() > 0)
                 {
@@ -579,7 +582,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessor
                         + "  optionName : " + optionName);
                 ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(optionName);
                 List<ServicesTransactions> list = ServicesTransactionsLocalServiceUtil.getServicesTransactions(users.getSubscriberIndex(),
-                        serviceOptions.getServiceOptionIndex().intValue(), 2);
+                        (int)serviceOptions.getServiceOptionIndex(), 2);
                 logger_.trace("list : " + list);
                 if (list.size() != 0)
                 {

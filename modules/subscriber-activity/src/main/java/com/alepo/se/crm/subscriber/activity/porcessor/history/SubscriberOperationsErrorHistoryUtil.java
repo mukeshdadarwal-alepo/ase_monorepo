@@ -7,6 +7,7 @@ import com.alepo.se.administrator.model.OperationsErrorHistory;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.OperationsErrorHistoryLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -34,6 +35,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
     private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsErrorHistoryUtil.class);
     DelegateContext ctx = new DelegateContext();
     DelegateResponse response = new DelegateResponse();
+
 
     public SubscriberOperationsErrorHistoryUtil()
     {
@@ -88,7 +90,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
                 }
                 operationsErrorHistory.setOperationComment(operatorComment.toString());
                 operationsErrorHistory.setSource(ctx.getSource());
-                if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
+                if (ctx.getUser().getScreenName().equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM))
                 {
                     operationsErrorHistory.setOperatorID(String.valueOf(ctx.getValue("subscriberId")));
                     // operationsErrorHistory.setSource(DelegateContext.SOURCE_WSRC);

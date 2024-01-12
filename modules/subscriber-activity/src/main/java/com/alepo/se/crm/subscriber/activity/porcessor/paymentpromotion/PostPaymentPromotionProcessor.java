@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.porcessor.paymentpromotion;
 
-import com.alepo.product.ase.model.impl.PaymentsImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -19,6 +18,7 @@ import com.alepo.se.crm.pc.service.PaymentPromotionPolicyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.activity.processor.utils.PostAmountHelper;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -28,6 +28,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -64,7 +65,9 @@ public class PostPaymentPromotionProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -188,7 +191,7 @@ public class PostPaymentPromotionProcessor extends RequestProcessor
         Map<String, Double> allocateedInvoiceAmountMap = null;
         boolean isPrepaidUser;
         int parentPaymentNumber = GetterUtil.getInteger((String) ctx.getStringValue("paymentNumber"));
-        Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), PaymentsImpl.class);
+        Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         isPrepaidUser = subscriber.isPrepaid();
         payment.setUserIndex(subscriber.getSubscriberIndex());
@@ -216,8 +219,11 @@ public class PostPaymentPromotionProcessor extends RequestProcessor
             payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(), "Cashback", null,
                     ctx.getValue("transactionType").toString());
         }
-        //BillingTransactions billingTransactionObj = BillingTransactionsLocalServiceUtil.addBillingTransaction(payment, 3, parentPaymentNumber);
-        //logger.debug("Billing transaction added with payment referance no : " + billingTransactionObj.getReference());
+        // BillingTransactions billingTransactionObj =
+        // BillingTransactionsLocalServiceUtil.addBillingTransaction(payment, 3,
+        // parentPaymentNumber);
+        // logger.debug("Billing transaction added with payment referance no : " +
+        // billingTransactionObj.getReference());
         SubscriberLocalServiceUtil.updateSubscriberPaymentBalance(subscriber, payment.getAmount());
         logger.info("Cashback post successfully in subscriber payment balance.");
         ctx.setValue("paymentPromotionType", "Cashback");

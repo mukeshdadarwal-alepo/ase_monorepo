@@ -2,6 +2,7 @@ package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;

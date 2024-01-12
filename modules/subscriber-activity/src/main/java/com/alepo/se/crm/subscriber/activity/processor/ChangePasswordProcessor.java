@@ -3,16 +3,15 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryValidateUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
@@ -45,7 +44,7 @@ public class ChangePasswordProcessor extends RequestProcessor
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        response.setStatusKey(operation, KEY_SUCCESS);
+        response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         try
         {
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
@@ -65,7 +64,7 @@ public class ChangePasswordProcessor extends RequestProcessor
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_OLD_PASSWORDS_DO_NOT_MATCH_ERROR);
             }
         }
-        catch (SystemException | PortalException | AlepoRollBackException | NumberFormatException e)
+        catch (SystemException | AlepoRollBackException | NumberFormatException e)
         {
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_UPDATE_PASSWORD);
         }

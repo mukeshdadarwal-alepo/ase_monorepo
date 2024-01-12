@@ -3,13 +3,11 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_OPERATION_NOT_SUPPORTED;
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUBSCRIBER_NOT_EXIST;
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -83,7 +81,7 @@ public class SubscriberActivityProcessor extends RequestProcessor
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             if (subscriber == null)
             {
-                throw new AlepoRollBackException(KEY_SUBSCRIBER_NOT_EXIST);
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_SUBSCRIBER_NOT_EXIST);
             }
             try
             {
@@ -93,15 +91,16 @@ public class SubscriberActivityProcessor extends RequestProcessor
             catch (IllegalArgumentException ex)
             {
                 logger_.error("Event not defined in SubscriberEvents");
-                throw new AlepoRollBackException(KEY_OPERATION_NOT_SUPPORTED, ctx.getOperationCode());
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_OPERATION_NOT_SUPPORTED, ctx.getOperationCode());
             }
             catch (RuntimeException ex)
             {
                 throw ex.getCause();
             }
-            if(!operation.equalsIgnoreCase("adjustBank")){
+            if (!operation.equalsIgnoreCase("adjustBank"))
+            {
                 ctx.setValue("newObject", subscriber);
-            }    
+            }
         }
         catch (AlepoCustomException e)
         {

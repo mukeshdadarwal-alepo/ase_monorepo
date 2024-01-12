@@ -10,7 +10,6 @@ import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -18,6 +17,7 @@ import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperatio
 import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.activity.processor.voucher.RefillAccountFacade;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -29,6 +29,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -192,7 +193,7 @@ public class InitiatePromotionalOfferProcessor implements Runnable
         try
         {
             ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PromotionalManager");
-            AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            AlepoRESTClient restClient = null;// TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(context.getStringValue("subscriberId"));
             SubscriberDetail subscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetails(context.getStringValue("subscriberId"));
             ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(context.getStringValue("serviceOptionName"));

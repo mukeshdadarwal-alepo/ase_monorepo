@@ -10,7 +10,6 @@ import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.model.Payments;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
 import com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.billing.BillingExecutor;
@@ -19,12 +18,14 @@ import com.alepo.se.crm.subscriber.activity.billing.BillingResponse;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -630,7 +631,8 @@ public final class BillingExecutionFactory
         try
         {
             ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PromotionalManager");
-            AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            // TODO: compilation issue resolution
+            AlepoRESTClient restClient = null;//ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(context.getStringValue("subscriberId"));
             restClient.addParameter("subscriberId", subscriber.getSubscriberId());
             restClient.addParameter("userIndex", String.valueOf(subscriber.getSubscriberIndex()));

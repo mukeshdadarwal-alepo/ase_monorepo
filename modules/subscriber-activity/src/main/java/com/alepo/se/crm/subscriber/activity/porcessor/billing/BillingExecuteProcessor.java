@@ -7,11 +7,12 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.billing.BillingResponse;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
-import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -120,10 +121,11 @@ public class BillingExecuteProcessor extends RequestProcessor
             }
             else
             {
-                if ((ctx.getOperationCode().equals(PipelineOperationsConstants.GENERATEINVOICE)
+            	//TODO : Add Constants at PipelineOperationsConstants 
+                if (/*(ctx.getOperationCode().equals(PipelineOperationsConstants.GENERATEINVOICE)
                         || ctx.getOperationCode().equals(PipelineOperationsConstants.CANCELINVOICE)
                         || ctx.getOperationCode().equals(PipelineOperationsConstants.REGENERATEINVOICE))
-                        && StringUtils.isNotBlank(billingReturnCode.getStatusMessage()))
+                        && */StringUtils.isNotBlank(billingReturnCode.getStatusMessage()))
                 {
                     response.setStatusKey(ctx.getOperationCode(), billingReturnCode.getStatusMessage());
                 }

@@ -1,6 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_TO_FAILED_RENEW_SERVICE;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -11,13 +10,16 @@ import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceBankFacade;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.DateFormat;
@@ -60,7 +62,7 @@ public class RenewServiceBanksProcessor extends RequestProcessor
             {
                 ctx.setValue("newObject", ctx.getValue(Subscriber.class.getName()));
             }
-            response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
         catch (AlepoRollBackException e)
         {

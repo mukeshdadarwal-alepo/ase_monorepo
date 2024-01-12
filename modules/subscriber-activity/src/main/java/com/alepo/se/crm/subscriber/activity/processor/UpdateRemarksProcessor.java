@@ -7,6 +7,7 @@ import com.alepo.se.crm.inventory.service.DispatchOrderLocalServiceUtil;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -14,6 +15,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -109,8 +111,8 @@ public class UpdateRemarksProcessor extends RequestProcessor
                     username += " " + user.getLastName();
                 }
                 dispatchOrder.setRemark(
-                        "Inventory for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + " credited to " + userid.getSubscriberId() + " ("
-                                + username + ") from " + affiliates.getUserIndex() + " (" + affiliates.getAffiliateName() + ").");
+                        "Inventory for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + " credited to " + userid.getSubscriberId()
+                                + " (" + username + ") from " + affiliates.getUserIndex() + " (" + affiliates.getAffiliateName() + ").");
             }
             logger_.info("Remark set for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + ": " + dispatchOrder.getRemark());
         }

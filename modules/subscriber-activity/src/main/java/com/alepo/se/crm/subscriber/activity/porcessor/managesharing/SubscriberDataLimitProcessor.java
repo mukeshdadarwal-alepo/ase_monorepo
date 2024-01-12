@@ -12,6 +12,7 @@ import com.alepo.se.crm.provisioning.facade.ExternalAPIMethodCallFacade;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
@@ -19,6 +20,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
@@ -58,7 +60,9 @@ public class SubscriberDataLimitProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -103,7 +107,9 @@ public class SubscriberDataLimitProcessor extends RequestProcessor
                         JSONObject childJson = JSONFactoryUtil.createJSONObject(sharedLimitJSONObj.getString(subscriberId));
                         String limit = childJson.getString("limit");
                         String comments = childJson.getString("comments");
-                        ExternalAPIMethodCallFacade externalAPIMethodCallFacade = new ExternalAPIMethodCallFacade("PCRF");
+                        // TODO: compilation issue resolve
+                        ExternalAPIMethodCallFacade externalAPIMethodCallFacade = null;// new
+                                                                                       // ExternalAPIMethodCallFacade("PCRF");
                         DelegateContext context = new DelegateContext();
                         context.setValue("subscriberId", subscriberId);
                         context.setValue("subscriberIndex", String.valueOf(childSubscriber.getSubscriberIndex()));

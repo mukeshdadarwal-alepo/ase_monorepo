@@ -1,10 +1,10 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import com.alepo.product.ase.model.impl.SubscriberImpl;
 import com.alepo.se.crm.provisioning.model.CorrelationIds;
 import com.alepo.se.crm.provisioning.service.CorrelationIdsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -32,7 +32,7 @@ public class FetchSubscriberByExtSystemIDProcessor extends RequestProcessor
     {
         DelegateResponse response = getNewResponseObject();
         String userIndex = StringPool.BLANK, userId = StringPool.BLANK;
-        Subscriber subscriber=new SubscriberImpl();
+        Subscriber subscriber = SubscriberLocalServiceUtil.createSubscriber(0L);
         response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         try
         {
@@ -45,8 +45,8 @@ public class FetchSubscriberByExtSystemIDProcessor extends RequestProcessor
             userIndex = (String) rowMaps[0].get("userIndex");
             userId = (String) rowMaps[0].get("userID");
             logger_.debug("fetching correlation record by userId " + userId);
-            List<Object> list = CorrelationIdsLocalServiceUtil.dynamicQuery(
-                    DynamicQueryFactoryUtil.forClass(CorrelationIds.class).add(RestrictionsFactoryUtil.eq("externalSystemId", userId)));
+            List<Object> list = CorrelationIdsLocalServiceUtil
+                    .dynamicQuery(DynamicQueryFactoryUtil.forClass(CorrelationIds.class).add(RestrictionsFactoryUtil.eq("externalSystemId", userId)));
             logger_.debug("list of correlations Id : " + list);
             if (!list.isEmpty())
             {

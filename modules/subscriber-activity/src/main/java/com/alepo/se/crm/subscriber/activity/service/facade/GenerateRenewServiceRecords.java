@@ -1,17 +1,16 @@
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
-import com.alepo.filter.hooks.UserThreadUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.utils.billing.BillingHelper;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -24,7 +23,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
-import org.apache.commons.dbcp.BasicDataSource;
 import org.apache.log4j.MDC;
 import org.springframework.util.CollectionUtils;
 
@@ -40,7 +38,6 @@ public final class GenerateRenewServiceRecords
     ExecutorService executor;
     private static long renewBanksOperationsEventIndex = 0l;
     private static String channelId = StringPool.BLANK;
-    BasicDataSource ds;
     /** The Constant COUNT_QUERY */
     private static String COUNT_QUERY = "FINALIZESUBSCRIBEREOP_COUNT";
 
@@ -50,7 +47,7 @@ public final class GenerateRenewServiceRecords
         try
         {
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(externalSystem);
-            alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
+            alepoRest = null; // TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
             executor = Executors.newFixedThreadPool(numberOfThrads);
             channelId = UserObjectThreadLocal.getObject().getUser().getScreenName();
             renewBanksOperationsEventIndex = OperationsEventLocalServiceUtil.getOperationsEvent("RenewServiceBank").getOperationsEventIndex();
@@ -102,7 +99,7 @@ public final class GenerateRenewServiceRecords
             }
             else
             {
-                Long sourceIP = CommonUtils.getInstance().convertStringIntoInt(UserThreadUtil.getInstance().getRemoteIp());
+                Long sourceIP = CommonUtils.getInstance().convertStringIntoInt(UserObjectThreadLocal.getObject().getRemoteIp());
                 String billigEndDate = getBillingDate(numberOFDayInAdvance);
                 List<Object[]> extractedList = getData(queryId, ffmJobDefiniation, limit, billigEndDate);
                 logger.debug("Total records " + extractedList.size());

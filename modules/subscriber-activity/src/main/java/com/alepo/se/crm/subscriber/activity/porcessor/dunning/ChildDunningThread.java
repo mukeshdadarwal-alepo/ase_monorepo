@@ -1,5 +1,6 @@
 package com.alepo.se.crm.subscriber.activity.porcessor.dunning;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;

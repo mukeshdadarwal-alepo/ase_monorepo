@@ -4,6 +4,7 @@
 package com.alepo.se.crm.subscriber.activity.billing.utils;
 
 import com.alepo.se.crm.subscriber.activity.billing.impl.BillingCommandLineExecutorImpl;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;

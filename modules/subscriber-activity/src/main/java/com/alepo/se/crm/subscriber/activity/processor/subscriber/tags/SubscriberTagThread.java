@@ -1,6 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.subscriber.tags;
 
-import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.provisioning.executor.ProvisioningCommandExecutor;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -13,6 +12,7 @@ import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -146,7 +146,7 @@ public class SubscriberTagThread extends Thread
         queryStr = queryStr.replace("[endIndex]", Long.toString(this.endIndex));
         queryStr = queryStr.replace("[TAGS]", tag);
         Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
-        classMap.put("userDetails", SubscriberDetailImpl.class);
+        classMap.put("userDetails", SubscriberDetail.class);
         String[] billsFilter = new String[]{};
         logger.fatal("Executing Query  : " + queryStr);
         List<SubscriberDetail> subscriberList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, billsFilter, classMap, null);

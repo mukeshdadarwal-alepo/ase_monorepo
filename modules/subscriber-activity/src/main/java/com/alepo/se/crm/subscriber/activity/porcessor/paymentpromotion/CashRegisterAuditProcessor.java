@@ -17,10 +17,12 @@ import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-import com.liferay.counter.service.persistence.CounterUtil;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
@@ -50,7 +52,9 @@ public class CashRegisterAuditProcessor extends RequestProcessor
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -70,7 +74,7 @@ public class CashRegisterAuditProcessor extends RequestProcessor
                 {
                     logger.debug("Add CashRegisterAudit");
                     CashRegisterAudit cashRegisterAudit = CashRegisterAuditLocalServiceUtil
-                            .createCashRegisterAudit(CounterUtil.increment(CashRegisterAudit.class.getName()));
+                            .createCashRegisterAudit(CounterLocalServiceUtil.increment(CashRegisterAudit.class.getName()));
                     cashRegisterAudit.setBalanceDifference(0d);
                     cashRegisterAudit.setCashRegisterId(cashRegister.getCashRegisterId());
                     cashRegisterAudit.setUpdatedBy(user.getScreenName());

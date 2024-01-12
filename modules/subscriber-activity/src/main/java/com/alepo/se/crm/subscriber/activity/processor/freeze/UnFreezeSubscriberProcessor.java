@@ -9,6 +9,7 @@ import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsExceptio
 import com.alepo.se.crm.provisioning.facade.ExternalAPIMethodCallFacade;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -20,6 +21,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -147,7 +149,10 @@ public class UnFreezeSubscriberProcessor extends RequestProcessor
         {
             logger.error(e);
             response.setStatus(operation, e);
-        }
+        } catch (AlepoCustomException e) {
+        	logger.error(e);
+            response.setStatus(operation, e);
+		}
         return response;
     }
 

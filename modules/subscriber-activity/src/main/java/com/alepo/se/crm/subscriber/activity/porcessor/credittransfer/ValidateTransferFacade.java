@@ -10,11 +10,13 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -101,7 +103,7 @@ public class ValidateTransferFacade
                     .getSubscriptionIdentifier(bankInstancesObj.getSubscriptionIdentifierIndex()).getIdentifierValue();
             if (bankType.getIsActive() == 1 && bankInstancesObj.getIsUnlimitedBank() != 1)
             {
-                parameterMap.put("bankInstanceIndex", bankInstancesObj.getBankInstanceIndex().toString());
+                parameterMap.put("bankInstanceIndex", String.valueOf(bankInstancesObj.getBankInstanceIndex()));
                 parameterMap.put("bankName", bankType.getBankName());
                 parameterMap.put("bankTypeIndex", String.valueOf(bankType.getBankTypeIndex()));
                 parameterMap.put("bankCategoryIndex", String.valueOf(bankType.getBankCategory()));

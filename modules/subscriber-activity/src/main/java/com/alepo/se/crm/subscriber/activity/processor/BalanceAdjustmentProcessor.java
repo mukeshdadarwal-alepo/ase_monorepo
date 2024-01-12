@@ -3,16 +3,16 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.billing.model.ManualBilling;
 import com.alepo.se.crm.billing.service.ManualBillingLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.Map;
 
@@ -59,7 +59,7 @@ public class BalanceAdjustmentProcessor extends RequestProcessorAbstract
             ManualBilling manualBilling = ManualBillingLocalServiceUtil.addManualBilling(subscriber.getSubscriberIndex(),
                     (ctx.getStringValue("transactionType")), ctx.getUser().getUserId(), ctx.getStringValue("description"), amount, GLCode);
             logger_.info("added manualBilling index " + manualBilling.getManualBillingIndex());
-            response.setStatusKey(operation, KEY_SUCCESS);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
             ctx.overRideOldObjectValue("glCode", GLCode);
         }
         catch (SystemException e)

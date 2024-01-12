@@ -5,8 +5,7 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
-
-import org.json.JSONObject;
+import com.liferay.portal.kernel.json.JSONObject;
 
 
 public class ListPCPackageItemListProcessor extends RequestProcessor

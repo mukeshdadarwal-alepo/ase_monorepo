@@ -6,6 +6,7 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -49,7 +50,7 @@ public class ValidateExistingGiftingPolicyProcessor extends RequestProcessor
                 logger.info("Existing Gifting Policy " + existingGiftPolicy);
                 // Check configuration parameters for add or update
                 if (configParameters.equalsIgnoreCase("add") || configParameters.equalsIgnoreCase("update")
-                        && !existingGiftPolicy.getCreditTransferPolicyIndex().equals(creditTransferPolicyIndex))
+                        && existingGiftPolicy.getCreditTransferPolicyIndex() != creditTransferPolicyIndex)
                 {
                     logger.info("Gifting Policy already exists with gifter plan index " + existingGiftPolicy.getAllowedPlanIndex()
                             + " and giftee plan index " + existingGiftPolicy.getDestPlanIndex());
