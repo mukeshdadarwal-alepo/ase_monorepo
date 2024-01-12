@@ -216,6 +216,7 @@ create table ttstandardreply (
 	ttStandardReplyIndex LONG not null primary key,
 	title VARCHAR(75) null,
 	status INTEGER,
+	ForAffiliates BOOLEAN,
 	replyText VARCHAR(75) null,
 	visibility INTEGER
 );

@@ -35,6 +35,7 @@ public class TTStandardReplySoap implements Serializable {
 		soapModel.setTtStandardReplyIndex(model.getTtStandardReplyIndex());
 		soapModel.setTitle(model.getTitle());
 		soapModel.setStatus(model.getStatus());
+		soapModel.setForAffiliates(model.isForAffiliates());
 		soapModel.setReplyText(model.getReplyText());
 		soapModel.setVisibility(model.getVisibility());
 
@@ -120,6 +121,18 @@ public class TTStandardReplySoap implements Serializable {
 		_status = status;
 	}
 
+	public boolean getForAffiliates() {
+		return _forAffiliates;
+	}
+
+	public boolean isForAffiliates() {
+		return _forAffiliates;
+	}
+
+	public void setForAffiliates(boolean forAffiliates) {
+		_forAffiliates = forAffiliates;
+	}
+
 	public String getReplyText() {
 		return _replyText;
 	}
@@ -139,6 +152,7 @@ public class TTStandardReplySoap implements Serializable {
 	private long _ttStandardReplyIndex;
 	private String _title;
 	private int _status;
+	private boolean _forAffiliates;
 	private String _replyText;
 	private int _visibility;
 

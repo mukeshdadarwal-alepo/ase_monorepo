@@ -11,7 +11,6 @@
  */
 package com.alepo.se.crm.tt.service.impl;
 
-import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.tt.exception.NoSuchEscalationJobException;
@@ -20,6 +19,7 @@ import com.alepo.se.crm.tt.model.TroubleTicketEscalationRule;
 import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
 import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.model.TroubleTicketsHistory;
+import com.alepo.se.crm.tt.model.impl.TroubleTicketsHistoryImpl;
 import com.alepo.se.crm.tt.service.EntityLocksLocalServiceUtil;
 import com.alepo.se.crm.tt.service.EscalationJobLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketEscalationRuleLocalServiceUtil;
@@ -27,17 +27,17 @@ import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsHistoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.base.TroubleTicketsLocalServiceBaseImpl;
-import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -53,6 +53,11 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.time.DateUtils;
 import org.osgi.service.component.annotations.Component;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.Subscriber;
 
 
 /**
@@ -85,7 +90,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         try
         {
             String userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
-            if (userId.equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM))
+            if (userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
             {
                 try
                 {
@@ -97,7 +102,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
                     LogFactoryUtil.getLog(this.getClass()).error(e);
                 }
             }
-            DynamicQuery subcategoryQuery = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery()
+            DynamicQuery subcategoryQuery = DynamicQueryFactoryUtil.forClass(TroubleTicketSubcategory.class)
                     .add(PropertyFactoryUtil.forName("ttCategoryIndex").eq(troubleTicket.getTtCategoryIndex()))
                     .add(PropertyFactoryUtil.forName("ttSubcategoryIndex").eq(troubleTicket.getTtSubCategoryIndex()));
             List<Object> subcategoryList = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery(subcategoryQuery);
@@ -159,7 +164,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         {
             troubleTicketSubcategory = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(troubleTicket.getTtSubCategoryIndex());
         }
-        if (!userId.equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM) || !troubleTicketSubcategory.getAssignToAffiliate())
+        if (!userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM) || !troubleTicketSubcategory.getAssignToAffiliate())
         {
             return;
         }
@@ -177,7 +182,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         long categoryIndex = ticket.getTtCategoryIndex();
         long subCategoryIndex = ticket.getTtSubCategoryIndex();
         List<TroubleTicketEscalationRule> listOfEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil
-                .getEscalationRuleByCategoryAndSubCategory(categoryIndex, subCategoryIndex);
+                .getAppropriateEscalationRuleByCategoryAndSubCategory(ticket, categoryIndex, subCategoryIndex);
         if (listOfEscalationRule != null && !CollectionUtils.isEmpty(listOfEscalationRule))
         {
             TroubleTicketEscalationRule ruleObj = listOfEscalationRule.get(0);
@@ -234,11 +239,16 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     private void updateJobByCategoryOrSubCategoryChange(TroubleTickets ticket, TroubleTickets oldticketObj)
             throws SystemException, NoSuchEscalationJobException
     {
-        if (oldticketObj.getTtCategoryIndex() != ticket.getTtCategoryIndex()
-                || oldticketObj.getTtSubCategoryIndex() != ticket.getTtSubCategoryIndex())
+        DelegateContext context = DelegateHandlerThreadLocal.getThreadObect().getContext();
+        String modifiedValues = context.getKeyparamMap().get("modifiedValues").toString();
+        boolean updateTTFlag = (modifiedValues.contains("ttSubCategoryIndex") || (modifiedValues.contains("ttCategoryIndex")))
+                && context.getOperationCode().equalsIgnoreCase("updateTroubleTicket");
+        logger.info("updateTTFlag  : " + updateTTFlag);
+        if ((oldticketObj.getTtCategoryIndex() != ticket.getTtCategoryIndex()
+                || oldticketObj.getTtSubCategoryIndex() != ticket.getTtSubCategoryIndex()) || updateTTFlag)
         {
             List<TroubleTicketEscalationRule> listOfEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil
-                    .getEscalationRuleByCategoryAndSubCategory(ticket.getTtCategoryIndex(), ticket.getTtSubCategoryIndex());
+                    .getAppropriateEscalationRuleByCategoryAndSubCategory(ticket, ticket.getTtCategoryIndex(), ticket.getTtSubCategoryIndex());
             if (listOfEscalationRule != null && !listOfEscalationRule.isEmpty())
             {
                 logger.info("Update Escalation Job With Next Escalation Rule");
@@ -266,25 +276,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
 
     public TroubleTickets getTroubleTickets(long troubleTicketIndex) throws PortalException, SystemException
     {
-        TroubleTickets ticket = super.getTroubleTickets(troubleTicketIndex);
-        try
-        {
-            DynamicQuery q = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery()
-                    .add(PropertyFactoryUtil.forName("primaryKey.troubleTicketIndex").eq(troubleTicketIndex));
-            List<Object> historyList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(q, 0, 1);
-            if (historyList == null || historyList.size() == 0)
-            {
-                TroubleTicketsHistory history = getHistory(ticket);
-                history.setHistoryDate(ticket.getCreateDate());
-                history.setUpdatedBy(ticket.getCreatedBy());
-                // TroubleTicketsHistoryLocalServiceUtil.addTroubleTicketsHistory(history);
-            }
-        }
-        catch (Exception e)
-        {
-            LogFactoryUtil.getLog(this.getClass()).error(e);
-        }
-        return ticket;
+        return super.getTroubleTickets(troubleTicketIndex);
     }
 
 
@@ -298,11 +290,13 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
             troubleTicket.setLastStatusUpdateTime(new Date());
         }
         troubleTicket.setLastModify(new Date());
-        DynamicQuery ticketDynamicQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
+        DynamicQuery ticketDynamicQuery = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
                 .add(PropertyFactoryUtil.forName("troubleTicketIndex").eq(troubleTicket.getTroubleTicketIndex()));
         List<TroubleTickets> oldTicketList = (List) TroubleTicketsLocalServiceUtil.dynamicQuery(ticketDynamicQuery);
         TroubleTickets oldticketObj = (TroubleTickets) oldTicketList.get(0).clone();
         TroubleTickets ticket = super.updateTroubleTickets(troubleTicket);
+        logger.info("oldticketObj " + oldticketObj);
+        logger.info("ticket " + ticket);
         updateEscalationJob(ticket, oldticketObj);
         TroubleTicketsHistory history = getHistory(ticket);
         TroubleTicketsHistoryLocalServiceUtil.addTroubleTicketsHistory(history);
@@ -320,7 +314,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
 
     public TroubleTicketsHistory getHistory(TroubleTickets troubleTicket)
     {
-        TroubleTicketsHistory history = TroubleTicketsHistoryLocalServiceUtil.createTroubleTicketsHistory(0L);
+        TroubleTicketsHistory history = new TroubleTicketsHistoryImpl();
         try
         {
             Map<String, Method> ticketMethod = UIHelper.getGetterMethodsFromObject(troubleTicket);
@@ -341,7 +335,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
                 }
             }
             String userId = UserObjectThreadLocal.getObject().getUser().getScreenName();
-            if (userId.equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM))
+            if (userId.equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
             {
                 try
                 {
@@ -373,7 +367,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     {
         try
         {
-            DynamicQuery query = TroubleTicketsLocalServiceUtil.dynamicQuery();
+            DynamicQuery query = DynamicQueryFactoryUtil.forClass(TroubleTickets.class);
             query.add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex));
             if (status != -1)
             {
@@ -404,7 +398,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     {
         try
         {
-            DynamicQuery query = TroubleTicketsLocalServiceUtil.dynamicQuery();
+            DynamicQuery query = DynamicQueryFactoryUtil.forClass(TroubleTickets.class);
             query.add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex));
             query.add(PropertyFactoryUtil.forName("status").ne(99));
             query.setProjection(ProjectionFactoryUtil.count("troubleTicketIndex"));

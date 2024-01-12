@@ -236,8 +236,19 @@ public class TroubleTicketEscalationRuleLocalServiceUtil {
 		return getService().getActionableDynamicQuery();
 	}
 
+	public static List<TroubleTicketEscalationRule>
+		getAppropriateEscalationRuleByCategoryAndSubCategory(
+			com.alepo.se.crm.tt.model.TroubleTickets ticket, long categoryIndex,
+			long subCategoryIndex) {
+
+		return getService().
+			getAppropriateEscalationRuleByCategoryAndSubCategory(
+				ticket, categoryIndex, subCategoryIndex);
+	}
+
 	/**
-	 * @return Escalation rule with combination of Category & Sub category and Category & any.
+	 * @return Escalation rule with combination of Category & Sub category and Category &
+	 any.
 	 * @throws SystemException
 	 */
 	public static List<TroubleTicketEscalationRule>
@@ -247,6 +258,26 @@ public class TroubleTicketEscalationRuleLocalServiceUtil {
 
 		return getService().getEscalationRuleByCategoryAndSubCategory(
 			categoryIndex, subCategoryIndex);
+	}
+
+	public static List<TroubleTicketEscalationRule>
+			getEscalationRuleByCategoryAndSubCategoryForAffiliate(
+				long categoryIndex, long subCategoryIndex)
+		throws SystemException {
+
+		return getService().
+			getEscalationRuleByCategoryAndSubCategoryForAffiliate(
+				categoryIndex, subCategoryIndex);
+	}
+
+	public static List<TroubleTicketEscalationRule>
+			getEscalationRuleByCategoryAndSubCategoryForDepartment(
+				long categoryIndex, long subCategoryIndex)
+		throws SystemException {
+
+		return getService().
+			getEscalationRuleByCategoryAndSubCategoryForDepartment(
+				categoryIndex, subCategoryIndex);
 	}
 
 	public static

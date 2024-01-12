@@ -41,11 +41,13 @@ import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.ProxyUtil;
+import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
 
 import java.lang.reflect.InvocationHandler;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
@@ -319,6 +321,12 @@ public class TTStandardReplyPersistenceImpl
 		"(ttStandardReply.title IS NULL OR ttStandardReply.title = '')";
 
 	public TTStandardReplyPersistenceImpl() {
+		Map<String, String> dbColumnNames = new HashMap<String, String>();
+
+		dbColumnNames.put("forAffiliates", "ForAffiliates");
+
+		setDBColumnNames(dbColumnNames);
+
 		setModelClass(TTStandardReply.class);
 
 		setModelImplClass(TTStandardReplyImpl.class);
@@ -808,6 +816,11 @@ public class TTStandardReplyPersistenceImpl
 	}
 
 	@Override
+	public Set<String> getBadColumnNames() {
+		return _badColumnNames;
+	}
+
+	@Override
 	protected EntityCache getEntityCache() {
 		return dummyEntityCache;
 	}
@@ -919,6 +932,9 @@ public class TTStandardReplyPersistenceImpl
 
 	private static final Log _log = LogFactoryUtil.getLog(
 		TTStandardReplyPersistenceImpl.class);
+
+	private static final Set<String> _badColumnNames = SetUtil.fromArray(
+		new String[] {"forAffiliates"});
 
 	@Override
 	protected FinderCache getFinderCache() {

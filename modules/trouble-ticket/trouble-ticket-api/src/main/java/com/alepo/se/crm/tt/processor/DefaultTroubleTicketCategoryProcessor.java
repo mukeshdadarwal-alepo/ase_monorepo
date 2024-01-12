@@ -26,17 +26,22 @@ import java.util.TreeMap;
 import org.json.JSONException;
 import org.json.JSONObject;
 import org.osgi.service.component.annotations.Component;
+
+
 /**
- * @author alepo
- * The class DefaultTroubleTicketCategoryProcessor add the default value for createTroubleTicket operation with category and subcategory.
+ * @author alepo The class DefaultTroubleTicketCategoryProcessor add the default value for
+ *         createTroubleTicket operation with category and subcategory.
  *
  */
 @Component(service = RequestProcessorAbstract.class)
 public class DefaultTroubleTicketCategoryProcessor extends RequestProcessorAbstract
 {
+
     private static Log logger_ = LogFactoryUtil.getLog(DefaultTroubleTicketCategoryProcessor.class);
     /** The default value mappings. */
     Map<String, String> defaultValueMappings = new TreeMap<String, String>(String.CASE_INSENSITIVE_ORDER);
+
+
     /**
      * @throws AlepoCustomException
      */
@@ -45,6 +50,8 @@ public class DefaultTroubleTicketCategoryProcessor extends RequestProcessorAbstr
         super(configurationParam, false);
         createValueMapping();
     }
+
+
     /**
      * Creates the value mapping.
      *
@@ -68,16 +75,20 @@ public class DefaultTroubleTicketCategoryProcessor extends RequestProcessorAbstr
             throw new AlepoCustomException(BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage(), e);
         }
     }
+
+
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo.se.workflow.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        try 
+        try
         {
             for (Map.Entry<String, String> entry : defaultValueMappings.entrySet())
             {
@@ -95,9 +106,10 @@ public class DefaultTroubleTicketCategoryProcessor extends RequestProcessorAbstr
         }
         return response;
     }
+
+
     /*
-     * (non-Javadoc)
-     * fetching default ticket and sub category and validate it
+     * (non-Javadoc) fetching default ticket and sub category and validate it
      */
     private void fetchWhatsAppTicketCategory(DelegateContext ctx) throws AlepoCustomException
     {
@@ -105,15 +117,16 @@ public class DefaultTroubleTicketCategoryProcessor extends RequestProcessorAbstr
         {
             long TTCategoryIndex = 0;
             long TTSubcategoryIndex = 0;
-            if(ctx.containsKey("TTCategoryIndex"))
+            if (ctx.containsKey("TTCategoryIndex"))
             {
                 TTCategoryIndex = GetterUtil.getLong(ctx.getValue("TTCategoryIndex").toString(), 0);
                 TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategory(TTCategoryIndex);
             }
             else
             {
-                TroubleTicketCategory  troubleTicketCategory = TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategory(ctx.getValue("TTCategoryName").toString());
-                if(troubleTicketCategory != null)
+                TroubleTicketCategory troubleTicketCategory = TroubleTicketCategoryLocalServiceUtil
+                        .getTroubleTicketCategory(ctx.getValue("TTCategoryName").toString());
+                if (troubleTicketCategory != null)
                 {
                     TTCategoryIndex = troubleTicketCategory.getTtCategoryIndex();
                     ctx.setValue("TTCategoryIndex", TTCategoryIndex);
@@ -121,15 +134,16 @@ public class DefaultTroubleTicketCategoryProcessor extends RequestProcessorAbstr
                 else
                     throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_FAILED_TO_CONVERT_COLMUN);
             }
-            if(ctx.containsKey("TTSubcategoryIndex"))
+            if (ctx.containsKey("TTSubcategoryIndex"))
             {
                 TTSubcategoryIndex = GetterUtil.getLong(ctx.getValue("TTSubcategoryIndex").toString(), 0);
                 TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(TTSubcategoryIndex);
             }
             else
             {
-                TroubleTicketSubcategory  troubleTicketSubcategory = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(ctx.getValue("TTSubcategoryName").toString());
-                if(troubleTicketSubcategory != null)
+                TroubleTicketSubcategory troubleTicketSubcategory = TroubleTicketSubcategoryLocalServiceUtil
+                        .getTroubleTicketSubcategory(ctx.getValue("TTSubcategoryName").toString());
+                if (troubleTicketSubcategory != null)
                 {
                     TTSubcategoryIndex = troubleTicketSubcategory.getTtSubcategoryIndex();
                     ctx.setValue("TTSubcategoryIndex", TTSubcategoryIndex);
@@ -137,7 +151,7 @@ public class DefaultTroubleTicketCategoryProcessor extends RequestProcessorAbstr
                 else
                     throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_FAILED_TO_CONVERT_COLMUN);
             }
-        }       
+        }
         catch (PortalException | SystemException e)
         {
             throw new AlepoCustomException(ctx.getOperationCode(), AdminErrorCodes.KEY_FAILED_TO_CONVERT_COLMUN);

@@ -63,7 +63,7 @@ public class TTStandardReplyCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(11);
+		StringBundler sb = new StringBundler(13);
 
 		sb.append("{ttStandardReplyIndex=");
 		sb.append(ttStandardReplyIndex);
@@ -71,6 +71,8 @@ public class TTStandardReplyCacheModel
 		sb.append(title);
 		sb.append(", status=");
 		sb.append(status);
+		sb.append(", forAffiliates=");
+		sb.append(forAffiliates);
 		sb.append(", replyText=");
 		sb.append(replyText);
 		sb.append(", visibility=");
@@ -94,6 +96,7 @@ public class TTStandardReplyCacheModel
 		}
 
 		ttStandardReplyImpl.setStatus(status);
+		ttStandardReplyImpl.setForAffiliates(forAffiliates);
 
 		if (replyText == null) {
 			ttStandardReplyImpl.setReplyText("");
@@ -115,6 +118,8 @@ public class TTStandardReplyCacheModel
 		title = objectInput.readUTF();
 
 		status = objectInput.readInt();
+
+		forAffiliates = objectInput.readBoolean();
 		replyText = objectInput.readUTF();
 
 		visibility = objectInput.readInt();
@@ -133,6 +138,8 @@ public class TTStandardReplyCacheModel
 
 		objectOutput.writeInt(status);
 
+		objectOutput.writeBoolean(forAffiliates);
+
 		if (replyText == null) {
 			objectOutput.writeUTF("");
 		}
@@ -146,6 +153,7 @@ public class TTStandardReplyCacheModel
 	public long ttStandardReplyIndex;
 	public String title;
 	public int status;
+	public boolean forAffiliates;
 	public String replyText;
 	public int visibility;
 

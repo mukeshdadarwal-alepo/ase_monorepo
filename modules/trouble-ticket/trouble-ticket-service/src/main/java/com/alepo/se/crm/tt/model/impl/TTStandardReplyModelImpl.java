@@ -69,8 +69,8 @@ public class TTStandardReplyModelImpl
 
 	public static final Object[][] TABLE_COLUMNS = {
 		{"ttStandardReplyIndex", Types.BIGINT}, {"title", Types.VARCHAR},
-		{"status", Types.INTEGER}, {"replyText", Types.VARCHAR},
-		{"visibility", Types.INTEGER}
+		{"status", Types.INTEGER}, {"ForAffiliates", Types.BOOLEAN},
+		{"replyText", Types.VARCHAR}, {"visibility", Types.INTEGER}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -80,12 +80,13 @@ public class TTStandardReplyModelImpl
 		TABLE_COLUMNS_MAP.put("ttStandardReplyIndex", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("title", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("status", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("ForAffiliates", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("replyText", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("visibility", Types.INTEGER);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table ttstandardreply (ttStandardReplyIndex LONG not null primary key,title VARCHAR(75) null,status INTEGER,replyText VARCHAR(75) null,visibility INTEGER)";
+		"create table ttstandardreply (ttStandardReplyIndex LONG not null primary key,title VARCHAR(75) null,status INTEGER,ForAffiliates BOOLEAN,replyText VARCHAR(75) null,visibility INTEGER)";
 
 	public static final String TABLE_SQL_DROP = "drop table ttstandardreply";
 
@@ -146,6 +147,7 @@ public class TTStandardReplyModelImpl
 		model.setTtStandardReplyIndex(soapModel.getTtStandardReplyIndex());
 		model.setTitle(soapModel.getTitle());
 		model.setStatus(soapModel.getStatus());
+		model.setForAffiliates(soapModel.isForAffiliates());
 		model.setReplyText(soapModel.getReplyText());
 		model.setVisibility(soapModel.getVisibility());
 
@@ -317,6 +319,12 @@ public class TTStandardReplyModelImpl
 			"status",
 			(BiConsumer<TTStandardReply, Integer>)TTStandardReply::setStatus);
 		attributeGetterFunctions.put(
+			"forAffiliates", TTStandardReply::getForAffiliates);
+		attributeSetterBiConsumers.put(
+			"forAffiliates",
+			(BiConsumer<TTStandardReply, Boolean>)
+				TTStandardReply::setForAffiliates);
+		attributeGetterFunctions.put(
 			"replyText", TTStandardReply::getReplyText);
 		attributeSetterBiConsumers.put(
 			"replyText",
@@ -391,6 +399,27 @@ public class TTStandardReplyModelImpl
 		}
 
 		_status = status;
+	}
+
+	@JSON
+	@Override
+	public boolean getForAffiliates() {
+		return _forAffiliates;
+	}
+
+	@JSON
+	@Override
+	public boolean isForAffiliates() {
+		return _forAffiliates;
+	}
+
+	@Override
+	public void setForAffiliates(boolean forAffiliates) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_forAffiliates = forAffiliates;
 	}
 
 	@JSON
@@ -485,6 +514,7 @@ public class TTStandardReplyModelImpl
 		ttStandardReplyImpl.setTtStandardReplyIndex(getTtStandardReplyIndex());
 		ttStandardReplyImpl.setTitle(getTitle());
 		ttStandardReplyImpl.setStatus(getStatus());
+		ttStandardReplyImpl.setForAffiliates(isForAffiliates());
 		ttStandardReplyImpl.setReplyText(getReplyText());
 		ttStandardReplyImpl.setVisibility(getVisibility());
 
@@ -578,6 +608,8 @@ public class TTStandardReplyModelImpl
 
 		ttStandardReplyCacheModel.status = getStatus();
 
+		ttStandardReplyCacheModel.forAffiliates = isForAffiliates();
+
 		ttStandardReplyCacheModel.replyText = getReplyText();
 
 		String replyText = ttStandardReplyCacheModel.replyText;
@@ -664,10 +696,13 @@ public class TTStandardReplyModelImpl
 	private long _ttStandardReplyIndex;
 	private String _title;
 	private int _status;
+	private boolean _forAffiliates;
 	private String _replyText;
 	private int _visibility;
 
 	public <T> T getColumnValue(String columnName) {
+		columnName = _attributeNames.getOrDefault(columnName, columnName);
+
 		Function<TTStandardReply, Object> function =
 			_attributeGetterFunctions.get(columnName);
 
@@ -698,8 +733,19 @@ public class TTStandardReplyModelImpl
 			"ttStandardReplyIndex", _ttStandardReplyIndex);
 		_columnOriginalValues.put("title", _title);
 		_columnOriginalValues.put("status", _status);
+		_columnOriginalValues.put("ForAffiliates", _forAffiliates);
 		_columnOriginalValues.put("replyText", _replyText);
 		_columnOriginalValues.put("visibility", _visibility);
+	}
+
+	private static final Map<String, String> _attributeNames;
+
+	static {
+		Map<String, String> attributeNames = new HashMap<>();
+
+		attributeNames.put("ForAffiliates", "forAffiliates");
+
+		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -719,9 +765,11 @@ public class TTStandardReplyModelImpl
 
 		columnBitmasks.put("status", 4L);
 
-		columnBitmasks.put("replyText", 8L);
+		columnBitmasks.put("ForAffiliates", 8L);
 
-		columnBitmasks.put("visibility", 16L);
+		columnBitmasks.put("replyText", 16L);
+
+		columnBitmasks.put("visibility", 32L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}
