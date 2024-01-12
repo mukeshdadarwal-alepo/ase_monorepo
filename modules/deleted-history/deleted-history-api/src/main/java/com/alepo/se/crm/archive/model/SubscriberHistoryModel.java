@@ -423,6 +423,27 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	public void setForceChangePassword(boolean forceChangePassword);
 
 	/**
+	 * Returns the itemized bill of this subscriber history.
+	 *
+	 * @return the itemized bill of this subscriber history
+	 */
+	public boolean getItemizedBill();
+
+	/**
+	 * Returns <code>true</code> if this subscriber history is itemized bill.
+	 *
+	 * @return <code>true</code> if this subscriber history is itemized bill; <code>false</code> otherwise
+	 */
+	public boolean isItemizedBill();
+
+	/**
+	 * Sets whether this subscriber history is itemized bill.
+	 *
+	 * @param itemizedBill the itemized bill of this subscriber history
+	 */
+	public void setItemizedBill(boolean itemizedBill);
+
+	/**
 	 * Returns the suspension end date of this subscriber history.
 	 *
 	 * @return the suspension end date of this subscriber history
@@ -870,5 +891,242 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	 * @param prorateCoefficient the prorate coefficient of this subscriber history
 	 */
 	public void setProrateCoefficient(Double prorateCoefficient);
+
+	/**
+	 * Returns the max debt of this subscriber history.
+	 *
+	 * @return the max debt of this subscriber history
+	 */
+	public long getMaxDebt();
+
+	/**
+	 * Sets the max debt of this subscriber history.
+	 *
+	 * @param maxDebt the max debt of this subscriber history
+	 */
+	public void setMaxDebt(long maxDebt);
+
+	/**
+	 * Returns the payment type of this subscriber history.
+	 *
+	 * @return the payment type of this subscriber history
+	 */
+	public int getPaymentType();
+
+	/**
+	 * Sets the payment type of this subscriber history.
+	 *
+	 * @param paymentType the payment type of this subscriber history
+	 */
+	public void setPaymentType(int paymentType);
+
+	/**
+	 * Returns the lock out reason of this subscriber history.
+	 *
+	 * @return the lock out reason of this subscriber history
+	 */
+	@AutoEscape
+	public String getLockOutReason();
+
+	/**
+	 * Sets the lock out reason of this subscriber history.
+	 *
+	 * @param lockOutReason the lock out reason of this subscriber history
+	 */
+	public void setLockOutReason(String lockOutReason);
+
+	/**
+	 * Returns the contract index of this subscriber history.
+	 *
+	 * @return the contract index of this subscriber history
+	 */
+	public long getContractIndex();
+
+	/**
+	 * Sets the contract index of this subscriber history.
+	 *
+	 * @param contractIndex the contract index of this subscriber history
+	 */
+	public void setContractIndex(long contractIndex);
+
+	/**
+	 * Returns the purchase contract date of this subscriber history.
+	 *
+	 * @return the purchase contract date of this subscriber history
+	 */
+	public Date getPurchaseContractDate();
+
+	/**
+	 * Sets the purchase contract date of this subscriber history.
+	 *
+	 * @param purchaseContractDate the purchase contract date of this subscriber history
+	 */
+	public void setPurchaseContractDate(Date purchaseContractDate);
+
+	/**
+	 * Returns the pin of this subscriber history.
+	 *
+	 * @return the pin of this subscriber history
+	 */
+	@AutoEscape
+	public String getPin();
+
+	/**
+	 * Sets the pin of this subscriber history.
+	 *
+	 * @param pin the pin of this subscriber history
+	 */
+	public void setPin(String pin);
+
+	/**
+	 * Returns the device token of this subscriber history.
+	 *
+	 * @return the device token of this subscriber history
+	 */
+	@AutoEscape
+	public String getDeviceToken();
+
+	/**
+	 * Sets the device token of this subscriber history.
+	 *
+	 * @param deviceToken the device token of this subscriber history
+	 */
+	public void setDeviceToken(String deviceToken);
+
+	/**
+	 * Returns the push notification token of this subscriber history.
+	 *
+	 * @return the push notification token of this subscriber history
+	 */
+	@AutoEscape
+	public String getPushNotificationToken();
+
+	/**
+	 * Sets the push notification token of this subscriber history.
+	 *
+	 * @param pushNotificationToken the push notification token of this subscriber history
+	 */
+	public void setPushNotificationToken(String pushNotificationToken);
+
+	/**
+	 * Returns the mautic ID of this subscriber history.
+	 *
+	 * @return the mautic ID of this subscriber history
+	 */
+	public Long getMauticId();
+
+	/**
+	 * Sets the mautic ID of this subscriber history.
+	 *
+	 * @param mauticId the mautic ID of this subscriber history
+	 */
+	public void setMauticId(Long mauticId);
+
+	/**
+	 * Returns the referral bonus notification of this subscriber history.
+	 *
+	 * @return the referral bonus notification of this subscriber history
+	 */
+	public int getReferralBonusNotification();
+
+	/**
+	 * Sets the referral bonus notification of this subscriber history.
+	 *
+	 * @param referralBonusNotification the referral bonus notification of this subscriber history
+	 */
+	public void setReferralBonusNotification(int referralBonusNotification);
+
+	/**
+	 * Returns the auto topup of this subscriber history.
+	 *
+	 * @return the auto topup of this subscriber history
+	 */
+	public int getAutoTopup();
+
+	/**
+	 * Sets the auto topup of this subscriber history.
+	 *
+	 * @param AutoTopup the auto topup of this subscriber history
+	 */
+	public void setAutoTopup(int AutoTopup);
+
+	/**
+	 * Returns the auto top associated service option of this subscriber history.
+	 *
+	 * @return the auto top associated service option of this subscriber history
+	 */
+	@AutoEscape
+	public String getAutoTopAssociatedServiceOption();
+
+	/**
+	 * Sets the auto top associated service option of this subscriber history.
+	 *
+	 * @param AutoTopAssociatedServiceOption the auto top associated service option of this subscriber history
+	 */
+	public void setAutoTopAssociatedServiceOption(
+		String AutoTopAssociatedServiceOption);
+
+	/**
+	 * Returns the frequency period of this subscriber history.
+	 *
+	 * @return the frequency period of this subscriber history
+	 */
+	public int getFrequencyPeriod();
+
+	/**
+	 * Sets the frequency period of this subscriber history.
+	 *
+	 * @param frequencyPeriod the frequency period of this subscriber history
+	 */
+	public void setFrequencyPeriod(int frequencyPeriod);
+
+	/**
+	 * Returns the frequency of this subscriber history.
+	 *
+	 * @return the frequency of this subscriber history
+	 */
+	public int getFrequency();
+
+	/**
+	 * Sets the frequency of this subscriber history.
+	 *
+	 * @param frequency the frequency of this subscriber history
+	 */
+	public void setFrequency(int frequency);
+
+	/**
+	 * Returns the next upcoming topup date of this subscriber history.
+	 *
+	 * @return the next upcoming topup date of this subscriber history
+	 */
+	public Date getNextUpcomingTopupDate();
+
+	/**
+	 * Sets the next upcoming topup date of this subscriber history.
+	 *
+	 * @param nextUpcomingTopupDate the next upcoming topup date of this subscriber history
+	 */
+	public void setNextUpcomingTopupDate(Date nextUpcomingTopupDate);
+
+	/**
+	 * Returns the is affiliate of this subscriber history.
+	 *
+	 * @return the is affiliate of this subscriber history
+	 */
+	public boolean getIsAffiliate();
+
+	/**
+	 * Returns <code>true</code> if this subscriber history is is affiliate.
+	 *
+	 * @return <code>true</code> if this subscriber history is is affiliate; <code>false</code> otherwise
+	 */
+	public boolean isIsAffiliate();
+
+	/**
+	 * Sets whether this subscriber history is is affiliate.
+	 *
+	 * @param isAffiliate the is affiliate of this subscriber history
+	 */
+	public void setIsAffiliate(boolean isAffiliate);
 
 }

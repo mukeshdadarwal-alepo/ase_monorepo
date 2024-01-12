@@ -58,6 +58,7 @@ public class SubscriberHistorySoap implements Serializable {
 		soapModel.setUsertokens(model.getUsertokens());
 		soapModel.setEnableSelfCare(model.isEnableSelfCare());
 		soapModel.setForceChangePassword(model.isForceChangePassword());
+		soapModel.setItemizedBill(model.isItemizedBill());
 		soapModel.setSuspensionEndDate(model.getSuspensionEndDate());
 		soapModel.setHotLineStatus(model.getHotLineStatus());
 		soapModel.setBarringStatus(model.getBarringStatus());
@@ -90,6 +91,24 @@ public class SubscriberHistorySoap implements Serializable {
 		soapModel.setFirstActivationDate(model.getFirstActivationDate());
 		soapModel.setLocation(model.getLocation());
 		soapModel.setProrateCoefficient(model.getProrateCoefficient());
+		soapModel.setMaxDebt(model.getMaxDebt());
+		soapModel.setPaymentType(model.getPaymentType());
+		soapModel.setLockOutReason(model.getLockOutReason());
+		soapModel.setContractIndex(model.getContractIndex());
+		soapModel.setPurchaseContractDate(model.getPurchaseContractDate());
+		soapModel.setPin(model.getPin());
+		soapModel.setDeviceToken(model.getDeviceToken());
+		soapModel.setPushNotificationToken(model.getPushNotificationToken());
+		soapModel.setMauticId(model.getMauticId());
+		soapModel.setReferralBonusNotification(
+			model.getReferralBonusNotification());
+		soapModel.setAutoTopup(model.getAutoTopup());
+		soapModel.setAutoTopAssociatedServiceOption(
+			model.getAutoTopAssociatedServiceOption());
+		soapModel.setFrequencyPeriod(model.getFrequencyPeriod());
+		soapModel.setFrequency(model.getFrequency());
+		soapModel.setNextUpcomingTopupDate(model.getNextUpcomingTopupDate());
+		soapModel.setIsAffiliate(model.isIsAffiliate());
 
 		return soapModel;
 	}
@@ -359,6 +378,18 @@ public class SubscriberHistorySoap implements Serializable {
 		_forceChangePassword = forceChangePassword;
 	}
 
+	public boolean getItemizedBill() {
+		return _itemizedBill;
+	}
+
+	public boolean isItemizedBill() {
+		return _itemizedBill;
+	}
+
+	public void setItemizedBill(boolean itemizedBill) {
+		_itemizedBill = itemizedBill;
+	}
+
 	public Date getSuspensionEndDate() {
 		return _suspensionEndDate;
 	}
@@ -609,6 +640,140 @@ public class SubscriberHistorySoap implements Serializable {
 		_prorateCoefficient = prorateCoefficient;
 	}
 
+	public long getMaxDebt() {
+		return _maxDebt;
+	}
+
+	public void setMaxDebt(long maxDebt) {
+		_maxDebt = maxDebt;
+	}
+
+	public int getPaymentType() {
+		return _paymentType;
+	}
+
+	public void setPaymentType(int paymentType) {
+		_paymentType = paymentType;
+	}
+
+	public String getLockOutReason() {
+		return _lockOutReason;
+	}
+
+	public void setLockOutReason(String lockOutReason) {
+		_lockOutReason = lockOutReason;
+	}
+
+	public long getContractIndex() {
+		return _contractIndex;
+	}
+
+	public void setContractIndex(long contractIndex) {
+		_contractIndex = contractIndex;
+	}
+
+	public Date getPurchaseContractDate() {
+		return _purchaseContractDate;
+	}
+
+	public void setPurchaseContractDate(Date purchaseContractDate) {
+		_purchaseContractDate = purchaseContractDate;
+	}
+
+	public String getPin() {
+		return _pin;
+	}
+
+	public void setPin(String pin) {
+		_pin = pin;
+	}
+
+	public String getDeviceToken() {
+		return _deviceToken;
+	}
+
+	public void setDeviceToken(String deviceToken) {
+		_deviceToken = deviceToken;
+	}
+
+	public String getPushNotificationToken() {
+		return _pushNotificationToken;
+	}
+
+	public void setPushNotificationToken(String pushNotificationToken) {
+		_pushNotificationToken = pushNotificationToken;
+	}
+
+	public Long getMauticId() {
+		return _mauticId;
+	}
+
+	public void setMauticId(Long mauticId) {
+		_mauticId = mauticId;
+	}
+
+	public int getReferralBonusNotification() {
+		return _referralBonusNotification;
+	}
+
+	public void setReferralBonusNotification(int referralBonusNotification) {
+		_referralBonusNotification = referralBonusNotification;
+	}
+
+	public int getAutoTopup() {
+		return _AutoTopup;
+	}
+
+	public void setAutoTopup(int AutoTopup) {
+		_AutoTopup = AutoTopup;
+	}
+
+	public String getAutoTopAssociatedServiceOption() {
+		return _AutoTopAssociatedServiceOption;
+	}
+
+	public void setAutoTopAssociatedServiceOption(
+		String AutoTopAssociatedServiceOption) {
+
+		_AutoTopAssociatedServiceOption = AutoTopAssociatedServiceOption;
+	}
+
+	public int getFrequencyPeriod() {
+		return _frequencyPeriod;
+	}
+
+	public void setFrequencyPeriod(int frequencyPeriod) {
+		_frequencyPeriod = frequencyPeriod;
+	}
+
+	public int getFrequency() {
+		return _frequency;
+	}
+
+	public void setFrequency(int frequency) {
+		_frequency = frequency;
+	}
+
+	public Date getNextUpcomingTopupDate() {
+		return _nextUpcomingTopupDate;
+	}
+
+	public void setNextUpcomingTopupDate(Date nextUpcomingTopupDate) {
+		_nextUpcomingTopupDate = nextUpcomingTopupDate;
+	}
+
+	public boolean getIsAffiliate() {
+		return _isAffiliate;
+	}
+
+	public boolean isIsAffiliate() {
+		return _isAffiliate;
+	}
+
+	public void setIsAffiliate(boolean isAffiliate) {
+		_isAffiliate = isAffiliate;
+	}
+
 	private Date _historyDate;
 	private long _userIndex;
 	private String _userId;
@@ -633,6 +798,7 @@ public class SubscriberHistorySoap implements Serializable {
 	private String _usertokens;
 	private boolean _enableSelfCare;
 	private boolean _forceChangePassword;
+	private boolean _itemizedBill;
 	private Date _suspensionEndDate;
 	private int _hotLineStatus;
 	private int _barringStatus;
@@ -664,5 +830,21 @@ public class SubscriberHistorySoap implements Serializable {
 	private Date _firstActivationDate;
 	private String _location;
 	private Double _prorateCoefficient;
+	private long _maxDebt;
+	private int _paymentType;
+	private String _lockOutReason;
+	private long _contractIndex;
+	private Date _purchaseContractDate;
+	private String _pin;
+	private String _deviceToken;
+	private String _pushNotificationToken;
+	private Long _mauticId;
+	private int _referralBonusNotification;
+	private int _AutoTopup;
+	private String _AutoTopAssociatedServiceOption;
+	private int _frequencyPeriod;
+	private int _frequency;
+	private Date _nextUpcomingTopupDate;
+	private boolean _isAffiliate;
 
 }

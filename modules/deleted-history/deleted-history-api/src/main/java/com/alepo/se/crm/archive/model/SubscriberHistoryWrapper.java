@@ -67,6 +67,7 @@ public class SubscriberHistoryWrapper
 		attributes.put("usertokens", getUsertokens());
 		attributes.put("enableSelfCare", isEnableSelfCare());
 		attributes.put("forceChangePassword", isForceChangePassword());
+		attributes.put("itemizedBill", isItemizedBill());
 		attributes.put("suspensionEndDate", getSuspensionEndDate());
 		attributes.put("hotLineStatus", getHotLineStatus());
 		attributes.put("barringStatus", getBarringStatus());
@@ -99,6 +100,25 @@ public class SubscriberHistoryWrapper
 		attributes.put("firstActivationDate", getFirstActivationDate());
 		attributes.put("location", getLocation());
 		attributes.put("prorateCoefficient", getProrateCoefficient());
+		attributes.put("maxDebt", getMaxDebt());
+		attributes.put("paymentType", getPaymentType());
+		attributes.put("lockOutReason", getLockOutReason());
+		attributes.put("contractIndex", getContractIndex());
+		attributes.put("purchaseContractDate", getPurchaseContractDate());
+		attributes.put("pin", getPin());
+		attributes.put("deviceToken", getDeviceToken());
+		attributes.put("pushNotificationToken", getPushNotificationToken());
+		attributes.put("mauticId", getMauticId());
+		attributes.put(
+			"referralBonusNotification", getReferralBonusNotification());
+		attributes.put("AutoTopup", getAutoTopup());
+		attributes.put(
+			"AutoTopAssociatedServiceOption",
+			getAutoTopAssociatedServiceOption());
+		attributes.put("frequencyPeriod", getFrequencyPeriod());
+		attributes.put("frequency", getFrequency());
+		attributes.put("nextUpcomingTopupDate", getNextUpcomingTopupDate());
+		attributes.put("isAffiliate", isIsAffiliate());
 
 		return attributes;
 	}
@@ -252,6 +272,12 @@ public class SubscriberHistoryWrapper
 
 		if (forceChangePassword != null) {
 			setForceChangePassword(forceChangePassword);
+		}
+
+		Boolean itemizedBill = (Boolean)attributes.get("itemizedBill");
+
+		if (itemizedBill != null) {
+			setItemizedBill(itemizedBill);
 		}
 
 		Date suspensionEndDate = (Date)attributes.get("suspensionEndDate");
@@ -442,6 +468,107 @@ public class SubscriberHistoryWrapper
 		if (prorateCoefficient != null) {
 			setProrateCoefficient(prorateCoefficient);
 		}
+
+		Long maxDebt = (Long)attributes.get("maxDebt");
+
+		if (maxDebt != null) {
+			setMaxDebt(maxDebt);
+		}
+
+		Integer paymentType = (Integer)attributes.get("paymentType");
+
+		if (paymentType != null) {
+			setPaymentType(paymentType);
+		}
+
+		String lockOutReason = (String)attributes.get("lockOutReason");
+
+		if (lockOutReason != null) {
+			setLockOutReason(lockOutReason);
+		}
+
+		Long contractIndex = (Long)attributes.get("contractIndex");
+
+		if (contractIndex != null) {
+			setContractIndex(contractIndex);
+		}
+
+		Date purchaseContractDate = (Date)attributes.get(
+			"purchaseContractDate");
+
+		if (purchaseContractDate != null) {
+			setPurchaseContractDate(purchaseContractDate);
+		}
+
+		String pin = (String)attributes.get("pin");
+
+		if (pin != null) {
+			setPin(pin);
+		}
+
+		String deviceToken = (String)attributes.get("deviceToken");
+
+		if (deviceToken != null) {
+			setDeviceToken(deviceToken);
+		}
+
+		String pushNotificationToken = (String)attributes.get(
+			"pushNotificationToken");
+
+		if (pushNotificationToken != null) {
+			setPushNotificationToken(pushNotificationToken);
+		}
+
+		Long mauticId = (Long)attributes.get("mauticId");
+
+		if (mauticId != null) {
+			setMauticId(mauticId);
+		}
+
+		Integer referralBonusNotification = (Integer)attributes.get(
+			"referralBonusNotification");
+
+		if (referralBonusNotification != null) {
+			setReferralBonusNotification(referralBonusNotification);
+		}
+
+		Integer AutoTopup = (Integer)attributes.get("AutoTopup");
+
+		if (AutoTopup != null) {
+			setAutoTopup(AutoTopup);
+		}
+
+		String AutoTopAssociatedServiceOption = (String)attributes.get(
+			"AutoTopAssociatedServiceOption");
+
+		if (AutoTopAssociatedServiceOption != null) {
+			setAutoTopAssociatedServiceOption(AutoTopAssociatedServiceOption);
+		}
+
+		Integer frequencyPeriod = (Integer)attributes.get("frequencyPeriod");
+
+		if (frequencyPeriod != null) {
+			setFrequencyPeriod(frequencyPeriod);
+		}
+
+		Integer frequency = (Integer)attributes.get("frequency");
+
+		if (frequency != null) {
+			setFrequency(frequency);
+		}
+
+		Date nextUpcomingTopupDate = (Date)attributes.get(
+			"nextUpcomingTopupDate");
+
+		if (nextUpcomingTopupDate != null) {
+			setNextUpcomingTopupDate(nextUpcomingTopupDate);
+		}
+
+		Boolean isAffiliate = (Boolean)attributes.get("isAffiliate");
+
+		if (isAffiliate != null) {
+			setIsAffiliate(isAffiliate);
+		}
 	}
 
 	/**
@@ -462,6 +589,26 @@ public class SubscriberHistoryWrapper
 	@Override
 	public Date getAccountStatusDate() {
 		return model.getAccountStatusDate();
+	}
+
+	/**
+	 * Returns the auto top associated service option of this subscriber history.
+	 *
+	 * @return the auto top associated service option of this subscriber history
+	 */
+	@Override
+	public String getAutoTopAssociatedServiceOption() {
+		return model.getAutoTopAssociatedServiceOption();
+	}
+
+	/**
+	 * Returns the auto topup of this subscriber history.
+	 *
+	 * @return the auto topup of this subscriber history
+	 */
+	@Override
+	public int getAutoTopup() {
+		return model.getAutoTopup();
 	}
 
 	/**
@@ -502,6 +649,16 @@ public class SubscriberHistoryWrapper
 	@Override
 	public int getBillingPolicyIndex() {
 		return model.getBillingPolicyIndex();
+	}
+
+	/**
+	 * Returns the contract index of this subscriber history.
+	 *
+	 * @return the contract index of this subscriber history
+	 */
+	@Override
+	public long getContractIndex() {
+		return model.getContractIndex();
 	}
 
 	/**
@@ -685,6 +842,16 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Returns the device token of this subscriber history.
+	 *
+	 * @return the device token of this subscriber history
+	 */
+	@Override
+	public String getDeviceToken() {
+		return model.getDeviceToken();
+	}
+
+	/**
 	 * Returns the discount policy index of this subscriber history.
 	 *
 	 * @return the discount policy index of this subscriber history
@@ -735,6 +902,26 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Returns the frequency of this subscriber history.
+	 *
+	 * @return the frequency of this subscriber history
+	 */
+	@Override
+	public int getFrequency() {
+		return model.getFrequency();
+	}
+
+	/**
+	 * Returns the frequency period of this subscriber history.
+	 *
+	 * @return the frequency period of this subscriber history
+	 */
+	@Override
+	public int getFrequencyPeriod() {
+		return model.getFrequencyPeriod();
+	}
+
+	/**
 	 * Returns the grace period days of this subscriber history.
 	 *
 	 * @return the grace period days of this subscriber history
@@ -772,6 +959,26 @@ public class SubscriberHistoryWrapper
 	@Override
 	public int getHotLineStatus() {
 		return model.getHotLineStatus();
+	}
+
+	/**
+	 * Returns the is affiliate of this subscriber history.
+	 *
+	 * @return the is affiliate of this subscriber history
+	 */
+	@Override
+	public boolean getIsAffiliate() {
+		return model.getIsAffiliate();
+	}
+
+	/**
+	 * Returns the itemized bill of this subscriber history.
+	 *
+	 * @return the itemized bill of this subscriber history
+	 */
+	@Override
+	public boolean getItemizedBill() {
+		return model.getItemizedBill();
 	}
 
 	/**
@@ -825,6 +1032,16 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Returns the lock out reason of this subscriber history.
+	 *
+	 * @return the lock out reason of this subscriber history
+	 */
+	@Override
+	public String getLockOutReason() {
+		return model.getLockOutReason();
+	}
+
+	/**
 	 * Returns the lockout time of this subscriber history.
 	 *
 	 * @return the lockout time of this subscriber history
@@ -832,6 +1049,36 @@ public class SubscriberHistoryWrapper
 	@Override
 	public Date getLockoutTime() {
 		return model.getLockoutTime();
+	}
+
+	/**
+	 * Returns the mautic ID of this subscriber history.
+	 *
+	 * @return the mautic ID of this subscriber history
+	 */
+	@Override
+	public Long getMauticId() {
+		return model.getMauticId();
+	}
+
+	/**
+	 * Returns the max debt of this subscriber history.
+	 *
+	 * @return the max debt of this subscriber history
+	 */
+	@Override
+	public long getMaxDebt() {
+		return model.getMaxDebt();
+	}
+
+	/**
+	 * Returns the next upcoming topup date of this subscriber history.
+	 *
+	 * @return the next upcoming topup date of this subscriber history
+	 */
+	@Override
+	public Date getNextUpcomingTopupDate() {
+		return model.getNextUpcomingTopupDate();
 	}
 
 	/**
@@ -865,6 +1112,26 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Returns the payment type of this subscriber history.
+	 *
+	 * @return the payment type of this subscriber history
+	 */
+	@Override
+	public int getPaymentType() {
+		return model.getPaymentType();
+	}
+
+	/**
+	 * Returns the pin of this subscriber history.
+	 *
+	 * @return the pin of this subscriber history
+	 */
+	@Override
+	public String getPin() {
+		return model.getPin();
+	}
+
+	/**
 	 * Returns the plan index of this subscriber history.
 	 *
 	 * @return the plan index of this subscriber history
@@ -895,6 +1162,26 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Returns the purchase contract date of this subscriber history.
+	 *
+	 * @return the purchase contract date of this subscriber history
+	 */
+	@Override
+	public Date getPurchaseContractDate() {
+		return model.getPurchaseContractDate();
+	}
+
+	/**
+	 * Returns the push notification token of this subscriber history.
+	 *
+	 * @return the push notification token of this subscriber history
+	 */
+	@Override
+	public String getPushNotificationToken() {
+		return model.getPushNotificationToken();
+	}
+
+	/**
 	 * Returns the rating tokens of this subscriber history.
 	 *
 	 * @return the rating tokens of this subscriber history
@@ -902,6 +1189,16 @@ public class SubscriberHistoryWrapper
 	@Override
 	public String getRatingTokens() {
 		return model.getRatingTokens();
+	}
+
+	/**
+	 * Returns the referral bonus notification of this subscriber history.
+	 *
+	 * @return the referral bonus notification of this subscriber history
+	 */
+	@Override
+	public int getReferralBonusNotification() {
+		return model.getReferralBonusNotification();
 	}
 
 	/**
@@ -1025,6 +1322,26 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Returns <code>true</code> if this subscriber history is is affiliate.
+	 *
+	 * @return <code>true</code> if this subscriber history is is affiliate; <code>false</code> otherwise
+	 */
+	@Override
+	public boolean isIsAffiliate() {
+		return model.isIsAffiliate();
+	}
+
+	/**
+	 * Returns <code>true</code> if this subscriber history is itemized bill.
+	 *
+	 * @return <code>true</code> if this subscriber history is itemized bill; <code>false</code> otherwise
+	 */
+	@Override
+	public boolean isItemizedBill() {
+		return model.isItemizedBill();
+	}
+
+	/**
 	 * Returns <code>true</code> if this subscriber history is lockout.
 	 *
 	 * @return <code>true</code> if this subscriber history is lockout; <code>false</code> otherwise
@@ -1070,6 +1387,28 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Sets the auto top associated service option of this subscriber history.
+	 *
+	 * @param AutoTopAssociatedServiceOption the auto top associated service option of this subscriber history
+	 */
+	@Override
+	public void setAutoTopAssociatedServiceOption(
+		String AutoTopAssociatedServiceOption) {
+
+		model.setAutoTopAssociatedServiceOption(AutoTopAssociatedServiceOption);
+	}
+
+	/**
+	 * Sets the auto topup of this subscriber history.
+	 *
+	 * @param AutoTopup the auto topup of this subscriber history
+	 */
+	@Override
+	public void setAutoTopup(int AutoTopup) {
+		model.setAutoTopup(AutoTopup);
+	}
+
+	/**
 	 * Sets the balance trigger thresholds dn of this subscriber history.
 	 *
 	 * @param balanceTriggerThresholdsDn the balance trigger thresholds dn of this subscriber history
@@ -1109,6 +1448,16 @@ public class SubscriberHistoryWrapper
 	@Override
 	public void setBillingPolicyIndex(int billingPolicyIndex) {
 		model.setBillingPolicyIndex(billingPolicyIndex);
+	}
+
+	/**
+	 * Sets the contract index of this subscriber history.
+	 *
+	 * @param contractIndex the contract index of this subscriber history
+	 */
+	@Override
+	public void setContractIndex(long contractIndex) {
+		model.setContractIndex(contractIndex);
 	}
 
 	/**
@@ -1292,6 +1641,16 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Sets the device token of this subscriber history.
+	 *
+	 * @param deviceToken the device token of this subscriber history
+	 */
+	@Override
+	public void setDeviceToken(String deviceToken) {
+		model.setDeviceToken(deviceToken);
+	}
+
+	/**
 	 * Sets the discount policy index of this subscriber history.
 	 *
 	 * @param discountPolicyIndex the discount policy index of this subscriber history
@@ -1342,6 +1701,26 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Sets the frequency of this subscriber history.
+	 *
+	 * @param frequency the frequency of this subscriber history
+	 */
+	@Override
+	public void setFrequency(int frequency) {
+		model.setFrequency(frequency);
+	}
+
+	/**
+	 * Sets the frequency period of this subscriber history.
+	 *
+	 * @param frequencyPeriod the frequency period of this subscriber history
+	 */
+	@Override
+	public void setFrequencyPeriod(int frequencyPeriod) {
+		model.setFrequencyPeriod(frequencyPeriod);
+	}
+
+	/**
 	 * Sets the grace period days of this subscriber history.
 	 *
 	 * @param gracePeriodDays the grace period days of this subscriber history
@@ -1379,6 +1758,26 @@ public class SubscriberHistoryWrapper
 	@Override
 	public void setHotLineStatus(int hotLineStatus) {
 		model.setHotLineStatus(hotLineStatus);
+	}
+
+	/**
+	 * Sets whether this subscriber history is is affiliate.
+	 *
+	 * @param isAffiliate the is affiliate of this subscriber history
+	 */
+	@Override
+	public void setIsAffiliate(boolean isAffiliate) {
+		model.setIsAffiliate(isAffiliate);
+	}
+
+	/**
+	 * Sets whether this subscriber history is itemized bill.
+	 *
+	 * @param itemizedBill the itemized bill of this subscriber history
+	 */
+	@Override
+	public void setItemizedBill(boolean itemizedBill) {
+		model.setItemizedBill(itemizedBill);
 	}
 
 	/**
@@ -1432,6 +1831,16 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Sets the lock out reason of this subscriber history.
+	 *
+	 * @param lockOutReason the lock out reason of this subscriber history
+	 */
+	@Override
+	public void setLockOutReason(String lockOutReason) {
+		model.setLockOutReason(lockOutReason);
+	}
+
+	/**
 	 * Sets the lockout time of this subscriber history.
 	 *
 	 * @param lockoutTime the lockout time of this subscriber history
@@ -1439,6 +1848,36 @@ public class SubscriberHistoryWrapper
 	@Override
 	public void setLockoutTime(Date lockoutTime) {
 		model.setLockoutTime(lockoutTime);
+	}
+
+	/**
+	 * Sets the mautic ID of this subscriber history.
+	 *
+	 * @param mauticId the mautic ID of this subscriber history
+	 */
+	@Override
+	public void setMauticId(Long mauticId) {
+		model.setMauticId(mauticId);
+	}
+
+	/**
+	 * Sets the max debt of this subscriber history.
+	 *
+	 * @param maxDebt the max debt of this subscriber history
+	 */
+	@Override
+	public void setMaxDebt(long maxDebt) {
+		model.setMaxDebt(maxDebt);
+	}
+
+	/**
+	 * Sets the next upcoming topup date of this subscriber history.
+	 *
+	 * @param nextUpcomingTopupDate the next upcoming topup date of this subscriber history
+	 */
+	@Override
+	public void setNextUpcomingTopupDate(Date nextUpcomingTopupDate) {
+		model.setNextUpcomingTopupDate(nextUpcomingTopupDate);
 	}
 
 	/**
@@ -1472,6 +1911,26 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Sets the payment type of this subscriber history.
+	 *
+	 * @param paymentType the payment type of this subscriber history
+	 */
+	@Override
+	public void setPaymentType(int paymentType) {
+		model.setPaymentType(paymentType);
+	}
+
+	/**
+	 * Sets the pin of this subscriber history.
+	 *
+	 * @param pin the pin of this subscriber history
+	 */
+	@Override
+	public void setPin(String pin) {
+		model.setPin(pin);
+	}
+
+	/**
 	 * Sets the plan index of this subscriber history.
 	 *
 	 * @param planIndex the plan index of this subscriber history
@@ -1502,6 +1961,26 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Sets the purchase contract date of this subscriber history.
+	 *
+	 * @param purchaseContractDate the purchase contract date of this subscriber history
+	 */
+	@Override
+	public void setPurchaseContractDate(Date purchaseContractDate) {
+		model.setPurchaseContractDate(purchaseContractDate);
+	}
+
+	/**
+	 * Sets the push notification token of this subscriber history.
+	 *
+	 * @param pushNotificationToken the push notification token of this subscriber history
+	 */
+	@Override
+	public void setPushNotificationToken(String pushNotificationToken) {
+		model.setPushNotificationToken(pushNotificationToken);
+	}
+
+	/**
 	 * Sets the rating tokens of this subscriber history.
 	 *
 	 * @param ratingTokens the rating tokens of this subscriber history
@@ -1509,6 +1988,16 @@ public class SubscriberHistoryWrapper
 	@Override
 	public void setRatingTokens(String ratingTokens) {
 		model.setRatingTokens(ratingTokens);
+	}
+
+	/**
+	 * Sets the referral bonus notification of this subscriber history.
+	 *
+	 * @param referralBonusNotification the referral bonus notification of this subscriber history
+	 */
+	@Override
+	public void setReferralBonusNotification(int referralBonusNotification) {
+		model.setReferralBonusNotification(referralBonusNotification);
 	}
 
 	/**

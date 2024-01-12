@@ -104,7 +104,15 @@ create table userdetailshistory (
 	customDate2 DATE null,
 	customDate3 DATE null,
 	customDate4 DATE null,
-	customDate5 DATE null
+	customDate5 DATE null,
+	ShippingAddress1 VARCHAR(75) null,
+	ShippingAddress2 VARCHAR(75) null,
+	ShippingCity VARCHAR(75) null,
+	ShippingState VARCHAR(75) null,
+	ShippingCountry VARCHAR(75) null,
+	ShippingZip VARCHAR(75) null,
+	tags VARCHAR(75) null,
+	UserSubCategory VARCHAR(75) null
 );
 
 create table usershistory (
@@ -132,6 +140,7 @@ create table usershistory (
 	Usertokens VARCHAR(75) null,
 	enableSelfCare BOOLEAN,
 	forceChangePassword BOOLEAN,
+	itemizedBill BOOLEAN,
 	SuspensionEndDate DATE null,
 	HotLineStatus INTEGER,
 	BarringStatus INTEGER,
@@ -162,5 +171,21 @@ create table usershistory (
 	AccountStatusDate DATE null,
 	FirstActivationDate DATE null,
 	Location VARCHAR(75) null,
-	ProrateCoefficient DOUBLE
+	ProrateCoefficient DOUBLE,
+	MaxDebt LONG,
+	PaymentType INTEGER,
+	LockOutReason VARCHAR(75) null,
+	ContractIndex LONG,
+	PurchaseContractDate DATE null,
+	pin VARCHAR(75) null,
+	deviceToken VARCHAR(75) null,
+	PushNotificationToken VARCHAR(75) null,
+	MauticId LONG,
+	ReferralBonusNotification INTEGER,
+	AutoTopup INTEGER,
+	AutoTopAssociatedServiceOption VARCHAR(75) null,
+	FrequencyPeriod INTEGER,
+	Frequency INTEGER,
+	NextUpcomingTopupDate DATE null,
+	isAffiliate BOOLEAN
 );
