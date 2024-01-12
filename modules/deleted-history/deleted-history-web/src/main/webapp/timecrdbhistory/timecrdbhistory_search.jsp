@@ -1,10 +1,10 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
+
 
 <%@ include file="../init.jsp"%>
 
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/advanced_search.js?t=2"></script>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/advanced_search.js?t=2"></script>
 <style>
 #userIdCheck,#typeCheck,#USER__SCREENNAME{
 	width: 50px;

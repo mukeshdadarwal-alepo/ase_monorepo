@@ -4,13 +4,13 @@
 	String recId = (String) request.getParameter("recId");
 	SubscriberHistory usersHistoryObject = null;
 	SubscriberDetailHistory userDetailsHistoryObject = null;
-	DynamicQuery userHistoryQuery = DynamicQueryFactoryUtil.forClass(SubscriberHistory.class).add(
+	DynamicQuery userHistoryQuery = SubscriberHistoryLocalServiceUtil.dynamicQuery().add(
 	        PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<SubscriberHistory> usershistoryList = (List)SubscriberHistoryLocalServiceUtil.dynamicQuery(userHistoryQuery);
 	for (Object object : usershistoryList) {
 	    usersHistoryObject = (SubscriberHistory) object;
 	}
-	DynamicQuery userDetailsHistoryQuery = DynamicQueryFactoryUtil.forClass(SubscriberDetailHistory.class).add(
+	DynamicQuery userDetailsHistoryQuery = SubscriberDetailHistoryLocalServiceUtil.dynamicQuery().add(
 	        PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<SubscriberDetailHistory> userDetailshistoryList = (List)SubscriberDetailHistoryLocalServiceUtil.dynamicQuery(userDetailsHistoryQuery);
 	for (Object object : userDetailshistoryList) {
@@ -19,9 +19,9 @@
 	
 	String updatePage = request.getParameter("UpdatePage");
 	
-	PortletURL updateUrl = renderResponse.createRenderURL();
+	PortletURL updateUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	updateUrl.setWindowState(LiferayWindowState.POP_UP);
-	updateUrl.setParameter("struts_action", "/ase/customerview_action");
+	updateUrl.setParameter("mvcPath", "/ase/customerview_action");
 	updateUrl.setParameter("CMD", "edit");
 	updateUrl.setParameter("recId",recId);
 	

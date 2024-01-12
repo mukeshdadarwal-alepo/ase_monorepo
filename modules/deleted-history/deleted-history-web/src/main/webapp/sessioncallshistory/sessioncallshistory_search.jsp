@@ -1,6 +1,6 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
 
 <%
 	String userId="";
@@ -115,7 +115,7 @@ jQuery(document).ready(function() {
 	<br/>
 	<hr>
 	<br/>
-	<input id="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAccountingSummaryLog.fnDraw(true); return false;"/>
-	<input id="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchsessionCalls');oTableAccountingSummaryLog.fnDraw(true);"/>
+	<input id="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableAccountingSummaryLog.draw(true); return false;"/>
+	<input id="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchsessionCalls');oTableAccountingSummaryLog.draw(true);"/>
 	<input class="hide-search" TYPE="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onClick="toggleSearch('#searchsessionCalls','#alepo-accountingSummarylog-list');" />
 </form>

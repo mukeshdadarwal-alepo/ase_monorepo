@@ -1,13 +1,13 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
+
+
+
+
 <%	
 	Log logger=LogFactoryUtil.getLog("customFields.jsp");
 	String recId = (String) request.getParameter("recId");
 	SubscriberDetailHistory userDetailsHistoryObject = null;
-	DynamicQuery userDetailsHistoryObjectHistoryQuery = DynamicQueryFactoryUtil.forClass(SubscriberDetailHistory.class).add(
+	DynamicQuery userDetailsHistoryObjectHistoryQuery = SubscriberDetailHistoryLocalServiceUtil.dynamicQuery().add(
 	        PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<SubscriberDetailHistory> userDetailsHistoryObjecthistoryList = (List)SubscriberDetailHistoryLocalServiceUtil.dynamicQuery(userDetailsHistoryObjectHistoryQuery);
 	for (Object object : userDetailsHistoryObjecthistoryList) {
@@ -16,7 +16,7 @@
 	
 	logger.info("loading customFields page--------recId---------:::" +recId);
 	
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	actionURL.setParameter("CMD", "updateCustomFields");
 	actionURL.setParameter("ENTITY", SubscriberHistory.class.getName());
 %>
@@ -45,8 +45,8 @@
 	});
 	});
 </script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/custom.js"></script>
-<link href="<%=ctxPath%>/html/css/custom.css?14" rel="stylesheet" type="text/css" />	
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/custom.js"></script>
+<link href="<%=ctxPath%>/css/custom.css?14" rel="stylesheet" type="text/css" />	
 <div class="customtabs crudform">
 <form id="customFields-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 <fieldset>

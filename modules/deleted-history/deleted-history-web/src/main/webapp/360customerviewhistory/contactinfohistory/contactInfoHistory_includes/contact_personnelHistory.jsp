@@ -1,13 +1,13 @@
-<%@page import="com.alepo.product.ase.service.SubscriberLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.SubscriberDetailHistory"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.util.PropsValues"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.util.LocaleUtil"%>
 
 
-<%@page import="javax.portlet.PortletURL"%>
+
+
+
+
+
+
+
+
 <style type="text/css">
 .personneldetails-fm input[type="text"],input[type="password"] {
 	width: 185px;
@@ -198,7 +198,7 @@
 		$(document).ready(function() {	
 		// script to show readonly form
 			jQuery(".changeBut").click(function(){
-					popup('<liferay-ui:message key="PERSONNEL_DETAILS"/>','<%=updateUrl%>');			
+					modalPopup('<liferay-ui:message key="PERSONNEL_DETAILS"/>','<%=updateUrl%>');			
 			});
 			$("#personneldetails-fm<%=updatePage%> input,#personneldetails-fm<%=updatePage%> textarea").each(function(){
 				jQuery(this).attr('readonly','readonly');			

@@ -1,26 +1,26 @@
-<%@page import="javax.portlet.PortletRequest"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
 
-<%@page import="com.alepo.product.ase.service.BankInstancesLocalServiceUtil"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.delegate.handler.DelegateResponse"%>
-<%@page import="com.alepo.delegate.handler.DelegateContext"%>
-<%@page import="com.alepo.delegate.handler.DelegateHandler"%>
 
-<%@page import="java.text.SimpleDateFormat"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="java.util.Date"%>
-<%@page import="java.util.List"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.alepo.product.ase.service.BankInstancesHistoryLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.BankInstancesHistory"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%@include file="banktypes.js.jsp" %>
 
@@ -80,8 +80,8 @@ function getIndex(columns,column,index){
 								{"sName" : "table.bi.bankInstanceIndex", "bVisible": false, "bSortable": false , "aTargets": [<%=countColumn++%>]},<%countColumns++;%>
 								{"sName" : "table.bt.isSharedBank", "bVisible": true, "bSortable": false , "aTargets": [<%=countColumn++%>],
 									"fnRender": function ( oObj ) {
-										if(oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',1)] == 1) {
-											return '<img src="<%=ctxPath%>/html/images/group.png" />';
+										if(row[getIndex('<%=countColumns%>','<%=countColumn%>',1)] == 1) {
+											return '<img src="<%=ctxPath%>/images/group.png" />';
 										} else {
 											return '';
 										}
@@ -91,14 +91,14 @@ function getIndex(columns,column,index){
 								{"sName" : "table.bt.bankCategory", "bVisible": false, "bSortable": false , "aTargets": [<%=countColumn++%>]},<%countColumns++;%>
 								{"sName" : "table.bi.balance", "bVisible": true, "bSortable": false , "aTargets": [<%=countColumn++%>],
 									"fnRender": function ( oObj ) {
-										if((oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',7)] != null) || (oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',7)] != "")) {
-											if(oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',7)] == "0") {
+										if((row[getIndex('<%=countColumns%>','<%=countColumn%>',7)] != null) || (row[getIndex('<%=countColumns%>','<%=countColumn%>',7)] != "")) {
+											if(row[getIndex('<%=countColumns%>','<%=countColumn%>',7)] == "0") {
 												var isNegative = false;
-												if((oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',4)] != null) || (oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',4)] != "") || (oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',4)] != 0)) {
+												if((row[getIndex('<%=countColumns%>','<%=countColumn%>',4)] != null) || (row[getIndex('<%=countColumns%>','<%=countColumn%>',4)] != "") || (row[getIndex('<%=countColumns%>','<%=countColumn%>',4)] != 0)) {
 													var convertedValue = "";
 													var objValue = 0;
-													var categoryValue = getCategoryValue(oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',3)]);
-													objValue = parseFloat(oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',4)]);
+													var categoryValue = getCategoryValue(row[getIndex('<%=countColumns%>','<%=countColumn%>',3)]);
+													objValue = parseFloat(row[getIndex('<%=countColumns%>','<%=countColumn%>',4)]);
 													if(parseFloat(objValue) < 0) {
 														isNegative = true;
 														objValue = parseFloat(objValue) * (-1);
@@ -113,7 +113,7 @@ function getIndex(columns,column,index){
 												} else {
 													return "0";
 												}
-											} else if (oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',7)] == "1"){
+											} else if (row[getIndex('<%=countColumns%>','<%=countColumn%>',7)] == "1"){
 												return "Unlimited";
 											}
 										} else {
@@ -123,14 +123,14 @@ function getIndex(columns,column,index){
 								},<%countColumns++;%>	
 								{"sName" : "table.bi.accumulatedusage", "bVisible": true, "bSortable": false , "aTargets": [<%=countColumn++%>],
 									"fnRender": function ( oObj ) {
-										if((oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',7)] != null) || (oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',7)] != "")) {
-											if(oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',7)] == "0") {
+										if((row[getIndex('<%=countColumns%>','<%=countColumn%>',7)] != null) || (row[getIndex('<%=countColumns%>','<%=countColumn%>',7)] != "")) {
+											if(row[getIndex('<%=countColumns%>','<%=countColumn%>',7)] == "0") {
 												var isNegative = false;
-												if((oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',5)] != null) || (oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',5)] != "") || (oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',5)] != 0)) {
+												if((row[getIndex('<%=countColumns%>','<%=countColumn%>',5)] != null) || (row[getIndex('<%=countColumns%>','<%=countColumn%>',5)] != "") || (row[getIndex('<%=countColumns%>','<%=countColumn%>',5)] != 0)) {
 													var convertedValue = "";
 													var objValue = 0;
-													var categoryValue = getCategoryValue(oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',3)]);
-													objValue = parseFloat(oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',5)]);
+													var categoryValue = getCategoryValue(row[getIndex('<%=countColumns%>','<%=countColumn%>',3)]);
+													objValue = parseFloat(row[getIndex('<%=countColumns%>','<%=countColumn%>',5)]);
 													if(parseFloat(objValue) < 0) {
 														isNegative = true;
 														objValue = parseFloat(objValue) * (-1);
@@ -145,7 +145,7 @@ function getIndex(columns,column,index){
 												} else {
 													return "0";
 												}
-											} else if (oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',7)] == "1"){
+											} else if (row[getIndex('<%=countColumns%>','<%=countColumn%>',7)] == "1"){
 												return "Unlimited";
 											}
 										} else {
@@ -155,7 +155,7 @@ function getIndex(columns,column,index){
 								},<%countColumns++;%>
 								{"sName" : "[d]table.bi.validityDate", "bVisible": true, "bSortable": false , "aTargets": [<%=countColumn++%>],
 									"fnRender": function ( oObj ) {
-									 	return toDateTimeFormat((oObj.aData[getIndex('<%=countColumns%>','<%=countColumn%>',6)]));
+									 	return toDateTimeFormat((row[getIndex('<%=countColumns%>','<%=countColumn%>',6)]));
 									}
 								},<%countColumns++;%>
 								{"sName" : "table.bi.isUnlimitedBank", "bVisible": false, "bSortable": true , "aTargets": [<%=countColumn++%>]}<%countColumns++;%>

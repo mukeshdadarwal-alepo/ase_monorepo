@@ -1,4 +1,4 @@
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
 <%@ include file="../init.jsp" %>
 <script>	
 	var oTablePaymentsHistory;
@@ -36,19 +36,19 @@
 								{"sName" : "table.a.paymentNumber", "bVisible": false, "bSortable": true,  "aTargets": [0]},
 								{"sName" : "[d]table.a.historydate", "bVisible": true, "bSortable": true,  "aTargets": [1],
 									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[1]);
+										return toDateTimeFormat(row[1]);
 									}
 								},
 								{"sName" : "table.b.UserId", "bVisible": true, "bSortable": true,  "aTargets": [2]},
 								{"sName" : "[d]table.a.createDate" , "bVisible": true, "bSortable": true,  "aTargets": [3],
 									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[3]);
+										return toDateTimeFormat(row[3]);
 									}
 								
 								},
 								{"sName" : "table.ud.firstName" ,"bVisible": true, "bSortable": true,  "aTargets": [4],
 								"fnRender": function ( oObj ) {
-										return oObj.aData[4] + " " + oObj.aData[5];
+										return row[4] + " " + row[5];
 									}},
 								{"sName" : "table.ud.lastName" ,"bVisible": false, "bSortable": true,  "aTargets": [5]},
 								{"sName" : "table.a.amount", "bVisible": true, "bSortable": true,  "aTargets": [6]},

@@ -1,8 +1,8 @@
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
+
+
+
 
 <%@ include file="../init.jsp" %>
 
@@ -19,7 +19,7 @@
 		String pName = "customerviewhistory_WAR_deletedhistory5231";
 		PortletURL pURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pURL.setWindowState(WindowState.NORMAL);
-		pURL.setParameter("struts_action", "/history/customerviewhistory_action");
+		pURL.setParameter("mvcPath", "/history/customerviewhistory_action");
 		pURL.setParameter("CMD", "view");
 		String currentTime = String.valueOf(System.currentTimeMillis());
 	%>
@@ -70,18 +70,18 @@
 			"aoColumnDefs": [
 								{"sName" : "table.Users.UserID", "bVisible": true, "bSortable": true ,"aTargets": [0],
 								    "fnRender": function ( oObj ) {									
-										return renderURL(oObj.aData[0], oObj.aData[6]) ;
+										return renderURL(row[0], row[6]) ;
 									}
 								},
 								{"sName" : "[d]table.Users.HistoryDate", "bVisible": true, "bSortable": true,  "aTargets": [1],
 									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[1]);
+										return toDateTimeFormat(row[1]);
 									}
 								
 								},
 								{"sName" : "table.UserDetails.FirstName", "bVisible": true, "bSortable": true,  "aTargets": [2],
 									"fnRender": function ( oObj ) {
-										return oObj.aData[2] +" " + oObj.aData[4];
+										return row[2] +" " + row[4];
 									}
 								},
 								

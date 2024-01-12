@@ -1,7 +1,7 @@
-<%@page import="com.alepo.util.tools.ajax.GenericAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
+
+
+
+
 <%
 	Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
 	
@@ -18,7 +18,7 @@
 <%
 	Map<String, String> banksMap  = new HashMap<String, String>();
 	Map<String, String> banksCategoryMap1  = new HashMap<String, String>();
-	DynamicQuery Bankquery = DynamicQueryFactoryUtil.forClass(BankTypes.class);
+	DynamicQuery Bankquery = BankTypesLocalServiceUtil.dynamicQuery();
 	List<BankTypes> bankTypesList = (List) BankTypesLocalServiceUtil.dynamicQuery(Bankquery);
      	for (BankTypes bankTypes : bankTypesList)
      	{

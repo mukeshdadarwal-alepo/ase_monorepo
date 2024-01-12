@@ -1,19 +1,19 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
+
 
 <%@ include file="../init.jsp" %>
 
 <% 
-	PortletURL renderURL3 = renderResponse.createRenderURL();
-    renderURL3.setParameter("struts_action", "/history/invoiceview_action");
+	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    renderURL3.setParameter("mvcPath", "/history/invoiceview_action");
 	renderURL3.setParameter("CMD", "detail");
 	renderURL3.setParameter("createDate", "create_date_value");		 			  
 	renderURL3.setParameter("invoiceNumber", "reference_number");
 	renderURL3.setWindowState(LiferayWindowState.POP_UP); 
 
-	PortletURL renderURL4 = renderResponse.createRenderURL();
-	renderURL4.setParameter("struts_action", "/history/invoiceview_action");
+	PortletURL renderURL4 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL4.setParameter("mvcPath", "/history/invoiceview_action");
     renderURL4.setParameter("CMD", "session_call");
     renderURL4.setParameter("recId", "recId_value");
     renderURL4.setParameter("historyDate", "historyDate_value");
@@ -52,7 +52,7 @@
 		var downlading;
 		$.ajax({
 			type: "GET",
-			url: '<%=ctxPath%>/html/invoiceshistory/viewinvoice_html_view.jsp',
+			url: '<%=ctxPath%>/invoiceshistory/viewinvoice_html_view.jsp',
 			//async:   false,
 			dataType: 'json',
 			data: {'billIndex':invoiceNumber, 'createDate' : createDate},
@@ -65,7 +65,7 @@
 			{
 				if(data.downloadFilePath != null && data.downloadFilePath != 'undefined' && data.downloadFilePath != " ")
 				{
-					popup("Download Invoice",'<%=ctxPath%>/html/invoiceshistory/download_invoice.jsp?downloadFile='+data.downloadFilePath);	
+					modalPopup("Download Invoice",'<%=ctxPath%>/invoiceshistory/download_invoice.jsp?downloadFile='+data.downloadFilePath);	
 				}
 				else
 				{
@@ -115,14 +115,14 @@
 				{"sName" : "table.a.HistoryDate", "bVisible": true, "bSortable": true,  "aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 
 					{
-						return removeLastZeroOfDate(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 0)]);
+						return removeLastZeroOfDate(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 0)]);
 					}
 				},<%countColumns++;%>
 				{"sName" : "table.b.UserId", "bVisible": true, "bSortable": true ,"aTargets": [<%=countColumn++%>]},<%countColumns++;%>
 				{"sName" : "table.a.createdate", "bVisible": true, "bSortable": true ,"aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 
 					{
-						return removeLastZeroOfDate(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 2)]);
+						return removeLastZeroOfDate(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 2)]);
 					}
 				},<%countColumns++;%>
 				
@@ -130,27 +130,27 @@
 				{"sName" : "table.a.BillStartDate" , "bVisible": false, "bSortable": true,  "aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 
 					{
-						return removeLastZeroOfDate(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 4)]);
+						return removeLastZeroOfDate(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 4)]);
 					}
 				},<%countColumns++;%>
 				{"sName" : "table.a.BillEndDate", "bVisible": false, "bSortable": true,  "aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 
 					{
-						return removeLastZeroOfDate(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 5)]);
+						return removeLastZeroOfDate(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 5)]);
 					}
 				},<%countColumns++;%>
 				{"sName" : "table.a.Emailed" ,"bVisible": false, "bSortable": true,  "aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 
 					{
-						if (oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 6)] == 0)
+						if (row[getIndex('<%=countColumns%>', '<%=countColumn%>', 6)] == 0)
 						{
 							return "No";
 						}
-						else if (oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 6)] == 1)
+						else if (row[getIndex('<%=countColumns%>', '<%=countColumn%>', 6)] == 1)
 						{
 							return "Yes";
 						}
-						return oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 6)];
+						return row[getIndex('<%=countColumns%>', '<%=countColumn%>', 6)];
 					}
 				},<%countColumns++;%>
 				{"sName" : "table.(Select Sum(c.charge) From BillsSectionsHistory c Where a.BillIndex  = c.BillIndex And a.HistoryDate = c.HistoryDate)" ,"bVisible": true, "bSortable": true,  "aTargets": [<%=countColumn++%>]},<%countColumns++;%>
@@ -159,8 +159,8 @@
 					"fnRender": function ( oObj ) 
 					{
 						var crFormat = new SimpleDateFormat('dd/MM/yyyy');
-						var dateObj = crFormat.format(Date.parse(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 1)]));
-						return "<a href='javascript:;;' onclick=openInvoicePopUp('"+oObj.aData[3]+"','"+dateObj+"',this);><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
+						var dateObj = crFormat.format(Date.parse(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 1)]));
+						return "<a href='javascript:;;' onclick=openInvoicePopUp('"+row[3]+"','"+dateObj+"',this);><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
 					}
 				 }<%countColumns++;%>
      		]

@@ -1,21 +1,21 @@
-<%@page import="java.util.Date"%>
 
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
+
+
 
 <%@include file="../init.jsp"%>
 
 <% 
-	PortletURL renderURL3 = renderResponse.createRenderURL();
-	renderURL3.setParameter("struts_action", "/history/invoiceview_action");
+	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL3.setParameter("mvcPath", "/history/invoiceview_action");
 	renderURL3.setParameter("CMD", "detail");
 	renderURL3.setParameter("createDate", "create_date_value");		 			  
 	renderURL3.setParameter("invoiceNumber", "reference_number");
 	renderURL3.setWindowState(LiferayWindowState.POP_UP); 
 	
-	PortletURL renderURL4 = renderResponse.createRenderURL();
-	renderURL4.setParameter("struts_action", "/history/invoiceview_action");
+	PortletURL renderURL4 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL4.setParameter("mvcPath", "/history/invoiceview_action");
 	renderURL4.setParameter("CMD", "viewpayment");
 	renderURL4.setParameter("recId", "reference_number");
 	renderURL4.setParameter("historyDate", "history_date_value");
@@ -109,11 +109,11 @@
 				{"sName" : "table.a.transtype", "bVisible": true, "bSortable": true, "aTargets": [<%=countColumn++%>],
 					"fnRender": function(oObj)
 					{
-						if(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 10)] == 1)
+						if(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 10)] == 1)
 						{
 							return "Invoice";
 						}
-						else if(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 10)] == 2)
+						else if(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 10)] == 2)
 						{
 							return "Payment";
 						}					

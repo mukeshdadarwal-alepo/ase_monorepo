@@ -1,11 +1,11 @@
-<%@page import="java.util.List"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.util.tools.ajax.GenericAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
-<%@page import="java.util.Set"%>
-<%@page import="java.util.Iterator"%>
-<%@page import="java.util.Map"%>
+
+
+
+
+
+
+
+
 
 <%
 	Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");

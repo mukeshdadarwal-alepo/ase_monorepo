@@ -1,4 +1,4 @@
-<jsp:directive.page isELIgnored="false"/>
+
 <jsp:directive.include file="../init.jsp" />
 
 <script type="text/javascript">
@@ -186,12 +186,12 @@ function pcrfHistoryDetails(id)
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false"
 	dataColumnToAddDefaultDateSerach="table.pcrfHistory.acctDate">
 	<fnrender columnIndex="0">
-        var temp = oObj.aData[0]; return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="pcrfHistoryDetails(this)">'
+        var temp = row[0]; return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="pcrfHistoryDetails(this)">'
     </fnrender>
 	<fnrender columnIndex="4"> 
-		return toDateTimeFormat( oObj.aData[4] );
+		return toDateTimeFormat( row[4] );
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		return secondsToTime(oObj.aData[6]);
+		return secondsToTime(row[6]);
 	</fnrender>		
 </alepo-datatable:datatable>

@@ -1,4 +1,4 @@
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
 <%@ include file="../init.jsp" %>
 <%@include file="banktypes.js.jsp" %>
 
@@ -29,6 +29,9 @@ select[name="table.BANKCATEGORY.CONFIGVALUE"]{
 	deleteVisible="false"
     languageKeyPrefix="BankCrDbHistory"
     entityClass="<%=Subscriber.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
     hidddenColumnsIndex="6,7,8"
 	addVisible="false">
 		
@@ -81,24 +84,24 @@ select[name="table.BANKCATEGORY.CONFIGVALUE"]{
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-        return toDateTimeFormat(oObj.aData[0]);
+        return toDateTimeFormat(row[0]);
     </fnrender>	
 
 	<fnrender columnIndex="5"> 
-        if((oObj.aData[5] != null) || (oObj.aData[5] != "")) 
+        if((row[5] != null) || (row[5] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(oObj.aData[5]) < 0) 
+			if(parseFloat(row[5]) < 0) 
 			{
-				transactionValue = parseFloat(oObj.aData[5]) * (-1);
+				transactionValue = parseFloat(row[5]) * (-1);
 			} 
 			else 
 			{				
-				transactionValue = parseFloat(oObj.aData[5]);
+				transactionValue = parseFloat(row[5]);
 			}
 			
-			var convertedValue = convertSmallUnitToBigUnit(oObj.aData[3], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(oObj.aData[3])[0];
+			var convertedValue = convertSmallUnitToBigUnit(row[3], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row[3])[0];
 
 			return convertedValue + " " +unitValue;
 		} 
@@ -109,7 +112,7 @@ select[name="table.BANKCATEGORY.CONFIGVALUE"]{
 									
     </fnrender>	
 	<fnrender columnIndex="6"> 
-        if(parseFloat(oObj.aData[5])>= 0) 
+        if(parseFloat(row[5])>= 0) 
 	    {
 			return "Debit";
 		}

@@ -1,14 +1,14 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="java.util.Arrays"%>
-<%@page import="java.util.Set"%>
-<%@page import="java.util.Map"%>
-<%@page import="java.util.List"%>
-<%@page import="java.util.*"%>
+
+
+
+
+
+
+
+
 <%
-	PortletURL renderURL7 = renderResponse.createRenderURL();
-	renderURL7.setParameter("struts_action", "/history/extendexpirydatehistoryaction");
+	PortletURL renderURL7 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL7.setParameter("mvcPath", "/history/extendexpirydatehistoryaction");
 	renderURL7.setParameter("CMD", "subscriptionrack"); 
 	renderURL7.setWindowState(LiferayWindowState.POP_UP);
 	renderURL7.setParameter("recId", recId);

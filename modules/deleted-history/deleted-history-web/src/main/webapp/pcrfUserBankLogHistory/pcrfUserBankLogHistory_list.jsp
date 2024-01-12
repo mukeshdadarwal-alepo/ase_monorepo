@@ -1,11 +1,11 @@
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="org.apache.commons.lang.StringUtils"%><%@ include file="../init.jsp" %>
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.alepo.product.ase.model.BankInstances"%>
-<%@page import="com.alepo.product.ase.model.BankTypes"%>
-<%@page import="com.alepo.product.ase.service.BankTypesLocalServiceUtil"%>
+
+
+<%@ include file="../init.jsp" %>
+
+
+
+
+
 
 
 <alepo-datatable:datatable tableIdentifier="oTableBL"	
@@ -25,7 +25,10 @@
 	queryId="PCRFUSERBANKLOGHistory"	
 	languageKeyPrefix="BankCrDbHistory"
 	addVisible="false"
-	entityClass="<%=UserBankLog.class.getName() %>"	
+	entityClass="<%=UserBankLog.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""	
     hidddenColumnsIndex="5"
 	sortedColumnIndex="0,1,2,4"
 	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.ublh.historydate">
@@ -42,7 +45,7 @@
 	  
 	
     <fnrender columnIndex="3"> 
-      if(parseFloat(oObj.aData[3]) == "1")
+      if(parseFloat(row[3]) == "1")
 	    {
 	        return "Credit";
 	    } 
@@ -52,15 +55,15 @@
 	    }
    </fnrender>
  	<fnrender columnIndex="4"> 
-	if((oObj.aData[4] != null) || (oObj.aData[4] != "")) 
+	if((row[4] != null) || (row[4] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(oObj.aData[4]) < 0) 
+			if(parseFloat(row[4]) < 0) 
 			{
-				transactionValue = parseFloat(oObj.aData[4]) * (-1);
+				transactionValue = parseFloat(row[4]) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(oObj.aData[4]);
+				transactionValue = parseFloat(row[4]);
 			}
 			var convertedValue = convertByteToGbMbKb(transactionValue);
 			return convertedValue;

@@ -1,9 +1,9 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp" %>
 
-<%@page import="com.alepo.product.ase.service.BundledPackagesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.BundledPackages"%>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/advanced_search.js?t=16899"></script>
+
+
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/advanced_search.js?t=16899"></script>
 <form id="searchBundledPkgTransHistory">
 	
 				<table class="taglib-search-iterator">
@@ -73,5 +73,4 @@
 	<input id="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableBundledPkgTransHistory, 'searchBundledPkgTransHistory');"/>
 					
 </form>
-
 

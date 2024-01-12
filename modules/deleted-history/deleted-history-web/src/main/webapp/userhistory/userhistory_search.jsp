@@ -1,8 +1,8 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.util.ListUtil"%>
-<%@page import="java.util.Comparator"%>
+
+
+
 <form id="searchCustomerDetails">
 	<table class="taglib-search-iterator">
 		<tr>

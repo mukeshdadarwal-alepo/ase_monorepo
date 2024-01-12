@@ -1,15 +1,15 @@
-<%@page language="java" import="java.util.*" pageEncoding="ISO-8859-1"%>
 
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.liferay.portal.service.PortletLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portal.model.Portlet"%>
 
-<%@page import="com.alepo.product.ase.service.PortletFieldsPermissionLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.PortletFieldsTableLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.PortletFieldsPermission"%>
-<%@page import="com.alepo.product.ase.model.PortletFieldsTable"%>
+
+
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp" %>
 
@@ -110,7 +110,7 @@
 
 
 <%
-	actionURL.setParameter("struts_action", "/history/fieldpermission_action");
+	actionURL.setParameter("mvcPath", "/history/fieldpermission_action");
 	actionURL.setParameter("CMD", "edit");
 	actionURL.setParameter("ENTITY", PortletFieldsPermission.class.getName());
 %>
@@ -145,7 +145,7 @@
 		<% 	List<PortletFieldsTable> listPortletFields = new ArrayList<PortletFieldsTable>();
 			Map<Long, String> fieldTypeMap = new HashMap<Long, String>();
 			TreeMap<Long, String> fieldMap = new TreeMap<Long, String>();
-			DynamicQuery queryPortletFieldsTable = DynamicQueryFactoryUtil.forClass(PortletFieldsTable.class)
+			DynamicQuery queryPortletFieldsTable = PortletFieldsTableLocalServiceUtil.dynamicQuery()
 			        .add(PropertyFactoryUtil.forName("portletName").eq(portletNameVar)).addOrder(OrderFactoryUtil.asc("controllType"));
 			List<Object> listPortletFieldsTable = new ArrayList<Object>();
 			listPortletFieldsTable = PortletFieldsTableLocalServiceUtil.dynamicQuery(queryPortletFieldsTable);
@@ -163,7 +163,7 @@
 			} 
 				
 			Map<String, String> fieldPermissionMap = new HashMap<String, String>();
-			DynamicQuery queryPortletFieldsPermission = DynamicQueryFactoryUtil.forClass(PortletFieldsPermission.class)
+			DynamicQuery queryPortletFieldsPermission = PortletFieldsPermissionLocalServiceUtil.dynamicQuery()
 			        .add(PropertyFactoryUtil.forName("portletName").eq(portletNameVar));
 			List<Object> listPortletFieldsPermission = new ArrayList<Object>();
 			listPortletFieldsPermission = PortletFieldsPermissionLocalServiceUtil.dynamicQuery(queryPortletFieldsPermission);
@@ -219,21 +219,21 @@
 		   						</td>
 		  						<td>
 		   						<%	if(pdf.getControllType().equals("button")) { %>
-									<img alt="DATE" src="/wintersky-theme/images/ase/html/Form Input (Button OK)/Form Input (Button OK)_24x24.png">
+									<img alt="DATE" src="/wintersky-theme/images/ase/Form Input (Button OK)/Form Input (Button OK)_24x24.png">
 								<%	} else if(pdf.getControllType().equals("checkbox")) { %>
-									<img alt="DATE" src="/wintersky-theme/images/ase/html/Form Input (Checkbox)/Form Input (Checkbox)_24x24.png">
+									<img alt="DATE" src="/wintersky-theme/images/ase/Form Input (Checkbox)/Form Input (Checkbox)_24x24.png">
 								<%	} else if(pdf.getControllType().equals("text")) { %>
-									<img alt="DATE" src="/wintersky-theme/images/ase/html/Form Input (Text)/Form Input (Text)_24x24.png">
+									<img alt="DATE" src="/wintersky-theme/images/ase/Form Input (Text)/Form Input (Text)_24x24.png">
 								<%	} else if(pdf.getControllType().equals("textarea")) { %>
-									<img alt="DATE" src="/wintersky-theme/images/ase/html/Form Input (Textarea)/Form Input (Textarea)_24x24.png">
+									<img alt="DATE" src="/wintersky-theme/images/ase/Form Input (Textarea)/Form Input (Textarea)_24x24.png">
 								<%	} else if(pdf.getControllType().equals("radio")) { %>
-									<img alt="DATE" src="/wintersky-theme/images/ase/html/Form Input (Radio)/Form Input (Radio)_24x24.png">
+									<img alt="DATE" src="/wintersky-theme/images/ase/Form Input (Radio)/Form Input (Radio)_24x24.png">
 								<%	} else if(pdf.getControllType().equals("select")) { %>
-									<img alt="DATE" src="/wintersky-theme/images/ase/html/Form Input (Select Single)/Form Input (Select Single)_24x24.png">
+									<img alt="DATE" src="/wintersky-theme/images/ase/Form Input (Select Single)/Form Input (Select Single)_24x24.png">
 								<%	} else if(pdf.getControllType().equals("date")) { %>
-									<img alt="DATE" src="/wintersky-theme/images/ase/html/Form Input (Text)/Form Input (Text)_24x24.png"">
+									<img alt="DATE" src="/wintersky-theme/images/ase/Form Input (Text)/Form Input (Text)_24x24.png"">
 								<%	} else if(pdf.getControllType().equals("popup")) { %>
-									<img alt="DATE" src="/wintersky-theme/images/ase/html/View Source/View Source_24x24.png">
+									<img alt="DATE" src="/wintersky-theme/images/ase/View Source/View Source_24x24.png">
 								<%	} %>
 								</td>
 								<td nowrap="nowrap">

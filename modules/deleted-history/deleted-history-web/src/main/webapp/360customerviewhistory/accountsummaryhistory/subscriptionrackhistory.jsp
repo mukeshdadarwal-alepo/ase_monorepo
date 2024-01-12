@@ -1,13 +1,13 @@
 
-<%@page import="org.apache.commons.lang.StringUtils"%><%@ include file="../../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+<%@ include file="../../init.jsp"%>
+
+
 <%	
 	String recId = request.getParameter("recId");
 	System.out.println("rec id on radius attributes show jsp is:"+recId);
 	String userNasAttributes= null; String groupsNasAttributes = null; long productIndex = 0;
 	UsersHistory usersHistoryObject = null;
-	DynamicQuery userHistoryQuery = DynamicQueryFactoryUtil.forClass(UsersHistory.class).add(
+	DynamicQuery userHistoryQuery = UsersHistoryLocalServiceUtil.dynamicQuery().add(
 	        PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<UsersHistory> usersHistoryObjecthistoryList = (List)UsersHistoryLocalServiceUtil.dynamicQuery(userHistoryQuery);
 	for (Object object : usersHistoryObjecthistoryList) {
@@ -21,7 +21,7 @@
 	groupsNasAttributes = GroupsLocalServiceUtil.getGroups(groupIndex).getNasAttributes();
 	//System.out.println("groupsNasAttributes:"+groupsNasAttributes);
 	
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	actionURL.setParameter("CMD", "changeProfile");
 	actionURL.setParameter("ENTITY", Users.class.getName());
 %>

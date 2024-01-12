@@ -1,13 +1,13 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp" %>
-<alepo-core:help name="purgeData-guide"/>
+
 <%
-	PortletURL purgeUrl = renderResponse.createActionURL();
+	PortletURL purgeUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	purgeUrl.setParameter("CMD","purgeData");
-	purgeUrl.setParameter("struts_action", "/history/purgedata_action");
-	PortletURL resetUrl = renderResponse.createActionURL();
+	purgeUrl.setParameter("mvcPath", "/history/purgedata_action");
+	PortletURL resetUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	resetUrl.setParameter("CMD","resetStats");
-	resetUrl.setParameter("struts_action", "/history/purgedata_action");
+	resetUrl.setParameter("mvcPath", "/history/purgedata_action");
 %>
 <script>
 jQuery(document).ready(function() {
@@ -82,4 +82,3 @@ jQuery(document).ready(function() {
 		</table>
 	</form>
 </fieldset>
-

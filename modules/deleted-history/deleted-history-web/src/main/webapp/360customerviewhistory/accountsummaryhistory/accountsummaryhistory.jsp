@@ -1,28 +1,28 @@
-<%@page import="java.util.Date"%>
-<%@page import="com.liferay.portal.kernel.util.StringUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
+
+
+
+
+
+
+
 <%@ include file="../../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.*"%>
-<%@page import="com.alepo.delegate.handler.*"%>
+
+
+
+
+
+
 <%
 	String recId = (String) request.getParameter("recId");
 	SubscriberHistory usersHistoryObject = null;
 	SubscriberDetailHistory userDetailsHistoryObject = null;
-	DynamicQuery userHistoryQuery = DynamicQueryFactoryUtil.forClass(SubscriberHistory.class).add(
+	DynamicQuery userHistoryQuery = SubscriberHistoryLocalServiceUtil.dynamicQuery().add(
 	        PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<SubscriberHistory> usersHistoryObjecthistoryList = (List)SubscriberHistoryLocalServiceUtil.dynamicQuery(userHistoryQuery);
 	for (Object object : usersHistoryObjecthistoryList) {
 	     usersHistoryObject = (SubscriberHistory) object;
 	}
-	DynamicQuery userDetailsHistoryObjectHistoryQuery = DynamicQueryFactoryUtil.forClass(SubscriberDetailHistory.class).add(
+	DynamicQuery userDetailsHistoryObjectHistoryQuery = SubscriberDetailHistoryLocalServiceUtil.dynamicQuery().add(
 	        PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<SubscriberDetailHistory> userDetailsHistoryObjecthistoryList = (List)SubscriberDetailHistoryLocalServiceUtil.dynamicQuery(userDetailsHistoryObjectHistoryQuery);
 	for (Object object : userDetailsHistoryObjecthistoryList) {
@@ -64,7 +64,7 @@
 		beforeSubmit: function(){
 			$('.response').remove();
 			if($('#alepo-acountSummary-fm').valid()){
-				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/html/images/wait30trans.gif" /> Processing...</h3>' }); 
+				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/images/wait30trans.gif" /> Processing...</h3>' }); 
 				return true;
 			}
 			return false;
@@ -81,19 +81,19 @@
 		$("#collapse_block1").click(function(){
 			$("#table1").toggle("slow");
 			var $image = $("#collapse_block1");
-			if ($image.attr("src") == "/ase-5.2.3.1/html/images/arrow_up.png")
-   					$image.attr("src", "/ase-5.2.3.1/html/images/arrow_down.png");
+			if ($image.attr("src") == "/ase-5.2.3.1/images/arrow_up.png")
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_down.png");
 			else
-   					$image.attr("src", "/ase-5.2.3.1/html/images/arrow_up.png");
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_up.png");
 		});	
 		
 		$("#collapse_block2").click(function(){
 			$("#table2").toggle("slow");	
 			var $image = $("#collapse_block2");
-			if ($image.attr("src") == "/ase-5.2.3.1/html/images/arrow_up.png")
-   					$image.attr("src", "/ase-5.2.3.1/html/images/arrow_down.png");
+			if ($image.attr("src") == "/ase-5.2.3.1/images/arrow_up.png")
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_down.png");
 			else
-   					$image.attr("src", "/ase-5.2.3.1/html/images/arrow_up.png");	
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_up.png");	
 		});	
 	});
 	
@@ -121,9 +121,9 @@
 		    width: 100%;
 }
 	</style>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/custom.js">		
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/custom.js">		
 </script>
-<link href="<%=ctxPath%>/html/css/custom.css?14" rel="stylesheet" type="text/css" />	
+<link href="<%=ctxPath%>/css/custom.css?14" rel="stylesheet" type="text/css" />	
 <div class="customtabs crudform">
 	<table class="taglib-search-iterator" width="100%">
 		<tr>

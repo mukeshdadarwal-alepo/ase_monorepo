@@ -1,10 +1,10 @@
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.OperationsEvent"%>
-<%@page import="com.alepo.product.ase.service.OperationsEventLocalServiceUtil"%>
+
+
+
 <%@ include file="../init.jsp" %>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+
+
  <% 
  
  	Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
@@ -20,8 +20,8 @@ if(recId1==null){
 	if(recId1!=null){
 	}
 }
-PortletURL popupURL = renderResponse.createRenderURL(); 
- popupURL.setParameter("struts_action", "/ase/accounthistory_action"); 
+PortletURL popupURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+ popupURL.setParameter("mvcPath", "/ase/accounthistory_action"); 
  popupURL.setParameter("CMD", "history"); 
  if(recId1!=null){
  popupURL.setParameter("userIndex", recId1);
@@ -129,10 +129,10 @@ jQuery(document).ready(function() {
 function reDrawTable(){
 	setDefaultSearchDate('searchAccountHistory', 'fromDateCheck', 'toDateCheck');
 	try{
-		oTablehistoryLog.fnDraw(true);
+		oTablehistoryLog.draw(true);
 	}catch(err){}
 	try{
-		oTablehistoryDeletedLog.fnDraw(true);
+		oTablehistoryDeletedLog.draw(true);
 	}catch(err){}
 }
 
@@ -145,7 +145,7 @@ function popupRenderURL()
 	function onChangeEvent(obj){
 	var eventMap = new Object();
 	<%	
-		DynamicQuery query = DynamicQueryFactoryUtil.forClass(OperationsEvent.class);
+		DynamicQuery query = OperationsEventLocalServiceUtil.dynamicQuery();
 		List<Object> events = OperationsEventLocalServiceUtil.dynamicQuery(query); 
 		for (Object event : events){
 	%>

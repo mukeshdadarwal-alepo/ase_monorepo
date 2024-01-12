@@ -1,18 +1,18 @@
-<%@page import="java.util.Date"%>
 
-<%@page import="org.apache.commons.lang.StringEscapeUtils"%>
-<%@page import="org.apache.axis.utils.StringUtils"%>
 
-<%@page import="com.liferay.portlet.PortletURLFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.*"%>
-<%@page import="com.liferay.portal.util.PortalUtil"%>
 
-<%@page import="com.alepo.product.ase.service.CustomerViewHistoryTabLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.CustomerViewHistoryTab"%>
+
+
+
+
+
+
+
+
 
 <%@ include file="../init.jsp"%>
 
-<script type="text/javascript" src="<%=ctxPath%>/html/js/custom.js"></script>
+<script type="text/javascript" src="<%=ctxPath%>/js/custom.js"></script>
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
 	httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
@@ -36,14 +36,14 @@
 		session.setAttribute("sessionRecId", recId);
 	}
 	
-	DynamicQuery userHistoryQuery = DynamicQueryFactoryUtil.forClass(SubscriberHistory.class).add(
+	DynamicQuery userHistoryQuery = SubscriberHistoryLocalServiceUtil.dynamicQuery().add(
             PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<SubscriberHistory> usershistoryList = (List)SubscriberHistoryLocalServiceUtil.dynamicQuery(userHistoryQuery);
 	for (Object object : usershistoryList) 
 	{
 	     users = (SubscriberHistory) object;
 	}
-	DynamicQuery userDetailsHistoryQuery = DynamicQueryFactoryUtil.forClass(SubscriberDetailHistory.class).add(
+	DynamicQuery userDetailsHistoryQuery = SubscriberDetailHistoryLocalServiceUtil.dynamicQuery().add(
             PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<SubscriberDetailHistory> userDetailshistoryList = (List)SubscriberDetailHistoryLocalServiceUtil.dynamicQuery(userDetailsHistoryQuery);
 	for (Object object : userDetailshistoryList) 

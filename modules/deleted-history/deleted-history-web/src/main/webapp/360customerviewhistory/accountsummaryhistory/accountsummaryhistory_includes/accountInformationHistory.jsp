@@ -1,22 +1,22 @@
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.alepo.product.ase.constant.RoleBasedAccessConstants"%>
-<%@page import="com.alepo.ase.util.DynamicQueryHelper"%>
-<%@page import="com.alepo.product.ase.model.SubscriberHistory"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="javax.portlet.WindowState"%>
-<%@page import="javax.portlet.PortletRequest"%>
 
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="java.util.Iterator"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%!
 
  public String getCommaSeperatedValues(String[] strings){
@@ -50,9 +50,9 @@
 	function getURL(userId, userIndex){
 		<%
 			String pName = "customerview_WAR_ase5231";
-			PortletURL pURL = renderResponse.createRenderURL();
+			PortletURL pURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			pURL.setWindowState(WindowState.NORMAL);
-			pURL.setParameter("struts_action", "/ase/customerview_action");
+			pURL.setParameter("mvcPath", "/ase/customerview_action");
 			pURL.setParameter("CMD", "view");
 			%>
 			var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=pName%>' + '_recId=' + userIndex + '&userId=' + userId ;
@@ -60,7 +60,7 @@
 	}
 </script>	
 
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
+
 <div class="content-tab">
 	<h2><liferay-ui:message key="ACCOUNT_INFORMATION"/></h2>
 	<table class="taglib-search-iterator" width="100%">

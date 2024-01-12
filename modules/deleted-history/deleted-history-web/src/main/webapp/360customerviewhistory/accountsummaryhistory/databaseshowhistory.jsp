@@ -1,11 +1,11 @@
 <%@ include file="../../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
+
+
 <%
 	String recId = request.getParameter("recId");
 	System.out.println("rec id on databaseshow jsp is:"+recId);	
 	UsersHistory usersHistoryObject = null;
-	DynamicQuery userHistoryQuery = DynamicQueryFactoryUtil.forClass(UsersHistory.class).add(
+	DynamicQuery userHistoryQuery = UsersHistoryLocalServiceUtil.dynamicQuery().add(
 	        PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<UsersHistory> usersHistoryObjecthistoryList = (List)UsersHistoryLocalServiceUtil.dynamicQuery(userHistoryQuery);
 	for (Object object : usersHistoryObjecthistoryList) {
@@ -17,8 +17,8 @@
 %>
 
 <script type="text/javascript" language="javascript"
-	src="<%=ctxPath%>/html/js/custom.js"></script>
-<link href="<%=ctxPath%>/html/css/custom.css?14" rel="stylesheet" type="text/css" />	
+	src="<%=ctxPath%>/js/custom.js"></script>
+<link href="<%=ctxPath%>/css/custom.css?14" rel="stylesheet" type="text/css" />	
 
 <div style="width : 250px;">
 	<fieldset>
@@ -40,4 +40,3 @@
 		</table>
 	</fieldset>
 </div>		
-

@@ -1,13 +1,13 @@
-<%@page import="com.alepo.product.ase.service.BillingPolicyLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.BillingPolicy"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="java.util.Map"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="java.util.List"%>
+
+
+
+
+
+
+
+
+
+
 <%
 	String userId = usersHistoryObject.getUserId();
 	
@@ -25,8 +25,8 @@
 	 // code to get userbalance
 	 String formatter = "%.2f";
        
-        PortletURL databaseInfoURL = renderResponse.createRenderURL();
-        databaseInfoURL.setParameter("struts_action", "/history/extendexpirydatehistoryaction");
+        PortletURL databaseInfoURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+        databaseInfoURL.setParameter("mvcPath", "/history/extendexpirydatehistoryaction");
         databaseInfoURL.setParameter("CMD", "databaseshow"); 
         databaseInfoURL.setWindowState(LiferayWindowState.POP_UP);
         databaseInfoURL.setParameter("recId", recId);

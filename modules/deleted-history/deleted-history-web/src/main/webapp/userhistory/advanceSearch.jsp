@@ -3,10 +3,10 @@
 Map<Integer, Map<String, String[]>> productResultMap = (Map<Integer, Map<String, String[]>>) request.getAttribute("productResultMap");
 %>
 
-<%@page import="java.util.Map"%>
-<%@page import="java.util.List"%>
-<%@page import="com.alepo.product.ase.model.Affiliates"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
+
+
+
+
 <table class="taglib-search-iterator">
 	<tr>
 		<td>

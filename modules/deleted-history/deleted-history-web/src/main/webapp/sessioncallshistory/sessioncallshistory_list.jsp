@@ -1,5 +1,5 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
    
 <script type="text/javascript">
 	function fnFormatSessionDetails (aData)
@@ -170,12 +170,12 @@
 			
 				{"sName" : "[d]table.a.StartTime" , "bVisible": true  ,"bSortable": true,"aTargets": [4], 
 					"fnRender": function ( oObj ) {
-							return toDateTimeFormat(oObj.aData[4]);
+							return toDateTimeFormat(row[4]);
 					} 
 				},
 				{"sName" : "table.a.EndTime" ,"bVisible": true ,"bSortable": true, "aTargets": [5] , 
 					"fnRender": function ( oObj ){
-							return toDateTimeFormat(oObj.aData[5]);
+							return toDateTimeFormat(row[5]);
 					} 
 				},
 				{"sName" : "table.a.EventType" , "bVisible": true ,"bSortable": false,  "aTargets": [6]},

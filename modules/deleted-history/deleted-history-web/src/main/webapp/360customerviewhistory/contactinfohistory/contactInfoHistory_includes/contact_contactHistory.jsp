@@ -1,7 +1,7 @@
 
 
 
-<%@page import="javax.portlet.PortletURL"%>
+
 
 <script type="text/javascript">
 	function validateForm(){
@@ -192,7 +192,7 @@ function onSuccessExecute(data){
 <% }else{%>
 $(document).ready(function() {
 	jQuery(".changeBut2").click(function(){
-		popup('<liferay-ui:message key="CONTACT_DETAILS"/>','<%=updateUrl%>');		
+		modalPopup('<liferay-ui:message key="CONTACT_DETAILS"/>','<%=updateUrl%>');		
 	});
 $("#contactdetails-fm<%=updatePage%> input,#contactdetails-fm<%=updatePage%> textarea").each(function(){
 	jQuery(this).attr('readonly','readonly');			
@@ -205,5 +205,4 @@ $("#contactdetails-fm<%=updatePage%> select").each(function(){
 });	
 <% }%>
 </script>
-
 

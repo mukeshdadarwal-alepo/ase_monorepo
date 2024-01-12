@@ -1,7 +1,7 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/advanced_search.js?t=9"></script>
+
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/advanced_search.js?t=9"></script>
 <script type="text/javascript" language="javascript" >
    jQuery(document).ready(function() {
    	$('[name=queryType]').change(function(){

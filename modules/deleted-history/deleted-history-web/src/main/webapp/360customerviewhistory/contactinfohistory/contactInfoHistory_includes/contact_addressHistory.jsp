@@ -39,7 +39,7 @@
 }
 </style>
 <div id="addressdetails<%=updatePage%>">
-<%@page import="javax.portlet.PortletURL"%>
+
 <fieldset>
 	<legend><liferay-ui:message key="ADDRESS_DETAILS"/></legend>
 	<form id="addressdetails-fm<%=updatePage%>" name="<portlet:namespace/>fm" method="POST" class="addressdetails-fm">
@@ -138,7 +138,7 @@ $(document).ready(function() {
 	loadState('<%=userDetailsHistoryObject.getCountry()%>', $('#addressdetails-fm<%=updatePage%> [name=<portlet:namespace/>country]').attr('stateElementName'));
 	$('#addressdetails-fm<%=updatePage%> [name=<portlet:namespace/>state]').val('<%=userDetailsHistoryObject.getState()%>');
 	jQuery(".changeBut1").click(function(){
-		popup('<liferay-ui:message key="ADDRESS_DETAILS"/>','<%=updateUrl%>');			
+		modalPopup('<liferay-ui:message key="ADDRESS_DETAILS"/>','<%=updateUrl%>');			
 });
 $("#addressdetails-fm<%=updatePage%> input,#addressdetails-fm<%=updatePage%> textarea").each(function(){
 	jQuery(this).attr('readonly','readonly');			

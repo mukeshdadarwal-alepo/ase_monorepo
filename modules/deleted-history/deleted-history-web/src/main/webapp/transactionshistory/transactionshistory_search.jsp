@@ -1,10 +1,10 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
+
+
 
 <%@ include file="../init.jsp" %>
 
-<script type="text/javascript" src="<%=ctxPath%>/html/js/advanced_search.js?t=9"></script>
+<script type="text/javascript" src="<%=ctxPath%>/js/advanced_search.js?t=9"></script>
 
 <script type="text/javascript">
 	jQuery(document).ready(function() {
