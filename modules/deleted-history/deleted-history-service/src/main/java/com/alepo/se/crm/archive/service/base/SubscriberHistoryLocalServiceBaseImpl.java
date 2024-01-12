@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.archive.service.base;
 
-import com.alepo.se.crm.archive.exception.*;
 import com.alepo.se.crm.archive.model.SubscriberHistory;
 import com.alepo.se.crm.archive.service.SubscriberHistoryLocalService;
 import com.alepo.se.crm.archive.service.SubscriberHistoryLocalServiceUtil;

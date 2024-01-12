@@ -38,20 +38,20 @@ public class SubscriberDetailHistorySoap implements Serializable {
 
 		soapModel.setHistoryDate(model.getHistoryDate());
 		soapModel.setUserIndex(model.getUserIndex());
-		soapModel.setEncryptedFirstName(model.getEncryptedFirstName());
-		soapModel.setEncryptedMiddleName(model.getEncryptedMiddleName());
-		soapModel.setEncryptedLastName(model.getEncryptedLastName());
-		soapModel.setEncryptedCompany(model.getEncryptedCompany());
-		soapModel.setEncryptedAddress1(model.getEncryptedAddress1());
-		soapModel.setEncryptedAddress2(model.getEncryptedAddress2());
-		soapModel.setEncryptedCity(model.getEncryptedCity());
+		soapModel.setFirstName(model.getFirstName());
+		soapModel.setMiddleName(model.getMiddleName());
+		soapModel.setLastName(model.getLastName());
+		soapModel.setCompany(model.getCompany());
+		soapModel.setAddress1(model.getAddress1());
+		soapModel.setAddress2(model.getAddress2());
+		soapModel.setCity(model.getCity());
 		soapModel.setState(model.getState());
 		soapModel.setCountry(model.getCountry());
-		soapModel.setEncryptedZip(model.getEncryptedZip());
-		soapModel.setEncryptedPhoneHome(model.getEncryptedPhoneHome());
-		soapModel.setEncryptedPhoneWork(model.getEncryptedPhoneWork());
-		soapModel.setEncryptedPhoneFax(model.getEncryptedPhoneFax());
-		soapModel.setEncryptedEmail(model.getEncryptedEmail());
+		soapModel.setZip(model.getZip());
+		soapModel.setPhoneHome(model.getPhoneHome());
+		soapModel.setPhoneWork(model.getPhoneWork());
+		soapModel.setPhoneFax(model.getPhoneFax());
+		soapModel.setEmail(model.getEmail());
 		soapModel.setCreateDate(model.getCreateDate());
 		soapModel.setLastModify(model.getLastModify());
 		soapModel.setNewUser(model.getNewUser());
@@ -59,48 +59,42 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		soapModel.setCreditCardType(model.getCreditCardType());
 		soapModel.setCreditCardNumber(model.getCreditCardNumber());
 		soapModel.setCreditExpiration(model.getCreditExpiration());
-		soapModel.setEncryptedCreditHolderName(
-			model.getEncryptedCreditHolderName());
-		soapModel.setEncryptedCreditHolderAddress(
-			model.getEncryptedCreditHolderAddress());
-		soapModel.setEncryptedCreditHolderCity(
-			model.getEncryptedCreditHolderCity());
-		soapModel.setEncryptedCreditHolderState(
-			model.getEncryptedCreditHolderState());
-		soapModel.setEncryptedCreditHolderCountry(
-			model.getEncryptedCreditHolderCountry());
-		soapModel.setEncryptedCreditHolderCityZip(
-			model.getEncryptedCreditHolderCityZip());
-		soapModel.setEncryptedCustomInfo1(model.getEncryptedCustomInfo1());
-		soapModel.setEncryptedCustomInfo2(model.getEncryptedCustomInfo2());
-		soapModel.setEncryptedCustomInfo3(model.getEncryptedCustomInfo3());
-		soapModel.setEncryptedCustomInfo4(model.getEncryptedCustomInfo4());
-		soapModel.setEncryptedCustomInfo5(model.getEncryptedCustomInfo5());
-		soapModel.setEncryptedCustomInfo6(model.getEncryptedCustomInfo6());
-		soapModel.setEncryptedCustomInfo7(model.getEncryptedCustomInfo7());
-		soapModel.setEncryptedCustomInfo8(model.getEncryptedCustomInfo8());
-		soapModel.setEncryptedCustomInfo9(model.getEncryptedCustomInfo9());
-		soapModel.setEncryptedCustomInfo10(model.getEncryptedCustomInfo10());
-		soapModel.setEncryptedCustomInfo11(model.getEncryptedCustomInfo11());
-		soapModel.setEncryptedCustomInfo12(model.getEncryptedCustomInfo12());
-		soapModel.setEncryptedCustomInfo13(model.getEncryptedCustomInfo13());
-		soapModel.setEncryptedCustomInfo14(model.getEncryptedCustomInfo14());
-		soapModel.setEncryptedCustomInfo15(model.getEncryptedCustomInfo15());
-		soapModel.setEncryptedCustomInfo16(model.getEncryptedCustomInfo16());
-		soapModel.setEncryptedCustomInfo17(model.getEncryptedCustomInfo17());
-		soapModel.setEncryptedCustomInfo18(model.getEncryptedCustomInfo18());
-		soapModel.setEncryptedCustomInfo19(model.getEncryptedCustomInfo19());
-		soapModel.setEncryptedCustomInfo20(model.getEncryptedCustomInfo20());
-		soapModel.setEncryptedCustomInfo21(model.getEncryptedCustomInfo21());
-		soapModel.setEncryptedCustomInfo22(model.getEncryptedCustomInfo22());
-		soapModel.setEncryptedCustomInfo23(model.getEncryptedCustomInfo23());
-		soapModel.setEncryptedCustomInfo24(model.getEncryptedCustomInfo24());
-		soapModel.setEncryptedCustomInfo25(model.getEncryptedCustomInfo25());
-		soapModel.setEncryptedCustomInfo26(model.getEncryptedCustomInfo26());
-		soapModel.setEncryptedCustomInfo27(model.getEncryptedCustomInfo27());
-		soapModel.setEncryptedCustomInfo28(model.getEncryptedCustomInfo28());
-		soapModel.setEncryptedCustomInfo29(model.getEncryptedCustomInfo29());
-		soapModel.setEncryptedCustomInfo30(model.getEncryptedCustomInfo30());
+		soapModel.setCreditHolderName(model.getCreditHolderName());
+		soapModel.setCreditHolderAddress(model.getCreditHolderAddress());
+		soapModel.setCreditHolderCity(model.getCreditHolderCity());
+		soapModel.setCreditHolderState(model.getCreditHolderState());
+		soapModel.setCreditHolderCountry(model.getCreditHolderCountry());
+		soapModel.setCreditHolderCityZip(model.getCreditHolderCityZip());
+		soapModel.setCustomInfo1(model.getCustomInfo1());
+		soapModel.setCustomInfo2(model.getCustomInfo2());
+		soapModel.setCustomInfo3(model.getCustomInfo3());
+		soapModel.setCustomInfo4(model.getCustomInfo4());
+		soapModel.setCustomInfo5(model.getCustomInfo5());
+		soapModel.setCustomInfo6(model.getCustomInfo6());
+		soapModel.setCustomInfo7(model.getCustomInfo7());
+		soapModel.setCustomInfo8(model.getCustomInfo8());
+		soapModel.setCustomInfo9(model.getCustomInfo9());
+		soapModel.setCustomInfo10(model.getCustomInfo10());
+		soapModel.setCustomInfo11(model.getCustomInfo11());
+		soapModel.setCustomInfo12(model.getCustomInfo12());
+		soapModel.setCustomInfo13(model.getCustomInfo13());
+		soapModel.setCustomInfo14(model.getCustomInfo14());
+		soapModel.setCustomInfo15(model.getCustomInfo15());
+		soapModel.setCustomInfo16(model.getCustomInfo16());
+		soapModel.setCustomInfo17(model.getCustomInfo17());
+		soapModel.setCustomInfo18(model.getCustomInfo18());
+		soapModel.setCustomInfo19(model.getCustomInfo19());
+		soapModel.setCustomInfo20(model.getCustomInfo20());
+		soapModel.setCustomInfo21(model.getCustomInfo21());
+		soapModel.setCustomInfo22(model.getCustomInfo22());
+		soapModel.setCustomInfo23(model.getCustomInfo23());
+		soapModel.setCustomInfo24(model.getCustomInfo24());
+		soapModel.setCustomInfo25(model.getCustomInfo25());
+		soapModel.setCustomInfo26(model.getCustomInfo26());
+		soapModel.setCustomInfo27(model.getCustomInfo27());
+		soapModel.setCustomInfo28(model.getCustomInfo28());
+		soapModel.setCustomInfo29(model.getCustomInfo29());
+		soapModel.setCustomInfo30(model.getCustomInfo30());
 		soapModel.setComments(model.getComments());
 		soapModel.setOnExpireAction(model.getOnExpireAction());
 		soapModel.setNewUserBill(model.getNewUserBill());
@@ -109,25 +103,21 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		soapModel.setAffiliateIndex(model.getAffiliateIndex());
 		soapModel.setPaymentMethod(model.getPaymentMethod());
 		soapModel.setToken(model.getToken());
-		soapModel.setEncryptedBankName(model.getEncryptedBankName());
-		soapModel.setEncryptedBankAddress(model.getEncryptedBankAddress());
-		soapModel.setEncryptedBankAccountName(
-			model.getEncryptedBankAccountName());
-		soapModel.setEncryptedBankAccountNumber(
-			model.getEncryptedBankAccountNumber());
+		soapModel.setBankName(model.getBankName());
+		soapModel.setBankAddress(model.getBankAddress());
+		soapModel.setBankAccountName(model.getBankAccountName());
+		soapModel.setBankAccountNumber(model.getBankAccountNumber());
 		soapModel.setTransferCurrencyType(model.getTransferCurrencyType());
 		soapModel.setNewPlanIndex(model.getNewPlanIndex());
 		soapModel.setLanguage(model.getLanguage());
 		soapModel.setPreferredCurrency(model.getPreferredCurrency());
-		soapModel.setEncryptedUserCategory(model.getEncryptedUserCategory());
+		soapModel.setUserCategory(model.getUserCategory());
 		soapModel.setUserIdentificationNo(model.getUserIdentificationNo());
-		soapModel.setEncryptedMobile(model.getEncryptedMobile());
-		soapModel.setEncryptedSecurityQuestion(
-			model.getEncryptedSecurityQuestion());
-		soapModel.setEncryptedSecurityAnswer(
-			model.getEncryptedSecurityAnswer());
-		soapModel.setEncryptedFaxHome(model.getEncryptedFaxHome());
-		soapModel.setEncryptedSalutation(model.getEncryptedSalutation());
+		soapModel.setMobile(model.getMobile());
+		soapModel.setSecurityQuestion(model.getSecurityQuestion());
+		soapModel.setSecurityAnswer(model.getSecurityAnswer());
+		soapModel.setFaxHome(model.getFaxHome());
+		soapModel.setSalutation(model.getSalutation());
 		soapModel.setDateOfBirth(model.getDateOfBirth());
 		soapModel.setUserFieldsUpdateFor(model.getUserFieldsUpdateFor());
 		soapModel.setLastselfcarelogin(model.getLastselfcarelogin());
@@ -137,6 +127,14 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		soapModel.setCustomDate3(model.getCustomDate3());
 		soapModel.setCustomDate4(model.getCustomDate4());
 		soapModel.setCustomDate5(model.getCustomDate5());
+		soapModel.setShippingaddress1(model.getShippingaddress1());
+		soapModel.setShippingaddress2(model.getShippingaddress2());
+		soapModel.setShippingcity(model.getShippingcity());
+		soapModel.setShippingstate(model.getShippingstate());
+		soapModel.setShippingcountry(model.getShippingcountry());
+		soapModel.setShippingzip(model.getShippingzip());
+		soapModel.setTags(model.getTags());
+		soapModel.setUserSubCategory(model.getUserSubCategory());
 
 		return soapModel;
 	}
@@ -216,60 +214,60 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_userIndex = userIndex;
 	}
 
-	public String getEncryptedFirstName() {
-		return _encryptedFirstName;
+	public String getFirstName() {
+		return _firstName;
 	}
 
-	public void setEncryptedFirstName(String encryptedFirstName) {
-		_encryptedFirstName = encryptedFirstName;
+	public void setFirstName(String firstName) {
+		_firstName = firstName;
 	}
 
-	public String getEncryptedMiddleName() {
-		return _encryptedMiddleName;
+	public String getMiddleName() {
+		return _middleName;
 	}
 
-	public void setEncryptedMiddleName(String encryptedMiddleName) {
-		_encryptedMiddleName = encryptedMiddleName;
+	public void setMiddleName(String middleName) {
+		_middleName = middleName;
 	}
 
-	public String getEncryptedLastName() {
-		return _encryptedLastName;
+	public String getLastName() {
+		return _lastName;
 	}
 
-	public void setEncryptedLastName(String encryptedLastName) {
-		_encryptedLastName = encryptedLastName;
+	public void setLastName(String lastName) {
+		_lastName = lastName;
 	}
 
-	public String getEncryptedCompany() {
-		return _encryptedCompany;
+	public String getCompany() {
+		return _company;
 	}
 
-	public void setEncryptedCompany(String encryptedCompany) {
-		_encryptedCompany = encryptedCompany;
+	public void setCompany(String company) {
+		_company = company;
 	}
 
-	public String getEncryptedAddress1() {
-		return _encryptedAddress1;
+	public String getAddress1() {
+		return _address1;
 	}
 
-	public void setEncryptedAddress1(String encryptedAddress1) {
-		_encryptedAddress1 = encryptedAddress1;
+	public void setAddress1(String address1) {
+		_address1 = address1;
 	}
 
-	public String getEncryptedAddress2() {
-		return _encryptedAddress2;
+	public String getAddress2() {
+		return _address2;
 	}
 
-	public void setEncryptedAddress2(String encryptedAddress2) {
-		_encryptedAddress2 = encryptedAddress2;
+	public void setAddress2(String address2) {
+		_address2 = address2;
 	}
 
-	public String getEncryptedCity() {
-		return _encryptedCity;
+	public String getCity() {
+		return _city;
 	}
 
-	public void setEncryptedCity(String encryptedCity) {
-		_encryptedCity = encryptedCity;
+	public void setCity(String city) {
+		_city = city;
 	}
 
 	public String getState() {
@@ -288,44 +286,44 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_country = country;
 	}
 
-	public String getEncryptedZip() {
-		return _encryptedZip;
+	public String getZip() {
+		return _zip;
 	}
 
-	public void setEncryptedZip(String encryptedZip) {
-		_encryptedZip = encryptedZip;
+	public void setZip(String zip) {
+		_zip = zip;
 	}
 
-	public String getEncryptedPhoneHome() {
-		return _encryptedPhoneHome;
+	public String getPhoneHome() {
+		return _phoneHome;
 	}
 
-	public void setEncryptedPhoneHome(String encryptedPhoneHome) {
-		_encryptedPhoneHome = encryptedPhoneHome;
+	public void setPhoneHome(String phoneHome) {
+		_phoneHome = phoneHome;
 	}
 
-	public String getEncryptedPhoneWork() {
-		return _encryptedPhoneWork;
+	public String getPhoneWork() {
+		return _phoneWork;
 	}
 
-	public void setEncryptedPhoneWork(String encryptedPhoneWork) {
-		_encryptedPhoneWork = encryptedPhoneWork;
+	public void setPhoneWork(String phoneWork) {
+		_phoneWork = phoneWork;
 	}
 
-	public String getEncryptedPhoneFax() {
-		return _encryptedPhoneFax;
+	public String getPhoneFax() {
+		return _phoneFax;
 	}
 
-	public void setEncryptedPhoneFax(String encryptedPhoneFax) {
-		_encryptedPhoneFax = encryptedPhoneFax;
+	public void setPhoneFax(String phoneFax) {
+		_phoneFax = phoneFax;
 	}
 
-	public String getEncryptedEmail() {
-		return _encryptedEmail;
+	public String getEmail() {
+		return _email;
 	}
 
-	public void setEncryptedEmail(String encryptedEmail) {
-		_encryptedEmail = encryptedEmail;
+	public void setEmail(String email) {
+		_email = email;
 	}
 
 	public Date getCreateDate() {
@@ -384,300 +382,292 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_creditExpiration = creditExpiration;
 	}
 
-	public String getEncryptedCreditHolderName() {
-		return _encryptedCreditHolderName;
+	public String getCreditHolderName() {
+		return _creditHolderName;
 	}
 
-	public void setEncryptedCreditHolderName(String encryptedCreditHolderName) {
-		_encryptedCreditHolderName = encryptedCreditHolderName;
+	public void setCreditHolderName(String creditHolderName) {
+		_creditHolderName = creditHolderName;
 	}
 
-	public String getEncryptedCreditHolderAddress() {
-		return _encryptedCreditHolderAddress;
+	public String getCreditHolderAddress() {
+		return _creditHolderAddress;
 	}
 
-	public void setEncryptedCreditHolderAddress(
-		String encryptedCreditHolderAddress) {
-
-		_encryptedCreditHolderAddress = encryptedCreditHolderAddress;
+	public void setCreditHolderAddress(String creditHolderAddress) {
+		_creditHolderAddress = creditHolderAddress;
 	}
 
-	public String getEncryptedCreditHolderCity() {
-		return _encryptedCreditHolderCity;
+	public String getCreditHolderCity() {
+		return _creditHolderCity;
 	}
 
-	public void setEncryptedCreditHolderCity(String encryptedCreditHolderCity) {
-		_encryptedCreditHolderCity = encryptedCreditHolderCity;
+	public void setCreditHolderCity(String creditHolderCity) {
+		_creditHolderCity = creditHolderCity;
 	}
 
-	public String getEncryptedCreditHolderState() {
-		return _encryptedCreditHolderState;
+	public String getCreditHolderState() {
+		return _creditHolderState;
 	}
-
-	public void setEncryptedCreditHolderState(
-		String encryptedCreditHolderState) {
 
-		_encryptedCreditHolderState = encryptedCreditHolderState;
+	public void setCreditHolderState(String creditHolderState) {
+		_creditHolderState = creditHolderState;
 	}
 
-	public String getEncryptedCreditHolderCountry() {
-		return _encryptedCreditHolderCountry;
+	public String getCreditHolderCountry() {
+		return _creditHolderCountry;
 	}
 
-	public void setEncryptedCreditHolderCountry(
-		String encryptedCreditHolderCountry) {
-
-		_encryptedCreditHolderCountry = encryptedCreditHolderCountry;
+	public void setCreditHolderCountry(String creditHolderCountry) {
+		_creditHolderCountry = creditHolderCountry;
 	}
 
-	public String getEncryptedCreditHolderCityZip() {
-		return _encryptedCreditHolderCityZip;
+	public String getCreditHolderCityZip() {
+		return _creditHolderCityZip;
 	}
-
-	public void setEncryptedCreditHolderCityZip(
-		String encryptedCreditHolderCityZip) {
 
-		_encryptedCreditHolderCityZip = encryptedCreditHolderCityZip;
+	public void setCreditHolderCityZip(String creditHolderCityZip) {
+		_creditHolderCityZip = creditHolderCityZip;
 	}
 
-	public String getEncryptedCustomInfo1() {
-		return _encryptedCustomInfo1;
+	public String getCustomInfo1() {
+		return _customInfo1;
 	}
 
-	public void setEncryptedCustomInfo1(String encryptedCustomInfo1) {
-		_encryptedCustomInfo1 = encryptedCustomInfo1;
+	public void setCustomInfo1(String customInfo1) {
+		_customInfo1 = customInfo1;
 	}
 
-	public String getEncryptedCustomInfo2() {
-		return _encryptedCustomInfo2;
+	public String getCustomInfo2() {
+		return _customInfo2;
 	}
 
-	public void setEncryptedCustomInfo2(String encryptedCustomInfo2) {
-		_encryptedCustomInfo2 = encryptedCustomInfo2;
+	public void setCustomInfo2(String customInfo2) {
+		_customInfo2 = customInfo2;
 	}
 
-	public String getEncryptedCustomInfo3() {
-		return _encryptedCustomInfo3;
+	public String getCustomInfo3() {
+		return _customInfo3;
 	}
 
-	public void setEncryptedCustomInfo3(String encryptedCustomInfo3) {
-		_encryptedCustomInfo3 = encryptedCustomInfo3;
+	public void setCustomInfo3(String customInfo3) {
+		_customInfo3 = customInfo3;
 	}
 
-	public String getEncryptedCustomInfo4() {
-		return _encryptedCustomInfo4;
+	public String getCustomInfo4() {
+		return _customInfo4;
 	}
 
-	public void setEncryptedCustomInfo4(String encryptedCustomInfo4) {
-		_encryptedCustomInfo4 = encryptedCustomInfo4;
+	public void setCustomInfo4(String customInfo4) {
+		_customInfo4 = customInfo4;
 	}
 
-	public String getEncryptedCustomInfo5() {
-		return _encryptedCustomInfo5;
+	public String getCustomInfo5() {
+		return _customInfo5;
 	}
 
-	public void setEncryptedCustomInfo5(String encryptedCustomInfo5) {
-		_encryptedCustomInfo5 = encryptedCustomInfo5;
+	public void setCustomInfo5(String customInfo5) {
+		_customInfo5 = customInfo5;
 	}
 
-	public String getEncryptedCustomInfo6() {
-		return _encryptedCustomInfo6;
+	public String getCustomInfo6() {
+		return _customInfo6;
 	}
 
-	public void setEncryptedCustomInfo6(String encryptedCustomInfo6) {
-		_encryptedCustomInfo6 = encryptedCustomInfo6;
+	public void setCustomInfo6(String customInfo6) {
+		_customInfo6 = customInfo6;
 	}
 
-	public String getEncryptedCustomInfo7() {
-		return _encryptedCustomInfo7;
+	public String getCustomInfo7() {
+		return _customInfo7;
 	}
 
-	public void setEncryptedCustomInfo7(String encryptedCustomInfo7) {
-		_encryptedCustomInfo7 = encryptedCustomInfo7;
+	public void setCustomInfo7(String customInfo7) {
+		_customInfo7 = customInfo7;
 	}
 
-	public String getEncryptedCustomInfo8() {
-		return _encryptedCustomInfo8;
+	public String getCustomInfo8() {
+		return _customInfo8;
 	}
 
-	public void setEncryptedCustomInfo8(String encryptedCustomInfo8) {
-		_encryptedCustomInfo8 = encryptedCustomInfo8;
+	public void setCustomInfo8(String customInfo8) {
+		_customInfo8 = customInfo8;
 	}
 
-	public String getEncryptedCustomInfo9() {
-		return _encryptedCustomInfo9;
+	public String getCustomInfo9() {
+		return _customInfo9;
 	}
 
-	public void setEncryptedCustomInfo9(String encryptedCustomInfo9) {
-		_encryptedCustomInfo9 = encryptedCustomInfo9;
+	public void setCustomInfo9(String customInfo9) {
+		_customInfo9 = customInfo9;
 	}
 
-	public String getEncryptedCustomInfo10() {
-		return _encryptedCustomInfo10;
+	public String getCustomInfo10() {
+		return _customInfo10;
 	}
 
-	public void setEncryptedCustomInfo10(String encryptedCustomInfo10) {
-		_encryptedCustomInfo10 = encryptedCustomInfo10;
+	public void setCustomInfo10(String customInfo10) {
+		_customInfo10 = customInfo10;
 	}
 
-	public String getEncryptedCustomInfo11() {
-		return _encryptedCustomInfo11;
+	public String getCustomInfo11() {
+		return _customInfo11;
 	}
 
-	public void setEncryptedCustomInfo11(String encryptedCustomInfo11) {
-		_encryptedCustomInfo11 = encryptedCustomInfo11;
+	public void setCustomInfo11(String customInfo11) {
+		_customInfo11 = customInfo11;
 	}
 
-	public String getEncryptedCustomInfo12() {
-		return _encryptedCustomInfo12;
+	public String getCustomInfo12() {
+		return _customInfo12;
 	}
 
-	public void setEncryptedCustomInfo12(String encryptedCustomInfo12) {
-		_encryptedCustomInfo12 = encryptedCustomInfo12;
+	public void setCustomInfo12(String customInfo12) {
+		_customInfo12 = customInfo12;
 	}
 
-	public String getEncryptedCustomInfo13() {
-		return _encryptedCustomInfo13;
+	public String getCustomInfo13() {
+		return _customInfo13;
 	}
 
-	public void setEncryptedCustomInfo13(String encryptedCustomInfo13) {
-		_encryptedCustomInfo13 = encryptedCustomInfo13;
+	public void setCustomInfo13(String customInfo13) {
+		_customInfo13 = customInfo13;
 	}
 
-	public String getEncryptedCustomInfo14() {
-		return _encryptedCustomInfo14;
+	public String getCustomInfo14() {
+		return _customInfo14;
 	}
 
-	public void setEncryptedCustomInfo14(String encryptedCustomInfo14) {
-		_encryptedCustomInfo14 = encryptedCustomInfo14;
+	public void setCustomInfo14(String customInfo14) {
+		_customInfo14 = customInfo14;
 	}
 
-	public String getEncryptedCustomInfo15() {
-		return _encryptedCustomInfo15;
+	public String getCustomInfo15() {
+		return _customInfo15;
 	}
 
-	public void setEncryptedCustomInfo15(String encryptedCustomInfo15) {
-		_encryptedCustomInfo15 = encryptedCustomInfo15;
+	public void setCustomInfo15(String customInfo15) {
+		_customInfo15 = customInfo15;
 	}
 
-	public String getEncryptedCustomInfo16() {
-		return _encryptedCustomInfo16;
+	public String getCustomInfo16() {
+		return _customInfo16;
 	}
 
-	public void setEncryptedCustomInfo16(String encryptedCustomInfo16) {
-		_encryptedCustomInfo16 = encryptedCustomInfo16;
+	public void setCustomInfo16(String customInfo16) {
+		_customInfo16 = customInfo16;
 	}
 
-	public String getEncryptedCustomInfo17() {
-		return _encryptedCustomInfo17;
+	public String getCustomInfo17() {
+		return _customInfo17;
 	}
 
-	public void setEncryptedCustomInfo17(String encryptedCustomInfo17) {
-		_encryptedCustomInfo17 = encryptedCustomInfo17;
+	public void setCustomInfo17(String customInfo17) {
+		_customInfo17 = customInfo17;
 	}
 
-	public String getEncryptedCustomInfo18() {
-		return _encryptedCustomInfo18;
+	public String getCustomInfo18() {
+		return _customInfo18;
 	}
 
-	public void setEncryptedCustomInfo18(String encryptedCustomInfo18) {
-		_encryptedCustomInfo18 = encryptedCustomInfo18;
+	public void setCustomInfo18(String customInfo18) {
+		_customInfo18 = customInfo18;
 	}
 
-	public String getEncryptedCustomInfo19() {
-		return _encryptedCustomInfo19;
+	public String getCustomInfo19() {
+		return _customInfo19;
 	}
 
-	public void setEncryptedCustomInfo19(String encryptedCustomInfo19) {
-		_encryptedCustomInfo19 = encryptedCustomInfo19;
+	public void setCustomInfo19(String customInfo19) {
+		_customInfo19 = customInfo19;
 	}
 
-	public String getEncryptedCustomInfo20() {
-		return _encryptedCustomInfo20;
+	public String getCustomInfo20() {
+		return _customInfo20;
 	}
 
-	public void setEncryptedCustomInfo20(String encryptedCustomInfo20) {
-		_encryptedCustomInfo20 = encryptedCustomInfo20;
+	public void setCustomInfo20(String customInfo20) {
+		_customInfo20 = customInfo20;
 	}
 
-	public String getEncryptedCustomInfo21() {
-		return _encryptedCustomInfo21;
+	public String getCustomInfo21() {
+		return _customInfo21;
 	}
 
-	public void setEncryptedCustomInfo21(String encryptedCustomInfo21) {
-		_encryptedCustomInfo21 = encryptedCustomInfo21;
+	public void setCustomInfo21(String customInfo21) {
+		_customInfo21 = customInfo21;
 	}
 
-	public String getEncryptedCustomInfo22() {
-		return _encryptedCustomInfo22;
+	public String getCustomInfo22() {
+		return _customInfo22;
 	}
 
-	public void setEncryptedCustomInfo22(String encryptedCustomInfo22) {
-		_encryptedCustomInfo22 = encryptedCustomInfo22;
+	public void setCustomInfo22(String customInfo22) {
+		_customInfo22 = customInfo22;
 	}
 
-	public String getEncryptedCustomInfo23() {
-		return _encryptedCustomInfo23;
+	public String getCustomInfo23() {
+		return _customInfo23;
 	}
 
-	public void setEncryptedCustomInfo23(String encryptedCustomInfo23) {
-		_encryptedCustomInfo23 = encryptedCustomInfo23;
+	public void setCustomInfo23(String customInfo23) {
+		_customInfo23 = customInfo23;
 	}
 
-	public String getEncryptedCustomInfo24() {
-		return _encryptedCustomInfo24;
+	public String getCustomInfo24() {
+		return _customInfo24;
 	}
 
-	public void setEncryptedCustomInfo24(String encryptedCustomInfo24) {
-		_encryptedCustomInfo24 = encryptedCustomInfo24;
+	public void setCustomInfo24(String customInfo24) {
+		_customInfo24 = customInfo24;
 	}
 
-	public String getEncryptedCustomInfo25() {
-		return _encryptedCustomInfo25;
+	public String getCustomInfo25() {
+		return _customInfo25;
 	}
 
-	public void setEncryptedCustomInfo25(String encryptedCustomInfo25) {
-		_encryptedCustomInfo25 = encryptedCustomInfo25;
+	public void setCustomInfo25(String customInfo25) {
+		_customInfo25 = customInfo25;
 	}
 
-	public String getEncryptedCustomInfo26() {
-		return _encryptedCustomInfo26;
+	public String getCustomInfo26() {
+		return _customInfo26;
 	}
 
-	public void setEncryptedCustomInfo26(String encryptedCustomInfo26) {
-		_encryptedCustomInfo26 = encryptedCustomInfo26;
+	public void setCustomInfo26(String customInfo26) {
+		_customInfo26 = customInfo26;
 	}
 
-	public String getEncryptedCustomInfo27() {
-		return _encryptedCustomInfo27;
+	public String getCustomInfo27() {
+		return _customInfo27;
 	}
 
-	public void setEncryptedCustomInfo27(String encryptedCustomInfo27) {
-		_encryptedCustomInfo27 = encryptedCustomInfo27;
+	public void setCustomInfo27(String customInfo27) {
+		_customInfo27 = customInfo27;
 	}
 
-	public String getEncryptedCustomInfo28() {
-		return _encryptedCustomInfo28;
+	public String getCustomInfo28() {
+		return _customInfo28;
 	}
 
-	public void setEncryptedCustomInfo28(String encryptedCustomInfo28) {
-		_encryptedCustomInfo28 = encryptedCustomInfo28;
+	public void setCustomInfo28(String customInfo28) {
+		_customInfo28 = customInfo28;
 	}
 
-	public String getEncryptedCustomInfo29() {
-		return _encryptedCustomInfo29;
+	public String getCustomInfo29() {
+		return _customInfo29;
 	}
 
-	public void setEncryptedCustomInfo29(String encryptedCustomInfo29) {
-		_encryptedCustomInfo29 = encryptedCustomInfo29;
+	public void setCustomInfo29(String customInfo29) {
+		_customInfo29 = customInfo29;
 	}
 
-	public String getEncryptedCustomInfo30() {
-		return _encryptedCustomInfo30;
+	public String getCustomInfo30() {
+		return _customInfo30;
 	}
 
-	public void setEncryptedCustomInfo30(String encryptedCustomInfo30) {
-		_encryptedCustomInfo30 = encryptedCustomInfo30;
+	public void setCustomInfo30(String customInfo30) {
+		_customInfo30 = customInfo30;
 	}
 
 	public String getComments() {
@@ -748,38 +738,36 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_token = token;
 	}
 
-	public String getEncryptedBankName() {
-		return _encryptedBankName;
+	public String getBankName() {
+		return _bankName;
 	}
 
-	public void setEncryptedBankName(String encryptedBankName) {
-		_encryptedBankName = encryptedBankName;
+	public void setBankName(String bankName) {
+		_bankName = bankName;
 	}
 
-	public String getEncryptedBankAddress() {
-		return _encryptedBankAddress;
+	public String getBankAddress() {
+		return _bankAddress;
 	}
 
-	public void setEncryptedBankAddress(String encryptedBankAddress) {
-		_encryptedBankAddress = encryptedBankAddress;
+	public void setBankAddress(String bankAddress) {
+		_bankAddress = bankAddress;
 	}
 
-	public String getEncryptedBankAccountName() {
-		return _encryptedBankAccountName;
+	public String getBankAccountName() {
+		return _bankAccountName;
 	}
 
-	public void setEncryptedBankAccountName(String encryptedBankAccountName) {
-		_encryptedBankAccountName = encryptedBankAccountName;
+	public void setBankAccountName(String bankAccountName) {
+		_bankAccountName = bankAccountName;
 	}
 
-	public String getEncryptedBankAccountNumber() {
-		return _encryptedBankAccountNumber;
+	public String getBankAccountNumber() {
+		return _bankAccountNumber;
 	}
 
-	public void setEncryptedBankAccountNumber(
-		String encryptedBankAccountNumber) {
-
-		_encryptedBankAccountNumber = encryptedBankAccountNumber;
+	public void setBankAccountNumber(String bankAccountNumber) {
+		_bankAccountNumber = bankAccountNumber;
 	}
 
 	public String getTransferCurrencyType() {
@@ -814,12 +802,12 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_preferredCurrency = preferredCurrency;
 	}
 
-	public String getEncryptedUserCategory() {
-		return _encryptedUserCategory;
+	public String getUserCategory() {
+		return _userCategory;
 	}
 
-	public void setEncryptedUserCategory(String encryptedUserCategory) {
-		_encryptedUserCategory = encryptedUserCategory;
+	public void setUserCategory(String userCategory) {
+		_userCategory = userCategory;
 	}
 
 	public String getUserIdentificationNo() {
@@ -830,44 +818,44 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_userIdentificationNo = userIdentificationNo;
 	}
 
-	public String getEncryptedMobile() {
-		return _encryptedMobile;
+	public String getMobile() {
+		return _mobile;
 	}
 
-	public void setEncryptedMobile(String encryptedMobile) {
-		_encryptedMobile = encryptedMobile;
+	public void setMobile(String mobile) {
+		_mobile = mobile;
 	}
 
-	public String getEncryptedSecurityQuestion() {
-		return _encryptedSecurityQuestion;
+	public String getSecurityQuestion() {
+		return _securityQuestion;
 	}
 
-	public void setEncryptedSecurityQuestion(String encryptedSecurityQuestion) {
-		_encryptedSecurityQuestion = encryptedSecurityQuestion;
+	public void setSecurityQuestion(String securityQuestion) {
+		_securityQuestion = securityQuestion;
 	}
 
-	public String getEncryptedSecurityAnswer() {
-		return _encryptedSecurityAnswer;
+	public String getSecurityAnswer() {
+		return _securityAnswer;
 	}
 
-	public void setEncryptedSecurityAnswer(String encryptedSecurityAnswer) {
-		_encryptedSecurityAnswer = encryptedSecurityAnswer;
+	public void setSecurityAnswer(String securityAnswer) {
+		_securityAnswer = securityAnswer;
 	}
 
-	public String getEncryptedFaxHome() {
-		return _encryptedFaxHome;
+	public String getFaxHome() {
+		return _faxHome;
 	}
 
-	public void setEncryptedFaxHome(String encryptedFaxHome) {
-		_encryptedFaxHome = encryptedFaxHome;
+	public void setFaxHome(String faxHome) {
+		_faxHome = faxHome;
 	}
 
-	public String getEncryptedSalutation() {
-		return _encryptedSalutation;
+	public String getSalutation() {
+		return _salutation;
 	}
 
-	public void setEncryptedSalutation(String encryptedSalutation) {
-		_encryptedSalutation = encryptedSalutation;
+	public void setSalutation(String salutation) {
+		_salutation = salutation;
 	}
 
 	public Date getDateOfBirth() {
@@ -942,22 +930,86 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_customDate5 = customDate5;
 	}
 
+	public String getShippingaddress1() {
+		return _shippingaddress1;
+	}
+
+	public void setShippingaddress1(String shippingaddress1) {
+		_shippingaddress1 = shippingaddress1;
+	}
+
+	public String getShippingaddress2() {
+		return _shippingaddress2;
+	}
+
+	public void setShippingaddress2(String shippingaddress2) {
+		_shippingaddress2 = shippingaddress2;
+	}
+
+	public String getShippingcity() {
+		return _shippingcity;
+	}
+
+	public void setShippingcity(String shippingcity) {
+		_shippingcity = shippingcity;
+	}
+
+	public String getShippingstate() {
+		return _shippingstate;
+	}
+
+	public void setShippingstate(String shippingstate) {
+		_shippingstate = shippingstate;
+	}
+
+	public String getShippingcountry() {
+		return _shippingcountry;
+	}
+
+	public void setShippingcountry(String shippingcountry) {
+		_shippingcountry = shippingcountry;
+	}
+
+	public String getShippingzip() {
+		return _shippingzip;
+	}
+
+	public void setShippingzip(String shippingzip) {
+		_shippingzip = shippingzip;
+	}
+
+	public String getTags() {
+		return _tags;
+	}
+
+	public void setTags(String tags) {
+		_tags = tags;
+	}
+
+	public String getUserSubCategory() {
+		return _userSubCategory;
+	}
+
+	public void setUserSubCategory(String userSubCategory) {
+		_userSubCategory = userSubCategory;
+	}
+
 	private Date _historyDate;
 	private long _userIndex;
-	private String _encryptedFirstName;
-	private String _encryptedMiddleName;
-	private String _encryptedLastName;
-	private String _encryptedCompany;
-	private String _encryptedAddress1;
-	private String _encryptedAddress2;
-	private String _encryptedCity;
+	private String _firstName;
+	private String _middleName;
+	private String _lastName;
+	private String _company;
+	private String _address1;
+	private String _address2;
+	private String _city;
 	private String _state;
 	private String _country;
-	private String _encryptedZip;
-	private String _encryptedPhoneHome;
-	private String _encryptedPhoneWork;
-	private String _encryptedPhoneFax;
-	private String _encryptedEmail;
+	private String _zip;
+	private String _phoneHome;
+	private String _phoneWork;
+	private String _phoneFax;
+	private String _email;
 	private Date _createDate;
 	private Date _lastModify;
 	private int _newUser;
@@ -965,42 +1017,42 @@ public class SubscriberDetailHistorySoap implements Serializable {
 	private int _creditCardType;
 	private String _creditCardNumber;
 	private int _creditExpiration;
-	private String _encryptedCreditHolderName;
-	private String _encryptedCreditHolderAddress;
-	private String _encryptedCreditHolderCity;
-	private String _encryptedCreditHolderState;
-	private String _encryptedCreditHolderCountry;
-	private String _encryptedCreditHolderCityZip;
-	private String _encryptedCustomInfo1;
-	private String _encryptedCustomInfo2;
-	private String _encryptedCustomInfo3;
-	private String _encryptedCustomInfo4;
-	private String _encryptedCustomInfo5;
-	private String _encryptedCustomInfo6;
-	private String _encryptedCustomInfo7;
-	private String _encryptedCustomInfo8;
-	private String _encryptedCustomInfo9;
-	private String _encryptedCustomInfo10;
-	private String _encryptedCustomInfo11;
-	private String _encryptedCustomInfo12;
-	private String _encryptedCustomInfo13;
-	private String _encryptedCustomInfo14;
-	private String _encryptedCustomInfo15;
-	private String _encryptedCustomInfo16;
-	private String _encryptedCustomInfo17;
-	private String _encryptedCustomInfo18;
-	private String _encryptedCustomInfo19;
-	private String _encryptedCustomInfo20;
-	private String _encryptedCustomInfo21;
-	private String _encryptedCustomInfo22;
-	private String _encryptedCustomInfo23;
-	private String _encryptedCustomInfo24;
-	private String _encryptedCustomInfo25;
-	private String _encryptedCustomInfo26;
-	private String _encryptedCustomInfo27;
-	private String _encryptedCustomInfo28;
-	private String _encryptedCustomInfo29;
-	private String _encryptedCustomInfo30;
+	private String _creditHolderName;
+	private String _creditHolderAddress;
+	private String _creditHolderCity;
+	private String _creditHolderState;
+	private String _creditHolderCountry;
+	private String _creditHolderCityZip;
+	private String _customInfo1;
+	private String _customInfo2;
+	private String _customInfo3;
+	private String _customInfo4;
+	private String _customInfo5;
+	private String _customInfo6;
+	private String _customInfo7;
+	private String _customInfo8;
+	private String _customInfo9;
+	private String _customInfo10;
+	private String _customInfo11;
+	private String _customInfo12;
+	private String _customInfo13;
+	private String _customInfo14;
+	private String _customInfo15;
+	private String _customInfo16;
+	private String _customInfo17;
+	private String _customInfo18;
+	private String _customInfo19;
+	private String _customInfo20;
+	private String _customInfo21;
+	private String _customInfo22;
+	private String _customInfo23;
+	private String _customInfo24;
+	private String _customInfo25;
+	private String _customInfo26;
+	private String _customInfo27;
+	private String _customInfo28;
+	private String _customInfo29;
+	private String _customInfo30;
 	private String _comments;
 	private int _onExpireAction;
 	private int _newUserBill;
@@ -1009,21 +1061,21 @@ public class SubscriberDetailHistorySoap implements Serializable {
 	private int _affiliateIndex;
 	private int _paymentMethod;
 	private String _token;
-	private String _encryptedBankName;
-	private String _encryptedBankAddress;
-	private String _encryptedBankAccountName;
-	private String _encryptedBankAccountNumber;
+	private String _bankName;
+	private String _bankAddress;
+	private String _bankAccountName;
+	private String _bankAccountNumber;
 	private String _transferCurrencyType;
 	private int _newPlanIndex;
 	private String _language;
 	private String _preferredCurrency;
-	private String _encryptedUserCategory;
+	private String _userCategory;
 	private String _userIdentificationNo;
-	private String _encryptedMobile;
-	private String _encryptedSecurityQuestion;
-	private String _encryptedSecurityAnswer;
-	private String _encryptedFaxHome;
-	private String _encryptedSalutation;
+	private String _mobile;
+	private String _securityQuestion;
+	private String _securityAnswer;
+	private String _faxHome;
+	private String _salutation;
 	private Date _dateOfBirth;
 	private String _userFieldsUpdateFor;
 	private Date _lastselfcarelogin;
@@ -1033,5 +1085,13 @@ public class SubscriberDetailHistorySoap implements Serializable {
 	private Date _customDate3;
 	private Date _customDate4;
 	private Date _customDate5;
+	private String _shippingaddress1;
+	private String _shippingaddress2;
+	private String _shippingcity;
+	private String _shippingstate;
+	private String _shippingcountry;
+	private String _shippingzip;
+	private String _tags;
+	private String _userSubCategory;
 
 }

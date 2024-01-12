@@ -99,20 +99,20 @@ public class SubscriberDetailHistoryPersistenceImpl
 
 		dbColumnNames.put("historyDate", "HistoryDate");
 		dbColumnNames.put("userIndex", "UserIndex");
-		dbColumnNames.put("encryptedFirstName", "Firstname");
-		dbColumnNames.put("encryptedMiddleName", "MiddleName");
-		dbColumnNames.put("encryptedLastName", "LastName");
-		dbColumnNames.put("encryptedCompany", "Company");
-		dbColumnNames.put("encryptedAddress1", "Address1");
-		dbColumnNames.put("encryptedAddress2", "Address2");
-		dbColumnNames.put("encryptedCity", "City");
+		dbColumnNames.put("firstName", "Firstname");
+		dbColumnNames.put("middleName", "MiddleName");
+		dbColumnNames.put("lastName", "LastName");
+		dbColumnNames.put("company", "Company");
+		dbColumnNames.put("address1", "Address1");
+		dbColumnNames.put("address2", "Address2");
+		dbColumnNames.put("city", "City");
 		dbColumnNames.put("state", "State");
 		dbColumnNames.put("country", "Country");
-		dbColumnNames.put("encryptedZip", "Zip");
-		dbColumnNames.put("encryptedPhoneHome", "PhoneHome");
-		dbColumnNames.put("encryptedPhoneWork", "PhoneWork");
-		dbColumnNames.put("encryptedPhoneFax", "PhoneFax");
-		dbColumnNames.put("encryptedEmail", "Email");
+		dbColumnNames.put("zip", "Zip");
+		dbColumnNames.put("phoneHome", "PhoneHome");
+		dbColumnNames.put("phoneWork", "PhoneWork");
+		dbColumnNames.put("phoneFax", "PhoneFax");
+		dbColumnNames.put("email", "Email");
 		dbColumnNames.put("createDate", "CreateDate");
 		dbColumnNames.put("lastModify", "LastModify");
 		dbColumnNames.put("newUser", "NewUser");
@@ -120,45 +120,42 @@ public class SubscriberDetailHistoryPersistenceImpl
 		dbColumnNames.put("creditCardType", "CreditCardType");
 		dbColumnNames.put("creditCardNumber", "CreditCardNumber");
 		dbColumnNames.put("creditExpiration", "CreditExpiration");
-		dbColumnNames.put("encryptedCreditHolderName", "CreditHolderName");
-		dbColumnNames.put(
-			"encryptedCreditHolderAddress", "CreditHolderAddress");
-		dbColumnNames.put("encryptedCreditHolderCity", "CreditHolderCity");
-		dbColumnNames.put("encryptedCreditHolderState", "CreditHolderState");
-		dbColumnNames.put(
-			"encryptedCreditHolderCountry", "CreditHolderCountry");
-		dbColumnNames.put(
-			"encryptedCreditHolderCityZip", "CreditHolderCityZip");
-		dbColumnNames.put("encryptedCustomInfo1", "CustomInfo1");
-		dbColumnNames.put("encryptedCustomInfo2", "CustomInfo2");
-		dbColumnNames.put("encryptedCustomInfo3", "CustomInfo3");
-		dbColumnNames.put("encryptedCustomInfo4", "CustomInfo4");
-		dbColumnNames.put("encryptedCustomInfo5", "CustomInfo5");
-		dbColumnNames.put("encryptedCustomInfo6", "CustomInfo6");
-		dbColumnNames.put("encryptedCustomInfo7", "CustomInfo7");
-		dbColumnNames.put("encryptedCustomInfo8", "CustomInfo8");
-		dbColumnNames.put("encryptedCustomInfo9", "CustomInfo9");
-		dbColumnNames.put("encryptedCustomInfo10", "CustomInfo10");
-		dbColumnNames.put("encryptedCustomInfo11", "CustomInfo11");
-		dbColumnNames.put("encryptedCustomInfo12", "CustomInfo12");
-		dbColumnNames.put("encryptedCustomInfo13", "CustomInfo13");
-		dbColumnNames.put("encryptedCustomInfo14", "CustomInfo14");
-		dbColumnNames.put("encryptedCustomInfo15", "CustomInfo15");
-		dbColumnNames.put("encryptedCustomInfo16", "CustomInfo16");
-		dbColumnNames.put("encryptedCustomInfo17", "CustomInfo17");
-		dbColumnNames.put("encryptedCustomInfo18", "CustomInfo18");
-		dbColumnNames.put("encryptedCustomInfo19", "CustomInfo19");
-		dbColumnNames.put("encryptedCustomInfo20", "CustomInfo20");
-		dbColumnNames.put("encryptedCustomInfo21", "CustomInfo21");
-		dbColumnNames.put("encryptedCustomInfo22", "CustomInfo22");
-		dbColumnNames.put("encryptedCustomInfo23", "CustomInfo23");
-		dbColumnNames.put("encryptedCustomInfo24", "CustomInfo24");
-		dbColumnNames.put("encryptedCustomInfo25", "CustomInfo25");
-		dbColumnNames.put("encryptedCustomInfo26", "CustomInfo26");
-		dbColumnNames.put("encryptedCustomInfo27", "CustomInfo27");
-		dbColumnNames.put("encryptedCustomInfo28", "CustomInfo28");
-		dbColumnNames.put("encryptedCustomInfo29", "CustomInfo29");
-		dbColumnNames.put("encryptedCustomInfo30", "CustomInfo30");
+		dbColumnNames.put("creditHolderName", "CreditHolderName");
+		dbColumnNames.put("creditHolderAddress", "CreditHolderAddress");
+		dbColumnNames.put("creditHolderCity", "CreditHolderCity");
+		dbColumnNames.put("creditHolderState", "CreditHolderState");
+		dbColumnNames.put("creditHolderCountry", "CreditHolderCountry");
+		dbColumnNames.put("creditHolderCityZip", "CreditHolderCityZip");
+		dbColumnNames.put("customInfo1", "CustomInfo1");
+		dbColumnNames.put("customInfo2", "CustomInfo2");
+		dbColumnNames.put("customInfo3", "CustomInfo3");
+		dbColumnNames.put("customInfo4", "CustomInfo4");
+		dbColumnNames.put("customInfo5", "CustomInfo5");
+		dbColumnNames.put("customInfo6", "CustomInfo6");
+		dbColumnNames.put("customInfo7", "CustomInfo7");
+		dbColumnNames.put("customInfo8", "CustomInfo8");
+		dbColumnNames.put("customInfo9", "CustomInfo9");
+		dbColumnNames.put("customInfo10", "CustomInfo10");
+		dbColumnNames.put("customInfo11", "CustomInfo11");
+		dbColumnNames.put("customInfo12", "CustomInfo12");
+		dbColumnNames.put("customInfo13", "CustomInfo13");
+		dbColumnNames.put("customInfo14", "CustomInfo14");
+		dbColumnNames.put("customInfo15", "CustomInfo15");
+		dbColumnNames.put("customInfo16", "CustomInfo16");
+		dbColumnNames.put("customInfo17", "CustomInfo17");
+		dbColumnNames.put("customInfo18", "CustomInfo18");
+		dbColumnNames.put("customInfo19", "CustomInfo19");
+		dbColumnNames.put("customInfo20", "CustomInfo20");
+		dbColumnNames.put("customInfo21", "CustomInfo21");
+		dbColumnNames.put("customInfo22", "CustomInfo22");
+		dbColumnNames.put("customInfo23", "CustomInfo23");
+		dbColumnNames.put("customInfo24", "CustomInfo24");
+		dbColumnNames.put("customInfo25", "CustomInfo25");
+		dbColumnNames.put("customInfo26", "CustomInfo26");
+		dbColumnNames.put("customInfo27", "CustomInfo27");
+		dbColumnNames.put("customInfo28", "CustomInfo28");
+		dbColumnNames.put("customInfo29", "CustomInfo29");
+		dbColumnNames.put("customInfo30", "CustomInfo30");
 		dbColumnNames.put("comments", "Comments");
 		dbColumnNames.put("onExpireAction", "OnExpireAction");
 		dbColumnNames.put("newUserBill", "NewUserBill");
@@ -167,23 +164,30 @@ public class SubscriberDetailHistoryPersistenceImpl
 		dbColumnNames.put("affiliateIndex", "AffiliateIndex");
 		dbColumnNames.put("paymentMethod", "PaymentMethod");
 		dbColumnNames.put("token", "Token");
-		dbColumnNames.put("encryptedBankName", "BankName");
-		dbColumnNames.put("encryptedBankAddress", "BankAddress");
-		dbColumnNames.put("encryptedBankAccountName", "BankAccountName");
-		dbColumnNames.put("encryptedBankAccountNumber", "BankAccountNumber");
+		dbColumnNames.put("bankName", "BankName");
+		dbColumnNames.put("bankAddress", "BankAddress");
+		dbColumnNames.put("bankAccountName", "BankAccountName");
+		dbColumnNames.put("bankAccountNumber", "BankAccountNumber");
 		dbColumnNames.put("transferCurrencyType", "TransferCurrencyType");
 		dbColumnNames.put("newPlanIndex", "NewPlanIndex");
 		dbColumnNames.put("language", "Language");
 		dbColumnNames.put("preferredCurrency", "PreferredCurrency");
-		dbColumnNames.put("encryptedUserCategory", "UserCategory");
+		dbColumnNames.put("userCategory", "UserCategory");
 		dbColumnNames.put("userIdentificationNo", "UserIdentificationNo");
-		dbColumnNames.put("encryptedMobile", "Mobile");
-		dbColumnNames.put("encryptedSecurityQuestion", "SecurityQuestion");
-		dbColumnNames.put("encryptedSecurityAnswer", "SecurityAnswer");
-		dbColumnNames.put("encryptedFaxHome", "FaxHome");
-		dbColumnNames.put("encryptedSalutation", "Salutation");
+		dbColumnNames.put("mobile", "Mobile");
+		dbColumnNames.put("securityQuestion", "SecurityQuestion");
+		dbColumnNames.put("securityAnswer", "SecurityAnswer");
+		dbColumnNames.put("faxHome", "FaxHome");
+		dbColumnNames.put("salutation", "Salutation");
 		dbColumnNames.put("dateOfBirth", "DateOfBirth");
 		dbColumnNames.put("userFieldsUpdateFor", "UserFieldsUpdateFor");
+		dbColumnNames.put("shippingaddress1", "ShippingAddress1");
+		dbColumnNames.put("shippingaddress2", "ShippingAddress2");
+		dbColumnNames.put("shippingcity", "ShippingCity");
+		dbColumnNames.put("shippingstate", "ShippingState");
+		dbColumnNames.put("shippingcountry", "ShippingCountry");
+		dbColumnNames.put("shippingzip", "ShippingZip");
+		dbColumnNames.put("userSubCategory", "UserSubCategory");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -760,40 +764,29 @@ public class SubscriberDetailHistoryPersistenceImpl
 
 	private static final Set<String> _badColumnNames = SetUtil.fromArray(
 		new String[] {
-			"historyDate", "userIndex", "encryptedFirstName",
-			"encryptedMiddleName", "encryptedLastName", "encryptedCompany",
-			"encryptedAddress1", "encryptedAddress2", "encryptedCity", "state",
-			"country", "encryptedZip", "encryptedPhoneHome",
-			"encryptedPhoneWork", "encryptedPhoneFax", "encryptedEmail",
-			"createDate", "lastModify", "newUser", "taxType", "creditCardType",
-			"creditCardNumber", "creditExpiration", "encryptedCreditHolderName",
-			"encryptedCreditHolderAddress", "encryptedCreditHolderCity",
-			"encryptedCreditHolderState", "encryptedCreditHolderCountry",
-			"encryptedCreditHolderCityZip", "encryptedCustomInfo1",
-			"encryptedCustomInfo2", "encryptedCustomInfo3",
-			"encryptedCustomInfo4", "encryptedCustomInfo5",
-			"encryptedCustomInfo6", "encryptedCustomInfo7",
-			"encryptedCustomInfo8", "encryptedCustomInfo9",
-			"encryptedCustomInfo10", "encryptedCustomInfo11",
-			"encryptedCustomInfo12", "encryptedCustomInfo13",
-			"encryptedCustomInfo14", "encryptedCustomInfo15",
-			"encryptedCustomInfo16", "encryptedCustomInfo17",
-			"encryptedCustomInfo18", "encryptedCustomInfo19",
-			"encryptedCustomInfo20", "encryptedCustomInfo21",
-			"encryptedCustomInfo22", "encryptedCustomInfo23",
-			"encryptedCustomInfo24", "encryptedCustomInfo25",
-			"encryptedCustomInfo26", "encryptedCustomInfo27",
-			"encryptedCustomInfo28", "encryptedCustomInfo29",
-			"encryptedCustomInfo30", "comments", "onExpireAction",
-			"newUserBill", "mbrUserIndex", "isMbr", "affiliateIndex",
-			"paymentMethod", "token", "encryptedBankName",
-			"encryptedBankAddress", "encryptedBankAccountName",
-			"encryptedBankAccountNumber", "transferCurrencyType",
-			"newPlanIndex", "language", "preferredCurrency",
-			"encryptedUserCategory", "userIdentificationNo", "encryptedMobile",
-			"encryptedSecurityQuestion", "encryptedSecurityAnswer",
-			"encryptedFaxHome", "encryptedSalutation", "dateOfBirth",
-			"userFieldsUpdateFor"
+			"historyDate", "userIndex", "firstName", "middleName", "lastName",
+			"company", "address1", "address2", "city", "state", "country",
+			"zip", "phoneHome", "phoneWork", "phoneFax", "email", "createDate",
+			"lastModify", "newUser", "taxType", "creditCardType",
+			"creditCardNumber", "creditExpiration", "creditHolderName",
+			"creditHolderAddress", "creditHolderCity", "creditHolderState",
+			"creditHolderCountry", "creditHolderCityZip", "customInfo1",
+			"customInfo2", "customInfo3", "customInfo4", "customInfo5",
+			"customInfo6", "customInfo7", "customInfo8", "customInfo9",
+			"customInfo10", "customInfo11", "customInfo12", "customInfo13",
+			"customInfo14", "customInfo15", "customInfo16", "customInfo17",
+			"customInfo18", "customInfo19", "customInfo20", "customInfo21",
+			"customInfo22", "customInfo23", "customInfo24", "customInfo25",
+			"customInfo26", "customInfo27", "customInfo28", "customInfo29",
+			"customInfo30", "comments", "onExpireAction", "newUserBill",
+			"mbrUserIndex", "isMbr", "affiliateIndex", "paymentMethod", "token",
+			"bankName", "bankAddress", "bankAccountName", "bankAccountNumber",
+			"transferCurrencyType", "newPlanIndex", "language",
+			"preferredCurrency", "userCategory", "userIdentificationNo",
+			"mobile", "securityQuestion", "securityAnswer", "faxHome",
+			"salutation", "dateOfBirth", "userFieldsUpdateFor",
+			"shippingaddress1", "shippingaddress2", "shippingcity",
+			"shippingstate", "shippingcountry", "shippingzip", "userSubCategory"
 		});
 
 	@Override

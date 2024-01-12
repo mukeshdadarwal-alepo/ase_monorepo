@@ -63,7 +63,7 @@ public class SubscriberHistoryCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(111);
+		StringBundler sb = new StringBundler(145);
 
 		sb.append("{historyDate=");
 		sb.append(historyDate);
@@ -113,6 +113,8 @@ public class SubscriberHistoryCacheModel
 		sb.append(enableSelfCare);
 		sb.append(", forceChangePassword=");
 		sb.append(forceChangePassword);
+		sb.append(", itemizedBill=");
+		sb.append(itemizedBill);
 		sb.append(", suspensionEndDate=");
 		sb.append(suspensionEndDate);
 		sb.append(", hotLineStatus=");
@@ -175,6 +177,38 @@ public class SubscriberHistoryCacheModel
 		sb.append(location);
 		sb.append(", prorateCoefficient=");
 		sb.append(prorateCoefficient);
+		sb.append(", maxDebt=");
+		sb.append(maxDebt);
+		sb.append(", paymentType=");
+		sb.append(paymentType);
+		sb.append(", lockOutReason=");
+		sb.append(lockOutReason);
+		sb.append(", contractIndex=");
+		sb.append(contractIndex);
+		sb.append(", purchaseContractDate=");
+		sb.append(purchaseContractDate);
+		sb.append(", pin=");
+		sb.append(pin);
+		sb.append(", deviceToken=");
+		sb.append(deviceToken);
+		sb.append(", pushNotificationToken=");
+		sb.append(pushNotificationToken);
+		sb.append(", mauticId=");
+		sb.append(mauticId);
+		sb.append(", referralBonusNotification=");
+		sb.append(referralBonusNotification);
+		sb.append(", AutoTopup=");
+		sb.append(AutoTopup);
+		sb.append(", AutoTopAssociatedServiceOption=");
+		sb.append(AutoTopAssociatedServiceOption);
+		sb.append(", frequencyPeriod=");
+		sb.append(frequencyPeriod);
+		sb.append(", frequency=");
+		sb.append(frequency);
+		sb.append(", nextUpcomingTopupDate=");
+		sb.append(nextUpcomingTopupDate);
+		sb.append(", isAffiliate=");
+		sb.append(isAffiliate);
 		sb.append("}");
 
 		return sb.toString();
@@ -263,6 +297,7 @@ public class SubscriberHistoryCacheModel
 
 		subscriberHistoryImpl.setEnableSelfCare(enableSelfCare);
 		subscriberHistoryImpl.setForceChangePassword(forceChangePassword);
+		subscriberHistoryImpl.setItemizedBill(itemizedBill);
 
 		if (suspensionEndDate == Long.MIN_VALUE) {
 			subscriberHistoryImpl.setSuspensionEndDate(null);
@@ -428,6 +463,73 @@ public class SubscriberHistoryCacheModel
 		}
 
 		subscriberHistoryImpl.setProrateCoefficient(prorateCoefficient);
+		subscriberHistoryImpl.setMaxDebt(maxDebt);
+		subscriberHistoryImpl.setPaymentType(paymentType);
+
+		if (lockOutReason == null) {
+			subscriberHistoryImpl.setLockOutReason("");
+		}
+		else {
+			subscriberHistoryImpl.setLockOutReason(lockOutReason);
+		}
+
+		subscriberHistoryImpl.setContractIndex(contractIndex);
+
+		if (purchaseContractDate == Long.MIN_VALUE) {
+			subscriberHistoryImpl.setPurchaseContractDate(null);
+		}
+		else {
+			subscriberHistoryImpl.setPurchaseContractDate(
+				new Date(purchaseContractDate));
+		}
+
+		if (pin == null) {
+			subscriberHistoryImpl.setPin("");
+		}
+		else {
+			subscriberHistoryImpl.setPin(pin);
+		}
+
+		if (deviceToken == null) {
+			subscriberHistoryImpl.setDeviceToken("");
+		}
+		else {
+			subscriberHistoryImpl.setDeviceToken(deviceToken);
+		}
+
+		if (pushNotificationToken == null) {
+			subscriberHistoryImpl.setPushNotificationToken("");
+		}
+		else {
+			subscriberHistoryImpl.setPushNotificationToken(
+				pushNotificationToken);
+		}
+
+		subscriberHistoryImpl.setMauticId(mauticId);
+		subscriberHistoryImpl.setReferralBonusNotification(
+			referralBonusNotification);
+		subscriberHistoryImpl.setAutoTopup(AutoTopup);
+
+		if (AutoTopAssociatedServiceOption == null) {
+			subscriberHistoryImpl.setAutoTopAssociatedServiceOption("");
+		}
+		else {
+			subscriberHistoryImpl.setAutoTopAssociatedServiceOption(
+				AutoTopAssociatedServiceOption);
+		}
+
+		subscriberHistoryImpl.setFrequencyPeriod(frequencyPeriod);
+		subscriberHistoryImpl.setFrequency(frequency);
+
+		if (nextUpcomingTopupDate == Long.MIN_VALUE) {
+			subscriberHistoryImpl.setNextUpcomingTopupDate(null);
+		}
+		else {
+			subscriberHistoryImpl.setNextUpcomingTopupDate(
+				new Date(nextUpcomingTopupDate));
+		}
+
+		subscriberHistoryImpl.setIsAffiliate(isAffiliate);
 
 		subscriberHistoryImpl.resetOriginalValues();
 
@@ -476,6 +578,8 @@ public class SubscriberHistoryCacheModel
 		enableSelfCare = objectInput.readBoolean();
 
 		forceChangePassword = objectInput.readBoolean();
+
+		itemizedBill = objectInput.readBoolean();
 		suspensionEndDate = objectInput.readLong();
 
 		hotLineStatus = objectInput.readInt();
@@ -516,6 +620,31 @@ public class SubscriberHistoryCacheModel
 		location = objectInput.readUTF();
 
 		prorateCoefficient = objectInput.readDouble();
+
+		maxDebt = objectInput.readLong();
+
+		paymentType = objectInput.readInt();
+		lockOutReason = objectInput.readUTF();
+
+		contractIndex = objectInput.readLong();
+		purchaseContractDate = objectInput.readLong();
+		pin = objectInput.readUTF();
+		deviceToken = objectInput.readUTF();
+		pushNotificationToken = objectInput.readUTF();
+
+		mauticId = objectInput.readLong();
+
+		referralBonusNotification = objectInput.readInt();
+
+		AutoTopup = objectInput.readInt();
+		AutoTopAssociatedServiceOption = objectInput.readUTF();
+
+		frequencyPeriod = objectInput.readInt();
+
+		frequency = objectInput.readInt();
+		nextUpcomingTopupDate = objectInput.readLong();
+
+		isAffiliate = objectInput.readBoolean();
 	}
 
 	@Override
@@ -579,6 +708,8 @@ public class SubscriberHistoryCacheModel
 		objectOutput.writeBoolean(enableSelfCare);
 
 		objectOutput.writeBoolean(forceChangePassword);
+
+		objectOutput.writeBoolean(itemizedBill);
 		objectOutput.writeLong(suspensionEndDate);
 
 		objectOutput.writeInt(hotLineStatus);
@@ -703,6 +834,61 @@ public class SubscriberHistoryCacheModel
 		}
 
 		objectOutput.writeDouble(prorateCoefficient);
+
+		objectOutput.writeLong(maxDebt);
+
+		objectOutput.writeInt(paymentType);
+
+		if (lockOutReason == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(lockOutReason);
+		}
+
+		objectOutput.writeLong(contractIndex);
+		objectOutput.writeLong(purchaseContractDate);
+
+		if (pin == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(pin);
+		}
+
+		if (deviceToken == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(deviceToken);
+		}
+
+		if (pushNotificationToken == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(pushNotificationToken);
+		}
+
+		objectOutput.writeLong(mauticId);
+
+		objectOutput.writeInt(referralBonusNotification);
+
+		objectOutput.writeInt(AutoTopup);
+
+		if (AutoTopAssociatedServiceOption == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(AutoTopAssociatedServiceOption);
+		}
+
+		objectOutput.writeInt(frequencyPeriod);
+
+		objectOutput.writeInt(frequency);
+		objectOutput.writeLong(nextUpcomingTopupDate);
+
+		objectOutput.writeBoolean(isAffiliate);
 	}
 
 	public long historyDate;
@@ -729,6 +915,7 @@ public class SubscriberHistoryCacheModel
 	public String usertokens;
 	public boolean enableSelfCare;
 	public boolean forceChangePassword;
+	public boolean itemizedBill;
 	public long suspensionEndDate;
 	public int hotLineStatus;
 	public int barringStatus;
@@ -760,5 +947,21 @@ public class SubscriberHistoryCacheModel
 	public long firstActivationDate;
 	public String location;
 	public double prorateCoefficient;
+	public long maxDebt;
+	public int paymentType;
+	public String lockOutReason;
+	public long contractIndex;
+	public long purchaseContractDate;
+	public String pin;
+	public String deviceToken;
+	public String pushNotificationToken;
+	public long mauticId;
+	public int referralBonusNotification;
+	public int AutoTopup;
+	public String AutoTopAssociatedServiceOption;
+	public int frequencyPeriod;
+	public int frequency;
+	public long nextUpcomingTopupDate;
+	public boolean isAffiliate;
 
 }

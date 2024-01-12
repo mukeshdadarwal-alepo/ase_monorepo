@@ -85,109 +85,109 @@ public interface SubscriberDetailHistoryModel
 	public void setUserIndex(long userIndex);
 
 	/**
-	 * Returns the encrypted first name of this subscriber detail history.
+	 * Returns the first name of this subscriber detail history.
 	 *
-	 * @return the encrypted first name of this subscriber detail history
+	 * @return the first name of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedFirstName();
+	public String getFirstName();
 
 	/**
-	 * Sets the encrypted first name of this subscriber detail history.
+	 * Sets the first name of this subscriber detail history.
 	 *
-	 * @param encryptedFirstName the encrypted first name of this subscriber detail history
+	 * @param firstName the first name of this subscriber detail history
 	 */
-	public void setEncryptedFirstName(String encryptedFirstName);
+	public void setFirstName(String firstName);
 
 	/**
-	 * Returns the encrypted middle name of this subscriber detail history.
+	 * Returns the middle name of this subscriber detail history.
 	 *
-	 * @return the encrypted middle name of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedMiddleName();
-
-	/**
-	 * Sets the encrypted middle name of this subscriber detail history.
-	 *
-	 * @param encryptedMiddleName the encrypted middle name of this subscriber detail history
-	 */
-	public void setEncryptedMiddleName(String encryptedMiddleName);
-
-	/**
-	 * Returns the encrypted last name of this subscriber detail history.
-	 *
-	 * @return the encrypted last name of this subscriber detail history
+	 * @return the middle name of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedLastName();
+	public String getMiddleName();
 
 	/**
-	 * Sets the encrypted last name of this subscriber detail history.
+	 * Sets the middle name of this subscriber detail history.
 	 *
-	 * @param encryptedLastName the encrypted last name of this subscriber detail history
+	 * @param middleName the middle name of this subscriber detail history
 	 */
-	public void setEncryptedLastName(String encryptedLastName);
+	public void setMiddleName(String middleName);
 
 	/**
-	 * Returns the encrypted company of this subscriber detail history.
+	 * Returns the last name of this subscriber detail history.
 	 *
-	 * @return the encrypted company of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCompany();
-
-	/**
-	 * Sets the encrypted company of this subscriber detail history.
-	 *
-	 * @param encryptedCompany the encrypted company of this subscriber detail history
-	 */
-	public void setEncryptedCompany(String encryptedCompany);
-
-	/**
-	 * Returns the encrypted address1 of this subscriber detail history.
-	 *
-	 * @return the encrypted address1 of this subscriber detail history
+	 * @return the last name of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedAddress1();
+	public String getLastName();
 
 	/**
-	 * Sets the encrypted address1 of this subscriber detail history.
+	 * Sets the last name of this subscriber detail history.
 	 *
-	 * @param encryptedAddress1 the encrypted address1 of this subscriber detail history
+	 * @param lastName the last name of this subscriber detail history
 	 */
-	public void setEncryptedAddress1(String encryptedAddress1);
+	public void setLastName(String lastName);
 
 	/**
-	 * Returns the encrypted address2 of this subscriber detail history.
+	 * Returns the company of this subscriber detail history.
 	 *
-	 * @return the encrypted address2 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedAddress2();
-
-	/**
-	 * Sets the encrypted address2 of this subscriber detail history.
-	 *
-	 * @param encryptedAddress2 the encrypted address2 of this subscriber detail history
-	 */
-	public void setEncryptedAddress2(String encryptedAddress2);
-
-	/**
-	 * Returns the encrypted city of this subscriber detail history.
-	 *
-	 * @return the encrypted city of this subscriber detail history
+	 * @return the company of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCity();
+	public String getCompany();
 
 	/**
-	 * Sets the encrypted city of this subscriber detail history.
+	 * Sets the company of this subscriber detail history.
 	 *
-	 * @param encryptedCity the encrypted city of this subscriber detail history
+	 * @param company the company of this subscriber detail history
 	 */
-	public void setEncryptedCity(String encryptedCity);
+	public void setCompany(String company);
+
+	/**
+	 * Returns the address1 of this subscriber detail history.
+	 *
+	 * @return the address1 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getAddress1();
+
+	/**
+	 * Sets the address1 of this subscriber detail history.
+	 *
+	 * @param address1 the address1 of this subscriber detail history
+	 */
+	public void setAddress1(String address1);
+
+	/**
+	 * Returns the address2 of this subscriber detail history.
+	 *
+	 * @return the address2 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getAddress2();
+
+	/**
+	 * Sets the address2 of this subscriber detail history.
+	 *
+	 * @param address2 the address2 of this subscriber detail history
+	 */
+	public void setAddress2(String address2);
+
+	/**
+	 * Returns the city of this subscriber detail history.
+	 *
+	 * @return the city of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCity();
+
+	/**
+	 * Sets the city of this subscriber detail history.
+	 *
+	 * @param city the city of this subscriber detail history
+	 */
+	public void setCity(String city);
 
 	/**
 	 * Returns the state of this subscriber detail history.
@@ -220,79 +220,79 @@ public interface SubscriberDetailHistoryModel
 	public void setCountry(String country);
 
 	/**
-	 * Returns the encrypted zip of this subscriber detail history.
+	 * Returns the zip of this subscriber detail history.
 	 *
-	 * @return the encrypted zip of this subscriber detail history
+	 * @return the zip of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedZip();
+	public String getZip();
 
 	/**
-	 * Sets the encrypted zip of this subscriber detail history.
+	 * Sets the zip of this subscriber detail history.
 	 *
-	 * @param encryptedZip the encrypted zip of this subscriber detail history
+	 * @param zip the zip of this subscriber detail history
 	 */
-	public void setEncryptedZip(String encryptedZip);
+	public void setZip(String zip);
 
 	/**
-	 * Returns the encrypted phone home of this subscriber detail history.
+	 * Returns the phone home of this subscriber detail history.
 	 *
-	 * @return the encrypted phone home of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedPhoneHome();
-
-	/**
-	 * Sets the encrypted phone home of this subscriber detail history.
-	 *
-	 * @param encryptedPhoneHome the encrypted phone home of this subscriber detail history
-	 */
-	public void setEncryptedPhoneHome(String encryptedPhoneHome);
-
-	/**
-	 * Returns the encrypted phone work of this subscriber detail history.
-	 *
-	 * @return the encrypted phone work of this subscriber detail history
+	 * @return the phone home of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedPhoneWork();
+	public String getPhoneHome();
 
 	/**
-	 * Sets the encrypted phone work of this subscriber detail history.
+	 * Sets the phone home of this subscriber detail history.
 	 *
-	 * @param encryptedPhoneWork the encrypted phone work of this subscriber detail history
+	 * @param phoneHome the phone home of this subscriber detail history
 	 */
-	public void setEncryptedPhoneWork(String encryptedPhoneWork);
+	public void setPhoneHome(String phoneHome);
 
 	/**
-	 * Returns the encrypted phone fax of this subscriber detail history.
+	 * Returns the phone work of this subscriber detail history.
 	 *
-	 * @return the encrypted phone fax of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedPhoneFax();
-
-	/**
-	 * Sets the encrypted phone fax of this subscriber detail history.
-	 *
-	 * @param encryptedPhoneFax the encrypted phone fax of this subscriber detail history
-	 */
-	public void setEncryptedPhoneFax(String encryptedPhoneFax);
-
-	/**
-	 * Returns the encrypted email of this subscriber detail history.
-	 *
-	 * @return the encrypted email of this subscriber detail history
+	 * @return the phone work of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedEmail();
+	public String getPhoneWork();
 
 	/**
-	 * Sets the encrypted email of this subscriber detail history.
+	 * Sets the phone work of this subscriber detail history.
 	 *
-	 * @param encryptedEmail the encrypted email of this subscriber detail history
+	 * @param phoneWork the phone work of this subscriber detail history
 	 */
-	public void setEncryptedEmail(String encryptedEmail);
+	public void setPhoneWork(String phoneWork);
+
+	/**
+	 * Returns the phone fax of this subscriber detail history.
+	 *
+	 * @return the phone fax of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getPhoneFax();
+
+	/**
+	 * Sets the phone fax of this subscriber detail history.
+	 *
+	 * @param phoneFax the phone fax of this subscriber detail history
+	 */
+	public void setPhoneFax(String phoneFax);
+
+	/**
+	 * Returns the email of this subscriber detail history.
+	 *
+	 * @return the email of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getEmail();
+
+	/**
+	 * Sets the email of this subscriber detail history.
+	 *
+	 * @param email the email of this subscriber detail history
+	 */
+	public void setEmail(String email);
 
 	/**
 	 * Returns the create date of this subscriber detail history.
@@ -394,548 +394,544 @@ public interface SubscriberDetailHistoryModel
 	public void setCreditExpiration(int creditExpiration);
 
 	/**
-	 * Returns the encrypted credit holder name of this subscriber detail history.
+	 * Returns the credit holder name of this subscriber detail history.
 	 *
-	 * @return the encrypted credit holder name of this subscriber detail history
+	 * @return the credit holder name of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCreditHolderName();
+	public String getCreditHolderName();
 
 	/**
-	 * Sets the encrypted credit holder name of this subscriber detail history.
+	 * Sets the credit holder name of this subscriber detail history.
 	 *
-	 * @param encryptedCreditHolderName the encrypted credit holder name of this subscriber detail history
+	 * @param creditHolderName the credit holder name of this subscriber detail history
 	 */
-	public void setEncryptedCreditHolderName(String encryptedCreditHolderName);
+	public void setCreditHolderName(String creditHolderName);
 
 	/**
-	 * Returns the encrypted credit holder address of this subscriber detail history.
+	 * Returns the credit holder address of this subscriber detail history.
 	 *
-	 * @return the encrypted credit holder address of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCreditHolderAddress();
-
-	/**
-	 * Sets the encrypted credit holder address of this subscriber detail history.
-	 *
-	 * @param encryptedCreditHolderAddress the encrypted credit holder address of this subscriber detail history
-	 */
-	public void setEncryptedCreditHolderAddress(
-		String encryptedCreditHolderAddress);
-
-	/**
-	 * Returns the encrypted credit holder city of this subscriber detail history.
-	 *
-	 * @return the encrypted credit holder city of this subscriber detail history
+	 * @return the credit holder address of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCreditHolderCity();
+	public String getCreditHolderAddress();
 
 	/**
-	 * Sets the encrypted credit holder city of this subscriber detail history.
+	 * Sets the credit holder address of this subscriber detail history.
 	 *
-	 * @param encryptedCreditHolderCity the encrypted credit holder city of this subscriber detail history
+	 * @param creditHolderAddress the credit holder address of this subscriber detail history
 	 */
-	public void setEncryptedCreditHolderCity(String encryptedCreditHolderCity);
+	public void setCreditHolderAddress(String creditHolderAddress);
 
 	/**
-	 * Returns the encrypted credit holder state of this subscriber detail history.
+	 * Returns the credit holder city of this subscriber detail history.
 	 *
-	 * @return the encrypted credit holder state of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCreditHolderState();
-
-	/**
-	 * Sets the encrypted credit holder state of this subscriber detail history.
-	 *
-	 * @param encryptedCreditHolderState the encrypted credit holder state of this subscriber detail history
-	 */
-	public void setEncryptedCreditHolderState(
-		String encryptedCreditHolderState);
-
-	/**
-	 * Returns the encrypted credit holder country of this subscriber detail history.
-	 *
-	 * @return the encrypted credit holder country of this subscriber detail history
+	 * @return the credit holder city of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCreditHolderCountry();
+	public String getCreditHolderCity();
 
 	/**
-	 * Sets the encrypted credit holder country of this subscriber detail history.
+	 * Sets the credit holder city of this subscriber detail history.
 	 *
-	 * @param encryptedCreditHolderCountry the encrypted credit holder country of this subscriber detail history
+	 * @param creditHolderCity the credit holder city of this subscriber detail history
 	 */
-	public void setEncryptedCreditHolderCountry(
-		String encryptedCreditHolderCountry);
+	public void setCreditHolderCity(String creditHolderCity);
 
 	/**
-	 * Returns the encrypted credit holder city zip of this subscriber detail history.
+	 * Returns the credit holder state of this subscriber detail history.
 	 *
-	 * @return the encrypted credit holder city zip of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCreditHolderCityZip();
-
-	/**
-	 * Sets the encrypted credit holder city zip of this subscriber detail history.
-	 *
-	 * @param encryptedCreditHolderCityZip the encrypted credit holder city zip of this subscriber detail history
-	 */
-	public void setEncryptedCreditHolderCityZip(
-		String encryptedCreditHolderCityZip);
-
-	/**
-	 * Returns the encrypted custom info1 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info1 of this subscriber detail history
+	 * @return the credit holder state of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo1();
+	public String getCreditHolderState();
 
 	/**
-	 * Sets the encrypted custom info1 of this subscriber detail history.
+	 * Sets the credit holder state of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo1 the encrypted custom info1 of this subscriber detail history
+	 * @param creditHolderState the credit holder state of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo1(String encryptedCustomInfo1);
+	public void setCreditHolderState(String creditHolderState);
 
 	/**
-	 * Returns the encrypted custom info2 of this subscriber detail history.
+	 * Returns the credit holder country of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info2 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo2();
-
-	/**
-	 * Sets the encrypted custom info2 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo2 the encrypted custom info2 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo2(String encryptedCustomInfo2);
-
-	/**
-	 * Returns the encrypted custom info3 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info3 of this subscriber detail history
+	 * @return the credit holder country of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo3();
+	public String getCreditHolderCountry();
 
 	/**
-	 * Sets the encrypted custom info3 of this subscriber detail history.
+	 * Sets the credit holder country of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo3 the encrypted custom info3 of this subscriber detail history
+	 * @param creditHolderCountry the credit holder country of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo3(String encryptedCustomInfo3);
+	public void setCreditHolderCountry(String creditHolderCountry);
 
 	/**
-	 * Returns the encrypted custom info4 of this subscriber detail history.
+	 * Returns the credit holder city zip of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info4 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo4();
-
-	/**
-	 * Sets the encrypted custom info4 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo4 the encrypted custom info4 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo4(String encryptedCustomInfo4);
-
-	/**
-	 * Returns the encrypted custom info5 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info5 of this subscriber detail history
+	 * @return the credit holder city zip of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo5();
+	public String getCreditHolderCityZip();
 
 	/**
-	 * Sets the encrypted custom info5 of this subscriber detail history.
+	 * Sets the credit holder city zip of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo5 the encrypted custom info5 of this subscriber detail history
+	 * @param creditHolderCityZip the credit holder city zip of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo5(String encryptedCustomInfo5);
+	public void setCreditHolderCityZip(String creditHolderCityZip);
 
 	/**
-	 * Returns the encrypted custom info6 of this subscriber detail history.
+	 * Returns the custom info1 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info6 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo6();
-
-	/**
-	 * Sets the encrypted custom info6 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo6 the encrypted custom info6 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo6(String encryptedCustomInfo6);
-
-	/**
-	 * Returns the encrypted custom info7 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info7 of this subscriber detail history
+	 * @return the custom info1 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo7();
+	public String getCustomInfo1();
 
 	/**
-	 * Sets the encrypted custom info7 of this subscriber detail history.
+	 * Sets the custom info1 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo7 the encrypted custom info7 of this subscriber detail history
+	 * @param customInfo1 the custom info1 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo7(String encryptedCustomInfo7);
+	public void setCustomInfo1(String customInfo1);
 
 	/**
-	 * Returns the encrypted custom info8 of this subscriber detail history.
+	 * Returns the custom info2 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info8 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo8();
-
-	/**
-	 * Sets the encrypted custom info8 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo8 the encrypted custom info8 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo8(String encryptedCustomInfo8);
-
-	/**
-	 * Returns the encrypted custom info9 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info9 of this subscriber detail history
+	 * @return the custom info2 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo9();
+	public String getCustomInfo2();
 
 	/**
-	 * Sets the encrypted custom info9 of this subscriber detail history.
+	 * Sets the custom info2 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo9 the encrypted custom info9 of this subscriber detail history
+	 * @param customInfo2 the custom info2 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo9(String encryptedCustomInfo9);
+	public void setCustomInfo2(String customInfo2);
 
 	/**
-	 * Returns the encrypted custom info10 of this subscriber detail history.
+	 * Returns the custom info3 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info10 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo10();
-
-	/**
-	 * Sets the encrypted custom info10 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo10 the encrypted custom info10 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo10(String encryptedCustomInfo10);
-
-	/**
-	 * Returns the encrypted custom info11 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info11 of this subscriber detail history
+	 * @return the custom info3 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo11();
+	public String getCustomInfo3();
 
 	/**
-	 * Sets the encrypted custom info11 of this subscriber detail history.
+	 * Sets the custom info3 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo11 the encrypted custom info11 of this subscriber detail history
+	 * @param customInfo3 the custom info3 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo11(String encryptedCustomInfo11);
+	public void setCustomInfo3(String customInfo3);
 
 	/**
-	 * Returns the encrypted custom info12 of this subscriber detail history.
+	 * Returns the custom info4 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info12 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo12();
-
-	/**
-	 * Sets the encrypted custom info12 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo12 the encrypted custom info12 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo12(String encryptedCustomInfo12);
-
-	/**
-	 * Returns the encrypted custom info13 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info13 of this subscriber detail history
+	 * @return the custom info4 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo13();
+	public String getCustomInfo4();
 
 	/**
-	 * Sets the encrypted custom info13 of this subscriber detail history.
+	 * Sets the custom info4 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo13 the encrypted custom info13 of this subscriber detail history
+	 * @param customInfo4 the custom info4 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo13(String encryptedCustomInfo13);
+	public void setCustomInfo4(String customInfo4);
 
 	/**
-	 * Returns the encrypted custom info14 of this subscriber detail history.
+	 * Returns the custom info5 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info14 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo14();
-
-	/**
-	 * Sets the encrypted custom info14 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo14 the encrypted custom info14 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo14(String encryptedCustomInfo14);
-
-	/**
-	 * Returns the encrypted custom info15 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info15 of this subscriber detail history
+	 * @return the custom info5 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo15();
+	public String getCustomInfo5();
 
 	/**
-	 * Sets the encrypted custom info15 of this subscriber detail history.
+	 * Sets the custom info5 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo15 the encrypted custom info15 of this subscriber detail history
+	 * @param customInfo5 the custom info5 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo15(String encryptedCustomInfo15);
+	public void setCustomInfo5(String customInfo5);
 
 	/**
-	 * Returns the encrypted custom info16 of this subscriber detail history.
+	 * Returns the custom info6 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info16 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo16();
-
-	/**
-	 * Sets the encrypted custom info16 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo16 the encrypted custom info16 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo16(String encryptedCustomInfo16);
-
-	/**
-	 * Returns the encrypted custom info17 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info17 of this subscriber detail history
+	 * @return the custom info6 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo17();
+	public String getCustomInfo6();
 
 	/**
-	 * Sets the encrypted custom info17 of this subscriber detail history.
+	 * Sets the custom info6 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo17 the encrypted custom info17 of this subscriber detail history
+	 * @param customInfo6 the custom info6 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo17(String encryptedCustomInfo17);
+	public void setCustomInfo6(String customInfo6);
 
 	/**
-	 * Returns the encrypted custom info18 of this subscriber detail history.
+	 * Returns the custom info7 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info18 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo18();
-
-	/**
-	 * Sets the encrypted custom info18 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo18 the encrypted custom info18 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo18(String encryptedCustomInfo18);
-
-	/**
-	 * Returns the encrypted custom info19 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info19 of this subscriber detail history
+	 * @return the custom info7 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo19();
+	public String getCustomInfo7();
 
 	/**
-	 * Sets the encrypted custom info19 of this subscriber detail history.
+	 * Sets the custom info7 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo19 the encrypted custom info19 of this subscriber detail history
+	 * @param customInfo7 the custom info7 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo19(String encryptedCustomInfo19);
+	public void setCustomInfo7(String customInfo7);
 
 	/**
-	 * Returns the encrypted custom info20 of this subscriber detail history.
+	 * Returns the custom info8 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info20 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo20();
-
-	/**
-	 * Sets the encrypted custom info20 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo20 the encrypted custom info20 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo20(String encryptedCustomInfo20);
-
-	/**
-	 * Returns the encrypted custom info21 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info21 of this subscriber detail history
+	 * @return the custom info8 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo21();
+	public String getCustomInfo8();
 
 	/**
-	 * Sets the encrypted custom info21 of this subscriber detail history.
+	 * Sets the custom info8 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo21 the encrypted custom info21 of this subscriber detail history
+	 * @param customInfo8 the custom info8 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo21(String encryptedCustomInfo21);
+	public void setCustomInfo8(String customInfo8);
 
 	/**
-	 * Returns the encrypted custom info22 of this subscriber detail history.
+	 * Returns the custom info9 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info22 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo22();
-
-	/**
-	 * Sets the encrypted custom info22 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo22 the encrypted custom info22 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo22(String encryptedCustomInfo22);
-
-	/**
-	 * Returns the encrypted custom info23 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info23 of this subscriber detail history
+	 * @return the custom info9 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo23();
+	public String getCustomInfo9();
 
 	/**
-	 * Sets the encrypted custom info23 of this subscriber detail history.
+	 * Sets the custom info9 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo23 the encrypted custom info23 of this subscriber detail history
+	 * @param customInfo9 the custom info9 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo23(String encryptedCustomInfo23);
+	public void setCustomInfo9(String customInfo9);
 
 	/**
-	 * Returns the encrypted custom info24 of this subscriber detail history.
+	 * Returns the custom info10 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info24 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo24();
-
-	/**
-	 * Sets the encrypted custom info24 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo24 the encrypted custom info24 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo24(String encryptedCustomInfo24);
-
-	/**
-	 * Returns the encrypted custom info25 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info25 of this subscriber detail history
+	 * @return the custom info10 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo25();
+	public String getCustomInfo10();
 
 	/**
-	 * Sets the encrypted custom info25 of this subscriber detail history.
+	 * Sets the custom info10 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo25 the encrypted custom info25 of this subscriber detail history
+	 * @param customInfo10 the custom info10 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo25(String encryptedCustomInfo25);
+	public void setCustomInfo10(String customInfo10);
 
 	/**
-	 * Returns the encrypted custom info26 of this subscriber detail history.
+	 * Returns the custom info11 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info26 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo26();
-
-	/**
-	 * Sets the encrypted custom info26 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo26 the encrypted custom info26 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo26(String encryptedCustomInfo26);
-
-	/**
-	 * Returns the encrypted custom info27 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info27 of this subscriber detail history
+	 * @return the custom info11 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo27();
+	public String getCustomInfo11();
 
 	/**
-	 * Sets the encrypted custom info27 of this subscriber detail history.
+	 * Sets the custom info11 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo27 the encrypted custom info27 of this subscriber detail history
+	 * @param customInfo11 the custom info11 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo27(String encryptedCustomInfo27);
+	public void setCustomInfo11(String customInfo11);
 
 	/**
-	 * Returns the encrypted custom info28 of this subscriber detail history.
+	 * Returns the custom info12 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info28 of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedCustomInfo28();
-
-	/**
-	 * Sets the encrypted custom info28 of this subscriber detail history.
-	 *
-	 * @param encryptedCustomInfo28 the encrypted custom info28 of this subscriber detail history
-	 */
-	public void setEncryptedCustomInfo28(String encryptedCustomInfo28);
-
-	/**
-	 * Returns the encrypted custom info29 of this subscriber detail history.
-	 *
-	 * @return the encrypted custom info29 of this subscriber detail history
+	 * @return the custom info12 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo29();
+	public String getCustomInfo12();
 
 	/**
-	 * Sets the encrypted custom info29 of this subscriber detail history.
+	 * Sets the custom info12 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo29 the encrypted custom info29 of this subscriber detail history
+	 * @param customInfo12 the custom info12 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo29(String encryptedCustomInfo29);
+	public void setCustomInfo12(String customInfo12);
 
 	/**
-	 * Returns the encrypted custom info30 of this subscriber detail history.
+	 * Returns the custom info13 of this subscriber detail history.
 	 *
-	 * @return the encrypted custom info30 of this subscriber detail history
+	 * @return the custom info13 of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedCustomInfo30();
+	public String getCustomInfo13();
 
 	/**
-	 * Sets the encrypted custom info30 of this subscriber detail history.
+	 * Sets the custom info13 of this subscriber detail history.
 	 *
-	 * @param encryptedCustomInfo30 the encrypted custom info30 of this subscriber detail history
+	 * @param customInfo13 the custom info13 of this subscriber detail history
 	 */
-	public void setEncryptedCustomInfo30(String encryptedCustomInfo30);
+	public void setCustomInfo13(String customInfo13);
+
+	/**
+	 * Returns the custom info14 of this subscriber detail history.
+	 *
+	 * @return the custom info14 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo14();
+
+	/**
+	 * Sets the custom info14 of this subscriber detail history.
+	 *
+	 * @param customInfo14 the custom info14 of this subscriber detail history
+	 */
+	public void setCustomInfo14(String customInfo14);
+
+	/**
+	 * Returns the custom info15 of this subscriber detail history.
+	 *
+	 * @return the custom info15 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo15();
+
+	/**
+	 * Sets the custom info15 of this subscriber detail history.
+	 *
+	 * @param customInfo15 the custom info15 of this subscriber detail history
+	 */
+	public void setCustomInfo15(String customInfo15);
+
+	/**
+	 * Returns the custom info16 of this subscriber detail history.
+	 *
+	 * @return the custom info16 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo16();
+
+	/**
+	 * Sets the custom info16 of this subscriber detail history.
+	 *
+	 * @param customInfo16 the custom info16 of this subscriber detail history
+	 */
+	public void setCustomInfo16(String customInfo16);
+
+	/**
+	 * Returns the custom info17 of this subscriber detail history.
+	 *
+	 * @return the custom info17 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo17();
+
+	/**
+	 * Sets the custom info17 of this subscriber detail history.
+	 *
+	 * @param customInfo17 the custom info17 of this subscriber detail history
+	 */
+	public void setCustomInfo17(String customInfo17);
+
+	/**
+	 * Returns the custom info18 of this subscriber detail history.
+	 *
+	 * @return the custom info18 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo18();
+
+	/**
+	 * Sets the custom info18 of this subscriber detail history.
+	 *
+	 * @param customInfo18 the custom info18 of this subscriber detail history
+	 */
+	public void setCustomInfo18(String customInfo18);
+
+	/**
+	 * Returns the custom info19 of this subscriber detail history.
+	 *
+	 * @return the custom info19 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo19();
+
+	/**
+	 * Sets the custom info19 of this subscriber detail history.
+	 *
+	 * @param customInfo19 the custom info19 of this subscriber detail history
+	 */
+	public void setCustomInfo19(String customInfo19);
+
+	/**
+	 * Returns the custom info20 of this subscriber detail history.
+	 *
+	 * @return the custom info20 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo20();
+
+	/**
+	 * Sets the custom info20 of this subscriber detail history.
+	 *
+	 * @param customInfo20 the custom info20 of this subscriber detail history
+	 */
+	public void setCustomInfo20(String customInfo20);
+
+	/**
+	 * Returns the custom info21 of this subscriber detail history.
+	 *
+	 * @return the custom info21 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo21();
+
+	/**
+	 * Sets the custom info21 of this subscriber detail history.
+	 *
+	 * @param customInfo21 the custom info21 of this subscriber detail history
+	 */
+	public void setCustomInfo21(String customInfo21);
+
+	/**
+	 * Returns the custom info22 of this subscriber detail history.
+	 *
+	 * @return the custom info22 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo22();
+
+	/**
+	 * Sets the custom info22 of this subscriber detail history.
+	 *
+	 * @param customInfo22 the custom info22 of this subscriber detail history
+	 */
+	public void setCustomInfo22(String customInfo22);
+
+	/**
+	 * Returns the custom info23 of this subscriber detail history.
+	 *
+	 * @return the custom info23 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo23();
+
+	/**
+	 * Sets the custom info23 of this subscriber detail history.
+	 *
+	 * @param customInfo23 the custom info23 of this subscriber detail history
+	 */
+	public void setCustomInfo23(String customInfo23);
+
+	/**
+	 * Returns the custom info24 of this subscriber detail history.
+	 *
+	 * @return the custom info24 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo24();
+
+	/**
+	 * Sets the custom info24 of this subscriber detail history.
+	 *
+	 * @param customInfo24 the custom info24 of this subscriber detail history
+	 */
+	public void setCustomInfo24(String customInfo24);
+
+	/**
+	 * Returns the custom info25 of this subscriber detail history.
+	 *
+	 * @return the custom info25 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo25();
+
+	/**
+	 * Sets the custom info25 of this subscriber detail history.
+	 *
+	 * @param customInfo25 the custom info25 of this subscriber detail history
+	 */
+	public void setCustomInfo25(String customInfo25);
+
+	/**
+	 * Returns the custom info26 of this subscriber detail history.
+	 *
+	 * @return the custom info26 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo26();
+
+	/**
+	 * Sets the custom info26 of this subscriber detail history.
+	 *
+	 * @param customInfo26 the custom info26 of this subscriber detail history
+	 */
+	public void setCustomInfo26(String customInfo26);
+
+	/**
+	 * Returns the custom info27 of this subscriber detail history.
+	 *
+	 * @return the custom info27 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo27();
+
+	/**
+	 * Sets the custom info27 of this subscriber detail history.
+	 *
+	 * @param customInfo27 the custom info27 of this subscriber detail history
+	 */
+	public void setCustomInfo27(String customInfo27);
+
+	/**
+	 * Returns the custom info28 of this subscriber detail history.
+	 *
+	 * @return the custom info28 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo28();
+
+	/**
+	 * Sets the custom info28 of this subscriber detail history.
+	 *
+	 * @param customInfo28 the custom info28 of this subscriber detail history
+	 */
+	public void setCustomInfo28(String customInfo28);
+
+	/**
+	 * Returns the custom info29 of this subscriber detail history.
+	 *
+	 * @return the custom info29 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo29();
+
+	/**
+	 * Sets the custom info29 of this subscriber detail history.
+	 *
+	 * @param customInfo29 the custom info29 of this subscriber detail history
+	 */
+	public void setCustomInfo29(String customInfo29);
+
+	/**
+	 * Returns the custom info30 of this subscriber detail history.
+	 *
+	 * @return the custom info30 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCustomInfo30();
+
+	/**
+	 * Sets the custom info30 of this subscriber detail history.
+	 *
+	 * @param customInfo30 the custom info30 of this subscriber detail history
+	 */
+	public void setCustomInfo30(String customInfo30);
 
 	/**
 	 * Returns the comments of this subscriber detail history.
@@ -1059,65 +1055,64 @@ public interface SubscriberDetailHistoryModel
 	public void setToken(String token);
 
 	/**
-	 * Returns the encrypted bank name of this subscriber detail history.
+	 * Returns the bank name of this subscriber detail history.
 	 *
-	 * @return the encrypted bank name of this subscriber detail history
+	 * @return the bank name of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedBankName();
+	public String getBankName();
 
 	/**
-	 * Sets the encrypted bank name of this subscriber detail history.
+	 * Sets the bank name of this subscriber detail history.
 	 *
-	 * @param encryptedBankName the encrypted bank name of this subscriber detail history
+	 * @param bankName the bank name of this subscriber detail history
 	 */
-	public void setEncryptedBankName(String encryptedBankName);
+	public void setBankName(String bankName);
 
 	/**
-	 * Returns the encrypted bank address of this subscriber detail history.
+	 * Returns the bank address of this subscriber detail history.
 	 *
-	 * @return the encrypted bank address of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedBankAddress();
-
-	/**
-	 * Sets the encrypted bank address of this subscriber detail history.
-	 *
-	 * @param encryptedBankAddress the encrypted bank address of this subscriber detail history
-	 */
-	public void setEncryptedBankAddress(String encryptedBankAddress);
-
-	/**
-	 * Returns the encrypted bank account name of this subscriber detail history.
-	 *
-	 * @return the encrypted bank account name of this subscriber detail history
+	 * @return the bank address of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedBankAccountName();
+	public String getBankAddress();
 
 	/**
-	 * Sets the encrypted bank account name of this subscriber detail history.
+	 * Sets the bank address of this subscriber detail history.
 	 *
-	 * @param encryptedBankAccountName the encrypted bank account name of this subscriber detail history
+	 * @param bankAddress the bank address of this subscriber detail history
 	 */
-	public void setEncryptedBankAccountName(String encryptedBankAccountName);
+	public void setBankAddress(String bankAddress);
 
 	/**
-	 * Returns the encrypted bank account number of this subscriber detail history.
+	 * Returns the bank account name of this subscriber detail history.
 	 *
-	 * @return the encrypted bank account number of this subscriber detail history
+	 * @return the bank account name of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedBankAccountNumber();
+	public String getBankAccountName();
 
 	/**
-	 * Sets the encrypted bank account number of this subscriber detail history.
+	 * Sets the bank account name of this subscriber detail history.
 	 *
-	 * @param encryptedBankAccountNumber the encrypted bank account number of this subscriber detail history
+	 * @param bankAccountName the bank account name of this subscriber detail history
 	 */
-	public void setEncryptedBankAccountNumber(
-		String encryptedBankAccountNumber);
+	public void setBankAccountName(String bankAccountName);
+
+	/**
+	 * Returns the bank account number of this subscriber detail history.
+	 *
+	 * @return the bank account number of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getBankAccountNumber();
+
+	/**
+	 * Sets the bank account number of this subscriber detail history.
+	 *
+	 * @param bankAccountNumber the bank account number of this subscriber detail history
+	 */
+	public void setBankAccountNumber(String bankAccountNumber);
 
 	/**
 	 * Returns the transfer currency type of this subscriber detail history.
@@ -1179,19 +1174,19 @@ public interface SubscriberDetailHistoryModel
 	public void setPreferredCurrency(String preferredCurrency);
 
 	/**
-	 * Returns the encrypted user category of this subscriber detail history.
+	 * Returns the user category of this subscriber detail history.
 	 *
-	 * @return the encrypted user category of this subscriber detail history
+	 * @return the user category of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedUserCategory();
+	public String getUserCategory();
 
 	/**
-	 * Sets the encrypted user category of this subscriber detail history.
+	 * Sets the user category of this subscriber detail history.
 	 *
-	 * @param encryptedUserCategory the encrypted user category of this subscriber detail history
+	 * @param userCategory the user category of this subscriber detail history
 	 */
-	public void setEncryptedUserCategory(String encryptedUserCategory);
+	public void setUserCategory(String userCategory);
 
 	/**
 	 * Returns the user identification no of this subscriber detail history.
@@ -1209,79 +1204,79 @@ public interface SubscriberDetailHistoryModel
 	public void setUserIdentificationNo(String userIdentificationNo);
 
 	/**
-	 * Returns the encrypted mobile of this subscriber detail history.
+	 * Returns the mobile of this subscriber detail history.
 	 *
-	 * @return the encrypted mobile of this subscriber detail history
+	 * @return the mobile of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedMobile();
+	public String getMobile();
 
 	/**
-	 * Sets the encrypted mobile of this subscriber detail history.
+	 * Sets the mobile of this subscriber detail history.
 	 *
-	 * @param encryptedMobile the encrypted mobile of this subscriber detail history
+	 * @param mobile the mobile of this subscriber detail history
 	 */
-	public void setEncryptedMobile(String encryptedMobile);
+	public void setMobile(String mobile);
 
 	/**
-	 * Returns the encrypted security question of this subscriber detail history.
+	 * Returns the security question of this subscriber detail history.
 	 *
-	 * @return the encrypted security question of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedSecurityQuestion();
-
-	/**
-	 * Sets the encrypted security question of this subscriber detail history.
-	 *
-	 * @param encryptedSecurityQuestion the encrypted security question of this subscriber detail history
-	 */
-	public void setEncryptedSecurityQuestion(String encryptedSecurityQuestion);
-
-	/**
-	 * Returns the encrypted security answer of this subscriber detail history.
-	 *
-	 * @return the encrypted security answer of this subscriber detail history
+	 * @return the security question of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedSecurityAnswer();
+	public String getSecurityQuestion();
 
 	/**
-	 * Sets the encrypted security answer of this subscriber detail history.
+	 * Sets the security question of this subscriber detail history.
 	 *
-	 * @param encryptedSecurityAnswer the encrypted security answer of this subscriber detail history
+	 * @param securityQuestion the security question of this subscriber detail history
 	 */
-	public void setEncryptedSecurityAnswer(String encryptedSecurityAnswer);
+	public void setSecurityQuestion(String securityQuestion);
 
 	/**
-	 * Returns the encrypted fax home of this subscriber detail history.
+	 * Returns the security answer of this subscriber detail history.
 	 *
-	 * @return the encrypted fax home of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getEncryptedFaxHome();
-
-	/**
-	 * Sets the encrypted fax home of this subscriber detail history.
-	 *
-	 * @param encryptedFaxHome the encrypted fax home of this subscriber detail history
-	 */
-	public void setEncryptedFaxHome(String encryptedFaxHome);
-
-	/**
-	 * Returns the encrypted salutation of this subscriber detail history.
-	 *
-	 * @return the encrypted salutation of this subscriber detail history
+	 * @return the security answer of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getEncryptedSalutation();
+	public String getSecurityAnswer();
 
 	/**
-	 * Sets the encrypted salutation of this subscriber detail history.
+	 * Sets the security answer of this subscriber detail history.
 	 *
-	 * @param encryptedSalutation the encrypted salutation of this subscriber detail history
+	 * @param securityAnswer the security answer of this subscriber detail history
 	 */
-	public void setEncryptedSalutation(String encryptedSalutation);
+	public void setSecurityAnswer(String securityAnswer);
+
+	/**
+	 * Returns the fax home of this subscriber detail history.
+	 *
+	 * @return the fax home of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getFaxHome();
+
+	/**
+	 * Sets the fax home of this subscriber detail history.
+	 *
+	 * @param faxHome the fax home of this subscriber detail history
+	 */
+	public void setFaxHome(String faxHome);
+
+	/**
+	 * Returns the salutation of this subscriber detail history.
+	 *
+	 * @return the salutation of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getSalutation();
+
+	/**
+	 * Sets the salutation of this subscriber detail history.
+	 *
+	 * @param salutation the salutation of this subscriber detail history
+	 */
+	public void setSalutation(String salutation);
 
 	/**
 	 * Returns the date of birth of this subscriber detail history.
@@ -1409,5 +1404,125 @@ public interface SubscriberDetailHistoryModel
 	 * @param customDate5 the custom date5 of this subscriber detail history
 	 */
 	public void setCustomDate5(Date customDate5);
+
+	/**
+	 * Returns the shippingaddress1 of this subscriber detail history.
+	 *
+	 * @return the shippingaddress1 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getShippingaddress1();
+
+	/**
+	 * Sets the shippingaddress1 of this subscriber detail history.
+	 *
+	 * @param shippingaddress1 the shippingaddress1 of this subscriber detail history
+	 */
+	public void setShippingaddress1(String shippingaddress1);
+
+	/**
+	 * Returns the shippingaddress2 of this subscriber detail history.
+	 *
+	 * @return the shippingaddress2 of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getShippingaddress2();
+
+	/**
+	 * Sets the shippingaddress2 of this subscriber detail history.
+	 *
+	 * @param shippingaddress2 the shippingaddress2 of this subscriber detail history
+	 */
+	public void setShippingaddress2(String shippingaddress2);
+
+	/**
+	 * Returns the shippingcity of this subscriber detail history.
+	 *
+	 * @return the shippingcity of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getShippingcity();
+
+	/**
+	 * Sets the shippingcity of this subscriber detail history.
+	 *
+	 * @param shippingcity the shippingcity of this subscriber detail history
+	 */
+	public void setShippingcity(String shippingcity);
+
+	/**
+	 * Returns the shippingstate of this subscriber detail history.
+	 *
+	 * @return the shippingstate of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getShippingstate();
+
+	/**
+	 * Sets the shippingstate of this subscriber detail history.
+	 *
+	 * @param shippingstate the shippingstate of this subscriber detail history
+	 */
+	public void setShippingstate(String shippingstate);
+
+	/**
+	 * Returns the shippingcountry of this subscriber detail history.
+	 *
+	 * @return the shippingcountry of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getShippingcountry();
+
+	/**
+	 * Sets the shippingcountry of this subscriber detail history.
+	 *
+	 * @param shippingcountry the shippingcountry of this subscriber detail history
+	 */
+	public void setShippingcountry(String shippingcountry);
+
+	/**
+	 * Returns the shippingzip of this subscriber detail history.
+	 *
+	 * @return the shippingzip of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getShippingzip();
+
+	/**
+	 * Sets the shippingzip of this subscriber detail history.
+	 *
+	 * @param shippingzip the shippingzip of this subscriber detail history
+	 */
+	public void setShippingzip(String shippingzip);
+
+	/**
+	 * Returns the tags of this subscriber detail history.
+	 *
+	 * @return the tags of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getTags();
+
+	/**
+	 * Sets the tags of this subscriber detail history.
+	 *
+	 * @param tags the tags of this subscriber detail history
+	 */
+	public void setTags(String tags);
+
+	/**
+	 * Returns the user sub category of this subscriber detail history.
+	 *
+	 * @return the user sub category of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getUserSubCategory();
+
+	/**
+	 * Sets the user sub category of this subscriber detail history.
+	 *
+	 * @param userSubCategory the user sub category of this subscriber detail history
+	 */
+	public void setUserSubCategory(String userSubCategory);
 
 }

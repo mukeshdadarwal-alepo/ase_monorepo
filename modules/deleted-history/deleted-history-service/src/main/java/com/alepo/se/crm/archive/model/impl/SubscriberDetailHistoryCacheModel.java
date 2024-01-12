@@ -63,40 +63,40 @@ public class SubscriberDetailHistoryCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(183);
+		StringBundler sb = new StringBundler(199);
 
 		sb.append("{historyDate=");
 		sb.append(historyDate);
 		sb.append(", userIndex=");
 		sb.append(userIndex);
-		sb.append(", encryptedFirstName=");
-		sb.append(encryptedFirstName);
-		sb.append(", encryptedMiddleName=");
-		sb.append(encryptedMiddleName);
-		sb.append(", encryptedLastName=");
-		sb.append(encryptedLastName);
-		sb.append(", encryptedCompany=");
-		sb.append(encryptedCompany);
-		sb.append(", encryptedAddress1=");
-		sb.append(encryptedAddress1);
-		sb.append(", encryptedAddress2=");
-		sb.append(encryptedAddress2);
-		sb.append(", encryptedCity=");
-		sb.append(encryptedCity);
+		sb.append(", firstName=");
+		sb.append(firstName);
+		sb.append(", middleName=");
+		sb.append(middleName);
+		sb.append(", lastName=");
+		sb.append(lastName);
+		sb.append(", company=");
+		sb.append(company);
+		sb.append(", address1=");
+		sb.append(address1);
+		sb.append(", address2=");
+		sb.append(address2);
+		sb.append(", city=");
+		sb.append(city);
 		sb.append(", state=");
 		sb.append(state);
 		sb.append(", country=");
 		sb.append(country);
-		sb.append(", encryptedZip=");
-		sb.append(encryptedZip);
-		sb.append(", encryptedPhoneHome=");
-		sb.append(encryptedPhoneHome);
-		sb.append(", encryptedPhoneWork=");
-		sb.append(encryptedPhoneWork);
-		sb.append(", encryptedPhoneFax=");
-		sb.append(encryptedPhoneFax);
-		sb.append(", encryptedEmail=");
-		sb.append(encryptedEmail);
+		sb.append(", zip=");
+		sb.append(zip);
+		sb.append(", phoneHome=");
+		sb.append(phoneHome);
+		sb.append(", phoneWork=");
+		sb.append(phoneWork);
+		sb.append(", phoneFax=");
+		sb.append(phoneFax);
+		sb.append(", email=");
+		sb.append(email);
 		sb.append(", createDate=");
 		sb.append(createDate);
 		sb.append(", lastModify=");
@@ -111,78 +111,78 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(creditCardNumber);
 		sb.append(", creditExpiration=");
 		sb.append(creditExpiration);
-		sb.append(", encryptedCreditHolderName=");
-		sb.append(encryptedCreditHolderName);
-		sb.append(", encryptedCreditHolderAddress=");
-		sb.append(encryptedCreditHolderAddress);
-		sb.append(", encryptedCreditHolderCity=");
-		sb.append(encryptedCreditHolderCity);
-		sb.append(", encryptedCreditHolderState=");
-		sb.append(encryptedCreditHolderState);
-		sb.append(", encryptedCreditHolderCountry=");
-		sb.append(encryptedCreditHolderCountry);
-		sb.append(", encryptedCreditHolderCityZip=");
-		sb.append(encryptedCreditHolderCityZip);
-		sb.append(", encryptedCustomInfo1=");
-		sb.append(encryptedCustomInfo1);
-		sb.append(", encryptedCustomInfo2=");
-		sb.append(encryptedCustomInfo2);
-		sb.append(", encryptedCustomInfo3=");
-		sb.append(encryptedCustomInfo3);
-		sb.append(", encryptedCustomInfo4=");
-		sb.append(encryptedCustomInfo4);
-		sb.append(", encryptedCustomInfo5=");
-		sb.append(encryptedCustomInfo5);
-		sb.append(", encryptedCustomInfo6=");
-		sb.append(encryptedCustomInfo6);
-		sb.append(", encryptedCustomInfo7=");
-		sb.append(encryptedCustomInfo7);
-		sb.append(", encryptedCustomInfo8=");
-		sb.append(encryptedCustomInfo8);
-		sb.append(", encryptedCustomInfo9=");
-		sb.append(encryptedCustomInfo9);
-		sb.append(", encryptedCustomInfo10=");
-		sb.append(encryptedCustomInfo10);
-		sb.append(", encryptedCustomInfo11=");
-		sb.append(encryptedCustomInfo11);
-		sb.append(", encryptedCustomInfo12=");
-		sb.append(encryptedCustomInfo12);
-		sb.append(", encryptedCustomInfo13=");
-		sb.append(encryptedCustomInfo13);
-		sb.append(", encryptedCustomInfo14=");
-		sb.append(encryptedCustomInfo14);
-		sb.append(", encryptedCustomInfo15=");
-		sb.append(encryptedCustomInfo15);
-		sb.append(", encryptedCustomInfo16=");
-		sb.append(encryptedCustomInfo16);
-		sb.append(", encryptedCustomInfo17=");
-		sb.append(encryptedCustomInfo17);
-		sb.append(", encryptedCustomInfo18=");
-		sb.append(encryptedCustomInfo18);
-		sb.append(", encryptedCustomInfo19=");
-		sb.append(encryptedCustomInfo19);
-		sb.append(", encryptedCustomInfo20=");
-		sb.append(encryptedCustomInfo20);
-		sb.append(", encryptedCustomInfo21=");
-		sb.append(encryptedCustomInfo21);
-		sb.append(", encryptedCustomInfo22=");
-		sb.append(encryptedCustomInfo22);
-		sb.append(", encryptedCustomInfo23=");
-		sb.append(encryptedCustomInfo23);
-		sb.append(", encryptedCustomInfo24=");
-		sb.append(encryptedCustomInfo24);
-		sb.append(", encryptedCustomInfo25=");
-		sb.append(encryptedCustomInfo25);
-		sb.append(", encryptedCustomInfo26=");
-		sb.append(encryptedCustomInfo26);
-		sb.append(", encryptedCustomInfo27=");
-		sb.append(encryptedCustomInfo27);
-		sb.append(", encryptedCustomInfo28=");
-		sb.append(encryptedCustomInfo28);
-		sb.append(", encryptedCustomInfo29=");
-		sb.append(encryptedCustomInfo29);
-		sb.append(", encryptedCustomInfo30=");
-		sb.append(encryptedCustomInfo30);
+		sb.append(", creditHolderName=");
+		sb.append(creditHolderName);
+		sb.append(", creditHolderAddress=");
+		sb.append(creditHolderAddress);
+		sb.append(", creditHolderCity=");
+		sb.append(creditHolderCity);
+		sb.append(", creditHolderState=");
+		sb.append(creditHolderState);
+		sb.append(", creditHolderCountry=");
+		sb.append(creditHolderCountry);
+		sb.append(", creditHolderCityZip=");
+		sb.append(creditHolderCityZip);
+		sb.append(", customInfo1=");
+		sb.append(customInfo1);
+		sb.append(", customInfo2=");
+		sb.append(customInfo2);
+		sb.append(", customInfo3=");
+		sb.append(customInfo3);
+		sb.append(", customInfo4=");
+		sb.append(customInfo4);
+		sb.append(", customInfo5=");
+		sb.append(customInfo5);
+		sb.append(", customInfo6=");
+		sb.append(customInfo6);
+		sb.append(", customInfo7=");
+		sb.append(customInfo7);
+		sb.append(", customInfo8=");
+		sb.append(customInfo8);
+		sb.append(", customInfo9=");
+		sb.append(customInfo9);
+		sb.append(", customInfo10=");
+		sb.append(customInfo10);
+		sb.append(", customInfo11=");
+		sb.append(customInfo11);
+		sb.append(", customInfo12=");
+		sb.append(customInfo12);
+		sb.append(", customInfo13=");
+		sb.append(customInfo13);
+		sb.append(", customInfo14=");
+		sb.append(customInfo14);
+		sb.append(", customInfo15=");
+		sb.append(customInfo15);
+		sb.append(", customInfo16=");
+		sb.append(customInfo16);
+		sb.append(", customInfo17=");
+		sb.append(customInfo17);
+		sb.append(", customInfo18=");
+		sb.append(customInfo18);
+		sb.append(", customInfo19=");
+		sb.append(customInfo19);
+		sb.append(", customInfo20=");
+		sb.append(customInfo20);
+		sb.append(", customInfo21=");
+		sb.append(customInfo21);
+		sb.append(", customInfo22=");
+		sb.append(customInfo22);
+		sb.append(", customInfo23=");
+		sb.append(customInfo23);
+		sb.append(", customInfo24=");
+		sb.append(customInfo24);
+		sb.append(", customInfo25=");
+		sb.append(customInfo25);
+		sb.append(", customInfo26=");
+		sb.append(customInfo26);
+		sb.append(", customInfo27=");
+		sb.append(customInfo27);
+		sb.append(", customInfo28=");
+		sb.append(customInfo28);
+		sb.append(", customInfo29=");
+		sb.append(customInfo29);
+		sb.append(", customInfo30=");
+		sb.append(customInfo30);
 		sb.append(", comments=");
 		sb.append(comments);
 		sb.append(", onExpireAction=");
@@ -199,14 +199,14 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(paymentMethod);
 		sb.append(", token=");
 		sb.append(token);
-		sb.append(", encryptedBankName=");
-		sb.append(encryptedBankName);
-		sb.append(", encryptedBankAddress=");
-		sb.append(encryptedBankAddress);
-		sb.append(", encryptedBankAccountName=");
-		sb.append(encryptedBankAccountName);
-		sb.append(", encryptedBankAccountNumber=");
-		sb.append(encryptedBankAccountNumber);
+		sb.append(", bankName=");
+		sb.append(bankName);
+		sb.append(", bankAddress=");
+		sb.append(bankAddress);
+		sb.append(", bankAccountName=");
+		sb.append(bankAccountName);
+		sb.append(", bankAccountNumber=");
+		sb.append(bankAccountNumber);
 		sb.append(", transferCurrencyType=");
 		sb.append(transferCurrencyType);
 		sb.append(", newPlanIndex=");
@@ -215,20 +215,20 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(language);
 		sb.append(", preferredCurrency=");
 		sb.append(preferredCurrency);
-		sb.append(", encryptedUserCategory=");
-		sb.append(encryptedUserCategory);
+		sb.append(", userCategory=");
+		sb.append(userCategory);
 		sb.append(", userIdentificationNo=");
 		sb.append(userIdentificationNo);
-		sb.append(", encryptedMobile=");
-		sb.append(encryptedMobile);
-		sb.append(", encryptedSecurityQuestion=");
-		sb.append(encryptedSecurityQuestion);
-		sb.append(", encryptedSecurityAnswer=");
-		sb.append(encryptedSecurityAnswer);
-		sb.append(", encryptedFaxHome=");
-		sb.append(encryptedFaxHome);
-		sb.append(", encryptedSalutation=");
-		sb.append(encryptedSalutation);
+		sb.append(", mobile=");
+		sb.append(mobile);
+		sb.append(", securityQuestion=");
+		sb.append(securityQuestion);
+		sb.append(", securityAnswer=");
+		sb.append(securityAnswer);
+		sb.append(", faxHome=");
+		sb.append(faxHome);
+		sb.append(", salutation=");
+		sb.append(salutation);
 		sb.append(", dateOfBirth=");
 		sb.append(dateOfBirth);
 		sb.append(", userFieldsUpdateFor=");
@@ -247,6 +247,22 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(customDate4);
 		sb.append(", customDate5=");
 		sb.append(customDate5);
+		sb.append(", shippingaddress1=");
+		sb.append(shippingaddress1);
+		sb.append(", shippingaddress2=");
+		sb.append(shippingaddress2);
+		sb.append(", shippingcity=");
+		sb.append(shippingcity);
+		sb.append(", shippingstate=");
+		sb.append(shippingstate);
+		sb.append(", shippingcountry=");
+		sb.append(shippingcountry);
+		sb.append(", shippingzip=");
+		sb.append(shippingzip);
+		sb.append(", tags=");
+		sb.append(tags);
+		sb.append(", userSubCategory=");
+		sb.append(userSubCategory);
 		sb.append("}");
 
 		return sb.toString();
@@ -266,55 +282,53 @@ public class SubscriberDetailHistoryCacheModel
 
 		subscriberDetailHistoryImpl.setUserIndex(userIndex);
 
-		if (encryptedFirstName == null) {
-			subscriberDetailHistoryImpl.setEncryptedFirstName("");
+		if (firstName == null) {
+			subscriberDetailHistoryImpl.setFirstName("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedFirstName(
-				encryptedFirstName);
+			subscriberDetailHistoryImpl.setFirstName(firstName);
 		}
 
-		if (encryptedMiddleName == null) {
-			subscriberDetailHistoryImpl.setEncryptedMiddleName("");
+		if (middleName == null) {
+			subscriberDetailHistoryImpl.setMiddleName("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedMiddleName(
-				encryptedMiddleName);
+			subscriberDetailHistoryImpl.setMiddleName(middleName);
 		}
 
-		if (encryptedLastName == null) {
-			subscriberDetailHistoryImpl.setEncryptedLastName("");
+		if (lastName == null) {
+			subscriberDetailHistoryImpl.setLastName("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedLastName(encryptedLastName);
+			subscriberDetailHistoryImpl.setLastName(lastName);
 		}
 
-		if (encryptedCompany == null) {
-			subscriberDetailHistoryImpl.setEncryptedCompany("");
+		if (company == null) {
+			subscriberDetailHistoryImpl.setCompany("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCompany(encryptedCompany);
+			subscriberDetailHistoryImpl.setCompany(company);
 		}
 
-		if (encryptedAddress1 == null) {
-			subscriberDetailHistoryImpl.setEncryptedAddress1("");
+		if (address1 == null) {
+			subscriberDetailHistoryImpl.setAddress1("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedAddress1(encryptedAddress1);
+			subscriberDetailHistoryImpl.setAddress1(address1);
 		}
 
-		if (encryptedAddress2 == null) {
-			subscriberDetailHistoryImpl.setEncryptedAddress2("");
+		if (address2 == null) {
+			subscriberDetailHistoryImpl.setAddress2("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedAddress2(encryptedAddress2);
+			subscriberDetailHistoryImpl.setAddress2(address2);
 		}
 
-		if (encryptedCity == null) {
-			subscriberDetailHistoryImpl.setEncryptedCity("");
+		if (city == null) {
+			subscriberDetailHistoryImpl.setCity("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCity(encryptedCity);
+			subscriberDetailHistoryImpl.setCity(city);
 		}
 
 		if (state == null) {
@@ -331,41 +345,39 @@ public class SubscriberDetailHistoryCacheModel
 			subscriberDetailHistoryImpl.setCountry(country);
 		}
 
-		if (encryptedZip == null) {
-			subscriberDetailHistoryImpl.setEncryptedZip("");
+		if (zip == null) {
+			subscriberDetailHistoryImpl.setZip("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedZip(encryptedZip);
+			subscriberDetailHistoryImpl.setZip(zip);
 		}
 
-		if (encryptedPhoneHome == null) {
-			subscriberDetailHistoryImpl.setEncryptedPhoneHome("");
+		if (phoneHome == null) {
+			subscriberDetailHistoryImpl.setPhoneHome("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedPhoneHome(
-				encryptedPhoneHome);
+			subscriberDetailHistoryImpl.setPhoneHome(phoneHome);
 		}
 
-		if (encryptedPhoneWork == null) {
-			subscriberDetailHistoryImpl.setEncryptedPhoneWork("");
+		if (phoneWork == null) {
+			subscriberDetailHistoryImpl.setPhoneWork("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedPhoneWork(
-				encryptedPhoneWork);
+			subscriberDetailHistoryImpl.setPhoneWork(phoneWork);
 		}
 
-		if (encryptedPhoneFax == null) {
-			subscriberDetailHistoryImpl.setEncryptedPhoneFax("");
+		if (phoneFax == null) {
+			subscriberDetailHistoryImpl.setPhoneFax("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedPhoneFax(encryptedPhoneFax);
+			subscriberDetailHistoryImpl.setPhoneFax(phoneFax);
 		}
 
-		if (encryptedEmail == null) {
-			subscriberDetailHistoryImpl.setEncryptedEmail("");
+		if (email == null) {
+			subscriberDetailHistoryImpl.setEmail("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedEmail(encryptedEmail);
+			subscriberDetailHistoryImpl.setEmail(email);
 		}
 
 		if (createDate == Long.MIN_VALUE) {
@@ -395,292 +407,259 @@ public class SubscriberDetailHistoryCacheModel
 
 		subscriberDetailHistoryImpl.setCreditExpiration(creditExpiration);
 
-		if (encryptedCreditHolderName == null) {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderName("");
+		if (creditHolderName == null) {
+			subscriberDetailHistoryImpl.setCreditHolderName("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderName(
-				encryptedCreditHolderName);
+			subscriberDetailHistoryImpl.setCreditHolderName(creditHolderName);
 		}
 
-		if (encryptedCreditHolderAddress == null) {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderAddress("");
+		if (creditHolderAddress == null) {
+			subscriberDetailHistoryImpl.setCreditHolderAddress("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderAddress(
-				encryptedCreditHolderAddress);
+			subscriberDetailHistoryImpl.setCreditHolderAddress(
+				creditHolderAddress);
 		}
 
-		if (encryptedCreditHolderCity == null) {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderCity("");
+		if (creditHolderCity == null) {
+			subscriberDetailHistoryImpl.setCreditHolderCity("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderCity(
-				encryptedCreditHolderCity);
+			subscriberDetailHistoryImpl.setCreditHolderCity(creditHolderCity);
 		}
 
-		if (encryptedCreditHolderState == null) {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderState("");
+		if (creditHolderState == null) {
+			subscriberDetailHistoryImpl.setCreditHolderState("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderState(
-				encryptedCreditHolderState);
+			subscriberDetailHistoryImpl.setCreditHolderState(creditHolderState);
 		}
 
-		if (encryptedCreditHolderCountry == null) {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderCountry("");
+		if (creditHolderCountry == null) {
+			subscriberDetailHistoryImpl.setCreditHolderCountry("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderCountry(
-				encryptedCreditHolderCountry);
+			subscriberDetailHistoryImpl.setCreditHolderCountry(
+				creditHolderCountry);
 		}
 
-		if (encryptedCreditHolderCityZip == null) {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderCityZip("");
+		if (creditHolderCityZip == null) {
+			subscriberDetailHistoryImpl.setCreditHolderCityZip("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCreditHolderCityZip(
-				encryptedCreditHolderCityZip);
+			subscriberDetailHistoryImpl.setCreditHolderCityZip(
+				creditHolderCityZip);
 		}
 
-		if (encryptedCustomInfo1 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo1("");
+		if (customInfo1 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo1("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo1(
-				encryptedCustomInfo1);
+			subscriberDetailHistoryImpl.setCustomInfo1(customInfo1);
 		}
 
-		if (encryptedCustomInfo2 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo2("");
+		if (customInfo2 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo2("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo2(
-				encryptedCustomInfo2);
+			subscriberDetailHistoryImpl.setCustomInfo2(customInfo2);
 		}
 
-		if (encryptedCustomInfo3 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo3("");
+		if (customInfo3 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo3("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo3(
-				encryptedCustomInfo3);
+			subscriberDetailHistoryImpl.setCustomInfo3(customInfo3);
 		}
 
-		if (encryptedCustomInfo4 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo4("");
+		if (customInfo4 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo4("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo4(
-				encryptedCustomInfo4);
+			subscriberDetailHistoryImpl.setCustomInfo4(customInfo4);
 		}
 
-		if (encryptedCustomInfo5 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo5("");
+		if (customInfo5 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo5("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo5(
-				encryptedCustomInfo5);
+			subscriberDetailHistoryImpl.setCustomInfo5(customInfo5);
 		}
 
-		if (encryptedCustomInfo6 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo6("");
+		if (customInfo6 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo6("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo6(
-				encryptedCustomInfo6);
+			subscriberDetailHistoryImpl.setCustomInfo6(customInfo6);
 		}
 
-		if (encryptedCustomInfo7 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo7("");
+		if (customInfo7 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo7("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo7(
-				encryptedCustomInfo7);
+			subscriberDetailHistoryImpl.setCustomInfo7(customInfo7);
 		}
 
-		if (encryptedCustomInfo8 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo8("");
+		if (customInfo8 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo8("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo8(
-				encryptedCustomInfo8);
+			subscriberDetailHistoryImpl.setCustomInfo8(customInfo8);
 		}
 
-		if (encryptedCustomInfo9 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo9("");
+		if (customInfo9 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo9("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo9(
-				encryptedCustomInfo9);
+			subscriberDetailHistoryImpl.setCustomInfo9(customInfo9);
 		}
 
-		if (encryptedCustomInfo10 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo10("");
+		if (customInfo10 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo10("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo10(
-				encryptedCustomInfo10);
+			subscriberDetailHistoryImpl.setCustomInfo10(customInfo10);
 		}
 
-		if (encryptedCustomInfo11 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo11("");
+		if (customInfo11 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo11("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo11(
-				encryptedCustomInfo11);
+			subscriberDetailHistoryImpl.setCustomInfo11(customInfo11);
 		}
 
-		if (encryptedCustomInfo12 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo12("");
+		if (customInfo12 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo12("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo12(
-				encryptedCustomInfo12);
+			subscriberDetailHistoryImpl.setCustomInfo12(customInfo12);
 		}
 
-		if (encryptedCustomInfo13 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo13("");
+		if (customInfo13 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo13("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo13(
-				encryptedCustomInfo13);
+			subscriberDetailHistoryImpl.setCustomInfo13(customInfo13);
 		}
 
-		if (encryptedCustomInfo14 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo14("");
+		if (customInfo14 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo14("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo14(
-				encryptedCustomInfo14);
+			subscriberDetailHistoryImpl.setCustomInfo14(customInfo14);
 		}
 
-		if (encryptedCustomInfo15 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo15("");
+		if (customInfo15 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo15("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo15(
-				encryptedCustomInfo15);
+			subscriberDetailHistoryImpl.setCustomInfo15(customInfo15);
 		}
 
-		if (encryptedCustomInfo16 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo16("");
+		if (customInfo16 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo16("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo16(
-				encryptedCustomInfo16);
+			subscriberDetailHistoryImpl.setCustomInfo16(customInfo16);
 		}
 
-		if (encryptedCustomInfo17 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo17("");
+		if (customInfo17 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo17("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo17(
-				encryptedCustomInfo17);
+			subscriberDetailHistoryImpl.setCustomInfo17(customInfo17);
 		}
 
-		if (encryptedCustomInfo18 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo18("");
+		if (customInfo18 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo18("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo18(
-				encryptedCustomInfo18);
+			subscriberDetailHistoryImpl.setCustomInfo18(customInfo18);
 		}
 
-		if (encryptedCustomInfo19 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo19("");
+		if (customInfo19 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo19("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo19(
-				encryptedCustomInfo19);
+			subscriberDetailHistoryImpl.setCustomInfo19(customInfo19);
 		}
 
-		if (encryptedCustomInfo20 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo20("");
+		if (customInfo20 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo20("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo20(
-				encryptedCustomInfo20);
+			subscriberDetailHistoryImpl.setCustomInfo20(customInfo20);
 		}
 
-		if (encryptedCustomInfo21 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo21("");
+		if (customInfo21 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo21("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo21(
-				encryptedCustomInfo21);
+			subscriberDetailHistoryImpl.setCustomInfo21(customInfo21);
 		}
 
-		if (encryptedCustomInfo22 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo22("");
+		if (customInfo22 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo22("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo22(
-				encryptedCustomInfo22);
+			subscriberDetailHistoryImpl.setCustomInfo22(customInfo22);
 		}
 
-		if (encryptedCustomInfo23 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo23("");
+		if (customInfo23 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo23("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo23(
-				encryptedCustomInfo23);
+			subscriberDetailHistoryImpl.setCustomInfo23(customInfo23);
 		}
 
-		if (encryptedCustomInfo24 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo24("");
+		if (customInfo24 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo24("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo24(
-				encryptedCustomInfo24);
+			subscriberDetailHistoryImpl.setCustomInfo24(customInfo24);
 		}
 
-		if (encryptedCustomInfo25 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo25("");
+		if (customInfo25 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo25("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo25(
-				encryptedCustomInfo25);
+			subscriberDetailHistoryImpl.setCustomInfo25(customInfo25);
 		}
 
-		if (encryptedCustomInfo26 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo26("");
+		if (customInfo26 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo26("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo26(
-				encryptedCustomInfo26);
+			subscriberDetailHistoryImpl.setCustomInfo26(customInfo26);
 		}
 
-		if (encryptedCustomInfo27 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo27("");
+		if (customInfo27 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo27("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo27(
-				encryptedCustomInfo27);
+			subscriberDetailHistoryImpl.setCustomInfo27(customInfo27);
 		}
 
-		if (encryptedCustomInfo28 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo28("");
+		if (customInfo28 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo28("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo28(
-				encryptedCustomInfo28);
+			subscriberDetailHistoryImpl.setCustomInfo28(customInfo28);
 		}
 
-		if (encryptedCustomInfo29 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo29("");
+		if (customInfo29 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo29("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo29(
-				encryptedCustomInfo29);
+			subscriberDetailHistoryImpl.setCustomInfo29(customInfo29);
 		}
 
-		if (encryptedCustomInfo30 == null) {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo30("");
+		if (customInfo30 == null) {
+			subscriberDetailHistoryImpl.setCustomInfo30("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedCustomInfo30(
-				encryptedCustomInfo30);
+			subscriberDetailHistoryImpl.setCustomInfo30(customInfo30);
 		}
 
 		if (comments == null) {
@@ -704,35 +683,32 @@ public class SubscriberDetailHistoryCacheModel
 			subscriberDetailHistoryImpl.setToken(token);
 		}
 
-		if (encryptedBankName == null) {
-			subscriberDetailHistoryImpl.setEncryptedBankName("");
+		if (bankName == null) {
+			subscriberDetailHistoryImpl.setBankName("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedBankName(encryptedBankName);
+			subscriberDetailHistoryImpl.setBankName(bankName);
 		}
 
-		if (encryptedBankAddress == null) {
-			subscriberDetailHistoryImpl.setEncryptedBankAddress("");
+		if (bankAddress == null) {
+			subscriberDetailHistoryImpl.setBankAddress("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedBankAddress(
-				encryptedBankAddress);
+			subscriberDetailHistoryImpl.setBankAddress(bankAddress);
 		}
 
-		if (encryptedBankAccountName == null) {
-			subscriberDetailHistoryImpl.setEncryptedBankAccountName("");
+		if (bankAccountName == null) {
+			subscriberDetailHistoryImpl.setBankAccountName("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedBankAccountName(
-				encryptedBankAccountName);
+			subscriberDetailHistoryImpl.setBankAccountName(bankAccountName);
 		}
 
-		if (encryptedBankAccountNumber == null) {
-			subscriberDetailHistoryImpl.setEncryptedBankAccountNumber("");
+		if (bankAccountNumber == null) {
+			subscriberDetailHistoryImpl.setBankAccountNumber("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedBankAccountNumber(
-				encryptedBankAccountNumber);
+			subscriberDetailHistoryImpl.setBankAccountNumber(bankAccountNumber);
 		}
 
 		if (transferCurrencyType == null) {
@@ -759,12 +735,11 @@ public class SubscriberDetailHistoryCacheModel
 			subscriberDetailHistoryImpl.setPreferredCurrency(preferredCurrency);
 		}
 
-		if (encryptedUserCategory == null) {
-			subscriberDetailHistoryImpl.setEncryptedUserCategory("");
+		if (userCategory == null) {
+			subscriberDetailHistoryImpl.setUserCategory("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedUserCategory(
-				encryptedUserCategory);
+			subscriberDetailHistoryImpl.setUserCategory(userCategory);
 		}
 
 		if (userIdentificationNo == null) {
@@ -775,42 +750,39 @@ public class SubscriberDetailHistoryCacheModel
 				userIdentificationNo);
 		}
 
-		if (encryptedMobile == null) {
-			subscriberDetailHistoryImpl.setEncryptedMobile("");
+		if (mobile == null) {
+			subscriberDetailHistoryImpl.setMobile("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedMobile(encryptedMobile);
+			subscriberDetailHistoryImpl.setMobile(mobile);
 		}
 
-		if (encryptedSecurityQuestion == null) {
-			subscriberDetailHistoryImpl.setEncryptedSecurityQuestion("");
+		if (securityQuestion == null) {
+			subscriberDetailHistoryImpl.setSecurityQuestion("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedSecurityQuestion(
-				encryptedSecurityQuestion);
+			subscriberDetailHistoryImpl.setSecurityQuestion(securityQuestion);
 		}
 
-		if (encryptedSecurityAnswer == null) {
-			subscriberDetailHistoryImpl.setEncryptedSecurityAnswer("");
+		if (securityAnswer == null) {
+			subscriberDetailHistoryImpl.setSecurityAnswer("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedSecurityAnswer(
-				encryptedSecurityAnswer);
+			subscriberDetailHistoryImpl.setSecurityAnswer(securityAnswer);
 		}
 
-		if (encryptedFaxHome == null) {
-			subscriberDetailHistoryImpl.setEncryptedFaxHome("");
+		if (faxHome == null) {
+			subscriberDetailHistoryImpl.setFaxHome("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedFaxHome(encryptedFaxHome);
+			subscriberDetailHistoryImpl.setFaxHome(faxHome);
 		}
 
-		if (encryptedSalutation == null) {
-			subscriberDetailHistoryImpl.setEncryptedSalutation("");
+		if (salutation == null) {
+			subscriberDetailHistoryImpl.setSalutation("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setEncryptedSalutation(
-				encryptedSalutation);
+			subscriberDetailHistoryImpl.setSalutation(salutation);
 		}
 
 		if (dateOfBirth == Long.MIN_VALUE) {
@@ -873,6 +845,62 @@ public class SubscriberDetailHistoryCacheModel
 			subscriberDetailHistoryImpl.setCustomDate5(new Date(customDate5));
 		}
 
+		if (shippingaddress1 == null) {
+			subscriberDetailHistoryImpl.setShippingaddress1("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setShippingaddress1(shippingaddress1);
+		}
+
+		if (shippingaddress2 == null) {
+			subscriberDetailHistoryImpl.setShippingaddress2("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setShippingaddress2(shippingaddress2);
+		}
+
+		if (shippingcity == null) {
+			subscriberDetailHistoryImpl.setShippingcity("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setShippingcity(shippingcity);
+		}
+
+		if (shippingstate == null) {
+			subscriberDetailHistoryImpl.setShippingstate("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setShippingstate(shippingstate);
+		}
+
+		if (shippingcountry == null) {
+			subscriberDetailHistoryImpl.setShippingcountry("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setShippingcountry(shippingcountry);
+		}
+
+		if (shippingzip == null) {
+			subscriberDetailHistoryImpl.setShippingzip("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setShippingzip(shippingzip);
+		}
+
+		if (tags == null) {
+			subscriberDetailHistoryImpl.setTags("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setTags(tags);
+		}
+
+		if (userSubCategory == null) {
+			subscriberDetailHistoryImpl.setUserSubCategory("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setUserSubCategory(userSubCategory);
+		}
+
 		subscriberDetailHistoryImpl.resetOriginalValues();
 
 		return subscriberDetailHistoryImpl;
@@ -883,20 +911,20 @@ public class SubscriberDetailHistoryCacheModel
 		historyDate = objectInput.readLong();
 
 		userIndex = objectInput.readLong();
-		encryptedFirstName = objectInput.readUTF();
-		encryptedMiddleName = objectInput.readUTF();
-		encryptedLastName = objectInput.readUTF();
-		encryptedCompany = objectInput.readUTF();
-		encryptedAddress1 = objectInput.readUTF();
-		encryptedAddress2 = objectInput.readUTF();
-		encryptedCity = objectInput.readUTF();
+		firstName = objectInput.readUTF();
+		middleName = objectInput.readUTF();
+		lastName = objectInput.readUTF();
+		company = objectInput.readUTF();
+		address1 = objectInput.readUTF();
+		address2 = objectInput.readUTF();
+		city = objectInput.readUTF();
 		state = objectInput.readUTF();
 		country = objectInput.readUTF();
-		encryptedZip = objectInput.readUTF();
-		encryptedPhoneHome = objectInput.readUTF();
-		encryptedPhoneWork = objectInput.readUTF();
-		encryptedPhoneFax = objectInput.readUTF();
-		encryptedEmail = objectInput.readUTF();
+		zip = objectInput.readUTF();
+		phoneHome = objectInput.readUTF();
+		phoneWork = objectInput.readUTF();
+		phoneFax = objectInput.readUTF();
+		email = objectInput.readUTF();
 		createDate = objectInput.readLong();
 		lastModify = objectInput.readLong();
 
@@ -908,42 +936,42 @@ public class SubscriberDetailHistoryCacheModel
 		creditCardNumber = objectInput.readUTF();
 
 		creditExpiration = objectInput.readInt();
-		encryptedCreditHolderName = objectInput.readUTF();
-		encryptedCreditHolderAddress = objectInput.readUTF();
-		encryptedCreditHolderCity = objectInput.readUTF();
-		encryptedCreditHolderState = objectInput.readUTF();
-		encryptedCreditHolderCountry = objectInput.readUTF();
-		encryptedCreditHolderCityZip = objectInput.readUTF();
-		encryptedCustomInfo1 = objectInput.readUTF();
-		encryptedCustomInfo2 = objectInput.readUTF();
-		encryptedCustomInfo3 = objectInput.readUTF();
-		encryptedCustomInfo4 = objectInput.readUTF();
-		encryptedCustomInfo5 = objectInput.readUTF();
-		encryptedCustomInfo6 = objectInput.readUTF();
-		encryptedCustomInfo7 = objectInput.readUTF();
-		encryptedCustomInfo8 = objectInput.readUTF();
-		encryptedCustomInfo9 = objectInput.readUTF();
-		encryptedCustomInfo10 = objectInput.readUTF();
-		encryptedCustomInfo11 = objectInput.readUTF();
-		encryptedCustomInfo12 = objectInput.readUTF();
-		encryptedCustomInfo13 = objectInput.readUTF();
-		encryptedCustomInfo14 = objectInput.readUTF();
-		encryptedCustomInfo15 = objectInput.readUTF();
-		encryptedCustomInfo16 = objectInput.readUTF();
-		encryptedCustomInfo17 = objectInput.readUTF();
-		encryptedCustomInfo18 = objectInput.readUTF();
-		encryptedCustomInfo19 = objectInput.readUTF();
-		encryptedCustomInfo20 = objectInput.readUTF();
-		encryptedCustomInfo21 = objectInput.readUTF();
-		encryptedCustomInfo22 = objectInput.readUTF();
-		encryptedCustomInfo23 = objectInput.readUTF();
-		encryptedCustomInfo24 = objectInput.readUTF();
-		encryptedCustomInfo25 = objectInput.readUTF();
-		encryptedCustomInfo26 = objectInput.readUTF();
-		encryptedCustomInfo27 = objectInput.readUTF();
-		encryptedCustomInfo28 = objectInput.readUTF();
-		encryptedCustomInfo29 = objectInput.readUTF();
-		encryptedCustomInfo30 = objectInput.readUTF();
+		creditHolderName = objectInput.readUTF();
+		creditHolderAddress = objectInput.readUTF();
+		creditHolderCity = objectInput.readUTF();
+		creditHolderState = objectInput.readUTF();
+		creditHolderCountry = objectInput.readUTF();
+		creditHolderCityZip = objectInput.readUTF();
+		customInfo1 = objectInput.readUTF();
+		customInfo2 = objectInput.readUTF();
+		customInfo3 = objectInput.readUTF();
+		customInfo4 = objectInput.readUTF();
+		customInfo5 = objectInput.readUTF();
+		customInfo6 = objectInput.readUTF();
+		customInfo7 = objectInput.readUTF();
+		customInfo8 = objectInput.readUTF();
+		customInfo9 = objectInput.readUTF();
+		customInfo10 = objectInput.readUTF();
+		customInfo11 = objectInput.readUTF();
+		customInfo12 = objectInput.readUTF();
+		customInfo13 = objectInput.readUTF();
+		customInfo14 = objectInput.readUTF();
+		customInfo15 = objectInput.readUTF();
+		customInfo16 = objectInput.readUTF();
+		customInfo17 = objectInput.readUTF();
+		customInfo18 = objectInput.readUTF();
+		customInfo19 = objectInput.readUTF();
+		customInfo20 = objectInput.readUTF();
+		customInfo21 = objectInput.readUTF();
+		customInfo22 = objectInput.readUTF();
+		customInfo23 = objectInput.readUTF();
+		customInfo24 = objectInput.readUTF();
+		customInfo25 = objectInput.readUTF();
+		customInfo26 = objectInput.readUTF();
+		customInfo27 = objectInput.readUTF();
+		customInfo28 = objectInput.readUTF();
+		customInfo29 = objectInput.readUTF();
+		customInfo30 = objectInput.readUTF();
 		comments = objectInput.readUTF();
 
 		onExpireAction = objectInput.readInt();
@@ -958,22 +986,22 @@ public class SubscriberDetailHistoryCacheModel
 
 		paymentMethod = objectInput.readInt();
 		token = objectInput.readUTF();
-		encryptedBankName = objectInput.readUTF();
-		encryptedBankAddress = objectInput.readUTF();
-		encryptedBankAccountName = objectInput.readUTF();
-		encryptedBankAccountNumber = objectInput.readUTF();
+		bankName = objectInput.readUTF();
+		bankAddress = objectInput.readUTF();
+		bankAccountName = objectInput.readUTF();
+		bankAccountNumber = objectInput.readUTF();
 		transferCurrencyType = objectInput.readUTF();
 
 		newPlanIndex = objectInput.readInt();
 		language = objectInput.readUTF();
 		preferredCurrency = objectInput.readUTF();
-		encryptedUserCategory = objectInput.readUTF();
+		userCategory = objectInput.readUTF();
 		userIdentificationNo = objectInput.readUTF();
-		encryptedMobile = objectInput.readUTF();
-		encryptedSecurityQuestion = objectInput.readUTF();
-		encryptedSecurityAnswer = objectInput.readUTF();
-		encryptedFaxHome = objectInput.readUTF();
-		encryptedSalutation = objectInput.readUTF();
+		mobile = objectInput.readUTF();
+		securityQuestion = objectInput.readUTF();
+		securityAnswer = objectInput.readUTF();
+		faxHome = objectInput.readUTF();
+		salutation = objectInput.readUTF();
 		dateOfBirth = objectInput.readLong();
 		userFieldsUpdateFor = objectInput.readUTF();
 		lastselfcarelogin = objectInput.readLong();
@@ -984,6 +1012,14 @@ public class SubscriberDetailHistoryCacheModel
 		customDate3 = objectInput.readLong();
 		customDate4 = objectInput.readLong();
 		customDate5 = objectInput.readLong();
+		shippingaddress1 = objectInput.readUTF();
+		shippingaddress2 = objectInput.readUTF();
+		shippingcity = objectInput.readUTF();
+		shippingstate = objectInput.readUTF();
+		shippingcountry = objectInput.readUTF();
+		shippingzip = objectInput.readUTF();
+		tags = objectInput.readUTF();
+		userSubCategory = objectInput.readUTF();
 	}
 
 	@Override
@@ -992,53 +1028,53 @@ public class SubscriberDetailHistoryCacheModel
 
 		objectOutput.writeLong(userIndex);
 
-		if (encryptedFirstName == null) {
+		if (firstName == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedFirstName);
+			objectOutput.writeUTF(firstName);
 		}
 
-		if (encryptedMiddleName == null) {
+		if (middleName == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedMiddleName);
+			objectOutput.writeUTF(middleName);
 		}
 
-		if (encryptedLastName == null) {
+		if (lastName == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedLastName);
+			objectOutput.writeUTF(lastName);
 		}
 
-		if (encryptedCompany == null) {
+		if (company == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCompany);
+			objectOutput.writeUTF(company);
 		}
 
-		if (encryptedAddress1 == null) {
+		if (address1 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedAddress1);
+			objectOutput.writeUTF(address1);
 		}
 
-		if (encryptedAddress2 == null) {
+		if (address2 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedAddress2);
+			objectOutput.writeUTF(address2);
 		}
 
-		if (encryptedCity == null) {
+		if (city == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCity);
+			objectOutput.writeUTF(city);
 		}
 
 		if (state == null) {
@@ -1055,39 +1091,39 @@ public class SubscriberDetailHistoryCacheModel
 			objectOutput.writeUTF(country);
 		}
 
-		if (encryptedZip == null) {
+		if (zip == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedZip);
+			objectOutput.writeUTF(zip);
 		}
 
-		if (encryptedPhoneHome == null) {
+		if (phoneHome == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedPhoneHome);
+			objectOutput.writeUTF(phoneHome);
 		}
 
-		if (encryptedPhoneWork == null) {
+		if (phoneWork == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedPhoneWork);
+			objectOutput.writeUTF(phoneWork);
 		}
 
-		if (encryptedPhoneFax == null) {
+		if (phoneFax == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedPhoneFax);
+			objectOutput.writeUTF(phoneFax);
 		}
 
-		if (encryptedEmail == null) {
+		if (email == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedEmail);
+			objectOutput.writeUTF(email);
 		}
 
 		objectOutput.writeLong(createDate);
@@ -1108,256 +1144,256 @@ public class SubscriberDetailHistoryCacheModel
 
 		objectOutput.writeInt(creditExpiration);
 
-		if (encryptedCreditHolderName == null) {
+		if (creditHolderName == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCreditHolderName);
+			objectOutput.writeUTF(creditHolderName);
 		}
 
-		if (encryptedCreditHolderAddress == null) {
+		if (creditHolderAddress == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCreditHolderAddress);
+			objectOutput.writeUTF(creditHolderAddress);
 		}
 
-		if (encryptedCreditHolderCity == null) {
+		if (creditHolderCity == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCreditHolderCity);
+			objectOutput.writeUTF(creditHolderCity);
 		}
 
-		if (encryptedCreditHolderState == null) {
+		if (creditHolderState == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCreditHolderState);
+			objectOutput.writeUTF(creditHolderState);
 		}
 
-		if (encryptedCreditHolderCountry == null) {
+		if (creditHolderCountry == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCreditHolderCountry);
+			objectOutput.writeUTF(creditHolderCountry);
 		}
 
-		if (encryptedCreditHolderCityZip == null) {
+		if (creditHolderCityZip == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCreditHolderCityZip);
+			objectOutput.writeUTF(creditHolderCityZip);
 		}
 
-		if (encryptedCustomInfo1 == null) {
+		if (customInfo1 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo1);
+			objectOutput.writeUTF(customInfo1);
 		}
 
-		if (encryptedCustomInfo2 == null) {
+		if (customInfo2 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo2);
+			objectOutput.writeUTF(customInfo2);
 		}
 
-		if (encryptedCustomInfo3 == null) {
+		if (customInfo3 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo3);
+			objectOutput.writeUTF(customInfo3);
 		}
 
-		if (encryptedCustomInfo4 == null) {
+		if (customInfo4 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo4);
+			objectOutput.writeUTF(customInfo4);
 		}
 
-		if (encryptedCustomInfo5 == null) {
+		if (customInfo5 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo5);
+			objectOutput.writeUTF(customInfo5);
 		}
 
-		if (encryptedCustomInfo6 == null) {
+		if (customInfo6 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo6);
+			objectOutput.writeUTF(customInfo6);
 		}
 
-		if (encryptedCustomInfo7 == null) {
+		if (customInfo7 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo7);
+			objectOutput.writeUTF(customInfo7);
 		}
 
-		if (encryptedCustomInfo8 == null) {
+		if (customInfo8 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo8);
+			objectOutput.writeUTF(customInfo8);
 		}
 
-		if (encryptedCustomInfo9 == null) {
+		if (customInfo9 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo9);
+			objectOutput.writeUTF(customInfo9);
 		}
 
-		if (encryptedCustomInfo10 == null) {
+		if (customInfo10 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo10);
+			objectOutput.writeUTF(customInfo10);
 		}
 
-		if (encryptedCustomInfo11 == null) {
+		if (customInfo11 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo11);
+			objectOutput.writeUTF(customInfo11);
 		}
 
-		if (encryptedCustomInfo12 == null) {
+		if (customInfo12 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo12);
+			objectOutput.writeUTF(customInfo12);
 		}
 
-		if (encryptedCustomInfo13 == null) {
+		if (customInfo13 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo13);
+			objectOutput.writeUTF(customInfo13);
 		}
 
-		if (encryptedCustomInfo14 == null) {
+		if (customInfo14 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo14);
+			objectOutput.writeUTF(customInfo14);
 		}
 
-		if (encryptedCustomInfo15 == null) {
+		if (customInfo15 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo15);
+			objectOutput.writeUTF(customInfo15);
 		}
 
-		if (encryptedCustomInfo16 == null) {
+		if (customInfo16 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo16);
+			objectOutput.writeUTF(customInfo16);
 		}
 
-		if (encryptedCustomInfo17 == null) {
+		if (customInfo17 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo17);
+			objectOutput.writeUTF(customInfo17);
 		}
 
-		if (encryptedCustomInfo18 == null) {
+		if (customInfo18 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo18);
+			objectOutput.writeUTF(customInfo18);
 		}
 
-		if (encryptedCustomInfo19 == null) {
+		if (customInfo19 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo19);
+			objectOutput.writeUTF(customInfo19);
 		}
 
-		if (encryptedCustomInfo20 == null) {
+		if (customInfo20 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo20);
+			objectOutput.writeUTF(customInfo20);
 		}
 
-		if (encryptedCustomInfo21 == null) {
+		if (customInfo21 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo21);
+			objectOutput.writeUTF(customInfo21);
 		}
 
-		if (encryptedCustomInfo22 == null) {
+		if (customInfo22 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo22);
+			objectOutput.writeUTF(customInfo22);
 		}
 
-		if (encryptedCustomInfo23 == null) {
+		if (customInfo23 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo23);
+			objectOutput.writeUTF(customInfo23);
 		}
 
-		if (encryptedCustomInfo24 == null) {
+		if (customInfo24 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo24);
+			objectOutput.writeUTF(customInfo24);
 		}
 
-		if (encryptedCustomInfo25 == null) {
+		if (customInfo25 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo25);
+			objectOutput.writeUTF(customInfo25);
 		}
 
-		if (encryptedCustomInfo26 == null) {
+		if (customInfo26 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo26);
+			objectOutput.writeUTF(customInfo26);
 		}
 
-		if (encryptedCustomInfo27 == null) {
+		if (customInfo27 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo27);
+			objectOutput.writeUTF(customInfo27);
 		}
 
-		if (encryptedCustomInfo28 == null) {
+		if (customInfo28 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo28);
+			objectOutput.writeUTF(customInfo28);
 		}
 
-		if (encryptedCustomInfo29 == null) {
+		if (customInfo29 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo29);
+			objectOutput.writeUTF(customInfo29);
 		}
 
-		if (encryptedCustomInfo30 == null) {
+		if (customInfo30 == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedCustomInfo30);
+			objectOutput.writeUTF(customInfo30);
 		}
 
 		if (comments == null) {
@@ -1386,32 +1422,32 @@ public class SubscriberDetailHistoryCacheModel
 			objectOutput.writeUTF(token);
 		}
 
-		if (encryptedBankName == null) {
+		if (bankName == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedBankName);
+			objectOutput.writeUTF(bankName);
 		}
 
-		if (encryptedBankAddress == null) {
+		if (bankAddress == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedBankAddress);
+			objectOutput.writeUTF(bankAddress);
 		}
 
-		if (encryptedBankAccountName == null) {
+		if (bankAccountName == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedBankAccountName);
+			objectOutput.writeUTF(bankAccountName);
 		}
 
-		if (encryptedBankAccountNumber == null) {
+		if (bankAccountNumber == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedBankAccountNumber);
+			objectOutput.writeUTF(bankAccountNumber);
 		}
 
 		if (transferCurrencyType == null) {
@@ -1437,11 +1473,11 @@ public class SubscriberDetailHistoryCacheModel
 			objectOutput.writeUTF(preferredCurrency);
 		}
 
-		if (encryptedUserCategory == null) {
+		if (userCategory == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedUserCategory);
+			objectOutput.writeUTF(userCategory);
 		}
 
 		if (userIdentificationNo == null) {
@@ -1451,39 +1487,39 @@ public class SubscriberDetailHistoryCacheModel
 			objectOutput.writeUTF(userIdentificationNo);
 		}
 
-		if (encryptedMobile == null) {
+		if (mobile == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedMobile);
+			objectOutput.writeUTF(mobile);
 		}
 
-		if (encryptedSecurityQuestion == null) {
+		if (securityQuestion == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedSecurityQuestion);
+			objectOutput.writeUTF(securityQuestion);
 		}
 
-		if (encryptedSecurityAnswer == null) {
+		if (securityAnswer == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedSecurityAnswer);
+			objectOutput.writeUTF(securityAnswer);
 		}
 
-		if (encryptedFaxHome == null) {
+		if (faxHome == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedFaxHome);
+			objectOutput.writeUTF(faxHome);
 		}
 
-		if (encryptedSalutation == null) {
+		if (salutation == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(encryptedSalutation);
+			objectOutput.writeUTF(salutation);
 		}
 
 		objectOutput.writeLong(dateOfBirth);
@@ -1503,24 +1539,80 @@ public class SubscriberDetailHistoryCacheModel
 		objectOutput.writeLong(customDate3);
 		objectOutput.writeLong(customDate4);
 		objectOutput.writeLong(customDate5);
+
+		if (shippingaddress1 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(shippingaddress1);
+		}
+
+		if (shippingaddress2 == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(shippingaddress2);
+		}
+
+		if (shippingcity == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(shippingcity);
+		}
+
+		if (shippingstate == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(shippingstate);
+		}
+
+		if (shippingcountry == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(shippingcountry);
+		}
+
+		if (shippingzip == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(shippingzip);
+		}
+
+		if (tags == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(tags);
+		}
+
+		if (userSubCategory == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(userSubCategory);
+		}
 	}
 
 	public long historyDate;
 	public long userIndex;
-	public String encryptedFirstName;
-	public String encryptedMiddleName;
-	public String encryptedLastName;
-	public String encryptedCompany;
-	public String encryptedAddress1;
-	public String encryptedAddress2;
-	public String encryptedCity;
+	public String firstName;
+	public String middleName;
+	public String lastName;
+	public String company;
+	public String address1;
+	public String address2;
+	public String city;
 	public String state;
 	public String country;
-	public String encryptedZip;
-	public String encryptedPhoneHome;
-	public String encryptedPhoneWork;
-	public String encryptedPhoneFax;
-	public String encryptedEmail;
+	public String zip;
+	public String phoneHome;
+	public String phoneWork;
+	public String phoneFax;
+	public String email;
 	public long createDate;
 	public long lastModify;
 	public int newUser;
@@ -1528,42 +1620,42 @@ public class SubscriberDetailHistoryCacheModel
 	public int creditCardType;
 	public String creditCardNumber;
 	public int creditExpiration;
-	public String encryptedCreditHolderName;
-	public String encryptedCreditHolderAddress;
-	public String encryptedCreditHolderCity;
-	public String encryptedCreditHolderState;
-	public String encryptedCreditHolderCountry;
-	public String encryptedCreditHolderCityZip;
-	public String encryptedCustomInfo1;
-	public String encryptedCustomInfo2;
-	public String encryptedCustomInfo3;
-	public String encryptedCustomInfo4;
-	public String encryptedCustomInfo5;
-	public String encryptedCustomInfo6;
-	public String encryptedCustomInfo7;
-	public String encryptedCustomInfo8;
-	public String encryptedCustomInfo9;
-	public String encryptedCustomInfo10;
-	public String encryptedCustomInfo11;
-	public String encryptedCustomInfo12;
-	public String encryptedCustomInfo13;
-	public String encryptedCustomInfo14;
-	public String encryptedCustomInfo15;
-	public String encryptedCustomInfo16;
-	public String encryptedCustomInfo17;
-	public String encryptedCustomInfo18;
-	public String encryptedCustomInfo19;
-	public String encryptedCustomInfo20;
-	public String encryptedCustomInfo21;
-	public String encryptedCustomInfo22;
-	public String encryptedCustomInfo23;
-	public String encryptedCustomInfo24;
-	public String encryptedCustomInfo25;
-	public String encryptedCustomInfo26;
-	public String encryptedCustomInfo27;
-	public String encryptedCustomInfo28;
-	public String encryptedCustomInfo29;
-	public String encryptedCustomInfo30;
+	public String creditHolderName;
+	public String creditHolderAddress;
+	public String creditHolderCity;
+	public String creditHolderState;
+	public String creditHolderCountry;
+	public String creditHolderCityZip;
+	public String customInfo1;
+	public String customInfo2;
+	public String customInfo3;
+	public String customInfo4;
+	public String customInfo5;
+	public String customInfo6;
+	public String customInfo7;
+	public String customInfo8;
+	public String customInfo9;
+	public String customInfo10;
+	public String customInfo11;
+	public String customInfo12;
+	public String customInfo13;
+	public String customInfo14;
+	public String customInfo15;
+	public String customInfo16;
+	public String customInfo17;
+	public String customInfo18;
+	public String customInfo19;
+	public String customInfo20;
+	public String customInfo21;
+	public String customInfo22;
+	public String customInfo23;
+	public String customInfo24;
+	public String customInfo25;
+	public String customInfo26;
+	public String customInfo27;
+	public String customInfo28;
+	public String customInfo29;
+	public String customInfo30;
 	public String comments;
 	public int onExpireAction;
 	public int newUserBill;
@@ -1572,21 +1664,21 @@ public class SubscriberDetailHistoryCacheModel
 	public int affiliateIndex;
 	public int paymentMethod;
 	public String token;
-	public String encryptedBankName;
-	public String encryptedBankAddress;
-	public String encryptedBankAccountName;
-	public String encryptedBankAccountNumber;
+	public String bankName;
+	public String bankAddress;
+	public String bankAccountName;
+	public String bankAccountNumber;
 	public String transferCurrencyType;
 	public int newPlanIndex;
 	public String language;
 	public String preferredCurrency;
-	public String encryptedUserCategory;
+	public String userCategory;
 	public String userIdentificationNo;
-	public String encryptedMobile;
-	public String encryptedSecurityQuestion;
-	public String encryptedSecurityAnswer;
-	public String encryptedFaxHome;
-	public String encryptedSalutation;
+	public String mobile;
+	public String securityQuestion;
+	public String securityAnswer;
+	public String faxHome;
+	public String salutation;
 	public long dateOfBirth;
 	public String userFieldsUpdateFor;
 	public long lastselfcarelogin;
@@ -1596,5 +1688,13 @@ public class SubscriberDetailHistoryCacheModel
 	public long customDate3;
 	public long customDate4;
 	public long customDate5;
+	public String shippingaddress1;
+	public String shippingaddress2;
+	public String shippingcity;
+	public String shippingstate;
+	public String shippingcountry;
+	public String shippingzip;
+	public String tags;
+	public String userSubCategory;
 
 }

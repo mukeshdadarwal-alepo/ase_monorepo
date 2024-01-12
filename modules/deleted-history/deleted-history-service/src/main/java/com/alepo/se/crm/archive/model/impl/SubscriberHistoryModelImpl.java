@@ -82,7 +82,7 @@ public class SubscriberHistoryModelImpl
 		{"OldPlanIndex", Types.INTEGER},
 		{"PasswordEncryptionMethod", Types.INTEGER},
 		{"Usertokens", Types.VARCHAR}, {"enableSelfCare", Types.BOOLEAN},
-		{"forceChangePassword", Types.BOOLEAN},
+		{"forceChangePassword", Types.BOOLEAN}, {"itemizedBill", Types.BOOLEAN},
 		{"SuspensionEndDate", Types.TIMESTAMP},
 		{"HotLineStatus", Types.INTEGER}, {"BarringStatus", Types.INTEGER},
 		{"BalanceTriggerThresholdsDn", Types.VARCHAR},
@@ -100,7 +100,18 @@ public class SubscriberHistoryModelImpl
 		{"AccountStatus", Types.INTEGER},
 		{"AccountStatusDate", Types.TIMESTAMP},
 		{"FirstActivationDate", Types.TIMESTAMP}, {"Location", Types.VARCHAR},
-		{"ProrateCoefficient", Types.DOUBLE}
+		{"ProrateCoefficient", Types.DOUBLE}, {"MaxDebt", Types.BIGINT},
+		{"PaymentType", Types.INTEGER}, {"LockOutReason", Types.VARCHAR},
+		{"ContractIndex", Types.BIGINT},
+		{"PurchaseContractDate", Types.TIMESTAMP}, {"pin", Types.VARCHAR},
+		{"deviceToken", Types.VARCHAR},
+		{"PushNotificationToken", Types.VARCHAR}, {"MauticId", Types.BIGINT},
+		{"ReferralBonusNotification", Types.INTEGER},
+		{"AutoTopup", Types.INTEGER},
+		{"AutoTopAssociatedServiceOption", Types.VARCHAR},
+		{"FrequencyPeriod", Types.INTEGER}, {"Frequency", Types.INTEGER},
+		{"NextUpcomingTopupDate", Types.TIMESTAMP},
+		{"isAffiliate", Types.BOOLEAN}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -131,6 +142,7 @@ public class SubscriberHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("Usertokens", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("enableSelfCare", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("forceChangePassword", Types.BOOLEAN);
+		TABLE_COLUMNS_MAP.put("itemizedBill", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("SuspensionEndDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("HotLineStatus", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("BarringStatus", Types.INTEGER);
@@ -162,10 +174,26 @@ public class SubscriberHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("FirstActivationDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("Location", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("ProrateCoefficient", Types.DOUBLE);
+		TABLE_COLUMNS_MAP.put("MaxDebt", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("PaymentType", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("LockOutReason", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("ContractIndex", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("PurchaseContractDate", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("pin", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("deviceToken", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("PushNotificationToken", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("MauticId", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("ReferralBonusNotification", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("AutoTopup", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("AutoTopAssociatedServiceOption", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("FrequencyPeriod", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("Frequency", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("NextUpcomingTopupDate", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("isAffiliate", Types.BOOLEAN);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table usershistory (HistoryDate DATE null,UserIndex LONG not null primary key,UserId VARCHAR(75) null,Password VARCHAR(75) null,StartDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,BillingPolicyIndex INTEGER,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex INTEGER,DepositPaid INTEGER,OldPlanIndex INTEGER,PasswordEncryptionMethod INTEGER,Usertokens VARCHAR(75) null,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,SuspensionEndDate DATE null,HotLineStatus INTEGER,BarringStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,LastModify DATE null,LastLoginTime DATE null,FirstLogon DATE null,CustomDate1 DATE null,CustomDate2 DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,Location VARCHAR(75) null,ProrateCoefficient DOUBLE)";
+		"create table usershistory (HistoryDate DATE null,UserIndex LONG not null primary key,UserId VARCHAR(75) null,Password VARCHAR(75) null,StartDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,BillingPolicyIndex INTEGER,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex INTEGER,DepositPaid INTEGER,OldPlanIndex INTEGER,PasswordEncryptionMethod INTEGER,Usertokens VARCHAR(75) null,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,itemizedBill BOOLEAN,SuspensionEndDate DATE null,HotLineStatus INTEGER,BarringStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,LastModify DATE null,LastLoginTime DATE null,FirstLogon DATE null,CustomDate1 DATE null,CustomDate2 DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,Location VARCHAR(75) null,ProrateCoefficient DOUBLE,MaxDebt LONG,PaymentType INTEGER,LockOutReason VARCHAR(75) null,ContractIndex LONG,PurchaseContractDate DATE null,pin VARCHAR(75) null,deviceToken VARCHAR(75) null,PushNotificationToken VARCHAR(75) null,MauticId LONG,ReferralBonusNotification INTEGER,AutoTopup INTEGER,AutoTopAssociatedServiceOption VARCHAR(75) null,FrequencyPeriod INTEGER,Frequency INTEGER,NextUpcomingTopupDate DATE null,isAffiliate BOOLEAN)";
 
 	public static final String TABLE_SQL_DROP = "drop table usershistory";
 
@@ -180,13 +208,6 @@ public class SubscriberHistoryModelImpl
 	public static final String SESSION_FACTORY = "liferaySessionFactory";
 
 	public static final String TX_MANAGER = "liferayTransactionManager";
-
-	/**
-	 * @deprecated As of Athanasius (7.3.x), replaced by {@link
-	 *		#getColumnBitmask(String)}
-	 */
-	@Deprecated
-	public static final long USERINDEX_COLUMN_BITMASK = 1L;
 
 	/**
 	 * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -242,6 +263,7 @@ public class SubscriberHistoryModelImpl
 		model.setUsertokens(soapModel.getUsertokens());
 		model.setEnableSelfCare(soapModel.isEnableSelfCare());
 		model.setForceChangePassword(soapModel.isForceChangePassword());
+		model.setItemizedBill(soapModel.isItemizedBill());
 		model.setSuspensionEndDate(soapModel.getSuspensionEndDate());
 		model.setHotLineStatus(soapModel.getHotLineStatus());
 		model.setBarringStatus(soapModel.getBarringStatus());
@@ -274,6 +296,24 @@ public class SubscriberHistoryModelImpl
 		model.setFirstActivationDate(soapModel.getFirstActivationDate());
 		model.setLocation(soapModel.getLocation());
 		model.setProrateCoefficient(soapModel.getProrateCoefficient());
+		model.setMaxDebt(soapModel.getMaxDebt());
+		model.setPaymentType(soapModel.getPaymentType());
+		model.setLockOutReason(soapModel.getLockOutReason());
+		model.setContractIndex(soapModel.getContractIndex());
+		model.setPurchaseContractDate(soapModel.getPurchaseContractDate());
+		model.setPin(soapModel.getPin());
+		model.setDeviceToken(soapModel.getDeviceToken());
+		model.setPushNotificationToken(soapModel.getPushNotificationToken());
+		model.setMauticId(soapModel.getMauticId());
+		model.setReferralBonusNotification(
+			soapModel.getReferralBonusNotification());
+		model.setAutoTopup(soapModel.getAutoTopup());
+		model.setAutoTopAssociatedServiceOption(
+			soapModel.getAutoTopAssociatedServiceOption());
+		model.setFrequencyPeriod(soapModel.getFrequencyPeriod());
+		model.setFrequency(soapModel.getFrequency());
+		model.setNextUpcomingTopupDate(soapModel.getNextUpcomingTopupDate());
+		model.setIsAffiliate(soapModel.isIsAffiliate());
 
 		return model;
 	}
@@ -575,6 +615,12 @@ public class SubscriberHistoryModelImpl
 			(BiConsumer<SubscriberHistory, Boolean>)
 				SubscriberHistory::setForceChangePassword);
 		attributeGetterFunctions.put(
+			"itemizedBill", SubscriberHistory::getItemizedBill);
+		attributeSetterBiConsumers.put(
+			"itemizedBill",
+			(BiConsumer<SubscriberHistory, Boolean>)
+				SubscriberHistory::setItemizedBill);
+		attributeGetterFunctions.put(
 			"suspensionEndDate", SubscriberHistory::getSuspensionEndDate);
 		attributeSetterBiConsumers.put(
 			"suspensionEndDate",
@@ -761,6 +807,102 @@ public class SubscriberHistoryModelImpl
 			"prorateCoefficient",
 			(BiConsumer<SubscriberHistory, Double>)
 				SubscriberHistory::setProrateCoefficient);
+		attributeGetterFunctions.put("maxDebt", SubscriberHistory::getMaxDebt);
+		attributeSetterBiConsumers.put(
+			"maxDebt",
+			(BiConsumer<SubscriberHistory, Long>)SubscriberHistory::setMaxDebt);
+		attributeGetterFunctions.put(
+			"paymentType", SubscriberHistory::getPaymentType);
+		attributeSetterBiConsumers.put(
+			"paymentType",
+			(BiConsumer<SubscriberHistory, Integer>)
+				SubscriberHistory::setPaymentType);
+		attributeGetterFunctions.put(
+			"lockOutReason", SubscriberHistory::getLockOutReason);
+		attributeSetterBiConsumers.put(
+			"lockOutReason",
+			(BiConsumer<SubscriberHistory, String>)
+				SubscriberHistory::setLockOutReason);
+		attributeGetterFunctions.put(
+			"contractIndex", SubscriberHistory::getContractIndex);
+		attributeSetterBiConsumers.put(
+			"contractIndex",
+			(BiConsumer<SubscriberHistory, Long>)
+				SubscriberHistory::setContractIndex);
+		attributeGetterFunctions.put(
+			"purchaseContractDate", SubscriberHistory::getPurchaseContractDate);
+		attributeSetterBiConsumers.put(
+			"purchaseContractDate",
+			(BiConsumer<SubscriberHistory, Date>)
+				SubscriberHistory::setPurchaseContractDate);
+		attributeGetterFunctions.put("pin", SubscriberHistory::getPin);
+		attributeSetterBiConsumers.put(
+			"pin",
+			(BiConsumer<SubscriberHistory, String>)SubscriberHistory::setPin);
+		attributeGetterFunctions.put(
+			"deviceToken", SubscriberHistory::getDeviceToken);
+		attributeSetterBiConsumers.put(
+			"deviceToken",
+			(BiConsumer<SubscriberHistory, String>)
+				SubscriberHistory::setDeviceToken);
+		attributeGetterFunctions.put(
+			"pushNotificationToken",
+			SubscriberHistory::getPushNotificationToken);
+		attributeSetterBiConsumers.put(
+			"pushNotificationToken",
+			(BiConsumer<SubscriberHistory, String>)
+				SubscriberHistory::setPushNotificationToken);
+		attributeGetterFunctions.put(
+			"mauticId", SubscriberHistory::getMauticId);
+		attributeSetterBiConsumers.put(
+			"mauticId",
+			(BiConsumer<SubscriberHistory, Long>)
+				SubscriberHistory::setMauticId);
+		attributeGetterFunctions.put(
+			"referralBonusNotification",
+			SubscriberHistory::getReferralBonusNotification);
+		attributeSetterBiConsumers.put(
+			"referralBonusNotification",
+			(BiConsumer<SubscriberHistory, Integer>)
+				SubscriberHistory::setReferralBonusNotification);
+		attributeGetterFunctions.put(
+			"AutoTopup", SubscriberHistory::getAutoTopup);
+		attributeSetterBiConsumers.put(
+			"AutoTopup",
+			(BiConsumer<SubscriberHistory, Integer>)
+				SubscriberHistory::setAutoTopup);
+		attributeGetterFunctions.put(
+			"AutoTopAssociatedServiceOption",
+			SubscriberHistory::getAutoTopAssociatedServiceOption);
+		attributeSetterBiConsumers.put(
+			"AutoTopAssociatedServiceOption",
+			(BiConsumer<SubscriberHistory, String>)
+				SubscriberHistory::setAutoTopAssociatedServiceOption);
+		attributeGetterFunctions.put(
+			"frequencyPeriod", SubscriberHistory::getFrequencyPeriod);
+		attributeSetterBiConsumers.put(
+			"frequencyPeriod",
+			(BiConsumer<SubscriberHistory, Integer>)
+				SubscriberHistory::setFrequencyPeriod);
+		attributeGetterFunctions.put(
+			"frequency", SubscriberHistory::getFrequency);
+		attributeSetterBiConsumers.put(
+			"frequency",
+			(BiConsumer<SubscriberHistory, Integer>)
+				SubscriberHistory::setFrequency);
+		attributeGetterFunctions.put(
+			"nextUpcomingTopupDate",
+			SubscriberHistory::getNextUpcomingTopupDate);
+		attributeSetterBiConsumers.put(
+			"nextUpcomingTopupDate",
+			(BiConsumer<SubscriberHistory, Date>)
+				SubscriberHistory::setNextUpcomingTopupDate);
+		attributeGetterFunctions.put(
+			"isAffiliate", SubscriberHistory::getIsAffiliate);
+		attributeSetterBiConsumers.put(
+			"isAffiliate",
+			(BiConsumer<SubscriberHistory, Boolean>)
+				SubscriberHistory::setIsAffiliate);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -1165,6 +1307,27 @@ public class SubscriberHistoryModelImpl
 		}
 
 		_forceChangePassword = forceChangePassword;
+	}
+
+	@JSON
+	@Override
+	public boolean getItemizedBill() {
+		return _itemizedBill;
+	}
+
+	@JSON
+	@Override
+	public boolean isItemizedBill() {
+		return _itemizedBill;
+	}
+
+	@Override
+	public void setItemizedBill(boolean itemizedBill) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_itemizedBill = itemizedBill;
 	}
 
 	@JSON
@@ -1699,26 +1862,277 @@ public class SubscriberHistoryModelImpl
 		_prorateCoefficient = prorateCoefficient;
 	}
 
-	public long getColumnBitmask() {
-		if (_columnBitmask > 0) {
-			return _columnBitmask;
+	@JSON
+	@Override
+	public long getMaxDebt() {
+		return _maxDebt;
+	}
+
+	@Override
+	public void setMaxDebt(long maxDebt) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
 		}
 
-		if ((_columnOriginalValues == null) ||
-			(_columnOriginalValues == Collections.EMPTY_MAP)) {
+		_maxDebt = maxDebt;
+	}
 
-			return 0;
+	@JSON
+	@Override
+	public int getPaymentType() {
+		return _paymentType;
+	}
+
+	@Override
+	public void setPaymentType(int paymentType) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
 		}
 
-		for (Map.Entry<String, Object> entry :
-				_columnOriginalValues.entrySet()) {
+		_paymentType = paymentType;
+	}
 
-			if (entry.getValue() != getColumnValue(entry.getKey())) {
-				_columnBitmask |= _columnBitmasks.get(entry.getKey());
-			}
+	@JSON
+	@Override
+	public String getLockOutReason() {
+		if (_lockOutReason == null) {
+			return "";
+		}
+		else {
+			return _lockOutReason;
+		}
+	}
+
+	@Override
+	public void setLockOutReason(String lockOutReason) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
 		}
 
-		return _columnBitmask;
+		_lockOutReason = lockOutReason;
+	}
+
+	@JSON
+	@Override
+	public long getContractIndex() {
+		return _contractIndex;
+	}
+
+	@Override
+	public void setContractIndex(long contractIndex) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_contractIndex = contractIndex;
+	}
+
+	@JSON
+	@Override
+	public Date getPurchaseContractDate() {
+		return _purchaseContractDate;
+	}
+
+	@Override
+	public void setPurchaseContractDate(Date purchaseContractDate) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_purchaseContractDate = purchaseContractDate;
+	}
+
+	@JSON
+	@Override
+	public String getPin() {
+		if (_pin == null) {
+			return "";
+		}
+		else {
+			return _pin;
+		}
+	}
+
+	@Override
+	public void setPin(String pin) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_pin = pin;
+	}
+
+	@JSON
+	@Override
+	public String getDeviceToken() {
+		if (_deviceToken == null) {
+			return "";
+		}
+		else {
+			return _deviceToken;
+		}
+	}
+
+	@Override
+	public void setDeviceToken(String deviceToken) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_deviceToken = deviceToken;
+	}
+
+	@JSON
+	@Override
+	public String getPushNotificationToken() {
+		if (_pushNotificationToken == null) {
+			return "";
+		}
+		else {
+			return _pushNotificationToken;
+		}
+	}
+
+	@Override
+	public void setPushNotificationToken(String pushNotificationToken) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_pushNotificationToken = pushNotificationToken;
+	}
+
+	@JSON
+	@Override
+	public Long getMauticId() {
+		return _mauticId;
+	}
+
+	@Override
+	public void setMauticId(Long mauticId) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_mauticId = mauticId;
+	}
+
+	@JSON
+	@Override
+	public int getReferralBonusNotification() {
+		return _referralBonusNotification;
+	}
+
+	@Override
+	public void setReferralBonusNotification(int referralBonusNotification) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_referralBonusNotification = referralBonusNotification;
+	}
+
+	@JSON
+	@Override
+	public int getAutoTopup() {
+		return _AutoTopup;
+	}
+
+	@Override
+	public void setAutoTopup(int AutoTopup) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_AutoTopup = AutoTopup;
+	}
+
+	@JSON
+	@Override
+	public String getAutoTopAssociatedServiceOption() {
+		if (_AutoTopAssociatedServiceOption == null) {
+			return "";
+		}
+		else {
+			return _AutoTopAssociatedServiceOption;
+		}
+	}
+
+	@Override
+	public void setAutoTopAssociatedServiceOption(
+		String AutoTopAssociatedServiceOption) {
+
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_AutoTopAssociatedServiceOption = AutoTopAssociatedServiceOption;
+	}
+
+	@JSON
+	@Override
+	public int getFrequencyPeriod() {
+		return _frequencyPeriod;
+	}
+
+	@Override
+	public void setFrequencyPeriod(int frequencyPeriod) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_frequencyPeriod = frequencyPeriod;
+	}
+
+	@JSON
+	@Override
+	public int getFrequency() {
+		return _frequency;
+	}
+
+	@Override
+	public void setFrequency(int frequency) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_frequency = frequency;
+	}
+
+	@JSON
+	@Override
+	public Date getNextUpcomingTopupDate() {
+		return _nextUpcomingTopupDate;
+	}
+
+	@Override
+	public void setNextUpcomingTopupDate(Date nextUpcomingTopupDate) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_nextUpcomingTopupDate = nextUpcomingTopupDate;
+	}
+
+	@JSON
+	@Override
+	public boolean getIsAffiliate() {
+		return _isAffiliate;
+	}
+
+	@JSON
+	@Override
+	public boolean isIsAffiliate() {
+		return _isAffiliate;
+	}
+
+	@Override
+	public void setIsAffiliate(boolean isAffiliate) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_isAffiliate = isAffiliate;
 	}
 
 	@Override
@@ -1780,6 +2194,7 @@ public class SubscriberHistoryModelImpl
 		subscriberHistoryImpl.setUsertokens(getUsertokens());
 		subscriberHistoryImpl.setEnableSelfCare(isEnableSelfCare());
 		subscriberHistoryImpl.setForceChangePassword(isForceChangePassword());
+		subscriberHistoryImpl.setItemizedBill(isItemizedBill());
 		subscriberHistoryImpl.setSuspensionEndDate(getSuspensionEndDate());
 		subscriberHistoryImpl.setHotLineStatus(getHotLineStatus());
 		subscriberHistoryImpl.setBarringStatus(getBarringStatus());
@@ -1812,6 +2227,27 @@ public class SubscriberHistoryModelImpl
 		subscriberHistoryImpl.setFirstActivationDate(getFirstActivationDate());
 		subscriberHistoryImpl.setLocation(getLocation());
 		subscriberHistoryImpl.setProrateCoefficient(getProrateCoefficient());
+		subscriberHistoryImpl.setMaxDebt(getMaxDebt());
+		subscriberHistoryImpl.setPaymentType(getPaymentType());
+		subscriberHistoryImpl.setLockOutReason(getLockOutReason());
+		subscriberHistoryImpl.setContractIndex(getContractIndex());
+		subscriberHistoryImpl.setPurchaseContractDate(
+			getPurchaseContractDate());
+		subscriberHistoryImpl.setPin(getPin());
+		subscriberHistoryImpl.setDeviceToken(getDeviceToken());
+		subscriberHistoryImpl.setPushNotificationToken(
+			getPushNotificationToken());
+		subscriberHistoryImpl.setMauticId(getMauticId());
+		subscriberHistoryImpl.setReferralBonusNotification(
+			getReferralBonusNotification());
+		subscriberHistoryImpl.setAutoTopup(getAutoTopup());
+		subscriberHistoryImpl.setAutoTopAssociatedServiceOption(
+			getAutoTopAssociatedServiceOption());
+		subscriberHistoryImpl.setFrequencyPeriod(getFrequencyPeriod());
+		subscriberHistoryImpl.setFrequency(getFrequency());
+		subscriberHistoryImpl.setNextUpcomingTopupDate(
+			getNextUpcomingTopupDate());
+		subscriberHistoryImpl.setIsAffiliate(isIsAffiliate());
 
 		subscriberHistoryImpl.resetOriginalValues();
 
@@ -1881,8 +2317,6 @@ public class SubscriberHistoryModelImpl
 	@Override
 	public void resetOriginalValues() {
 		_columnOriginalValues = Collections.emptyMap();
-
-		_columnBitmask = 0;
 	}
 
 	@Override
@@ -2004,6 +2438,8 @@ public class SubscriberHistoryModelImpl
 
 		subscriberHistoryCacheModel.forceChangePassword =
 			isForceChangePassword();
+
+		subscriberHistoryCacheModel.itemizedBill = isItemizedBill();
 
 		Date suspensionEndDate = getSuspensionEndDate();
 
@@ -2222,6 +2658,97 @@ public class SubscriberHistoryModelImpl
 			subscriberHistoryCacheModel.prorateCoefficient = prorateCoefficient;
 		}
 
+		subscriberHistoryCacheModel.maxDebt = getMaxDebt();
+
+		subscriberHistoryCacheModel.paymentType = getPaymentType();
+
+		subscriberHistoryCacheModel.lockOutReason = getLockOutReason();
+
+		String lockOutReason = subscriberHistoryCacheModel.lockOutReason;
+
+		if ((lockOutReason != null) && (lockOutReason.length() == 0)) {
+			subscriberHistoryCacheModel.lockOutReason = null;
+		}
+
+		subscriberHistoryCacheModel.contractIndex = getContractIndex();
+
+		Date purchaseContractDate = getPurchaseContractDate();
+
+		if (purchaseContractDate != null) {
+			subscriberHistoryCacheModel.purchaseContractDate =
+				purchaseContractDate.getTime();
+		}
+		else {
+			subscriberHistoryCacheModel.purchaseContractDate = Long.MIN_VALUE;
+		}
+
+		subscriberHistoryCacheModel.pin = getPin();
+
+		String pin = subscriberHistoryCacheModel.pin;
+
+		if ((pin != null) && (pin.length() == 0)) {
+			subscriberHistoryCacheModel.pin = null;
+		}
+
+		subscriberHistoryCacheModel.deviceToken = getDeviceToken();
+
+		String deviceToken = subscriberHistoryCacheModel.deviceToken;
+
+		if ((deviceToken != null) && (deviceToken.length() == 0)) {
+			subscriberHistoryCacheModel.deviceToken = null;
+		}
+
+		subscriberHistoryCacheModel.pushNotificationToken =
+			getPushNotificationToken();
+
+		String pushNotificationToken =
+			subscriberHistoryCacheModel.pushNotificationToken;
+
+		if ((pushNotificationToken != null) &&
+			(pushNotificationToken.length() == 0)) {
+
+			subscriberHistoryCacheModel.pushNotificationToken = null;
+		}
+
+		Long mauticId = getMauticId();
+
+		if (mauticId != null) {
+			subscriberHistoryCacheModel.mauticId = mauticId;
+		}
+
+		subscriberHistoryCacheModel.referralBonusNotification =
+			getReferralBonusNotification();
+
+		subscriberHistoryCacheModel.AutoTopup = getAutoTopup();
+
+		subscriberHistoryCacheModel.AutoTopAssociatedServiceOption =
+			getAutoTopAssociatedServiceOption();
+
+		String AutoTopAssociatedServiceOption =
+			subscriberHistoryCacheModel.AutoTopAssociatedServiceOption;
+
+		if ((AutoTopAssociatedServiceOption != null) &&
+			(AutoTopAssociatedServiceOption.length() == 0)) {
+
+			subscriberHistoryCacheModel.AutoTopAssociatedServiceOption = null;
+		}
+
+		subscriberHistoryCacheModel.frequencyPeriod = getFrequencyPeriod();
+
+		subscriberHistoryCacheModel.frequency = getFrequency();
+
+		Date nextUpcomingTopupDate = getNextUpcomingTopupDate();
+
+		if (nextUpcomingTopupDate != null) {
+			subscriberHistoryCacheModel.nextUpcomingTopupDate =
+				nextUpcomingTopupDate.getTime();
+		}
+		else {
+			subscriberHistoryCacheModel.nextUpcomingTopupDate = Long.MIN_VALUE;
+		}
+
+		subscriberHistoryCacheModel.isAffiliate = isIsAffiliate();
+
 		return subscriberHistoryCacheModel;
 	}
 
@@ -2319,6 +2846,7 @@ public class SubscriberHistoryModelImpl
 	private String _usertokens;
 	private boolean _enableSelfCare;
 	private boolean _forceChangePassword;
+	private boolean _itemizedBill;
 	private Date _suspensionEndDate;
 	private int _hotLineStatus;
 	private int _barringStatus;
@@ -2350,6 +2878,22 @@ public class SubscriberHistoryModelImpl
 	private Date _firstActivationDate;
 	private String _location;
 	private Double _prorateCoefficient;
+	private long _maxDebt;
+	private int _paymentType;
+	private String _lockOutReason;
+	private long _contractIndex;
+	private Date _purchaseContractDate;
+	private String _pin;
+	private String _deviceToken;
+	private String _pushNotificationToken;
+	private Long _mauticId;
+	private int _referralBonusNotification;
+	private int _AutoTopup;
+	private String _AutoTopAssociatedServiceOption;
+	private int _frequencyPeriod;
+	private int _frequency;
+	private Date _nextUpcomingTopupDate;
+	private boolean _isAffiliate;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -2406,6 +2950,7 @@ public class SubscriberHistoryModelImpl
 		_columnOriginalValues.put("Usertokens", _usertokens);
 		_columnOriginalValues.put("enableSelfCare", _enableSelfCare);
 		_columnOriginalValues.put("forceChangePassword", _forceChangePassword);
+		_columnOriginalValues.put("itemizedBill", _itemizedBill);
 		_columnOriginalValues.put("SuspensionEndDate", _suspensionEndDate);
 		_columnOriginalValues.put("HotLineStatus", _hotLineStatus);
 		_columnOriginalValues.put("BarringStatus", _barringStatus);
@@ -2438,6 +2983,27 @@ public class SubscriberHistoryModelImpl
 		_columnOriginalValues.put("FirstActivationDate", _firstActivationDate);
 		_columnOriginalValues.put("Location", _location);
 		_columnOriginalValues.put("ProrateCoefficient", _prorateCoefficient);
+		_columnOriginalValues.put("MaxDebt", _maxDebt);
+		_columnOriginalValues.put("PaymentType", _paymentType);
+		_columnOriginalValues.put("LockOutReason", _lockOutReason);
+		_columnOriginalValues.put("ContractIndex", _contractIndex);
+		_columnOriginalValues.put(
+			"PurchaseContractDate", _purchaseContractDate);
+		_columnOriginalValues.put("pin", _pin);
+		_columnOriginalValues.put("deviceToken", _deviceToken);
+		_columnOriginalValues.put(
+			"PushNotificationToken", _pushNotificationToken);
+		_columnOriginalValues.put("MauticId", _mauticId);
+		_columnOriginalValues.put(
+			"ReferralBonusNotification", _referralBonusNotification);
+		_columnOriginalValues.put("AutoTopup", _AutoTopup);
+		_columnOriginalValues.put(
+			"AutoTopAssociatedServiceOption", _AutoTopAssociatedServiceOption);
+		_columnOriginalValues.put("FrequencyPeriod", _frequencyPeriod);
+		_columnOriginalValues.put("Frequency", _frequency);
+		_columnOriginalValues.put(
+			"NextUpcomingTopupDate", _nextUpcomingTopupDate);
+		_columnOriginalValues.put("isAffiliate", _isAffiliate);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -2500,135 +3066,23 @@ public class SubscriberHistoryModelImpl
 		attributeNames.put("FirstActivationDate", "firstActivationDate");
 		attributeNames.put("Location", "location");
 		attributeNames.put("ProrateCoefficient", "prorateCoefficient");
+		attributeNames.put("MaxDebt", "maxDebt");
+		attributeNames.put("PaymentType", "paymentType");
+		attributeNames.put("LockOutReason", "lockOutReason");
+		attributeNames.put("ContractIndex", "contractIndex");
+		attributeNames.put("PurchaseContractDate", "purchaseContractDate");
+		attributeNames.put("PushNotificationToken", "pushNotificationToken");
+		attributeNames.put("MauticId", "mauticId");
+		attributeNames.put(
+			"ReferralBonusNotification", "referralBonusNotification");
+		attributeNames.put("FrequencyPeriod", "frequencyPeriod");
+		attributeNames.put("Frequency", "frequency");
+		attributeNames.put("NextUpcomingTopupDate", "nextUpcomingTopupDate");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
-
-	public static long getColumnBitmask(String columnName) {
-		return _columnBitmasks.get(columnName);
-	}
-
-	private static final Map<String, Long> _columnBitmasks;
-
-	static {
-		Map<String, Long> columnBitmasks = new HashMap<>();
-
-		columnBitmasks.put("HistoryDate", 1L);
-
-		columnBitmasks.put("UserIndex", 2L);
-
-		columnBitmasks.put("UserId", 4L);
-
-		columnBitmasks.put("Password", 8L);
-
-		columnBitmasks.put("StartDate", 16L);
-
-		columnBitmasks.put("SuspendDate", 32L);
-
-		columnBitmasks.put("UserActive", 64L);
-
-		columnBitmasks.put("BillingPolicyIndex", 128L);
-
-		columnBitmasks.put("UserPaymentBalance", 256L);
-
-		columnBitmasks.put("Lockout", 512L);
-
-		columnBitmasks.put("LockoutTime", 1024L);
-
-		columnBitmasks.put("LockoutCount", 2048L);
-
-		columnBitmasks.put("GracePeriodExpiration", 4096L);
-
-		columnBitmasks.put("GracePeriodDays", 8192L);
-
-		columnBitmasks.put("ReferralCount", 16384L);
-
-		columnBitmasks.put("ReferredByUserIndex", 32768L);
-
-		columnBitmasks.put("BillingCycle", 65536L);
-
-		columnBitmasks.put("PlanIndex", 131072L);
-
-		columnBitmasks.put("DepositPaid", 262144L);
-
-		columnBitmasks.put("OldPlanIndex", 524288L);
-
-		columnBitmasks.put("PasswordEncryptionMethod", 1048576L);
-
-		columnBitmasks.put("Usertokens", 2097152L);
-
-		columnBitmasks.put("enableSelfCare", 4194304L);
-
-		columnBitmasks.put("forceChangePassword", 8388608L);
-
-		columnBitmasks.put("SuspensionEndDate", 16777216L);
-
-		columnBitmasks.put("HotLineStatus", 33554432L);
-
-		columnBitmasks.put("BarringStatus", 67108864L);
-
-		columnBitmasks.put("BalanceTriggerThresholdsDn", 134217728L);
-
-		columnBitmasks.put("CustomField1", 268435456L);
-
-		columnBitmasks.put("CustomField2", 536870912L);
-
-		columnBitmasks.put("CustomField3", 1073741824L);
-
-		columnBitmasks.put("CustomField4", 2147483648L);
-
-		columnBitmasks.put("CustomField5", 4294967296L);
-
-		columnBitmasks.put("CustomField6", 8589934592L);
-
-		columnBitmasks.put("CustomField7", 17179869184L);
-
-		columnBitmasks.put("CustomField8", 34359738368L);
-
-		columnBitmasks.put("CustomField9", 68719476736L);
-
-		columnBitmasks.put("CustomField10", 137438953472L);
-
-		columnBitmasks.put("CustomNumField1", 274877906944L);
-
-		columnBitmasks.put("CustomNumField2", 549755813888L);
-
-		columnBitmasks.put("CustomNumField3", 1099511627776L);
-
-		columnBitmasks.put("CustomNumField4", 2199023255552L);
-
-		columnBitmasks.put("CustomNumField5", 4398046511104L);
-
-		columnBitmasks.put("LastModify", 8796093022208L);
-
-		columnBitmasks.put("LastLoginTime", 17592186044416L);
-
-		columnBitmasks.put("FirstLogon", 35184372088832L);
-
-		columnBitmasks.put("CustomDate1", 70368744177664L);
-
-		columnBitmasks.put("CustomDate2", 140737488355328L);
-
-		columnBitmasks.put("RatingTokens", 281474976710656L);
-
-		columnBitmasks.put("DiscountPolicyIndex", 562949953421312L);
-
-		columnBitmasks.put("AccountStatus", 1125899906842624L);
-
-		columnBitmasks.put("AccountStatusDate", 2251799813685248L);
-
-		columnBitmasks.put("FirstActivationDate", 4503599627370496L);
-
-		columnBitmasks.put("Location", 9007199254740992L);
-
-		columnBitmasks.put("ProrateCoefficient", 18014398509481984L);
-
-		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
-	}
-
-	private long _columnBitmask;
 	private SubscriberHistory _escapedModel;
 
 }

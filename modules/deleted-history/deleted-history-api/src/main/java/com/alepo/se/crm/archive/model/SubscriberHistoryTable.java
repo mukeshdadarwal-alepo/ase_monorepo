@@ -108,6 +108,9 @@ public class SubscriberHistoryTable extends BaseTable<SubscriberHistoryTable> {
 		createColumn(
 			"forceChangePassword", Boolean.class, Types.BOOLEAN,
 			Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Boolean> itemizedBill =
+		createColumn(
+			"itemizedBill", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
 	public final Column<SubscriberHistoryTable, Date> suspensionEndDate =
 		createColumn(
 			"SuspensionEndDate", Date.class, Types.TIMESTAMP,
@@ -209,6 +212,57 @@ public class SubscriberHistoryTable extends BaseTable<SubscriberHistoryTable> {
 		createColumn(
 			"ProrateCoefficient", Double.class, Types.DOUBLE,
 			Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Long> maxDebt = createColumn(
+		"MaxDebt", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Integer> paymentType =
+		createColumn(
+			"PaymentType", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, String> lockOutReason =
+		createColumn(
+			"LockOutReason", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Long> contractIndex =
+		createColumn(
+			"ContractIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Date> purchaseContractDate =
+		createColumn(
+			"PurchaseContractDate", Date.class, Types.TIMESTAMP,
+			Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, String> pin = createColumn(
+		"pin", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, String> deviceToken =
+		createColumn(
+			"deviceToken", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, String> pushNotificationToken =
+		createColumn(
+			"PushNotificationToken", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Long> mauticId = createColumn(
+		"MauticId", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Integer>
+		referralBonusNotification = createColumn(
+			"ReferralBonusNotification", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Integer> AutoTopup =
+		createColumn(
+			"AutoTopup", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, String>
+		AutoTopAssociatedServiceOption = createColumn(
+			"AutoTopAssociatedServiceOption", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Integer> frequencyPeriod =
+		createColumn(
+			"FrequencyPeriod", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Integer> frequency =
+		createColumn(
+			"Frequency", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Date> nextUpcomingTopupDate =
+		createColumn(
+			"NextUpcomingTopupDate", Date.class, Types.TIMESTAMP,
+			Column.FLAG_DEFAULT);
+	public final Column<SubscriberHistoryTable, Boolean> isAffiliate =
+		createColumn(
+			"isAffiliate", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
 
 	private SubscriberHistoryTable() {
 		super("usershistory", SubscriberHistoryTable::new);

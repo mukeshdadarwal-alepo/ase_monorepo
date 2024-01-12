@@ -120,7 +120,12 @@ public class SubscriberDetailHistoryModelImpl
 		{"lastselfcarelogin", Types.TIMESTAMP},
 		{"paymentResponsible", Types.INTEGER}, {"customDate1", Types.TIMESTAMP},
 		{"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP},
-		{"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}
+		{"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP},
+		{"ShippingAddress1", Types.VARCHAR},
+		{"ShippingAddress2", Types.VARCHAR}, {"ShippingCity", Types.VARCHAR},
+		{"ShippingState", Types.VARCHAR}, {"ShippingCountry", Types.VARCHAR},
+		{"ShippingZip", Types.VARCHAR}, {"tags", Types.VARCHAR},
+		{"UserSubCategory", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -218,10 +223,18 @@ public class SubscriberDetailHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("customDate3", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("customDate4", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("customDate5", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("ShippingAddress1", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("ShippingAddress2", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("ShippingCity", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("ShippingState", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("ShippingCountry", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("ShippingZip", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("tags", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("UserSubCategory", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table userdetailshistory (HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
+		"create table userdetailshistory (HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,tags VARCHAR(75) null,UserSubCategory VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table userdetailshistory";
 
@@ -270,20 +283,20 @@ public class SubscriberDetailHistoryModelImpl
 
 		model.setHistoryDate(soapModel.getHistoryDate());
 		model.setUserIndex(soapModel.getUserIndex());
-		model.setEncryptedFirstName(soapModel.getEncryptedFirstName());
-		model.setEncryptedMiddleName(soapModel.getEncryptedMiddleName());
-		model.setEncryptedLastName(soapModel.getEncryptedLastName());
-		model.setEncryptedCompany(soapModel.getEncryptedCompany());
-		model.setEncryptedAddress1(soapModel.getEncryptedAddress1());
-		model.setEncryptedAddress2(soapModel.getEncryptedAddress2());
-		model.setEncryptedCity(soapModel.getEncryptedCity());
+		model.setFirstName(soapModel.getFirstName());
+		model.setMiddleName(soapModel.getMiddleName());
+		model.setLastName(soapModel.getLastName());
+		model.setCompany(soapModel.getCompany());
+		model.setAddress1(soapModel.getAddress1());
+		model.setAddress2(soapModel.getAddress2());
+		model.setCity(soapModel.getCity());
 		model.setState(soapModel.getState());
 		model.setCountry(soapModel.getCountry());
-		model.setEncryptedZip(soapModel.getEncryptedZip());
-		model.setEncryptedPhoneHome(soapModel.getEncryptedPhoneHome());
-		model.setEncryptedPhoneWork(soapModel.getEncryptedPhoneWork());
-		model.setEncryptedPhoneFax(soapModel.getEncryptedPhoneFax());
-		model.setEncryptedEmail(soapModel.getEncryptedEmail());
+		model.setZip(soapModel.getZip());
+		model.setPhoneHome(soapModel.getPhoneHome());
+		model.setPhoneWork(soapModel.getPhoneWork());
+		model.setPhoneFax(soapModel.getPhoneFax());
+		model.setEmail(soapModel.getEmail());
 		model.setCreateDate(soapModel.getCreateDate());
 		model.setLastModify(soapModel.getLastModify());
 		model.setNewUser(soapModel.getNewUser());
@@ -291,48 +304,42 @@ public class SubscriberDetailHistoryModelImpl
 		model.setCreditCardType(soapModel.getCreditCardType());
 		model.setCreditCardNumber(soapModel.getCreditCardNumber());
 		model.setCreditExpiration(soapModel.getCreditExpiration());
-		model.setEncryptedCreditHolderName(
-			soapModel.getEncryptedCreditHolderName());
-		model.setEncryptedCreditHolderAddress(
-			soapModel.getEncryptedCreditHolderAddress());
-		model.setEncryptedCreditHolderCity(
-			soapModel.getEncryptedCreditHolderCity());
-		model.setEncryptedCreditHolderState(
-			soapModel.getEncryptedCreditHolderState());
-		model.setEncryptedCreditHolderCountry(
-			soapModel.getEncryptedCreditHolderCountry());
-		model.setEncryptedCreditHolderCityZip(
-			soapModel.getEncryptedCreditHolderCityZip());
-		model.setEncryptedCustomInfo1(soapModel.getEncryptedCustomInfo1());
-		model.setEncryptedCustomInfo2(soapModel.getEncryptedCustomInfo2());
-		model.setEncryptedCustomInfo3(soapModel.getEncryptedCustomInfo3());
-		model.setEncryptedCustomInfo4(soapModel.getEncryptedCustomInfo4());
-		model.setEncryptedCustomInfo5(soapModel.getEncryptedCustomInfo5());
-		model.setEncryptedCustomInfo6(soapModel.getEncryptedCustomInfo6());
-		model.setEncryptedCustomInfo7(soapModel.getEncryptedCustomInfo7());
-		model.setEncryptedCustomInfo8(soapModel.getEncryptedCustomInfo8());
-		model.setEncryptedCustomInfo9(soapModel.getEncryptedCustomInfo9());
-		model.setEncryptedCustomInfo10(soapModel.getEncryptedCustomInfo10());
-		model.setEncryptedCustomInfo11(soapModel.getEncryptedCustomInfo11());
-		model.setEncryptedCustomInfo12(soapModel.getEncryptedCustomInfo12());
-		model.setEncryptedCustomInfo13(soapModel.getEncryptedCustomInfo13());
-		model.setEncryptedCustomInfo14(soapModel.getEncryptedCustomInfo14());
-		model.setEncryptedCustomInfo15(soapModel.getEncryptedCustomInfo15());
-		model.setEncryptedCustomInfo16(soapModel.getEncryptedCustomInfo16());
-		model.setEncryptedCustomInfo17(soapModel.getEncryptedCustomInfo17());
-		model.setEncryptedCustomInfo18(soapModel.getEncryptedCustomInfo18());
-		model.setEncryptedCustomInfo19(soapModel.getEncryptedCustomInfo19());
-		model.setEncryptedCustomInfo20(soapModel.getEncryptedCustomInfo20());
-		model.setEncryptedCustomInfo21(soapModel.getEncryptedCustomInfo21());
-		model.setEncryptedCustomInfo22(soapModel.getEncryptedCustomInfo22());
-		model.setEncryptedCustomInfo23(soapModel.getEncryptedCustomInfo23());
-		model.setEncryptedCustomInfo24(soapModel.getEncryptedCustomInfo24());
-		model.setEncryptedCustomInfo25(soapModel.getEncryptedCustomInfo25());
-		model.setEncryptedCustomInfo26(soapModel.getEncryptedCustomInfo26());
-		model.setEncryptedCustomInfo27(soapModel.getEncryptedCustomInfo27());
-		model.setEncryptedCustomInfo28(soapModel.getEncryptedCustomInfo28());
-		model.setEncryptedCustomInfo29(soapModel.getEncryptedCustomInfo29());
-		model.setEncryptedCustomInfo30(soapModel.getEncryptedCustomInfo30());
+		model.setCreditHolderName(soapModel.getCreditHolderName());
+		model.setCreditHolderAddress(soapModel.getCreditHolderAddress());
+		model.setCreditHolderCity(soapModel.getCreditHolderCity());
+		model.setCreditHolderState(soapModel.getCreditHolderState());
+		model.setCreditHolderCountry(soapModel.getCreditHolderCountry());
+		model.setCreditHolderCityZip(soapModel.getCreditHolderCityZip());
+		model.setCustomInfo1(soapModel.getCustomInfo1());
+		model.setCustomInfo2(soapModel.getCustomInfo2());
+		model.setCustomInfo3(soapModel.getCustomInfo3());
+		model.setCustomInfo4(soapModel.getCustomInfo4());
+		model.setCustomInfo5(soapModel.getCustomInfo5());
+		model.setCustomInfo6(soapModel.getCustomInfo6());
+		model.setCustomInfo7(soapModel.getCustomInfo7());
+		model.setCustomInfo8(soapModel.getCustomInfo8());
+		model.setCustomInfo9(soapModel.getCustomInfo9());
+		model.setCustomInfo10(soapModel.getCustomInfo10());
+		model.setCustomInfo11(soapModel.getCustomInfo11());
+		model.setCustomInfo12(soapModel.getCustomInfo12());
+		model.setCustomInfo13(soapModel.getCustomInfo13());
+		model.setCustomInfo14(soapModel.getCustomInfo14());
+		model.setCustomInfo15(soapModel.getCustomInfo15());
+		model.setCustomInfo16(soapModel.getCustomInfo16());
+		model.setCustomInfo17(soapModel.getCustomInfo17());
+		model.setCustomInfo18(soapModel.getCustomInfo18());
+		model.setCustomInfo19(soapModel.getCustomInfo19());
+		model.setCustomInfo20(soapModel.getCustomInfo20());
+		model.setCustomInfo21(soapModel.getCustomInfo21());
+		model.setCustomInfo22(soapModel.getCustomInfo22());
+		model.setCustomInfo23(soapModel.getCustomInfo23());
+		model.setCustomInfo24(soapModel.getCustomInfo24());
+		model.setCustomInfo25(soapModel.getCustomInfo25());
+		model.setCustomInfo26(soapModel.getCustomInfo26());
+		model.setCustomInfo27(soapModel.getCustomInfo27());
+		model.setCustomInfo28(soapModel.getCustomInfo28());
+		model.setCustomInfo29(soapModel.getCustomInfo29());
+		model.setCustomInfo30(soapModel.getCustomInfo30());
 		model.setComments(soapModel.getComments());
 		model.setOnExpireAction(soapModel.getOnExpireAction());
 		model.setNewUserBill(soapModel.getNewUserBill());
@@ -341,25 +348,21 @@ public class SubscriberDetailHistoryModelImpl
 		model.setAffiliateIndex(soapModel.getAffiliateIndex());
 		model.setPaymentMethod(soapModel.getPaymentMethod());
 		model.setToken(soapModel.getToken());
-		model.setEncryptedBankName(soapModel.getEncryptedBankName());
-		model.setEncryptedBankAddress(soapModel.getEncryptedBankAddress());
-		model.setEncryptedBankAccountName(
-			soapModel.getEncryptedBankAccountName());
-		model.setEncryptedBankAccountNumber(
-			soapModel.getEncryptedBankAccountNumber());
+		model.setBankName(soapModel.getBankName());
+		model.setBankAddress(soapModel.getBankAddress());
+		model.setBankAccountName(soapModel.getBankAccountName());
+		model.setBankAccountNumber(soapModel.getBankAccountNumber());
 		model.setTransferCurrencyType(soapModel.getTransferCurrencyType());
 		model.setNewPlanIndex(soapModel.getNewPlanIndex());
 		model.setLanguage(soapModel.getLanguage());
 		model.setPreferredCurrency(soapModel.getPreferredCurrency());
-		model.setEncryptedUserCategory(soapModel.getEncryptedUserCategory());
+		model.setUserCategory(soapModel.getUserCategory());
 		model.setUserIdentificationNo(soapModel.getUserIdentificationNo());
-		model.setEncryptedMobile(soapModel.getEncryptedMobile());
-		model.setEncryptedSecurityQuestion(
-			soapModel.getEncryptedSecurityQuestion());
-		model.setEncryptedSecurityAnswer(
-			soapModel.getEncryptedSecurityAnswer());
-		model.setEncryptedFaxHome(soapModel.getEncryptedFaxHome());
-		model.setEncryptedSalutation(soapModel.getEncryptedSalutation());
+		model.setMobile(soapModel.getMobile());
+		model.setSecurityQuestion(soapModel.getSecurityQuestion());
+		model.setSecurityAnswer(soapModel.getSecurityAnswer());
+		model.setFaxHome(soapModel.getFaxHome());
+		model.setSalutation(soapModel.getSalutation());
 		model.setDateOfBirth(soapModel.getDateOfBirth());
 		model.setUserFieldsUpdateFor(soapModel.getUserFieldsUpdateFor());
 		model.setLastselfcarelogin(soapModel.getLastselfcarelogin());
@@ -369,6 +372,14 @@ public class SubscriberDetailHistoryModelImpl
 		model.setCustomDate3(soapModel.getCustomDate3());
 		model.setCustomDate4(soapModel.getCustomDate4());
 		model.setCustomDate5(soapModel.getCustomDate5());
+		model.setShippingaddress1(soapModel.getShippingaddress1());
+		model.setShippingaddress2(soapModel.getShippingaddress2());
+		model.setShippingcity(soapModel.getShippingcity());
+		model.setShippingstate(soapModel.getShippingstate());
+		model.setShippingcountry(soapModel.getShippingcountry());
+		model.setShippingzip(soapModel.getShippingzip());
+		model.setTags(soapModel.getTags());
+		model.setUserSubCategory(soapModel.getUserSubCategory());
 
 		return model;
 	}
@@ -541,49 +552,46 @@ public class SubscriberDetailHistoryModelImpl
 			(BiConsumer<SubscriberDetailHistory, Long>)
 				SubscriberDetailHistory::setUserIndex);
 		attributeGetterFunctions.put(
-			"encryptedFirstName",
-			SubscriberDetailHistory::getEncryptedFirstName);
+			"firstName", SubscriberDetailHistory::getFirstName);
 		attributeSetterBiConsumers.put(
-			"encryptedFirstName",
+			"firstName",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedFirstName);
+				SubscriberDetailHistory::setFirstName);
 		attributeGetterFunctions.put(
-			"encryptedMiddleName",
-			SubscriberDetailHistory::getEncryptedMiddleName);
+			"middleName", SubscriberDetailHistory::getMiddleName);
 		attributeSetterBiConsumers.put(
-			"encryptedMiddleName",
+			"middleName",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedMiddleName);
+				SubscriberDetailHistory::setMiddleName);
 		attributeGetterFunctions.put(
-			"encryptedLastName", SubscriberDetailHistory::getEncryptedLastName);
+			"lastName", SubscriberDetailHistory::getLastName);
 		attributeSetterBiConsumers.put(
-			"encryptedLastName",
+			"lastName",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedLastName);
+				SubscriberDetailHistory::setLastName);
 		attributeGetterFunctions.put(
-			"encryptedCompany", SubscriberDetailHistory::getEncryptedCompany);
+			"company", SubscriberDetailHistory::getCompany);
 		attributeSetterBiConsumers.put(
-			"encryptedCompany",
+			"company",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCompany);
+				SubscriberDetailHistory::setCompany);
 		attributeGetterFunctions.put(
-			"encryptedAddress1", SubscriberDetailHistory::getEncryptedAddress1);
+			"address1", SubscriberDetailHistory::getAddress1);
 		attributeSetterBiConsumers.put(
-			"encryptedAddress1",
+			"address1",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedAddress1);
+				SubscriberDetailHistory::setAddress1);
 		attributeGetterFunctions.put(
-			"encryptedAddress2", SubscriberDetailHistory::getEncryptedAddress2);
+			"address2", SubscriberDetailHistory::getAddress2);
 		attributeSetterBiConsumers.put(
-			"encryptedAddress2",
+			"address2",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedAddress2);
-		attributeGetterFunctions.put(
-			"encryptedCity", SubscriberDetailHistory::getEncryptedCity);
+				SubscriberDetailHistory::setAddress2);
+		attributeGetterFunctions.put("city", SubscriberDetailHistory::getCity);
 		attributeSetterBiConsumers.put(
-			"encryptedCity",
+			"city",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCity);
+				SubscriberDetailHistory::setCity);
 		attributeGetterFunctions.put(
 			"state", SubscriberDetailHistory::getState);
 		attributeSetterBiConsumers.put(
@@ -596,38 +604,35 @@ public class SubscriberDetailHistoryModelImpl
 			"country",
 			(BiConsumer<SubscriberDetailHistory, String>)
 				SubscriberDetailHistory::setCountry);
-		attributeGetterFunctions.put(
-			"encryptedZip", SubscriberDetailHistory::getEncryptedZip);
+		attributeGetterFunctions.put("zip", SubscriberDetailHistory::getZip);
 		attributeSetterBiConsumers.put(
-			"encryptedZip",
+			"zip",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedZip);
+				SubscriberDetailHistory::setZip);
 		attributeGetterFunctions.put(
-			"encryptedPhoneHome",
-			SubscriberDetailHistory::getEncryptedPhoneHome);
+			"phoneHome", SubscriberDetailHistory::getPhoneHome);
 		attributeSetterBiConsumers.put(
-			"encryptedPhoneHome",
+			"phoneHome",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedPhoneHome);
+				SubscriberDetailHistory::setPhoneHome);
 		attributeGetterFunctions.put(
-			"encryptedPhoneWork",
-			SubscriberDetailHistory::getEncryptedPhoneWork);
+			"phoneWork", SubscriberDetailHistory::getPhoneWork);
 		attributeSetterBiConsumers.put(
-			"encryptedPhoneWork",
+			"phoneWork",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedPhoneWork);
+				SubscriberDetailHistory::setPhoneWork);
 		attributeGetterFunctions.put(
-			"encryptedPhoneFax", SubscriberDetailHistory::getEncryptedPhoneFax);
+			"phoneFax", SubscriberDetailHistory::getPhoneFax);
 		attributeSetterBiConsumers.put(
-			"encryptedPhoneFax",
+			"phoneFax",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedPhoneFax);
+				SubscriberDetailHistory::setPhoneFax);
 		attributeGetterFunctions.put(
-			"encryptedEmail", SubscriberDetailHistory::getEncryptedEmail);
+			"email", SubscriberDetailHistory::getEmail);
 		attributeSetterBiConsumers.put(
-			"encryptedEmail",
+			"email",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedEmail);
+				SubscriberDetailHistory::setEmail);
 		attributeGetterFunctions.put(
 			"createDate", SubscriberDetailHistory::getCreateDate);
 		attributeSetterBiConsumers.put(
@@ -671,257 +676,224 @@ public class SubscriberDetailHistoryModelImpl
 			(BiConsumer<SubscriberDetailHistory, Integer>)
 				SubscriberDetailHistory::setCreditExpiration);
 		attributeGetterFunctions.put(
-			"encryptedCreditHolderName",
-			SubscriberDetailHistory::getEncryptedCreditHolderName);
+			"creditHolderName", SubscriberDetailHistory::getCreditHolderName);
 		attributeSetterBiConsumers.put(
-			"encryptedCreditHolderName",
+			"creditHolderName",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCreditHolderName);
+				SubscriberDetailHistory::setCreditHolderName);
 		attributeGetterFunctions.put(
-			"encryptedCreditHolderAddress",
-			SubscriberDetailHistory::getEncryptedCreditHolderAddress);
+			"creditHolderAddress",
+			SubscriberDetailHistory::getCreditHolderAddress);
 		attributeSetterBiConsumers.put(
-			"encryptedCreditHolderAddress",
+			"creditHolderAddress",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCreditHolderAddress);
+				SubscriberDetailHistory::setCreditHolderAddress);
 		attributeGetterFunctions.put(
-			"encryptedCreditHolderCity",
-			SubscriberDetailHistory::getEncryptedCreditHolderCity);
+			"creditHolderCity", SubscriberDetailHistory::getCreditHolderCity);
 		attributeSetterBiConsumers.put(
-			"encryptedCreditHolderCity",
+			"creditHolderCity",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCreditHolderCity);
+				SubscriberDetailHistory::setCreditHolderCity);
 		attributeGetterFunctions.put(
-			"encryptedCreditHolderState",
-			SubscriberDetailHistory::getEncryptedCreditHolderState);
+			"creditHolderState", SubscriberDetailHistory::getCreditHolderState);
 		attributeSetterBiConsumers.put(
-			"encryptedCreditHolderState",
+			"creditHolderState",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCreditHolderState);
+				SubscriberDetailHistory::setCreditHolderState);
 		attributeGetterFunctions.put(
-			"encryptedCreditHolderCountry",
-			SubscriberDetailHistory::getEncryptedCreditHolderCountry);
+			"creditHolderCountry",
+			SubscriberDetailHistory::getCreditHolderCountry);
 		attributeSetterBiConsumers.put(
-			"encryptedCreditHolderCountry",
+			"creditHolderCountry",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCreditHolderCountry);
+				SubscriberDetailHistory::setCreditHolderCountry);
 		attributeGetterFunctions.put(
-			"encryptedCreditHolderCityZip",
-			SubscriberDetailHistory::getEncryptedCreditHolderCityZip);
+			"creditHolderCityZip",
+			SubscriberDetailHistory::getCreditHolderCityZip);
 		attributeSetterBiConsumers.put(
-			"encryptedCreditHolderCityZip",
+			"creditHolderCityZip",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCreditHolderCityZip);
+				SubscriberDetailHistory::setCreditHolderCityZip);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo1",
-			SubscriberDetailHistory::getEncryptedCustomInfo1);
+			"customInfo1", SubscriberDetailHistory::getCustomInfo1);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo1",
+			"customInfo1",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo1);
+				SubscriberDetailHistory::setCustomInfo1);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo2",
-			SubscriberDetailHistory::getEncryptedCustomInfo2);
+			"customInfo2", SubscriberDetailHistory::getCustomInfo2);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo2",
+			"customInfo2",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo2);
+				SubscriberDetailHistory::setCustomInfo2);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo3",
-			SubscriberDetailHistory::getEncryptedCustomInfo3);
+			"customInfo3", SubscriberDetailHistory::getCustomInfo3);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo3",
+			"customInfo3",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo3);
+				SubscriberDetailHistory::setCustomInfo3);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo4",
-			SubscriberDetailHistory::getEncryptedCustomInfo4);
+			"customInfo4", SubscriberDetailHistory::getCustomInfo4);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo4",
+			"customInfo4",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo4);
+				SubscriberDetailHistory::setCustomInfo4);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo5",
-			SubscriberDetailHistory::getEncryptedCustomInfo5);
+			"customInfo5", SubscriberDetailHistory::getCustomInfo5);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo5",
+			"customInfo5",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo5);
+				SubscriberDetailHistory::setCustomInfo5);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo6",
-			SubscriberDetailHistory::getEncryptedCustomInfo6);
+			"customInfo6", SubscriberDetailHistory::getCustomInfo6);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo6",
+			"customInfo6",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo6);
+				SubscriberDetailHistory::setCustomInfo6);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo7",
-			SubscriberDetailHistory::getEncryptedCustomInfo7);
+			"customInfo7", SubscriberDetailHistory::getCustomInfo7);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo7",
+			"customInfo7",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo7);
+				SubscriberDetailHistory::setCustomInfo7);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo8",
-			SubscriberDetailHistory::getEncryptedCustomInfo8);
+			"customInfo8", SubscriberDetailHistory::getCustomInfo8);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo8",
+			"customInfo8",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo8);
+				SubscriberDetailHistory::setCustomInfo8);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo9",
-			SubscriberDetailHistory::getEncryptedCustomInfo9);
+			"customInfo9", SubscriberDetailHistory::getCustomInfo9);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo9",
+			"customInfo9",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo9);
+				SubscriberDetailHistory::setCustomInfo9);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo10",
-			SubscriberDetailHistory::getEncryptedCustomInfo10);
+			"customInfo10", SubscriberDetailHistory::getCustomInfo10);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo10",
+			"customInfo10",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo10);
+				SubscriberDetailHistory::setCustomInfo10);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo11",
-			SubscriberDetailHistory::getEncryptedCustomInfo11);
+			"customInfo11", SubscriberDetailHistory::getCustomInfo11);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo11",
+			"customInfo11",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo11);
+				SubscriberDetailHistory::setCustomInfo11);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo12",
-			SubscriberDetailHistory::getEncryptedCustomInfo12);
+			"customInfo12", SubscriberDetailHistory::getCustomInfo12);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo12",
+			"customInfo12",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo12);
+				SubscriberDetailHistory::setCustomInfo12);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo13",
-			SubscriberDetailHistory::getEncryptedCustomInfo13);
+			"customInfo13", SubscriberDetailHistory::getCustomInfo13);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo13",
+			"customInfo13",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo13);
+				SubscriberDetailHistory::setCustomInfo13);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo14",
-			SubscriberDetailHistory::getEncryptedCustomInfo14);
+			"customInfo14", SubscriberDetailHistory::getCustomInfo14);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo14",
+			"customInfo14",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo14);
+				SubscriberDetailHistory::setCustomInfo14);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo15",
-			SubscriberDetailHistory::getEncryptedCustomInfo15);
+			"customInfo15", SubscriberDetailHistory::getCustomInfo15);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo15",
+			"customInfo15",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo15);
+				SubscriberDetailHistory::setCustomInfo15);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo16",
-			SubscriberDetailHistory::getEncryptedCustomInfo16);
+			"customInfo16", SubscriberDetailHistory::getCustomInfo16);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo16",
+			"customInfo16",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo16);
+				SubscriberDetailHistory::setCustomInfo16);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo17",
-			SubscriberDetailHistory::getEncryptedCustomInfo17);
+			"customInfo17", SubscriberDetailHistory::getCustomInfo17);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo17",
+			"customInfo17",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo17);
+				SubscriberDetailHistory::setCustomInfo17);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo18",
-			SubscriberDetailHistory::getEncryptedCustomInfo18);
+			"customInfo18", SubscriberDetailHistory::getCustomInfo18);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo18",
+			"customInfo18",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo18);
+				SubscriberDetailHistory::setCustomInfo18);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo19",
-			SubscriberDetailHistory::getEncryptedCustomInfo19);
+			"customInfo19", SubscriberDetailHistory::getCustomInfo19);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo19",
+			"customInfo19",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo19);
+				SubscriberDetailHistory::setCustomInfo19);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo20",
-			SubscriberDetailHistory::getEncryptedCustomInfo20);
+			"customInfo20", SubscriberDetailHistory::getCustomInfo20);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo20",
+			"customInfo20",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo20);
+				SubscriberDetailHistory::setCustomInfo20);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo21",
-			SubscriberDetailHistory::getEncryptedCustomInfo21);
+			"customInfo21", SubscriberDetailHistory::getCustomInfo21);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo21",
+			"customInfo21",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo21);
+				SubscriberDetailHistory::setCustomInfo21);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo22",
-			SubscriberDetailHistory::getEncryptedCustomInfo22);
+			"customInfo22", SubscriberDetailHistory::getCustomInfo22);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo22",
+			"customInfo22",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo22);
+				SubscriberDetailHistory::setCustomInfo22);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo23",
-			SubscriberDetailHistory::getEncryptedCustomInfo23);
+			"customInfo23", SubscriberDetailHistory::getCustomInfo23);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo23",
+			"customInfo23",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo23);
+				SubscriberDetailHistory::setCustomInfo23);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo24",
-			SubscriberDetailHistory::getEncryptedCustomInfo24);
+			"customInfo24", SubscriberDetailHistory::getCustomInfo24);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo24",
+			"customInfo24",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo24);
+				SubscriberDetailHistory::setCustomInfo24);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo25",
-			SubscriberDetailHistory::getEncryptedCustomInfo25);
+			"customInfo25", SubscriberDetailHistory::getCustomInfo25);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo25",
+			"customInfo25",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo25);
+				SubscriberDetailHistory::setCustomInfo25);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo26",
-			SubscriberDetailHistory::getEncryptedCustomInfo26);
+			"customInfo26", SubscriberDetailHistory::getCustomInfo26);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo26",
+			"customInfo26",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo26);
+				SubscriberDetailHistory::setCustomInfo26);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo27",
-			SubscriberDetailHistory::getEncryptedCustomInfo27);
+			"customInfo27", SubscriberDetailHistory::getCustomInfo27);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo27",
+			"customInfo27",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo27);
+				SubscriberDetailHistory::setCustomInfo27);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo28",
-			SubscriberDetailHistory::getEncryptedCustomInfo28);
+			"customInfo28", SubscriberDetailHistory::getCustomInfo28);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo28",
+			"customInfo28",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo28);
+				SubscriberDetailHistory::setCustomInfo28);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo29",
-			SubscriberDetailHistory::getEncryptedCustomInfo29);
+			"customInfo29", SubscriberDetailHistory::getCustomInfo29);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo29",
+			"customInfo29",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo29);
+				SubscriberDetailHistory::setCustomInfo29);
 		attributeGetterFunctions.put(
-			"encryptedCustomInfo30",
-			SubscriberDetailHistory::getEncryptedCustomInfo30);
+			"customInfo30", SubscriberDetailHistory::getCustomInfo30);
 		attributeSetterBiConsumers.put(
-			"encryptedCustomInfo30",
+			"customInfo30",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedCustomInfo30);
+				SubscriberDetailHistory::setCustomInfo30);
 		attributeGetterFunctions.put(
 			"comments", SubscriberDetailHistory::getComments);
 		attributeSetterBiConsumers.put(
@@ -971,32 +943,29 @@ public class SubscriberDetailHistoryModelImpl
 			(BiConsumer<SubscriberDetailHistory, String>)
 				SubscriberDetailHistory::setToken);
 		attributeGetterFunctions.put(
-			"encryptedBankName", SubscriberDetailHistory::getEncryptedBankName);
+			"bankName", SubscriberDetailHistory::getBankName);
 		attributeSetterBiConsumers.put(
-			"encryptedBankName",
+			"bankName",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedBankName);
+				SubscriberDetailHistory::setBankName);
 		attributeGetterFunctions.put(
-			"encryptedBankAddress",
-			SubscriberDetailHistory::getEncryptedBankAddress);
+			"bankAddress", SubscriberDetailHistory::getBankAddress);
 		attributeSetterBiConsumers.put(
-			"encryptedBankAddress",
+			"bankAddress",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedBankAddress);
+				SubscriberDetailHistory::setBankAddress);
 		attributeGetterFunctions.put(
-			"encryptedBankAccountName",
-			SubscriberDetailHistory::getEncryptedBankAccountName);
+			"bankAccountName", SubscriberDetailHistory::getBankAccountName);
 		attributeSetterBiConsumers.put(
-			"encryptedBankAccountName",
+			"bankAccountName",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedBankAccountName);
+				SubscriberDetailHistory::setBankAccountName);
 		attributeGetterFunctions.put(
-			"encryptedBankAccountNumber",
-			SubscriberDetailHistory::getEncryptedBankAccountNumber);
+			"bankAccountNumber", SubscriberDetailHistory::getBankAccountNumber);
 		attributeSetterBiConsumers.put(
-			"encryptedBankAccountNumber",
+			"bankAccountNumber",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedBankAccountNumber);
+				SubscriberDetailHistory::setBankAccountNumber);
 		attributeGetterFunctions.put(
 			"transferCurrencyType",
 			SubscriberDetailHistory::getTransferCurrencyType);
@@ -1023,12 +992,11 @@ public class SubscriberDetailHistoryModelImpl
 			(BiConsumer<SubscriberDetailHistory, String>)
 				SubscriberDetailHistory::setPreferredCurrency);
 		attributeGetterFunctions.put(
-			"encryptedUserCategory",
-			SubscriberDetailHistory::getEncryptedUserCategory);
+			"userCategory", SubscriberDetailHistory::getUserCategory);
 		attributeSetterBiConsumers.put(
-			"encryptedUserCategory",
+			"userCategory",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedUserCategory);
+				SubscriberDetailHistory::setUserCategory);
 		attributeGetterFunctions.put(
 			"userIdentificationNo",
 			SubscriberDetailHistory::getUserIdentificationNo);
@@ -1037,38 +1005,35 @@ public class SubscriberDetailHistoryModelImpl
 			(BiConsumer<SubscriberDetailHistory, String>)
 				SubscriberDetailHistory::setUserIdentificationNo);
 		attributeGetterFunctions.put(
-			"encryptedMobile", SubscriberDetailHistory::getEncryptedMobile);
+			"mobile", SubscriberDetailHistory::getMobile);
 		attributeSetterBiConsumers.put(
-			"encryptedMobile",
+			"mobile",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedMobile);
+				SubscriberDetailHistory::setMobile);
 		attributeGetterFunctions.put(
-			"encryptedSecurityQuestion",
-			SubscriberDetailHistory::getEncryptedSecurityQuestion);
+			"securityQuestion", SubscriberDetailHistory::getSecurityQuestion);
 		attributeSetterBiConsumers.put(
-			"encryptedSecurityQuestion",
+			"securityQuestion",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedSecurityQuestion);
+				SubscriberDetailHistory::setSecurityQuestion);
 		attributeGetterFunctions.put(
-			"encryptedSecurityAnswer",
-			SubscriberDetailHistory::getEncryptedSecurityAnswer);
+			"securityAnswer", SubscriberDetailHistory::getSecurityAnswer);
 		attributeSetterBiConsumers.put(
-			"encryptedSecurityAnswer",
+			"securityAnswer",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedSecurityAnswer);
+				SubscriberDetailHistory::setSecurityAnswer);
 		attributeGetterFunctions.put(
-			"encryptedFaxHome", SubscriberDetailHistory::getEncryptedFaxHome);
+			"faxHome", SubscriberDetailHistory::getFaxHome);
 		attributeSetterBiConsumers.put(
-			"encryptedFaxHome",
+			"faxHome",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedFaxHome);
+				SubscriberDetailHistory::setFaxHome);
 		attributeGetterFunctions.put(
-			"encryptedSalutation",
-			SubscriberDetailHistory::getEncryptedSalutation);
+			"salutation", SubscriberDetailHistory::getSalutation);
 		attributeSetterBiConsumers.put(
-			"encryptedSalutation",
+			"salutation",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setEncryptedSalutation);
+				SubscriberDetailHistory::setSalutation);
 		attributeGetterFunctions.put(
 			"dateOfBirth", SubscriberDetailHistory::getDateOfBirth);
 		attributeSetterBiConsumers.put(
@@ -1125,6 +1090,53 @@ public class SubscriberDetailHistoryModelImpl
 			"customDate5",
 			(BiConsumer<SubscriberDetailHistory, Date>)
 				SubscriberDetailHistory::setCustomDate5);
+		attributeGetterFunctions.put(
+			"shippingaddress1", SubscriberDetailHistory::getShippingaddress1);
+		attributeSetterBiConsumers.put(
+			"shippingaddress1",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setShippingaddress1);
+		attributeGetterFunctions.put(
+			"shippingaddress2", SubscriberDetailHistory::getShippingaddress2);
+		attributeSetterBiConsumers.put(
+			"shippingaddress2",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setShippingaddress2);
+		attributeGetterFunctions.put(
+			"shippingcity", SubscriberDetailHistory::getShippingcity);
+		attributeSetterBiConsumers.put(
+			"shippingcity",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setShippingcity);
+		attributeGetterFunctions.put(
+			"shippingstate", SubscriberDetailHistory::getShippingstate);
+		attributeSetterBiConsumers.put(
+			"shippingstate",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setShippingstate);
+		attributeGetterFunctions.put(
+			"shippingcountry", SubscriberDetailHistory::getShippingcountry);
+		attributeSetterBiConsumers.put(
+			"shippingcountry",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setShippingcountry);
+		attributeGetterFunctions.put(
+			"shippingzip", SubscriberDetailHistory::getShippingzip);
+		attributeSetterBiConsumers.put(
+			"shippingzip",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setShippingzip);
+		attributeGetterFunctions.put("tags", SubscriberDetailHistory::getTags);
+		attributeSetterBiConsumers.put(
+			"tags",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setTags);
+		attributeGetterFunctions.put(
+			"userSubCategory", SubscriberDetailHistory::getUserSubCategory);
+		attributeSetterBiConsumers.put(
+			"userSubCategory",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setUserSubCategory);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -1164,142 +1176,142 @@ public class SubscriberDetailHistoryModelImpl
 
 	@JSON
 	@Override
-	public String getEncryptedFirstName() {
-		if (_encryptedFirstName == null) {
+	public String getFirstName() {
+		if (_firstName == null) {
 			return "";
 		}
 		else {
-			return _encryptedFirstName;
+			return _firstName;
 		}
 	}
 
 	@Override
-	public void setEncryptedFirstName(String encryptedFirstName) {
+	public void setFirstName(String firstName) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedFirstName = encryptedFirstName;
+		_firstName = firstName;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedMiddleName() {
-		if (_encryptedMiddleName == null) {
+	public String getMiddleName() {
+		if (_middleName == null) {
 			return "";
 		}
 		else {
-			return _encryptedMiddleName;
+			return _middleName;
 		}
 	}
 
 	@Override
-	public void setEncryptedMiddleName(String encryptedMiddleName) {
+	public void setMiddleName(String middleName) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedMiddleName = encryptedMiddleName;
+		_middleName = middleName;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedLastName() {
-		if (_encryptedLastName == null) {
+	public String getLastName() {
+		if (_lastName == null) {
 			return "";
 		}
 		else {
-			return _encryptedLastName;
+			return _lastName;
 		}
 	}
 
 	@Override
-	public void setEncryptedLastName(String encryptedLastName) {
+	public void setLastName(String lastName) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedLastName = encryptedLastName;
+		_lastName = lastName;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCompany() {
-		if (_encryptedCompany == null) {
+	public String getCompany() {
+		if (_company == null) {
 			return "";
 		}
 		else {
-			return _encryptedCompany;
+			return _company;
 		}
 	}
 
 	@Override
-	public void setEncryptedCompany(String encryptedCompany) {
+	public void setCompany(String company) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCompany = encryptedCompany;
+		_company = company;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedAddress1() {
-		if (_encryptedAddress1 == null) {
+	public String getAddress1() {
+		if (_address1 == null) {
 			return "";
 		}
 		else {
-			return _encryptedAddress1;
+			return _address1;
 		}
 	}
 
 	@Override
-	public void setEncryptedAddress1(String encryptedAddress1) {
+	public void setAddress1(String address1) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedAddress1 = encryptedAddress1;
+		_address1 = address1;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedAddress2() {
-		if (_encryptedAddress2 == null) {
+	public String getAddress2() {
+		if (_address2 == null) {
 			return "";
 		}
 		else {
-			return _encryptedAddress2;
+			return _address2;
 		}
 	}
 
 	@Override
-	public void setEncryptedAddress2(String encryptedAddress2) {
+	public void setAddress2(String address2) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedAddress2 = encryptedAddress2;
+		_address2 = address2;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCity() {
-		if (_encryptedCity == null) {
+	public String getCity() {
+		if (_city == null) {
 			return "";
 		}
 		else {
-			return _encryptedCity;
+			return _city;
 		}
 	}
 
 	@Override
-	public void setEncryptedCity(String encryptedCity) {
+	public void setCity(String city) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCity = encryptedCity;
+		_city = city;
 	}
 
 	@JSON
@@ -1344,102 +1356,102 @@ public class SubscriberDetailHistoryModelImpl
 
 	@JSON
 	@Override
-	public String getEncryptedZip() {
-		if (_encryptedZip == null) {
+	public String getZip() {
+		if (_zip == null) {
 			return "";
 		}
 		else {
-			return _encryptedZip;
+			return _zip;
 		}
 	}
 
 	@Override
-	public void setEncryptedZip(String encryptedZip) {
+	public void setZip(String zip) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedZip = encryptedZip;
+		_zip = zip;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedPhoneHome() {
-		if (_encryptedPhoneHome == null) {
+	public String getPhoneHome() {
+		if (_phoneHome == null) {
 			return "";
 		}
 		else {
-			return _encryptedPhoneHome;
+			return _phoneHome;
 		}
 	}
 
 	@Override
-	public void setEncryptedPhoneHome(String encryptedPhoneHome) {
+	public void setPhoneHome(String phoneHome) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedPhoneHome = encryptedPhoneHome;
+		_phoneHome = phoneHome;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedPhoneWork() {
-		if (_encryptedPhoneWork == null) {
+	public String getPhoneWork() {
+		if (_phoneWork == null) {
 			return "";
 		}
 		else {
-			return _encryptedPhoneWork;
+			return _phoneWork;
 		}
 	}
 
 	@Override
-	public void setEncryptedPhoneWork(String encryptedPhoneWork) {
+	public void setPhoneWork(String phoneWork) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedPhoneWork = encryptedPhoneWork;
+		_phoneWork = phoneWork;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedPhoneFax() {
-		if (_encryptedPhoneFax == null) {
+	public String getPhoneFax() {
+		if (_phoneFax == null) {
 			return "";
 		}
 		else {
-			return _encryptedPhoneFax;
+			return _phoneFax;
 		}
 	}
 
 	@Override
-	public void setEncryptedPhoneFax(String encryptedPhoneFax) {
+	public void setPhoneFax(String phoneFax) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedPhoneFax = encryptedPhoneFax;
+		_phoneFax = phoneFax;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedEmail() {
-		if (_encryptedEmail == null) {
+	public String getEmail() {
+		if (_email == null) {
 			return "";
 		}
 		else {
-			return _encryptedEmail;
+			return _email;
 		}
 	}
 
 	@Override
-	public void setEncryptedEmail(String encryptedEmail) {
+	public void setEmail(String email) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedEmail = encryptedEmail;
+		_email = email;
 	}
 
 	@JSON
@@ -1554,730 +1566,722 @@ public class SubscriberDetailHistoryModelImpl
 
 	@JSON
 	@Override
-	public String getEncryptedCreditHolderName() {
-		if (_encryptedCreditHolderName == null) {
+	public String getCreditHolderName() {
+		if (_creditHolderName == null) {
 			return "";
 		}
 		else {
-			return _encryptedCreditHolderName;
+			return _creditHolderName;
 		}
 	}
 
 	@Override
-	public void setEncryptedCreditHolderName(String encryptedCreditHolderName) {
+	public void setCreditHolderName(String creditHolderName) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCreditHolderName = encryptedCreditHolderName;
+		_creditHolderName = creditHolderName;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCreditHolderAddress() {
-		if (_encryptedCreditHolderAddress == null) {
+	public String getCreditHolderAddress() {
+		if (_creditHolderAddress == null) {
 			return "";
 		}
 		else {
-			return _encryptedCreditHolderAddress;
+			return _creditHolderAddress;
 		}
 	}
 
 	@Override
-	public void setEncryptedCreditHolderAddress(
-		String encryptedCreditHolderAddress) {
-
+	public void setCreditHolderAddress(String creditHolderAddress) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCreditHolderAddress = encryptedCreditHolderAddress;
+		_creditHolderAddress = creditHolderAddress;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCreditHolderCity() {
-		if (_encryptedCreditHolderCity == null) {
+	public String getCreditHolderCity() {
+		if (_creditHolderCity == null) {
 			return "";
 		}
 		else {
-			return _encryptedCreditHolderCity;
+			return _creditHolderCity;
 		}
 	}
 
 	@Override
-	public void setEncryptedCreditHolderCity(String encryptedCreditHolderCity) {
+	public void setCreditHolderCity(String creditHolderCity) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCreditHolderCity = encryptedCreditHolderCity;
+		_creditHolderCity = creditHolderCity;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCreditHolderState() {
-		if (_encryptedCreditHolderState == null) {
+	public String getCreditHolderState() {
+		if (_creditHolderState == null) {
 			return "";
 		}
 		else {
-			return _encryptedCreditHolderState;
+			return _creditHolderState;
 		}
 	}
 
 	@Override
-	public void setEncryptedCreditHolderState(
-		String encryptedCreditHolderState) {
-
+	public void setCreditHolderState(String creditHolderState) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCreditHolderState = encryptedCreditHolderState;
+		_creditHolderState = creditHolderState;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCreditHolderCountry() {
-		if (_encryptedCreditHolderCountry == null) {
+	public String getCreditHolderCountry() {
+		if (_creditHolderCountry == null) {
 			return "";
 		}
 		else {
-			return _encryptedCreditHolderCountry;
+			return _creditHolderCountry;
 		}
 	}
 
 	@Override
-	public void setEncryptedCreditHolderCountry(
-		String encryptedCreditHolderCountry) {
-
+	public void setCreditHolderCountry(String creditHolderCountry) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCreditHolderCountry = encryptedCreditHolderCountry;
+		_creditHolderCountry = creditHolderCountry;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCreditHolderCityZip() {
-		if (_encryptedCreditHolderCityZip == null) {
+	public String getCreditHolderCityZip() {
+		if (_creditHolderCityZip == null) {
 			return "";
 		}
 		else {
-			return _encryptedCreditHolderCityZip;
+			return _creditHolderCityZip;
 		}
 	}
 
 	@Override
-	public void setEncryptedCreditHolderCityZip(
-		String encryptedCreditHolderCityZip) {
-
+	public void setCreditHolderCityZip(String creditHolderCityZip) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCreditHolderCityZip = encryptedCreditHolderCityZip;
+		_creditHolderCityZip = creditHolderCityZip;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo1() {
-		if (_encryptedCustomInfo1 == null) {
+	public String getCustomInfo1() {
+		if (_customInfo1 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo1;
+			return _customInfo1;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo1(String encryptedCustomInfo1) {
+	public void setCustomInfo1(String customInfo1) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo1 = encryptedCustomInfo1;
+		_customInfo1 = customInfo1;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo2() {
-		if (_encryptedCustomInfo2 == null) {
+	public String getCustomInfo2() {
+		if (_customInfo2 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo2;
+			return _customInfo2;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo2(String encryptedCustomInfo2) {
+	public void setCustomInfo2(String customInfo2) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo2 = encryptedCustomInfo2;
+		_customInfo2 = customInfo2;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo3() {
-		if (_encryptedCustomInfo3 == null) {
+	public String getCustomInfo3() {
+		if (_customInfo3 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo3;
+			return _customInfo3;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo3(String encryptedCustomInfo3) {
+	public void setCustomInfo3(String customInfo3) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo3 = encryptedCustomInfo3;
+		_customInfo3 = customInfo3;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo4() {
-		if (_encryptedCustomInfo4 == null) {
+	public String getCustomInfo4() {
+		if (_customInfo4 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo4;
+			return _customInfo4;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo4(String encryptedCustomInfo4) {
+	public void setCustomInfo4(String customInfo4) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo4 = encryptedCustomInfo4;
+		_customInfo4 = customInfo4;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo5() {
-		if (_encryptedCustomInfo5 == null) {
+	public String getCustomInfo5() {
+		if (_customInfo5 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo5;
+			return _customInfo5;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo5(String encryptedCustomInfo5) {
+	public void setCustomInfo5(String customInfo5) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo5 = encryptedCustomInfo5;
+		_customInfo5 = customInfo5;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo6() {
-		if (_encryptedCustomInfo6 == null) {
+	public String getCustomInfo6() {
+		if (_customInfo6 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo6;
+			return _customInfo6;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo6(String encryptedCustomInfo6) {
+	public void setCustomInfo6(String customInfo6) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo6 = encryptedCustomInfo6;
+		_customInfo6 = customInfo6;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo7() {
-		if (_encryptedCustomInfo7 == null) {
+	public String getCustomInfo7() {
+		if (_customInfo7 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo7;
+			return _customInfo7;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo7(String encryptedCustomInfo7) {
+	public void setCustomInfo7(String customInfo7) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo7 = encryptedCustomInfo7;
+		_customInfo7 = customInfo7;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo8() {
-		if (_encryptedCustomInfo8 == null) {
+	public String getCustomInfo8() {
+		if (_customInfo8 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo8;
+			return _customInfo8;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo8(String encryptedCustomInfo8) {
+	public void setCustomInfo8(String customInfo8) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo8 = encryptedCustomInfo8;
+		_customInfo8 = customInfo8;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo9() {
-		if (_encryptedCustomInfo9 == null) {
+	public String getCustomInfo9() {
+		if (_customInfo9 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo9;
+			return _customInfo9;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo9(String encryptedCustomInfo9) {
+	public void setCustomInfo9(String customInfo9) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo9 = encryptedCustomInfo9;
+		_customInfo9 = customInfo9;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo10() {
-		if (_encryptedCustomInfo10 == null) {
+	public String getCustomInfo10() {
+		if (_customInfo10 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo10;
+			return _customInfo10;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo10(String encryptedCustomInfo10) {
+	public void setCustomInfo10(String customInfo10) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo10 = encryptedCustomInfo10;
+		_customInfo10 = customInfo10;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo11() {
-		if (_encryptedCustomInfo11 == null) {
+	public String getCustomInfo11() {
+		if (_customInfo11 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo11;
+			return _customInfo11;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo11(String encryptedCustomInfo11) {
+	public void setCustomInfo11(String customInfo11) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo11 = encryptedCustomInfo11;
+		_customInfo11 = customInfo11;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo12() {
-		if (_encryptedCustomInfo12 == null) {
+	public String getCustomInfo12() {
+		if (_customInfo12 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo12;
+			return _customInfo12;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo12(String encryptedCustomInfo12) {
+	public void setCustomInfo12(String customInfo12) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo12 = encryptedCustomInfo12;
+		_customInfo12 = customInfo12;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo13() {
-		if (_encryptedCustomInfo13 == null) {
+	public String getCustomInfo13() {
+		if (_customInfo13 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo13;
+			return _customInfo13;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo13(String encryptedCustomInfo13) {
+	public void setCustomInfo13(String customInfo13) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo13 = encryptedCustomInfo13;
+		_customInfo13 = customInfo13;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo14() {
-		if (_encryptedCustomInfo14 == null) {
+	public String getCustomInfo14() {
+		if (_customInfo14 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo14;
+			return _customInfo14;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo14(String encryptedCustomInfo14) {
+	public void setCustomInfo14(String customInfo14) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo14 = encryptedCustomInfo14;
+		_customInfo14 = customInfo14;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo15() {
-		if (_encryptedCustomInfo15 == null) {
+	public String getCustomInfo15() {
+		if (_customInfo15 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo15;
+			return _customInfo15;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo15(String encryptedCustomInfo15) {
+	public void setCustomInfo15(String customInfo15) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo15 = encryptedCustomInfo15;
+		_customInfo15 = customInfo15;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo16() {
-		if (_encryptedCustomInfo16 == null) {
+	public String getCustomInfo16() {
+		if (_customInfo16 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo16;
+			return _customInfo16;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo16(String encryptedCustomInfo16) {
+	public void setCustomInfo16(String customInfo16) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo16 = encryptedCustomInfo16;
+		_customInfo16 = customInfo16;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo17() {
-		if (_encryptedCustomInfo17 == null) {
+	public String getCustomInfo17() {
+		if (_customInfo17 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo17;
+			return _customInfo17;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo17(String encryptedCustomInfo17) {
+	public void setCustomInfo17(String customInfo17) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo17 = encryptedCustomInfo17;
+		_customInfo17 = customInfo17;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo18() {
-		if (_encryptedCustomInfo18 == null) {
+	public String getCustomInfo18() {
+		if (_customInfo18 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo18;
+			return _customInfo18;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo18(String encryptedCustomInfo18) {
+	public void setCustomInfo18(String customInfo18) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo18 = encryptedCustomInfo18;
+		_customInfo18 = customInfo18;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo19() {
-		if (_encryptedCustomInfo19 == null) {
+	public String getCustomInfo19() {
+		if (_customInfo19 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo19;
+			return _customInfo19;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo19(String encryptedCustomInfo19) {
+	public void setCustomInfo19(String customInfo19) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo19 = encryptedCustomInfo19;
+		_customInfo19 = customInfo19;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo20() {
-		if (_encryptedCustomInfo20 == null) {
+	public String getCustomInfo20() {
+		if (_customInfo20 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo20;
+			return _customInfo20;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo20(String encryptedCustomInfo20) {
+	public void setCustomInfo20(String customInfo20) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo20 = encryptedCustomInfo20;
+		_customInfo20 = customInfo20;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo21() {
-		if (_encryptedCustomInfo21 == null) {
+	public String getCustomInfo21() {
+		if (_customInfo21 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo21;
+			return _customInfo21;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo21(String encryptedCustomInfo21) {
+	public void setCustomInfo21(String customInfo21) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo21 = encryptedCustomInfo21;
+		_customInfo21 = customInfo21;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo22() {
-		if (_encryptedCustomInfo22 == null) {
+	public String getCustomInfo22() {
+		if (_customInfo22 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo22;
+			return _customInfo22;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo22(String encryptedCustomInfo22) {
+	public void setCustomInfo22(String customInfo22) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo22 = encryptedCustomInfo22;
+		_customInfo22 = customInfo22;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo23() {
-		if (_encryptedCustomInfo23 == null) {
+	public String getCustomInfo23() {
+		if (_customInfo23 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo23;
+			return _customInfo23;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo23(String encryptedCustomInfo23) {
+	public void setCustomInfo23(String customInfo23) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo23 = encryptedCustomInfo23;
+		_customInfo23 = customInfo23;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo24() {
-		if (_encryptedCustomInfo24 == null) {
+	public String getCustomInfo24() {
+		if (_customInfo24 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo24;
+			return _customInfo24;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo24(String encryptedCustomInfo24) {
+	public void setCustomInfo24(String customInfo24) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo24 = encryptedCustomInfo24;
+		_customInfo24 = customInfo24;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo25() {
-		if (_encryptedCustomInfo25 == null) {
+	public String getCustomInfo25() {
+		if (_customInfo25 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo25;
+			return _customInfo25;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo25(String encryptedCustomInfo25) {
+	public void setCustomInfo25(String customInfo25) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo25 = encryptedCustomInfo25;
+		_customInfo25 = customInfo25;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo26() {
-		if (_encryptedCustomInfo26 == null) {
+	public String getCustomInfo26() {
+		if (_customInfo26 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo26;
+			return _customInfo26;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo26(String encryptedCustomInfo26) {
+	public void setCustomInfo26(String customInfo26) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo26 = encryptedCustomInfo26;
+		_customInfo26 = customInfo26;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo27() {
-		if (_encryptedCustomInfo27 == null) {
+	public String getCustomInfo27() {
+		if (_customInfo27 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo27;
+			return _customInfo27;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo27(String encryptedCustomInfo27) {
+	public void setCustomInfo27(String customInfo27) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo27 = encryptedCustomInfo27;
+		_customInfo27 = customInfo27;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo28() {
-		if (_encryptedCustomInfo28 == null) {
+	public String getCustomInfo28() {
+		if (_customInfo28 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo28;
+			return _customInfo28;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo28(String encryptedCustomInfo28) {
+	public void setCustomInfo28(String customInfo28) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo28 = encryptedCustomInfo28;
+		_customInfo28 = customInfo28;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo29() {
-		if (_encryptedCustomInfo29 == null) {
+	public String getCustomInfo29() {
+		if (_customInfo29 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo29;
+			return _customInfo29;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo29(String encryptedCustomInfo29) {
+	public void setCustomInfo29(String customInfo29) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo29 = encryptedCustomInfo29;
+		_customInfo29 = customInfo29;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedCustomInfo30() {
-		if (_encryptedCustomInfo30 == null) {
+	public String getCustomInfo30() {
+		if (_customInfo30 == null) {
 			return "";
 		}
 		else {
-			return _encryptedCustomInfo30;
+			return _customInfo30;
 		}
 	}
 
 	@Override
-	public void setEncryptedCustomInfo30(String encryptedCustomInfo30) {
+	public void setCustomInfo30(String customInfo30) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedCustomInfo30 = encryptedCustomInfo30;
+		_customInfo30 = customInfo30;
 	}
 
 	@JSON
@@ -2418,84 +2422,82 @@ public class SubscriberDetailHistoryModelImpl
 
 	@JSON
 	@Override
-	public String getEncryptedBankName() {
-		if (_encryptedBankName == null) {
+	public String getBankName() {
+		if (_bankName == null) {
 			return "";
 		}
 		else {
-			return _encryptedBankName;
+			return _bankName;
 		}
 	}
 
 	@Override
-	public void setEncryptedBankName(String encryptedBankName) {
+	public void setBankName(String bankName) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedBankName = encryptedBankName;
+		_bankName = bankName;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedBankAddress() {
-		if (_encryptedBankAddress == null) {
+	public String getBankAddress() {
+		if (_bankAddress == null) {
 			return "";
 		}
 		else {
-			return _encryptedBankAddress;
+			return _bankAddress;
 		}
 	}
 
 	@Override
-	public void setEncryptedBankAddress(String encryptedBankAddress) {
+	public void setBankAddress(String bankAddress) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedBankAddress = encryptedBankAddress;
+		_bankAddress = bankAddress;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedBankAccountName() {
-		if (_encryptedBankAccountName == null) {
+	public String getBankAccountName() {
+		if (_bankAccountName == null) {
 			return "";
 		}
 		else {
-			return _encryptedBankAccountName;
+			return _bankAccountName;
 		}
 	}
 
 	@Override
-	public void setEncryptedBankAccountName(String encryptedBankAccountName) {
+	public void setBankAccountName(String bankAccountName) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedBankAccountName = encryptedBankAccountName;
+		_bankAccountName = bankAccountName;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedBankAccountNumber() {
-		if (_encryptedBankAccountNumber == null) {
+	public String getBankAccountNumber() {
+		if (_bankAccountNumber == null) {
 			return "";
 		}
 		else {
-			return _encryptedBankAccountNumber;
+			return _bankAccountNumber;
 		}
 	}
 
 	@Override
-	public void setEncryptedBankAccountNumber(
-		String encryptedBankAccountNumber) {
-
+	public void setBankAccountNumber(String bankAccountNumber) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedBankAccountNumber = encryptedBankAccountNumber;
+		_bankAccountNumber = bankAccountNumber;
 	}
 
 	@JSON
@@ -2575,22 +2577,22 @@ public class SubscriberDetailHistoryModelImpl
 
 	@JSON
 	@Override
-	public String getEncryptedUserCategory() {
-		if (_encryptedUserCategory == null) {
+	public String getUserCategory() {
+		if (_userCategory == null) {
 			return "";
 		}
 		else {
-			return _encryptedUserCategory;
+			return _userCategory;
 		}
 	}
 
 	@Override
-	public void setEncryptedUserCategory(String encryptedUserCategory) {
+	public void setUserCategory(String userCategory) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedUserCategory = encryptedUserCategory;
+		_userCategory = userCategory;
 	}
 
 	@JSON
@@ -2615,102 +2617,102 @@ public class SubscriberDetailHistoryModelImpl
 
 	@JSON
 	@Override
-	public String getEncryptedMobile() {
-		if (_encryptedMobile == null) {
+	public String getMobile() {
+		if (_mobile == null) {
 			return "";
 		}
 		else {
-			return _encryptedMobile;
+			return _mobile;
 		}
 	}
 
 	@Override
-	public void setEncryptedMobile(String encryptedMobile) {
+	public void setMobile(String mobile) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedMobile = encryptedMobile;
+		_mobile = mobile;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedSecurityQuestion() {
-		if (_encryptedSecurityQuestion == null) {
+	public String getSecurityQuestion() {
+		if (_securityQuestion == null) {
 			return "";
 		}
 		else {
-			return _encryptedSecurityQuestion;
+			return _securityQuestion;
 		}
 	}
 
 	@Override
-	public void setEncryptedSecurityQuestion(String encryptedSecurityQuestion) {
+	public void setSecurityQuestion(String securityQuestion) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedSecurityQuestion = encryptedSecurityQuestion;
+		_securityQuestion = securityQuestion;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedSecurityAnswer() {
-		if (_encryptedSecurityAnswer == null) {
+	public String getSecurityAnswer() {
+		if (_securityAnswer == null) {
 			return "";
 		}
 		else {
-			return _encryptedSecurityAnswer;
+			return _securityAnswer;
 		}
 	}
 
 	@Override
-	public void setEncryptedSecurityAnswer(String encryptedSecurityAnswer) {
+	public void setSecurityAnswer(String securityAnswer) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedSecurityAnswer = encryptedSecurityAnswer;
+		_securityAnswer = securityAnswer;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedFaxHome() {
-		if (_encryptedFaxHome == null) {
+	public String getFaxHome() {
+		if (_faxHome == null) {
 			return "";
 		}
 		else {
-			return _encryptedFaxHome;
+			return _faxHome;
 		}
 	}
 
 	@Override
-	public void setEncryptedFaxHome(String encryptedFaxHome) {
+	public void setFaxHome(String faxHome) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedFaxHome = encryptedFaxHome;
+		_faxHome = faxHome;
 	}
 
 	@JSON
 	@Override
-	public String getEncryptedSalutation() {
-		if (_encryptedSalutation == null) {
+	public String getSalutation() {
+		if (_salutation == null) {
 			return "";
 		}
 		else {
-			return _encryptedSalutation;
+			return _salutation;
 		}
 	}
 
 	@Override
-	public void setEncryptedSalutation(String encryptedSalutation) {
+	public void setSalutation(String salutation) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_encryptedSalutation = encryptedSalutation;
+		_salutation = salutation;
 	}
 
 	@JSON
@@ -2853,6 +2855,166 @@ public class SubscriberDetailHistoryModelImpl
 		_customDate5 = customDate5;
 	}
 
+	@JSON
+	@Override
+	public String getShippingaddress1() {
+		if (_shippingaddress1 == null) {
+			return "";
+		}
+		else {
+			return _shippingaddress1;
+		}
+	}
+
+	@Override
+	public void setShippingaddress1(String shippingaddress1) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_shippingaddress1 = shippingaddress1;
+	}
+
+	@JSON
+	@Override
+	public String getShippingaddress2() {
+		if (_shippingaddress2 == null) {
+			return "";
+		}
+		else {
+			return _shippingaddress2;
+		}
+	}
+
+	@Override
+	public void setShippingaddress2(String shippingaddress2) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_shippingaddress2 = shippingaddress2;
+	}
+
+	@JSON
+	@Override
+	public String getShippingcity() {
+		if (_shippingcity == null) {
+			return "";
+		}
+		else {
+			return _shippingcity;
+		}
+	}
+
+	@Override
+	public void setShippingcity(String shippingcity) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_shippingcity = shippingcity;
+	}
+
+	@JSON
+	@Override
+	public String getShippingstate() {
+		if (_shippingstate == null) {
+			return "";
+		}
+		else {
+			return _shippingstate;
+		}
+	}
+
+	@Override
+	public void setShippingstate(String shippingstate) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_shippingstate = shippingstate;
+	}
+
+	@JSON
+	@Override
+	public String getShippingcountry() {
+		if (_shippingcountry == null) {
+			return "";
+		}
+		else {
+			return _shippingcountry;
+		}
+	}
+
+	@Override
+	public void setShippingcountry(String shippingcountry) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_shippingcountry = shippingcountry;
+	}
+
+	@JSON
+	@Override
+	public String getShippingzip() {
+		if (_shippingzip == null) {
+			return "";
+		}
+		else {
+			return _shippingzip;
+		}
+	}
+
+	@Override
+	public void setShippingzip(String shippingzip) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_shippingzip = shippingzip;
+	}
+
+	@JSON
+	@Override
+	public String getTags() {
+		if (_tags == null) {
+			return "";
+		}
+		else {
+			return _tags;
+		}
+	}
+
+	@Override
+	public void setTags(String tags) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_tags = tags;
+	}
+
+	@JSON
+	@Override
+	public String getUserSubCategory() {
+		if (_userSubCategory == null) {
+			return "";
+		}
+		else {
+			return _userSubCategory;
+		}
+	}
+
+	@Override
+	public void setUserSubCategory(String userSubCategory) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_userSubCategory = userSubCategory;
+	}
+
 	@Override
 	public ExpandoBridge getExpandoBridge() {
 		return ExpandoBridgeFactoryUtil.getExpandoBridge(
@@ -2888,28 +3050,20 @@ public class SubscriberDetailHistoryModelImpl
 
 		subscriberDetailHistoryImpl.setHistoryDate(getHistoryDate());
 		subscriberDetailHistoryImpl.setUserIndex(getUserIndex());
-		subscriberDetailHistoryImpl.setEncryptedFirstName(
-			getEncryptedFirstName());
-		subscriberDetailHistoryImpl.setEncryptedMiddleName(
-			getEncryptedMiddleName());
-		subscriberDetailHistoryImpl.setEncryptedLastName(
-			getEncryptedLastName());
-		subscriberDetailHistoryImpl.setEncryptedCompany(getEncryptedCompany());
-		subscriberDetailHistoryImpl.setEncryptedAddress1(
-			getEncryptedAddress1());
-		subscriberDetailHistoryImpl.setEncryptedAddress2(
-			getEncryptedAddress2());
-		subscriberDetailHistoryImpl.setEncryptedCity(getEncryptedCity());
+		subscriberDetailHistoryImpl.setFirstName(getFirstName());
+		subscriberDetailHistoryImpl.setMiddleName(getMiddleName());
+		subscriberDetailHistoryImpl.setLastName(getLastName());
+		subscriberDetailHistoryImpl.setCompany(getCompany());
+		subscriberDetailHistoryImpl.setAddress1(getAddress1());
+		subscriberDetailHistoryImpl.setAddress2(getAddress2());
+		subscriberDetailHistoryImpl.setCity(getCity());
 		subscriberDetailHistoryImpl.setState(getState());
 		subscriberDetailHistoryImpl.setCountry(getCountry());
-		subscriberDetailHistoryImpl.setEncryptedZip(getEncryptedZip());
-		subscriberDetailHistoryImpl.setEncryptedPhoneHome(
-			getEncryptedPhoneHome());
-		subscriberDetailHistoryImpl.setEncryptedPhoneWork(
-			getEncryptedPhoneWork());
-		subscriberDetailHistoryImpl.setEncryptedPhoneFax(
-			getEncryptedPhoneFax());
-		subscriberDetailHistoryImpl.setEncryptedEmail(getEncryptedEmail());
+		subscriberDetailHistoryImpl.setZip(getZip());
+		subscriberDetailHistoryImpl.setPhoneHome(getPhoneHome());
+		subscriberDetailHistoryImpl.setPhoneWork(getPhoneWork());
+		subscriberDetailHistoryImpl.setPhoneFax(getPhoneFax());
+		subscriberDetailHistoryImpl.setEmail(getEmail());
 		subscriberDetailHistoryImpl.setCreateDate(getCreateDate());
 		subscriberDetailHistoryImpl.setLastModify(getLastModify());
 		subscriberDetailHistoryImpl.setNewUser(getNewUser());
@@ -2917,78 +3071,46 @@ public class SubscriberDetailHistoryModelImpl
 		subscriberDetailHistoryImpl.setCreditCardType(getCreditCardType());
 		subscriberDetailHistoryImpl.setCreditCardNumber(getCreditCardNumber());
 		subscriberDetailHistoryImpl.setCreditExpiration(getCreditExpiration());
-		subscriberDetailHistoryImpl.setEncryptedCreditHolderName(
-			getEncryptedCreditHolderName());
-		subscriberDetailHistoryImpl.setEncryptedCreditHolderAddress(
-			getEncryptedCreditHolderAddress());
-		subscriberDetailHistoryImpl.setEncryptedCreditHolderCity(
-			getEncryptedCreditHolderCity());
-		subscriberDetailHistoryImpl.setEncryptedCreditHolderState(
-			getEncryptedCreditHolderState());
-		subscriberDetailHistoryImpl.setEncryptedCreditHolderCountry(
-			getEncryptedCreditHolderCountry());
-		subscriberDetailHistoryImpl.setEncryptedCreditHolderCityZip(
-			getEncryptedCreditHolderCityZip());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo1(
-			getEncryptedCustomInfo1());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo2(
-			getEncryptedCustomInfo2());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo3(
-			getEncryptedCustomInfo3());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo4(
-			getEncryptedCustomInfo4());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo5(
-			getEncryptedCustomInfo5());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo6(
-			getEncryptedCustomInfo6());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo7(
-			getEncryptedCustomInfo7());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo8(
-			getEncryptedCustomInfo8());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo9(
-			getEncryptedCustomInfo9());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo10(
-			getEncryptedCustomInfo10());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo11(
-			getEncryptedCustomInfo11());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo12(
-			getEncryptedCustomInfo12());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo13(
-			getEncryptedCustomInfo13());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo14(
-			getEncryptedCustomInfo14());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo15(
-			getEncryptedCustomInfo15());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo16(
-			getEncryptedCustomInfo16());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo17(
-			getEncryptedCustomInfo17());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo18(
-			getEncryptedCustomInfo18());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo19(
-			getEncryptedCustomInfo19());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo20(
-			getEncryptedCustomInfo20());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo21(
-			getEncryptedCustomInfo21());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo22(
-			getEncryptedCustomInfo22());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo23(
-			getEncryptedCustomInfo23());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo24(
-			getEncryptedCustomInfo24());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo25(
-			getEncryptedCustomInfo25());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo26(
-			getEncryptedCustomInfo26());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo27(
-			getEncryptedCustomInfo27());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo28(
-			getEncryptedCustomInfo28());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo29(
-			getEncryptedCustomInfo29());
-		subscriberDetailHistoryImpl.setEncryptedCustomInfo30(
-			getEncryptedCustomInfo30());
+		subscriberDetailHistoryImpl.setCreditHolderName(getCreditHolderName());
+		subscriberDetailHistoryImpl.setCreditHolderAddress(
+			getCreditHolderAddress());
+		subscriberDetailHistoryImpl.setCreditHolderCity(getCreditHolderCity());
+		subscriberDetailHistoryImpl.setCreditHolderState(
+			getCreditHolderState());
+		subscriberDetailHistoryImpl.setCreditHolderCountry(
+			getCreditHolderCountry());
+		subscriberDetailHistoryImpl.setCreditHolderCityZip(
+			getCreditHolderCityZip());
+		subscriberDetailHistoryImpl.setCustomInfo1(getCustomInfo1());
+		subscriberDetailHistoryImpl.setCustomInfo2(getCustomInfo2());
+		subscriberDetailHistoryImpl.setCustomInfo3(getCustomInfo3());
+		subscriberDetailHistoryImpl.setCustomInfo4(getCustomInfo4());
+		subscriberDetailHistoryImpl.setCustomInfo5(getCustomInfo5());
+		subscriberDetailHistoryImpl.setCustomInfo6(getCustomInfo6());
+		subscriberDetailHistoryImpl.setCustomInfo7(getCustomInfo7());
+		subscriberDetailHistoryImpl.setCustomInfo8(getCustomInfo8());
+		subscriberDetailHistoryImpl.setCustomInfo9(getCustomInfo9());
+		subscriberDetailHistoryImpl.setCustomInfo10(getCustomInfo10());
+		subscriberDetailHistoryImpl.setCustomInfo11(getCustomInfo11());
+		subscriberDetailHistoryImpl.setCustomInfo12(getCustomInfo12());
+		subscriberDetailHistoryImpl.setCustomInfo13(getCustomInfo13());
+		subscriberDetailHistoryImpl.setCustomInfo14(getCustomInfo14());
+		subscriberDetailHistoryImpl.setCustomInfo15(getCustomInfo15());
+		subscriberDetailHistoryImpl.setCustomInfo16(getCustomInfo16());
+		subscriberDetailHistoryImpl.setCustomInfo17(getCustomInfo17());
+		subscriberDetailHistoryImpl.setCustomInfo18(getCustomInfo18());
+		subscriberDetailHistoryImpl.setCustomInfo19(getCustomInfo19());
+		subscriberDetailHistoryImpl.setCustomInfo20(getCustomInfo20());
+		subscriberDetailHistoryImpl.setCustomInfo21(getCustomInfo21());
+		subscriberDetailHistoryImpl.setCustomInfo22(getCustomInfo22());
+		subscriberDetailHistoryImpl.setCustomInfo23(getCustomInfo23());
+		subscriberDetailHistoryImpl.setCustomInfo24(getCustomInfo24());
+		subscriberDetailHistoryImpl.setCustomInfo25(getCustomInfo25());
+		subscriberDetailHistoryImpl.setCustomInfo26(getCustomInfo26());
+		subscriberDetailHistoryImpl.setCustomInfo27(getCustomInfo27());
+		subscriberDetailHistoryImpl.setCustomInfo28(getCustomInfo28());
+		subscriberDetailHistoryImpl.setCustomInfo29(getCustomInfo29());
+		subscriberDetailHistoryImpl.setCustomInfo30(getCustomInfo30());
 		subscriberDetailHistoryImpl.setComments(getComments());
 		subscriberDetailHistoryImpl.setOnExpireAction(getOnExpireAction());
 		subscriberDetailHistoryImpl.setNewUserBill(getNewUserBill());
@@ -2997,32 +3119,25 @@ public class SubscriberDetailHistoryModelImpl
 		subscriberDetailHistoryImpl.setAffiliateIndex(getAffiliateIndex());
 		subscriberDetailHistoryImpl.setPaymentMethod(getPaymentMethod());
 		subscriberDetailHistoryImpl.setToken(getToken());
-		subscriberDetailHistoryImpl.setEncryptedBankName(
-			getEncryptedBankName());
-		subscriberDetailHistoryImpl.setEncryptedBankAddress(
-			getEncryptedBankAddress());
-		subscriberDetailHistoryImpl.setEncryptedBankAccountName(
-			getEncryptedBankAccountName());
-		subscriberDetailHistoryImpl.setEncryptedBankAccountNumber(
-			getEncryptedBankAccountNumber());
+		subscriberDetailHistoryImpl.setBankName(getBankName());
+		subscriberDetailHistoryImpl.setBankAddress(getBankAddress());
+		subscriberDetailHistoryImpl.setBankAccountName(getBankAccountName());
+		subscriberDetailHistoryImpl.setBankAccountNumber(
+			getBankAccountNumber());
 		subscriberDetailHistoryImpl.setTransferCurrencyType(
 			getTransferCurrencyType());
 		subscriberDetailHistoryImpl.setNewPlanIndex(getNewPlanIndex());
 		subscriberDetailHistoryImpl.setLanguage(getLanguage());
 		subscriberDetailHistoryImpl.setPreferredCurrency(
 			getPreferredCurrency());
-		subscriberDetailHistoryImpl.setEncryptedUserCategory(
-			getEncryptedUserCategory());
+		subscriberDetailHistoryImpl.setUserCategory(getUserCategory());
 		subscriberDetailHistoryImpl.setUserIdentificationNo(
 			getUserIdentificationNo());
-		subscriberDetailHistoryImpl.setEncryptedMobile(getEncryptedMobile());
-		subscriberDetailHistoryImpl.setEncryptedSecurityQuestion(
-			getEncryptedSecurityQuestion());
-		subscriberDetailHistoryImpl.setEncryptedSecurityAnswer(
-			getEncryptedSecurityAnswer());
-		subscriberDetailHistoryImpl.setEncryptedFaxHome(getEncryptedFaxHome());
-		subscriberDetailHistoryImpl.setEncryptedSalutation(
-			getEncryptedSalutation());
+		subscriberDetailHistoryImpl.setMobile(getMobile());
+		subscriberDetailHistoryImpl.setSecurityQuestion(getSecurityQuestion());
+		subscriberDetailHistoryImpl.setSecurityAnswer(getSecurityAnswer());
+		subscriberDetailHistoryImpl.setFaxHome(getFaxHome());
+		subscriberDetailHistoryImpl.setSalutation(getSalutation());
 		subscriberDetailHistoryImpl.setDateOfBirth(getDateOfBirth());
 		subscriberDetailHistoryImpl.setUserFieldsUpdateFor(
 			getUserFieldsUpdateFor());
@@ -3035,6 +3150,14 @@ public class SubscriberDetailHistoryModelImpl
 		subscriberDetailHistoryImpl.setCustomDate3(getCustomDate3());
 		subscriberDetailHistoryImpl.setCustomDate4(getCustomDate4());
 		subscriberDetailHistoryImpl.setCustomDate5(getCustomDate5());
+		subscriberDetailHistoryImpl.setShippingaddress1(getShippingaddress1());
+		subscriberDetailHistoryImpl.setShippingaddress2(getShippingaddress2());
+		subscriberDetailHistoryImpl.setShippingcity(getShippingcity());
+		subscriberDetailHistoryImpl.setShippingstate(getShippingstate());
+		subscriberDetailHistoryImpl.setShippingcountry(getShippingcountry());
+		subscriberDetailHistoryImpl.setShippingzip(getShippingzip());
+		subscriberDetailHistoryImpl.setTags(getTags());
+		subscriberDetailHistoryImpl.setUserSubCategory(getUserSubCategory());
 
 		subscriberDetailHistoryImpl.resetOriginalValues();
 
@@ -3124,76 +3247,60 @@ public class SubscriberDetailHistoryModelImpl
 
 		subscriberDetailHistoryCacheModel.userIndex = getUserIndex();
 
-		subscriberDetailHistoryCacheModel.encryptedFirstName =
-			getEncryptedFirstName();
+		subscriberDetailHistoryCacheModel.firstName = getFirstName();
 
-		String encryptedFirstName =
-			subscriberDetailHistoryCacheModel.encryptedFirstName;
+		String firstName = subscriberDetailHistoryCacheModel.firstName;
 
-		if ((encryptedFirstName != null) &&
-			(encryptedFirstName.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedFirstName = null;
+		if ((firstName != null) && (firstName.length() == 0)) {
+			subscriberDetailHistoryCacheModel.firstName = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedMiddleName =
-			getEncryptedMiddleName();
+		subscriberDetailHistoryCacheModel.middleName = getMiddleName();
 
-		String encryptedMiddleName =
-			subscriberDetailHistoryCacheModel.encryptedMiddleName;
+		String middleName = subscriberDetailHistoryCacheModel.middleName;
 
-		if ((encryptedMiddleName != null) &&
-			(encryptedMiddleName.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedMiddleName = null;
+		if ((middleName != null) && (middleName.length() == 0)) {
+			subscriberDetailHistoryCacheModel.middleName = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedLastName =
-			getEncryptedLastName();
+		subscriberDetailHistoryCacheModel.lastName = getLastName();
 
-		String encryptedLastName =
-			subscriberDetailHistoryCacheModel.encryptedLastName;
+		String lastName = subscriberDetailHistoryCacheModel.lastName;
 
-		if ((encryptedLastName != null) && (encryptedLastName.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedLastName = null;
+		if ((lastName != null) && (lastName.length() == 0)) {
+			subscriberDetailHistoryCacheModel.lastName = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCompany =
-			getEncryptedCompany();
+		subscriberDetailHistoryCacheModel.company = getCompany();
 
-		String encryptedCompany =
-			subscriberDetailHistoryCacheModel.encryptedCompany;
+		String company = subscriberDetailHistoryCacheModel.company;
 
-		if ((encryptedCompany != null) && (encryptedCompany.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedCompany = null;
+		if ((company != null) && (company.length() == 0)) {
+			subscriberDetailHistoryCacheModel.company = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedAddress1 =
-			getEncryptedAddress1();
+		subscriberDetailHistoryCacheModel.address1 = getAddress1();
 
-		String encryptedAddress1 =
-			subscriberDetailHistoryCacheModel.encryptedAddress1;
+		String address1 = subscriberDetailHistoryCacheModel.address1;
 
-		if ((encryptedAddress1 != null) && (encryptedAddress1.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedAddress1 = null;
+		if ((address1 != null) && (address1.length() == 0)) {
+			subscriberDetailHistoryCacheModel.address1 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedAddress2 =
-			getEncryptedAddress2();
+		subscriberDetailHistoryCacheModel.address2 = getAddress2();
 
-		String encryptedAddress2 =
-			subscriberDetailHistoryCacheModel.encryptedAddress2;
+		String address2 = subscriberDetailHistoryCacheModel.address2;
 
-		if ((encryptedAddress2 != null) && (encryptedAddress2.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedAddress2 = null;
+		if ((address2 != null) && (address2.length() == 0)) {
+			subscriberDetailHistoryCacheModel.address2 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCity = getEncryptedCity();
+		subscriberDetailHistoryCacheModel.city = getCity();
 
-		String encryptedCity = subscriberDetailHistoryCacheModel.encryptedCity;
+		String city = subscriberDetailHistoryCacheModel.city;
 
-		if ((encryptedCity != null) && (encryptedCity.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedCity = null;
+		if ((city != null) && (city.length() == 0)) {
+			subscriberDetailHistoryCacheModel.city = null;
 		}
 
 		subscriberDetailHistoryCacheModel.state = getState();
@@ -3212,55 +3319,44 @@ public class SubscriberDetailHistoryModelImpl
 			subscriberDetailHistoryCacheModel.country = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedZip = getEncryptedZip();
+		subscriberDetailHistoryCacheModel.zip = getZip();
 
-		String encryptedZip = subscriberDetailHistoryCacheModel.encryptedZip;
+		String zip = subscriberDetailHistoryCacheModel.zip;
 
-		if ((encryptedZip != null) && (encryptedZip.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedZip = null;
+		if ((zip != null) && (zip.length() == 0)) {
+			subscriberDetailHistoryCacheModel.zip = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedPhoneHome =
-			getEncryptedPhoneHome();
+		subscriberDetailHistoryCacheModel.phoneHome = getPhoneHome();
 
-		String encryptedPhoneHome =
-			subscriberDetailHistoryCacheModel.encryptedPhoneHome;
+		String phoneHome = subscriberDetailHistoryCacheModel.phoneHome;
 
-		if ((encryptedPhoneHome != null) &&
-			(encryptedPhoneHome.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedPhoneHome = null;
+		if ((phoneHome != null) && (phoneHome.length() == 0)) {
+			subscriberDetailHistoryCacheModel.phoneHome = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedPhoneWork =
-			getEncryptedPhoneWork();
+		subscriberDetailHistoryCacheModel.phoneWork = getPhoneWork();
 
-		String encryptedPhoneWork =
-			subscriberDetailHistoryCacheModel.encryptedPhoneWork;
+		String phoneWork = subscriberDetailHistoryCacheModel.phoneWork;
 
-		if ((encryptedPhoneWork != null) &&
-			(encryptedPhoneWork.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedPhoneWork = null;
+		if ((phoneWork != null) && (phoneWork.length() == 0)) {
+			subscriberDetailHistoryCacheModel.phoneWork = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedPhoneFax =
-			getEncryptedPhoneFax();
+		subscriberDetailHistoryCacheModel.phoneFax = getPhoneFax();
 
-		String encryptedPhoneFax =
-			subscriberDetailHistoryCacheModel.encryptedPhoneFax;
+		String phoneFax = subscriberDetailHistoryCacheModel.phoneFax;
 
-		if ((encryptedPhoneFax != null) && (encryptedPhoneFax.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedPhoneFax = null;
+		if ((phoneFax != null) && (phoneFax.length() == 0)) {
+			subscriberDetailHistoryCacheModel.phoneFax = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedEmail = getEncryptedEmail();
+		subscriberDetailHistoryCacheModel.email = getEmail();
 
-		String encryptedEmail =
-			subscriberDetailHistoryCacheModel.encryptedEmail;
+		String email = subscriberDetailHistoryCacheModel.email;
 
-		if ((encryptedEmail != null) && (encryptedEmail.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedEmail = null;
+		if ((email != null) && (email.length() == 0)) {
+			subscriberDetailHistoryCacheModel.email = null;
 		}
 
 		Date createDate = getCreateDate();
@@ -3300,439 +3396,310 @@ public class SubscriberDetailHistoryModelImpl
 		subscriberDetailHistoryCacheModel.creditExpiration =
 			getCreditExpiration();
 
-		subscriberDetailHistoryCacheModel.encryptedCreditHolderName =
-			getEncryptedCreditHolderName();
+		subscriberDetailHistoryCacheModel.creditHolderName =
+			getCreditHolderName();
 
-		String encryptedCreditHolderName =
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderName;
+		String creditHolderName =
+			subscriberDetailHistoryCacheModel.creditHolderName;
 
-		if ((encryptedCreditHolderName != null) &&
-			(encryptedCreditHolderName.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderName = null;
+		if ((creditHolderName != null) && (creditHolderName.length() == 0)) {
+			subscriberDetailHistoryCacheModel.creditHolderName = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCreditHolderAddress =
-			getEncryptedCreditHolderAddress();
+		subscriberDetailHistoryCacheModel.creditHolderAddress =
+			getCreditHolderAddress();
 
-		String encryptedCreditHolderAddress =
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderAddress;
+		String creditHolderAddress =
+			subscriberDetailHistoryCacheModel.creditHolderAddress;
 
-		if ((encryptedCreditHolderAddress != null) &&
-			(encryptedCreditHolderAddress.length() == 0)) {
+		if ((creditHolderAddress != null) &&
+			(creditHolderAddress.length() == 0)) {
 
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderAddress =
-				null;
+			subscriberDetailHistoryCacheModel.creditHolderAddress = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCreditHolderCity =
-			getEncryptedCreditHolderCity();
+		subscriberDetailHistoryCacheModel.creditHolderCity =
+			getCreditHolderCity();
 
-		String encryptedCreditHolderCity =
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderCity;
+		String creditHolderCity =
+			subscriberDetailHistoryCacheModel.creditHolderCity;
 
-		if ((encryptedCreditHolderCity != null) &&
-			(encryptedCreditHolderCity.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderCity = null;
+		if ((creditHolderCity != null) && (creditHolderCity.length() == 0)) {
+			subscriberDetailHistoryCacheModel.creditHolderCity = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCreditHolderState =
-			getEncryptedCreditHolderState();
+		subscriberDetailHistoryCacheModel.creditHolderState =
+			getCreditHolderState();
 
-		String encryptedCreditHolderState =
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderState;
+		String creditHolderState =
+			subscriberDetailHistoryCacheModel.creditHolderState;
 
-		if ((encryptedCreditHolderState != null) &&
-			(encryptedCreditHolderState.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderState = null;
+		if ((creditHolderState != null) && (creditHolderState.length() == 0)) {
+			subscriberDetailHistoryCacheModel.creditHolderState = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCreditHolderCountry =
-			getEncryptedCreditHolderCountry();
+		subscriberDetailHistoryCacheModel.creditHolderCountry =
+			getCreditHolderCountry();
 
-		String encryptedCreditHolderCountry =
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderCountry;
+		String creditHolderCountry =
+			subscriberDetailHistoryCacheModel.creditHolderCountry;
 
-		if ((encryptedCreditHolderCountry != null) &&
-			(encryptedCreditHolderCountry.length() == 0)) {
+		if ((creditHolderCountry != null) &&
+			(creditHolderCountry.length() == 0)) {
 
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderCountry =
-				null;
+			subscriberDetailHistoryCacheModel.creditHolderCountry = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCreditHolderCityZip =
-			getEncryptedCreditHolderCityZip();
+		subscriberDetailHistoryCacheModel.creditHolderCityZip =
+			getCreditHolderCityZip();
 
-		String encryptedCreditHolderCityZip =
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderCityZip;
+		String creditHolderCityZip =
+			subscriberDetailHistoryCacheModel.creditHolderCityZip;
 
-		if ((encryptedCreditHolderCityZip != null) &&
-			(encryptedCreditHolderCityZip.length() == 0)) {
+		if ((creditHolderCityZip != null) &&
+			(creditHolderCityZip.length() == 0)) {
 
-			subscriberDetailHistoryCacheModel.encryptedCreditHolderCityZip =
-				null;
+			subscriberDetailHistoryCacheModel.creditHolderCityZip = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo1 =
-			getEncryptedCustomInfo1();
+		subscriberDetailHistoryCacheModel.customInfo1 = getCustomInfo1();
 
-		String encryptedCustomInfo1 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo1;
+		String customInfo1 = subscriberDetailHistoryCacheModel.customInfo1;
 
-		if ((encryptedCustomInfo1 != null) &&
-			(encryptedCustomInfo1.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo1 = null;
+		if ((customInfo1 != null) && (customInfo1.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo1 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo2 =
-			getEncryptedCustomInfo2();
+		subscriberDetailHistoryCacheModel.customInfo2 = getCustomInfo2();
 
-		String encryptedCustomInfo2 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo2;
+		String customInfo2 = subscriberDetailHistoryCacheModel.customInfo2;
 
-		if ((encryptedCustomInfo2 != null) &&
-			(encryptedCustomInfo2.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo2 = null;
+		if ((customInfo2 != null) && (customInfo2.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo2 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo3 =
-			getEncryptedCustomInfo3();
+		subscriberDetailHistoryCacheModel.customInfo3 = getCustomInfo3();
 
-		String encryptedCustomInfo3 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo3;
+		String customInfo3 = subscriberDetailHistoryCacheModel.customInfo3;
 
-		if ((encryptedCustomInfo3 != null) &&
-			(encryptedCustomInfo3.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo3 = null;
+		if ((customInfo3 != null) && (customInfo3.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo3 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo4 =
-			getEncryptedCustomInfo4();
+		subscriberDetailHistoryCacheModel.customInfo4 = getCustomInfo4();
 
-		String encryptedCustomInfo4 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo4;
+		String customInfo4 = subscriberDetailHistoryCacheModel.customInfo4;
 
-		if ((encryptedCustomInfo4 != null) &&
-			(encryptedCustomInfo4.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo4 = null;
+		if ((customInfo4 != null) && (customInfo4.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo4 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo5 =
-			getEncryptedCustomInfo5();
+		subscriberDetailHistoryCacheModel.customInfo5 = getCustomInfo5();
 
-		String encryptedCustomInfo5 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo5;
+		String customInfo5 = subscriberDetailHistoryCacheModel.customInfo5;
 
-		if ((encryptedCustomInfo5 != null) &&
-			(encryptedCustomInfo5.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo5 = null;
+		if ((customInfo5 != null) && (customInfo5.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo5 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo6 =
-			getEncryptedCustomInfo6();
+		subscriberDetailHistoryCacheModel.customInfo6 = getCustomInfo6();
 
-		String encryptedCustomInfo6 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo6;
+		String customInfo6 = subscriberDetailHistoryCacheModel.customInfo6;
 
-		if ((encryptedCustomInfo6 != null) &&
-			(encryptedCustomInfo6.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo6 = null;
+		if ((customInfo6 != null) && (customInfo6.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo6 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo7 =
-			getEncryptedCustomInfo7();
+		subscriberDetailHistoryCacheModel.customInfo7 = getCustomInfo7();
 
-		String encryptedCustomInfo7 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo7;
+		String customInfo7 = subscriberDetailHistoryCacheModel.customInfo7;
 
-		if ((encryptedCustomInfo7 != null) &&
-			(encryptedCustomInfo7.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo7 = null;
+		if ((customInfo7 != null) && (customInfo7.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo7 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo8 =
-			getEncryptedCustomInfo8();
+		subscriberDetailHistoryCacheModel.customInfo8 = getCustomInfo8();
 
-		String encryptedCustomInfo8 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo8;
+		String customInfo8 = subscriberDetailHistoryCacheModel.customInfo8;
 
-		if ((encryptedCustomInfo8 != null) &&
-			(encryptedCustomInfo8.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo8 = null;
+		if ((customInfo8 != null) && (customInfo8.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo8 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo9 =
-			getEncryptedCustomInfo9();
+		subscriberDetailHistoryCacheModel.customInfo9 = getCustomInfo9();
 
-		String encryptedCustomInfo9 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo9;
+		String customInfo9 = subscriberDetailHistoryCacheModel.customInfo9;
 
-		if ((encryptedCustomInfo9 != null) &&
-			(encryptedCustomInfo9.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo9 = null;
+		if ((customInfo9 != null) && (customInfo9.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo9 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo10 =
-			getEncryptedCustomInfo10();
+		subscriberDetailHistoryCacheModel.customInfo10 = getCustomInfo10();
 
-		String encryptedCustomInfo10 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo10;
+		String customInfo10 = subscriberDetailHistoryCacheModel.customInfo10;
 
-		if ((encryptedCustomInfo10 != null) &&
-			(encryptedCustomInfo10.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo10 = null;
+		if ((customInfo10 != null) && (customInfo10.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo10 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo11 =
-			getEncryptedCustomInfo11();
+		subscriberDetailHistoryCacheModel.customInfo11 = getCustomInfo11();
 
-		String encryptedCustomInfo11 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo11;
+		String customInfo11 = subscriberDetailHistoryCacheModel.customInfo11;
 
-		if ((encryptedCustomInfo11 != null) &&
-			(encryptedCustomInfo11.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo11 = null;
+		if ((customInfo11 != null) && (customInfo11.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo11 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo12 =
-			getEncryptedCustomInfo12();
+		subscriberDetailHistoryCacheModel.customInfo12 = getCustomInfo12();
 
-		String encryptedCustomInfo12 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo12;
+		String customInfo12 = subscriberDetailHistoryCacheModel.customInfo12;
 
-		if ((encryptedCustomInfo12 != null) &&
-			(encryptedCustomInfo12.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo12 = null;
+		if ((customInfo12 != null) && (customInfo12.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo12 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo13 =
-			getEncryptedCustomInfo13();
+		subscriberDetailHistoryCacheModel.customInfo13 = getCustomInfo13();
 
-		String encryptedCustomInfo13 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo13;
+		String customInfo13 = subscriberDetailHistoryCacheModel.customInfo13;
 
-		if ((encryptedCustomInfo13 != null) &&
-			(encryptedCustomInfo13.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo13 = null;
+		if ((customInfo13 != null) && (customInfo13.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo13 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo14 =
-			getEncryptedCustomInfo14();
+		subscriberDetailHistoryCacheModel.customInfo14 = getCustomInfo14();
 
-		String encryptedCustomInfo14 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo14;
+		String customInfo14 = subscriberDetailHistoryCacheModel.customInfo14;
 
-		if ((encryptedCustomInfo14 != null) &&
-			(encryptedCustomInfo14.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo14 = null;
+		if ((customInfo14 != null) && (customInfo14.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo14 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo15 =
-			getEncryptedCustomInfo15();
+		subscriberDetailHistoryCacheModel.customInfo15 = getCustomInfo15();
 
-		String encryptedCustomInfo15 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo15;
+		String customInfo15 = subscriberDetailHistoryCacheModel.customInfo15;
 
-		if ((encryptedCustomInfo15 != null) &&
-			(encryptedCustomInfo15.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo15 = null;
+		if ((customInfo15 != null) && (customInfo15.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo15 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo16 =
-			getEncryptedCustomInfo16();
+		subscriberDetailHistoryCacheModel.customInfo16 = getCustomInfo16();
 
-		String encryptedCustomInfo16 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo16;
+		String customInfo16 = subscriberDetailHistoryCacheModel.customInfo16;
 
-		if ((encryptedCustomInfo16 != null) &&
-			(encryptedCustomInfo16.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo16 = null;
+		if ((customInfo16 != null) && (customInfo16.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo16 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo17 =
-			getEncryptedCustomInfo17();
+		subscriberDetailHistoryCacheModel.customInfo17 = getCustomInfo17();
 
-		String encryptedCustomInfo17 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo17;
+		String customInfo17 = subscriberDetailHistoryCacheModel.customInfo17;
 
-		if ((encryptedCustomInfo17 != null) &&
-			(encryptedCustomInfo17.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo17 = null;
+		if ((customInfo17 != null) && (customInfo17.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo17 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo18 =
-			getEncryptedCustomInfo18();
+		subscriberDetailHistoryCacheModel.customInfo18 = getCustomInfo18();
 
-		String encryptedCustomInfo18 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo18;
+		String customInfo18 = subscriberDetailHistoryCacheModel.customInfo18;
 
-		if ((encryptedCustomInfo18 != null) &&
-			(encryptedCustomInfo18.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo18 = null;
+		if ((customInfo18 != null) && (customInfo18.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo18 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo19 =
-			getEncryptedCustomInfo19();
+		subscriberDetailHistoryCacheModel.customInfo19 = getCustomInfo19();
 
-		String encryptedCustomInfo19 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo19;
+		String customInfo19 = subscriberDetailHistoryCacheModel.customInfo19;
 
-		if ((encryptedCustomInfo19 != null) &&
-			(encryptedCustomInfo19.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo19 = null;
+		if ((customInfo19 != null) && (customInfo19.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo19 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo20 =
-			getEncryptedCustomInfo20();
+		subscriberDetailHistoryCacheModel.customInfo20 = getCustomInfo20();
 
-		String encryptedCustomInfo20 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo20;
+		String customInfo20 = subscriberDetailHistoryCacheModel.customInfo20;
 
-		if ((encryptedCustomInfo20 != null) &&
-			(encryptedCustomInfo20.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo20 = null;
+		if ((customInfo20 != null) && (customInfo20.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo20 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo21 =
-			getEncryptedCustomInfo21();
+		subscriberDetailHistoryCacheModel.customInfo21 = getCustomInfo21();
 
-		String encryptedCustomInfo21 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo21;
+		String customInfo21 = subscriberDetailHistoryCacheModel.customInfo21;
 
-		if ((encryptedCustomInfo21 != null) &&
-			(encryptedCustomInfo21.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo21 = null;
+		if ((customInfo21 != null) && (customInfo21.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo21 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo22 =
-			getEncryptedCustomInfo22();
+		subscriberDetailHistoryCacheModel.customInfo22 = getCustomInfo22();
 
-		String encryptedCustomInfo22 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo22;
+		String customInfo22 = subscriberDetailHistoryCacheModel.customInfo22;
 
-		if ((encryptedCustomInfo22 != null) &&
-			(encryptedCustomInfo22.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo22 = null;
+		if ((customInfo22 != null) && (customInfo22.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo22 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo23 =
-			getEncryptedCustomInfo23();
+		subscriberDetailHistoryCacheModel.customInfo23 = getCustomInfo23();
 
-		String encryptedCustomInfo23 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo23;
+		String customInfo23 = subscriberDetailHistoryCacheModel.customInfo23;
 
-		if ((encryptedCustomInfo23 != null) &&
-			(encryptedCustomInfo23.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo23 = null;
+		if ((customInfo23 != null) && (customInfo23.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo23 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo24 =
-			getEncryptedCustomInfo24();
+		subscriberDetailHistoryCacheModel.customInfo24 = getCustomInfo24();
 
-		String encryptedCustomInfo24 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo24;
+		String customInfo24 = subscriberDetailHistoryCacheModel.customInfo24;
 
-		if ((encryptedCustomInfo24 != null) &&
-			(encryptedCustomInfo24.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo24 = null;
+		if ((customInfo24 != null) && (customInfo24.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo24 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo25 =
-			getEncryptedCustomInfo25();
+		subscriberDetailHistoryCacheModel.customInfo25 = getCustomInfo25();
 
-		String encryptedCustomInfo25 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo25;
+		String customInfo25 = subscriberDetailHistoryCacheModel.customInfo25;
 
-		if ((encryptedCustomInfo25 != null) &&
-			(encryptedCustomInfo25.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo25 = null;
+		if ((customInfo25 != null) && (customInfo25.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo25 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo26 =
-			getEncryptedCustomInfo26();
+		subscriberDetailHistoryCacheModel.customInfo26 = getCustomInfo26();
 
-		String encryptedCustomInfo26 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo26;
+		String customInfo26 = subscriberDetailHistoryCacheModel.customInfo26;
 
-		if ((encryptedCustomInfo26 != null) &&
-			(encryptedCustomInfo26.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo26 = null;
+		if ((customInfo26 != null) && (customInfo26.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo26 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo27 =
-			getEncryptedCustomInfo27();
+		subscriberDetailHistoryCacheModel.customInfo27 = getCustomInfo27();
 
-		String encryptedCustomInfo27 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo27;
+		String customInfo27 = subscriberDetailHistoryCacheModel.customInfo27;
 
-		if ((encryptedCustomInfo27 != null) &&
-			(encryptedCustomInfo27.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo27 = null;
+		if ((customInfo27 != null) && (customInfo27.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo27 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo28 =
-			getEncryptedCustomInfo28();
+		subscriberDetailHistoryCacheModel.customInfo28 = getCustomInfo28();
 
-		String encryptedCustomInfo28 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo28;
+		String customInfo28 = subscriberDetailHistoryCacheModel.customInfo28;
 
-		if ((encryptedCustomInfo28 != null) &&
-			(encryptedCustomInfo28.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo28 = null;
+		if ((customInfo28 != null) && (customInfo28.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo28 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo29 =
-			getEncryptedCustomInfo29();
+		subscriberDetailHistoryCacheModel.customInfo29 = getCustomInfo29();
 
-		String encryptedCustomInfo29 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo29;
+		String customInfo29 = subscriberDetailHistoryCacheModel.customInfo29;
 
-		if ((encryptedCustomInfo29 != null) &&
-			(encryptedCustomInfo29.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo29 = null;
+		if ((customInfo29 != null) && (customInfo29.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo29 = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedCustomInfo30 =
-			getEncryptedCustomInfo30();
+		subscriberDetailHistoryCacheModel.customInfo30 = getCustomInfo30();
 
-		String encryptedCustomInfo30 =
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo30;
+		String customInfo30 = subscriberDetailHistoryCacheModel.customInfo30;
 
-		if ((encryptedCustomInfo30 != null) &&
-			(encryptedCustomInfo30.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedCustomInfo30 = null;
+		if ((customInfo30 != null) && (customInfo30.length() == 0)) {
+			subscriberDetailHistoryCacheModel.customInfo30 = null;
 		}
 
 		subscriberDetailHistoryCacheModel.comments = getComments();
@@ -3767,50 +3734,40 @@ public class SubscriberDetailHistoryModelImpl
 			subscriberDetailHistoryCacheModel.token = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedBankName =
-			getEncryptedBankName();
+		subscriberDetailHistoryCacheModel.bankName = getBankName();
 
-		String encryptedBankName =
-			subscriberDetailHistoryCacheModel.encryptedBankName;
+		String bankName = subscriberDetailHistoryCacheModel.bankName;
 
-		if ((encryptedBankName != null) && (encryptedBankName.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedBankName = null;
+		if ((bankName != null) && (bankName.length() == 0)) {
+			subscriberDetailHistoryCacheModel.bankName = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedBankAddress =
-			getEncryptedBankAddress();
+		subscriberDetailHistoryCacheModel.bankAddress = getBankAddress();
 
-		String encryptedBankAddress =
-			subscriberDetailHistoryCacheModel.encryptedBankAddress;
+		String bankAddress = subscriberDetailHistoryCacheModel.bankAddress;
 
-		if ((encryptedBankAddress != null) &&
-			(encryptedBankAddress.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedBankAddress = null;
+		if ((bankAddress != null) && (bankAddress.length() == 0)) {
+			subscriberDetailHistoryCacheModel.bankAddress = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedBankAccountName =
-			getEncryptedBankAccountName();
+		subscriberDetailHistoryCacheModel.bankAccountName =
+			getBankAccountName();
 
-		String encryptedBankAccountName =
-			subscriberDetailHistoryCacheModel.encryptedBankAccountName;
+		String bankAccountName =
+			subscriberDetailHistoryCacheModel.bankAccountName;
 
-		if ((encryptedBankAccountName != null) &&
-			(encryptedBankAccountName.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedBankAccountName = null;
+		if ((bankAccountName != null) && (bankAccountName.length() == 0)) {
+			subscriberDetailHistoryCacheModel.bankAccountName = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedBankAccountNumber =
-			getEncryptedBankAccountNumber();
+		subscriberDetailHistoryCacheModel.bankAccountNumber =
+			getBankAccountNumber();
 
-		String encryptedBankAccountNumber =
-			subscriberDetailHistoryCacheModel.encryptedBankAccountNumber;
+		String bankAccountNumber =
+			subscriberDetailHistoryCacheModel.bankAccountNumber;
 
-		if ((encryptedBankAccountNumber != null) &&
-			(encryptedBankAccountNumber.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedBankAccountNumber = null;
+		if ((bankAccountNumber != null) && (bankAccountNumber.length() == 0)) {
+			subscriberDetailHistoryCacheModel.bankAccountNumber = null;
 		}
 
 		subscriberDetailHistoryCacheModel.transferCurrencyType =
@@ -3845,16 +3802,12 @@ public class SubscriberDetailHistoryModelImpl
 			subscriberDetailHistoryCacheModel.preferredCurrency = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedUserCategory =
-			getEncryptedUserCategory();
+		subscriberDetailHistoryCacheModel.userCategory = getUserCategory();
 
-		String encryptedUserCategory =
-			subscriberDetailHistoryCacheModel.encryptedUserCategory;
+		String userCategory = subscriberDetailHistoryCacheModel.userCategory;
 
-		if ((encryptedUserCategory != null) &&
-			(encryptedUserCategory.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedUserCategory = null;
+		if ((userCategory != null) && (userCategory.length() == 0)) {
+			subscriberDetailHistoryCacheModel.userCategory = null;
 		}
 
 		subscriberDetailHistoryCacheModel.userIdentificationNo =
@@ -3869,60 +3822,47 @@ public class SubscriberDetailHistoryModelImpl
 			subscriberDetailHistoryCacheModel.userIdentificationNo = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedMobile =
-			getEncryptedMobile();
+		subscriberDetailHistoryCacheModel.mobile = getMobile();
 
-		String encryptedMobile =
-			subscriberDetailHistoryCacheModel.encryptedMobile;
+		String mobile = subscriberDetailHistoryCacheModel.mobile;
 
-		if ((encryptedMobile != null) && (encryptedMobile.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedMobile = null;
+		if ((mobile != null) && (mobile.length() == 0)) {
+			subscriberDetailHistoryCacheModel.mobile = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedSecurityQuestion =
-			getEncryptedSecurityQuestion();
+		subscriberDetailHistoryCacheModel.securityQuestion =
+			getSecurityQuestion();
 
-		String encryptedSecurityQuestion =
-			subscriberDetailHistoryCacheModel.encryptedSecurityQuestion;
+		String securityQuestion =
+			subscriberDetailHistoryCacheModel.securityQuestion;
 
-		if ((encryptedSecurityQuestion != null) &&
-			(encryptedSecurityQuestion.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedSecurityQuestion = null;
+		if ((securityQuestion != null) && (securityQuestion.length() == 0)) {
+			subscriberDetailHistoryCacheModel.securityQuestion = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedSecurityAnswer =
-			getEncryptedSecurityAnswer();
+		subscriberDetailHistoryCacheModel.securityAnswer = getSecurityAnswer();
 
-		String encryptedSecurityAnswer =
-			subscriberDetailHistoryCacheModel.encryptedSecurityAnswer;
+		String securityAnswer =
+			subscriberDetailHistoryCacheModel.securityAnswer;
 
-		if ((encryptedSecurityAnswer != null) &&
-			(encryptedSecurityAnswer.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedSecurityAnswer = null;
+		if ((securityAnswer != null) && (securityAnswer.length() == 0)) {
+			subscriberDetailHistoryCacheModel.securityAnswer = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedFaxHome =
-			getEncryptedFaxHome();
+		subscriberDetailHistoryCacheModel.faxHome = getFaxHome();
 
-		String encryptedFaxHome =
-			subscriberDetailHistoryCacheModel.encryptedFaxHome;
+		String faxHome = subscriberDetailHistoryCacheModel.faxHome;
 
-		if ((encryptedFaxHome != null) && (encryptedFaxHome.length() == 0)) {
-			subscriberDetailHistoryCacheModel.encryptedFaxHome = null;
+		if ((faxHome != null) && (faxHome.length() == 0)) {
+			subscriberDetailHistoryCacheModel.faxHome = null;
 		}
 
-		subscriberDetailHistoryCacheModel.encryptedSalutation =
-			getEncryptedSalutation();
+		subscriberDetailHistoryCacheModel.salutation = getSalutation();
 
-		String encryptedSalutation =
-			subscriberDetailHistoryCacheModel.encryptedSalutation;
+		String salutation = subscriberDetailHistoryCacheModel.salutation;
 
-		if ((encryptedSalutation != null) &&
-			(encryptedSalutation.length() == 0)) {
-
-			subscriberDetailHistoryCacheModel.encryptedSalutation = null;
+		if ((salutation != null) && (salutation.length() == 0)) {
+			subscriberDetailHistoryCacheModel.salutation = null;
 		}
 
 		Date dateOfBirth = getDateOfBirth();
@@ -4011,6 +3951,78 @@ public class SubscriberDetailHistoryModelImpl
 			subscriberDetailHistoryCacheModel.customDate5 = Long.MIN_VALUE;
 		}
 
+		subscriberDetailHistoryCacheModel.shippingaddress1 =
+			getShippingaddress1();
+
+		String shippingaddress1 =
+			subscriberDetailHistoryCacheModel.shippingaddress1;
+
+		if ((shippingaddress1 != null) && (shippingaddress1.length() == 0)) {
+			subscriberDetailHistoryCacheModel.shippingaddress1 = null;
+		}
+
+		subscriberDetailHistoryCacheModel.shippingaddress2 =
+			getShippingaddress2();
+
+		String shippingaddress2 =
+			subscriberDetailHistoryCacheModel.shippingaddress2;
+
+		if ((shippingaddress2 != null) && (shippingaddress2.length() == 0)) {
+			subscriberDetailHistoryCacheModel.shippingaddress2 = null;
+		}
+
+		subscriberDetailHistoryCacheModel.shippingcity = getShippingcity();
+
+		String shippingcity = subscriberDetailHistoryCacheModel.shippingcity;
+
+		if ((shippingcity != null) && (shippingcity.length() == 0)) {
+			subscriberDetailHistoryCacheModel.shippingcity = null;
+		}
+
+		subscriberDetailHistoryCacheModel.shippingstate = getShippingstate();
+
+		String shippingstate = subscriberDetailHistoryCacheModel.shippingstate;
+
+		if ((shippingstate != null) && (shippingstate.length() == 0)) {
+			subscriberDetailHistoryCacheModel.shippingstate = null;
+		}
+
+		subscriberDetailHistoryCacheModel.shippingcountry =
+			getShippingcountry();
+
+		String shippingcountry =
+			subscriberDetailHistoryCacheModel.shippingcountry;
+
+		if ((shippingcountry != null) && (shippingcountry.length() == 0)) {
+			subscriberDetailHistoryCacheModel.shippingcountry = null;
+		}
+
+		subscriberDetailHistoryCacheModel.shippingzip = getShippingzip();
+
+		String shippingzip = subscriberDetailHistoryCacheModel.shippingzip;
+
+		if ((shippingzip != null) && (shippingzip.length() == 0)) {
+			subscriberDetailHistoryCacheModel.shippingzip = null;
+		}
+
+		subscriberDetailHistoryCacheModel.tags = getTags();
+
+		String tags = subscriberDetailHistoryCacheModel.tags;
+
+		if ((tags != null) && (tags.length() == 0)) {
+			subscriberDetailHistoryCacheModel.tags = null;
+		}
+
+		subscriberDetailHistoryCacheModel.userSubCategory =
+			getUserSubCategory();
+
+		String userSubCategory =
+			subscriberDetailHistoryCacheModel.userSubCategory;
+
+		if ((userSubCategory != null) && (userSubCategory.length() == 0)) {
+			subscriberDetailHistoryCacheModel.userSubCategory = null;
+		}
+
 		return subscriberDetailHistoryCacheModel;
 	}
 
@@ -4090,20 +4102,20 @@ public class SubscriberDetailHistoryModelImpl
 
 	private Date _historyDate;
 	private long _userIndex;
-	private String _encryptedFirstName;
-	private String _encryptedMiddleName;
-	private String _encryptedLastName;
-	private String _encryptedCompany;
-	private String _encryptedAddress1;
-	private String _encryptedAddress2;
-	private String _encryptedCity;
+	private String _firstName;
+	private String _middleName;
+	private String _lastName;
+	private String _company;
+	private String _address1;
+	private String _address2;
+	private String _city;
 	private String _state;
 	private String _country;
-	private String _encryptedZip;
-	private String _encryptedPhoneHome;
-	private String _encryptedPhoneWork;
-	private String _encryptedPhoneFax;
-	private String _encryptedEmail;
+	private String _zip;
+	private String _phoneHome;
+	private String _phoneWork;
+	private String _phoneFax;
+	private String _email;
 	private Date _createDate;
 	private Date _lastModify;
 	private int _newUser;
@@ -4111,42 +4123,42 @@ public class SubscriberDetailHistoryModelImpl
 	private int _creditCardType;
 	private String _creditCardNumber;
 	private int _creditExpiration;
-	private String _encryptedCreditHolderName;
-	private String _encryptedCreditHolderAddress;
-	private String _encryptedCreditHolderCity;
-	private String _encryptedCreditHolderState;
-	private String _encryptedCreditHolderCountry;
-	private String _encryptedCreditHolderCityZip;
-	private String _encryptedCustomInfo1;
-	private String _encryptedCustomInfo2;
-	private String _encryptedCustomInfo3;
-	private String _encryptedCustomInfo4;
-	private String _encryptedCustomInfo5;
-	private String _encryptedCustomInfo6;
-	private String _encryptedCustomInfo7;
-	private String _encryptedCustomInfo8;
-	private String _encryptedCustomInfo9;
-	private String _encryptedCustomInfo10;
-	private String _encryptedCustomInfo11;
-	private String _encryptedCustomInfo12;
-	private String _encryptedCustomInfo13;
-	private String _encryptedCustomInfo14;
-	private String _encryptedCustomInfo15;
-	private String _encryptedCustomInfo16;
-	private String _encryptedCustomInfo17;
-	private String _encryptedCustomInfo18;
-	private String _encryptedCustomInfo19;
-	private String _encryptedCustomInfo20;
-	private String _encryptedCustomInfo21;
-	private String _encryptedCustomInfo22;
-	private String _encryptedCustomInfo23;
-	private String _encryptedCustomInfo24;
-	private String _encryptedCustomInfo25;
-	private String _encryptedCustomInfo26;
-	private String _encryptedCustomInfo27;
-	private String _encryptedCustomInfo28;
-	private String _encryptedCustomInfo29;
-	private String _encryptedCustomInfo30;
+	private String _creditHolderName;
+	private String _creditHolderAddress;
+	private String _creditHolderCity;
+	private String _creditHolderState;
+	private String _creditHolderCountry;
+	private String _creditHolderCityZip;
+	private String _customInfo1;
+	private String _customInfo2;
+	private String _customInfo3;
+	private String _customInfo4;
+	private String _customInfo5;
+	private String _customInfo6;
+	private String _customInfo7;
+	private String _customInfo8;
+	private String _customInfo9;
+	private String _customInfo10;
+	private String _customInfo11;
+	private String _customInfo12;
+	private String _customInfo13;
+	private String _customInfo14;
+	private String _customInfo15;
+	private String _customInfo16;
+	private String _customInfo17;
+	private String _customInfo18;
+	private String _customInfo19;
+	private String _customInfo20;
+	private String _customInfo21;
+	private String _customInfo22;
+	private String _customInfo23;
+	private String _customInfo24;
+	private String _customInfo25;
+	private String _customInfo26;
+	private String _customInfo27;
+	private String _customInfo28;
+	private String _customInfo29;
+	private String _customInfo30;
 	private String _comments;
 	private int _onExpireAction;
 	private int _newUserBill;
@@ -4155,21 +4167,21 @@ public class SubscriberDetailHistoryModelImpl
 	private int _affiliateIndex;
 	private int _paymentMethod;
 	private String _token;
-	private String _encryptedBankName;
-	private String _encryptedBankAddress;
-	private String _encryptedBankAccountName;
-	private String _encryptedBankAccountNumber;
+	private String _bankName;
+	private String _bankAddress;
+	private String _bankAccountName;
+	private String _bankAccountNumber;
 	private String _transferCurrencyType;
 	private int _newPlanIndex;
 	private String _language;
 	private String _preferredCurrency;
-	private String _encryptedUserCategory;
+	private String _userCategory;
 	private String _userIdentificationNo;
-	private String _encryptedMobile;
-	private String _encryptedSecurityQuestion;
-	private String _encryptedSecurityAnswer;
-	private String _encryptedFaxHome;
-	private String _encryptedSalutation;
+	private String _mobile;
+	private String _securityQuestion;
+	private String _securityAnswer;
+	private String _faxHome;
+	private String _salutation;
 	private Date _dateOfBirth;
 	private String _userFieldsUpdateFor;
 	private Date _lastselfcarelogin;
@@ -4179,6 +4191,14 @@ public class SubscriberDetailHistoryModelImpl
 	private Date _customDate3;
 	private Date _customDate4;
 	private Date _customDate5;
+	private String _shippingaddress1;
+	private String _shippingaddress2;
+	private String _shippingcity;
+	private String _shippingstate;
+	private String _shippingcountry;
+	private String _shippingzip;
+	private String _tags;
+	private String _userSubCategory;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -4211,20 +4231,20 @@ public class SubscriberDetailHistoryModelImpl
 
 		_columnOriginalValues.put("HistoryDate", _historyDate);
 		_columnOriginalValues.put("UserIndex", _userIndex);
-		_columnOriginalValues.put("Firstname", _encryptedFirstName);
-		_columnOriginalValues.put("MiddleName", _encryptedMiddleName);
-		_columnOriginalValues.put("LastName", _encryptedLastName);
-		_columnOriginalValues.put("Company", _encryptedCompany);
-		_columnOriginalValues.put("Address1", _encryptedAddress1);
-		_columnOriginalValues.put("Address2", _encryptedAddress2);
-		_columnOriginalValues.put("City", _encryptedCity);
+		_columnOriginalValues.put("Firstname", _firstName);
+		_columnOriginalValues.put("MiddleName", _middleName);
+		_columnOriginalValues.put("LastName", _lastName);
+		_columnOriginalValues.put("Company", _company);
+		_columnOriginalValues.put("Address1", _address1);
+		_columnOriginalValues.put("Address2", _address2);
+		_columnOriginalValues.put("City", _city);
 		_columnOriginalValues.put("State", _state);
 		_columnOriginalValues.put("Country", _country);
-		_columnOriginalValues.put("Zip", _encryptedZip);
-		_columnOriginalValues.put("PhoneHome", _encryptedPhoneHome);
-		_columnOriginalValues.put("PhoneWork", _encryptedPhoneWork);
-		_columnOriginalValues.put("PhoneFax", _encryptedPhoneFax);
-		_columnOriginalValues.put("Email", _encryptedEmail);
+		_columnOriginalValues.put("Zip", _zip);
+		_columnOriginalValues.put("PhoneHome", _phoneHome);
+		_columnOriginalValues.put("PhoneWork", _phoneWork);
+		_columnOriginalValues.put("PhoneFax", _phoneFax);
+		_columnOriginalValues.put("Email", _email);
 		_columnOriginalValues.put("CreateDate", _createDate);
 		_columnOriginalValues.put("LastModify", _lastModify);
 		_columnOriginalValues.put("NewUser", _newUser);
@@ -4232,48 +4252,42 @@ public class SubscriberDetailHistoryModelImpl
 		_columnOriginalValues.put("CreditCardType", _creditCardType);
 		_columnOriginalValues.put("CreditCardNumber", _creditCardNumber);
 		_columnOriginalValues.put("CreditExpiration", _creditExpiration);
-		_columnOriginalValues.put(
-			"CreditHolderName", _encryptedCreditHolderName);
-		_columnOriginalValues.put(
-			"CreditHolderAddress", _encryptedCreditHolderAddress);
-		_columnOriginalValues.put(
-			"CreditHolderCity", _encryptedCreditHolderCity);
-		_columnOriginalValues.put(
-			"CreditHolderState", _encryptedCreditHolderState);
-		_columnOriginalValues.put(
-			"CreditHolderCountry", _encryptedCreditHolderCountry);
-		_columnOriginalValues.put(
-			"CreditHolderCityZip", _encryptedCreditHolderCityZip);
-		_columnOriginalValues.put("CustomInfo1", _encryptedCustomInfo1);
-		_columnOriginalValues.put("CustomInfo2", _encryptedCustomInfo2);
-		_columnOriginalValues.put("CustomInfo3", _encryptedCustomInfo3);
-		_columnOriginalValues.put("CustomInfo4", _encryptedCustomInfo4);
-		_columnOriginalValues.put("CustomInfo5", _encryptedCustomInfo5);
-		_columnOriginalValues.put("CustomInfo6", _encryptedCustomInfo6);
-		_columnOriginalValues.put("CustomInfo7", _encryptedCustomInfo7);
-		_columnOriginalValues.put("CustomInfo8", _encryptedCustomInfo8);
-		_columnOriginalValues.put("CustomInfo9", _encryptedCustomInfo9);
-		_columnOriginalValues.put("CustomInfo10", _encryptedCustomInfo10);
-		_columnOriginalValues.put("CustomInfo11", _encryptedCustomInfo11);
-		_columnOriginalValues.put("CustomInfo12", _encryptedCustomInfo12);
-		_columnOriginalValues.put("CustomInfo13", _encryptedCustomInfo13);
-		_columnOriginalValues.put("CustomInfo14", _encryptedCustomInfo14);
-		_columnOriginalValues.put("CustomInfo15", _encryptedCustomInfo15);
-		_columnOriginalValues.put("CustomInfo16", _encryptedCustomInfo16);
-		_columnOriginalValues.put("CustomInfo17", _encryptedCustomInfo17);
-		_columnOriginalValues.put("CustomInfo18", _encryptedCustomInfo18);
-		_columnOriginalValues.put("CustomInfo19", _encryptedCustomInfo19);
-		_columnOriginalValues.put("CustomInfo20", _encryptedCustomInfo20);
-		_columnOriginalValues.put("CustomInfo21", _encryptedCustomInfo21);
-		_columnOriginalValues.put("CustomInfo22", _encryptedCustomInfo22);
-		_columnOriginalValues.put("CustomInfo23", _encryptedCustomInfo23);
-		_columnOriginalValues.put("CustomInfo24", _encryptedCustomInfo24);
-		_columnOriginalValues.put("CustomInfo25", _encryptedCustomInfo25);
-		_columnOriginalValues.put("CustomInfo26", _encryptedCustomInfo26);
-		_columnOriginalValues.put("CustomInfo27", _encryptedCustomInfo27);
-		_columnOriginalValues.put("CustomInfo28", _encryptedCustomInfo28);
-		_columnOriginalValues.put("CustomInfo29", _encryptedCustomInfo29);
-		_columnOriginalValues.put("CustomInfo30", _encryptedCustomInfo30);
+		_columnOriginalValues.put("CreditHolderName", _creditHolderName);
+		_columnOriginalValues.put("CreditHolderAddress", _creditHolderAddress);
+		_columnOriginalValues.put("CreditHolderCity", _creditHolderCity);
+		_columnOriginalValues.put("CreditHolderState", _creditHolderState);
+		_columnOriginalValues.put("CreditHolderCountry", _creditHolderCountry);
+		_columnOriginalValues.put("CreditHolderCityZip", _creditHolderCityZip);
+		_columnOriginalValues.put("CustomInfo1", _customInfo1);
+		_columnOriginalValues.put("CustomInfo2", _customInfo2);
+		_columnOriginalValues.put("CustomInfo3", _customInfo3);
+		_columnOriginalValues.put("CustomInfo4", _customInfo4);
+		_columnOriginalValues.put("CustomInfo5", _customInfo5);
+		_columnOriginalValues.put("CustomInfo6", _customInfo6);
+		_columnOriginalValues.put("CustomInfo7", _customInfo7);
+		_columnOriginalValues.put("CustomInfo8", _customInfo8);
+		_columnOriginalValues.put("CustomInfo9", _customInfo9);
+		_columnOriginalValues.put("CustomInfo10", _customInfo10);
+		_columnOriginalValues.put("CustomInfo11", _customInfo11);
+		_columnOriginalValues.put("CustomInfo12", _customInfo12);
+		_columnOriginalValues.put("CustomInfo13", _customInfo13);
+		_columnOriginalValues.put("CustomInfo14", _customInfo14);
+		_columnOriginalValues.put("CustomInfo15", _customInfo15);
+		_columnOriginalValues.put("CustomInfo16", _customInfo16);
+		_columnOriginalValues.put("CustomInfo17", _customInfo17);
+		_columnOriginalValues.put("CustomInfo18", _customInfo18);
+		_columnOriginalValues.put("CustomInfo19", _customInfo19);
+		_columnOriginalValues.put("CustomInfo20", _customInfo20);
+		_columnOriginalValues.put("CustomInfo21", _customInfo21);
+		_columnOriginalValues.put("CustomInfo22", _customInfo22);
+		_columnOriginalValues.put("CustomInfo23", _customInfo23);
+		_columnOriginalValues.put("CustomInfo24", _customInfo24);
+		_columnOriginalValues.put("CustomInfo25", _customInfo25);
+		_columnOriginalValues.put("CustomInfo26", _customInfo26);
+		_columnOriginalValues.put("CustomInfo27", _customInfo27);
+		_columnOriginalValues.put("CustomInfo28", _customInfo28);
+		_columnOriginalValues.put("CustomInfo29", _customInfo29);
+		_columnOriginalValues.put("CustomInfo30", _customInfo30);
 		_columnOriginalValues.put("Comments", _comments);
 		_columnOriginalValues.put("OnExpireAction", _onExpireAction);
 		_columnOriginalValues.put("NewUserBill", _newUserBill);
@@ -4282,25 +4296,23 @@ public class SubscriberDetailHistoryModelImpl
 		_columnOriginalValues.put("AffiliateIndex", _affiliateIndex);
 		_columnOriginalValues.put("PaymentMethod", _paymentMethod);
 		_columnOriginalValues.put("Token", _token);
-		_columnOriginalValues.put("BankName", _encryptedBankName);
-		_columnOriginalValues.put("BankAddress", _encryptedBankAddress);
-		_columnOriginalValues.put("BankAccountName", _encryptedBankAccountName);
-		_columnOriginalValues.put(
-			"BankAccountNumber", _encryptedBankAccountNumber);
+		_columnOriginalValues.put("BankName", _bankName);
+		_columnOriginalValues.put("BankAddress", _bankAddress);
+		_columnOriginalValues.put("BankAccountName", _bankAccountName);
+		_columnOriginalValues.put("BankAccountNumber", _bankAccountNumber);
 		_columnOriginalValues.put(
 			"TransferCurrencyType", _transferCurrencyType);
 		_columnOriginalValues.put("NewPlanIndex", _newPlanIndex);
 		_columnOriginalValues.put("Language", _language);
 		_columnOriginalValues.put("PreferredCurrency", _preferredCurrency);
-		_columnOriginalValues.put("UserCategory", _encryptedUserCategory);
+		_columnOriginalValues.put("UserCategory", _userCategory);
 		_columnOriginalValues.put(
 			"UserIdentificationNo", _userIdentificationNo);
-		_columnOriginalValues.put("Mobile", _encryptedMobile);
-		_columnOriginalValues.put(
-			"SecurityQuestion", _encryptedSecurityQuestion);
-		_columnOriginalValues.put("SecurityAnswer", _encryptedSecurityAnswer);
-		_columnOriginalValues.put("FaxHome", _encryptedFaxHome);
-		_columnOriginalValues.put("Salutation", _encryptedSalutation);
+		_columnOriginalValues.put("Mobile", _mobile);
+		_columnOriginalValues.put("SecurityQuestion", _securityQuestion);
+		_columnOriginalValues.put("SecurityAnswer", _securityAnswer);
+		_columnOriginalValues.put("FaxHome", _faxHome);
+		_columnOriginalValues.put("Salutation", _salutation);
 		_columnOriginalValues.put("DateOfBirth", _dateOfBirth);
 		_columnOriginalValues.put("UserFieldsUpdateFor", _userFieldsUpdateFor);
 		_columnOriginalValues.put("lastselfcarelogin", _lastselfcarelogin);
@@ -4310,6 +4322,14 @@ public class SubscriberDetailHistoryModelImpl
 		_columnOriginalValues.put("customDate3", _customDate3);
 		_columnOriginalValues.put("customDate4", _customDate4);
 		_columnOriginalValues.put("customDate5", _customDate5);
+		_columnOriginalValues.put("ShippingAddress1", _shippingaddress1);
+		_columnOriginalValues.put("ShippingAddress2", _shippingaddress2);
+		_columnOriginalValues.put("ShippingCity", _shippingcity);
+		_columnOriginalValues.put("ShippingState", _shippingstate);
+		_columnOriginalValues.put("ShippingCountry", _shippingcountry);
+		_columnOriginalValues.put("ShippingZip", _shippingzip);
+		_columnOriginalValues.put("tags", _tags);
+		_columnOriginalValues.put("UserSubCategory", _userSubCategory);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -4319,20 +4339,20 @@ public class SubscriberDetailHistoryModelImpl
 
 		attributeNames.put("HistoryDate", "historyDate");
 		attributeNames.put("UserIndex", "userIndex");
-		attributeNames.put("Firstname", "encryptedFirstName");
-		attributeNames.put("MiddleName", "encryptedMiddleName");
-		attributeNames.put("LastName", "encryptedLastName");
-		attributeNames.put("Company", "encryptedCompany");
-		attributeNames.put("Address1", "encryptedAddress1");
-		attributeNames.put("Address2", "encryptedAddress2");
-		attributeNames.put("City", "encryptedCity");
+		attributeNames.put("Firstname", "firstName");
+		attributeNames.put("MiddleName", "middleName");
+		attributeNames.put("LastName", "lastName");
+		attributeNames.put("Company", "company");
+		attributeNames.put("Address1", "address1");
+		attributeNames.put("Address2", "address2");
+		attributeNames.put("City", "city");
 		attributeNames.put("State", "state");
 		attributeNames.put("Country", "country");
-		attributeNames.put("Zip", "encryptedZip");
-		attributeNames.put("PhoneHome", "encryptedPhoneHome");
-		attributeNames.put("PhoneWork", "encryptedPhoneWork");
-		attributeNames.put("PhoneFax", "encryptedPhoneFax");
-		attributeNames.put("Email", "encryptedEmail");
+		attributeNames.put("Zip", "zip");
+		attributeNames.put("PhoneHome", "phoneHome");
+		attributeNames.put("PhoneWork", "phoneWork");
+		attributeNames.put("PhoneFax", "phoneFax");
+		attributeNames.put("Email", "email");
 		attributeNames.put("CreateDate", "createDate");
 		attributeNames.put("LastModify", "lastModify");
 		attributeNames.put("NewUser", "newUser");
@@ -4340,45 +4360,42 @@ public class SubscriberDetailHistoryModelImpl
 		attributeNames.put("CreditCardType", "creditCardType");
 		attributeNames.put("CreditCardNumber", "creditCardNumber");
 		attributeNames.put("CreditExpiration", "creditExpiration");
-		attributeNames.put("CreditHolderName", "encryptedCreditHolderName");
-		attributeNames.put(
-			"CreditHolderAddress", "encryptedCreditHolderAddress");
-		attributeNames.put("CreditHolderCity", "encryptedCreditHolderCity");
-		attributeNames.put("CreditHolderState", "encryptedCreditHolderState");
-		attributeNames.put(
-			"CreditHolderCountry", "encryptedCreditHolderCountry");
-		attributeNames.put(
-			"CreditHolderCityZip", "encryptedCreditHolderCityZip");
-		attributeNames.put("CustomInfo1", "encryptedCustomInfo1");
-		attributeNames.put("CustomInfo2", "encryptedCustomInfo2");
-		attributeNames.put("CustomInfo3", "encryptedCustomInfo3");
-		attributeNames.put("CustomInfo4", "encryptedCustomInfo4");
-		attributeNames.put("CustomInfo5", "encryptedCustomInfo5");
-		attributeNames.put("CustomInfo6", "encryptedCustomInfo6");
-		attributeNames.put("CustomInfo7", "encryptedCustomInfo7");
-		attributeNames.put("CustomInfo8", "encryptedCustomInfo8");
-		attributeNames.put("CustomInfo9", "encryptedCustomInfo9");
-		attributeNames.put("CustomInfo10", "encryptedCustomInfo10");
-		attributeNames.put("CustomInfo11", "encryptedCustomInfo11");
-		attributeNames.put("CustomInfo12", "encryptedCustomInfo12");
-		attributeNames.put("CustomInfo13", "encryptedCustomInfo13");
-		attributeNames.put("CustomInfo14", "encryptedCustomInfo14");
-		attributeNames.put("CustomInfo15", "encryptedCustomInfo15");
-		attributeNames.put("CustomInfo16", "encryptedCustomInfo16");
-		attributeNames.put("CustomInfo17", "encryptedCustomInfo17");
-		attributeNames.put("CustomInfo18", "encryptedCustomInfo18");
-		attributeNames.put("CustomInfo19", "encryptedCustomInfo19");
-		attributeNames.put("CustomInfo20", "encryptedCustomInfo20");
-		attributeNames.put("CustomInfo21", "encryptedCustomInfo21");
-		attributeNames.put("CustomInfo22", "encryptedCustomInfo22");
-		attributeNames.put("CustomInfo23", "encryptedCustomInfo23");
-		attributeNames.put("CustomInfo24", "encryptedCustomInfo24");
-		attributeNames.put("CustomInfo25", "encryptedCustomInfo25");
-		attributeNames.put("CustomInfo26", "encryptedCustomInfo26");
-		attributeNames.put("CustomInfo27", "encryptedCustomInfo27");
-		attributeNames.put("CustomInfo28", "encryptedCustomInfo28");
-		attributeNames.put("CustomInfo29", "encryptedCustomInfo29");
-		attributeNames.put("CustomInfo30", "encryptedCustomInfo30");
+		attributeNames.put("CreditHolderName", "creditHolderName");
+		attributeNames.put("CreditHolderAddress", "creditHolderAddress");
+		attributeNames.put("CreditHolderCity", "creditHolderCity");
+		attributeNames.put("CreditHolderState", "creditHolderState");
+		attributeNames.put("CreditHolderCountry", "creditHolderCountry");
+		attributeNames.put("CreditHolderCityZip", "creditHolderCityZip");
+		attributeNames.put("CustomInfo1", "customInfo1");
+		attributeNames.put("CustomInfo2", "customInfo2");
+		attributeNames.put("CustomInfo3", "customInfo3");
+		attributeNames.put("CustomInfo4", "customInfo4");
+		attributeNames.put("CustomInfo5", "customInfo5");
+		attributeNames.put("CustomInfo6", "customInfo6");
+		attributeNames.put("CustomInfo7", "customInfo7");
+		attributeNames.put("CustomInfo8", "customInfo8");
+		attributeNames.put("CustomInfo9", "customInfo9");
+		attributeNames.put("CustomInfo10", "customInfo10");
+		attributeNames.put("CustomInfo11", "customInfo11");
+		attributeNames.put("CustomInfo12", "customInfo12");
+		attributeNames.put("CustomInfo13", "customInfo13");
+		attributeNames.put("CustomInfo14", "customInfo14");
+		attributeNames.put("CustomInfo15", "customInfo15");
+		attributeNames.put("CustomInfo16", "customInfo16");
+		attributeNames.put("CustomInfo17", "customInfo17");
+		attributeNames.put("CustomInfo18", "customInfo18");
+		attributeNames.put("CustomInfo19", "customInfo19");
+		attributeNames.put("CustomInfo20", "customInfo20");
+		attributeNames.put("CustomInfo21", "customInfo21");
+		attributeNames.put("CustomInfo22", "customInfo22");
+		attributeNames.put("CustomInfo23", "customInfo23");
+		attributeNames.put("CustomInfo24", "customInfo24");
+		attributeNames.put("CustomInfo25", "customInfo25");
+		attributeNames.put("CustomInfo26", "customInfo26");
+		attributeNames.put("CustomInfo27", "customInfo27");
+		attributeNames.put("CustomInfo28", "customInfo28");
+		attributeNames.put("CustomInfo29", "customInfo29");
+		attributeNames.put("CustomInfo30", "customInfo30");
 		attributeNames.put("Comments", "comments");
 		attributeNames.put("OnExpireAction", "onExpireAction");
 		attributeNames.put("NewUserBill", "newUserBill");
@@ -4387,23 +4404,30 @@ public class SubscriberDetailHistoryModelImpl
 		attributeNames.put("AffiliateIndex", "affiliateIndex");
 		attributeNames.put("PaymentMethod", "paymentMethod");
 		attributeNames.put("Token", "token");
-		attributeNames.put("BankName", "encryptedBankName");
-		attributeNames.put("BankAddress", "encryptedBankAddress");
-		attributeNames.put("BankAccountName", "encryptedBankAccountName");
-		attributeNames.put("BankAccountNumber", "encryptedBankAccountNumber");
+		attributeNames.put("BankName", "bankName");
+		attributeNames.put("BankAddress", "bankAddress");
+		attributeNames.put("BankAccountName", "bankAccountName");
+		attributeNames.put("BankAccountNumber", "bankAccountNumber");
 		attributeNames.put("TransferCurrencyType", "transferCurrencyType");
 		attributeNames.put("NewPlanIndex", "newPlanIndex");
 		attributeNames.put("Language", "language");
 		attributeNames.put("PreferredCurrency", "preferredCurrency");
-		attributeNames.put("UserCategory", "encryptedUserCategory");
+		attributeNames.put("UserCategory", "userCategory");
 		attributeNames.put("UserIdentificationNo", "userIdentificationNo");
-		attributeNames.put("Mobile", "encryptedMobile");
-		attributeNames.put("SecurityQuestion", "encryptedSecurityQuestion");
-		attributeNames.put("SecurityAnswer", "encryptedSecurityAnswer");
-		attributeNames.put("FaxHome", "encryptedFaxHome");
-		attributeNames.put("Salutation", "encryptedSalutation");
+		attributeNames.put("Mobile", "mobile");
+		attributeNames.put("SecurityQuestion", "securityQuestion");
+		attributeNames.put("SecurityAnswer", "securityAnswer");
+		attributeNames.put("FaxHome", "faxHome");
+		attributeNames.put("Salutation", "salutation");
 		attributeNames.put("DateOfBirth", "dateOfBirth");
 		attributeNames.put("UserFieldsUpdateFor", "userFieldsUpdateFor");
+		attributeNames.put("ShippingAddress1", "shippingaddress1");
+		attributeNames.put("ShippingAddress2", "shippingaddress2");
+		attributeNames.put("ShippingCity", "shippingcity");
+		attributeNames.put("ShippingState", "shippingstate");
+		attributeNames.put("ShippingCountry", "shippingcountry");
+		attributeNames.put("ShippingZip", "shippingzip");
+		attributeNames.put("UserSubCategory", "userSubCategory");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}

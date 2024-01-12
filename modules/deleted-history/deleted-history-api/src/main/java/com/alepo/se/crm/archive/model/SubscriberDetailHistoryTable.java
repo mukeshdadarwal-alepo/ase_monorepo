@@ -40,43 +40,43 @@ public class SubscriberDetailHistoryTable
 	public final Column<SubscriberDetailHistoryTable, Long> userIndex =
 		createColumn(
 			"UserIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedFirstName = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> firstName =
+		createColumn(
 			"Firstname", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedMiddleName = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> middleName =
+		createColumn(
 			"MiddleName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedLastName = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> lastName =
+		createColumn(
 			"LastName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String> encryptedCompany =
+	public final Column<SubscriberDetailHistoryTable, String> company =
 		createColumn(
 			"Company", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedAddress1 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> address1 =
+		createColumn(
 			"Address1", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedAddress2 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> address2 =
+		createColumn(
 			"Address2", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String> encryptedCity =
+	public final Column<SubscriberDetailHistoryTable, String> city =
 		createColumn("City", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String> state =
 		createColumn("State", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String> country =
 		createColumn(
 			"Country", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String> encryptedZip =
+	public final Column<SubscriberDetailHistoryTable, String> zip =
 		createColumn("Zip", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedPhoneHome = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> phoneHome =
+		createColumn(
 			"PhoneHome", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedPhoneWork = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> phoneWork =
+		createColumn(
 			"PhoneWork", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedPhoneFax = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> phoneFax =
+		createColumn(
 			"PhoneFax", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String> encryptedEmail =
+	public final Column<SubscriberDetailHistoryTable, String> email =
 		createColumn("Email", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, Date> createDate =
 		createColumn(
@@ -102,119 +102,119 @@ public class SubscriberDetailHistoryTable
 		creditExpiration = createColumn(
 			"CreditExpiration", Integer.class, Types.INTEGER,
 			Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCreditHolderName = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> creditHolderName =
+		createColumn(
 			"CreditHolderName", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCreditHolderAddress = createColumn(
+		creditHolderAddress = createColumn(
 			"CreditHolderAddress", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCreditHolderCity = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> creditHolderCity =
+		createColumn(
 			"CreditHolderCity", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCreditHolderState = createColumn(
+		creditHolderState = createColumn(
 			"CreditHolderState", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCreditHolderCountry = createColumn(
+		creditHolderCountry = createColumn(
 			"CreditHolderCountry", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCreditHolderCityZip = createColumn(
+		creditHolderCityZip = createColumn(
 			"CreditHolderCityZip", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo1 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo1 =
+		createColumn(
 			"CustomInfo1", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo2 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo2 =
+		createColumn(
 			"CustomInfo2", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo3 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo3 =
+		createColumn(
 			"CustomInfo3", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo4 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo4 =
+		createColumn(
 			"CustomInfo4", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo5 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo5 =
+		createColumn(
 			"CustomInfo5", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo6 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo6 =
+		createColumn(
 			"CustomInfo6", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo7 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo7 =
+		createColumn(
 			"CustomInfo7", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo8 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo8 =
+		createColumn(
 			"CustomInfo8", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo9 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo9 =
+		createColumn(
 			"CustomInfo9", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo10 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo10 =
+		createColumn(
 			"CustomInfo10", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo11 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo11 =
+		createColumn(
 			"CustomInfo11", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo12 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo12 =
+		createColumn(
 			"CustomInfo12", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo13 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo13 =
+		createColumn(
 			"CustomInfo13", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo14 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo14 =
+		createColumn(
 			"CustomInfo14", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo15 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo15 =
+		createColumn(
 			"CustomInfo15", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo16 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo16 =
+		createColumn(
 			"CustomInfo16", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo17 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo17 =
+		createColumn(
 			"CustomInfo17", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo18 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo18 =
+		createColumn(
 			"CustomInfo18", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo19 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo19 =
+		createColumn(
 			"CustomInfo19", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo20 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo20 =
+		createColumn(
 			"CustomInfo20", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo21 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo21 =
+		createColumn(
 			"CustomInfo21", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo22 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo22 =
+		createColumn(
 			"CustomInfo22", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo23 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo23 =
+		createColumn(
 			"CustomInfo23", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo24 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo24 =
+		createColumn(
 			"CustomInfo24", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo25 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo25 =
+		createColumn(
 			"CustomInfo25", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo26 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo26 =
+		createColumn(
 			"CustomInfo26", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo27 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo27 =
+		createColumn(
 			"CustomInfo27", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo28 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo28 =
+		createColumn(
 			"CustomInfo28", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo29 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo29 =
+		createColumn(
 			"CustomInfo29", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedCustomInfo30 = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> customInfo30 =
+		createColumn(
 			"CustomInfo30", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String> comments =
 		createColumn(
@@ -241,18 +241,18 @@ public class SubscriberDetailHistoryTable
 			"PaymentMethod", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String> token =
 		createColumn("Token", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedBankName = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> bankName =
+		createColumn(
 			"BankName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedBankAddress = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> bankAddress =
+		createColumn(
 			"BankAddress", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedBankAccountName = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> bankAccountName =
+		createColumn(
 			"BankAccountName", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedBankAccountNumber = createColumn(
+		bankAccountNumber = createColumn(
 			"BankAccountNumber", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String>
@@ -269,28 +269,28 @@ public class SubscriberDetailHistoryTable
 		preferredCurrency = createColumn(
 			"PreferredCurrency", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedUserCategory = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> userCategory =
+		createColumn(
 			"UserCategory", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String>
 		userIdentificationNo = createColumn(
 			"UserIdentificationNo", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String> encryptedMobile =
+	public final Column<SubscriberDetailHistoryTable, String> mobile =
 		createColumn(
 			"Mobile", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedSecurityQuestion = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> securityQuestion =
+		createColumn(
 			"SecurityQuestion", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedSecurityAnswer = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> securityAnswer =
+		createColumn(
 			"SecurityAnswer", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String> encryptedFaxHome =
+	public final Column<SubscriberDetailHistoryTable, String> faxHome =
 		createColumn(
 			"FaxHome", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String>
-		encryptedSalutation = createColumn(
+	public final Column<SubscriberDetailHistoryTable, String> salutation =
+		createColumn(
 			"Salutation", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, Date> dateOfBirth =
 		createColumn(
@@ -322,6 +322,33 @@ public class SubscriberDetailHistoryTable
 	public final Column<SubscriberDetailHistoryTable, Date> customDate5 =
 		createColumn(
 			"customDate5", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String> shippingaddress1 =
+		createColumn(
+			"ShippingAddress1", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String> shippingaddress2 =
+		createColumn(
+			"ShippingAddress2", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String> shippingcity =
+		createColumn(
+			"ShippingCity", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String> shippingstate =
+		createColumn(
+			"ShippingState", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String> shippingcountry =
+		createColumn(
+			"ShippingCountry", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String> shippingzip =
+		createColumn(
+			"ShippingZip", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String> tags =
+		createColumn("tags", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String> userSubCategory =
+		createColumn(
+			"UserSubCategory", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 
 	private SubscriberDetailHistoryTable() {
 		super("userdetailshistory", SubscriberDetailHistoryTable::new);

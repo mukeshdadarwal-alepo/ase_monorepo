@@ -43,6 +43,7 @@ import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
 
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -151,6 +152,18 @@ public class SubscriberHistoryPersistenceImpl
 		dbColumnNames.put("firstActivationDate", "FirstActivationDate");
 		dbColumnNames.put("location", "Location");
 		dbColumnNames.put("prorateCoefficient", "ProrateCoefficient");
+		dbColumnNames.put("maxDebt", "MaxDebt");
+		dbColumnNames.put("paymentType", "PaymentType");
+		dbColumnNames.put("lockOutReason", "LockOutReason");
+		dbColumnNames.put("contractIndex", "ContractIndex");
+		dbColumnNames.put("purchaseContractDate", "PurchaseContractDate");
+		dbColumnNames.put("pushNotificationToken", "PushNotificationToken");
+		dbColumnNames.put("mauticId", "MauticId");
+		dbColumnNames.put(
+			"referralBonusNotification", "ReferralBonusNotification");
+		dbColumnNames.put("frequencyPeriod", "FrequencyPeriod");
+		dbColumnNames.put("frequency", "Frequency");
+		dbColumnNames.put("nextUpcomingTopupDate", "NextUpcomingTopupDate");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -723,7 +736,11 @@ public class SubscriberHistoryPersistenceImpl
 			"customNumField4", "customNumField5", "lastModify", "lastLoginTime",
 			"firstLogon", "customDate1", "customDate2", "ratingTokens",
 			"discountPolicyIndex", "accountStatus", "accountStatusDate",
-			"firstActivationDate", "location", "prorateCoefficient"
+			"firstActivationDate", "location", "prorateCoefficient", "maxDebt",
+			"paymentType", "lockOutReason", "contractIndex",
+			"purchaseContractDate", "pushNotificationToken", "mauticId",
+			"referralBonusNotification", "frequencyPeriod", "frequency",
+			"nextUpcomingTopupDate"
 		});
 
 	@Override
@@ -755,31 +772,16 @@ public class SubscriberHistoryPersistenceImpl
 			SubscriberHistoryModelImpl subscriberHistoryModelImpl =
 				(SubscriberHistoryModelImpl)baseModel;
 
-			long columnBitmask = subscriberHistoryModelImpl.getColumnBitmask();
+			Object[] values = _getValue(
+				subscriberHistoryModelImpl, columnNames, original);
 
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					subscriberHistoryModelImpl, columnNames, original);
-			}
+			if (!checkColumn ||
+				!Arrays.equals(
+					values,
+					_getValue(
+						subscriberHistoryModelImpl, columnNames, !original))) {
 
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						subscriberHistoryModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					subscriberHistoryModelImpl, columnNames, original);
+				return values;
 			}
 
 			return null;
