@@ -195,6 +195,9 @@ function closePopup(dialogId) {
 	}
 	
 }
+function closeForm(url) {
+	location.href=url;
+}
 
 function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack) {
 	var actionHTML;
