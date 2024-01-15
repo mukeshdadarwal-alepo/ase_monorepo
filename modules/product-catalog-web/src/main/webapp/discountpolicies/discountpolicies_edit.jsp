@@ -37,6 +37,7 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 		loadBankLabelsWithUnit();
 		getPromotionOffers(selectedOfferID);
 		showHideProrateCheckBox();
+		datepickerDestroyandRecreate();
 	});
 	
 	function onSuccessExecute(data)
