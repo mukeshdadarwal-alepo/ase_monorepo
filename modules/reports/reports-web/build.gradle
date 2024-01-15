@@ -11,6 +11,11 @@ dependencies {
 	compileOnly 'commons-lang:commons-lang:2.6'
 	compileOnly project(":modules:liferay-extension:keycloak-connect")
 	extraLibs fileTree("./libs") {include "*.jar"}
+	extraLibs fileTree("./src/main/resources/platform/lib/") {
+        include "org.eclipse.datatools.connectivity.oda.consumer_3.4.101.201811012051.jar"
+        include "org.eclipse.datatools.connectivity_1.14.102.201911250848.jar"
+        include "org.osgi.service.prefs_1.1.2.202109301733.jar"
+    }
 	
     configurations.compile.extendsFrom(configurations.extraLibs)
 }
