@@ -1,33 +1,41 @@
 <jsp:directive.include file="../init.jsp" />
+<%@page import="com.liferay.portal.kernel.model.Layout"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
+<%@page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"%>
 
 
 <%
-    PortletURL renderURLResendInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-    renderURLResendInvoice.setParameter("mvcPath", strutsPath);
-    renderURLResendInvoice.setParameter("CMD", "resendinvoice");
+   
     Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     String currencySymbol = constantsMap.get("CurrencySymbol");
     String userIndex = ParamUtil.getString(request, "userIndex");
-    String searchColumns = "table.b.UserId,table.a.BillIndex,[d]table.a.CreateDate";
+    String searchColumns = "";
     Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
     Map<String, String> statusMap = new HashMap<String,String>();
     statusMap.put("0","Cancelled");
     statusMap.put("1","Others");
-	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
-    if(isFromCust360){
-        searchColumns = "table.a.BillIndex,[d]table.a.CreateDate";
+    
+	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
+    if(!isFromCust360){
+        searchColumns += "table.b.UserId,";
+        
+    }else{
+    	isFromCust360=true;
+    	 searchColumns += "[hidden]table.b.userIndex,";
     }
+    searchColumns += "table.a.BillIndex,[d]table.a.CreateDate,table.a.isactive";
     
     ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadURL.setParameter("CMD", "downloadFile");
 
 	PortletURL openAllocatePaymentPopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    openAllocatePaymentPopup.setParameter("mvcPath", strutsPath);
-    openAllocatePaymentPopup.setParameter("CMD", "allocatePaymentPopup"); 
-    openAllocatePaymentPopup.setWindowState(LiferayWindowState.EXCLUSIVE);
+    openAllocatePaymentPopup.setParameter("mvcPath", "/viewinvoice/paymentallocation_list.jsp");
+	openAllocatePaymentPopup.setParameter("CMD", "allocatePaymentPopup"); 
+	openAllocatePaymentPopup.setWindowState(LiferayWindowState.POP_UP);
+    
 	
-	ResourceURL sendEmailURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	sendEmailURL.setParameter("mvcPath", strutsPath);
+	ResourceURL sendEmailURL = PortletURLFactoryUtil.create(portletRequest, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
+	sendEmailURL.setParameter("mvcPath", "viewinvoice/viewinvoice_list.jsp");
 	sendEmailURL.setParameter("CMD", "sendInvoice");
 	sendEmailURL.setParameter("templateName","invoice.rptdesign");
 	String currencyPattern = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
@@ -83,8 +91,8 @@
 	
 	String pName = "customerview_WAR_subscribermanagement";
 	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/360view");
-	PortletURL pUsersURL = PortletURLFactoryUtil.create(request, "customerview_WAR_subscribermanagement", layout1.getPlid(), PortletRequest.RENDER_PHASE);
-    pUsersURL.setWindowState(WindowState.NORMAL);
+	PortletURL pUsersURL =PortletURLFactoryUtil.create(request, "customerview_WAR_subscribermanagement", themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+    pUsersURL.setWindowState(LiferayWindowState.NORMAL);
     pUsersURL.setParameter("mvcPath", "/bankcrdbview/bankcrdbview_view.jsp");
     pUsersURL.setParameter("CMD", "view");
     
@@ -97,6 +105,81 @@ function pushFunctionInvoices(formId, data){
 		data['appFilter']= "table.b.userIndex:<%=userIndex%>";
 	<%}%>
 }
+
+var pcInvoiceAmountMap = new Map();
+var pcUnpaidAmountMap = new Map();
+var pcPaidAmountMap = new Map();
+var pcMap = new Map();
+
+jQuery(document).ready(function() {
+	  $("input").remove("#delete-button");
+	<%
+	Set<Long> pcInvoiceAmountMapKeySet = preferredCurrencyInvoiceAmountMap.keySet();
+			Iterator<Long> setIterator = pcInvoiceAmountMapKeySet.iterator();
+			while (setIterator.hasNext()) {
+				Long key = setIterator.next();
+				String value = preferredCurrencyInvoiceAmountMap.get(key);
+				%>
+		pcInvoiceAmountMap.set('<%=key%>','<%=value%>');
+	<%}%>
+	
+	<%
+	Set<Long> pcUnpaidAmountMapKeySet = preferredCurrencyUnpaidAmountMap.keySet();
+			Iterator<Long> setUnpaidAmountIterator = pcUnpaidAmountMapKeySet.iterator();
+			while (setUnpaidAmountIterator.hasNext()) {
+				Long key = setUnpaidAmountIterator.next();
+				String value = preferredCurrencyUnpaidAmountMap.get(key);
+				%>
+		pcUnpaidAmountMap.set('<%=key%>','<%=value%>');
+	<%}%>
+	
+	<%
+	Set<Long> pcPaidAmountMapKeySet = preferredCurrencyPaidAmountMap.keySet();
+			Iterator<Long> setPaidAmountIterator = pcPaidAmountMapKeySet.iterator();
+			while (setPaidAmountIterator.hasNext()) {
+				Long key = setPaidAmountIterator.next();
+				String value = preferredCurrencyPaidAmountMap.get(key);
+				%>
+		pcPaidAmountMap.set('<%=key%>','<%=value%>');
+	<%}%>
+	
+	<%
+	Set<Long> pcMapKeySet = preferredCurrencyMap.keySet();
+			Iterator<Long> setPCIterator = pcMapKeySet.iterator();
+			while (setPCIterator.hasNext()) {
+				Long key = setPCIterator.next();
+				String value = preferredCurrencyMap.get(key);
+				%>
+		pcMap.set('<%=key%>','<%=value%>');
+	<%}%>
+	
+});
+
+function sendEmail(billIndex, ele) {
+	   var postData = {};
+		$.ajax({
+		url: '<%=sendEmailURL%>&billIndex='+billIndex,
+		type: 'POST',
+		dataType: 'json',
+		data:postData,
+		beforeSend: function(){
+			$('.response').remove();
+			return true;
+		},
+		success:    function(data) {
+			if(data.code === "100"){
+				alert('\nEmail address not found. Please update subscriber\'s email address\n');
+			}else if(data.downloadFilePath!=null || data.downloadFilePath!='undefined'){
+			alert("\nInvoice is successfully sent to registered email address\n");}  		    
+		},
+		error: function(data)
+		{	
+			alert('\nEmail address not found. Please update subscriber\'s email address\n');					
+		}
+		
+	});
+}
+
 $(document).ready(function() {
 	// Add event listener for opening and closing details
 	$('#oTableInvoices-table tbody').on('click', 'td.dt-control', function() {
@@ -131,7 +214,7 @@ $(document).ready(function() {
         return '<a href="' + url + '">' + userId + '</a>'
     }
 
-	function openPostPaymentPopUp(userIndex, invoiceNumber) { <% PortletURL pUsersURL_1 = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+	function openPostPaymentPopUp(userIndex, invoiceNumber) { <% PortletURL pUsersURL_1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
         pUsersURL_1.setWindowState(LiferayWindowState.POP_UP);
         pUsersURL_1.setParameter("mvcPath", "/ase/postpayment_action");
         pUsersURL_1.setParameter("CMD", "form"); %>
@@ -144,7 +227,7 @@ $(document).ready(function() {
         modalPopup("Post Payment", url_1);
     }
 
-    //<!--TODO:REPLACE-START-->
+
 	function redirectToUser(recId) { <% PortletURL userDetails = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
         userDetails.setParameter("recId", "<recId>");
         userDetails.setParameter("mvcPath", "<mvcPath>");
@@ -160,7 +243,7 @@ $(document).ready(function() {
         } 
         window.location = unescaped;
     }
-	//<!--TODO:REPLACE-END-->
+	
 
     function UserCategory(index) {
         if (index == '') {
@@ -366,7 +449,7 @@ $(document).ready(function() {
       {
         var allocatePaymentUrl = '<%=openAllocatePaymentPopup%>' +
               '&billIndex=' + invoiceArray;
-          modalPopup("View Payment Allocations", allocatePaymentUrl);
+          modalPopup("View Payment Allocations", allocatePaymentUrl,'800','500');
       }
       else
         return false;
@@ -400,23 +483,31 @@ $(document).ready(function() {
     }
     return tempArray;
   }
-  function returnMenu(index){
-	var str='';
-	str=str+'<div tabindex="0" class="onclick-dropdown"> <img id="invoiceActionmenu" src="/wintersky-theme/images/navigation/MenuIcon.png" style="height:30px;float:left;padding-left:20px;">';
-	str=str+'<ul class="onclick-dropdown-content">';
-	str=str+'<li>';
-	str=str+'<a href="javascript:;;" onclick="return openInvoicePopUp('+index+',this);"><liferay-ui:message key="VIEW_DOWNLOAD" /></a>';
-	str=str+'</li>';
-   <%if(roleBasedAccess.isShowable("EmailUserInvoice")){%>
-	str=str+'<li>';
-	str=str+'<a href="javascript:;;" id="sendInvoice" onclick="return sendEmail('+index+',this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
-	str=str+'</li>';
-	  <%}%>
-	str=str+'</ul>';
-	str=str+'</div>';
-    return str;
-  }
-  
+    
+    function returnMenu(index) {
+        var str = '';
+        str += '<div tabindex="0" style="position: relative; display: inline-block;" onclick="toggleDropdown(this);">';
+        str += '<i id="invoiceActionmenu" class="fa-solid fa-bars"></i>';
+        str += '<ul style="list-style-type: none; margin: 0; padding: 0; position: absolute; display: none; background-color: #f9f9f9; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);">';
+        str += '<li>';
+        str += '<a href="javascript:;;" onclick="return openInvoicePopUp(' + index + ', this);">View Invoice</a>';
+        str += '</li>';
+        <% if (isShowable("EmailUserInvoice")) { %>
+        str += '<li>';
+        str += '<a href="javascript:;;" id="sendInvoice" onclick="return sendEmail(' + index + ', this);">Send Email</a>';
+        str += '</li>';
+        <% } %>
+        str += '</ul>';
+        str += '</div>';
+        return str;
+    }
+
+    function toggleDropdown(element) {
+        var dropdown = element.querySelector('ul');
+        dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
+    }
+
+     
 	function getPCInvoiceAmount(billIndex) {
 		var PCInvoiceAmountValue = "";
 		PCInvoiceAmountValue = pcInvoiceAmountMap.get(billIndex);
@@ -440,7 +531,18 @@ $(document).ready(function() {
 		PCValue = pcMap.get(billIndex);
 		return PCValue;
 	}
+	
+	function getPaidAmount(row)
+	{
+		var total = row["total@InvoiceAmount"];
+	    var unPaid = row["unpaidAmount@UnpaidAmount"];
+	    var currencySymbol = '<%=currencySymbol%>';
+	    total = $.trim(total.replace(currencySymbol, ''));
+	    unPaid = $.trim(unPaid.replace(currencySymbol, ''));
+	    return currencySymbol + ' ' + currencyFormater((parseFloat(total) - parseFloat(unPaid)), '<%=currencyPattern%>');
+	}
 </script>
+
 <alepo-datatable:datatable tableIdentifier="oTableInvoices" 
 	datatableColumns="
 		checkBox,
@@ -467,59 +569,55 @@ $(document).ready(function() {
 	languageKeyPrefix="InvoiceList" 
 	entityClass="<%= Bills.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1,7,9,11,14,18"
-	sortedColumnIndex="1,3,5,6,8,13,18" 
-	aaSorting="[[ 11, 'desc' ]]" 
-	addVisible="false" 
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	hidddenColumnsIndex="1,6,8,10,13,17"
+	sortedColumnIndex="1,2,4,5,7,12,17" 
+	aaSorting="[[ 10, 'desc' ]]" 
+	addVisible="false"
+	deleteVisible="false" 
 	defaultDate="1" 
 	autoAlignDates="true"
 	beforecallbackfunction="pushFunctionInvoices"
-	dataColumnToAddDefaultDateSerach="table.a.CreateDate">
-	<!--TODO:REPLACE-START-->
+	dataColumnToAddDefaultDateSerach="table.a.CreateDate"
+	usePostMethod="true">
+	
     <searchColumnValues columnName="table.b.userIndex"><%=ParamUtil.getString(request,"userIndex") %>=<%=ParamUtil.getString(request,"userIndex")  %></searchColumnValues>
     <searchColumnValues columnName="table.a.isactive">
      <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
     </searchColumnValues> 
-    <fnrender columnIndex="1">
-        var temp = row[1]; return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+row[0]+')">'
-    </fnrender>
-    <fnrender columnIndex="3">
-        return row[3];
-    </fnrender>   
+     
 	<fnrender columnIndex="6">
-         return getPC(row[0]) + ' ' + currencyFormater(getPCInvoiceAmount(row[0]),'<%=currencyPattern%>');
-    </fnrender> 
+    return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCInvoiceAmount(row["BillIndex@InvoiceNumber"]), '<%=currencyPattern%>');
+	</fnrender>
+
     <fnrender columnIndex="7">
-        return '<%=currencySymbol%>' + ' ' + currencyFormater(row[7],'<%=currencyPattern%>');
-    </fnrender>
+    return '<%=currencySymbol%>' + ' ' + currencyFormater(row["unpaidAmount@preferredCurrencyUnPaidAmount"], '<%=currencyPattern%>');
+</fnrender>
+
     <fnrender columnIndex="8">
-    	 return getPC(row[0]) + ' ' + currencyFormater(getPCUnpaidAmount(row[0]),'<%=currencyPattern%>');
+    	 return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCUnpaidAmount(row["BillIndex@InvoiceNumber"]),'<%=currencyPattern%>');
   	</fnrender>    
-    <fnrender columnIndex="9">
-        return '<%=currencySymbol%>' + ' ' + currencyFormater(row[9],'<%=currencyPattern%>');
-    </fnrender>
-    	<fnrender columnIndex="10">
-    	 return getPC(row[0]) + ' ' + currencyFormater(getPCPaidAmount(row[0]),'<%=currencyPattern%>');
+  	 <fnrender columnIndex="9">
+    return '<%=currencySymbol%>' + ' ' + currencyFormater(row["total@preferredCurrencyPaidAmount"], '<%=currencyPattern%>');
+</fnrender>
+  <fnrender columnIndex="10">
+    	 return getPC(row["BillIndex@InvoiceNumber"]) + ' ' + currencyFormater(getPCPaidAmount(row["BillIndex@InvoiceNumber"]),'<%=currencyPattern%>');
   	</fnrender>
+  	
     <fnrender columnIndex="11">
-    	var total = row[7];
-    	var unPaid = row[9];
-    	var currencySymbol = '<%=currencySymbol%>';
-    	total = $.trim(total.replace(currencySymbol, ''));
-    	unPaid = $.trim(unPaid.replace(currencySymbol, ''));
-        return currencySymbol + ' ' + currencyFormater((parseFloat(total) - parseFloat(unPaid)),'<%=currencyPattern%>');
-    </fnrender>
+    	return getPaidAmount(row);
+</fnrender>
+
     <fnrender columnIndex="15">
-    	return showStatus(row[7],row[11],row[14],row[15]);
+    	return showStatus(row["total@InvoiceAmount"],getPaidAmount(row),row["DUEDATE"],row["isactive@Status"]);
   	</fnrender>
     <fnrender columnIndex="16">
-    	return returnMenu(row[0]);
+    	return returnMenu(row["BillIndex@InvoiceNumber"]);
   	</fnrender>
+  	
+  	
   	<actionHTML>
-    	<alepo-core:button id="paymentallocation-button" class="delete-button viewAllocationButton" style="display:none;" languageKey="VIEW_PAYMENTS" onClick="return viewAllocatedPayments();"/>
+    	<alepo-core:button id="paymentallocation-button" class="oTableInvoices_delete-button viewAllocationButton float-right btn btn-primary" style="display:none;" languageKey="VIEW_PAYMENTS" onClick="return viewAllocatedPayments();"/>
     </actionHTML>
-	<!--TODO:REPLACE-END-->
+	
 </alepo-datatable:datatable>

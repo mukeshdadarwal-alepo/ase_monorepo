@@ -1,13 +1,4 @@
-<jsp:directive.include file="../init.jsp" />
-
-
-
-
-
-
-
-
-
+<%@ include file="../init.jsp"%>
 
 
 <%
@@ -23,13 +14,10 @@
 			[cf]table.pa.AllocatedAmount@AllocatedAmount,
 			table.pa.Paymentdate@PaymentDate,
 			table.pa.AdjustedGLCode@GLCode" 
-		searchColumns="" 
 		queryId="PAYMENTALLOCATION.LIST" 
 		languageKeyPrefix="PAYMENTALLOCATION" 
 		entityClass="<%=PaymentAllocation.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
 		hidddenColumnsIndex="0,5" 
 		addVisible="false" 
 		defaultDate="1" 
