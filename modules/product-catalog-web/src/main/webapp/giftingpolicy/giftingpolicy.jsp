@@ -238,7 +238,7 @@
 					<%}else{%>
 						<alepo-core:submit id="update-button" class="" languageKey="UPDATE" onclick="return validateCreditTransfer();" dependson="update"/>
 					<%}%>
-					<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="closeForm()"> 
+					<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="closeForm('<%=renderURL.toString()%>')"> 
 				</div>
 </form>
 </alepo-core:div>
@@ -277,8 +277,5 @@
 		oTableCreditTransferPolicy.draw(true);
 		setDefaultValues();
 	}
-	function closeForm()
-	{
-		location.href='<%=renderURL.toString()%>';
-	}
+	
 </script>
