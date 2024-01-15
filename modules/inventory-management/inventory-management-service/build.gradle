@@ -6,7 +6,7 @@ plugins {
 sonarqube {
     properties {
         property "sonar.sourceEncoding", "UTF-8"
-		property "sonar.inclusions", ["src/main/java/com/alepo/se/crm/inventory/*/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/crm/inventory/*/model/impl/*Impl.java"]
+		property "sonar.inclusions", ["src/main/java/com/alepo/se/crm/inventory/service/impl/*LocalServiceImpl.java","src/main/java/com/alepo/se/crm/inventory/model/impl/DispatchOrderDetailImpl.java","src/main/java/com/alepo/se/crm/inventory/model/impl/DispatchOrderImpl.java","src/main/java/com/alepo/se/crm/inventory/model/impl/SalesOrderDetailImpl.java"]
     }
 }
 pmd {
