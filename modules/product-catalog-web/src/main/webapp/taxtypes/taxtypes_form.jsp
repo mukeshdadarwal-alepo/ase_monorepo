@@ -559,7 +559,7 @@ function renderStringUrl(){
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxfourdiv">
 					<fieldset>
 					<legend>
-						<alepo-core:message key="TAX_FOUR" />
+						<h4><alepo-core:message key="TAX_FOUR" /></h4>
 					</legend>
 					<alepo-core:div class="taglib-search-iterator">
 							<alepo-core:div class="row px-4" dependson="taxFourRate">
@@ -662,7 +662,7 @@ function renderStringUrl(){
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxfivediv">
 					<fieldset>
 						<legend>
-							<alepo-core:message key="TAX_FIVE" />
+							<h4><alepo-core:message key="TAX_FIVE" /></h4>
 						</legend>
 						<alepo-core:div class="taglib-search-iterator">
 							<alepo-core:div class="row px-4" dependson="taxFiveRate">
@@ -765,7 +765,7 @@ function renderStringUrl(){
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxsixdiv">
 					<fieldset>
 						<legend>
-							<alepo-core:message key="TAX_SIX" />
+							<h4><alepo-core:message key="TAX_SIX" /></h4>
 						</legend>
 						<alepo-core:div class="taglib-search-iterator">
 							<alepo-core:div class="row px-4" dependson="taxSixRate">
@@ -869,7 +869,7 @@ function renderStringUrl(){
 					
 					<fieldset>
 						<legend>
-							<alepo-core:message key="TAX_SEVEN" />
+							<h4><alepo-core:message key="TAX_SEVEN" /></h4>
 						</legend>
 						<alepo-core:div class="taglib-search-iterator">
 							<alepo-core:div class="row px-4" dependson="taxSevenRate">
@@ -973,7 +973,7 @@ function renderStringUrl(){
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxeightdiv">
 					<fieldset>
 						<legend>
-							<alepo-core:message key="TAX_EIGHT" />
+							<h4><alepo-core:message key="TAX_EIGHT" /></h4>
 						</legend>
 						<alepo-core:div class="taglib-search-iterator">
 							<alepo-core:div class="row px-4" dependson="taxEightRate">
@@ -1074,7 +1074,7 @@ function renderStringUrl(){
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxninediv">
 				<fieldset>
 					<legend>
-						<alepo-core:message key="TAX_NINE" />
+						<h4><alepo-core:message key="TAX_NINE" /></h4>
 					</legend>
 					<alepo-core:div class="taglib-search-iterator">
 						<alepo-core:div class="row px-4" dependson="taxNineRate">
@@ -1177,7 +1177,7 @@ function renderStringUrl(){
 				<alepo-core:div class="col-md-4 pb-2 alepo-block" id="taxtendiv">
 				<fieldset>
 					<legend>
-						<alepo-core:message key="TAX_TEN" />
+						<h4><alepo-core:message key="TAX_TEN" /></h4>
 					</legend>
 					<alepo-core:div class="taglib-search-iterator">
 						<alepo-core:div class="row px-4" dependson="taxTenRate">
