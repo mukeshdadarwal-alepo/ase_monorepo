@@ -7,7 +7,7 @@ import com.alepo.se.crm.pc.service.RolloverPoliciesLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -16,10 +16,11 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 import org.springframework.util.CollectionUtils;
 
-
-public class ValidateRolloverPoliciesProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
 {
 
     private static final String DELETE_ROLLOVER_POLICIES_CMD = "deleteRolloverPolicies";
@@ -72,7 +73,7 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessor
                 isSuccess = false;
             }
         }
-        if (ctx.getStringValue("rolloveramounttype") == "1" && (StringUtils.isEmpty(ctx.getStringValue("rolloveramount"))
+        if (ctx.getStringValue("rolloveramounttype").equals("1") && (StringUtils.isEmpty(ctx.getStringValue("rolloveramount"))
                 || parseStringToInt(ctx.getStringValue("rolloveramount"), "Custom Rollover Amount", ctx, delegateResponse) <= 0))
         {
             logger.error("Rollover amount cannot be zero for custom rollover amount:" + ctx.getStringValue("rolloveramount"));
@@ -80,7 +81,7 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessor
                     "Custom Rollover Amount");
             isSuccess = false;
         }
-        if (ctx.getValue("carryforwardrolloveramountinto") == "1")
+        if (ctx.getValue("carryforwardrolloveramountinto").equals("1"))
         {
             if (StringUtils.isEmpty(ctx.getStringValue("rolloverbank"))
                     || parseStringToInt(ctx.getStringValue("rolloverbank"), "Rollover Bank", ctx, delegateResponse) == 0)
