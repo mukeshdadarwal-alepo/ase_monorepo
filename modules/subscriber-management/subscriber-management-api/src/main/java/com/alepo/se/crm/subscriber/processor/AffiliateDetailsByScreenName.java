@@ -22,10 +22,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.List;
 
-import org.osgi.service.component.annotations.Component;
 
-
-@Component(service = RequestProcessorAbstract.class)
 @Component(service = RequestProcessorAbstract.class)
 public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
 {
