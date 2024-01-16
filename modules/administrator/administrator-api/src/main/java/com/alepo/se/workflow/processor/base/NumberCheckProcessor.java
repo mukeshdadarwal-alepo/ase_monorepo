@@ -96,11 +96,7 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
     {
         if (ctx.getValue(key_) != null && ctx.containsKey(key_))
         {
-            if (StringUtils.isEmpty(String.valueOf(ctx.getValue(key_))))
-            {
-                response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, "empty value", key_);
-            }
-            else
+            if (!StringUtils.isEmpty(String.valueOf(ctx.getValue(key_))))
             {
                 try
                 {
