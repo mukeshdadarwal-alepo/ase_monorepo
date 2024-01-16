@@ -56,7 +56,6 @@ import org.osgi.service.component.annotations.Component;
 
 
 @Component(service = RequestProcessorAbstract.class)
-@Component(service = RequestProcessorAbstract.class)
 public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
 {
 
