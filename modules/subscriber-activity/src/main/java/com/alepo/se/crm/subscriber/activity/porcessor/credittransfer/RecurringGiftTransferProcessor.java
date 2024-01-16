@@ -11,7 +11,8 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -24,7 +25,8 @@ import java.util.Date;
 import org.apache.commons.lang.StringUtils;
 
 
-public class RecurringGiftTransferProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class RecurringGiftTransferProcessor extends RequestProcessorAbstract
 {
 
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());

@@ -10,7 +10,8 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -21,7 +22,8 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 
 
-public class GenerateOTPProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GenerateOTPProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger_ = LogFactoryUtil.getLog(GenerateOTPProcessor.class);

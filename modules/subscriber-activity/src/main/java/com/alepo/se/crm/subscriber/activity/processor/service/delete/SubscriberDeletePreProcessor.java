@@ -10,7 +10,8 @@ import com.alepo.se.crm.subscriber.helper.ServiceRequestUtil;
 import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
@@ -21,7 +22,8 @@ import java.util.List;
 /**
  * The class SubscriberDeletePreProcessor extends an request processor class to validate and cancel the services of a subscriber.
  */
-public class SubscriberDeletePreProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SubscriberDeletePreProcessor extends RequestProcessorAbstract
 {
 
     /**

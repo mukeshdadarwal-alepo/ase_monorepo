@@ -7,7 +7,8 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
@@ -21,7 +22,8 @@ import java.util.Map;
  * @author PratikUpare
  *
  */
-public class ListPCChannelListProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ListPCChannelListProcessor extends RequestProcessorAbstract
 {
 
     /**

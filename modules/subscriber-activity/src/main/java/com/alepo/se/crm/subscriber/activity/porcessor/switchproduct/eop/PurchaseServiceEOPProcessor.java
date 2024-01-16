@@ -19,7 +19,8 @@ import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
@@ -37,7 +38,8 @@ import java.util.Map.Entry;
 import org.apache.commons.lang.StringUtils;
 
 
-public class PurchaseServiceEOPProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class PurchaseServiceEOPProcessor extends RequestProcessorAbstract
 {
 
     public PurchaseServiceEOPProcessor() throws AlepoCustomException

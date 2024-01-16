@@ -3,13 +3,15 @@ package com.alepo.se.crm.subscriber.activity.porcessor.airtimetransfer;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * The class AirTimeTransferHistoryLog is used to log required history.
  */
-public class AirTimeTransferHistoryLog extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class AirTimeTransferHistoryLog extends RequestProcessorAbstract
 {
 
     /**

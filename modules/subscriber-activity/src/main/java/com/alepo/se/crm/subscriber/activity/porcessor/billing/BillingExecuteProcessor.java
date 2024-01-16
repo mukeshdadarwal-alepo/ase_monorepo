@@ -11,7 +11,8 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -24,7 +25,8 @@ import org.apache.commons.lang.StringUtils;
  * The class BillingExecuteProcessor executes the operation related to billing.
  * 
  */
-public class BillingExecuteProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class BillingExecuteProcessor extends RequestProcessorAbstract
 {
 
     protected final static Log logger = LogFactoryUtil.getLog(BillingExecuteProcessor.class.getName());

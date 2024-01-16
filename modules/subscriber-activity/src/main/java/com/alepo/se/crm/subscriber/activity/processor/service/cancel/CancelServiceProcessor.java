@@ -9,7 +9,8 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.Arrays;
@@ -22,7 +23,8 @@ import org.apache.commons.lang.StringUtils;
  * The class CancelServiceProcessor is used to cancel the services associated with a
  * subscriber.
  */
-public class CancelServiceProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class CancelServiceProcessor extends RequestProcessorAbstract
 {
 
     /**

@@ -10,7 +10,8 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -19,7 +20,8 @@ import com.liferay.portal.kernel.util.GetterUtil;
 /**
  * The class UpdateSubscriberProcessor is used to update the subscriber information.
  */
-public class ChangePasswordProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ChangePasswordProcessor extends RequestProcessorAbstract
 {
 
     /**

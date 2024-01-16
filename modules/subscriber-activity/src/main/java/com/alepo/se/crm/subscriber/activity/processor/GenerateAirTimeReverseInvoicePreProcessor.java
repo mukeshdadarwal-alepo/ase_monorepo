@@ -10,7 +10,8 @@ import com.alepo.se.crm.inventory.service.AirtimeReversalsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -24,7 +25,8 @@ import java.io.File;
  * processor and generates airtime transfer invoice.
  */
 @SuppressWarnings("serial")
-public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessorAbstract
 {
 
     /**

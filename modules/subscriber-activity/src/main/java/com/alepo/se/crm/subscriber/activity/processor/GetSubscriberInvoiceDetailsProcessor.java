@@ -20,7 +20,8 @@ import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUti
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -39,7 +40,8 @@ import org.apache.commons.beanutils.BeanUtils;
  * The class GetSubscriberInvoiceDetailsProcessor allows to process an request to get the
  * subscriber's invoice details.
  */
-public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GetSubscriberInvoiceDetailsProcessor extends RequestProcessorAbstract
 {
 
     /**

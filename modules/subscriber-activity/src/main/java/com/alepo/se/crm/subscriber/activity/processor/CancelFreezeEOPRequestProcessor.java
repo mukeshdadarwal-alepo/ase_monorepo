@@ -10,7 +10,8 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -21,7 +22,8 @@ import com.liferay.portal.kernel.util.GetterUtil;
 /**
  * This class is used to update OnExpireAction action flag for cancel freeze eop request.
  */
-public class CancelFreezeEOPRequestProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class CancelFreezeEOPRequestProcessor extends RequestProcessorAbstract
 {
 
     private static final int NONE = 0;

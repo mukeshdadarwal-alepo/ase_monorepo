@@ -9,7 +9,8 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
@@ -19,7 +20,8 @@ import com.liferay.portal.kernel.exception.SystemException;
  * The class FetchSubscriberProcessor extends a request processor class to fetch the
  * subscriber details.
  */
-public class ApprovePaymentPendingProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ApprovePaymentPendingProcessor extends RequestProcessorAbstract
 {
 
     /**

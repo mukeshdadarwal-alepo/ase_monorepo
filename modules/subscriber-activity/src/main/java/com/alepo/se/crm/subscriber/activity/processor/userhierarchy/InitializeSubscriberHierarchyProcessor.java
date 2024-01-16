@@ -9,7 +9,8 @@ import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -21,7 +22,8 @@ import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class InitializeSubscriberHierarchyProcessor extends RequestProcessor {
+@Component(service = RequestProcessorAbstract.class)
+public class InitializeSubscriberHierarchyProcessor extends RequestProcessorAbstract {
 
 	private final String USERDETAILS_MBRDATA = "MBRDATA.QUERY";
 	private final Integer THREAD_COUNT = 100;

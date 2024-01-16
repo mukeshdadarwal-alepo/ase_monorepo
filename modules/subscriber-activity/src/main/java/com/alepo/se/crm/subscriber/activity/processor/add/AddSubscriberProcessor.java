@@ -18,7 +18,8 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -38,7 +39,8 @@ import java.util.stream.Stream;
  * 
  * @author alepo
  */
-public class AddSubscriberProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class AddSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**

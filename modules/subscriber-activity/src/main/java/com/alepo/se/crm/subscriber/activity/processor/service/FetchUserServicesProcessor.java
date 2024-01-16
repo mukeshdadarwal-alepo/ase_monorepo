@@ -18,7 +18,8 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -41,7 +42,8 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class FetchUserServicesProcessor extends a request processor class to fetch the services associated with a subscriber.
  */
-public class FetchUserServicesProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class FetchUserServicesProcessor extends RequestProcessorAbstract
 {
 
     /**

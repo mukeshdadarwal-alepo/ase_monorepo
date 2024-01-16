@@ -7,7 +7,8 @@ import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.liferay.petra.string.StringPool;
@@ -31,7 +32,8 @@ import org.json.simple.JSONArray;
 import org.json.simple.parser.JSONParser;
 
 
-public class RefillLogProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class RefillLogProcessor extends RequestProcessorAbstract
 {
 
     private static final Log logger_ = LogFactoryUtil.getLog(RefillLogProcessor.class.getName());

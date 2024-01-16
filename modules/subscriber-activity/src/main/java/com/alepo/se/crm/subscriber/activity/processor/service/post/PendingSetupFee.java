@@ -15,7 +15,8 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
@@ -28,7 +29,8 @@ import java.util.concurrent.ConcurrentHashMap;
  * The class ServiceConfigurationPostProcessor extends an request processor to process the service configurations for a subscriber.
  * 
  */
-public class PendingSetupFee extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class PendingSetupFee extends RequestProcessorAbstract
 {
 
     private static int SETUP_FEE_CHARGE_TYPE = 11;
