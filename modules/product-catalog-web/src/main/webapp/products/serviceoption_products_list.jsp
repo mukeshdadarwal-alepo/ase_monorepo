@@ -38,6 +38,9 @@
 
 <script type="text/javascript">
 	
+$(document).ready(function(){
+	datepickerDestroyandRecreate();
+});
 
 	function getEditUrl(pKey)
 	{
