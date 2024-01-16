@@ -158,8 +158,10 @@
 		for(i = L; i >= 0; i--) {
 			select.remove(i);
 		}	
-		bankTypeArrays.forEach(populateRolloverBank);
-	}
+		if(bankTypeArrays !== undefined)
+		{
+			bankTypeArrays.forEach(populateRolloverBank);
+		}	}
 	
 	function populateRolloverBank(value, index, array) {
 		var select = document.getElementById("rolloverbank");
@@ -239,7 +241,7 @@
 	}
 	
 	function onSuccessExecute(data){
-		location.reload();
+		oTableRolloverPolicy.draw(true);
 	}
 	
 </script>
