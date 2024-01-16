@@ -15,6 +15,9 @@
 	String paymentIndex = (String) request.getParameter("paymentIndex");
 %>
 <script type="text/javascript">
+	function pushFunctionPaymentsAllocationLogs(formId, data){
+		data['appFilter']= "table.p.paymentnumber:<%=paymentIndex%>";
+	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTablePaymetAllocation" 
 		datatableColumns="
@@ -35,8 +38,6 @@
 		aaSorting="[[ 2, 'desc' ]]"
 		addVisible="false" 
 		defaultDate="1" 
-		dataColumnToAddDefaultDateSerach="">
-    <fnServerDataAdditionalJS>
-		{ 'name': 'appFilter', 'value': 'table.p.paymentnumber:' + <%=paymentIndex%>},	
-	</fnServerDataAdditionalJS>
+		dataColumnToAddDefaultDateSerach=""
+		beforecallbackfunction="pushFunctionPaymentsAllocationLogs">
 </alepo-datatable:datatable>

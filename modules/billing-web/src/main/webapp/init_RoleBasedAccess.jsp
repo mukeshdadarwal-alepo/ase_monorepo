@@ -1,3 +1,4 @@
+<%@ page import="com.alepo.se.taglib.util.RoleBasedAccess"%>
 <%!
 	PortletMapClass portletMapClass = null;
     Map<Long, String> roleMap = new ConcurrentHashMap<Long, String>();%>
@@ -18,6 +19,7 @@
 	String portletId = themeDisplay.getPortletDisplay().getId() + "5231";
 	portletMapClass = FetchRoles.getPortletMapClass(portletId, request, user);
 	roleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
+	RoleBasedAccess roleBasedAccess = new RoleBasedAccess(portletMapClass);
 %>
 <%!public boolean isShowable(String fldName)
     {

@@ -1,6 +1,6 @@
 <jsp:directive.include file="../init.jsp" />
-
-
+<%@page import="com.alepo.se.crm.reseller.model.Affiliates"%>
+<%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
 <%
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
 	Map<String, String> paymentMethodMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "paymentMethods");
@@ -8,9 +8,9 @@
 	String userIndex = ParamUtil.getString(request,"userIndex");
 	long subscriberIndex = GetterUtil.getLong(userIndex,0);
 	PortletURL openPaymentAllocatationPopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-  	openPaymentAllocatationPopup.setParameter("mvcPath", "/ase/paymentlogs_action");
+  	openPaymentAllocatationPopup.setParameter("mvcPath", "/paymentlogs/paymentallocation_list.jsp");
   	openPaymentAllocatationPopup.setParameter("CMD", "paymentAllocationPopup"); 
-  	openPaymentAllocatationPopup.setWindowState(LiferayWindowState.EXCLUSIVE);
+  	openPaymentAllocatationPopup.setWindowState(LiferayWindowState.POP_UP);
 	ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadResource.setParameter("CMD", "generateReport");
 	downloadResource.setParameter("dir", "payment_receipt");
@@ -35,11 +35,6 @@
 		}catch(Exception e){}
   	}
 %>
-<style type="text/css">
-  	.viewAllocationButton {
-    	background: transparent url("/o/wintersky-theme/images/ase/Expand.png") no-repeat scroll 5px 50% !important;
-	}
-</style>
 <script type="text/javascript">
 	var paymentMethodMap = new Map();
     
@@ -202,7 +197,7 @@
 		{
 		  	var allocatePaymentUrl = '<%=openPaymentAllocatationPopup%>' +
 		        '&paymentIndex=' + paymentArray;
-			modalPopup("Payment Allocations", allocatePaymentUrl);
+			modalPopup('<liferay-ui:message key="PAYMENTS_ALLOCATIONS" />', allocatePaymentUrl,'800','500');
 		}
 		else
 		  return false;
@@ -235,36 +230,33 @@
 		}
 		return tempArray;
 	}
-	
-  function returnMenu(index,language){
-	var str='';
-	str=str+'<div tabindex="0" class="onclick-dropdown"> <img id="ReceiptActionmenu" src="/wintersky-theme/images/navigation/MenuIcon.png" style="height:30px;float:left;padding-left:20px;">';
-	str=str+'<ul class="onclick-dropdown-content">';
-	str=str+'<li>';
-	str=str+'<a href="javascript:;;" onclick="return getEditUrl('+index+','+language+',this);"> View/Download</a>';
-	str=str+'</li>';
-	<%if(roleBasedAccess.isShowable("EmailPaymentReceipt")){%>
-	str=str+'<li>';
-	str=str+'<a href="javascript:;;" id="sendPaymentReceipt" onclick="return sendEmail('+index+',this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
-	str=str+'</li>';
-	<%}%>
-	str=str+'</ul>';
-	str=str+'</div>';
-    return str;
-  }
-  
-	//<!--TODO:REPLACE-START-->
-	//<!-- push variables needs to be taken care in case of affiliate -->
-  	function pushFunctionPaymentsLogs(formId, data){
-		<%if(isFromCust360){%>
-			data['appFilter']= "table.users.userIndex:<%=userIndex%>";
+  	
+	function returnMenu(index,language) {
+		var str='';
+		str=str+'<div tabindex="0" class="onclick-dropdown"> ';//need to add this after css changes onclick-dropdown and onclick-dropdown-content //'<img id="ReceiptActionmenu" src="/o/alepo-theme/images/ase/MenuIcon.png" style="height:30px;float:left;padding-left:20px;">';
+		str=str+'<ul class="onclick-dropdown-content">';
+		str=str+'<li>';
+		str=str+'<a href="javascript:;;" onclick="return getEditUrl('+index+','+language+',this);"> View/Download</a>';
+		str=str+'</li>';
+		<%if(roleBasedAccess.isShowable("EmailPaymentReceipt")){%>
+		str=str+'<li>';
+		str=str+'<a href="javascript:;;" id="sendPaymentReceipt" onclick="return sendEmail('+index+',this);"><liferay-ui:message key="SEND_EMAIL" /></a>';
+		str=str+'</li>';
 		<%}%>
+		str=str+'</ul>';
+		str=str+'</div>';
+	    return str;
 	}
-	//<!--TODO:REPLACE-END-->
+  	
+	function pushFunctionPaymentsLogs(formId, data){
+	<%if(isFromCust360){%>
+		data['appFilter']= "table.users.userIndex:<%=userIndex%>";
+	<%}%>
+	}
 </script>
-
-<alepo-datatable:datatable tableIdentifier="oPayments"	
+<alepo-datatable:datatable tableIdentifier="oPayments"
 	datatableColumns="
+		checkBox,
 		table.Payments.paymentNumber,
 		table.Payments.paymentMethod,
 		table.users.userId,
@@ -290,34 +282,36 @@
 		table.Payments.customDate1,
 		table.Payments.customDate2,
 		Actions,
-		table.UserDetails.language,
-    	checkBox"
+		table.UserDetails.language"
 	searchColumns="<%=searchColumns %>"
 	queryId="paymentLogs.list" 	
 	languageKeyPrefix="PaymentLogs"
 	entityClass="<%= Payments.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="4,9,10,11,13,14,15,16,17,18,19,20,21,22,23,25" 
-	sortedColumnIndex="0"
+	hidddenColumnsIndex="5,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,26"
+	sortedColumnIndex="1"
 	addVisible="false"
+	deleteVisible="false"
 	defaultDate="1"
 	usePostMethod="true"
+	deleteKeyColumnIndex="1"
 	beforecallbackfunction="pushFunctionPaymentsLogs"
 	dataColumnToAddDefaultDateSerach="table.paymentLogs.createDate"
-	aaSorting="[[1,'asc']]">
-	<searchColumnCriterias columnName="table.Payments.paymentMethod">
+	aaSorting="[[1,'desc']]">
+	<searchColumnCriterias columnName='table.Payments.paymentMethod'>
 	</searchColumnCriterias>
-	<searchColumnValues columnName="table.Payments.paymentMethod">
+	<searchColumnValues columnName='table.Payments.paymentMethod'>
          <%= SearchCriteriasHelper.getCriteriaByMap(paymentMethodMap, true)%>
 	</searchColumnValues>
 	
-	<fnrender columnIndex="24"> 
-		return '<a href="javascript: ;;" onclick="getEditUrl(' + row['paymentNumber'] + ',this);">Download</a>';
+	<fnrender columnIndex="25">
+		var language="'" + row['language'] + "'";
+		return returnMenu(row['paymentNumber'],language);
 	</fnrender>
-	<fnrender columnIndex="1"> 
+	<fnrender columnIndex="2"> 
 		   return getPaymentMethod(row['paymentMethod']);
 	</fnrender>
+	<actionHTML>
+    	<alepo-core:button id="paymentallocation-button" class="oPayments_delete-button delete-button float-right btn btn-primary" style="display:none;" languageKey="VIEW_ALLOCATIONS" onClick="return viewAllocations();"/>
+    </actionHTML>
 </alepo-datatable:datatable>
