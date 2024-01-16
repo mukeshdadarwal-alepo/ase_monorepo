@@ -11,7 +11,8 @@ import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -25,7 +26,8 @@ import org.osgi.service.component.annotations.Component;
 
 
 @Component(service = RequestProcessorAbstract.class)
-public class AffiliateDetailsByScreenName extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(AffiliateDetailsByScreenName.class);
