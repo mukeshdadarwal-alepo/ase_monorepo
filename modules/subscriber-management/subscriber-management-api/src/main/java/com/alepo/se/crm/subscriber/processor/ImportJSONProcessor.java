@@ -6,7 +6,8 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 
 import java.util.HashMap;
@@ -18,7 +19,8 @@ import org.osgi.service.component.annotations.Component;
 
 
 @Component(service = RequestProcessorAbstract.class)
-public class ImportJSONProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ImportJSONProcessor extends RequestProcessorAbstract
 {
 
     Map<String, String> workingMap = new HashMap<>();

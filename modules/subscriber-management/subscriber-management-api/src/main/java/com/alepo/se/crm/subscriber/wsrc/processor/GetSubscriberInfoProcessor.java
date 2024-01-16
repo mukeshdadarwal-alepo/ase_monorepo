@@ -25,7 +25,8 @@ import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
@@ -55,7 +56,8 @@ import org.osgi.service.component.annotations.Component;
 
 
 @Component(service = RequestProcessorAbstract.class)
-public class GetSubscriberInfoProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
 {
 
     private final static Log logger = LogFactoryUtil.getLog(GetSubscriberInfoProcessor.class);
