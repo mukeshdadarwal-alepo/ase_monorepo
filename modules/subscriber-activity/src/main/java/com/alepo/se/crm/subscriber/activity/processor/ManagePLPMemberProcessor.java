@@ -14,12 +14,14 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * The class ManagePLPMemberProcessor maintains all details associated with the members of
  * a PLP.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ManagePLPMemberProcessor extends RequestProcessorAbstract
 {
 
