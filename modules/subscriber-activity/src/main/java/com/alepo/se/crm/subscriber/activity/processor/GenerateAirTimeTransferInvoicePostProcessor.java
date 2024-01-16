@@ -6,7 +6,8 @@ package com.alepo.se.crm.subscriber.activity.processor;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 
@@ -18,7 +19,8 @@ import java.io.File;
  * The class GenerateAirTimeTransferInvoicePostProcessor is used to generate the airtime
  * transfer invoice when an wallet is transferred from one place to another.
  */
-public class GenerateAirTimeTransferInvoicePostProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GenerateAirTimeTransferInvoicePostProcessor extends RequestProcessorAbstract
 {
 
     /**

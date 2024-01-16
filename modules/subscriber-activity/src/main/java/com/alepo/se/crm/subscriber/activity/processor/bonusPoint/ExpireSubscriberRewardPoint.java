@@ -8,7 +8,8 @@ import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
@@ -20,7 +21,8 @@ import java.util.List;
  * @author alepo
  * 
  */
-public class ExpireSubscriberRewardPoint extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ExpireSubscriberRewardPoint extends RequestProcessorAbstract
 {
 
     public ExpireSubscriberRewardPoint() throws AlepoCustomException

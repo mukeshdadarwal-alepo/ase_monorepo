@@ -9,7 +9,8 @@ import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -23,7 +24,8 @@ import com.liferay.portal.kernel.util.GetterUtil;
  *
  *
  */
-public class ReleaseReservedInventoryItemsProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ReleaseReservedInventoryItemsProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(ReleaseReservedInventoryItemsProcessor.class);

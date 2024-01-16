@@ -3,7 +3,8 @@ package com.alepo.se.crm.subscriber.activity.porcessor.credittransfer;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
@@ -15,7 +16,8 @@ import org.apache.commons.lang.StringUtils;
  * The class RefillAccountByOfferProcessor is used to refill the subscriber's account by
  * using offers.
  */
-public class GiftCreditProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GiftCreditProcessor extends RequestProcessorAbstract
 {
 
     /**

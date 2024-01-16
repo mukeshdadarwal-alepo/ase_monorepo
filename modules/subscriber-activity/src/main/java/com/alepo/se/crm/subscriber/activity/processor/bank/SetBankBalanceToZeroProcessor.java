@@ -9,7 +9,8 @@ import com.alepo.se.crm.subscriber.service.ServiceTransactionsBankMappingLocalSe
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -21,7 +22,8 @@ import java.util.List;
 import org.apache.commons.beanutils.BeanUtils;
 
 
-public class SetBankBalanceToZeroProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SetBankBalanceToZeroProcessor extends RequestProcessorAbstract
 {
 
     public SetBankBalanceToZeroProcessor() throws AlepoCustomException

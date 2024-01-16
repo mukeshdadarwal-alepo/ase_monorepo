@@ -4,13 +4,15 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import org.json.JSONException;
 import org.json.simple.parser.ParseException;
 
-public class GiftCreditHistoryLog extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GiftCreditHistoryLog extends RequestProcessorAbstract
 {
   
     public GiftCreditHistoryLog(String configurationParam) throws AlepoCustomException

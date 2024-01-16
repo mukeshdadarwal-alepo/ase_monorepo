@@ -12,7 +12,8 @@ import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -20,7 +21,8 @@ import com.alepo.se.workflow.processor.base.RequestProcessor;
  * The class SubscriberActivityProcessor is used to perform activities on the subscriber's
  * account.
  */
-public class SubscriberActivityProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SubscriberActivityProcessor extends RequestProcessorAbstract
 {
 
     /**

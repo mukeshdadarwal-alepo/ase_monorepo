@@ -3,14 +3,16 @@ package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class CreditTransferListPostProcessor extends a request processor class to process and list the credit transfer for a subscriber.
  */
-public class CreditTransferListPostProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class CreditTransferListPostProcessor extends RequestProcessorAbstract
 {
 
     /**

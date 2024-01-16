@@ -25,7 +25,8 @@ import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
@@ -54,7 +55,8 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class UpdateSubscriberProcessor is used to update the subscriber information.
  */
-public class UpdateSubscriberProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class UpdateSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**

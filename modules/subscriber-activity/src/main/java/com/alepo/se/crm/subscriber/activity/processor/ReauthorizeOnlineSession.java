@@ -9,7 +9,8 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -32,7 +33,8 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class ReauthorizeOnlineSession is used to reauthorize subscribers online sessions.
  */
-public class ReauthorizeOnlineSession extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ReauthorizeOnlineSession extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(ReauthorizeOnlineSession.class);

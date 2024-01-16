@@ -24,7 +24,8 @@ import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -44,7 +45,8 @@ import org.apache.commons.lang.StringUtils;
  * @author alepo
  *
  */
-public class PostPaymentPromotionProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class PostPaymentPromotionProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(PostPaymentPromotionProcessor.class);

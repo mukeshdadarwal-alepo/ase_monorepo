@@ -5,7 +5,8 @@ import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import org.json.JSONException;
@@ -15,7 +16,8 @@ import org.json.JSONException;
  * @author hussain.rana
  *
  */
-public class AirtimeDispatchOrderProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class AirtimeDispatchOrderProcessor extends RequestProcessorAbstract
 {
 
     public AirtimeDispatchOrderProcessor(String configurationParams) throws AlepoCustomException

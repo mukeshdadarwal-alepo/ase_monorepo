@@ -9,7 +9,8 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
@@ -18,7 +19,8 @@ import java.util.List;
 import java.util.Map;
 
 
-public class FetchSubscriberByExtSystemIDProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class FetchSubscriberByExtSystemIDProcessor extends RequestProcessorAbstract
 {
 
     public FetchSubscriberByExtSystemIDProcessor() throws Exception

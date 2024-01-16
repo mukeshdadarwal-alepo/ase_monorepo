@@ -11,7 +11,8 @@ import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -25,7 +26,8 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class AffiliateBankTransferProcessor is used to transfer the Airtime wallet.
  */
-public class AffiliateBankTransferProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class AffiliateBankTransferProcessor extends RequestProcessorAbstract
 {
 
     /**

@@ -27,7 +27,8 @@ import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -47,7 +48,8 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class DebitAffiliateBankProcessor is used to debit Airtime wallet.
  */
-public class DebitAffiliateBankProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class DebitAffiliateBankProcessor extends RequestProcessorAbstract
 {
 
     private static final String BALANCE_SUFIX = "_balance";

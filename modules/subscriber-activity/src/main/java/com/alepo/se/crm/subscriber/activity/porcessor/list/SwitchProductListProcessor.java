@@ -6,7 +6,8 @@ import com.alepo.se.crm.pc.service.AccountsSwitchFeesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
@@ -23,7 +24,8 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang.StringUtils;
 
 
-public class SwitchProductListProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SwitchProductListProcessor extends RequestProcessorAbstract
 {
 
     public SwitchProductListProcessor() throws AlepoCustomException
