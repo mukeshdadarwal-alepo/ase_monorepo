@@ -6,26 +6,12 @@
 
 
 
-<%
-    List<Region> regions = RegionServiceUtil.getRegions();
-			Map<Long, String> regionsMap = new HashMap<Long, String>();
-			for (Region r : regions) {
-			    regionsMap.put(r.getRegionId(), r.getName());
-			}
-%>
-<script>
-	var regionIdNameMap = new Map();
-	<% for (Map.Entry<Long, String> entry : regionsMap.entrySet()) {%>
-			regionIdNameMap.set("<%=entry.getKey()%>","<%=entry.getValue()%>");
-	<%}%>
-</script>
-
 <alepo-datatable:datatable tableIdentifier="oTableTaxPolicy"	
 	datatableColumns="
 		checkbox,
 		table.taxtypes.taxTypeIndex,
 		table.taxtypes.name,
-		table.region.regionId@stateName,
+		table.region.name@stateName,
 		table.taxtypes.Tax1Rate,
 		table.taxtypes.Tax2Rate,
 		table.taxtypes.Tax3Rate,
@@ -70,8 +56,4 @@
 	<searchColumnValues columnName="table.region.regionId">
          <%=SearchCriteriasHelper.getCriteriaByList(RegionServiceUtil.getRegions(), "RegionId", "Name") %>
   	 </searchColumnValues>
-	
-	<fnrender columnIndex="3">
-			return regionIdNameMap.get(row['regionId@stateName']); 
-	</fnrender>
 </alepo-datatable:datatable>

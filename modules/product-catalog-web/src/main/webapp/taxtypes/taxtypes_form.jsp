@@ -217,7 +217,7 @@ function renderStringUrl(){
 				                    <alepo-core:div class="row">
 				                        <alepo-core:select name="state">
 				                            <c:forEach var="region" items="${regions}">
-				                                <option value="${region.regionId}">${region.name}</option>
+				                                <option value="${region.name}">${region.name}</option>
 				                            </c:forEach>
 				                        </alepo-core:select>
 				                    </alepo-core:div>
@@ -232,7 +232,7 @@ function renderStringUrl(){
 				                        <alepo-core:select name="state">
 				                            <c:set var="state" scope="request" value="${taxTypes.state}" />
 				                            <c:forEach var="region" items="${regions}">
-				                                <option value="${region.regionId}" <c:if test="${region.regionId == state}">selected</c:if>>${region.name}</option>
+				                                <option value="${region.name}" <c:if test="${region.name == state}">selected</c:if>>${region.name}</option>
 				                            </c:forEach>
 				                        </alepo-core:select>
 				                    </alepo-core:div>
@@ -1294,7 +1294,7 @@ function renderStringUrl(){
 							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="goInventoryConfigListPage()" />
 						</c:when>
 						<c:otherwise>
-							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="closeForm('<%=renderURL.toString()%>')" />
+							<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="renderStringUrl();" />
 						</c:otherwise>
 					 </c:choose>
                 </c:when>
