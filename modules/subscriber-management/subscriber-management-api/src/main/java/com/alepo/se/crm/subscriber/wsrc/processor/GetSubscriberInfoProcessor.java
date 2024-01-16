@@ -52,8 +52,6 @@ import org.apache.commons.lang.StringUtils;
  * The class GetSubscriberInfoProcessor extends a request processor class which fetches
  * the subscriber information.
  */
-import org.osgi.service.component.annotations.Component;
-
 
 @Component(service = RequestProcessorAbstract.class)
 public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
