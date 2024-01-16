@@ -1,23 +1,11 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<!-- Changes required -->
 <%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
 <%@ include file="../init.jsp"%>
+
 <%
 	Log logger=LogFactoryUtil.getLog("managedaddonservices_list_jsp");
 	String userIndex = (String) request.getParameter("recId");
+	logger.info("UserIndex"+ userIndex);
 	String userId="";
 	Subscriber users = null;
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex", 0);
@@ -27,7 +15,7 @@
 	{
 			users =SubscriberLocalServiceUtil.getSubscriber(new Long(userIndex));
 			userId = users.getSubscriberId();
-	}else if(subscriberIndex !=0){
+			}else if(subscriberIndex !=0){
 	    
 	    users =SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
 		userId = users.getSubscriberId();
@@ -68,12 +56,12 @@
 	blockServiceURL.setParameter("Name","serviceName");
 	blockServiceURL.setParameter("OptionName","serviceOptionName");
 	blockServiceURL.setParameter("serviceOptionIndex","SERVICEOPTION_INDEX");
-	
-    PortletURL updateURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    updateURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    
+	PortletURL updateURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	updateURL.setWindowState(LiferayWindowState.POP_UP);
 	updateURL.setParameter("userIndex",userIndex);
 	updateURL.setParameter("subscriberId",userId);
-	updateURL.setParameter("mvcPath",strutsPath);
+	updateURL.setParameter("mvcPath","/managedaddonservices/managedaddonservices_form.jsp");
 	updateURL.setParameter("CMD","form");
 	updateURL.setParameter("Name","serviceName");
 	updateURL.setParameter("OptionName","serviceOptionName");
@@ -81,10 +69,10 @@
 	updateURL.setParameter("Operation","Update");
 	
 	PortletURL cancelURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	cancelURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	cancelURL.setWindowState(LiferayWindowState.POP_UP);
 	cancelURL.setParameter("userIndex",userIndex);
 	cancelURL.setParameter("subscriberId",userId);
-	cancelURL.setParameter("mvcPath",strutsPath);
+	cancelURL.setParameter("mvcPath","/managedaddonservices/canceladdonservices_form.jsp");
 	cancelURL.setParameter("CMD","cancelservice");
 	cancelURL.setParameter("Name","serviceName");
 	cancelURL.setParameter("OptionName","serviceOptionName");
@@ -92,7 +80,7 @@
 	cancelURL.setParameter("Operation","Cancel");
 	
 	PortletURL subscriptionURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	subscriptionURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	subscriptionURL.setWindowState(LiferayWindowState.POP_UP;
 	subscriptionURL.setParameter("subscriberIndex",userIndex);
 	subscriptionURL.setParameter("subscriberId",userId);
 	subscriptionURL.setParameter("mvcPath",strutsPath);
@@ -114,25 +102,11 @@
 	addSubscriptionsURLwizard.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 
 	actionURL2.setParameter("mvcPath","/ase/customerview_action");
+
+	String datatableColumns="table.servicesTransactions.ServiceTransactionIndex,table.services.ServiceName,table.servicestransactions.ServiceOptionIndex,table.serviceoptions.serviceOptionName,table.serviceoptions.purchaseOption,table.servicestransactions.msisdn,table.servicestransactions.imsi,table.servicestransactions.mac,table.servicestransactions.usernai,table.servicestransactions.sipuri,table.servicestransactions.impu,table.servicestransactions.impi,[d]table.servicestransactions.enddate,table.servicestransactions.state,Update,table.serviceoptions.perpetual,table.services.serviceType,[d]table.servicestransactions.startdate,table.serviceoptions.cancelAllowed,table.serviceoptions.cancelAllowedAfterDays";
 %>
 
 <script type="text/javascript">
-	var oTableManageAddonServices;
-	var toExport = false;
-	var serviceStateMap = new Map();
-	var subscriptionTypeMap = new Map();
-	<%
-	 for (ServiceState state : values)
-     {
-		%>
-	        serviceStateMap.set('<%=state.getIntValue()%>','<%=state.toString()%>'); 
-	    <%}
-	%>
-	  
-	  <% for (Map.Entry<String, String> entry : subscriptionTypeMap.entrySet()) {%>
-          subscriptionTypeMap.set('<%=entry.getKey()%>','<%=entry.getValue()%>');                                                   
-	  <%} %>
-	
 	function addParamToUpdateLink(serviceName,serviceOptionName,stIndex)
 	{
 		var url='<%=updateURL%>';
@@ -152,7 +126,7 @@
 		modalPopup('Cancel Services',url,"500","400");
 		return url;
 	}
-	
+
 	function blockUnblockService(id,cmd,serviceName,serviceOptionName,serviceOptionIndex)
 	{
 		var url='<%=blockServiceURL%>';
@@ -176,51 +150,6 @@
         return match.charAt(match.length-1).toUpperCase();
 		});
 	}
-	function returnMenu(oObj){	
-		var actionString = '';
-		if( serviceStateMap.get(row[14]) == 'PENDING' ){
-			 return actionString;
-		 }
-		<%	if(currentState != SubscriberState.FINALIZED) { %>
-				if(row[8] != 4  && serviceStateMap.get(row[16]) != 'BLOCKED')
-				{
-						actionString=actionString+'<li>';
-						actionString+= '<a href="javascript:;;" id="update-'+row[5]+'" onclick="addParamToUpdateLink(\''+row[2]+'\',\''+row[6]+'\',\''+row[1]+'\');">Update</a>';
-						actionString=actionString+'</li>';
-				}
-				
-								
-				if(!(row[8] == 4 || row[8] == 0) && row[17] == 1)
-				{
-					actionString=actionString+'<li>';
-					actionString += '<a href="javascript:;;" id="cancel-'+row[5]+'" onclick="addParamToCancelLink(\''+row[2]+'\',\''+row[6]+'\',\''+row[1]+'\');">Cancel</a>';
-					actionString=actionString+'</li>';
-				}
-		 <%	} %>
-		var str='';
-		str=str+'<div tabindex="0" class="onclick-dropdown"> <img id="invoiceActionmenu-'+row[5]+'" src="/wintersky-theme/images/navigation/MenuIcon.png" style="height:20px;float:left;padding-left:20px;">';
-		str=str+'<ul class="onclick-dropdown-content">';
-		str=str+actionString;
-		if(row[18] == 1)
-		{
-			if(serviceStateMap.get(row[16]) == 'ACTIVE')
-			{	
-				str=str+'<li>';
-				str=str+'<a href="javascript:void(0)" id="block-'+row[5]+'" onclick="return blockUnblockService(\''+row[1]+'\',\'block\',\''+row[2]+'\',\''+row[6]+'\',\''+row[5] +'\');"><liferay-ui:message key="BLOCK_SERVICE" /></a>';
-				str=str+'</li>';
-			}
-			if(serviceStateMap.get(row[16]) == 'BLOCKED')
-			{
-				str=str+'<li>';
-				str=str+'<a href="javascript:void(0)" id="unblock-'+row[5]+'" onclick="return blockUnblockService(\''+row[1]+'\',\'unblock\',\''+row[2]+'\',\''+row[6]+'\',\''+row[5] +'\');"><liferay-ui:message key="UNBLOCK_SERVICE" /></a>';
-				str=str+'</li>';
-			}
-		}
-		str=str+'</ul>';
-		str=str+'</div>';
-		return str;
-	}
-	
 	function cancelSubscriptions(identifierIndex,subscriptionType)
 	{
 		var url='<%=subscriptionURL%>';
@@ -254,28 +183,28 @@
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableManageAddonServices"
-	datatableColumns="details, 
-		table.servicesTransactions.ServiceTransactionIndex, 
-		table.services.ServiceName,
-		table.services.ServiceDisplayName,
-		table.services.subscriptionType,
-		table.servicestransactions.ServiceOptionIndex,
-		table.serviceoptions.serviceOptionName,
-		table.serviceoptions.serviceOptionDisplayName,
-		table.serviceoptions.purchaseOption,
-		[d]table.servicestransactions.startdate,
-		[d]table.servicestransactions.enddate,
-		state,
-		table.subscriptionidentifier.identifierkey,
-		table.subscriptionidentifier.identifiervalue,
-		table.serviceoptions.perpetual,
-		table.services.serviceType,
-		table.servicestransactions.state,
-		table.serviceoptions.cancelAllowed,
-		table.serviceoptions.blockAllowed,
-		table.subscriptionidentifier.subscriptionIdentifierIndex,
-		table.servicesTransactions.Item,
-		test@Action"
+	datatableColumns="details,
+	table.servicesTransactions.ServiceTransactionIndex,
+	table.services.ServiceName,
+	table.services.ServiceDisplayName,
+	table.services.subscriptionType,
+	table.servicestransactions.ServiceOptionIndex,
+	table.serviceoptions.serviceOptionName,
+	table.serviceoptions.serviceOptionDisplayName,
+	table.serviceoptions.purchaseOption,
+	[d]table.servicestransactions.startdate,
+	[d]table.servicestransactions.enddate,
+	state,
+	table.subscriptionidentifier.identifierkey,
+	table.subscriptionidentifier.identifiervalue,
+	table.serviceoptions.perpetual,
+	table.services.serviceType,
+	table.servicestransactions.state,
+	table.serviceoptions.cancelAllowed,
+	table.serviceoptions.blockAllowed,
+	table.subscriptionidentifier.subscriptionIdentifierIndex,
+	table.servicesTransactions.Item,
+	test@Action"
 	searchColumns="table.services.subscriptionType,
 		table.services.ServiceName,
 		table.serviceoptions.ServiceOptionName,
@@ -283,39 +212,41 @@
 	queryId="manageaddonservices.list"
 	pushVariables="<%=appFilter%>" 
 	languageKeyPrefix="subscriptionidentifier"
-	entityClass="<%=Services.class.getName()%>"
+	entityClass="<%=ServicesTransactions.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
-	hidddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19" addVisible="false" deleteVisible="false" >
-
-	
+	usePostMethod="true"
+	sortedColumnIndex="1"
+	aaSorting="[[ 1, 'desc' ]]"
+	hidddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19" addVisible="false" deleteVisible="false" 
+	beforecallbackfunction="pushFunctionSubscriberDetails"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	addUpdateWithPopup="false">
 	<actionHTML> 
-	  <alepo-core:button dependson="purchaseService" languageKey="PURCHASE_SERVICE" onclick="return goToAddSubscriptionsURLwizard();"></alepo-core:button>
-	  <%if(StringUtils.isNotEmpty(identifierIndex)){ %>
-			<input 	type='button' name='cancelSubscription' value="<liferay-ui:message key="CANCEL_SUBSCRIPTION" />"  class="cancel-button"	onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');"/>
-			<input 	type='button' name='updateSubscription' value="<liferay-ui:message key="UPDATE_SUBSCRIPTION" />"  class="update-button"	onclick="return updateSubscriptions('<%=identifierIndex %>','<%=subscriptionType%>')"/>					
-	   <%} %>																
-	</actionHTML>
-	
-	<fnrender columnIndex="0">
-		return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="showDetails(this)">';
+		<alepo-core:button dependson="purchaseService" languageKey="PURCHASE_SERVICE" onclick="return goToAddSubscriptionsURLwizard();"></alepo-core:button>
+		<%if(StringUtils.isNotEmpty(identifierIndex)){ %>
+			  <input 	type='button' name='cancelSubscription' value="<liferay-ui:message key="CANCEL_SUBSCRIPTION" />"  class="cancel-button"	onclick="return cancelSubscriptions('<%=identifierIndex %>','<%=subscriptionType %>');"/>
+			  <input 	type='button' name='updateSubscription' value="<liferay-ui:message key="UPDATE_SUBSCRIPTION" />"  class="update-button"	onclick="return updateSubscriptions('<%=identifierIndex %>','<%=subscriptionType%>')"/>					
+		 <%} %>																
+	  </actionHTML>
+	  
+	  <fnrender columnIndex="0">
+		  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="showDetails(this)">';
+	  </fnrender>
+	  <fnrender columnIndex="10"> 
+		  if(row[14]==1){
+			  return 'Perpetual';
+		  }else{
+			  return toDateTimeFormat(row[10]);
+		  }
+	  </fnrender>
+	  <fnrender columnIndex="11"> 
+		  var state = toCamelCase(serviceStateMap.get(row[16]));
+		  return '<span class='+serviceStateMap.get(row[16])+' >'+ state +'</span>';
+	  </fnrender>
+	  <fnrender columnIndex="21"> 
+		  return returnMenu(oObj);
 	</fnrender>
-	<fnrender columnIndex="10"> 
-		if(row[14]==1){
-			return 'Perpetual';
-		}else{
-			return toDateTimeFormat(row[10]);
-		}
-	</fnrender>
-	<fnrender columnIndex="11"> 
-		var state = toCamelCase(serviceStateMap.get(row[16]));
-		return '<span class='+serviceStateMap.get(row[16])+' >'+ state +'</span>';
-	</fnrender>
-	<fnrender columnIndex="21"> 
-		return returnMenu(oObj);
-	</fnrender>
-</alepo-datatable:datatable>
+</alepo-datatable:datatable>	
 <script type="text/javascript">
 	var oTableManageAddonServices;
 	var postRequest='<%=actionURL2%>';
@@ -380,4 +311,47 @@
 		}
 	}
 	
+	function returnUpdateURL(serviceName,serviceOptionName,stIndex)
+	{
+		var url='<%=updateURL%>';
+		url=url.replace("serviceName",serviceName);
+		url=url.replace("serviceOptionName",serviceOptionName);
+		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="UPDATE_SERVICES" />\',\'' + url + '\',\'550\',\'550\')"';
+		return "<a href='javascript:;;' "+return_url +">Update</a>";
+	}
+
+	function returnCancelURL(serviceName,serviceOptionName,stIndex)
+	{
+		var url='<%=cancelURL%>';
+		url=url.replace("serviceName",serviceName);
+		url=url.replace("serviceOptionName",serviceOptionName);
+		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="CANCEL_SERVICES" />\',\'' + url + '\',\'400\',\'320\')"';
+		return "<a href='javascript:;;' "+return_url +">Cancel</a>";
+	}
+
+
+	function pushFunctionSubscriberDetails(formId, data){
+		data['appFilter']= "table.users.userId:<%=userId%>";
+	}
+		
+	function onSuccessExecute(data){
+		$('#reload-account-summary').click();
+		oTableManageAddonServices.draw(true);
+	}
+
+	function showCancelOption(row)
+	{
+		let startDate = new Date(row['startdate']);
+		startDate.setDate(startDate.getDate() + (row['cancelAllowedAfterDays'] * 1));
+		if(row['cancelAllowed'] == 1 && (new Date() > startDate))
+		{
+			return 1;
+		}
+		else 
+		{
+			return 0;
+		}
+	}
 </script>

@@ -17,15 +17,17 @@
 	entityClass="<%= DunningNotificationLogs.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
-	updateMvcPath="" 		
+	updateMvcPath=""
 	hidddenColumnsIndex="0" 
 	addVisible="false"
 	defaultDate="1"
-	dataColumnToAddDefaultDateSerach="table.dunning.timeStamp">
+	dataColumnToAddDefaultDateSerach="table.dunning.timeStamp"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="3">
-			if(row[3]=='0'){
+			if(row['isAcknowledged']=='0'){
 				return 'No';
-			}else if(row[3]=='1'){
+			}else if(row['isAcknowledged']=='1'){
 				return 'Yes';
 			}else{
 				return 'Unknown';

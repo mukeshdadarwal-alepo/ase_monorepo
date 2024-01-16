@@ -26,6 +26,8 @@
 <script type="text/javascript">
 
 jQuery('#voucherOfferTable').dataTable({
+	"bFilter": false,
+	"bLengthChange": false,
 	"sPaginationType": "full_numbers",
 	"bAutoWidth": false,
 	"aoColumns": [{ "bSortable": false },{ "bSortable": false }]

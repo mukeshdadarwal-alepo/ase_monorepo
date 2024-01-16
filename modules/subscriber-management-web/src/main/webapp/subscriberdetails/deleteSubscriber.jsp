@@ -60,11 +60,11 @@
 					{
 			            var bulkOperationThreshold = <%=GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("BulkOperation", "BulkOperationThreshold", ""), 50)%>;
 			            if(index >= bulkOperationThreshold){
-			              var importStatusURL = '<%=importStatusURL%>';
-			              $('#alepo-customerdetails-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' <a href='+importStatusURL + '&recId=' + data.additional.BatchLogIndex+'>See Status</a> </span>');
+			              	var importStatusURL = '<%=importStatusURL%>';
+			              	$('#alepo-customerdetails-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' <a href='+importStatusURL + '&recId=' + data.additional.BatchLogIndex+'>See Status</a> </span>');
 			            }
 			            else{
-			              $('#alepo-customerdetails-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+					    	$('#alepo-customerdetails-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 			            }
 						$('#deleteusers-customer-fm').find('.actions').html(actionHTML);
 						$('.cancel-button').click();

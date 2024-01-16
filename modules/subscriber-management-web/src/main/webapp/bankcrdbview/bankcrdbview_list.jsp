@@ -62,7 +62,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	}
 
 	jQuery(document).ready(function() {
-	$('[name=table.BANKCATEGORY.CONFIGVALUE]').attr('style','width:245px;');
+		$('[name="table.BANKCATEGORY.CONFIGVALUE"]').attr('style','width:245px;');
 		var userId="<%=userId%>";
 		if(userId!=""){
 			$("[name='table.USERS.USERID']").val(userId);
@@ -115,9 +115,11 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	entityClass="<%=UserBankLog.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
-	updateMvcPath=""	
+	updateMvcPath=""
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
     hidddenColumnsIndex="6,7,8"
     beforecallbackfunction="pushfunction"
+    sortedColumnIndex="3"
 	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.USERBANKLOG.CREATEDATE">
 	
 	<searchColumnCriterias columnName="table.USERBANKLOG.TRANSACTIONVALUE">
@@ -210,10 +212,10 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	
 	  
 	<fnrender columnIndex="0"> 
-		return renderURL(row[0],row[7]) ;
+		return renderURL(row['USERID'],row[7]) ;
 	</fnrender>
     <fnrender columnIndex="4"> 
-      if(parseFloat(row[4]) == "1")
+      if(parseFloat(row['type']) == "1")
 	    {
 	        return "Credit";
 	    } 
@@ -223,18 +225,18 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	    }
    </fnrender>
  	<fnrender columnIndex="5"> 
-	if((row[5] != null) || (row[5] != "")) 
+	if((row['TRANSACTIONVALUE'] != null) || (row['TRANSACTIONVALUE'] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(row[5]) < 0) 
+			if(parseFloat(row['TRANSACTIONVALUE']) < 0) 
 			{
-				transactionValue = parseFloat(row[5]) * (-1);
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(row[5]);
+				transactionValue = parseFloat(row['TRANSACTIONVALUE']);
 			}
-			var convertedValue = convertSmallUnitToBigUnit(row[2], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(row[2])[0];
+			var convertedValue = convertSmallUnitToBigUnit(row['BANKCATEGORY'], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row['BANKCATEGORY'])[0];
 
 			return convertedValue + " " +unitValue;
 		} else 
@@ -244,5 +246,3 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 									
   </fnrender>   
  </alepo-datatable:datatable>
-
-

@@ -3,8 +3,14 @@
 
 
 
-
-
+<style type="text/css">
+.td-plan
+{
+	display:block;
+    width:290px;
+    word-wrap:break-word; 
+}
+ </style>
 <%
 String dir="documents"+File.separator;
 request.setAttribute("dir", dir);
@@ -15,7 +21,7 @@ request.setAttribute("dir", dir);
 %>
 
 <liferay-portlet:renderURL windowState="exclusive" varImpl="uploadPhoto">
-				<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+				<portlet:param name="mvcPath" value="/userdocuments/userdocuments_form.jsp" />
 				<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 				<portlet:param name="uploadPhoto" value="uploadPhoto" />
 				<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
@@ -28,10 +34,9 @@ request.setAttribute("dir", dir);
 				<portlet:param name="fileName" value="${cusPojo.profilePicDocument.filePathForBrowserDisplay}" />
 			</liferay-portlet:resourceURL>
 
-<div  class="boxshadowWrapper">			
 <table class="taglib-search-iterator 360head" style="width:100%">
 	<alepo-core:tr>
-		<alepo-core:td width="65%">
+		<alepo-core:td width="25%">
 			<table>
 				<alepo-core:tr id="header_profile_pic" dependson="profile_pic">
 					<alepo-core:td>
@@ -39,9 +44,7 @@ request.setAttribute("dir", dir);
 						<img onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />','${uploadPhoto}&CMD=uploadPhoto');" src="${downloadPhoto}" class="profile-pic"  />
 					</c:if>
 					<c:if test="${empty cusPojo.profilePicDocument}">
-					<a href="javascript: void(0);">						
-					<div onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />','${uploadPhoto}&CMD=uploadPhoto');"  class="profile-pic"  ></div>
-					</a>
+					<a href="#">	<img onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />','${uploadPhoto}&CMD=uploadPhoto');" src="/wintersky-theme/images/ase/Upload-photo-1.png" class="profile-pic"  /> </a>
 					</c:if>
 					</alepo-core:td>
 					<alepo-core:td valign="top;">
@@ -50,11 +53,13 @@ request.setAttribute("dir", dir);
 								<td class="boldName">${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}</td>
 							</tr>
 							<tr>
-								<td>${cusPojo.subscriberDetail.mobile}</td>
+								<td>
+									${cusPojo.subscriberDetail.mobile} 
+								</td>
 							</tr>
 							<tr>
 								<td>
-									<a style="color:#0080C0" href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="Send Email" />','${sendMailUrl}&CMD=sendemail');">${cusPojo.subscriberDetail.email}</a>
+									<a style="color:#0080C0" href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="Send Email" />','${sendMailUrl}&CMD=sendemail');">${cusPojo.subscriberDetail.email}</a>
 								</td>
 							</tr>
 						
@@ -161,7 +166,7 @@ request.setAttribute("dir", dir);
 			<alepo-core:button id="sendEmail-button" dependson="sendEmail" class="email-button" languageKey="CUSTOMER_DETAILS_SEND_EMAIL" onclick="sendEmail();"/>
 		<%} %>
 	</div>
-	 </alepo-core:td>
+		</alepo-core:td>
 		
 	</alepo-core:tr>
 

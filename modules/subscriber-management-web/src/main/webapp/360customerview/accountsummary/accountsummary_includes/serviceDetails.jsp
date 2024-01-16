@@ -195,7 +195,7 @@
 			<td colspan="3" width="70%" class="link">
 			   
 			    <liferay-ui:message key="CHANGE_PRODUCT" /> 
-				<a href="javascript: void(0);"	class="changeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
+				<a href="javascript:;;"	class="changeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
 					portletName="customerview_WAR_subscribermanagement5231">
      					<liferay-portlet:param name="mvcPath" value="/ase/changeproductnow_action" />
 						<liferay-portlet:param name="subscriberIndex" value="<%=recId%>"/> 
@@ -207,7 +207,7 @@
 				
 		 <%if(subscriber.getState()==SubscriberState.ACTIVE && subscriber.getType()==SubscriberType.CYCLIC){%> 
 				/
-				<a href="javascript: void(0);" class="endOfPeriod" onClick="modalPopup('<liferay-ui:message key="END_OF_PERIOD" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
+				<a href="javascript:;;" class="endOfPeriod" onClick="modalPopup('<liferay-ui:message key="END_OF_PERIOD" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
 					portletName="customerview_WAR_subscribermanagement5231">
 	     				<liferay-portlet:param name="mvcPath" value="/ase/changeproductendofperiod_action" />
 						<liferay-portlet:param name="userIndex" value="<%=recId%>"/>
@@ -223,7 +223,7 @@
 		<!-- 
 		<tr>
 			<td ><label><liferay-ui:message key="PROMOTIONAL_OFFER"/></label></td>
-			<td  ><a href="javascript: void(0);" class="promotionalOffer" onClick="modalPopup('View Promotional Offer','<%=viewPromotionalOffersUrl.toString()%>');" >View Offers</a></td>
+			<td  ><a href="javascript:;;" class="promotionalOffer" onClick="modalPopup('View Promotional Offer','<%=viewPromotionalOffersUrl.toString()%>');" >View Offers</a></td>
 		</tr>
 		
 		 -->
@@ -238,7 +238,7 @@
 				PortletURL cugURL = PortletURLFactoryUtil.create(httpRequestt ,ratePlanPortlet, ratePlanPLID ,PortletRequest.RENDER_PHASE);
 				cugURL.setParameter("mvcPath","/ase/cug_action");
 				cugURL.setParameter("CMD", "edit");
-				cugURL.setParameter("from360", "from360");
+				cugURL.setParameter("isFromCust360", "true");
 				cugURL.setWindowState(LiferayWindowState.EXCLUSIVE);
     
 				PortletURL plpURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -275,22 +275,22 @@
 				{
 			 %>
 			 <td><label>Subscribed to</label></td> 
-			 <td> <a href="javascript: void(0);" class="cuglink" onClick="modalPopup('<liferay-ui:message key="CUG" />', '<%=cugURL.toString()%>');  return false;"><liferay-ui:message key="CUG" /></a> / 
-				<a href="javascript: void(0);" class="plplink" onClick="modalPopup('<liferay-ui:message key="PLP" />', '<%=plpURL.toString()%>');  return false;"><liferay-ui:message key="PLP" /></a> Services
+			 <td> <a href="javascript:;;" class="cuglink" onClick="modalPopup('<liferay-ui:message key="CUG" />', '<%=cugURL.toString()%>');  return false;"><liferay-ui:message key="CUG" /></a> / 
+				<a href="javascript:;;" class="plplink" onClick="modalPopup('<liferay-ui:message key="PLP" />', '<%=plpURL.toString()%>');  return false;"><liferay-ui:message key="PLP" /></a> Services
 			 </td>
 			<%	}
 				else if(!StringUtils.isEmpty(ratingTokens) && (cugDisplayFlag == true) )
 				{
 			%>
 				<td><label>Subscribed to</label></td>
-				<td> <a href="javascript: void(0);" class="cuglink" onClick="modalPopup('<liferay-ui:message key="CUG" />', '<%=cugURL.toString()%>');  return false;"><liferay-ui:message key="CUG" /></a> Services</td>
+				<td> <a href="javascript:;;" class="cuglink" onClick="modalPopup('<liferay-ui:message key="CUG" />', '<%=cugURL.toString()%>');  return false;"><liferay-ui:message key="CUG" /></a> Services</td>
 				
 			<%	}
 				else if(!StringUtils.isEmpty(ratingTokens) && ratingTokens.contains("PLP"))
 				{
 			%>
 				<td><label>Subscribed to</label></td>
-				<td> <a href="javascript: void(0);" class="plplink" onClick="modalPopup('<liferay-ui:message key="PLP" />', '<%=plpURL.toString()%>');  return false;"><liferay-ui:message key="PLP" /></a> Services</td>
+				<td> <a href="javascript:;;" class="plplink" onClick="modalPopup('<liferay-ui:message key="PLP" />', '<%=plpURL.toString()%>');  return false;"><liferay-ui:message key="PLP" /></a> Services</td>
 			<%}%>
 		</tr>
 		<tr>
@@ -320,17 +320,17 @@
 			<tr>			
 				<td colspan="4" nowrap="nowrap" align="right">
 					<div>
-					<label style="text-decoration: underline"><a href="javascript: void(0);" class="expiredServices" onclick="modalPopup('<liferay-ui:message key="EXPIRED_SERVICES"/>', '<%=showxpiredServices.toString() %>');"><liferay-ui:message key="SHOW_EXPIRED_SERVICES"/></a>
+					<label style="text-decoration: underline"><a href="javascript:;;" class="expiredServices" onclick="modalPopup('<liferay-ui:message key="EXPIRED_SERVICES"/>', '<%=showxpiredServices.toString() %>');"><liferay-ui:message key="SHOW_EXPIRED_SERVICES"/></a>
 					 /</label>
 					 </div>
 					 <div>
-					<label style="text-decoration: underline"><a href="javascript: void(0);" class="cancelServices" onclick="modalPopup('<liferay-ui:message key="CANCEL_SERVICES"/>', '<%=cancelServices.toString() %>');"><liferay-ui:message key="SHOW_CANCEL_SERVICES"/></a></label>
+					<label style="text-decoration: underline"><a href="javascript:;;" class="cancelServices" onclick="modalPopup('<liferay-ui:message key="CANCEL_SERVICES"/>', '<%=cancelServices.toString() %>');"><liferay-ui:message key="SHOW_CANCEL_SERVICES"/></a></label>
 					</div>	
 				</td>
 			</tr>
 			<tr>	
 			 <td colspan="4" nowrap="nowrap" align="right">
-					<label style="text-decoration: underline"><a href="javascript: void(0);" class="services" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="MANAGE_SERVICES" /></a>
+					<label style="text-decoration: underline"><a href="javascript:;;" class="services" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="MANAGE_SERVICES" /></a>
 				       </label>
 				</td>
 			</tr>

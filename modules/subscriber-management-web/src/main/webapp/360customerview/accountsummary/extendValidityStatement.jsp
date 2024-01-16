@@ -62,12 +62,15 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
 	entityClass="<%= UserAccumulateDays.class.getName()  %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
-	updateMvcPath="" 
+	updateMvcPath=""
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0,6,7,9,10" 
 	addVisible="false" 
 	defaultDate="1"
 	beforecallbackfunction="pushfunction" 
-	dataColumnToAddDefaultDateSerach="table.USERACCUMULATEDAYS.ADJUSTEDONDATE">
+	dataColumnToAddDefaultDateSerach="table.USERACCUMULATEDAYS.ADJUSTEDONDATE"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 
     <searchColumnCriterias columnName="table.USERACCUMULATEDAYS.TYPE">
     </searchColumnCriterias>
@@ -78,17 +81,15 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
 
 
     <fnrender columnIndex="2">
-        return toDateTimeFormat(row[2]);
+        return toDateTimeFormat(row['ADJUSTEDONDATE']);
     </fnrender>
 
     <fnrender columnIndex="3">
-        return renderType(row[3]) ;
+        return renderType(row['TRANSACTIONTYPE']) ;
     </fnrender>
 
     <fnrender columnIndex="7">
-        return renderMinute(row[6]) ;
+        return renderMinute(row['DAYS']) ;
     </fnrender>
 
 </alepo-datatable:datatable>
-
-

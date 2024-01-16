@@ -2,7 +2,6 @@
 
 
 
-
 <jsp:directive.include file="../init.jsp"/>
 
 <%
@@ -54,16 +53,7 @@
 	}
    
 %>
-<style>
-#subscriberIndexlabel{
-    display: block;
-    font-variant: normal;
-    font-weight: bold;
-    padding-right: 0;
-    text-align: left;
-    white-space: nowrap;
-}
-</style>
+
 <script type="text/javascript">
  jQuery(document).ready(function() {
 	 	$(".imagefiles").hide();
@@ -195,8 +185,8 @@
 											%>
 										</alepo-core:select>
 									  <%}else{%>
-										<label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
-									   <%}%>
+										  <label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
+										 <%}%>	
 									</alepo-core:td>
 							</alepo-core:tr>
 							<alepo-core:tr dependson="dataFile">		

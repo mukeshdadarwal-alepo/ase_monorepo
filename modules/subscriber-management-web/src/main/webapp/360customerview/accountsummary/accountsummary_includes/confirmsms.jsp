@@ -1,3 +1,4 @@
+<%@page import="com.alepo.se.administrator.security.EncoderAlgoIntf"%>
 <%@ include file="../../../init.jsp"%>
 
 
@@ -38,38 +39,42 @@ jQuery(document).ready(function() {
 });
 </script>
 	
-	
+<!-- 	
 <fieldset>
-	<legend><liferay-ui:message key="CUSTOMER_DETAILS_SMS_COMPOSER" /></legend>
+	<legend><label><liferay-ui:message key="CUSTOMER_DETAILS_SMS_COMPOSER" /></label></legend>  -->
 	<form id="alepo-sendsms-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=recId%>" />
-		<table class="taglib-search-iterator" width="90%">
+		<alepo-core:div class="row px-4 taglib-search-iterator">
 		<%if(mobileNo.isEmpty() && email.isEmpty()) { 
 			send = false;
 		%>
-			<tr >
-				<td ><span class='response portlet-msg-error'><liferay-ui:message key="CUSTOMER_DETAILS_NOCONTACT" /></span></td>
-			</tr>
+			<alepo-core:div class="row"> 
+				<alepo-core:div class="col-md-6 pb-2">
+					<span class='response portlet-msg-error'><liferay-ui:message key="CUSTOMER_DETAILS_NOCONTACT" /></span>
+				</alepo-core:div>
+			</alepo-core:div>
 		<%} else {
 			if(GetterUtil.getInteger(EncoderAlgoIntf.MD5_ALGO)==users.getPasswordEncryptionMethod()){
 			%>
-			<tr >
-				<td ><liferay-ui:message key="CUSTOMER_DETAILS_CONFIRM_RESETPASSWORD"/></td>
-			</tr>
+			<alepo-core:div class="row">
+				<alepo-core:div class="col-md-6 pb-2">
+					<liferay-ui:message key="CUSTOMER_DETAILS_CONFIRM_RESETPASSWORD"/>
+				</alepo-core:div>
+			</alepo-core:div>
 		<%}else{%>
-			<tr >
-				<td ><liferay-ui:message key="CUSTOMER_DETAILS_CONFIRM_PASSWORD"/></td>
-			</tr>
+			<alepo-core:div class="row">
+				<alepo-core:div class="col-md-6 pb-2">
+					<liferay-ui:message key="CUSTOMER_DETAILS_CONFIRM_PASSWORD"/>
+				</alepo-core:div>
+			</alepo-core:div>
 		<%}}%>
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions">
+		</alepo-core:div>
+
+		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 			<%if(send) {%>
 			<input type="submit" class="update-button" value="<liferay-ui:message key="SEND"/>" />
 			<%}%>
 			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);"/>
-		</div>
+		</alepo-core:div>
 	</form>
-</fieldset>
+<!--  </fieldset> -->

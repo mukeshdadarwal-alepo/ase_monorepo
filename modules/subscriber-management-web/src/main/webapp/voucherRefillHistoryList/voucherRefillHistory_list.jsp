@@ -20,26 +20,11 @@
 	addMvcPath=""
 	updateMvcPath=""
 	hidddenColumnsIndex="0" 
-	addVisible="true" 
+	addVisible="true"
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]"
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="3">
-		return row[3].substring(row[3].indexOf('{') + 1,row[3].indexOf('}') -1);
+		return row['UPDATESUMMARY'].substring(row['UPDATESUMMARY'].indexOf('{') + 1,row['UPDATESUMMARY'].indexOf('}') -1);
 	</fnrender>	
 </alepo-datatable:datatable>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

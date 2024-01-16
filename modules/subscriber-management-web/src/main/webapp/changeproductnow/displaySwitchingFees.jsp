@@ -43,7 +43,7 @@ if (delegateResponse1.getStatusCode() == 0) {
 				Switch Charge
 			</th>
 			<th>
-				<alepo-core:span currencyFormat="true" ><%=switchingCharge %></alepo-core:span>
+				<%=switchingCharge %>
 			</th>
 		</tr>
 </table>

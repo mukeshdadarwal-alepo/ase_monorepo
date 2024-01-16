@@ -1,158 +1,111 @@
 
+<%@include file="../init.jsp" %>
 
-
-
-<jsp:directive.include file="../init.jsp" />
 <%
-    PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-    postRequest.setParameter("mvcPath","/ase/addcustomerwizard_action");
-    postRequest.setWindowState(LiferayWindowState.EXCLUSIVE);
-    Date currentTime=new Date();
+PortletURL submitURL = renderResponse.createActionURL();
+submitURL.setParameter("CMD", "addSubscriber");
+submitURL.setParameter("generatePrimaryKey", String.valueOf(true));
+submitURL.setWindowState(LiferayWindowState.NORMAL);
+
+
+PortletURL postRequest = renderResponse.createActionURL();
+postRequest.setWindowState(LiferayWindowState.NORMAL);
+Date currentTime=new Date();
 %>
-<portlet:actionURL var="actionURLajx">
-    <portlet:param name="mvcPath" value="/ase/customerdetails_action"/>
-    <portlet:param name="CMD" value="addSubscriber"/>
-</portlet:actionURL>
+<!-- Animate CSS for the css animation support if needed -->
 
-<script type="text/javascript" src="/wintersky-theme/third-party/smartwizard/js/jquery.smartWizard.js?<%=currentTime%>"></script>
-<script type="text/javascript" src="${pageContext.request.contextPath}/js/js_wizard/smartWizard_custom.js?<%=currentTime%>"></script>
-<script type="text/javascript" src="${pageContext.request.contextPath}/js/js_wizard/wizard_custom.js?<%=currentTime%>"></script>
-<script type="text/javascript" src="${pageContext.request.contextPath}/js/js_wizard/custom.js?<%=currentTime%>"></script>
-<script type="text/javascript" src="<%=ctxPath %>/js/tagsinput/tagsinput.js?t=<%=currentTime%>"></script>
-
-<style type="text/css">		
-@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css?<%=currentTime%>";
-@import "<%=ctxPath%>/css/css_wizard/wizard_custom.css?<%=currentTime%>";
-@import "<%=ctxPath%>/css/css_wizard/togglebutton.css?<%=currentTime%>";
-@import "<%=ctxPath%>/js/tagsinput/tagsinput.css?t=<%=currentTime%>";
-</style>
-<style>
-.swMain ul.anchor li a{
-	width: 240px;
-}
-.service-renderer-div{
-	height: 350px; 
-	overflow-y: scroll;
-}
-</style>
-<script type="text/javascript">
-    var plidVal='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231")%>';
-    var planMap = {};
-    var postRequest="<%=postRequest%>";
+    <!-- Include SmartWizard CSS -->
+    <link href="<%=request.getContextPath()%>/css/smartwizard/demo.css?<%=currentTime%>" rel="stylesheet" type="text/css" />
+    <link href="<%=request.getContextPath()%>/css/smartwizard/smart_wizard_all.min.css?<%=currentTime%>" rel="stylesheet" type="text/css" />
     
-    $(document).ready(function() {
-    	var flag=true;
-    	jQuery.validator.addMethod("waiverDepositAmount", function(value,element){
-    		var items = document.getElementsByClassName("waiverDepositAmount");
-    		for (var i=0; i<items.length; i++) 
-    		{
-    			var waiverAmount = parseFloat($(items[i]).val());
-    			var eleId = $(element).attr("id");
-    			var itemId = $(items[i]).attr("id");
-    			if(eleId === itemId)
-    			{
-    				var actualDepositeItems = document.getElementsByClassName("actualDepositAmount");
-    				if(waiverAmount !== "NaN")
-    				{
-    					var depositAmount = parseFloat($(actualDepositeItems[i]).val());
-    					if(waiverAmount > depositAmount) 
-    						flag=false;
-    					else 
-    						flag=true;
-    				}
-    			}
-    		}
-    		return flag;
-    	}, "Amount cannot exceed the actual deposit fee.");
-    });
+	<!-- Include SmartWizard JavaScript source -->
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/jquery.smartWizard.min.js?<%=currentTime%>"></script>
 	
-</script>	
-<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-<form id="releaseId" action="${actionURLajx}" method="Post">
-    <table class='taglib-search-iterator'>
-        <alepo-core:tr>
-            <alepo-core:td>
-                <!-- Tabs -->
-                <alepo-core:div id="wizard" class="swMain">
-                    <ul>
-                        <li>
-                            <a href="#step-1" id="step1" >
-                                <b style="font-size:13px;padding-left:45px;" >
-                                    <alepo-core:message key="CUSTOMER_INFORMATION" />
-                                </b>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#step-2" id="step2" >
-                                <b style="font-size:13px;padding-left:45px;" >
-                                    <alepo-core:message key="SUBSCRIPTION_INFORMATION" />
-                                </b>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#step-3" id="step3" >
-                                <b style="font-size:13px;padding-left:45px;" >
-                                    <alepo-core:message key="ACCOUNT_INFORMATION" />
-                                </b>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#step-4" id="step4" >
-                                <b style="font-size:13px;padding-left:45px;" >
-                                    <alepo-core:message key="ADDITIONAL_DETAILS" />
-                                </b>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="#step-5" id="step5" >
-                                <b style="font-size:13px;padding-left:45px;" >
-                                    <alepo-core:message key="CONFIRM_DETAILS" />
-                                </b>
-                            </a>
-                        </li>
-                    </ul>
-                    <alepo-core:div class="stepContainer" style="width:99%;">
-                        <alepo-core:div id="step-1">
-                            <h2 class="StepTitle">
-                                <alepo-core:message key="CUSTOMER_INFORMATION" />
-                            </h2>
-                            <fieldset>
-                                <jsp:include page="/addcustomerwizard/customer_info.jsp" />
-                            </fieldset>
-                        </alepo-core:div>
-                        <alepo-core:div id="step-2">
-                            <h2 class="StepTitle">
-                                <alepo-core:message key="SUBSCRIPTION_INFORMATION" />
-                            </h2>
-                            <fieldset>
-                                <jsp:include page="/addcustomerwizard/product_details.jsp" />
-                            </fieldset>
-                        </alepo-core:div>
-                        <alepo-core:div id="step-3">
-                            <h2 class="StepTitle">
-                                <alepo-core:message key="ACCOUNT_INFORMATION" />
-                            </h2>
-                            <fieldset>
-                                <jsp:include page="/addcustomerwizard/subscription_info.jsp" />
-                            </fieldset>
-                        </alepo-core:div>
-                        <alepo-core:div id="step-4">
-                            <h2 class="StepTitle">
-                                <alepo-core:message key="ADDITIONAL_DETAILS" />
-                            </h2>
-                            <fieldset>
-                                <jsp:include page="/addcustomerwizard/additional_details.jsp" />
-                            </fieldset>
-                        </alepo-core:div>
-                        <alepo-core:div id="step-5">
-                            <fieldset style="border:none;padding:0px;">
-                                <jsp:include page="/addcustomerwizard/confirmDetails.jsp" />
-                            </fieldset>
-                        </alepo-core:div>
-                    </alepo-core:div>
-                </alepo-core:div>
-                <!-- End SmartWizard Content -->
-            </alepo-core:td>
-        </alepo-core:tr>
-    </table>
-</form>
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/demo.js?<%=currentTime%>"></script>
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/custom.js?<%=currentTime%>"></script>
+	<script type="text/javascript">
+			var plidVal='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231")%>';
+			var planMap = {};
+			var postRequest="<%=postRequest%>";
+
+		jQuery(document).ready(function() {
+			onRefresh();
+			makeAjaxSubmit('releaseId', false, true);
+		});
+		
+	</script>	
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/wizard_custom.js?<%=currentTime%>"></script>
+
+		<form id="releaseId" action="<%=submitURL%>" method="POST">
+		    <!-- SmartWizard html -->
+		    <div id="smartwizard" dir="rtl-">
+		        <ul class="nav nav-progress">
+		            <li class="nav-item">
+		              <a class="nav-link" href="#step-1">
+		                <div class="num">1</div>
+		                Customer Information
+		              </a>
+		            </li>
+		            <li class="nav-item">
+		              <a class="nav-link" href="#step-2">
+		                <span class="num">2</span>
+		                Account Information
+		              </a>
+		            </li>
+		            <li class="nav-item">
+		              <a class="nav-link" href="#step-3">
+		                <span class="num">3</span>
+		                Subscription Information
+		              </a>
+		            </li>
+		            <li class="nav-item">
+		              <a class="nav-link " href="#step-4">
+		                <span class="num">4</span>
+		                Additional Details
+		              </a>
+		            </li>
+		            
+		            <li class="nav-item">
+		              <a class="nav-link " href="#step-5">
+		                <span class="num">5</span>
+		                Confirm Details
+		              </a>
+		            </li>
+		        </ul>
+		
+		        <div class="tab-content">
+		
+		          <div id="step-1" class="tab-pane" role="tabpanel" aria-labelledby="step-1">
+		              <fieldset id="form-1" class="row row-cols-1 ms-5 me-5 needs-validation no-show" novalidate>
+		                <jsp:include page="/addcustomerwizard/customer_info.jsp" />
+		              </fieldset>
+		          </div>
+		          
+		          <div id="step-2" class="tab-pane" role="tabpanel" aria-labelledby="step-2">
+		            <fieldset id="form-2" class="row row-cols-1 ms-5 me-5 needs-validation no-show" novalidate>
+		              <jsp:include page="/addcustomerwizard/subscription_info.jsp" />
+		            </fieldset>
+		          </div>
+		          <div id="step-3" class="tab-pane" role="tabpanel" aria-labelledby="step-3">
+		            <fieldset id="form-3" class="row row-cols-1 ms-5 me-5 needs-validation no-show" novalidate>
+		              <jsp:include page="/addcustomerwizard/product_details.jsp" />
+		            </fieldset>  
+		          </div>
+		          <div id="step-4" class="tab-pane" role="tabpanel" aria-labelledby="step-4">
+		            <fieldset id="form-4" class="row row-cols-1 ms-5 me-5 needs-validation no-show" novalidate>
+		               <jsp:include page="/addcustomerwizard/additional_details.jsp" />
+					</fieldset>	              
+		          </div>
+		          
+		          <div id="step-5" class="tab-pane" role="tabpanel" aria-labelledby="step-5">
+			         <fieldset id="form-5" class="row row-cols-1 ms-5 me-5 needs-validation no-show" novalidate>
+						<jsp:include page="/addcustomerwizard/confirmDetails.jsp" />	
+		              </fieldset>
+		         </div>
+		         
+		        </div>
+		        <div class="progress">
+		          <div class="progress-bar" role="progressbar" style="width: 0%" aria-valuenow="25" aria-valuemin="0" aria-valuemax="100"></div>
+		        </div>
+		    </div>
+	    </form>

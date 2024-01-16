@@ -12,13 +12,7 @@ jQuery(document).ready(function() {
 		$('#quickUserSearch').ajaxForm({				
 			dataType: 'json',
 			beforeSubmit: function(){
-				$('#billsSelect')
-				.find('option')
-				.remove()
-				.end()
-				.append('<option value="0">None</option>')
-				.val('0')
-			;
+				$('#billsSelect').find('option').remove().end().append('<option value="0">None</option>').val('0');
 				$('.response').remove();				
 				if($('#quickUserSearch').valid()){					
 					actionHTML = $('#quickUserSearch').find('.actions').html();

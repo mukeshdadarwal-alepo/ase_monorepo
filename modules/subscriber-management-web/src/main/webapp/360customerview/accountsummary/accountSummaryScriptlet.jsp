@@ -1,40 +1,40 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.pc.model.BillingPolicy"%>
+<%@page import="com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.pc.service.RewardPointPoliciesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.subscriber.model.UserBankLog"%>
+<%@page import="com.alepo.se.crm.billing.model.UserAccumulateDays"%>
+<%@page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.subscriber.model.SubscriberDetail"%>
+<%@page import="com.alepo.se.crm.subscriber.model.Subscriber"%>
+<%@page import="com.liferay.portal.kernel.exception.SystemException"%>
+<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
+<%@page import="javax.portlet.PortletRequest"%>
+<%@page import="javax.portlet.PortletURL"%>
+<%@page import="com.liferay.portal.kernel.portlet.*"%>
+<%@page import="com.alepo.se.crm.subscriber.service.*"%>
+<%@page import="com.liferay.portal.kernel.log.*"%>
+<%@page import="com.alepo.se.crm.subscriber.constants.SubscriberState"%>
+<%@page import="com.alepo.se.workflow.handler.*"%>
+<%@page import="java.text.*"%>
+<%@page import="java.util.*"%>
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.*"%>
 <%
-	final Log logger = LogFactoryUtil.getLog("accountinformation.jsp");
+
+	final Log logger = LogFactoryUtil.getLog("accountSummaryScriptlet.jsp");
 	
 	String[] childSubscribers = SubscriberLocalServiceUtil.getChildSubscribersForParentSubscriber(Integer.parseInt(recId));
 	
 	PortletURL openDeletePopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	openDeletePopup.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
+	openDeletePopup.setParameter("mvcPath", "/360customerview/accountsummary/deleteUsers.jsp");
 	openDeletePopup.setParameter("CMD", "OpenDeletePopup"); 
 	openDeletePopup.setParameter("recId", recId); 
+	openDeletePopup.setParameter("from360", "true"); 
 	
 	//pending code for mbr
 	openDeletePopup.setParameter("MBRUSER", "notmbr");
 	openDeletePopup.setParameter("NOOFCHILDS", childSubscribers.length+"");
-	openDeletePopup.setWindowState(LiferayWindowState.EXCLUSIVE);
+	openDeletePopup.setWindowState(LiferayWindowState.POP_UP);
 	
 	String userIndex[] = { recId };
 	Map<String, String[]> resultValuesMBR = new HashMap<String, String[]>();
@@ -55,31 +55,31 @@
 	actionURL.setParameter("recId", recId);
 
 	PortletURL renderURL12 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL12.setParameter("mvcPath", "/ase/extendexpirydateaction");
+	renderURL12.setParameter("mvcPath", "/360customerview/accountsummary/extendexpirydate.jsp");
 	renderURL12.setParameter("CMD", "expiryform"); 
 	renderURL12.setWindowState(LiferayWindowState.POP_UP);
 	renderURL12.setParameter("recId", recId);
 	
 	PortletURL barUnBarAAA = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	barUnBarAAA.setParameter("mvcPath", "/ase/extendexpirydateaction");
+	barUnBarAAA.setParameter("mvcPath", "/360customerview/accountsummary/barUnBarAAA.jsp");
 	barUnBarAAA.setParameter("CMD", "barUnBarAAA"); 
 	barUnBarAAA.setWindowState(LiferayWindowState.POP_UP);
 	barUnBarAAA.setParameter("recId", recId);
 	
 	PortletURL barUnBarICMS = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	barUnBarICMS.setParameter("mvcPath", "/ase/extendexpirydateaction");
+	barUnBarICMS.setParameter("mvcPath", "/360customerview/accountsummary/barUnBarICMS.jsp");
 	barUnBarICMS.setParameter("CMD", "barUnBarICMS"); 
 	barUnBarICMS.setWindowState(LiferayWindowState.POP_UP);
 	barUnBarICMS.setParameter("recId", recId);
 	
-	PortletURL updateVolumeQuotaURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	updateVolumeQuotaURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
-	updateVolumeQuotaURL.setParameter("CMD", "updateVolumeQuota"); 
-	updateVolumeQuotaURL.setWindowState(LiferayWindowState.POP_UP);
-	updateVolumeQuotaURL.setParameter("recId", recId);
+	PortletURL updateVolumeQuotaURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	updateVolumeQuotaURL1.setParameter("mvcPath", "/360customerview/accountsummary/updateVolumeQuota.jsp");
+	updateVolumeQuotaURL1.setParameter("CMD", "updateVolumeQuota"); 
+	updateVolumeQuotaURL1.setWindowState(LiferayWindowState.POP_UP);
+	updateVolumeQuotaURL1.setParameter("recId", recId);
 	
 	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL2.setParameter("mvcPath", "/ase/extendexpirydateaction");
+	renderURL2.setParameter("mvcPath", "/360customerview/accountsummary/blockUnBlockUser.jsp");
 	renderURL2.setParameter("CMD", "block"); 
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	
@@ -94,20 +94,20 @@
 	accountInformationMoreURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL addPaymentsURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
-    addPaymentsURL.setParameter("mvcPath", "/ase/postpayment_action"); 
+    addPaymentsURL.setParameter("mvcPath", "/postpayment/postpayment_form.jsp"); 
     addPaymentsURL.setParameter("CMD", "form"); 
     addPaymentsURL.setParameter("recId", "12");
     addPaymentsURL.setParameter("userId", "12");
     addPaymentsURL.setParameter("userType","1");
     addPaymentsURL.setWindowState(LiferayWindowState.POP_UP);
     
-	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 	String section = "Server";
 	String key = "File1";
 	
 	/* For accountsummary */
-    long plidViewInvoice=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing5231");
-	long plidValBalanceAdjustment=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"ManualBilling_WAR_billing5231");
+    long plidViewInvoice=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing");
+	long plidValBalanceAdjustment=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"ManualBilling_WAR_billing");
 	
 	//Scriptlet For Subscription section 
 	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
@@ -116,23 +116,23 @@
 	Map<String, String> creditTransferConfigMap = ConfUtil.getInstance().getKeyValues("[CreditTransfer]", "admin.conf");
 	
     PortletURL editBankURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editBankURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    editBankURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_form.jsp");
     editBankURL.setParameter("CMD", "form");
-    editBankURL.setParameter("from360", "from360");
+    editBankURL.setParameter("isFromCust360", "true");
     editBankURL.setParameter("userId", userId);
     editBankURL.setParameter("bankInstanceIndex", "bankInstanceValue");
     
     PortletURL editWalletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editWalletURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    editWalletURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_form.jsp");
     editWalletURL.setParameter("CMD", "form");
-    editWalletURL.setParameter("from360", "from360");
+    editWalletURL.setParameter("isFromCust360", "true");
     editWalletURL.setParameter("userId", userId);
     editWalletURL.setParameter("bankInstanceIndex", "bankInstanceValue");
     
     PortletURL editWalletStatementURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editWalletStatementURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    editWalletStatementURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
     editWalletStatementURL.setParameter("CMD", "view");
-    editWalletStatementURL.setParameter("from360", "from360");
+    editWalletStatementURL.setParameter("isFromCust360", "true");
     editWalletStatementURL.setParameter("userId", userId);
     editWalletStatementURL.setParameter("userType", "1");
     
@@ -166,16 +166,16 @@
     redeemHistoryURL.setParameter("CMD","pointsredemptionhistory");
     redeemHistoryURL.setWindowState(LiferayWindowState.POP_UP);
     redeemHistoryURL.setParameter("userIndex",String.valueOf(subscriber.getSubscriberIndex()));
-	redeemHistoryURL.setParameter("from360", "from360");
+	redeemHistoryURL.setParameter("isFromCust360", "true");
     
 	PortletURL bankTableRenderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	bankTableRenderURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	bankTableRenderURL.setParameter("mvcPath", "/360customerview/accountsummary/accountsummary_includes/subscriptionBanksTabular.jsp");
 	bankTableRenderURL.setParameter("CMD", "subscriptionBanksTabular"); 
 	bankTableRenderURL.setWindowState(LiferayWindowState.POP_UP);
 	bankTableRenderURL.setParameter("recId", recId);
 	
-	long plidPost=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
-	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rewardPointStatement_WAR_subscribermanagement5231");
+	long plidPost=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
+	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rewardPointStatement_WAR_subscribermanagement");
 	
 	boolean quickLinkEnabled=true;
 	boolean bankChartEnabled=true;
@@ -209,7 +209,36 @@
 	{
 	    logger.debug("Failed to get configuration for Alepo Deployed System.");
 	}
-	            
+	String UpLoadSpeed = "";
+	Map<String, String> UpLoadSpeedMap = null;
+	try
+	{
+	    UpLoadSpeedMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "UpLoadSpeed");
+	    if(!UpLoadSpeedMap.isEmpty())
+	    {
+	        UpLoadSpeed = GetterUtil.get(UpLoadSpeedMap.get(subscriber.getCustomField1()), "");
+	        logger.info("UploadSpeed : "+UpLoadSpeed);
+	    }
+	}
+	catch (SystemException e)
+	{
+	    logger.debug("Failed to get configuration for UpLoadSpeed.");
+	}
+	String DownLoadSpeed = "";
+	Map<String, String> DownLoadSpeedMap = null;
+	try
+	{
+	    DownLoadSpeedMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "DownLoadSpeed");
+	    if(!DownLoadSpeedMap.isEmpty())
+	    {
+	        DownLoadSpeed = GetterUtil.get(DownLoadSpeedMap.get(subscriber.getCustomField1()), "");
+	        logger.info("DownLoadSpeed : "+DownLoadSpeed);
+	    }
+	}
+	catch (SystemException e)
+	{
+	    logger.debug("Failed to get configuration for DownLoadSpeed.");
+	}                        
 	boolean isMBR = false;
 	if(subscriber != null && subscriberDetail != null)
 	{
@@ -223,49 +252,33 @@
 	    }
 	}
 	
-    double advancePayment = billingPolicy.isIsPrepaid()
-					? 0
-					: PaymentAllocationLocalServiceUtil.getAdvancePayment(Long.parseLong(recId));
-	
-	request.setAttribute("subscriberRewardPoints", SubscriberRewardPointLocalServiceUtil.getActiveRewardPoints(Long.parseLong(recId)));
+	request.setAttribute("subscriberRewardPoints", SubscriberRewardPointLocalServiceUtil.getActiveRewardPoints(Long.parseLong(recId))) ;
 	request.setAttribute("quickLinksEnabled", quickLinkEnabled);
 	request.setAttribute("bankChartEnabled", bankChartEnabled);
 	request.setAttribute(Subscriber.class.getName(), subscriber);
 	request.setAttribute(SubscriberDetail.class.getName(), subscriberDetail);
 	request.setAttribute("isMBR", isMBR);
 	request.setAttribute("isAlepoPCRFDeployed", isAlepoPCRFDeployed);
-	request.setAttribute("advancePayment", advancePayment);
 	
-	
-	PortletURL renderURLforAccountApproval = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURLforAccountApproval.setParameter("mvcPath", "/ase/openPageOn360Action");
-	renderURLforAccountApproval.setParameter("CMD", "approveAccount"); 
-	renderURLforAccountApproval.setWindowState(LiferayWindowState.POP_UP);
 %>
 	
 	
-<liferay-portlet:renderURL var="viewTransactionsURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewFinancialStatements_WAR_billing5231")%>' 
-	portletName="viewFinancialStatements_WAR_billing5231">
-	<liferay-portlet:param name="mvcPath" value="/ase/viewFinancialStatements_view" />
+<liferay-portlet:renderURL var="viewTransactionsURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewtransactions_WAR_billing")%>' 
+	portletName="viewtransactions_WAR_billing">
+	<liferay-portlet:param name="mvcPath" value="/viewtransactions/viewtransactions_list.jsp" />
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}"/>
 	<liferay-portlet:param name="CMD" value="view"/>
 </liferay-portlet:renderURL >
     
-<liferay-portlet:renderURL windowState="exclusive" varImpl="openPageUrl">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="openPageUrl">
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
-</liferay-portlet:renderURL>
-<liferay-portlet:renderURL windowState="exclusive" varImpl="revokeFinalizeUrl">
-	<portlet:param name="mvcPath" value="/ase/revokefinalize_action" />
-	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
-	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
-</liferay-portlet:renderURL>
+</liferay-portlet:renderURL>			
 			
 			
 <!-- Url for block/unblock subscriber -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="blockUnblockURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="blockUnblockURL">
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/blockUnBlockUser.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
@@ -274,8 +287,8 @@
 </liferay-portlet:renderURL>
 
 <!-- Url for Freeze/UnFreeze subscriber -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="freezeUnFreezeURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="freezeUnFreezeURL">
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/freezeUnFreezeUser.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
@@ -283,8 +296,10 @@
 	<portlet:param name="mode" value="replace" />
 </liferay-portlet:renderURL>
 
-<liferay-portlet:renderURL  windowState="exclusive" varImpl="changePlanURL">
-	<liferay-portlet:param name="mvcPath" value="/ase/changeproductnow_action" />
+<liferay-portlet:renderURL  windowState="pop_up" 
+plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, "changeproductnow_WAR_subscribermanagement")%>' 
+portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
+	<liferay-portlet:param name="mvcPath" value="/changeproductnow/changeproductnow_form.jsp" />
 	<liferay-portlet:param name="subscriberIndex" value="${cusPojo.subscriber.subscriberIndex}"/> 
 	<liferay-portlet:param name="productIndex" value="${cusPojo.subscriber.productIndex }"/>
 	<liferay-portlet:param name="CMD" value="changeproductnow"/>
@@ -292,7 +307,7 @@
 
 
 <liferay-portlet:renderURL  windowState="pop_up" varImpl="postPaymentURL">
-	<liferay-portlet:param name="mvcPath" value="/ase/postpayment_action" />
+	<liferay-portlet:param name="mvcPath" value="/postpayment/postpayment_form.jsp" />
 	<liferay-portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}"/>
 	<liferay-portlet:param name="CMD" value="form"/>
 	<liferay-portlet:param name="autoRenew" value="1"/>
@@ -305,44 +320,44 @@
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="proformainvoice" />
-</liferay-portlet:renderURL>	
-	
-<liferay-portlet:renderURL  windowState="pop_up" varImpl="viewInvoiceURL" plid="<%=plidViewInvoice%>" portletName="viewinvoice_WAR_billing5231">
-	<liferay-portlet:param name="mvcPath" value="/ase/viewinvoice_view" />
+</liferay-portlet:renderURL>
+
+<liferay-portlet:renderURL  windowState="pop_up" varImpl="viewInvoiceURL" plid="<%=plidViewInvoice%>" portletName="viewinvoice_WAR_billing">
+	<liferay-portlet:param name="mvcPath" value="/viewinvoice/viewinvoice_list.jsp" />
 	<liferay-portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}"/>
-	<liferay-portlet:param name="from360" value="from360"/>
+	<liferay-portlet:param name="isFromCust360" value="true"/>
 	<liferay-portlet:param name="userType" value="1"/>
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}"/>
 </liferay-portlet:renderURL >
 
-<liferay-portlet:renderURL varImpl="viewPaymentURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"Payments_WAR_billing5231")%>'  
-	portletName="Payments_WAR_billing5231">
-	<liferay-portlet:param name="mvcPath" value="/ase/paymentlogs_action" />
+<liferay-portlet:renderURL varImpl="viewPaymentURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"Payments_WAR_billing")%>'  
+	portletName="Payments_WAR_billing">
+	<liferay-portlet:param name="mvcPath" value="/paymentlogs/paymentlogs_view.jsp" />
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}"/>
 	<liferay-portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}"/>
 	<liferay-portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}"/>
-	<liferay-portlet:param name="from360" value="from360"/>
+	<liferay-portlet:param name="isFromCust360" value="true"/>
 	<liferay-portlet:param name="CMD" value="view"/>
 </liferay-portlet:renderURL >
 
 
 <liferay-portlet:renderURL  varImpl="balanceAdjustment" windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValBalanceAdjustment%>" 
-	portletName="ManualBilling_WAR_billing5231">
-	<liferay-portlet:param name="mvcPath" value="/ase/balanceadjustment_action" />
+	portletName="ManualBilling_WAR_billing">
+	<liferay-portlet:param name="mvcPath" value="/balanceadjustment/balanceadjustment_form.jsp" />
 	<liferay-portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex }"/>
 	<liferay-portlet:param name="CMD" value="form"/>
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId }"/>								
 </liferay-portlet:renderURL >
 	
-<liferay-portlet:renderURL windowState="exclusive" varImpl="bankAdjustURL">
-	<portlet:param name="mvcPath" value="/ase/bankcrdb_action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="bankAdjustURL">
+	<portlet:param name="mvcPath" value="/bankcrdb/bankcrdb_form.jsp" />
 	<portlet:param name="CMD" value="form" />
-	<portlet:param name="from360" value="from360" />
-	<portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}" />
+	<portlet:param name="isFromCust360" value="true" />
+	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberIndex}" />
 </liferay-portlet:renderURL>
 
-<liferay-portlet:renderURL  windowState="exclusive" varImpl="changeEOP_URL">
- 	<liferay-portlet:param name="mvcPath" value="/ase/changeproductendofperiod_action" />
+<liferay-portlet:renderURL  windowState="pop_up" varImpl="changeEOP_URL">
+ 	<liferay-portlet:param name="mvcPath" value="/changeproductendofperiod/changeproductendofperiod_form.jsp" />
 	<liferay-portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}"/>
 	<liferay-portlet:param name="productIndex" value="${cusPojo.subscriber.productIndex}"/>
 	<liferay-portlet:param name="CMD" value="eopform"/>
@@ -355,16 +370,16 @@
 	<liferay-portlet:param name="CMD" value="revokeplaneopform"/>
 </liferay-portlet:renderURL >
 <!--  Url for refill by physical voucher -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="refillByPhysicalVoucherURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="refillByPhysicalVoucherURL">
+	<portlet:param name="mvcPath" value="/voucherRefill/physicalVoucherRefill.jsp" />
 	<portlet:param name="subscriberIndex" value="${cusPojo.subscriber.subscriberIndex}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="physicalVoucherRefill" />
 </liferay-portlet:renderURL>
 
 <!-- Url for voucher refill by offer -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="vocuherRefillByOfferURL">
-		<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="vocuherRefillByOfferURL">
+		<portlet:param name="mvcPath" value="/voucherRefill/voucherRefillByOffer.jsp" />
 		<portlet:param name="subscriberIndex" value="${param.recId}" />
 		<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
 		<portlet:param name="planIndex" value="${cusPojo.subscriber.productIndex}" />
@@ -382,8 +397,8 @@
 
 <!-- Url for SOS credit -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="SOSCreditURL"
-  plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"creditLineStatement_WAR_subscribermanagement5231")%>' portletName="creditLineStatement_WAR_subscribermanagement5231">
-	<portlet:param name="mvcPath" value="/ase/creditLineStatement" />
+  plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"creditLineStatement_WAR_subscribermanagement")%>' portletName="creditLineStatement_WAR_subscribermanagement">
+	<portlet:param name="mvcPath" value="/creditLinePurchase/creditLinePurchase_list.jsp" />
 	<portlet:param name="subscriberIndex" value="${param.recId}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="view" />
@@ -391,32 +406,32 @@
 
 <!-- Url for Manage Sharing -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="manageSharingURL"
-  plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "manageSharing_WAR_subscribermanagement5231")%>' portletName="manageSharing_WAR_subscribermanagement5231">
+  plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "manageSharing_WAR_subscribermanagement")%>' portletName="manageSharing_WAR_subscribermanagement">
 	<portlet:param name="mvcPath" value="/ase/manageSharing_action" />
 	<portlet:param name="subscriberIndex" value="${param.recId}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="view" />
 </liferay-portlet:renderURL>
 
-<liferay-portlet:renderURL var="bankValidityAdjustURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"useraccumulatedays_WAR_billing5231")%>'  
-	portletName="useraccumulatedays_WAR_billing5231">
-	<liferay-portlet:param name="mvcPath" value="/ase/useraccumulatedays_action" />
+<liferay-portlet:renderURL var="bankValidityAdjustURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"useraccumulatedays_WAR_billing")%>'  
+	portletName="useraccumulatedays_WAR_billing">
+	<liferay-portlet:param name="mvcPath" value="/useraccumulatedays/useraccumulatedays_form.jsp" />
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}"/>
 	<liferay-portlet:param name="ENTITY" value="<%=UserAccumulateDays.class.getName()%>"/>
-	<liferay-portlet:param name="from360" value="from360"/>
+	<liferay-portlet:param name="isFromCust360" value="true"/>
 	<liferay-portlet:param name="CMD" value="form"/>
 </liferay-portlet:renderURL >	
 
-<liferay-portlet:renderURL var="viewPayments" windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"payments_WAR_ase5231")%>'  
-	portletName="payments_WAR_ase5231">
+<liferay-portlet:renderURL var="viewPayments" windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"payments_WAR_ase")%>'  
+	portletName="payments_WAR_ase">
 	<liferay-portlet:param name="mvcPath" value="/ase/payments_view" />
 	<liferay-portlet:param name="userId" value="<%=userId%>"/>
-	<liferay-portlet:param name="from360" value="from360"/>
+	<liferay-portlet:param name="isFromCust360" value="true"/>
 	<liferay-portlet:param name="CMD" value="view"/>
 </liferay-portlet:renderURL >
 	
 <liferay-portlet:renderURL var="showxpiredBanks" windowState="POP_UP" >
-	<liferay-portlet:param name="mvcPath" value="/ase/customerview_action" />
+	<liferay-portlet:param name="mvcPath" value="/360customerview/accountsummary/accountsummary_includes/expiredBanksList.jsp" />
 	<liferay-portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex }"/>	
 	<liferay-portlet:param name="CMD" value="ShowExpiredBanks"/>
 </liferay-portlet:renderURL >
@@ -430,30 +445,30 @@
 
 
 <liferay-portlet:renderURL var="showExpiredServicesURL" windowState="POP_UP" >
-	<liferay-portlet:param name="mvcPath" value="/ase/customerview_action" />
+	<liferay-portlet:param name="mvcPath" value="/360customerview/accountsummary/accountsummary_includes/expiredServicesList.jsp" />
 	<liferay-portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex }"/>
-	<liferay-portlet:param name="from360" value="from360"/>
+	<liferay-portlet:param name="isFromCust360" value="true"/>
 	<liferay-portlet:param name="CMD" value="ShowExpiredServices"/>
 </liferay-portlet:renderURL >
 
 <liferay-portlet:renderURL var="showCanceledServicesURL" windowState="POP_UP" >
-	<liferay-portlet:param name="mvcPath" value="/ase/customerview_action" />
+	<liferay-portlet:param name="mvcPath" value="/360customerview/accountsummary/accountsummary_includes/cancelServiceListPopup.jsp" />
 	<liferay-portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex }"/>
-	<liferay-portlet:param name="from360" value="from360"/>
+	<liferay-portlet:param name="isFromCust360" value="true"/>
 	<liferay-portlet:param name="CMD" value="ShowCancleServices"/>
 </liferay-portlet:renderURL >
 
 
-<liferay-portlet:renderURL var="viewTotalTransaction" windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewtransactions_WAR_ase5231")%>' 
-	portletName="viewtransactions_WAR_ase5231">
-	<liferay-portlet:param name="mvcPath" value="/ase/viewtransactions_view" />
+<liferay-portlet:renderURL var="viewTotalTransaction" windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewtransactions_WAR_ase")%>' 
+	portletName="viewtransactions_WAR_ase">
+	<liferay-portlet:param name="mvcPath" value="/viewtransactions/viewtransactions_list.jsp" />
 	<liferay-portlet:param name="userId" value="<%=userId%>"/>
 	<liferay-portlet:param name="CMD" value="view"/>
 </liferay-portlet:renderURL >
 
 
-<liferay-portlet:renderURL  var="changePlanNowURL" windowState="exclusive" >
-	<liferay-portlet:param name="mvcPath" value="/ase/changeproductnow_action" />
+<liferay-portlet:renderURL  var="changePlanNowURL" windowState="pop_up" >
+	<liferay-portlet:param name="mvcPath" value="/changeproductnow/changeproductnow_form.jsp" />
 	<liferay-portlet:param name="subscriberIndex" value="${cusPojo.subscriber.subscriberIndex }"/> 
 	<liferay-portlet:param name="productIndex" value="${cusPojo.subscriber.productIndex }"/>
 	<liferay-portlet:param name="CMD" value="changeproductnow"/>
@@ -461,8 +476,8 @@
 
 
 <liferay-portlet:renderURL var="editBankStatementURL" windowState="POP_UP" >
-	<liferay-portlet:param name="mvcPath" value="/ase/bankcrdbview_action" />
-	<liferay-portlet:param name="from360" value="from360"/>
+	<liferay-portlet:param name="mvcPath" value="/bankcrdbview/bankcrdbview_list.jsp" />
+	<liferay-portlet:param name="isFromCust360" value="true"/>
 	<liferay-portlet:param name="userType" value="1"/>
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}"/>
 	<liferay-portlet:param name="CMD" value="list"/>
@@ -476,8 +491,8 @@
 </liferay-portlet:renderURL>
 
 <!-- Url for Tablue -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="tableauURL"
-  plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"tableauportlet_WAR_administrator5231")%>' 	portletName="tableauportlet_WAR_administrator5231">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="tableauURL"
+  plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"tableauportlet_WAR_administrator")%>' 	portletName="tableauportlet_WAR_administrator">
 	<portlet:param name="mvcPath" value="/ase/tableauportlet_action" />
 	<portlet:param name="CMD" value="view" />
 	<portlet:param name="tablueMetaDesc" value="360pageURLTableau" />
@@ -485,15 +500,15 @@
 
 
 <liferay-portlet:renderURL  varImpl="rewardPointRedeemURL" windowState="pop_up" plid="<%=plidValRewardStatement%>" 
-	portletName="rewardPointStatement_WAR_subscribermanagement5231">
-	<liferay-portlet:param name="mvcPath" value="/ase/rewardPointStatement_action" />
+	portletName="rewardPointStatement_WAR_subscribermanagement">
+	<liferay-portlet:param name="mvcPath" value="/rewardStatement/pointsredemption_form.jsp" />
 	<liferay-portlet:param name="CMD" value="form"/>
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId }"/>
 </liferay-portlet:renderURL >
 
 <liferay-portlet:renderURL  varImpl="rewardPointStatementURL" windowState="pop_up" plid="<%=plidValRewardStatement%>" 
-	portletName="rewardPointStatement_WAR_subscribermanagement5231">
-	<liferay-portlet:param name="mvcPath" value="/ase/rewardPointStatement_action" />
+	portletName="rewardPointStatement_WAR_subscribermanagement">
+	<liferay-portlet:param name="mvcPath" value="/rewardStatement/rewardstatement_list.jsp" />
 	<liferay-portlet:param name="CMD" value="view"/>
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId }"/>								
 </liferay-portlet:renderURL >
@@ -570,17 +585,17 @@
 
 <script type="text/javascript">
 
-	function openPopUp(type){
+	function openPopUp(type, _width=450, _height=300){
 		var blockUnBlockSubscriberURL="${blockUnblockURL}";
 		 blockUnBlockSubscriberURL=blockUnBlockSubscriberURL.replace('replace',type);
 		 modalPopup( type+" Customer Account",blockUnBlockSubscriberURL);
 	}
 
-	function freezeUnFreezePopUp(type)
+	function freezeUnFreezePopUp(type, _width, _height)
 	{
 		var freezeUnFreezeSubscriberURL = "${freezeUnFreezeURL}";
 		freezeUnFreezeSubscriberURL = freezeUnFreezeSubscriberURL.replace('replace',type);
-		modalPopup(type, freezeUnFreezeSubscriberURL);
+		modalPopup(type + "  Account", freezeUnFreezeSubscriberURL, _width, _height);
 	}
 	function approveAccountPopUp()
 	{
@@ -612,10 +627,10 @@
 	
 	function getURL(userId, userIndex){
 		<%
-			String pName = "customerview_WAR_subscribermanagement5231";
+			String pName = "customerview_WAR_subscribermanagement";
 			PortletURL pURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			pURL.setWindowState(WindowState.NORMAL);
-			pURL.setParameter("mvcPath", "/ase/customerview_action");
+			pURL.setParameter("mvcPath", "/360customerview/view.jsp");
 			pURL.setParameter("CMD", "view");
 			%>
 			var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=pName%>' + '_recId=' + userIndex + '&userId=' + userId ;
@@ -633,11 +648,11 @@
 	{
 		var urledit = Liferay.PortletURL.createRenderURL();
 	    urledit.setWindowState("POP_UP");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_billing5231")%>');
-		urledit.setPortletId('customerview_WAR_billing5231');
+		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_billing")%>');
+		urledit.setPortletId('customerview_WAR_billing');
 		urledit.setParameter("CMD","view");
 		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/ase/customerview_action");
+		urledit.setParameter("mvcPath","/bankcrdbview/bankcrdbview_view.jsp");
 		urledit.setParameter("ENTITY",'<%=UserBankLog.class.getName()%>');
 		urledit.setParameter("userId","${cusPojo.subscriber.subscriberId}");		
 		var localizedLang = '<liferay-ui:message key="VIEW_BANK_CR_DB" />';
@@ -649,11 +664,11 @@
 	{
 		var urledit = Liferay.PortletURL.createRenderURL();
 	    urledit.setWindowState("POP_UP");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "useraccumulatedays_WAR_billing5231")%>');
-		urledit.setPortletId('useraccumulatedays_WAR_billing5231');
+		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "useraccumulatedays_WAR_billing")%>');
+		urledit.setPortletId('useraccumulatedays_WAR_billing');
 		urledit.setParameter("CMD","view");
 		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/ase/useraccumulatedays_action");
+		urledit.setParameter("mvcPath","/useraccumulatedays/useraccumulatedays_view.jsp");
 		urledit.setParameter("ENTITY",'<%=UserAccumulateDays.class.getName()%>');
 		urledit.setParameter("userId","${cusPojo.subscriber.subscriberId}");
 		urledit.setParameter("bankName","");
@@ -702,11 +717,11 @@
 	{
 		var urledit = Liferay.PortletURL.createRenderURL();
 	    urledit.setWindowState("POP_UP");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "useraccumulatedays_WAR_billing5231")%>');
-		urledit.setPortletId('useraccumulatedays_WAR_billing5231');
+		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "useraccumulatedays_WAR_billing")%>');
+		urledit.setPortletId('useraccumulatedays_WAR_billing');
 		urledit.setParameter("CMD","form");
 		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/ase/useraccumulatedays_action");
+		urledit.setParameter("mvcPath","/useraccumulatedays/useraccumulatedays_form.jsp");
 		urledit.setParameter("ENTITY",'<%=UserAccumulateDays.class.getName()%>');
 		urledit.setParameter("userId","${cusPojo.subscriber.subscriberId}");
 		urledit.setParameter("bankInstanceIndex",bankInstanceId);
@@ -718,14 +733,14 @@
 	
 	function openUpdateCancelPopup(titleKey,cmd,serviceOptionName,servieName,transactionIndex){
 		var urledit = Liferay.PortletURL.createRenderURL();
-	    urledit.setWindowState("exclusive");
-	    urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement5231")%>');
-		urledit.setPortletId('customerview_WAR_subscribermanagement5231');
+	    urledit.setWindowState("pop_up");
+	    urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement")%>');
+		urledit.setPortletId('customerview_WAR_subscribermanagement');
 		urledit.setPortletMode("view");
 		urledit.setParameter("CMD",cmd);
 		urledit.setParameter("mvcPath","/ase/managedaddonservices_action");
 		urledit.setParameter("userId","${cusPojo.subscriber.subscriberId}");
-		urledit.setParameter("from360","from360");
+		urledit.setParameter("isFromCust360","true");
 		urledit.setParameter("OptionName",serviceOptionName);
 		urledit.setParameter("Name",servieName);
 		urledit.setParameter("serviceTransactionIndex",transactionIndex);
@@ -737,42 +752,42 @@
 	}
 	
 	
-	function confirmBlockDialog(ele){
+	function confirmBlockDialog(ele, _width=450, _height=630){
 		<%if(childSubscribers.length>0){ %>
 			if(confirm('<liferay-ui:message key="BLOCK_CONFIRM_MSG" />')){
 		<%}%>
 		
-			openPopUp(ele);
+			openPopUp(ele, _width, _height);
 		<%if(childSubscribers.length>0){ %>
 			}
 		<%}%>
 	}
-	function confirmUnBlockDialog(ele){
+	function confirmUnBlockDialog(ele, _width=450, _height=630){
 		<%if(childSubscribers.length>0){ %>
 		if(confirm('<liferay-ui:message key="UNBLOCK_CONFIRM_MSG" />')){
 		<%}%>	
-			openPopUp(ele);
+			openPopUp(ele, _width, _height);
 		<%if(childSubscribers.length>0){ %>	
 		}
 		<%}%>
 	}
 	
-	function confirmFreezeDialog(ele) {
+	function confirmFreezeDialog(ele, _width=450, _height=550) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="FREEZE_CONFIRM_MSG" />')) {
 	<%		}	%>
 		
-			freezeUnFreezePopUp(ele);
+			freezeUnFreezePopUp(ele, _width, _height);
 	<%		if(childSubscribers.length > 0) { %>
 			}
 	<%	}	%>
 	}
 	
-	function confirmUnFreezeDialog(ele) {
+	function confirmUnFreezeDialog(ele, _width=450, _height=280) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="UNFREEZE_CONFIRM_MSG" />')) {
 	<%		} %>	
-			freezeUnFreezePopUp(ele);
+			freezeUnFreezePopUp(ele, _width, _height);
 	<%		if(childSubscribers.length > 0) { %>
 			}
 	<%	}	%>

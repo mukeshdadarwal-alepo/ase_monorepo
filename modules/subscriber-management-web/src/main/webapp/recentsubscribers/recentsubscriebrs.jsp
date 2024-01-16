@@ -17,7 +17,8 @@
 
 
 <%
-long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
+String plidValName = "customerview_WAR_subscribermanagement";
+long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,plidValName);
  %>
 
 <style>
@@ -31,58 +32,96 @@ table.display thead th {
 
 <script>
 	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		oTableImportTemplates = jQuery('#recent-users-table').dataTable({
-			"bAutoWidth": false,
+		oTableImportTemplates = jQuery('#recent-users-table').DataTable({
+			'autoWidth': false,
 			"aaSorting": [[ 5, "asc" ]],
 			"iDisplayLength": 10,
-			"sDom": 'lTrRtip'
+			"sDom": '<\"alptabletop\"lB>r<\"alptablewrapper\"t>ip<\"alptablebottom\">',
+			'columnDefs': [{
+	            'targets': 0,
+	            'visible': true,
+	            'orderable': false
+	        },{
+	            'targets': 1,
+	            'visible': true,
+	            'orderable': true
+	        },{
+	            'targets': 2,
+	            'visible': true,
+	            'orderable': true
+	        }],
 		});
 	});
 </script>
 
-<fieldset><legend><liferay-ui:message key="RECENT_HISTORY"/></legend>
-<table id="recent-users-table" class="display">
-	<thead>
-		<tr class="portlet-section-header results-header">
-			<th><liferay-ui:message key="USER_ID" /></th>
-			<th><liferay-ui:message key="USER_NAME" /></th>
-			<th><liferay-ui:message key="LAST_VISIT_TIME" /></th>
-		</tr>
-	</thead>
-	<tbody>
-		<%
-		Map<String, String> usersMap=(Map<String, String>)session.getAttribute("recentViewMap");
-		if (usersMap != null){
-		for(String userStr:usersMap.keySet())
-		{
-			try { 
-			 Subscriber subscriebr = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userStr));
-			SubscriberDetail subscriebrDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userStr));
-			
-			PortletURL pURL = new PortletURLImpl(request, "customerview_WAR_subscribermanagement5231", plidVal, PortletRequest.RENDER_PHASE);
-			pURL.setWindowState(WindowState.MAXIMIZED);
-			pURL.setParameter("mvcPath", "/ase/customerview_action");
-			pURL.setParameter("CMD", "view");
-			pURL.setParameter("recId", String.valueOf(subscriebr.getSubscriberIndex()));  
-			String url = pURL.toString() + "&userId=" + 
-			        subscriebr.getSubscriberId() + "&userIndex=" + 
-			                subscriebr.getSubscriberIndex() + "&currentTime=" + System.currentTimeMillis();
-		%>
-		<tr>
-			<td><a href="<%=url.toString() %> "><%=subscriebr.getSubscriberId()%></a></td>
-			<td><%=subscriebrDetail.getFirstName() + " " + subscriebrDetail.getLastName()%></td>
-			<td><%=usersMap.get(userStr) %></td>
-		</tr>
-		<%
-		}catch(Exception e) {}}
-		}
-		%>
-	</tbody>
+<alepo-core:div dependson="recentSubscribers" class="card">
+            <div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color">
+             <div class="row">
+              <div class="col-4 generic-text-color">
+               <liferay-ui:message key="RECENT_HISTORY"/>
+              </div>
+              <div class="col actions"> 
+              </div>
+             </div>
+            </div>
+            <div class="alepo-card-body card-body card-border-color">
+             <div id="oTableRecentUsers-table_wrapper" class="dataTables_wrapper no-footer"><div class="alptabletop">
+             <div class="dataTables_length" id="oTableRecentUsers-table_length"><label>Show <select name="oTableRecentUsers-table_length" aria-controls="oTableRecentUsers-table" class="form-control"><option value="10">10</option><option value="50">50</option><option value="100">100</option><option value="1000">1000</option><option value="5000">5000</option></select> entries</label></div>
+             
+			</div>
+			<div id="oTableRecentUsers-table_processing" class="dataTables_processing" style="display: none;">Processing...</div>
+			<div class="alptablewrapper">
+				<table id="oTableRecentUsers-table"
+					class="display dataTable no-footer"
+					aria-describedby="oTableRecentUsers-table_info">
+					<thead>
+						<tr class="portlet-section-header results-header">
 
-</table>
+							<th><liferay-ui:message key="USER_ID" /></th>
+							<th><liferay-ui:message key="USER_NAME" /></th>
+							<th><liferay-ui:message key="LAST_VISIT_TIME" /></th>
 
-</fieldset>
+						</tr>
+					</thead>
+					<tbody>
+
+						<%
+				Map<String, String> usersMap=(Map<String, String>)session.getAttribute("recentViewMap");
+				if (usersMap != null){
+					int index = 0 ;
+					for(String userStr:usersMap.keySet())
+					{
+						try { 
+							Subscriber subscriebr = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userStr));
+							SubscriberDetail subscriebrDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userStr));
+							
+							PortletURL pURL = PortletURLFactoryUtil.create(request, plidValName, plidVal, PortletRequest.RENDER_PHASE); 
+							pURL.setWindowState(LiferayWindowState.NORMAL);
+							pURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
+							pURL.setParameter("CMD", "view");
+							pURL.setParameter("recId", String.valueOf(subscriebr.getSubscriberIndex()));  
+							String url = pURL.toString() + "&userId=" + 
+									subscriebr.getSubscriberId() + "&userIndex=" + 
+											subscriebr.getSubscriberIndex() + "&currentTime=" + System.currentTimeMillis();
+						%>
+						<tr class="">
+							<td><a href="<%=url.toString() %> "><%=subscriebr.getSubscriberId()%></a></td>
+							<td><%=subscriebrDetail.getFirstName() + " " + subscriebrDetail.getLastName()%></td>
+							<td><%=usersMap.get(userStr) %></td>
+						</tr>
+						<%
+						}catch(Exception e) {}
+						index++;
+					}
+				}else{%>
+						<tr class="odd">
+							<td valign="top" colspan="8" class="dataTables_empty">No
+								data available in table</td>
+						</tr>
+						<%}%>
+
+					</tbody>
+				</table>
+
+			</div>
+            </alepo-core:div>

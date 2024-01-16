@@ -11,17 +11,14 @@
 <script type="text/javascript">
 	function setUser( userIndex, userName )
 	{
-		
-		jQuery("#userIndex").val(userIndex);
-		jQuery("#referredByUserId").val(userName);
-		$('.cancel-button-userpopu').click();	
+		parent.document.getElementById('userIndex').value =userIndex;
+		parent.document.getElementById('referredByUserId').value =userName;
+		$('.cancel-button-userpopup').click();	
 	}
-	function pushAffiliateIndex(searchFormId,aoData)
+	function pushAffiliateIndex(searchFormId,data)
 	{
-       
-		  aoData.push({ "name": "appFilter", "value": 'table.userdetails.affiliateIndex:'+'<%=affIndex%>'});
-		 
-   }
+		 data['appFilter']= "table.userdetails.affiliateIndex:<%=affIndex%>";
+    }
 
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableReferredByUsers"
@@ -35,23 +32,24 @@
   table.userDetails.firstName,
   table.userDetails.lastName"
   
-   queryId="CUSTOMERREFERREDBYUSER.QUERY"
+    queryId="CUSTOMERREFERREDBYUSER.QUERY"
     deleteVisible="false"
     languageKeyPrefix="users"
     entityClass="<%=Subscriber.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath=""
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
     hidddenColumnsIndex="0,2,3"
 	addVisible="false"
 	beforecallbackfunction="pushAffiliateIndex"
->
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="1"> 
-       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>"; 
+       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + row['userId'] + "</a>"; 
     </fnrender>	
     <fnrender columnIndex="4">
-     return  row[2] + " " + row[3];
+     return  row['firstName'] + " " + row['lastName'];
     </fnrender>
 </alepo-datatable:datatable>	
-<input type="button" id='cancel-button' class="cancel-button-userpopu" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+<input type="button" id='cancel-button' class="float-right cancel-button-userpopup" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
 	
