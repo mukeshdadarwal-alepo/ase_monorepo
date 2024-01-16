@@ -58,19 +58,11 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
                 {
                     String key_ = key.split(":")[0];
                     response = checkNumber(key_, ctx, response);
-                    if (response.getStatusCode() == 100104105)
-                    {
-                        return response;
-                    }
                     response = checkNumberType(key, ctx, response);
                 }
                 else
                 {
                     response = checkNumber(key, ctx, response);
-                    if (response.getStatusCode() == 100104105)
-                    {
-                        return response;
-                    }
                 }
             }
         }
