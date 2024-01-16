@@ -113,7 +113,7 @@
 			<alepo-core:div dependson="taxPolicy" class="col-md-6 pb-2">
 		            <alepo-core:div class="row">
 		                 <label >
-		                      <alepo-core:message key="TAX_TYPE" dependson="taxTypes"/>
+		                      <alepo-core:message key="TAX_TYPE" dependson="taxPolicy"/>
 		                  </label>
 		            </alepo-core:div>
 						 <alepo-core:div class="row">

@@ -11,6 +11,11 @@
 	gifterPlanUrl.setParameter("ENTITY", CreditTransferPolicy.class.getName());
 	gifterPlanUrl.setParameter("mvcPath", "/giftingpolicy/giftingpolicy_form.jsp");
 	gifterPlanUrl.setParameter("CMD", "edit");
+	
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL2.setParameter("CMD", "addGiftingPolicy");
+	renderURL2.setParameter("ENTITY", CreditTransferPolicy.class.getName());
+	renderURL2.setParameter("mvcPath","/giftingpolicy/giftingpolicy_form.jsp");
 %>
 <script type="text/javascript">
 function getGifterPlanUrl(gifterPlan,recId)
@@ -90,10 +95,9 @@ function getGifterPlanUrl(gifterPlan,recId)
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	linkColumnIndex="3"
 	updateCMD="updateGiftingPolicy"
-	addMvcPath="/giftingpolicy/giftingpolicy_form.jsp"
 	hidddenColumnsIndex="1,2"
 	deleteKeyColumnIndex="1"
-	addVisible="true" deleteVisible="true" addUpdateWithPopup="false">
+	addVisible="false" deleteVisible="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="3">
 		var gifterPlan = (row['PolicyName'] == ""?'All':row['PolicyName']);
 		return getGifterPlanUrl(gifterPlan,row['creditTransferPolicyIndex']); 
@@ -107,4 +111,7 @@ function getGifterPlanUrl(gifterPlan,recId)
 	<fnrender columnIndex="7"> 
 		return getAllowedPlanNames(row['destPlanIndex']);
 	</fnrender>	  
+	<actionHTML>
+        <input id="add-button" type="button" class="float-right" value="<liferay-ui:message key="CREDITTRANSFERPOLICY_ADD"/>" onClick="location.href='<%=renderURL2.toString()%>'" />
+    </actionHTML>
 </alepo-datatable:datatable>

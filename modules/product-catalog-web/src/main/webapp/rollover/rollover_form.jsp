@@ -148,7 +148,10 @@
 		for(i = L; i >= 0; i--) {
 			select.remove(i);
 		}	
-		bankTypeArrays.forEach(populateRolloverBank);
+		if(bankTypeArrays !== undefined)
+		{
+			bankTypeArrays.forEach(populateRolloverBank);
+		}
 	}
 	
 	function populateRolloverBank(value, index, array) {
@@ -236,7 +239,7 @@
 								</label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:select id="rolloverbank" name="rolloverbank">
+								<alepo-core:select id="rolloverbank" name="rolloverbank"  class="required">
 								</alepo-core:select>
 							</alepo-core:div>
 						</alepo-core:div>

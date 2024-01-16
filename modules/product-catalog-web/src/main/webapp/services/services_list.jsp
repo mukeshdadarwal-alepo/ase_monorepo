@@ -66,6 +66,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
     hidddenColumnsIndex="1,3"
 	addVisible="false"
+	deleteKeyColumnIndex="1"
 	sortedColumnIndex="1,2"
 	deleteVisible="true" deleteCMD="deleteServiceDefination">
 	
