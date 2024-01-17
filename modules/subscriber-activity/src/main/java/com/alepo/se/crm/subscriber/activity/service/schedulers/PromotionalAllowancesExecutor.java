@@ -2,7 +2,7 @@ package com.alepo.se.crm.subscriber.activity.service.schedulers;
 
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.petra.string.StringPool;

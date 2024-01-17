@@ -11,7 +11,7 @@ import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.porcessor.inventory.InventoryTransferFacade;
+import com.alepo.se.crm.subscriber.activity.processor.inventory.InventoryTransferFacade;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
