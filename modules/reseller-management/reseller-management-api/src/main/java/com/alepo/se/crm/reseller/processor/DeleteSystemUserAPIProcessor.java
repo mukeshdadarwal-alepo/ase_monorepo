@@ -5,7 +5,8 @@ import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -15,7 +16,8 @@ import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
 import java.util.List;
 
-public class DeleteSystemUserAPIProcessor extends RequestProcessor {
+@Component(service = RequestProcessorAbstract.class)
+public class DeleteSystemUserAPIProcessor extends RequestProcessorAbstract {
 
 	private static Log logger = LogFactoryUtil.getLog(DeleteSystemUserAPIProcessor.class);
 	private static final String SYSTEM_USER_ID = "systemUserId";

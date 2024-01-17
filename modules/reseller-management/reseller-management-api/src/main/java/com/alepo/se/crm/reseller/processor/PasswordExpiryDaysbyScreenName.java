@@ -11,7 +11,8 @@ import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -23,7 +24,8 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
-public class PasswordExpiryDaysbyScreenName extends RequestProcessor {
+@Component(service = RequestProcessorAbstract.class)
+public class PasswordExpiryDaysbyScreenName extends RequestProcessorAbstract {
 
 	private static Log logger = LogFactoryUtil.getLog(PasswordExpiryDaysbyScreenName.class);
 	private final String SCREENNAME_QUERY_ID = "affiliatedetails.screenname";

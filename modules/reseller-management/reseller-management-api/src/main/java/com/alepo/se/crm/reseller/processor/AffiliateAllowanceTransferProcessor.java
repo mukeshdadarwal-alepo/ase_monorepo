@@ -10,7 +10,8 @@ import com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -26,7 +27,8 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class AffiliateAllowanceTransferProcessor is used to transfer the Airtime wallet from Affiliate to Affiliate
  */
-public class AffiliateAllowanceTransferProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstract
 {
 
     public AffiliateAllowanceTransferProcessor() throws AlepoCustomException
