@@ -8,7 +8,7 @@
 
 <%
 	String strutsPath = "/ase/subscriberdetails_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "WhatsappBroadcastMessage");
 	
 	String mobileNoString="";

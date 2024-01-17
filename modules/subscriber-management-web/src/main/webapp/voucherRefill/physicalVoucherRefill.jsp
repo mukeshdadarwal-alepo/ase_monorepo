@@ -6,7 +6,7 @@
 	//Log logger_ = LogFactoryUtil.getLog(this.getClass());
 	String subscriberID=ParamUtil.getString(request, "subscriberId");
 	String subscriberIndex=ParamUtil.getString(request, "subscriberIndex");
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("subscriberId",subscriberID);
 	actionURL.setParameter("subscriberIndex",subscriberIndex);
 	actionURL.setParameter("CMD", "refillAccountByVoucher");

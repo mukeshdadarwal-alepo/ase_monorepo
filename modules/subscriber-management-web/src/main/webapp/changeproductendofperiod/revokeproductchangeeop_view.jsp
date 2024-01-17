@@ -20,7 +20,7 @@
 	final Log logger = LogFactoryUtil.getLog("revokeproductchangeeop_view.jsp");
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	String productIndex = String.valueOf(subscriber.getProductIndex());
-	actionURL.setParameter("mvcPath", "/ase/revokeendofperiod_action");
+	
 	actionURL.setParameter("CMD", "revokeSwitchProductEOP");
 	actionURL.setParameter("subscriberIndex", userIndex);	
 	

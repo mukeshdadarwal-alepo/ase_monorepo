@@ -403,21 +403,21 @@
 						<c:choose>
 							<c:when test="${_currentState ne 'FINALISED'}">
 								<alepo-core:li  class="menu-link" dependson="changePassword">
-									<a href="javascript: void(0);" style="color:#0080C0" class="changePassword" id="changePasswordURL" onClick="modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&CMD=changePassword');">
+									<a href="javascript: void(0);" style="color:#0080C0" class="changePassword" id="changePasswordURL" onClick="modalPopup('<liferay-ui:message key="CHANGE" />', '${openPageUrl}&CMD=changePassword');">
 										<liferay-ui:message key="CHANGE_PASSWORD" />
 									</a>
 								</alepo-core:li>
 								<c:choose>
 									<c:when test="${cusPojo.subscriber.passwordEncryptionMethod eq '1'}">
 										<alepo-core:li  class="menu-link" dependson="resetPassword">
-											<a href="javascript: void(0);" style="color:#0080C0" class="resetPassword" id="resetPasswordURL" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD"/>','${openPageUrl}&CMD=smspassword');">
+											<a href="javascript: void(0);" style="color:#0080C0" class="resetPassword" id="resetPasswordURL" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD"/>', '${openPageUrl}&CMD=smspassword');">
 												<liferay-ui:message key="RESET_PASSWORD" />
 											</a>
 										</alepo-core:li>
 									</c:when>
 									<c:otherwise>
 										<alepo-core:li  class="menu-link" dependson="sendSms">
-											<a href="javascript: void(0);" style="color:#0080C0" class="sendSms" id="sendSmsURL" onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&CMD=smspassword');">
+											<a href="javascript: void(0);" style="color:#0080C0" class="sendSms" id="sendSmsURL" onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />', '${openPageUrl}&CMD=smspassword');">
 												<liferay-ui:message key="SEND_SMS_PASSWORD" />
 											</a>
 										</alepo-core:li>
@@ -427,7 +427,7 @@
 						</c:choose>
 						
 						<alepo-core:li class="menu-link" dependson="viewPassword" >
-							<a href="javascript: void(0);" style="color:#0080C0" class="viewPassword" id="viewPasswordURL" onClick="modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&CMD=viewPassword');">
+							<a href="javascript: void(0);" style="color:#0080C0" class="viewPassword" id="viewPasswordURL" onClick="modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />', '${openPageUrl}&CMD=viewPassword');">
 								<liferay-ui:message key="VIEW_PASSWORD" />
 							</a>
 						</alepo-core:li>
@@ -466,13 +466,13 @@
 						
 						<c:if test="${not cusPojo.subscriber.isPrepaid && _currentState ne 'FINALIZED' }">
 							<alepo-core:li dependson="finalizeUser" >
-								<a href="javascript: void(0);"  style="color:#0080C0" id="finalizeUserURL" class="finalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />','${openPageUrl}&CMD=finalizeUser');"><liferay-ui:message key="FINALISE_USER" /></a>
+								<a href="javascript: void(0);"  style="color:#0080C0" id="finalizeUserURL" class="finalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '${openPageUrl}&CMD=finalizeUser');"><liferay-ui:message key="FINALISE_USER" /></a>
 							</alepo-core:li>
 						</c:if>
 						
 						<c:if test="${not cusPojo.subscriber.isPrepaid && _currentState ne 'FINALIZED' && _currentState ne 'EXPIRED' && _currentState ne 'INACTIVE' && _currentState ne 'BLOCKED' && _currentState ne 'UNAPPROVED' }">
 							<alepo-core:li dependson="finalizeUserEop">
-								<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&CMD=finalizeUser&endPeriod=true');">
+								<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />', '${openPageUrl}&CMD=finalizeUser&endPeriod=true');">
 									<liferay-ui:message key="FINALISEUSER_EOP" />
 								</a>
 							</alepo-core:li>
@@ -578,7 +578,7 @@
 						<c:choose>
 							<c:when test="${_currentState ne 'FINALIZED'}">
 							<alepo-core:span  dependson="userAccountType" >
-								<a href="javascript: void(0);"  style="color:#0080C0" class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />','${openPageUrl}&CMD=accountTypeEdit');">
+								<a href="javascript: void(0);"  style="color:#0080C0" class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />', '${openPageUrl}&CMD=accountTypeEdit');">
 									<div  class="edit-icon" id="block1_edit_accounttype"></div>
 								</a>
 								
@@ -661,7 +661,7 @@
 							</c:otherwise>
 						</c:choose>
 						<alepo-core:div dependson="updateAffiliate" >
-							<a href="javascript: void(0);" style="color:#0080C0"  class="changeAffiliate" onclick="modalPopup('Update Affiliate Id', '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}');">			
+							<a href="javascript: void(0);" style="color:#0080C0"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>', '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}');">			
 							<div class="edit-icon" id="block2_affiliateId_edit"></div>
 							</a>
 						</alepo-core:div>
@@ -680,7 +680,7 @@
 							${cusPojo.subscriber.expiryDateString}
 							<%--<%=subscriber.getExpiryDate() %>--%>
 						</alepo-core:td>
-						<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />','${revokeFinalizeUrl}&CMD=revokeFinalisation&endPeriod=true');">
+						<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '${revokeFinalizeUrl}&CMD=revokeFinalisation&endPeriod=true');">
 							Revoke
 						</a> 
 					</alepo-core:tr>
@@ -754,7 +754,7 @@
 					<c:choose>
 						<c:when test="${cusPojo.subscriber.lockout}">
 							<liferay-ui:message key="YES"/>	                                    
-                        <a href="javascript: void(0);" style="color:#0080C0" onclick="modalPopup('<liferay-ui:message key="Unlock Account"/>','${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=lockout');" > Unlock </a>  
+                        <a href="javascript: void(0);" style="color:#0080C0" onclick="modalPopup('<liferay-ui:message key="Unlock Account"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=lockout');" > Unlock </a>  
 						</c:when>
 						<c:otherwise>
 							<liferay-ui:message key="NO"/>
@@ -845,7 +845,7 @@
 						<c:choose>
 							<c:when test="${_currentState ne 'FINALIZED'}">
 							 <alepo-core:span dependson="hotlineStatus_edit" >
-								<a href="javascript: void(0);"  style="color:#0080C0" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="HOTLINESTATUS" />','${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=hotlineStatus');">
+								<a href="javascript: void(0);"  style="color:#0080C0" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="HOTLINESTATUS" />', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=hotlineStatus');">
 									<div  class="edit-icon" id="block1_edit_hotlineStatus"></div>
 								</a>
 							</alepo-core:span>	
@@ -872,7 +872,7 @@
 		    			<div class="col-lg-6 col-md-6 col-xs-6  addDataPass">
 							<c:choose>
 								<c:when test="${_currentState ne 'FINALIZED'}">
-									<a href="javascript: void(0);"  style="color:#0080C0" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />','${openPageUrl}&CMD=AddDataPass');" ><div  class="edit-icon" id="block1_edit_addDataPass"></div></a>
+									<a href="javascript: void(0);"  style="color:#0080C0" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass');" ><div  class="edit-icon" id="block1_edit_addDataPass"></div></a>
 								</c:when>
 							</c:choose>
 						</div>
@@ -889,7 +889,7 @@
 					<div class="col-lg-6 col-md-6 col-xs-6 invoicePreference"> 
 						${invoicePreference}
 						<alepo-core:span   dependson="invoicePreference">
-						   <a href="javascript: void(0);" style="color:#0080C0" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="Update Invoice Preference" />','${openPageUrl}&CMD=InvoicePreferenceEdit');">
+						   <a href="javascript: void(0);" style="color:#0080C0" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="Update Invoice Preference" />', '${openPageUrl}&CMD=InvoicePreferenceEdit');">
 							<div class="edit-icon" id="block1_edit_invoicePreference"></div>
 						   </a>
 						</alepo-core:span>
@@ -906,7 +906,7 @@
 					<div class="col-lg-6 col-md-6 col-xs-6 notificationPreference"> 
 						<liferay-ui:message key="VIEW_PREFERENCES"/>
 						<alepo-core:span>
-						   <a href="javascript: void(0);" style="color:#0080C0" class="editNotificationPreference" onClick="modalPopup('<liferay-ui:message key="NOTIFICATION_PREFERENCE" />','${openPageUrl}&CMD=NotificationPreferencesView&userIndex=<%=recId%>');">
+						   <a href="javascript: void(0);" style="color:#0080C0" class="editNotificationPreference" onClick="modalPopup('<liferay-ui:message key="NOTIFICATION_PREFERENCE" />', '${openPageUrl}&CMD=NotificationPreferencesView&userIndex=<%=recId%>');">
 							<div class="edit-icon" id="block1_edit_notificationPreference"></div>
 						   </a>
 						</alepo-core:span>
@@ -941,7 +941,7 @@
 						<c:choose>
 					  		<c:when test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
 					    		<alepo-core:li  class="menu-link postPaymentURL" dependson="postPaymentURL">
-									<a href="javascript: void(0);" style="color:#0080C0" class="postPayment" onClick="modalPopup('Post Payment', '${postPaymentURL}');  return false;">
+									<a href="javascript: void(0);" style="color:#0080C0" class="postPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT"/>', '${postPaymentURL}');  return false;">
 										<liferay-ui:message key="POSTPAYMENTS"/>
 									</a> 
 								</alepo-core:li>
@@ -949,7 +949,7 @@
 						</c:choose>
 					
 						<alepo-core:li  class="menu-link viewInvoice" dependson="viewInvoice" >
-							<a href="javascript: void(0);" style="color:#0080C0" id="viewInvoices" class="viewInvoices" onClick="modalPopup('View Invoices', '${viewInvoiceURL}');">
+							<a href="javascript: void(0);" style="color:#0080C0" id="viewInvoices" class="viewInvoices" onClick="modalPopup('<liferay-ui:message key="VIEW_INVOICES"/>', '${viewInvoiceURL}');">
 								<liferay-ui:message key="CUSTOMER_VIEWINVOICES" />
 							</a>
 						</alepo-core:li>
@@ -957,27 +957,27 @@
 						<%if(viewTransferredInvoices) 
 						{%>
 						<alepo-core:li  class="menu-link viewTransferredInvoices" dependson="viewTransferredInvoices" >
-							<a href="javascript: void(0);" id="viewTransferredInvoices" style="color:#0080C0" onClick="modalPopup('View Transferred Invoices', '<%=viewTransferredInvoicesURL%>');">
+							<a href="javascript: void(0);" id="viewTransferredInvoices" style="color:#0080C0" onClick="modalPopup('<liferay-ui:message key="VIEW_TRANSFERRED_INVOICES"/>', '<%=viewTransferredInvoicesURL%>');">
 								<liferay-ui:message key="CUSTOMER_VIEWTRANSFERREDINVOICES"/>
 							</a>
 						</alepo-core:li>
 						<%}%>
 											
 						<alepo-core:li  class="menu-link viewPayment" dependson="viewPayment" >
-							<a href="javascript: void(0);" style="color:#0080C0" id="viewPayments" class="menu-link viewPayments" onClick="modalPopup('View Payments', '${viewPaymentURL}');">
+							<a href="javascript: void(0);" style="color:#0080C0" id="viewPayments" class="menu-link viewPayments" onClick="modalPopup('<liferay-ui:message key="VIEW_PAYMENTS"/>', '${viewPaymentURL}');">
 								<liferay-ui:message key="CUSTOMER_VIEWPAYMENTS" />
 							</a> 
 						</alepo-core:li>
 					
 						<alepo-core:li  class="menu-link viewTransactions" dependson="viewTransactions" >
-							<a href="javascript: void(0);" style="color:#0080C0" class="menu-link viewPayments" onClick="modalPopup('View Transactions', '${viewTransactionsURL}');">
+							<a href="javascript: void(0);" style="color:#0080C0" class="menu-link viewPayments" onClick="modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS"/>', '${viewTransactionsURL}');">
 								<liferay-ui:message key="CUSTOMER_TOTALTRANSACTION" />
 							</a> 
 						</alepo-core:li>
 					
 						<c:if test="${ _currentState ne 'BLOCKED' && _currentState ne 'UNAPPROVED' }">
 							<alepo-core:li dependson="manualBillingInfo">
-								<a href="javascript: void(0);" style="color:#0080C0" class="postPayment"  onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/> ', '${balanceAdjustment}');  return false;">
+								<a href="javascript: void(0);" style="color:#0080C0" class="postPayment"  onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="MANUAL_BILLING_INFORMATION"/>_"/>', '${balanceAdjustment}');  return false;">
 									<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
 						 		</a> &nbsp;	
 						 	</alepo-core:li>
@@ -1153,7 +1153,7 @@
 				<div class="col-lg-6 col-md-6 col-xs-6">  
 					<label for="allowedOutstanding">${currencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${cusPojo.subscriber.maxDebt}</alepo-core:span></label>
 				<%	if(isShowable("updateMaxDebt")) { %>
-						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>','${openPageUrl}&CMD=maxDebtEdit');">
+						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit');">
 							<div  class="edit-icon" id="block1_edit_maxDebt"></div>
 						</a>
 				<% 	} %>
@@ -1338,7 +1338,7 @@
 				<div class="col-lg-6 col-md-6 col-xs-6">
 					<label for="autoDataTopup"><%=autoTopUpValue%></label>
 					<% if(autoTopUpValue == "Yes") { %>
-						<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('Auto Data Top Up Details', '${openPageUrl}&CMD=autoTopupDetails');">
+						<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="AUTO_DATA_TOP_UP_DETAILS"/>', '${openPageUrl}&CMD=autoTopupDetails');">
 							View Details
 						</a>
 					<%}%>

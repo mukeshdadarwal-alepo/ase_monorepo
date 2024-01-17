@@ -4,7 +4,7 @@
 
 
 <%
-    actionURL.setParameter("mvcPath", "/ase/billtesttarget_view");
+    
 			actionURL.setParameter("CMD", "addCustomersToTargetList");
 			actionURL.setParameter("deleteItem", request.getParameter("deleteItem"));
 			actionURL.setParameter("append", "true");

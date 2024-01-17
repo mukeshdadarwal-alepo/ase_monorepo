@@ -4,7 +4,7 @@
 	
 
 	String strutsPath = "/ase/dunningAction";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("overridePrimaryKeyWith", "subscriberIndex");
 	actionURL.setParameter("CMD", "revokeSuspendDunning");

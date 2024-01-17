@@ -28,7 +28,7 @@
 	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement5231");
 	String pNameInv = "inventoryrepository_WAR_inventorymanagement5231";
 	PortletURL pUsersURL = new PortletURLImpl(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
-	pUsersURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	pUsersURL.setWindowState(LiferayWindowState.POP_UP);
 	pUsersURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
 	pUsersURL.setParameter("CMD", "popup");
 	pUsersURL.setParameter("subscriberIndex", subscriberIndex+"");
@@ -42,21 +42,21 @@
 	String pCUGName = "cug_WAR_ratingcharging5231";
 	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
 	PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
-	cugListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	cugListURL.setWindowState(LiferayWindowState.POP_UP);
 	cugListURL.setParameter("mvcPath","/ase/cug_action");
 	cugListURL.setParameter("showAddButton","false");
 	
 	String pChannelName = "services_WAR_productcatalog5231";
 	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
 	PortletURL channelListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
-	channelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	channelListURL.setWindowState(LiferayWindowState.POP_UP);
 	channelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
 	channelListURL.setParameter("CMD","selectchannellist");
 
 	String pChannelNames = "services_WAR_productcatalog5231";
 	long plidchannelsVals=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
 	PortletURL getChannelListURL = new PortletURLImpl(request, pChannelNames, plidchannelsVals, PortletRequest.RENDER_PHASE);
-	getChannelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	getChannelListURL.setWindowState(LiferayWindowState.POP_UP);
 	getChannelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
 	getChannelListURL.setParameter("CMD","channellist");
 %>

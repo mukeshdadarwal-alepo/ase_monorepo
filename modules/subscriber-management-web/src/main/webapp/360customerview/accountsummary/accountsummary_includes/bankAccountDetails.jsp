@@ -24,7 +24,7 @@
     accountType=subscriberAccount.getAccountType();
     
     actionURL.setParameter("CMD", "updateSubscriberAccount");
-    actionURL.setParameter("mvcPath", "/ase/customerview_action"); 
+     
     actionURL.setParameter("ENTITY", SubscriberAccount.class.getName());
     
     String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
@@ -116,12 +116,7 @@
 	}
 	
 </script>
-<style type="text/css">
-.bankAccountFormPadding
-{
-	padding:10px; 
-}	
-</style>	 
+	 
 <fieldset>
 	<form id="alepo-bankAccountDetails-fm" name="fm" action="${actionURL}" method="POST" class="bankAccountFormPadding">
 		<input type="hidden" name="subscriberIndex" value="${subscriberIndex}" />

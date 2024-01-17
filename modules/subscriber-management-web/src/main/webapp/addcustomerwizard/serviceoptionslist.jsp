@@ -14,7 +14,7 @@
     String subscriberIndex=ParamUtil.getString(request, "subscriberIndex","0");
     String strutsPath = "/ase/addcustomerwizard_action";
     PortletURL serviceParamURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    serviceParamURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    serviceParamURL.setWindowState(LiferayWindowState.POP_UP);
     serviceParamURL.setParameter("mvcPath", strutsPath);
     serviceParamURL.setParameter("subscriberIndex",subscriberIndex);
     serviceParamURL.setParameter("CMD", "serviceparameterpage");

@@ -10,11 +10,11 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%
     PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     postRequest.setParameter("mvcPath","/ase/addcustomerwizard_action");
-    postRequest.setWindowState(LiferayWindowState.EXCLUSIVE);
+    postRequest.setWindowState(LiferayWindowState.POP_UP);
     Long subscriberIndex=ParamUtil.getLong(request,"subscriberIndex");
     //
     Subscriber subscriber=SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);

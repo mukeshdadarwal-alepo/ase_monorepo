@@ -9,7 +9,7 @@
 
 <%
 	String strutsPath = "/ase/user_autoapprove_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "CMDVAL");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("overridePrimaryKeyWith", "subscriberIndex");
@@ -197,7 +197,7 @@ function renderURL(userId, userIndex){
 		 <option value="" >None</option>
 		</select>			
 			<input id="affiliate-assign-search" class="search-button demo" type="button" value="<liferay-ui:message key="SELECT_AFFILIATE_APPROVE"/>"
-				 onclick="modalPopup('Select Affiliate','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
+				 onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
 				 <portlet:param name="mvcPath" value="/ase/user_autoapprove_action" />
 				 <portlet:param name="CMD" value="affiliates" />
 				 <portlet:param name="openfrom" value= "serachFilter" />

@@ -12,7 +12,7 @@
 	}
 	renderURL.setParameter("mvcPath","/ase/customerdetails_action");
 	
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("CMD", "manualRenew");
 	
 	if (userId != null) 

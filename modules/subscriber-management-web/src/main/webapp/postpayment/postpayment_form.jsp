@@ -120,8 +120,8 @@
 	if(!isPrepaidUser)
 		isAgingFeatureEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", ""));
 	
-	actionURL.setParameter("mvcPath", "/ase/postpayment_action");
-	actionURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	
+	actionURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL currencyExchangeRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	currencyExchangeRateURL.setParameter("mvcPath", "/ase/postpayment_action");
@@ -138,7 +138,7 @@
 	newChangePlanURL.setParameter("subscriberIndex", userIndex);	
 	newChangePlanURL.setParameter("productIndex", String.valueOf(users.getProductIndex()));
 	newChangePlanURL.setParameter("CMD", "changeproductnow");
-	newChangePlanURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	newChangePlanURL.setWindowState(LiferayWindowState.POP_UP);
 
 	PortletURL paymentPromotionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	paymentPromotionURL.setParameter("mvcPath", "/ase/postpayment_action");
@@ -153,11 +153,7 @@
 	request.setAttribute("preferredCurrencyMap", preferredCurrencyMap);
 %>
 <script src="<%=ctxPath%>/js/commonFunctions.js"></script>
-<style type="text/css">
-	.paymentPromotionLabel {
-		color:#00bb00;
-	}
-</style>
+
 <script type="text/javascript">
 	var convertedAmount = 0;
 	

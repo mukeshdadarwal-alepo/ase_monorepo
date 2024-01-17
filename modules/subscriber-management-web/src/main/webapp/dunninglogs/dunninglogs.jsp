@@ -1,5 +1,5 @@
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <alepo-datatable:datatable tableIdentifier="oDunningNotificationLogs"	
 	datatableColumns="

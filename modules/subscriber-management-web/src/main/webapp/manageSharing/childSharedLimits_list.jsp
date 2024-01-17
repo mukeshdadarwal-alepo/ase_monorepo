@@ -10,7 +10,7 @@
 	
 	List<Subscriber> childList = subscriber.fetchChlidSubscribers();
 	
-	actionURL.setParameter("mvcPath", "/ase/manageSharing_action");
+	
 	actionURL.setParameter("subscriberId", subscriberID);
 	actionURL.setParameter("subscriberIndex", subscriberIndex);
 	actionURL.setParameter("CMD", "childSharedLimitsList");

@@ -28,7 +28,7 @@
 	openUpdatePopup.setParameter("CMD", "OpenUpdatePopup"); 
 	openUpdatePopup.setParameter("formId", "personneldetails-fm");
 	openUpdatePopup.setParameter("operationComment", "operationComment1"); 
-	openUpdatePopup.setWindowState(LiferayWindowState.EXCLUSIVE);
+	openUpdatePopup.setWindowState(LiferayWindowState.POP_UP);
 	
 	String _configDateFormat = GetterUtil.getString(ConfUtil.get("admin.date.format")).trim();
 	Map<String, String> paramPreferredLanguage = ConfUtil.getInstance().getConfiguration("admin", "", "PreferredLanguage");
@@ -59,14 +59,7 @@
     SubscriberState currentState = subscriberOj.getState();
     String availableGlobalTags = ConfUtil.getInstance().getMapValuesAsCommaSeparatedString("admin", "", "SubscriberTags");
 %>
-<style type="text/css">
-#personneldetails-fm input[type=text]{
-	width: 200px;
-}
-#personneldetails-fm select{
-	width: 200px;
-}
-</style>
+
 
 <link href="<%=ctxPath %>/js/tagsinput/tagsinput.css?t=<%=new Date()%>" rel="stylesheet">
 <script type="text/javascript" src="<%=ctxPath %>/js/tagsinput/tagsinput.js?t=<%=new Date()%>"></script>

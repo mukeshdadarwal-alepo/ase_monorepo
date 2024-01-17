@@ -34,7 +34,7 @@
 	downloadURL.setParameter("proformaInvoice","true");
 
 	
-	actionURL.setParameter("mvcPath", "/ase/viewtestinvoices_view");
+	
 	actionURL.setParameter("CMD", "emailProformaInvoice");	
 	actionURL.setParameter("templateName","testinvoice.rptdesign");
 	actionURL.setParameter("testInvoice","true");

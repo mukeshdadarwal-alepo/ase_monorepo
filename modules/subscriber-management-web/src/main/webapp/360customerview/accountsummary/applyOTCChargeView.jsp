@@ -9,7 +9,7 @@
 <%
 	String subscriberId=request.getParameter("subscriberId");
 	String strutsPath = "/ase/openPageOn360Action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "postCharge");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("subscriberId",subscriberId);

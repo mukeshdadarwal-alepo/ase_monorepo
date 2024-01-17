@@ -20,7 +20,7 @@
     }
     String strutsPath = "/ase/addonservices_action";
 
-    actionURL.setParameter("mvcPath", strutsPath);
+    
     actionURL.setParameter("CMD", "delete");
     actionURL.setParameter("ENTITY",Services.class.getName());
 

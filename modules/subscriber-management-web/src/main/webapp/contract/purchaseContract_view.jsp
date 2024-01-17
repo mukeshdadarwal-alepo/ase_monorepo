@@ -1,5 +1,5 @@
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -21,7 +21,7 @@ renderServices.setParameter("CMD","contractServicelist");
 renderServices.setParameter("mvcPath","/ase/openPageOn360Action");
 renderServices.setParameter("planIndex",productIndex);
 renderServices.setParameter("subscriberIndex",subscriberIndexdTC);
-renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+renderServices.setWindowState(LiferayWindowState.POP_UP);
 
 PortletURL purchaseContractURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 purchaseContractURL.setParameter("mvcPath", "/ase/openPageOn360Action");
@@ -88,51 +88,7 @@ $(document).ready(function()
    });
  });
 </script>
-<style type="text/css">
-#contractViewer table th, #contractViewer table td {
-	padding: 4px;
-}
 
-#contractViewer table tr.header {
-	font-weight: bold;
-	background: #eee;
-	border: #999 1px solid;
-}
-
-#contractViewer table tr.header td, #contractViewer table tr.header th {
-	padding: 6px;
-}
-
-#contractViewer table {
-	border: #999 1px solid;
-}
-
-#ServiceViewer table th, #ServiceViewer table td {
-	padding: 4px;
-}
-
-#ServiceViewer table tr.header {
-	font-weight: bold;
-	background: #eee;
-	border: #999 1px solid;
-}
-
-#ServiceViewer table tr.header td, #ServiceViewer table tr.header th {
-	padding: 6px;
-}
-
-#ServiceViewer table {
-	border: #999 1px solid;
-}
-
-.contractSubHeader {
-	font-weight: bold;
-	background: #eee;
-	border: 0;
-	text-align: left;
-	color: #000000;
-}
-</style>
 <fieldset>
 <form id="alepo-purchasecontract-fm" name="<portlet:namespace/>fm" action="<%=purchaseContractURL%>" method="POST">
     <table style="width:100%" class="taglib-search-iterator">

@@ -4,7 +4,7 @@
 	
 
 	String strutsPath = "/ase/user_autoapprove_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "approvePaymentPending");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("overridePrimaryKeyWith", "subscriberIndex");

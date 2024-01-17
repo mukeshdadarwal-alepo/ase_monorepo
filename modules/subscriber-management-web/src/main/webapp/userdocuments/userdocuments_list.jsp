@@ -7,7 +7,7 @@
     actionURL2.setParameter("CMD", "delete");
 	actionURL2.setParameter("ENTITY", UserDocuments.class.getName());
 	
-    actionURL.setParameter("mvcPath", strutsPath);
+    
     actionURL.setParameter("CMD", "delete");
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";

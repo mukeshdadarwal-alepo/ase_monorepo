@@ -16,7 +16,7 @@
 	openUpdatePup.setParameter("formId", "addressdetails-fm");
 	openUpdatePup.setParameter("operationComment", "operationComment2");
 	
-	openUpdatePup.setWindowState(LiferayWindowState.EXCLUSIVE);
+	openUpdatePup.setWindowState(LiferayWindowState.POP_UP);
 	final Log logger = LogFactoryUtil.getLog("contact_address.jsp");
 %>
 <script type="text/javascript">
@@ -64,13 +64,13 @@
 		{
 			$("#sameBillingAddress").val(1);
 			$("#shippingaddress1").val($("#address1").val());
-			$('#shippingaddress1').attr("readonly", true);
+			$('#shippingaddress1').prop("readonly", true);
 			$("#shippingaddress2").val($("#address2").val());
-			$('#shippingaddress2').attr("readonly", true);
+			$('#shippingaddress2').prop("readonly", true);
 			$("#shippingcity").val($("#city").val());
-			$('#shippingcity').attr("readonly", true);
+			$('#shippingcity').prop("readonly", true);
 			$("#shippingzip").val($("#zip").val());
-			$('#shippingzip').attr("readonly", true);
+			$('#shippingzip').prop("readonly", true);
 			$("#<portlet:namespace/>shippingcountry").val($("#<portlet:namespace/>country").val());
 			$("#<portlet:namespace/>shippingstate").val($("#<portlet:namespace/>state").val());
 		}
@@ -78,26 +78,19 @@
 		{
 			$("#sameBillingAddress").val(0);
 			$("#shippingaddress1").val("");
-			$('#shippingaddress1').attr("readonly", false);
+			$('#shippingaddress1').prop("readonly", false);
 			$("#shippingaddress2").val("");
-			$('#shippingaddress2').attr("readonly", false);
+			$('#shippingaddress2').prop("readonly", false);
 			$("#shippingcity").val("");
-			$('#shippingcity').attr("readonly", false);
+			$('#shippingcity').prop("readonly", false);
 			$("#shippingzip").val("");
-			$('#shippingzip').attr("readonly", false);
+			$('#shippingzip').prop("readonly", false);
 			$("#<portlet:namespace/>shippingcountry").val("");
 			$("#<portlet:namespace/>shippingstate").val("");
 		}
 	}
 </script>
-<style type="text/css">
-#addressdetails-fm input[type=text]{
-	width: 200px;
-}
-#addressdetails-fm select{
-	width: 200px;
-}
-</style>
+
 <fieldset>
 	<legend><alepo-core:message key="ADDRESS_DETAILS"/></legend>
 	<form id="addressdetails-fm" name="<portlet:namespace/>fm" action="<%= addressDetailsActionURL %>" method="POST" >

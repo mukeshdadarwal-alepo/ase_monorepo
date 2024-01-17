@@ -6,7 +6,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%
 	String passwordPattern = null;
 	
@@ -163,7 +163,7 @@ $("input[name=searchCouponCodes]").show();
 											<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
 											<portlet:param name="CMD" value="couponCode_popup" />
 									</portlet:renderURL>
-									<input type="button" name="searchCouponCodes" id="search-button" onclick="var acWindow = modalPopup('Apply Coupon Code','${couponCodeByUrl}'); acWindow.focus();" class="hight22px">
+									<input type="button" name="searchCouponCodes" id="search-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="APPLY_COUPON_CODE"/>', '${couponCodeByUrl}'); acWindow.focus();" class="hight22px">
 									<a href="javascript: void(0);" id="remove" style="color:#0080C0" onClick="removeOfferDetails()">&nbsp;Remove&nbsp;</a>	
 							</alepo-core:td>							
 							</alepo-core:tr>
@@ -193,7 +193,7 @@ $("input[name=searchCouponCodes]").show();
 									<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
 									<portlet:param name="CMD" value="parent_popup" />
 								</portlet:renderURL>
-								<input type="button" name="search" id="search-button" onclick="var acWindow = modalPopup('Parent User','<%=mbrSearchUrl%>'); acWindow.focus();"/>
+								<input type="button" name="search" id="search-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>', '<%=mbrSearchUrl%>'); acWindow.focus();"/>
 							</alepo-core:div>
 						</alepo-core:td>
 					</alepo-core:tr>

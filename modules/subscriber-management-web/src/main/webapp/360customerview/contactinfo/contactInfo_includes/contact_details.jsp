@@ -16,7 +16,7 @@
 	openPup.setParameter("formId", "contactdetails-fm");
 	openPup.setParameter("operationComment", "operationComment2");
 	
-	openPup.setWindowState(LiferayWindowState.EXCLUSIVE);
+	openPup.setWindowState(LiferayWindowState.POP_UP);
 %>
 <script type="text/javascript">
       jQuery(
@@ -25,14 +25,7 @@
             }
       );
 </script>
-<style type="text/css">
-#contactdetails-fm input[type=text]{
-	width: 200px;
-}
-#contactdetails-fm select{
-	width: 200px;
-}
-</style>
+
 <fieldset>
 	<legend><alepo-core:message key="CONTACT_DETAILS"/></legend>
 	<form id="contactdetails-fm" name="<portlet:namespace/>fm" action="<%= contactDetailsActionURL %>" method="POST" >

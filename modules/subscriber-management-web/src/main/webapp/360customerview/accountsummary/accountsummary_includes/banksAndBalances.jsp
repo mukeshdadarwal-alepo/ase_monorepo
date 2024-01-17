@@ -39,13 +39,13 @@
 	PortletURL showxpiredBanks = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	showxpiredBanks.setParameter("mvcPath", "/ase/customerview_action");
 	showxpiredBanks.setParameter("CMD", "ShowExpiredBanks"); 
-	showxpiredBanks.setWindowState(LiferayWindowState.EXCLUSIVE);
+	showxpiredBanks.setWindowState(LiferayWindowState.POP_UP);
 	showxpiredBanks.setParameter("recId", recId);
 	
 	PortletURL recurringGift = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	recurringGift.setParameter("mvcPath", "/ase/customerview_action");
 	recurringGift.setParameter("CMD", "RecurringGift"); 
-	recurringGift.setWindowState(LiferayWindowState.EXCLUSIVE);
+	recurringGift.setWindowState(LiferayWindowState.POP_UP);
 	recurringGift.setParameter("recId", recId);
 	
 	String userId1 = String.valueOf(subscriber.getSubscriberIndex());
@@ -521,7 +521,7 @@
 		<alepo-core:tr>
 			<alepo-core:td nowrap="nowrap">
 			<%	if(subscriberDetail.getMbrUserIndex() == 0 && subscriber.getAccountStatus() != 6) { %>					
-							<a href="javascript: void(0);" class="postPayment" onClick="modalPopup('Post Payment', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidPost%>" 
+							<a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidPost%>" 
 								portletName="customerview_WAR_subscribermanagement5231">
 								<liferay-portlet:param name="mvcPath" value="/ase/postpayment_action" />
 								<liferay-portlet:param name="recId" value="<%=recId%>"/>
@@ -534,17 +534,17 @@
 							</a> &nbsp;
 			<%	} %>	
 							
-					<a href="javascript: void(0);" class="viewInvoices" onClick="modalPopup('View Invoices', '<%=viewInvoiceURL%>');" >
+					<a href="javascript: void(0);" class="viewInvoices" onClick="modalPopup('<liferay-ui:message key="VIEW_INVOICES"/>', '<%=viewInvoiceURL%>');" >
 					<liferay-ui:message key="CUSTOMER_VIEWINVOICES" /></a>
-							<!-- 		&nbsp; <a href="javascript: void(0);" class="viewPayments" onClick="modalPopup('View Payments', '<%=viewPayments%>');" >
+							<!-- 		&nbsp; <a href="javascript: void(0);" class="viewPayments" onClick="modalPopup('<liferay-ui:message key="VIEW_PAYMENTS"/>', '<%=viewPayments%>');" >
 										<liferay-ui:message key="CUSTOMER_VIEWPAYMENTS" /></a> 
-									&nbsp; <a href="javascript: void(0);" class="viewTotalTrasactions" onClick="modalPopup('Total Transaction','<%=viewTotalTransaction%>');" >
+									&nbsp; <a href="javascript: void(0);" class="viewTotalTrasactions" onClick="modalPopup('<liferay-ui:message key="TOTAL_TRANSACTION"/>', '<%=viewTotalTransaction%>');" >
 										<liferay-ui:message key="CUSTOMER_TOTALTRANSACTION" /></a>  -->
 										
 							<!-- link to adjust subscriebr balance for in case of refund -->
 			<%	if(currentState!=SubscriberState.BLOCKED || currentState!=SubscriberState.UNAPPROVED) { %>
 					 &nbsp;	
-				     <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/> ', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValBalanceAdjustment%>" 
+				     <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="MANUAL_BILLING_INFORMATION"/>_"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValBalanceAdjustment%>" 
 									portletName="ManualBilling_WAR_billing5231">
 									<liferay-portlet:param name="mvcPath" value="/ase/balanceadjustment_action" />
 									<liferay-portlet:param name="recId" value="<%=recId%>"/>
@@ -565,7 +565,7 @@
 				<label><%=subscriber.getRewardPoints()%></label> &nbsp;
 		<%	if(currentState != SubscriberState.FINALIZED || currentState!=SubscriberState.BLOCKED || currentState!=SubscriberState.UNAPPROVED  || currentState!=SubscriberState.INACTIVE) { %>
 			    <%if(isRewardPolicyDefine){ %>
-			          <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM"/> ', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
+			          <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="REWARD_POINT_REDEEM"/>_"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
 									portletName="rewardPointStatement_WAR_subscribermanagement5231">
 									<liferay-portlet:param name="mvcPath" value="/ase/rewardPointStatement_action" />
 									<liferay-portlet:param name="CMD" value="form"/>
@@ -574,7 +574,7 @@
 									</liferay-portlet:renderURL >');  return false;">
 			         				 <liferay-ui:message key="REWARD_POINT_REDEEM"/></a>
 			     <%}} %> 
-			   		 &nbsp; <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT"/> ', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
+			   		 &nbsp; <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="REWARD_POINT_STATEMENT"/>_"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
 									portletName="rewardPointStatement_WAR_subscribermanagement5231">
 									<liferay-portlet:param name="mvcPath" value="/ase/rewardPointStatement_action" />
 									<liferay-portlet:param name="CMD" value="view"/>

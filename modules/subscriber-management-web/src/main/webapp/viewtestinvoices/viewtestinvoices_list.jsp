@@ -4,7 +4,7 @@
 	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 <jsp:directive.page
 	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 

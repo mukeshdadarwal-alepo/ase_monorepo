@@ -42,7 +42,7 @@
 		
 
 		PortletURL revokeFinalisation = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-		actionURL.setParameter("mvcPath", "/ase/revokefinalize_action");
+		
 		actionURL.setParameter("CMD", "revokeFinalizeEOP");
 		actionURL.setParameter("subscriberId", subscriber.getSubscriberId());
 
@@ -91,7 +91,7 @@
 		function showInvoices()
 		{
 			$('.cancel-button').click();
-			modalPopup('View Invoices', '<%=viewInvoiceURL%>');
+			modalPopup('<liferay-ui:message key="VIEW_INVOICES"/>', '<%=viewInvoiceURL%>');
 		}
 	</script>
 

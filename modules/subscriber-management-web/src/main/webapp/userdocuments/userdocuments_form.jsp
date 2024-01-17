@@ -2,10 +2,10 @@
 
 
 
-<jsp:directive.include file="../init.jsp"/>
+<%@ include file="../init.jsp"%>
 
 <%
-	actionURL.setParameter("mvcPath", "/ase/userdocuments_action");
+	
 	actionURL.setParameter("CMD","process");	
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));	

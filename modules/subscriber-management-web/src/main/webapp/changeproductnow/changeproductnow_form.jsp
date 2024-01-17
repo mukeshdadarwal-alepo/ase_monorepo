@@ -236,29 +236,3 @@
      });
 </script>
  
-<style type="text/css">	
-	#ServiceViewer table th,#ServiceViewer table td{
-		padding:4px;	
-	}
-	#ServiceViewer table tr.header{
-		font-weight:bold;
-		background:#eee;
-		border:#999 1px solid; 
-	}
-	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
-		padding:6px;
-	}
-	
-	#ServiceViewer table{
-		border:#999 1px solid;
-	}
-	#main-content{
-		position:unset !important;
-	}
-	.search-button{
-		background-color:transparent !important;
-	}
-	.aleposewrapper .crudform textarea, .aleposewrapper .crudform input[type="text"], .aleposewrapper .crudform input[type="password"], .aleposewrapper .crudform select, .notificationwrapper .crudform textarea, .notificationwrapper .crudform input[type="text"], .notificationwrapper .crudform input[type="password"], .notificationwrapper .crudform select {
-    width: 100% !important;
-}
-</style>

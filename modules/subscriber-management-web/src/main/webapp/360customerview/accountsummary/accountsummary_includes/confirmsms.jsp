@@ -12,7 +12,7 @@
 		if(recId==null){
 			recId = (String) request.getAttribute("recId");
 		}
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("CMD", "sendPassword");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));

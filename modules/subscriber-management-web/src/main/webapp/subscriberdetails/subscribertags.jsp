@@ -5,7 +5,7 @@
 
 <%
 	String strutsPath = "/ase/customerdetails_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "updateSubscriberTags");
 	actionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	

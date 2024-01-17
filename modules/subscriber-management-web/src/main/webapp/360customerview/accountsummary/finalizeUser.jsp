@@ -17,7 +17,7 @@
 	
 
 	PortletURL finalizeUser = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	//actionURL.setParameter("mvcPath", "/ase/customerdetails_action");
+	//
 	actionURL.setParameter("CMD", "finalizeSubscriber");
 	actionURL.setParameter("subscriberId", subscriber.getSubscriberId());
 	
@@ -97,7 +97,7 @@
 	function showInvoices()
 	{
 		$('.cancel-button').click();
-		modalPopup('View Invoices', '<%=viewInvoiceURL%>');
+		modalPopup('<liferay-ui:message key="VIEW_INVOICES"/>', '<%=viewInvoiceURL%>');
 	}
 </script>
 

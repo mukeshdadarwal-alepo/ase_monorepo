@@ -20,10 +20,10 @@
 <%@ include file="../init.jsp" %>
 
 <%	
-	actionURL.setParameter("struts_action", "/ase/customerpasswordpolicy_action");
-	actionURL.setParameter("ENTITY", "com.alepo.product.ase.model.CustomerPasswordPolicy");		
+	actionURL.setParameter("mvcPath", "/ase/customerpasswordpolicy_action");
+	actionURL.setParameter("ENTITY", "com.alepo.se.administrator.model.CustomerPasswordPolicy");		
 	actionURL.setParameter("CMD", "updateCustomerPasswordPolicy");
-	renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURL.setWindowState(LiferayWindowState.POP_UP);
 
 	List<CustomerPasswordPolicy> customerPasswordPolicyList = null;
 	CustomerPasswordPolicy customerPasswordPolicy = null;

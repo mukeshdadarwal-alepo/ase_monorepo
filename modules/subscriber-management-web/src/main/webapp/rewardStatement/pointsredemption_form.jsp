@@ -7,7 +7,7 @@
 	String userId=request.getParameter("userId");
     Subscriber subscriber=SubscriberLocalServiceUtil.getSubscriber(userId);
     String userRewardPoint=String.valueOf(SubscriberRewardPointLocalServiceUtil.getRewardPoint(subscriber.getSubscriberIndex()));
-    actionURL.setParameter("mvcPath","/ase/openPageOn360Action");
+    
     actionURL.setParameter("CMD","redeemRewardPoints");
     actionURL.setParameter("subscriberId",userId);
     

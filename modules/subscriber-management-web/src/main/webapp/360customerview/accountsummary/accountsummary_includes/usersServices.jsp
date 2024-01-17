@@ -33,7 +33,7 @@
 			logger.info("UserId : "+ subscriberId);
 	}
 	String strutsPath = "/ase/managedaddonservices_action";
-    actionURL.setParameter("mvcPath",strutsPath);
+    
     actionURL.setParameter("ENTITY",Services.class.getName());
     actionURL.setParameter("CMD","delete");
     

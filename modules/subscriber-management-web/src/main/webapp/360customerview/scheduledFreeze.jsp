@@ -2,7 +2,7 @@
 	import="com.alepo.se.taglib.datatable.SearchCriteriasHelper" />
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <%
     PortletURL cancelFreezeRequest = actionURL;
@@ -22,7 +22,7 @@
 </liferay-portlet:renderURL>
 <script>
 	jQuery(document).ready(function(){
-		jQuery("[name='table.USERS.USERID']").attr("readonly","readonly");
+		jQuery("[name='table.USERS.USERID']").prop("readonly","readonly");
 	});
 	
 	function cancelFreezePopUp(freezeRequestIndex)

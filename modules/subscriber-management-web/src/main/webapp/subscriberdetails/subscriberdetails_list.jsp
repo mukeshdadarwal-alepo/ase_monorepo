@@ -26,7 +26,7 @@
 	addSubscriptionsURLwizard .setParameter("CMD", "subscriptionview");
 		
 	String strutsPath = "/ase/subscriberdetails_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "deleteSubscriber");	
 
 	PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
@@ -34,7 +34,7 @@
 	portletURL.setParameter("CMD","search");
 	
 	PortletURL renderURLajx1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURLajx1.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURLajx1.setWindowState(LiferayWindowState.POP_UP);
 	renderURLajx1.setParameter("mvcPath", "/ase/subscriberdetails_action");
 	renderURLajx1.setParameter("CMD", "searchlist");
 	renderURLajx1.setParameter("AJAX_CMD", "setSession");
@@ -81,7 +81,7 @@
 	PortletURL openDeletePopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	openDeletePopup.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
 	openDeletePopup.setParameter("CMD", "OpenDeletePopup"); 
-	openDeletePopup.setWindowState(LiferayWindowState.EXCLUSIVE);
+	openDeletePopup.setWindowState(LiferayWindowState.POP_UP);
 	//openDeletePopup.setParameter("recId", recId);
 	
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);

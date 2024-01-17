@@ -27,7 +27,7 @@
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	SubscriberDetail objUserDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userIndex));
 	String productIndex = String.valueOf(subscriber.getProductIndex());
-	actionURL.setParameter("mvcPath", "/ase/changeproductendofperiod_action");
+	
 	actionURL.setParameter("CMD", "switchProductEOP");
 	actionURL.setParameter("subscriberIndex", userIndex);	
 		

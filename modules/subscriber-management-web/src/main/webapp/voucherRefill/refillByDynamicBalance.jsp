@@ -9,7 +9,7 @@
 	String subscriberID=ParamUtil.getString(request, "subscriberId");
 	String subscriberIndex=ParamUtil.getString(request, "subscriberIndex");
 	String planIndex=ParamUtil.getString(request, "planIndex");
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("subscriberId",subscriberID);
 	actionURL.setParameter("subscriberIndex",subscriberIndex);
 	

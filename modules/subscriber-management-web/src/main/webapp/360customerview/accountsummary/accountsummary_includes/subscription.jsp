@@ -159,12 +159,12 @@
 						</c:if>
 						<c:if test="${_currentState ne 'EXPIRED' && _currentState ne 'BLOCKED' && _currentState ne 'UNAPPROVED' }">
 							<alepo-core:li class="menu-link" dependson="changePlanEOP">
-								<a href="javascript: void(0);" style="color:#0080C0" id="changePlanEOP" onClick="modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','${changeEOP_URL}');"  ><liferay-ui:message key="END_OF_PERIOD" /></a>
+								<a href="javascript: void(0);" style="color:#0080C0" id="changePlanEOP" onClick="modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />', '${changeEOP_URL}');"  ><liferay-ui:message key="END_OF_PERIOD" /></a>
 							</alepo-core:li>
 						</c:if>
 						<c:if test="${not cusPojo.subscriber.isPrepaid  && _currentState ne 'ACTIVE'}">
 							<alepo:core:li class="menu-link">
-								<a href="javascript: void(0);" style="color:#0080C0" onClick="modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&CMD=manualrenew&autoRenew=1');"><liferay-ui:message key="MANUAL_RENEW" /></a>
+								<a href="javascript: void(0);" style="color:#0080C0" onClick="modalPopup('<liferay-ui:message key="MANUAL_RENEW" />', '${openPageUrl}&CMD=manualrenew&autoRenew=1');"><liferay-ui:message key="MANUAL_RENEW" /></a>
 							</alepo:core:li>
 						</c:if>
 						<c:if test="${_currentState ne 'FINALIZED' }">
@@ -175,7 +175,7 @@
 						
 						 <c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex eq 0}">
 							<alepo-core:li  class="menu-link" dependson="purchaseContract">
-								<a href="javascript: void(0);" style="color:#0080C0" class="purchaseContract" id="purchaseContract" onClick="modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />','${purchaseContractURL}');"><liferay-ui:message key="PURCHASE_CONTRACT" /></a>
+								<a href="javascript: void(0);" style="color:#0080C0" class="purchaseContract" id="purchaseContract" onClick="modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />', '${purchaseContractURL}');"><liferay-ui:message key="PURCHASE_CONTRACT" /></a>
 							</alepo-core:li>
 						</c:if>
 					</alepo-core:ul>
@@ -236,7 +236,7 @@
 					<label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6  NewPlan">  
-					<b><%=plandetail.getPlanName() %></b> &nbsp; <a href="javascript: void(0);" style="color:#0080C0" id="revokeChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />','${revokechangePlanEOP_URL}');"><liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" /></a>
+					<b><%=plandetail.getPlanName() %></b> &nbsp; <a href="javascript: void(0);" style="color:#0080C0" id="revokeChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '${revokechangePlanEOP_URL}');"><liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" /></a>
 				</div>
 			</alepo-core:div>
 			<alepo-core:div class="row nowrap" dependson="eopPlanDescription" id="block3_eopPlanDescription">
@@ -336,17 +336,17 @@
 				<alepo-core:div tabindex="0" class="onclick-dropdown"> <div id="usagebalancemenu" class="onclick-Menu"> </div>
 					<alepo-core:ul class="onclick-dropdown-content">
 						<alepo-core:li  class="menu-link refillByPhysicalVoucher" dependson="refillByPhysicalVoucherURL" >
-							<a href="javascript: void(0);" id="voucherrefill" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','${refillByPhysicalVoucherURL}');"><liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" /></a>
+							<a href="javascript: void(0);" id="voucherrefill" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />', '${refillByPhysicalVoucherURL}');"><liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" /></a>
 						</alepo-core:li>
 						<alepo-core:li  class="menu-link vocuherRefillByOfferURL" dependson="vocuherRefillByOfferURL" >
-							<a href="javascript: void(0);" id="erefill" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />','${vocuherRefillByOfferURL}');"><liferay-ui:message key="REFILL_BY_OFFER" /></a>
+							<a href="javascript: void(0);" id="erefill" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />', '${vocuherRefillByOfferURL}');"><liferay-ui:message key="REFILL_BY_OFFER" /></a>
 						</alepo-core:li>
 						<!--<alepo-core:li  class="menu-link refillByDynamicBalanceURL" dependson="refillByDynamicBalanceURL" >
-							<a href="javascript: void(0);" id="erefill" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />','${refillByDynamicBalanceURL}');"><liferay-ui:message key="REFILL_DYNAMIC_BALANCE" /></a>
+							<a href="javascript: void(0);" id="erefill" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />', '${refillByDynamicBalanceURL}');"><liferay-ui:message key="REFILL_DYNAMIC_BALANCE" /></a>
 						</alepo-core:li>-->
 						<c:if test="${_currentState ne 'FINALIZED' }">
 							<alepo-core:li  class="menu-link" dependson="expiredBanks">
-								<a href="javascript: void(0);" style="color:#0080C0"  class="expiredBanks" onClick="modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','${showxpiredBanks}');"><liferay-ui:message key="SHOW_EXPIRED_BANKS" /></a>
+								<a href="javascript: void(0);" style="color:#0080C0"  class="expiredBanks" onClick="modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />', '${showxpiredBanks}');"><liferay-ui:message key="SHOW_EXPIRED_BANKS" /></a>
 							</alepo-core:li>
 						</c:if>
 						<alepo-core:li class="menu-link" dependson="createStatementLink">
@@ -356,19 +356,19 @@
 							<a href="javascript: void(0);" style="color:#0080C0"   id="createValidityStatementLink" onClick="createValidityStatementLink('')"  ><liferay-ui:message key="ADJUST_VALIDITY_STATEMENT" /></a>
 						</alepo-core:li>
 						<alepo-core:li  class="menu-link SOSCreditURL" dependson="creditlineURL" >
-							<a href="javascript: void(0);" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />','${SOSCreditURL}');"><liferay-ui:message key="CREDIT_LINE_STATEMENT" /></a>
+							<a href="javascript: void(0);" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />', '${SOSCreditURL}');"><liferay-ui:message key="CREDIT_LINE_STATEMENT" /></a>
 						</alepo-core:li>
 						<c:if test="${isAlepoPCRFDeployed}">
 							<c:if test="${not cusPojo.subscriber.isPrepaid && isMBR && _currentState eq 'ACTIVE'}">
 								<alepo-core:li  class="menu-link" dependson="manageSharing" >
-									<a href="javascript: void(0);" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','${manageSharingURL}');"><liferay-ui:message key="MANAGE_SHARING" /></a>
+									<a href="javascript: void(0);" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="MANAGE_SHARING" />', '${manageSharingURL}');"><liferay-ui:message key="MANAGE_SHARING" /></a>
 								</alepo-core:li>
 							</c:if>
 						</c:if>
 						
 					
 						<alepo-core:li class="menu-link" dependson="recurringGiftDetails">
-							<a href="javascript: void(0);"style="color:#0080C0" onClick="modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS"/>','${recurringGift}');"><liferay-ui:message key="RECURRING_GIFT"/></a>
+							<a href="javascript: void(0);"style="color:#0080C0" onClick="modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS"/>', '${recurringGift}');"><liferay-ui:message key="RECURRING_GIFT"/></a>
 						</alepo-core:li>
 					
 						

@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp"%>
 
 	<%
-	actionURL.setParameter("mvcPath","/ase/quickPayment");
+	
 	actionURL.setParameter("CMD","postAmount");	
 	actionURL.setParameter("paymentMethod","0");
 	
@@ -195,4 +195,3 @@
 	</div>	
 	</div>			
 </form>			
-

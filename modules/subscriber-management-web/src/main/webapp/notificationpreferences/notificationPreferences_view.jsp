@@ -1,6 +1,6 @@
 
 <%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%
 	long timeStamp=new Date().getTime();
 	String subscriberIndex=ParamUtil.getString(request, "userIndex");
@@ -8,13 +8,13 @@
 	tab1Url.setParameter("CMD","NotificationPreferencesEdit");
 	tab1Url.setParameter("mvcPath","/ase/openPageOn360Action");
 	tab1Url.setParameter("subscriberIndex",subscriberIndex);
-	tab1Url.setWindowState(LiferayWindowState.EXCLUSIVE);
+	tab1Url.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL mauticTabUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	mauticTabUrl.setParameter("CMD","CampaignPreferencesEdit");
 	mauticTabUrl.setParameter("mvcPath","/ase/openPageOn360Action");
 	mauticTabUrl.setParameter("subscriberIndex",subscriberIndex);
-	mauticTabUrl.setWindowState(LiferayWindowState.EXCLUSIVE);	
+	mauticTabUrl.setWindowState(LiferayWindowState.POP_UP);	
 		
 %>
 <script type="text/javascript" src="/subscriber-management-5.2.3.1/notificationpreferences/custom.js?t=<%=timeStamp %>">

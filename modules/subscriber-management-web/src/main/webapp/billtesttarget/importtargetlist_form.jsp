@@ -13,7 +13,7 @@
 	var billTestTargetMap = new Map();
 	<%
 	
-	actionURL.setParameter("mvcPath", "/ase/billtesttarget_import");
+	
 	actionURL.setParameter("CMD", "importUserList");
 	List<BillTestTarget> billTestTargetList = null;
 	

@@ -4,7 +4,7 @@
 	Map<String, String> promotionalCodeMap = ConfUtil.getInstance().getKeyValues("[PromotionalCode]", "admin.conf");
 	String promotionalCodeRegistration= promotionalCodeMap.get("EnablePromotionalCodeRegistration");
 %>
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 		<table class="taglib-search-iterator" width="100%">
 			<alepo-core:tr>
 				<alepo-core:td  valign="top" width="50%">

@@ -43,7 +43,7 @@
 	appFilterBuffer.deleteCharAt(appFilterBuffer.length()-1);
 	String appFilter=appFilterBuffer.toString();
 	String strutsPath = "/ase/managedaddonservices_action";
-    actionURL.setParameter("mvcPath",strutsPath);
+    
     actionURL.setParameter("ENTITY",Services.class.getName());
     actionURL.setParameter("CMD","delete");
     

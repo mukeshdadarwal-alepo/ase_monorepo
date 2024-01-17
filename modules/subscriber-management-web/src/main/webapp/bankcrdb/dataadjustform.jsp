@@ -9,7 +9,7 @@
 	String remainder= ParamUtil.getString(request, "remainder");
 	String subscriberId=ParamUtil.getString(request, "subscriberId");
 	String accumulatorType=ParamUtil.getString(request, "accumulatorType");
-	actionURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+	
 	if(accumulatorType.equalsIgnoreCase("datapass")){
 	    passId=ParamUtil.getString(request, "passId");
 	    passName=ParamUtil.getString(request, "passName");

@@ -42,7 +42,7 @@
 	PortletURL showxpiredServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	showxpiredServices.setParameter("mvcPath", "/ase/customerview_action");
 	showxpiredServices.setParameter("CMD", "ShowExpiredServices"); 
-	showxpiredServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+	showxpiredServices.setWindowState(LiferayWindowState.POP_UP);
 	showxpiredServices.setParameter("recId", recId);
 	
 	// url for cancle service
@@ -50,7 +50,7 @@
 	PortletURL cancelServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	cancelServices.setParameter("mvcPath", "/ase/customerview_action");
 	cancelServices.setParameter("CMD", "ShowCancleServices"); 
-	cancelServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+	cancelServices.setWindowState(LiferayWindowState.POP_UP);
 	cancelServices.setParameter("recId", recId);
 	
 	
@@ -135,7 +135,7 @@
 	PortletURL contactInformationChange = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	contactInformationChange.setParameter("mvcPath", "/ase/customerview_action");
 	contactInformationChange.setParameter("CMD", "ContactInformationEdit"); 
-	contactInformationChange.setWindowState(LiferayWindowState.EXCLUSIVE);
+	contactInformationChange.setWindowState(LiferayWindowState.POP_UP);
 	contactInformationChange.setParameter("recId", recId);
     
 %>
@@ -223,7 +223,7 @@
 		<!-- 
 		<tr>
 			<td ><label><liferay-ui:message key="PROMOTIONAL_OFFER"/></label></td>
-			<td  ><a href="javascript:;;" class="promotionalOffer" onClick="modalPopup('View Promotional Offer','<%=viewPromotionalOffersUrl.toString()%>');" >View Offers</a></td>
+			<td  ><a href="javascript:;;" class="promotionalOffer" onClick="modalPopup('<liferay-ui:message key="VIEW_PROMOTIONAL_OFFER"/>', '<%=viewPromotionalOffersUrl.toString()%>');" >View Offers</a></td>
 		</tr>
 		
 		 -->
@@ -239,7 +239,7 @@
 				cugURL.setParameter("mvcPath","/ase/cug_action");
 				cugURL.setParameter("CMD", "edit");
 				cugURL.setParameter("isFromCust360", "true");
-				cugURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+				cugURL.setWindowState(LiferayWindowState.POP_UP);
     
 				PortletURL plpURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			    plpURL.setParameter("mvcPath", "/ase/extendexpirydateaction");

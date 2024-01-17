@@ -18,7 +18,7 @@
 	boolean forceChangePassword=SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId)).getForceChangePassword();	
 	logger.info("force change password :"+forceChangePassword);
 			
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("CMD", "changePassword");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 %>

@@ -148,28 +148,28 @@ Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[S
 			//long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_ocsbusinessconfig5231");
 			long plidServiceVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_ocsbusinessconfig5231");
 			PortletURL externalSystemList = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
-			externalSystemList.setWindowState(LiferayWindowState.EXCLUSIVE);
+			externalSystemList.setWindowState(LiferayWindowState.POP_UP);
 			externalSystemList.setParameter("mvcPath","/ase/servicesparameters_action");
 			externalSystemList.setParameter("CMD","externalSystemList");
 			
 			String pCUGName = "cug_WAR_ratingcharging5231";
 			long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
 			PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
-			cugListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+			cugListURL.setWindowState(LiferayWindowState.POP_UP);
 			cugListURL.setParameter("mvcPath","/ase/cug_action");
 			cugListURL.setParameter("showAddButton","false");
 			
 			String pChannelName = "services_WAR_productcatalog5231";
 			long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
 			PortletURL channelListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
-			channelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+			channelListURL.setWindowState(LiferayWindowState.POP_UP);
 			channelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
 			channelListURL.setParameter("CMD","selectchannellist");
 
 			String pChannelNames = "services_WAR_productcatalog5231";
 			long plidchannelsVals=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
 			PortletURL getChannelListURL = new PortletURLImpl(request, pChannelNames, plidchannelsVals, PortletRequest.RENDER_PHASE);
-			getChannelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+			getChannelListURL.setWindowState(LiferayWindowState.POP_UP);
 			getChannelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
 			getChannelListURL.setParameter("CMD","channellist");
 		%>
@@ -206,8 +206,4 @@ Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[S
 			}
 		</script>
 		
-		<style type="text/css">	
-			#Wrappertable-ServiceViewer .comments{
-				padding:10px;
-				}	
-		</style>
+		

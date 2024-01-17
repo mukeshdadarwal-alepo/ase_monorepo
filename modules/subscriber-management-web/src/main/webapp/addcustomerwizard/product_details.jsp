@@ -32,12 +32,12 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%
     PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","serviceoptionslist");
 	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");
-	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderServices.setWindowState(LiferayWindowState.POP_UP);
 	//Newly added
 	renderServices.setParameter("fromAddSubscriber","true");
 		

@@ -37,7 +37,7 @@
 		entityClass="<%=ManualBilling.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
-	updateMvcPath="" 
+	updateMvcPath=""
 		hidddenColumnsIndex=""
 		deleteVisible="false" 
 		addVisible="false"

@@ -44,7 +44,7 @@ function onSuccessExecute(data){
 											<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 											<portlet:param name="CMD" value="affiliateIdUpdate_popup" />
 							</portlet:renderURL>
-							<input type="button" name="searchActiveAffiliates" id="search-button" onclick="var acWindow = modalPopup('Affiliate Active Users','${affiliateByUrl}'); acWindow.focus();" class="hight22px">
+							<input type="button" name="searchActiveAffiliates" id="search-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>', '${affiliateByUrl}'); acWindow.focus();" class="hight22px">
 				</alepo-core:td>							
 			</alepo-core:tr>
 			<alepo-core:tr>

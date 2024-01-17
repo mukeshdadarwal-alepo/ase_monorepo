@@ -50,7 +50,7 @@
 	
 	//added ajax specific code
 	String strutsActionPath = "";
-	actionURL.setParameter("mvcPath", "/ase/customerdetails_action");
+	
 	actionURL.setParameter("CMD", "edit");
 	actionURL.setParameter("recId", recId);
 

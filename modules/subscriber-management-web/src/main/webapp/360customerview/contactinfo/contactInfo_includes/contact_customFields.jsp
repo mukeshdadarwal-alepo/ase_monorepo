@@ -8,7 +8,7 @@
 	SubscriberDetail subscriberDetailObject =SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(recId1));
 	
 	
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("userIndex",(String) request.getParameter("recId"));
 	actionURL.setParameter("CMD", "updateSubscriberDetailAdditionalInformation");
 	actionURL.setParameter("ENTITY", SubscriberDetail.class.getName());

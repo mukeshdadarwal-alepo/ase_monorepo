@@ -10,7 +10,7 @@
     List<String> currentValue = Arrays.asList(GetterUtil.getString(detailsObj.getUserFieldsUpdateFor()).split(",")) ;
     
     String struts_path = "/ase/userupdatefields_action";
-	actionURL.setParameter("mvcPath", struts_path);
+	
 	actionURL.setParameter("CMD","edit");
 	actionURL.setParameter("userIndex",""+userIndex);
 	actionURL.setParameter("ENTITY",UserDetails.class.getName());

@@ -1,7 +1,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <% 
 	Map<String, String> salutationOptions = new LinkedHashMap<String, String>();
@@ -307,7 +307,7 @@
 											<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
 											<portlet:param name="CMD" value="referreduser_popup" />
 									</portlet:renderURL>
-									<input type="button" name="searchReferingUser" id="search-button" onclick="var acWindow = modalPopup('Referred By User','${referredByUrl}'); acWindow.focus();" class="hight22px">
+									<input type="button" name="searchReferingUser" id="search-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="REFERRED_BY_USER"/>', '${referredByUrl}'); acWindow.focus();" class="hight22px">
 								</alepo-core:td>							
 							</alepo-core:tr>
 							<alepo-core:tr	dependson="tags">
@@ -330,7 +330,7 @@
 											<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
 											<portlet:param name="CMD" value="affiliate_popup" />
 									</portlet:renderURL>
-									<input type="button" name="searchActiveAffiliates" id="search-button" onclick="var acWindow = modalPopup('Affiliate Active Users','${affiliateByUrl}'); acWindow.focus();" class="hight22px">
+									<input type="button" name="searchActiveAffiliates" id="search-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>', '${affiliateByUrl}'); acWindow.focus();" class="hight22px">
 								<%}%>	
 								</alepo-core:td>							
 							</alepo-core:tr>

@@ -30,11 +30,11 @@
 	String identifierValue=ParamUtil.getString(request, "identifierValue");
 	boolean disableDebit=ParamUtil.getBoolean(request, "disableDebit");
  
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	
 	
 	PortletURL actionURLajx = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	actionURLajx.setWindowState(LiferayWindowState.EXCLUSIVE);
+	actionURLajx.setWindowState(LiferayWindowState.POP_UP);
 	actionURLajx.setParameter("mvcPath", "/ase/bankcrdb_action");
 	actionURLajx.setParameter("CMD", "ajaxcallaction");	
 

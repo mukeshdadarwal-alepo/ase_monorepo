@@ -254,7 +254,7 @@
 							<input id="checkAffiliateIndexValue" class="search" type="hidden"  name="table.userDetails.affiliateIndex" style="width: 110px;" searchCondition="checkAffiliateIndex"/>
 							<input id="checkAffiliateIndexName" class="search" type="text"   style="width: 110px;" />
 							<input id="affiliate-assign-search" class="search-button" type="button" value="&nbsp;"
-							onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>');">						
+							onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<%=affListURL%>');">						
 						</alepo-core:td>
 					<% } %>				
 				</tr>

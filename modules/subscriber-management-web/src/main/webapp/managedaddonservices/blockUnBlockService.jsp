@@ -5,7 +5,7 @@
 	String serviceOptionName = ParamUtil.getString(request, "OptionName");
 	String serviceTransactionIndex = ParamUtil.getString(request, "serviceTransactionIndex");
 	String blockUnBlockMessage = "";
-	actionURL.setParameter("mvcPath", "/ase/managedaddonservices_action");
+	
 	if("block".equals(mode)){
 		
 		actionURL.setParameter("CMD","blockSubscriberService");

@@ -4,7 +4,7 @@
 
 
 <%
-	actionURL.setParameter("mvcPath", "/ase/testbillrun_view");
+	
 	actionURL.setParameter("CMD", "executeTestBill");
  %>
 <script type="text/javascript">

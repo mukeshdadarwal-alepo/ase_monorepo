@@ -2,12 +2,12 @@
 
 
 
-<jsp:directive.include file="../init.jsp"/>
+<%@ include file="../init.jsp"%>
 
 <%
 	UserDocuments document = UserDocumentsLocalServiceUtil.getUserDocuments(GetterUtil.getLong(request.getParameter("documentIndex")));
 	request.setAttribute("document",document);
-	actionURL.setParameter("mvcPath", "/ase/userdocuments_action");
+	
 	actionURL.setParameter("CMD","updateSubscriberDocument");	
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	actionURL.setParameter("documentIndex", String.valueOf(request.getParameter("documentIndex")));	
