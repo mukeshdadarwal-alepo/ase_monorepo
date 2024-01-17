@@ -33,7 +33,7 @@
 	feeAndChargesURL.setParameter("serviceOptionName","serviceOptionNameValue");
 	
 	PortletURL contractSpecificChargesURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	contractSpecificChargesURL.setParameter("mvcPath","/ase/servicescost_action");
+	contractSpecificChargesURL.setParameter("mvcPath","/serviceOptions/servicecost_contract_specific.jsp");
 	contractSpecificChargesURL.setParameter("CMD", "contractSpecificCharges"); 
 	contractSpecificChargesURL.setWindowState(LiferayWindowState.POP_UP);
 	contractSpecificChargesURL.setParameter("serviceIndex", "serviceIndexValue");
@@ -62,17 +62,19 @@ function onSuccessExecute(data)	{
 	$("#tab-1").html();
 	$('#ServiceOptionNameup').html("Option name: "+serOptName);
 	$("#alepo-tabs li").show();
+
 	var feeAndChargesURL="<%=feeAndChargesURL%>";
 	feeAndChargesURL=feeAndChargesURL.replace("serviceIndexValue",$('#serviceIndex').val());
 	feeAndChargesURL=feeAndChargesURL.replace("serviceOptionIndexValue",$('#serviceOptionIndex').val());
 	feeAndChargesURL=feeAndChargesURL.replace("serviceOptionNameValue",serOptName);
 	$('#tab-4').attr( "href", feeAndChargesURL );
-			var contractSpecificChargesURL = '<%=contractSpecificChargesURL%>';
-			contractSpecificChargesURL = contractSpecificChargesURL.replace("serviceIndexValue", $('#serviceIndex').val());
-			contractSpecificChargesURL = contractSpecificChargesURL.replace("serviceOptionIndexValue", $('#serviceOptionIndex').val());
-			contractSpecificChargesURL = contractSpecificChargesURL.replace("serviceOptionNameValue", serOptName);
-			
-			$('#tab-5').attr( "href", contractSpecificChargesURL);
+
+	var contractSpecificChargesURL = '<%=contractSpecificChargesURL%>';
+	contractSpecificChargesURL = contractSpecificChargesURL.replace("serviceIndexValue", $('#serviceIndex').val());
+	contractSpecificChargesURL = contractSpecificChargesURL.replace("serviceOptionIndexValue", $('#serviceOptionIndex').val());
+	contractSpecificChargesURL = contractSpecificChargesURL.replace("serviceOptionNameValue", serOptName);
+	$('#tab-5').attr( "href", contractSpecificChargesURL);
+
 	// if request from plan 360 tab then hide tab 2 and tab 3
     <%if(requestFromPlanServiceAsssoication!=null){%>
          $("#tab-2").hide();
@@ -101,7 +103,8 @@ oTableServiceParameters.draw(false);
  		var planIncludeFormURL="<%=planIncludeFormURL%>";
  		planIncludeFormURL=planIncludeFormURL.replace("serviceIndexValue",$('#serviceIndexForOption').val());
  		$('#tab-2').attr( "href", planIncludeFormURL );
- 		$('#tab-4').attr( "href", "" );
+		 $('#tab-4').attr( "href", "" );
+		 $('#tab-5').attr( "href", "" );
  		
  		// this click function change the cmd of add url to update when fee and chargers tab loaded 
  		$('#tab-4').click(function(){
