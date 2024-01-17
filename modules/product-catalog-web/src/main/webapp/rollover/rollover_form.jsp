@@ -239,7 +239,7 @@
 								</label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:select id="rolloverbank" name="rolloverbank"  class="required">
+								<alepo-core:select id="rolloverbank" name="rolloverbank">
 								</alepo-core:select>
 							</alepo-core:div>
 						</alepo-core:div>
