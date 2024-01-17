@@ -13,12 +13,14 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class ExpiredSubscriberServiceProcessor allows the processor to expire services associated with the subscriber.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ExpiredSubscriberServiceProcessor extends RequestProcessorAbstract
 {
 

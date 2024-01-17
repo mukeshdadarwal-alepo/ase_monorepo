@@ -14,12 +14,14 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class SetSubscriberTokens allows to create a new set of tokens for the subscriber.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class SetSubscriberTokens extends RequestProcessorAbstract
 {
 

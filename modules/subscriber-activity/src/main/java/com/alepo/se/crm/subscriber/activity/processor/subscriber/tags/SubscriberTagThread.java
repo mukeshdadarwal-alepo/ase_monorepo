@@ -3,7 +3,7 @@ package com.alepo.se.crm.subscriber.activity.processor.subscriber.tags;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.provisioning.executor.ProvisioningCommandExecutor;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;

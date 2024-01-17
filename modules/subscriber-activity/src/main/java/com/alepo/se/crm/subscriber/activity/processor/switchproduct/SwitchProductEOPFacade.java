@@ -3,7 +3,7 @@ package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.activity.porcessor.switchproduct.eop.PurchaseServiceEOPProcessor;
+import com.alepo.se.crm.subscriber.activity.processor.switchproduct.eop.PurchaseServiceEOPProcessor;
 import com.alepo.se.crm.subscriber.activity.processor.bank.PlanSwitchRollOverProcessor;
 import com.alepo.se.crm.subscriber.activity.processor.bank.SetBankBalanceToZeroProcessor;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceBankFacade;

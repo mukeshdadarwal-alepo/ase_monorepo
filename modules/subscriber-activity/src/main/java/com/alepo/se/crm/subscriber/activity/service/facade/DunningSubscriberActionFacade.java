@@ -4,7 +4,7 @@
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsErrorHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsErrorHistoryUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
