@@ -90,13 +90,13 @@
 
 <script type="text/javascript">
 	jQuery(document).ready(function() {
+		<%	if(clone != null) { %>
+			$("#planName_to_display_on_tab").val("");
+		<%	}	%>
 	 	makeAjaxSubmit('alepo-products-fm', false, true); 
 	 	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-		checkDaysValues('<%=availableOnDay %>');
+		checkDaysValues('<%=availableOnDay %>');		
 		datepickerDestroyandRecreate();
-		<%	if(clone != null) { %>
-	 			$("#planName_to_display_on_tab").val("");
-		<%	}	%>
 	});
 
 	
