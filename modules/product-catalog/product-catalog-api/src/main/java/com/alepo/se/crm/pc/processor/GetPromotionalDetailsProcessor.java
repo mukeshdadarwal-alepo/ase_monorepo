@@ -10,7 +10,7 @@ import com.alepo.se.crm.pc.service.DiscountPoliciesLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
@@ -28,6 +28,7 @@ import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
+import org.osgi.service.component.annotations.Component;
 import org.springframework.util.CollectionUtils;
 import org.springframework.util.LinkedCaseInsensitiveMap;
 
@@ -37,7 +38,8 @@ import org.springframework.util.LinkedCaseInsensitiveMap;
  * The class GetPromotionalDetailsProcessor extends a request processor class which
  * fetches the discount policy information.
  */
-public class GetPromotionalDetailsProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
 {
 
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
