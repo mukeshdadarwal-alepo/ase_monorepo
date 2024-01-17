@@ -268,7 +268,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 			long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,pChannelName);
 			PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 			channelListURL.setWindowState(LiferayWindowState.POP_UP);
-			channelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
+			channelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 			channelListURL.setParameter("CMD","selectchannellist");
 		%>
 		<script type="text/javascript">
