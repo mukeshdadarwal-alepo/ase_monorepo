@@ -92,8 +92,10 @@ function onSuccessExecute(data){
 @import "<%=ctxPath%>/css_wizard/smart_wizard.css?<%=currentTime%>";
 @import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
 </style>
-<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+
+         <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
+        checkbox,
 		table.affiliates.affiliateName,
 		table.affiliates.affiliateIndex,
 		affiliates_affiliateName@AFFILIATE_NAME,
@@ -104,8 +106,7 @@ function onSuccessExecute(data){
 		table.affiliates.affiliateCommission,
 		table.affiliates.accountStatus,
 		table.affiliates.partnerSubType@AFFILIATE_SUB_TYPE,
-		table.affiliates.userIndex,
-		checkbox"
+		table.affiliates.userIndex"
 	searchColumns="
 		table.affiliates.affiliateName@AFFILIATE_NAME,
 		table.s.configkey@AFFILIATE_TYPE,
@@ -119,7 +120,7 @@ function onSuccessExecute(data){
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath="" 
-	hidddenColumnsIndex="0,1,6,10" addVisible="false" deleteCMD="deleteAffiliates" >
+	hidddenColumnsIndex="1,2,7,11" addVisible="false" deleteCMD="deleteAffiliates" >
 	
 	<searchColumnCriterias columnName="table.s.configkey">            
 	</searchColumnCriterias>
@@ -131,7 +132,7 @@ function onSuccessExecute(data){
 	<searchColumnValues columnName="table.affiliates.accountStatus">
          <%= SearchCriteriasHelper.getCriteriaByMap(affiliateStateMap, true)%>
 	 </searchColumnValues>
-	 	<searchColumnCriterias columnName="table.affiliates.partnerSubType">            
+ 	<searchColumnCriterias columnName="table.affiliates.partnerSubType">            
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.affiliates.partnerSubType">   
        =All	
@@ -139,11 +140,11 @@ function onSuccessExecute(data){
 	<actionHTML> 
 		<alepo-core:button id="add-button" class="add-button"  languageKey="ADD_NEW_AFFILIATE"   onclick="addAffiliates()" dependson="add"/>
 	</actionHTML>
-	<fnrender columnIndex="2"> 
-		return '<a href="<%=addURL.toString()%>&recId='+row[1]+'&affiliateName='+row[0]+'&userIndex='+row[10]+'">'+row[0]+'</a>';
+	<fnrender columnIndex="3"> 
+		return '<a href="<%=addURL.toString()%>&recId='+row['affiliateIndex']+'&affiliateName='+row['affiliateName']+'&userIndex='+row['userIndex']+'">'+row['affiliateName']+'</a>';
 	</fnrender>
-	<fnrender columnIndex="8"> 
-		var state = toCamelCase(affiliateStatesMap.get(row[8]));
+	<fnrender columnIndex="9"> 
+		var state = toCamelCase(affiliateStatesMap.get(row['accountStatus']));
 		return '<span class='+ state +' >'+ state +'</span>';
 	</fnrender>	
 </alepo-datatable:datatable>
