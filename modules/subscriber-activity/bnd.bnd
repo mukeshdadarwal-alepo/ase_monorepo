@@ -4,7 +4,7 @@ Bundle-Version: 12.2.1
 Revision: HEAD
 Branch: main
 Export-Package: \
-	com.alepo.se.crm.subscriber.activity.*\
+	com.alepo.se.crm.subscriber.activity.*,\
 	com.alepo.statemachine,\
 	com.alepo.statemachine.activities,\
 	com.alepo.statemachine.configurations
