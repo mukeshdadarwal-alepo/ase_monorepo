@@ -42,7 +42,6 @@
 				else
 				{
 					$('#alepo-onetimecharge-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
-					$('#alepo-onetimecharge-fm').find('#cancel-button').click();
 					oTableOneTimeCharge.draw(true);
 				}
 	}
