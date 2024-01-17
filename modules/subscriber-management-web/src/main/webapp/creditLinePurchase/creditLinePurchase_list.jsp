@@ -72,7 +72,7 @@ jQuery(document).ready(function() {
 });
 </script>
 
-
+     
          <alepo-datatable:datatable tableIdentifier="oTableCreditLine"
 	datatableColumns="
 			  checkBox,
@@ -109,28 +109,28 @@ jQuery(document).ready(function() {
 		<input class="delete-button" type="Button" value="<liferay-ui:message key='creditlineStatement_DELETE'/>"  onClick='ResetCreditLine()' style='display: none;' />
 	</actionHTML>
 	<fnrender columnIndex="6">
-		if(row['bankName'] == '' && row['BANKINSTANCEINDEX'] == '0' ) {
+		if(row['bankTypes.bankName'] == '' && row['creditlinestatements.BANKINSTANCEINDEX'] == '0' ) {
 			 return 'PCRF Credit Line';
 		 }
-		 return row['bankName'];
+		 return row['bankTypes.bankName'];
 	 </fnrender>
 	 <fnrender columnIndex="8">
-		if(row['BANKINSTANCEINDEX'] == '0' ) {
-			 return convertByteToGbMbKb(row['CREDITLINE']);
+		if(row['creditlinestatements.BANKINSTANCEINDEX'] == '0' ) {
+			 return convertByteToGbMbKb(row['creditlinestatements.CREDITLINE']);
 		 }
-		 return row['CREDITLINE'];
+		 return row['creditlinestatements.CREDITLINE'];
 	 </fnrender>
 	 <fnrender columnIndex="9">
-		 if(parseInt(row['BALANCE'])>= 0) {
-			 return  parseInt(row['CREDITLINE']);
+		 if(parseInt(row['bankInstances.BALANCE'])>= 0) {
+			 return  parseInt(row['creditlinestatements.CREDITLINE']);
 		 }
-		  if(row['BANKINSTANCEINDEX'] == '0' ) {
-			 return convertByteToGbMbKb(parseInt(row['CREDITLINE'])+parseInt(row['BALANCE']));
+		  if(row['creditlinestatements.BANKINSTANCEINDEX'] == '0' ) {
+			 return convertByteToGbMbKb(parseInt(row['creditlinestatements.CREDITLINE'])+parseInt(row['bankInstances.BALANCE']));
 		 }
-		 return parseInt(row['CREDITLINE'])+parseInt(row['BALANCE']);
+		 return parseInt(row['creditlinestatements.CREDITLINE'])+parseInt(row['bankInstances.BALANCE']);
 	 </fnrender>
 	 <fnrender columnIndex="11">
-	   var isFeeRecovered = row['FEERECOVERED'];
+	   var isFeeRecovered = row['creditlinestatements.FEERECOVERED'];
 	   if(isFeeRecovered=='true' || isFeeRecovered=='1'){
 		 return 'Yes';
 	   }else{
@@ -138,8 +138,8 @@ jQuery(document).ready(function() {
 	   }
 	  </fnrender>
 	  <fnrender columnIndex="14">
-	   var isActive = row['RESET'];
-	   if(checkExpiryDate(row['EXPIRYDATE']) && isActive=='0'){
+	   var isActive = row['creditlinestatements.RESET'];
+	   if(checkExpiryDate(row['creditlinestatements.EXPIRYDATE']) && isActive=='0'){
 		 return 'Yes';
 	   }else{
 		 return 'No';

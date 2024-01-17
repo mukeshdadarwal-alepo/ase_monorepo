@@ -52,11 +52,11 @@ jQuery(document).ready(function() {
 });
 
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+         <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
+	   checkbox,
 	   table.affiliates.affiliateIndex,
-	   table.affiliates.affiliateName,
-	   checkbox"
+	   table.affiliates.affiliateName"
 	searchColumns="
 		table.affiliates.affiliateName"
 	queryId="TROUBLETICKET_AFFILIATES.LIST" 
@@ -66,10 +66,10 @@ jQuery(document).ready(function() {
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath="" 
-	hidddenColumnsIndex="0" addVisible="false" deleteVisible="false">
+	hidddenColumnsIndex="1" addVisible="false" deleteVisible="false">
 	
-	<fnrender columnIndex="2"> 
-		var checkBox = '<input type="checkbox" name="addItems" value="'+ row[0] +'='+ row[1] + '" onClick="checkAllRev(this);" />';
+	<fnrender columnIndex="3"> 
+		var checkBox = '<input type="checkbox" name="addItems" value="'+ row['affiliateIndex'] +'='+ row['affiliateName'] + '" onClick="checkAllRev(this);" />';
 		return checkBox;
 	</fnrender>
 </alepo-datatable:datatable>

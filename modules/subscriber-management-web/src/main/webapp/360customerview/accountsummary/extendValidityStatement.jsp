@@ -38,7 +38,7 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
 	}
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableUserAccumulate" datatableColumns="
+         <alepo-datatable:datatable tableIdentifier="oTableUserAccumulate" datatableColumns="
 		table.USERACCUMULATEDAYS.ACCUMULATEDAYSINDEX,
 		table.Users.USERID,
 		[d]table.USERACCUMULATEDAYS.ADJUSTEDONDATE,

@@ -21,7 +21,7 @@
 %>
 
 
-<alepo-datatable:datatable tableIdentifier="oTableApplyOneTimeCharge" 
+         <alepo-datatable:datatable tableIdentifier="oTableApplyOneTimeCharge" 
 		datatableColumns="
 				table.users.USERID,
 				table.cp.CHARGEPOLICYNAME,
@@ -53,7 +53,7 @@
    	 </searchColumnValues>
 
 	<fnrender columnIndex="4">
-	     if(row[4] ==1){ 
+	     if(row['Status'] ==1){ 
 	       return "Applied";   }
 		else{
                return "Cancelled"; }

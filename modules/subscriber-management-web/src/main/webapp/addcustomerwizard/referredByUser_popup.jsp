@@ -21,13 +21,13 @@
     }
 
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableReferredByUsers"
+         <alepo-datatable:datatable tableIdentifier="oTableReferredByUsers"
  datatableColumns="table.users.userIndex,
   table.users.userId,
   table.userDetails.firstName,
   table.userDetails.lastName,
   completeName"
-  searchColumns=" 
+  searchColumns="
   table.users.userId,
   table.userDetails.firstName,
   table.userDetails.lastName"

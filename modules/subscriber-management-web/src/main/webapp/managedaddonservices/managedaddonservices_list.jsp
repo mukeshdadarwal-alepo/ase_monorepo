@@ -233,15 +233,15 @@
 		  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="showDetails(this)">';
 	  </fnrender>
 	  <fnrender columnIndex="10"> 
-		  if(row[14]==1){
+		  if(row['perpetual']==1){
 			  return 'Perpetual';
 		  }else{
-			  return toDateTimeFormat(row[10]);
+			  return toDateTimeFormat(row['startdate']);
 		  }
 	  </fnrender>
 	  <fnrender columnIndex="11"> 
-		  var state = toCamelCase(serviceStateMap.get(row[16]));
-		  return '<span class='+serviceStateMap.get(row[16])+' >'+ state +'</span>';
+		  var state = toCamelCase(serviceStateMap.get(row['state']));
+		  return '<span class='+serviceStateMap.get(row['state'])+' >'+ state +'</span>';
 	  </fnrender>
 	  <fnrender columnIndex="21"> 
 		  return returnMenu(oObj);

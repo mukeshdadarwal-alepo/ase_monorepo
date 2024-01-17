@@ -52,7 +52,7 @@
 	}
 </script>
 <jsp:include page="userpopupsearch.jsp" />
-<alepo-datatable:datatable tableIdentifier="oTableCustomerDetails"
+         <alepo-datatable:datatable tableIdentifier="oTableCustomerDetails"
 		 datatableColumns="
 		  table.users.userIndex,
 		  table.users.userId,

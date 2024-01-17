@@ -88,7 +88,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	}
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableBL"	
+     <alepo-datatable:datatable tableIdentifier="oTableBL"	
 	datatableColumns="
 	        table.USERS.USERID,
 			table.BANKTYPES.BANKNAME,
@@ -212,7 +212,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	
 	  
 	<fnrender columnIndex="0"> 
-		return renderURL(row['USERID'],row[7]) ;
+		return renderURL(row['USERID'],row['USERINDEX']) ;
 	</fnrender>
     <fnrender columnIndex="4"> 
       if(parseFloat(row['type']) == "1")
@@ -235,8 +235,8 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 			{				
 				transactionValue = parseFloat(row['TRANSACTIONVALUE']);
 			}
-			var convertedValue = convertSmallUnitToBigUnit(row['BANKCATEGORY'], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(row['BANKCATEGORY'])[0];
+			var convertedValue = convertSmallUnitToBigUnit(row['CONFIGVALUE@BANKCATEGORY'], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row['CONFIGVALUE@BANKCATEGORY'])[0];
 
 			return convertedValue + " " +unitValue;
 		} else 

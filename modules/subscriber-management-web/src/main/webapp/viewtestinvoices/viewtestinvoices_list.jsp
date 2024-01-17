@@ -201,7 +201,7 @@ function openInvoicePopUp(billIndex,createDate,userindex,invoicePath,ele) {
 
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableTestBillInvoices"
+     <alepo-datatable:datatable tableIdentifier="oTableTestBillInvoices"
 	datatableColumns="
 		table.bills.BillIndex@InvoiceNumber,
 		details,
@@ -232,13 +232,13 @@ function openInvoicePopUp(billIndex,createDate,userindex,invoicePath,ele) {
 	<searchColumnCriterias columnName="table.billtesttarget.billtesttargetName">            
 	</searchColumnCriterias>
 	
-	<fnrender columnIndex="1"> var temp = row[1]; return
+	<fnrender columnIndex="1"> var temp = row['InvoiceNumber']; return
 	'<img class="expand" src="/wintersky-theme/images/ase/plus.png"
-		onclick="details(this,'+row[0]+')">' </fnrender>
+		onclick="details(this,'+row['InvoiceNumber']+')">' </fnrender>
 
 
 	<fnrender columnIndex="8"> return '<%=currencySymbol%>' + '
-	' + parseFloat(row[8]).toFixed(2); </fnrender>
+	' + parseFloat(row['BillEndDate']).toFixed(2); </fnrender>
 	<searchColumnValues columnName="table.billtesttarget.billtesttargetName">
         <%= SearchCriteriasHelper.getCriteriaByList(billTestTargetList, "billtesttargetName", "billtesttargetName")%>
 	 </searchColumnValues>
@@ -248,9 +248,9 @@ function openInvoicePopUp(billIndex,createDate,userindex,invoicePath,ele) {
 		languageKey="VIEW_PAYMENTS" onClick="return viewAllocatedPayments();" />
 	</actionHTML>
 	<fnrender columnIndex="14">
-		var createdate="'" + row[15] + "'";
-		var userindex=row[12]; 
-		var invoicePath="'" + row[13] + "'";
-    	return returnMenu(row[0],createdate,userindex,invoicePath);
+		var createdate="'" + row['dbCreateDate'] + "'";
+		var userindex=row['UserIndex']; 
+		var invoicePath="'" + row['invoicePath'] + "'";
+    	return returnMenu(row['InvoiceNumber'],createdate,userindex,invoicePath);
   	</fnrender>
 </alepo-datatable:datatable>
