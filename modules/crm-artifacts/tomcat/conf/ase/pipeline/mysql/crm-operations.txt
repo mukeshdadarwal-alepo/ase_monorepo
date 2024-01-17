@@ -52,7 +52,7 @@ JavaProcessor@|@com.alepo.se.crm.pc.processor.PaymentPromotionPolicyProcessor@|@
 
 [postAmountWsrc][This operation is used to for post amount from wsrc.]
 Operation@|@postAmount
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@postAmountWsrc
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@postAmountWsrc
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@paymentNumber|paymentPromotionType|valueString
 
 [batchBilling][This operation will be invoke by billing in batchBilling]
@@ -113,7 +113,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.Sub
 
 [creditLinePurchase][This operation fetch creditLine offers from PC]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,NOT_STARTED,SUSPENDED,BLOCKED,EXPIRED,FINALIZED,INACTIVE
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,NOT_STARTED,SUSPENDED,BLOCKED,EXPIRED,FINALIZED,INACTIVE
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubscriberActivityProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.service.validate.CheckForActiveCreditLineProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillAccountByOfferProcessor@|@
@@ -275,7 +275,7 @@ JavaProcessor@|@com.alepo.se.crm.pc.processor.AssociatePlans@|@{"entityClass":"c
 [suspendSubscriber][This processor deletes the sub category attached to a category in trouble ticket.]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubscriberActivityProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@
 
 
 [cloneServiceDefinition][This operation is used to De-Activate BankTypes]
@@ -302,7 +302,7 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 [purchaseService][This Operation IS Used to purchase Service]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.service.validate.CheckProvisioningStatusProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED,BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED,BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.add.service.ValidateForCancelServiceProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.add.service.PurchaseServiceProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.TransactionCommitProcessor@|@
@@ -514,7 +514,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FinalizeSubscribe
 
 [startOnFirstConnect][This operation activate and start billing of subscriber on first connect]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@ACTIVE,EXPIRED,INACTIVE,FINALIZED,UNAPPROVED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@ACTIVE,EXPIRED,INACTIVE,FINALIZED,UNAPPROVED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.StartOnFirstConnectProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.TransactionCommitProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@newUserBill_Autoapprove
@@ -543,9 +543,9 @@ JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateHierarchyProcessor@
 
 [cancelFixedValidityService][this operation used by billing to cancel fixed validity services subscriber]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.billing.processor.CancelFixedValidityServiceProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@ExpireServices
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@ExpireServices
 
 
 [updateSubscriberDocument][This operation is used for updating the User document records]
@@ -619,7 +619,7 @@ JavaProcessor@|@com.alepo.se.crm.provisioning.processor.ProvisioningExecuteProce
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,amount,transactionType
 JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@amount
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.BalanceAdjustmentProcessor@|@
 
 [updateSubcategory][this processor updates the sub category attached to a category in trouble ticket.]
@@ -782,7 +782,7 @@ JavaProcessor@|@com.alepo.se.crm.pc.processor.FilterPlansBasedOnUserRoles@|@
 
 [approveSubscriber][This operation activate unapproved subscriber]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@ACTIVE,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@ACTIVE,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ApproveSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.TransactionCommitProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@newUserBill_Autoapprove
@@ -917,7 +917,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 
 [UnBlockSubscriber][This operations is used to Un Block subscriber in system]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@ACTIVE
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@ACTIVE
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.BlockUnblockSubscriberProcessor@|@
 
 
@@ -994,7 +994,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 [expireSubscriberService][this operation used by billing to expire subscriber services]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.billing.processor.ExpiredSubscriberServiceProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@expireSubscriberService
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@expireSubscriberService
 
 
 [updateDiscountPolicy][This operation is used to De-Activate BankTypes]
@@ -1021,7 +1021,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 
 [cancelService][This operation is used to update rate plan period of rate plan.]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.cancel.CancelServiceProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.TransactionCommitProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@finalizeService
@@ -1040,7 +1040,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 
 [setForfinalizeSubscriberEOP][This operation call set subscriber to finalized at end of period.]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@EXPIRED,BLOCKED,UNAPPROVED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@EXPIRED,BLOCKED,UNAPPROVED
 JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"onExpireaction":"2"}
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateSubscriberProcessor@|@
 
@@ -1052,7 +1052,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 
 [finalizeSubscriber][This Operation is used to Finalize Subscriber]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@FINALIZED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@FINALIZED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@finalizeSubscriber
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FinalizeSubscriberProcessor@|@
 
@@ -1060,7 +1060,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FinalizeSubscribe
 [logRefillHistory][This will provide the list of user who have recharged N time in last X days]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@refill
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@refill
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillHistoryLogProcessor@|@
 
 
@@ -1132,7 +1132,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 [logDataAdjustmentHistory][This operation fetch promotion offers from PC]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@dataAdjustment
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@dataAdjustment
 
 
 [getRegistrationProductList][This operation getting list of products]
@@ -1143,7 +1143,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 [updateSubscriberService][This will provide the list of user who have recharged N time in last X days]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.service.validate.CheckProvisioningStatusProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.UpdateServiceProcessor@|@
 
 
@@ -1154,7 +1154,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.post.service.Serv
 
 [SwitchProduct][This operation add subscriber in crm]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,FINALIZED,NOT_STARTED,BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,FINALIZED,NOT_STARTED,BLOCKED
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Plan","sourceColumn":"planName","destinationColumn":"planIndex","sourceKey":"nextPlanName","destinationKey":"productIndex"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@productIndex,switchType
 JavaProcessor@|@com.alepo.se.workflow.processor.base.CheckDBCountProcessor@|@query=productValidation;failure.count=0;sucessMessage=success!!;failureMessage=No such product exists with given parameters;contextKeys=productIndex
@@ -1239,7 +1239,7 @@ Operation@|@createServiceParameter
 [cancelServiceEOP][This will provide the list of users who has done recharge multiple times on same date with same type of voucher]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.change.eop.CancelServiceEOPProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@
 
 
 [createReply][This processor adds reply to trouble ticket.]
@@ -1324,7 +1324,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 [adjustBankValidity][This operation is used to update the SMPP configurations]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,bankName,Duration,DurationOption
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,BLOCKED,FINALIZED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,BLOCKED,FINALIZED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.AdjustSubscriberBankValidity@|@
 
 
@@ -1355,7 +1355,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberPr
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.change.eop.PurchaseServiceEOPProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.PlanSwitchRollOverProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bonusPoint.BonusPointAccrualProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@
 
 
 [manageSubscription][This operation is used to update rate plan period of rate plan.]
@@ -1381,7 +1381,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.wsrc.ForceProfile
 
 [BlockSubscriber][This operations is used to  Block subscriber in system]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@FINALIZED,BLOCKED,UNAPPROVED,FREEZE,DUNNING,NOT_STARTED,SUSPENDED,FINALIZED,INACTIVE,EXPIRED,PAYMENTPENDING
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@FINALIZED,BLOCKED,UNAPPROVED,FREEZE,DUNNING,NOT_STARTED,SUSPENDED,FINALIZED,INACTIVE,EXPIRED,PAYMENTPENDING
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ServiceStateCheckProcessor@|@PENDING,FREEZE,SUSPENDED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.BlockUnblockSubscriberProcessor@|@
 
@@ -1389,13 +1389,13 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.BlockUnblockSubsc
 [redeemRewardPoints][This operation call in case of batch auto renew.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@offerId,pointCost,subscriberId
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,BLOCKED,FINALIZED,NOT_STARTED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,BLOCKED,FINALIZED,NOT_STARTED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bonusPoint.ValidateAndRedeemOfferProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bonusPoint.RedeemSubscriberPointProcessor@|@
 
 
 [addGiftingPolicy][This operation delete subscriber in crm]
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.porcessor.billing.ValidateExistingGiftingPolicyProcessor@|@add
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.ValidateExistingGiftingPolicyProcessor@|@add
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.CreditTransferPolicy","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"policyName"}
 
 [postCreditLine][This operation fetch creditLine offers from PC]
@@ -1418,12 +1418,12 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.ListPCOff
 [GiftTransferHistory][This will log subscriber's operation history as well as log history in CreditTransferHistory table]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.credittransfer.GiftCreditHistoryLog@|@gifter
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.credittransfer.GiftCreditHistoryLog@|@giftee
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@gifteeCreditHistory
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@gifteeCreditHistory
 
 
 [logGiftCredithistory][This will provide the list of user who have recharged N time in last X days]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@
 
 [GiftCreditHistoryList][This will provide the list of users who has done recharge multiple times on same date with same type of voucher]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
@@ -1455,7 +1455,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 [FreezeSubscriber][This operation is used to Freeze Subscriber Account]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,startFreezeDate,endFreezeDate
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,BLOCKED,FREEZE,DUNNING
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,BLOCKED,FREEZE,DUNNING
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.freeze.FreezeSubscriberValidator@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.freeze.ApplyFreezeProcessingFeeProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.freeze.InitiateFreezeUnfreezeRequestProcessor@|@
@@ -1463,7 +1463,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.freeze.InitiateFr
 [UnfreezeSubscriber][This operation is used to UnFreeze Subscriber Account]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,ACTIVE,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED,BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,ACTIVE,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED,BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.freeze.UnFreezeServicesProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.freeze.UnFreezeSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.TransactionCommitProcessor@|@
@@ -1542,7 +1542,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.generic.LicenseInfoProcesso
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,pointCost
 JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@pointCost:POSITIVE
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,BLOCKED,FINALIZED,NOT_STARTED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,BLOCKED,FINALIZED,NOT_STARTED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bonusPoint.RedeemSubscriberPointProcessor@|@
 
 
@@ -1599,7 +1599,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberPr
 JavaProcessor@|@com.alepo.se.workflow.processor.base.AddContextParameterFromExistingProcessor@|@{"transactionDate ":"process_dateStamp"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"bankInstanceIndex":"0"}
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.service.validate.LogCreditLineProcessor@|@{"entityClass":"com.alepo.se.crm.subscriber.model.CreditLineStatement","generatePrimaryKey":"true","command":"add"}
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@creditLinePurchase
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@creditLinePurchase
 
 [addTroubleTicketEscalationRule][This operation is used to add Trouble ticket escalation rule Policy]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@categoryIndex,subCategoryIndex,escalationTime,autoAssignTo
@@ -1853,7 +1853,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.change.eop.Revoke
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,productName
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.service.validate.CheckProvisioningStatusProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED,BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED,BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.add.service.ValidateForCancelServiceProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.add.service.PurchaseServiceProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bonusPoint.BonusPointAccrualProcessor@|@
@@ -1873,7 +1873,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.AllocatePaymentPr
 [blockSubscriberService]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.service.validate.CheckProvisioningStatusProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.BlockServiceProcessor@|@
 
 [unBlockSubscriberService]
@@ -1921,7 +1921,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.CancelFreezeEOPRe
 
 [cancelSubscription]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.cancel.CancelSubscriptionProcessor@|@
 
 [allocateServiceForAllAssociatedServices][This will allocate inventory to main subscription and dependent services]
@@ -2010,7 +2010,7 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 
 [cancelNotActivatedService][This operation is skipping provisioning call]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.cancel.CancelServiceProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.add.service.SetSubscriberTokens@|@
 
@@ -2032,7 +2032,7 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,productName
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.service.validate.CheckProvisioningStatusProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.add.service.PurchaseServiceProcessor@|@
 
 [getAffiliateHierarchy]
@@ -2056,7 +2056,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.FetchSubs
 
 [airtimeTransferHistory][This will provide the list of user who have recharged N time in last X days]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@airtimeTransferHistory
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@airtimeTransferHistory
 
 
 
@@ -2405,7 +2405,7 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 [setChildDunningStatus]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.dunning.DunningProcessor@|@setChildDunningStatus
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@
 
 [addServerNode][This Operation is used to delete Inventory items.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@serverName,secret,serverIp,port
@@ -2437,7 +2437,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateSubscriberP
 
 [checkIfActiveSubscriberExist]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED,BLOCKED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@UNAPPROVED,EXPIRED,INACTIVE,FINALIZED,NOT_STARTED,SUSPENDED,BLOCKED
 
 [getProductDetailsList][This operation getting list of product details]
 JavaProcessor@|@com.alepo.se.crm.pc.processor.PlanWeekDayFilterProcessor@|@
@@ -2550,7 +2550,7 @@ if(ctx.containsKey("gifterSubscriberIndex"))
 </beanshell>
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.subscriber.model.RecurringGiftTransfer","command":"delete"}
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.history.HistoryLogProcessor@|@deleteRecurringGiftTransfer
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@deleteRecurringGiftTransfer
 
 [recurringTransferThresholdReachedNotification]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@recurringGiftNotificationParam|RECURRING_GIFT_THRESHOLD_NOTIFICATION_EMAIL|false|false
