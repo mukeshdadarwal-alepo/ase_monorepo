@@ -13,7 +13,8 @@ import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -26,7 +27,8 @@ import org.json.JSONObject;
 
 
 
-public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorAbstract
 {
     private String configurationString = StringPool.BLANK;
     public InvokeTroubleTicktetProvisioningProcessor(String configurationParam) throws AlepoCustomException
