@@ -1,5 +1,5 @@
 
-<jsp:directive.include file="../init.jsp"/>
+<%@ include file="../init.jsp"%>
 
 <table class="taglib-search-iterator">
 	<alepo-core:tr>

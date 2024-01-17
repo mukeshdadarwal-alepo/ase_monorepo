@@ -1,17 +1,17 @@
 
 <%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%
 long timeStamp=new Date().getTime();
 	PortletURL tab1Url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	tab1Url.setParameter("CMD","quantityBased");
 	tab1Url.setParameter("mvcPath","/ase/inventoryrepository_action");
-	tab1Url.setWindowState(LiferayWindowState.EXCLUSIVE);
+	tab1Url.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL tab2Url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	tab2Url.setParameter("CMD","fileBased");
 	tab2Url.setParameter("mvcPath","/ase/inventoryrepository_action");
-	tab2Url.setWindowState(LiferayWindowState.EXCLUSIVE); 
+	tab2Url.setWindowState(LiferayWindowState.POP_UP); 
 %>
 
 <script type="text/javascript" src="/inventory-management-5.2.3.1/js/inventoryrepository.js?t=<%=timeStamp %>">

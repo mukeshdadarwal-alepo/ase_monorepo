@@ -32,7 +32,7 @@ long timeStamp=new Date().getTime();
 	
 	int countColumn = 0;
     String strutsPath = "/ase/inventoryrepository_action";
-    actionURL.setParameter("mvcPath", strutsPath);
+    
     actionURL.setParameter("CMD", "deleteInventoryItem");
     actionURL.setParameter("ENTITY", InventoryRepository.class.getName());
     String checkBox1 = "<input type='checkbox' name='" + plns + "check' onClick='checkAllInventory(this);'/>";
@@ -40,7 +40,7 @@ long timeStamp=new Date().getTime();
     PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     editURL.setParameter("mvcPath",strutsPath);
     editURL.setParameter("CMD","transfer");
-    editURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    editURL.setWindowState(LiferayWindowState.POP_UP);
         
    
     PortletURL historyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -53,7 +53,7 @@ long timeStamp=new Date().getTime();
     PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     addURL.setParameter("mvcPath", strutsPath);
     addURL.setParameter("CMD", "form");
-    addURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    addURL.setWindowState(LiferayWindowState.POP_UP);
     
     PortletURL blackListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     blackListURL.setParameter("mvcPath", strutsPath);
@@ -69,12 +69,12 @@ long timeStamp=new Date().getTime();
     editURL2.setParameter("mvcPath", strutsPath);
     editURL2.setParameter("CMD", "edit");
     editURL2.setParameter("recId", "recId_value");
-    editURL2.setWindowState(LiferayWindowState.EXCLUSIVE);
+    editURL2.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL depletion = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     depletion.setParameter("mvcPath", strutsPath);
     depletion.setParameter("CMD", "depletion");
-    depletion.setWindowState(LiferayWindowState.EXCLUSIVE);
+    depletion.setWindowState(LiferayWindowState.POP_UP);
     
 	PortletURL bulkTransferPopupUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     bulkTransferPopupUrl.setParameter("mvcPath",strutsPath);

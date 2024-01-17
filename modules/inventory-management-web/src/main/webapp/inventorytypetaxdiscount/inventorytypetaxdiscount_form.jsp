@@ -1,5 +1,5 @@
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -18,7 +18,7 @@
 	long globaltaxPolicies =0L;
 	
 	String mvcPaths = "/ase/inventorytypetaxdiscount_action";
-    actionURL.setParameter("mvcPath", mvcPaths);
+    
 	
 	
 	renderURL.setParameter("mvcPath", mvcPaths);

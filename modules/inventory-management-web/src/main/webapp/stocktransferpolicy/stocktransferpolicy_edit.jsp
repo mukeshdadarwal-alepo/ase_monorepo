@@ -16,7 +16,7 @@
 		
 	}
 	boolean isOverride = "Override".equalsIgnoreCase(requestType);
-	actionURL.setParameter("mvcPath", "/ase/stocktransferpolicy_view");
+	
 	actionURL.setParameter("ENTITY", StockTransferPolicy.class.getName());
 	actionURL.setParameter("CMD", "createOrUpdateStockTransferPolicy");
 	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);

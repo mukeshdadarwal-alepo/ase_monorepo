@@ -1,4 +1,4 @@
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -17,7 +17,7 @@
 	templateURL.setWindowState(LiferayWindowState.POP_UP);
 	templateURL.setParameter("mvcPath","/importutility/importutility_action");
 	templateURL.setParameter("CMD","viewtemplate");
-	actionURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	
 	actionURL.setParameter("CMD","bulkInventoryTransfer"); 
 	actionURL.setParameter("notesInsertFlag","");
 	actionURL.setParameter("ENTITY",InventoryRepository.class.getName());	

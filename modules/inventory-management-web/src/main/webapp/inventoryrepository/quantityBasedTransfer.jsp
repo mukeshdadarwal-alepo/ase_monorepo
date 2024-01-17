@@ -25,7 +25,7 @@
 	PortletURL transferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     transferURL.setParameter("mvcPath","/ase/inventoryrepository_action");
     transferURL.setParameter("CMD","transfer");
-    transferURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    transferURL.setWindowState(LiferayWindowState.POP_UP);
 	transferURL.setParameter("origAffiliateName",origAffiliateName);	
 	transferURL.setParameter("isQuantityBasedTransfer","true");
 %>

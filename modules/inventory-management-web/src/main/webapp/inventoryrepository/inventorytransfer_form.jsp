@@ -1,5 +1,5 @@
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -23,7 +23,7 @@
 		 deleteItem = request.getParameterValues("deleteItem");
 	}	
 	logger.info("deleteItem : "+Arrays.toString(deleteItem) );
-	actionURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	
 	actionURL.setParameter("CMD","inventoryTransfer"); 
 	actionURL.setParameter("notesInsertFlag","");
 	actionURL.setParameter("ENTITY",InventoryRepository.class.getName());

@@ -8,7 +8,7 @@
 	try{
 	    affiliates=AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);
 	}catch(NoSuchAffiliatesException e){}
-	actionURL.setParameter("mvcPath", "/ase/stocktransferpolicy_view");
+	
 	actionURL.setParameter("ENTITY", StockTransferPolicy.class.getName());
 	actionURL.setParameter("CMD", "createOrUpdateStockTransferPolicy");
 	
