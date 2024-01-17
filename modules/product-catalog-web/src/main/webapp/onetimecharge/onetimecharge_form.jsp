@@ -36,7 +36,7 @@
 	function onSuccessExecute(data){
 		if(data.statusCode == 0)
 				{
-					$('#alepo-onetimecharge-fm').find('#cancel-button').click();
+					//$('#alepo-onetimecharge-fm').find('#cancel-button').click();
 					$('#oTableOneTimeCharge-list').before('<span class="response portlet-msg-success"> '+ data.statusText +'</span>');
 					oTableOneTimeCharge.draw(true);
 				}
