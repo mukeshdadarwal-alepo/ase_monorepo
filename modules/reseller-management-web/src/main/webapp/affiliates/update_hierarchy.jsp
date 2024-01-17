@@ -36,7 +36,7 @@
 	addURL.setParameter("recId", String.valueOf(affiliateIndex));
 	
    	PortletURL	parentAffiliateRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	parentAffiliateRenderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	parentAffiliateRenderURL.setWindowState(LiferayWindowState.POP_UP);
 	parentAffiliateRenderURL.setParameter("mvcPath", "/affiliates/popups/parentAffiliate_popup.jsp");
 	parentAffiliateRenderURL.setParameter("CMD", "parentAffiliate");
 	parentAffiliateRenderURL.setParameter("affiliateELE", "#alepo-hierarchy-fm input[name=parentAffiliateName]");
@@ -118,7 +118,7 @@
                         
                         <input type="text"  name="parentAffiliateName" <%if(parentAffiliateHierarchy!=null){%> value="<%=parentAffiliateHierarchy.getAffiliateName()%>" <%}%>>
                         <input id="parent-affiliate-assign" class="search-button" type="button" value="&nbsp;"
-                        onclick="javascript:modalPopup('Select New Parent','<%=parentAffiliateRenderURL%>');">    
+                        onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_NEW_PARENT"/>', '<%=parentAffiliateRenderURL%>');">    
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2">

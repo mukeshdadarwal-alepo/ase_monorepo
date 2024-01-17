@@ -13,15 +13,7 @@
 
 
 
-<style>
-select{
-	width: 190px;
-}
 
-input[type="text"],input[type="password"] {
-	width: 185px;
-}
-</style>
 
 <%	
 	
@@ -100,7 +92,7 @@ input[type="text"],input[type="password"] {
 	actionURL.setParameter("CMD", "processAccountUpdate");	
 	
 	renderURL.setParameter("CMD","changepassword");
-	renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURL.setWindowState(LiferayWindowState.POP_UP);
 	renderURL.setParameter("p_u_i_d",selectedUser.getUserId()+"");
 	renderURL.setParameter("myaccount","true");
 	long affiliateIndex=0;
@@ -233,7 +225,7 @@ input[type="text"],input[type="password"] {
                         </label>
                      </alepo-core:div>
                      <alepo-core:div class="row">
-                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL %>');return false;">
+                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>', '<%=renderURL %>');return false;">
                           	<alepo-core:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
                      </alepo-core:div>

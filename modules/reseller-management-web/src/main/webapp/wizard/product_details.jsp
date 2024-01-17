@@ -36,10 +36,10 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%
 	PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	postRequest.setWindowState(LiferayWindowState.EXCLUSIVE);
+	postRequest.setWindowState(LiferayWindowState.POP_UP);
 	
 	
 	//
@@ -47,7 +47,7 @@
 	long renderServicesPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "addcustomerwizard_WAR_subscribermanagement5231");
 	PortletURL renderServices = PortletURLFactoryUtil.create(httpRequest ,"addcustomerwizard_WAR_subscribermanagement5231", renderServicesPLID ,PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("p_p_state","exclusive");
-	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderServices.setWindowState(LiferayWindowState.POP_UP);
 	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");//TODO : Check and add for mvcpath
 	renderServices.setParameter("CMD","serviceoptionslist");
 	renderServices.setParameter("fromAddSubscriber","true");

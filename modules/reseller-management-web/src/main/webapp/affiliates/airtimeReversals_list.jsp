@@ -2,7 +2,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -49,7 +49,7 @@ function downloadReciept(airtimeReversalIndex){
     
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableAirtimeReversalTransferHistory"	
+ <alepo-datatable:datatable tableIdentifier="oTableAirtimeReversalTransferHistory"	
 	datatableColumns="
   table.airtimereversals.AIRTIMEREVERSALINDEX,
   table.affiliates.AFFILIATENAME,
@@ -73,10 +73,10 @@ function downloadReciept(airtimeReversalIndex){
 	deleteVisible="false" 
 	showUpdateLink="false">
   <fnrender columnIndex="3">
-        return '<%=currencySymbol%>' + ' ' + row[3];
+        return '<%=currencySymbol%>' + ' ' + row['ITEMTOTAL'];
   </fnrender>
   <fnrender columnIndex="6"> 
-			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row[0] + '\');" > Download </a>';
+			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row['AIRTIMEREVERSALINDEX'] + '\');" > Download </a>';
 	</fnrender>
 </alepo-datatable:datatable>
 

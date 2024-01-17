@@ -3,7 +3,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp"/>
+<%@ include file="../init.jsp"%>
 
 <%
 	actionURL.setParameter("CMD","process");	

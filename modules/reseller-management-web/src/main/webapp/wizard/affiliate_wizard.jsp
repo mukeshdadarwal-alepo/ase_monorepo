@@ -1,9 +1,9 @@
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%
 	Date currentTime=new Date();
 	PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-    postRequest.setWindowState(LiferayWindowState.EXCLUSIVE);
+    postRequest.setWindowState(LiferayWindowState.POP_UP);
     //
 %>
 <portlet:actionURL var="actionURLajx">

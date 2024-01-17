@@ -5,7 +5,7 @@
 <%@ include file="../init.jsp" %>
 <%
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL3.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURL3.setWindowState(LiferayWindowState.POP_UP);
 	renderURL3.setParameter("CMD", "edit"); 	  
 
    ConcurrentSkipListMap<Long, ImportFileProcessor> runningJobs = FileImporter.getRunningJobs() ;
