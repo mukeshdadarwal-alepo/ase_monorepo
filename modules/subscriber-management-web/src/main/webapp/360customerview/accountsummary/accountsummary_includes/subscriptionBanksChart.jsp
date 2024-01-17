@@ -3,7 +3,125 @@
 
 <link rel="stylesheet" type="text/css" href="/wintersky-theme/css/ase/jprogress.css">
 <script src="/wintersky-theme/javascript/ase/jprogress.js"></script>
+<style>
+.alepo-block table{
+	font: 12px "Open Sans",sans-serif
+}
+#block4{
+	margin-top:30px;
+}
+.banks-info{
+	padding-bottom:5px;
+}
+.Credit-Limit-Icon2{
+	width:23px;
+	height:23px;
+}
+.tooltip {
+    position: relative;
+    display: inline-block;
+    border-bottom: 0px;
+    opacity: 1;
+}
 
+.tooltip .tooltiptext {
+    visibility: hidden;
+    width: 140px;
+    background-color: #555;
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 5px 0;
+    position: absolute;
+    z-index: 1;
+    bottom: 125%;
+    left: 50%;
+    margin-left: -60px;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.tooltip .tooltiptext::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    margin-left: -5px;
+    border-width: 5px;
+    border-style: solid;
+    border-color: #555 transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+    visibility: visible;
+    opacity: 1;
+}
+.progressbarsone1{
+	position: relative;  
+	text-align: right;
+	height: 25px;    
+    border-style: solid;
+    border-color: #ebebe0;
+    color:#0000;
+	font-weight: bold;
+	background-color: #cbdaf9;
+	padding-right: 20px;
+	line-height: 22px;
+}
+
+.progressbarsone2{
+	position: relative;  
+	text-align: right;
+	height: 25px;    
+    border-style: solid;
+    border-color: #ebebe0;
+    color:#0000;
+	font-weight: bold;
+	background-color: #5f8ff0;
+	padding-right: 20px;
+	line-height: 22px;
+}
+
+.mybar{
+	position: absolute;    
+    height: 100%;
+	text-align: right;
+    background-color: #5f8ff0;
+	padding-right: 20px;
+	line-height: 22px;
+}
+
+.accordian1{
+    text-align: center;
+    width: 100%;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    border-style: solid;
+    border-color: #ebebe0 ;
+    color:#ffffff ;
+	border-radius: 9px; 
+	-moz-border-radius: 9px; 
+	-webkit-border-radius: 9px; 
+	border: 2px solid #ebebe0;
+}
+
+.bank-block{
+display:none;
+}
+
+.service-block {	
+	display:none;
+}
+.alepo-block tr td:last-child {
+	padding-left:4px;
+}
+
+.alepo-block1 tr td {
+	padding: 0px;
+	vertical-align: top;
+}
+
+</style>
 <%
 	
 	actionURL2.setParameter("mvcPath","/ase/customerview_action");
@@ -89,10 +207,10 @@
 									}
 									else{
 										<%if(isShowable("bankadjust")) { %>
-										html += '<td> Adjust '
-											 + '<a href="javascript: void(0);"    class="bank_adjust" '
-											 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Allowance</a> '
-											 + '</td>';
+								html += '<td> Adjust '
+										 + '<a href="javascript: void(0);"    class="bank_adjust" '
+										 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '" );\'>Allowance</a> '
+										 + '</td>';
 										<%}%>
 									}
 								}									 								
@@ -255,22 +373,22 @@
 </script>
 <form id="banksfrm"  name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
 <filedset width="100%">
-	<div > 
+	<div style="background-color:#EFEFEF"> 
 	<a href="javascript:void(0)"> <div class="accordian1" id="accor1" onClick="getBanksByCategory('Wallet');" style="background-color:#616378"> <b><liferay-ui:message key="WALLET_BANK_ACCORDIAN"/> </b> </div> </a>		
-		<table class="alepo-block1" id="walletbankssection" width="100%" style=> </table> 
-	<a href="javascript:void(0)"> <div class="accordian1" id="accor2" onClick="getBanksByCategory('Time');" > <b> <liferay-ui:message key="TIME_BANK_ACCORDIAN"/>	</b></div> </a>	
+		<table class="alepo-block1" id="walletbankssection" width="100%" style="background-color:#EFEFEF"> </table> 
+	<a href="javascript:void(0)"> <div class="accordian1" id="accor2" onClick="getBanksByCategory('Time');" style="background-color:#616378 "> <b> <liferay-ui:message key="TIME_BANK_ACCORDIAN"/>	</b></div> </a>	
 		<table class="alepo-block1" id="timebankssection" width="100%"> </table>
-	<a href="javascript:void(0)"> <div class="accordian1" id="accor3" onClick="getBanksByCategory('Data Volume');" ><b>  <liferay-ui:message key="DATA_BANK_ACCORDIAN"/>  </b>	</div> </a>	
+	<a href="javascript:void(0)"> <div class="accordian1" id="accor3" onClick="getBanksByCategory('Data Volume');" style="background-color:#616378 "><b>  <liferay-ui:message key="DATA_BANK_ACCORDIAN"/>  </b>	</div> </a>	
 		<table class="alepo-block1" id="datavolumebankssection" width="100%"> </table>
-	<a href="javascript:void(0)"><div class="accordian1" id="accor4" onClick="getBanksByCategory('SMS');" > <b> <liferay-ui:message key="SMS_BANK_ACCORDIAN"/> </b> </div> </a>	
-		<table class="alepo-block1" id="smsbankssection" width="100%"> </table>
+	<a href="javascript:void(0)"><div class="accordian1" id="accor4" onClick="getBanksByCategory('SMS');" style="background-color:#616378 "> <b> <liferay-ui:message key="SMS_BANK_ACCORDIAN"/> </b> </div> </a>	
+		<table class="alepo-block1" id="smsbankssection" width="100%"> </table>		
 	 <table>
 		<tr> 
 			<td > <input type="hidden" name="subscriptionIdentifierForBanks" class="subscriptionIdentifierForBanks" /> </td>
 			<td > <input type="hidden" name="bankCategory" class="bankCategory"/> </td>
 		</tr>		
 	</table>
-	<input type="submit" style="display: none;" class="save1-button"/>
+	<input type="submit" style="display: none;" class="save1-button"/>		
 </div>
 </filedset>
 </form>

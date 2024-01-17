@@ -13,7 +13,7 @@
 <%if(subscriber.isPrepaid()){%>
 	<script type="text/javascript">
 		jQuery.get('/group/admin/noncycliccustomerinsight',function(data){
-			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar ,.header-info {display:none}</style>";
+			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar{display:none}</style>";
 			var doc = document.getElementById('tablue-iframe').contentWindow.document;
 			doc.open();
 			doc.write(mystyle+data);
@@ -23,7 +23,7 @@
 <%}else{%>
 	<script type="text/javascript">	
 		jQuery.get('/group/admin/cycliccustomerinsight',function(data){
-			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar,.header-info{display:none}</style>";
+			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar{display:none}</style>";
 			var doc = document.getElementById('tablue-iframe').contentWindow.document;
 			doc.open();
 			doc.write(mystyle+data);
@@ -39,6 +39,5 @@
 	<td width="5%"> </td>
 	<td width="95%"><iframe id="tablue-iframe" style="width:95%;height:1000px;border:none;" ></iframe> </td>
 </table>
-
 
 

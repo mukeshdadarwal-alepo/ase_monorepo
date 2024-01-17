@@ -20,7 +20,6 @@
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(subscriberIndex));
 	SubscriberDetail objUserDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(subscriberIndex));
 	String productIndex = String.valueOf(subscriber.getProductIndex());
-	actionURL.setParameter("mvcPath", "/ase/changeproductnow_action");
 	actionURL.setParameter("CMD", "SwitchProduct");
 	actionURL.setParameter("switchType", "now");
 	actionURL.setParameter("subscriberIndex", subscriberIndex);
@@ -30,7 +29,7 @@
 	renderServices.setParameter("mvcPath","/ase/customerdetails_action");
 	renderServices.setParameter("subscriberId",subscriber.getSubscriberId());
 	renderServices.setParameter("fromChangeProduct","true");
-	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderServices.setWindowState(LiferayWindowState.POP_UP);
 
 	Map<String, Object> responseMap = new HashMap<String, Object>();
 	Map<String, String>[] rowMap = null;
@@ -55,47 +54,17 @@
 			}
 		}
 	}
-	
+	 
 	
 %>
 		
-<style>
-.setupFee_divColor
-{
-	background-color: #eee;
-	text-align: center;
-}	
-</style>
+
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('change-productnow-form', false, true);
 		$('.cancel-button').click(function(){
 			Liferay.Popup.close(this);
 		})
-		
-		var flag=true;
-    	jQuery.validator.addMethod("waiverDepositAmount", function(value,element){
-    		var items = document.getElementsByClassName("waiverDepositAmount");
-    		for (var i=0; i<items.length; i++) 
-    		{
-    			var waiverAmount = parseFloat($(items[i]).val());
-    			var eleId = $(element).attr("id");
-    			var itemId = $(items[i]).attr("id");
-    			if(eleId === itemId)
-    			{
-    				var actualDepositeItems = document.getElementsByClassName("actualDepositAmount");
-    				if(waiverAmount !== "NaN")
-    				{
-    					var depositAmount = parseFloat($(actualDepositeItems[i]).val());
-    					if(waiverAmount > depositAmount) 
-    						flag=false;
-    					else 
-    						flag=true;
-    				}
-    			}
-    		}
-    		return flag;
-    	}, "Amount cannot exceed the actual deposit fee.");
 	});
 	
 	function onSuccessExecute(data){
@@ -123,66 +92,66 @@
 		return false;
 	}
 </script>
-
+<alepo-core:div class="container-fluid">
 <form id="change-productnow-form" name="<portlet:namespace/>fm" action="<%=actionURL%>"	method="POST" >
-<fieldset>
-	
-		<table class="taglib-search-iterator" width="90%">
-			<%
-			    long planIndex = subscriber.getProductIndex();
-			    long userIndex = Long.parseLong(subscriberIndex);
-			    String planName = PlanLocalServiceUtil.getPlanName(planIndex);
-			    double balanceSetupFee = 0d;
-			    List<ServicesTransactions> servicesTransactions = ServicesTransactionsLocalServiceUtil.getActiveServiceTransactionsOfSubscriber(userIndex,
-			            planIndex);
-			    Map<ServicesTransactions,ServiceOptions> compulsoryServiceOptionmap=new HashMap<ServicesTransactions,ServiceOptions>();
-			    for (ServicesTransactions servicesTransaction : servicesTransactions)
-			    {
-					balanceSetupFee = 0d;
-			        long ServiceOptionIndex = servicesTransaction.getServiceOptionIndex();
-			        List<InstalmentCharge> instalmentCharge = InstalmentChargeLocalServiceUtil.getBalanceSetupFee(userIndex, planIndex,
-			                ServiceOptionIndex, SETUP_FEE_CHARGE_TYPE);
-			        for (InstalmentCharge BalanceSetupFee : instalmentCharge)
-			        {
-			            if (BalanceSetupFee.getBilled() == 0)
-			            {
-			                balanceSetupFee = balanceSetupFee + BalanceSetupFee.getCharge();
-			            }
-			        }
-			        ServiceOptions ServiceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(ServiceOptionIndex);
-			        if(ServiceOptions.getPurchaseOption()==0){
-			            compulsoryServiceOptionmap.put(servicesTransaction, ServiceOptions);
-			            
-			        }
-			        if(balanceSetupFee > 0d)
-			        {
-						%>
-						<tr class="setupFee_divColor">
-							<td colspan="2">Balance setup fee $<alepo-core:span currencyFormat="true" ><%=balanceSetupFee%></alepo-core:span> will be charged for <%=ServiceOptions.getServiceOptionName()%> of <%=planName%> on switching to a new plan
-							</td>
-						</tr>
-						<%
-			        }
-			    }
-			    session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
+	<%
+	long planIndex = subscriber.getProductIndex();
+	long userIndex = Long.parseLong(subscriberIndex);
+	String planName = PlanLocalServiceUtil.getPlanName(planIndex);
+	double balanceSetupFee = 0d;
+	List<ServicesTransactions> servicesTransactions = ServicesTransactionsLocalServiceUtil.getActiveServiceTransactionsOfSubscriber(userIndex,
+			planIndex);
+	Map<ServicesTransactions,ServiceOptions> compulsoryServiceOptionmap=new HashMap<ServicesTransactions,ServiceOptions>();
+	for (ServicesTransactions servicesTransaction : servicesTransactions)
+	{
+		balanceSetupFee = 0d;
+		long ServiceOptionIndex = servicesTransaction.getServiceOptionIndex();
+		List<InstalmentCharge> instalmentCharge = InstalmentChargeLocalServiceUtil.getBalanceSetupFee(userIndex, planIndex,
+				ServiceOptionIndex, SETUP_FEE_CHARGE_TYPE);
+		for (InstalmentCharge BalanceSetupFee : instalmentCharge)
+		{
+			if (BalanceSetupFee.getBilled() == 0)
+			{
+				balanceSetupFee = balanceSetupFee + BalanceSetupFee.getCharge();
+			}
+		}
+		ServiceOptions ServiceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(ServiceOptionIndex);
+		if(ServiceOptions.getPurchaseOption()==0){
+			compulsoryServiceOptionmap.put(servicesTransaction, ServiceOptions);
+			
+		}
+		if(balanceSetupFee > 0d)
+		{
 			%>
-			<tr>
-				<td>
-					<label><liferay-ui:message key="USER_ID" /></label>
-				</td>
-				<td>
-					<b><%=subscriber.getSubscriberId()%></b>
-				</td>
-				<td colspan="3">
-					<input type="hidden" name="subscriberIndex" value="<%=subscriberIndex %>"/>
-					<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+			<tr class="setupFee_divColor">
+				<td colspan="2">Balance setup fee $<alepo-core:span currencyFormat="true" ><%=balanceSetupFee%></alepo-core:span> will be charged for <%=ServiceOptions.getServiceOptionName()%> of <%=planName%> on switching to a new plan
 				</td>
 			</tr>
-			<tr>
-				<td>
+			<%
+		}
+	}
+	session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
+%>
+	
+		<alepo-core:div class="taglib-search-iterator">
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-6 pb-2">
+					<label><liferay-ui:message key="USER_ID" /></label>
+				</alepo-core:div>
+				<alepo-core:div class="col-md-6 pb-2">
+					<b><%=subscriber.getSubscriberId()%></b>
+				</alepo-core:div>
+				<alepo-core:div class="col-md-6 pb-2">
+					<input type="hidden" name="subscriberIndex" value="<%=subscriberIndex %>"/>
+					<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+				</alepo-core:div>
+			</alepo-core:div>
+			
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-6 pb-2">
 					<label><liferay-ui:message key="CHANGE_PRODUCT" /><font color="red">*</font></label>
-				</td>
-				<td>
+				</alepo-core:div>
+				<alepo-core:div class="col-md-6 pb-2">
 					<select name="<portlet:namespace/>productIndex"  class="alepo-customtag-element" id="productIndex"  class="required sort" >
 						<option value=""> --- Select --- </option>
 							<%
@@ -208,26 +177,31 @@
 								<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
 							<%}}%>
 						</select>
-					</td>
-			</tr>
-			<tr>
-				<td colspan="2"> <div id="ServiceViewer"></div></td>
-			</tr>			
+					</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-6 pb-2">
+					<div id="ServiceViewer"><label><liferay-ui:message key="PLAN_SELECT"/></label> </div>
+				</alepo-core:div>	
+			</alepo-core:div>		
 			
-			<tr>	
-				<td><label> <liferay-ui:message	key="Comments" /> <font color="red">*</font></label> </td>
-				<td><textarea id="operationComment"
-						name="<portlet:namespace/>operationComment" maxchars="750"
-						cols="50" rows="5" class="required"></textarea> </td>
-			</tr>
-		</table>
-			<div class="actions">				
-				<hr>		
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-6 pb-2">
+					<label> <liferay-ui:message	key="Comments" /> <font color="red">*</font></label> 
+				</alepo-core:div>	
+				<alepo-core:div class="col-md-6 pb-2">
+					<textarea id="operationComment"	name="<portlet:namespace/>operationComment" maxchars="750" cols="50" rows="5" class="required"></textarea> 
+				</alepo-core:div>	
+			</alepo-core:div>
+		</alepo-core:div>
+			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">			
+						
 					<input class="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick=" return finalizeconfirmation();">
 					<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/>
-			</div>
-	</fieldset>
+			</alepo-core:div>
+	
 	</form>
+</alepo-core:div>	
 	<div id="loadingdivcontent" style="display:none;">
 		<div class="loadingdiv" style="text-align:center">
 			<img src="<%=ctxPath%>/images/loading.gif" />
@@ -243,7 +217,7 @@
 			var productName=$("#productIndex option:selected").text();
 			if($("#productIndex option:selected").val() !=0)
  			{
-				$.blockUI({ message: "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
+				$.blockUI({ message: "<h2><img src='/o/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
 				$("#avptreepane").html($("#loadingdivcontent").html());
 															
 				//call ajax to populate services...
@@ -278,4 +252,13 @@
 	#ServiceViewer table{
 		border:#999 1px solid;
 	}
+	#main-content{
+		position:unset !important;
+	}
+	.search-button{
+		background-color:transparent !important;
+	}
+	.aleposewrapper .crudform textarea, .aleposewrapper .crudform input[type="text"], .aleposewrapper .crudform input[type="password"], .aleposewrapper .crudform select, .notificationwrapper .crudform textarea, .notificationwrapper .crudform input[type="text"], .notificationwrapper .crudform input[type="password"], .notificationwrapper .crudform select {
+    width: 100% !important;
+}
 </style>

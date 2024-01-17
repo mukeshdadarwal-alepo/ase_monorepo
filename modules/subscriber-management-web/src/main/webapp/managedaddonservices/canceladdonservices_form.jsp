@@ -1,22 +1,14 @@
-
-
-
-
-
-
-
 <%@ include file="../init.jsp" %>
 <%
     Log logger = LogFactoryUtil.getLog("canceladdonservices_form_jsp");
     PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     cancelURL.setParameter("CMD", "cancelService");
-    cancelURL.setParameter("mvcPath", "/ase/cancelService_action");
     String serviceName = ParamUtil.getString(request, "Name");
     String serviceOptionName = ParamUtil.getString(request, "OptionName");
     String serviceTransactionIndex = ParamUtil.getString(request, "serviceTransactionIndex");
     String userIndex = ParamUtil.getString(request,"userIndex");
     String subscriberId = ParamUtil.getString(request,"subscriberId");
-    Services service=ServicesLocalServiceUtil.getServices(serviceName);
+	Services service=ServicesLocalServiceUtil.getServices(serviceName);
     boolean omsFlag = service.isExternalActivationRequired();
    %>
 <script type="text/javascript">
@@ -27,13 +19,12 @@ jQuery(document).ready(function() {
 function onSuccessExecute(data){
 	$('.save-button').hide();
 	$('#reload-account-summary').click();
-	oTableManageAddonServices.draw(true);
-	oTableAddonServices.draw(true);
+	parent.oTableManageAddonServices.draw(true);
+	parent.oTableAddonServices.draw(true);
 	loadLeftTreePane();
 }
 
 </script>
-<fieldset>
 	
 <form id="alepo-manageservice-fm" name="<portlet:namespace/>mangeservice-fm" action="<%=cancelURL%>" method="POST">
 	<input type="hidden"  name="subscriberId" value="<%=subscriberId%>"/>
@@ -55,17 +46,14 @@ function onSuccessExecute(data){
 				</td>
 				<td>
 				<textarea name="operationComment" 
-					class="required" maxchars="500" ></textarea>
+					class="required" maxchars="500" style="width:170px;"></textarea>
 				</td>
 			</tr>
 		</table>
+		<br/>
 		
-		<br/>
-		<hr/>
-		<br/>
-	<div class="actions">
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
 		<input type="submit" class="save-button" value="<liferay-ui:message key="Cancel"/>" />
 		<input type="button" class="cancel-button" 	value="<liferay-ui:message key="CLOSE"/>" onclick="Liferay.Popup.close(this);"/>
 	</div>
 	</form>
-</fieldset>

@@ -1,11 +1,5 @@
-
-
-
-
-
-
 <%@ include	file="../init.jsp"%>
-
+<!-- //TODO: List uplifiting required -->
 <%
     
 	String strutsPath = "/ase/userdocuments_action";
@@ -28,6 +22,7 @@
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("ENTITY", UserDocuments.class.getName());
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
+
 %>
 <script type="text/javascript">
 	var oTableInventoryType;
@@ -36,13 +31,6 @@
 	var searchValues='';
 	var searchConditions='';
 	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bCsv = true;
-		TableToolsInit.oFeatures.bXls = false;
-		
-
 		oTableInventoryType = jQuery('#alepo-userdocument-table').dataTable({
 			"bProcessing": true,
 			"bServerSide": true,
@@ -122,16 +110,8 @@
 								},
 								{"sName" : "table.t1.subscriberindex","bVisible": false,"aTargets": [8]},
 								{"sName" : "table.t1.description","bVisible": false,"aTargets": [9]},	
-								{"sName" : "[d]table.t1.createdDate","bVisible": false,"aTargets": [10],
-									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(row[10]);
-									}
-								},
-								{"sName" : "[d]table.t1.lastModifiedDate","bVisible": false,"aTargets": [11],
-									"fnRender": function ( oObj ) {
-		                				return toDateTimeFormat(row[11]);
-									}
-								},
+								{"sName" : "[d]table.t1.createdDate","bVisible": false,"aTargets": [10]},
+								{"sName" : "[d]table.t1.lastModifiedDate","bVisible": false,"aTargets": [11]},
 								{"sName" : "table.t1.createdBy","bVisible": false,"aTargets": [12]},
 								{"sName" : "table.t1.lastUpdatedBy","bVisible": false,"aTargets": [13]},	
 								{"sName" : "checkBox" , "bSortable": false, "aTargets": [14],
@@ -179,7 +159,7 @@
 	
 		
 	function downloadFile(fileIndex){
-		window.open('<%=downloadURL%>&documentIndex='+fileIndex)
+		window.open('<%=downloadURL%>&documentIndex='+fileIndex);
 		return false;
 	}
 	function getTable(aData){		 

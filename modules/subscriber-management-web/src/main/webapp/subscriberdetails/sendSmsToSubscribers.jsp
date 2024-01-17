@@ -1,14 +1,13 @@
-
-
-
 <%@ include file="../init.jsp"%>
-
-
 <%
-    actionURL.setParameter("mvcPath", "/ase/processSms_action");
-    actionURL.setParameter("CMD", "sendbulksms");
-    actionURL.setParameter("ENTITY", Subscriber.class.getName());
+	String smsPname = "smsportlet_WAR_subscribermanagement";
+	long smsplidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,smsPname );
+	PortletURL smsActionUrl = PortletURLFactoryUtil.create(request, smsPname, smsplidValADD, PortletRequest.ACTION_PHASE);
+    smsActionUrl.setParameter("mvcPath", "/ase/processSms_action");
+    smsActionUrl.setParameter("CMD", "sendbulksms");
+    smsActionUrl.setParameter("ENTITY", Subscriber.class.getName());
     boolean isIndividualSMS = GetterUtil.getBoolean(request.getParameter("isFromCustomerList"));
+    boolean isFromCust360 = GetterUtil.getBoolean(request.getParameter("isFromCust360"),false);
     String userIndexes = GetterUtil.getString(request.getParameter("userIndex"));
     String selectUserIds = null;
     String formAppend = "" + isIndividualSMS;
@@ -30,12 +29,12 @@
             sendUserNames.append(", ");
         }
         selectUserIds = sendUserNames.substring(0, sendUserNames.length() - 2);
-        actionURL.setParameter("eventType", "sendindividualsms");
+        smsActionUrl.setParameter("eventType", "sendindividualsms");
 
     }
     else
     {
-        actionURL.setParameter("eventType", "sendbulksms");
+        smsActionUrl.setParameter("eventType", "sendbulksms");
     }
 %>
 
@@ -60,13 +59,13 @@ $(document).ready(function(){
 	}, "");
 	<%if (!isIndividualSMS)
             {%>
-	$("#sms_fm<%=formAppend%> [name=<portlet:namespace/>sendtype]").change(function(){
+	$("#sms_fm<%=formAppend%> [name=sendtype]").change(function(){
 		var val = $(this).val();		
 		showHideToField(val);
 	});
 	<%}%>
 	$("#sms_fm<%=formAppend%>").validate({});
-	showHideToField($("#sms_fm<%=formAppend%> [name=<portlet:namespace/>sendtype]").val());
+	showHideToField($("#sms_fm<%=formAppend%> [name=sendtype]").val());
 	
 	var actionHTML;
 	
@@ -84,30 +83,33 @@ $(document).ready(function(){
 		}, 
 	    success:  function(data) {	
 	    	$('#sms_fm<%=formAppend%> .actions').html(actionHTML);
-	    	$("#sms_fm<%=formAppend%> [name=<portlet:namespace/>confirmed]").val("false");
-	    	if(data.statusCode == 0){
+	    	$("#sms_fm<%=formAppend%> [name=confirmed]").val("false");
+	    	if(isSucceeded(data.statusCode)){
 				//$('.sms-button').css('display','none');
-	    		showHideToField($("#sms_fm<%=formAppend%> [name=<portlet:namespace/>sendtype]").val());
-	    		$("#sms_fm<%=formAppend%> [name=<portlet:namespace/>body]").val("");
-				$("#sms_fm<%=formAppend%>").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+	    		showHideToField($("#sms_fm<%=formAppend%> [name=sendtype]").val());
+	    		$("#sms_fm<%=formAppend%> [name=body]").val("");
+				//$("#sms_fm<%=formAppend%>").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+				showSuccessAlert("#sms_fm<%=formAppend%>",data.statusText );
 	    	}else if(data.statusCode==2){
 	    		if(confirm("You are about to send SMS to "+data.statusText+" recipients. Are you sure you want to continue?")){
-	    			$("#sms_fm<%=formAppend%> [name=<portlet:namespace/>confirmed]").val("true");
+	    			$("#sms_fm<%=formAppend%> [name=confirmed]").val("true");
 	    			$('#sms_fm<%=formAppend%>').submit();
 	    		}else{	    			
-	    			//$("#sms_fm<%=formAppend%> [name=<portlet:namespace/>body]").val("");
+	    			//$("#sms_fm<%=formAppend%> [name=body]").val("");
 	    			//resetForm("sms_fm<%=formAppend%>");	 
-					showHideToField($("#sms_fm<%=formAppend%> [name=<portlet:namespace/>sendtype]").val());
+					showHideToField($("#sms_fm<%=formAppend%> [name=sendtype]").val());
 	    		}
 	    	}else{    		
-	    		$('#sms_fm<%=formAppend%>').before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
+	    		//$('#sms_fm<%=formAppend%>').before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
+	    		showErrorAlert("#sms_fm<%=formAppend%>",data.statusText );
 	    	}
 	    	//$('.response').fadeOut(10000);
 		},
 		error: function(data)
 		{
 			$('#sms_fm<%=formAppend%> .actions').html(actionHTML);
-			$('#sms_fm<%=formAppend%>').before('<span class="response portlet-msg-error"> Failed to Process Request </span>');
+			//$('#sms_fm<%=formAppend%>').before('<span class="response portlet-msg-error"> Failed to Process Request </span>');
+			showErrorAlert("#sms_fm<%=formAppend%>", "Failed to Process Request");
 			//$('.response').fadeOut(10000);
 		}
 	});
@@ -166,28 +168,27 @@ function showHideToField(val){
 } 
 function populateSearch(){
 	var  output = getSearchCriteria('searchCustomerDetails');
-	$("input[name=<portlet:namespace/>searchColumns]").val(output['SEARCH_COLUMNS']);
-	$("input[name=<portlet:namespace/>searchValues]").val(output['SEARCH_VALUES'] );
-	$("input[name=<portlet:namespace/>searchConditions]").val(output['SEARCH_CONDITIONS']);
+	$("input[name=searchColumns]").val(output['SEARCH_COLUMNS']);
+	$("input[name=searchValues]").val(output['SEARCH_VALUES'] );
+	$("input[name=searchConditions]").val(output['SEARCH_CONDITIONS']);
 }
 
 </script>
 
-<fieldset>
-<legend><liferay-ui:message key="SMS"/></legend>
-<form id="sms_fm<%=formAppend%>"
-	name="<portlet:namespace/>sms_fm<%=formAppend%>"
-	action="<%=actionURL%>" method="POST">
-	<table class="taglib-search-iterator" width="80%">
+<form id="sms_fm<%=formAppend%>" enctype="multipart/form-data"
+	name="sms_fm<%=formAppend%>"
+	action="<%=smsActionUrl%>" method="POST">
+	<alepo-core:div class="taglib-search-iterator">
 		<%
 		    if (!isIndividualSMS)
 		    {
 		%>
 
-		<tr >
-			<td width="5%"><label><liferay-ui:message key="SEND_TYPE" /> <font
-				color="red">*</font></label></td>
-			<td><select name="<portlet:namespace/>sendtype">
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row px-4"><label><liferay-ui:message key="SEND_TYPE" /> <font
+				color="red">*</font></label></alepo-core:div>
+			<alepo-core:div class="row px-4">
+				<select name="sendtype" style="max-width: 100%;">
 					
 					<option value="mobile">Enter Manually</option>
 					
@@ -201,81 +202,80 @@ function populateSearch(){
 					<option value="csv-sms-userindices">From CSV File - UserIndex</option>
 					
 					
-			</select></td>
-		</tr>
+			</select></alepo-core:div>
+		</alepo-core:div>
 
 
-		<tr class="filefield">
-			<td><label><liferay-ui:message key="UPLOAD" /> <font color="red">*</font></label>
-			</td>
-			<td><input id="fileupload" type="file"
-				name="<portlet:namespace/>smsfile" size="65" maxlength="75" />
-			</td>
-		</tr>
-
-		<tr class="tofield">
-			<td colspan=2><label><liferay-ui:message key="CUSTOMER_DETAILS_SMS_TO" />
-				<font color="red">*</font></label></td>
-		</tr>
-		<tr class="tofield">
-			<td colspan=2><input type="text" id="tomobile"
-				name="<portlet:namespace/>toMobile" style="width: 100%"
-				 size="65" maxlength="10000" />
-			</td>
-		</tr>
+		<alepo-core:div class="col-md-12 pb-2 filefield" >
+			<alepo-core:div class="row px-4"><label><liferay-ui:message key="UPLOAD" /> <font color="red">*</font></label>
+			</alepo-core:div>
+			<alepo-core:div class="row px-4"><input id="fileupload" type="file"
+				name="smsfile" size="65" maxlength="75" />
+			</alepo-core:div>
+		</alepo-core:div>
+		
+		<alepo-core:div class="col-md-12 pb-2 tofield" >
+			<alepo-core:div class="row px-4"><label><liferay-ui:message key="CUSTOMER_DETAILS_SMS_TO" />
+				<font color="red">*</font></label></alepo-core:div>
+		</alepo-core:div>
+		
+<%-- 		<alepo-core:div class="col-md-12 pb-2 tofield" style="display: <%= isFromCust360 ?'none':'' %>" > --%>
+		<alepo-core:div class="col-md-12 pb-2 tofield">
+			<alepo-core:div class="row px-4"><input type="text" id="tomobile"
+				name="toMobile" size="65" maxlength="10000" />
+			</alepo-core:div>
+		</alepo-core:div>
+	
 		<%
 		    }
 		    else
 		    {
 		%>
-		<tr>
-			<td colspan=2><label><liferay-ui:message
-					key="CUSTOMER_DETAILS_SMS_TO_USER" /> <font color="red">*</font></label></td>
-		</tr>
-		<tr>
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row px-4"><label><liferay-ui:message
+					key="CUSTOMER_DETAILS_SMS_TO_USER" /> <font color="red">*</font></label></alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-md-12 pb-2">
 
-			<td colspan=2><textarea style="width: 100%;height:20px;" readOnly="readOnly"
+			<alepo-core:div class="row px-4"><textarea readOnly="readOnly"
 					rows="2" cols="100"><%=selectUserIds%></textarea> <input
 				type="hidden" value="individualsms"
-				name="<portlet:namespace/>sendtype" /></td>
-		</tr>
+				name="sendtype" /></alepo-core:div>
+		</alepo-core:div>
 		<%
 		    }
 		%>
-		<tr>
-			<td colspan=2><label><liferay-ui:message
-					key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></td>
-		</tr>
-		<tr>
-			<td colspan=2><textarea rows="20" cols="100"
-					name="<portlet:namespace/>body" class="required"></textarea>
-			</td>
-		</tr>
-	</table>
-	<br/>
-	<hr/>
-	<br/>
-	<div class="actions">
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row px-4"><label><liferay-ui:message
+					key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row px-4"><textarea rows="20" cols="100"
+					name="body" class="required"></textarea>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>
+	
+	<div class="actions alepo-card-footer p-3 mx-2">
 		<%
    		 if (!isIndividualSMS)
 	    {
 		%> 
-		<input type="SUBMIT" class="sms-button" value="<liferay-ui:message key="SEND"/>" onclick="populateSearch('searchCustomerDetails')" />
+		<input type="SUBMIT" class="sms-button save-button" value="<liferay-ui:message key="SEND"/>" onclick="populateSearch('searchCustomerDetails')" />
 		<input id="reset-button" type="reset"  value="<liferay-ui:message key="RESET"/>" onclick="resetForm('sms_fm<%=formAppend%>');"> <%
      	}else{	%>
-		 <input type="SUBMIT" class="sms-button" value="<liferay-ui:message key="SEND"/>" /> 
+		 <input type="SUBMIT" class="sms-button save-button" value="<liferay-ui:message key="SEND"/>" /> 
 		
 		 <%
      	}
  		%>
 	 </div>
-	<input type="hidden" name="<portlet:namespace/>searchColumns" value="" />
-	<input type="hidden" name="<portlet:namespace/>searchValues" value="" />
-	<input type="hidden" name="<portlet:namespace/>searchConditions"value="" />
-	<input type="hidden" name="<portlet:namespace/>sColumns" value="table.UserDetails.userIndex,table.UserDetails.mobile" /> 
-	<input	type="hidden" name="<portlet:namespace/>queryId" value="customer.query" /> 
-	<input type="hidden" name="<portlet:namespace/>sleepTime" value="4000" /> 
-	<input	type="hidden" name="<portlet:namespace/>userIndexes" value="<%=userIndexes%>" />
-	<input	type="hidden" name="<portlet:namespace/>confirmed" value="false" />
+	<input type="hidden" name="searchColumns" value="" />
+	<input type="hidden" name="searchValues" value="" />
+	<input type="hidden" name="searchConditions"value="" />
+	<input type="hidden" name="sColumns" value="table.UserDetails.userIndex,table.UserDetails.mobile" /> 
+	<input	type="hidden" name="queryId" value="customer.query" /> 
+	<input type="hidden" name="sleepTime" value="4000" /> 
+	<input	type="hidden" name="userIndexes" value="<%=userIndexes%>" />
+	<input	type="hidden" name="confirmed" value="false" />
 </form>
-</fieldset>

@@ -28,48 +28,46 @@
 
 	function onSuccessExecute(data)
 	{
-		$('#reload-account-summary').click();
+		parent.$('#reload-account-summary').click();
 		$('#update-button').css('display','none');
 		$('#comment').hide();
 	}	
 </script>
-<fieldset>
+<alepo-core:div class="container-fluid">
 	<form id="alepo-manualrenew-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
 	<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
 	    	<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 	<%	} %>
-		<table class="taglib-search-iterator" width="90%">
-			<tr valign="top">
-				<td>
-					<table class="taglib-search-iterator">
-						<tr id="comment">
+		<alepo-core:div class="taglib-search-iterator">
+			<alepo-core:div class="row px-4">
+				<alepo-core:div class="col-md-12 pb-2">
+					<alepo-core:div class="taglib-search-iterator">
+						<alepo-core:div class="row" id="comment">
 						<%	if (mode.equals("manualrenew") || mode.equals("warn")) { %>
-								<td colspan="4"><%=renewMessage%></td>
+								<alepo-core:div class="col-md-12 pb-2"><%=renewMessage%></alepo-core:div>
 						<%	} %>
-						</tr>
-						<tr>
-							<td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:div class="col-md-12 pb-2">
 								<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-							</td>
-							<td>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-12 pb-2">
 								<textarea name="<portlet:namespace/>operationComment" class="required" maxchars="750"></textarea>
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-		</table>
-		<br>
-		<hr>
-		<br>
-		<div class="actions"> 
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		
+		<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
 		<%	if (mode.equals("manualrenew")) { %>
 				<input id="update-button" type="submit" value="<liferay-ui:message key="RENEW" />">
 		<%	} else if (mode.equals("warn")) { %>
 				<input id="update-button" type="submit" value="Renew Anyway">
 		<%	} %>
 			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
-		</div>
+		</alepo-core:div>
 	</form>
-</fieldset>
+</alepo-core:div>

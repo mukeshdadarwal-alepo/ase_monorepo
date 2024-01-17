@@ -39,6 +39,7 @@
 <%@page import="com.alepo.se.taglib.util.*"%>
 <%@page import="com.alepo.se.administrator.model.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
+<%@ include file="/js/portlet_js.jsp" %>
 
 <%
 	String ctxPath = request.getContextPath();

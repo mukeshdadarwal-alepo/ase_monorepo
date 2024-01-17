@@ -19,7 +19,7 @@
 	boolean isExternalAffiliate = false;
 	boolean isViewEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
 	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null){
-	    affIndex = (Long) session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+		affIndex = (Long) session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
 	    isExternalAffiliate =AffiliatesLocalServiceUtil.getAffiliates((long) affIndex).getPartnerType() == 3 ? true:false;
 	    if(isViewEnabled && !isExternalAffiliate) {
     	    affIndex = 0L;
@@ -28,7 +28,7 @@
 %>
 
 <script type="text/javascript">
-  
+
 	function setUser( userIndex, userName, paymentresponsible)
 	{
 		$("[name=mbrUserIndex]").val(userIndex);
@@ -65,7 +65,7 @@
   table.userDetails.firstName,
   table.userDetails.lastName"
   
-	queryId="<%=query%>"
+   queryId="<%=query%>"
     deleteVisible="false"
     languageKeyPrefix="users"
     entityClass="<%=Subscriber.class.getName()%>"
@@ -75,13 +75,14 @@
     hidddenColumnsIndex="0,2,3,5"
 	addVisible="false"
 	beforecallbackfunction="pushAffiliateIndex"
->
+	sortedColumnIndex="1"
+	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="1"> 
-       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row[0] + "\',\'" + row[1] + "\',\'" + row[5] +"\');\">" + row[1] + "</a>"; 
+       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + row['userId'] + "</a>"; 
     </fnrender>	
     <fnrender columnIndex="4">
-     return  row[2] + " " + row[3];
+     return  row['firstName'] + " " + row['lastName'];
     </fnrender>
 </alepo-datatable:datatable>	
-<input type="button" id='cancel-button' class="cancel-button-userpopu" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+<input type="button" id='cancel-button' class="float-right cancel-button-userpopup" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
 	

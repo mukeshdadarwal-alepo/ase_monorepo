@@ -1,39 +1,11 @@
 <%@ include file="../init.jsp"%>
+<%try{
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<%try{%>
-<%
 	Log logger=LogFactoryUtil.getLog("addonservices_form_jsp");
     PortletURL purchaseServiceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     purchaseServiceURL.setParameter("CMD", "purchaseService");
-    purchaseServiceURL.setParameter("mvcPath", "/ase/addonservices_action");
     String serviceName = ParamUtil.getString(request, "serviceName");
-    String serviceOptionName = ParamUtil.getString(request, "serviceOptionName");
+    String serviceOptionName = ParamUtil.getString(request, "serviceOptionName");	
     Services service=ServicesLocalServiceUtil.getServices(serviceName);
     ServiceOptions serviceOption=ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionName);
     Long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex");
@@ -46,13 +18,13 @@
     int tempCount = 1;
     Map<String, String>[] rowMap = (Map<String, String>[])request.getAttribute("availableServiceRowMap");
     
-    String inv="inventoryrepository_WAR_inventorymanagement5231";
+    String inv="inventoryrepository_WAR_inventorymanagement";
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, inv);
-	PortletURL url = new PortletURLImpl(request, inv, plidVal, PortletRequest.RENDER_PHASE);
-	url.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	PortletURL url = PortletURLFactoryUtil.create(request, inv, plidVal, PortletRequest.RENDER_PHASE); 
+	url.setParameter("mvcPath", "/inventoryrepository/inventory_popup.jsp");
 	url.setParameter("CMD", "popup");
 	url.setParameter("subscriberIndex", ""+subscriberIndex);
-	url.setWindowState(LiferayWindowState.EXCLUSIVE);
+	url.setWindowState(LiferayWindowState.POP_UP);
 	url.setParameter("counter", "");
 	int counter = 0;
 	
@@ -63,44 +35,41 @@
 		
 %>
 
-<style type="text/css">		
-@import "<%=ctxPath%>/css/css_wizard/smart_wizard.css?<%=currentTime%>";
-@import "<%=ctxPath%>/css/css_wizard/wizard_custom.css?<%=currentTime%>";
-@import "<%=ctxPath%>/css/css_wizard/togglebutton.css?<%=currentTime%>";
-.ui-dialog{
-	top:0px !important;
-	}
-</style>
 
-<script type="text/javascript">	
+<script type="text/javascript">
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-addonservices-fm', false, true);
 });
 function onSuccessExecute(data){
 	$('#reload-account-summary').click();
-	oTableAddonServices.draw(true);
-	oTableManageAddonServices.draw(true);
+	parent.oTableAddonServices.draw(true);
+	parent.oTableManageAddonServices.draw(true);
 }
 </script>
-<fieldset>
+<alepo-core:div class="container-fluid">
+<legend><label>
+	<liferay-ui:message key="Purchase Services" /></label>
+</legend>
 <form id="alepo-addonservices-fm" name="<portlet:namespace/>fm"	action="<%=purchaseServiceURL%>" method="POST">
 	<div>
-	<%if(subscriber.getState().equals(SubscriberState.EXPIRED)) {%>
+	<%if (subscriber.getState().equals(SubscriberState.UNAPPROVED) ){%>
+			<liferay-ui:message key="USER_NOT_APPROVED_MESSAGE" />
+	<%}else if(subscriber.getState().equals(SubscriberState.EXPIRED)) {%>
 			<liferay-ui:message key="USER_ACCOUNT_IS_EXPIRED_MESSAGE" />
 	<% }else if(subscriber.getState().equals(SubscriberState.FINALIZED)){ %>
 			<liferay-ui:message key="USER_ACCOUNT_IS_FINALIZED_MESSAGE" />
 	<%}%>
 	</div>
 	<%@ include file="addonservices_content_purchase.jsp"%>
-	<br/>
-	<div class="actions">
-		<% if (subscriber.getState().equals(SubscriberState.ACTIVE) || subscriber.getState().equals(SubscriberState.UNAPPROVED)) { %>
+	
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+		<% if (subscriber.getState().equals(SubscriberState.ACTIVE)) { %>
 		<input class="update-button" type="submit" value="<liferay-ui:message key="PURCHASE" />">
 		<% } %>
 		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
 	</div>
 </form>
-</fieldset>
+</alepo-core:div>
 <%}catch(Exception e){
 	e.printStackTrace();
 }%>
