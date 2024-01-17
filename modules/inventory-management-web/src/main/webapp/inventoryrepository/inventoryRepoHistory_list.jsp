@@ -43,7 +43,7 @@ function renderStatus(inveRepoQuranTime,releasedOn,status)
 
 </script>
 
-         <alepo-datatable:datatable tableIdentifier="oTableCustomerDetails"
+<alepo-datatable:datatable tableIdentifier="oTableCustomerDetails"
 	datatableColumns="
 	table.inventoryrepositoryhistory.inventoryRepositoryHistoryIndex,
 	[d]table.inventoryrepositoryhistory.performedOn,

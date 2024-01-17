@@ -56,7 +56,7 @@ function returnJavascript(affiliateName)
 
 </script>
 
-         <alepo-datatable:datatable tableIdentifier="oTableTransferToAffiliate"
+<alepo-datatable:datatable tableIdentifier="oTableTransferToAffiliate"
 	datatableColumns="	   
 	   table.affiliates.affiliateName@Name,
 	   table.affiliates.partnerType@Type"

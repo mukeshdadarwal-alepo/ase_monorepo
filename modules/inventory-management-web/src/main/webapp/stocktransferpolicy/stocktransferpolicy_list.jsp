@@ -47,7 +47,7 @@
 
  
 
-         <alepo-datatable:datatable tableIdentifier="oTableStockTransferPolicy"  
+<alepo-datatable:datatable tableIdentifier="oTableStockTransferPolicy"  
   datatableColumns="
     checkBox,
     table.STOCKTRANSFERPOLICY.POLICYINDEX,

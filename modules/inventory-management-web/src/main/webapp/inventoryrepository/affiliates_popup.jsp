@@ -19,7 +19,7 @@ jQuery(document).ready(function() {
 });
 
 </script>
-         <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
 	   table.affiliates.affiliateIndex,
 	   table.affiliates.affiliateName@Warehouse"

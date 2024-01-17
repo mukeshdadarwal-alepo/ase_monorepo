@@ -129,7 +129,7 @@ function returnRenderURL(dataValue,policyName)
 	
 </script>
 
-         <alepo-datatable:datatable tableIdentifier="oTableInventoryTypeConfig" 
+<alepo-datatable:datatable tableIdentifier="oTableInventoryTypeConfig" 
 		datatableColumns="
 				checkbox,
 				table.inventoryTypeConfig.configIndex,

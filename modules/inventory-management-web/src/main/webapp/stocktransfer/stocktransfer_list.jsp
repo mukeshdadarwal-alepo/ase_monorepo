@@ -85,7 +85,7 @@ var transferTypeMap = new Map();
 %>
 </script>
 
-         <alepo-datatable:datatable tableIdentifier="oTableStockTransferNotes"  
+<alepo-datatable:datatable tableIdentifier="oTableStockTransferNotes"  
   datatableColumns="
     checkBox,
     table.STOCKTRANSFERNOTES.NOTEINDEX,

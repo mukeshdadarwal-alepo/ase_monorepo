@@ -31,7 +31,7 @@ function downloadReciept(returnIndex){
     
 </script>
 
-         <alepo-datatable:datatable tableIdentifier="oTableDisaptchOrder" 
+<alepo-datatable:datatable tableIdentifier="oTableDisaptchOrder" 
 		datatableColumns="
 				table.salesreturn.returnIndex,
 				table.dispatchorder.dispatchorderindex,

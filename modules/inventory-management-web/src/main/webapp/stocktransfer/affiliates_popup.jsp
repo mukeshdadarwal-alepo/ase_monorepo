@@ -91,7 +91,7 @@ function checkDeleteAll(obj) {
 	return false;
 }
 </script>
-         <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="	   
 	   checkbox,
 	   table.affiliates.affiliateName,

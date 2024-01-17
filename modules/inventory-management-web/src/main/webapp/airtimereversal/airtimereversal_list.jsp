@@ -188,7 +188,7 @@
     }
 </script>
 
-         <alepo-datatable:datatable tableIdentifier="oTableDispatchOrder" 
+<alepo-datatable:datatable tableIdentifier="oTableDispatchOrder" 
 		datatableColumns="
 			table.dor.dispatchorderindex,
 			table.affiliates.affiliatename,

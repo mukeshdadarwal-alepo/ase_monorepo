@@ -261,7 +261,7 @@ function details(dispatchOrderIndex) {
 	}
 </script>
 
-         <alepo-datatable:datatable tableIdentifier="oTableDispatchOrder" 
+<alepo-datatable:datatable tableIdentifier="oTableDispatchOrder" 
 		datatableColumns="
 			Action,
 			table.dor.dispatchorderindex,

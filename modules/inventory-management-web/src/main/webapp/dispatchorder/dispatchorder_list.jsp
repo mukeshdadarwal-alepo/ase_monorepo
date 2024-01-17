@@ -35,7 +35,7 @@ function goToReturn(dispatchOrderIndex){
 }
 </script>
 
-         <alepo-datatable:datatable tableIdentifier="oTableDisaptchOrder" 
+<alepo-datatable:datatable tableIdentifier="oTableDisaptchOrder" 
 		datatableColumns="
 				table.dispatchorder.dispatchorderindex,
 				table.affiliates.affiliatename,

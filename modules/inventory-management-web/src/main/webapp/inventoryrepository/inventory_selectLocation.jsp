@@ -14,7 +14,7 @@
 	}
 	
 </script>
-         <alepo-datatable:datatable tableIdentifier="oTableAffiliateUsers"
+<alepo-datatable:datatable tableIdentifier="oTableAffiliateUsers"
  datatableColumns=
  "table.affiliates.AFFILIATEINDEX,
   table.affiliates.AFFILIATENAME,
