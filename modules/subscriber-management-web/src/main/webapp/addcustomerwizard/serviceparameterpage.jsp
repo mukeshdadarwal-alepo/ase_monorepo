@@ -29,7 +29,7 @@
 	String pNameInv = "inventoryrepository_WAR_inventorymanagement5231";
 	PortletURL pUsersURL = new PortletURLImpl(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
 	pUsersURL.setWindowState(LiferayWindowState.POP_UP);
-	pUsersURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	pUsersURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
 	pUsersURL.setParameter("CMD", "popup");
 	pUsersURL.setParameter("subscriberIndex", subscriberIndex+"");
 	
