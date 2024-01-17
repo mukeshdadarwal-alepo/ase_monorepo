@@ -142,15 +142,16 @@ function returnRenderURL(dataValue,policyName)
 				TAXPOLICY@TAX_POLICY" 
 		queryId="inventorytypeconfig.list" 
 		entityClass="<%=InventoryTypeConfig.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		addMvcPath=""
+		updateMvcPath="" 
 		deleteCMD="deleteInventoryPolicy" 
 		languageKeyPrefix="INVENTORYTYPESTAXDISCOUNT" 
 		hidddenColumnsIndex="1,5,6,7"
 		deleteVisible="true" 
 		addVisible="<%=invSalesConfigAddButton%>"
-		showUpdateLink="true" 
+		showUpdateLink="true"
+		deleteKeyColumnIndex="1" 
 		addUpdateWithPopup="false">
 		<fnrender columnIndex="8"> 
 			return getTaxPolicy(row['inventoryTypeIndex']);

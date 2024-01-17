@@ -68,6 +68,7 @@
 	updateMvcPath=""
   addVisible="true"
   deleteVisible="true"
+  deleteKeyColumnIndex="1"
   hidddenColumnsIndex="1,4,5" deleteCMD="deleteStockTransferPolicy">
   <fnrender columnIndex="2"> 
   return createLink(row['POLICYINDEX'],row['STOCKTRANSFERPOLICYNAME']);
