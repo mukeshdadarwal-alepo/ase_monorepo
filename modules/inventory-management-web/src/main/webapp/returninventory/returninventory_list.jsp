@@ -13,7 +13,7 @@
 		pushVariables += "#appFilter=table.dor.affiliateIndex:" + loggedInAffiliateIndex;
 	}
 
-    renderURL.setParameter("mvcPath", "/ase/returninventory_action");
+    renderURL.setParameter("mvcPath", "/returninventory/return.jsp");
     renderURL.setParameter("CMD", "return");
 	renderURL.setParameter("dispatchOrderItems","replaceDispatchOrderItems");
     renderURL.setWindowState(LiferayWindowState.POP_UP);

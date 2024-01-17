@@ -9,7 +9,7 @@
 	Map<String,String> confMap=SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryReturnReason");
 	PortletURL processRefundURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	processRefundURL.setWindowState(WindowState.NORMAL);
-	processRefundURL.setParameter("mvcPath", "/ase/inventorysale_action");
+	processRefundURL.setParameter("mvcPath", "/inventorysale/inventorysale_view.jsp");
 	processRefundURL.setParameter("CMD", "returnInventory");
 	request.setAttribute("processRefundURL",processRefundURL);
 	request.setAttribute("confMap",confMap);
@@ -24,7 +24,7 @@
 	String pNameADD = "dispatchorder_WAR_inventorymanagement5231";
 	PortletURL downloadURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RESOURCE_PHASE);
 	downloadURL.setWindowState(WindowState.NORMAL);
-	downloadURL.setParameter("mvcPath", "/ase/dispatchorder_action");
+	downloadURL.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
 	downloadURL.setParameter("CMD", "downloadRefundFile");
 %>
 <script type="text/javascript">

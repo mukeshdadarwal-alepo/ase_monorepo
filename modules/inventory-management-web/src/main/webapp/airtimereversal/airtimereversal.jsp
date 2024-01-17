@@ -7,7 +7,7 @@
 	long timeStamp=new Date().getTime();
 	Map<String,String> confMap=SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryReturnReason");
 	PortletURL processRefundURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	processRefundURL.setParameter("mvcPath", "/ase/airtimereversal_view");
+	processRefundURL.setParameter("mvcPath", "/airtimereversal/airtimereversal_list.jsp");
 	processRefundURL.setParameter("CMD", "reverseAirtime");
 	request.setAttribute("processRefundURL",processRefundURL);
 	request.setAttribute("confMap",confMap);

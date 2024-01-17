@@ -30,7 +30,7 @@
   String queryUserFilter="affiliateIndex="+affiliateIndex+",policyIndex="+policyIndex+",airtimeReversalPolicyIndex="+airtimeReversalPolicyIndex;
 	List<StockTransferPolicy> stockTransferList = StockTransferPolicyLocalServiceUtil.getStockTransferPolicyByAffiliate(affiliateIndex);
 
-	renderURL.setParameter("mvcPath", "/ase/stocktransferpolicy_view");
+	renderURL.setParameter("mvcPath", "/stocktransferpolicy/view.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
 	renderURL.setParameter("affiliateIndex", affiliateIndex+"");

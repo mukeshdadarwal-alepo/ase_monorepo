@@ -19,14 +19,14 @@ long timeStamp=new Date().getTime();
 </script>
 <%
 	ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloadResource.setParameter("mvcPath", "/ase/inventorytype_view");
+  	downloadResource.setParameter("mvcPath", "/inventorytype/inventorytype_view.jsp");
   	downloadResource.setParameter("dir", "stock_transfer_notes");
   	downloadResource.setParameter("group", "Misc");
   	downloadResource.setParameter("key", "GlobalFileBasePath");
   	downloadResource.setParameter("downloadRequest", "downloadRequest");
 	String dir =  "logs" + File.separator + "import" + File.separator;
 	ResourceURL downloaderrorResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloaderrorResource.setParameter("mvcPath", "/ase/inventorytype_view");
+  	downloaderrorResource.setParameter("mvcPath", "/inventorytype/inventorytype_view.jsp");
   	downloaderrorResource.setParameter("dir", dir);
   	downloaderrorResource.setParameter("downloadRequest", "downloadRequest");
 	

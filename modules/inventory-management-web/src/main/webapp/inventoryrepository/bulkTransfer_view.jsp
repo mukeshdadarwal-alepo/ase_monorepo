@@ -5,12 +5,12 @@
 long timeStamp=new Date().getTime();
 	PortletURL tab1Url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	tab1Url.setParameter("CMD","quantityBased");
-	tab1Url.setParameter("mvcPath","/ase/inventoryrepository_action");
+	tab1Url.setParameter("mvcPath","/inventoryrepository/inventoryrepository_form.jsp");
 	tab1Url.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL tab2Url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	tab2Url.setParameter("CMD","fileBased");
-	tab2Url.setParameter("mvcPath","/ase/inventoryrepository_action");
+	tab2Url.setParameter("mvcPath","/inventoryrepository/inventoryrepository_form.jsp");
 	tab2Url.setWindowState(LiferayWindowState.POP_UP); 
 %>
 

@@ -17,7 +17,7 @@
 	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadFile");
 	
-    renderURL.setParameter("mvcPath", "/ase/inventoryreturn_action");
+    renderURL.setParameter("mvcPath", "/inventorysale/inventory_return.jsp");
     renderURL.setParameter("CMD", "return");
     renderURL.setParameter("ENTITY", DispatchOrder.class.getName());
     

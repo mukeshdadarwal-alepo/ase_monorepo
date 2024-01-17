@@ -16,19 +16,19 @@
 <%long timeStamp=new Date().getTime(); 
 PortletURL addOrderToCartURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 addOrderToCartURL.setWindowState(WindowState.NORMAL);
-addOrderToCartURL.setParameter("mvcPath", "/ase/inventorysale_action");
+addOrderToCartURL.setParameter("mvcPath", "/inventorysale/inventorysale_view.jsp");
 addOrderToCartURL.setParameter("CMD", "addOrderToCart");
 request.setAttribute("addOrderToCartURL",addOrderToCartURL);
 
 PortletURL removeItemFromOrderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 removeItemFromOrderURL.setWindowState(WindowState.NORMAL);
-removeItemFromOrderURL.setParameter("mvcPath", "/ase/inventorysale_action");
+removeItemFromOrderURL.setParameter("mvcPath", "/inventorysale/inventorysale_view.jsp");
 removeItemFromOrderURL.setParameter("CMD", "removeItemFromOrder");
 request.setAttribute("removeItemFromOrderURL",removeItemFromOrderURL);
 
 PortletURL createDispatchOrderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 createDispatchOrderURL.setWindowState(WindowState.NORMAL);
-createDispatchOrderURL.setParameter("mvcPath", "/ase/inventorysale_action");
+createDispatchOrderURL.setParameter("mvcPath", "/inventorysale/inventorysale_view.jsp");
 createDispatchOrderURL.setParameter("CMD", "createDispatchOrder");
 request.setAttribute("createDispatchOrderURL",createDispatchOrderURL.toString());
 
@@ -39,7 +39,7 @@ long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true
 String pNameADD = "dispatchorder_WAR_inventorymanagement5231";
 PortletURL downloadURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RESOURCE_PHASE);
 downloadURL.setWindowState(WindowState.NORMAL);
-downloadURL.setParameter("mvcPath", "/ase/dispatchorder_action");
+downloadURL.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
 downloadURL.setParameter("CMD", "downloadFile");
 
 

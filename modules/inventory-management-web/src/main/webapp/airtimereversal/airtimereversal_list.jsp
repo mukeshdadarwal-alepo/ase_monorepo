@@ -13,7 +13,7 @@
 		pushVariables += "#appFilter=table.dor.affiliateIndex:" + loggedInAffiliateIndex;
 	}
 
-    renderURL.setParameter("mvcPath", "/ase/airtimereversal_action");
+    renderURL.setParameter("mvcPath", "/airtimereversal/airtimereversal.jsp");
     renderURL.setParameter("CMD", "return");
 	renderURL.setParameter("dispatchOrderItem","replaceDispatchOrderItem");
     renderURL.setWindowState(LiferayWindowState.POP_UP);

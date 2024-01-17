@@ -75,7 +75,7 @@
 	request.setAttribute("deleteItem",deleteItem);
 	  
 	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	affListURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#alepo-inventorytransfer-fm #affiliateIndex");

@@ -9,7 +9,7 @@
 <%
 	Log logger=LogFactoryUtil.getLog("repository_search.jsp");
 	PortletURL availableInventoriesUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	availableInventoriesUrl.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	availableInventoriesUrl.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
 	availableInventoriesUrl.setParameter("CMD", "getInventoryByQuantity");
 	String origAffiliateName = "";
 	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
@@ -23,7 +23,7 @@
 	}
 	
 	PortletURL transferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    transferURL.setParameter("mvcPath","/ase/inventoryrepository_action");
+    transferURL.setParameter("mvcPath","/inventoryrepository/inventoryrepository_form.jsp");
     transferURL.setParameter("CMD","transfer");
     transferURL.setWindowState(LiferayWindowState.POP_UP);
 	transferURL.setParameter("origAffiliateName",origAffiliateName);	

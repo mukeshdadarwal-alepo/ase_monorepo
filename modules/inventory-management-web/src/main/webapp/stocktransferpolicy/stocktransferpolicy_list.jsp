@@ -29,7 +29,7 @@
 	}
 	StringBuilder searchColumns = new StringBuilder("table.STOCKTRANSFERPOLICY.STOCKTRANSFERPOLICYNAME");
 	
-	renderURL.setParameter("mvcPath", "/ase/stocktransferpolicy_view");
+	renderURL.setParameter("mvcPath", "/stocktransferpolicy/view.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
 	

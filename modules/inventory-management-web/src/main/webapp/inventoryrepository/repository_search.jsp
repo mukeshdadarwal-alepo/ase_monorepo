@@ -23,7 +23,7 @@ Map<String,String> states =  ConfUtil.getConfiguration("admin", "", "InventorySt
 logger.info("states >>"+states.size());
 
 	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
+	affListURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#searchInventoryRepository #locationCheckInput");
