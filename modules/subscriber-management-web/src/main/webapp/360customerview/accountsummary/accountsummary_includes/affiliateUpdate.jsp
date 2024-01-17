@@ -12,7 +12,7 @@
     Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
     PortletURL affiliateUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     affiliateUpdateURL.setParameter("subscriberIndex", recId);
-    affiliateUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
+    affiliateUpdateURL.setParameter("mvcPath", "/360customerview/view.jsp");
     affiliateUpdateURL.setParameter("CMD", "updateSubscriberAdditionalInformation");
     affiliateUpdateURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 %>

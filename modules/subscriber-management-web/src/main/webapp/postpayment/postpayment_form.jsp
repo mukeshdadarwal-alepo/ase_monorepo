@@ -67,7 +67,7 @@
 	boolean isBackDatedUserExpiry = false;
 	boolean isPrepaidUser = false;
     ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloadResource.setParameter("mvcPath", "/ase/postpayment_action");
+  	downloadResource.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
   	downloadResource.setParameter("CMD", "generateReport");
   	downloadResource.setParameter("dir", "payment_receipt");
   	downloadResource.setParameter("group", "Misc");
@@ -124,24 +124,24 @@
 	actionURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL currencyExchangeRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	currencyExchangeRateURL.setParameter("mvcPath", "/ase/postpayment_action");
+	setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	currencyExchangeRateURL.setParameter("CMD", "convertCurrency");
 		
 	PortletURL newManualRenewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	newManualRenewURL.setParameter("mvcPath", "/ase/customerview_action");
+	setParameter("mvcPath", "/360customerview/view.jsp");
 	newManualRenewURL.setParameter("subscriberId", userId);
 	newManualRenewURL.setParameter("CMD", "manualRenew");
 	newManualRenewURL.setParameter("operationComment", "Auto renew after post payment.");
 	
 	PortletURL newChangePlanURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	newChangePlanURL.setParameter("mvcPath", "/ase/changeproductnow_action");
+	setParameter("mvcPath", "/changeproductnow/changeproductnow_form.jsp");
 	newChangePlanURL.setParameter("subscriberIndex", userIndex);	
 	newChangePlanURL.setParameter("productIndex", String.valueOf(users.getProductIndex()));
 	newChangePlanURL.setParameter("CMD", "changeproductnow");
 	newChangePlanURL.setWindowState(LiferayWindowState.POP_UP);
 
 	PortletURL paymentPromotionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	paymentPromotionURL.setParameter("mvcPath", "/ase/postpayment_action");
+	setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	paymentPromotionURL.setParameter("CMD", "getPaymentPromotion");
 	paymentPromotionURL.setParameter("paymentMethod", "PAYMENTMETHOD");
 	paymentPromotionURL.setParameter("transactionType", "TRANSACTIONTYPE");

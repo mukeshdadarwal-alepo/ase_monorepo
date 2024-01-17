@@ -122,7 +122,7 @@
 	String fromAddSubscriber = ParamUtil.getString(request, "fromAddSubscriber","false");
 	PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","servicelist");
-	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");
+	renderServices.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
 	renderServices.setWindowState(LiferayWindowState.POP_UP);
 	Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]", "admin.conf"); 
 	DecimalFormat decimalFormat = new DecimalFormat("0.00");

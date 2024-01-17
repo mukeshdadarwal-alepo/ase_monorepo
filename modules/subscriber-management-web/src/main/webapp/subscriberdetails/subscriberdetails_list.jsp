@@ -17,7 +17,7 @@
 	String pNameADD = "addcustomerwizard_WAR_subscribermanagement5231";
 	PortletURL addURLwizard = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	addURLwizard.setWindowState(WindowState.NORMAL);
-	addURLwizard.setParameter("mvcPath", "/ase/addcustomerwizard_action");
+	addURLwizard.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
 	addURLwizard.setParameter("CMD", "view");
 	
 	PortletURL addSubscriptionsURLwizard = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
@@ -30,12 +30,12 @@
 	actionURL.setParameter("CMD", "deleteSubscriber");	
 
 	PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	portletURL.setParameter("mvcPath","/ase/subscriberdetails_action");
+	portletURL.setParameter("mvcPath", "/subscriberdetails/view.jsp");
 	portletURL.setParameter("CMD","search");
 	
 	PortletURL renderURLajx1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURLajx1.setWindowState(LiferayWindowState.POP_UP);
-	renderURLajx1.setParameter("mvcPath", "/ase/subscriberdetails_action");
+	renderURLajx1.setParameter("mvcPath", "/subscriberdetails/view.jsp");
 	renderURLajx1.setParameter("CMD", "searchlist");
 	renderURLajx1.setParameter("AJAX_CMD", "setSession");
 	String checkBox1 = "<input type='checkbox' name='" + plns + "check' onClick='" + plns + "checkAll(this);'/>";
@@ -64,37 +64,37 @@
 	}
 	
 	PortletURL emailUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
-	emailUrl.setParameter("mvcPath", "/ase/processSmsEmail_action"); 
+	emailUrl.setParameter("mvcPath", "/subscriberdetails/sendSmsToSubscribers.jsp"); 
 	emailUrl.setParameter("CMD", "sendemail");
 	emailUrl.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL smsUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
-	smsUrl.setParameter("mvcPath", "/ase/processSmsEmail_action"); 
+	smsUrl.setParameter("mvcPath", "/subscriberdetails/sendSmsToSubscribers.jsp"); 
 	smsUrl.setParameter("CMD", "sendpassword");
 	smsUrl.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL reindexUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
-	reindexUrl.setParameter("mvcPath", "/ase/subscriberdetails_action"); 
+	reindexUrl.setParameter("mvcPath", "/subscriberdetails/view.jsp"); 
 	reindexUrl.setParameter("CMD", "reindexEntity");
 	reindexUrl.setParameter("ENTITY", Subscriber.class.getName());
 	
 	PortletURL openDeletePopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	openDeletePopup.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
+	openDeletePopup.setParameter("mvcPath", "/360customerview/accountsummary/deleteUsers.jsp");
 	openDeletePopup.setParameter("CMD", "OpenDeletePopup"); 
 	openDeletePopup.setWindowState(LiferayWindowState.POP_UP);
 	//openDeletePopup.setParameter("recId", recId);
 	
 	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setParameter("mvcPath", "/ase/subscriberdetails_action");
+	addURL.setParameter("mvcPath", "/subscriberdetails/view.jsp");
 	addURL.setParameter("CMD", "form");
 	
 	PortletURL whatsappUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
-	whatsappUrl.setParameter("mvcPath", "/ase/processWhatsapp_action"); 
+	whatsappUrl.setParameter("mvcPath", "/subscriberdetails/whatsappToSubscribers.jsp"); 
 	whatsappUrl.setParameter("CMD", "sendwhatsapp");
 	whatsappUrl.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL subscribertagsURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
-	subscribertagsURL.setParameter("mvcPath", "/ase/subscribertags_action"); 
+	subscribertagsURL.setParameter("mvcPath", "/subscriberdetails/subscribertags.jsp"); 
 	subscribertagsURL.setParameter("CMD", "subscribertags");
 	subscribertagsURL.setWindowState(LiferayWindowState.POP_UP);
 	
@@ -253,7 +253,7 @@
 		String pName = "customerview_WAR_subscribermanagement5231";
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/360customerview/view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 	%>

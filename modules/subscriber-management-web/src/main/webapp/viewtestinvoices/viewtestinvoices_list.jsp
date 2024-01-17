@@ -21,7 +21,7 @@
 	String strutsPath="/ase/viewtestinvoices_view";
 	
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	downloadURL.setParameter("mvcPath", "/ase/viewtestinvoices_view");
+	downloadURL.setParameter("mvcPath", "/viewtestinvoices/viewtestinvoices_view.jsp");
 	downloadURL.setParameter("CMD", "downloadFile");
 	downloadURL.setParameter("templateName","testinvoice.rptdesign");
 	downloadURL.setParameter("testInvoice","true");

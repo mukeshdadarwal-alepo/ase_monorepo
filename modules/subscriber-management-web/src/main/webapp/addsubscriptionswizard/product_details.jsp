@@ -37,7 +37,7 @@
 	long subscriberIndex=(Long)request.getAttribute("subscriberIndex");
 	PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","serviceoptionslist");
-	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");
+	renderServices.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
 	renderServices.setWindowState(LiferayWindowState.POP_UP);
 	//Added on 23 july 2018
 	renderServices.setParameter("subscriberIndex",""+subscriberIndex);

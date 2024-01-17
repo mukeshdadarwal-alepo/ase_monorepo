@@ -143,12 +143,12 @@
         accountIndex = String.valueOf(subscriberAccount.getAccountIndex());
         editSubscriberAccount.setParameter("accountIndex", accountIndex);
     }
-    editSubscriberAccount.setParameter("mvcPath", "/ase/customerview_action");
+    editSubscriberAccount.setParameter("mvcPath", "/360customerview/view.jsp");
     editSubscriberAccount.setParameter("SubscriberIndex", String.valueOf(subscriberObj.getSubscriberIndex()));
     editSubscriberAccount.setParameter("ENTITY", SubscriberAccount.class.getName());
     PortletURL editItemizedBill = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     editItemizedBill.setParameter("CMD", "UpdateAccountInformation");
-    editItemizedBill.setParameter("mvcPath", "/ase/customerview_action");
+    editItemizedBill.setParameter("mvcPath", "/360customerview/view.jsp");
     editItemizedBill.setParameter("SubscriberIndex", String.valueOf(subscriberObj.getSubscriberIndex()));
     editItemizedBill.setParameter("ENTITY", Subscriber.class.getName());
     SubscriberDetail subdetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(new Long(recId));

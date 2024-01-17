@@ -4,11 +4,11 @@
     String subscriberIndex = ParamUtil.getString(request, "subscriberIndex");
 	
 	PortletURL updatePreferencesURL =  PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
-    updatePreferencesURL.setParameter("mvcPath","/ase/openPageOn360Action");
+    updatePreferencesURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
     updatePreferencesURL.setParameter("CMD","updateNotificationPreferences");
 	
 	PortletURL fetchPreferencesURL =  PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
-    fetchPreferencesURL.setParameter("mvcPath","/ase/openPageOn360Action");
+    fetchPreferencesURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
     fetchPreferencesURL.setParameter("CMD","fetchPromotionalNotPreferences");
     fetchPreferencesURL.setParameter("subscriberIndex",subscriberIndex);	
 	

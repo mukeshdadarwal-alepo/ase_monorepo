@@ -22,7 +22,7 @@
 	map.remove("All");
 	
 	PortletURL updatePreferencesURL =  PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
-    updatePreferencesURL.setParameter("mvcPath","/ase/openPageOn360Action");
+    updatePreferencesURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
     updatePreferencesURL.setParameter("CMD","updateNotificationPreferences");   	
 %>
 

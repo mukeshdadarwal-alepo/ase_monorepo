@@ -84,12 +84,12 @@
 	renderURL2.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL accessDetailsMoreURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	accessDetailsMoreURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
+	accessDetailsMoreURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
 	accessDetailsMoreURL.setParameter("CMD", "accessDetailsMore"); 
 	accessDetailsMoreURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL accountInformationMoreURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	accountInformationMoreURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
+	accountInformationMoreURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
 	accountInformationMoreURL.setParameter("CMD", "accountInformationMore"); 
 	accountInformationMoreURL.setWindowState(LiferayWindowState.POP_UP);
 	
@@ -143,13 +143,13 @@
 	maxPaymentDebt = billingPolicy.getMaxPaymentDebt();
     
 	PortletURL creditTransferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    creditTransferURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    creditTransferURLsetParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     creditTransferURL.setParameter("CMD", "creditTransfer");
     creditTransferURL.setWindowState(LiferayWindowState.POP_UP);
     creditTransferURL.setParameter("userId", subscriber.getSubscriberId());
 	
     PortletURL creditTransferHistoryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    creditTransferHistoryURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    creditTransferHistoryURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     creditTransferHistoryURL.setParameter("CMD", "creditTransferHistory");
     creditTransferHistoryURL.setWindowState(LiferayWindowState.POP_UP);
     creditTransferHistoryURL.setParameter("sourceUserId", subscriber.getSubscriberId());
@@ -738,7 +738,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 		urledit.setPortletId('customerview_WAR_subscribermanagement');
 		urledit.setPortletMode("view");
 		urledit.setParameter("CMD",cmd);
-		urledit.setParameter("mvcPath","/ase/managedaddonservices_action");
+		urledit.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_form.jsp");
 		urledit.setParameter("userId","${cusPojo.subscriber.subscriberId}");
 		urledit.setParameter("isFromCust360","true");
 		urledit.setParameter("OptionName",serviceOptionName);

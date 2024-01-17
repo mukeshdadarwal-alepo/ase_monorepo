@@ -19,7 +19,7 @@
 	int countColumn = 0;
 	
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);		
-	renderURL3.setParameter("mvcPath", "/ase/customerview_action");			
+	renderURL3.setParameter("mvcPath", "/360customerview/view.jsp");			
 	renderURL3.setParameter("CMD","view");
 	String pName = "customerview_WAR_subscribermanagement5231";
     long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true ,"customerview_WAR_subscribermanagement5231");
@@ -62,7 +62,7 @@ function renderURL(userId, userIndex){
 		<%
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/360customerview/view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 		%>
@@ -78,7 +78,7 @@ function renderURL(userId, userIndex){
 	function OpenCustomerDetails(id){
 		<%
 			PortletURL customerDetailsUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
-			customerDetailsUrl.setParameter("mvcPath", "/ase/customerdetails_action"); 
+			customerDetailsUrl.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp"); 
 		 	customerDetailsUrl.setParameter("CMD", "viewpage"); 
 			customerDetailsUrl.setWindowState(LiferayWindowState.NORMAL);
 		%>

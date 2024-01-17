@@ -1,7 +1,7 @@
 
 <%
 	String subscriberIndex = request.getParameter("recId");
-	actionURL2.setParameter("mvcPath","/ase/customerview_action");
+	actionURL2.setParameter("mvcPath", "/360customerview/view.jsp");
 	actionURL2.setParameter("CMD","getBanksBySubscriberIdentiferAndCategory");	
 	actionURL2.setParameter("subscriberIndex",subscriberIndex);	
 	

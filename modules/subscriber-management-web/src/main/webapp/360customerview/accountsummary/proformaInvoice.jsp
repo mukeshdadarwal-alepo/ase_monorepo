@@ -18,16 +18,16 @@
 	
 	
 	PortletURL proformaInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	proformaInvoice.setParameter("mvcPath", "/ase/proformainvoice_action");
+	proformaInvoice.setParameter("mvcPath", "/360customerview/accountsummary/proformaInvoice.jsp");
 	proformaInvoice.setParameter("CMD", "generateProformaInvoice");
 	proformaInvoice.setParameter("subscriberId", subscriberObj.getSubscriberId());
 	
 	PortletURL getGeneratedProformaInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	getGeneratedProformaInvoice.setParameter("mvcPath", "/ase/proformainvoice_action");
+	getGeneratedProformaInvoice.setParameter("mvcPath", "/360customerview/accountsummary/proformaInvoice.jsp");
 	getGeneratedProformaInvoice.setParameter("CMD", "getProformaInvoice");
 	
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	downloadURL.setParameter("mvcPath", "/ase/viewtestinvoices_view");
+	downloadURL.setParameter("mvcPath", "/viewtestinvoices/viewtestinvoices_view.jsp");
 	downloadURL.setParameter("CMD", "downloadFile");
 	downloadURL.setParameter("templateName","testinvoice.rptdesign");
 	downloadURL.setParameter("testInvoice","true");

@@ -19,7 +19,7 @@
 	}
 	actionURL.setParameter("CMD", "refillAccountByOffer");
 	PortletURL fetchOnlinevoucher = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	fetchOnlinevoucher.setParameter("mvcPath", "/ase/customerview_action");
+	fetchOnlinevoucher.setParameter("mvcPath", "/360customerview/view.jsp");
 	fetchOnlinevoucher.setParameter("subscriberId", subscriberID);
 	fetchOnlinevoucher.setParameter("features", "money");
 	fetchOnlinevoucher.setParameter("CMD", "getPCOfferList");

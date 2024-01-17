@@ -6,7 +6,7 @@
 
 <%
     PortletURL cancelFreezeRequest = actionURL;
-			cancelFreezeRequest.setParameter("mvcPath", "/ase/customerview_action");
+			cancelFreezeRequest.setParameter("mvcPath", "/360customerview/view.jsp");
 			cancelFreezeRequest.setParameter("CMD", "cancelFreezeRequest");
 			cancelFreezeRequest.setParameter("ENTITY", FreezeRequests.class.getName());
 %>

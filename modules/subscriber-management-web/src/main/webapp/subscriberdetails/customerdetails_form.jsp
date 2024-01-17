@@ -38,7 +38,7 @@
 	Affiliates record2=null;
 	PortletURL actionURLajx = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURLajx.setWindowState(LiferayWindowState.POP_UP);
-	actionURLajx.setParameter("mvcPath", "/ase/customerdetails_action");
+	actionURLajx.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp");
 	actionURLajx.setParameter("CMD", "ajaxAction");
 	actionURLajx.setParameter("CMDActual", "form");
 	
@@ -69,7 +69,7 @@
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_ase5231");
 	PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	pUsersURL.setWindowState(WindowState.NORMAL);
-	pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+	setParameter("mvcPath", "/360customerview/view.jsp");
 	pUsersURL.setParameter("CMD", "view");
 	
 	String currentTime=String.valueOf(System.currentTimeMillis());

@@ -26,7 +26,7 @@
 	
 	PortletURL renderServices=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","servicelist");
-	renderServices.setParameter("mvcPath","/ase/customerdetails_action");
+	renderServices.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp");
 	renderServices.setParameter("subscriberId",subscriber.getSubscriberId());
 	renderServices.setParameter("fromChangeProduct","true");
 	renderServices.setWindowState(LiferayWindowState.POP_UP);

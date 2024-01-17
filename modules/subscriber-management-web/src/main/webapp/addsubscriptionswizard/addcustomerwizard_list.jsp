@@ -13,7 +13,7 @@
 <%@ include file="../init.jsp"%>
 <%
     PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-    postRequest.setParameter("mvcPath","/ase/addcustomerwizard_action");
+    postRequest.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
     postRequest.setWindowState(LiferayWindowState.POP_UP);
     Long subscriberIndex=ParamUtil.getLong(request,"subscriberIndex");
     //
@@ -65,7 +65,7 @@
 		long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+		setParameter("mvcPath", "/360customerview/view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 	%>
 		var url = '<%=pUsersURL%>' + 

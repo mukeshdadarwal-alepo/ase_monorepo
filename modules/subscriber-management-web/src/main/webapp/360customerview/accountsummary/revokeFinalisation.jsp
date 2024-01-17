@@ -48,7 +48,7 @@
 
 		
 		PortletURL URLForEndFoPeriodFinalized = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-		URLForEndFoPeriodFinalized.setParameter("mvcPath", "/ase/customerview_action");
+		URLForEndFoPeriodFinalized.setParameter("mvcPath", "/360customerview/view.jsp");
 		URLForEndFoPeriodFinalized.setParameter("CMD", "setForfinalizeSubscriberEOP"); 
 		URLForEndFoPeriodFinalized.setParameter("subscriberId", subscriber.getSubscriberId());
 		URLForEndFoPeriodFinalized.setParameter("ENTITY", SubscriberDetail.class.getName());

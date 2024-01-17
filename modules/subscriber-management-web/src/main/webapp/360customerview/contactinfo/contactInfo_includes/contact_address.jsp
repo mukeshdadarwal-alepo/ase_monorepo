@@ -6,12 +6,12 @@
 
 <%
 	PortletURL addressDetailsActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	addressDetailsActionURL.setParameter("mvcPath", "/ase/customerview_action");
+	addressDetailsActionURL.setParameter("mvcPath", "/360customerview/view.jsp");
 	addressDetailsActionURL.setParameter("CMD", "updateAddressDetails");
 	addressDetailsActionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	
 	PortletURL openUpdatePup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	openUpdatePup.setParameter("mvcPath", "/ase/customerdetailsdelete_action");
+	openUpdatePup.setParameter("mvcPath", "/360customerview/accountsummary/deleteUsers.jsp");
 	openUpdatePup.setParameter("CMD", "OpenUpdatePopup"); 
 	openUpdatePup.setParameter("formId", "addressdetails-fm");
 	openUpdatePup.setParameter("operationComment", "operationComment2");

@@ -5,37 +5,37 @@
 	String subscriberId = subscriber.getSubscriberId();
 
 	PortletURL accumulatedUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	accumulatedUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	accumulatedUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	accumulatedUsageURL.setParameter("CMD", "getAccumulatedUsage");
 	accumulatedUsageURL.setParameter("callMethod", "getLimits");
 	
 	PortletURL sharedLimitUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	sharedLimitUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	sharedLimitUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	sharedLimitUsageURL.setParameter("CMD", "getSharedUsage");
 	sharedLimitUsageURL.setParameter("callMethod", "getSharedLimits");
 	
 	PortletURL dataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	dataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	dataPassUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	dataPassUsageURL.setParameter("CMD", "getDatapasses");
 	dataPassUsageURL.setParameter("callMethod", "getDatapass");
 	
 	PortletURL applicationDataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	applicationDataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	applicationDataPassUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	applicationDataPassUsageURL.setParameter("CMD", "getDatapasses");
 	applicationDataPassUsageURL.setParameter("callMethod", "getApplicationDatapass");
 	
 	PortletURL roamingDataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	roamingDataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	roamingDataPassUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	roamingDataPassUsageURL.setParameter("CMD", "getDatapasses");
 	roamingDataPassUsageURL.setParameter("callMethod", "getRoamingDatapass");
 	
 	PortletURL creditLineUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	creditLineUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	creditLineUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	creditLineUsageURL.setParameter("CMD", "getDatapasses");
 	creditLineUsageURL.setParameter("callMethod", "getCreditLineData");
 	
 	PortletURL dataAdjustmentURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    	dataAdjustmentURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    	dataAdjustmentURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
     	dataAdjustmentURL.setParameter("CMD", "dataadjustform");
     	dataAdjustmentURL.setParameter("subscriberId", subscriberId);
     	dataAdjustmentURL.setParameter("accumulatorType", "accumulatorTypeValue");

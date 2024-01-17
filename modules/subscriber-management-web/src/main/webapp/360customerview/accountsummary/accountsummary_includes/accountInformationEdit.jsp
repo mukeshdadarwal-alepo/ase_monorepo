@@ -30,7 +30,7 @@
     PortletURL accountInforUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     request.setAttribute("subscriber", subscriber);
     accountInforUpdateURL.setParameter("subscriberIndex", recId);
-    accountInforUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
+    accountInforUpdateURL.setParameter("mvcPath", "/360customerview/view.jsp");
     accountInforUpdateURL.setParameter("CMD", "UpdateAccountInformation");
     accountInforUpdateURL.setParameter("ENTITY", Subscriber.class.getName());
 %>

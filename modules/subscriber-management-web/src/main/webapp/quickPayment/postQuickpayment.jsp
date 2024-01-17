@@ -6,12 +6,12 @@
 	actionURL.setParameter("paymentMethod","0");
 	
 	PortletURL currencyExchangeRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-    currencyExchangeRateURL.setParameter("mvcPath", "/ase/quickPayment");
+    currencyExchangeRateURL.setParameter("mvcPath", "/quickPayment/view.jsp");
     currencyExchangeRateURL.setParameter("CMD", "convertCurrency");
     String defaultCurrency = ConfUtil.getInstance().getKeyValue("Constants", "CurrencyName", "");
     String foreignCurrencyName = ConfUtil.getInstance().getKeyValue("Constants", "ForeignCurrencyName", "");
     ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloadResource.setParameter("mvcPath", "/ase/postpayment_action");
+  	downloadResource.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
   	downloadResource.setParameter("CMD", "generateReport");
   	downloadResource.setParameter("dir", "payment_receipt");
   	downloadResource.setParameter("group", "Misc");

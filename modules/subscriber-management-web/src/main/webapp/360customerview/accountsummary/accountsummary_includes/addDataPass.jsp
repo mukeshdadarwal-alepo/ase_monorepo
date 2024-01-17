@@ -17,7 +17,7 @@
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
     PortletURL addDataPassURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     addDataPassURL.setParameter("subscriberIndex", recId);
-    addDataPassURL.setParameter("mvcPath", "/ase/customerview_action");
+    addDataPassURL.setParameter("mvcPath", "/360customerview/view.jsp");
     addDataPassURL.setParameter("callMethod", "addDataPass");
     addDataPassURL.setParameter("CMD", "AddDataPass");
     addDataPassURL.setParameter("ENTITY", Subscriber.class.getName());

@@ -21,7 +21,7 @@
     
     PortletURL updateSubscriptionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     updateSubscriptionURL.setParameter("CMD", "updateSubscription");
-    updateSubscriptionURL.setParameter("mvcPath", "/ase/managedaddonservices_action");
+    updateSubscriptionURL.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_form.jsp");
     updateSubscriptionURL.setParameter("subscriptionIdentifierIndex",String.valueOf(subscriptionIdentifierIndex));
     updateSubscriptionURL.setParameter("subscriptionType",subscriptionType);
     updateSubscriptionURL.setParameter("subscriberId",subscriberId);

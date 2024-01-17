@@ -8,7 +8,7 @@
 
 <%
 	String subscriberId=request.getParameter("subscriberId");
-	renderURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	renderURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "cancelOTCCharges");
 	String pushVariables="appFilter=1:1,";

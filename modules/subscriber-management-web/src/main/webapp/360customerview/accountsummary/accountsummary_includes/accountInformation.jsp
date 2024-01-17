@@ -33,20 +33,20 @@
 	String planIndex = SubscriberLocalServiceUtil.getSubscriber(new Long(recId)).getProductIndex();
 	
 	PortletURL openPageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	openPageURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	openPageURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	openPageURL.setParameter("recId", recId);	
 	openPageURL.setParameter("userId", strUserId);
 	openPageURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL refillByPhysicalVoucherURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	refillByPhysicalVoucherURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	refillByPhysicalVoucherURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	refillByPhysicalVoucherURL.setParameter("subscriberIndex", recId);	
 	refillByPhysicalVoucherURL.setParameter("subscriberId", strUserId);
 	refillByPhysicalVoucherURL.setParameter("CMD", "physicalVoucherRefill");
 	refillByPhysicalVoucherURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL vocuherRefillByOfferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	vocuherRefillByOfferURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	vocuherRefillByOfferURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	vocuherRefillByOfferURL.setParameter("subscriberIndex", recId);
 	vocuherRefillByOfferURL.setParameter("planIndex", Long.parseLong(planIndex));	
 	vocuherRefillByOfferURL.setParameter("subscriberId", strUserId);
@@ -54,7 +54,7 @@
 	vocuherRefillByOfferURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL refillByDynamicBalanceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	refillByDynamicBalanceURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	refillByDynamicBalanceURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	refillByDynamicBalanceURL.setParameter("subscriberIndex", recId);
 	refillByDynamicBalanceURL.setParameter("planIndex", Long.parseLong(planIndex));	
 	refillByDynamicBalanceURL.setParameter("subscriberId", strUserId);
@@ -71,7 +71,7 @@
 	isActive = quickSubscriberObj.hasFreezePolicy();	
 
 	PortletURL blockUnBlockSubscriber = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	blockUnBlockSubscriber.setParameter("mvcPath","/ase/openPageOn360Action");
+	blockUnBlockSubscriber.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	blockUnBlockSubscriber.setParameter("CMD","blockUnBlockUserForm"); 
 	blockUnBlockSubscriber.setParameter("recId",strUserId);
 	blockUnBlockSubscriber.setParameter("userIndex",recId);
@@ -79,7 +79,7 @@
 	blockUnBlockSubscriber.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL freezeUnFreezeSubscriber = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	freezeUnFreezeSubscriber.setParameter("mvcPath", "/ase/openPageOn360Action");
+	freezeUnFreezeSubscriber.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	freezeUnFreezeSubscriber.setParameter("CMD", "freezeUnFreezeURLForm"); 
 	freezeUnFreezeSubscriber.setParameter("recId", strUserId);
 	freezeUnFreezeSubscriber.setParameter("userIndex", recId);
@@ -149,7 +149,7 @@
 			String pName = "customerview_WAR_subscribermanagement5231";
 			PortletURL pURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			pURL.setWindowState(WindowState.NORMAL);
-			pURL.setParameter("mvcPath", "/ase/customerview_action");
+			pURL.setParameter("mvcPath", "/360customerview/view.jsp");
 			pURL.setParameter("CMD", "view");
 			%>
 			var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=pName%>' + '_recId=' + userIndex + '&userId=' + userId ;

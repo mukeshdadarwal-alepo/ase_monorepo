@@ -33,7 +33,7 @@
     
     PortletURL invoicePreferenceUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     invoicePreferenceUpdateURL.setParameter("subscriberIndex", recId);
-    invoicePreferenceUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
+    invoicePreferenceUpdateURL.setParameter("mvcPath", "/360customerview/view.jsp");
     invoicePreferenceUpdateURL.setParameter("CMD", "updateAccountInformation");
     invoicePreferenceUpdateURL.setParameter("ENTITY", SubscriberDetail.class.getName());
     

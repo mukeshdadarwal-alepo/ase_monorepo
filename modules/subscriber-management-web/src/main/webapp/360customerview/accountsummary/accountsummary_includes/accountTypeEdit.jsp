@@ -15,7 +15,7 @@
     Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
     PortletURL accountInforUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     accountInforUpdateURL.setParameter("subscriberIndex", recId);
-    accountInforUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
+    accountInforUpdateURL.setParameter("mvcPath", "/360customerview/view.jsp");
     accountInforUpdateURL.setParameter("CMD", "updateAccountType");
     accountInforUpdateURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 %>

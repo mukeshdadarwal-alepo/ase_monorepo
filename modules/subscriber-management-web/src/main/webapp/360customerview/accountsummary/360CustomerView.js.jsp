@@ -232,7 +232,7 @@
 		url.setPlid('<%=plidVal11%>');
 		url.setPortletId('customerview_WAR_subscribermanagement5231');
 		url.setPortletMode("view");
-		url.setParameter("mvcPath", "/ase/customerview_action");
+		url.setParameter("mvcPath", "/360customerview/view.jsp");
 		url.setParameter("CMD", "view");
 		url.setParameter("refreshTime", new Date().getTime());
 		url.setParameter("recId", "${cusPojo.subscriber.subscriberIndex}");		
@@ -247,7 +247,7 @@
 		String emailName = "subscriberdetails_WAR_subscribermanagement5231";
 		long emailPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement5231");
 		PortletURL emailUrl = new PortletURLImpl(request, emailName, emailPlidVal, PortletRequest.RENDER_PHASE);
-		emailUrl.setParameter("mvcPath", "/ase/processSmsEmail_action"); 
+		emailUrl.setParameter("mvcPath", "/subscriberdetails/sendSmsToSubscribers.jsp"); 
 		emailUrl.setParameter("CMD", "sendemail");
 		emailUrl.setWindowState(LiferayWindowState.POP_UP);
 		%>
@@ -260,7 +260,7 @@
 		String smsName = "subscriberdetails_WAR_subscribermanagement5231";
 		long smsPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement5231");
 		PortletURL smsUrl = new PortletURLImpl(request, smsName, smsPlidVal, PortletRequest.RENDER_PHASE);
-		smsUrl.setParameter("mvcPath", "/ase/processSmsEmail_action"); 
+		smsUrl.setParameter("mvcPath", "/subscriberdetails/sendSmsToSubscribers.jsp"); 
 		smsUrl.setParameter("CMD", "sendpassword");
 		smsUrl.setWindowState(LiferayWindowState.POP_UP);
 		%>

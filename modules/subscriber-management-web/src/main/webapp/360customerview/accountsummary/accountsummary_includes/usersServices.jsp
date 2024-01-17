@@ -50,7 +50,7 @@
 	PortletURL cancelURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	cancelURL.setParameter("userIndex",subscriberIndex);
 	cancelURL.setParameter("subscriberId",subscriberId);
-	cancelURL.setParameter("mvcPath","/ase/managedaddonservices_action");
+	cancelURL.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_form.jsp");
 	cancelURL.setParameter("CMD","cancelservice");
 	cancelURL.setParameter("Name","serviceName");
 	cancelURL.setParameter("OptionName","serviceOptionName");

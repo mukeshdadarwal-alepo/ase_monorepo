@@ -7,7 +7,7 @@
 
 <%
 	PortletURL resetUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	resetUrl.setParameter("mvcPath", "/ase/creditLineStatement");
+	resetUrl.setParameter("mvcPath", "/creditLinePurchase/creditLinePurchase_list.jsp");
 	resetUrl.setParameter("CMD","ResetCreditLine");
 	resetUrl.setParameter("ENTITY",CreditLineStatement.class.getName());
 	String userIndex="" ;

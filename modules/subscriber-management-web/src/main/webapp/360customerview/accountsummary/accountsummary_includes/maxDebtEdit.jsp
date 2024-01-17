@@ -25,7 +25,7 @@
     
     PortletURL maxDebtUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     maxDebtUpdateURL.setParameter("subscriberIndex", recId);
-    maxDebtUpdateURL.setParameter("mvcPath", "/ase/customerview_action");
+    maxDebtUpdateURL.setParameter("mvcPath", "/360customerview/view.jsp");
     maxDebtUpdateURL.setParameter("CMD", "updateSubscriberMaxDebt");
     maxDebtUpdateURL.setParameter("ENTITY", Subscriber.class.getName());
     String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");

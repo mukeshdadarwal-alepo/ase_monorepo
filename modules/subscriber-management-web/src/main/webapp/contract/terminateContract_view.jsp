@@ -22,19 +22,19 @@
 	String currencySymbolTC = currencySymbolMapTC.get("CurrencySymbol");
 	
 	PortletURL terminateContractURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	terminateContractURL.setParameter("mvcPath", "/ase/postpayment_action");
+	terminateContractURL.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	terminateContractURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 	terminateContractURL.setParameter("CMD", "terminateContract");
 	
 	
 	PortletURL terminateContractFeesListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	terminateContractFeesListURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	terminateContractFeesListURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	terminateContractFeesListURL.setParameter("CMD", "getTerminateContractFeesList");
 	terminateContractFeesListURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 	terminateContractFeesListURL.setParameter("contractIndex", String.valueOf(subscriberTC.getContractIndex()));
 	
 	PortletURL revisedServicesFeesListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	revisedServicesFeesListURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	revisedServicesFeesListURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	revisedServicesFeesListURL.setParameter("CMD", "getRevisedServicesFeesList");
 	revisedServicesFeesListURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 	

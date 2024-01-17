@@ -15,7 +15,7 @@
 	actionURL.setParameter("subscriberIndex", subscriberIndex);
 	actionURL.setParameter("CMD", "childSharedLimitsList");
 	
-	actionURL2.setParameter("mvcPath", "/ase/manageSharing_action");
+	actionURL2.setParameter("mvcPath", "/manageSharing/childSharedLimits_list.jsp");
 	actionURL2.setParameter("subscriberId", subscriberID);
 	actionURL2.setParameter("subscriberIndex", subscriberIndex);
 	actionURL2.setParameter("CMD", "setSharedDataLimit");

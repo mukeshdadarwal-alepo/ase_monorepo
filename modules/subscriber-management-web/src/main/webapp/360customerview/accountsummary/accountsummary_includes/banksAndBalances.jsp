@@ -37,13 +37,13 @@
 
 <%
 	PortletURL showxpiredBanks = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	showxpiredBanks.setParameter("mvcPath", "/ase/customerview_action");
+	showxpiredBanks.setParameter("mvcPath", "/360customerview/view.jsp");
 	showxpiredBanks.setParameter("CMD", "ShowExpiredBanks"); 
 	showxpiredBanks.setWindowState(LiferayWindowState.POP_UP);
 	showxpiredBanks.setParameter("recId", recId);
 	
 	PortletURL recurringGift = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	recurringGift.setParameter("mvcPath", "/ase/customerview_action");
+	recurringGift.setParameter("mvcPath", "/360customerview/view.jsp");
 	recurringGift.setParameter("CMD", "RecurringGift"); 
 	recurringGift.setWindowState(LiferayWindowState.POP_UP);
 	recurringGift.setParameter("recId", recId);
@@ -56,14 +56,14 @@
 	Map<String, String> creditTransferConfigMap = ConfUtil.getInstance().getKeyValues("[CreditTransfer]", "admin.conf");
 	
     PortletURL editBankURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editBankURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    editBankURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
     editBankURL.setParameter("CMD", "form");
     editBankURL.setParameter("from360", "from360");
     editBankURL.setParameter("userId", userId1);
     editBankURL.setParameter("bankInstanceIndex", "bankInstanceValue");
     
     PortletURL editBankStatementURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editBankStatementURL.setParameter("mvcPath", "/ase/bankcrdbview_action");
+    editBankStatementURL.setParameter("mvcPath", "/bankcrdbview/bankcrdbview_list.jsp");
     editBankStatementURL.setParameter("CMD","list");
     editBankStatementURL.setParameter("from360","from360");
     editBankStatementURL.setParameter("userId",userName);
@@ -71,14 +71,14 @@
     editBankStatementURL.setParameter("bankName","bankTypeVal");
     
     PortletURL editWalletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editWalletURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    editWalletURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
     editWalletURL.setParameter("CMD", "form");
     editWalletURL.setParameter("from360", "from360");
     editWalletURL.setParameter("userId", userId1);
     editWalletURL.setParameter("bankInstanceIndex", "bankInstanceValue");
     
     PortletURL editWalletStatementURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editWalletStatementURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    editWalletStatementURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
     editWalletStatementURL.setParameter("CMD", "view");
     editWalletStatementURL.setParameter("from360", "from360");
     editWalletStatementURL.setParameter("userId", userName);
@@ -91,13 +91,13 @@
     BillingPolicy billingPolicy =  BillingPolicyLocalServiceUtil.getBillingPolicy(Long.valueOf(subscriber.getBillingPolicyIndex()));
 	maxPaymentDebt = billingPolicy.getMaxPaymentDebt();
     PortletURL creditTransferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    creditTransferURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    creditTransferURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     creditTransferURL.setParameter("CMD", "creditTransfer");
     creditTransferURL.setWindowState(LiferayWindowState.POP_UP);
     creditTransferURL.setParameter("userId", subscriber.getSubscriberId());
 	
     PortletURL creditTransferHistoryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    creditTransferHistoryURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    creditTransferHistoryURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     creditTransferHistoryURL.setParameter("CMD", "creditTransferHistory");
     creditTransferHistoryURL.setWindowState(LiferayWindowState.POP_UP);
     creditTransferHistoryURL.setParameter("sourceUserId", subscriber.getSubscriberId());

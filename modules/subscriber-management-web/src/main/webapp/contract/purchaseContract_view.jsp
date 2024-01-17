@@ -18,13 +18,13 @@ String productIndex=String.valueOf(subscriberTC.getProductIndex());
 
 PortletURL renderServices=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 renderServices.setParameter("CMD","contractServicelist");
-renderServices.setParameter("mvcPath","/ase/openPageOn360Action");
+renderServices.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 renderServices.setParameter("planIndex",productIndex);
 renderServices.setParameter("subscriberIndex",subscriberIndexdTC);
 renderServices.setWindowState(LiferayWindowState.POP_UP);
 
 PortletURL purchaseContractURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-purchaseContractURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+purchaseContractURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 purchaseContractURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 purchaseContractURL.setParameter("CMD", "purchaseContract");
 

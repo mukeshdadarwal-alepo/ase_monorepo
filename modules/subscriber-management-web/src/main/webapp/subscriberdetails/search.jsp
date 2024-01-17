@@ -57,7 +57,7 @@
 	List<String> fileds = SubscriberIndexerHelper.getInstance().getConfiguredFields();
 	String[] searchColumns = SubscriberIndexerHelper.getSearchColumns();
 	
-	portletURL.setParameter("mvcPath", "/ase/subscriberdetails_action");
+	portletURL.setParameter("mvcPath", "/subscriberdetails/view.jsp");
 	portletURL.setParameter("CMD", "searchGlobal");
 	portletURL.setParameter("redirect", redirect);
 	portletURL.setParameter("keywords", keywords);
@@ -142,7 +142,7 @@
 			String pName = "customerview_WAR_subscribermanagement5231";
 			PortletURL rowURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 			rowURL.setWindowState(WindowState.NORMAL);
-			rowURL.setParameter("mvcPath", "/ase/customerview_action");
+			rowURL.setParameter("mvcPath", "/360customerview/view.jsp");
 			rowURL.setParameter("redirect", currentURL);
 			rowURL.setParameter("CMD", "view");
 			rowURL.setParameter("userIndex", String.valueOf(entry.getSubscriberIndex()));

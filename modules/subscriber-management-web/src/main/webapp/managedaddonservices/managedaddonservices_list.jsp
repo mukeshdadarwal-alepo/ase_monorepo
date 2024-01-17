@@ -97,11 +97,11 @@
 	String pNameADD = "addcustomerwizard_WAR_subscribermanagement5231";
 	PortletURL addSubscriptionsURLwizard = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	addSubscriptionsURLwizard.setWindowState(WindowState. NORMAL);
-	addSubscriptionsURLwizard.setParameter("mvcPath", "/ase/addcustomerwizard_action");
+	addSubscriptionsURLwizard.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
 	addSubscriptionsURLwizard.setParameter("CMD", "subscriptionview");
 	addSubscriptionsURLwizard.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 
-	actionURL2.setParameter("mvcPath","/ase/customerview_action");
+	actionURL2.setParameter("mvcPath", "/360customerview/view.jsp");
 
 	String datatableColumns="table.servicesTransactions.ServiceTransactionIndex,table.services.ServiceName,table.servicestransactions.ServiceOptionIndex,table.serviceoptions.serviceOptionName,table.serviceoptions.purchaseOption,table.servicestransactions.msisdn,table.servicestransactions.imsi,table.servicestransactions.mac,table.servicestransactions.usernai,table.servicestransactions.sipuri,table.servicestransactions.impu,table.servicestransactions.impi,[d]table.servicestransactions.enddate,table.servicestransactions.state,Update,table.serviceoptions.perpetual,table.services.serviceType,[d]table.servicestransactions.startdate,table.serviceoptions.cancelAllowed,table.serviceoptions.cancelAllowedAfterDays";
 %>

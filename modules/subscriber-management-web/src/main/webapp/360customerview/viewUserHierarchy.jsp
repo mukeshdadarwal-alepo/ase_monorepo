@@ -13,11 +13,11 @@
    String lastName = subscriberDetails.getLastName();
  
    PortletURL getHierarchyListUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-   getHierarchyListUrl.setParameter("mvcPath", "/ase/customerdetails_action");	
+   getHierarchyListUrl.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp");	
    getHierarchyListUrl.setParameter("CMD", "searchUserInHierarchy");
    
    PortletURL loadHierarchyUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-   loadHierarchyUrl.setParameter("mvcPath", "/ase/openPageOn360Action");	
+   loadHierarchyUrl.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");	
    loadHierarchyUrl.setParameter("CMD", "userHierarchy");
    
 %>

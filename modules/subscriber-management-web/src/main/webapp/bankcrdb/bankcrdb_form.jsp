@@ -35,7 +35,7 @@
 	
 	PortletURL actionURLajx = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURLajx.setWindowState(LiferayWindowState.POP_UP);
-	actionURLajx.setParameter("mvcPath", "/ase/bankcrdb_action");
+	actionURLajx.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
 	actionURLajx.setParameter("CMD", "ajaxcallaction");	
 
 	boolean isAffiliate = false;
