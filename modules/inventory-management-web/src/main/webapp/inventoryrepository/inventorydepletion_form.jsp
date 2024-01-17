@@ -87,73 +87,77 @@
 </script>
 
 
+ 
+
+<div class="card">
 <form id="alepo-inventoryDepletionThreshold-fm"
 	name="alepo-inventoryDepletionThreshold-fm"
 	action="${createURL}" method="POST">
-	<fieldset>
-
-		 <input
+	<h4 class="alepo-card-header generic-text-color">
+		<alepo-core:message key="INVENTORY_Depletion_Threshold_CONFIG" />
+	</h4>
+	<div class="alepo-card-body">
+		<input
 			type="hidden" name="affiliateIndex" value="${affiliateIndex}" />
-		<table class="taglib-search-iterator">
-			<fieldset style="width: 100%">
-				<legend>
-					<alepo-core:message key="INVENTORY_Depletion_Threshold_CONFIG" />
-				</legend>
-				<alepo-core:tr>
-					<alepo-core:td colspan="4">
-						<table border="1">
-							<thead>
-								<tr class="portlet-section-header results-header">
-									<th align="center" width="30%"><label> <alepo-core:message
+		<div class="taglib-search-iterator row px-4">
+			<div class="col-md-6 pb-2">
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div colspan="4" class="row">
+						<div border="1" class="row px-4">
+							<div>
+								<div class="portlet-section-header results-header col-md-6 pb-2">
+									<div align="center" class="row"><label> <alepo-core:message
 												key="INVENTORY_TYPE"
 												dependson="inventoryTypeIndex" />
-									</label></th>
-									<th align="center" width="30%"><label> <alepo-core:message
+									</label></div>
+									<div align="center" class="row"><label> <alepo-core:message
 												key="THRESHOLD" dependson="depletionAlertThreshold" />
-									</label></th>
-									<th align="center" width="30%"> <!--<input type="checkbox" class="checkbox" id="head" onChange/>-->
+									</label></div>
+									<div align="center" class="row"> <!--<input type="checkbox" class="checkbox" id="head" onChange/>-->
 										Edit
-									</th>
+									</div>
 
-								</tr>
-							</thead>
-							<tbody>
+								</div>
+							</div>
+							<div>
 								<%for(Object object:inventoryTypeList)
 							 {
 								InventoryType inventoryType=(InventoryType)object;
 							%>
-								<alepo-core:tr dependson="depletionAlertThreshold">
-									<alepo-core:td width="30%">
+								<alepo-core:div dependson="depletionAlertThreshold" class="col-md-6 pb-2">
+									<alepo-core:div class="row">
 										<label> <%=inventoryType.getInventoryTypeName()%>
 										</label>
-									</alepo-core:td>
+									</alepo-core:div>
 									<input type="hidden" class="number changeall inventoryTypeIndex textmodify<%=index%>" name="inventoryTypeIndex" min="0"
 										maxlength="11"
 										value="<%=inventoryType.getInventoryTypeIndex()%>"
 										/>
-									<alepo-core:td width="30%">
+									<alepo-core:div class="row">
 										<input class="number changeall depletionAlertThreshold textmodify<%=index%>" type="text" name="depletionAlertThreshold" min="0"
 											maxlength="11"
 											value="<%= affliateInventoryTypeMap.containsKey(inventoryType.getInventoryTypeIndex())?affliateInventoryTypeMap.get(inventoryType.getInventoryTypeIndex()):0%>"
-											 style="width: 80%;"/>
-									</alepo-core:td>
-									<alepo-core:td width="30%">
+											 />
+									</alepo-core:div>
+									<alepo-core:div class="row">
 									<input type="checkbox" class="changeall check modify<%=index%>" id="modify<%=index%>"/>
-									</alepo-core:td>
-								</alepo-core:tr>
+									</alepo-core:div>
+								</alepo-core:div>
 								<%index++;%>
 								<%}%>
-							</tbody>
-						</table>
+							</div>
+						</div>
 						<br>
-						<alepo-core:div class="actions">
+						<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 							<alepo-core:submit id="save-button" languageKey="Save"
 								dependson="save" />
 								<input id="cancel-button" type="button" class="cancel"
 					value="<liferay-ui:message key="CANCEL" />" onClick="Liferay.Popup.close(this);" />
 						</alepo-core:div>
-					</alepo-core:td>
-				</alepo-core:tr>
-			</fieldset>
-		</table>
+					</alepo-core:div>
+				</alepo-core:div>
+			</div>
+		</div>
+	</div>
 </form>
+</div>

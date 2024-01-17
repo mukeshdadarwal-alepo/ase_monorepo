@@ -106,63 +106,53 @@ try{
 	}
 %>
 
-<form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >	
-	<fieldset style="display: block !important;">
-		<div class="flipbox">
-			<div   style="resize: vertical; height=150px; max-height:350px; overflow-y: auto; width: 400px">
-				<table  class="taglib-search-iterator"  border="2" style="width:70%">
-					<tr>
-						<th><label>Inventory Item</label></th>
-						<th><label>Serial Number</label></th>
-						<th><label>Cost</label></th>
-						<th><label>Tax</label></th>
-						<th><label>Discount</label></th>
-						<th><label>Item Total</label></th>
-					</tr>
-						<c:forEach items="${returnDetailList}" var="returnItem">
-							<tr>
-								<td>${returnItem.inventoryType.inventoryTypeName}</td>
-								<td>${returnItem.dispatchOrderDetail.serialNumber}</td>
-								<td><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.cost}</alepo-core:span></td>
-								<td><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.taxTotal}</alepo-core:span></td>
-								<td><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.discountTotal}</alepo-core:span></td>
-								<td><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.itemTotal}</alepo-core:span></td>
-								<input type="hidden" name="returnItem" value="${returnItem.dispatchOrderDetail.dispatchOrderDetailIndex}" checked/>
-							</tr>
-						</c:forEach>
-					<tr>
-						
-						<td  colspan="5"><label>Total: </td>
-						<td><label style="text-align: left" ><alepo-core:span currencyFormat="true" >${total}</alepo-core:span></td>
-						
-					<tr>
-				</table>			
-				<br>
-			<div>
-		</div>
-		</fieldset>
-		
-		<fieldset>
-		
-			<hr>
-			<table width="90%" class="taglib-search-iterator">
-				<tr>
-					<td><label>Remark<font color="red">*</font></label></td>
-					<td><textarea name="remark" id="remark"  maxchars="750" style="text-align: left" oninput="clearTheError(); "required></textarea>
-					<b id="remarkError" class="error" style="display: none;"><br>Field is required.</b></td>
-				</tr>
-			</table>
-			
-			<hr>
+ 
 
-			<div class="actions">
-				<alepo-core:submit class="return-button" languageKey="PROCESS_REFUND" onClick="return validateTheForm();" />
-				<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Liferay.Popup.close(this);" />
-			</div>
-		</fieldset>		
-			
-		
+<div class="card">
+<form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >	
+	<div class="alepo-card-body">
+		<div class="flipbox">
+			<div class="row px-4">
+				<div class="col-md-6 pb-2">
+					<div class="row">Inventory Item</div>
+					<div class="row">Serial Number</div>
+					<div class="row">Cost</div>
+					<div class="row">Tax</div>
+					<div class="row">Discount</div>
+					<div class="row">Item Total</div>
+				</div>
+				<c:forEach items="${returnDetailList}" var="returnItem">
+					<div class="col-md-6 pb-2">
+						<div class="row">${returnItem.inventoryType.inventoryTypeName}</div>
+						<div class="row">${returnItem.dispatchOrderDetail.serialNumber}</div>
+						<div class="row"><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.cost}</alepo-core:span></div>
+						<div class="row"><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.taxTotal}</alepo-core:span></div>
+						<div class="row"><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.discountTotal}</alepo-core:span></div>
+						<div class="row"><alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.itemTotal}</alepo-core:span></div>
+						<input type="hidden" name="returnItem" value="${returnItem.dispatchOrderDetail.dispatchOrderDetailIndex}" checked/>
+					</div>
+				</c:forEach>
+				<div class="col-md-6 pb-2">
+					<div class="row">Total: </div>
+					<div class="row"><label><alepo-core:span currencyFormat="true" >${total}</alepo-core:span></div>
+				<div>
+			</div>			
+			<br>
+		<div>
+	</div>
+	<div class="col-md-6 pb-2">
+		<div class="row"><label>Remark<font color="red">*</font></label></div>
+		<div class="row"><textarea name="remark" id="remark"  maxchars="750" oninput="clearTheError(); "required></textarea>
+		<b id="remarkError" class="error" style="display: none;"><br>Field is required.</b></div>
+	</div>
+	<hr>
+	<div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:submit class="return-button" languageKey="PROCESS_REFUND" onClick="return validateTheForm();" />
+		<alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Liferay.Popup.close(this);" />
+	</div>
+</div>		
 </form>
+</div>
 
 <%}catch(Exception e){%>
     <div class="alert alert-danger fade in alert-dismissable">

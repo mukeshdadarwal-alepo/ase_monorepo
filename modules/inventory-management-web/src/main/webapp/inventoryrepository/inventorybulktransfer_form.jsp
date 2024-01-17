@@ -169,96 +169,83 @@
 }
 </style>
 
-<form id="alepo-bulkinventorytransfer-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" enctype="multipart/form-data">
-	<liferay-ui:error exception="<%= AlepoRollBackException.class %>" message="policynotdefined" />
-	<fieldset>
-		<table class="taglib-search-iterator" width="100%">
-			
-				<alepo-core:tr >
-					<alepo-core:td  class="shift-right" colspan="2">
-						<label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>
-					</alepo-core:td>
-					<alepo-core:td colspan="2">
-					 <input type="file"   accept="txt" id="myFile" style="width: 200px;" name="<portlet:namespace/>dataFile" class="documentFile required"/>
-						<a href="#" id="viewTemplate" onclick="return showTemplate();" >View Template</a>
-					</alepo-core:td>
-				<alepo-core:td colspan="2">						
-				</alepo-core:td>
-			</alepo-core:tr>
-			
-				<alepo-core:tr>
-					<td colspan="6"><hr/></td>
-				</alepo-core:tr>
-				
-				<alepo-core:tr style="display:none;">
-					<alepo-core:td >
-						<label><alepo-core:message key="ISSUED_BY"/></label>
-					</alepo-core:td>
-					<alepo-core:td>
-						<input id="issuedBy" type="text" name="<portlet:namespace/>issuedBy" value='${issuedBy}'/>
-					</alepo-core:td>
-				</alepo-core:tr>
-				
-				<alepo-core:tr dependson="transferoption">
-					<alepo-core:td>
-						<label><alepo-core:message key="TRANSFER_OPTION"/></label>
-					</alepo-core:td>
-				</alepo-core:tr>
-				
-		<alepo-core:tr dependson="transferoption">
-				<alepo-core:td colspan="2">
-				</alepo-core:td>
-				<alepo-core:td colspan="2" >
-				<table class="taglib-search-iterator" width="100%">
-					<alepo-core:tr>
-					<alepo-core:td>
-					<input type="radio" name="<portlet:namespace/>modeType" id="twaive"  checked="checked" dependson="hierarchy" value="waivecharge" onchange="javascript:modifyParent();"/>
-					<label class="align-top"><alepo-core:message key="TRANSFER_WAIVE"  dependson="transferwaive"/></label>
-					</alepo-core:td>
-					
-					<alepo-core:td>	</alepo-core:td>
-					
-					<alepo-core:td>
-						<input type="radio" name="<portlet:namespace/>modeType" id="tnooverride" dependson="hierarchy" value="nooverride" onchange="javascript:modifyParent();" />
-						<label class="align-top"><alepo-core:message key="TRANSFER_NOOVERRIDE"  dependson="transfernooverride"/></label>
-					</alepo-core:td>
-					
-					<alepo-core:td></alepo-core:td>
-					
-					<alepo-core:td>
-						<input type="radio" name="<portlet:namespace/>modeType" id="toverride" dependson="transferoverride" value="override" onchange="javascript:modifyParent();"/>
-						<label class="align-top" ><alepo-core:message key="TRANSFER_OVERRIDE"  dependson="transferoverride"/></label>
-					</alepo-core:td>
-					
-					</alepo-core:tr>
-					</table>
-				  </alepo-core:td>	
-				  
-			</alepo-core:tr>
-				
-				<alepo-core:tr>
-				</alepo-core:tr>
-				
-				<alepo-core:tr>
-					<alepo-core:td	class="shift-right" >
-						<label><alepo-core:message key="COMMENT" /></label><font color="red">*</font>
-					</alepo-core:td>
-					<alepo-core:td colspan="3">	
-						<textarea id="TransferComment" name="<portlet:namespace/>comment" class="required" maxchars="1024" size="300"/></textarea>
-					</alepo-core:td>
-				</alepo-core:tr>
-		</table>
-		<br/>
-	     
-		 <%@ include file="inventoryTypeWiseCost.jsp"%>
-		 
-			<span id="processing">&nbsp;</span>
-			<hr/>
-			<br/>
-				<input id="bulk-transfer-submit" type="submit"
-					value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />">
-					<input id="cancel-button" type="button" class="cancel"
-					value="<liferay-ui:message key="CANCEL"/>" />
-	</fieldset>
-	
-</form>
+ 
+
+<div class="card">
+    <form id="alepo-bulkinventorytransfer-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" enctype="multipart/form-data">
+        <liferay-ui:error exception="<%= AlepoRollBackException.class %>" message="policynotdefined" />
+        <h4 class="alepo-card-header generic-text-color">
+            <div class="alepo-card-body">
+                <div class="taglib-search-iterator row px-4">
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="shift-right row">
+                            <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                            <input type="file" accept="txt" id="myFile" name="<portlet:namespace/>dataFile" class="documentFile required"/>
+                            <a href="#" id="viewTemplate" onclick="return showTemplate();">View Template</a>
+                        </alepo-core:div>
+                        <alepo-core:div class="row"></alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <div class="row"><hr/></div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2" style="display:none;">
+                        <alepo-core:div class="row">
+                            <label><alepo-core:message key="ISSUED_BY"/></label>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                            <input id="issuedBy" type="text" name="<portlet:namespace/>issuedBy" value='${issuedBy}'/>
+                        </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2" dependson="transferoption">
+                        <alepo-core:div class="row">
+                            <label><alepo-core:message key="TRANSFER_OPTION"/></label>
+                        </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2" dependson="transferoption">
+                        <alepo-core:div class="row"></alepo-core:div>
+                        <alepo-core:div class="row">
+                            <div class="taglib-search-iterator row px-4">
+                                <alepo-core:div class="col-md-6 pb-2">
+                                    <alepo-core:div class="row">
+                                        <input type="radio" name="<portlet:namespace/>modeType" id="twaive" checked="checked" dependson="hierarchy" value="waivecharge" onchange="javascript:modifyParent();"/>
+                                        <label class="align-top"><alepo-core:message key="TRANSFER_WAIVE" dependson="transferwaive"/></label>
+                                    </alepo-core:div>
+                                    <alepo-core:div class="row"></alepo-core:div>
+                                    <alepo-core:div class="row">
+                                        <input type="radio" name="<portlet:namespace/>modeType" id="tnooverride" dependson="hierarchy" value="nooverride" onchange="javascript:modifyParent();"/>
+                                        <label class="align-top"><alepo-core:message key="TRANSFER_NOOVERRIDE" dependson="transfernooverride"/></label>
+                                    </alepo-core:div>
+                                    <alepo-core:div class="row"></alepo-core:div>
+                                    <alepo-core:div class="row">
+                                        <input type="radio" name="<portlet:namespace/>modeType" id="toverride" dependson="transferoverride" value="override" onchange="javascript:modifyParent();"/>
+                                        <label class="align-top"><alepo-core:message key="TRANSFER_OVERRIDE" dependson="transferoverride"/></label>
+                                    </alepo-core:div>
+                                </alepo-core:div>
+                            </div>
+                        </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2"></alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="shift-right row">
+                            <label><alepo-core:message key="COMMENT" /></label><font color="red">*</font>
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                            <textarea id="TransferComment" name="<portlet:namespace/>comment" class="required" maxchars="1024" size="300"/></textarea>
+                        </alepo-core:div>
+                    </alepo-core:div>
+                </div>
+                <br/>
+                <%@ include file="inventoryTypeWiseCost.jsp"%>
+                <span id="processing">&nbsp;</span>
+                <hr/>
+                <br/>
+                <div class="actions alepo-card-footer p-3 mx-2">
+                    <input id="bulk-transfer-submit" type="submit" value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />">
+                    <input id="cancel-button" type="button" class="cancel" value="<liferay-ui:message key="CANCEL"/>" />
+                </div>
+            </div>
+        </h4>
+    </form>
+</div>

@@ -337,32 +337,33 @@
 </script>
 
 <div id="accordion">
-<form id="alepo-inventoryTypeConfig-fm" name="alepo-inventoryTypeConfig-fm" action="<%=actionURL%>" method="POST">
-	
-    <fieldset>
-        <legend>
-            <alepo-core:message key="INVENTORY_TYPE_CONFIG" />
-        </legend>
-        <c:set var="inventoryTypeIndex" scope="request" value="${inventoryTypeConfig.inventoryTypeIndex }"/>
-		<c:set var="discountPolicyIndex" scope="request" value="${inventoryTypeConfig.discountPolicyIndex }"/>	
-		<input type="hidden" name="globalTaxPolicyIndex" id="globalTaxPolicyIndex" value=""  />
-		<input type="hidden" name="stateTaxPolicyIndex" id="stateTaxPolicyIndex" value="" />		
-		<h5 class="portlet-msg-accordian" ><a href="#"><liferay-ui:message key="GENERAL"/>	</a></h5>
-		<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="inventorytypetaxdiscount_general.jsp" /></div>
-		<% if(isShowable("TAXPOLICY")){ %>						
-		<h5 class="portlet-msg-accordian" ><a href="#"><liferay-ui:message key="TAX_POLICY"/></a></h5>
-		<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="inventorytypetaxdiscount_taxpolicy.jsp" /></div>
-		<% } %>
-		<!--<c:set var="stateTaxPolicyIndex" scope="request" value="${inventoryTypeConfig.stateTaxPolicyIndex }"/>-->
-		<input type="hidden" name="configIndex" value="${inventoryTypeConfig.configIndex}"/>
-		<input type="hidden" name="uniqueCheckColumns" value="inventoryTypeIndex"/>
 
-		<alepo-core:div class="actions"><%if(recordId == 0L){ %>
-			<alepo-core:submit id="save-button" languageKey="Save" dependson="invSalesConfigSaveButton" onclick="return validateUniqueLocation()"/>
-			<input name="reset-button" id="reset-button" type="reset" /><%}else{ %>
-			<alepo-core:submit id="save-button" languageKey="UPDATE" dependson="invSalesConfigUpdateButton" onclick="return validateUniqueLocation()"/><%} %>
-			<alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" onclick="goInventoryConfigListPage()" />
-		</alepo-core:div>
-	</fieldset>
-</form>
+         <div class="card">
+    <form id="alepo-inventoryTypeConfig-fm" name="alepo-inventoryTypeConfig-fm" action="<%=actionURL%>" method="POST">
+        <h4 class="alepo-card-header generic-text-color">
+            <alepo-core:message key="INVENTORY_TYPE_CONFIG" />
+        </h4>
+        <div class="alepo-card-body">
+            <c:set var="inventoryTypeIndex" scope="request" value="${inventoryTypeConfig.inventoryTypeIndex }"/>
+            <c:set var="discountPolicyIndex" scope="request" value="${inventoryTypeConfig.discountPolicyIndex }"/>	
+            <input type="hidden" name="globalTaxPolicyIndex" id="globalTaxPolicyIndex" value=""  />
+            <input type="hidden" name="stateTaxPolicyIndex" id="stateTaxPolicyIndex" value="" />		
+            <h5 class="portlet-msg-accordian" ><a href="#"><liferay-ui:message key="GENERAL"/>	</a></h5>
+            <div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="inventorytypetaxdiscount_general.jsp" /></div>
+            <% if(isShowable("TAXPOLICY")){ %>						
+            <h5 class="portlet-msg-accordian" ><a href="#"><liferay-ui:message key="TAX_POLICY"/></a></h5>
+            <div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="inventorytypetaxdiscount_taxpolicy.jsp" /></div>
+            <% } %>
+            <!--<c:set var="stateTaxPolicyIndex" scope="request" value="${inventoryTypeConfig.stateTaxPolicyIndex }"/>-->
+            <input type="hidden" name="configIndex" value="${inventoryTypeConfig.configIndex}"/>
+            <input type="hidden" name="uniqueCheckColumns" value="inventoryTypeIndex"/>
+        </div>
+        <alepo-core:div class="actions alepo-card-footer p-3 mx-2"><%if(recordId == 0L){ %>
+            <alepo-core:submit id="save-button" languageKey="Save" dependson="invSalesConfigSaveButton" onclick="return validateUniqueLocation()"/>
+            <input name="reset-button" id="reset-button" type="reset" /><%}else{ %>
+            <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="invSalesConfigUpdateButton" onclick="return validateUniqueLocation()"/><%} %>
+            <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" onclick="goInventoryConfigListPage()" />
+        </alepo-core:div>
+    </form>
+</div>
 </div>

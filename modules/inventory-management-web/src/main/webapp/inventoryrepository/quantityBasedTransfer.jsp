@@ -277,68 +277,75 @@ input[type="number"]{
 
 </style>
 <div id="quantityBasedInventoryTransferView">
-<form id="quantityBasedInventoryTransfer" >
-	<table class="taglib-search-iterator" width="100%"  >
-		<tr>
-			<td>
-			   <br>
-				<table id="transferCriteriaTable" class="taglib-search-iterator" width="100%">
-					<tr align="left" class="row_identifier filterRow searchForm">
-						<td>
-							<span><liferay-ui:message key="INVENTORY_TYPE" /></span><font color="red">*</font><br/>
-							<select  onchange="getAvailableInventories(identifier)"  class="inventorytypeNameSelect required"  id="inventorytypename_identifier" >
-								<option value="">Please Select</option>
-								<%	List<InventoryType> inventoryTypeList =  (InventoryTypeLocalServiceUtil.getInventoryTypes(0, InventoryTypeLocalServiceUtil.getInventoryTypesCount())); 
-									if(inventoryTypeList.size() > 0){
-									for(InventoryType obj : inventoryTypeList){	
-								%>
-									<option value="<%=obj.getInventoryTypeName() %>"> <%=obj.getInventoryTypeName() %>  </option>
-								<%}} %>
-							</select>
-						</td>
-						<td></td>
-						<td>
-							<span><liferay-ui:message key="Batch" /></span><br/>
-							<input type="text" class="modalInput" placeholder="Batch No" onchange="getAvailableInventories(identifier)" id="BatchNo_identifier">													
-						</td>
-						<td></td>
-						<td>
-							<span><liferay-ui:message key="SerialNumber" /></span><br/>
-							<input type="number" placeholder="From"	onchange="getAvailableInventories(identifier)" id="SerialNumberFrom_identifier">						
-							<input type="number" placeholder="To" onchange="getAvailableInventories(identifier)" id="SerialNumberTo_identifier" >
-						</td>						
-							<input type="hidden" id="inventoryIndexValues_identifier" value="" >
-							<input type="hidden" id="isAutoAccept_identifier" value="" >
-						<td></td>	
-						<td>
-							<span><liferay-ui:message key="Available Quantity" /></span><br/>
-							<span id="AvailableQuantity_identifier">0</span> 
-						</td>
-						<td></td>
-						<td>
-							<span><liferay-ui:message key="Transfer Quantity" /></span><font color="red">*</font><br/>
-							<input class="required" type="number" onchange="validateQuantity(identifier)" placeholder="Quantity"	value="" id="TransferQuantity_identifier">
-							
-						</td>
-						<td></td>
-						<td style="padding-top: 17px;">
-							<img src='/wintersky-theme/images/ase/plus.png' id='buttonAddNewRow_identifier' value="identifier" onclick='addNewRow(this)' />
-							<img src='/wintersky-theme/images/ase/minus.png' id='buttonRemoveOption_identifier' onclick='removeNewRow(this)'  value="identifier" />
-						</td>
-						<td></td>						
-					</tr>
-					<tr class="row_identifier"></tr>
-			 </table>
-			</td>
-		</tr>
-		<tr> 
-		    <td>
-			     <input id="QuantityBased-transfer-button" type="submit"   value="Proceed" />				 
-			 </td>
-		</tr>
-	</table>
-	<br />	
-</form>
+ 
+
+<div class="card">
+    <form id="quantityBasedInventoryTransfer">
+        <div class="alepo-card-body">
+            <div class="row px-4 taglib-search-iterator">
+                <div class="col-md-6 pb-2">
+                    <div class="row">
+                        <br>
+                        <div id="transferCriteriaTable" class="row px-4 taglib-search-iterator">
+                            <div align="left" class="col-md-6 pb-2 row_identifier filterRow searchForm">
+                                <div class="row">
+                                    <span><liferay-ui:message key="INVENTORY_TYPE" /></span><font color="red">*</font><br/>
+                                    <select onchange="getAvailableInventories(identifier)" class="inventorytypeNameSelect required" id="inventorytypename_identifier">
+                                        <option value="">Please Select</option>
+                                        <%	List<InventoryType> inventoryTypeList =  (InventoryTypeLocalServiceUtil.getInventoryTypes(0, InventoryTypeLocalServiceUtil.getInventoryTypesCount())); 
+                                            if(inventoryTypeList.size() > 0){
+                                            for(InventoryType obj : inventoryTypeList){	
+                                        %>
+                                            <option value="<%=obj.getInventoryTypeName() %>"> <%=obj.getInventoryTypeName() %>  </option>
+                                        <%}} %>
+                                    </select>
+                                </div>
+                                <div class="row"></div>
+                                <div class="row">
+                                    <span><liferay-ui:message key="Batch" /></span><br/>
+                                    <input type="text" class="modalInput" placeholder="Batch No" onchange="getAvailableInventories(identifier)" id="BatchNo_identifier">													
+                                </div>
+                                <div class="row"></div>
+                                <div class="row">
+                                    <span><liferay-ui:message key="SerialNumber" /></span><br/>
+                                    <input type="number" placeholder="From"	onchange="getAvailableInventories(identifier)" id="SerialNumberFrom_identifier">						
+                                    <input type="number" placeholder="To" onchange="getAvailableInventories(identifier)" id="SerialNumberTo_identifier" >
+                                </div>						
+                                <input type="hidden" id="inventoryIndexValues_identifier" value="" >
+                                <input type="hidden" id="isAutoAccept_identifier" value="" >
+                                <div class="row"></div>	
+                                <div class="row">
+                                    <span><liferay-ui:message key="Available Quantity" /></span><br/>
+                                    <span id="AvailableQuantity_identifier">0</span> 
+                                </div>
+                                <div class="row"></div>
+                                <div class="row">
+                                    <span><liferay-ui:message key="Transfer Quantity" /></span><font color="red">*</font><br/>
+                                    <input class="required" type="number" onchange="validateQuantity(identifier)" placeholder="Quantity"	value="" id="TransferQuantity_identifier">
+                                    
+                                </div>
+                                <div class="row"></div>
+                                <div class="row" style="padding-top: 17px;">
+                                    <img src='/wintersky-theme/images/ase/plus.png' id='buttonAddNewRow_identifier' value="identifier" onclick='addNewRow(this)' />
+                                    <img src='/wintersky-theme/images/ase/minus.png' id='buttonRemoveOption_identifier' onclick='removeNewRow(this)'  value="identifier" />
+                                </div>
+                                <div class="row"></div>						
+                            </div>
+                            <div class="col-md-6 pb-2 row_identifier"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 pb-2"> 
+                    <div class="row">
+                        <input id="QuantityBased-transfer-button" type="submit" value="Proceed" />				 
+                    </div>
+                </div>
+            </div>
+            <br />	
+        </div>
+        <div class="actions alepo-card-footer p-3 mx-2"></div>
+    </form>
+</div>
 </div>
 <div>
 	<div id="InventoryTransferView"></div>
