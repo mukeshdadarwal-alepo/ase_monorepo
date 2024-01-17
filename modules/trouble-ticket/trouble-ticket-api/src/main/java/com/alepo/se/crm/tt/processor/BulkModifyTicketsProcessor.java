@@ -18,7 +18,8 @@ import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -37,7 +38,8 @@ import java.util.Set;
 import org.apache.commons.lang.StringUtils;
 
 
-public class BulkModifyTicketsProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(BulkModifyTicketsProcessor.class);

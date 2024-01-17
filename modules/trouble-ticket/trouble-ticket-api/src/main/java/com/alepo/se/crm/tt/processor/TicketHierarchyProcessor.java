@@ -11,7 +11,8 @@ import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.persistence.TicketHierarchyUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -33,7 +34,8 @@ import org.json.simple.parser.ParseException;
 import org.springframework.util.CollectionUtils;
 
 
-public class TicketHierarchyProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class TicketHierarchyProcessor extends RequestProcessorAbstract
 {
 
     private final static Log logger = LogFactoryUtil.getLog(TicketHierarchyProcessor.class);
