@@ -1,5 +1,5 @@
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -123,7 +123,7 @@
                         <alepo-core:input name="transferTo" class="required" id="affiliateIndex" style="width:175px;">						
                         </alepo-core:input>
                         <input id="affiliate-assign-search" class="search-button" type="button" value="&nbsp;"
-                        onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>');">
+                        onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<%=affListURL%>');">
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">

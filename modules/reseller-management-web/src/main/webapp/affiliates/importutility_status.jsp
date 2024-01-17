@@ -11,7 +11,6 @@
    
    BatchImportLogs batchImportStatusObj = BatchImportLogsLocalServiceUtil.getBatchImportLogs(logindex);
    String strutsPath = "/ase/affiliates_view"; 
-   actionURL.setParameter("mvcPath",""); //TODO :Check and add for mvcPath
    actionURL.setParameter("CMD", "getImportStatus");   
    
    String pushVariables = "appFilter=table.BatchImportedRecords.BatchImportLogIndex:"+batchImportStatusObj.getBatchImportLogIndex();
@@ -93,27 +92,7 @@
          </fieldset>
      <div style="clear:both"></div>
    
-<alepo-datatable:datatable tableIdentifier="<%=tableIdentifier %>"
-   datatableColumns="
-   table.BatchImportedRecords.RecordIndex,
-   table.BatchImportedRecords.ErrorCode,
-   table.BatchImportedRecords.ErrorMessage,	
-   table.BatchImportedRecords.RecordData"	
-   languageKeyPrefix="BATCHIMPORTROWS"
-   addUpdateWithPopup="false"
-   aaSorting="[[ 0, 'desc' ]]"	
-   addVisible="false"
-   pushVariables="<%=pushVariables %>"
-   entityClass="<%=BatchImportedRecords.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-   queryId="importlogs.recordslist"	
-   >
-   <fnrender columnIndex="1">
-      return row[1];
-   </fnrender>
-</alepo-datatable:datatable>
+YOUR_PLACEHOLDER_VALUE
 <script>
    jQuery(document).ready(function() {		
 	 <% if(batchImportStatusObj.getStatus() == 1){ %>		 	
@@ -165,4 +144,4 @@
 	    }
 	  }
 	  
-</script> 
+</script>

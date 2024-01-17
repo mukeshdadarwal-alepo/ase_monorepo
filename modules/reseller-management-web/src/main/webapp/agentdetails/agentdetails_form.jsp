@@ -24,24 +24,7 @@
 
 <%@ include file="../init.jsp" %>
 
-<style type="text/css">
-	#alepo-agentdetails-fm input[type="text"],input[type="password"] {
-		width: 185px;
-	}
-	#alepo-agentdetails-fm textarea 
-	{
-	    height: 30px;
-		width: 185px;
-	    min-width: 80px;
-	}
-	#alepo-agentdetails-fm select {
-	 min-width: 192px;
-	 width: 185px;
-	 max-width: 192px;
-	}
-	.multiSelectOptions LABEL {
-    text-align: left;
-</style>
+
 
 
 <%	
@@ -210,7 +193,7 @@
 	
 	renderURL.setParameter("mvcPath", "/agentdetails/agentdetails_changepassword_form.jsp");
 	renderURL.setParameter("CMD","changepassword");
-	renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURL.setWindowState(LiferayWindowState.POP_UP);
 	renderURL.setParameter("p_u_i_d",selectedUser.getUserId()+"");
 %>
 
@@ -267,7 +250,7 @@
                                     <label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
                                 </alepo-core:div>
                                 <alepo-core:div class="row">
-                                    <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL %>');return false;">
+                                    <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>', '<%=renderURL %>');return false;">
                                         <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                                     </a>
                                 </alepo-core:div>
@@ -860,14 +843,3 @@ function resetFormLater(){
 		}
 	}
 </script>
-<style type="text/css">
-	#otpmethodnotification .portlet-msg-success,#ipbidningmethodnotification .portlet-msg-success{
-		background:#D9EDF7;
-		border-color:#BCE8F1;
-		color:#336699;
-		padding:6px;
-	}
-	.floatleftdiv{
-		float:left;		
-	}
-</style>

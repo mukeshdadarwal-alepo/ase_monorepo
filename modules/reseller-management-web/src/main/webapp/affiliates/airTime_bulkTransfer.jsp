@@ -1,4 +1,4 @@
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -49,7 +49,7 @@ $ = jQuery = oldJQuery;
 	actionURL.setParameter("overrideValue",overrideValue);
 	actionURL.setParameter("ENTITY",Affiliates.class.getName());
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-   renderURL3.setWindowState(LiferayWindowState.EXCLUSIVE);
+   renderURL3.setWindowState(LiferayWindowState.POP_UP);
    renderURL3.setParameter("CMD", "status"); 	  	
 			
 %>
@@ -64,7 +64,7 @@ jQuery(document).ready(function() {
 
 	
 function showTemplate(){
-					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=templateURL%>&templateName=AirTimeTransfer');
+					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>', '<%=templateURL%>&templateName=AirTimeTransfer');
 					return false;
 }
 function viewStatusInfo(entityData){	
