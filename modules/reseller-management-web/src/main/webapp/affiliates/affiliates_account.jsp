@@ -302,10 +302,10 @@
 				makeAjaxSubmit('alepo-affiliates-fm', false, true);
 		<%	}	%>
 		
-<%-- 		<%if(ispAffiliate==null){%> --%>
-<%-- 			 $('#affiliateName').val('<%=ispName%>'); --%>
- 			 $('#affiliateName').attr('readonly','readonly');
-<%-- 	    <%}%> --%>
+		<%if(ispAffiliate==null){%>
+			 $('#affiliateName').val('<%=ispName%>');
+			 $('#affiliateName').attr('readonly','readonly');
+	    <%}%>
 		
 			 $("#partnerType").change(function(){
 				 populateSubtypes("");
