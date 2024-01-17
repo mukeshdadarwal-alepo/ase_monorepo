@@ -16,7 +16,8 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
 import com.liferay.petra.string.StringPool;
@@ -63,7 +64,8 @@ import org.apache.commons.lang.math.NumberUtils;
  * 
  * @author Hussain Rana & ratnesh.sachan
  */
-public class SystemUserProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SystemUserProcessor extends RequestProcessorAbstract
 {
 
     private static Log _logger = LogFactoryUtil.getLog(SystemUserProcessor.class);

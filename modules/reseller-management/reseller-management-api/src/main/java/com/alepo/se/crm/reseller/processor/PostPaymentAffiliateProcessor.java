@@ -12,7 +12,8 @@ import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -25,7 +26,8 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.DecimalFormat;
 
-public class PostPaymentAffiliateProcessor extends RequestProcessor {
+@Component(service = RequestProcessorAbstract.class)
+public class PostPaymentAffiliateProcessor extends RequestProcessorAbstract {
 
 	private static Log logger = LogFactoryUtil.getLog(PostPaymentAffiliateProcessor.class);
 	protected DecimalFormat df = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));

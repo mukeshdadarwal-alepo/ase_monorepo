@@ -13,7 +13,8 @@ import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -28,7 +29,8 @@ import org.apache.commons.lang.StringUtils;
  * The class AffiliateHierarchyProcessor extends the generic entity processor to perform functional operations on stream of elements associated with
  * the type "affiliates".
  */
-public class AffiliateHierarchyProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger = LogFactoryUtil.getLog(AffiliateHierarchyProcessor.class);

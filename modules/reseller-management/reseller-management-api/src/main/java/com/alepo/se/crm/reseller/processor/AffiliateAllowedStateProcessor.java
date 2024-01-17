@@ -4,7 +4,8 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -14,7 +15,8 @@ import org.apache.commons.lang.StringUtils;
  * AffiliateAllowedStateProcessor rollback's the transaction if the affiliate's current state is not in allowed states passed as an arguments
  *
  */
-public class AffiliateAllowedStateProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class AffiliateAllowedStateProcessor extends RequestProcessorAbstract
 {
 
     public AffiliateAllowedStateProcessor(String configurationParam) throws AlepoCustomException

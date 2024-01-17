@@ -6,7 +6,8 @@ import com.alepo.se.extension.keycloak.KeycloakUtil;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.model.CompanyConstants;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
@@ -15,7 +16,8 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
 
-public class UpdateSystemUserPasswordProcessor extends RequestProcessor {
+@Component(service = RequestProcessorAbstract.class)
+public class UpdateSystemUserPasswordProcessor extends RequestProcessorAbstract {
 
 	public UpdateSystemUserPasswordProcessor()
 			throws AlepoCustomException {
