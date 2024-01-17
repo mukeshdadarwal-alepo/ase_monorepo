@@ -183,7 +183,7 @@
     
     PortletURL viewTransferredInvoicesURL = new PortletURLImpl(request, "transferredinvoices_WAR_billing5231", LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"transferredinvoices_WAR_billing5231"), PortletRequest.RENDER_PHASE);
     viewTransferredInvoicesURL.setWindowState(LiferayWindowState.POP_UP);
-    viewTransferredInvoicesURL.setParameter("mvcPath", "/ase/transferredinvoices_action");
+    viewTransferredInvoicesURL.setParameter("mvcPath", "/transferredInvoices/transferredinvoices_view.jsp");
     viewTransferredInvoicesURL.setParameter("userId",subscriberObj.getSubscriberId());
     viewTransferredInvoicesURL.setParameter("from360", "true");
     viewTransferredInvoicesURL.setParameter("CMD", "view");

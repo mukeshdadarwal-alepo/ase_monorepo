@@ -55,7 +55,7 @@
 
 		PortletURL viewInvoiceURL = new PortletURLImpl(request, pName, plidValInv, PortletRequest.RENDER_PHASE);
 		viewInvoiceURL.setWindowState(LiferayWindowState.POP_UP);
-		viewInvoiceURL.setParameter("mvcPath", "/ase/viewinvoice_view");
+		viewInvoiceURL.setParameter("mvcPath", "/viewinvoice/view.jsp");
 		viewInvoiceURL.setParameter("userId", subscriber.getSubscriberId());
 		viewInvoiceURL.setParameter("userType", "1");
 		viewInvoiceURL.setParameter("from360", "from360");

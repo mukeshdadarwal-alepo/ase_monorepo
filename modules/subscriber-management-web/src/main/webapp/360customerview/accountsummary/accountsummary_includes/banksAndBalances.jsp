@@ -124,7 +124,7 @@
 	
 	PortletURL viewInvoiceURL = new PortletURLImpl(request, pName1, plidValInv, PortletRequest.RENDER_PHASE);
 	viewInvoiceURL.setWindowState(LiferayWindowState.POP_UP);
-	viewInvoiceURL.setParameter("mvcPath", "/ase/viewinvoice_view");
+	viewInvoiceURL.setParameter("mvcPath", "/viewinvoice/view.jsp");
 	viewInvoiceURL.setParameter("userId",userId);
 	viewInvoiceURL.setParameter("userType","1");
 	viewInvoiceURL.setParameter("from360", "from360");
@@ -210,7 +210,7 @@
 		urledit.setPortletId('useraccumulatedays_WAR_billing5231');
 		urledit.setParameter("CMD","form");
 		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/ase/useraccumulatedays_action");
+		urledit.setParameter("mvcPath", "/useraccumulatedays/useraccumulatedays_form.jsp");
 		urledit.setParameter("ENTITY",'<%=UserAccumulateDays.class.getName()%>');
 		urledit.setParameter("userId","<%=userId%>");
 		urledit.setParameter("bankName",bankName);
@@ -227,7 +227,7 @@
 		urledit.setPortletId('useraccumulatedays_WAR_billing5231');
 		urledit.setParameter("CMD","view");
 		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/ase/useraccumulatedays_action");
+		urledit.setParameter("mvcPath", "/useraccumulatedays/useraccumulatedays_form.jsp");
 		urledit.setParameter("ENTITY",'<%=UserAccumulateDays.class.getName()%>');
 		urledit.setParameter("userId","<%=userId%>");
 		urledit.setParameter("bankName",bankName);
