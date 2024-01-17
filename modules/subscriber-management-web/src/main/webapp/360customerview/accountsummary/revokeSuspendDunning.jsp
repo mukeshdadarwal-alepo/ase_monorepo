@@ -84,70 +84,73 @@ jQuery(document).ready(function() {
 </script>
 <fieldset>
 
-<form id="alepo-revokeSuspendDunning-fm" name="<portlet:namespace/>fm"
-	action="<%=actionURL%>" method="POST">
-	<label style="padding-bottom: 3px;display: inline;" id="displayError" generated="true" class="error manualCheck" />
+ 
+
+<div class="card">
+<h4 class="alepo-card-header generic-text-color">Dunning</h4>
+<div class="alepo-card-body">
+<form id="alepo-revokeSuspendDunning-fm" name="fm" action="<%=actionURL%>" method="POST">
+	<label id="displayError" generated="true" class="error manualCheck" />
 	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-	<table class="taglib-search-iterator" width="90%">
-		<tr valign="top">
-			<td>
-				<table class="taglib-search-iterator">
-					<alepo-core:tr  dependson="revokeDunning">					
-						<alepo-core:td width="5%">
-							<label style="padding-bottom: 3px;">
+	<div class="taglib-search-iterator row px-4">
+		<div class="col-md-6 pb-2">
+			<div class="row">
+				<div class="taglib-search-iterator row px-4">
+					<alepo-core:div dependson="revokeDunning" class="col-md-6 pb-2">					
+						<alepo-core:div class="row">
+							<label>
 								<alepo-core:check id="revokeDunning" name="revokeDunning" checked="true"  />
 							</label>
-						</alepo-core:td>
-						<alepo-core:td>
-							<label style="text-align:left">
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<label>
 								<alepo-core:message key="REVOKE_DUNNING" />
 							</label>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr  dependson="suspendDunning">
-						<alepo-core:td width="5%">
-							<label style="padding-bottom: 3px;">
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div dependson="suspendDunning" class="col-md-6 pb-2">
+						<alepo-core:div class="row">
+							<label>
 								<alepo-core:check id="suspendDunning" name="suspendDunning" checked="true" onclick="enableSuspendTill()" class="dp-disabled" />
 							</label>
-						</alepo-core:td>
-						<alepo-core:td >
-							<label style="text-align:left">
+						</alepo-core:div>
+						<alepo-core:div class="row" >
+							<label>
 								<alepo-core:message key="SUSPEND_DUNNING" />
 							</label>
-						</alepo-core:td>
+						</alepo-core:div>
 						
-					</alepo-core:tr>
-				</table>
-				<table class="taglib-search-iterator" width="90%">
-					<alepo-core:tr  >		
-						<alepo-core:td dependson="suspendTill" >
-							<label style="text-align:left"><liferay-ui:message key="SUSPEND_TILL"/></label>
-						</alepo-core:td>
-						<alepo-core:td >
+					</alepo-core:div>
+				</div>
+				<div class="taglib-search-iterator row px-4">
+					<alepo-core:div class="col-md-6 pb-2">		
+						<alepo-core:div dependson="suspendTill" class="row" >
+							<label><liferay-ui:message key="SUSPEND_TILL"/></label>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:input name="suspendTillDate" id="suspendDate"
 								readonly="readonly" class="search sqlDate datePicker notPastDate" />
-						</alepo-core:td>
-					</alepo-core:tr>
+						</alepo-core:div>
+					</alepo-core:div>
 									
-					<alepo-core:tr>
-						<alepo-core:td dependson="comment">
-							<label style="text-align:left"><liferay-ui:message key="Comment" /></label>
-						</alepo-core:td>
-						<alepo-core:td>
-							<textarea name="<portlet:namespace/>operationComment" id="comment" maxchars="750"></textarea
-						</alepo-core:td>
-					</alepo-core:tr>
-				</table>
-			</td>
-		</tr>
-	</table>
-	<br>
-	<hr>
-	<br>
-	<div class="actions"> 
-			
-			<input id="update-button" type="submit" value="<liferay-ui:message key="SUBMIT"/>" onclick="return validateForm()">		
-			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div dependson="comment" class="row">
+							<label><liferay-ui:message key="Comment" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<textarea name="operationComment" id="comment" maxchars="750"></textarea
+						</alepo-core:div>
+					</alepo-core:div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="actions alepo-card-footer p-3 mx-2"> 
+		<input id="update-button" type="submit" value="<liferay-ui:message key="SUBMIT"/>" onclick="return validateForm()">		
+		<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
 	</div>
 </form>
+</div>
+</div>
 </fieldset>

@@ -50,7 +50,11 @@ function onSuccessExecute(data){
 <legend><label>
 	<liferay-ui:message key="Purchase Services" /></label>
 </legend>
-<form id="alepo-addonservices-fm" name="<portlet:namespace/>fm"	action="<%=purchaseServiceURL%>" method="POST">
+
+
+<div class="card">
+<form id="alepo-addonservices-fm" name="<portlet:namespace/>fm" action="<%=purchaseServiceURL%>" method="POST">
+<div class="alepo-card-body">
 	<div>
 	<%if (subscriber.getState().equals(SubscriberState.UNAPPROVED) ){%>
 			<liferay-ui:message key="USER_NOT_APPROVED_MESSAGE" />
@@ -61,14 +65,15 @@ function onSuccessExecute(data){
 	<%}%>
 	</div>
 	<%@ include file="addonservices_content_purchase.jsp"%>
-	
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+</div>	
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0 p-3 mx-2">
 		<% if (subscriber.getState().equals(SubscriberState.ACTIVE)) { %>
 		<input class="update-button" type="submit" value="<liferay-ui:message key="PURCHASE" />">
 		<% } %>
 		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
 	</div>
 </form>
+</div>
 </alepo-core:div>
 <%}catch(Exception e){
 	e.printStackTrace();

@@ -350,65 +350,67 @@
 </script>
 
 <fieldset>
-	<form id="alepo-terminateContract-fm" name="<portlet:namespace/>fm" action="<%=terminateContractURL%>" method="POST">
-		<input type='hidden' value='0' name='terminateFeesToBePaid' id="terminateFeesToBePaid" />
-		<table style="width:100%" class="taglib-search-iterator">
-			<alepo-core:tr>
-				<alepo-core:td valign="top">
-					<alepo-core:div class="taglib-search-iterator" dependson="terminationMSG" style="margin-left:10px;">
-						<br/>
-						<label style='text-align:left;'>
-							<liferay-ui:message key="YOU_HAVE_SUBSCRIBED_TO_A_CONTRATUAL_PLAN"/>&nbsp;"${contractName}"&nbsp;
-							<liferay-ui:message key="FROM"/>&nbsp;${contractFromDate}
-							<liferay-ui:message key="TO"/>&nbsp;${contractToDate}.
-							<br/>
-							<liferay-ui:message key="TERMINATION_REMAINING_MONTH"/>&nbsp;${remainingMonths}&nbsp;<liferay-ui:message key="MONTHS"/>!
-						</label>
-					</alepo-core:div>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td valign="top" style='text-align:left;'>
-					<alepo-core:div class="taglib-search-iterator" dependson="terminationMSG" style="margin-left:10px;">
-						<liferay-ui:message key="THE_EARLY_TERMINATION_FEE_TOBE_PAID"/>&nbsp;
-						<span style="font-weight:BOLD;font-size:14px;color:red;">${currencySymbolTC}&nbsp;</span>
-						<span class="feeToPaid" id="feesToBePaid" style="font-weight:BOLD;font-size:14px;color:red;">0</span>
-					</alepo-core:div>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-		<br/>
-		<fieldset class="ui-accordion-header" style="padding-bottom: 5px">
-			<legend><alepo-core:message key="CURRENT_CONTRACT_DETAILS" /></legend>
-			<table class="taglib-search-iterator" style="width:90%">
-				<tbody id="terminateFeeListConfiguration">
-				</tbody>
-			</table>
-		</fieldset>
-		<br/>
-		<fieldset class="ui-accordion-header" style="padding-bottom: 5px">
-			<legend><alepo-core:message key="REVISED_FEE_FOR_THE" />&nbsp;${subscriberPlanName}</legend>
-			<table class="taglib-search-iterator" style="width:75%">
-				<tbody id="revisedServicesFeesListConfiguration">
-				</tbody>
-			</table>
-			<table class="taglib-search-iterator" width="100%">
-				<tr>
-					<td>
-						<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-					</td>
-					<td>	
-						<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-					</td>
-				</tr>
-			</table>
-		</fieldset>
-		<br>
-		<hr>
-		<br>
-		<div class="actions">
-			<input type="submit" class="save-button" id="terminateContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" onclick="return validateTerminationFees()" /> 
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
-		</div>
-	</form>
+	
+         
+
+<div class="card">
+    <form id="alepo-terminateContract-fm" name="<portlet:namespace/>fm" action="<%=terminateContractURL%>" method="POST">
+	    <input type='hidden' value='0' name='terminateFeesToBePaid' id="terminateFeesToBePaid" />
+	    <div class='alepo-card-body'>
+            <div class="generic-text-color alepo-card-header">
+                <h4><alepo-core:message key="CURRENT_CONTRACT_DETAILS" /></h4>
+            </div>
+	    	<div class="taglib-search-iterator row px-4">
+		    	<alepo-core:div class="col-md-6 pb-2">
+			    	<alepo-core:div valign="top" class="row" >
+					    <alepo-core:div class="taglib-search-iterator" dependson="terminationMSG" >
+						    <br/>
+						    <label>
+							    <liferay-ui:message key="YOU_HAVE_SUBSCRIBED_TO_A_CONTRATUAL_PLAN"/>&nbsp;"${contractName}"&nbsp;
+							    <liferay-ui:message key="FROM"/>&nbsp;${contractFromDate}
+							    <liferay-ui:message key="TO"/>&nbsp;${contractToDate}.
+							    <br/>
+							    <liferay-ui:message key="TERMINATION_REMAINING_MONTH"/>&nbsp;${remainingMonths}&nbsp;<liferay-ui:message key="MONTHS"/>!
+						    </label>
+					    </alepo-core:div>
+			    	</alepo-core:div>
+		    	</alepo-core:div>
+		    	<alepo-core:div class="col-md-6 pb-2">
+			    	<alepo-core:div valign="top" class="row" >
+					    <alepo-core:div class="taglib-search-iterator" dependson="terminationMSG" >
+						    <liferay-ui:message key="THE_EARLY_TERMINATION_FEE_TOBE_PAID"/>&nbsp;
+						    <span class="feeToPaid" id="feesToBePaid">${currencySymbolTC}&nbsp;</span>
+						    <span class="feeToPaid" id="feesToBePaid">0</span>
+					    </alepo-core:div>
+				    </alepo-core:div>
+			    </alepo-core:div>
+		    </div>
+		    <br/>
+		    <div class="taglib-search-iterator row px-4">
+			    <div id="terminateFeeListConfiguration">
+			    </div>
+		    </div>
+		    <br/>
+		    <div class="taglib-search-iterator row px-4">
+			    <div id="revisedServicesFeesListConfiguration">
+			    </div>
+		    </div>
+		    <br/>
+		    <div class="taglib-search-iterator row px-4">
+			    <div class="col-md-6 pb-2">
+				    <div class="row">
+					    <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+				    </div>
+				    <div class="row">	
+					    <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
+				    </div>
+			    </div>
+		    </div>
+	    </div>
+	    <div class="actions alepo-card-footer p-3 mx-2">
+		    <input type="submit" class="save-button" id="terminateContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" onclick="return validateTerminationFees()" /> 
+		    <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
+	    </div>
+    </form>
+</div>
 </fieldset>

@@ -118,16 +118,18 @@
 </script>
 <fieldset> 
 <legend><liferay-ui:message key="USERDOCUMENTS_UPLOAD"/></legend>
-<form id="alepo-userdocuments-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		<table class="taglib-search-iterator">
-			<alepo-core:tr>
-				<alepo-core:td>
-						<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="documentType">			
-									<alepo-core:td>
+
+        <div class="card"><form id="alepo-userdocuments-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+		<div class='alepo-card-body'>
+			<div class="taglib-search-iterator row px-4">
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="row">
+						<div class="taglib-search-iterator row px-4">
+							<alepo-core:div class="col-md-6 pb-2" dependson="documentType">			
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="documentType"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
+									</alepo-core:div>
+									<alepo-core:div class="row">
 									<%if(uploadPhoto != null ){%>
 										<alepo-core:select class="alepo-customtag-element" name="documentType"  id="documentType" onchange="populateDocument(this)">
 											<option value="Identity Proof">Identity Proof</option>											
@@ -147,13 +149,13 @@
 											%>
 										</alepo-core:select>
 									<%} %>
-									</alepo-core:td>
-							</alepo-core:tr>						
-							<alepo-core:tr dependson="document">		
-									<alepo-core:td>
+									</alepo-core:div>
+							</alepo-core:div>						
+							<alepo-core:div class="col-md-6 pb-2" dependson="document">		
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="document"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
+									</alepo-core:div>
+									<alepo-core:div class="row">
 										<%if(uploadPhoto != null){%>
 											<alepo-core:select class="alepo-customtag-element" name="document"  id="document" onchange="populateDocument(this)">
 												<option value="Subscriber photograph">Subscriber photograph</option>											
@@ -163,13 +165,13 @@
 												<option value=""><liferay-ui:message key="SELECT"/></option>
 											</alepo-core:select>
 										<%} %>										
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="subscriberIndex">		
-									<alepo-core:td>
+									</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2" dependson="subscriberIndex">		
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
+									</alepo-core:div>
+									<alepo-core:div class="row">
 									  <%if(!isUser360){%>
 										<alepo-core:select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">										
 											<option value="<%=mainUser.getSubscriberIndex()%>"><%=mainUser.getSubscriberId()%></option>
@@ -187,18 +189,18 @@
 									  <%}else{%>
 										  <label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
 										 <%}%>	
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="dataFile">		
-								<alepo-core:td>
+									</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2" dependson="dataFile">		
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="dataFile"/> <font color="red">*</font></label>
-								</alepo-core:td>
-								<alepo-core:td>
-									 <input type="file" style="width: 200px;" name="<portlet:namespace/>dataFile" class="documentFile required"/>	
-								</alepo-core:td>				
-							</alepo-core:tr> 
-							<alepo-core:tr>			
-								<alepo-core:td colspan="2">
+								</alepo-core:div>
+								<alepo-core:div class="row">
+									 <input type="file" name="<portlet:namespace/>dataFile" class="documentFile required"/>	
+								</alepo-core:div>				
+							</alepo-core:div> 
+							<alepo-core:div class="col-md-6 pb-2">			
+								<alepo-core:div class="row" colspan="2">
 									<%if(uploadPhoto != null){%>
 										<span class="imagefiless"> (Only <%=allowedImageExtensions%> file extensions allowed to upload)</span>
 									<%}else{ %>
@@ -207,17 +209,17 @@
 									<%} %>
 									
 									
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>
-					</alepo-core:td>
-					<alepo-core:td valign="top">
-						<table class="taglib-search-iterator">
-							<alepo-core:tr dependson="verificationStatus">
-									<alepo-core:td>
+								</alepo-core:div>
+							</alepo-core:div>
+						</div>
+					</alepo-core:div>
+					<alepo-core:div class="row" valign="top">
+						<div class="taglib-search-iterator row px-4">
+							<alepo-core:div class="col-md-6 pb-2" dependson="verificationStatus">
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="verificationStatus"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
+									</alepo-core:div>
+									<alepo-core:div class="row">
 										<alepo-core:select class="alepo-customtag-element" name="verificationStatus"  id="verificationStatus">										
 											<%
 											if(userDocumentsVerificationStatus!=null){
@@ -231,28 +233,30 @@
 											}
 											%>
 										</alepo-core:select>
-									</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="description">
-								<alepo-core:td>
+									</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2" dependson="description">
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION" dependson="description"/></label>
-								</alepo-core:td>
-								<alepo-core:td>	
+								</alepo-core:div>
+								<alepo-core:div class="row">	
 									<alepo-core:textarea name="description" id="description" maxchars="250"	class=""></alepo-core:textarea>	
-								</alepo-core:td>
-							</alepo-core:tr>
-						</table>					
-					</alepo-core:td>
-			</alepo-core:tr>
-		</table>					
-		<hr/>
-		<br/>
-		<div class="actions">
+								</alepo-core:div>
+							</alepo-core:div>
+						</div>					
+					</alepo-core:div>
+				</alepo-core:div>
+			</div>
+		</div>
+		<div class='actions alepo-card-footer p-3 mx-2'>
+			<hr/>
+			<br/>
 			
 			<input class="save-button" type="submit"  value="<liferay-ui:message key="SAVE" />" />		
 			<input class="reset-button" type="reset" onclick="removeLabels()" value="<liferay-ui:message key="RESET" />">			
 			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
 			
 		</div>
-</form>
+	</form></div>
+
 </fieldset>

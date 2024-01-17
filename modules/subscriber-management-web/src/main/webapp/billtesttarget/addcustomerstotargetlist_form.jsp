@@ -62,40 +62,40 @@
 
 
 
-<form id="addcustomer-form" class="crudform" action="<%=actionURL%>"
-	method="POST">
-	<fieldset>
-		<div class="flipbox">
-			<table width="100%" class="taglib-search-iterator">
+<div class="card">
+    <form id="addcustomer-form" class="crudform" action="<%=actionURL%>" method="POST">
+        <h4 class="alepo-card-header generic-text-color"></h4>
+        <div class="alepo-card-body">
+            <div class="flipbox">
+                <div class="taglib-search-iterator row px-4">
 
-				<tr>
-					<td><label><alepo-core:message key="TEST_TARGET" /><font
-							color="red">*</font></label></td>
-					<td><input type="text" list="testTargetNameList"
-						id="testTargetName" name="testTargetName"
-						onchange="showImportOptions()" class="required"> <datalist
-							id="testTargetNameList">
-
-						</datalist> </input></td>
-				</tr>
-				<tr>
-					<td><label><liferay-ui:message key="Description" /><font
-							color="red">*</font></label></td>
-					<td><textarea name="<portlet:namespace/>description"
-							id="description" class="required" maxchars="750"></textarea></td>
-				</tr>
-			</table>
-			<br />
-			<hr />
-			<br />
-			<div class="actions">
-				<alepo-core:submit class="save-button" id="save-button" value="Save"
-					languageKey="ADD_TO_TEST_TARGET" />
-				<input type="reset" class="reset-button" id="reset-button"
-					value="<liferay-ui:message key="RESET"/>" />
-				<alepo-core:button id="cancel-button" languageKey="Cancel"
-					dependson="cancel" onclick="Liferay.Popup.close(this);" />
-			</div>
-		</div>
-	</fieldset>
-</form>
+                    <div class="col-md-6 pb-2">
+                        <div class="row"><label><alepo-core:message key="TEST_TARGET" /><font color="red">*</font></label></div>
+                        <div class="row">
+                            <input type="text" list="testTargetNameList" id="testTargetName" name="testTargetName"
+                                onchange="showImportOptions()" class="required">
+                            <datalist id="testTargetNameList"></datalist>
+                        </div>
+                    </div>
+                    <div class="col-md-6 pb-2">
+                        <div class="row"><label><liferay-ui:message key="Description" /><font color="red">*</font></label></div>
+                        <div class="row">
+                            <textarea name="<portlet:namespace/>description" id="description" class="required"
+                                maxchars="750"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <br />
+                <hr />
+                <br />
+                <div class="actions alepo-card-footer p-3 mx-2">
+                    <alepo-core:submit class="save-button" id="save-button" value="Save"
+                        languageKey="ADD_TO_TEST_TARGET" />
+                    <input type="reset" class="reset-button" id="reset-button" value="<liferay-ui:message key="RESET"/>" />
+                    <alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel"
+                        onclick="Liferay.Popup.close(this);" />
+                </div>
+            </div>
+        </div>
+    </form>
+</div>

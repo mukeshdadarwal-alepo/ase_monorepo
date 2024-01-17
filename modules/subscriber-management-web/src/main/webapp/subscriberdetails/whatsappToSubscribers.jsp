@@ -52,34 +52,40 @@
 }
 </style>	
 <fieldset>
-	<form id="event-whatsapp-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" width="80%"  method="POST">
+	
+         
+        <div class="card">
+        <form id="event-whatsapp-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 
-		<table  class="taglib-search-iterator">
+		<div class="alepo-card-body">
+            <div class="row px-4 taglib-search-iterator">
 		
-		<tr><td><br/></td></tr>
-		<tr>
-			<td colspan=2><label><liferay-ui:message
-					key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></td>
-		</tr>
-		<tr>
-			<td colspan=2><textarea rows="20" cols="100"
-					name="WhatsappMessagebody" class="required"></textarea>
-			</td>
-		</tr>	 
-		</table>
-			<br/>
-			<hr/>
-			<br/>
-            		
-			<div class="actions">
-				 <%if(mobileNOExist){%>	
-				 <input type="SUBMIT" class="sms-button" value="<liferay-ui:message key="SEND"/>" /> 
-				 <%}else{%>
-				   <span class="response portlet-msg-error"><liferay-ui:message key="WHATSAPP_NO_NOT_FOUND" /></span>
-				 <%}%>
-			</div>
+		        <div class="col-md-6 pb-2"><div class="row"><br/></div></div>
+		        <div class="col-md-6 pb-2">
+			        <div class="row"><label><liferay-ui:message
+					        key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></div>
+		        </div>
+		        <div class="col-md-6 pb-2">
+			        <div class="row"><textarea rows="20" cols="100"
+					        name="WhatsappMessagebody" class="required"></textarea>
+			        </div>
+		        </div>	 
+	        </div>
+	        <br/>
+	        <hr/>
+	        <br/>
+		</div>
+
+		<div class="actions alepo-card-footer p-3 mx-2">
+			 <%if(mobileNOExist){%>	
+			 <input type="SUBMIT" class="sms-button" value="<liferay-ui:message key="SEND"/>" /> 
+			 <%}else{%>
+			   <span class="response portlet-msg-error"><liferay-ui:message key="WHATSAPP_NO_NOT_FOUND" /></span>
+			 <%}%>
+		</div>
 			 
 		<input type="hidden" name="RECEPIENTS" value="<%=mobileNoString%>" /> 
 	</form>
+    </div>
 	
 </fieldset>

@@ -106,44 +106,46 @@ $("input[name=searchCouponCodes]").show();
 </script>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <div id="passwordAlert"></div>
+<div class="card">
 <form id="subscriptionId">
-	<table class="taglib-search-iterator" style="width:100%">
-		<alepo-core:tr>
-			<alepo-core:td width="50%">
-				<table class="taglib-search-iterator">
+    <div class="alepo-card-body">
+	<div class="row px-4">
+		<alepo-core:div class="col-md-6 pb-2">
+			<alepo-core:div class="row">
+				<div class="row px-4">
 					<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
   							<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 					<%	} %>
-					<alepo-core:tr>
-						<alepo-core:td >
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label for="userId"><alepo-core:message key="USER_I_D" dependson="subscriberId" /></label>
-						</alepo-core:td>
-						<alepo-core:td >
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:input  name="subscriberId" class="UserIdCheck "   maxlength="253" id="subscriberId"/>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr >
-						<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label for="password"><alepo-core:message key="PASSWORD"  dependson="password"/></label>
-						</alepo-core:td>
-						<alepo-core:td>
-							<alepo-core:password  name="password" onblur="isStrongPassword();" style="width: 200px;" autocomplete="off" class="" maxlength="64" id="passwordId"/>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:password  name="password" onblur="isStrongPassword();" autocomplete="off" class="" maxlength="64" id="passwordId"/>
 							<br/>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td >
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label for="password"><alepo-core:message key="CONFIRM_PASSWORD" dependson="confirmPassword" /></label>
-						</alepo-core:td>
-						<alepo-core:td>
-							<alepo-core:password name="confirmPassword" onblur="chkPWD();" id="confirmPasswordId" style="width: 200px;" class="" autocomplete="off" maxlength="64" />
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:password name="confirmPassword" onblur="chkPWD();" id="confirmPasswordId" class="" autocomplete="off" maxlength="64" />
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label><alepo-core:message key="DISCOUNT_POLICY_INDEX" /></label>
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:select name="discountPolicyIndex" multiple="multiple" id="selMulti"  class="">
 								<c:forEach items="${discountPoliciesList}" var="discountPolicies"> 
 									<!-- The below condition is added to not list out 'Advance Payment Promotion' at the time of user registration. -->
@@ -152,40 +154,40 @@ $("input[name=searchCouponCodes]").show();
 									</c:if>
 								</c:forEach>
 							</alepo-core:select>
-						</alepo-core:td>
-					</alepo-core:tr>
+						</alepo-core:div>
+					</alepo-core:div>
 					<%if(promotionalCodeRegistration.equals("1")){%>
-					<alepo-core:tr id="offerDet">
-						<alepo-core:td><label> <alepo-core:message key="PROMOTIONAL_COUPON_CODE" /></label></alepo-core:td>
-								<alepo-core:td>
+					<alepo-core:div id="offerDet" class="col-md-6 pb-2">
+						<alepo-core:div class="row"><label> <alepo-core:message key="PROMOTIONAL_COUPON_CODE" /></label></alepo-core:div>
+								<alepo-core:div class="row">
 								<alepo-core:input type="text" readonly="readonly" id="promotionalCode"  value="" name="promotionalCode" class="" />
 									<portlet:renderURL var="couponCodeByUrl" windowState="pop_up">
 											<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
 											<portlet:param name="CMD" value="couponCode_popup" />
 									</portlet:renderURL>
 									<input type="button" name="searchCouponCodes" id="search-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="APPLY_COUPON_CODE"/>', '${couponCodeByUrl}'); acWindow.focus();" class="hight22px">
-									<a href="javascript: void(0);" id="remove" style="color:#0080C0" onClick="removeOfferDetails()">&nbsp;Remove&nbsp;</a>	
-							</alepo-core:td>							
-							</alepo-core:tr>
+									<a href="javascript: void(0);" id="remove" onClick="removeOfferDetails()">&nbsp;Remove&nbsp;</a>	
+							</alepo-core:div>							
+							</alepo-core:div>
 					<input type="hidden" name="offerId" value=""/>
     	    <input type="hidden" name="promotionalOfferName" value=""/>
            <input type="hidden" name="promotionalDiscountIndex" value=""/>
 					<span id="couponCodeDesc"/>
 					<%}%>
-					<alepo-core:tr>
-						<alepo-core:td>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label for="isMBR"><alepo-core:message key="Account Type" /></label>
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:select name="isMBR" id="isMBR" onchange="hideView(this);">
 								<option value="0">Individual Account</option>
 								<option value="1">Root Account</option>
 								<option value="2">Child Account</option>
 							</alepo-core:select>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr><td></td>
-						<alepo-core:td id="mbrUserContainer" colspan="2">
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2"><div class="row"></div>
+						<alepo-core:div id="mbrUserContainer" colspan="2">
 							<alepo-core:div id="parentBlock">
 								<input type="hidden" name="mbrUserIndex" id="index" value="">
 								<input type="text"  name="mbrUserName" readonly="readonly" class="" id="name" value="">
@@ -195,104 +197,107 @@ $("input[name=searchCouponCodes]").show();
 								</portlet:renderURL>
 								<input type="button" name="search" id="search-button" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>', '<%=mbrSearchUrl%>'); acWindow.focus();"/>
 							</alepo-core:div>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<td><label><alepo-core:message key="PREFERRED_CURRENCY"/></label></td>
-						<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<div class="row"><label><alepo-core:message key="PREFERRED_CURRENCY"/></label></div>
+						<alepo-core:div class="row">
 							<alepo-core:select name="preferredCurrency"  class="">
 								<c:forEach var="entry" items="${preferedCurrencyMap}">
 									<option value="${entry.key}">${entry.key}</option>
 								</c:forEach>
 							</alepo-core:select>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label>
 								<alepo-core:message key="PAYMENT_METHOD" /></label>
-						</alepo-core:td>
-						<alepo-core:td>
-							<alepo-core:select  name="paymentMethod"class="" id="paymentMethod">
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:select  name="paymentMethod" id="paymentMethod">
 								<c:forEach var="entry" items="${paymentMethodSubscriptionMap}">
 									<option value="${entry.key}">${entry.value}</option>
 							 	</c:forEach>
 							</alepo-core:select>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td><label><alepo-core:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label></alepo-core:td>
-						<alepo-core:td><alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" /><b> days</b> </alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr dependson="invoicePreference" >
-						<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row"><label><alepo-core:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label></alepo-core:div>
+						<alepo-core:div class="row"><alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" /><b> days</b> </alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2" dependson="invoicePreference" >
+						<alepo-core:div class="row">
 							<label><alepo-core:message key="INVOICE_PREFERENCE" dependson="invoicePreference"/></label>
-						</alepo-core:td>
-						<alepo-core:td >
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:select name="invoicePreference" id="invoicePreference">
 								<c:forEach var="choice" items="${invoicePreferences}">
 									<option value="${choice.key}">${choice.value}</option>
 							 	</c:forEach>
 							</alepo-core:select>
-						</alepo-core:td>
-					</alepo-core:tr>
-				</table>
-			</alepo-core:td>
-			<alepo-core:td valign="top" width="50%">
-				<table class="taglib-search-iterator">
-					<alepo-core:tr>
-						<alepo-core:td class="autouserid">
+						</alepo-core:div>
+					</alepo-core:div>
+				</div>
+			</alepo-core:div>
+			<alepo-core:div class="row" valign="top">
+				<div class="row px-4">
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row autouserid">
 							<label><alepo-core:message key="AUTO_GENERATE_ID" /></label>
-						</alepo-core:td>
-						<alepo-core:td class="autouserid" width="80%">
+						</alepo-core:div>
+						<alepo-core:div class="row autouserid">
 							<input type="checkbox" name="userGenerateModeAdmin" OnChange="getAutoUserId();"/>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label for="forcePassword"><alepo-core:message key="BYPASS_PASSWORD_POLICY" /></label>
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:check name="forcePassword" class="" id="forcePassword" value="true" checked="true"/>
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label for="enableSelfCare"><alepo-core:message key="ENABLE_SELF_CARE" /></label>
-						</alepo-core:td>
-						<alepo-core:td>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:check checked="false" id="enableSelfCare" name="enableSelfCareCheckBox"  class=""/>
 							<input type="hidden" name="enableSelfCare" value="true" />
-						</alepo-core:td>
-					</alepo-core:tr>
-					<alepo-core:tr>
-						<alepo-core:td nowrap="nowrap">
-							<label for="forceChangePassword" style="white-space: nowrap;"><alepo-core:message key="FORCE_CHANGE_PASSWORD" /></label>
-						</alepo-core:td>
-						<alepo-core:td nowrap="nowrap">
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
+							<label for="forceChangePassword"><alepo-core:message key="FORCE_CHANGE_PASSWORD" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:check name="forceChangePassword" checked="false" value="false" class="" />
-						</alepo-core:td>
-					</alepo-core:tr>					
-					<alepo-core:tr id="paymentResponsibleContainer">
-						<alepo-core:td nowrap="nowrap">
+						</alepo-core:div>
+					</alepo-core:div>					
+					<alepo-core:div id="paymentResponsibleContainer" class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label for="paymentResponsible"><alepo-core:message key="PAYMENT_RESPONSIBLE" /></label>
-						</alepo-core:td>
-						<alepo-core:td nowrap="nowrap">
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:check checked="false" name="paymentResponsible" id="paymentResponsible" class=""/>
 							<input type="hidden" name="paymentResponsible" value="false" />
-						</alepo-core:td>
-					</alepo-core:tr>
+						</alepo-core:div>
+					</alepo-core:div>
 					
-					<alepo-core:tr>
-						<alepo-core:td nowrap="nowrap">
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<label for="itemizedBill"><alepo-core:message key="ITEMIZED_BILL" /></label>
-						</alepo-core:td>
-						<alepo-core:td nowrap="nowrap">
+						</alepo-core:div>
+						<alepo-core:div class="row">
 							<alepo-core:check checked="false" id="itemizedBill" name="itemizedBill"  class=""/>
-						</alepo-core:td>
-					</alepo-core:tr>
-				</table>
-			</alepo-core:td>
-		</alepo-core:tr>
-	</table>
+						</alepo-core:div>
+					</alepo-core:div>
+				</div>
+			</alepo-core:div>
+		</alepo-core:div>
+	</div>
+    </div>
+    <div class="actions alepo-card-footer p-3 mx-2"></div>
 </form>
+</div>

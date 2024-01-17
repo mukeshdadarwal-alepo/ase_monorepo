@@ -90,59 +90,65 @@ $(document).ready(function()
 </script>
 
 <fieldset>
+
+         <div class="card">
+<h4 class="alepo-card-header generic-text-color"></h4>
 <form id="alepo-purchasecontract-fm" name="<portlet:namespace/>fm" action="<%=purchaseContractURL%>" method="POST">
-    <table style="width:100%" class="taglib-search-iterator">
-        <tr>
-        <td>
-            <label><liferay-ui:message key="USER_ID" /></label>
-        </td>
-        <td>
-           <span id="subscriberId"><b><%=subscriberTC.getSubscriberId()%></b></span>
-        </td>
-    </tr>
-        <tr>
-        <td>
-            <label><liferay-ui:message key="ContractName" /><font color="red">*</font></label>
-        </td>
-        <td>
-            <select name="<portlet:namespace/>contractIndex"  class="alepo-customtag-element" id="contractIndex"  class="required sort" >
-                <option value=""> --- Select --- </option>
-                    <%
-                    for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
-                    {
-                        Map<String, String> objMap = rowMap[index];
-                    %>          
-                        <option value="<%=objMap.get("contractIndex")%>"><%=objMap.get("contractname")%></option>
-                        <option value="<%=objMap.get("description")%>" hidden="true" id="<%=objMap.get("contractIndex")%>" ></option>
-                    <%}%>
-                </select>
-            </td>
-    </tr>
-	 <tr>
-        <td>
-            <label><liferay-ui:message key="Contract Description" /></label>
-        </td>
-        <td>
-             <span id="contractDescription"> </span>
-        </td>
-    </tr> 
-    <tr><td colspan=2>
-    	<div id="ServiceViewer"></div>
-    </td>
-</tr>
-<tr>
-<td>
+<div class="alepo-card-body">
+<div class="row px-4 taglib-search-iterator">
+    <div class="col-md-6 pb-2">
+    <div class="row">
+        <label><liferay-ui:message key="USER_ID" /></label>
+    </div>
+    <div class="row">
+        <span id="subscriberId"><b><%=subscriberTC.getSubscriberId()%></b></span>
+    </div>
+</div>
+    <div class="col-md-6 pb-2">
+    <div class="row">
+        <label><liferay-ui:message key="ContractName" /><font color="red">*</font></label>
+    </div>
+    <div class="row">
+        <select name="<portlet:namespace/>contractIndex"  class="alepo-customtag-element" id="contractIndex"  class="required sort" >
+            <option value=""> --- Select --- </option>
+            <%
+                for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
+                {
+                    Map<String, String> objMap = rowMap[index];
+                %>          
+                    <option value="<%=objMap.get("contractIndex")%>"><%=objMap.get("contractname")%></option>
+                    <option value="<%=objMap.get("description")%>" hidden="true" id="<%=objMap.get("contractIndex")%>" ></option>
+                <%}%>
+        </select>
+    </div>
+</div>
+<div class="col-md-6 pb-2">
+    <div class="row">
+        <label><liferay-ui:message key="Contract Description" /></label>
+    </div>
+    <div class="row">
+        <span id="contractDescription"> </span>
+    </div>
+</div> 
+<div class="col-md-6 pb-2"><div class="row">
+    <div id="ServiceViewer"></div>
+</div>
+</div>
+<div class="col-md-6 pb-2">
+<div class="row">
     <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-</td>
-<td>    
+</div>
+<div class="row">   
     <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-</td>
-</tr>
-     </table>
-     <div class="actions">
-     <hr>
-     <input type="submit" class="save-button" id="purchaseContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" /> 
-     <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
+</div>
+</div>
+ </div>
+ <div class="actions alepo-card-footer p-3 mx-2">
+ <hr>
+ <input type="submit" class="save-button" id="purchaseContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" /> 
+ <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
+ </div>
  </div>
 </form>
+</div>
 </fieldset>

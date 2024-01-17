@@ -149,181 +149,184 @@ function populateSubType(field){
 
 <fieldset>
 	<legend><liferay-ui:message key="PERSONNEL_DETAILS"/></legend>
-	<form id="personneldetails-fm" name="<portlet:namespace/>fm" action="<%= personnelDetailsActionURL %>" method="POST" >
-		<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
-		<table class="taglib-search-iterator" width="100%">
-					<alepo-core:tr>
-						<alepo-core:td width="50%">
-							<table>
-							<alepo-core:tr dependson="firstName"> 
-								<%
-									Map<String, String> SalutationOptions = new LinkedHashMap<String, String>();
-									String salutationName = ConfUtil.getInstance().getKeyValue("salutation", "salutationKeys", "Message.properties");
-									if(salutationName!=null){
-										String[] salutations =  salutationName.split(",");
-										for(String salutationKey: salutations ){
-										SalutationOptions.put(salutationKey, salutationKey);
-										}
-									}
-									String salutationSelected = subscriberDetailOj.getSalutation();
-								%>		
-									<alepo-core:td width="44%" dependson="firstName"><label for="firstName"><alepo-core:message key="FIRST_NAME" dependson="firstName"/></label></alepo-core:td>
-									<alepo-core:td width="50%" dependson="firstName">
-										<select style="width:45px;" name="<portlet:namespace/>salutation">
-											<%
-												for (String option : SalutationOptions.keySet())
-													{
-											%>
-											<option
-												<%=(salutationSelected.equalsIgnoreCase(option)) ? "selected" : ""%>
-												value="<%=option%>"><%=SalutationOptions.get(option)%></option>
-											<%}%>
-										</select><span></span>
-										<alepo-core:input type="text" style="width:152px;" maxchars="384"  id="firstName" name="firstName" value=""> </alepo-core:input>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="middleName">
-									<alepo-core:td><label for="middleName"><alepo-core:message key="MIDDLE_NAME" dependson="middleName"/></label></alepo-core:td>
-									<alepo-core:td dependson="middleName">	
-										<alepo-core:input type="text" maxchars="120"  id="middleName" name="middleName" value=""> </alepo-core:input>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="lastName">
-									<alepo-core:td> <label for="lastName"><alepo-core:message key="LAST_NAME" dependson="lastName"/>	</label></alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:input type="text" maxchars="120" id="lastName" name="lastName" value=""> </alepo-core:input>										
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="dateOfBirth">	
-								<%
-									String displayDOB = "";
-									String hiddenDOB = "";
-									try{
-										displayDOB = AjaxHelper.formatDate(subscriberDetailOj.getDateOfBirth());
-										hiddenDOB = configDateFormater.format(subscriberDetailOj.getDateOfBirth());
-									}
-										catch(Exception e){
-									}
-								%>		                
-								<alepo-core:td><label for="dateOfBirth1"><alepo-core:message key="DATE_OF_BIRTH" dependson="dateOfBirth1"/></label></alepo-core:td>
-									<alepo-core:td dependson="dateOfBirth1">
-										<input type="hidden" name="<portlet:namespace/>dateOfBirth" id="dateOfBirth_Field" readonly="readonly"   value="<%=displayDOB%>"/>
-										<alepo-core:input name="dateOfBirth1" id="dateOfBirth" readonly="readonly" class="datePicker notFutureDOB"   value="<%=hiddenDOB%>"/>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="userIdentificationNo">
-									<alepo-core:td><label for="userIdentificationNo"><alepo-core:message key="NATIONALID_PASSPORT" dependson="userIdentificationNo"/></label></alepo-core:td>
-									<alepo-core:td id="test" dependson="userIdentificationNo">
-										<alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="referralCount">
-									<alepo-core:td><label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label></alepo-core:td>
-									<alepo-core:td>
-										<span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>	
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="referredByUserIndex">
-									<alepo-core:td>
-										<label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER"  dependson="referredByUserIndex"/></label></alepo-core:td>
-									<alepo-core:td dependson="referredByUserIndex">											
-										<span><%=(subscriberOj.getReferredByUserIndex()!=null)?SubscriberLocalServiceUtil	.getSubscriber(subscriberOj.getReferredByUserIndex().longValue()).getSubscriberId():""%></span>
-										<input type="hidden" name="referredByUserIndex"  value="<%=(subscriberOj.getReferredByUserIndex()!=null)?subscriberOj.getReferredByUserIndex():""%>" />
-									</alepo-core:td>
-								</alepo-core:tr>
-							</table>
-						</alepo-core:td>
-						<alepo-core:td width="50%">
-							<table>
-								<alepo-core:tr dependson="company">
-									<alepo-core:td width="50%"><label for="company"><alepo-core:message key="COMPANY_NAME" dependson="company" /></label></alepo-core:td>
-									<alepo-core:td width="50%" dependson="company">
-										<alepo-core:input type="text" maxchars="180" id="company" name="company" value="${subscriberDetailOj.company}"> </alepo-core:input>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="preferredLanguage">
-									<alepo-core:td><label for="language"><alepo-core:message key="LANGUAGE" dependson="preferredLanguage"/></label></alepo-core:td>
-									<alepo-core:td dependson="preferredLanguage">
-										<alepo-core:select name="language" >
-											<c:forEach items="${preferredLanguageMap}" var="preferredLanguage">
-												<option value="${preferredLanguage.key}" <c:out value="${subscriberDetailOj.language == preferredLanguage.key ? 'selected' : '' }"/> >${preferredLanguage.value}</option>
-											</c:forEach>							
-										</alepo-core:select>
-										<span></span>
-									</alepo-core:td>
-								</alepo-core:tr>	
-								<alepo-core:tr  dependson="preferredCurrency">
-									<alepo-core:td><label for="preferredCurrency"><alepo-core:message key="PREFERRED_CURRENCY" dependson="preferredCurrency" /></label></alepo-core:td>
-									<alepo-core:td dependson="preferredCurrency">
-										<alepo-core:select name="preferredCurrency"  onchange="preferredCurrencySwitch();" id="preferredCurrency">
-											<c:forEach items="${preferredCurrencyMap}" var="preferredCurrencyEntry">
-												<option value="${preferredCurrencyEntry.key}" <c:out value="${subscriberDetailOj.preferredCurrency==preferredCurrencyEntry.key?'selected':''}"/>>${preferredCurrencyEntry.key}</option>
-											</c:forEach>							
-										</alepo-core:select>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="userCategory">
-									<alepo-core:td><label for="userCategory"><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory"/></label></alepo-core:td>
-									<alepo-core:td dependson="userCategory">
-										<alepo-core:select name="userCategory" onchange="populateSubType(this)">
-											<c:forEach items="${userCategoryMap}" var="userCategoryEntry">
-												<option systemKey="${userCategoryEntry.key}" value="${userCategoryEntry.key}" <c:out value="${subscriberDetailOj.userCategory==userCategoryEntry.key?'selected':''}"/>>${userCategoryEntry.value}</option>
-											</c:forEach>							
-										</alepo-core:select>	
-									</alepo-core:td>							
-								</alepo-core:tr>
-								<alepo-core:tr dependson="userSubCategory">
-									<alepo-core:td>
-										<label><alepo-core:message key="SUB_TYPE" dependson="userSubCategory"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-										<alepo-core:select class="alepo-customtag-element" name="userSubCategory" id="userSubCategory">
-											<option value=""><liferay-ui:message key="--None--"/></option>
-										</alepo-core:select>
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr dependson="securityQuestion">
-									<alepo-core:td><label><alepo-core:message key="SECURITY_QUESTION" dependson="securityQuestion"/></label></alepo-core:td>
-									<alepo-core:td dependson="securityQuestion">
-										<alepo-core:select name="securityQuestion"   >
-											<option value="">Choose One</option>
-											<c:forEach items="${securityQuestionMap}" var="securityQuestionEntry">
-												<option value="${securityQuestionEntry.key}" <c:out value="${subscriberDetailOj.securityQuestion==securityQuestionEntry.key?'selected':''}"/>>${securityQuestionEntry.value}</option>
-											</c:forEach>							
-										</alepo-core:select>								
-									</alepo-core:td>
-								</alepo-core:tr>
-								<alepo-core:tr	dependson="securityAnswer">
-									<alepo-core:td><label><alepo-core:message key="SECURITY_ANSWER" dependson="securityAnswer"/></label></alepo-core:td>
-									<alepo-core:td dependson="securityAnswer">									
-										<alepo-core:input type="text" maxchars="150" id="securityAnswer" name="securityAnswer" value="${subscriberDetailOj.securityAnswer}"> </alepo-core:input>										
-									</alepo-core:td>
-								</alepo-core:tr>
-								
-								<alepo-core:tr	dependson="tags">
-									<alepo-core:td><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:td>
-									<alepo-core:td dependson="tags">	
-										<div class="scrollContainer">
-											<div class="tagContainer">
-												<div id="myTags" class="simple-tags autocomplete" ></div>
-											</div>
-										</div>
-										<input type="hidden" id="tags" name="tags" value="${subscriberDetailOj.tags}"/>
-									</alepo-core:td>
-								</alepo-core:tr>
-								
-							</table>
-						</alepo-core:td>
-					</alepo-core:tr>
-				</table>
-			<br/>
-		<hr/>
-		<br/>
-  <%if(currentState != SubscriberState.FINALIZED){%>
-	<alepo-core:button class="update-button" id="update-button" languageKey="UPDATE" onclick="return dobValidate();" dependson="updatePersonalDetails"/>
-  <%}%>
-  <input type="hidden" name="<portlet:namespace/>operationComment" id="operationComment1" />
- </form>
+	<div class="card">
+    <form id="personneldetails-fm" name="<portlet:namespace/>fm" action="<%= personnelDetailsActionURL %>" method="POST">
+        <input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
+        <div class="taglib-search-iterator row px-4">
+            <alepo-core:div class="col-md-6 pb-2">
+                <alepo-core:div class="row">
+                    <div class="row">
+                        <alepo-core:div class="col-md-6 pb-2" dependson="firstName">
+                            <%
+                                Map<String, String> SalutationOptions = new LinkedHashMap<String, String>();
+                                String salutationName = ConfUtil.getInstance().getKeyValue("salutation", "salutationKeys", "Message.properties");
+                                if(salutationName!=null){
+                                    String[] salutations =  salutationName.split(",");
+                                    for(String salutationKey: salutations ){
+                                    SalutationOptions.put(salutationKey, salutationKey);
+                                    }
+                                }
+                                String salutationSelected = subscriberDetailOj.getSalutation();
+                            %>
+                            <alepo-core:div class="row" dependson="firstName"><label for="firstName"><alepo-core:message key="FIRST_NAME" dependson="firstName"/></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="firstName">
+                                <select name="<portlet:namespace/>salutation">
+                                    <%
+                                        for (String option : SalutationOptions.keySet())
+                                            {
+                                    %>
+                                    <option
+                                        <%=(salutationSelected.equalsIgnoreCase(option)) ? "selected" : ""%>
+                                        value="<%=option%>"><%=SalutationOptions.get(option)%></option>
+                                    <%}%>
+                                </select><span></span>
+                                <alepo-core:input type="text" maxchars="384"  id="firstName" name="firstName" value=""> </alepo-core:input>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="middleName">
+                            <alepo-core:div><label for="middleName"><alepo-core:message key="MIDDLE_NAME" dependson="middleName"/></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="middleName">
+                                <alepo-core:input type="text" maxchars="120"  id="middleName" name="middleName" value=""> </alepo-core:input>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="lastName">
+                            <alepo-core:div> <label for="lastName"><alepo-core:message key="LAST_NAME" dependson="lastName"/>    </label></alepo-core:div>
+                            <alepo-core:div class="row">
+                                <alepo-core:input type="text" maxchars="120" id="lastName" name="lastName" value=""> </alepo-core:input>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="dateOfBirth">
+                            <%
+                                String displayDOB = "";
+                                String hiddenDOB = "";
+                                try{
+                                    displayDOB = AjaxHelper.formatDate(subscriberDetailOj.getDateOfBirth());
+                                    hiddenDOB = configDateFormater.format(subscriberDetailOj.getDateOfBirth());
+                                }
+                                    catch(Exception e){
+                                }
+                            %>
+                            <alepo-core:div><label for="dateOfBirth1"><alepo-core:message key="DATE_OF_BIRTH" dependson="dateOfBirth1"/></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="dateOfBirth1">
+                                <input type="hidden" name="<portlet:namespace/>dateOfBirth" id="dateOfBirth_Field" readonly="readonly"   value="<%=displayDOB%>"/>
+                                <alepo-core:input name="dateOfBirth1" id="dateOfBirth" readonly="readonly" class="datePicker notFutureDOB"   value="<%=hiddenDOB%>"/>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="userIdentificationNo">
+                            <alepo-core:div><label for="userIdentificationNo"><alepo-core:message key="NATIONALID_PASSPORT" dependson="userIdentificationNo"/></label></alepo-core:div>
+                            <alepo-core:div id="test" class="row" dependson="userIdentificationNo">
+                                <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="referralCount">
+                            <alepo-core:div><label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label></alepo-core:div>
+                            <alepo-core:div class="row">
+                                <span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="referredByUserIndex">
+                            <alepo-core:div>
+                                <label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER"  dependson="referredByUserIndex"/></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="referredByUserIndex">
+                                <span><%=(subscriberOj.getReferredByUserIndex()!=null)?SubscriberLocalServiceUtil .getSubscriber(subscriberOj.getReferredByUserIndex().longValue()).getSubscriberId():""%></span>
+                                <input type="hidden" name="referredByUserIndex"  value="<%=(subscriberOj.getReferredByUserIndex()!=null)?subscriberOj.getReferredByUserIndex():""%>" />
+                            </alepo-core:div>
+                        </alepo-core:div>
+                    </div>
+                </alepo-core:div>
+                <alepo-core:div class="row">
+                    <div class="row">
+                        <alepo-core:div class="col-md-6 pb-2" dependson="company">
+                            <alepo-core:div><label for="company"><alepo-core:message key="COMPANY_NAME" dependson="company" /></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="company">
+                                <alepo-core:input type="text" maxchars="180" id="company" name="company" value="${subscriberDetailOj.company}"> </alepo-core:input>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="preferredLanguage">
+                            <alepo-core:div><label for="language"><alepo-core:message key="LANGUAGE" dependson="preferredLanguage"/></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="preferredLanguage">
+                                <alepo-core:select name="language" >
+                                    <c:forEach items="${preferredLanguageMap}" var="preferredLanguage">
+                                        <option value="${preferredLanguage.key}" <c:out value="${subscriberDetailOj.language == preferredLanguage.key ? 'selected' : '' }"/> >${preferredLanguage.value}</option>
+                                    </c:forEach>
+                                </alepo-core:select>
+                                <span></span>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2"  dependson="preferredCurrency">
+                            <alepo-core:div><label for="preferredCurrency"><alepo-core:message key="PREFERRED_CURRENCY" dependson="preferredCurrency" /></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="preferredCurrency">
+                                <alepo-core:select name="preferredCurrency"  onchange="preferredCurrencySwitch();" id="preferredCurrency">
+                                    <c:forEach items="${preferredCurrencyMap}" var="preferredCurrencyEntry">
+                                        <option value="${preferredCurrencyEntry.key}" <c:out value="${subscriberDetailOj.preferredCurrency==preferredCurrencyEntry.key?'selected':''}"/>>${preferredCurrencyEntry.key}</option>
+                                    </c:forEach>
+                                </alepo-core:select>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="userCategory">
+                            <alepo-core:div><label for="userCategory"><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory"/></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="userCategory">
+                                <alepo-core:select name="userCategory" onchange="populateSubType(this)">
+                                    <c:forEach items="${userCategoryMap}" var="userCategoryEntry">
+                                        <option systemKey="${userCategoryEntry.key}" value="${userCategoryEntry.key}" <c:out value="${subscriberDetailOj.userCategory==userCategoryEntry.key?'selected':''}"/>>${userCategoryEntry.value}</option>
+                                    </c:forEach>
+                                </alepo-core:select>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="userSubCategory">
+                            <alepo-core:div>
+                                <label><alepo-core:message key="SUB_TYPE" dependson="userSubCategory"/></label>
+                            </alepo-core:div>
+                            <alepo-core:div class="row">
+                                <alepo-core:select class="alepo-customtag-element" name="userSubCategory" id="userSubCategory">
+                                    <option value=""><liferay-ui:message key="--None--"/></option>
+                                </alepo-core:select>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div class="col-md-6 pb-2" dependson="securityQuestion">
+                            <alepo-core:div><label><alepo-core:message key="SECURITY_QUESTION" dependson="securityQuestion"/></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="securityQuestion">
+                                <alepo-core:select name="securityQuestion"   >
+                                    <option value="">Choose One</option>
+                                    <c:forEach items="${securityQuestionMap}" var="securityQuestionEntry">
+                                        <option value="${securityQuestionEntry.key}" <c:out value="${subscriberDetailOj.securityQuestion==securityQuestionEntry.key?'selected':''}"/>>${securityQuestionEntry.value}</option>
+                                    </c:forEach>
+                                </alepo-core:select>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div    dependson="securityAnswer">
+                            <alepo-core:div><label><alepo-core:message key="SECURITY_ANSWER" dependson="securityAnswer"/></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="securityAnswer">
+                                <alepo-core:input type="text" maxchars="150" id="securityAnswer" name="securityAnswer" value="${subscriberDetailOj.securityAnswer}"> </alepo-core:input>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                        <alepo-core:div    dependson="tags">
+                            <alepo-core:div><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
+                            <alepo-core:div class="row" dependson="tags">
+                                <div class="scrollContainer">
+                                    <div class="tagContainer">
+                                        <div id="myTags" class="simple-tags autocomplete" ></div>
+                                    </div>
+                                </div>
+                                <input type="hidden" id="tags" name="tags" value="${subscriberDetailOj.tags}"/>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                    </div>
+                </alepo-core:div>
+            </alepo-core:div>
+        </div>
+        <br/>
+        <hr/>
+        <br/>
+        <div class="alepo-card-body">
+            <%if(currentState != SubscriberState.FINALIZED){%>
+                <alepo-core:button class="update-button" id="update-button" languageKey="UPDATE" onclick="return dobValidate();" dependson="updatePersonalDetails"/>
+            <%}%>
+            <input type="hidden" name="<portlet:namespace/>operationComment" id="operationComment1" />
+        </div>
+        <div class="actions alepo-card-footer p-3 mx-2"></div>
+    </form>
+</div>
 </fieldset>
 
 <script type="text/javascript">

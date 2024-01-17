@@ -31,29 +31,34 @@
     String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
     request.setAttribute("currencySymbol", currencySymbol);
 %>
+<div class="card">
 <form id="maxDebt-fm" action="<%=maxDebtUpdateURL%>" method="POST">
-	<fieldset>
-		<table class="taglib-search-iterator" width="100%">
-			<alepo-core:tr dependson="maxDebt" class="cDisplay">
-				<alepo-core:td>
+	<div class='alepo-card-header generic-text-color'>
+	  <h4></h4>
+	</div>
+	<div class="alepo-card-body">	
+		<div class="row px-4 taglib-search-iterator">
+			<alepo-core:div dependson="maxDebt" class="cDisplay col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="MAXDEBT"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
+				</alepo-core:div>
+				<alepo-core:div class="row">
 					<alepo-core:input name="maxDebt" id="maxDebt" class="digits" value="<%=subscriber.getMaxDebt()%>" dependson="maxDebt"/>${currencySymbol}
-				</alepo-core:td>				
-			</alepo-core:tr>
-			<alepo-core:tr dependson="operationcomment" >
-				<alepo-core:td>
+				</alepo-core:div>				
+			</alepo-core:div>
+			<alepo-core:div dependson="operationcomment" class="col-md-6 pb-2">
+				<alepo-core:div class="row">
 					<label><alepo-core:message key="Comments"/><font color="red">*</font></label>
-				</alepo-core:td>
-				<alepo-core:td>
+				</alepo-core:div>
+				<alepo-core:div class="row">
 					<textarea name="operationcomment" id="operationcomment" class="required operationcomment" maxchars="750"></textarea>
-				</alepo-core:td>
-			</alepo-core:tr>	
-		</table>
-		<div class="actions">
+				</alepo-core:div>
+			</alepo-core:div>	
+		</div>
+	</div>
+		<div class="actions alepo-card-footer p-3 mx-2">
 			<alepo-core:submit id="maxDebtSubmit" class="update-button" languageKey='UPDATE'/>
 			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
 		</div>
-	</fieldset>
 </form>
+</div>
