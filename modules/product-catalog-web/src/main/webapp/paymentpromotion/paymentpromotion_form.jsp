@@ -22,6 +22,7 @@
 	String lblMax=LanguageUtil.get(locale, "MAX");
 	String lblCashBack=LanguageUtil.get(locale, "CASHBACK");
 	String lblType=LanguageUtil.get(locale, "TYPE");
+	String lblTo=LanguageUtil.get(locale, "To");
 	//
 	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
 	final String currencySymbol = constantsMap.get("CurrencySymbol");
@@ -63,15 +64,14 @@
 				String selected1 =  policyDetails.getCashbackType() == 1 ? "selected" : "";
 				String selected2 =  policyDetails.getCashbackType() == 2 ? "selected" : "";
 				rowTemplateStr += "<tr id='newRow'>"
-									+ "<td><label>For</label></td>"
-									+ "<td><label>"+currencySymbol+"</label></td>"
-									+ "<td><input type='text' name='minAmount' class='form-control dynamicInput '  value='"+policyDetails.getMinAmount() +"'></td>"
-									+ "<td><label>to &nbsp"+currencySymbol+"</label></td>"
-									+ "<td><input type='text' name='maxAmount' class='form-control dynamicInput '  value='"+ policyDetails.getMaxAmount()+"'></td>"
+									+ "<td><label>"+lblFor+"&nbsp"+currencySymbol+"</label></td>"
+									+ "<td><input type='text' name='minAmount' class='form-control dynamicInput ' style='width:4.375rem;'  value='"+policyDetails.getMinAmount() +"'></td>"
+									+ "<td><label>"+lblTo+"&nbsp"+currencySymbol+"</label></td>"
+									+ "<td><input type='text' name='maxAmount' class='form-control dynamicInput ' style='width:4.375rem;'  value='"+ policyDetails.getMaxAmount()+"'></td>"
 									+ "<td><label> = </label></td>"
-									+ "<td><input type='text' name='cashbackAmount' class='form-control dynamicInput '  value='"+ policyDetails.getCashback() +"'></td>"
+									+ "<td><input type='text' name='cashbackAmount' class='form-control dynamicInput ' style='width:5rem;' value='"+ policyDetails.getCashback() +"'></td>"
 									+ "<td>"
-									+ "<select name='cashbackType' class='form-control' >"
+									+ "<select name='cashbackType' style='width:5.625rem;' class='form-control' >"
 									+ "<option value='1' "+ selected1 +">Flat</option>"
 									+ "<option value='2' "+ selected2 +">Percent</option>"
 									+ "</select></td>"
@@ -143,7 +143,6 @@ var cashBackEle;
 	function addRowCashback() {
 		var rowTemplate = "<table class='table-responsive'><thead style='text-align-last: center;' ><tr>"
 							+ "<td></td>"
-							+ "<td></td>"
 							+ "<td><label >"+"<%=lblMin%>"+" <font color='red'>*</font></label></td>"
 							+ "<td></td>"
 							+ "<td> <label> "+"<%=lblMax%>"+" <font color='red'>*</font></label></td>"
@@ -153,10 +152,9 @@ var cashBackEle;
 							+ "<td></td>"
 							+ "</tr></thead>"
 							+ "<tbody id='paymentPromotionTypeBody'><tr>"
-							+ "<td><label>"+"<%=lblFor%>"+"</label></td>"
-							+ "<td><label>"+"<%=currencySymbol%>"+"</label></td>"
+							+ "<td><label>"+"<%=lblFor%>"+"&nbsp"+"<%=currencySymbol%>"+"</label></td>"
 							+ "<td><input type='text' name='minAmount' class='form-control  dynamicInput' style='width:4.375rem;'></td>"
-							+ "<td><label>to &nbsp"+"<%=currencySymbol%>"+"</label></td>"
+							+ "<td><label>"+"<%=lblTo%>"+"&nbsp"+"<%=currencySymbol%>"+"</label></td>"
 							+ "<td><input type='text' name='maxAmount' class='form-control dynamicInput' style='width:4.375rem;'></td>"
 							+ "<td><label> = </label></td>"
 							+ "<td><input type='text' name='cashbackAmount' class='form-control  dynamicInput' style='width:5rem;' ></td>"
@@ -175,10 +173,9 @@ var cashBackEle;
 		$("#paymentPromotionTypeBody")
 				.append(
 						"<tr id='newRow'>"
-						+ "<td><label>"+"<%=lblFor%>"+"</label></td>"
-						+ "<td><label>"+"<%=currencySymbol%>"+"</label></td>"
+						+ "<td><label>"+"<%=lblFor%>"+"&nbsp"+"<%=currencySymbol%>"+"</label></td>"
 						+ "<td><input type='text' name='minAmount'  class='dynamicInput form-control' style='width:4.375rem;' ></td>"
-						+ "<td><label>to &nbsp"+"<%=currencySymbol%>"+"</label></td>"
+						+ "<td><label>"+"<%=lblTo%>"+"&nbsp"+"<%=currencySymbol%>"+"</label></td>"
 						+ "<td><input type='text' name='maxAmount' class='dynamicInput form-control' style='width:4.375rem;' ></td>"
 						+ "<td><label> = </label></td>"
 						+ "<td><input type='text' name='cashbackAmount' class='dynamicInput form-control ' style='width:5rem;' ></td>"
@@ -422,40 +419,38 @@ var cashBackEle;
 						<alepo-core:div class="row pt-2">
 						
 						<%-- <alepo-core:div class="col-md-6 pb-2"> --%>
-								<alepo-core:div id="paymentPromotionDetailTable" class="taglib-search-iterator">
+								<alepo-core:div class="taglib-search-iterator">
+									<table id="paymentPromotionDetailTable"  class="taglib-search-iterator">
 								<%
 									if(recordId == 0)
 									{
 										%>
-											<alepo-core:div id="paymentPromotionTypeBody">
-											
-											
-											</alepo-core:div>
+										<tbody id="paymentPromotionTypeBody">
+										</tbody>
 										<%
 									}else if(paymentPromotionPolicy.getPromotionType() == 1){
 										
 										%>
 										
-											<alepo-core:div>
-												<thead>
-													<alepo-core:div>
+													<theadstyle='text-align-last: center;'>
 														<tr>
-															<th></th>
-															<th></th>
-															<th><label style='display:block; text-align:center; width:70px'> Min </label></th>
-															<th></th>
-															<th><label style='display:block; text-align:center; width:70px'> Max </label></th>
-															<th></th>
-															<th><label style='display:block; text-align:center; width:70px'> Cashback </label></th>
-															<th><label class='ml-3' style='display:block; text-align:center; width:70px'> Type </label></th>
-															<th></th>
+															<td></td>
+															<td><label><%=lblMin%><font color="red">*</font></label></td>
+															<td></td>
+															<td> <label> <%=lblMax%> <font color="red">*</font></label></td>
+															<td></td>
+															<td> <label> <%=lblCashBack%> <font color="red">*</font></label></td>
+															<td> <label> <%=lblType%></label></td>
+															<td></td>
 														</tr>
-													</alepo-core:div>
-												</thead>
-											</alepo-core:div>
+													</thead>
+												
 								<%
 									}
 								%>
+								<tbody id="paymentPromotionTypeBody">
+								</tbody>
+								</table>
 						</alepo-core:div>
 					</alepo-core:div>
 						</alepo-core:div>

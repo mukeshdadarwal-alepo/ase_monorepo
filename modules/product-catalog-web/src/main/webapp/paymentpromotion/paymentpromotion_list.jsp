@@ -17,6 +17,11 @@
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("recId", "RECORD_ID");
 	renderURL.setParameter("ENTITY",BillingPolicy.class.getName());
+	
+	PortletURL renderURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderURL2.setParameter("CMD", "addPaymentPromotion");
+	renderURL2.setParameter("ENTITY", BillingPolicy.class.getName());
+	renderURL2.setParameter("mvcPath","/paymentpromotion/paymentpromotion_form.jsp");
 %>
 <script type="text/javascript">
 var jsPaymentMethodMap = new Map();
@@ -48,10 +53,9 @@ function returnRenderURL(paymentMethod, promotionIndex)
 	usePostMethod="true"
 	deleteCMD="deletePaymentPromotionPolicy" 	
 	languageKeyPrefix="PaymentPromotionPolicy"
-	addVisible="true" 
+	addVisible="false" 
 	entityClass="<%= PaymentPromotionPolicy.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath="/paymentpromotion/paymentpromotion_form.jsp"
 	updateMvcPath="/paymentpromotion/paymentpromotion_form.jsp"
 	showUpdateLink="true"
 	linkColumnIndex="2"
@@ -66,7 +70,6 @@ function returnRenderURL(paymentMethod, promotionIndex)
     </fnrender>
 
     <fnrender columnIndex="6">
-    console.log(row);
      	if(row['promotionType'] == 1)
      	{
      		return "Cashback";
@@ -76,4 +79,7 @@ function returnRenderURL(paymentMethod, promotionIndex)
      		return "Reward Points";
      	}
     </fnrender>
+    <actionHTML>
+        <input id="add-button" type="button" class="float-right" value="<liferay-ui:message key="PaymentPromotionPolicy_ADD"/>" onClick="location.href='<%=renderURL2.toString()%>'" />
+    </actionHTML>
 </alepo-datatable:datatable> 
