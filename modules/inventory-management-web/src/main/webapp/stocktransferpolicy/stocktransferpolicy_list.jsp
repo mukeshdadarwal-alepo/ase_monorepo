@@ -46,19 +46,20 @@
  </script>	
 
  
-<alepo-datatable:datatable tableIdentifier="oTableStockTransferPolicy"  
+
+         <alepo-datatable:datatable tableIdentifier="oTableStockTransferPolicy"  
   datatableColumns="
+    checkBox,
     table.STOCKTRANSFERPOLICY.POLICYINDEX,
     table.STOCKTRANSFERPOLICY.STOCKTRANSFERPOLICYNAME,
     table.STOCKTRANSFERPOLICY.DESCRIPTION,
     table.STOCKTRANSFERPOLICY.ALLOWOUTSIDEHIERARCHY,
-    table.STOCKTRANSFERPOLICY.AFFILIATEINDEX,
-	checkBox"
+    table.STOCKTRANSFERPOLICY.AFFILIATEINDEX"
   searchColumns="<%=searchColumns.toString()%>"
   queryId="STOCKTRANSFERPOLICY.LIST"   
   pushVariables="<%=pushVariables.toString()%>"
-  sortedColumnIndex="1"
-  aaSorting='[[0, "asc" ]]'
+  sortedColumnIndex="2"
+  aaSorting='[[1, "asc" ]]'
   languageKeyPrefix="STOCKTRANSFERPOLICY"
   addUpdateWithPopup="false"
   entityClass="<%=StockTransferPolicy.class.getName()%>"
@@ -67,9 +68,9 @@
 	updateMvcPath=""
   addVisible="true"
   deleteVisible="true"
-  hidddenColumnsIndex="0,3,4" deleteCMD="deleteStockTransferPolicy">
-  <fnrender columnIndex="1"> 
-  return createLink(row[0],row[1]);
+  hidddenColumnsIndex="1,4,5" deleteCMD="deleteStockTransferPolicy">
+  <fnrender columnIndex="2"> 
+  return createLink(row['POLICYINDEX'],row['STOCKTRANSFERPOLICYNAME']);
   </fnrender>
   <actionHTML>
     </actionHTML> 

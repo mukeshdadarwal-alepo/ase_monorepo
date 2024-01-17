@@ -19,7 +19,7 @@ jQuery(document).ready(function() {
 });
 
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+         <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
 	   table.affiliates.affiliateIndex,
 	   table.affiliates.affiliateName@Warehouse"
@@ -33,6 +33,6 @@ jQuery(document).ready(function() {
 	updateMvcPath="" 
 	hidddenColumnsIndex="0" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateIndex'] + "\',\'" + row['affiliateName'] +"\');\">" + row['affiliateName'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>

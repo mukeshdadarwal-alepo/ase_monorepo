@@ -129,8 +129,9 @@ function returnRenderURL(dataValue,policyName)
 	
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableInventoryTypeConfig" 
+         <alepo-datatable:datatable tableIdentifier="oTableInventoryTypeConfig" 
 		datatableColumns="
+				checkbox,
 				table.inventoryTypeConfig.configIndex,
 				table.inventoryTypeConfig.inventorySalesConfigName@inventoryType_inventorySalesConfigName,
 				table.inventoryType.inventoryTypeName,
@@ -138,8 +139,7 @@ function returnRenderURL(dataValue,policyName)
 				table.inventoryTypeConfig.globalTaxPolicyIndex,
 				table.inventoryTypeConfig.stateTaxPolicyIndex,
 				table.inventoryTypeConfig.inventoryTypeIndex,
-				TAXPOLICY@TAX_POLICY,
-				checkbox" 
+				TAXPOLICY@TAX_POLICY" 
 		queryId="inventorytypeconfig.list" 
 		entityClass="<%=InventoryTypeConfig.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
@@ -147,12 +147,12 @@ function returnRenderURL(dataValue,policyName)
 	updateMvcPath="" 
 		deleteCMD="deleteInventoryPolicy" 
 		languageKeyPrefix="INVENTORYTYPESTAXDISCOUNT" 
-		hidddenColumnsIndex="0,4,5,6"
+		hidddenColumnsIndex="1,5,6,7"
 		deleteVisible="true" 
 		addVisible="<%=invSalesConfigAddButton%>"
 		showUpdateLink="true" 
 		addUpdateWithPopup="false">
-		<fnrender columnIndex="7"> 
-			return getTaxPolicy(row[6]);
+		<fnrender columnIndex="8"> 
+			return getTaxPolicy(row['inventoryTypeIndex']);
 		</fnrender>
 </alepo-datatable:datatable>

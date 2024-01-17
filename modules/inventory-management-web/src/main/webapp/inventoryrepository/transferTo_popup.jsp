@@ -56,7 +56,7 @@ function returnJavascript(affiliateName)
 
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableTransferToAffiliate"
+         <alepo-datatable:datatable tableIdentifier="oTableTransferToAffiliate"
 	datatableColumns="	   
 	   table.affiliates.affiliateName@Name,
 	   table.affiliates.partnerType@Type"
@@ -71,13 +71,13 @@ function returnJavascript(affiliateName)
 	pushVariables="<%=pushVariables%>"
 	 addVisible="false" >
 	<fnrender columnIndex="0"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\');\">" + row[0] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateName'] + "\');\">" + row['affiliateName'] + "</a>";
 	</fnrender>
 	
 	<fnrender columnIndex="1">
-		if(row[1]==1){
+		if(row['partnerType']==1){
 			return "Internal";
-		}else if(row[1]==3){
+		}else if(row['partnerType']==3){
 			return "External";
 		}
 	</fnrender>

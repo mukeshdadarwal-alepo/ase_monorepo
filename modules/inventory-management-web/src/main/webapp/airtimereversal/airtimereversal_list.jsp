@@ -188,9 +188,8 @@
     }
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableDispatchOrder" 
+         <alepo-datatable:datatable tableIdentifier="oTableDispatchOrder" 
 		datatableColumns="
-			details,
 			table.dor.dispatchorderindex,
 			table.affiliates.affiliatename,
 			table.user_.screenname,
@@ -201,7 +200,8 @@
 			[cf]table.dor.costtotal,
 			[cf]table.dor.totalpayable,
 			[d]table.dor.dispatchdate,
-			table.dor.downloadfilepath" 
+            table.dor.downloadfilepath,
+            details" 
 		searchColumns="
 			table.dor.dispatchorderindex,
 			table.dor.customername,
@@ -212,20 +212,13 @@
 			table.dod.serialnumber
 			"
 		queryId="returnInventory.list"
-		aaSorting="[[ 10, 'desc' ]]" 
+		aaSorting="[[ 9, 'desc' ]]" 
 		languageKeyPrefix="AIRTIMEREVERSAL"
 		pushVariables="<%=pushVariables%>"
 		entityClass="" 
-		hidddenColumnsIndex="6,7,8,11" 
+		hidddenColumnsIndex="5,6,7,10" 
 		deleteVisible="false" 
 		addVisible="false" 
-		addUpdateWithPopup="false">
-		
-		<fnrender columnIndex="0"> 
-		  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" id="img-' + row[1] + '" onclick="details('+row[1]+')">';
-		  </fnrender>
-		
-		 <actionHTML>
-		
-		</actionHTML>
+        addUpdateWithPopup="false">
+        
 </alepo-datatable:datatable>

@@ -85,9 +85,9 @@ var transferTypeMap = new Map();
 %>
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableStockTransferNotes"  
+         <alepo-datatable:datatable tableIdentifier="oTableStockTransferNotes"  
   datatableColumns="
-	details,
+    checkBox,
     table.STOCKTRANSFERNOTES.NOTEINDEX,
     table.STOCKTRANSFERNOTES.TRANSFERTYPE,
     [d]table.STOCKTRANSFERNOTES.CREATIONTIME,
@@ -99,26 +99,24 @@ var transferTypeMap = new Map();
     table.STOCKTRANSFERNOTES.REMARK,
     download,
     sendMail,
-    table.STOCKTRANSFERNOTES.STATUS,
-    checkBox"
-  searchColumns="<%=searchColumns%>"
-  queryId="STOCKTRANSFERNOTES.LIST"   
-  pushVariables="<%=pushVariables%>"
-  sortedColumnIndex="5"
-  aaSorting='[[5, "desc" ]]'
-  languageKeyPrefix="STOCKTRANSFERNOTES"
-  entityClass="<%=StockTransferNotes.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-  addVisible="false"
-  deleteVisible="false"
-  hidddenColumnsIndex="1,3,4">
-  <fnrender columnIndex="0"> 
-  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png"	onclick="details(this,'+row[1]+')">';
-  </fnrender>
+	table.STOCKTRANSFERNOTES.STATUS,
+	details"
+	searchColumns="<%=searchColumns%>"
+	queryId="STOCKTRANSFERNOTES.LIST"   
+	pushVariables="<%=pushVariables%>"
+	sortedColumnIndex="5"
+	aaSorting='[[5, "desc" ]]'
+	languageKeyPrefix="STOCKTRANSFERNOTES"
+	entityClass="<%=StockTransferNotes.class.getName()%>"
+	  processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	  addMvcPath=""
+	  updateMvcPath=""
+	addVisible="false"
+	deleteVisible="false"
+	hidddenColumnsIndex="1,3,4">
+	
   <fnrender columnIndex="2">
-    return transferTypeMap.get(row[2]);
+    return transferTypeMap.get(row['TRANSFERTYPE']);
   </fnrender>
 	
 	   <searchFieldHTML columnName="table.StockTransferNotes.TRANSFERFROM">
@@ -152,41 +150,38 @@ var transferTypeMap = new Map();
 	  </searchFieldHTML>
 
 
-  <fnrender columnIndex="10">
-    return "<a href='javascript:;;' onclick=openTransferNotePopUp('"+row[1]+"',this);><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
-  </fnrender>
   <fnrender columnIndex="11">
-    return "<a href='javascript:;;' onclick=sendStockNoteMail('"+row[1]+"',this);><liferay-ui:message key="SEND_MAIL" /></a>";
+    return "<a href='javascript:;;' onclick=openTransferNotePopUp('"+row['NOTEINDEX']+"',this);><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
   </fnrender>
   <fnrender columnIndex="12">
-    return getTransferStatus(row[12]);
+    return "<a href='javascript:;;' onclick=sendStockNoteMail('"+row['NOTEINDEX']+"',this);><liferay-ui:message key="SEND_MAIL" /></a>";
   </fnrender>
   <fnrender columnIndex="13">
     var disabled='disabled';
     if('<%=isAffiliate %>'=='true'){
-      if(row[8]=='<%=affiliateName %>'){
-        if(row[12]=='In-Transit'){
+      if(row['TRANSFERTO']=='<%=affiliateName %>'){
+        if(row['STATUS']=='In-Transit'){
           disabled='';
         }
-      }else if(row[7]=='<%=affiliateName %>'){
-        if(row[12]=='Rejected'){
+      }else if(row['TRANSFERFROM']=='<%=affiliateName %>'){
+        if(row['STATUS']=='Rejected'){
           disabled='';
         }
       }
     }else{
-      if(row[12]=='Rejected'){
+      if(row['STATUS']=='Rejected'){
         disabled='';
       }
 	  <%if(isShowable("canChangeInTransit")){%>
-			if(row[8] == '<%=serviceProviderName%>'){
-				if(row[12]=='In-Transit'){
+			if(row['TRANSFERTO'] == '<%=serviceProviderName%>'){
+				if(row['STATUS']=='In-Transit'){
 					disabled='';
 				}
 			}
 	  <%}%>
     }
 	
-    return '<input '+disabled+'  type="checkbox" onclick="checkAllRev();" value="'+ row[1] +'" name="deleteItem" title="Only In-Transit transfer can be accepted!" >'; 
+    return '<input '+disabled+'  type="checkbox" onclick="checkAllRev();" value="'+ row['NOTEINDEX'] +'" name="deleteItem" title="Only In-Transit transfer can be accepted!" >'; 
   </fnrender>
   <actionHTML>
       <alepo-core:button id="accept-button" class="delete-button apply-button" style="display:none;" languageKey="ACCEPT" onClick="return acceptTransfer(this);"/>

@@ -35,7 +35,7 @@ function goToReturn(dispatchOrderIndex){
 }
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableDisaptchOrder" 
+         <alepo-datatable:datatable tableIdentifier="oTableDisaptchOrder" 
 		datatableColumns="
 				table.dispatchorder.dispatchorderindex,
 				table.affiliates.affiliatename,
@@ -69,9 +69,9 @@ function goToReturn(dispatchOrderIndex){
 		addUpdateWithPopup="false">
 		
 		<fnrender columnIndex="11"> 
-			return goToReturn(row[0]);
+			return goToReturn(row['dispatchorderindex']);
 		</fnrender>
 		<fnrender columnIndex="12"> 
-			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row[0] + '\');" > Download </a>';
+			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row['dispatchorderindex'] + '\');" > Download </a>';
 		</fnrender>
 </alepo-datatable:datatable>
