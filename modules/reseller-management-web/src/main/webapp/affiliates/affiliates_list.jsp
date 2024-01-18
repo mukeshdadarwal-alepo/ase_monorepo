@@ -95,7 +95,8 @@ function onSuccessExecute(data){
 @import "<%=ctxPath%>/css_wizard/smart_wizard.css?<%=currentTime%>";
 @import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
 </style>
-<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+
+         <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
 		checkbox,
 		table.affiliates.affiliateName,
@@ -132,7 +133,7 @@ function onSuccessExecute(data){
 	<searchColumnValues columnName="table.affiliates.accountStatus">
          <%= SearchCriteriasHelper.getCriteriaByMap(affiliateStateMap, true)%>
 	 </searchColumnValues>
-	 	<searchColumnCriterias columnName="table.affiliates.partnerSubType">            
+ 	<searchColumnCriterias columnName="table.affiliates.partnerSubType">            
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.affiliates.partnerSubType">   
        =All	

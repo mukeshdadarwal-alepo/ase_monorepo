@@ -2,13 +2,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
-
-
-	
-
-
-
+<%@include file="../init.jsp"%>
 
 <%
 	String pushVariables="appFilter=1:1";
@@ -95,27 +89,27 @@
 	dataColumnToAddDefaultDateSerach="table.AirtimeTransferHistory.transactionDate"
 	deleteVisible="false" showUpdateLink="false">
 	<fnrender columnIndex="1">
-		if(row[1] == '0')
+		if(row['transfertype'] == '0')
 		{
 			return 'Airtime (B-B)';
 		}
-		else if(row[1] == '1')
+		else if(row['transfertype'] == '1')
 		{
 			return 'Airtime (B-C)';
 		}
-		else if(row[1] == '2')
+		else if(row['transfertype'] == '2')
 		{
 			return 'Commission'
 		}
 	</fnrender>
   <fnrender columnIndex="4">
-        return '<%=currencySymbol%>' + ' ' + row[4];
+        return '<%=currencySymbol%>' + ' ' + row['balanceTransferred'];
   </fnrender>
   <fnrender columnIndex="5">
-        return '<%=currencySymbol%>' + ' ' + row[5];
+        return '<%=currencySymbol%>' + ' ' + row['transferFee'];
   </fnrender>
   <fnrender columnIndex="14">
-    return "<a href='javascript:;;' onclick=openAirTimePopUp('"+row[0]+"');><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
+    return "<a href='javascript:;;' onclick=openAirTimePopUp('"+row['historyIndex']+"');><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
   </fnrender>
   
   <fnrender columnIndex="6">	
@@ -126,7 +120,7 @@
 
 		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
 
-   return row[6];	
+   return row['senderOldBalance'];	
 
    }	
 
@@ -136,25 +130,25 @@
 
    if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
 
-   return row[6] = "N.A.";	
+   return row['senderOldBalance'] = "N.A.";	
 
    }	
 
     <%}%>	
 
-    if(row[3] === '<%=affiliateName%>' )	
+    if(row['transferTo'] === '<%=affiliateName%>' )	
 
 		{	
 
-			return row[6] = "N.A.";	
+			return row['senderOldBalance'] = "N.A.";	
 
 		}	
 
-      else if(row[2] === '<%=affiliateName%>')	
+      else if(row['transferFrom'] === '<%=affiliateName%>')	
 
    {	
 
-     return row[6];	
+     return row['senderOldBalance'];	
 
    }	
 
@@ -170,7 +164,7 @@
 
 		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
 
-   return row[7];	
+   return row['senderNewBalance'];	
 
    }	
 
@@ -184,7 +178,7 @@
 
    if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
 
-   return row[7] = "N.A.";	
+   return row['senderNewBalance'] = "N.A.";	
 
    }	
 
@@ -192,19 +186,19 @@
 
     	
 
-    if(row[3] === '<%=affiliateName%>')	
+    if(row['transferTo'] === '<%=affiliateName%>')	
 
 		{	
 
-			return row[7] = "N.A.";	
+			return row['senderNewBalance'] = "N.A.";	
 
 		}	
 
-      else if(row[2] === '<%=affiliateName%>')	
+      else if(row['transferFrom'] === '<%=affiliateName%>')	
 
    {	
 
-     return row[7];	
+     return row['senderNewBalance'];	
 
    } 	
 
@@ -222,7 +216,7 @@
 
 		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
 
-   return row[8];	
+   return row['receiverOldBalance'];	
 
   	
 
@@ -236,25 +230,25 @@
 
    if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
 
-   return row[8] = "N.A.";	
+   return row['receiverOldBalance'] = "N.A.";	
 
    }	
 
     <%}%>	
 
-    if(row[2] == '<%=affiliateName%>')	
+    if(row['transferFrom'] == '<%=affiliateName%>')	
 
 		{	
 
-			return row[8] = "N.A.";	
+			return row['receiverOldBalance'] = "N.A.";	
 
 		}	
 
-   else if(row[3] == '<%=affiliateName%>')	
+   else if(row['transferTo'] == '<%=affiliateName%>')	
 
    {	
 
-     return row[8];	
+     return row['receiverOldBalance'];	
 
    } 	
 
@@ -270,7 +264,7 @@
 
 		if("<%=rbaUtility.hasRole(role, user.getUserId())%>" !== "false" ){	
 
-   return row[9];	
+   return row['receiverNewBalance'];	
 
   	
 
@@ -284,7 +278,7 @@
 
    if("<%=rbaUtility.hasRole(role, user.getUserId())%>" === "false"){	
 
-   return row[6] = "N.A.";	
+   return row['senderOldBalance'] = "N.A.";	
 
    }	
 
@@ -292,19 +286,19 @@
 
     	
 
-    if(row[2] == '<%=affiliateName%>')	
+    if(row['transferFrom'] == '<%=affiliateName%>')	
 
 		{	
 
-			return row[9] = "N.A.";	
+			return row['receiverNewBalance'] = "N.A.";	
 
 		}	
 
-      else if(row[3] == '<%=affiliateName%>')	
+      else if(row['transferTo'] == '<%=affiliateName%>')	
 
    {	
 
-     return row[9];	
+     return row['receiverNewBalance'];	
 
    } 	
 

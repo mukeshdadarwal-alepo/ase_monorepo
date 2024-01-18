@@ -111,7 +111,7 @@
    queryId="importlogs.recordslist"	
    >
    <fnrender columnIndex="1">
-      return row[1];
+      return row['ErrorCode'];
    </fnrender>
 </alepo-datatable:datatable>
 <script>

@@ -1,7 +1,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <%
 	renderURL.setParameter("mvcPath", "/airtimeReversalPolicy/airtimeReversalPolicy_view.jsp");

@@ -42,22 +42,7 @@
 	}
 
 %>
-<style type="text/css">
-	#searchCustomerDetails input[type="text"],input[type="password"] {
-		width: 185px;
-	}
-	#searchCustomerDetails textarea 
-	{
-	    height: 30px;
-		width: 185px;
-	    min-width: 80px;
-	}
-	#searchCustomerDetails select {
-	 min-width: 80px;
-	 width: 80px;
-	 max-width: 80px;
-	}
-</style>
+
  
 
 <div class="card">

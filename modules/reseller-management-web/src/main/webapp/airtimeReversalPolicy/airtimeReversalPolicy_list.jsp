@@ -1,4 +1,4 @@
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <%
  	actionURL.setParameter("CMD", "deleteAirtimereversalpolicy");
 	actionURL.setParameter("ENTITY",AirTimeReversalPolicy.class.getName());
@@ -14,7 +14,8 @@
 		return renderURL;
 	}
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableAirTimeReversalPolicy" 
+
+         <alepo-datatable:datatable tableIdentifier="oTableAirTimeReversalPolicy" 
 		datatableColumns="
 		checkbox,
         table.airtimereversalpolicy.airtimeReversalPolicyIndex,
