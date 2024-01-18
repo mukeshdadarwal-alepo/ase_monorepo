@@ -1,23 +1,7 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@include file="../init.jsp"%>
 
 <%
-	Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(/* TODO: FIX PRIMARY KEY*/);
+	Affiliates affiliates = AffiliatesLocalServiceUtil.createAffiliates(0L);
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
 	
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
@@ -32,7 +16,7 @@
 	{
 		<% 	if(recordId != 0L) {	%>
 				var recId = '<%=recordId%>';
-				$("#affiliateName").attr('readonly','readonly');
+				$("#affiliateName").prop('readonly',true);
 				makeAjaxSubmit('alepo-customfields-fm', false, false);
 		<%	} %>
     });
@@ -46,12 +30,10 @@
     <form id="alepo-customfields-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
         <input type="hidden" name="<portlet:namespace/>userIndex" value ="<%=affiliates.getUserIndex() %>"/>
         <div class="alepo-card-body">
-            <div class="taglib-search-iterator row px-4" width="100%">
+            <div class="taglib-search-iterator row px-4">
                 <customfields:customfields entity="Affiliates" recordId="<%=String.valueOf(affiliates.getAffiliateIndex())%>" />
             </div>
-            <br/>
-            <hr/>
-            <br/>
+
         </div>
         <div class="actions alepo-card-footer p-3 mx-2">
             <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliates.getAffiliateIndex() %>" />

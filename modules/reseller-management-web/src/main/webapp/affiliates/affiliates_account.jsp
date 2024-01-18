@@ -295,7 +295,7 @@
 	{			
 		<% 	if(recordId != 0L) {	%>
 				var recId = '<%=recordId%>';
-				$("#affiliateName").attr('readonly','readonly');
+				$("#affiliateName").prop("readonly", true);
 				makeAjaxSubmit('alepo-affiliates-fm', false, false);
 				displayPage('<%=bankTableRenderURL%>');
 		<%	} else { %>
@@ -304,7 +304,7 @@
 		
 		<%if(ispAffiliate==null){%>
 			 $('#affiliateName').val('<%=ispName%>');
-			 $('#affiliateName').attr('readonly','readonly');
+			 $('#affiliateName').prop("readonly", true);
 	    <%}%>
 		
 			 $("#partnerType").change(function(){
@@ -353,10 +353,10 @@
                 </alepo-core:div>
             </alepo-core:div>    
             <alepo-core:div class="col-md-6 pb-2">    
-                <alepo-core:div class="row" dependson="address" rowspan="2" >
+                <alepo-core:div class="row" dependson="address">
                     <label><alepo-core:message key="ADDRESS" /></label>
                 </alepo-core:div>
-                <alepo-core:div class="row" dependson="address"  rowspan="2">
+                <alepo-core:div class="row" dependson="address">
                     <alepo-core:textarea name="address" class="" ><%=affiliates.getAddress() %></alepo-core:textarea>
                 </alepo-core:div>
             </alepo-core:div>
@@ -528,8 +528,8 @@
                 </alepo-core:div>
             </alepo-core:div>
             
-            <alepo-core:div class="col-md-12 pb-2">
-                <alepo-core:div class="row"><a class="alepo-card-header generic-text-color" href="javascript: return false;"><legend><label><alepo-core:message key="AFFILIATE_DETAILS_ACCOUNT_DETAILS" /></label></legend></a></alepo-core:div>
+            <alepo-core:div class="col-md-12 pb-2 px-0">
+                <alepo-core:div><a href="javascript: return false;"><legend><label><alepo-core:message key="AFFILIATE_DETAILS_ACCOUNT_DETAILS" /></label></legend></a></alepo-core:div>
             </alepo-core:div>
             
             <%  if (recordId != 0L){
@@ -550,12 +550,13 @@
                 </alepo-core:div>
                 <% }%>
             <% }else{%>
-                    <jsp:include page="/wizard/product_details.jsp" />                    
+            <alepo-core:div class="col-md-12 pb-2">
+                    <jsp:include page="/wizard/product_details.jsp" />           
+            </alepo-core:div>                 
             <% }%>
             <alepo-core:div class="col-md-6 pb-2"> <alepo-core:div class="row">&nbsp;</alepo-core:div> </alepo-core:div>
         </alepo-core:div>
-   	</form>
-	<form>
+   	
 			<alepo-core:div class="alepo-card-body">
 				<%  if (recordId != 0L){%>
 					<alepo-core:div class="col-md-6 pb-2">
@@ -647,7 +648,7 @@
 						</alepo-core:div>
 				<%	} %>
 			</alepo-core:div>
-	</form>
+	
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 				<%	if (recordId == 0L ) 
 					{ %>
@@ -665,5 +666,6 @@
 					<input id="reset-button" type="reset" value="<alepo-core:message key="RESET" />">
 					<alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Close()"  />
 	</alepo-core:div>
+</form>
 	
 	
