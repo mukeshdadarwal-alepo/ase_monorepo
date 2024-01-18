@@ -32,7 +32,7 @@
 	var affiliateStatesMap = new Map();
     var partnerSubTypes = new Array();
 	var loggedInAffiliateIndex = '<%=loggedInAffiliateIndex%>';
-		<%for(Entry<String,String> entry:partnerSubTypes.entrySet()){%>	   
+		<%for(Map.Entry<String,String> entry:partnerSubTypes.entrySet()){%>	   
 	   partnerSubTypes['<%=entry.getKey()%>'] = '<%=entry.getValue()%>';
 	<%}%>
 function addAffiliates()
@@ -120,6 +120,7 @@ function onSuccessExecute(data){
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath="" 
+	deleteKeyColumnIndex="2"
 	hidddenColumnsIndex="1,2,7,11" addVisible="false" deleteCMD="deleteAffiliates" >
 	
 	<searchColumnCriterias columnName="table.s.configkey">            

@@ -106,6 +106,7 @@ function checkDeleteAll(obj) {
 	addMvcPath=""
 	updateMvcPath="" 
 	pushVariables="<%=pushVariables%>"
+	deleteKeyColumnIndex="2"
 	hidddenColumnsIndex="2" addVisible="false"  deleteVisible="false" aaSorting="[[2,'asc']]">	
 	<fnrender columnIndex="3"> 	    	    
 		if(affNamesMap[row['affiliateName']] != undefined){
