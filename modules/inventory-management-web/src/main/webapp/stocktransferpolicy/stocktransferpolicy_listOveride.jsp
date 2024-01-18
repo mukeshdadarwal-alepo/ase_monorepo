@@ -36,7 +36,7 @@
 	renderURL.setParameter("affiliateIndex", affiliateIndex+"");
 	renderURL.setParameter("requestType", "type");
 	PortletURL renderURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderURL1.setParameter("mvcPath", "/ase/airtimereversalpolicy_action");
+	renderURL1.setParameter("mvcPath", "/airtimeReversalPolicy/airtimeReversalPolicy_view.jsp");
 	renderURL1.setWindowState(LiferayWindowState.NORMAL);
 	renderURL1.setParameter("CMD", "edit");
 	renderURL1.setParameter("policyIndex", "policyIndex_Val");
@@ -44,7 +44,6 @@
 	renderURL1.setParameter("requestType", "type");
  
   PortletURL actionURL1 =PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	actionURL1.setParameter("mvcPath", "/ase/airtimereversalpolicy_action"); 
 	actionURL1.setParameter("CMD", "deleteAirtimereversalpolicy"); 
 	actionURL1.setParameter("ENTITY", AirTimeReversalPolicy.class.getName());
 	String url = actionURL1.toString();
@@ -63,7 +62,7 @@ function goToAffiliateAccountPageUrl()
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
 		url.setPortletId('affiliates_WAR_resellermanagement5231');
-		url.setParameter("mvcPath","/ase/affiliates_view");
+		url.setParameter("mvcPath", "/affiliates/view.jsp");
 		url.setParameter("CMD","form");
 		url.setParameter("recId",<%=affiliateIndex%>);
 		url.setPortletMode("view");
