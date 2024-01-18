@@ -1,7 +1,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -10,14 +10,14 @@
 <%
     int countColumn = 0;
     String strutsPath = "/ase/inventorytypetaxdiscount_action";
-    actionURL.setParameter("mvcPath", strutsPath);
+    
     actionURL.setParameter("CMD", "deleteInventoryPolicy");
     actionURL.setParameter("ENTITY", InventoryTypeConfig.class.getName());
     
     renderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     renderURL.setParameter("mvcPath", strutsPath);
     renderURL.setParameter("CMD", "updateInventoryPolicy");
-    renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+    renderURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <script type="text/javascript">
 
@@ -131,6 +131,7 @@ function returnRenderURL(dataValue,policyName)
 
 <alepo-datatable:datatable tableIdentifier="oTableInventoryTypeConfig" 
 		datatableColumns="
+				checkbox,
 				table.inventoryTypeConfig.configIndex,
 				table.inventoryTypeConfig.inventorySalesConfigName@inventoryType_inventorySalesConfigName,
 				table.inventoryType.inventoryTypeName,
@@ -138,21 +139,21 @@ function returnRenderURL(dataValue,policyName)
 				table.inventoryTypeConfig.globalTaxPolicyIndex,
 				table.inventoryTypeConfig.stateTaxPolicyIndex,
 				table.inventoryTypeConfig.inventoryTypeIndex,
-				TAXPOLICY@TAX_POLICY,
-				checkbox" 
+				TAXPOLICY@TAX_POLICY" 
 		queryId="inventorytypeconfig.list" 
 		entityClass="<%=InventoryTypeConfig.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		addMvcPath=""
+		updateMvcPath="" 
 		deleteCMD="deleteInventoryPolicy" 
 		languageKeyPrefix="INVENTORYTYPESTAXDISCOUNT" 
-		hidddenColumnsIndex="0,4,5,6"
+		hidddenColumnsIndex="1,5,6,7"
 		deleteVisible="true" 
 		addVisible="<%=invSalesConfigAddButton%>"
-		showUpdateLink="true" 
+		showUpdateLink="true"
+		deleteKeyColumnIndex="1" 
 		addUpdateWithPopup="false">
-		<fnrender columnIndex="7"> 
-			return getTaxPolicy(row[6]);
+		<fnrender columnIndex="8"> 
+			return getTaxPolicy(row['inventoryTypeIndex']);
 		</fnrender>
 </alepo-datatable:datatable>

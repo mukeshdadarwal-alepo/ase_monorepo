@@ -88,7 +88,7 @@
 	String pName = "dispatchorder_WAR_inventorymanagement5231";
 	PortletURL returnRenderURL1 = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	returnRenderURL1.setWindowState(WindowState.NORMAL);
-	returnRenderURL1.setParameter("mvcPath", "/ase/dispatchorder_action");
+	returnRenderURL1.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
 	returnRenderURL1.setParameter("CMD", "view");
 %>
 <div>

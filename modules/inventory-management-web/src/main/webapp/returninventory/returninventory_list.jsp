@@ -1,7 +1,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -13,7 +13,7 @@
 		pushVariables += "#appFilter=table.dor.affiliateIndex:" + loggedInAffiliateIndex;
 	}
 
-    renderURL.setParameter("mvcPath", "/ase/returninventory_action");
+    renderURL.setParameter("mvcPath", "/returninventory/return.jsp");
     renderURL.setParameter("CMD", "return");
 	renderURL.setParameter("dispatchOrderItems","replaceDispatchOrderItems");
     renderURL.setWindowState(LiferayWindowState.POP_UP);
@@ -263,7 +263,7 @@ function details(dispatchOrderIndex) {
 
 <alepo-datatable:datatable tableIdentifier="oTableDispatchOrder" 
 		datatableColumns="
-			details,
+			Action,
 			table.dor.dispatchorderindex,
 			table.affiliates.affiliatename,
 			table.user_.screenname,
@@ -275,7 +275,7 @@ function details(dispatchOrderIndex) {
 			[cf]table.dor.totalpayable,
 			[d]table.dor.dispatchdate,
 			table.dor.downloadfilepath,
-			Action" 
+			null" 
 		searchColumns="
 			table.dor.dispatchorderindex,
 			table.dor.customername,
@@ -296,11 +296,8 @@ function details(dispatchOrderIndex) {
 		addUpdateWithPopup="false">
 		
 		<fnrender columnIndex="0"> 
-		  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" id="img-' + row[1] + '" onclick="details('+row[1]+')">';
-		  </fnrender>
-		<fnrender columnIndex="12"> 
-			var checkBox = '<input type="checkbox" name="deleteItem" id="dispatchOrder-' + row[1] + '" 
-						onClick="checksAllRev(' + row[1] + ');" />';
+			var checkBox = '<input type="checkbox" name="deleteItem" id="dispatchOrder-' + row['dispatchorderindex'] + '" 
+						onClick="checksAllRev(' + row['dispatchorderindex'] + ');" />';
 		return checkBox;
 		</fnrender>
 		

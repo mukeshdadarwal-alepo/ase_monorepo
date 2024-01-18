@@ -1,13 +1,13 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <%
 	long timeStamp=new Date().getTime();
 	Map<String,String> confMap=SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryReturnReason");
 	PortletURL processRefundURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	processRefundURL.setParameter("mvcPath", "/ase/airtimereversal_view");
+	processRefundURL.setParameter("mvcPath", "/airtimereversal/airtimereversal_list.jsp");
 	processRefundURL.setParameter("CMD", "reverseAirtime");
 	request.setAttribute("processRefundURL",processRefundURL);
 	request.setAttribute("confMap",confMap);
@@ -95,30 +95,32 @@ try{
 	}
 %>
 
+
+         <div class="card">
 <form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >	
-		
-		<fieldset>
+	<h4 class="alepo-card-header generic-text-color">
+		<div class="alepo-card-body">
 			<hr>
-			<table width="90%" class="taglib-search-iterator">
-				<tr>
-					<td><label style="text-align: left">Comments (Max 750 Characters)<font color="red">*</font></label></td>
-				</tr>
-				<tr>
-					<td><textarea name="remark" id="remark"  maxchars="750" style="text-align: left" class="required" required></textarea></td>
-					<td><input type="hidden" id="dispatchDetailsId" name="dispatchDetailsId" maxlength="255" value="<%=data%>" class="required"/></td>
-				</tr>
-			</table>
+			<div class="taglib-search-iterator row px-4">
+				<div class="col-md-6 pb-2">
+					<div class="row"><label>Comments (Max 750 Characters)<font color="red">*</font></label></div>
+				</div>
+				<div class="col-md-6 pb-2">
+					<div class="row"><textarea name="remark" id="remark"  maxchars="750" class="required" required></textarea></div>
+					<div class="row"><input type="hidden" id="dispatchDetailsId" name="dispatchDetailsId" maxlength="255" value="<%=data%>" class="required"/></div>
+				</div>
+			</div>
 			
 			<hr>
 
-			<div class="actions">
+			<div class="actions alepo-card-footer p-3 mx-2">
 				<alepo-core:submit id="update-button"class="update-button" languageKey="Confirm" onClick="return processRefund();" />
 				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Liferay.Popup.close(this);" />
 			</div>
-		</fieldset>		
-			
-		
+		</div>
+	</h4>
 </form>
+</div>
 
 <%}catch(Exception e){%>
     <div class="alert alert-danger fade in alert-dismissable">

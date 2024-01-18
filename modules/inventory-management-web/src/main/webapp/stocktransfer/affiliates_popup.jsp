@@ -93,9 +93,9 @@ function checkDeleteAll(obj) {
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="	   
+	   checkbox,
 	   table.affiliates.affiliateName,
-	   table.affiliates.affiliateIndex,
-	   checkbox"
+	   table.affiliates.affiliateIndex"
 	searchColumns="
 		table.affiliates.affiliateName"
 	queryId="<%=affiliateQuery%>" 	
@@ -105,14 +105,14 @@ function checkDeleteAll(obj) {
 	addMvcPath=""
 	updateMvcPath="" 
 	pushVariables="<%=pushVariables%>"
-	hidddenColumnsIndex="1" addVisible="false"  deleteVisible="false" aaSorting="[[1,'asc']]">	
-	<fnrender columnIndex="2"> 	    	    
-		if(affNamesMap[row[0]] != undefined){
-		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row[1]+'" affiliateName="'+row[0]+'">'	
+	hidddenColumnsIndex="2" addVisible="false"  deleteVisible="false" aaSorting="[[2,'asc']]">	
+	<fnrender columnIndex="3"> 	    	    
+		if(affNamesMap[row['affiliateName']] != undefined){
+		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	
 		}
 		else
 		{
-			return '<input type="checkbox" name="deleteItem"  value="'+row[1]+'" affiliateName="'+row[0]+'">'	
+			return '<input type="checkbox" name="deleteItem"  value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	
 		}
 	</fnrender>	
 	

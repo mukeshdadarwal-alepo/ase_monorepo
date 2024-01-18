@@ -1,7 +1,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -17,7 +17,7 @@
 	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadFile");
 	
-    renderURL.setParameter("mvcPath", "/ase/inventoryreturn_action");
+    renderURL.setParameter("mvcPath", "/inventorysale/inventory_return.jsp");
     renderURL.setParameter("CMD", "return");
     renderURL.setParameter("ENTITY", DispatchOrder.class.getName());
     
@@ -69,9 +69,9 @@ function goToReturn(dispatchOrderIndex){
 		addUpdateWithPopup="false">
 		
 		<fnrender columnIndex="11"> 
-			return goToReturn(row[0]);
+			return goToReturn(row['dispatchorderindex']);
 		</fnrender>
 		<fnrender columnIndex="12"> 
-			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row[0] + '\');" > Download </a>';
+			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row['dispatchorderindex'] + '\');" > Download </a>';
 		</fnrender>
 </alepo-datatable:datatable>

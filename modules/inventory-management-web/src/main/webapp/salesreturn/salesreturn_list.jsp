@@ -1,7 +1,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -17,7 +17,7 @@
 	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadRefundFile");
 	
-    renderURL.setParameter("mvcPath", "/ase/inventoryreturn_action");
+    renderURL.setParameter("mvcPath", "/inventorysale/inventory_return.jsp");
     renderURL.setParameter("CMD", "return");
     renderURL.setParameter("ENTITY", DispatchOrder.class.getName());
     
@@ -60,6 +60,6 @@ function downloadReciept(returnIndex){
 		addUpdateWithPopup="false">
 		
 		<fnrender columnIndex="8"> 
-			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row[0] + '\');" > Download </a>';
+			return '<a href="javascript: ;;"  onclick="downloadReciept(\''+ row['returnIndex'] + '\');" > Download </a>';
 		</fnrender>
 </alepo-datatable:datatable>

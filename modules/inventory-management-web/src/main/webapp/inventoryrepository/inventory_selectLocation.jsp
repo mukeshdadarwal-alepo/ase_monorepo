@@ -1,4 +1,4 @@
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -40,12 +40,12 @@
 			  <%=SearchCriteriasHelper.getCriteriaByMap(PartnerTypeMap, true) %>			
 	</searchColumnValues>
 	<fnrender columnIndex="1"> 
-       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>"; 
+       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row['AFFILIATEINDEX'] + "\',\'" + row['AFFILIATENAME'] +"\');\">" + row['AFFILIATENAME'] + "</a>"; 
     </fnrender>	
     <fnrender columnIndex="2">
-		if(row[2]==1){
+		if(row['PARTNERTYPE']==1){
 			return "Internal Affiliate";
-		}else if(row[2]==3){
+		}else if(row['PARTNERTYPE']==3){
 			return "External Affiliate";
 		}
 	</fnrender>

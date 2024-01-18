@@ -4,7 +4,7 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -30,7 +30,7 @@
   String queryUserFilter="affiliateIndex="+affiliateIndex+",policyIndex="+policyIndex+",airtimeReversalPolicyIndex="+airtimeReversalPolicyIndex;
 	List<StockTransferPolicy> stockTransferList = StockTransferPolicyLocalServiceUtil.getStockTransferPolicyByAffiliate(affiliateIndex);
 
-	renderURL.setParameter("mvcPath", "/ase/stocktransferpolicy_view");
+	renderURL.setParameter("mvcPath", "/stocktransferpolicy/view.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
 	renderURL.setParameter("affiliateIndex", affiliateIndex+"");
@@ -212,24 +212,27 @@ function deleteAirtimeReversalPolicy(element){
 	});
  </script>
 
+ 
+
+<div class="card">
 <form id="alepo-affiliatepolicy-fm" class="alepo-affiliatepolicy-list">
-<fieldset><legend >List</legend>
-<table id="alepo-affiliatepolicy-table" class="taglib-search-iterator">
-	<thead>
-		<tr class="portlet-section-header results-header">
-			<th><liferay-ui:message key="POLICY_INDEX" /></th>
-			<th><liferay-ui:message key="POLICY_TYPE" /></th>
-			<th><liferay-ui:message key="POLICY_NAME" /></th>
-			<th><liferay-ui:message key="DESCRIPTION" /></th>
-			<th><liferay-ui:message key="AFFILIATE_INDEX" /></th>
-			<th><liferay-ui:message key="OVERRIDE" /></th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td colspan="13" class="dataTables_empty">Loading data from server</td>
-		</tr>
-	</tbody>
-</table>
-</fieldset>
+<h4 class="alepo-card-header generic-text-color">List</h4>
+<div class="alepo-card-body">
+<div id="alepo-affiliatepolicy-table" class="taglib-search-iterator row px-4">
+	<div class="portlet-section-header results-header col-md-6 pb-2">
+		<div class="row"><liferay-ui:message key="POLICY_INDEX" /></div>
+		<div class="row"><liferay-ui:message key="POLICY_TYPE" /></div>
+		<div class="row"><liferay-ui:message key="POLICY_NAME" /></div>
+		<div class="row"><liferay-ui:message key="DESCRIPTION" /></div>
+		<div class="row"><liferay-ui:message key="AFFILIATE_INDEX" /></div>
+		<div class="row"><liferay-ui:message key="OVERRIDE" /></div>
+	</div>
+	<div class="col-md-6 pb-2">
+		<div colspan="13" class="dataTables_empty row">Loading data from server</div>
+	</div>
+</div>
+</div>
+<div class="actions alepo-card-footer p-3 mx-2">
+</div>
 </form>
+</div>
