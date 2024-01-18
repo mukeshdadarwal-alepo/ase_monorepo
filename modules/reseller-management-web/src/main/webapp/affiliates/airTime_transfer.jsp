@@ -78,7 +78,7 @@
 	String pName = "inventoryrepository_WAR_inventorymanagement5231";
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagement5231");
 	PortletURL affListURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/ase/inventoryrepository_action");//TODO :Check and add for mvcPath
+	setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#alepo-hierarchy-fm #affiliateIndex");
