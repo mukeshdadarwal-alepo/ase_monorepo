@@ -61,7 +61,7 @@
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
 		url.setPortletId('affiliates_WAR_resellermanagement5231');
-		url.setParameter("mvcPath","/ase/affiliates_view");
+		setParameter("mvcPath", "/affiliates/view.jsp");
 		url.setParameter("CMD","form");
 		url.setParameter("recId",<%=affiliateIndex%>);
 		url.setPortletMode("view");

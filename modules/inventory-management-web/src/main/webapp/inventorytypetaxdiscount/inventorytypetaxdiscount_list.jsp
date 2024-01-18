@@ -120,7 +120,7 @@ function returnRenderURL(dataValue,policyName)
 		url.setParameter("CMD","edit");
 		url.setParameter("fromInventorySales","true");
 		url.setPortletMode("view");
-		url.setParameter("mvcPath","/ase/taxtypes_action");
+		setParameter("mvcPath", "/taxtypes/taxtypes_form.jsp");
 		url.setParameter("recId",dataValue);		
 
 
