@@ -44,7 +44,6 @@
 jQuery(document).ready(function() {
 	
 	
-	datepickerDestroyandRecreate();
 	<% if(serviceCosts!=null){%>
 	       
 	$('.tabs .first').removeClass("current");
@@ -70,6 +69,7 @@ jQuery(document).ready(function() {
 	$('#assosiatedServicesHolder').append('<input type="button" id="cancel-button" class="cancel" value="Close" onclick="Liferay.Popup.close(this);"/>');
 	// hiding the paticular column of paticular jqury datatable
 	oTablePlanServicesCost.fnSetColumnVis( 9, false );
+	datepickerDestroyandRecreate();
 <% }%>
 });
 </script>
