@@ -2,13 +2,13 @@
 <%@include file="../init.jsp" %>
 
 <%
-PortletURL submitURL = renderResponse.createActionURL();
+PortletURL submitURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 submitURL.setParameter("CMD", "addSubscriber");
 submitURL.setParameter("generatePrimaryKey", String.valueOf(true));
 submitURL.setWindowState(LiferayWindowState.NORMAL);
 
 
-PortletURL postRequest = renderResponse.createActionURL();
+PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 postRequest.setWindowState(LiferayWindowState.NORMAL);
 Date currentTime=new Date();
 %>

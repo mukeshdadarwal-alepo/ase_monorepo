@@ -189,7 +189,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 120px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' >
 													</td>
 													<td> 
-													<button type="button" class="btn btn-outline-primary"  onclick="modalPopup('Select Inventory ','<%=url.toString()%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass"></i></button>
+													<button type="button" class="btn btn-outline-primary"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass"></i></button>
 													</td></tr></table>
 												<%}else{%>								
 													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 230px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %> my-2' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'> 
@@ -268,7 +268,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 			long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,pChannelName);
 			PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 			channelListURL.setWindowState(LiferayWindowState.POP_UP);
-			channelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
+			channelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 			channelListURL.setParameter("CMD","selectchannellist");
 		%>
 		<script type="text/javascript">

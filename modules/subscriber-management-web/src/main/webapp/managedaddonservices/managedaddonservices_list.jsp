@@ -43,7 +43,7 @@
 	appFilterBuffer.deleteCharAt(appFilterBuffer.length()-1);
 	String appFilter=appFilterBuffer.toString();
 	String strutsPath = "/ase/managedaddonservices_action";
-    actionURL.setParameter("mvcPath",strutsPath);
+    
     actionURL.setParameter("ENTITY",Services.class.getName());
     actionURL.setParameter("CMD","delete");
     
@@ -97,11 +97,11 @@
 	String pNameADD = "addcustomerwizard_WAR_subscribermanagement5231";
 	PortletURL addSubscriptionsURLwizard = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	addSubscriptionsURLwizard.setWindowState(WindowState. NORMAL);
-	addSubscriptionsURLwizard.setParameter("mvcPath", "/ase/addcustomerwizard_action");
+	addSubscriptionsURLwizard.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
 	addSubscriptionsURLwizard.setParameter("CMD", "subscriptionview");
 	addSubscriptionsURLwizard.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 
-	actionURL2.setParameter("mvcPath","/ase/customerview_action");
+	actionURL2.setParameter("mvcPath", "/360customerview/view.jsp");
 
 	String datatableColumns="table.servicesTransactions.ServiceTransactionIndex,table.services.ServiceName,table.servicestransactions.ServiceOptionIndex,table.serviceoptions.serviceOptionName,table.serviceoptions.purchaseOption,table.servicestransactions.msisdn,table.servicestransactions.imsi,table.servicestransactions.mac,table.servicestransactions.usernai,table.servicestransactions.sipuri,table.servicestransactions.impu,table.servicestransactions.impi,[d]table.servicestransactions.enddate,table.servicestransactions.state,Update,table.serviceoptions.perpetual,table.services.serviceType,[d]table.servicestransactions.startdate,table.serviceoptions.cancelAllowed,table.serviceoptions.cancelAllowedAfterDays";
 %>
@@ -233,15 +233,15 @@
 		  return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="showDetails(this)">';
 	  </fnrender>
 	  <fnrender columnIndex="10"> 
-		  if(row[14]==1){
+		  if(row['perpetual']==1){
 			  return 'Perpetual';
 		  }else{
-			  return toDateTimeFormat(row[10]);
+			  return toDateTimeFormat(row['startdate']);
 		  }
 	  </fnrender>
 	  <fnrender columnIndex="11"> 
-		  var state = toCamelCase(serviceStateMap.get(row[16]));
-		  return '<span class='+serviceStateMap.get(row[16])+' >'+ state +'</span>';
+		  var state = toCamelCase(serviceStateMap.get(row['state']));
+		  return '<span class='+serviceStateMap.get(row['state'])+' >'+ state +'</span>';
 	  </fnrender>
 	  <fnrender columnIndex="21"> 
 		  return returnMenu(oObj);

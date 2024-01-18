@@ -7,7 +7,7 @@
 	String strutsPath = "/ase/customerdetails_action";
 	PortletURL viewUserURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewUserURL.setWindowState(LiferayWindowState.NORMAL);
-	viewUserURL.setParameter("mvcPath", "/ase/customerview_action");
+	viewUserURL.setParameter("mvcPath", "/360customerview/view.jsp");
 	viewUserURL.setParameter("CMD", "view");
 
 	

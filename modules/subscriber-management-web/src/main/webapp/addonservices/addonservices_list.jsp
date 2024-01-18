@@ -20,7 +20,7 @@
     }
     String strutsPath = "/ase/addonservices_action";
 
-    actionURL.setParameter("mvcPath", strutsPath);
+    
     actionURL.setParameter("CMD", "delete");
     actionURL.setParameter("ENTITY",Services.class.getName());
 
@@ -54,7 +54,7 @@
 	}
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableAddonServices"
+         <alepo-datatable:datatable tableIdentifier="oTableAddonServices"
 	datatableColumns="
 		table.services.ServiceIndex,
 		table.services.ServiceName,
@@ -79,12 +79,12 @@
 	updateMvcPath="" 
 	hidddenColumnsIndex="0,2,4,6,8" addVisible="false" deleteVisible="false">
 	<fnrender columnIndex="8">
-		return  ((row[7]==1) ? "Yes" :"No");
+		return  ((row['ServiceOptionDisplayName']==1) ? "Yes" :"No");
 	</fnrender>
 	<fnrender columnIndex="9"> 
 		var actionString = "";       	
 		<%if(currentState != SubscriberState.FINALIZED){%>
-			actionString = "<a href='#' onclick=\"addParamToURL('"+row[1]+"','"+row[5]+"');\">Purchase</a>";
+			actionString = "<a href='#' onclick=\"addParamToURL('"+row['ServiceName']+"','"+row['ServiceOptionName']+"');\">Purchase</a>";
 		<%}%>
 		return actionString;
     </fnrender>	

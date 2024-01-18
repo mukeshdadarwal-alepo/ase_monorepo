@@ -9,7 +9,7 @@
 %>
 
 
-<alepo-datatable:datatable tableIdentifier="oTableActivities"
+         <alepo-datatable:datatable tableIdentifier="oTableActivities"
 	datatableColumns="
 		table.activities.activityName,
 		table.activities.policyName,

@@ -4,7 +4,7 @@
 
 
 <%
-	actionURL.setParameter("mvcPath", "/ase/testbillrun_view");
+	
 	actionURL.setParameter("CMD", "executeTestBill");
  %>
 <script type="text/javascript">
@@ -51,31 +51,26 @@ function onFocus(){
 
 
 <div class="uploadContentsDiv">
-	<form id="testbillrun-form" class="crudform searchForm"
-		action="<%=actionURL %>" method="POST">
-		<fieldset>
+    <div class="card">
+        <form id="testbillrun-form" class="crudform searchForm" action="<%=actionURL %>" method="POST">
 
-			<table width="90%" class="taglib-search-iterator">
-
-				<alepo-core:tr>
-					<alepo-core:td width="10%">
-						<label><alepo-core:message key="SELECT_TEST_TARGET" /></label>
-
-					</alepo-core:td>
-					<alepo-core:td width="20%">
-						<select name="testTargetName">
-							<%for(BillTestTarget billTestTarget : billTestTargetList){%>
-
-							<option value="<%=billTestTarget.getBillTestTargetName()%>">
-								<%=billTestTarget.getBillTestTargetName()%>
-							</option>
-							<%}%>
-						</select>
-
-
-					</alepo-core:td>
-				</alepo-core:tr>
-				<%--<alepo-core:tr>
+                <div class="alepo-card-body">
+                    <div class="row px-4 taglib-search-iterator">
+                        <alepo-core:div class="col-md-6 pb-2">
+                            <alepo-core:div class="row">
+                                <label><alepo-core:message key="SELECT_TEST_TARGET" /></label>
+                            </alepo-core:div>
+                            <alepo-core:div class="row">
+                                <select name="testTargetName">
+                                    <%for(BillTestTarget billTestTarget : billTestTargetList){%>
+                                    <option value="<%=billTestTarget.getBillTestTargetName()%>">
+                                        <%=billTestTarget.getBillTestTargetName()%>
+                                    </option>
+                                    <%}%>
+                                </select>
+                            </alepo-core:div>
+                        </alepo-core:div>
+						<%--<alepo-core:tr>
 					<alepo-core:td>
 						<label><alepo-core:message key="RUN_TEST_BILL_ON" /></label>
 
@@ -92,34 +87,25 @@ function onFocus(){
 
 					</alepo-core:td> 
 				</alepo-core:tr>--%>
-				<alepo-core:tr>
-					<alepo-core:td>
-						<label><alepo-core:message key="EFFECTIVE_DATES" /><font
-							color="red">*</font></label>
-
-					</alepo-core:td>
-					<alepo-core:td>
-
-						<alepo-core:input name="effectivestartdate"
-							id="effectivestartdate" readonly="readonly"
-							class="datePicker notPastDate required" />
-					</alepo-core:td>
-					<alepo-core:td>
-						<b>To</b>
-					</alepo-core:td>
-					<alepo-core:td width="75%">
-						<alepo-core:input name="effectiveenddate" id="effectiveenddate"
-							readonly="readonly" class="datePicker notPastDate required" />
-					</alepo-core:td>
-				</alepo-core:tr>
-			</table>
-			<br />
-			<hr />
-			<br />
-			<div class="actions">
-				<alepo-core:submit id="run-button" languageKey="RUN_TEST_BILL" />
-			</div>
-
-		</fieldset>
-	</form>
+                        <alepo-core:div class="col-md-6 pb-2">
+                            <alepo-core:div class="row">
+                                <label><alepo-core:message key="EFFECTIVE_DATES" /><font color="red">*</font></label>
+                            </alepo-core:div>
+                            <alepo-core:div class="row">
+                                <alepo-core:input name="effectivestartdate" id="effectivestartdate" readonly="readonly" class="datePicker notPastDate required" />
+                            </alepo-core:div>
+                            <alepo-core:div class="row">
+                                <b>To</b>
+                            </alepo-core:div>
+                            <alepo-core:div class="row">
+                                <alepo-core:input name="effectiveenddate" id="effectiveenddate" readonly="readonly" class="datePicker notPastDate required" />
+                            </alepo-core:div>
+                        </alepo-core:div>
+                    </div>
+                    <div class="actions alepo-card-footer p-3 mx-2">
+                        <alepo-core:submit id="run-button" languageKey="RUN_TEST_BILL" />
+                    </div>
+                </div>
+        </form>
+    </div>
 </div>

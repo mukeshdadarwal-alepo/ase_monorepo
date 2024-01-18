@@ -5,7 +5,7 @@
 
 <%
 	String strutsPath = "/ase/customerdetails_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "updateSubscriberTags");
 	actionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	
@@ -113,46 +113,54 @@
 	}
 </script>
 
+
+
+
+<div class="card">
 <form id="deleteusers-customer-fm" action="<%= actionURL %>" method="POST">
-	<fieldset>
-	<table>
-		<alepo-core:tr	dependson="tags">
-			<alepo-core:td><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:td>
-			<alepo-core:td dependson="tags">	
-				<div class="scrollContainer">
-					<div class="tagContainer">
-						<div id="myTags" class="simple-tags autocomplete" ></div>
+	<h4 class="alepo-card-header generic-text-color">
+	    <legend>
+		<div class="alepo-card-body">
+		<div class="row px-4">
+			<alepo-core:div dependson="tags" class="col-md-6 pb-2">
+				<alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
+				<alepo-core:div dependson="tags" class="row">	
+					<div class="scrollContainer">
+						<div class="tagContainer">
+							<div id="myTags" class="simple-tags autocomplete"></div>
+						</div>
 					</div>
-				</div>
-				<input type="hidden" id="tags" name="tags" value=""/>
-			</alepo-core:td>
-		</alepo-core:tr>
-		<alepo-core:tr >
-			<alepo-core:td style="padding:15px">
-				<input type="radio" id="add" name="tagaction" class=""  value="add"  onClick="javascript:chooseAction(this)" checked>&nbsp;&nbsp;<label>Add</label> </input>
-			</alepo-core:td>
-			<alepo-core:td style="padding:15px"> 
-				<input type="radio" id="replace" name="tagaction" class=""  value="replace"  onClick="javascript:chooseAction(this)" >&nbsp;&nbsp;<label>Replace</label></input>
-				<input type="hidden" id="tagaction" value="add">
-			</alepo-core:td>
-		</alepo-core:tr>
-		<alepo-core:tr>
-			<alepo-core:td colspan="2">
-			 <label>
-					<alepo-core:message key="COMMENTS" />
-					<font color="red">*</font>
-			</label>
-			<br/>
-		    <alepo-core:textarea name="operationComment" maxlength="750" cols="100" rows="5" class="required"></alepo-core:textarea>
-		   </alepo-core:td>
-	  </alepo-core:tr>
-	</table>
-	<br>
+					<input type="hidden" id="tags" name="tags" value=""/>
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="col-md-6 pb-2">
+				<alepo-core:div class="row">
+					<input type="radio" id="add" name="tagaction" class=""  value="add"  onClick="javascript:chooseAction(this)" checked>&nbsp;&nbsp;<label>Add</label> </input>
+				</alepo-core:div>
+				<alepo-core:div class="row"> 
+					<input type="radio" id="replace" name="tagaction" class=""  value="replace"  onClick="javascript:chooseAction(this)" >&nbsp;&nbsp;<label>Replace</label></input>
+					<input type="hidden" id="tagaction" value="add">
+				</alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="col-md-6 pb-2">
+				<alepo-core:div class="row" colspan="2">
+				 <label>
+						<alepo-core:message key="COMMENTS" />
+						<font color="red">*</font>
+				</label>
+				<br/>
+				<alepo-core:textarea name="operationComment" maxlength="750" cols="100" rows="5" class="required"></alepo-core:textarea>
+			   </alepo-core:div>
+		  </alepo-core:div>
+		</div>
+		<br>
 		<hr/>
 		<br>
-		<div class="actions">
-		<alepo-core:button id="delete-button"  class="delete-button" languageKey="UPDATE"  onClick="javascript:submitForm();" />
-		<alepo-core:button class="cancel-button" languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<alepo-core:button id="delete-button"  class="delete-button" languageKey="UPDATE"  onClick="javascript:submitForm();" />
+			<alepo-core:button class="cancel-button" languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
 		</div>
-</fieldset>
-</form>	
+	</div>
+</h4>
+</form>
+</div>	

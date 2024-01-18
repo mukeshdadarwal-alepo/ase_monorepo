@@ -122,8 +122,8 @@
 	String fromAddSubscriber = ParamUtil.getString(request, "fromAddSubscriber","false");
 	PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","servicelist");
-	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");
-	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderServices.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
+	renderServices.setWindowState(LiferayWindowState.POP_UP);
 	Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]", "admin.conf"); 
 	DecimalFormat decimalFormat = new DecimalFormat("0.00");
 	String fromChangeProduct = request.getParameter("fromChangeProduct");
@@ -175,27 +175,27 @@
 	String pName = "services_WAR_productcatalog5231";
 	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
 	PortletURL externalSystemList = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
-	externalSystemList.setWindowState(LiferayWindowState.EXCLUSIVE);
-	externalSystemList.setParameter("mvcPath","/ase/servicesparameters_action");
+	externalSystemList.setWindowState(LiferayWindowState.POP_UP);
+	setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	externalSystemList.setParameter("CMD","externalSystemList");
 	
 	String pCUGName = "cug_WAR_ratingcharging5231";
 	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
 	PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
-	cugListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	cugListURL.setWindowState(LiferayWindowState.POP_UP);
 	cugListURL.setParameter("mvcPath","/ase/cug_action");
 	cugListURL.setParameter("showAddButton","false");
 	
 	String pChannelName = "services_WAR_productcatalog5231";
 	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
 	PortletURL channelListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
-	channelListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	channelListURL.setParameter("mvcPath","/ase/servicesparameters_action");
+	channelListURL.setWindowState(LiferayWindowState.POP_UP);
+	channelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	channelListURL.setParameter("CMD","selectchannellist");
 	
 	PortletURL packageListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
-	packageListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	packageListURL.setParameter("mvcPath","/ase/servicesparameters_action");
+	packageListURL.setWindowState(LiferayWindowState.POP_UP);
+	packageListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	packageListURL.setParameter("CMD","channellist");
 	
 %>
@@ -206,8 +206,8 @@
 		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement5231");
 			String pNameInv = "inventoryrepository_WAR_inventorymanagement5231";
 			PortletURL pUsersURL = new PortletURLImpl(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
-			pUsersURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-			pUsersURL.setParameter("mvcPath", "/ase/inventoryrepository_action");
+			pUsersURL.setWindowState(LiferayWindowState.POP_UP);
+			pUsersURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
 			pUsersURL.setParameter("CMD", "popup");
 			pUsersURL.setParameter("fromAddSubscriber", fromAddSubscriber);
 			pUsersURL.setParameter("subscriberIndex", ""+subscriberIndex);

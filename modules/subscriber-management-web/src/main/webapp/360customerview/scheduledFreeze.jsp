@@ -2,11 +2,11 @@
 	import="com.alepo.se.taglib.datatable.SearchCriteriasHelper" />
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <%
     PortletURL cancelFreezeRequest = actionURL;
-			cancelFreezeRequest.setParameter("mvcPath", "/ase/customerview_action");
+			cancelFreezeRequest.setParameter("mvcPath", "/360customerview/view.jsp");
 			cancelFreezeRequest.setParameter("CMD", "cancelFreezeRequest");
 			cancelFreezeRequest.setParameter("ENTITY", FreezeRequests.class.getName());
 %>
@@ -22,7 +22,7 @@
 </liferay-portlet:renderURL>
 <script>
 	jQuery(document).ready(function(){
-		jQuery("[name='table.USERS.USERID']").attr("readonly","readonly");
+		jQuery("[name='table.USERS.USERID']").prop("readonly","readonly");
 	});
 	
 	function cancelFreezePopUp(freezeRequestIndex)
@@ -33,7 +33,7 @@
 	}
 
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableFreezeRequests"
+         <alepo-datatable:datatable tableIdentifier="oTableFreezeRequests"
 	datatableColumns="
 		table.FREEZEREQUESTS.FREEZEREQUESTINDEX,
 		FREEZEREQUEST_OPERATIONNAME,
@@ -55,7 +55,7 @@
 		return 'FreezeSubscriber'; 
 	</fnrender>
 	<fnrender columnIndex="6"> 
-	var freezeRequestIndex = row[0]; 
-	var subscriberIndex = row[5]; 
+	var freezeRequestIndex = row['FREEZEREQUESTINDEX']; 
+	var subscriberIndex = row['USERINDEX']; 
 	return '<a href="javascript: void(0);" onClick="javascript:cancelFreezePopUp('+freezeRequestIndex+');"><liferay-ui:message key='CANCEL_REQUEST' /></a>'; </fnrender>
 </alepo-datatable:datatable>

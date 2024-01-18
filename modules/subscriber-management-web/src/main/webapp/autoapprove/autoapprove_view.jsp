@@ -9,7 +9,7 @@
 
 <%
 	String strutsPath = "/ase/user_autoapprove_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "CMDVAL");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("overridePrimaryKeyWith", "subscriberIndex");
@@ -19,7 +19,7 @@
 	int countColumn = 0;
 	
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);		
-	renderURL3.setParameter("mvcPath", "/ase/customerview_action");			
+	renderURL3.setParameter("mvcPath", "/360customerview/view.jsp");			
 	renderURL3.setParameter("CMD","view");
 	String pName = "customerview_WAR_subscribermanagement5231";
     long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true ,"customerview_WAR_subscribermanagement5231");
@@ -62,7 +62,7 @@ function renderURL(userId, userIndex){
 		<%
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/360customerview/view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 		%>
@@ -78,7 +78,7 @@ function renderURL(userId, userIndex){
 	function OpenCustomerDetails(id){
 		<%
 			PortletURL customerDetailsUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
-			customerDetailsUrl.setParameter("mvcPath", "/ase/customerdetails_action"); 
+			customerDetailsUrl.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp"); 
 		 	customerDetailsUrl.setParameter("CMD", "viewpage"); 
 			customerDetailsUrl.setWindowState(LiferayWindowState.NORMAL);
 		%>
@@ -137,8 +137,9 @@ function renderURL(userId, userIndex){
 	}
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableAutoApprove"
+         <alepo-datatable:datatable tableIdentifier="oTableAutoApprove"
     datatableColumns="
+              checkbox,
 	          table.users.userIndex,
 			  table.users.userId,
 		      table.userdetails.firstName,
@@ -147,8 +148,7 @@ function renderURL(userId, userIndex){
 	          table.plans.planName,
 			  table.billingPolicies.billingPolicyName,
 			  table.affiliates.affiliateName,
-			  table.users.accountStatus,
-			  checkbox"
+			  table.users.accountStatus"
      searchColumns="
 	        table.users.userId=userId,
 	        table.userdetails.firstName,
@@ -165,7 +165,7 @@ function renderURL(userId, userIndex){
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath=""
-    hidddenColumnsIndex="0,3"
+    hidddenColumnsIndex="1,4"
 	addVisible="false" >
 
 	<searchColumnCriterias columnName="table.affiliates.affiliateIndex">
@@ -197,7 +197,7 @@ function renderURL(userId, userIndex){
 		 <option value="" >None</option>
 		</select>			
 			<input id="affiliate-assign-search" class="search-button demo" type="button" value="<liferay-ui:message key="SELECT_AFFILIATE_APPROVE"/>"
-				 onclick="modalPopup('Select Affiliate','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
+				 onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
 				 <portlet:param name="mvcPath" value="/ase/user_autoapprove_action" />
 				 <portlet:param name="CMD" value="affiliates" />
 				 <portlet:param name="openfrom" value= "serachFilter" />
@@ -208,21 +208,21 @@ function renderURL(userId, userIndex){
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>	
 		
-	<fnrender columnIndex="1"> 
-        return renderURL(row[1], row[0]);
+	<fnrender columnIndex="2"> 
+        return renderURL(row['users.userId'], row['users.userIndex']);
     </fnrender>
 	
-	<fnrender columnIndex="2"> 
-        return (row[2]  + " " +  row[3]);
+	<fnrender columnIndex="3"> 
+        return (row['userdetails.firstName']  + " " +  row['userdetails.lastName']);
     </fnrender>
     
-    <fnrender columnIndex="8"> 
-        return row[8]==7?"Payment Pending":"Un-Approved";
+    <fnrender columnIndex="9"> 
+        return row['users.accountStatus']==7?"Payment Pending":"Un-Approved";
     </fnrender>
     
 		<dataTableAdditionalJs>
 			"oColVis": {
-		       "aiExclude" : [3]
+		       "aiExclude" : [4]
 			},
 	</dataTableAdditionalJs>
 	<actionHTML>

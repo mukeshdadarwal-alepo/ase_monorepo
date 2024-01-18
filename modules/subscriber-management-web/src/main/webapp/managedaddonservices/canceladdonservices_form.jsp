@@ -26,34 +26,39 @@ function onSuccessExecute(data){
 
 </script>
 	
-<form id="alepo-manageservice-fm" name="<portlet:namespace/>mangeservice-fm" action="<%=cancelURL%>" method="POST">
+
+     
+    <div class="card">
+    <form id="alepo-manageservice-fm" name="<portlet:namespace/>mangeservice-fm" action="<%=cancelURL%>" method="POST">
 	<input type="hidden"  name="subscriberId" value="<%=subscriberId%>"/>
-		<table class="taglib-search-iterator">
-			<tr>
-				<td><label><liferay-ui:message key="SERVICE_NAME" /></label></td>
-				<td><b> <%=serviceName%> </b>
-				<input type="hidden"  name="serviceName" value="<%=serviceName%>"> </td>	
-			</tr>
-			<tr>
-				<td><label><liferay-ui:message key="Service Option Name" /></label></td>
-				<td><b> <%=serviceOptionName%> </b>
+	<div class="alepo-card-body">
+		<div class="taglib-search-iterator row px-4">
+			<div class="col-md-6 pb-2">
+				<div class="row"><label><liferay-ui:message key="SERVICE_NAME" /></label></div>
+				<div class="row"><b> <%=serviceName%> </b>
+				<input type="hidden"  name="serviceName" value="<%=serviceName%>"> </div>	
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row"><label><liferay-ui:message key="Service Option Name" /></label></div>
+				<div class="row"><b> <%=serviceOptionName%> </b>
 					<input type="hidden" name="serviceOptionName" value="<%=serviceOptionName%>"> 
 					<input type="hidden" name="serviceTransactionIndex" value="<%=serviceTransactionIndex%>">	
-				</td>		
-			</tr>
-			<tr>
-				<td><label><liferay-ui:message key="Comments"/><font color="red">*</font></label>
-				</td>
-				<td>
+				</div>		
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row"><label><liferay-ui:message key="Comments"/><font color="red">*</font></label>
+				</div>
+				<div class="row">
 				<textarea name="operationComment" 
-					class="required" maxchars="500" style="width:170px;"></textarea>
-				</td>
-			</tr>
-		</table>
+					class="required" maxchars="500" ></textarea>
+				</div>
+			</div>
+		</div>
 		<br/>
-		
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-0 alepo-card-footer p-3 mx-2">
 		<input type="submit" class="save-button" value="<liferay-ui:message key="Cancel"/>" />
 		<input type="button" class="cancel-button" 	value="<liferay-ui:message key="CLOSE"/>" onclick="Liferay.Popup.close(this);"/>
 	</div>
 	</form>
+	</div>

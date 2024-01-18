@@ -26,7 +26,7 @@ jQuery(document).ready(function() {
 });
 
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+         <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
 	   table.affiliates.affiliateIndex,
 	   table.affiliates.affiliateName,
@@ -42,17 +42,17 @@ jQuery(document).ready(function() {
 	updateMvcPath="" 
 	hidddenColumnsIndex="0" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateIndex'] + "\',\'" + row['affiliateName'] +"\');\">" + row['affiliateName'] + "</a>";
 	</fnrender>
 	<searchColumnCriterias columnName="table.affiliates.PARTNERTYPE">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.affiliates.PARTNERTYPE">
-			  <%=SearchCriteriasHelper.getCriteriaByMap(PartnerTypeMap, true) %>			
+			  <%=SearchCriteriasHelper.getCriteriaByMap(PartnerTypeMap, true) %>				
 	</searchColumnValues>
 	<fnrender columnIndex="2">
-		if(row[2]==1){
+		if(row['PARTNERTYPE']==1){
 			return "Internal Affiliate";
-		}else if(row[2]==3){
+		}else if(row['PARTNERTYPE']==3){
 			return "External Affiliate";
 		}
 	</fnrender>

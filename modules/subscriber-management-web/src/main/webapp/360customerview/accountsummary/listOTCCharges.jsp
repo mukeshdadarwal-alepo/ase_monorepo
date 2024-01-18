@@ -8,7 +8,7 @@
 
 <%
 	String subscriberId=request.getParameter("subscriberId");
-	renderURL.setParameter("mvcPath", "/ase/openPageOn360Action");
+	renderURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "cancelOTCCharges");
 	String pushVariables="appFilter=1:1,";
@@ -21,7 +21,7 @@
 %>
 
 
-<alepo-datatable:datatable tableIdentifier="oTableApplyOneTimeCharge" 
+         <alepo-datatable:datatable tableIdentifier="oTableApplyOneTimeCharge" 
 		datatableColumns="
 				table.users.USERID,
 				table.cp.CHARGEPOLICYNAME,
@@ -37,7 +37,7 @@
 		entityClass="<%=ManualBilling.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
-	updateMvcPath="" 
+	updateMvcPath=""
 		hidddenColumnsIndex=""
 		deleteVisible="false" 
 		addVisible="false"
@@ -53,7 +53,7 @@
    	 </searchColumnValues>
 
 	<fnrender columnIndex="4">
-	     if(row[4] ==1){ 
+	     if(row['Status'] ==1){ 
 	       return "Applied";   }
 		else{
                return "Cancelled"; }

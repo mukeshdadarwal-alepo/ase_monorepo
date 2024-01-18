@@ -5,7 +5,7 @@
 	String serviceOptionName = ParamUtil.getString(request, "OptionName");
 	String serviceTransactionIndex = ParamUtil.getString(request, "serviceTransactionIndex");
 	String blockUnBlockMessage = "";
-	actionURL.setParameter("mvcPath", "/ase/managedaddonservices_action");
+	
 	if("block".equals(mode)){
 		
 		actionURL.setParameter("CMD","blockSubscriberService");
@@ -40,43 +40,49 @@
 </script>
 
 <fieldset>
-<form id="alepo-suspendandunsuspend-fm" name="<portlet:namespace/>fm"
-	action="<%=actionURL%>" method="POST">
+
+         
+<div class="card">
+<form id="alepo-suspendandunsuspend-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-	<input type="hidden"  name="serviceName" value="<%=serviceName%>"> </td>	
-	<table class="taglib-search-iterator" width="90%">
-			<tr>
-				<td><label><liferay-ui:message key="SERVICE_NAME" /></label></td>
-				<td><b> <%=serviceName%> </b>
+	<input type="hidden"  name="serviceName" value="<%=serviceName%>"> 
+	<div class="taglib-search-iterator row px-4">
+			<div class="col-md-6 pb-2">
+				<div class="row"><label><liferay-ui:message key="SERVICE_NAME" /></label></div>
+				<div class="row"><b> <%=serviceName%> </b>
 				
-			</tr>
-			<tr>
-				<td><label><liferay-ui:message key="Service Option Name" /></label></td>
-				<td><b> <%=serviceOptionName%> </b>
+			</div>
+			<div class="col-md-6 pb-2">
+				<div class="row"><label><liferay-ui:message key="Service Option Name" /></label></div>
+				<div class="row"><b> <%=serviceOptionName%> </b>
 					<input type="hidden" name="serviceOptionName" value="<%=serviceOptionName%>"> 
 					<input type="hidden" name="serviceTransactionIndex" value="<%=serviceTransactionIndex%>">	
-				</td>		
-			</tr>
+				</div>		
+			</div>
 
 								
-					<tr>
-						<td>
+					<div class="col-md-6 pb-2">
+						<div class="row">
 							<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-						</td>
-						<td>
+						</div>
+						<div class="row">
 							<textarea name="<portlet:namespace/>operationComment" class="required" maxchars="750"></textarea>
-						</td>
-					</tr>
+						</div>
+					</div>
 
-	</table>
+	</div>
 	<br>
 	<hr>
 	<br>
-	<div class="actions"> 
+	<div class="alepo-card-body">
+		<div class="actions alepo-card-footer p-3 mx-2"> 
 			
 			<input id="update-button" type="submit" value="<liferay-ui:message key="SAVE"/>">
 			
 			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
-	</div>
+	    </div>
+    </div>
 </form>
+</div>
+
 </fieldset>

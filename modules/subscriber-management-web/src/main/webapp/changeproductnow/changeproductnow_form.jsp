@@ -26,7 +26,7 @@
 	
 	PortletURL renderServices=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","servicelist");
-	renderServices.setParameter("mvcPath","/ase/customerdetails_action");
+	renderServices.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp");
 	renderServices.setParameter("subscriberId",subscriber.getSubscriberId());
 	renderServices.setParameter("fromChangeProduct","true");
 	renderServices.setWindowState(LiferayWindowState.POP_UP);
@@ -93,114 +93,120 @@
 	}
 </script>
 <alepo-core:div class="container-fluid">
-<form id="change-productnow-form" name="<portlet:namespace/>fm" action="<%=actionURL%>"	method="POST" >
-	<%
-	long planIndex = subscriber.getProductIndex();
-	long userIndex = Long.parseLong(subscriberIndex);
-	String planName = PlanLocalServiceUtil.getPlanName(planIndex);
-	double balanceSetupFee = 0d;
-	List<ServicesTransactions> servicesTransactions = ServicesTransactionsLocalServiceUtil.getActiveServiceTransactionsOfSubscriber(userIndex,
-			planIndex);
-	Map<ServicesTransactions,ServiceOptions> compulsoryServiceOptionmap=new HashMap<ServicesTransactions,ServiceOptions>();
-	for (ServicesTransactions servicesTransaction : servicesTransactions)
+ 
+
+<div class="card">
+<form id="change-productnow-form" name="<portlet:namespace/>fm" action="<%=actionURL%>"	method="POST">
+<div class="alepo-card-header generic-text-color"><fieldset></div>
+<div class="alepo-card-body">
+<%
+long planIndex = subscriber.getProductIndex();
+long userIndex = Long.parseLong(subscriberIndex);
+String planName = PlanLocalServiceUtil.getPlanName(planIndex);
+double balanceSetupFee = 0d;
+List<ServicesTransactions> servicesTransactions = ServicesTransactionsLocalServiceUtil.getActiveServiceTransactionsOfSubscriber(userIndex,
+		planIndex);
+Map<ServicesTransactions,ServiceOptions> compulsoryServiceOptionmap=new HashMap<ServicesTransactions,ServiceOptions>();
+for (ServicesTransactions servicesTransaction : servicesTransactions)
+{
+	balanceSetupFee = 0d;
+	long ServiceOptionIndex = servicesTransaction.getServiceOptionIndex();
+	List<InstalmentCharge> instalmentCharge = InstalmentChargeLocalServiceUtil.getBalanceSetupFee(userIndex, planIndex,
+			ServiceOptionIndex, SETUP_FEE_CHARGE_TYPE);
+	for (InstalmentCharge BalanceSetupFee : instalmentCharge)
 	{
-		balanceSetupFee = 0d;
-		long ServiceOptionIndex = servicesTransaction.getServiceOptionIndex();
-		List<InstalmentCharge> instalmentCharge = InstalmentChargeLocalServiceUtil.getBalanceSetupFee(userIndex, planIndex,
-				ServiceOptionIndex, SETUP_FEE_CHARGE_TYPE);
-		for (InstalmentCharge BalanceSetupFee : instalmentCharge)
+		if (BalanceSetupFee.getBilled() == 0)
 		{
-			if (BalanceSetupFee.getBilled() == 0)
-			{
-				balanceSetupFee = balanceSetupFee + BalanceSetupFee.getCharge();
-			}
-		}
-		ServiceOptions ServiceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(ServiceOptionIndex);
-		if(ServiceOptions.getPurchaseOption()==0){
-			compulsoryServiceOptionmap.put(servicesTransaction, ServiceOptions);
-			
-		}
-		if(balanceSetupFee > 0d)
-		{
-			%>
-			<tr class="setupFee_divColor">
-				<td colspan="2">Balance setup fee $<alepo-core:span currencyFormat="true" ><%=balanceSetupFee%></alepo-core:span> will be charged for <%=ServiceOptions.getServiceOptionName()%> of <%=planName%> on switching to a new plan
-				</td>
-			</tr>
-			<%
+			balanceSetupFee = balanceSetupFee + BalanceSetupFee.getCharge();
 		}
 	}
-	session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
+	ServiceOptions ServiceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(ServiceOptionIndex);
+	if(ServiceOptions.getPurchaseOption()==0){
+		compulsoryServiceOptionmap.put(servicesTransaction, ServiceOptions);
+		
+	}
+	if(balanceSetupFee > 0d)
+	{
+		%>
+		<div class="col-md-6 pb-2 setupFee_divColor">
+			<div class="row">Balance setup fee $<alepo-core:span currencyFormat="true" ><%=balanceSetupFee%></alepo-core:span> will be charged for <%=ServiceOptions.getServiceOptionName()%> of <%=planName%> on switching to a new plan
+			</div>
+		</div>
+		<%
+	}
+}
+session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
 %>
-	
-		<alepo-core:div class="taglib-search-iterator">
-			<alepo-core:div class="row px-4">
-				<alepo-core:div class="col-md-6 pb-2">
-					<label><liferay-ui:message key="USER_ID" /></label>
-				</alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
-					<b><%=subscriber.getSubscriberId()%></b>
-				</alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
-					<input type="hidden" name="subscriberIndex" value="<%=subscriberIndex %>"/>
-					<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-				</alepo-core:div>
+
+	<alepo-core:div class="taglib-search-iterator">
+		<alepo-core:div class="row px-4">
+			<alepo-core:div class="col-md-6 pb-2">
+				<label><liferay-ui:message key="USER_ID" /></label>
 			</alepo-core:div>
-			
-			<alepo-core:div class="row px-4">
-				<alepo-core:div class="col-md-6 pb-2">
-					<label><liferay-ui:message key="CHANGE_PRODUCT" /><font color="red">*</font></label>
-				</alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
-					<select name="<portlet:namespace/>productIndex"  class="alepo-customtag-element" id="productIndex"  class="required sort" >
-						<option value=""> --- Select --- </option>
-							<%
-							for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
-							{
-							    Map<String, String> objMap = rowMap[index];
-							    
-							  //logger.info("plan== " + objMap.toString() + "-----------------" + objMap.get("planName"));
-							    if(affIndex != null && (affIndex.equals(objMap.get("affiliateIndex")) || objMap.get("affiliateIndex").equals("0"))){
-							    	//logger.info("plan== " + objMap.get("planName") + " available for affilaite");
-								    if(subscriber.getProductName().equalsIgnoreCase(objMap.get("planName"))){
-								        continue;
-								    }
-							%>			
-								<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
-							<%
-							}else if(affIndex == null){	
-									//logger.info("in else block");
-								    if(subscriber.getProductName().equalsIgnoreCase(objMap.get("planName"))){
-								        continue;
-								    }
-							%>
-								<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
-							<%}}%>
-						</select>
-					</alepo-core:div>
+			<alepo-core:div class="col-md-6 pb-2">
+				<b><%=subscriber.getSubscriberId()%></b>
 			</alepo-core:div>
-			<alepo-core:div class="row px-4">
-				<alepo-core:div class="col-md-6 pb-2">
-					<div id="ServiceViewer"><label><liferay-ui:message key="PLAN_SELECT"/></label> </div>
-				</alepo-core:div>	
-			</alepo-core:div>		
-			
-			<alepo-core:div class="row px-4">
-				<alepo-core:div class="col-md-6 pb-2">
-					<label> <liferay-ui:message	key="Comments" /> <font color="red">*</font></label> 
-				</alepo-core:div>	
-				<alepo-core:div class="col-md-6 pb-2">
-					<textarea id="operationComment"	name="<portlet:namespace/>operationComment" maxchars="750" cols="50" rows="5" class="required"></textarea> 
-				</alepo-core:div>	
+			<alepo-core:div class="col-md-6 pb-2">
+				<div class="row"><input type="hidden" name="subscriberIndex" value="<%=subscriberIndex %>"/>
+				<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/></div>
 			</alepo-core:div>
 		</alepo-core:div>
-			<alepo-core:div class="actions alepo-card-footer p-3 mx-2">			
-						
-					<input class="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick=" return finalizeconfirmation();">
-					<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/>
+		
+		<alepo-core:div class="row px-4">
+			<alepo-core:div class="col-md-6 pb-2">
+				<label><liferay-ui:message key="CHANGE_PRODUCT" /><font color="red">*</font></label>
 			</alepo-core:div>
+			<alepo-core:div class="col-md-6 pb-2">
+				<div class="row"><select name="<portlet:namespace/>productIndex"  class="alepo-customtag-element" id="productIndex"  class="required sort" >
+					<option value=""> --- Select --- </option>
+						<%
+						for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
+						{
+						    Map<String, String> objMap = rowMap[index];
+						    
+						  //logger.info("plan== " + objMap.toString() + "-----------------" + objMap.get("planName"));
+						    if(affIndex != null && (affIndex.equals(objMap.get("affiliateIndex")) || objMap.get("affiliateIndex").equals("0"))){
+						    	//logger.info("plan== " + objMap.get("planName") + " available for affilaite");
+							    if(subscriber.getProductName().equalsIgnoreCase(objMap.get("planName"))){
+							        continue;
+							    }
+						%>			
+							<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
+						<%
+						}else if(affIndex == null){	
+								//logger.info("in else block");
+							    if(subscriber.getProductName().equalsIgnoreCase(objMap.get("planName"))){
+							        continue;
+							    }
+						%>
+							<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
+						<%}}%>
+					</select></div>
+				</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="row px-4">
+			<alepo-core:div class="col-md-6 pb-2">
+				<div id="ServiceViewer"><label><liferay-ui:message key="PLAN_SELECT"/></label> </div>
+			</alepo-core:div>	
+		</alepo-core:div>		
 	
-	</form>
+		<alepo-core:div class="row px-4">
+			<alepo-core:div class="col-md-6 pb-2">
+				<label> <liferay-ui:message	key="Comments" /> <font color="red">*</font></label> 
+			</alepo-core:div>	
+			<alepo-core:div class="col-md-6 pb-2">
+				<div class="row"><textarea id="operationComment"	name="<portlet:namespace/>operationComment" maxchars="750" cols="50" rows="5" class="required"></textarea> </div>
+			</alepo-core:div>	
+		</alepo-core:div>
+	</alepo-core:div>
+	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">			
+				
+		<div class="row"><input class="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick=" return finalizeconfirmation();">
+		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/></div>
+	</alepo-core:div>
+</div>
+</form>
+</div>
 </alepo-core:div>	
 	<div id="loadingdivcontent" style="display:none;">
 		<div class="loadingdiv" style="text-align:center">
@@ -236,29 +242,3 @@
      });
 </script>
  
-<style type="text/css">	
-	#ServiceViewer table th,#ServiceViewer table td{
-		padding:4px;	
-	}
-	#ServiceViewer table tr.header{
-		font-weight:bold;
-		background:#eee;
-		border:#999 1px solid; 
-	}
-	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
-		padding:6px;
-	}
-	
-	#ServiceViewer table{
-		border:#999 1px solid;
-	}
-	#main-content{
-		position:unset !important;
-	}
-	.search-button{
-		background-color:transparent !important;
-	}
-	.aleposewrapper .crudform textarea, .aleposewrapper .crudform input[type="text"], .aleposewrapper .crudform input[type="password"], .aleposewrapper .crudform select, .notificationwrapper .crudform textarea, .notificationwrapper .crudform input[type="text"], .notificationwrapper .crudform input[type="password"], .notificationwrapper .crudform select {
-    width: 100% !important;
-}
-</style>

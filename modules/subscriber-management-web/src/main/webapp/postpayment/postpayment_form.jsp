@@ -67,7 +67,7 @@
 	boolean isBackDatedUserExpiry = false;
 	boolean isPrepaidUser = false;
     ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloadResource.setParameter("mvcPath", "/ase/postpayment_action");
+  	downloadResource.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
   	downloadResource.setParameter("CMD", "generateReport");
   	downloadResource.setParameter("dir", "payment_receipt");
   	downloadResource.setParameter("group", "Misc");
@@ -120,28 +120,28 @@
 	if(!isPrepaidUser)
 		isAgingFeatureEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("Constants", "isAgingFeatureEnabled", ""));
 	
-	actionURL.setParameter("mvcPath", "/ase/postpayment_action");
-	actionURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	
+	actionURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL currencyExchangeRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	currencyExchangeRateURL.setParameter("mvcPath", "/ase/postpayment_action");
+	setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	currencyExchangeRateURL.setParameter("CMD", "convertCurrency");
 		
 	PortletURL newManualRenewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	newManualRenewURL.setParameter("mvcPath", "/ase/customerview_action");
+	setParameter("mvcPath", "/360customerview/view.jsp");
 	newManualRenewURL.setParameter("subscriberId", userId);
 	newManualRenewURL.setParameter("CMD", "manualRenew");
 	newManualRenewURL.setParameter("operationComment", "Auto renew after post payment.");
 	
 	PortletURL newChangePlanURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	newChangePlanURL.setParameter("mvcPath", "/ase/changeproductnow_action");
+	setParameter("mvcPath", "/changeproductnow/changeproductnow_form.jsp");
 	newChangePlanURL.setParameter("subscriberIndex", userIndex);	
 	newChangePlanURL.setParameter("productIndex", String.valueOf(users.getProductIndex()));
 	newChangePlanURL.setParameter("CMD", "changeproductnow");
-	newChangePlanURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	newChangePlanURL.setWindowState(LiferayWindowState.POP_UP);
 
 	PortletURL paymentPromotionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	paymentPromotionURL.setParameter("mvcPath", "/ase/postpayment_action");
+	setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	paymentPromotionURL.setParameter("CMD", "getPaymentPromotion");
 	paymentPromotionURL.setParameter("paymentMethod", "PAYMENTMETHOD");
 	paymentPromotionURL.setParameter("transactionType", "TRANSACTIONTYPE");
@@ -153,11 +153,7 @@
 	request.setAttribute("preferredCurrencyMap", preferredCurrencyMap);
 %>
 <script src="<%=ctxPath%>/js/commonFunctions.js"></script>
-<style type="text/css">
-	.paymentPromotionLabel {
-		color:#00bb00;
-	}
-</style>
+
 <script type="text/javascript">
 	var convertedAmount = 0;
 	
@@ -680,214 +676,216 @@
 </div>
 
 <fieldset>
-	<form id="alepo-postpayments-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-		<table class="taglib-search-iterator" width="100%">
-		<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
-				<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
-		<%	}	%>
-			<tr>
-				<td>
-					<table class="taglib-search-iterator" width="100%">
-						<tr align="left" >
-							<td>
-								<label><liferay-ui:message key="USER_ID" /></label>
-								<br/>
-								<label><%=userId%></label>
-								<input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=userId%>" />
-								<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=userIndex%>" />
-								<input type="hidden" name="<portlet:namespace/>postType" value="Total" />
-								<input type="hidden" name="<portlet:namespace/>userType" value="<%=userType%>" />
-								<input type="hidden" name="<portlet:namespace/>isAffiliateLogged" value="<%=RoleBasedAccessUtility.getInstance().hasRole("POS Admin", user.getUserId())%>" />
-								<input type="hidden" name="<portlet:namespace/>payableAmount" id="payableAmount"/>
-								<input type="hidden" name="<portlet:namespace/>paymentCurrency" class="paymentCurrency"/>
-								<input type="hidden" class="convertedCurrencyAmount"/>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<label><liferay-ui:message key="TRANSACTION_TYPE" /><font color="red">*</font></label>
-								<br/>
-								<select id="transactionType" name="<portlet:namespace/>transactionType" onchange="checkTransactionType(); transactionTypeChange();" style="width: 160px;" class="required">
-									<option value="">---Select---</option>
-									<option value="Credit">Credit</option>
-								<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)  { %>
-										<option value="Debit">Debit</option>
-								<%	}	%>
-								</select>
-							</td>
-						</tr>
-					</table>
-				</td>
-				<td>
-					<table class="taglib-search-iterator" width="100%">
-						<tr align="left">
-							<td>
-								<label><liferay-ui:message key="AMOUNT" /></label>
-								<br/>
-								<input type="text" name="<portlet:namespace/>amount" value="0" id="amount" maxlength="11" size="25" class="number"/>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<label><liferay-ui:message key="PREFERRED_CURRENCY" /></label>
-								<br/>
-								<alepo-core:select name="currency" id="paymentCurrency" onchange="checkCurrency()" configGroup="PreferredCurrency" style="width: 176px;">
-									<%
-									    if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("true"))
-									        {
-									%>
-									<option value="<%=userPreferredCurrency%>"><%=userPreferredCurrency%></option>
-									<%
-									    }
-									        else
-									        {
-									%>
-									<option value="<%=defaultCurrency%>"><%=defaultCurrency%></option>
-									<%
-									    }
-									%>
+	 
 
-									<%
-									    Set<String> preferredCurrencyKeySet = preferredCurrencyMap.keySet();
-									        Iterator<String> setPaidAmountIterator = preferredCurrencyKeySet.iterator();
-									        while (setPaidAmountIterator.hasNext())
-									        {
-									            String key = setPaidAmountIterator.next();
-									            String value = preferredCurrencyMap.get(key);
-									%>
-									<%
-									    if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("true") && !userPreferredCurrency.equalsIgnoreCase(key))
-									            {
-									%>
-									<option value="<%=key%>"><%=key%></option>
-									<%
-									    }
-									            else if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("false") && !defaultCurrency.equalsIgnoreCase(key))
-									            {
-									%>
-									<option value="<%=key%>"><%=key%></option>
-									<%
-									    }
-									        }
-									%>
-								</alepo-core:select>
-							</td>
-						</tr>
-					</table>
-				</td>
-				<td>
-					<table class="taglib-search-iterator" width="100%">
-						<tr align="left">
-							<td>
-								<label> <liferay-ui:message key="PAYMENT_MODE" /></label>
-								<br/>
-								<alepo-core:select name="paymentMethod" id="paymentMethod" style="width: 176px;" class="required" onchange="showpayment()">
-									<c:forEach items="${paymentMethodMap}" var="paymentMethodEntry">
-										<option value="${paymentMethodEntry.key}" <c:out value="${paymentMethodsIndex == paymentMethodEntry.key? 'selected' : ''}" /> >${paymentMethodEntry.value}</option>
-							   		</c:forEach>
-								</alepo-core:select>
-								<div id="paymentPromotionDiv" style="display:none;">
-									<span>
-										<label for="paymentPromotionString" class="paymentPromotionLabel"></label>
-									</span>
+<div class="card">
+	<form id="alepo-postpayments-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+		<div class="alepo-card-body">
+			<h4 class="alepo-card-header generic-text-color">CHEQUE_DETAILS</h4>
+			<div class="row px-4 taglib-search-iterator">
+				<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
+					<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
+				<%	}	%>
+				<div class="col-md-6 pb-2">
+					<div class="row">
+						<div class="row px-4 taglib-search-iterator">
+							<div class="col-md-6 pb-2" align="left">
+								<div class="row">
+									<label><liferay-ui:message key="USER_ID" /></label>
+									<br/>
+									<label><%=userId%></label>
+									<input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=userId%>" />
+									<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=userIndex%>" />
+									<input type="hidden" name="<portlet:namespace/>postType" value="Total" />
+									<input type="hidden" name="<portlet:namespace/>userType" value="<%=userType%>" />
+									<input type="hidden" name="<portlet:namespace/>isAffiliateLogged" value="<%=RoleBasedAccessUtility.getInstance().hasRole("POS Admin", user.getUserId())%>" />
+									<input type="hidden" name="<portlet:namespace/>payableAmount" id="payableAmount"/>
+									<input type="hidden" name="<portlet:namespace/>paymentCurrency" class="paymentCurrency"/>
+									<input type="hidden" class="convertedCurrencyAmount"/>
 								</div>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<label> <liferay-ui:message key="RECEIVER" /></label>
-								<br/>
-								<input type="text" name="<portlet:namespace/>paymentReceiver" size="25" value="<%=UserObjectThreadLocal.getObject().getUser().getScreenName()%>" readonly="readonly" class="" />
-							</td>
-						</tr>
-					</table>
-				</td>
-			</tr>
-		</table>
-		<hr/>
-	  	<div id="exchangeRateDiv" style="display:none;">
-			<table class="taglib-search-iterator" width="90%">
-				<tr>
-					<td colspan="2">
-						<label><liferay-ui:message key="DEFAULT_CURRENCY_NAME" /></label>
-						<label for="defaultCurrencyName"></label>
-					</td>
-				</tr>
-				<tr>	
-					<td>
-						<label><liferay-ui:message key="CURRENCY_EXCHANGE_RATE" /></label>
-						<label for="currencyExchangeRate"></label>
-					</td>
-					<td>
-						<label><liferay-ui:message key="TOTAL_AMOUNT_TO_ADJUST" /></label>
-						<label for="totalAmountToPost"></label>                         
-					</td>
-				</tr>
-			</table>
-		</div>
-		<br/>
-		<div>
-		<%	if (isAgingFeatureEnabled) { %>
-				<jsp:include page="postpayment_content.jsp"></jsp:include>
-		<%	}	%>
-		</div>
-		<table class="taglib-search-iterator" width="100%">
-			<tr>
-				<td colspan="5">
-					<label> <liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
-					<br/>
-					<textarea id="descchq" maxchars="500"></textarea>
-					<textarea name="<portlet:namespace/>description" class="required" maxchars="500" id="desc"></textarea>
-				</td>
-			</tr>
-		</table>
-		<div id="chequeDetails" style="display: none;">
-			<fieldset>
-				<legend>
-					<liferay-ui:message key="CHEQUE_DETAILS" />
-				</legend>
-				<table class="taglib-search-iterator" width="100%">
-					<tr>
-						<td>
+							</div>
+							<div class="col-md-6 pb-2">
+								<div class="row">
+									<label><liferay-ui:message key="TRANSACTION_TYPE" /><font color="red">*</font></label>
+									<br/>
+									<select id="transactionType" name="<portlet:namespace/>transactionType" onchange="checkTransactionType(); transactionTypeChange();" class="required">
+										<option value="">---Select---</option>
+										<option value="Credit">Credit</option>
+									<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)  { %>
+											<option value="Debit">Debit</option>
+									<%	}	%>
+									</select>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="row px-4 taglib-search-iterator">
+							<div class="col-md-6 pb-2" align="left">
+								<div class="row">
+									<label><liferay-ui:message key="AMOUNT" /></label>
+									<br/>
+									<input type="text" name="<portlet:namespace/>amount" value="0" id="amount" maxlength="11" size="25" class="number"/>
+								</div>
+							</div>
+							<div class="col-md-6 pb-2">
+								<div class="row">
+									<label><liferay-ui:message key="PREFERRED_CURRENCY" /></label>
+									<br/>
+									<alepo-core:select name="currency" id="paymentCurrency" onchange="checkCurrency()" configGroup="PreferredCurrency">
+										<%
+										    if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("true"))
+										        {
+										%>
+										<option value="<%=userPreferredCurrency%>"><%=userPreferredCurrency%></option>
+										<%
+										    }
+										        else
+										        {
+										%>
+										<option value="<%=defaultCurrency%>"><%=defaultCurrency%></option>
+										<%
+										    }
+										%>
+
+										<%
+										    Set<String> preferredCurrencyKeySet = preferredCurrencyMap.keySet();
+										        Iterator<String> setPaidAmountIterator = preferredCurrencyKeySet.iterator();
+										        while (setPaidAmountIterator.hasNext())
+										        {
+										            String key = setPaidAmountIterator.next();
+										            String value = preferredCurrencyMap.get(key);
+										%>
+										<%
+										    if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("true") && !userPreferredCurrency.equalsIgnoreCase(key))
+										            {
+										%>
+										<option value="<%=key%>"><%=key%></option>
+										<%
+										    }
+										            else if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("false") && !defaultCurrency.equalsIgnoreCase(key))
+										            {
+										%>
+										<option value="<%=key%>"><%=key%></option>
+										<%
+										    }
+										        }
+										%>
+									</alepo-core:select>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="row">
+						<div class="row px-4 taglib-search-iterator">
+							<div class="col-md-6 pb-2" align="left">
+								<div class="row">
+									<label> <liferay-ui:message key="PAYMENT_MODE" /></label>
+									<br/>
+									<alepo-core:select name="paymentMethod" id="paymentMethod" class="required" onchange="showpayment()">
+										<c:forEach items="${paymentMethodMap}" var="paymentMethodEntry">
+											<option value="${paymentMethodEntry.key}" <c:out value="${paymentMethodsIndex == paymentMethodEntry.key? 'selected' : ''}" /> >${paymentMethodEntry.value}</option>
+								   		</c:forEach>
+									</alepo-core:select>
+									<div id="paymentPromotionDiv" style="display:none;">
+										<span>
+											<label for="paymentPromotionString" class="paymentPromotionLabel"></label>
+										</span>
+									</div>
+								</div>
+							</div>
+							<div class="col-md-6 pb-2">
+								<div class="row">
+									<label> <liferay-ui:message key="RECEIVER" /></label>
+									<br/>
+									<input type="text" name="<portlet:namespace/>paymentReceiver" size="25" value="<%=UserObjectThreadLocal.getObject().getUser().getScreenName()%>" readonly="readonly" class="" />
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<hr/>
+			<div id="exchangeRateDiv" style="display:none;">
+				<div class="row px-4 taglib-search-iterator" width="90%">
+					<div class="col-md-6 pb-2">
+						<div class="row">
+							<label><liferay-ui:message key="DEFAULT_CURRENCY_NAME" /></label>
+							<label for="defaultCurrencyName"></label>
+						</div>
+					</div>
+					<div class="col-md-6 pb-2">
+						<div class="row">
+							<label><liferay-ui:message key="CURRENCY_EXCHANGE_RATE" /></label>
+							<label for="currencyExchangeRate"></label>
+						</div>
+						<div class="row">
+							<label><liferay-ui:message key="TOTAL_AMOUNT_TO_ADJUST" /></label>
+							<label for="totalAmountToPost"></label>                         
+						</div>
+					</div>
+				</div>
+			</div>
+			<br/>
+			<div>
+			<%	if (isAgingFeatureEnabled) { %>
+					<jsp:include page="postpayment_content.jsp"></jsp:include>
+			<%	}	%>
+			</div>
+			<div class="row px-4 taglib-search-iterator">
+				<div class="col-md-6 pb-2">
+					<div class="row" colspan="5">
+						<label> <liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
+						<br/>
+						<textarea id="descchq" maxchars="500"></textarea>
+						<textarea name="<portlet:namespace/>description" class="required" maxchars="500" id="desc"></textarea>
+					</div>
+				</div>
+			</div>
+			<div id="chequeDetails" style="display: none;">
+				<div class="row px-4 taglib-search-iterator">
+					<div class="col-md-6 pb-2">
+						<div class="row">
 							<label> <liferay-ui:message key="REAL_BANK_NAME" /> <font color="red">*</font></label>
-						</td>
-						<td>
+						</div>
+						<div class="row">
 							<input type="text" name="<portlet:namespace/>bankName" size="25" id="bankName">
-						</td>
-						<td>
+						</div>
+						<div class="row">
 							<label> <liferay-ui:message key="CHEQUE_NUMBER" /> <font color="red">*</font></label>
-						</td>
-						<td>
+						</div>
+						<div class="row">
 							<input type="text" name="<portlet:namespace/>chequeNumber" size="25" id="chequeNumber">
-						</td>
-					</tr>
-					<tr>
-						<td>
+						</div>
+					</div>
+					<div class="col-md-6 pb-2">
+						<div class="row">
 							<label> <liferay-ui:message key="CHEQUE_DATE" /> <font color="red">*</font></label>
-						</td>
-						<td>
+						</div>
+						<div class="row">
 							<input type="text" name="<portlet:namespace/>chequeDate" size="25" id="chequeDate" readonly="readonly" class="dateTime">
-						</td>
-					</tr>
-				</table>
-			</fieldset>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="row px-4 taglib-search-iterator">
+				<div class="col-md-6 pb-2">
+					<div class="row" colspan="5">
+						<label><liferay-ui:message key="Comments" /> <font color="red">*</font></label>
+						<br/>
+						<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
+					</div>
+				</div>
+			</div>
+			<br>
+			<hr>
+			<br>
 		</div>
-		<table class="taglib-search-iterator" width="100%">
-			<tr>
-				<td colspan="5">
-					<label><liferay-ui:message key="Comments" /> <font color="red">*</font></label>
-					<br/>
-					<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-				</td>
-			</tr>
-		</table>
-		<br>
-		<hr>
-		<br>
-		<div class="actions">
+		<div class="actions alepo-card-footer p-3 mx-2">
 			<input type="submit" class="save-button" id="postPaymentSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');" /> 
 			<input type="reset" class="reset-button" id="postPaymentResetBTN" value="<liferay-ui:message key="RESET"/>" /> 
 			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
 		</div>
 	</form>
+</div>
 </fieldset>

@@ -63,9 +63,9 @@
 
 <%if (isAssociateAffiliateWithPlan) {%>
 
-<alepo-datatable:datatable tableIdentifier="oTableServices"
+ <alepo-datatable:datatable tableIdentifier="oTableServices"
 	datatableColumns="
-	          table.bi.bankInstanceIndex,
+			  table.bi.bankInstanceIndex,
 			  table.bt.isSharedBank,
 			  table.bt.bankName,
 			  table.bt.bankCategory,
@@ -87,41 +87,41 @@
 	addVisible="false"
 	deleteVisible="false">
 	<fnrender columnIndex="2"> 
-		if(row[1] == 1) {
-			return row[2] + '<img src="<%=ctxPath%>/images/group.png" /> ' ;
+		if(row['isSharedBank'] == 1) {
+			return row['bankName'] + '<img src="<%=ctxPath%>/images/group.png" /> ' ;
 		} else {
-			return row[2];
+			return row['bankName'];
 		}
 	</fnrender>
 	<fnrender columnIndex="4"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return 'Unlimited';
 		}else{
-			return getValueWithUnit(row[4],row[3]);
+			return getValueWithUnit(row['balance'],row['bankCategory']);
 		}
 	</fnrender>
 	<fnrender columnIndex="5"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return 'Unlimited';
 		} else {
-			return getValueWithUnit(row[5],row[3]);
+			return getValueWithUnit(row['creditLimit'],row['bankCategory']);
 		}
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return 'Unlimited';
 		} else {
-			return getValueWithUnit(row[6],row[3]);
+			return getValueWithUnit(row['accumulatedusage'],row['bankCategory']);
 		}
 	</fnrender>
 	<fnrender columnIndex="10"> 
-		if(row[8] == 1) {
+		if(row['isUnlimitedBank'] == 1) {
 			return  '';
 		}else{
-			if(row[3]=='1' && row[9]=='1'){
+			if(row['bankCategory']=='1' && row['isExternalBank']=='1'){
 				return '';
 			}else{
-				return getAdjustmentvalidityURL(row[0],row[2]);
+				return getAdjustmentvalidityURL(row['bankInstanceIndex'],row['bankName']);
 			}
 		}
 	</fnrender>

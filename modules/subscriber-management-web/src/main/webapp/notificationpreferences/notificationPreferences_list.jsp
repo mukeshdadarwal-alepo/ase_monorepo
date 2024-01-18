@@ -22,7 +22,7 @@
 	map.remove("All");
 	
 	PortletURL updatePreferencesURL =  PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE); 
-    updatePreferencesURL.setParameter("mvcPath","/ase/openPageOn360Action");
+    updatePreferencesURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
     updatePreferencesURL.setParameter("CMD","updateNotificationPreferences");   	
 %>
 
@@ -118,13 +118,13 @@ var subscriberIndex = '';
 
 </script>
 
-<alepo-datatable:datatable tableIdentifier="<%=tableIdentifier%>"
+         <alepo-datatable:datatable tableIdentifier="<%=tableIdentifier%>"
 	datatableColumns="
+	checkbox,
 	table.event.eventName,
 	table.event.displayName,
 	table.event.eventCategory,
-	table.UserNotificationPreferences.USERINDEX,
-	checkbox"
+	table.UserNotificationPreferences.USERINDEX"
 	searchColumns="table.event.displayName,
 	table.event.eventCategory"
 	entityClass="<%=SubscriberNotificationPreferences.class.getName()%>"
@@ -134,7 +134,7 @@ var subscriberIndex = '';
 	queryId="<%=queryToProcess%>"
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="UserNotificationPreferences"
-	hidddenColumnsIndex="0,2,3" addVisible="false"  deleteVisible="false" >
+	hidddenColumnsIndex="1,3,4" addVisible="false"  deleteVisible="false" >
 	<searchColumnCriterias columnName="table.event.displayName">
 	 eq=Is,like=Contains
 	</searchColumnCriterias>
@@ -143,17 +143,17 @@ var subscriberIndex = '';
 	<searchColumnValues columnName="table.event.eventCategory">
 			   <%=SearchCriteriasHelper.getCriteriaByMap(map, true) %>			
 	</searchColumnValues>
-	<fnrender columnIndex="4">        
-		if(row[3] === '') 
+	<fnrender columnIndex="5">        
+		if(row['eventCategory'] === '') 
 		{
 			return '<label class="switch">		
-				<input type="checkbox" name="<%=eventType%>_deleteItem"  onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="true" checked value='+row[0]+' >
+				<input type="checkbox" name="<%=eventType%>_deleteItem"  onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="true" checked value='+row['eventName']+' >
 			  <div class="slider round"></div></label>';
 						
 			
 		}else{
 			return '<label class="switch">		
-				<input type="checkbox" name="<%=eventType%>_deleteItem" onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="false" value='+row[0]+' >
+				<input type="checkbox" name="<%=eventType%>_deleteItem" onclick="checkAllRev(this,\'<%=eventType%>\');" isNotificationEnabled="false" value='+row['eventName']+' >
 			  <div class="slider round"></div></label>';
 		}			
 	</fnrender>	

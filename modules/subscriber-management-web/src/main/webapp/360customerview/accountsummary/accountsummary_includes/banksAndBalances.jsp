@@ -37,15 +37,15 @@
 
 <%
 	PortletURL showxpiredBanks = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	showxpiredBanks.setParameter("mvcPath", "/ase/customerview_action");
+	showxpiredBanks.setParameter("mvcPath", "/360customerview/view.jsp");
 	showxpiredBanks.setParameter("CMD", "ShowExpiredBanks"); 
-	showxpiredBanks.setWindowState(LiferayWindowState.EXCLUSIVE);
+	showxpiredBanks.setWindowState(LiferayWindowState.POP_UP);
 	showxpiredBanks.setParameter("recId", recId);
 	
 	PortletURL recurringGift = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	recurringGift.setParameter("mvcPath", "/ase/customerview_action");
+	recurringGift.setParameter("mvcPath", "/360customerview/view.jsp");
 	recurringGift.setParameter("CMD", "RecurringGift"); 
-	recurringGift.setWindowState(LiferayWindowState.EXCLUSIVE);
+	recurringGift.setWindowState(LiferayWindowState.POP_UP);
 	recurringGift.setParameter("recId", recId);
 	
 	String userId1 = String.valueOf(subscriber.getSubscriberIndex());
@@ -56,14 +56,14 @@
 	Map<String, String> creditTransferConfigMap = ConfUtil.getInstance().getKeyValues("[CreditTransfer]", "admin.conf");
 	
     PortletURL editBankURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editBankURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    editBankURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
     editBankURL.setParameter("CMD", "form");
     editBankURL.setParameter("from360", "from360");
     editBankURL.setParameter("userId", userId1);
     editBankURL.setParameter("bankInstanceIndex", "bankInstanceValue");
     
     PortletURL editBankStatementURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editBankStatementURL.setParameter("mvcPath", "/ase/bankcrdbview_action");
+    editBankStatementURL.setParameter("mvcPath", "/bankcrdbview/bankcrdbview_list.jsp");
     editBankStatementURL.setParameter("CMD","list");
     editBankStatementURL.setParameter("from360","from360");
     editBankStatementURL.setParameter("userId",userName);
@@ -71,14 +71,14 @@
     editBankStatementURL.setParameter("bankName","bankTypeVal");
     
     PortletURL editWalletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editWalletURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    editWalletURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
     editWalletURL.setParameter("CMD", "form");
     editWalletURL.setParameter("from360", "from360");
     editWalletURL.setParameter("userId", userId1);
     editWalletURL.setParameter("bankInstanceIndex", "bankInstanceValue");
     
     PortletURL editWalletStatementURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    editWalletStatementURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    editWalletStatementURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
     editWalletStatementURL.setParameter("CMD", "view");
     editWalletStatementURL.setParameter("from360", "from360");
     editWalletStatementURL.setParameter("userId", userName);
@@ -91,13 +91,13 @@
     BillingPolicy billingPolicy =  BillingPolicyLocalServiceUtil.getBillingPolicy(Long.valueOf(subscriber.getBillingPolicyIndex()));
 	maxPaymentDebt = billingPolicy.getMaxPaymentDebt();
     PortletURL creditTransferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    creditTransferURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    creditTransferURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     creditTransferURL.setParameter("CMD", "creditTransfer");
     creditTransferURL.setWindowState(LiferayWindowState.POP_UP);
     creditTransferURL.setParameter("userId", subscriber.getSubscriberId());
 	
     PortletURL creditTransferHistoryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    creditTransferHistoryURL.setParameter("mvcPath", "/ase/extendexpirydateaction");
+    creditTransferHistoryURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     creditTransferHistoryURL.setParameter("CMD", "creditTransferHistory");
     creditTransferHistoryURL.setWindowState(LiferayWindowState.POP_UP);
     creditTransferHistoryURL.setParameter("sourceUserId", subscriber.getSubscriberId());
@@ -124,7 +124,7 @@
 	
 	PortletURL viewInvoiceURL = new PortletURLImpl(request, pName1, plidValInv, PortletRequest.RENDER_PHASE);
 	viewInvoiceURL.setWindowState(LiferayWindowState.POP_UP);
-	viewInvoiceURL.setParameter("mvcPath", "/ase/viewinvoice_view");
+	viewInvoiceURL.setParameter("mvcPath", "/viewinvoice/view.jsp");
 	viewInvoiceURL.setParameter("userId",userId);
 	viewInvoiceURL.setParameter("userType","1");
 	viewInvoiceURL.setParameter("from360", "from360");
@@ -210,7 +210,7 @@
 		urledit.setPortletId('useraccumulatedays_WAR_billing5231');
 		urledit.setParameter("CMD","form");
 		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/ase/useraccumulatedays_action");
+		urledit.setParameter("mvcPath", "/useraccumulatedays/useraccumulatedays_form.jsp");
 		urledit.setParameter("ENTITY",'<%=UserAccumulateDays.class.getName()%>');
 		urledit.setParameter("userId","<%=userId%>");
 		urledit.setParameter("bankName",bankName);
@@ -227,7 +227,7 @@
 		urledit.setPortletId('useraccumulatedays_WAR_billing5231');
 		urledit.setParameter("CMD","view");
 		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/ase/useraccumulatedays_action");
+		urledit.setParameter("mvcPath", "/useraccumulatedays/useraccumulatedays_form.jsp");
 		urledit.setParameter("ENTITY",'<%=UserAccumulateDays.class.getName()%>');
 		urledit.setParameter("userId","<%=userId%>");
 		urledit.setParameter("bankName",bankName);
@@ -521,7 +521,7 @@
 		<alepo-core:tr>
 			<alepo-core:td nowrap="nowrap">
 			<%	if(subscriberDetail.getMbrUserIndex() == 0 && subscriber.getAccountStatus() != 6) { %>					
-							<a href="javascript: void(0);" class="postPayment" onClick="modalPopup('Post Payment', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidPost%>" 
+							<a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidPost%>" 
 								portletName="customerview_WAR_subscribermanagement5231">
 								<liferay-portlet:param name="mvcPath" value="/ase/postpayment_action" />
 								<liferay-portlet:param name="recId" value="<%=recId%>"/>
@@ -534,17 +534,17 @@
 							</a> &nbsp;
 			<%	} %>	
 							
-					<a href="javascript: void(0);" class="viewInvoices" onClick="modalPopup('View Invoices', '<%=viewInvoiceURL%>');" >
+					<a href="javascript: void(0);" class="viewInvoices" onClick="modalPopup('<liferay-ui:message key="VIEW_INVOICES"/>', '<%=viewInvoiceURL%>');" >
 					<liferay-ui:message key="CUSTOMER_VIEWINVOICES" /></a>
-							<!-- 		&nbsp; <a href="javascript: void(0);" class="viewPayments" onClick="modalPopup('View Payments', '<%=viewPayments%>');" >
+							<!-- 		&nbsp; <a href="javascript: void(0);" class="viewPayments" onClick="modalPopup('<liferay-ui:message key="VIEW_PAYMENTS"/>', '<%=viewPayments%>');" >
 										<liferay-ui:message key="CUSTOMER_VIEWPAYMENTS" /></a> 
-									&nbsp; <a href="javascript: void(0);" class="viewTotalTrasactions" onClick="modalPopup('Total Transaction','<%=viewTotalTransaction%>');" >
+									&nbsp; <a href="javascript: void(0);" class="viewTotalTrasactions" onClick="modalPopup('<liferay-ui:message key="TOTAL_TRANSACTION"/>', '<%=viewTotalTransaction%>');" >
 										<liferay-ui:message key="CUSTOMER_TOTALTRANSACTION" /></a>  -->
 										
 							<!-- link to adjust subscriebr balance for in case of refund -->
 			<%	if(currentState!=SubscriberState.BLOCKED || currentState!=SubscriberState.UNAPPROVED) { %>
 					 &nbsp;	
-				     <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/> ', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValBalanceAdjustment%>" 
+				     <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="MANUAL_BILLING_INFORMATION"/>_"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValBalanceAdjustment%>" 
 									portletName="ManualBilling_WAR_billing5231">
 									<liferay-portlet:param name="mvcPath" value="/ase/balanceadjustment_action" />
 									<liferay-portlet:param name="recId" value="<%=recId%>"/>
@@ -565,7 +565,7 @@
 				<label><%=subscriber.getRewardPoints()%></label> &nbsp;
 		<%	if(currentState != SubscriberState.FINALIZED || currentState!=SubscriberState.BLOCKED || currentState!=SubscriberState.UNAPPROVED  || currentState!=SubscriberState.INACTIVE) { %>
 			    <%if(isRewardPolicyDefine){ %>
-			          <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM"/> ', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
+			          <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="REWARD_POINT_REDEEM"/>_"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
 									portletName="rewardPointStatement_WAR_subscribermanagement5231">
 									<liferay-portlet:param name="mvcPath" value="/ase/rewardPointStatement_action" />
 									<liferay-portlet:param name="CMD" value="form"/>
@@ -574,7 +574,7 @@
 									</liferay-portlet:renderURL >');  return false;">
 			         				 <liferay-ui:message key="REWARD_POINT_REDEEM"/></a>
 			     <%}} %> 
-			   		 &nbsp; <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT"/> ', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
+			   		 &nbsp; <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="REWARD_POINT_STATEMENT"/>_"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
 									portletName="rewardPointStatement_WAR_subscribermanagement5231">
 									<liferay-portlet:param name="mvcPath" value="/ase/rewardPointStatement_action" />
 									<liferay-portlet:param name="CMD" value="view"/>

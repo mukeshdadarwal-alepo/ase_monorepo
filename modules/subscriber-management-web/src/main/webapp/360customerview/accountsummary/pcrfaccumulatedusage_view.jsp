@@ -5,37 +5,37 @@
 	String subscriberId = subscriber.getSubscriberId();
 
 	PortletURL accumulatedUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	accumulatedUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	accumulatedUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	accumulatedUsageURL.setParameter("CMD", "getAccumulatedUsage");
 	accumulatedUsageURL.setParameter("callMethod", "getLimits");
 	
 	PortletURL sharedLimitUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	sharedLimitUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	sharedLimitUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	sharedLimitUsageURL.setParameter("CMD", "getSharedUsage");
 	sharedLimitUsageURL.setParameter("callMethod", "getSharedLimits");
 	
 	PortletURL dataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	dataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	dataPassUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	dataPassUsageURL.setParameter("CMD", "getDatapasses");
 	dataPassUsageURL.setParameter("callMethod", "getDatapass");
 	
 	PortletURL applicationDataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	applicationDataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	applicationDataPassUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	applicationDataPassUsageURL.setParameter("CMD", "getDatapasses");
 	applicationDataPassUsageURL.setParameter("callMethod", "getApplicationDatapass");
 	
 	PortletURL roamingDataPassUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	roamingDataPassUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	roamingDataPassUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	roamingDataPassUsageURL.setParameter("CMD", "getDatapasses");
 	roamingDataPassUsageURL.setParameter("callMethod", "getRoamingDatapass");
 	
 	PortletURL creditLineUsageURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	creditLineUsageURL.setParameter("mvcPath", "/ase/pcrfaccumulatedusage_action");
+	creditLineUsageURL.setParameter("mvcPath", "/360customerview/accountsummary/pcrfaccumulatedusage_view.jsp");
 	creditLineUsageURL.setParameter("CMD", "getDatapasses");
 	creditLineUsageURL.setParameter("callMethod", "getCreditLineData");
 	
 	PortletURL dataAdjustmentURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    	dataAdjustmentURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+    	dataAdjustmentURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
     	dataAdjustmentURL.setParameter("CMD", "dataadjustform");
     	dataAdjustmentURL.setParameter("subscriberId", subscriberId);
     	dataAdjustmentURL.setParameter("accumulatorType", "accumulatorTypeValue");
@@ -52,101 +52,7 @@
 <script src="<%=ctxPath%>/js/jsonLimitDataParsing.js?date=<%=new Date() %>"></script>
 <script src="<%=ctxPath%>/js/jsonSharedDataParsing.js?date=<%=new Date() %>"></script>	
 <script src="<%=ctxPath%>/js/jsonDatapassDataParsing.js?date=<%=new Date() %>"></script>
-<style type="text/css">
-.switch {
-  position: relative;
-  display: inline-block;
-  width: 50px;
-  height: 24px;
-  margin-top: 20px;
-}
 
-.switch input {display:none;}
-
-.slider {
-  position: absolute;
-  cursor: pointer;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: #ccc;
-  -webkit-transition: .4s;
-  transition: .4s;
-}
-
-.slider:before {
-  position: absolute;
-  content: "";
-  height: 16px;
-  width: 16px;
-  left: 4px;
-  bottom: 4px;
-  background-color: white;
-  -webkit-transition: .4s;
-  transition: .4s;
-}
-
-input:checked + .slider {
-  background-color: #2196F3;
-}
-
-input:focus + .slider {
-  box-shadow: 0 0 1px #2196F3;
-}
-
-input:checked + .slider:before {
-  -webkit-transform: translateX(26px);
-  -ms-transform: translateX(26px);
-  transform: translateX(26px);
-}
-
-/* Rounded sliders */
-.slider.round {
-  border-radius: 34px;
-}
-
-.slider.round:before {
-  border-radius: 50%;
-}
-	svg {
-		display: block;
-	}
-			
-	body {
-	   font-family: Arial;
-	}
-	.accordion-content { padding-left: 10px;}
-	.ActiveTableView .InActiveTableView {cursor: pointer;}
-	#accordion h4 {
-	    background-color: #637380;
-	    margin: 2px;
-	    padding: 5px 0 5px 10px;
-	    color: #FFF;
-		border-radius: 5px;
-		height : 30px;
-	}
-	
-	h2{
-		font-size: 14px;
-		font-weight: bold;
-		padding: 0px 13px;
-		background:#65859E;
-		color:#FFF;
-	}
-	.shoHideGraphTable{
-		    font-size: 12px;
-			font-weight: bold;
-			padding: 4px 8px;
-			color: #2b7171;
-			background: #65859E;
-			color: #FFF;
-	}
-	#passSVGTableDiv{
-		margin: 0% 15%; width: 80%;
-		margin-top: 30px;
-	}
-</style>
 <script type="text/javascript">
 	function createDataAdjustLink(accumulatorName,dataPassId,passName,remainder)
 	{

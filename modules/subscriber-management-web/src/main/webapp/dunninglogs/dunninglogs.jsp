@@ -1,7 +1,7 @@
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
-<alepo-datatable:datatable tableIdentifier="oDunningNotificationLogs"	
+     <alepo-datatable:datatable tableIdentifier="oDunningNotificationLogs"	
 	datatableColumns="
 		table.dunning.notificationLogIndex,
 		table.users.userId,

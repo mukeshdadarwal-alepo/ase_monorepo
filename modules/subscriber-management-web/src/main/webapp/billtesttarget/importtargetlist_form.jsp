@@ -13,7 +13,7 @@
 	var billTestTargetMap = new Map();
 	<%
 	
-	actionURL.setParameter("mvcPath", "/ase/billtesttarget_import");
+	
 	actionURL.setParameter("CMD", "importUserList");
 	List<BillTestTarget> billTestTargetList = null;
 	
@@ -85,71 +85,73 @@ function onSuccessExecute(data){
 
 </script>
 <div class="uploadContentsDiv">
-	<form id="alepo-usersimport-form" class="crudform"
+	
+         
+
+<div class="card">
+<form id="alepo-usersimport-form" class="crudform card"
 		enctype="multipart/form-data" action="<%=actionURL %>" method="POST"
 		onLoad="onLoad()">
-		<fieldset>
+        <h4 class="alepo-card-header generic-text-color">
+			<div class="alepo-card-body">
+				<div class="flipbox">
+					<div class="taglib-search-iterator row px-4">
+						<div class="col-md-6 pb-2">
+							<div class="row"><label><alepo-core:message key="TEST_TARGET" /><font
+									color="red">*</font> </label></div>
+							<div class="row"><input type="text" list="testTargetNameList"
+								id="testTargetName" name="testTargetName"
+								onchange="showImportOptions()" class="required"> <datalist
+									id="testTargetNameList">
 
-			<div class="flipbox">
-				<table class="taglib-search-iterator" width="90%">
-					<col width="80">
-					<col width="80">
-					<tr>
-						<td><label><alepo-core:message key="TEST_TARGET" /><font
-								color="red">*</font> </label></td>
-						<td><input type="text" list="testTargetNameList"
-							id="testTargetName" name="testTargetName"
-							onchange="showImportOptions()" class="required"> <datalist
-								id="testTargetNameList">
-
-							</datalist> </input></td>
-					</tr>
-					<tr>
-						<td><label> <liferay-ui:message key="DATA_FILE" /> <font
-								color="red">*</font> (Only *.txt file)
-						</label></td>
-						<td><input type="file" name="<portlet:namespace/>dataFile"
-							class="required" accept="txt" style="width: 200px"></td>
-					</tr>
-					<tr>
-						<td><label><liferay-ui:message key="Description" /><font
-								color="red">*</font></label></td>
-						<td><textarea name="<portlet:namespace/>description"
-								id="description" class="required" maxchars="750"></textarea></td>
-					</tr>
-					<tr id="importOptions" style="display: none">
-						<td><label><input type="checkbox" id="append"
-								name="append"></label></td>
-						<td><label style="text-align: left"><alepo-core:message
-									key="OVERWRITE" /><label>
-									<td>
-					</tr>
-
-					<tr class="uploadProgressDiv" style="display: none">
-						<td><label> <liferay-ui:message
-									key="FILE_UPLOAD_STATUS" /></label></td>
-						<td>
-							<div class="progress">
-								<div class="bar"></div>
-								<div class="percent">0%</div>
+								</datalist> </input></div>
+						</div>
+						<div class="col-md-6 pb-2">
+							<div class="row"><label> <liferay-ui:message key="DATA_FILE" /> <font
+									color="red">*</font> (Only *.txt file)
+							</label></div>
+							<div class="row"><input type="file" name="<portlet:namespace/>dataFile"
+								class="required" accept="txt"></div>
+						</div>
+						<div class="col-md-6 pb-2">
+							<div class="row"><label><liferay-ui:message key="Description" /><font
+									color="red">*</font></label></div>
+							<div class="row"><textarea name="<portlet:namespace/>description"
+									id="description" class="required" maxchars="750"></textarea></div>
+						</div>
+						<div id="importOptions" class="col-md-6 pb-2" style="display: none">
+							<div class="row"><label><input type="checkbox" id="append"
+									name="append"></label></div>
+							<div class="row"><label><alepo-core:message
+										key="OVERWRITE" /><label>
+										</div>
+						</div>
+						<div class="uploadProgressDiv col-md-6 pb-2" style="display: none">
+							<div class="row"><label> <liferay-ui:message
+										key="FILE_UPLOAD_STATUS" /></label></div>
+							<div class="row">
+								<div class="progress">
+									<div class="bar"></div>
+									<div class="percent">0%</div>
+								</div>
+								<div id="status"></div>
+								<div style="clear: both"></div>
 							</div>
-							<div id="status"></div>
-							<div style="clear: both"></div>
-						</td>
-					</tr>
-				</table>
-				<br />
-				<hr />
-				<br />
-				<div class="actions">
-					<alepo-core:submit id="save-button" class="save-button"
-						value="Save" languageKey="SAVE" onClick="submitForm();" />
-					<input type="reset" class="reset-button" id="reset-button"
-						value="<liferay-ui:message key="RESET"/>" />
-					<alepo-core:button id="cancel-button" languageKey="Cancel"
-						dependson="cancel" onclick="Liferay.Popup.close(this);" />
+						</div>
+					</div>
+					<br />
+					<hr />
+					<br />
+					<div class="actions alepo-card-footer p-3 mx-2">
+						<alepo-core:submit id="save-button" class="save-button"
+							value="Save" languageKey="SAVE" onClick="submitForm();" />
+						<input type="reset" class="reset-button" id="reset-button"
+							value="<liferay-ui:message key="RESET"/>" />
+						<alepo-core:button id="cancel-button" languageKey="Cancel"
+							dependson="cancel" onclick="Liferay.Popup.close(this);" />
+					</div>
 				</div>
 			</div>
-		</fieldset>
 	</form>
+</div>
 </div>

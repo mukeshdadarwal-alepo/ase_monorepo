@@ -1,4 +1,4 @@
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 	<customfields:customfields entity="SubscriberDetail" recordId="0" />
 	<hr/><br/>

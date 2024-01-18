@@ -10,9 +10,9 @@
 		renewMessage = (String) session.getAttribute("renewMessage");
 		session.setAttribute("renewMessage", null);
 	}
-	renderURL.setParameter("mvcPath","/ase/customerdetails_action");
+	renderURL.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp");
 	
-	actionURL.setParameter("mvcPath", "/ase/customerview_action");
+	
 	actionURL.setParameter("CMD", "manualRenew");
 	
 	if (userId != null) 

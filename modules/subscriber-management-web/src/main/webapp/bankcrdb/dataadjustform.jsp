@@ -9,7 +9,7 @@
 	String remainder= ParamUtil.getString(request, "remainder");
 	String subscriberId=ParamUtil.getString(request, "subscriberId");
 	String accumulatorType=ParamUtil.getString(request, "accumulatorType");
-	actionURL.setParameter("mvcPath", "/ase/bankcrdb_action");
+	
 	if(accumulatorType.equalsIgnoreCase("datapass")){
 	    passId=ParamUtil.getString(request, "passId");
 	    passName=ParamUtil.getString(request, "passName");
@@ -77,71 +77,75 @@ td b {
 	<legend>
 		<liferay-ui:message key="DATA_ADJUSTMENT"/> 
 	</legend>
-	<form id="alepo-dataadjust-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		
-		<table class="taglib-search-iterator" width="90%">
-			<alepo-core:tr>
-				<alepo-core:td>
-					<label><liferay-ui:message key="USER_ID" /></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<b><%=subscriberId%></b>
-					<input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=subscriberId %>" />
-				</alepo-core:td>
-			</alepo-core:tr>
-			<% if(accumulatorType.equalsIgnoreCase("datapass")){%>
-			<alepo-core:tr>
-				<alepo-core:td>
-					<label><liferay-ui:message key="PASS_NAME" /></label>
-				</alepo-core:td>
-				<alepo-core:td>
-				    <input type="hidden" name="passId" value="<%=passId %>" />
-				    <b><%=passName %></b>	    
-				</alepo-core:td>
-			</alepo-core:tr>
-			<%	}else{%>
-			<alepo-core:tr>
-				<alepo-core:td>
-					<label><liferay-ui:message key="ASSET_NAME" /></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<input type="hidden" name="accumulatorType" value="<%=accumulatorType%>" />
-					<b for="bankName"><%=assetName %></b>	    
-				</alepo-core:td>
-			</alepo-core:tr>
-		    <% }%>
-			<alepo-core:tr>
-				<alepo-core:td><label><liferay-ui:message key="TRANSACTION_TYPE"/></label></alepo-core:td>
-				<alepo-core:td>
-					<b><liferay-ui:message key="CREDIT"/>&nbsp;&nbsp;<alepo-core:radio checked="checked" value="Credit" name="transactionType" ></alepo-core:radio>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-					<liferay-ui:message key="DEBIT"/>&nbsp;&nbsp;<alepo-core:radio value="Debit" name="transactionType" ></alepo-core:radio>
-					</b>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td>
-					<label><liferay-ui:message key="TRANSACTION_VALUE"/>&nbsp;&nbsp;(GB:MB:KB)<font color="red">*</font></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<input type="text" class="required RegularExpression" expression="^[0-9:]*$"  value="00:00:00" id="volume" />
-					<input type="hidden" name="volume" value="0"/>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td>
-					<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions">
-			<input id="update-button" class="update-button" type="submit" onclick="return onChangeBigUnitToSmallUnit()" value="<liferay-ui:message key="UPDATE" />" />
-			<input id="cancel-button" class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);" />
-		</div>
-	</form>
+	
+     <div class="card">
+    <form id="alepo-dataadjust-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+        <div class="alepo-card-body">
+            <div class="row px-4 taglib-search-iterator">
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <label><liferay-ui:message key="USER_ID" /></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <b><%=subscriberId%></b>
+                        <input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=subscriberId %>" />
+                    </alepo-core:div>
+                </alepo-core:div>
+                <% if(accumulatorType.equalsIgnoreCase("datapass")){%>
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <label><liferay-ui:message key="PASS_NAME" /></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <input type="hidden" name="passId" value="<%=passId %>" />
+                        <b><%=passName %></b>	    
+                    </alepo-core:div>
+                </alepo-core:div>
+                <%	}else{%>
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <label><liferay-ui:message key="ASSET_NAME" /></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <input type="hidden" name="accumulatorType" value="<%=accumulatorType%>" />
+                        <b for="bankName"><%=assetName %></b>	    
+                    </alepo-core:div>
+                </alepo-core:div>
+                <% }%>
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row"><label><liferay-ui:message key="TRANSACTION_TYPE"/></label></alepo-core:div>
+                    <alepo-core:div class="row">
+                        <b><liferay-ui:message key="CREDIT"/>&nbsp;&nbsp;<alepo-core:radio checked="checked" value="Credit" name="transactionType" ></alepo-core:radio>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+                        <liferay-ui:message key="DEBIT"/>&nbsp;&nbsp;<alepo-core:radio value="Debit" name="transactionType" ></alepo-core:radio>
+                        </b>
+                    </alepo-core:div>
+                </alepo-core:div>
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <label><liferay-ui:message key="TRANSACTION_VALUE"/>&nbsp;&nbsp;(GB:MB:KB)<font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <input type="text" class="required RegularExpression" expression="^[0-9:]*$"  value="00:00:00" id="volume" />
+                        <input type="hidden" name="volume" value="0"/>
+                    </alepo-core:div>
+                </alepo-core:div>
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
+                    </alepo-core:div>
+                </alepo-core:div>
+            </div>
+	    <br/>
+	    <hr/>
+	    <br/>
+        </div>
+	    <div class="actions alepo-card-footer p-3 mx-2">
+		    <input id="update-button" class="update-button" type="submit" onclick="return onChangeBigUnitToSmallUnit()" value="<liferay-ui:message key="UPDATE" />" />
+		    <input id="cancel-button" class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);" />
+	    </div>
+    </form>
+    </div>
 </fieldset>

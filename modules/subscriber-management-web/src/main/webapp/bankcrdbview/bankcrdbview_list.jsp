@@ -48,7 +48,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 		String pName = "customerview_WAR_subscribermanagement5231";
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+		pUsersURL.setParameter("mvcPath", "/360customerview/view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 		%>
@@ -88,7 +88,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	}
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTableBL"	
+     <alepo-datatable:datatable tableIdentifier="oTableBL"	
 	datatableColumns="
 	        table.USERS.USERID,
 			table.BANKTYPES.BANKNAME,
@@ -212,7 +212,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	
 	  
 	<fnrender columnIndex="0"> 
-		return renderURL(row['USERID'],row[7]) ;
+		return renderURL(row['USERID'],row['USERINDEX']) ;
 	</fnrender>
     <fnrender columnIndex="4"> 
       if(parseFloat(row['type']) == "1")
@@ -235,8 +235,8 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 			{				
 				transactionValue = parseFloat(row['TRANSACTIONVALUE']);
 			}
-			var convertedValue = convertSmallUnitToBigUnit(row['BANKCATEGORY'], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(row['BANKCATEGORY'])[0];
+			var convertedValue = convertSmallUnitToBigUnit(row['CONFIGVALUE@BANKCATEGORY'], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row['CONFIGVALUE@BANKCATEGORY'])[0];
 
 			return convertedValue + " " +unitValue;
 		} else 

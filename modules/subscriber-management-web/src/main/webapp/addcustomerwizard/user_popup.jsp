@@ -1,4 +1,4 @@
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
@@ -53,7 +53,7 @@
    }
 
 </script>
-<alepo-datatable:datatable tableIdentifier="oTableReferredByUsers"
+        <alepo-datatable:datatable tableIdentifier="oTableReferredByUsers"
  datatableColumns="table.users.userIndex,
   table.users.userId,
   table.userDetails.firstName,

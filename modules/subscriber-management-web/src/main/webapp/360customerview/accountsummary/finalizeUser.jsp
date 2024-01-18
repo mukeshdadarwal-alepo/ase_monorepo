@@ -17,12 +17,12 @@
 	
 
 	PortletURL finalizeUser = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	//actionURL.setParameter("mvcPath", "/ase/customerdetails_action");
+	//
 	actionURL.setParameter("CMD", "finalizeSubscriber");
 	actionURL.setParameter("subscriberId", subscriber.getSubscriberId());
 	
 	PortletURL URLForEndFoPeriodFinalized = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	//URLForEndFoPeriodFinalized.setParameter("mvcPath", "/ase/customerview_action");
+	//URLForEndFoPeriodFinalized.setParameter("mvcPath", "/360customerview/view.jsp");
 	URLForEndFoPeriodFinalized.setParameter("CMD", "setForfinalizeSubscriberEOP"); 
 	URLForEndFoPeriodFinalized.setParameter("subscriberId", subscriber.getSubscriberId());
 	URLForEndFoPeriodFinalized.setParameter("onExpireAction", "2");
@@ -30,7 +30,7 @@
 
 	PortletURL viewInvoiceURL = PortletURLFactoryUtil.create(request, pName, plidValInv, PortletRequest.RENDER_PHASE);
 	viewInvoiceURL.setWindowState(LiferayWindowState.POP_UP);
-	viewInvoiceURL.setParameter("mvcPath", "/ase/viewinvoice_view");
+	viewInvoiceURL.setParameter("mvcPath", "/viewinvoice/view.jsp");
 	viewInvoiceURL.setParameter("userId", subscriber.getSubscriberId());
 	viewInvoiceURL.setParameter("userType", "1");
 	viewInvoiceURL.setParameter("isFromCust360", "true");
@@ -97,7 +97,7 @@
 	function showInvoices()
 	{
 		$('.cancel-button').click();
-		modalPopup('View Invoices', '<%=viewInvoiceURL%>');
+		modalPopup('<liferay-ui:message key="VIEW_INVOICES"/>', '<%=viewInvoiceURL%>');
 	}
 </script>
 

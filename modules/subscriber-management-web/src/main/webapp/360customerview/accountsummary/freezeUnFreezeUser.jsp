@@ -34,7 +34,7 @@
 		endFreezeDate =  AjaxHelper.formatDate(freezeRequests.getEndFreezeDate());
 	}
 	
-    actionURL.setParameter("mvcPath", "/ase/customerview_action");
+    
     actionURL.setParameter("subscriberId", subscriberId);
     actionURL.setParameter("subscriberIndex", subscriberIndex);
     actionURL.setParameter("ENTITY", FreezeRequests.class.getName());

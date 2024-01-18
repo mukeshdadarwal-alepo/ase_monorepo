@@ -9,7 +9,7 @@
 <%
 	String subscriberId=request.getParameter("subscriberId");
 	String strutsPath = "/ase/openPageOn360Action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "postCharge");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("subscriberId",subscriberId);
@@ -100,84 +100,80 @@ textarea{
 
 <fieldset>
 <div id="OTCform" >
-<form id="alepo-raiseotccharges-fm" name="alepo-raiseotccharges-fm"	action="<%=actionURL%>" method="POST">
-	<input type="hidden" id="UserId" name="subscriberId" value="<%=subscriberId%>"/>
-	<input type="hidden" id="Glcode" name="glcode" value=""/>
-				<table class="taglib-search-iterator">
-					<alepo-core:tr dependson="chargeName">
-						<alepo-core:td>
-							<alepo-core:span class="chargeName">
-								<label><alepo-core:message	key="OTC_chargeType" dependson="chargeName" /><font color="red">*</font></label>
-							</alepo-core:span>
-						</alepo-core:td>
-						<alepo-core:td>
-						
-							<alepo-core:select Onchange="CalculateCharge()" class="alepo-customtag-element required" name="ChargePolicyName" id="chargeType">
-								<option value="">--Select ChargeType--</option>
-								<c:forEach items="${ChargeListMap}" var="Charge">
-									<option value="${Charge.key}">${Charge.key}</option>
-								</c:forEach>
-							</alepo-core:select>
-							
-						</alepo-core:td>
-					</alepo-core:tr>
-					
-				<alepo-core:tr dependson="charge">
-						<alepo-core:td>
-							<alepo-core:span>
-								<label><alepo-core:message	key="OTC_charge" dependson="charge" /><font color="red">*</font></label>
-							</alepo-core:span>
-						</alepo-core:td>
-						    <alepo-core:td>
-						   	     <input id="charge" Onchange="CalculateTax()" type="textbox" class="required" name="Charge"></input>&nbsp;<%=currencySymbol%>
-													
-						    </alepo-core:td>
+<div class="card">
+    <form id="alepo-raiseotccharges-fm" name="alepo-raiseotccharges-fm" action="<%=actionURL%>" method="POST">
+        <input type="hidden" id="UserId" name="subscriberId" value="<%=subscriberId%>"/>
+        <input type="hidden" id="Glcode" name="glcode" value=""/>
+        <div class="alepo-card-body">
+            <div class="row px-4 taglib-search-iterator">
+                <alepo-core:div dependson="chargeName" class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <alepo-core:span class="chargeName">
+                            <label><alepo-core:message key="OTC_chargeType" dependson="chargeName" /><font color="red">*</font></label>
+                        </alepo-core:span>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <alepo-core:select Onchange="CalculateCharge()" class="alepo-customtag-element required" name="ChargePolicyName" id="chargeType">
+                            <option value="">--Select ChargeType--</option>
+                            <c:forEach items="${ChargeListMap}" var="Charge">
+                                <option value="${Charge.key}">${Charge.key}</option>
+                            </c:forEach>
+                        </alepo-core:select>
+                    </alepo-core:div>
+                </alepo-core:div>
+                
+                <alepo-core:div dependson="charge" class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <alepo-core:span>
+                            <label><alepo-core:message key="OTC_charge" dependson="charge" /><font color="red">*</font></label>
+                        </alepo-core:span>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <input id="charge" Onchange="CalculateTax()" type="textbox" class="required" name="Charge"></input>&nbsp;<%=currencySymbol%>
+                    </alepo-core:div>
+                </alepo-core:div>
+                <span id="chargeRow"></span>
 
-				</alepo-core:tr>
-				       <span style="text-align:center;" id="chargeRow">
-					</span>
-
-				<alepo-core:tr dependson="otcTax">
-						<alepo-core:td>
-							<alepo-core:span>
-								<label><alepo-core:message	key="OTC_Tax" dependson="otcTax" />&nbsp;&nbsp;</label>
-							</alepo-core:span>
-						</alepo-core:td>
-						    <alepo-core:td  id="tax">
-						    </alepo-core:td>
-				</alepo-core:tr>
-					
-				<alepo-core:tr dependson="otcAmount">
-						<alepo-core:td>
-							<alepo-core:span>
-								<label><alepo-core:message	key="OTC_Total" dependson="otcAmount" />&nbsp;&nbsp;</label>
-							</alepo-core:span>
-						</alepo-core:td>
-						    <alepo-core:td  id="amount">
-						   
-						    </alepo-core:td>
-				</alepo-core:tr>
-				
-				<alepo-core:tr dependson="otcRemark">
-						<alepo-core:td>
-							<alepo-core:span>
-								<label><alepo-core:message	key="OTC_Remark" dependson="OTCRemark" /><font color="red">*</font></label>
-							</alepo-core:span>
-						</alepo-core:td>
-						  <alepo-core:td>
-						   	  <textarea id="chargeRemark" name="Remarks" class="required" maxchars="750"></textarea>
-						 </alepo-core:td>
-			</alepo-core:tr>
-				
-				
-	</table>
-	    <br>
-	    <hr>
-    	<br>
-	<div class="actions"> 
-			<input id="update-button" type="submit" value="<liferay-ui:message key="APPLY_OTC_CHARGE"/>">
-			<input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
-	</div>
-</form>
+                <alepo-core:div dependson="otcTax" class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <alepo-core:span>
+                            <label><alepo-core:message key="OTC_Tax" dependson="otcTax" />&nbsp;&nbsp;</label>
+                        </alepo-core:span>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" id="tax">
+                    </alepo-core:div>
+                </alepo-core:div>
+                
+                <alepo-core:div dependson="otcAmount" class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <alepo-core:span>
+                            <label><alepo-core:message key="OTC_Total" dependson="otcAmount" />&nbsp;&nbsp;</label>
+                        </alepo-core:span>
+                    </alepo-core:div>
+                    <alepo-core:div class="row" id="amount">
+                    </alepo-core:div>
+                </alepo-core:div>
+                
+                <alepo-core:div dependson="otcRemark" class="col-md-6 pb-2">
+                    <alepo-core:div class="row">
+                        <alepo-core:span>
+                            <label><alepo-core:message key="OTC_Remark" dependson="OTCRemark" /><font color="red">*</font></label> 
+                        </alepo-core:span>
+                    </alepo-core:div>
+                    <alepo-core:div class="row">
+                        <textarea id="chargeRemark" name="Remarks" class="required" maxchars="750"></textarea>
+                    </alepo-core:div>
+                </alepo-core:div>
+            </div>
+        </div>
+        <br>
+        <hr>
+        <br>
+        <div class="actions alepo-card-footer p-3 mx-2"> 
+            <input id="update-button" type="submit" value="<liferay-ui:message key="APPLY_OTC_CHARGE"/>">
+            <input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
+        </div>
+    </form>
+</div>
 </div>
 </fieldset>

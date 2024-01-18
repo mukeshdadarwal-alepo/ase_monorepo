@@ -29,7 +29,7 @@
 	{
 		cancelSubscriptionURL.setParameter("CMD", "cancelService");
 	}
-    cancelSubscriptionURL.setParameter("mvcPath", "/ase/managedaddonservices_action");
+    cancelSubscriptionURL.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_form.jsp");
     cancelSubscriptionURL.setParameter("subscriptionIdentifierIndex",String.valueOf(subscriptionIdentifierIndex));
     cancelSubscriptionURL.setParameter("subscriptionType",subscriptionType);
     cancelSubscriptionURL.setParameter("subscriberId",subscriberId);

@@ -37,12 +37,12 @@
 	
 	Affiliates record2=null;
 	PortletURL actionURLajx = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	actionURLajx.setWindowState(LiferayWindowState.EXCLUSIVE);
-	actionURLajx.setParameter("mvcPath", "/ase/customerdetails_action");
+	actionURLajx.setWindowState(LiferayWindowState.POP_UP);
+	actionURLajx.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp");
 	actionURLajx.setParameter("CMD", "ajaxAction");
 	actionURLajx.setParameter("CMDActual", "form");
 	
-	actionURL.setParameter("mvcPath", "/ase/customerdetails_action");
+	
 	actionURL.setParameter("CMD", "process");
 		
 	String message = "";
@@ -69,7 +69,7 @@
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_ase5231");
 	PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	pUsersURL.setWindowState(WindowState.NORMAL);
-	pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
+	setParameter("mvcPath", "/360customerview/view.jsp");
 	pUsersURL.setParameter("CMD", "view");
 	
 	String currentTime=String.valueOf(System.currentTimeMillis());
@@ -306,27 +306,3 @@
 	</form>
 </div>
 
-<style type="text/css">
-	select {
-	    min-width: 130px;
-	    max-width: 200px;
-	}
-	
-	#ServiceViewer table th,#ServiceViewer table td{
-		padding:4px;	
-	}
-	
-	#ServiceViewer table tr.header{
-		font-weight:bold;
-		background:#eee;
-		border:#999 1px solid; 
-	}
-	
-	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
-		padding:6px;
-	}
-	
-	#ServiceViewer table{
-		border:#999 1px solid;
-	}
-</style>

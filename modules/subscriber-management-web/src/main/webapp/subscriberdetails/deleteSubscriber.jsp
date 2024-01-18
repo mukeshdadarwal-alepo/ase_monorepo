@@ -5,7 +5,7 @@
 
 <%
 	String strutsPath = "/ase/customerdetails_action";
-	actionURL.setParameter("mvcPath", strutsPath);
+	
 	actionURL.setParameter("CMD", "deleteSubscriber");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	
@@ -89,38 +89,48 @@
 	}
 </script>
 
+
+
+
+<div class="card">
 <form id="deleteusers-customer-fm" action="<%= actionURL %>" method="POST">
-	<fieldset>
-	<table>
+	<h4 class="alepo-card-header generic-text-color">
 		<%	
 			String mbrString = request.getParameter("MBRUSER");
 			if(mbrString.equals("isMBR")){ %>
-		<alepo-core:tr> 
-			<alepo-core:td> 
-			 <label>
-			    <alepo-core:message key="delete.user.parent" /> 
-			 </label>
-			</alepo-core:td>
-		 </alepo-core:tr>
-		<%} %>
-		<alepo-core:tr><alepo-core:td> &nbsp; </alepo-core:td><br></alepo-core:tr>
-		<alepo-core:tr>
-			<alepo-core:td>
-			 <label>
-					<alepo-core:message key="COMMENTS" />
-					<font color="red">*</font>
-			</label>
-			<br/>
-		    <alepo-core:textarea name="operationComment" maxlength="750" cols="100" rows="5" class="required"></alepo-core:textarea>
-		   </alepo-core:td>
-	  </alepo-core:tr>
-	</table>
-	<br>
+	</h4>
+	<div class="alepo-card-body">
+		<div class="row px-4">
+			<%	
+				String mbrString = request.getParameter("MBRUSER");
+				if(mbrString.equals("isMBR")){ %>
+			<alepo-core:div class="col-md-6 pb-2"> 
+				<alepo-core:div class="row"> 
+					<label>
+						<alepo-core:message key="delete.user.parent" /> 
+					</label>
+				</alepo-core:div>
+			</alepo-core:div>
+			<%} %>
+			<alepo-core:div class="col-md-6 pb-2"><alepo-core:div class="row"> &nbsp; </alepo-core:div><br></alepo-core:div>
+			<alepo-core:div class="col-md-6 pb-2">
+				<alepo-core:div class="row">
+					<label>
+						<alepo-core:message key="COMMENTS" />
+						<font color="red">*</font>
+					</label>
+					<br/>
+					<alepo-core:textarea name="operationComment" maxlength="750" cols="100" rows="5" class="required"></alepo-core:textarea>
+				</alepo-core:div>
+			</alepo-core:div>
+		</div>
+		<br>
 		<hr/>
 		<br>
-		<div class="actions">
-		<alepo-core:button id="delete-button"  class="delete-button" languageKey="CUSTOMER_DETAILS_DELETECUSTOMER"  onClick="javascript:submitForm();" />
-		<alepo-core:button class="cancel-button" languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<alepo-core:button id="delete-button"  class="delete-button" languageKey="CUSTOMER_DETAILS_DELETECUSTOMER"  onClick="javascript:submitForm();" />
+			<alepo-core:button class="cancel-button" languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
 		</div>
-</fieldset>
-</form>	
+	</div>
+</form>
+</div>	

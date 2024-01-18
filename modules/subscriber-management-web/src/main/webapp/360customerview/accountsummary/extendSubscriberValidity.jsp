@@ -4,7 +4,7 @@
 <%
 
 	PortletURL updateExpiryDateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	updateExpiryDateURL.setParameter("mvcPath", "/ase/customerview_action");
+	updateExpiryDateURL.setParameter("mvcPath", "/360customerview/view.jsp");
 	updateExpiryDateURL.setParameter("CMD", "extendValidity");
 	updateExpiryDateURL.setParameter("ENTITY", Subscriber.class.getName());
 	String userId = "";

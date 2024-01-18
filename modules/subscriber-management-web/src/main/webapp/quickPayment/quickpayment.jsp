@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp"%>
 
 <%
-	actionURL.setParameter("mvcPath","/ase/quickPayment");
+	
 	actionURL.setParameter("CMD","getOutstandingInvoicesOfSubscriber");	
 %>
 <script type="text/javascript">
@@ -108,37 +108,43 @@ function onfailureExecute(){
 }
 </script>
 <fieldset>
-<form id="quickUserSearch" name="<portlet:namespace/>fm" action="<%=actionURL %>" method="POST">
-	<div class="actions">
-	</div>
-	<table width="100%">	
-		<tr>
-			<td style="background:#efefef;padding:10px">
-			<table class="taglib-search-iterator">
-			<alepo-core:tr>
-				<alepo-core:td width="20%"><label><alepo-core:message key="USERID" /></label></alepo-core:td>
-				<alepo-core:td width="80%"><input type="text" style="width: 150px;" class="subscriberId" name="subscriberId" value=""/></alepo-core:td>		
-			</alepo-core:tr>			
-			<alepo-core:tr>		
-				<alepo-core:td width="20%"><label><alepo-core:message key="MSISDN" /></label></alepo-core:td>
-				<alepo-core:td width="80%"><input type="text" style="width: 150px;" name="identifier" class="serviceIdentifier" /></alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>		
-				<alepo-core:td width="20%"><label><alepo-core:message key="ALTERNATE_MOBILE_NUMBER" /></label></alepo-core:td>
-				<alepo-core:td width="80%"><input type="text" style="width: 150px;" name="mobile" class="mobile" /> 
-				</alepo-core:td>
-			</alepo-core:tr>
-			</table>
-			<br/><hr/><br>
-			<div>
-				<input type="submit" value="Search" class="search-button" onClick="$('.search-button').hide();"/>
-				<input type="reset" class="reset-button" onclick="onfailureExecute();$('.response').remove();" value="<alepo-core:message key="RESET"/>" />
-			</div>
-			</td>			
-		</tr>	
-	</table>
-	
-</form>	
+
+
+
+<div class="card">
+    <form id="quickUserSearch" name="<portlet:namespace/>fm" action="<%=actionURL %>" method="POST">
+	    <div class="alepo-card-body">
+		<div class="actions alepo-card-footer p-3 mx-2">
+		</div>
+		<div class="row px-4">	
+			<div class="col-md-6 pb-2">
+				<div class="row" style="background:#efefef;">
+				<div class="row px-4 taglib-search-iterator">
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="row"><label><alepo-core:message key="USERID" /></label></alepo-core:div>
+					<alepo-core:div class="row"><input type="text" class="subscriberId" name="subscriberId" value=""/></alepo-core:div>		
+				</alepo-core:div>			
+				<alepo-core:div class="col-md-6 pb-2">		
+					<alepo-core:div class="row"><label><alepo-core:message key="MSISDN" /></label></alepo-core:div>
+					<alepo-core:div class="row"><input type="text" name="identifier" class="serviceIdentifier" /></alepo-core:div>
+				</alepo-core:div>
+				<alepo-core:div class="col-md-6 pb-2">		
+					<alepo-core:div class="row"><label><alepo-core:message key="ALTERNATE_MOBILE_NUMBER" /></label></alepo-core:div>
+					<alepo-core:div class="row"><input type="text" name="mobile" class="mobile" /> 
+					</alepo-core:div>
+				</alepo-core:div>
+				</div>
+				<br/><hr/><br>
+				<div>
+					<input type="submit" value="Search" class="search-button" onClick="$('.search-button').hide();"/>
+					<input type="reset" class="reset-button" onclick="onfailureExecute();$('.response').remove();" value="<alepo-core:message key="RESET"/>" />
+				</div>
+				</div>			
+			</div>	
+		</div>	
+        </div>
+    </form>
+</div>	
 
 
 	<jsp:include page="postQuickpayment.jsp"></jsp:include>

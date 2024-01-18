@@ -48,7 +48,7 @@
 		
 	
 	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/ase/subscriberdetails_action");
+	affListURL.setParameter("mvcPath", "/subscriberdetails/view.jsp");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#searchCustomerDetails #checkAffiliateIndexValue");
@@ -254,7 +254,7 @@
 							<input id="checkAffiliateIndexValue" class="search" type="hidden"  name="table.userDetails.affiliateIndex" style="width: 110px;" searchCondition="checkAffiliateIndex"/>
 							<input id="checkAffiliateIndexName" class="search" type="text"   style="width: 110px;" />
 							<input id="affiliate-assign-search" class="search-button" type="button" value="&nbsp;"
-							onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>');">						
+							onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<%=affListURL%>');">						
 						</alepo-core:td>
 					<% } %>				
 				</tr>

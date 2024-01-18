@@ -1,4 +1,4 @@
-	<jsp:directive.include file="../init.jsp" />
+	<%@ include file="../init.jsp"%>
 	<script type="text/javascript">
 	jQuery(document).ready(function() {
 		callPromotionRuleAPI(10);
@@ -168,36 +168,43 @@ tr:nth-child(even) {
   background-color: #dddddd;
 
 </style>
-	<form id="alepo-promotionalcouponcode-fm">
-		<table>
-			<alepo-core:tr>
-				<alepo-core:td>&nbsp;&nbsp;&nbsp;
-				<label for="couponCode"><alepo-core:message key="couponCode" dependson="couponCode" />&nbsp;&nbsp;</label>
-				<alepo-core:input name="promoCode" maxlength="253" id="promoCode"/>
-				<a href="javascript: void(0);" id="apply" style="color:#0080C0" onClick="checkEligibility()">&nbsp;Apply&nbsp;</a>
-				</alepo-core:td>
-			</alepo-core:tr>
-	</table>
-	<div>
-	<br>
-	<h2>Available Coupons</h2>
-	<div style="display: ruby-base-container;"><p>Show </p><select class="form-control" name="recordcontrol" id="recordcontrol" onchange="GetSelectedTextValue(this)">
-								<option value="10">10</option>
-								<option value="50">50</option>
-								<option value="100">100</option>
-								<option value="500">500</option>
-								<option value="1000">1000</option>
-								<option value="5000">5000</option>
-			</select>
-			<p> Entries</p>
-			</div>
-	<br><br>
-		<div style="overflow: scroll;height: 200px;""><table id="gable"style="border: 2px solid #ddd;">
-			</tr>
-		</table></div>
-	</div>
-	<br>
-	<alepo-core:div class="actions">
-	<alepo-core:button id="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
-	</alepo-core:div>	
-	</form>
+	
+         <div class="card">
+    <form id="alepo-promotionalcouponcode-fm">
+        <div class="alepo-card-body">
+
+            <div class="row px-4">
+                <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="row">&nbsp;&nbsp;&nbsp;
+                    <label for="couponCode"><alepo-core:message key="couponCode" dependson="couponCode" />&nbsp;&nbsp;</label>
+                    <alepo-core:input name="promoCode" maxlength="253" id="promoCode"/>
+                    <a href="javascript: void(0);" id="apply" onClick="checkEligibility()">&nbsp;Apply&nbsp;</a>
+                    </alepo-core:div>
+                </alepo-core:div>
+            </div>
+
+            <div>
+            <br>
+            <h2>Available Coupons</h2>
+            <div style="display: ruby-base-container;"><p>Show </p><select class="form-control" name="recordcontrol" id="recordcontrol" onchange="GetSelectedTextValue(this)">
+                                <option value="10">10</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                                <option value="500">500</option>
+                                <option value="1000">1000</option>
+                                <option value="5000">5000</option>
+            </select>
+            <p> Entries</p>
+            </div>
+
+            <div><br><br>
+            <div><div class="row px-4" id="gable"></div></div>
+            </div>
+
+            <br>
+        </div>
+        <div class="actions alepo-card-footer p-3 mx-2">
+        <alepo-core:button id="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
+        </div>    
+    </form>
+</div>

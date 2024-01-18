@@ -3,13 +3,13 @@
 	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 <jsp:directive.page
 	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 
 
 <%
     String strutsPath = "/ase/billtesttarget_view";
-			actionURL.setParameter("mvcPath", strutsPath);
+			
 			renderURL.setParameter("mvcPath", strutsPath);
 			renderURL.setParameter("recId", "replaceRecId");
 			boolean success = GetterUtil.getBoolean((String) session.getAttribute("success"), false);
@@ -33,6 +33,7 @@ function createURL(){
 
 <alepo-datatable:datatable tableIdentifier="oTableBillTestTarget" 
 		datatableColumns="
+				checkbox,
 				table.billTestTarget.billTestTargetIndex,
 				table.billTestTarget.billTestTargetName,
 				table.billTestTarget.billTestTargetDescription,
@@ -40,7 +41,7 @@ function createURL(){
 				table.billTestTarget.createdBy,
 				[d]table.billTestTarget.updatedDate,
 				table.billTestTarget.updatedBy,
-				checkbox" 
+				" 
 		searchColumns="
 				table.billTestTarget.billTestTargetName"
 		queryId="billtesttarget.list" 
@@ -54,5 +55,5 @@ function createURL(){
 		addVisible="true" 
 		showUpdateLink="true" 
 		addUpdateWithPopup="false"
-		hidddenColumnsIndex="0">  
+		hidddenColumnsIndex="1">  
 </alepo-datatable:datatable> 

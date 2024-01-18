@@ -3,7 +3,7 @@
 	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 <jsp:directive.page
 	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
 <jsp:directive.page
 	import="com.alepo.se.crm.subscriber.service.BillTestTargetLocalServiceUtil" />
@@ -89,14 +89,15 @@ function addCustomers(){
 		<span> List </span>
 	</li>
 	<li class="toggle last"><a href="/group/admin/test-bill-view"
-		id="tabs1TabsBack">« Back</a></li>
+		id="tabs1TabsBack">ï¿½ Back</a></li>
 </ul>
 
 <alepo-datatable:datatable tableIdentifier="oTableBillTestCustomer"
 	datatableColumns="
+				checkbox,
 				table.users.userid,
 				table.userdetails.firstname,
-				checkbox"
+				"
 	searchColumns="
 				table.users.userid,
 				[d]table.bills.billstartdate,

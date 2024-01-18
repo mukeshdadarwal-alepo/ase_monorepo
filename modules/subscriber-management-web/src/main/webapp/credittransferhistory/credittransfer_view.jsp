@@ -1,9 +1,9 @@
 
 
 
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 
-<alepo-datatable:datatable tableIdentifier="oTableCreditTransferHistory"	
+     <alepo-datatable:datatable tableIdentifier="oTableCreditTransferHistory"	
 	datatableColumns="
 		table.CreditTransferHistory.historyIndex,
 		table.CreditTransferHistory.gifterSubscriptionIdentifier,
@@ -62,8 +62,8 @@
 	if((row['balanceTransferred'] != null) || (row['balanceTransferred'] != "")) 
 		{
 			var transactionValue = 0;
-			var getCategory = getCategoryKey(row[4])!= null ?getCategoryKey(row[4]):"3";
-			if(parseFloat(row[6]) < 0) 
+			var getCategory = getCategoryKey(row['bankTypeIndex'])!= null ?getCategoryKey(row['bankTypeIndex']):"3";
+			if(parseFloat(row['transferFee']) < 0) 
 			{
 				transactionValue = parseFloat(row['balanceTransferred']) * (-1);
 			} else 

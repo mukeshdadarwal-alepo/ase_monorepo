@@ -45,26 +45,26 @@
 	
 	String strutsPath = "/ase/managedaddonservices_action";
 	PortletURL treepaneURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	treepaneURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	treepaneURL.setWindowState(LiferayWindowState.POP_UP);
 	treepaneURL.setParameter("mvcPath", strutsPath);
 	treepaneURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	treepaneURL.setParameter("CMD", "subscriptiontreepane");
 	
 	PortletURL serviceListURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	serviceListURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	serviceListURL.setWindowState(LiferayWindowState.POP_UP);
 	serviceListURL.setParameter("mvcPath", strutsPath);
 	serviceListURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	serviceListURL.setParameter("CMD", "list");
 
 	PortletURL allowanceURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	allowanceURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	allowanceURL.setWindowState(LiferayWindowState.POP_UP);
 	allowanceURL.setParameter("mvcPath", strutsPath);
 	allowanceURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	allowanceURL.setParameter("subscriberId",subscriberId);
 	allowanceURL.setParameter("CMD", "subscriberallowances");
 	
 	PortletURL allowanceChartURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	allowanceChartURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	allowanceChartURL.setWindowState(LiferayWindowState.POP_UP);
 	allowanceChartURL.setParameter("mvcPath", strutsPath);
 	allowanceChartURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	allowanceChartURL.setParameter("subscriberId",subscriberId);
