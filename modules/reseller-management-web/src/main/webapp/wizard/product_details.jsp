@@ -48,7 +48,7 @@
 	PortletURL renderServices = PortletURLFactoryUtil.create(httpRequest ,"addcustomerwizard_WAR_subscribermanagement5231", renderServicesPLID ,PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("p_p_state","exclusive");
 	renderServices.setWindowState(LiferayWindowState.POP_UP);
-	renderServices.setParameter("mvcPath","/ase/addcustomerwizard_action");//TODO : Check and add for mvcpath
+	renderServices.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
 	renderServices.setParameter("CMD","serviceoptionslist");
 	renderServices.setParameter("fromAddSubscriber","true");
 		

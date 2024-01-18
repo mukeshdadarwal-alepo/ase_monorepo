@@ -75,7 +75,7 @@
 			transferPolicyURL = PortletURLFactoryUtil.create(httpRequest ,"stocktransferpolicy_WAR_inventorymanagement5231", transferPolicyPLID ,PortletRequest.RENDER_PHASE);
 			transferPolicyURL.setParameter("p_p_state","exclusive");
 			transferPolicyURL.setWindowState(LiferayWindowState.POP_UP);
-			transferPolicyURL.setParameter("mvcPath","/ase/stocktransferpolicy_view");//TODO :Check and add for mvcPath
+			transferPolicyURL.setParameter("mvcPath", "/stocktransferpolicy/view.jsp");
 			transferPolicyURL.setParameter("ENTITY",StockTransferPolicy.class.getName());
 			transferPolicyURL.setParameter("CMD","view");
 			transferPolicyURL.setParameter("affiliateIndex", String.valueOf(affiliates.getAffiliateIndex()));
@@ -86,7 +86,7 @@
 			viewPaymentsURL = PortletURLFactoryUtil.create(httpRequest ,"Payments_WAR_billing5231", viewPaymentPLID ,PortletRequest.RENDER_PHASE);
 			viewPaymentsURL.setParameter("p_p_state","exclusive");
 			viewPaymentsURL.setWindowState(LiferayWindowState.POP_UP);
-			viewPaymentsURL.setParameter("mvcPath","/ase/paymentlogs_action");//TODO :Check and add for mvcPath
+			viewPaymentsURL.setParameter("mvcPath", "/paymentlogs/paymentlogs_view.jsp");
 			viewPaymentsURL.setParameter("ENTITY",Payments.class.getName());
 			viewPaymentsURL.setParameter("CMD","view");
 			viewPaymentsURL.setParameter("userId", subscriber.getSubscriberId());

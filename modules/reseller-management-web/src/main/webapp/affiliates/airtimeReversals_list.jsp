@@ -25,7 +25,7 @@
 
 	ResourceURL generateAirTimeReverseInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	generateAirTimeReverseInvoice.setParameter("CMD", "generateAirtimeReverseInvoice");
-	generateAirTimeReverseInvoice.setParameter("mvcPath", "/ase/affiliates_view");
+	generateAirTimeReverseInvoice.setParameter("mvcPath", "/affiliates/view.jsp");
 	generateAirTimeReverseInvoice.setParameter("generateOperation", "generateAirtimeReverseInvoice");
 	generateAirTimeReverseInvoice.setParameter("downloadRequest", "downloadRequest");
 	generateAirTimeReverseInvoice.setParameter("fileName", "fileName");

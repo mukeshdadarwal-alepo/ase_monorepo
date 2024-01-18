@@ -36,7 +36,7 @@
 	
 	ResourceURL generateAirTimeInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	generateAirTimeInvoice.setParameter("CMD", "generateAirtimeInvoice");
-	generateAirTimeInvoice.setParameter("mvcPath", "/ase/affiliates_view");//TODO : No mvcpath present in tiles def file
+	generateAirTimeInvoice.setParameter("mvcPath", "/affiliates/view.jsp");
 	generateAirTimeInvoice.setParameter("generateOperation", "generateAirtimeInvoice");
 	generateAirTimeInvoice.setParameter("downloadRequest", "downloadRequest");
 	generateAirTimeInvoice.setParameter("fileName", "fileName");
