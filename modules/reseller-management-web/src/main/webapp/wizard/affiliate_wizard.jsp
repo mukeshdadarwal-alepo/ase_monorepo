@@ -41,7 +41,7 @@
 		long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
-		setParameter("mvcPath", "/360customerview/view.jsp");
+		pUsersURL.setParameter("mvcPath", "/360customerview/view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 	%>
 		var url = '<%=pUsersURL%>' + 
