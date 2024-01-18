@@ -36,7 +36,7 @@
  	
 	actionURL.setParameter("ENTITY", Affiliates.class.getName());	
 	//
-	renderURL.setParameter("mvcPath", "/ase/affiliates_view");
+	setParameter("mvcPath", "/affiliates/view.jsp");
 	//
 	PortletURL	renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderEdit.setWindowState(LiferayWindowState.NORMAL);
@@ -77,7 +77,7 @@
 	 	subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(String.valueOf(affiliates.getUserIndex())));
 	 	
 	 	bankTableRenderURL = PortletURLFactoryUtil.create(httpRequest ,"customerview_WAR_subscribermanagement", plidVal ,PortletRequest.RENDER_PHASE);
-	 	bankTableRenderURL.setParameter("mvcPath", "/ase/openPageOn360Action");//TODO : Check for path
+	 	setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");//TODO : Check for path
 	 	bankTableRenderURL.setParameter("CMD", "subscriptionBanksForAffiliate"); 
 	 	bankTableRenderURL.setWindowState(LiferayWindowState.NORMAL);
 	 	bankTableRenderURL.setParameter("recId", String.valueOf(affiliates.getUserIndex()));
