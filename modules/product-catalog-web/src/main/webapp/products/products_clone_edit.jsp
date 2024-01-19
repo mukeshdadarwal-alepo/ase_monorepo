@@ -15,10 +15,10 @@ actionURL2.setParameter("generatePrimaryKey", String.valueOf(true));
 %>
 <script>
 jQuery(document).ready(function() 
-{ 
+{
+	document.getElementById("tagToken_clone").value=parent.document.getElementById("tagToken").value;
 			makeAjaxSubmit('alepo-ratePlanClone-fm', false, true);
 });
-jQuery("#tagToken_clone").val(jQuery("#tagToken").val());
 function onSuccessExecute(data)	
 {
 	if(data.statusCode == 0) 

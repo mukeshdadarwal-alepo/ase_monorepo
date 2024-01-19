@@ -439,7 +439,7 @@
 								<label><alepo-core:message key="PLAN_TAG" dependson="tagToken"/></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:textarea name="tagToken">${tags}</alepo-core:textarea>
+								<alepo-core:textarea name="tagToken" id="tagToken">${tags}</alepo-core:textarea>
 							</alepo-core:div>
 						</alepo-core:div>
 					</div>
