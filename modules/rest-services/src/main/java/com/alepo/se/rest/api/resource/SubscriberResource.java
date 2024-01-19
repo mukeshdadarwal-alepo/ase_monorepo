@@ -78,27 +78,6 @@ public class SubscriberResource extends RestResource
         return restResponse.createResponse(true);
     }
 
-
-    /**
-     * add new Subscriber
-     * 
-     * @param authHeader
-     * @param formParams
-     * @return the response
-     */
-    @POST
-    @Path("/addSubscriber")
-    @Produces(MediaType.APPLICATION_JSON)
-    @Consumes({"application/xml", "application/json", "application/x-www-form-urlencoded"})
-    public String addSubscriber(@HeaderParam("Authorization") String authHeader, MultivaluedMap<String, String> formParams)
-    {
-        formParams.add("operation", "addSubscriber");
-        // Response response = RequestProcessor.getInstance().processRequest(authHeader,
-        // formParams);
-        return "";// response.createResponse(true);
-    }
-
-
     /**
      * Get service parameter value from service transactions.
      * 
