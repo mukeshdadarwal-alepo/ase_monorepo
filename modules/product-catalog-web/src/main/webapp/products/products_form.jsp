@@ -94,7 +94,7 @@
 			$("#planName_to_display_on_tab").val("");
 		<%	}	%>
 	 	makeAjaxSubmit('alepo-products-fm', false, true); 
-	 	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		checkDaysValues('<%=availableOnDay %>');		
 		datepickerDestroyandRecreate();
 	});
@@ -356,7 +356,7 @@
 							</alepo-core:div>
 						<% 	if (mode.equals("form") || mode.equals("360")) { %>
 								<alepo-core:div dependson="productLocation" class="row">
-									<alepo-core:select name="productLocations" multiple="multiple">
+									<alepo-core:select name="productLocations" multiple="multiple" class="">
 									<option  selected value="All">All</option>
 								<% 	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
 								allowedLocations.remove("All","All");															
@@ -368,7 +368,7 @@
 								</alepo-core:div>
 						<% } else { %>
 								<alepo-core:div dependson="productLocation" class="row">
-									<alepo-core:select name="productLocations"  multiple="multiple">
+									<alepo-core:select name="productLocations"  multiple="multiple" class="">
 									<option value="All" <%= locationList.contains(Long.parseLong("0")) ? "selected" :"" %>> All</option>
 								<%	Map<String, String> allowedLocations = ConfUtil.getInstance().getKeyValues("allowedplanlocations", ""); 
 								allowedLocations.remove("All","All");								
@@ -421,7 +421,7 @@
 								<label><liferay-ui:message key="ALLOWED_ROLES" /></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:select name="allowedRoles"  multiple="multiple">
+							<alepo-core:select name="allowedRoles"  multiple="multiple" class="">
 							<%	Set<String> preSelectedRoles = new HashSet();
 								for(Map.Entry<String,Long> entry : applicationRoleMap.entrySet()) 
 								{
@@ -439,7 +439,7 @@
 								<label><alepo-core:message key="PLAN_TAG" dependson="tagToken"/></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:textarea name="tagToken">${tags}</alepo-core:textarea>
+								<alepo-core:textarea name="tagToken" id="tagToken">${tags}</alepo-core:textarea>
 							</alepo-core:div>
 						</alepo-core:div>
 					</div>
