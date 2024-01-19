@@ -15,11 +15,12 @@ import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryMa
 import com.alepo.se.crm.subscriber.enums.SubscriberAccountState;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.impl.SubscriberDetailImpl;
+import com.alepo.se.crm.subscriber.model.impl.SubscriberImpl;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
@@ -31,6 +32,8 @@ import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -75,7 +78,7 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             }
             plan.validatePlanForPurchase();
             plan.checkIfBillingPolicyIsWithdrawn();
-            Subscriber subscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), Subscriber.class);
+            Subscriber subscriber = (Subscriber) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberImpl.class);
             if (ctx.getKeyparamMap().containsKey("subscriberIndex"))
             {
                 subscriber.setSubscriberIndex(Long.parseLong((String) ctx.getKeyparamMap().get("subscriberIndex")));
@@ -101,7 +104,7 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             	validateTags(ctx.getStringValue("tags"), response);
             }
             // subscriber = SubscriberLocalServiceUtil.addSubscriber(subscriber);
-            SubscriberDetail subscriberDetail = (SubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberDetail.class);
+            SubscriberDetail subscriberDetail = (SubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberDetailImpl.class);
             boolean paymentResponsible = subscriberDetail.getMbrUserIndex() > 0
                     ? GetterUtil.getBoolean(String.valueOf(ctx.getValue("paymentResponsible")))
                     : true;
