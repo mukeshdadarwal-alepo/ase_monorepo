@@ -111,7 +111,5 @@ function loadChilds(event, treeId, treeNode)
 	</script>
 </head>
 <div class="affiliatetree">
-	<div class="zTreeDemoBackground">
 	<ul id="treeDemo" class="ztree"></ul>
-	</div>
 </div>
