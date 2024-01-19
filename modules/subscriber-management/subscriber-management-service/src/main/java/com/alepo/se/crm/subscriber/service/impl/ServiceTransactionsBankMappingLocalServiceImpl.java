@@ -20,7 +20,6 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.ServiceTransactionsBankMappingLocalServiceBaseImpl;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -126,7 +125,7 @@ public class ServiceTransactionsBankMappingLocalServiceImpl extends ServiceTrans
             throws SystemException, AlepoRollBackException
     {
         List<ServiceTransactionsBankMapping> listOfServiceTransactionsBankMapping = (List) dynamicQuery(
-                DynamicQueryFactoryUtil.forClass(ServiceTransactionsBankMapping.class)
+                ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("serviceTransactionIndex").eq(serviceTransactionsBankMapping.getServiceTransactionIndex()))
                         .add(PropertyFactoryUtil.forName("bankInstanceIndex").eq(serviceTransactionsBankMapping.getBankInstanceIndex())));
         if (listOfServiceTransactionsBankMapping.size() == 1)
