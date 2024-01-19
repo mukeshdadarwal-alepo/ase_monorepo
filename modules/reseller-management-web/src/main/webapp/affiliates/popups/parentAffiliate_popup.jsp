@@ -15,17 +15,17 @@
             {
 			    if (loggedInAffiliateIndex > 0)
 	    	    {	     
-			       appFilter.add("table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@removeAffDataAndExtractChilds@"+loggedInAffiliateIndex+"&"+affiliateIndex+":customFilter$in");
+			       appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@removeAffDataAndExtractChilds@"+loggedInAffiliateIndex+"&"+affiliateIndex+":customFilter$in");
 				}
 				else
 				{
-					appFilter.add("table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@extractChilds@"+affiliateIndex+":customFilter$not in");
+					appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+affiliateIndex+":customFilter$not in");
 				}
 				pushVariables ="appFilter="+appFilter;			
 			} 
 			else if (loggedInAffiliateIndex > 0)
 	    	{						
-			   appFilter.add("table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
+			   appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
 			   pushVariables ="appFilter="+appFilter;			
 		    }						
 			String affiliateQuery = "select SELECT_CLAUSE from affiliates join affiliatehierarchy affiliatehierarchy on affiliatehierarchy.affiliateIndex= affiliates.affiliateIndex where affiliates.accountstatus=0 and  affiliatehierarchy.noofchildallowed > 0 and WHERE_CLAUSE" ;	
@@ -35,7 +35,7 @@
 var eleSelector= ""	;
 function returnJavascript(affiliateName)
 {	
-    $(eleSelector).val(affiliateName);
+    parent.document.getElementById(eleSelector.substring(1)).value = affiliateName;
 	$('#parentAffiliate-cancel-button').click();
 }
 	

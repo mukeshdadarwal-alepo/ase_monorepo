@@ -30,9 +30,9 @@
 			/**  SYSTEM USER Tab URLS**/
 			HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
             
-			long portletTroubleTickets = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231");
-			troubleTicketURL = PortletURLFactoryUtil.create(httpRequest ,"troubleticket_WAR_troubleticket5231", portletTroubleTickets ,PortletRequest.RENDER_PHASE);
-			troubleTicketURL.setParameter("p_p_state","exclusive");
+			long portletTroubleTickets = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
+			troubleTicketURL = PortletURLFactoryUtil.create(httpRequest ,"troubleticket_WAR_troubleticket", portletTroubleTickets ,PortletRequest.RENDER_PHASE);
+			troubleTicketURL.setParameter("p_p_state","pop_up");
 			troubleTicketURL.setParameter("CMD","view");
 			troubleTicketURL.setParameter("displayActive", String.valueOf(true));
 			troubleTicketURL.setParameter("displayDeleted", String.valueOf(false));
@@ -47,9 +47,9 @@
 			affiliateCustomFielsURL.setParameter("CMD", "customfield");
 			affiliateCustomFielsURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
 			
-			long airtimeTransferHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "airtimeTransactions_WAR_resellermanagement5231");
-			airtimeTransferHistoryURL = PortletURLFactoryUtil.create(httpRequest ,"airtimeTransactions_WAR_resellermanagement5231", airtimeTransferHistoryPLID ,PortletRequest.RENDER_PHASE);
-			airtimeTransferHistoryURL.setParameter("p_p_state","exclusive");
+			long airtimeTransferHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "airtimeTransactions_WAR_resellermanagement");
+			airtimeTransferHistoryURL = PortletURLFactoryUtil.create(httpRequest ,"airtimeTransactions_WAR_resellermanagement", airtimeTransferHistoryPLID ,PortletRequest.RENDER_PHASE);
+			airtimeTransferHistoryURL.setParameter("p_p_state","pop_up");
 			airtimeTransferHistoryURL.setWindowState(LiferayWindowState.POP_UP);
 			airtimeTransferHistoryURL.setParameter("mvcPath", "/affiliates/airtimeTransferHistory_view.jsp");
 			airtimeTransferHistoryURL.setParameter("CMD", "view");
@@ -57,9 +57,9 @@
 			airtimeTransferHistoryURL.setParameter("refreshTime",String.valueOf(currentTime));
 			airtimeTransferHistoryURL.setParameter("affiliateIndex", String.valueOf(affiliates.getAffiliateIndex()));
       
-			long systemUserPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231");
-			systemUserURL = PortletURLFactoryUtil.create(httpRequest ,"affiliates_WAR_resellermanagement5231", systemUserPLID ,PortletRequest.RENDER_PHASE);
-			systemUserURL.setParameter("p_p_state","exclusive");
+			long systemUserPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
+			systemUserURL = PortletURLFactoryUtil.create(httpRequest ,"affiliates_WAR_resellermanagement", systemUserPLID ,PortletRequest.RENDER_PHASE);
+			systemUserURL.setParameter("p_p_state","pop_up");
 			systemUserURL.setWindowState(LiferayWindowState.POP_UP);
 			systemUserURL.setParameter("mvcPath","/agentdetails/view.jsp");
 			systemUserURL.setParameter("ENTITY",SystemUserExtended.class.getName());
@@ -72,8 +72,8 @@
 			
 			String targetPageURL = "/affiliate-overriden-sale-policy";
 			long transferPolicyPLID =LayoutLocalServiceUtil.getFriendlyURLLayout(layout.getGroupId(), true, targetPageURL).getPlid();			
-			transferPolicyURL = PortletURLFactoryUtil.create(httpRequest ,"stocktransferpolicy_WAR_inventorymanagement5231", transferPolicyPLID ,PortletRequest.RENDER_PHASE);
-			transferPolicyURL.setParameter("p_p_state","exclusive");
+			transferPolicyURL = PortletURLFactoryUtil.create(httpRequest ,"stocktransferpolicy_WAR_inventorymanagement", transferPolicyPLID ,PortletRequest.RENDER_PHASE);
+			transferPolicyURL.setParameter("p_p_state","pop_up");
 			transferPolicyURL.setWindowState(LiferayWindowState.POP_UP);
 			transferPolicyURL.setParameter("mvcPath", "/stocktransferpolicy/view.jsp");
 			transferPolicyURL.setParameter("ENTITY",StockTransferPolicy.class.getName());
@@ -82,9 +82,9 @@
 			transferPolicyURL.setParameter("policyIndex", String.valueOf(affiliates.getPolicyIndex()));
 			transferPolicyURL.setParameter("airtimeReversalPolicyIndex", String.valueOf(affiliates.getAirtimeReversalPolicyIndex()));
 			
-			long viewPaymentPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "Payments_WAR_billing5231");
-			viewPaymentsURL = PortletURLFactoryUtil.create(httpRequest ,"Payments_WAR_billing5231", viewPaymentPLID ,PortletRequest.RENDER_PHASE);
-			viewPaymentsURL.setParameter("p_p_state","exclusive");
+			long viewPaymentPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "Payments_WAR_billing");
+			viewPaymentsURL = PortletURLFactoryUtil.create(httpRequest ,"Payments_WAR_billing", viewPaymentPLID ,PortletRequest.RENDER_PHASE);
+			viewPaymentsURL.setParameter("p_p_state","pop_up");
 			viewPaymentsURL.setWindowState(LiferayWindowState.POP_UP);
 			viewPaymentsURL.setParameter("mvcPath", "/paymentlogs/paymentlogs_view.jsp");
 			viewPaymentsURL.setParameter("ENTITY",Payments.class.getName());
@@ -95,10 +95,10 @@
 			viewPaymentsURL.setParameter("from360", "from360");
 			viewPaymentsURL.setParameter("refreshTime",String.valueOf(currentTime));
 			
-			long portletHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "accounthistory_WAR_administrator5231");
-			portletHistoryURL = PortletURLFactoryUtil.create(httpRequest ,"accounthistory_WAR_administrator5231", portletHistoryPLID ,PortletRequest.RENDER_PHASE);
+			long portletHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "accounthistory_WAR_administrator");
+			portletHistoryURL = PortletURLFactoryUtil.create(httpRequest ,"accounthistory_WAR_administrator", portletHistoryPLID ,PortletRequest.RENDER_PHASE);
 			portletHistoryURL.setWindowState(LiferayWindowState.POP_UP);
-			portletHistoryURL.setParameter("p_p_state","exclusive");
+			portletHistoryURL.setParameter("p_p_state","pop_up");
 			portletHistoryURL.setParameter("CMD","tabview");
 			portletHistoryURL.setParameter("displayActive", String.valueOf(true));
 			portletHistoryURL.setParameter("displayDeleted", String.valueOf(false));
@@ -113,9 +113,9 @@
 			affiliateServiceOrderURL.setParameter("CMD", "serviceorders");
 			affiliateServiceOrderURL.setParameter("recId", String.valueOf(affiliates.getAffiliateName()));
 
-			long portletDocumentPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliatesuserdocuments_WAR_resellermanagement5231");
-			affiliatesUserdocumentsURL = PortletURLFactoryUtil.create(httpRequest ,"affiliatesuserdocuments_WAR_resellermanagement5231", portletDocumentPLID ,PortletRequest.RENDER_PHASE);
-			affiliatesUserdocumentsURL.setParameter("p_p_state","exclusive");
+			long portletDocumentPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliatesuserdocuments_WAR_resellermanagement");
+			affiliatesUserdocumentsURL = PortletURLFactoryUtil.create(httpRequest ,"affiliatesuserdocuments_WAR_resellermanagement", portletDocumentPLID ,PortletRequest.RENDER_PHASE);
+			affiliatesUserdocumentsURL.setParameter("p_p_state","pop_up");
 			affiliatesUserdocumentsURL.setWindowState(LiferayWindowState.POP_UP);
 			affiliatesUserdocumentsURL.setParameter("mvcPath", "/affiliates/userdocuments_view.jsp");
 			affiliatesUserdocumentsURL.setParameter("CMD", "view");

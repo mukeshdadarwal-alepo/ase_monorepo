@@ -1,13 +1,15 @@
 <%@ include file="../init.jsp"%>
-
-
+<%@page import="java.util.Map.Entry" %>
 
 <%
 	Log logger = LogFactoryUtil.getLog("affiliate_list.jsp");
 	long currentTime = System.currentTimeMillis();
-	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+
+	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+		themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	addURL.setParameter("CMD", "form");
+
 	Map<String, String> partnerTypes = ConfUtil.getInstance().getKeyValues("[PartnerType]", "Message.properties");
 	Map<String, String> partnerSubTypes = ConfUtil.getInstance().getKeyValues("[PartnerSubType]", "Message.properties");
 	Map<String, String> affiliateStateMap = new HashMap<String, String>();
@@ -35,6 +37,7 @@
 		<%for(Map.Entry<String,String> entry:partnerSubTypes.entrySet()){%>	   
 	   partnerSubTypes['<%=entry.getKey()%>'] = '<%=entry.getValue()%>';
 	<%}%>
+
 function addAffiliates()
 {
 	var URL = "<%=addURL%>";
@@ -50,12 +53,12 @@ function toCamelCase(str){
 jQuery(document).ready(function() {
 	<%
 		if (loggedInAffiliateIndex > 0) {
-			pushVariables += "appFilter=table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in";%>
+			pushVariables += "appFilter=table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in";%>
 		<%}
 		//Redirecting to affiliate create page if isp affiliate is missing
 		if(ispAffiliate==null){
 		%>
-			addAffiliates();	
+			addAffiliates();		
 		<%}
 	%>
 	<%
@@ -92,10 +95,9 @@ function onSuccessExecute(data){
 @import "<%=ctxPath%>/css_wizard/smart_wizard.css?<%=currentTime%>";
 @import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
 </style>
-
-         <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
+<alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
-        checkbox,
+		checkbox,
 		table.affiliates.affiliateName,
 		table.affiliates.affiliateIndex,
 		affiliates_affiliateName@AFFILIATE_NAME,
@@ -117,9 +119,7 @@ function onSuccessExecute(data){
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="AFFILIATES"
 	entityClass="<%=Affiliates.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
 	deleteKeyColumnIndex="2"
 	hidddenColumnsIndex="1,2,7,11" addVisible="false" deleteCMD="deleteAffiliates" >
 	
@@ -133,19 +133,22 @@ function onSuccessExecute(data){
 	<searchColumnValues columnName="table.affiliates.accountStatus">
          <%= SearchCriteriasHelper.getCriteriaByMap(affiliateStateMap, true)%>
 	 </searchColumnValues>
- 	<searchColumnCriterias columnName="table.affiliates.partnerSubType">            
+	 	<searchColumnCriterias columnName="table.affiliates.partnerSubType">            
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.affiliates.partnerSubType">   
        =All	
 	 </searchColumnValues>
-	<actionHTML> 
-		<alepo-core:button id="add-button" class="add-button"  languageKey="ADD_NEW_AFFILIATE"   onclick="addAffiliates()" dependson="add"/>
-	</actionHTML>
+	
 	<fnrender columnIndex="3"> 
 		return '<a href="<%=addURL.toString()%>&recId='+row['affiliateIndex']+'&affiliateName='+row['affiliateName']+'&userIndex='+row['userIndex']+'">'+row['affiliateName']+'</a>';
 	</fnrender>
 	<fnrender columnIndex="9"> 
 		var state = toCamelCase(affiliateStatesMap.get(row['accountStatus']));
 		return '<span class='+ state +' >'+ state +'</span>';
-	</fnrender>	
+	</fnrender>
+
+	<actionHTML> 
+		<alepo-core:button id="add-button" class="add-button"  languageKey="ADD_NEW_AFFILIATE" onclick="addAffiliates()" dependson="add"/>
+	</actionHTML>
+
 </alepo-datatable:datatable>
