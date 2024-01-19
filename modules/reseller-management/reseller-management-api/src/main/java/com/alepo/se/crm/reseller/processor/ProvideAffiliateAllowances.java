@@ -39,7 +39,7 @@ public class ProvideAffiliateAllowances extends RequestProcessorAbstract {
 		String operation = ctx.getOperationCode();
 		response.setStatusKey(operation, ResellerErrorCode.KEY_SUCCESS);
 		
-		String affiliateIndex = ctx.getStringValue("affiliateIndex");
+		String affiliateIndex = String.valueOf(ctx.getValue("affiliateIndex"));
 		boolean isRoot = false; 
 		try 
 		{
