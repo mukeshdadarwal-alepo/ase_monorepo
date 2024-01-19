@@ -34,7 +34,7 @@
 	var affiliateStatesMap = new Map();
     var partnerSubTypes = new Array();
 	var loggedInAffiliateIndex = '<%=loggedInAffiliateIndex%>';
-		<%for(Entry<String,String> entry:partnerSubTypes.entrySet()){%>	   
+		<%for(Map.Entry<String,String> entry:partnerSubTypes.entrySet()){%>	   
 	   partnerSubTypes['<%=entry.getKey()%>'] = '<%=entry.getValue()%>';
 	<%}%>
 
@@ -53,7 +53,7 @@ function toCamelCase(str){
 jQuery(document).ready(function() {
 	<%
 		if (loggedInAffiliateIndex > 0) {
-			pushVariables += "appFilter=table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in";%>
+			pushVariables += "appFilter=table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in";%>
 		<%}
 		//Redirecting to affiliate create page if isp affiliate is missing
 		if(ispAffiliate==null){
@@ -120,6 +120,7 @@ function onSuccessExecute(data){
 	languageKeyPrefix="AFFILIATES"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
+	deleteKeyColumnIndex="2"
 	hidddenColumnsIndex="1,2,7,11" addVisible="false" deleteCMD="deleteAffiliates" >
 	
 	<searchColumnCriterias columnName="table.s.configkey">            

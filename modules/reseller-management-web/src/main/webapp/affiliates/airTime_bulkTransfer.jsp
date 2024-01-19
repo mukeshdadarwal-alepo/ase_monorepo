@@ -23,12 +23,13 @@ $ = jQuery = oldJQuery;
 </script>
 
 <%
+	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	Log logger=LogFactoryUtil.getLog("airTime_bulkTransfer.jsp");
-	String pName = "importutility_WAR_importexport5231";
-	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport5231");
-	PortletURL templateURL = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
+	String pName = "importutility_WAR_importexport";
+	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport");
+	PortletURL templateURL = PortletURLFactoryUtil.create(httpRequest ,pName, plidServiceVal ,PortletRequest.RENDER_PHASE);	
 	templateURL.setWindowState(LiferayWindowState.POP_UP);
-	templateURL.setParameter("mvcPath","/importutility/importutility_action");//TODO :Check and add for mvcPath
+	templateURL.setParameter("mvcPath","/importutility/importutility_form.jsp");
 	templateURL.setParameter("CMD","viewtemplate");
 	actionURL.setParameter("CMD","import");
 	long affiliateIndex = GetterUtil.getLong(request.getParameter("affiliateIndex"),0);
@@ -75,93 +76,72 @@ function viewStatusInfo(entityData){
 		
 </script>
 
-<style>
-.shift-right{
-	text-align:right;
-}
-.floatRight{
-	float:right;
-}
-.align-top{
-	vertical-align:top;
-}
-</style>
- <div class="uploadContentsDiv">
-<div class="card">
+
+<div class="uploadContentsDiv">
+<div class="container-fluid">
     <form id="affiliate-wallet-transferimport-form" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" enctype="multipart/form-data">
-        <liferay-ui:error exception="<%= AlepoRollBackException.class %>" message="policynotdefined" />
-        <h4 class="alepo-card-header generic-text-color">
-            <div class="alepo-card-body">
-                <div class="row px-4 taglib-search-iterator" width="100%">
+                <alepo-core:div class="row px-4 taglib-search-iterator">
                     <alepo-core:div class="col-md-6 pb-2">
-                        <alepo-core:div class="row shift-right" colspan="2">
+                        <alepo-core:div class="row pb-2">
                             <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>
                         </alepo-core:div>
-                        <alepo-core:div colspan="2">
-                            <input type="file"   accept="txt" id="myFile" style="width: 200px;" name="<portlet:namespace/>dataFile" class="documentFile required"/>
-                            <a href="#" id="viewTemplate" onclick="return showTemplate();" >View Template</a>
-                        </alepo-core:div>
-                        <alepo-core:div colspan="2">						
+                        <alepo-core:div class="row pb-2">
+                            <input type="file"   accept="txt" id="myFile"  name="<portlet:namespace/>dataFile" class="documentFile required"/>
+                            <a href="#" id="viewTemplate" onclick="return showTemplate();" >View Template</a>				
                         </alepo-core:div>
                     </alepo-core:div>
-                    <alepo-core:div>
-                        <div colspan="6"><hr/></div>
-                    </alepo-core:div>
-                    <alepo-core:div style="display:none;">
+
+                    <alepo-core:div class="col-md-6 pb-2" style="display:none;">
                         <alepo-core:div class="row">
                             <label><alepo-core:message key="ISSUED_BY"/></label>
                         </alepo-core:div>
-                        <alepo-core:div>
+                        <alepo-core:div class="row">
                             <input id="issuedBy" type="text" name="<portlet:namespace/>issuedBy" value='${issuedBy}'/>
                         </alepo-core:div>
                     </alepo-core:div>		
-                    <alepo-core:div>
-                        <alepo-core:div class="row shift-right">
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="row">
                             <label><alepo-core:message key="COMMENT" /></label><font color="red">*</font>
                         </alepo-core:div>
-                        <alepo-core:div colspan="3">	
+                        <alepo-core:div class="row">	
                             <textarea id="TransferComment" name="<portlet:namespace/>comment" class="required" maxchars="1024" size="300"/></textarea>
                         </alepo-core:div>
                     </alepo-core:div>
-                    <div class="col-md-6 pb-2">
-                        <div class="row">
+                    <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="row">
                             <label><liferay-ui:message key="NUMBER_OF_THREADS"/></label>
-                        </div>
-                        <div align="LEFT">
-                            <select name="<portlet:namespace/>numberOfThreads" style="width: 50px;" class="required">
+                        </alepo-core:div>
+                        <alepo-core:div class="row">
+                            <select name="<portlet:namespace/>numberOfThreads"  class="required">
                                 <option value="1">1</option>
                                 <option value="10">10</option>
                                 <option value="20">20</option>
                                 <option value="30">30</option>
                             </select>
-                        </div>
-                    </div>
-                    <div class="col-md-6 pb-2 uploadProgressDiv" style="display:none">
-                        <div class="row">  			      
+                        </alepo-core:div>
+                    </alepo-core:div>
+                    <alepo-core:div class="col-md-6 pb-2 uploadProgressDiv" style="display:none">
+                        <alepo-core:div class="row">  			      
                             <label> <liferay-ui:message key="FILE_UPLOAD_STATUS"/></label>
-                        </div>
-                        <div >
-                            <div class="progress">
+                        </alepo-core:div>
+                        <alepo-core:div >
+                            <alepo-core:div class="progress">
                                 <div class="bar"></div >
                                 <div class="percent">0%</div >
-                            </div>
-                            <div id="status"></div>
-                            <div style="clear:both"></div>				                
-                        </div>
-                    </div>
-                </div>
+                            </alepo-core:div>
+                            <alepo-core:div id="status"></alepo-core:div>
+                            <alepo-core:div style="clear:both"></alepo-core:div>				                
+                        </alepo-core:div>
+                    </alepo-core:div>
+                </alepo-core:div>
                 <br/>
                 <span id="processing">&nbsp;</span>
-                <hr/>
-                <br/>
                 <div class="actions alepo-card-footer p-3 mx-2">
-                    <input id="bulk-transfer-submit" type="submit"
+                    <input id="bulk-transfer-submit" type="submit" class="submitbutton"
                         value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />">
                         <input id="cancel-button" type="button" class="cancel"
                         value="<liferay-ui:message key="CANCEL"/>" />
                 </div>
-            </div>
-        </h4>
     </form>
 </div>
 </div>

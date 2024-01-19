@@ -22,6 +22,7 @@
 <%@page import="com.liferay.portal.kernel.dao.orm.*"%>
 <%@page import="com.liferay.portal.kernel.portlet.*"%>
 <%@page import="com.liferay.portal.kernel.service.*"%>
+<%@page import="com.liferay.portal.kernel.servlet.SessionErrors"%>
 <%@page import="javax.portlet.PortletRequest"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>

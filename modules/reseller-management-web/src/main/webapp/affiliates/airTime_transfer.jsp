@@ -1,16 +1,7 @@
-
 <%@ include file="../init.jsp"%>
 
-
-
-
-
-
-
-
-
-
 <%
+	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	Log logger = LogFactoryUtil.getLog("airTime_transfer");
 	
 	String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
@@ -75,9 +66,9 @@
 	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "Message.properties");
 	String currencySymbol = constantsMap.get("currencySymbol");
 	 
-	String pName = "inventoryrepository_WAR_inventorymanagement5231";
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagement5231");
-	PortletURL affListURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+	String pName = "inventoryrepository_WAR_inventorymanagement";
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagement");
+	PortletURL affListURL = PortletURLFactoryUtil.create(httpRequest ,pName, plidVal ,PortletRequest.RENDER_PHASE);
 	affListURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
@@ -99,39 +90,37 @@
 	}
 	
 </script>
-<fieldset>
-	 
 
-<div class="card">
-    <form id="alepo-hierarchy-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" style="max-width: 500px;">
-        <div class="alepo-card-body">
+<div class="container-fluid">
+    <form id="alepo-hierarchy-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" >
             <div class="taglib-search-iterator row px-4">
                 <alepo-core:div class="col-md-6 pb-2">
-                    <alepo-core:div class="row" width="20%" colspan="1">
+                    <alepo-core:div class="row">
                         <label><alepo-core:message key="AFFILIATE_NAME"/></label>
                     </alepo-core:div>
-                    <alepo-core:div class="row" width="30%" colspan="1">
+                    <alepo-core:div class="row">
                         <span><%=affiliate.getAffiliateName() %></span>
                         <input type="hidden" name="<portlet:namespace/>transferFrom" value="<%=affiliate.getAffiliateName() %>" />
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">
-                    <alepo-core:div class="row" colspan="1">
+                    <alepo-core:div class="row" >
                         <label><alepo-core:message key="TRANSFER_TO"></alepo-core:message></label>
                     </alepo-core:div>
-                    <alepo-core:div class="row" colspan="1">
-                        <alepo-core:input name="transferTo" class="required" id="affiliateIndex" style="width:175px;">						
+                    <alepo-core:div class="row" >
+                        <alepo-core:input name="transferTo" class="width80 mr-3 required" id="affiliateIndex">						
                         </alepo-core:input>
-                        <input id="affiliate-assign-search" class="search-button" type="button" value="&nbsp;"
-                        onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<%=affListURL%>');">
+                        <button id="affiliate-assign-search" class="btn btn-outline-primary" value="&nbsp;"
+                    	onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700,800);">
+						<i class="fa-solid fa-magnifying-glass"></i>
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">
-                    <alepo-core:div class="row" colspan="1">
-                        <label><alepo-core:message key="SELECT_BANK"></alepo-core:message> <font color="red">*</label>
+                    <alepo-core:div class="row" >
+                        <label><alepo-core:message key="SELECT_BANK"></alepo-core:message> <font color="red">*</font></label>
                     </alepo-core:div>
-                    <alepo-core:div class="row" colspan="1">
-                        <alepo-core:select name="sourceBankName" class="required"  id="sourceBankName" style="width:175px;">
+                    <alepo-core:div class="row" >
+                        <alepo-core:select name="sourceBankName" class="required"  id="sourceBankName" >
                             <option value="">--None--</option>
                             <% if (isAssociateAffiliateWithPlan)
                             {%>
@@ -151,11 +140,11 @@
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">
-                    <alepo-core:div class="row" colspan="1">
-                        <label><alepo-core:message key="cr_allowedToTransferAmount"></alepo-core:message> <font color="red">*</label>
+                    <alepo-core:div class="row" >
+                        <label><alepo-core:message key="cr_allowedToTransferAmount"></alepo-core:message> <font color="red">*</font></label>
                     </alepo-core:div>
-                    <alepo-core:div class="row" colspan="1">
-                        <alepo-core:input name="transactionValue" class="number required" min="0" id="transactionValue" style="width:175px;"/>
+                    <alepo-core:div class="row" >
+                        <alepo-core:input name="transactionValue" class="number required" min="0" id="transactionValue" />
                     </alepo-core:div>
                 </alepo-core:div>		
                 <alepo-core:div class="col-md-6 pb-2">
@@ -167,11 +156,9 @@
                     </div>
                 </alepo-core:div>
             </div>
-        </div>
         <div class="actions alepo-card-footer p-3 mx-2">
             <alepo-core:submit  id="save-button" languageKey="SAVE" dependson="SAVE"/>
             <alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Liferay.Popup.close(this);"  />
         </div>
     </form>
 </div>
-</fieldset>
