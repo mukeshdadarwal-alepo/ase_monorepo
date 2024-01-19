@@ -13,11 +13,9 @@
 		pushVariables += "appFilter=table.dispatchorder.affiliateIndex:" + loggedInAffiliateIndex;
 	}
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	String strutsPath="/ase/dispatchorder_action";
-	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadFile");
 	
-    renderURL.setParameter("mvcPath", "/inventorysale/inventory_return.jsp");
+	renderURL.setParameter("mvcPath", "/inventorysale/inventory_return.jsp");
     renderURL.setParameter("CMD", "return");
     renderURL.setParameter("ENTITY", DispatchOrder.class.getName());
     
@@ -62,7 +60,8 @@ function goToReturn(dispatchOrderIndex){
 		aaSorting="[[ 9, 'desc' ]]" 
 		languageKeyPrefix="DISPATCHORDER"
 		pushVariables="<%=pushVariables%>"
-		entityClass="" 
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		entityClass="<%=DispatchOrder.class.getName()%>"
 		hidddenColumnsIndex="3,4,5,6,7,10" 
 		deleteVisible="false" 
 		addVisible="false" 
