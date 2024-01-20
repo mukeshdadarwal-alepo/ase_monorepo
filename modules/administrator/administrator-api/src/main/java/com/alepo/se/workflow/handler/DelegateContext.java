@@ -27,6 +27,10 @@ import org.apache.commons.lang.StringUtils;
 public class DelegateContext implements StateFullContext
 {
 
+    /** The Constant WSRC_SUBSYSTEM. */
+    public static final String WSRC_SUBSYSTEM = "wsrc";
+    /** The Constant SOURCE_WSRC. */
+    public static final String SOURCE_WSRC = "Selfcare";
     /** The keyparam map. */
     private Map<String, Object> keyparamMap;
     /** The operation code. */
