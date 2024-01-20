@@ -18,7 +18,7 @@ import com.alepo.se.crm.tt.service.TroubleTicketEscalationRuleLocalServiceUtil;
 import com.alepo.se.crm.tt.service.base.TroubleTicketEscalationRuleLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
@@ -75,7 +75,7 @@ public class TroubleTicketEscalationRuleLocalServiceImpl extends TroubleTicketEs
     public List<TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategory(long categoryIndex, long subCategoryIndex)
             throws SystemException
     {
-        DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(TroubleTicketEscalationRule.class)
+        DynamicQuery dynamicQuery = TroubleTicketEscalationRuleLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("categoryIndex").eq(categoryIndex)).add(RestrictionsFactoryUtil
                         .or(RestrictionsFactoryUtil.eq("subCategoryIndex", subCategoryIndex), RestrictionsFactoryUtil.eq("subCategoryIndex", -1L)));
         dynamicQuery.addOrder(OrderFactoryUtil.asc("escalationTime"));
@@ -115,7 +115,7 @@ public class TroubleTicketEscalationRuleLocalServiceImpl extends TroubleTicketEs
     public List<TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategoryForDepartment(long categoryIndex, long subCategoryIndex)
             throws SystemException
     {
-        DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(TroubleTicketEscalationRule.class)
+        DynamicQuery dynamicQuery = TroubleTicketEscalationRuleLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("categoryIndex").eq(categoryIndex)).add(RestrictionsFactoryUtil
                         .or(RestrictionsFactoryUtil.eq("subCategoryIndex", subCategoryIndex), RestrictionsFactoryUtil.eq("subCategoryIndex", -1L)))
                 .add(PropertyFactoryUtil.forName("assignedTo").eq(false));
@@ -131,7 +131,7 @@ public class TroubleTicketEscalationRuleLocalServiceImpl extends TroubleTicketEs
     public List<TroubleTicketEscalationRule> getEscalationRuleByCategoryAndSubCategoryForAffiliate(long categoryIndex, long subCategoryIndex)
             throws SystemException
     {
-        DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(TroubleTicketEscalationRule.class)
+        DynamicQuery dynamicQuery = TroubleTicketEscalationRuleLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("categoryIndex").eq(categoryIndex)).add(RestrictionsFactoryUtil
                         .or(RestrictionsFactoryUtil.eq("subCategoryIndex", subCategoryIndex), RestrictionsFactoryUtil.eq("subCategoryIndex", -1L)))
                 .add(PropertyFactoryUtil.forName("assignedTo").eq(true));
