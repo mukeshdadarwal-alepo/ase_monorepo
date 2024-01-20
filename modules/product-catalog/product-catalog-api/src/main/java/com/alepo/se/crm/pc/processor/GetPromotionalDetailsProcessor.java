@@ -12,7 +12,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -87,7 +87,7 @@ public class GetPromotionalDetailsProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
                 return response;
             }
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(DiscountPolicies.class).add(PropertyFactoryUtil.forName("active").eq(Boolean.TRUE))
+            DynamicQuery query = DiscountPoliciesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("active").eq(Boolean.TRUE))
                     .add(PropertyFactoryUtil.forName("type").in(configKeySet));
             List<DiscountPolicies> result = (List) DiscountPoliciesLocalServiceUtil.dynamicQuery(query);
             if (CollectionUtils.isEmpty(result))
