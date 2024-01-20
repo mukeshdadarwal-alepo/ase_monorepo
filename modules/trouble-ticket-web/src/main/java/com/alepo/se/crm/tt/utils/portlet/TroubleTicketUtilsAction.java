@@ -45,7 +45,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -614,13 +614,13 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
             DynamicQuery query;
             if (assignedTo.equals("Affiliate"))
             {
-                query = DynamicQueryFactoryUtil.forClass(TTStandardReply.class).add(PropertyFactoryUtil.forName("forAffiliates").eq(true));
+                query = TTStandardReplyLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("forAffiliates").eq(true));
             }
             else
             {
-                query = DynamicQueryFactoryUtil.forClass(TTStandardReply.class)
+                query = TTStandardReplyLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("ttStandardReplyIndex")
-                                .in(DynamicQueryFactoryUtil.forClass(TTReplyDept.class)
+                                .in(TTReplyDeptLocalServiceUtil.dynamicQuery()
                                         .add(PropertyFactoryUtil.forName("userGroupIndex").eq(userGroupIndex))
                                         .setProjection(PropertyFactoryUtil.forName("ttStandardReplyIndex"))));
             }
