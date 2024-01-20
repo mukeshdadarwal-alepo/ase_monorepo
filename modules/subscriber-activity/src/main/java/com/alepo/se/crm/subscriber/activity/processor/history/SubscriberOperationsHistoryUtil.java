@@ -27,7 +27,7 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -671,7 +671,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                         {
                             if (str.equalsIgnoreCase("serviceIndex"))
                             {
-                                DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(Services.class)
+                                DynamicQuery dynamicQuery = ServicesLocalServiceUtil.dynamicQuery()
                                         .add(PropertyFactoryUtil.forName("serviceIndex").in(Arrays.stream(ctx.getStringValue(str).split(","))
                                                 .mapToLong(Long::parseLong).boxed().collect(Collectors.toList())));
                                 List<Services> servicesList = (List) ServicesLocalServiceUtil.dynamicQuery(dynamicQuery);

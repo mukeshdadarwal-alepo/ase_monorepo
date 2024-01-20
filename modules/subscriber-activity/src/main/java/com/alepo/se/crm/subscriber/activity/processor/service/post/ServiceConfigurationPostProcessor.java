@@ -34,7 +34,7 @@ import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -56,14 +56,15 @@ import org.apache.commons.lang.StringUtils;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class ServiceConfigurationPostProcessor extends an request processor to process the service configurations for a subscriber.
+ * The class ServiceConfigurationPostProcessor extends an request processor to process the
+ * service configurations for a subscriber.
  * 
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
 {
 
-	/**
+    /**
      * Instantiates a new service configuration post processor.
      * 
      * @throws Exception the exception
@@ -91,7 +92,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
         }
         ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionName);
         List<ServicesTransactions> list = ServicesTransactionsLocalServiceUtil.getServicesTransactions(subscriber.getSubscriberIndex(),
-                (int)serviceOptions.getServiceOptionIndex(), 2);
+                (int) serviceOptions.getServiceOptionIndex(), 2);
         Map<String, String> parameterValueMap = new ConcurrentHashMap<String, String>();
         boolean serviceAlreadyPurchased = false;
         String serviceName = ServicesLocalServiceUtil.getServices((long) serviceOptions.getServiceIndex()).getServiceName();
@@ -166,7 +167,9 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -213,67 +216,60 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         StringBuilder bundledInventory = new StringBuilder();
                         Map<String, String> parameterMap = new ConcurrentHashMap<String, String>();
                         String optionName = GetterUtil.get(tempMap.get("serviceOptionName"), "");
-                        String optionDisplayName = GetterUtil.get(tempMap.get("serviceOptionDisplayName"),"");
+                        String optionDisplayName = GetterUtil.get(tempMap.get("serviceOptionDisplayName"), "");
                         String optionDescription = GetterUtil.get(tempMap.get("description"), "");
                         String serviceOptionIndex = GetterUtil.get(tempMap.get("serviceOptionIndex"), "");
                         String serviceName = GetterUtil.get(tempMap.get("serviceName"), "");
-                        String serviceDisplayName = GetterUtil.get(tempMap.get("serviceDisplayName"),"");
+                        String serviceDisplayName = GetterUtil.get(tempMap.get("serviceDisplayName"), "");
                         String serviceIndex = GetterUtil.get(tempMap.get("serviceIndex"), "0");
                         String serviceToken = GetterUtil.get(tempMap.get("serviceToken"), "");
                         String optionDeposit = "0";
                         String subscriptionToken = GetterUtil.get(tempMap.get("subscriptionToken"), "");
-                    
-						DynamicQuery feesQuery = DynamicQueryFactoryUtil.forClass(ServiceOptionsFees.class).add(
-								PropertyFactoryUtil.forName("serviceOptionIndex").eq(Long.valueOf(serviceOptionIndex)));
-						List<ServiceOptionsFees> allFees = (List) ServiceOptionsFeesLocalServiceUtil
-								.dynamicQuery(feesQuery);
-
-						if (allFees.size() > 0) {
-
-							for (ServiceOptionsFees fees : allFees) {
-
-								if (fees != null) {
-
-									List<Integer> existingFees = Arrays.asList(10, 11, 18);
-									Integer feeTypeIndex = (int) fees.getFeeTypeIndex();
-
-									if (!existingFees.contains(feeTypeIndex)) {
-
-										String[] nameAndCode = getFeesNameFromFeeIndex(Long.valueOf(feeTypeIndex));
-										
-										ServiceOptionContractFees contractNewFee = null;
-										if (contractIndex != 0) {
-											contractNewFee = ServiceOptionContractFeesLocalServiceUtil
-													.findByContractSpecificFee(Long.parseLong(serviceOptionIndex),
-															Integer.valueOf(nameAndCode[1]), contractIndex);
-										}
-
-										String feeAmount = "";
-										if (contractNewFee != null) {
-
-											feeAmount = GetterUtil.get(String.valueOf(contractNewFee.getFeeAmount()),
-													"0");
-										} else {
-											feeAmount = GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0");
-										}
-										parameterMap.put(nameAndCode[0],
-												String.format("%.2f", Float.parseFloat(feeAmount)));
-									}
-								}
-							} 						        
-						}
-						
+                        DynamicQuery feesQuery = ServiceOptionsFeesLocalServiceUtil.dynamicQuery()
+                                .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(Long.valueOf(serviceOptionIndex)));
+                        List<ServiceOptionsFees> allFees = (List) ServiceOptionsFeesLocalServiceUtil.dynamicQuery(feesQuery);
+                        if (allFees.size() > 0)
+                        {
+                            for (ServiceOptionsFees fees : allFees)
+                            {
+                                if (fees != null)
+                                {
+                                    List<Integer> existingFees = Arrays.asList(10, 11, 18);
+                                    Integer feeTypeIndex = (int) fees.getFeeTypeIndex();
+                                    if (!existingFees.contains(feeTypeIndex))
+                                    {
+                                        String[] nameAndCode = getFeesNameFromFeeIndex(Long.valueOf(feeTypeIndex));
+                                        ServiceOptionContractFees contractNewFee = null;
+                                        if (contractIndex != 0)
+                                        {
+                                            contractNewFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
+                                                    Long.parseLong(serviceOptionIndex), Integer.valueOf(nameAndCode[1]), contractIndex);
+                                        }
+                                        String feeAmount = "";
+                                        if (contractNewFee != null)
+                                        {
+                                            feeAmount = GetterUtil.get(String.valueOf(contractNewFee.getFeeAmount()), "0");
+                                        }
+                                        else
+                                        {
+                                            feeAmount = GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0");
+                                        }
+                                        parameterMap.put(nameAndCode[0], String.format("%.2f", Float.parseFloat(feeAmount)));
+                                    }
+                                }
+                            }
+                        }
                         ServiceOptionContractFees contractDepositFee = null, contractSetupfee = null, contractPeriodfee = null;
                         ServiceOptionsFees depositFee = ServiceOptionsFeesLocalServiceUtil
                                 .findByServiceOptionAndFeeTypeGLCode(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.DEPOSIT_FEE);
                         if (contractIndex != 0)
                         {
-                            contractDepositFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(Long.parseLong(serviceOptionIndex),
-                                    FeesTypeGLCodeConstant.DEPOSIT_FEE, contractIndex);
+                            contractDepositFee = ServiceOptionContractFeesLocalServiceUtil
+                                    .findByContractSpecificFee(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.DEPOSIT_FEE, contractIndex);
                             contractSetupfee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(Long.parseLong(serviceOptionIndex),
                                     FeesTypeGLCodeConstant.SERVICE_SETUP_FEE, contractIndex);
-                            contractPeriodfee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(Long.parseLong(serviceOptionIndex),
-                                    FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE, contractIndex);
+                            contractPeriodfee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
+                                    Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE, contractIndex);
                             logger_.debug("Contract deposit fee:" + contractDepositFee);
                             logger_.debug("Contract setup fee:" + contractSetupfee);
                             logger_.debug("Contract period fee:" + contractPeriodfee);
@@ -327,13 +323,11 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         parameterMap.put("isContainsAlacarteTag", TagsAndTokensLocalServiceUtil.getTag(Long.valueOf(serviceIndex), Services.class)
                                 .contains(ConfUtil.getInstance().getKeyValue("Misc", "alacarteServiceTag", "Alacarte")) ? "true" : "false");
                         String providesToken = serviceOptionObj.getProvidesTokens();
-                        parameterMap.put("providesToken",providesToken);
-                        
+                        parameterMap.put("providesToken", providesToken);
                         Services service = ServicesLocalServiceUtil.getServices(Long.parseLong(serviceIndex));
-                    	String description = service == null ? StringPool.BLANK : service.getDescription();
-                    	parameterMap.put("description", description);
-
-                    	if (tempMap.containsKey("autorenew"))
+                        String description = service == null ? StringPool.BLANK : service.getDescription();
+                        parameterMap.put("description", description);
+                        if (tempMap.containsKey("autorenew"))
                         {
                             parameterMap.put("autorenew", tempMap.get("autorenew"));
                         }
@@ -346,12 +340,16 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                             String validity = tempMap.get("validity");
                             parameterMap.put("validity", validity);
                         }
-                        // If enableWebCancel parameter is present in the input map it means that this service option is allowed to cancel from self-care. If MAP doesn't contains this parameter then this service option cant be cancelled from self-care.
+                        // If enableWebCancel parameter is present in the input map it
+                        // means that this service option is allowed to cancel from
+                        // self-care. If MAP doesn't contains this parameter then this
+                        // service option cant be cancelled from self-care.
                         if (tempMap.containsKey("enableWebCancel"))
                         {
                             parameterMap.put("enableWebCancel", tempMap.get("enableWebCancel"));
                         }
-                        // if ServiceTransactionIndex parameter is present in the input  map then it will be used to get the serviceOption object
+                        // if ServiceTransactionIndex parameter is present in the input
+                        // map then it will be used to get the serviceOption object
                         if (tempMap.containsKey("ServiceTransactionIndex"))
                         {
                             parameterMap.put("ServiceTransactionIndex", tempMap.get("ServiceTransactionIndex"));
@@ -418,52 +416,45 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         }
                         parameterMap.put("setupFeeInstalmentPeriod", setupFeeInstalmentPeriod);
                         parameterMap.put("serviceToken", serviceToken);
-                        
-                        if (ctx.getOperationCode().equalsIgnoreCase("getSubscribersAvailableServices")
-								&& !(subscriberId.isEmpty())) {
-
-							Subscriber contractedSubscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-
-							DynamicQuery contractFeesQuery = DynamicQueryFactoryUtil
-									.forClass(ServiceOptionContractFees.class)
-									.add(PropertyFactoryUtil.forName("serviceOptionIndex")
-											.eq(Long.valueOf(serviceOptionIndex)))
-									.add(PropertyFactoryUtil.forName("contractIndex")
-											.eq(contractedSubscriber.getContractIndex()));
-							List<ServiceOptionContractFees> contractFees = (List) ServiceOptionContractFeesLocalServiceUtil
-									.dynamicQuery(contractFeesQuery);
-							
-							if (contractFees.size() > 0) {
-
-								for (ServiceOptionContractFees fees : contractFees) {
-
-									String feeName = getFeesNameFromFeeIndex(fees.getFeeTypeIndex())[0];
-									String feeAmount = GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0");
-									
-									if (feeName.equals("depositFee")) {
-										parameterMap.put("serviceOptionDeposit",
-												String.format("%.2f", Float.parseFloat(feeAmount)));
-									} else if (feeName.equals("servicePeriodFee")) {
-										parameterMap.put("periodFees",
-												String.format("%.2f", Float.parseFloat(feeAmount)));
-									} else if (feeName.equals("serviceSetupFee")) {
-										parameterMap.put("setupFees",
-												String.format("%.2f", Float.parseFloat(feeAmount)));
-									} else {
-										parameterMap.put(feeName, String.format("%.2f", Float.parseFloat(feeAmount)));
-									}
-
-								}
-							}
-						}
-                        
+                        if (ctx.getOperationCode().equalsIgnoreCase("getSubscribersAvailableServices") && !(subscriberId.isEmpty()))
+                        {
+                            Subscriber contractedSubscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
+                            DynamicQuery contractFeesQuery = ServiceOptionContractFeesLocalServiceUtil.dynamicQuery()
+                                    .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(Long.valueOf(serviceOptionIndex)))
+                                    .add(PropertyFactoryUtil.forName("contractIndex").eq(contractedSubscriber.getContractIndex()));
+                            List<ServiceOptionContractFees> contractFees = (List) ServiceOptionContractFeesLocalServiceUtil
+                                    .dynamicQuery(contractFeesQuery);
+                            if (contractFees.size() > 0)
+                            {
+                                for (ServiceOptionContractFees fees : contractFees)
+                                {
+                                    String feeName = getFeesNameFromFeeIndex(fees.getFeeTypeIndex())[0];
+                                    String feeAmount = GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0");
+                                    if (feeName.equals("depositFee"))
+                                    {
+                                        parameterMap.put("serviceOptionDeposit", String.format("%.2f", Float.parseFloat(feeAmount)));
+                                    }
+                                    else if (feeName.equals("servicePeriodFee"))
+                                    {
+                                        parameterMap.put("periodFees", String.format("%.2f", Float.parseFloat(feeAmount)));
+                                    }
+                                    else if (feeName.equals("serviceSetupFee"))
+                                    {
+                                        parameterMap.put("setupFees", String.format("%.2f", Float.parseFloat(feeAmount)));
+                                    }
+                                    else
+                                    {
+                                        parameterMap.put(feeName, String.format("%.2f", Float.parseFloat(feeAmount)));
+                                    }
+                                }
+                            }
+                        }
                         logger_.info(parameterMap);
                         mapObj.add(parameterMap);
                     }
                 }
             }
-        
-         }
+        }
         catch (Exception e)
         {
             logger_.error(e);
@@ -516,7 +507,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
             {
                 InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(bundledInventoryName);
                 List<InventoryRepository> inventoryItemList = InventoryRepositoryLocalServiceUtil
-                        .getSubscriberInventoryByType(users.getSubscriberIndex(), (int)inventoryType.getInventoryTypeIndex());
+                        .getSubscriberInventoryByType(users.getSubscriberIndex(), (int) inventoryType.getInventoryTypeIndex());
                 logger_.trace("Inventory List  : " + inventoryItemList);
                 if (inventoryItemList.size() > 0)
                 {
@@ -584,11 +575,12 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         + "  optionName : " + optionName);
                 ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(optionName);
                 List<ServicesTransactions> list = ServicesTransactionsLocalServiceUtil.getServicesTransactions(users.getSubscriberIndex(),
-                        (int)serviceOptions.getServiceOptionIndex(), 2);
+                        (int) serviceOptions.getServiceOptionIndex(), 2);
                 logger_.trace("list : " + list);
                 if (list.size() != 0)
                 {
-                    if(!serviceParameters.getServiceTransactionColumn().equals("ITEM")){
+                    if (!serviceParameters.getServiceTransactionColumn().equals("ITEM"))
+                    {
                         ServicesTransactions servicesTransactions = list.get(0);
                         Object val = UIHelper.getValue(servicesTransactions, serviceParameters.getServiceTransactionColumn());
                         if (val != null)
@@ -598,8 +590,9 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         logger_.debug("defaultValue ServiceTransactions: " + defaultValue);
                     }
                 }
-                else {
-                    servicePatmerterColumn=serviceParameters.getServiceTransactionColumn();
+                else
+                {
+                    servicePatmerterColumn = serviceParameters.getServiceTransactionColumn();
                 }
             }
         }
@@ -637,7 +630,8 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
         template.append(serviceParameters.getRegex());
         template.append(";servicePatmerterColumn=");
         template.append(servicePatmerterColumn);
-        if (users != null) {
+        if (users != null)
+        {
             template.append(";userIndex=");
             template.append(users.getSubscriberIndex());
         }
@@ -662,23 +656,19 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
         logger_.debug("columnName : " + columnName);
         return (String) UIHelper.getValue(invr, columnName);
     }
-    
+
+
     private String[] getFeesNameFromFeeIndex(long index) throws NumberFormatException, PortalException, SystemException
     {
-    	 String[] returnStr = new String[2];
-    	
-    	 FeesType feesType = FeesTypeLocalServiceUtil.getFeesType(Long.valueOf(index));
-			
-			String feeName = feesType.getName();
-			feeName = feeName.replaceAll("\\s", "");
-			char c[] = feeName.toCharArray();
-			c[0] = Character.toLowerCase(c[0]);
-			String feesName = new String(c);
-			
-			returnStr[0] = feesName;
-			returnStr[1] = String.valueOf(feesType.getGlCode());
-					
-			return returnStr;		 
+        String[] returnStr = new String[2];
+        FeesType feesType = FeesTypeLocalServiceUtil.getFeesType(Long.valueOf(index));
+        String feeName = feesType.getName();
+        feeName = feeName.replaceAll("\\s", "");
+        char c[] = feeName.toCharArray();
+        c[0] = Character.toLowerCase(c[0]);
+        String feesName = new String(c);
+        returnStr[0] = feesName;
+        returnStr[1] = String.valueOf(feesType.getGlCode());
+        return returnStr;
     }
-    
 }

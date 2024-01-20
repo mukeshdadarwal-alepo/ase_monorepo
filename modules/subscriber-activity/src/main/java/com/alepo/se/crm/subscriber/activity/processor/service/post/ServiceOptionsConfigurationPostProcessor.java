@@ -22,7 +22,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -99,7 +99,7 @@ public class ServiceOptionsConfigurationPostProcessor extends RequestProcessorAb
 
 					String serviceOptionIndex = GetterUtil.get(tempMap.get("serviceOptionIndex"), "");
 					
-					DynamicQuery feesQuery = DynamicQueryFactoryUtil.forClass(ServiceOptionsFees.class).add(
+					DynamicQuery feesQuery = ServiceOptionsFeesLocalServiceUtil.dynamicQuery().add(
 							PropertyFactoryUtil.forName("serviceOptionIndex").eq(Long.valueOf(serviceOptionIndex)));
 					List<ServiceOptionsFees> allFees = (List) ServiceOptionsFeesLocalServiceUtil
 							.dynamicQuery(feesQuery);

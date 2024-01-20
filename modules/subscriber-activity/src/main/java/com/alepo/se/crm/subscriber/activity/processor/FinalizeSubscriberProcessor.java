@@ -20,7 +20,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -103,7 +103,7 @@ public class FinalizeSubscriberProcessor extends RequestProcessorAbstract
     {
         if (subscriberDetail.isIsMbr())
         {
-            DynamicQuery queryTogetTheChildUSers = DynamicQueryFactoryUtil.forClass(SubscriberDetail.class)
+            DynamicQuery queryTogetTheChildUSers = SubscriberDetailLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName("mbrUserIndex").eq((int) subscriberDetail.getUserIndex()));
             List<Object> listOfchildUser = SubscriberDetailLocalServiceUtil.dynamicQuery(queryTogetTheChildUSers);
             logger_.debug("Child user::" + listOfchildUser.size());

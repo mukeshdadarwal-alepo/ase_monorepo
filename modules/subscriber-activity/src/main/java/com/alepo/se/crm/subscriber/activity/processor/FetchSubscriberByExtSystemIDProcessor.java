@@ -12,7 +12,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 
 import java.util.List;
@@ -48,7 +48,7 @@ public class FetchSubscriberByExtSystemIDProcessor extends RequestProcessorAbstr
             userId = (String) rowMaps[0].get("userID");
             logger_.debug("fetching correlation record by userId " + userId);
             List<Object> list = CorrelationIdsLocalServiceUtil
-                    .dynamicQuery(DynamicQueryFactoryUtil.forClass(CorrelationIds.class).add(RestrictionsFactoryUtil.eq("externalSystemId", userId)));
+                    .dynamicQuery(CorrelationIdsLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("externalSystemId", userId)));
             logger_.debug("list of correlations Id : " + list);
             if (!list.isEmpty())
             {

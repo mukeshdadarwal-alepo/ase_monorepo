@@ -9,7 +9,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
@@ -83,7 +83,7 @@ public class SwitchProductListProcessor extends RequestProcessorAbstract
         }
         try
         {
-            DynamicQuery accountsSwitchFeesQuery = DynamicQueryFactoryUtil.forClass(AccountsSwitchFees.class)
+            DynamicQuery accountsSwitchFeesQuery = AccountsSwitchFeesLocalServiceUtil.dynamicQuery()
                     .setProjection(ProjectionFactoryUtil.property("destAccountIndex"));
             accountsSwitchFeesQuery = accountsSwitchFeesQuery
                     .add(RestrictionsFactoryUtil.or(PropertyFactoryUtil.forName("origAccountIndex").eq(Integer.parseInt(productIndex)),
