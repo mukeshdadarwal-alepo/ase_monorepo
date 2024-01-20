@@ -35,7 +35,7 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
@@ -102,7 +102,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
                     LogFactoryUtil.getLog(this.getClass()).error(e);
                 }
             }
-            DynamicQuery subcategoryQuery = DynamicQueryFactoryUtil.forClass(TroubleTicketSubcategory.class)
+            DynamicQuery subcategoryQuery = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName("ttCategoryIndex").eq(troubleTicket.getTtCategoryIndex()))
                     .add(PropertyFactoryUtil.forName("ttSubcategoryIndex").eq(troubleTicket.getTtSubCategoryIndex()));
             List<Object> subcategoryList = TroubleTicketSubcategoryLocalServiceUtil.dynamicQuery(subcategoryQuery);
@@ -290,7 +290,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
             troubleTicket.setLastStatusUpdateTime(new Date());
         }
         troubleTicket.setLastModify(new Date());
-        DynamicQuery ticketDynamicQuery = DynamicQueryFactoryUtil.forClass(TroubleTickets.class)
+        DynamicQuery ticketDynamicQuery = TroubleTicketsLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("troubleTicketIndex").eq(troubleTicket.getTroubleTicketIndex()));
         List<TroubleTickets> oldTicketList = (List) TroubleTicketsLocalServiceUtil.dynamicQuery(ticketDynamicQuery);
         TroubleTickets oldticketObj = (TroubleTickets) oldTicketList.get(0).clone();
@@ -367,7 +367,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     {
         try
         {
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(TroubleTickets.class);
+            DynamicQuery query = TroubleTicketsLocalServiceUtil.dynamicQuery();
             query.add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex));
             if (status != -1)
             {
@@ -398,7 +398,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     {
         try
         {
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(TroubleTickets.class);
+            DynamicQuery query = TroubleTicketsLocalServiceUtil.dynamicQuery();
             query.add(PropertyFactoryUtil.forName("subscriberIndex").eq(subscriberIndex));
             query.add(PropertyFactoryUtil.forName("status").ne(99));
             query.setProjection(ProjectionFactoryUtil.count("troubleTicketIndex"));
