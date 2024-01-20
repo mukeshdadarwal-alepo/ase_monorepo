@@ -14,7 +14,7 @@ import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -412,7 +412,7 @@ public class InventoryRepoHistoryAdvice
                 try
                 {
                     InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
-                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(InventoryRepositoryHistory.class)
+                    DynamicQuery query = InventoryRepositoryHistoryLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("inventoryRepositoryIndex").eq(inventoryRepository.getInventoryRepositoryIndex()));
                     List<Object> inventoryHistoryList = InventoryRepositoryHistoryLocalServiceUtil.dynamicQuery(query);
                     for (Object obj : inventoryHistoryList)
