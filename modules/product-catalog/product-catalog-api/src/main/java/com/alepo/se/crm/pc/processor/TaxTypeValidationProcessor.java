@@ -9,6 +9,7 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.dao.orm.ORMException;
 
@@ -17,9 +18,10 @@ import java.util.Arrays;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
-
-public class TaxTypeValidationProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class TaxTypeValidationProcessor extends RequestProcessorAbstract
 {
 
     /** The OPERATION_NAME_LIST constant */
