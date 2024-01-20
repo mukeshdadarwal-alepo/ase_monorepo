@@ -15,7 +15,7 @@ import com.alepo.se.crm.tt.utils.TroubleTicketUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -194,7 +194,7 @@ public class StandardReplyAction extends GenericCRUDPortlet
                 // Below for loop updates the corresponding records in ttreplydept table
                 try
                 {
-                    DynamicQuery updateDependent = DynamicQueryFactoryUtil.forClass(TTReplyDept.class)
+                    DynamicQuery updateDependent = TTReplyDeptLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("ttStandardReplyIndex").eq(ttStandardReplyIndex));
                     List<Object> ttReplyDeptList = TTReplyDeptLocalServiceUtil.dynamicQuery(updateDependent);
                     if (!ttReplyDeptList.isEmpty())
