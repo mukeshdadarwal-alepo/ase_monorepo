@@ -13,7 +13,7 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -156,7 +156,7 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     {
         String[] serviceStates = ConfUtil.get("statesEligibleForRenewal", "0,7,8,6").split(StringPool.COMMA);
         Integer[] servicesStatesInt = toIntegerArray(serviceStates);
-        DynamicQuery queryForTransactions = DynamicQueryFactoryUtil.forClass(ServicesTransactions.class)
+        DynamicQuery queryForTransactions = ServicesTransactionsLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("userIndex").eq(this.userIndex)).add(PropertyFactoryUtil.forName("planIndex").eq(this.planIndex))
                 .add(PropertyFactoryUtil.forName("state").in(servicesStatesInt)).add(RestrictionsFactoryUtil
                         .or(PropertyFactoryUtil.forName("endDate").ge(new Date()), PropertyFactoryUtil.forName("endDate").isNull()))

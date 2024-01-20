@@ -8,7 +8,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -58,7 +58,7 @@ public class DunningLogUpdateProcessor extends RequestProcessorAbstract
         }
         try
         {
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(DunningNotificationLogs.class).add(
+            DynamicQuery query = DunningNotificationLogsLocalServiceUtil.dynamicQuery().add(
                     PropertyFactoryUtil.forName("userIndex").eq(Integer.parseInt(userIndex)));
             query.addOrder(PropertyFactoryUtil.forName("timeStamp").desc());
             List<Object> recordToUpdate = DunningNotificationLogsLocalServiceUtil.dynamicQuery(query);

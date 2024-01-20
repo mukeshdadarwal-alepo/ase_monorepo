@@ -30,7 +30,7 @@ import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.Role;
@@ -111,7 +111,7 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
             if (!ctx.containsKey("ENTITY"))
             {
                 logger_.info("ENTITY key missing in request.. getting from Operation History");
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(OperationsEvent.class)
+                DynamicQuery query = OperationsEventLocalServiceUtil.dynamicQuery()
                         .add(RestrictionsFactoryUtil.ilike("commandName", ctx.getOperationCode()));
                 List<Object> resultList = OperationsEventLocalServiceUtil.dynamicQuery(query);
                 if (resultList.size() > 0)
@@ -245,7 +245,7 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
                 {
                     logger_.info("New updateble preferredCurrency : " + ctx.getStringValue("preferredCurrency"));
                     double unpaidAmount = 0f;
-                    DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(Bills.class);
+                    DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery();
                     dynamicQuery.add(RestrictionsFactoryUtil.eq("userIndex", GetterUtil.getLong(ctx.getStringValue("subscriberIndex"))));
                     dynamicQuery.add(RestrictionsFactoryUtil.ne("unpaidAmount", unpaidAmount));
                     try

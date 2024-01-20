@@ -23,7 +23,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -142,7 +142,7 @@ public class PurchaseServiceEOPProcessor extends RequestProcessorAbstract
                     }
                     else
                     {
-                        transactions = ServicesTransactionsLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil.forClass(ServicesTransactions.class)
+                        transactions = ServicesTransactionsLocalServiceUtil.dynamicQuery(ServicesTransactionsLocalServiceUtil.dynamicQuery()
                                 .add(RestrictionsFactoryUtil.eq("userIndex", subscriber.getSubscriberIndex()))
                                 .add(RestrictionsFactoryUtil.eq("serviceIndex", objServiceParameters.getServiceIndex()))
                                 .addOrder(OrderFactoryUtil.desc("startDate")));

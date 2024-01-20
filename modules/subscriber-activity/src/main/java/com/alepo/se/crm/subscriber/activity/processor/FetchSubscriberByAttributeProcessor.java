@@ -14,7 +14,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -122,7 +122,7 @@ public class FetchSubscriberByAttributeProcessor extends RequestProcessorAbstrac
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         try
         {
-            DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(Subscriber.class)
+            DynamicQuery dynamicQuery = SubscriberLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName(attribute).eq(String.valueOf(ctx.getValue(attribute))));
             List<Object> subscriberObjectList = SubscriberLocalServiceUtil.dynamicQuery(dynamicQuery);
             if (subscriberObjectList.size() == 0)
@@ -159,7 +159,7 @@ public class FetchSubscriberByAttributeProcessor extends RequestProcessorAbstrac
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         try
         {
-            DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(SubscriberDetail.class)
+            DynamicQuery dynamicQuery = SubscriberDetailLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName(attribute).eq(String.valueOf(ctx.getValue(attribute))));
             List<Object> subscriberDetailObjectList = SubscriberDetailLocalServiceUtil.dynamicQuery(dynamicQuery);
             if (subscriberDetailObjectList.size() == 0)
