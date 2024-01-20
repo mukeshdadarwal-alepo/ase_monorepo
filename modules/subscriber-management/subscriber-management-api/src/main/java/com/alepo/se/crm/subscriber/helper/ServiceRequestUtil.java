@@ -31,7 +31,7 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.OrderFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
@@ -282,8 +282,7 @@ public final class ServiceRequestUtil
             {
                 if (GetterUtil.getLong(serviceTransactionIndex, 0) == 0)
                 {
-                    List<Object> transactions = ServicesTransactionsLocalServiceUtil.dynamicQuery(DynamicQueryFactoryUtil
-                            .forClass(ServicesTransactions.class).add(RestrictionsFactoryUtil.eq("userIndex", subscriber.getSubscriberIndex()))
+                    List<Object> transactions = ServicesTransactionsLocalServiceUtil.dynamicQuery(ServicesTransactionsLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("userIndex", subscriber.getSubscriberIndex()))
                             .add(RestrictionsFactoryUtil.eq("serviceIndex", (int) service.getServiceIndex()))
                             .add(RestrictionsFactoryUtil.eq("serviceOptionIndex", (int) serviceOption.getServiceOptionIndex()))
                             .add(RestrictionsFactoryUtil.eq("state", ServiceState.ACTIVE.getIntValue())).add(RestrictionsFactoryUtil
