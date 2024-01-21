@@ -4,18 +4,21 @@
 
 
 
-
-
+<%@page import="com.alepo.se.crm.pc.service.TaxTypesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.pc.model.TaxTypes"%>
+<%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil" %>
+<%@page import="com.alepo.se.administrator.custom.exception.AlepoRollBackException" %>
+<%@page import="com.alepo.se.crm.inventory.service.StockTransferPolicyLocalServiceUtil" %>
+<%@page import="com.liferay.portal.kernel.servlet.SessionErrors"%>
 
 
 
 <%
 	Log logger=LogFactoryUtil.getLog("inventorybulktransfer_form.jsp");
-	String pName = "importutility_WAR_importexport5231";
-	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport5231");
-	PortletURL templateURL = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
+	
+	PortletURL templateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	templateURL.setWindowState(LiferayWindowState.POP_UP);
-	templateURL.setParameter("mvcPath","/importutility/importutility_action");
+	templateURL.setParameter("mvcPath","/importutility/importutility_template.jsp");
 	templateURL.setParameter("CMD","viewtemplate");
 	
 	actionURL.setParameter("CMD","bulkInventoryTransfer"); 

@@ -40,6 +40,7 @@
 <%@page import="com.alepo.se.administrator.model.*"%>
 <%@page import="com.alepo.se.extension.service.*"%>
 <%@page import="com.alepo.se.extension.model.*"%>
+<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 
 <%

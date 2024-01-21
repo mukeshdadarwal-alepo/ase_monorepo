@@ -2,6 +2,7 @@
 
 
 
+<%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil" %>
 <%@ page import="com.alepo.se.crm.inventory.model.InventoryType"%>
 
 

@@ -301,16 +301,13 @@ function confirmDelRecordsInventory(param, url, oTable, resultId)
 	}
 	
 function loadTabs(indentifer){
-	   jQuery("#"+indentifer).tabs({
-			cache: true,
-			ajaxOptions: {
-				error: function( xhr, status, index, anchor ) {
-					$( anchor.hash ).html(
-						"Couldn't load this tab. We'll try to fix this as soon as possible. " );
-				}
-			},
-			load: function(event, ui) { 
-				$("#"+indentifer).append('<script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js" />');
-			}
-		});
-   }
+	jQuery("#"+indentifer).tabs({
+		beforeLoad: function(event, ui) {
+			   if (ui.panel.html() === "") {
+				 return true;
+			   } else {
+				 return false;
+			   }
+		 }
+	 });
+}

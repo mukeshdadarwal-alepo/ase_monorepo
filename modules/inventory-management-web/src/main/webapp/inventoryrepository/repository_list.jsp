@@ -10,13 +10,11 @@
 <%@ page import="com.alepo.se.workflow.utils.AjaxHelper"%>
 <%@page import="com.liferay.portal.kernel.model.Layout"%>
 
+<%@ include file="../init.jsp" %>
 <%@ page import="java.io.File"%>
 <%
 long timeStamp=new Date().getTime();
 %>
-
-<%@ include file="../init.jsp" %>
-
 <script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=timeStamp%>">
 </script>
 <%
@@ -96,6 +94,26 @@ long timeStamp=new Date().getTime();
     }
 %>
 <script type="text/javascript">
+
+$(document).ready(function() {
+	// Add event listener for opening and closing details
+	$('#oTableInventory-table tbody').on('click', 'td.dt-control', function() {
+		var tr = $(this).closest('tr');
+		var row = oTableInventory.row(tr);
+
+		if (row.child.isShown()) {
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} else {
+			// Open this row
+			row.child(fnFormatDetails(row.data())).show();
+			tr.addClass('shown');
+			
+		}
+	});
+});
+
 	var currentDate = new Date(getServerTime());
 	function getServerTime() 
 	{
@@ -273,37 +291,40 @@ long timeStamp=new Date().getTime();
 	}
 	
 
-	<%-- function sessionCallsDetails(id) 
-	{
+	// function sessionCallsDetails(id) 
+	// {
 		
-		var nTr = id.parentNode.parentNode;
-		if ( id.src.match('minus') )
-		{
-		    /* This row is already open - close it */
-		    id.src = "/wintersky-theme/images/ase/plus.png";
-		    oTable.fnClose( nTr );
-		}
-		else
-		{
-           /* Open this row */
-           id.src = "/wintersky-theme/images/ase/minus.png";
-           var aData = oTable.fnGetData( nTr );
-           oTable.fnOpen( nTr, fnFormatSessionDetails(aData), 'details');
-		}
-	} --%>
+	// 	var nTr = id.parentNode.parentNode;
+	// 	if ( id.src.match('minus') )
+	// 	{
+	// 	    /* This row is already open - close it */
+	// 	    id.src = "/wintersky-theme/images/ase/plus.png";
+	// 	    oTable.fnClose( nTr );
+	// 	}
+	// 	else
+	// 	{
+    //        /* Open this row */
+    //        id.src = "/wintersky-theme/images/ase/minus.png";
+    //        var aData = oTable.fnGetData( nTr );
+    //        oTable.fnOpen( nTr, fnFormatSessionDetails(aData), 'details');
+	// 	}
+	// }
 
 	function createLink(id)
 	{
 		var tempurl = '<%=editURL2%>';
 		tempurl = tempurl.replace("recId_value",id+"");
-		displayPage(tempurl,"content-panel","showPage");	
+		console.log(tempurl);
+		location.href=tempurl;
+		//displayPage(tempurl,"content-panel","showPage");	
+
 	} 
 	
 	function historyPopup(id)
 	{
 		var tempurl = '<%=historyURL%>';
 		tempurl = tempurl.replace("inventory_Repository_Index",id+"");
-		modalPopup('<liferay-ui:message key="Inventory_Repo_History" />', tempurl);
+		modalPopup('<liferay-ui:message key="Inventory_Repo_History" />', tempurl,800,500);
 	}   
 
 	function renderURL(userId,userIndex)
@@ -612,8 +633,6 @@ long timeStamp=new Date().getTime();
 		queryId="inventoryrepository.list"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		entityClass="<%=InventoryRepository.class.getName()%>"
-		addMvcPath="/inventoryrepository/inventoryrepository_form.jsp"
-		updateMvcPath="/inventoryrepository/inventoryrepository_edit.jsp"
 		languageKeyPrefix="INVENTORY_REPOSITORY"
 		sortedColumnIndex="1,2" 
 		hidddenColumnsIndex="5,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73" 
@@ -632,7 +651,7 @@ long timeStamp=new Date().getTime();
         		+"-"+row['location']+"' onClick='"+ "" + "checkAllRevInventory(this);' />";
     	</fnrender>
 		<fnrender columnIndex="1">
-        	return '<a href="javascript:;;" onclick="return createLink('+row['inventoryrepositoryindex']+')">' + row['inventoryitem'] + '</a>';
+        	return  '<a href="javascript:;;" onclick="return createLink('+row['inventoryrepositoryindex']+')">' + row['inventoryitem'] + '</a>';
     	</fnrender>
     	<fnrender columnIndex="2">
         	return renderURL(row['userid'],row['userIndex']) ;
@@ -640,7 +659,7 @@ long timeStamp=new Date().getTime();
 		<fnrender columnIndex="3">
         	return toDateTimeFormat(row['dateofuse']);
     	</fnrender>
-    	<fnrender columnIndex="7">
+    	<fnrender columnIndex="6">
         	return renderStatus(row['quarantineperiod@repopqp'],row['releasedate'],row['status'],row['quarantineperiod@typeqp']);
     	</fnrender>
     	
@@ -665,13 +684,39 @@ long timeStamp=new Date().getTime();
     	</fnrender>
     	
     	<actionHTML>
-			<input id="add-button" type="Button" class="float-right" value="<liferay-ui:message key="ADD_INVENTORY_REPOSITORY"/>" onClick="location.href='<%=addURL.toString()%>'" />
-			<input id="delete-button" class="delete-button oTableInventory_delete-button float-right" type="Button" value="<liferay-ui:message key="DELETE"/>"
-				onClick="javascript: confirmDelRecordsInventory('delmultiple', '<%=actionURL.toString()%>','oTableInventory','#alepo-list');" style="display: none;" />
+			<% if(isShowable("addButton")){%>
+	<input id="add-button" type="Button"
+		value="<liferay-ui:message key="ADD_INVENTORY_REPOSITORY"/>"
+		onClick="displayPage('<%=addURL.toString()%>','content-panel','showPage');"/>
+	
+	<% }%>
+	<% if(isShowable("deleteButton")){%>
+	<input id="delete-button" class="delete-button" type="Button"
+		value="<liferay-ui:message key="DELETE"/>"
+		onClick="javascript: confirmDelRecordsInventory('delmultiple', '<%=actionURL.toString()%>',oTable,'#alepo-list');" style="display: none;" />
+	<% }%>
+	
+	<input id="blackList-button" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BLACKLIST"/>" style="display: none;"
+		   onClick="javascript:confirmDelRecordsInventory('multipleBlackList','<%=blackListURL.toString()%>',oTable,'#alepo-list');"/>
+	
+	
+	<input id="whiteList-button" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_WHITELIST"/>" style="display: none;"
+		   onClick="javascript:confirmDelRecordsInventory('multipleWhiteList','<%=whiteListURL.toString()%>',oTable,'#alepo-list');"/>	
 
-			<input id="transfer-button" class="update-button oTableInventory_delete-button float-right" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER"/>" style="display:none;"
-		   		onClick="javascript:transferInventory('<%= editURL %>','<%=plns%>');"/>	
-
+	<% if(isShowable("transferButton")){%>
+	<input id="transfer-button" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER"/>" style="display:none;"
+		   onClick="javascript:transferInventory('<%= editURL %>','<%=plns%>');"/>	
+	<% }%>
+	
+	<%if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null && RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
+	<input id="Inventory_depletion" type="Button" value="<liferay-ui:message key="Inventory_depletion"/>" 
+		   onClick="modalPopup('<liferay-ui:message key="Inventory_depletion" />','<%=depletion%>','');"/>
+	
+	<%}%>
+	<% if(isShowable("bulktransferButton")){%>
+		<input id="bulk-transfer-button" type="Button" class="btn btn-primary" value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BULK_TRANSFER"/>" 
+		   onClick="javascript:modalPopup('<liferay-ui:message key="INVENTORY_REPOSITORY_BULK_TRANSFER" />', '<%= bulkTransferPopupUrl %>', '');"/>	
+	<%}%>
 			
 
 				
