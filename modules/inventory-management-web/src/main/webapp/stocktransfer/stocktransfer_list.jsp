@@ -1,14 +1,5 @@
 
-
-
-
-
-
-<%@ include file="../init.jsp"%>
-
-
-
-
+<jsp:directive.include file="../init.jsp" />
 
 <script type="text/javascript">
 var transferTypeMap = new Map();
@@ -25,11 +16,10 @@ var transferTypeMap = new Map();
 	String serviceProviderName=PropsUtil.get("ServiceProviderName");
 	PortletURL sendStockNoteMail = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	sendStockNoteMail.setParameter("CMD", "sendStockNoteMail");
-	sendStockNoteMail.setParameter("mvcPath", strutsPath);
 	
 	Map<String, String> transferTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "StockTransferType");
-	Set<Entry<String,String>> transferTypeSet = transferTypeMap.entrySet();
-	for(Entry<String,String> entry:transferTypeSet){
+	Set<Map.Entry<String,String>> transferTypeSet = transferTypeMap.entrySet();
+	for(Map.Entry<String,String> entry:transferTypeSet){
 	%>
 		transferTypeMap.set('<%=HtmlUtil.escape(entry.getKey()) %>','<%=HtmlUtil.escape(entry.getValue())%>');
 	<%}
@@ -43,7 +33,6 @@ var transferTypeMap = new Map();
 	    isAffiliate=true;		
 	}
 	PortletURL acceptRejectActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	acceptRejectActionURL.setParameter("mvcPath", strutsPath);
 	acceptRejectActionURL.setParameter("CMD", "ACTION"); 
 	
 	Map<String, String> transferStatusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TransferStatus");
@@ -72,18 +61,19 @@ var transferTypeMap = new Map();
 	searchColumns+="[d]table.STOCKTRANSFERNOTES.CREATIONTIME";
 	
 	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", strutsPath);
+	affListURL.setParameter("mvcPath", "/stocktransfer/affiliates_popup.jsp");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);	
 	affListURL.setParameter("affiliateDisplayELE", "#transferFromAffiliates");
 	
 	PortletURL affListURL2 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL2.setParameter("mvcPath", strutsPath);
+	affListURL2.setParameter("mvcPath", "/stocktransfer/affiliates_popup.jsp");
 	affListURL2.setParameter("CMD", "affiliateList");	
 	affListURL2.setWindowState(LiferayWindowState.POP_UP);	
 	affListURL2.setParameter("affiliateDisplayELE", "#transferTo");
 %>
 </script>
+
 
 <alepo-datatable:datatable tableIdentifier="oTableStockTransferNotes"  
   datatableColumns="
@@ -100,7 +90,7 @@ var transferTypeMap = new Map();
     download,
     sendMail,
 	table.STOCKTRANSFERNOTES.STATUS,
-	details"
+	null"
 	searchColumns="<%=searchColumns%>"
 	queryId="STOCKTRANSFERNOTES.LIST"   
 	pushVariables="<%=pushVariables%>"
@@ -108,9 +98,7 @@ var transferTypeMap = new Map();
 	aaSorting='[[5, "desc" ]]'
 	languageKeyPrefix="STOCKTRANSFERNOTES"
 	entityClass="<%=StockTransferNotes.class.getName()%>"
-	  processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	  addMvcPath=""
-	  updateMvcPath=""
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addVisible="false"
 	deleteVisible="false"
 	hidddenColumnsIndex="1,3,4">
@@ -120,43 +108,56 @@ var transferTypeMap = new Map();
   </fnrender>
 	
 	   <searchFieldHTML columnName="table.StockTransferNotes.TRANSFERFROM">
-	   <select id="transferFromAffiliateCheck"  style="display:none;">
-					 <option value="in">In</option>
-		</select>
-		 <input class="search" readonly="readonly" id="transferFromAffiliates" type="text" value="" name="table.StockTransferNotes.TRANSFERFROM"   searchcondition="transferFromAffiliateCheck" />
-		<input id="affiliate-TRANSFERFROM-search" class="search-button" type="button" value="&nbsp;" onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>');"/>									
+	   <div class="input-group">
+			<select id="transferFromAffiliateCheck"  style="display:none;">
+						<option value="in">In</option>
+			</select>
+			<input class="search width80 inp-bdr-0" readonly="readonly" id="transferFromAffiliates" type="text" value="" name="table.StockTransferNotes.TRANSFERFROM"   searchcondition="transferFromAffiliateCheck" />
+			<button id="affiliate-TRANSFERFROM-search" type="button" value="&nbsp;" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700, 600);" class="btn btn-outline-primary mt-1">
+				<i class="fa-solid fa-magnifying-glass"></i>
+			</button>
+		</div>									
 	 </searchFieldHTML>
   
    	<searchFieldHTML columnName="table.StockTransferNotes.STATUS">
-				<select id="statusCheck"  style="display:none;">
-					 <option value="in">In</option>
-				</select>
-		<select class="search" multiple="multiple" name="table.StockTransferNotes.STATUS" searchcondition="statusCheck" style="max-width:256px;width:150px;">
-		 <%
-		  for (Entry<String, String> entry : transferStatusMap.entrySet()) {				
-              %>
-			<option value="<%=entry.getKey()%>"><%=entry.getValue()%></option>
-			<%	}
-			%>
-		</select>		
+		<select id="statusCheck"  style="display:none;">
+			<option value="in">In</option>
+		</select>
+		<div class="form-group search-field-group input-group ">
+				<select class="search" multiple="multiple" name="table.StockTransferNotes.STATUS" searchcondition="statusCheck">
+				<%
+				for (Map.Entry<String, String> entry : transferStatusMap.entrySet()) {				
+					%>
+					<option value="<%=entry.getKey()%>"><%=entry.getValue()%></option>
+					<%	}
+					%>
+				</select> 
+		</div> 		
 	</searchFieldHTML>
 
 	   <searchFieldHTML columnName="table.StockTransferNotes.TRANSFERTO">
-	   <select id="transferToAffiliate"  style="display:none;">
-					 <option value="in">In</option>
-		</select>
-		<input class="search" readonly="readonly" id="transferTo" type="text" value="" searchcondition="transferToAffiliate" name="table.StockTransferNotes.TRANSFERTO"/>		
-		<input id="affiliate-TRANSFERTO-search" class="search-button" type="button" value="&nbsp;" onclick="javascript:modalPopup('Select Affiliate','<%=affListURL2%>');"/>		
+	   <div class="input-group">
+			<select id="transferToAffiliate"  style="display:none;">
+				<option value="in">In</option>
+			</select>
+			<input class="search width80 inp-bdr-0" readonly="readonly" id="transferTo" type="text" value="" searchcondition="transferToAffiliate" name="table.StockTransferNotes.TRANSFERTO"/>		
+			<button id="affiliate-TRANSFERTO-search" type="button" value="&nbsp;" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL2%>',700, 600);" class="btn btn-outline-primary mt-1">
+				<i class="fa-solid fa-magnifying-glass"></i>
+			</button>
+		</div>	
 	  </searchFieldHTML>
 
 
-  <fnrender columnIndex="11">
+  <fnrender columnIndex="10">
     return "<a href='javascript:;;' onclick=openTransferNotePopUp('"+row['NOTEINDEX']+"',this);><liferay-ui:message key="VIEW_DOWNLOAD" /></a>";
   </fnrender>
-  <fnrender columnIndex="12">
+  <fnrender columnIndex="11">
     return "<a href='javascript:;;' onclick=sendStockNoteMail('"+row['NOTEINDEX']+"',this);><liferay-ui:message key="SEND_MAIL" /></a>";
   </fnrender>
-  <fnrender columnIndex="13">
+  <fnrender columnIndex="12">
+    return getTransferStatus(row['STATUS']);
+  </fnrender>
+  <fnrender columnIndex="0">
     var disabled='disabled';
     if('<%=isAffiliate %>'=='true'){
       if(row['TRANSFERTO']=='<%=affiliateName %>'){
@@ -192,7 +193,7 @@ var transferTypeMap = new Map();
 		      <label class="delete-button" style="display:none;padding-left: 0px !important;background: none !important"><liferay-ui:message key="INV_STATUS"  /></label>
 		      <select id="destInventoryStatus" class="delete-button" style="display:none;padding-left: 0px !important;background: none !important">
 		      <option value="">None</option>
-			  <%for(Entry<String, String> entrySet : statusList.entrySet()){%>
+			  <%for(Map.Entry<String, String> entrySet : statusList.entrySet()){%>
 		          	<option value="<%=entrySet.getKey()%>"><%=entrySet.getValue()%></option>
 			  <%}%>
     			</select>
@@ -200,11 +201,27 @@ var transferTypeMap = new Map();
     </actionHTML> 
 </alepo-datatable:datatable>
 
-<script type="text/javascript">
- jQuery(document).ready(function(){		
-		$("select[name=table.StockTransferNotes.STATUS]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });	
-   });	
 
+<script type="text/javascript">
+$(document).ready(function() {
+		// Add event listener for opening and closing details
+		$('#oTableStockTransferNotes-table tbody').on('click', 'td.dt-control', function() {
+			var tr = $(this).closest('tr');
+			var row = oTableStockTransferNotes.row(tr);
+
+			if (row.child.isShown()) {
+				// This row is already open - close it
+				row.child.hide();
+				tr.removeClass('shown');
+			} else {
+				// Open this row
+				row.child(getTable(row.data())).show();
+				tr.addClass('shown');
+				loadDataTable(row.data());
+			}
+		});
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });	
+	});
 function openTransferNotePopUp(noteIndex,ele){
 	window.open('<%=generateStockNote%>&noteIndex='+noteIndex+'&userId=<%=user.getScreenName()%>');
 }
@@ -225,13 +242,12 @@ function sendStockNoteMail(noteIndex,ele){
 		{
 			var msgString='';
 			if(data.additional && data.additional.additionalAttributes){
-				msgString+='<span class="response portlet-msg-success">Mail added to queue</span>';	
+				msgString+='Mail added to queue';	
 			}else{
-				msgString+='<span class="response portlet-msg-success">Mail added to queue</span>';
+				msgString+='Mail added to queue';
 			}
-			$("#oTableStockTransferNotes-list").before(msgString);
+			showSuccessAlert('oTableStockTransferNotes-list', msgString, 10000);
 			$(ele).html(downloading);
-			$('.response').fadeOut(10000);
 		},
 		error: function(data)
 		{
@@ -250,7 +266,8 @@ function sendStockNoteMail(noteIndex,ele){
 			//If it is admin , ask for destination status.	
 			  		$('.portlet-msg-error').remove();				  
 				  if($('#destInventoryStatus').val()==''){
-						$("#oTableStockTransferNotes-list").before('<span class="response portlet-msg-error">Please select inventory status to mark!</span>');
+					  	var errmsg='Please select inventory status to mark!';
+						showErrorAlert('oTableStockTransferNotes-list', errmsg);
 						return false;
 				  }
 				  destInventoryStatus=$('#destInventoryStatus').val();
@@ -296,16 +313,16 @@ function sendStockNoteMail(noteIndex,ele){
 				},
 				success: function(data)
 				{
-					var msgString='<span class="response portlet-msg-success"> ';
+					var msgString='';
 					if(data.statusCode==0){
-							msgString +=data.statusText+'</span>';
+							msgString +=data.statusText;
+							showSuccessAlert('oTableStockTransferNotes-list', msgString);
 					}else{
-						msgString ='<span class="response portlet-msg-error">'+data.statusText+'</span>';
+						msgString +=data.statusText;
+						showErrorAlert('oTableStockTransferNotes-list', msgString);
 					}					
-					$("#oTableStockTransferNotes-list").before(msgString);
 					$(ele).html(downloading);
 					oTableStockTransferNotes.draw(true);
-					$('.response').fadeOut(10000);
 				},
 				error: function(data)
 				{
@@ -349,23 +366,11 @@ function sendStockNoteMail(noteIndex,ele){
 			return transferStatusMap.get(transferKey);
 		}
  
-	function details(obj, stockTransferIndex) {
-        var nTr = obj.parentNode.parentNode;
-        if (obj.src.match('minus')) {
-            /* This row is already open - close it */
-            obj.src = "/wintersky-theme/images/ase/plus.png";
-            oTableStockTransferNotes.fnClose(nTr);
-            var aData = oTableStockTransferNotes.fnGetData(nTr);
-        } else {
-            obj.src = "/wintersky-theme/images/ase/minus.png";
-            var aData = oTableStockTransferNotes.fnGetData(nTr);
-            oTableStockTransferNotes.fnOpen(nTr, getTable(stockTransferIndex), 'details');
-            loadDataTable(stockTransferIndex);
-        }
-    }
-	function getTable(stockTransferIndex) {
+	
+
+	function getTable(row) {
         var str = "";
-        str = str + "<table id='alepo-transfer-history-table-" + stockTransferIndex + "' class='display' >";
+        str = str + "<table id='alepo-transfer-history-table-" + row['NOTEINDEX'] + "' class='display' >";
         str = str + "<thead>";
         str = str + "	<tr class='portlet-section-header results-header'>";
         str = str + "<th>";
@@ -393,74 +398,77 @@ function sendStockNoteMail(noteIndex,ele){
         str = str + "</table>";
         return str;
     }
-	function loadDataTable(stockTransferIndex) {
-        var oTableChildMbrUsers;
-        var searchColumnsChild = '';
-        var searchValuesChild = '';
-        var searchConditionsChild = '';
-        //code to start data Table
-
-        TableToolsInit.sSwfPath = swfPath;
-        TableToolsInit.oFeatures.bPrint = false;
-        TableToolsInit.oFeatures.bCopy = false;
-        TableToolsInit.oFeatures.bXls = false;
-        oTableChildMbrUsers = jQuery('#alepo-transfer-history-table-' + stockTransferIndex + '').dataTable({
-            "bProcessing": true,
-            "bServerSide": true,
-            "sAjaxSource": serverProcessingPath,
-            "fnServerData": function(sSource, aoData, fnCallback) {
-                aoData.push({
-                    "name": "processorType",
-                    "value": '<%=SQLTableAjaxProcessor.class.getName()%>'
-                }, {
-                    "name": "queryId",
-                    "value": "stockTransferHistory.list"
-                }, {
-                    "name": "appFilter",
-                    "value": 'table.stockTransferHistory.stockTransferid:' + stockTransferIndex
-                }, {
-                    "name": "ADD_NO_SELECT",
-                    "value": "ADD_NO_SELECT"
-                });
-                jQuery.getJSON(sSource, aoData, function(json) {
-                    fnCallback(json);
-                });
-            },
-            "sPaginationType": "full_numbers",
-            "sDom": 'rRt',
-            "iDisplayLength": 1000,
-            "bAutoWidth": false,
-            "aaSorting": [[3, "asc"]],
-            "aoColumnDefs": [{
-                "sName": "table.stockTransferHistory.id",
-                "bVisible": true,
-                "bSortable": false,
-                "aTargets": [0]
-            }, {
-                "sName": "table.stockTransferHistory.stockTransferid",
-                "bVisible": false,
-                "bSortable": false,
-                "aTargets": [1]
-				
-            }, {
-                "sName": "table.stockTransferHistory.status",
-                "bVisible": true,
-                "bSortable": true,
-                "aTargets": [2],
-				"fnRender": function(oObj) {
-                    return getTransferStatus(row[2]);
-                }
-            }, {
-                "sName": "table.stockTransferHistory.transactionDate",
-                "bVisible": true,
-                "bSortable": false,
-                "aTargets": [3]
-            }, {
-                "sName": "table.stockTransferHistory.performedBy",
-                "bVisible": true,
-                "bSortable": false,
-                "aTargets": [4]
-            }]
-        });
-        // code end to populate dataTable
-    }</script>
+	function loadDataTable(row){
+		oTableChildMbrUsers = jQuery('#alepo-transfer-history-table-'+row['NOTEINDEX']).DataTable({
+	        'processing': true,
+	        'serverSide': true,
+	        'colReorder': true,
+	        'pagingType': 'full_numbers',
+	        'dom': '<"alptabletop">r<"alptablewrapper"t>ip<"alptablebottom">',
+	        'autoWidth': false,
+	        'sTaglibTable': 'true',
+	        'ajax': {
+	            'url': '<%=cleanResourceURL.toString()%>',
+	            'type': 'POST',
+	            'data': function(data, callback) {
+	                data['processorType'] = 'com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor';
+	                data['queryId'] = 'stockTransferHistory.list';
+	                data['appFilter'] = 'table.stockTransferHistory.stockTransferid:'+row['NOTEINDEX'];
+	                return data;
+	            }
+	        },
+	        'drawCallback': function(settings) {
+	            var api = this.api();
+	        },
+	        'columnDefs': [{
+	            'targets': 0,
+	            'visible': true,
+	            'orderable': false
+	        },{
+	            'targets': 1,
+	            'visible': false,
+	            'orderable': false
+	        },{
+	            'targets': 2,
+	            'visible': true,
+	            'orderable': true
+	        },{
+	            'targets': 3,
+	            'visible': true,
+	            'orderable': false
+	        },{
+	            'targets': 4,
+	            'visible': true,
+	            'orderable': false
+	        }
+			],
+			'columns': [{
+	            'data': 'id',
+	            'name': 'table.stockTransferHistory.id',
+	            'title': 'mapping_id'
+	        },
+	        {
+	            'data': 'stockTransferid',
+	            'name': 'table.stockTransferHistory.stockTransferid',
+	            'title': 'mapping_stockTransferid'
+	        },
+	        {
+	            'data': 'status',
+	            'name': 'table.stockTransferHistory.status',
+	            'title': 'mapping_status',
+				'render': function (  data, type, row  ) { return getTransferStatus(data); }
+	            
+	        },
+	        {
+	            'data': 'transactionDate',
+	            'name': 'table.stockTransferHistory.transactionDate',
+	            'title': 'mapping_transactionDate',
+	        },
+	        {
+	            'data': 'SERVICEOPTIONNAME',
+	            'name': 'table.stockTransferHistory.performedBy',
+	            'title': 'mapping_performedBy',
+	        }]
+	    });
+	}
+	</script>

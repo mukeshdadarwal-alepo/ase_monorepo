@@ -10,29 +10,28 @@ var displaySelector= ""	;
 var affNames = "";  
 var  affNamesMap ={};
 
-function selectAffiliates()	
-{	   
-  var names=","+$(displaySelector).val();  
-  $("#oTableAffiliates-table input[name=deleteItem]:checked").each(function(i, obj) {
-       var aff = $(this).attr("affiliateName");
-	 if(!names.includes(aff+",") && !names.includes(","+aff))
-	   {
-			names += ","+aff;		                			
-	   }
-	});     
-	 if(names.charAt(0) == ",")	
-	 {
-		names = names.slice(1,names.length);				
-		
-	 }	
-	$(displaySelector).val(names);		
-	$('.ui-dialog-titlebar-close').click();
-}
+function selectAffiliates() {
+    var names = parent.$(`${displaySelector}`).val() || '';
 
+    $("#oTableAffiliates-table input[name=deleteItem]:checked").each(function (i, obj) {
+        var aff = $(this).attr("affiliateName");
+        if (aff !== undefined && !names.includes(aff + ",")) {
+            names += "," + aff;
+        }
+    });
+
+    names = names.replace(/^undefined,/, '');
+	if (names.charAt(0) == ",") {
+        names = names.slice(1, names.length);
+    }
+
+	parent.document.getElementById(displaySelector.substring(1)).value = names;
+	$('.cancel-aff-button').click();	
+}
 
 jQuery(document).ready(function() {	 
 	 displaySelector="<%=displaySelector%>";	 
-	 affNames = $(displaySelector).val();		 
+	 affNames = parent.$(`${displaySelector}`).val();		 
 	 affNames.split(",").map(function(name){
 		 
 		 affNamesMap[name] = name;
@@ -102,11 +101,9 @@ function checkDeleteAll(obj) {
 	languageKeyPrefix="AFFILIATES"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
 	pushVariables="<%=pushVariables%>"
 	hidddenColumnsIndex="2" addVisible="false"  deleteVisible="false" aaSorting="[[2,'asc']]">	
-	<fnrender columnIndex="3"> 	    	    
+	<fnrender columnIndex="0"> 	    	    
 		if(affNamesMap[row['affiliateName']] != undefined){
 		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	
 		}
@@ -120,6 +117,6 @@ function checkDeleteAll(obj) {
 <div class="actions" >
 <hr>
 <br>
-<input type="button" class="cancel-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
+<input type="button" class="cancel-button cancel-aff-button" style="float:right;" value="Cancel" onclick="Liferay.Popup.close(this);" name="popup-close">
 <alepo-core:button id="select-button" class="search-button"  style="float:right;" languageKey="Select"   onclick="selectAffiliates()" />
 </div>

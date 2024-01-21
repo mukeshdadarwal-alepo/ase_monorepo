@@ -16,7 +16,7 @@
     renderURL.setParameter("mvcPath", "/returninventory/return.jsp");
     renderURL.setParameter("CMD", "return");
 	renderURL.setParameter("dispatchOrderItems","replaceDispatchOrderItems");
-    renderURL.setWindowState(LiferayWindowState.POP_UP);
+    renderURL.setWindowState(LiferayWindowState.NORMAL);
 %>
 <style type="text/css">
 

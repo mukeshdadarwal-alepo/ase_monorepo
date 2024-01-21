@@ -22,7 +22,7 @@
 	
 	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement5231");
 	String pNameADD = "dispatchorder_WAR_inventorymanagement5231";
-	PortletURL downloadURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RESOURCE_PHASE);
+	PortletURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadURL.setWindowState(WindowState.NORMAL);
 	downloadURL.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
 	downloadURL.setParameter("CMD", "downloadRefundFile");
