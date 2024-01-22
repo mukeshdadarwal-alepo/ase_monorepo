@@ -158,7 +158,7 @@
     <portlet>
         <portlet-name>dispatchorder</portlet-name>
         <display-name>dispatchorder</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.inventory.web.InventoryReturnAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>

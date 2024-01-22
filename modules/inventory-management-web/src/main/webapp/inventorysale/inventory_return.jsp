@@ -16,7 +16,7 @@
 	
 	PortletURL goToReturnURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	goToReturnURL .setWindowState(WindowState.NORMAL);
-	goToReturnURL .setParameter("mvcPath", "/ase/inventoryreturn_action");
+	goToReturnURL .setParameter("mvcPath", "/inventorysale/inventory_return.jsp");
 	goToReturnURL .setParameter("CMD", "return");
 	goToReturnURL .setParameter("ENTITY", DispatchOrder.class.getName());
 	
@@ -40,8 +40,6 @@ function downloadRecieptForReturn(returnIndex){
 	return false;
 }
 </script>
-<link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
 <script src="<%=ctxPath %>/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
@@ -142,7 +140,7 @@ try{
 						<div  class="panel-body" style="padding-top: 0;">
 								<div class="row nowrap">
 									<div class="col-lg-12 col-md-12 col-xs-12 nowrap text-right">
-										<button id="returnorderbtn" onclick="return returnOrder();"><span>Return</span></button>
+										<button id="returnorderbtn" class="btn btn-outline-primary" onclick="return returnOrder();"><span>Return</span></button>
 									</div>	
 								</div>
 								
