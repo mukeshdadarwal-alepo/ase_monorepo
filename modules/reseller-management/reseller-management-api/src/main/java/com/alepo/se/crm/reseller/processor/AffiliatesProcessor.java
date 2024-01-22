@@ -218,7 +218,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 ctx.setValue("partnerSubType", "");
                 validateSubType = false;
             }
-            Affiliates actualAffiliates = AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(ctx.getStringValue("affiliateIndex")));
+            Affiliates actualAffiliates = AffiliatesLocalServiceUtil.getAffiliates(Long.parseLong(String.valueOf(ctx.getValue("affiliateIndex"))));
             Affiliates affiliates = (Affiliates) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entityClass_));
             UIHelper.copyBean(actualAffiliates, affiliates, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
             if (validateSubType)
