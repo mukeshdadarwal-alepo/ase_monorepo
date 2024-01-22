@@ -400,11 +400,11 @@
 			<div class="col-md-6 pb-2" dependson="firstName">
 				<div class="row">
 					<label>
-                           <alepo-core:message key="FIRSTNAME"  dependson="firstName"/>
+                           <alepo-core:message key="FIRSTNAME"  dependson="firstName"/><font color="red">*</font>
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="systemUserFirstName" name="_<%= pName %>_firstName" value="<%=selectedUser.getFirstName() %>" />
+					<input type="text" id="systemUserFirstName" class="required" name="_<%= pName %>_firstName" value="<%=selectedUser.getFirstName() %>" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -420,17 +420,17 @@
 			<div class="col-md-6 pb-2">
 				<div class="row">
 					<label>
-                        <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/>
+                        <alepo-core:message key="SYSUSERLASTNAME" dependson="lastname"/><font color="red">*</font>
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" type="text"  name="_<%= pName %>_lastName" value="<%=selectedUser.getLastName() %>" />
+					<input type="text" type="text"  class="required" name="_<%= pName %>_lastName" value="<%=selectedUser.getLastName() %>" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
 				<div class="row">
 					<label>
-                        <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/>
+                        <alepo-core:message key="SYSUSERMOBILE" dependson="phoneNumber3"/> <font color="red">*</font>
                     </label>
 				</div>
 				<div class="row">
