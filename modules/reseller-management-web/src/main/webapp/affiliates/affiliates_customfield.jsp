@@ -24,17 +24,13 @@
 		location.href='<%=renderURL.toString()%>';
 	}
 </script>
-<fieldset>
 	
-     <div class="card">
     <form id="alepo-customfields-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
         <input type="hidden" name="<portlet:namespace/>userIndex" value ="<%=affiliates.getUserIndex() %>"/>
-        <div class="alepo-card-body">
-            <div class="taglib-search-iterator row px-4">
+            <div class="taglib-search-iterator">
                 <customfields:customfields entity="Affiliates" recordId="<%=String.valueOf(affiliates.getAffiliateIndex())%>" />
             </div>
 
-        </div>
         <div class="actions alepo-card-footer p-3 mx-2">
             <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliates.getAffiliateIndex() %>" />
             <input type="hidden" name="<portlet:namespace/>firstName" class="firstName"/>
@@ -45,5 +41,3 @@
             <alepo-core:button id="cancel-button" class="back-button" languageKey="CANCEL_BUTTON" onclick="Close()"  />
         </div>
     </form>
-</div>
-</fieldset>

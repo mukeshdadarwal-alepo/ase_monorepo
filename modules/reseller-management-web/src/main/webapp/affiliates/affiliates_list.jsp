@@ -119,7 +119,8 @@ function onSuccessExecute(data){
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="AFFILIATES"
 	entityClass="<%=Affiliates.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	deleteKeyColumnIndex="2"
 	hidddenColumnsIndex="1,2,7,11" addVisible="false" deleteCMD="deleteAffiliates" >
 	
