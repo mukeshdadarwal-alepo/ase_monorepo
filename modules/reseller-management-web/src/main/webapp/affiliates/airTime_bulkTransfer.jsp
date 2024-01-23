@@ -65,7 +65,7 @@ jQuery(document).ready(function() {
 
 	
 function showTemplate(){
-					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>', '<%=templateURL%>&templateName=AirTimeTransfer');
+					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>', '<%=templateURL%>&templateName=AirTimeTransfer',600,700);
 					return false;
 }
 function viewStatusInfo(entityData){	
@@ -81,7 +81,7 @@ function viewStatusInfo(entityData){
 <div class="container-fluid">
     <form id="affiliate-wallet-transferimport-form" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" enctype="multipart/form-data">
                 <alepo-core:div class="row px-4 taglib-search-iterator">
-                    <alepo-core:div class="col-md-6 pb-2">
+                    <alepo-core:div class="col-md-6 pb-2 pt-4">
                         <alepo-core:div class="row pb-2">
                             <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>
                         </alepo-core:div>
@@ -137,7 +137,7 @@ function viewStatusInfo(entityData){
                 <br/>
                 <span id="processing">&nbsp;</span>
                 <div class="actions alepo-card-footer p-3 mx-2">
-                    <input id="bulk-transfer-submit" type="submit" class="submitbutton"
+                    <input id="bulk-transfer-submit" type="submit" class="submitbutton btn btn-primary"
                         value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />">
                         <input id="cancel-button" type="button" class="cancel"
                         value="<liferay-ui:message key="CANCEL"/>" />

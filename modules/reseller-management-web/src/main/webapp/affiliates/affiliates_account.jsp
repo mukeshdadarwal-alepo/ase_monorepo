@@ -383,7 +383,7 @@
                     <%}else{ %>
                     <input type="text"  name="parentAffiliateName" id="parentAffiliateName" value="<%=affiliateH.getAffiliateName()%>" >                        
                     <%}%>
-                    <button id="parent-affiliate-assign" class="btn btn-outline-primary" value="&nbsp;"
+                    <button id="parent-affiliate-assign" type="button" class="btn btn-outline-primary" value="&nbsp;"
                     onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_PARENT_AFFILIATE"/>','<%=parentAffiliateRenderURL%>',700,800);">
 											<i class="fa-solid fa-magnifying-glass"></i>
 										</button>
@@ -394,7 +394,7 @@
                         
                     <%} if(affiliates.getAffiliateIndex() != loggedInAffiliateIndex){ %>
 	                    <span>
-	                        <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="UPDATEHIERARCHY"/>', '<%=updateHierarchyRenderURL %>',600,600);  return false;">
+	                        <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="UPDATEHIERARCHY"/>', '<%=updateHierarchyRenderURL %>',550,600);  return false;">
 	                                <alepo-core:message key="UPDATEHIERARCHY"/>
 	                                </a> 
 	                    </span>
