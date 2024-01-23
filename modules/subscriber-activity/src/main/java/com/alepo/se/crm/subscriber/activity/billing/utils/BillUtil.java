@@ -3,15 +3,14 @@
  */
 package com.alepo.se.crm.subscriber.activity.billing.utils;
 
+import com.alepo.se.administrator.service.TransactionHandlerLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.billing.impl.BillingCommandLineExecutorImpl;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
-import com.liferay.portal.kernel.bean.PortalBeanLocatorUtil;
 import com.liferay.portal.kernel.dao.orm.Session;
-import com.liferay.portal.kernel.dao.orm.SessionFactory;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -26,7 +25,8 @@ import org.apache.commons.lang.StringUtils;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class BillUtil executes billing command line executor impl class to handle operations related to billing. 
+ * The class BillUtil executes billing command line executor impl class to handle
+ * operations related to billing.
  */
 public class BillUtil
 {
@@ -35,7 +35,6 @@ public class BillUtil
     private static Log logger = LogFactoryUtil.getLog(BillingCommandLineExecutorImpl.class);
 
 
-    
     /**
      * Refreshes the object and fetches it from database.
      *
@@ -47,8 +46,7 @@ public class BillUtil
     public List<Object> refreshObject(List<Object> objList, String pkMethodName)
     {
         List<Object> refressObjectList = new ArrayList<Object>();
-        SessionFactory factory = (SessionFactory) PortalBeanLocatorUtil.getBeanLocator().locate("liferaySessionFactory");
-        Session session = factory.openSession();
+        Session session = TransactionHandlerLocalServiceUtil.getSession();
         try
         {
             for (Object obj : objList)
@@ -62,17 +60,6 @@ public class BillUtil
         catch (Exception e)
         {
             logger.error(e);
-        }
-        finally
-        {
-            try
-            {
-                factory.closeSession(session);
-            }
-            catch (Exception e)
-            {
-                logger.error(e);
-            }
         }
         return refressObjectList;
     }
@@ -117,8 +104,7 @@ public class BillUtil
         {
             return;
         }
-        SessionFactory factory = (SessionFactory) PortalBeanLocatorUtil.getBeanLocator().locate("liferaySessionFactory");
-        Session session = factory.openSession();
+        Session session = TransactionHandlerLocalServiceUtil.getSession();
         try
         {
             Subscriber user = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
@@ -139,16 +125,6 @@ public class BillUtil
         catch (Exception e)
         {
             logger.error(e);
-        }
-        finally
-        {
-            try
-            {
-                factory.closeSession(session);
-            }
-            catch (Exception e)
-            {
-            }
         }
     }
 }

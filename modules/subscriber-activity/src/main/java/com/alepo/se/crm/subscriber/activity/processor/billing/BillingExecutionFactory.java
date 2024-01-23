@@ -33,8 +33,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
-import java.util.List;
-import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
 import org.apache.commons.lang.StringUtils;
@@ -77,8 +75,6 @@ public final class BillingExecutionFactory {
     public static final String UNFREEZE_SUBSCRIBER = "unfreezsubscriber";
     /** The instance. */
     private static BillingExecutionFactory instance;
-    /** The listener map. */
-    private Map<String, List<BillingCommandListners>> listenerMap;
     /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     /** The Constant BLOCK SUBSCRIBER SERVICE */
@@ -100,12 +96,8 @@ public final class BillingExecutionFactory {
     /**
      * Instantiates a new billing execution factory.
      *
-     * @param listenerMap the listener map
      */
-    private BillingExecutionFactory(Map<String, List<BillingCommandListners>> listenerMap) {
-        this.listenerMap = listenerMap;
-        BillingExecutionFactory.setInstance(this);
-    }
+    private BillingExecutionFactory() {}
 
     /**
      * Executes billing.
@@ -303,7 +295,6 @@ public final class BillingExecutionFactory {
             throw new AlepoCustomException(ctx.getOperationCode(),
                     SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_NOT_SUPPORTED, command);
         }
-        executePostBillingActions(command, billingExecutionStatus, ctx);
         if (!TEST_USER_BILL.equalsIgnoreCase(command) && !PROFORMA_INVOICE.equalsIgnoreCase(command)) {
             subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
             logger_.debug("Subscriber object after billing call :\n" + subscriber);
@@ -472,23 +463,6 @@ public final class BillingExecutionFactory {
         return postPaymentCtx;
     }
 
-    /**
-     * Executes the post billing actions.
-     *
-     * @param command                the command
-     * @param billingExecutionStatus the billing execution status
-     * @param ctx                    the ctx
-     * @throws AlepoCustomException the alepo custom exception
-     */
-    private void executePostBillingActions(String command, BillingResponse billingExecutionStatus, DelegateContext ctx)
-            throws AlepoCustomException {
-        if (listenerMap.containsKey(command)) {
-            List<BillingCommandListners> listeners = listenerMap.get(command);
-            for (BillingCommandListners listener : listeners) {
-                listener.processAction(command, billingExecutionStatus, ctx);
-            }
-        }
-    }
 
     /**
      * Validates the key.
@@ -519,6 +493,9 @@ public final class BillingExecutionFactory {
      * @return single instance of BillingExecutionFactory
      */
     public static BillingExecutionFactory getInstance() {
+        if (instance == null) {
+            setInstance(new BillingExecutionFactory());
+        }
         return instance;
     }
 
