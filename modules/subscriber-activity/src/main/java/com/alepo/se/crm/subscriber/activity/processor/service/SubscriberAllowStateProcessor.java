@@ -3,18 +3,20 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-import static com.alepo.se.crm.subscriber.activity.constants.SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
@@ -26,7 +28,8 @@ import org.apache.commons.lang.StringUtils;
  * @author alepo
  * 
  */
-public class SubscriberAllowStateProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SubscriberAllowStateProcessor extends RequestProcessorAbstract
 {
 
     /**
@@ -69,7 +72,7 @@ public class SubscriberAllowStateProcessor extends RequestProcessor
             if (subscriber != null)
             {
                 checkSubscriberState(subscriber);
-                response.setStatusKey(operation, KEY_SUCCESS);
+                response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
             }
         }
         catch (PortalException portalException)
@@ -116,7 +119,7 @@ public class SubscriberAllowStateProcessor extends RequestProcessor
         if (flag == false)
         {
             logger_.info("Subscriber in [ " + currentState + " ] state, So this state is not allowed to perform this operaton.");
-            throw new AlepoRollBackException(OPERATION_NOT_ALLOWED_IN_CURRENT_STATE, currentState.toString());
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE, currentState.toString());
         }
     }
 }

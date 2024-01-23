@@ -7,8 +7,10 @@ import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
@@ -22,7 +24,8 @@ import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;
 
 
-public class BonusPointAccrualProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class BonusPointAccrualProcessor extends RequestProcessorAbstract
 {
 
     public BonusPointAccrualProcessor() throws AlepoCustomException

@@ -1,6 +1,5 @@
 package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_TO_FAILED_ADD_SERVICE;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -12,16 +11,21 @@ import com.alepo.se.crm.pc.model.Plan;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.threadlocal.CanceledBankInstancesThreadLocal;
 import com.alepo.se.crm.subscriber.threadlocal.CanceledServiceOptionThreadLocal;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-public class SwitchProductProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SwitchProductProcessor extends RequestProcessorAbstract
 {
 
     public SwitchProductProcessor() throws AlepoCustomException
@@ -84,7 +88,7 @@ public class SwitchProductProcessor extends RequestProcessor
              */
             facade.setSubscriberProductIndexToSrcProduct(ctx);
             CanceledInventoriesThreadLocal.reset();
-            response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
         catch (AlepoRollBackException e)
         {
@@ -131,7 +135,7 @@ public class SwitchProductProcessor extends RequestProcessor
         {
             throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.ERROR_SWITCH_RESTRICTION);
         }
-        response.setStatusKey(operation, KEY_SUCCESS);
+        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         return response;
     }
 }

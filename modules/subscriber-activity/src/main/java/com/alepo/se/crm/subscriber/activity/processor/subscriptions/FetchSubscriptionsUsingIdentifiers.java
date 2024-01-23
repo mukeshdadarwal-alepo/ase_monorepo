@@ -7,14 +7,17 @@ import com.alepo.se.crm.rc.service.SubscriptionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
  * The class FetchSubscriptionsUsingIdentifiers is used to fetch subscriptions using identifiers. 
  *   
  */
-public class FetchSubscriptionsUsingIdentifiers extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class FetchSubscriptionsUsingIdentifiers extends RequestProcessorAbstract
 {
 
     public FetchSubscriptionsUsingIdentifiers() throws AlepoCustomException

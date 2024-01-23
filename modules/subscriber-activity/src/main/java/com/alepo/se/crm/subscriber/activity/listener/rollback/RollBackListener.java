@@ -3,8 +3,8 @@
  */
 package com.alepo.se.crm.subscriber.activity.listener.rollback;
 
-import com.alepo.product.ase.utils.SubscriberIndexer;
 import com.alepo.se.administrator.model.OperationsEvent;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -14,9 +14,11 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * The class RollBackListener receives roll back events. The class that is interested in processing a roll back event implements this interface and
- * the object created with that class is registered with a component using the component's <code>addRollBackListener<code> method. When the roll back
- * event occurs, that object's appropriate method is invoked.
+ * The class RollBackListener receives roll back events. The class that is interested in
+ * processing a roll back event implements this interface and the object created with that
+ * class is registered with a component using the component's
+ * <code>addRollBackListener<code> method. When the roll back event occurs, that object's
+ * appropriate method is invoked.
  * 
  * @see RollBackEvent
  */
@@ -25,7 +27,6 @@ public class RollBackListener implements DelegatePostOperationListener
 
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(RollBackListener.class);
-    SubscriberIndexer subscriberIndexer = new SubscriberIndexer();
 
 
     /**
@@ -54,15 +55,7 @@ public class RollBackListener implements DelegatePostOperationListener
                         if ("addSubscriber".equalsIgnoreCase(operationsEvent.getCommandName()))
                         {
                             long subscriberIndex = (long) ctx.getValue("subscriberIndex");
-                            logger.debug("Deleting lucene index in case of addSubscriber rollback!");
-                            try
-                            {
-                                subscriberIndexer.deleteEntry(subscriberIndex);
-                            }
-                            catch (Exception e)
-                            {
-                                logger.error("Failed to rollback lucene index for subscriberIndex :" + subscriberIndex + " " + e.getMessage());
-                            }
+                            // Removed index removal from lucene search index
                         }
                     }
                 }

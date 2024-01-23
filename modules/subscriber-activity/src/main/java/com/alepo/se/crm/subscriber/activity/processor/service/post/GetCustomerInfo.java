@@ -3,11 +3,13 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 import java.util.Arrays;
 import java.util.Map;
@@ -19,7 +21,8 @@ import java.util.Map;
  * subscriber in string format.
  * 
  */
-public class GetCustomerInfo extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GetCustomerInfo extends RequestProcessorAbstract
 {
 
     /**

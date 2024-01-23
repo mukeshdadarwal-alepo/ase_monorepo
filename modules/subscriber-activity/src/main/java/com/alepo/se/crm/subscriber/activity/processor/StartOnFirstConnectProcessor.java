@@ -6,17 +6,21 @@ package com.alepo.se.crm.subscriber.activity.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class ApproveSubscriberProcessor is used to approve a new subscriber.
  */
-public class StartOnFirstConnectProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class StartOnFirstConnectProcessor extends RequestProcessorAbstract
 {
 
     /**

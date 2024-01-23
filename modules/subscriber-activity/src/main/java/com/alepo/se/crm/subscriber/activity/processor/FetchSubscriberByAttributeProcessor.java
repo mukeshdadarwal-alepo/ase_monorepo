@@ -4,17 +4,20 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
 import java.util.StringTokenizer;
@@ -27,7 +30,8 @@ import org.apache.commons.lang.StringUtils;
  * The class FetchSubscriberProcessor extends a request processor class to fetch the
  * subscriber details.
  */
-public class FetchSubscriberByAttributeProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class FetchSubscriberByAttributeProcessor extends RequestProcessorAbstract
 {
 
     /**
@@ -118,7 +122,7 @@ public class FetchSubscriberByAttributeProcessor extends RequestProcessor
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         try
         {
-            DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(Subscriber.class)
+            DynamicQuery dynamicQuery = SubscriberLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName(attribute).eq(String.valueOf(ctx.getValue(attribute))));
             List<Object> subscriberObjectList = SubscriberLocalServiceUtil.dynamicQuery(dynamicQuery);
             if (subscriberObjectList.size() == 0)
@@ -155,7 +159,7 @@ public class FetchSubscriberByAttributeProcessor extends RequestProcessor
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         try
         {
-            DynamicQuery dynamicQuery = DynamicQueryFactoryUtil.forClass(SubscriberDetail.class)
+            DynamicQuery dynamicQuery = SubscriberDetailLocalServiceUtil.dynamicQuery()
                     .add(PropertyFactoryUtil.forName(attribute).eq(String.valueOf(ctx.getValue(attribute))));
             List<Object> subscriberDetailObjectList = SubscriberDetailLocalServiceUtil.dynamicQuery(dynamicQuery);
             if (subscriberDetailObjectList.size() == 0)

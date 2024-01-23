@@ -3,8 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.listener.rollback;
 
-import com.alepo.cache.CustomEntity;
-import com.alepo.cache.CustomEntityReloader;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
@@ -12,6 +10,7 @@ import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.UserBankLog;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
@@ -25,21 +24,20 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
-import java.util.UUID;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.apache.commons.lang.StringUtils;
@@ -91,8 +89,7 @@ public class RollBackUtil
 
 
     /**
-     * @param ctx 
-     * clears entity cache of the classes present in the operation Event
+     * @param ctx clears entity cache of the classes present in the operation Event
      */
     private void clearEntityCache(DelegateContext ctx)
     {
@@ -106,8 +103,9 @@ public class RollBackUtil
                 {
                     Class returnEntityIMPL = UIHelper.returnEntityIMPL(Class.forName(entityClass));
                     logger.debug("Clearing cache registry for entity : " + returnEntityIMPL.getName());
-                    CustomEntityReloader
-                            .reloadEntitySession(new CustomEntity(returnEntityIMPL.getName(), "Update", UUID.randomUUID().toString(), 0L));
+                    //TODO: resolve the compilation issue with proper impl
+                    //CustomEntityReloader
+                    //        .reloadEntitySession(new CustomEntity(returnEntityIMPL.getName(), "Update", UUID.randomUUID().toString(), 0L));
                 }
                 catch (Exception e)
                 {
@@ -132,7 +130,8 @@ public class RollBackUtil
         if (ctx.containsKey("Old_InventoryRepositoryList") && ctx.containsKey("noteIndex") && ctx.containsKey("delete_deleteStockTransferItemList"))
         {
             List<InventoryRepository> iRepoList = (List<InventoryRepository>) ctx.getValue("Old_InventoryRepositoryList");
-            PortalUtil.runSQL("Delete from StockTransferItems where Noteindex= " + ctx.getStringValue("noteIndex"));
+            //TODO: resolve the compilation issue
+            //PortalUtil.runSQL("Delete from StockTransferItems where Noteindex= " + ctx.getStringValue("noteIndex"));
             logger.info("rollback called rollbackInventoryTransfer");
             for (int i = 0; i < iRepoList.size(); i++)
             {
@@ -172,7 +171,7 @@ public class RollBackUtil
     private void rollbackServiceTransaction(DelegateContext ctx, Long subscriberIndex) throws SystemException, PortalException
     {
         Map<Long, ServicesTransactions> mapOfOldTansactions = (Map) ctx.getValue("rollbackTransaction");
-        DynamicQuery queryToFetchAllUserServiceTransactions = DynamicQueryFactoryUtil.forClass(ServicesTransactions.class)
+        DynamicQuery queryToFetchAllUserServiceTransactions = ServicesTransactionsLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("userIndex").eq(subscriberIndex));
         List<ServicesTransactions> listOfServiceTansaction = (List) ServicesTransactionsLocalServiceUtil
                 .dynamicQuery(queryToFetchAllUserServiceTransactions);
@@ -203,7 +202,7 @@ public class RollBackUtil
     {
         Map<Long, BankInstances> mapofcurrentAssociatedBank = new ConcurrentHashMap<Long, BankInstances>();
         Map<Long, BankInstances> oldBankInstanceMap = (Map) ctx.getValue("rollbackbankInstance");
-        DynamicQuery queyTogetCurrentBank = DynamicQueryFactoryUtil.forClass(BankInstances.class)
+        DynamicQuery queyTogetCurrentBank = BankInstancesLocalServiceUtil.dynamicQuery()
                 .add(RestrictionsFactoryUtil.eq("crmSystemId", String.valueOf(subscriberIndex)))
                 .add(RestrictionsFactoryUtil.isNotNull("associatedServices")).add(RestrictionsFactoryUtil.ne("associatedServices", ""));
         List<BankInstances> currentBankinstance = (List) BankInstancesLocalServiceUtil.dynamicQuery(queyTogetCurrentBank);
@@ -233,11 +232,11 @@ public class RollBackUtil
         /***
          * Getting current bank
          */
-        DynamicQuery queyTogetCurrentBank = DynamicQueryFactoryUtil.forClass(BankInstances.class)
+        DynamicQuery queyTogetCurrentBank = BankInstancesLocalServiceUtil.dynamicQuery()
                 .add(RestrictionsFactoryUtil.eq("crmSystemId", String.valueOf(subscriber.getSubscriberIndex())))
                 .add(RestrictionsFactoryUtil.isNotNull("associatedServices")).add(RestrictionsFactoryUtil.ne("associatedServices", ""))
                 .setProjection(ProjectionFactoryUtil.property("bankInstanceIndex"));
-        DynamicQuery serviceTransactionsBankMappingQuery = DynamicQueryFactoryUtil.forClass(ServiceTransactionsBankMapping.class)
+        DynamicQuery serviceTransactionsBankMappingQuery = ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("bankInstanceIndex").in(queyTogetCurrentBank));
         List<ServiceTransactionsBankMapping> currentServiceTransactionsBankMapping = (List) ServiceTransactionsBankMappingLocalServiceUtil
                 .dynamicQuery(serviceTransactionsBankMappingQuery);
@@ -263,7 +262,7 @@ public class RollBackUtil
     private void rollbackInventoryOperations(DelegateContext ctx, Long subscriberIndex) throws SystemException
     {
         Map<Long, InventoryRepository> oldInventoryMap = (Map) ctx.getValue("rollbackInventoryList");
-        DynamicQuery currentInventoryQuery = DynamicQueryFactoryUtil.forClass(InventoryRepository.class)
+        DynamicQuery currentInventoryQuery = InventoryRepositoryLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("status").eq(1)).add(RestrictionsFactoryUtil.eq("userIndex", subscriberIndex));
         List<InventoryRepository> currentInventoryList = (List) InventoryRepositoryLocalServiceUtil.dynamicQuery(currentInventoryQuery);
         logger.debug("old map of inventory ::" + oldInventoryMap);

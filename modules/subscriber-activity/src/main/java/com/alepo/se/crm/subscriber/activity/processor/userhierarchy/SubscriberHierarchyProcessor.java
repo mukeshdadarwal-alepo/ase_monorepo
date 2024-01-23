@@ -6,6 +6,7 @@ import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberHierarchyException;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.SubscriberHierarchy;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -13,8 +14,10 @@ import com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -32,7 +35,8 @@ import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
 import org.springframework.util.CollectionUtils;
 
-public class SubscriberHierarchyProcessor extends RequestProcessor {
+@Component(service = RequestProcessorAbstract.class)
+public class SubscriberHierarchyProcessor extends RequestProcessorAbstract {
 
 	private final static Log logger = LogFactoryUtil.getLog(SubscriberHierarchyProcessor.class);
 

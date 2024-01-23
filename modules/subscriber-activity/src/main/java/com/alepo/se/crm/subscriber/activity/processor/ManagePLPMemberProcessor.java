@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import com.alepo.product.ase.model.impl.PLPMembersImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.rc.model.PLPMembers;
 import com.alepo.se.crm.rc.service.PLPMembersLocalServiceUtil;
@@ -15,11 +14,14 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ManagePLPMemberProcessor maintains all details associated with the members of a PLP.
+ * The class ManagePLPMemberProcessor maintains all details associated with the members of
+ * a PLP.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class ManagePLPMemberProcessor extends RequestProcessorAbstract
 {
 
@@ -37,7 +39,9 @@ public class ManagePLPMemberProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -89,8 +93,8 @@ public class ManagePLPMemberProcessor extends RequestProcessorAbstract
     {
         try
         {
-            PLPMembers member = (PLPMembers) UIHelper.getObjectByType(ctx.getKeyparamMap(), PLPMembersImpl.class);
-            PLPMembersLocalServiceUtil.updatePLPMembers(member, true);
+            PLPMembers member = (PLPMembers) UIHelper.getObjectByType(ctx.getKeyparamMap(), PLPMembers.class);
+            PLPMembersLocalServiceUtil.updatePLPMembers(member);
         }
         catch (Exception ex)
         {
@@ -103,7 +107,7 @@ public class ManagePLPMemberProcessor extends RequestProcessorAbstract
     {
         try
         {
-            PLPMembers member = (PLPMembers) UIHelper.getObjectByType(ctx.getKeyparamMap(), PLPMembersImpl.class);
+            PLPMembers member = (PLPMembers) UIHelper.getObjectByType(ctx.getKeyparamMap(), PLPMembers.class);
             PLPMembersLocalServiceUtil.deletePLPMembers(member);
         }
         catch (Exception ex)

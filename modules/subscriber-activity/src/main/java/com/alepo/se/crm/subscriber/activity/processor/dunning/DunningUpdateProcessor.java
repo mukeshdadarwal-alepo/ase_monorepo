@@ -3,16 +3,20 @@ package com.alepo.se.crm.subscriber.activity.processor.dunning;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.utils.StringHelper;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.petra.string.StringPool;
 
 import org.apache.axis.utils.StringUtils;
 
 
-public class DunningUpdateProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class DunningUpdateProcessor extends RequestProcessorAbstract
 {
 
     public DunningUpdateProcessor() throws Exception

@@ -8,11 +8,14 @@ import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.model.CreditLineStatement;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.CreditLineStatementLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
@@ -21,7 +24,8 @@ import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
 
 
-public class GetCreditLineProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GetCreditLineProcessor extends RequestProcessorAbstract
 {
 
     public GetCreditLineProcessor() throws AlepoCustomException

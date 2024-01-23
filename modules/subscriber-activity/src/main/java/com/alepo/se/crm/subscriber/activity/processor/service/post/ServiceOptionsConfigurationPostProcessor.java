@@ -18,10 +18,11 @@ import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
@@ -30,7 +31,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
-public class ServiceOptionsConfigurationPostProcessor extends RequestProcessor {
+@Component(service = RequestProcessorAbstract.class)
+public class ServiceOptionsConfigurationPostProcessor extends RequestProcessorAbstract {
 
 	 /**
      * Instantiates a new service options configuration post processor.
@@ -97,7 +99,7 @@ public class ServiceOptionsConfigurationPostProcessor extends RequestProcessor {
 
 					String serviceOptionIndex = GetterUtil.get(tempMap.get("serviceOptionIndex"), "");
 					
-					DynamicQuery feesQuery = DynamicQueryFactoryUtil.forClass(ServiceOptionsFees.class).add(
+					DynamicQuery feesQuery = ServiceOptionsFeesLocalServiceUtil.dynamicQuery().add(
 							PropertyFactoryUtil.forName("serviceOptionIndex").eq(Long.valueOf(serviceOptionIndex)));
 					List<ServiceOptionsFees> allFees = (List) ServiceOptionsFeesLocalServiceUtil
 							.dynamicQuery(feesQuery);

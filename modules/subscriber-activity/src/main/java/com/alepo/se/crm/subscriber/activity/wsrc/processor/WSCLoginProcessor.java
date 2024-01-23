@@ -6,14 +6,16 @@ package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class WSCLoginProcessor extends a request processor class to perform the WSC login operation. 
  */
-public class WSCLoginProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class WSCLoginProcessor extends RequestProcessorAbstract
 {
 
     /**

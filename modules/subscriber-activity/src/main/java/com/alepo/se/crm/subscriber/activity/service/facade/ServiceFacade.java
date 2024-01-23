@@ -3,11 +3,10 @@
  */
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
-import com.alepo.product.ase.model.impl.ServicesTransactionsImpl;
-import com.alepo.product.ase.provisioning.advice.ServiceTxnUpdateProvisioningAdvice;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.DateUtil;
 import com.alepo.se.crm.pc.constants.ServiceOptionType;
 import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
 import com.alepo.se.crm.pc.exception.NoSuchServicesException;
@@ -16,6 +15,7 @@ import com.alepo.se.crm.pc.model.FeesType;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
+import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
 import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
@@ -35,6 +35,7 @@ import com.alepo.se.crm.subscriber.helper.ServiceRequestUtil;
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.pojo.ServiceRequest;
@@ -56,8 +57,11 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.Role;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
@@ -642,7 +646,7 @@ public final class ServiceFacade
                     Map<String, ServiceParameters> serviceParamMap = ServiceParametersLocalServiceUtil.getAllServiceParameter(serviceOption);
                     if (serviceParamMap != null)
                     {
-                        Map<String, Method> servicesTransactionsImplMethodMap = AjaxHelper.getGetterMethods(ServicesTransactionsImpl.class);
+                        Map<String, Method> servicesTransactionsImplMethodMap = AjaxHelper.getGetterMethods(ServicesTransactions.class);
                         for (Map.Entry<String, ServiceParameters> entry : serviceParamMap.entrySet())
                         {
                             String storeValueIn = entry.getValue().getStoreValueIn();
@@ -837,7 +841,7 @@ public final class ServiceFacade
             {
                 List<ServicesTransactions> servicesTransactionList = ServicesTransactionsLocalServiceUtil
                         .getTransactionWithSameServiceAndDifferentServiceOption(subscriber, serviceOptionPurchase.getServiceIndex(),
-                                serviceOptionPurchase.getServiceOptionIndex().intValue(), ctx.getDateStamp(), subscriptionIdentifier);
+                                (int) serviceOptionPurchase.getServiceOptionIndex(), ctx.getDateStamp(), subscriptionIdentifier);
                 StringJoiner canceledServicesTransactionIndex = new StringJoiner(",");
                 String operationName = ctx.getOperationCode();
                 try
@@ -923,7 +927,7 @@ public final class ServiceFacade
         }
         cancelServiceContext.setValue("serviceName", services.getServiceName());
         cancelServiceContext.setValue("serviceOptionName", serviceOption.getServiceOptionName());
-        cancelServiceContext.setValue("serviceTransactionIndex", servicesTransactions.getServiceTransactionIndex().toString());
+        cancelServiceContext.setValue("serviceTransactionIndex", String.valueOf(servicesTransactions.getServiceTransactionIndex()));
         cancelServiceContext.setValue("isPurchaseRequest", "true");
         cancelServiceContext.setValue("purchaseOptionIndex", optionToCancel.getServiceOptionIndex());
         cancelServiceContext.setValue("purchaseOptionName", optionToCancel.getServiceOptionName());
@@ -1479,8 +1483,9 @@ public final class ServiceFacade
                 logger.debug(" servicesTransaction after cloning parameter " + servicesTransactionsClone);
             }
             servicesTransactionsClone.setState(ServiceState.PENDING.getIntValue());
-            ServiceTxnUpdateProvisioningAdvice advice = new ServiceTxnUpdateProvisioningAdvice();
-            advice.serviceTxnUpdateProvisioningAdvice(null, servicesTransactionsClone);
+            // TODO: resolve for pending service
+            // ServiceTxnUpdateProvisioningAdvice advice = new ServiceTxnUpdateProvisioningAdvice();
+            // advice.serviceTxnUpdateProvisioningAdvice(null, servicesTransactionsClone);
             ctx.setValue("skipBilling", "true");
         }
         catch (Throwable e)

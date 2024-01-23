@@ -3,8 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.add;
 
-import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
-import com.alepo.product.ase.model.impl.SubscriberImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -15,21 +13,27 @@ import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryManagementUtil;
 import com.alepo.se.crm.subscriber.enums.SubscriberAccountState;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.model.impl.SubscriberDetailImpl;
+import com.alepo.se.crm.subscriber.model.impl.SubscriberImpl;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashSet;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
+
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -38,7 +42,8 @@ import java.util.stream.Stream;
  * 
  * @author alepo
  */
-public class AddSubscriberProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class AddSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**
@@ -182,7 +187,7 @@ public class AddSubscriberProcessor extends RequestProcessor
             try
             {
                 Subscriber referredSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("referredByUserId"));
-                subscriber.setReferredByUserIndex(referredSubscriber.getSubscriberIndex().intValue());
+                subscriber.setReferredByUserIndex((int)referredSubscriber.getSubscriberIndex());
                 ctx.setValue("referredByUserIndex", referredSubscriber.getSubscriberIndex());
             }
             catch (PortalException | SystemException e)

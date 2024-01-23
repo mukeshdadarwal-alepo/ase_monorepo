@@ -3,14 +3,16 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.subscriber.tags;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -24,7 +26,8 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class UpdateSubscriberProcessor is used to update the subscriber information.
  */
-public class UpdateSubscriberTagsProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class UpdateSubscriberTagsProcessor extends RequestProcessorAbstract
 {
 
     /**
@@ -49,7 +52,7 @@ public class UpdateSubscriberTagsProcessor extends RequestProcessor
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        response.setStatusKey(operation, KEY_SUCCESS);
+        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         try
         {
             String subscriberTags = "";

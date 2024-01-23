@@ -5,11 +5,14 @@ import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceBankFacade;
 import com.alepo.se.crm.subscriber.helper.PostCreditLineUtil;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.pojo.CreditLine;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
 
@@ -18,7 +21,8 @@ import java.util.List;
  * The class PostCreditLineProcessor posts credit line for the given subscriber.
  *   
  */
-public class PostCreditLineProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class PostCreditLineProcessor extends RequestProcessorAbstract
 {
 
     public PostCreditLineProcessor() throws AlepoCustomException

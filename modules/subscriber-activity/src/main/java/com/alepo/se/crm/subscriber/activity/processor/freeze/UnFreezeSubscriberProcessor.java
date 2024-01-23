@@ -9,6 +9,7 @@ import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsExceptio
 import com.alepo.se.crm.provisioning.facade.ExternalAPIMethodCallFacade;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -16,10 +17,12 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
@@ -45,7 +48,8 @@ import org.apache.commons.lang.StringUtils;
  * @author KailasChougule
  *
  */
-public class UnFreezeSubscriberProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class UnFreezeSubscriberProcessor extends RequestProcessorAbstract
 {
 
     private static final int UNFREEZE = 2;
@@ -147,7 +151,10 @@ public class UnFreezeSubscriberProcessor extends RequestProcessor
         {
             logger.error(e);
             response.setStatus(operation, e);
-        }
+        } catch (AlepoCustomException e) {
+        	logger.error(e);
+            response.setStatus(operation, e);
+		}
         return response;
     }
 

@@ -5,7 +5,6 @@ import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -14,6 +13,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -62,7 +62,7 @@ public class RefillAccountFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("ApplicationGateWay");
-            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            restClient = null;// TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             rechargeWithVoucherURL = provisioningTargets.getWebServiceEndPoint() + "/subscriber/";
             rechargeWithOfferURL = provisioningTargets.getWebServiceEndPoint() + "/recharge/offer/";
             // logger_.debug("Detected the configured rest server." +
@@ -197,9 +197,9 @@ public class RefillAccountFacade
     {
         DelegateResponse response = new DelegateResponse();
         logger_.info("rechargeWithOfferURL URLString: " + rechargeWithOfferURL + restClient.getParameter("offerId") + StringPool.FORWARD_SLASH
-                + HttpUtil.encodeURL(restClient.getParameter("subscriberId"), true));
+                + HttpUtil.encodePath(restClient.getParameter("subscriberId")));
         RestResponse restResponse = restClient.post(rechargeWithOfferURL + restClient.getParameter("offerId") + StringPool.FORWARD_SLASH
-                + HttpUtil.encodeURL(restClient.getParameter("subscriberId"), true));
+                + HttpUtil.encodePath(restClient.getParameter("subscriberId")));
         int statusCode = restResponse.getStatusCode();
         logger_.info("statusCode in  executeRefillByOfferID: " + statusCode);
         String statusMessage = StringPool.BLANK;

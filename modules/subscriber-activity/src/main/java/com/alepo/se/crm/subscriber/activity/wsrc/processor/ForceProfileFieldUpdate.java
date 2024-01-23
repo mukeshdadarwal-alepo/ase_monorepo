@@ -5,7 +5,8 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Arrays;
@@ -13,7 +14,8 @@ import java.util.List;
 import java.util.Map;
 
 
-public class ForceProfileFieldUpdate extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ForceProfileFieldUpdate extends RequestProcessorAbstract
 {
 
     public ForceProfileFieldUpdate() throws Exception

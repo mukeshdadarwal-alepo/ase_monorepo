@@ -3,17 +3,20 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_NO_SERVICE_TO_RENEW;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_TO_FAILED_RENEW_SERVICE;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 // TODO: Auto-generated Javadoc
@@ -21,7 +24,8 @@ import com.liferay.portal.kernel.exception.PortalException;
  * The class RenewSubscriberProcessor extends a request processor class to renew the services associated with the subscriber. 
  * 
  */
-public class RenewSubscriberProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class RenewSubscriberProcessor extends RequestProcessorAbstract
 {
 
     // Class name AutoRenewSubscriberService
@@ -58,7 +62,7 @@ public class RenewSubscriberProcessor extends RequestProcessor
                 {
                     ctx.setValue("newObject", ctx.getValue(Subscriber.class.getName()));
                 }
-                response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
             }
             catch (AlepoRollBackException e)
             {

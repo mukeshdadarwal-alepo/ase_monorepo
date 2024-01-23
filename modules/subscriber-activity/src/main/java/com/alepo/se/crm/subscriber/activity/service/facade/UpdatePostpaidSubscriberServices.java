@@ -3,6 +3,7 @@ package com.alepo.se.crm.subscriber.activity.service.facade;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -12,10 +13,11 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -154,7 +156,7 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
     {
         String[] serviceStates = ConfUtil.get("statesEligibleForRenewal", "0,7,8,6").split(StringPool.COMMA);
         Integer[] servicesStatesInt = toIntegerArray(serviceStates);
-        DynamicQuery queryForTransactions = DynamicQueryFactoryUtil.forClass(ServicesTransactions.class)
+        DynamicQuery queryForTransactions = ServicesTransactionsLocalServiceUtil.dynamicQuery()
                 .add(PropertyFactoryUtil.forName("userIndex").eq(this.userIndex)).add(PropertyFactoryUtil.forName("planIndex").eq(this.planIndex))
                 .add(PropertyFactoryUtil.forName("state").in(servicesStatesInt)).add(RestrictionsFactoryUtil
                         .or(PropertyFactoryUtil.forName("endDate").ge(new Date()), PropertyFactoryUtil.forName("endDate").isNull()))

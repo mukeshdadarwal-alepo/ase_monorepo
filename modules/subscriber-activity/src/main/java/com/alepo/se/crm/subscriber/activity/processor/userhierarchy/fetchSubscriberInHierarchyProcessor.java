@@ -13,9 +13,11 @@ import com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -34,7 +36,8 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
-public class fetchSubscriberInHierarchyProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class fetchSubscriberInHierarchyProcessor extends RequestProcessorAbstract
 {
 
     private final static Log logger = LogFactoryUtil.getLog(fetchSubscriberInHierarchyProcessor.class);

@@ -3,10 +3,13 @@ package com.alepo.se.crm.subscriber.activity.processor.bonusPoint;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.voucher.RefillAccountFacade;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
@@ -15,7 +18,8 @@ import com.liferay.portal.kernel.util.GetterUtil;
  * reward points and invokes an API, if success, redeems the subscriber points.
  * 
  */
-public class ValidateAndRedeemOfferProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ValidateAndRedeemOfferProcessor extends RequestProcessorAbstract
 {
 
     public ValidateAndRedeemOfferProcessor() throws AlepoCustomException

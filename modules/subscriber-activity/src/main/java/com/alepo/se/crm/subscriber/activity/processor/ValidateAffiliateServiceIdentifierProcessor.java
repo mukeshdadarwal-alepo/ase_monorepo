@@ -11,11 +11,13 @@ import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
-import com.alepo.se.crm.subscriber.activity.porcessor.inventory.InventoryTransferFacade;
+import com.alepo.se.crm.subscriber.activity.processor.inventory.InventoryTransferFacade;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -29,7 +31,8 @@ import java.util.List;
  * @author kailas.chougule
  *
  */
-public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcessorAbstract
 {
     private final Log logger = LogFactoryUtil.getLog(ValidateAffiliateServiceIdentifierProcessor.class);
 

@@ -5,9 +5,11 @@ package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 import java.util.Arrays;
 import java.util.List;
@@ -17,7 +19,8 @@ import java.util.List;
 /**
  * The class ValidateSubscriberStateProcessor allows to validate the existing subscriber's state.
  */
-public class ValidateSubscriberStateProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ValidateSubscriberStateProcessor extends RequestProcessorAbstract
 {
 
     public ValidateSubscriberStateProcessor(String configurationParam) throws AlepoCustomException

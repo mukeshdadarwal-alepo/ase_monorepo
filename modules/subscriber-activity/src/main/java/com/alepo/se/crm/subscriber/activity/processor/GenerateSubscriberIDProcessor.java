@@ -3,14 +3,13 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_FAILED_TO_GENERATE_SUBSCRIBERID;
-
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
@@ -20,7 +19,8 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class GenerateSubscriberIDProcessor is used to generate the subscriber id.
  */
-public class GenerateSubscriberIDProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class GenerateSubscriberIDProcessor extends RequestProcessorAbstract
 {
 
     /** The check for duplicate. */
@@ -40,8 +40,12 @@ public class GenerateSubscriberIDProcessor extends RequestProcessor
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -62,12 +66,12 @@ public class GenerateSubscriberIDProcessor extends RequestProcessor
         String generateAutoSubscriberId = SubscriberLocalServiceUtil.generateAutoSubscriberId(ConfUtil.get("AutoSubscriberID"), checkForDuplicate);
         if (StringUtils.isNotEmpty(generateAutoSubscriberId))
         {
-            response.setStatusKey(operation, KEY_SUCCESS);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
             response.setValue("AUTO_SUBSCRIBER_ID", generateAutoSubscriberId);
         }
         else
         {
-            response.setStatusKey(operation, KEY_FAILED_TO_GENERATE_SUBSCRIBERID);
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_GENERATE_SUBSCRIBERID);
         }
         return response;
     }

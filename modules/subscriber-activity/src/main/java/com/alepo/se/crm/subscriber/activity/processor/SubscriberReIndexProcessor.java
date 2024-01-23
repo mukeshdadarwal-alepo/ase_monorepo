@@ -5,11 +5,12 @@ package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -18,7 +19,8 @@ import org.apache.commons.lang.StringUtils;
  * @author alepo
  *
  */
-public class SubscriberReIndexProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SubscriberReIndexProcessor extends RequestProcessorAbstract
 {
 
     /**
@@ -51,7 +53,7 @@ public class SubscriberReIndexProcessor extends RequestProcessor
         try
         {
             String[] recIds = primaryKeyIndexes.split(",");
-            SubscriberLocalServiceUtil.reIndex(recIds);
+            //SubscriberLocalServiceUtil.reIndex(recIds);
         }
         catch (SystemException e)
         {

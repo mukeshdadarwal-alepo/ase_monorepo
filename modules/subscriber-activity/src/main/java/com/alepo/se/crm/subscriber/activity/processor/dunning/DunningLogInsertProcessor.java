@@ -5,7 +5,8 @@ import com.alepo.se.crm.subscriber.model.DunningNotificationLogs;
 import com.alepo.se.crm.subscriber.service.DunningNotificationLogsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -16,7 +17,8 @@ import java.text.SimpleDateFormat;
 import java.util.Date;
 
 
-public class DunningLogInsertProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class DunningLogInsertProcessor extends RequestProcessorAbstract
 {
 
     private static Log _log = LogFactoryUtil.getLog(DunningLogInsertProcessor.class);

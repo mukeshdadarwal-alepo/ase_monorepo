@@ -8,6 +8,7 @@ import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.UserBankLog;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
@@ -16,10 +17,11 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.UserBankLogLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
+
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -77,11 +79,11 @@ public class CloneUserStateUtil
     private Map<Long, ServiceTransactionsBankMapping> getBankMappingServiceTxnInstance(Subscriber subscriber) throws SystemException
     {
         Map<Long, ServiceTransactionsBankMapping> mapOfServiceTxnBank = new HashMap<Long, ServiceTransactionsBankMapping>();
-        DynamicQuery queyTogetCurrentBank = DynamicQueryFactoryUtil.forClass(BankInstances.class)
+        DynamicQuery queyTogetCurrentBank = BankInstancesLocalServiceUtil.dynamicQuery()
                 .add(RestrictionsFactoryUtil.eq("crmSystemId", String.valueOf(subscriber.getSubscriberIndex())))
                 .add(RestrictionsFactoryUtil.isNotNull("associatedServices")).add(RestrictionsFactoryUtil.ne("associatedServices", ""))
                 .setProjection(ProjectionFactoryUtil.property("bankInstanceIndex"));
-        DynamicQuery serviceTransactionsBankMappingQuery = DynamicQueryFactoryUtil.forClass(ServiceTransactionsBankMapping.class).add(
+        DynamicQuery serviceTransactionsBankMappingQuery = ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery().add(
                 PropertyFactoryUtil.forName("bankInstanceIndex").in(queyTogetCurrentBank));
         List<ServiceTransactionsBankMapping> serviceTransactionsBankMappingList = (List) ServiceTransactionsBankMappingLocalServiceUtil
                 .dynamicQuery(serviceTransactionsBankMappingQuery);
@@ -124,7 +126,7 @@ public class CloneUserStateUtil
     private Object getMapOfInventoryList(Subscriber subscriber) throws SystemException
     {
         Map<Long, InventoryRepository> mapOfOldInventory = new HashMap<Long, InventoryRepository>();
-        DynamicQuery oldInventoryQuery = DynamicQueryFactoryUtil.forClass(InventoryRepository.class).add(PropertyFactoryUtil.forName("status").eq(1))
+        DynamicQuery oldInventoryQuery = InventoryRepositoryLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("status").eq(1))
                 .add(RestrictionsFactoryUtil.eq("userIndex", subscriber.getSubscriberIndex()));
         List<InventoryRepository> oldinventoryList = (List) InventoryRepositoryLocalServiceUtil.dynamicQuery(oldInventoryQuery);
         for (InventoryRepository invRep : oldinventoryList)
@@ -146,7 +148,7 @@ public class CloneUserStateUtil
     private Map<Long, ServicesTransactions> getMapOfServiceTransaction(Subscriber subscriber) throws SystemException
     {
         Map<Long, ServicesTransactions> rollbackTransaction = new HashMap<Long, ServicesTransactions>();
-        DynamicQuery queryToFecthTansactionsbeforeSwitchProduct = DynamicQueryFactoryUtil.forClass(ServicesTransactions.class).add(
+        DynamicQuery queryToFecthTansactionsbeforeSwitchProduct = ServicesTransactionsLocalServiceUtil.dynamicQuery().add(
                 PropertyFactoryUtil.forName("userIndex").eq(subscriber.getSubscriberIndex()));
         List<ServicesTransactions> listOfAssoctiatedServiceTansactions = (List) ServicesTransactionsLocalServiceUtil
                 .dynamicQuery(queryToFecthTansactionsbeforeSwitchProduct);
@@ -169,7 +171,7 @@ public class CloneUserStateUtil
     private Map<Long, BankInstances> getRollBackBankInstance(Subscriber subscriber) throws SystemException
     {
         Map<Long, BankInstances> mapOfOldBank = new HashMap<Long, BankInstances>();
-        DynamicQuery bankInstanceQuery = DynamicQueryFactoryUtil.forClass(BankInstances.class)
+        DynamicQuery bankInstanceQuery = BankInstancesLocalServiceUtil.dynamicQuery()
                 .add(RestrictionsFactoryUtil.eq("crmSystemId", String.valueOf(subscriber.getSubscriberIndex())))
                 .add(RestrictionsFactoryUtil.isNotNull("associatedServices")).add(RestrictionsFactoryUtil.ne("associatedServices", ""));
         List<BankInstances> bankInstanceList = (List) BankInstancesLocalServiceUtil.dynamicQuery(bankInstanceQuery);

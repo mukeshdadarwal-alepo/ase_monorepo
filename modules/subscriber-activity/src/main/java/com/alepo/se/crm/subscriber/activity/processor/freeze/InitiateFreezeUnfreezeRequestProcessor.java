@@ -3,23 +3,25 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 
-import com.alepo.product.ase.model.impl.FreezeRequestsImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -35,7 +37,8 @@ import org.apache.commons.lang.time.DateUtils;
  * 
  * @author KailasChougule
  */
-public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbstract
 {
 
     private static final int PENDING = 0;
@@ -77,7 +80,7 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessor
         boolean isFreezeSubscriber = ctx.getOperationCode().equalsIgnoreCase("FreezeSubscriber");
         boolean isUnFreezeSubscriber = ctx.getOperationCode().equalsIgnoreCase("UnfreezeSubscriber");
         DelegateResponse response = getNewResponseObject();
-        response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         try
         {
@@ -193,7 +196,7 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessor
         FreezeRequests requestImplObj = null;
         try
         {
-            entityImplObj = (FreezeRequests) UIHelper.getObjectByType(ctx.getKeyparamMap(), FreezeRequestsImpl.class);
+            entityImplObj = (FreezeRequests) UIHelper.getObjectByType(ctx.getKeyparamMap(), FreezeRequests.class);
             entityImplObj.setFreezeRequestIndex(CounterLocalServiceUtil.increment(FreezeRequests.class.getName()));
             entityImplObj.setFreezeRequestDate(new Date());
             entityImplObj.setStatus(PENDING);

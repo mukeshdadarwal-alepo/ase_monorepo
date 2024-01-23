@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import com.alepo.product.ase.model.impl.PaymentsImpl;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -19,8 +18,9 @@ import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.processor.AffiliateAllowedStateUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.activity.porcessor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.activity.processor.affiliate.AffiliateManageBalanceFacade;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -28,10 +28,12 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.LocaleUtil;
@@ -46,7 +48,8 @@ import org.apache.commons.lang.math.NumberUtils;
  * The class ValidateAndDebitAffiliateBalance is used to validate post amount operation
  * and perform the debit operation for an affiliate.
  */
-public class ValidateAndDebitAffiliateBalance extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
 {
 
     boolean paymentReponsible = true;
@@ -143,7 +146,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessor
                     aff.setUserPaymentBalance(GetterUtil.getDouble(df.format(updatedUBP), 0));
                     AffiliatesLocalServiceUtil.updateAffiliates(aff);
                 }
-                logPayments(ctx, affSubscriber.getSubscriberIndex().intValue(), postedAmount);
+                logPayments(ctx, (int)affSubscriber.getSubscriberIndex(), postedAmount);
             }
         }
         catch (AlepoRollBackException e)
@@ -210,7 +213,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessor
         try
         {
             long pKey = CounterLocalServiceUtil.increment(Payments.class.getName());
-            Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), PaymentsImpl.class);
+            Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
             payment.setUserIndex(subscriberIndex);
             payment.setAmount(amountToPost);
             payment.setPaymentInfo2(ctx.getStringValue("invoiceNumber"));

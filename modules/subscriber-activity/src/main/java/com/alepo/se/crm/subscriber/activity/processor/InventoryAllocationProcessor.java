@@ -7,16 +7,19 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class InventoryAllocationProcessor is used to allocate new Inventory to subscriber.
  */
-public class InventoryAllocationProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class InventoryAllocationProcessor extends RequestProcessorAbstract
 {
 
     /**

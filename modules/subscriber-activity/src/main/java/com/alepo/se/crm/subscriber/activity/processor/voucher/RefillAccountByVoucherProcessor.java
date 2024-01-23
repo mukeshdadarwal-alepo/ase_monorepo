@@ -3,14 +3,16 @@ package com.alepo.se.crm.subscriber.activity.processor.voucher;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class RefillAccountByVoucherProcessor is used to refill the subscriber's account by using vouchers.
  */
-public class RefillAccountByVoucherProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class RefillAccountByVoucherProcessor extends RequestProcessorAbstract
 {
 
     /**

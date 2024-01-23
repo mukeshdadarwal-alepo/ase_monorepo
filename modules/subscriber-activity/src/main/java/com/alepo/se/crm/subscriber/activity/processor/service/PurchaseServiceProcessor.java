@@ -3,22 +3,25 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
 import static com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys.KEY_TO_FAILED_ADD_SERVICE;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceFacade;
+import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class AddSubscriberService extends the request processor class to add services to the subscriber's account.
  */
-public class PurchaseServiceProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class PurchaseServiceProcessor extends RequestProcessorAbstract
 {
 
     /**
@@ -46,7 +49,7 @@ public class PurchaseServiceProcessor extends RequestProcessor
         {
             ServiceFacade serviceFacade = ServiceFacade.getInstance(ctx.getOperationCode());
             serviceFacade.purchaseServices(ctx);
-            response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
         catch (AlepoRollBackException e)
         {
@@ -56,7 +59,7 @@ public class PurchaseServiceProcessor extends RequestProcessor
             if (ctx.getOperationCode().equals("addSubscriber") && e.getErrorKey().equals("INVALID_REQUIRED_TOKENS"))
             {
                 ctx.setValue("Message", response.getStatusMessage());
-                response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
             }
         }
         catch (NumberFormatException e)

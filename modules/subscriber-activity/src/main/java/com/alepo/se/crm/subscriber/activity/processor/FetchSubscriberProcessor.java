@@ -6,14 +6,16 @@ package com.alepo.se.crm.subscriber.activity.processor;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
 /**
  * The class FetchSubscriberProcessor extends a request processor class to fetch the subscriber details.  
  */
-public class FetchSubscriberProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class FetchSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**

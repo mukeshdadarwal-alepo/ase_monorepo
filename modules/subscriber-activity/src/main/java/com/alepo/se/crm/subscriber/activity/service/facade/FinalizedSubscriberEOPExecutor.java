@@ -36,7 +36,7 @@ public class FinalizedSubscriberEOPExecutor implements Runnable
     {
         try
         {
-            JSONObject jsonObject = new JSONObject();
+            com.liferay.portal.kernel.json.JSONObject jsonObject = (com.liferay.portal.kernel.json.JSONObject) new JSONObject();
             jsonObject.put("SUBSCRIBERINDEX", string[0]);
             jsonObject.put("transactionId", UUID.randomUUID().toString());
             jsonObject.put("definition", ffmJobDefiniation);

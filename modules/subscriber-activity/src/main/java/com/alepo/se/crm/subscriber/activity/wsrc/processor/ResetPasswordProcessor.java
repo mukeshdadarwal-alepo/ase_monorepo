@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.wsrc.processor;
 
-import com.alepo.product.ase.model.impl.PasswordHistoryImpl;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.security.EncoderAlgo;
@@ -12,13 +11,16 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.activity.processor.password.PasswordHistoryValidateUtil;
 import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
 import com.alepo.se.crm.subscriber.model.PasswordHistory;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.CustomerPasswordPolicyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.PasswordHistoryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.time.LocalDateTime;
@@ -38,7 +40,8 @@ import org.apache.commons.lang.StringUtils;
  * The class ResetPasswordProcessor extends a request processor class to perform the Reset
  * password operation.
  */
-public class ResetPasswordProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ResetPasswordProcessor extends RequestProcessorAbstract
 {
 
     /**
@@ -99,7 +102,7 @@ public class ResetPasswordProcessor extends RequestProcessor
 				boolean presentInPasswordHistory = false;
 				for (int i = 0; i < allowedPasswordSize && i<userPasswordHistoryList.size(); i++) {
 					PasswordHistory passwordHistory = (PasswordHistory) userPasswordHistoryList.get(i);
-					PasswordHistory passwordHistoryiml = new PasswordHistoryImpl();
+					PasswordHistory passwordHistoryiml = PasswordHistoryLocalServiceUtil.createPasswordHistory(0L);
 					String decryptedPassword = passwordHistoryiml.decryptPassword(passwordHistory.getPassword());
 					if (decryptedPassword.equals(password)) {
 						presentInPasswordHistory = true;	

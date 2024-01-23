@@ -2,11 +2,9 @@ package com.alepo.se.crm.subscriber.activity.service.schedulers;
 
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
-import com.alepo.product.ase.model.impl.PaymentsImpl;
-import com.alepo.product.ase.model.impl.SubscriberDetailImpl;
-import com.alepo.product.ase.model.impl.SubscriberImpl;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.billing.model.Payments;
 import com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil;
 import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
@@ -16,6 +14,8 @@ import com.alepo.se.crm.rc.model.BankTypes;
 import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -24,6 +24,7 @@ import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUti
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -99,12 +100,12 @@ public class MauticUpdateSubscriberExecutor implements Runnable {
 		setMauticUpdateUserId("MauticUpdateUserId"); // currently hard-coded
 
 		try {
-			SubscriberImpl subscriber = (SubscriberImpl) SubscriberLocalServiceUtil.getSubscriber(userId);
+			Subscriber subscriber = (Subscriber) SubscriberLocalServiceUtil.getSubscriber(userId);
 
-			SubscriberDetailImpl subscriberDetail = (SubscriberDetailImpl) SubscriberDetailLocalServiceUtil
+			SubscriberDetail subscriberDetail = (SubscriberDetail) SubscriberDetailLocalServiceUtil
 					.getSubscriberDetails(userId);
 
-			PaymentsImpl payment = (PaymentsImpl) PaymentsLocalServiceUtil
+			Payments payment = (Payments) PaymentsLocalServiceUtil
 					.getLastPayment(subscriber.getSubscriberIndex());
 
 			List<ServicesTransactions> servicesTransactions = SubscriberLocalServiceUtil
@@ -193,7 +194,7 @@ public class MauticUpdateSubscriberExecutor implements Runnable {
 						op = m.invoke(subscriberDetail);
 						break;
 					case "PaymentsImpl":
-						if (payment.getPaymentNumber() != null) {
+						if ((Long)payment.getPaymentNumber() != null) {
 							op = m.invoke(payment);
 						}
 						break;
@@ -206,7 +207,7 @@ public class MauticUpdateSubscriberExecutor implements Runnable {
 
 			try {
 				RestResponse restResponse = ffmClient.postFFM(provisioningTarget.getWebServiceEndPoint(),
-						new JSONObject(outputJO.toString()));
+						(com.liferay.portal.kernel.json.JSONObject) new JSONObject(outputJO.toString()));
 				String statusMessage = GetterUtil.getString(restResponse.getStatusMessage(), StringPool.BLANK);
 				logger.info("Status Message :" + statusMessage);
 			} catch (JSONException e) {

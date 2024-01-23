@@ -9,7 +9,8 @@ import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUti
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -19,7 +20,8 @@ import org.apache.commons.lang.StringUtils;
  * The class FetchSubscriberProcessor extends a request processor class to fetch the
  * subscriber details.
  */
-public class ValidateSubscriberExpressPayProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ValidateSubscriberExpressPayProcessor extends RequestProcessorAbstract
 {
 
     /**

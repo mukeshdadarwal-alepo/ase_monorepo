@@ -3,26 +3,29 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor;
 
-import static com.alepo.se.crm.subscriber.activity.constants.BasicErrorCodes.KEY_SUCCESS;
-
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
 
 
 // TODO: Auto-generated Javadoc
 /**
- * The class BlockUnblockSubscriberProcessor is used to block and/or unblock the subscriber's account.
+ * The class BlockUnblockSubscriberProcessor is used to block and/or unblock the
+ * subscriber's account.
  */
-public class BlockUnblockSubscriberProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class BlockUnblockSubscriberProcessor extends RequestProcessorAbstract
 {
 
     /**
@@ -36,8 +39,12 @@ public class BlockUnblockSubscriberProcessor extends RequestProcessor
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -45,7 +52,7 @@ public class BlockUnblockSubscriberProcessor extends RequestProcessor
         boolean isBlockSubscriber = ctx.getOperationCode().equalsIgnoreCase("BlockSubscriber");
         boolean isUnblockSubscriber = ctx.getOperationCode().equalsIgnoreCase("UnBlockSubscriber");
         DelegateResponse response = getNewResponseObject();
-        response.setStatusKey(ctx.getOperationCode(), KEY_SUCCESS);
+        response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         if (subscriber == null)
         {
@@ -64,7 +71,7 @@ public class BlockUnblockSubscriberProcessor extends RequestProcessor
                 SubscriberLocalServiceUtil.unblockSubscriber(subscriber);
                 processChildSubscribers(ctx.getOperationCode(), subscriber);
             }
-            ctx.setValue("newObject",subscriber);
+            ctx.setValue("newObject", subscriber);
         }
         catch (AlepoRollBackException e)
         {
@@ -96,7 +103,7 @@ public class BlockUnblockSubscriberProcessor extends RequestProcessor
     private DelegateResponse processChildSubscribers(String operationCode, Subscriber subscriber) throws SystemException
     {
         DelegateResponse response = getNewResponseObject();
-        response.setStatusKey(operationCode, KEY_SUCCESS);
+        response.setStatusKey(operationCode, SubscriberActivityErrorKeys.KEY_SUCCESS);
         int successCount = 0, failedCount = 0;
         List<SubscriberDetail> childSubscribers = subscriber.fetchChildSubscribersDetails();
         for (SubscriberDetail childSubscriber : childSubscribers)
@@ -117,10 +124,10 @@ public class BlockUnblockSubscriberProcessor extends RequestProcessor
         }
         if (childSubscribers.size() > 0)
         {
-            String message = "Total number of child subscribers : " + childSubscribers.size() + ". Success count : "
-                    + successCount + ". failed Count : " + failedCount;
+            String message = "Total number of child subscribers : " + childSubscribers.size() + ". Success count : " + successCount
+                    + ". failed Count : " + failedCount;
             logger_.info(message);
-            response.setStatusKey(operationCode, KEY_SUCCESS, message);
+            response.setStatusKey(operationCode, SubscriberActivityErrorKeys.KEY_SUCCESS, message);
         }
         return response;
     }
