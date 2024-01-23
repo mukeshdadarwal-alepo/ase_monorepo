@@ -1,21 +1,8 @@
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 
-
-
-
-
-
 <%
-	String strutsPath="/ase/stocktransfer_view";
 	PortletURL generateStockNote = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	generateStockNote.setParameter("CMD", "generateStockTransferNote");
-	generateStockNote.setParameter("mvcPath", strutsPath);
 	
 	StringBuilder pushVariables = new StringBuilder("appFilter=");
 
@@ -64,15 +51,14 @@
   addUpdateWithPopup="false"
   entityClass="<%=StockTransferPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
+	addMvcPath="/stocktransferpolicy/stocktransferpolicy_form.jsp"
+	updateMvcPath="/stocktransferpolicy/stocktransferpolicy_edit.jsp"
   addVisible="true"
   deleteVisible="true"
   deleteKeyColumnIndex="1"
   hidddenColumnsIndex="1,4,5" deleteCMD="deleteStockTransferPolicy">
   <fnrender columnIndex="2"> 
-  return createLink(row['POLICYINDEX'],row['STOCKTRANSFERPOLICYNAME']);
+    return createLink(row['POLICYINDEX'],row['STOCKTRANSFERPOLICYNAME']);
   </fnrender>
-  <actionHTML>
-    </actionHTML> 
+  
 </alepo-datatable:datatable>

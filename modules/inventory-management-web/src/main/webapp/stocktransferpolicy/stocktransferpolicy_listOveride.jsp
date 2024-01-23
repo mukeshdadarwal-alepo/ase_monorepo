@@ -1,18 +1,4 @@
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
 
 <%
 	String strutsPath="/ase/stocktransfer_view";

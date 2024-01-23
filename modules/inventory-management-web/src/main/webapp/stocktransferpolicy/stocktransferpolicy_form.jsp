@@ -1,10 +1,12 @@
-
-
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.pc.model.*"%>
+<%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.reseller.exception.*"%>
+
 <%
 	long affiliateIndex=GetterUtil.getLong((String) request.getParameter("affiliateIndex"), 0);
     String hideInventory = ConfUtil.getInstance().getKeyValue("Misc", "ExcludedInventoryItemsFromSalesPolicy", "admin.conf");
-	Affiliates affiliates=new AffiliatesImpl();
+	Affiliates affiliates=AffiliatesLocalServiceUtil.createAffiliates(0L);
 	try{
 	    affiliates=AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);
 	}catch(NoSuchAffiliatesException e){}
@@ -13,7 +15,7 @@
 	actionURL.setParameter("CMD", "createOrUpdateStockTransferPolicy");
 	
 	
-	StockTransferPolicy stockTransferPolicy=new StockTransferPolicyImpl();
+	StockTransferPolicy stockTransferPolicy=StockTransferPolicyLocalServiceUtil.createStockTransferPolicy(0L);
 	
 	request.setAttribute("stockTransferPolicy",stockTransferPolicy);
 	request.setAttribute("affiliates", affiliates);
@@ -77,7 +79,7 @@
 	</h4>
 	<div class="alepo-card-body">
 	<div class="row px-4 taglib-search-iterator">
-		<alepo-core:div dependson="stockTransferPolicyName" class="col-md-6 pb-2">
+		<alepo-core:div dependson="stockTransferPolicyName" class="col-md-6">
 			<alepo-core:div class="row">
 				<label><alepo-core:message key="PolicyName"></alepo-core:message> <font color="red">*</font></label></label>
 			</alepo-core:div>
@@ -85,36 +87,26 @@
 					<alepo-core:input class="required" id="stockTransferPolicyName" name="stockTransferPolicyName" />
 			</alepo-core:div>
 		</alepo-core:div>
-		<alepo-core:div dependson="allowOutsideHierarchy" class="col-md-6 pb-2">
-				<alepo-core:div class="row">
-					<alepo-core:span class="allowOutsideHierarchy">
-						<label><alepo-core:message key="StockTransferPolicy_allowOutsideHierarchy" dependson="allowOutsideHierarchy"/></label>&nbsp;&nbsp;
-					</alepo-core:span>
-				</alepo-core:div>
-				<alepo-core:div class="row">
-					<alepo-core:check checked="" id="allowOutsideHierarchy" dependson="allowOutsideHierarchy"  name="allowOutsideHierarchy" />
-			  </alepo-core:div>
-			  </alepo-core:div>
-			  <alepo-core:div class="col-md-6 pb-2">
-			  <alepo-core:div class="row">
-					<alepo-core:span class="allowExternalToInternalTransfers">
-						<label><alepo-core:message key="StockTransferPolicy_allowExternalToInternalTransfers" dependson="allowExternalToInternalTransfers"/></label>&nbsp;&nbsp;
-					</alepo-core:span>
-				</alepo-core:div>
-				<alepo-core:div class="row">
-					<alepo-core:check checked="" id="allowExternalToInternalTransfers" dependson="allowExternalToInternalTransfers"  name="allowExternalToInternalTransfers" />
-			  </alepo-core:div>
-			  </alepo-core:div>
-			  <alepo-core:div class="col-md-6 pb-2">
-			  <alepo-core:div class="row">
-					<alepo-core:span class="allowTransfersUpwardsInHierarchy">
-						<label><alepo-core:message key="StockTransferPolicy_allowTransfersUpwardsInHierarchy" dependson="allowTransfersUpwardsInHierarchy"/></label>&nbsp;&nbsp;
-					</alepo-core:span>
-				</alepo-core:div>
-				<alepo-core:div class="row">
-					<alepo-core:check checked="" id="allowTransfersUpwardsInHierarchy" dependson="allowTransfersUpwardsInHierarchy"  name="allowTransfersUpwardsInHierarchy" />
+		<alepo-core:div dependson="allowOutsideHierarchy" class="col-md-6">
+			  <alepo-core:div class="row pt-4">
+			  		<alepo-core:check checked="" id="allowOutsideHierarchy" dependson="allowOutsideHierarchy"  name="allowOutsideHierarchy" />
+					<label><alepo-core:message key="StockTransferPolicy_allowOutsideHierarchy" dependson="allowOutsideHierarchy"/></label>
 			  </alepo-core:div>
 		</alepo-core:div>
+			  <alepo-core:div class="col-md-6 pb-4">
+			  		<alepo-core:div class="row pt-4">
+			  			<alepo-core:check checked="" id="allowExternalToInternalTransfers" dependson="allowExternalToInternalTransfers"  name="allowExternalToInternalTransfers" />
+						<label><alepo-core:message key="StockTransferPolicy_allowExternalToInternalTransfers" dependson="allowExternalToInternalTransfers"/></label>
+			  		</alepo-core:div>
+			  </alepo-core:div>
+
+			  <alepo-core:div class="col-md-6 pb-4">
+			  		<alepo-core:div class="row pt-4">
+			  			<alepo-core:check checked="" id="allowTransfersUpwardsInHierarchy" dependson="allowTransfersUpwardsInHierarchy"  name="allowTransfersUpwardsInHierarchy" />
+						<label><alepo-core:message key="StockTransferPolicy_allowTransfersUpwardsInHierarchy" dependson="allowTransfersUpwardsInHierarchy"/></label>
+			  		</alepo-core:div>
+			</alepo-core:div>
+
 		<alepo-core:div class="col-md-6 pb-2">
 				<alepo-core:div class="row">
 					<label><liferay-ui:message key="POLICY_DESCRIPTION" /> <font color="red">*</font></label>
@@ -212,7 +204,7 @@
 		                   </tr>
 		               </thead>
 					<%
-						List<InventoryType> inventoryTypeList=InventoryTypeServiceUtil.getAllInventoryType();
+						List<InventoryType> inventoryTypeList=(List) InventoryTypeLocalServiceUtil.dynamicQuery(InventoryTypeLocalServiceUtil.dynamicQuery());
 						for(InventoryType inventoryType:inventoryTypeList){
 						    if(null == hideInventory || null != hideInventory && !hideInventory.equalsIgnoreCase(inventoryType.getInventoryTypeName())){
 						    %>
