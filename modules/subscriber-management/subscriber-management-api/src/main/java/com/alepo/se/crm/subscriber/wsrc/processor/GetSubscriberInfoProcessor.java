@@ -26,8 +26,6 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
-import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -45,19 +43,22 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
+
+
 // TODO: Auto-generated Javadoc
 /**
  * The class GetSubscriberInfoProcessor extends a request processor class which fetches
  * the subscriber information.
  */
-
 @Component(service = RequestProcessorAbstract.class)
 public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
 {
 
-    private final static Log logger = LogFactoryUtil.getLog(GetSubscriberInfoProcessor.class);
+    private final static Log logger_ = LogFactoryUtil.getLog(GetSubscriberInfoProcessor.class);
 
 
     /**
@@ -114,12 +115,18 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             subscriberObjectMap.remove("lockoutCount");
             subscriberObjectMap.remove("lockoutTime");
             subscriberObjectMap.remove("pushNotificationToken");
-            response.getKeyparamMap().putAll(subscriberObjectMap);
+            for (Map.Entry<String, Object> entry : subscriberObjectMap.entrySet())
+            {
+                response.getKeyparamMap().put(entry.getKey(), Optional.ofNullable(entry.getValue()).orElse(""));
+            }
             // For backward compatibility , setting in userIndex & userId
             response.setValue("userId", subscriber.getSubscriberId());
             response.setValue("userIndex", subscriber.getSubscriberIndex());
             SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
-            response.getKeyparamMap().putAll(UIHelper.getObjectPropertiesAsMap(subscriberDetail));
+            for (Map.Entry<String, Object> entry : UIHelper.getObjectPropertiesAsMap(subscriberDetail).entrySet())
+            {
+                response.getKeyparamMap().put(entry.getKey(), Optional.ofNullable(entry.getValue()).orElse(""));
+            }
             response.setValue("userCategory", subscriberDetail.getUserCategoryName());
             response.setValue("timeRemaining", subscriber.fetchDaysToExpire());
             response.setValue("userName", subscriberDetail.getFirstName() + " " + subscriberDetail.getLastName());
