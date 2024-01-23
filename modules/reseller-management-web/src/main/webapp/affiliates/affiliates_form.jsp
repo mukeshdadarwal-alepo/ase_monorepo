@@ -61,7 +61,7 @@
 			systemUserURL = PortletURLFactoryUtil.create(httpRequest ,"affiliates_WAR_resellermanagement", systemUserPLID ,PortletRequest.RENDER_PHASE);
 			systemUserURL.setParameter("p_p_state","pop_up");
 			systemUserURL.setWindowState(LiferayWindowState.POP_UP);
-			systemUserURL.setParameter("mvcPath","/agentdetails/view.jsp");
+			systemUserURL.setParameter("mvcPath", "/agentdetails/agentdetails_list.jsp");
 			systemUserURL.setParameter("ENTITY",SystemUserExtended.class.getName());
 			systemUserURL.setParameter("CMD","u_view");
 			systemUserURL.setParameter("displayActive", String.valueOf(true));
