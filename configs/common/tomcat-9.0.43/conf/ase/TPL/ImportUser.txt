@@ -1,2 +1,0 @@
-@userId@|@encryptedPassword@|@groupname@
-Jack|password22|Deafult

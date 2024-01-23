@@ -35,7 +35,7 @@ if [ -z "$WORKSPACE" ];then
         echo "Exiting .... Please set WORKSPACE env variable"
         exit 0
 fi
-TOMCAT_VERSION=tomcat-9.0.43
+TOMCAT_VERSION=tomcat-9.0.80
 #WORKSPACE="/home/alepo/workspace/ase"
 echo "WORKSPACE : $WORKSPACE "
 MODULES="$WORKSPACE/modules"

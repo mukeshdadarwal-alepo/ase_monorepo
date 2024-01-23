@@ -48,6 +48,12 @@ my-project $ blade gw distBundleTar
 my-project $ blade gw distBundleZip
 ```
 
+### Creating multiple bundles
+```
+my-project $ blade gw distBundleTarAll
+my-project $ blade gw distBundleZipAll
+```
+
 ### Creating a docker image
 ```
 my-project $ blade gw buildDockerImage
@@ -135,6 +141,10 @@ You can organize environment settings and generate an environment installation
 with those settings. There are five environments: common, dev, docker, local,
 prod, and uat. The default value is `local`.
 
+#### liferay.workspace.bundle.dist.include.metadata
+Set this to true to append metadata for the current environment settings and
+timestamp. The default value is `false`.
+
 #### liferay.workspace.ext.dir
 Set the folder that contains all Ext OSGi modules and Ext plugins. The default
 value is `ext`.
@@ -170,6 +180,10 @@ Set the folder that contains Node.js-style theme projects. The default value is
 #### liferay.workspace.themes.java.build
 Set this to true to build the theme projects using the Liferay Portal Tools
 Theme Builder. The default value is `false`.
+
+#### liferay.workspace.wars.dir
+Set the folder that contains all legacy WAR projects. Set to `*` to search all
+subdirectories. The default value is `modules`.
 
 #### microsoft.translator.subscription.key
 Set the subscription key for Microsoft Translation integration. This is service
@@ -208,29 +222,3 @@ SUCCESS: The successful result is a list of all the artifacts needed to run
 without any resolution errors.
 FAILURE: A failure will indicate missing a requirement. Correct the missing
 requirement and rerun the task.
-
-
-
-
-### Custom gradle tasks for EMS
-distBundle task depends on copyPipelineFile, copyLanguageAndErrorCodeFile, copyDatabase
-
-gradlew sonarqube -Dsonar.login=squ_9e44ee8d7e44da779e586f47a2d04b679c364db2
-gradlew :modules:utils:sonarqube -Dsonar.login=squ_9e44ee8d7e44da779e586f47a2d04b679c364db2
-gradlew :modules:aaaems:sonarqube -Dsonar.login=squ_9e44ee8d7e44da779e586f47a2d04b679c364db2
-#### Following will work incase the quth key is provided in gradale.properties 
-gradlew sonarqube
-
-### Build for environment
-gradlew distBundleTar -Pliferay.workspace.environment=prod
-gradlew distBundleTar -Pliferay.workspace.environment=prod -PskipCheck=true
-
-### Build revision files for customers| its only required for development purpose
-STC_CRM.properties
-gradlew :modules:stcupgrade:crm-artifacts:copyArtifacts -Pliferay.workspace.environment=prod -Pdbvendor=Oracle
-gradlew deploy -PskipCheck=true -Pliferay.workspace.environment=prod -Pdbvendor=Oracle
-
-### For patch 
-gradlew :modules:stcupgrade:crm-artifacts:copyArtifacts -Pliferay.workspace.environment=prod -Pdbvendor=Oracle
-./gradlew distBundle -PskipCheck=true -Pliferay.workspace.environment=prod -Pdbvendor=Oracle
-sh createPatch.sh CRM oracle v12.2.1 v12.2.2
