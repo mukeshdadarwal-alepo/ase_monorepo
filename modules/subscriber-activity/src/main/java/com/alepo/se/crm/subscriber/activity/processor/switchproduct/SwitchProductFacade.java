@@ -62,66 +62,7 @@ public class SwitchProductFacade
     }
 
 
-    public DelegateResponse createContextToGetCancellableService(DelegateContext ctx)
-    {
-        DelegateResponse response = DelegateResponse.createResponse();
-        try
-        {
-            Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            /**
-             * Converting request to service options
-             */
-            List<ServiceRequest> actualServiceRequestList = getActualServiceRequestList(ctx);
-            ctx.setValue("actualServiceRequestList", actualServiceRequestList);
-            /**
-             * Get current Active ServicesTransactions of the subscriber
-             */
-            List<ServicesTransactions> serviceTransactionsList = ServicesTransactionsLocalServiceUtil
-                    .getActiveServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
-            List<ServicesTransactions> serviceTransactionsNotCancelledList = ServicesTransactionsLocalServiceUtil
-                    .getSubscriberNonCancelServices(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
-            /**
-             * Get services to be called
-             */
-            ctx.setValue("serviceTransactionsToCancel",
-                    getServiceTransactionsToCancel(serviceTransactionsNotCancelledList, actualServiceRequestList));
-            /**
-             * Get carried forward transaction
-             */
-            ctx.setValue("carryForwardServicesTransactions", getServiceTransactionsToCarryForward(serviceTransactionsList, actualServiceRequestList));
-            /**
-             * Get Services to be purchased for subscriber
-             */
-            ctx.setValue("serviceRequestToPurchaseList", getServiceRequestToPurchaseList(serviceTransactionsList, actualServiceRequestList));
-            ctx.setValue("sourceProductIndex", subscriber.getProductIndex());
-            // Setting operation success
-            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
-        }
-        catch (AlepoRollBackException e)
-        {
-            logger_.debug(e);
-            logger_.error(e.getMessage());
-            if (e.getErrorKey().equalsIgnoreCase(ProductCatalogErrorKeys.KEY_SERVICE_OPTION_NOT_ASSOCIATED_WITH_PLAN))
-            {
-                response.setStatusKey(operation, ProductCatalogErrorKeys.KEY_SERVICE_OPTION_NOT_ASSOCIATED_WITH_PLAN);
-                return response;
-            }
-            response.setStatus(new AlepoCustomException(operation, e));
-        }
-        catch (SystemException e)
-        {
-            logger_.debug(e);
-            logger_.error(e.getMessage());
-            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_GET_CANCELLABLE_SERVICE_SWITCH_NOW, e.getMessage());
-        }
-        catch (PortalException e)
-        {
-            logger_.debug(e);
-            logger_.error(e.getMessage());
-            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_GET_CANCELLABLE_SERVICE_SWITCH_NOW, e.getMessage());
-        }
-        return response;
-    }
+    
 
 
     private List<ServiceRequest> getServiceRequestToPurchaseList(List<ServicesTransactions> serviceTransactionsList,
