@@ -105,6 +105,7 @@
 	sortedColumnIndex="1"
 	addVisible="false" 
 	deleteVisible="true" 
+	deleteKeyColumnIndex="1"
 	addUpdateWithPopup="false">	
 	<fnrender columnIndex="2"> 		
 		var CREDITTRANSFERLIMITINDEX = row['CREDITTRANSFERLIMITINDEX'];		
