@@ -238,9 +238,14 @@ function openAirTimePopUp(historyIndex){
 	window.open('<%=generateAirTimeInvoice%>&historyIndex='+historyIndex);
 }
 
-jQuery(document).ready(function(){
-		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true }); 
-   });
+jQuery(document).ready(function() {
+    $("select[multiple]").multiSelect({
+        oneOrMoreSelected: '*',
+        showTooltip: true,
+        selectableHeader: "<div class='custom-header'>Selectable items</div>",
+        selectionHeader: "<div class='custom-header'>Selected items</div>"
+    });
+});   
 </script>
 
 <jsp:include page="airtimeReversals_list.jsp" />

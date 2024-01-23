@@ -125,15 +125,12 @@
 	}
  }
 </script>
-<fieldset> 
-<legend><liferay-ui:message key="USERDOCUMENTS_UPLOAD"/></legend>
+
 <div class="card">
     <form id="alepo-userdocuments-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+        <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="USERDOCUMENTS_UPLOAD"/></h4>
         <div class="alepo-card-body">
             <div class="row px-4 taglib-search-iterator">
-                <alepo-core:div class="col-md-6 pb-2">
-                    <alepo-core:div class="row">
-                        <div class="row px-4 taglib-search-iterator">
                             <alepo-core:div class="col-md-6 pb-2" dependson="affiliateDocumentType">			
                                 <alepo-core:div class="row">
                                     <label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="affiliateDocumentType"/></label>
@@ -153,7 +150,8 @@
                                         %>
                                     </alepo-core:select>
                                 </alepo-core:div>
-                            </alepo-core:div>						
+                            </alepo-core:div>
+                            						
                             <alepo-core:div class="col-md-6 pb-2" dependson="affiliateDocument">		
                                 <alepo-core:div class="row">
                                     <label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="affiliateDocument"/></label>
@@ -164,12 +162,14 @@
                                     </alepo-core:select>
                                 </alepo-core:div>
                             </alepo-core:div>
-                            <alepo-core:div class="col-md-6 pb-2" dependson="subscriberIndex">		
-                                <alepo-core:div class="row">
-                                    <label><alepo-core:message key="AFFILIATE_NAME" dependson="subscriberIndex"/></label>
-                                </alepo-core:div>
-                                <alepo-core:div class="row">
-                                    <%if(!isUser360){%>
+                            
+                            <alepo-core:div class="col-md-6 pb-2 px-0" dependson="subscriberIndex">		
+                                <alepo-core:div class="row pt-4">
+                                	<alepo-core:div class="col-md-3 pb-2">
+                                			<label><alepo-core:message key="AFFILIATE_NAME" dependson="subscriberIndex"/></label>
+                                	</alepo-core:div>
+                                	<alepo-core:div class="col-md-6 pb-2">
+                                			<%if(!isUser360){%>
                                     <alepo-core:select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">										
                                         <option value="<%=mainUser.getSubscriberIndex()%>"><%=mainUser.getSubscriberId()%></option>
                                         <%
@@ -186,26 +186,10 @@
                                     <%}else{%>
                                     <label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
                                     <%}%>
+                                	</alepo-core:div>                                  
                                 </alepo-core:div>
                             </alepo-core:div>
-                            <alepo-core:div class="col-md-6 pb-2" dependson="affiliateDataFile">		
-                                <alepo-core:div class="row">
-                                    <label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="affiliateDataFile"/></label>
-                                </alepo-core:div>
-                                <alepo-core:div class="row">
-                                    <input type="file" style="width: 200px;" name="<portlet:namespace/>dataFile" class="documentFile required"/>	
-                                </alepo-core:div>				
-                            </alepo-core:div> 
-                            <alepo-core:div class="col-md-6 pb-2">			
-                                <alepo-core:div class="row" colspan="2">
-                                    <span class="imagefiles"> (Only <%=allowedImageExtensions%> file extensions allowed to upload)</span>
-                                    <span class="allfiles">(Only <%=allowedFileExtensions%> file extensions allowed to upload) </span>									
-                                </alepo-core:div>
-                            </alepo-core:div>
-                        </div>
-                    </alepo-core:div>
-                    <alepo-core:div class="row" valign="top">
-                        <div class="row px-4 taglib-search-iterator">
+                            
                             <alepo-core:div class="col-md-6 pb-2" dependson="affiliateVerificationStatus">
                                 <alepo-core:div class="row">
                                     <label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="affiliateVerificationStatus"/></label>
@@ -234,12 +218,21 @@
                                     <alepo-core:textarea name="description" id="description" maxchars="250"	class=""></alepo-core:textarea>	
                                 </alepo-core:div>
                             </alepo-core:div>
-                        </div>					
-                    </alepo-core:div>
-                </alepo-core:div>
+                            
+                            <alepo-core:div class="col-md-6 pb-2" dependson="affiliateDataFile">		
+                                <alepo-core:div class="row">
+                                    <label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="affiliateDataFile"/></label>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">
+                                    <input type="file" name="<portlet:namespace/>dataFile" class="documentFile required"/>	
+                                </alepo-core:div>	
+                                <alepo-core:div class="row">
+                                    <span class="imagefiles"> (Only <%=allowedImageExtensions%> file extensions allowed to upload)</span>
+                                    <span class="allfiles">(Only <%=allowedFileExtensions%> file extensions allowed to upload) </span>									
+                                </alepo-core:div>			
+                            </alepo-core:div> 
             </div>					
-            <hr/>
-            <br/>
+
         </div>
         <div class="actions alepo-card-footer p-3 mx-2">
             <alepo-core:submit  id="save-button" languageKey="SAVE" dependson="save"/>
@@ -248,4 +241,3 @@
         </div>
     </form>
 </div>
-</fieldset>
