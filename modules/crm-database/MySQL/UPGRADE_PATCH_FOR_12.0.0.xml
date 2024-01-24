@@ -163,5 +163,35 @@
     </changeSet>
     <changeSet author='ratnesh.sachan' id='24January2024_20:15:00_tag'>
         <tagDatabase tag='12.0.0_24January2024_20:15:00' />
-    </changeSet> 	
+    </changeSet> 
+<changeSet author='ratnesh.sachan' id='24January2024_21:15:00'>
+        <comment>CRMUP-761 : updating eventtype package names</comment>
+        <sql>
+            <![CDATA[
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.EmailNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.EmailNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.SMSNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.SMSNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.CustomNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.CustomNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.PushNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.PushNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.notification.processors.impl.WhatsAppNotificationProcessor' where CLASSNAME='com.alepo.notification.processors.impl.WhatsAppNotificationProcessor';
+				update eventtype set CLASSNAME='com.alepo.se.crm.subscriber.processor.InAppNotificationProcessor' where CLASSNAME='com.alepo.delegate.processor.subscriber.InAppNotificationProcessor';
+
+				]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.EmailNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.EmailNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.SMSNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.SMSNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.CustomNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.CustomNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.PushNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.PushNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.notification.processors.impl.WhatsAppNotificationProcessor' where CLASSNAME='com.alepo.se.notification.processors.impl.WhatsAppNotificationProcessor';
+					update eventtype set CLASSNAME='com.alepo.delegate.processor.subscriber.InAppNotificationProcessor' where CLASSNAME='com.alepo.se.crm.subscriber.processor.InAppNotificationProcessor';
+
+					]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='24January2024_21:15:00_tag'>
+        <tagDatabase tag='12.0.0_24January2024_21:15:00' />
+    </changeSet> 		
 </databaseChangeLog>
