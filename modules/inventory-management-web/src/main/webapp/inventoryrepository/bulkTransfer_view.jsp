@@ -18,30 +18,22 @@ long timeStamp=new Date().getTime();
 </script>
 <script type="text/javascript">
 	jQuery(document).ready(function(){
-		loadTabs("alepo-tabs");
-			
+		loadTabs("alepo-liferay-tabs");
+
 	});
 </script>
 
 <alepo-core:div  id="alepo-liferay-tabs">
 		<liferay-ui:tabs names="SHOW_ADVANCED_TRANFER_OPTIONS,File_Based_Transfer"   refresh="false" >
 			<liferay-ui:section>
-				<alepo-core:div class="card">
-				<alepo-core:div class="card-body">
 					<alepo-core:div class="container-fluid px-4">
 						<jsp:include page="/inventoryrepository/quantityBasedTransfer.jsp"/>
 					</alepo-core:div>
-				</alepo-core:div>
-				</alepo-core:div>
 			</liferay-ui:section>
 			<liferay-ui:section>
-				<alepo-core:div class="card">
-				<alepo-core:div class="card-body">
 					<alepo-core:div class="container-fluid px-4">
 						<jsp:include page="/inventoryrepository/inventorybulktransfer_form.jsp"/>
 					</alepo-core:div>
-				</alepo-core:div>
-				</alepo-core:div>
 			</liferay-ui:section>
 		</liferay-ui:tabs>
 	</alepo-core:div>

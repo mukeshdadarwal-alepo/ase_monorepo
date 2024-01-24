@@ -57,7 +57,7 @@ function transferInventory(url,plns)
 	};
 	var isAutoAcceptString='';
 	var isDifferentAutoAccept = false;
-	var items = document.getElementsByName(plns+"deleteItem");
+	var items = document.getElementsByName("deleteItem");
 	for (var i = 0; i < items.length; i++) 
 	{
 		if (items[i].checked) 
@@ -73,6 +73,7 @@ function transferInventory(url,plns)
 			{
 
 				data['deleteItem'].push(array[0]);
+				url = url.replace("deleteItemVal",array[0]);
 			} 
 			else 
 			{
@@ -118,14 +119,17 @@ function transferInventory(url,plns)
 		return false;
 	}
 	data['origAffiliateName'].push(affiliateIndexArray);
-	// url = url.replace("origAffiliateNameVal",affiliateIndexArray);
+	console.log(JSON.stringify(data));
+	url = url.replace("origAffiliateNameVal",affiliateIndexArray);
+	
 	url = url + "&isDifferentAutoAccept=" + isDifferentAutoAccept;
+	console.log(url);
 	modalPopup('Transfer Inventory', url, '500','500');
 }
 function checkAllInventory(obj) 
 {
 	
-	var items = document.getElementsByName(portletNamespace+"deleteItem");
+	var items = document.getElementsByName("deleteItem");
 		for (var i=0; i<items.length && !items[i].disabled; i++) {
 			items[i].checked = obj.checked;
 		}
@@ -134,7 +138,7 @@ function checkAllInventory(obj)
 
 function checkDeleteAllInventory() {
 	
-		var items = document.getElementsByName(portletNamespace+"deleteItem");
+		var items = document.getElementsByName("deleteItem");
 		checkedCount=0;
 		var inventoryStatus = $("#status").val();
 		
@@ -163,20 +167,20 @@ function checkDeleteAllInventory() {
 		return false;
 	}
 function checkAllRevInventory() {
-	
-		var items = document.getElementsByName(portletNamespace+"deleteItem");
+		var items = document.getElementsByName("deleteItem");
 		
 		size = items.length;
+		console.log("this is the size of checklist",size);
 		if(size == getCheckedCountInventory()) {  
-			document.getElementsByName(portletNamespace+"check")[0].checked = true;
+			document.getElementsByName("check")[0].checked = true;
 			
 		} else {
-			document.getElementsByName(portletNamespace+"check")[0].checked = false;
+			document.getElementsByName("check")[0].checked = false;
 		}
 		checkDeleteAllInventory();
 	}
 	function getCheckedCountInventory() {
-		var items = document.getElementsByName(portletNamespace+"deleteItem");
+		var items = document.getElementsByName("deleteItem");
 		checkedCount = 0;
 		for (var i=0; i< items.length; i++)
 		{
@@ -210,7 +214,7 @@ function confirmDelRecordsInventory(param, url, oTable, resultId)
 				}
 				var postData = {'operationIdentifer':'processMultiple','processParamName':'deleteItem', 'deleteItem' : []};
 				if(confirm(msg)) {
-					var items = document.getElementsByName(portletNamespace+"deleteItem");
+					var items = document.getElementsByName("deleteItem");
 					for (i=0; i< items.length; i++)
 					{
 				        if(items[i].checked)
