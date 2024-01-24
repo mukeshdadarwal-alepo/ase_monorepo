@@ -134,16 +134,24 @@ public class ScriptExecutor
         SoapResponse soapResponse = executeScript(provisioningCommandVO);
         statusCode = soapResponse.getStatusCode();
         statusMessage = soapResponse.getStatusMessage();
+        
         //
         jobName = soapResponse.getKeyparamMap().containsKey("jobName")
                 ? String.valueOf(soapResponse.getKeyparamMap().get("jobName"))
                 : StringPool.BLANK;
-        boolean deleteLogOnSuccess = GetterUtil.getBoolean(provisionConfMap.get("deleteLogOnSuccess"), false);
-        if (statusCode == 0 && deleteLogOnSuccess)
+       
+        if (statusCode == 0)
         {
-            // In case of success no need to keep log
-            ProvisioningLogsLocalServiceUtil.deleteProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
-                    provisioningCommandVO.getDateOfProvisioning().getTime());
+			boolean deleteLogOnSuccess = GetterUtil.getBoolean(provisionConfMap.get("deleteLogOnSuccess"), false);
+			// In case of success no need to keep log
+			if (deleteLogOnSuccess) {
+				ProvisioningLogsLocalServiceUtil.deleteProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
+						provisioningCommandVO.getDateOfProvisioning().getTime());
+			} 
+			else {
+				ProvisioningUtil.updateProvisioningLog(provisioningCommandVO, statusCode, statusMessage, jobName,
+						this.currentDate);
+			}
         }
         else
         {
@@ -155,7 +163,7 @@ public class ScriptExecutor
                 }
                 catch (InterruptedException e)
                 {
-                    e.printStackTrace();
+                    logger.error("Error occured : "+e);
                 }
                 extecuteScriptOrRetry(provisioningCommandVO, statusCode, statusMessage, jobName, ++retryCount, maxRetryCount);
             }
