@@ -1066,7 +1066,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         try
         {
             logger.trace("Column : " + columnName);
-            Object returnValue = MetaDataUtils.convertToColumnType(inputData, columnName, SubscriberModelImpl.class);
+            Object returnValue = MetaDataUtils.convertToColumnType(inputData, columnName, tableName);
             logger.trace("returnValue from " + tableName + "  : " + returnValue);
             Object object = servicesTransaction;
             Method pkMethod = servicesTransactionsImplMethodMap.get(columnName);
