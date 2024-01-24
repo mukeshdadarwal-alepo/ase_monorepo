@@ -67,7 +67,7 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
         RolloverPolicies rolloverpolicy = RolloverPoliciesLocalServiceUtil.findByRolloverPoliciesName(name);
         if (rolloverpolicy != null)
         {
-            if (rolloverpolicy.getRolloverPolicyIndex() != Long.parseLong(ctx.getStringValue("rolloverpolicyindex")))
+            if (!ctx.containsKey("rolloverpolicyindex") || rolloverpolicy.getRolloverPolicyIndex() != Long.parseLong(ctx.getStringValue("rolloverpolicyindex")))
             {
                 delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_DUPLICATE_ROLLOVER_POLICY_NAME);
                 isSuccess = false;
