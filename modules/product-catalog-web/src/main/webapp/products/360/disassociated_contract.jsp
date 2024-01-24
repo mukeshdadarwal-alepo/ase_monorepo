@@ -50,8 +50,11 @@
 		console.log("Call associateContract");
 		var actionContractUrl = "<%=associateContractURL%>";
 		actionContractUrl = actionContractUrl.replace("PLAN_INDEX", planIndex);
-		confirmDelRecords('delmultiple', actionContractUrl, oTableAvailableContract, '', 'Are you sure you want to associate this contract to plan '+ planName +'?','json','associateItem','check'); 
+		confirmDelRecords('delmultiple', actionContractUrl, oTableAvailableContract, '', 'Are you sure you want to associate this contract to plan '+ planName +'?','json','associateItem','check',false,onSuccessCallBackAssociated); 
 		oTablePlanContract.draw(true);
+	}
+	var onSuccessCallBackAssociated = function(data){
+		showSuccessAlert('#oTableAvailableContract','<liferay-ui:message key="associateContract_AssociatePlanWithContract_SUCCESS"/>');
 	}
 </script>
 
