@@ -305,8 +305,8 @@ function renewalPointOnExpiresAfterCycles(){
                </alepo-core:div>
             </alepo-core:div>
             <alepo-core:div class="row px-4 pb-2" dependson="rewardPointsOnRenewal">
-               <alepo-core:div class="col-sm-12 pb-2 text" id="rewardPointsOnRenewalTD1">
-                  <alepo-core:div class="row">
+               <alepo-core:div class="col-sm-12 pb-2 text">
+                  <alepo-core:div class="row" id="rewardPointsOnRenewalTD1">
                      <label style="white-space: nowrap;">
                         <liferay-ui:icon-help message="To disable enter '0', if a non-zero value is entered then points equivalent to that value with be credited on service renewal" />
                         <alepo-core:message key="REWARD_POINT_ON_RENEWAL" dependson="rewardPointsOnRenewal"/>
