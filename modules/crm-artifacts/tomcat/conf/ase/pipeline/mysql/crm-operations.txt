@@ -1893,7 +1893,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.inventory.Reserve
 
 [releaseReservedInventoryItems]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.inventory.ReleaseReservedInventoryItemsProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ReleaseReservedInventoryItemsProcessor@|@
 
 [sendReceipt][This pipeline will be used to send Receipt over an email address]
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendPaymentReceiptParam|EMAIL_SEND_PAYMENT_RECEIPT|true|false
