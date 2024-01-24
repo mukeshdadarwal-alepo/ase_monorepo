@@ -63,9 +63,10 @@ public final class MetaDataUtils
      * @throws IllegalAccessException the illegal access exception
      */
     // This method is being used to get data type of a DB table column.
-    public static String getColumnType(Class entity, String columnName)
+    public static String getColumnType(String tableName, String columnName)
             throws ClassNotFoundException, NoSuchFieldException, IllegalAccessException
     {
+        Class<?> entity = Class.forName("com.alepo.se.crm.subscriber.model.impl." + tableName + "ModelImpl");
         Field tableColumnField = entity.getDeclaredField("TABLE_COLUMNS");
         tableColumnField.setAccessible(true);
         Object[][] rows = (Object[][]) tableColumnField.get(null);
@@ -131,7 +132,7 @@ public final class MetaDataUtils
      * @throws SecurityException the security exception
      * @throws IllegalArgumentException the illegal argument exception
      */
-    public static Object convertToColumnType(Object value, String columnName, Class tableName)
+    public static Object convertToColumnType(Object value, String columnName, String tableName)
             throws ClassNotFoundException, NoSuchFieldException, IllegalAccessException
     {
         if (value != null && !value.toString().equals(""))
