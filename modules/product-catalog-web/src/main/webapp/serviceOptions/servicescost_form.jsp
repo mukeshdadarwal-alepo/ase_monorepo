@@ -105,6 +105,7 @@
 	$("#validityDays,#validityHours").change(function(){		
 		checkDriveAccountVisibility();
 	});
+ });
 	
 
 	function selectCurrency(){
@@ -125,29 +126,6 @@
 		$("#rewardPointsOnRenewalTD1").hide();
 		$("#rewardPointsOnRenewalTD2").hide();
 	};
-
-	$('input.datepicker').datepicker('destroy').datepicker();
-    $('#ui-datepicker-div').remove();
-	$('.datetimepicker').datepicker({
-		dateFormat: '<%= dateFormat %>',
-		changeMonth: true,
-		changeYear: true,
-		showOn: 'button',
-		buttonImage: '${pageContext.request.contextPath}/images/calendar.gif',
-		buttonImageOnly: true,
-		buttonText: 'Select date',
-		showButtonPanel: true,
-		showAnim: 'slideDown',
-		showOtherMonths: true,
-		selectOtherMonths: true,
-		yearRange: "1900:2100",
-		maxDate: new Date(),
-		onClose: function(dateText, inst) {
-			$(this).datepicker('setDate', new Date(inst.selectedYear, inst.selectedMonth, inst.selectedDay));
-		}
-	});
-	
-});
 
 function Close()
 {
@@ -378,13 +356,13 @@ function Close()
 								</alepo-core:div>
 
 								<alepo-core:div class="row px-4 pb-2" dependson="rewardPointsOnRenewal">
-									<alepo-core:div class="col-sm-12 pb-2 text" id="rewardPointsOnRenewalTD1">
-									  	<alepo-core:div class="row">
+									<alepo-core:div class="col-sm-12 pb-2 text">
+									  	<alepo-core:div class="row" id="rewardPointsOnRenewalTD1">
 											<label style="white-space: nowrap;">
 											<liferay-ui:icon-help message="To disable enter '0', if a non-zero value is entered then points equivalent to that value with be credited on service renewal" />
 											<alepo-core:message key="REWARD_POINT_ON_RENEWAL" dependson="rewardPointsOnRenewal"/></label>
 									  	</alepo-core:div>
-								        <alepo-core:div class="row">
+								        <alepo-core:div class="row" id="rewardPointsOnRenewalTD2">
 									     	<alepo-core:input id="rewardPointsOnRenewal" name="rewardPointsOnRenewal" value="0"  size="10" min="0" class="number" />
 										</alepo-core:div>
 									</alepo-core:div>
@@ -429,7 +407,7 @@ function Close()
 									<alepo-core:div class="row px-4" dependson="autoRenew">
 										<alepo-core:div class="col-sm-3 pb-2">
 											<alepo-core:div class="row" >
-												<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew1" class="expiresafterRadio" value="false" onchange="javascript:enableExpiryDays();renewalPointOnAutoRenew();" />
+												<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew1" class="expiresafterRadio" value="false" onchange="javascript:enableExpiryDays();renewalPointOnExpiresAfterCycles();" />
 												<alepo-core:div class="services-radio"><b><alepo-core:message key="SERVICECOST_EXPIRES_AFTER" class="services-radio" /></b></alepo-core:div>
 											</alepo-core:div>
 										</alepo-core:div>
@@ -474,7 +452,7 @@ function Close()
 									<alepo-core:div class="row px-4 pb-2"  dependson="autoRenew">
 										<alepo-core:div class="col-sm-12 pb-2">
 											<alepo-core:div class="row" >
-												<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew1" class="perpetualRadio" value="false" onchange="javascript:enableExpiryDays();renewalPointOnAutoRenew();" />
+												<input type="radio" name="<portlet:namespace/>autoRenew" id="autoRenew1" class="perpetualRadio" value="false" onchange="javascript:enableExpiryDays();renewalPointOnExpiresAfterCycles();" />
 												<alepo-core:div class="services-radio"><b><alepo-core:message key="SERVICECOST_PERPETUAL" /></b></alepo-core:div>
 												<alepo-core:check size="10" name="perpetual" style="display:none" class="perpetual" dependson="perpetual" checked="false" />
 											</alepo-core:div>	
