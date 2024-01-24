@@ -71,5 +71,97 @@
     </changeSet>
     <changeSet author='Ruhi Sharma' id='16January2024_20:15:00_tag'>
         <tagDatabase tag='12.0.0_16January2024_20:15:00' />
-    </changeSet>   
+    </changeSet> 
+	<changeSet author='ratnesh.sachan' id='24January2024_20:15:00'>
+        <comment>CRMUP-970 : regionId has been replaced with region name</comment>
+        <sql>
+            <![CDATA[
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.Subscriber' where entityclass='com.alepo.product.ase.model.Subscriber';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.SubscriberDetail' where entityclass='com.alepo.product.ase.model.SubscriberDetail';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.BankTypes' where entityclass='com.alepo.product.ase.model.BankTypes';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.TieredTariff' where entityclass='com.alepo.product.ase.model.TieredTariff';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.TieredTariffPolicy' where entityclass='com.alepo.product.ase.model.TieredTariffPolicy';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.ServiceParameters' where entityclass='com.alepo.product.ase.model.ServiceParameters';
+				update operationsevent set entityclass='com.alepo.se.crm.inventory.model.InventoryType' where entityclass='com.alepo.product.ase.model.InventoryType';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.Services' where entityclass='com.alepo.product.ase.model.Services';
+				update operationsevent set entityclass='com.alepo.se.crm.provisioning.model.ProvisioningTargets' where entityclass='com.alepo.product.ase.model.ProvisioningTargets';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.FreezeAccountPolicy' where entityclass='com.alepo.product.ase.model.FreezeAccountPolicy';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.DiscountPolicies' where entityclass='com.alepo.product.ase.model.DiscountPolicies';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.CreditTransferPolicy' where entityclass='com.alepo.product.ase.model.CreditTransferPolicy';
+				update operationsevent set entityclass='com.alepo.se.notification.model.Event' where entityclass='com.alepo.product.ase.model.Event';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.PlanServiceOptions' where entityclass='com.alepo.product.ase.model.PlanServiceOptions';
+				update operationsevent set entityclass='com.alepo.se.crm.inventory.model.InventoryRepository' where entityclass='com.alepo.product.ase.model.InventoryRepository';
+				update operationsevent set entityclass='com.alepo.se.crm.inventory.model.StockTransferNotes' where entityclass='com.alepo.product.ase.model.StockTransferNotes';
+				update operationsevent set entityclass='com.alepo.se.crm.reseller.model.Affiliates' where entityclass='com.alepo.product.ase.model.Affiliates';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.BillingPolicy' where entityclass='com.alepo.product.ase.model.BillingPolicy';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.TaxTypes' where entityclass='com.alepo.product.ase.model.TaxTypes';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.CUG' where entityclass='com.alepo.product.ase.model.CUG';
+				update operationsevent set entityclass='com.alepo.se.notification.model.EventType' where entityclass='com.alepo.product.ase.model.EventType';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.Plan' where entityclass='com.alepo.product.ase.model.Plan';
+				update operationsevent set entityclass='com.alepo.se.administrator.model.OperationsEvent' where entityclass='com.alepo.product.ase.model.OperationsEvent';
+				update operationsevent set entityclass='com.alepo.se.crm.pc.model.ServiceOptions' where entityclass='com.alepo.product.ase.model.ServiceOptions';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.BankInstances' where entityclass='com.alepo.product.ase.model.BankInstances';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.UserDocuments' where entityclass='com.alepo.product.ase.model.UserDocuments';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.FreezeRequests' where entityclass='com.alepo.product.ase.model.FreezeRequests';
+				update operationsevent set entityclass='com.alepo.se.crm.rc.model.RatePlan' where entityclass='com.alepo.product.ase.model.RatePlan';
+				update operationsevent set entityclass='com.alepo.se.administrator.model.SqlQuery' where entityclass='com.alepo.product.ase.model.SqlQuery';
+				update operationsevent set entityclass='com.alepo.se.administrator.model.PipelineOperations' where entityclass='com.alepo.product.ase.model.PipelineOperations';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.SubscriberRewardPoint' where entityclass='com.alepo.product.ase.model.SubscriberRewardPoint';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.ServicesTransactions' where entityclass='com.alepo.product.ase.model.ServicesTransactions';
+				update operationsevent set entityclass='com.alepo.se.crm.billing.model.Payments' where entityclass='com.alepo.product.ase.model.Payments';
+				update operationsevent set entityclass='com.alepo.se.crm.reseller.model.AffiliateAllowances' where entityclass='com.alepo.product.ase.model.AffiliateAllowances';
+				update operationsevent set entityclass='com.alepo.se.crm.subscriber.model.RecurringGiftTransfer' where entityclass='com.alepo.product.ase.model.RecurringGiftTransfer';
+				update operationsevent set entityclass='com.alepo.se.crm.inventory.model.AirtimeReversals' where entityclass='com.alepo.product.ase.model.AirtimeReversals';
+				update operationsevent set entityclass='com.alepo.se.crm.tt.model.TroubleTickets' where entityclass='com.alepo.product.ase.model.TroubleTickets';
+				update operationsevent set entityclass='com.alepo.se.crm.tt.model.TicketAttachments' where entityclass='com.alepo.product.ase.model.TicketAttachments';
+				]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update operationsevent set entityclass='com.alepo.product.ase.model.Subscriber' where entityclass='com.alepo.se.crm.subscriber.model.Subscriber';
+					update operationsevent set entityclass='com.alepo.product.ase.model.SubscriberDetail' where entityclass='com.alepo.se.crm.subscriber.model.SubscriberDetail';
+					update operationsevent set entityclass='com.alepo.product.ase.model.BankTypes' where entityclass='com.alepo.se.crm.rc.model.BankTypes';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TieredTariff' where entityclass='com.alepo.se.crm.rc.model.TieredTariff';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TieredTariffPolicy' where entityclass='com.alepo.se.crm.rc.model.TieredTariffPolicy';
+					update operationsevent set entityclass='com.alepo.product.ase.model.ServiceParameters' where entityclass='com.alepo.se.crm.pc.model.ServiceParameters';
+					update operationsevent set entityclass='com.alepo.product.ase.model.InventoryType' where entityclass='com.alepo.se.crm.inventory.model.InventoryType';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Services' where entityclass='com.alepo.se.crm.pc.model.Services';
+					update operationsevent set entityclass='com.alepo.product.ase.model.ProvisioningTargets' where entityclass='com.alepo.se.crm.provisioning.model.ProvisioningTargets';
+					update operationsevent set entityclass='com.alepo.product.ase.model.FreezeAccountPolicy' where entityclass='com.alepo.se.crm.pc.model.FreezeAccountPolicy';
+					update operationsevent set entityclass='com.alepo.product.ase.model.DiscountPolicies' where entityclass='com.alepo.se.crm.pc.model.DiscountPolicies';
+					update operationsevent set entityclass='com.alepo.product.ase.model.CreditTransferPolicy' where entityclass='com.alepo.se.crm.pc.model.CreditTransferPolicy';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Event' where entityclass='com.alepo.se.notification.model.Event';
+					update operationsevent set entityclass='com.alepo.product.ase.model.PlanServiceOptions' where entityclass='com.alepo.se.crm.pc.model.PlanServiceOptions';
+					update operationsevent set entityclass='com.alepo.product.ase.model.InventoryRepository' where entityclass='com.alepo.se.crm.inventory.model.InventoryRepository';
+					update operationsevent set entityclass='com.alepo.product.ase.model.StockTransferNotes' where entityclass='com.alepo.se.crm.inventory.model.StockTransferNotes';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Affiliates' where entityclass='com.alepo.se.crm.reseller.model.Affiliates';
+					update operationsevent set entityclass='com.alepo.product.ase.model.BillingPolicy' where entityclass='com.alepo.se.crm.pc.model.BillingPolicy';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TaxTypes' where entityclass='com.alepo.se.crm.pc.model.TaxTypes';
+					update operationsevent set entityclass='com.alepo.product.ase.model.CUG' where entityclass='com.alepo.se.crm.rc.model.CUG';
+					update operationsevent set entityclass='com.alepo.product.ase.model.EventType' where entityclass='com.alepo.se.notification.model.EventType';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Plan' where entityclass='com.alepo.se.crm.pc.model.Plan';
+					update operationsevent set entityclass='com.alepo.product.ase.model.OperationsEvent' where entityclass='com.alepo.se.administrator.model.OperationsEvent';
+					update operationsevent set entityclass='com.alepo.product.ase.model.ServiceOptions' where entityclass='com.alepo.se.crm.pc.model.ServiceOptions';
+					update operationsevent set entityclass='com.alepo.product.ase.model.BankInstances' where entityclass='com.alepo.se.crm.subscriber.model.BankInstances';
+					update operationsevent set entityclass='com.alepo.product.ase.model.UserDocuments' where entityclass='com.alepo.se.crm.subscriber.model.UserDocuments';
+					update operationsevent set entityclass='com.alepo.product.ase.model.FreezeRequests' where entityclass='com.alepo.se.crm.subscriber.model.FreezeRequests';
+					update operationsevent set entityclass='com.alepo.product.ase.model.RatePlan' where entityclass='com.alepo.se.crm.rc.model.RatePlan';
+					update operationsevent set entityclass='com.alepo.product.ase.model.SqlQuery' where entityclass='com.alepo.se.administrator.model.SqlQuery';
+					update operationsevent set entityclass='com.alepo.product.ase.model.PipelineOperations' where entityclass='com.alepo.se.administrator.model.PipelineOperations';
+					update operationsevent set entityclass='com.alepo.product.ase.model.SubscriberRewardPoint' where entityclass='com.alepo.se.crm.subscriber.model.SubscriberRewardPoint';
+					update operationsevent set entityclass='com.alepo.product.ase.model.ServicesTransactions' where entityclass='com.alepo.se.crm.subscriber.model.ServicesTransactions';
+					update operationsevent set entityclass='com.alepo.product.ase.model.Payments' where entityclass='com.alepo.se.crm.billing.model.Payments';
+					update operationsevent set entityclass='com.alepo.product.ase.model.AffiliateAllowances' where entityclass='com.alepo.se.crm.reseller.model.AffiliateAllowances';
+					update operationsevent set entityclass='com.alepo.product.ase.model.RecurringGiftTransfer' where entityclass='com.alepo.se.crm.subscriber.model.RecurringGiftTransfer';
+					update operationsevent set entityclass='com.alepo.product.ase.model.AirtimeReversals' where entityclass='com.alepo.se.crm.inventory.model.AirtimeReversals';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TroubleTickets' where entityclass='com.alepo.se.crm.tt.model.TroubleTickets';
+					update operationsevent set entityclass='com.alepo.product.ase.model.TicketAttachments' where entityclass='com.alepo.se.crm.tt.model.TicketAttachments';
+					]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='ratnesh.sachan' id='24January2024_20:15:00_tag'>
+        <tagDatabase tag='12.0.0_24January2024_20:15:00' />
+    </changeSet> 	
 </databaseChangeLog>
