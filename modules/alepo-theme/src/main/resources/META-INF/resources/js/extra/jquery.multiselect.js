@@ -163,7 +163,7 @@ if(jQuery) (function($){
           $(this).parent().parent().multiSelectUpdateSelected(o);
           $(this).parent().parent().find('LABEL').removeClass('checked').find('INPUT:checked').parent().addClass('checked');
           $(this).parent().parent().prev('.multiSelect').focus();
-          if( !$(this).attr('checked') ) $(this).parent().parent().find('INPUT:checkbox.selectAll').attr('checked', false).parent().removeClass('checked');
+          if( !$(this).prop('checked') ) $(this).parent().parent().find('INPUT:checkbox.selectAll').prop('checked', false).parent().removeClass('checked');
           if( callback ) callback($(this));
         });
 
