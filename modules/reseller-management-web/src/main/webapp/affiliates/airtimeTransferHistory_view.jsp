@@ -201,10 +201,10 @@
 	   	} 	
 	</fnrender>
 	<searchFieldHTML columnName="table.AirtimeTransferHistory.transfertype">
-		<select id="transfertypeCheck"  style="display:none;">
+		<select id="transfertypeCheck" class="width80" style="display:none;">
 					 <option value="in">In</option>
 				</select>
-		<select class="search" multiple="multiple" name="table.AirtimeTransferHistory.transfertype" searchcondition="transfertypeCheck" >
+		<select class="search width80" multiple="multiple" name="table.AirtimeTransferHistory.transfertype" searchcondition="transfertypeCheck" >
 			<option value="0">Airtime (B-B)</option>
 			<option value="2">Commission</option>
 		</select>		
