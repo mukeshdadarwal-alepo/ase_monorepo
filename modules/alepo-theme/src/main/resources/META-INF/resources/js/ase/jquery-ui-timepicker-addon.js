@@ -18,9 +18,12 @@
 		bottomLayer.append(html3);
 
 		$.datetimepicker.setTime(val, inst.input);
-		
 		setTimeout(() => {
 			$('[data-handler="today"]').removeClass('ui-priority-secondary').addClass('ui-priority-primary');	
+			var buttonPane = $(".ui-datepicker-buttonpane", inst.dpDiv);
+			$("<button type='button' class='ui-datepicker-clean ui-state-default ui-priority-primary ui-corner-all'>Clear</button>").appendTo(buttonPane).click(function(ev) {
+				$.datepicker._clearDate(inst.input);
+			});
 		}, 0);
 	};
 
