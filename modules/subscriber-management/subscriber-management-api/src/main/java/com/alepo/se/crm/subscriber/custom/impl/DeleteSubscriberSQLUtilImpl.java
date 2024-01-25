@@ -21,12 +21,15 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
  * The class DeleteSubscriberSQLUtilImpl contains the utility methods to delete the stored
  * subscriber and represent the result.
  */
+@Component(immediate = true, service = DeleteSubscriberSQLUtil.class)
 public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
 {
 

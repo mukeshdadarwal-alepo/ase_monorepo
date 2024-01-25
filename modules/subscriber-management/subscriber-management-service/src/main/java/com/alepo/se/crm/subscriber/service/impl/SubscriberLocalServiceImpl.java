@@ -52,7 +52,6 @@ import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
-import com.liferay.portal.kernel.bean.BeanReference;
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.Session;
@@ -72,6 +71,7 @@ import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 
 /**
@@ -96,7 +96,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
 {
 
     /** The delete subscriber sql util. */
-    @BeanReference(name = "com.alpeo.product.ase.custom")
+    @Reference
     private DeleteSubscriberSQLUtil deleteSubscriberSQLUtil;
     /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(SubscriberLocalServiceImpl.class);
