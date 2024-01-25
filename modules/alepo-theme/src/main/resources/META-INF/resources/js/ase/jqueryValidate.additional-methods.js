@@ -1632,5 +1632,10 @@ jQuery.validator.addMethod("noSpecialChar", function(value, element) {
 	  return this.optional(element) || /^[a-zA-Z0-9\s]+$/.test(value);
 }, "No Special Character is allowed");
 
+jQuery.validator.addMethod("maxchars", function(value, element, param) {	
+	var len = Array.isArray(value) ? value.length : this.getLength(value, element);
+	return this.optional(element) || len <= param
+}, $.validator.format( "Please do not enter more than {0} characters." ));
+
 return $;
 }));
