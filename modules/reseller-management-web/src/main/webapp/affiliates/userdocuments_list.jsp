@@ -1,10 +1,13 @@
 <%@ include	file="../init.jsp"%>
 
 <%
-    
+	String pName = "userdocuments_WAR_subscribermanagementweb"; 
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	actionURL2 = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);	
     actionURL2.setParameter("CMD", "delete");
 	actionURL2.setParameter("ENTITY", UserDocuments.class.getName());
 	
+	actionURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);	
     actionURL.setParameter("CMD", "delete");
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
@@ -21,30 +24,29 @@
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <script type="text/javascript">
-		
+$(document).ready(function() {
+	// Add event listener for opening and closing details
+	$('#oTableAffiliateDocument-table tbody').on('click', 'td.dt-control', function() {
+		var tr = $(this).closest('tr');
+		var row = oTableAffiliateDocument.row(tr);
+		if (row.child.isShown()) {
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} else {
+			// Open this row
+			row.child(getTable(row.data())).show();
+			tr.addClass('shown');
+		}
+	});
+	
+});
 		function onSuccessExecute(data){		
 			oTableAffiliateDocument.draw(true);	
 			$('#reload-account-summary').click();		
 		}
 		
 		
-		function details(obj,documentIndex,description){
-			var nTr = obj.parentNode.parentNode;
-	       if ( obj.src.match('minus') )
-	       {
-	           /* This row is already open - close it */
-	           obj.src = "/wintersky-theme/images/ase/plus.png";
-	           oTableAffiliateDocument.fnClose( nTr );
-	           var aData = oTableAffiliateDocument.fnGetData( nTr );
-	       }
-	       else
-	       {
-	           obj.src = "/wintersky-theme/images/ase/minus.png";
-	           var aData = oTableAffiliateDocument.fnGetData( nTr );			
-	           oTableAffiliateDocument.fnOpen( nTr, getTable(aData), 'details' );		   
-	       }
-		
-		}
 		function createRenderUrl(documentId){
 			modalPopup("<liferay-ui:message key='USERDOCUMENTS_UPDATE' />",'<%=renderURL%>&documentIndex='+documentId);
 			return false;
@@ -55,10 +57,13 @@
 			window.open('<%=downloadURL%>&documentIndex='+fileIndex)
 			return false;
 		}
-		function getTable(aData){		 
-			    var sOut = '<table cellpadding="5" cellspacing="0" border="0" style="padding-left:50px;">';
-			    sOut += '<tr><td><liferay-ui:message key="USERDOCUMENTS_DESCRIPTION" />: </td><td>'+row['description']+'</td></tr>';
-			    sOut += '</table>';		     
+		function getTable(row){	
+				var sOut = '';
+			    sOut = "<table cellpadding='5' cellspacing='0' border='0' style='padding-left:50px;'>";
+			    sOut += "<tr>"
+				sOut += "<td width='5%'><label><liferay-ui:message key='USERDOCUMENTS_DESCRIPTION' /></label></td><td>" + row['description'] + "</td>";
+			    sOut += "</tr>";
+			    sOut += "</table>";		     
 			    return sOut;
 		}
 		
@@ -66,6 +71,10 @@
 			<% if(userIndex!=null && !userIndex.trim().equals("")){%>
 				data['appFilter']= "table.parentuser.userIndex:<%=userIndex%>";
 			<% } %>
+		}
+		function deleteuserDocument()
+		{
+			javascript:confirmDelRecords('delmultiple', '<%=actionURL2.toString()%>', oTableAffiliateDocument,'','','json');
 		}
 </script>
 
@@ -96,7 +105,8 @@
 	hidddenColumnsIndex="1,2,8,9,10,11,12,13"
 	beforecallbackfunction="userFilter"
 	addVisible="false"
-	usePostMethod="true" >
+	usePostMethod="true"
+	deleteVisible="false" >
 	<fnrender columnIndex="2"> 
 		return '<liferay-ui:message key="AFFILIATE_NAME" /> : '+row['userId'];
 	</fnrender>
@@ -123,12 +133,10 @@
 	<fnrender columnIndex="11"> 
 		return toDateTimeFormat(row['lastModifiedDate']);
 	</fnrender>
-	<fnrender columnIndex="14"> 
-		return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,'+row['documentIndex']+')">';
-	</fnrender>
+	
 	<actionHTML> 
 		<alepo-core:span dependson="deletecheckbox">
-			<input   class="delete-button" type="Button" style="display: none;"	value="<liferay-ui:message key="USERDOCUMENTS_DELETE"/>" onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL2.toString()%>', oTableAffiliateDocument,'','','json');" />	 
+			<alepo-core:button id="oTableAffiliateDocument_delete-button"  languageKey="USERDOCUMENTS_DELETE" class="delete-button float-right" onClick="deleteuserDocument();" style="display: none;" />
 		</alepo-core:span>
 	</actionHTML>
 </alepo-datatable:datatable>

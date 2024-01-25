@@ -9,6 +9,9 @@
 <%
 	UserDocuments document = UserDocumentsLocalServiceUtil.getUserDocuments(GetterUtil.getLong(request.getParameter("documentIndex")));
 	request.setAttribute("document",document);
+	String pName = "userdocuments_WAR_subscribermanagementweb"; 
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	actionURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);	
 	actionURL.setParameter("CMD","updateSubscriberDocument");	
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
 	actionURL.setParameter("documentIndex", String.valueOf(request.getParameter("documentIndex")));	
@@ -51,8 +54,8 @@
 		documentFile: true
 	});
 	
-	populateDocumentEdit($("[name=<portlet:namespace/>documentType]",$("#alepo-userdocuments-editfm")));
-	$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
+	populateDocumentEdit($("[name=_<%= pName %>_documentType]",$("#alepo-userdocuments-editfm")));
+	$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
  }); 
  
  function onSuccessExecute(data){		
@@ -62,16 +65,16 @@
   
  function resetEditForm(){
 	$("#alepo-userdocuments-editfm").resetForm();
-	populateDocumentEdit($("[name=<portlet:namespace/>documentType]",$("#alepo-userdocuments-editfm")));
-	$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
+	populateDocumentEdit($("[name=_<%= pName %>_documentType]",$("#alepo-userdocuments-editfm")));
+	$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
  }
  function populateDocumentEdit(field){
 	var val = $(field).val();
 	var attrVal = $("option[value="+val+"]",$(field)).attr("systemKey");
-	$("[name=<portlet:namespace/>document] option",$("#alepo-userdocuments-editfm")).each(function() {
+	$("[name=_<%= pName %>_document] option",$("#alepo-userdocuments-editfm")).each(function() {
 	    $(this).remove();
 	});
-	$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).append('<option value=""><liferay-ui:message key="SELECT"/></option>');
+	$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-editfm")).append('<option value=""><liferay-ui:message key="SELECT"/></option>');
 	if(val!=""){
 		<%
 		if(userDocumentsDocNames!=null){
@@ -83,7 +86,11 @@
 					for(String value :values){
 						%>	
 						if(attrVal == '<%=key%>'){
-							$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).append('<option value="<%=value%>"><%=value%></option>');
+							console.log("Values:",values);
+    	                    console.log("Value:",value);
+                        	console.log("key",<%=key%>);
+                        	console.log("attrVal2:", attrVal);
+							$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-editfm")).append('<option value="<%=value%>"><%=value%></option>');
 						}
 						<%
 					}
@@ -97,7 +104,7 @@
 
 function verificationStatus(obj){
 if(obj=="Pending"){
-$("[name=<portlet:namespace/>verifiedBy]",$("#alepo-userdocuments-editfm")).val('<%=document.getVerifiedBy()%>');
+$("[name=_<%= pName %>_verifiedBy]",$("#alepo-userdocuments-editfm")).val('<%=document.getVerifiedBy()%>');
 $('#verifiedBy1').hide();
 }else{
 var verified = '<%=document.getVerifiedBy() %>';
@@ -105,7 +112,7 @@ var verified = '<%=document.getVerifiedBy() %>';
 	{	
 		verified = '<%=user.getScreenName() %>';
 	}
-$("[name=<portlet:namespace/>verifiedBy]",$("#alepo-userdocuments-editfm")).val(verified);
+$("[name=_<%= pName %>_verifiedBy]",$("#alepo-userdocuments-editfm")).val(verified);
 $('#verifiedBy1').show();
 }
 }
@@ -113,7 +120,7 @@ $('#verifiedBy1').show();
 </script>
 
 <div class="container-fluid">
-<form id="alepo-userdocuments-editfm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+<form id="alepo-userdocuments-editfm" class="crudform" name="_<%= pName %>_fm" action="<%= actionURL %>" method="POST">
 	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="USERDOCUMENTS_UPLOAD"/></h4>
 		<div class="taglib-search-iterator row px-4">
 			<alepo-core:div class="col-md-6 pb-2">	
@@ -143,7 +150,7 @@ $('#verifiedBy1').show();
 							</alepo-core:div>					
 							<alepo-core:div class="col-md-6 pb-2">	
 									<alepo-core:div class="row">
-										<input type="hidden" class="userIndex" name="<portlet:namespace/>subscriberIndex" value="<%=document.getSubscriberIndex()%>" />
+										<input type="hidden" class="userIndex" name="_<%= pName %>_subscriberIndex" value="<%=document.getSubscriberIndex()%>" />
 									</alepo-core:div>
 								</alepo-core:div>	
 							<alepo-core:div class="col-md-6 pb-2" dependson="affiliateDocument">					
@@ -203,7 +210,7 @@ $('#verifiedBy1').show();
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFIEDBY"/></label>
 									</alepo-core:div>
 									<alepo-core:div class="row">
-										<input type="text" size="30"  name="<portlet:namespace/>verifiedBy" readonly="readonly"	value="<%=verifiedBy %>" />
+										<input type="text" size="30"  name="_<%= pName %>_verifiedBy" readonly="readonly"	value="<%=verifiedBy %>" />
 									</alepo-core:div>
 							</alepo-core:div>
 							<%	} %>
@@ -212,7 +219,7 @@ $('#verifiedBy1').show();
 									<label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION"/></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">			
-									<textarea  name="<portlet:namespace/>description" maxlengh="250"  maxlength="50" ><%=document.getDescription() %></textarea>
+									<textarea  name="_<%= pName %>_description" maxlengh="250"  maxlength="50" ><%=document.getDescription() %></textarea>
 								</alepo-core:div>
 							</alepo-core:div>
 						</div>					
