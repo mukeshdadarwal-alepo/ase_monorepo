@@ -201,10 +201,10 @@
 	   	} 	
 	</fnrender>
 	<searchFieldHTML columnName="table.AirtimeTransferHistory.transfertype">
-		<select id="transfertypeCheck"  style="display:none;">
+		<select id="transfertypeCheck" class="width80" style="display:none;">
 					 <option value="in">In</option>
 				</select>
-		<select class="search" multiple="multiple" name="table.AirtimeTransferHistory.transfertype" searchcondition="transfertypeCheck" >
+		<select class="search width80" multiple="multiple" name="table.AirtimeTransferHistory.transfertype" searchcondition="transfertypeCheck" >
 			<option value="0">Airtime (B-B)</option>
 			<option value="2">Commission</option>
 		</select>		
@@ -238,9 +238,14 @@ function openAirTimePopUp(historyIndex){
 	window.open('<%=generateAirTimeInvoice%>&historyIndex='+historyIndex);
 }
 
-jQuery(document).ready(function(){
-		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true }); 
-   });
+jQuery(document).ready(function() {
+    $("select[multiple]").multiSelect({
+        oneOrMoreSelected: '*',
+        showTooltip: true,
+        selectableHeader: "<div class='custom-header'>Selectable items</div>",
+        selectionHeader: "<div class='custom-header'>Selected items</div>"
+    });
+});   
 </script>
 
 <jsp:include page="airtimeReversals_list.jsp" />

@@ -8,15 +8,17 @@
 
 %>
 <% if(userIndex!=null){ %>
+<div id="alepo-liferay-tabs">
 <liferay-ui:tabs names="<%=tabNames %>" refresh="false">
 	<liferay-ui:section>		
-		<jsp:include page="userdocuments_search.jsp" />		
+		<jsp:include page="/affiliates/userdocuments_search.jsp" />		
 	</liferay-ui:section>	
 	<liferay-ui:section>
-		<jsp:include page="userdocuments_form.jsp" />
+		<jsp:include page="/affiliates/userdocuments_form.jsp" />
 	</liferay-ui:section>	
 	
-</liferay-ui:tabs>	
+</liferay-ui:tabs>
+</div>	
 <% } else{%>
-<jsp:include page="userdocuments_search.jsp"></jsp:include>
+<jsp:include page="/affiliates/userdocuments_search.jsp"></jsp:include>
 <%}%>

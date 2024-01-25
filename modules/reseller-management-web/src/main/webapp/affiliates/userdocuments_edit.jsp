@@ -111,11 +111,10 @@ $('#verifiedBy1').show();
 }
 
 </script>
-<fieldset>
-<legend><alepo-core:message key="USERDOCUMENTS_UPLOAD"/></legend>
 
-         <div class="card">
+<div class="container-fluid">
 <form id="alepo-userdocuments-editfm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="USERDOCUMENTS_UPLOAD"/></h4>
 		<div class="taglib-search-iterator row px-4">
 			<alepo-core:div class="col-md-6 pb-2">	
 				<alepo-core:div class="row" valign="top">
@@ -220,16 +219,11 @@ $('#verifiedBy1').show();
 					</alepo-core:div>
 			</alepo-core:div>
 		</div>					
-		<hr/>
-		<br/>
-		<div class="alepo-card-body">
+
 		<div class="actions alepo-card-footer p-3 mx-2">
 			<alepo-core:submit class="updateDocument" id="update-button" languageKey="UPDATE" dependson="update"/> 
 			<input class="reset-button" type="button" onclick="resetEditForm()" value="<liferay-ui:message key="RESET" />">			
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
-			
-		</div>
+			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">	
 		</div>
 </form>
 </div>
-</fieldset>
