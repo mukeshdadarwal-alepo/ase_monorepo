@@ -160,7 +160,7 @@
                                 </alepo-core:div>
                                 <alepo-core:div class="row">
                                     <alepo-core:select class="alepo-customtag-element required" name="document"  id="document">
-                                        <option value=""><liferay-ui:message key="Captured assets"/></option>
+                                        <option value=""><liferay-ui:message key="SELECT"/></option>
                                     </alepo-core:select>
                                 </alepo-core:div>
                             </alepo-core:div>
