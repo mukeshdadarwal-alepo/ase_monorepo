@@ -159,23 +159,23 @@ var transferTypeMap = new Map();
   </fnrender>
   <fnrender columnIndex="0">
     var disabled='disabled';
-    if('<%=isAffiliate %>'=='true'){
+    if('<%=isAffiliate %>'==='true'){
       if(row['TRANSFERTO']=='<%=affiliateName %>'){
-        if(row['STATUS']=='In-Transit'){
+        if(row['STATUS']==='0'){
           disabled='';
         }
       }else if(row['TRANSFERFROM']=='<%=affiliateName %>'){
-        if(row['STATUS']=='Rejected'){
+        if(row['STATUS']==='2'){
           disabled='';
         }
       }
     }else{
-      if(row['STATUS']=='Rejected'){
+      if(row['STATUS']=='2'){
         disabled='';
       }
 	  <%if(isShowable("canChangeInTransit")){%>
 			if(row['TRANSFERTO'] == '<%=serviceProviderName%>'){
-				if(row['STATUS']=='In-Transit'){
+				if(row['STATUS']==='0'){
 					disabled='';
 				}
 			}
