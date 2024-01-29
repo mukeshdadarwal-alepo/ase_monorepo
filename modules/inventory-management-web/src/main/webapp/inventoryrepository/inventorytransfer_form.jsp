@@ -1,19 +1,17 @@
 
+<%@page import="com.alepo.se.crm.pc.service.TaxTypesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.pc.model.TaxTypes"%>
+<%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil" %>
+<%@page import="com.alepo.se.administrator.custom.exception.AlepoRollBackException" %>
+<%@page import="com.alepo.se.crm.inventory.service.StockTransferPolicyLocalServiceUtil" %>
+<%@page import="com.liferay.portal.kernel.servlet.SessionErrors"%>
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
 
 <%
 	Log logger=LogFactoryUtil.getLog("inventorytransfer_form.jsp");
 	Map<String, String[]> result = new HashMap<String, String[]>();
 	int resultCount = 0;
-	String[] deleteItem  = null;
+	String[] deleteItem =null;
 	if(request.getParameter("isQuantityBasedTransfer") != null)
 	{
 		 deleteItem = request.getParameter("deleteItem").split(",");
@@ -53,12 +51,12 @@
 		    stockTransferPolicy = StockTransferPolicyLocalServiceUtil.getStockTransferPolicyWithAffiliateIndex(affiliateIndex);
 			allowExternalToInternalTransfers = StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers((Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
 			allowTransfersUpwardsInHierarchy = StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy((Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
-			affIndex = affiliateIndex;
+			affIndex = affiliateIndex; 
 			allowoutsideHierarchy = stockTransferPolicy.isAllowOutsideHierarchy();			
 			inventoryTypeWiseCostMap =StockTransferPolicyDetailLocalServiceUtil.getInventoryTypeWiseCostForAffiliate(affiliateIndex,stockTransferPolicy.getPolicyIndex(),deleteItem);
 		}
 		
-    }catch(Exception e){
+    }catch(Exception e){ 
         logger.error("AlepoRollBackException "+e.getClass().getName());
         SessionErrors.add(request, e.getClass().getName());
     }    
