@@ -3,27 +3,23 @@
 
 
 
-
-
-<script>
-	var affiliateName='<%=affiliateName%>';
-	jQuery(document).ready(function() {
-		//$('#searchresult').css('display','none');	
-		 $('.reset-button').click(function(){
-			$('#searchresult').css("display","none");
-			$('#serialNumber').val("");
-			$('#searchTags').val("");
-			$('#inventoryTypeID').val("");
-			$('.alepotag').css("display","block");
-			$('.alepopanel').css("display","block");	
-		 });
-	    $('#search-button').click(function(){
+<script type="text/javascript">
+var affiliateName='<%=affiliateName%>';
+$(document).ready(function () {
+	 $('.search-btn').click(function(){
 			var serialNumber=$('#serialNumber').val();
 			var tagName=$('#searchTags').val();
+			console.log('serialNumber:', serialNumber);
+			console.log('tagName:', tagName);
 			var inventoryType=$('#inventoryTypeID').val();
+			console.log('inventoryType:', inventoryType);
+			var url = <%=ctxPath%> + '/inventorysale/search_result.jsp';
+			console.log('AJAX URL:', url);
 			if(serialNumber==''){
+				console.log('inside serialNumber blank check:');
 				if(tagName ==='' && inventoryType === '')
 				{
+					console.log('inside tagName , inventoryType blank check:');
 					$('.alepotag').css("display","block");
 					$('.alepopanel').css("display","block");	
 				}
@@ -31,10 +27,10 @@
 				
 			}else{
 				$('#searchresult').css("display","block");
-				var ele=$('#searchresult');
+				console.log('AJAX URL:', url);
 				$.ajax({
 					type: "GET",
-					url: ctxPath+'/inventorysale/search_result.jsp',
+					url: '<%=ctxPath%>/inventorysale/search_result.jsp',
 					//async:   false,
 					dataType: 'html',
 					data: {'serialNumber':serialNumber,"affiliateName":affiliateName},
@@ -53,12 +49,16 @@
 						console.log('error');
 						$(ele).html('Error occurred!');
 					}
-				});
+				 });
 			}
+			$('#inventory-sales-fm').attr('method', 'POST');
 			tagName = tagName.toUpperCase();
 			inventoryType = inventoryType.toUpperCase();
+			console.log('tagName :',tagName);
+			console.log('inventoryType :',inventoryType);
 			if(tagName!='' && inventoryType!='')
 			{
+				console.log('inside tagName,inventoryType not  blank check:');
 				$('.alepotag').css("display","none");
 				$('.alepopanel').css("display","none");
 				$('fieldset[name*="'+tagName+'"]').css("display","block");
@@ -66,13 +66,14 @@
 			}
 			else if(tagName!='' && inventoryType==='')
 			{
-				
+				console.log('inside tagName not blank ,inventoryType  blank check:');
 				$('.alepotag').css("display","none");
 				$('.alepopanel').css("display","block");
 				$('fieldset[name*="'+tagName+'"]').css("display","block");
 			}
 			else if(tagName==='' && inventoryType!='')
 			{
+				console.log('inside tagName  blank ,inventoryType not  blank check:');
 				$('.alepotag').css("display","none");
 				$('.alepopanel').css("display","none");
 				var selector = 'div[name*="'+inventoryType+'"]';
@@ -80,47 +81,51 @@
 				$(selector).parent().css("display","block");
 			}
 	    });
-	    
+});
+</script>
+<script type="text/javascript">
+	
+	$(document).ready(function () {
+		//$('#searchresult').css('display','none');	
+		 $('.reset-button').click(function(){
+			$('#searchresult').css("display","none");
+			$('#serialNumber').val("");
+			$('#searchTags').val("");
+			$('#inventoryTypeID').val("");
+			$('.alepotag').css("display","block");
+			$('.alepopanel').css("display","block");	
+		 });    
 	});
 </script>
 <%
 	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement5231");
 	String pName = "dispatchorder_WAR_inventorymanagement5231";
-	PortletURL returnRenderURL1 = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
-	returnRenderURL1.setWindowState(WindowState.NORMAL);
+	PortletURL returnRenderURL1 = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	returnRenderURL1.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
 	returnRenderURL1.setParameter("CMD", "view");
 %>
-<div>
-	<fieldset>
-		<legend>
-			<label>Search Inventory</label>
-		</legend>
-		
-		<div style="margin: 10px;">
-			<div class="row nowrap a-collapse">
-				<div class="col-lg-4 col-md-4 col-xs-4">
-						<div class="row nowrap ">
-							<div class="col-lg-6 col-md-6 col-xs-6 nowrap">						
-								<label>Serial Number</label>
-							</div>
-						</div>
-						<div class="row nowrap ">	
-							<div class="col-lg-12 col-md-12 col-xs-12 nowrap">						
-								<input type="text" value="" id="serialNumber" style="width: 100%"/>
-							</div>
-						</div>
-				</div>
-				<div class="col-lg-4 col-md-4 col-xs-4">
-						<div class="row nowrap ">
-							<div class="col-lg-6 col-md-6 col-xs-6 nowrap">						
-								<label>Tags</label>
-							</div>
-						</div>
-						<div class="row nowrap ">	
-							<div class="col-lg-12 col-md-12 col-xs-12 nowrap">	
-								<input type="text" list="tags" name="tags" id="searchTags" style="width: 100%">
-								<datalist id="tags">
+<div id="search-list-panel">
+    <div class="accordion" id="alepo-search-accordion-searchtab">
+        <div class="card">
+            <div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color" data-toggle="collapse" data-target="#collapse--searchtab" aria-expanded="true">
+                <a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapse-searchtab" aria-expanded="true">Search Inventory</a>
+            </div>
+            <div id="collapse-searchtab" class="collapse show" data-parent="#alepo-search-accordion-searchtab">
+                <div class="card-body">
+                    <div class="form-group">
+                        <div class="row px-4">
+                            <div class="col-md-4">
+                                <label for="table.a.subscriberId">Serial Number</label>
+                                <br>
+                                <div class="form-group search-field-group input-group ">
+                                    <input type="text" value="" id="serialNumber"  />
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label for="table.a.SubscriptionIdentifier">Tags</label>
+                                <br>
+                                <input type="text" list="tags" name="tags" id="searchTags" >
+                                <datalist id="tags">
 								<%
 									for(String tag:allSalableTags)
 									{
@@ -128,19 +133,12 @@
 										<option value="<%=tag%>">
 								<%}%>
 								</datalist>
-							</div>
-						</div>
-				</div>
-				<div class="col-lg-4 col-md-4 col-xs-4">
-						<div class="row nowrap ">
-							<div class="col-lg-6 col-md-6 col-xs-6 nowrap">						
-								<label>Inventory Type</label>
-							</div>
-						</div>
-						<div class="row nowrap ">	
-							<div class="col-lg-12 col-md-12 col-xs-12 nowrap">	
-								<input type="text" list="inventoryType" name="inventoryTypes" id="inventoryTypeID" style="width: 100%">
-								<datalist id="inventoryType">
+                            </div>
+                            <div class="col-md-4">
+                                <label for="table.a.SubscriptionType">Inventory Type</label>
+                                <br>
+                                <input type="text" list="inventoryType" name="inventoryTypes" id="inventoryTypeID" >
+                                <datalist id="inventoryType">
 								<%
 									for(InventoryType inventoryType:inventoryTypeList)
 									{
@@ -148,19 +146,19 @@
 										<option value="<%=inventoryType.getInventoryTypeName()%>">
 								<%}%>
 								</datalist>
-							</div>
-						</div>
-				</div>
-		</div>
-		<div style="margin: 10px;">
-			<div class="row nowrap a-collapse">
-				<div class="col-lg-4 col-md-4 col-xs-4">
-					<input type="submit" id="search-button" value="Search" />
-					<input class="reset-button" type="button" value="Reset" >
-				</div>
-				<div class="col-lg-4 col-md-4 col-xs-4" id="searchresult">
-				</div>
-			</div>
-		</div>	
-	</fieldset>
-</div>	
+                            </div>
+                        </div>
+                        <br>
+                        <br>
+                        <div class="alepo-card-footer px-3 pt-3 d-flex flex-row-reverse row border-top pt-2">
+                            <input class="search-btn" type="button" id="search-button" value="Search" />
+                            <input class="reset-button" type="button" value="Reset">
+                        </div>
+                        <div class="col-lg-4 col-md-4 col-xs-4" id="searchresult">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

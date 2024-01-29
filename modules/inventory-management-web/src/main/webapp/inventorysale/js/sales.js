@@ -62,7 +62,7 @@ function fillCartDetailsForm(orderIndex){
 	var ele=$('#cartDetails');
 	$.ajax({
 		type: "GET",
-		url: ctxPath+'/html/inventorysale/cart.jsp',
+		url: ctxPath+'/inventorysale/cart.jsp',
 		//async:   false,
 		dataType: 'html',
 		data: {'orderIndex':orderIndex},

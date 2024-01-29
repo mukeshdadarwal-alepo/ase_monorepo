@@ -37,8 +37,7 @@ request.setAttribute("createDispatchOrderURL",createDispatchOrderURL.toString())
 
 long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement5231");
 String pNameADD = "dispatchorder_WAR_inventorymanagement5231";
-PortletURL downloadURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RESOURCE_PHASE);
-downloadURL.setWindowState(WindowState.NORMAL);
+ResourceURL downloadURL = PortletURLFactoryUtil.create(request, pNameADD, plidValADD, PortletRequest.RESOURCE_PHASE);
 downloadURL.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
 downloadURL.setParameter("CMD", "downloadFile");
 
@@ -57,11 +56,11 @@ downloadURL.setParameter("CMD", "downloadFile");
     }
 	
 </script>
-<link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
+<%-- <link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
+<link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet"> --%>
 <link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
-<script src="<%=ctxPath %>/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
+<script type="text/javascript" src="<%=ctxPath %>/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
 <%
 try{
 	String affiliateName="";
@@ -76,57 +75,17 @@ try{
 
 
 <form id="inventory-sales-fm" name="<portlet:namespace/>fm" action='<%=actionURL %>' method="POST">
-		<div>
-			<div class="col-lg-8 col-md-8 col-xs-8">
+		<div class="row px-4">
+			<div class="col-lg-7 col-md-7 col-xs-7">
 				<jsp:directive.include file="inventory_search.jsp" />
 				<jsp:directive.include file="inventory_list.jsp" />
 			</div>
-			<div id="cartDetails" class="col-lg-4 col-md-4 col-xs-4">
+			<div id="cartDetails" class="col-lg-5 col-md-5 col-xs-5">
 				<jsp:directive.include file="cart.jsp" />
 			</div>
 		</div>
 </form>		
 
-<!-- Modal -->
-<div id="myModal" class="modal fade" role="dialog">
-  <div class="modal-dialog">
-    <!-- Modal content-->
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="close modalClose" data-dismiss="modal">&times;</button>
-        <h4 class="modal-title">Successful Order</h4>
-      </div>
-      <div class="modal-body">
-        <p class="response">Congratulations ! You have successfully placed the order. </p>
-        <p> <a id="downloadLink" onclick="downloadReciept1()" >Click here</a> to download the receipt.  </p>
-        <input type="hidden" name="dispatchOrderIndex1" id="dispatchOrderIndex1">
-      </div>
-      <div class="modal-footer">
-        <button type="button" onclick="location.reload();"  class="btn btn-default modalClose" data-dismiss="modal">Close</button>
-      </div>
-    </div>
-
-  </div>
-</div>
-
-<div id="responseModal" class="modal fade" role="dialog">
-  <div class="modal-dialog">
-    <!-- Modal content-->
-    <div class="modal-content">
-      <div class="modal-header">
-        <button type="button" class="close responseModalClose" data-dismiss="modal">&times;</button>
-        <h4 class="modal-title"></h4>
-      </div>
-      <div class="modal-body">
-        
-      </div>
-      <div class="modal-footer">
-        <button type="button"  class="btn btn-default responseModalClose" data-dismiss="modal">Close</button>
-      </div>
-    </div>
-
-  </div>
-</div>
 <%}catch(Exception e){
 
 %>
