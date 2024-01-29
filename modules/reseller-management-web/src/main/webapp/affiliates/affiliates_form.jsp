@@ -23,6 +23,7 @@
 		affiliateAccountURL.setParameter("mvcPath", "/affiliates/affiliates_account.jsp");
 		affiliateAccountURL.setParameter("CMD", "account");
 		affiliateAccountURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
+		affiliateAccountURL.setParameter("refreshTime",String.valueOf(currentTime));
 		
 		if(recordId != 0L){
 			affiliates = AffiliatesLocalServiceUtil.getAffiliates(recordId);
@@ -81,8 +82,7 @@
 			transferPolicyURL.setParameter("airtimeReversalPolicyIndex", String.valueOf(affiliates.getAirtimeReversalPolicyIndex()));
 			
 			long viewPaymentPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "Payments_WAR_billing");
-			viewPaymentsURL = PortletURLFactoryUtil.create(httpRequest ,"Payments_WAR_billing", viewPaymentPLID ,PortletRequest.RENDER_PHASE);
-			viewPaymentsURL.setParameter("p_p_state","pop_up");
+			viewPaymentsURL = PortletURLFactoryUtil.create(request ,"Payments_WAR_billing", viewPaymentPLID ,PortletRequest.RENDER_PHASE);
 			viewPaymentsURL.setWindowState(LiferayWindowState.POP_UP);
 			viewPaymentsURL.setParameter("mvcPath", "/paymentlogs/paymentlogs_view.jsp");
 			viewPaymentsURL.setParameter("ENTITY",Payments.class.getName());
@@ -112,8 +112,7 @@
 			affiliateServiceOrderURL.setParameter("recId", String.valueOf(affiliates.getAffiliateName()));
 
 			long portletDocumentPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliatesuserdocuments_WAR_resellermanagement");
-			affiliatesUserdocumentsURL = PortletURLFactoryUtil.create(httpRequest ,"affiliatesuserdocuments_WAR_resellermanagement", portletDocumentPLID ,PortletRequest.RENDER_PHASE);
-			affiliatesUserdocumentsURL.setParameter("p_p_state","pop_up");
+			affiliatesUserdocumentsURL = PortletURLFactoryUtil.create(request ,"affiliatesuserdocuments_WAR_resellermanagement", portletDocumentPLID ,PortletRequest.RENDER_PHASE);
 			affiliatesUserdocumentsURL.setWindowState(LiferayWindowState.POP_UP);
 			affiliatesUserdocumentsURL.setParameter("mvcPath", "/affiliates/userdocuments_view.jsp");
 			affiliatesUserdocumentsURL.setParameter("CMD", "view");
@@ -122,9 +121,6 @@
 			affiliatesUserdocumentsURL.setParameter("recId",String.valueOf(subscriber.getSubscriberIndex()));
 			affiliatesUserdocumentsURL.setParameter("from360","true");
 			affiliatesUserdocumentsURL.setParameter("refreshTime",String.valueOf(currentTime));
-			
-			
-			
 
 		}
 	%>
