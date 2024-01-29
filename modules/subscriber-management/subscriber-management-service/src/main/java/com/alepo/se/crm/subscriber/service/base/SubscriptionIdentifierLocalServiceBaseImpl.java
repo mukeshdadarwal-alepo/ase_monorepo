@@ -56,6 +56,7 @@ import com.alepo.se.crm.subscriber.service.persistence.UserDocumentsPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.UserPromotionPersistence;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
@@ -85,6 +86,7 @@ import java.io.Serializable;
 import java.lang.reflect.Field;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.sql.DataSource;
 
@@ -129,7 +131,7 @@ public abstract class SubscriptionIdentifierLocalServiceBaseImpl
 		SubscriptionIdentifier subscriptionIdentifier) {
 
 		subscriptionIdentifier.setNew(true);
-
+		subscriptionIdentifier.setSubscriptionType(Optional.ofNullable(subscriptionIdentifier.getSubscriptionType()).filter(identifier -> !identifier.isBlank()).orElse(StringPool.SPACE));
 		return subscriptionIdentifierPersistence.update(subscriptionIdentifier);
 	}
 

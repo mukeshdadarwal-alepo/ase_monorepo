@@ -808,7 +808,7 @@
 		<column name="subscriberIndex" type="long" db-name="subscriberIndex"/>
 		<column name="identifierKey" type="String" db-name="identifierKey"/>
 		<column name="identifierValue" type="String" db-name="identifierValue"/>
-		<column name="subscriptionType" type="String" db-name="subscriptionType"/>
+		<column name="subscriptionType" type="String" db-name="subscriptionType" convert-null="false"/>
 		<finder return-type="SubscriptionIdentifier" name="SubscriberIdentifierAndSubscriptionType">
 			<finder-column name="subscriberIndex"/>
 			<finder-column name="identifierKey"/>
