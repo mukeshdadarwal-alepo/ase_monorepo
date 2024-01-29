@@ -6,6 +6,7 @@ package com.alepo.se.crm.subscriber.activity.listener.operations;
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.utils.UIHelper;
@@ -18,6 +19,11 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
 import org.apache.log4j.MDC;
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
+import org.osgi.service.component.annotations.Reference;
 
 
 // TODO: Auto-generated Javadoc
@@ -30,12 +36,25 @@ import org.apache.log4j.MDC;
  *
  * @see OperationHistoryEvent
  */
+@Component(immediate = true, service = DelegatePostOperationListener.class)
 public class OperationHistoryListener implements DelegatePostOperationListener
 {
 
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(OperationHistoryListener.class);
     private static ExecutorService executor = Executors.newFixedThreadPool(5,new AsyncThreadFactory());
+    
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
+
+
+    @Activate
+    @Modified
+    protected void activate(BundleContext bundleContext)
+    {
+        logger.debug("OperationHistoryListener.activate()");
+        _delegateHandlerService.registerPostListener(this);
+    }
 
     /*
      * (non-Javadoc)
