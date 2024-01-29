@@ -98,21 +98,20 @@ function onSuccessExecute(data){
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
 		checkbox,
-		table.affiliates.affiliateName,
 		table.affiliates.affiliateIndex,
-		affiliates_affiliateName@AFFILIATE_NAME,
+		table.affiliates.affiliateName,
 		table.s.configvalue@AFFILIATE_TYPE,
 		table.affiliates.address,
 		table.affiliates.city,
 		table.affiliates.phone,
 		table.affiliates.affiliateCommission,
 		table.affiliates.accountStatus,
-		table.affiliates.partnerSubType@AFFILIATE_SUB_TYPE,
+		table.affiliates.partnerSubType,
 		table.affiliates.userIndex"
 	searchColumns="
-		table.affiliates.affiliateName@AFFILIATE_NAME,
+		table.affiliates.affiliateName,
 		table.s.configkey@AFFILIATE_TYPE,
-		table.affiliates.partnerSubType@AFFILIATE_SUB_TYPE,
+		table.affiliates.partnerSubType,
 		table.affiliates.phone,
 		table.affiliates.accountStatus"
 	queryId="AFFILIATES.LIST" 
@@ -120,8 +119,8 @@ function onSuccessExecute(data){
 	languageKeyPrefix="AFFILIATES"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
-	deleteKeyColumnIndex="2"
-	hidddenColumnsIndex="1,2,7,11" addVisible="false" deleteCMD="deleteAffiliates" >
+	deleteKeyColumnIndex="1"
+	hidddenColumnsIndex="1,6,10" addVisible="false" deleteCMD="deleteAffiliates" >
 	
 	<searchColumnCriterias columnName="table.s.configkey">            
 	</searchColumnCriterias>
@@ -139,10 +138,10 @@ function onSuccessExecute(data){
        =All	
 	 </searchColumnValues>
 	
-	<fnrender columnIndex="3"> 
+	<fnrender columnIndex="2"> 
 		return '<a href="<%=addURL.toString()%>&recId='+row['affiliateIndex']+'&affiliateName='+row['affiliateName']+'&userIndex='+row['userIndex']+'">'+row['affiliateName']+'</a>';
 	</fnrender>
-	<fnrender columnIndex="9"> 
+	<fnrender columnIndex="8"> 
 		var state = toCamelCase(affiliateStatesMap.get(row['accountStatus']));
 		return '<span class='+ state +' >'+ state +'</span>';
 	</fnrender>
