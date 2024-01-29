@@ -16,7 +16,7 @@
 	}
 	StringBuilder searchColumns = new StringBuilder("table.STOCKTRANSFERPOLICY.STOCKTRANSFERPOLICYNAME");
 	
-	renderURL.setParameter("mvcPath", "/stocktransferpolicy/view.jsp");
+	renderURL.setParameter("mvcPath", "/stocktransferpolicy/stocktransferpolicy_edit.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
 	
@@ -52,7 +52,6 @@
   entityClass="<%=StockTransferPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath="/stocktransferpolicy/stocktransferpolicy_form.jsp"
-	updateMvcPath="/stocktransferpolicy/stocktransferpolicy_edit.jsp"
   addVisible="true"
   deleteVisible="true"
   deleteKeyColumnIndex="1"
