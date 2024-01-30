@@ -221,7 +221,7 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
             int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
             logger.debug("affiliateIndex : " + affiliateIndex);
             //TODO : Check working for below code
-            AffiliateHierarchy parentAffiliateHierarchy = null;//new AffiliateHierarchy();
+            AffiliateHierarchy parentAffiliateHierarchy = AffiliateHierarchyLocalServiceUtil.createAffiliateHierarchy(0L);
             if (parentAffiliateIndex > 0)
             {
                 parentAffiliateHierarchy = validateParent(parentAffiliateIndex);
