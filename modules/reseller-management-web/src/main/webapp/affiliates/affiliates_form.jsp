@@ -59,20 +59,20 @@
 			airtimeTransferHistoryURL.setParameter("affiliateIndex", String.valueOf(affiliates.getAffiliateIndex()));
       
 			long systemUserPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
-            systemUserURL = PortletURLFactoryUtil.create(request ,"affiliates_WAR_resellermanagement", systemUserPLID ,PortletRequest.RENDER_PHASE);
-            systemUserURL.setWindowState(LiferayWindowState.POP_UP);
-            systemUserURL.setParameter("mvcPath", "/agentdetails/agentdetails_list.jsp");
-            systemUserURL.setParameter("ENTITY",SystemUserExtended.class.getName());
-            systemUserURL.setParameter("CMD","u_view");
-            systemUserURL.setParameter("displayActive", String.valueOf(true));
-            systemUserURL.setParameter("displayDeleted", String.valueOf(false));
-            systemUserURL.setParameter("affiliateIndex", String.valueOf(affiliates.getAffiliateIndex()));
-            systemUserURL.setParameter("affiliateType", String.valueOf(affiliates.getPartnerType()));
-            systemUserURL.setParameter("refreshTime",String.valueOf(currentTime));
+			systemUserURL = PortletURLFactoryUtil.create(request ,"affiliates_WAR_resellermanagement", systemUserPLID ,PortletRequest.RENDER_PHASE);
+			systemUserURL.setWindowState(LiferayWindowState.POP_UP);
+			systemUserURL.setParameter("mvcPath", "/agentdetails/agentdetails_list.jsp");
+			systemUserURL.setParameter("ENTITY",SystemUserExtended.class.getName());
+			systemUserURL.setParameter("CMD","u_view");
+			systemUserURL.setParameter("displayActive", String.valueOf(true));
+			systemUserURL.setParameter("displayDeleted", String.valueOf(false));
+			systemUserURL.setParameter("affiliateIndex", String.valueOf(affiliates.getAffiliateIndex()));
+			systemUserURL.setParameter("affiliateType", String.valueOf(affiliates.getPartnerType()));
+			systemUserURL.setParameter("refreshTime",String.valueOf(currentTime));
 			
-			String targetPageURL = "/affiliate-overriden-sale-policy";
-			long transferPolicyPLID =LayoutLocalServiceUtil.getFriendlyURLLayout(layout.getGroupId(), true, targetPageURL).getPlid();			
-			transferPolicyURL = PortletURLFactoryUtil.create(request ,"stocktransferpolicy_WAR_inventorymanagement", transferPolicyPLID ,PortletRequest.RENDER_PHASE);
+			String pName = "stocktransferpolicy_WAR_inventorymanagementweb"; 
+    		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+			transferPolicyURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 			transferPolicyURL.setWindowState(LiferayWindowState.POP_UP);
 			transferPolicyURL.setParameter("mvcPath", "/stocktransferpolicy/view.jsp");
 			transferPolicyURL.setParameter("ENTITY",StockTransferPolicy.class.getName());
@@ -92,10 +92,11 @@
 			viewPaymentsURL.setParameter("recId", String.valueOf(subscriber.getSubscriberIndex()));
 			viewPaymentsURL.setParameter("from360", "from360");
 			viewPaymentsURL.setParameter("refreshTime",String.valueOf(currentTime));
-			
+
 			long portletHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "accounthistory_WAR_administrator");
 			portletHistoryURL = PortletURLFactoryUtil.create(request ,"accounthistory_WAR_administrator", portletHistoryPLID ,PortletRequest.RENDER_PHASE);
-			portletHistoryURL.setWindowState(LiferayWindowState.POP_UP);
+			portletHistoryURL.setWindowState(LiferayWindowState.NORMAL);
+			portletHistoryURL.setParameter("mvcPath", "/account_history/account_history_list.jsp");
 			portletHistoryURL.setParameter("CMD","tabview");
 			portletHistoryURL.setParameter("displayActive", String.valueOf(true));
 			portletHistoryURL.setParameter("displayDeleted", String.valueOf(false));
