@@ -1,24 +1,4 @@
-<style>
-.stocktransferpolicyTable .results-header th{
-	font-size:11px;
-}
 
-.stocktransferpolicyTable .results-header input{
-	font-size:10px;
-	
-}
-
-.stocktransferpolicyTable .number{
-	height:11px;
-	width:100px;
-	text-align:center;
-}
-
-.stocktransferpolicyTable .inventoryTypeName{
-	font-size:11px;
-	font-weight:600;		
-}
-</style>
 <span class="transfer" style="display:none;">
 	<div class="alepo-card">
 		<div class="alepo-card-body">
