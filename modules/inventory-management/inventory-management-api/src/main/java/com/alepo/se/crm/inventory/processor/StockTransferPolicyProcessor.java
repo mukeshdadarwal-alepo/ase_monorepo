@@ -48,7 +48,7 @@ public class StockTransferPolicyProcessor extends RequestProcessorAbstract
         StockTransferPolicy stockTransferPolicy;
         try
         {
-            stockTransferPolicy = (StockTransferPolicy) UIHelper.getObject(ctx.getKeyparamMap(), StockTransferPolicy.class);
+            stockTransferPolicy = (StockTransferPolicy) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(StockTransferPolicy.class));
             if ("deleteStockTransferPolicy".equalsIgnoreCase(ctx.getOperationCode()))
             {
                 try
@@ -106,6 +106,10 @@ public class StockTransferPolicyProcessor extends RequestProcessorAbstract
             {
                 delegateResponse.setStatusKey(operation, InventoryErrorKeys.KEY_DUPLICATE_ENTRY);
             }
+        }
+        catch (ClassNotFoundException e)
+        {
+            delegateResponse.setStatusKey(operation, InventoryErrorKeys.KEY_FAILED_TO_CREATE_UPDATE_POLICY);
         }
         return delegateResponse;
     }
