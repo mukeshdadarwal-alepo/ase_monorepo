@@ -15,8 +15,7 @@
 <%
 long timeStamp=new Date().getTime();
 %>
-<script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=timeStamp%>">
-</script>
+
 <%
 	ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
   	downloadResource.setParameter("mvcPath", "/inventorytype/inventorytype_view.jsp");
@@ -95,6 +94,8 @@ long timeStamp=new Date().getTime();
         showHistoryLink=true;
     }
 %>
+<script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=timeStamp%>">
+</script>
 <script type="text/javascript">
 
 $(document).ready(function() {
@@ -410,144 +411,7 @@ $(document).ready(function() {
 	
 
 </script>
-<%-- <form id="alepo-list" name="<portlet:namespace/>fm" action="<%=actionURL%>"
-	method="post">
-	<div class="actions">
-	
-	<% if(isShowable("addButton")){%>
-	<input id="add-button" type="Button"
-		value="<liferay-ui:message key="ADD_INVENTORY_REPOSITORY"/>"
-		onClick="displayPage('<%=addURL.toString()%>','content-panel','showPage');"/>
-	
-	<% }%>
-	<% if(isShowable("deleteButton")){%>
-	<input id="delete-button" class="delete-button" type="Button"
-		value="<liferay-ui:message key="DELETE"/>"
-		onClick="javascript: confirmDelRecordsInventory('delmultiple', '<%=actionURL.toString()%>',oTable,'#alepo-list');" style="display: none;" />
-	<% }%>
-	
-	<input id="blackList-button" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BLACKLIST"/>" style="display: none;"
-		   onClick="javascript:confirmDelRecordsInventory('multipleBlackList','<%=blackListURL.toString()%>',oTable,'#alepo-list');"/>
-	
-	
-	<input id="whiteList-button" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_WHITELIST"/>" style="display: none;"
-		   onClick="javascript:confirmDelRecordsInventory('multipleWhiteList','<%=whiteListURL.toString()%>',oTable,'#alepo-list');"/>	
 
-	<% if(isShowable("transferButton")){%>
-	<input id="transfer-button" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER"/>" style="display:none;"
-		   onClick="javascript:transferInventory('<%= editURL %>','<%=plns%>');"/>	
-	<% }%>
-	<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchInventoryRepository','#alepo-list');" />
-	<%if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null && RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
-	<input id="Inventory_depletion" type="Button" value="<liferay-ui:message key="Inventory_depletion"/>" 
-		   onClick="modalPopup('<liferay-ui:message key="Inventory_depletion" />','<%=depletion%>','');"/>
-	
-	<%}%>
-	<% if(isShowable("bulktransferButton")){%>
-		<input id="bulk-transfer-button" type="Button" value="&#8644  <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BULK_TRANSFER"/>" style=""
-		   onClick="javascript:modalPopup('<liferay-ui:message key="INVENTORY_REPOSITORY_BULK_TRANSFER" />', '<%= bulkTransferPopupUrl %>', '');"/>	
-	<%}%>
-	</div>
-	<br/>
-<table id="alepo-table" class="display">
-	<thead> 
-		<tr class="portlet-section-header results-header">
-			<th></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INVENTORY_ITEM" /></th> 
-			<th><liferay-ui:message key="USER_ID" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_DATE_OF_USE" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INVENTORYTYPE_NAME" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_QUARANTINE_PERIOD" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_RELEASE_DATE" /></th> 
-			<th><liferay-ui:message key="STATUS" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_BATCH_NUMBER" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_LOCATION" /></th>
-			<th><liferay-ui:message key="USER_INDEX" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INDEX" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_1" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_2" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_3" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_4" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_5" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_6" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_7" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_8" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_9" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_10" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL1" /></th> 
-			<th><liferay-ui:message key="INPUT_DATA_LABEL2" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL3" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL4" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL5" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL6" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL7" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL8" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL9" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL10" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_11" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_12" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_13" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_14" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_15" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_16" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_17" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_18" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_19" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_20" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL11" /></th> 
-			<th><liferay-ui:message key="INPUT_DATA_LABEL12" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL13" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL14" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL15" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL16" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL17" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL18" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL19" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL20" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_21" /></th> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_22" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_23" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_24" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_25" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_26" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_27" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_28" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_29" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_30" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL21" /></th> 
-			<th><liferay-ui:message key="INPUT_DATA_LABEL22" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL23" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL24" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL25" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL26" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL27" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL28" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL29" /></th>
-			<th><liferay-ui:message key="INPUT_DATA_LABEL30" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_QUARANTINE_PERIOD" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_CREATE_DATE" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_COST" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_SERIAL_NO" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_TOTALCAPACITY" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_AVAILABLECAPACITY" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_RESERVEDCAPACITY" /></th>
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_RELEASE_DATE" /></th> 
-			<th><liferay-ui:message key="inventorytype_isAutoAccept" /></th>
-			<%if(showHistoryLink){%> 
-			<th><liferay-ui:message key="INVENTORY_REPOSITORY_HISTORY" /></th> 
-			<th><%=checkBox1%></th>
-			<%}else{ %>
-			<th><%=checkBox1%></th>
-			<%} %>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td colspan="11" class="dataTables_empty">Loading data from server</td>
-		</tr>
-	</tbody>
-</table>
-</form> --%>
 <alepo-datatable:datatable tableIdentifier="oTableInventory" 
 		datatableColumns="
 				checkbox,
@@ -703,9 +567,12 @@ $(document).ready(function() {
 
 			<input id="delete-button" class="delete-button oTableInventory_delete-button float-right" type="Button" value="<liferay-ui:message key="DELETE"/>"
 						onClick="javascript: confirmDelRecordsInventory('delmultiple', '<%=actionURL.toString()%>','oTableInventory','#alepo-list');" style="display: none;" />
-
-			<input id="transfer-button" class="update-button oTableInventory_delete-button float-right" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER"/>" style="display:none;"
-						onClick="javascript:transferInventory('<%= editURL %>','<%=plns%>');"/>
+	<input id="transfer-button"
+		class="update-button oTableInventory_delete-button float-right"
+		type="Button"
+		value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER"/>"
+		style="display: none;"
+		onClick="javascript:transferInventory('<%= editURL %>','<%=plns%>');" />
 			
 			<%if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null && RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
 			<input id="Inventory_depletion" type="Button" value="<liferay-ui:message key="Inventory_depletion"/>" 
@@ -714,9 +581,9 @@ $(document).ready(function() {
 			<%}%>
 			<% if(isShowable("bulktransferButton")){%>
 				<input id="bulk-transfer-button" type="Button" class="btn btn-primary float-right" value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BULK_TRANSFER"/>" 
-				onClick="javascript:modalPopup('<liferay-ui:message key="INVENTORY_REPOSITORY_BULK_TRANSFER" />', '<%= bulkTransferPopupUrl %>', '');"/>	
+				onClick="javascript:modalPopup('<liferay-ui:message key="INVENTORY_REPOSITORY_BULK_TRANSFER" />', '<%= bulkTransferPopupUrl %>', '','','bulkTransferPopup');"/>
 			<%}%>
-			
+
 				
 		</actionHTML>
 

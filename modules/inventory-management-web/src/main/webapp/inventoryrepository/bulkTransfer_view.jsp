@@ -18,7 +18,8 @@ long timeStamp=new Date().getTime();
 </script>
 <script type="text/javascript">
 	jQuery(document).ready(function(){
-		loadTabs("alepo-liferay-tabs");
+		loadTabs("alepo-tabs");
+
 
 	});
 </script>
@@ -37,17 +38,3 @@ long timeStamp=new Date().getTime();
 			</liferay-ui:section>
 		</liferay-ui:tabs>
 	</alepo-core:div>
-
-
-<%-- <div class="alepo-tabs">
-	<div id="bulkTransfertabs">
-		<ul>			
-              <li><a id='tab-1'  href="<%=tab1Url%>"><liferay-ui:message key="SHOW_ADVANCED_TRANFER_OPTIONS"/></a>			  
-			  </li>
-			        
-			<li><a id='tab-2'  href="<%=tab2Url%>"><liferay-ui:message key="File_Based_Transfer"/></a>				
-			</li>
-			     
-		</ul>	
-	</div>
-</div> --%>
