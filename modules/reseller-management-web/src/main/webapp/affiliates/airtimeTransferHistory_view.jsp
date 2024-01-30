@@ -80,8 +80,6 @@
 	entityClass="<%=AirtimeTransferHistory.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	addMvcPath=""
-	updateMvcPath=""
 	hidddenColumnsIndex="0" 
 	addVisible="false" 
 	aaSorting="[[ 12, \"asc\" ]]"
@@ -89,6 +87,9 @@
 	dataColumnToAddDefaultDateSerach="table.AirtimeTransferHistory.transactionDate"
 	deleteVisible="false"
 	usePostMethod="true" showUpdateLink="false">
+	<searchColumnValues columnName="table.AirtimeTransferHistory.transfertype">
+	[multiselect]=All,0=Airtime (B-B),2=Commission
+	</searchColumnValues>
 	<fnrender columnIndex="1">
 		if(row['transfertype'] == '0')
 		{
@@ -200,15 +201,6 @@
 	     	return row['receiverNewBalance'];	
 	   	} 	
 	</fnrender>
-	<searchFieldHTML columnName="table.AirtimeTransferHistory.transfertype">
-		<select id="transfertypeCheck" class="width80" style="display:none;">
-					 <option value="in">In</option>
-				</select>
-		<select class="search width80" multiple="multiple" name="table.AirtimeTransferHistory.transfertype" searchcondition="transfertypeCheck" >
-			<option value="0">Airtime (B-B)</option>
-			<option value="2">Commission</option>
-		</select>		
-	</searchFieldHTML>
 	<searchFieldHTML columnName="table.AirtimeTransferHistory.transferFrom">
 	<div class="input-group">
 		<select id="transferFromAffiliateCheck" style="display:none;">
