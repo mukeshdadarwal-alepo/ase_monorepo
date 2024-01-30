@@ -638,7 +638,7 @@ public final class UIHelper
         for (int i = 0; i < mth.length; i++)
         {
             String methodName = mth[i].getName();
-            if (methodName.startsWith(StringPoolExt.GET) && !methodName.equalsIgnoreCase("getExpandoBridge"))
+            if (methodName.startsWith(StringPoolExt.GET) && !methodName.equalsIgnoreCase("getExpandoBridge") && !methodName.equalsIgnoreCase("getColumnOriginalValue") && !methodName.equalsIgnoreCase("getColumnValue"))
             {
                 if (methodName.contains(methodNameNotContains))
                 {
