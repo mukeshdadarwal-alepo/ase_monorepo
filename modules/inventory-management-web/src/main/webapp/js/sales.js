@@ -33,8 +33,8 @@ function addOrderToCart(inventoryTypeIndex,ele,deviceType,serailNumber,stock,sub
 		{
 		
 			downloading = $(ele).html();
-			$('#responselabel').remove();
-			$(ele).html('<span class="processing">&nbsp;</span>');
+			//$('#responselabel').remove();
+			//$(ele).html('<span class="processing">&nbsp;</span>');
 		},
 		success: function(data)
 		{
@@ -45,7 +45,8 @@ function addOrderToCart(inventoryTypeIndex,ele,deviceType,serailNumber,stock,sub
 				fillCartDetailsForm(orderIndex);
 			}else{
 				console.log('Error ');
-				$('#cartDetails').before('<label id="responselabel"  class="error1">'+data.statusText+'</label>');
+				//$('#cartDetails').before('<label id="responselabel"  class="error1">'+data.statusText+'</label>');
+				showErrorAlert('#inventory-sales-fm', data.statusText);
 			}
 			$('#searchresult').html('');
 			$(ele).html(downloading);
@@ -78,6 +79,7 @@ function fillCartDetailsForm(orderIndex){
 		error: function(data)
 		{
 			$(ele).html('Error occurred!');
+			showErrorAlert('#inventory-sales-fm', 'Error occurred!');
 		}
 	});
 }
@@ -240,13 +242,14 @@ function placeOrder(){
 		{
 			downloading = $(ele).html();
 			$('.addbutton').css('display','none');
-			$('#responselabel').remove();
+			//$('#responselabel').remove();
 			$(ele).html('<span class="processing">&nbsp;</span>');
 		},
 		success: function(data)
 		{
 			if(data.statusCode==0){
-				$('#response').append('<label id="responselabel"  class="success1">'+data.statusText+'</label>');
+				//$('#response').append('<label id="responselabel"  class="success1">'+data.statusText+'</label>');
+				showSuccessAlert('#inventory-sales-fm', data.statusText);
 				$('#orderIndex').val(0);
 				$('#makepaymentbtn').css('disabled','disabled');
 				openPopup(data.additional.downloadFilePath);
@@ -254,7 +257,8 @@ function placeOrder(){
 				//downloadReciept(data.additional.downloadFilePath);
 				fillCartDetailsForm(0);
 			}else{
-				$('#response').append('<label id="responselabel" class="error1">'+data.statusText+'</label>');
+				//$('#response').append('<label id="responselabel" class="error1">'+data.statusText+'</label>');
+				showErrorAlert('#inventory-sales-fm', data.statusText);
 			}
 			$('.addbutton').css('display','');
 			$(ele).html(downloading);
@@ -294,7 +298,8 @@ function hideResponseModal(){
 }
 
 function goToPayment(){
-	$('#responselabel').remove();
+	
+	//$('#responselabel').remove();
 	$(".cart").slideUp("slow", function() { $(this).css('display','none') });
 	$(".makePayment").slideUp("slow", function() { $(this).css('display','block') });
 	return false;
@@ -302,7 +307,7 @@ function goToPayment(){
 
 function goBackToCart(){
 	$('.error1').remove();
-	$('#responselabel').remove();
+	//$('#responselabel').remove();
        resetOnBackButton(); 
 	$(".makePayment").slideUp("slow", function() { $(this).css('display','none') });
 	$(".cart").slideUp("slow", function() { $(this).css('display','block') });
@@ -408,7 +413,7 @@ function processRefund(ele){
 			beforeSend: function()
 			{
 				downloading = $(ele).html();
-				$('#responselabel').remove();
+				//$('#responselabel').remove();
 				$(ele).html('<span class="processing">&nbsp;</span>');
 			},
 			success: function(data)
@@ -418,7 +423,8 @@ function processRefund(ele){
 					downloadRecieptForReturn(data.additional.index);
 					location.reload();
 				}else{
-					$('#returnCart').before('<label id="responselabel"  class="error1">'+data.statusText+'</label>');
+					//$('#returnCart').before('<label id="responselabel"  class="error1">'+data.statusText+'</label>');
+					showErrorAlert('#inventory-sales-fm', data.statusText);
 				}
 				$(ele).html(downloading);
 			},

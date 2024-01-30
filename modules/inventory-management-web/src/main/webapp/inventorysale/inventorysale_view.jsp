@@ -1,19 +1,7 @@
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 
 
-<%long timeStamp=new Date().getTime(); 
+    <%long timeStamp=new Date().getTime(); 
 PortletURL addOrderToCartURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 addOrderToCartURL.setWindowState(WindowState.NORMAL);
 addOrderToCartURL.setParameter("mvcPath", "/inventorysale/inventorysale_view.jsp");
@@ -43,25 +31,24 @@ downloadURL.setParameter("CMD", "downloadFile");
 
 
 %>
-<script type="text/javascript">
-	var ctxPath='<%=ctxPath%>';
-	var removeItemFromOrderURL='<%=removeItemFromOrderURL.toString()%>';
-	var createDispatchOrderURL='<%=createDispatchOrderURL.toString()%>';
-	var addOrderToCartURL='<%=addOrderToCartURL.toString()%>'
-	
-		function downloadReciept1(dispatchOrderIndex){
-			var dispatchOrderIndex1=$('#dispatchOrderIndex1').val();
-			window.open('<%=downloadURL%>&dispatchOrderIndex='+dispatchOrderIndex1);
-		return false;
-    }
-	
-</script>
-<%-- <link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet"> --%>
-<link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
-<script type="text/javascript" src="<%=ctxPath %>/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
-<%
+        <script type="text/javascript">
+            var ctxPath = '<%=ctxPath%>';
+            var removeItemFromOrderURL = '<%=removeItemFromOrderURL.toString()%>';
+            var createDispatchOrderURL = '<%=createDispatchOrderURL.toString()%>';
+            var addOrderToCartURL = '<%=addOrderToCartURL.toString()%>'
+
+            function downloadReciept1(dispatchOrderIndex) {
+                var dispatchOrderIndex1 = $('#dispatchOrderIndex1').val();
+                window.open('<%=downloadURL%>&dispatchOrderIndex=' + dispatchOrderIndex1);
+                return false;
+            }
+        </script>
+        <%-- <link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
+                <link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
+                <link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet"> --%>
+                <script type="text/javascript" src="<%=ctxPath%>/js/sales.js?t=<%=timeStamp%>"></script>
+                <link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
+                    <%
 try{
 	String affiliateName="";
 	if(LiferayExtensionHelper.getLoggedInAffiliateIndex()>0){
@@ -84,13 +71,13 @@ try{
 				<jsp:directive.include file="cart.jsp" />
 			</div>
 		</div>
-</form>		
+</form>	
 
-<%}catch(Exception e){
+                    <%}catch(Exception e){
 
-%>
-    <div class="alert alert-danger fade in alert-dismissable">
+%>    
+ <div class="alert alert-danger fade in alert-dismissable">
 	    <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
 	    Only affiliate can perform the inventory sale.
 	</div>
-<%} %>
+                        <%} %>

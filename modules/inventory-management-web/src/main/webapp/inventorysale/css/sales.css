@@ -40,10 +40,6 @@ i:hover {
     border-top-right-radius: 3px;
     border-bottom: 1px solid #ddd;
 }
-.panel-title:hover, panel-title:focus {
-    color: var(--body-color) !important;
-    background-color: #adb5bd ;
-}
 ._2CQPOE ._14O7kc {
     padding: 15px 30px;
     min-width: 250px;
@@ -270,5 +266,5 @@ i:hover {
 	border-radius: 5px;
 }
 .portlet-barebone .panel, .portlet-borderless .panel {
-  background-color: #f8f9fa !important;
+  background-color: #fff !important;
 }
