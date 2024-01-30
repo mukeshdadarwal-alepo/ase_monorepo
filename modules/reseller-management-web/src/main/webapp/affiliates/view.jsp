@@ -1,7 +1,6 @@
 <%@ include file="../init.jsp"%>
 <%
 
-	String strutsPath = "/ase/affiliates_view";
 	PortletURL viewAffiliateHierarchyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewAffiliateHierarchyURL.setWindowState(LiferayWindowState.POP_UP);
 	viewAffiliateHierarchyURL.setParameter("mvcPath", "/affiliates/affiliate_hierarchy.jsp");

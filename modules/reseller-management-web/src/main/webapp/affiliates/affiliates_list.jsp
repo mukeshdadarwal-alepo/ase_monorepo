@@ -68,11 +68,11 @@ jQuery(document).ready(function() {
 	        affiliateStatesMap.set('<%=affiliateState.getIntValue().toString()%>','<%=affiliateState.toString()%>'); 
 	    <%}
 	%>
-	  $("[name=table.s.configkey]").change(function(){
+	  $("[name='table.s.configkey']").change(function(){
 		    var ele = "[name=table.affiliates.partnerSubType]";
 			$(ele).html("");
 			$(ele).append(new Option("All", ""));
-			var partnerType = $("[name=table.s.configkey]").val(); 
+			var partnerType = $("[name='table.s.configkey']").val(); 
 			if(partnerType)
 			{
 				var subtypes = partnerSubTypes[partnerType].split(",");		
@@ -120,6 +120,7 @@ function onSuccessExecute(data){
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
 	deleteKeyColumnIndex="1"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	hidddenColumnsIndex="1,6,10" addVisible="false" deleteCMD="deleteAffiliates" >
 	
 	<searchColumnCriterias columnName="table.s.configkey">            
