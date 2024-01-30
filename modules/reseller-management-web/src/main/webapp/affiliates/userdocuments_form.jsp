@@ -99,11 +99,11 @@
  
  function populateDocument(field){
 	var val = $(field).val();
-	var attrVal = $("option[value="+val+"]",$(field)).attr("systemKey");
-	$("[name=_<%= pName %>_document] option",$("#alepo-userdocuments-fm")).each(function() {
+	var attrVal = $("option[value='"+val+"']",$(field)).attr("systemKey");
+	$("#affiliateDocument option").each(function() {
 	    $(this).remove();
 	});
-	$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-fm")).append('<option value=""><liferay-ui:message key="SELECT"/></option>');
+	$("#affiliateDocument").append('<option value=""><liferay-ui:message key="SELECT"/></option>');
 	if(val!=""){
 		<%
 		if(userDocumentsDocNames!=null){
@@ -115,7 +115,7 @@
 					for(String value :values){
 						%>	
 						if(attrVal == '<%=key%>'){
-							$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-fm")).append('<option value="<%=value%>"><%=value%></option>');
+							$("#affiliateDocument").append('<option value="<%=value%>"><%=value%></option>');
 						}
 						<%
 					}
@@ -159,7 +159,7 @@
                                     <label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="affiliateDocument"/></label>
                                 </alepo-core:div>
                                 <alepo-core:div class="row">
-                                    <alepo-core:select class="alepo-customtag-element required" name="document"  id="document">
+                                    <alepo-core:select class="alepo-customtag-element required" name="document"  id="affiliateDocument">
                                         <option value=""><liferay-ui:message key="SELECT"/></option>
                                     </alepo-core:select>
                                 </alepo-core:div>
