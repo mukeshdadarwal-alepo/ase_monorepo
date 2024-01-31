@@ -13,7 +13,8 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class LiferayExtensionHelper provides information about the logged in user specified by the affiliate index, user id and screen name parameters.
+ * The class LiferayExtensionHelper provides information about the logged in user
+ * specified by the affiliate index, user id and screen name parameters.
  */
 public class LiferayExtensionHelper
 {
@@ -32,14 +33,12 @@ public class LiferayExtensionHelper
         try
         {
             User user = UserObjectThreadLocal.getObject().getUser();
-            SystemUserExtended sysUserExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user
-                    .getUserId());
+            SystemUserExtended sysUserExtended = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
             return sysUserExtended.getAffiliateIndex();
         }
         catch (Exception e)
         {
             logger.info(e.getMessage());
-            logger.trace(e);
             return -1;
         }
     }

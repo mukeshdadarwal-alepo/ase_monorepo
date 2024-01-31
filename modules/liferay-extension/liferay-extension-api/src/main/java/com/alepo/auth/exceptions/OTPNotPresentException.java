@@ -12,8 +12,8 @@ import com.liferay.portal.kernel.security.auth.AuthException;
 public class OTPNotPresentException extends AuthException
 {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -7889814679606298590L;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -7889814679606298590L;
 }

@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.extension.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -19,6 +16,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -29,264 +27,299 @@ import java.util.Map;
  * @see PortletFieldsTable
  * @generated
  */
-public class PortletFieldsTableWrapper
-	extends BaseModelWrapper<PortletFieldsTable>
-	implements ModelWrapper<PortletFieldsTable>, PortletFieldsTable {
+public class PortletFieldsTableWrapper extends BaseModelWrapper<PortletFieldsTable> implements ModelWrapper<PortletFieldsTable>, PortletFieldsTable
+{
 
-	public PortletFieldsTableWrapper(PortletFieldsTable portletFieldsTable) {
-		super(portletFieldsTable);
-	}
+    public PortletFieldsTableWrapper(PortletFieldsTable portletFieldsTable)
+    {
+        super(portletFieldsTable);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("id", getId());
-		attributes.put("portletName", getPortletName());
-		attributes.put("controllName", getControllName());
-		attributes.put("controllType", getControllType());
-		attributes.put("controllKey", getControllKey());
-		attributes.put("mandatory", isMandatory());
-		attributes.put("systemMandatory", isSystemMandatory());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("id", getId());
+        attributes.put("portletName", getPortletName());
+        attributes.put("controllName", getControllName());
+        attributes.put("controllType", getControllType());
+        attributes.put("controllKey", getControllKey());
+        attributes.put("mandatory", isMandatory());
+        attributes.put("systemMandatory", isSystemMandatory());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long id = (Long)attributes.get("id");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long id = (Long) attributes.get("id");
+        if (id != null)
+        {
+            setId(id);
+        }
+        String portletName = (String) attributes.get("portletName");
+        if (portletName != null)
+        {
+            setPortletName(portletName);
+        }
+        String controllName = (String) attributes.get("controllName");
+        if (controllName != null)
+        {
+            setControllName(controllName);
+        }
+        String controllType = (String) attributes.get("controllType");
+        if (controllType != null)
+        {
+            setControllType(controllType);
+        }
+        String controllKey = (String) attributes.get("controllKey");
+        if (controllKey != null)
+        {
+            setControllKey(controllKey);
+        }
+        Boolean mandatory = (Boolean) attributes.get("mandatory");
+        if (mandatory != null)
+        {
+            setMandatory(mandatory);
+        }
+        Boolean systemMandatory = (Boolean) attributes.get("systemMandatory");
+        if (systemMandatory != null)
+        {
+            setSystemMandatory(systemMandatory);
+        }
+    }
 
-		if (id != null) {
-			setId(id);
-		}
 
-		String portletName = (String)attributes.get("portletName");
+    /**
+     * Returns the controll key of this portlet fields table.
+     *
+     * @return the controll key of this portlet fields table
+     */
+    @Override
+    public String getControllKey()
+    {
+        return model.getControllKey();
+    }
 
-		if (portletName != null) {
-			setPortletName(portletName);
-		}
 
-		String controllName = (String)attributes.get("controllName");
+    /**
+     * Returns the controll name of this portlet fields table.
+     *
+     * @return the controll name of this portlet fields table
+     */
+    @Override
+    public String getControllName()
+    {
+        return model.getControllName();
+    }
 
-		if (controllName != null) {
-			setControllName(controllName);
-		}
 
-		String controllType = (String)attributes.get("controllType");
+    /**
+     * Returns the controll type of this portlet fields table.
+     *
+     * @return the controll type of this portlet fields table
+     */
+    @Override
+    public String getControllType()
+    {
+        return model.getControllType();
+    }
 
-		if (controllType != null) {
-			setControllType(controllType);
-		}
 
-		String controllKey = (String)attributes.get("controllKey");
+    /**
+     * Returns the ID of this portlet fields table.
+     *
+     * @return the ID of this portlet fields table
+     */
+    @Override
+    public long getId()
+    {
+        return model.getId();
+    }
 
-		if (controllKey != null) {
-			setControllKey(controllKey);
-		}
 
-		Boolean mandatory = (Boolean)attributes.get("mandatory");
+    /**
+     * Returns the mandatory of this portlet fields table.
+     *
+     * @return the mandatory of this portlet fields table
+     */
+    @Override
+    public boolean getMandatory()
+    {
+        return model.getMandatory();
+    }
 
-		if (mandatory != null) {
-			setMandatory(mandatory);
-		}
 
-		Boolean systemMandatory = (Boolean)attributes.get("systemMandatory");
+    /**
+     * Returns the portlet name of this portlet fields table.
+     *
+     * @return the portlet name of this portlet fields table
+     */
+    @Override
+    public String getPortletName()
+    {
+        return model.getPortletName();
+    }
 
-		if (systemMandatory != null) {
-			setSystemMandatory(systemMandatory);
-		}
-	}
 
-	/**
-	 * Returns the controll key of this portlet fields table.
-	 *
-	 * @return the controll key of this portlet fields table
-	 */
-	@Override
-	public String getControllKey() {
-		return model.getControllKey();
-	}
+    /**
+     * Returns the primary key of this portlet fields table.
+     *
+     * @return the primary key of this portlet fields table
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-	/**
-	 * Returns the controll name of this portlet fields table.
-	 *
-	 * @return the controll name of this portlet fields table
-	 */
-	@Override
-	public String getControllName() {
-		return model.getControllName();
-	}
 
-	/**
-	 * Returns the controll type of this portlet fields table.
-	 *
-	 * @return the controll type of this portlet fields table
-	 */
-	@Override
-	public String getControllType() {
-		return model.getControllType();
-	}
+    /**
+     * Returns the system mandatory of this portlet fields table.
+     *
+     * @return the system mandatory of this portlet fields table
+     */
+    @Override
+    public boolean getSystemMandatory()
+    {
+        return model.getSystemMandatory();
+    }
 
-	/**
-	 * Returns the ID of this portlet fields table.
-	 *
-	 * @return the ID of this portlet fields table
-	 */
-	@Override
-	public long getId() {
-		return model.getId();
-	}
 
-	/**
-	 * Returns the mandatory of this portlet fields table.
-	 *
-	 * @return the mandatory of this portlet fields table
-	 */
-	@Override
-	public boolean getMandatory() {
-		return model.getMandatory();
-	}
+    /**
+     * Returns <code>true</code> if this portlet fields table is mandatory.
+     *
+     * @return <code>true</code> if this portlet fields table is mandatory;
+     *         <code>false</code> otherwise
+     */
+    @Override
+    public boolean isMandatory()
+    {
+        return model.isMandatory();
+    }
 
-	/**
-	 * Returns the portlet name of this portlet fields table.
-	 *
-	 * @return the portlet name of this portlet fields table
-	 */
-	@Override
-	public String getPortletName() {
-		return model.getPortletName();
-	}
 
-	/**
-	 * Returns the primary key of this portlet fields table.
-	 *
-	 * @return the primary key of this portlet fields table
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    /**
+     * Returns <code>true</code> if this portlet fields table is system mandatory.
+     *
+     * @return <code>true</code> if this portlet fields table is system mandatory;
+     *         <code>false</code> otherwise
+     */
+    @Override
+    public boolean isSystemMandatory()
+    {
+        return model.isSystemMandatory();
+    }
 
-	/**
-	 * Returns the system mandatory of this portlet fields table.
-	 *
-	 * @return the system mandatory of this portlet fields table
-	 */
-	@Override
-	public boolean getSystemMandatory() {
-		return model.getSystemMandatory();
-	}
 
-	/**
-	 * Returns <code>true</code> if this portlet fields table is mandatory.
-	 *
-	 * @return <code>true</code> if this portlet fields table is mandatory; <code>false</code> otherwise
-	 */
-	@Override
-	public boolean isMandatory() {
-		return model.isMandatory();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Returns <code>true</code> if this portlet fields table is system mandatory.
-	 *
-	 * @return <code>true</code> if this portlet fields table is system mandatory; <code>false</code> otherwise
-	 */
-	@Override
-	public boolean isSystemMandatory() {
-		return model.isSystemMandatory();
-	}
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
+    /**
+     * Sets the controll key of this portlet fields table.
+     *
+     * @param controllKey the controll key of this portlet fields table
+     */
+    @Override
+    public void setControllKey(String controllKey)
+    {
+        model.setControllKey(controllKey);
+    }
 
-	/**
-	 * Sets the controll key of this portlet fields table.
-	 *
-	 * @param controllKey the controll key of this portlet fields table
-	 */
-	@Override
-	public void setControllKey(String controllKey) {
-		model.setControllKey(controllKey);
-	}
 
-	/**
-	 * Sets the controll name of this portlet fields table.
-	 *
-	 * @param controllName the controll name of this portlet fields table
-	 */
-	@Override
-	public void setControllName(String controllName) {
-		model.setControllName(controllName);
-	}
+    /**
+     * Sets the controll name of this portlet fields table.
+     *
+     * @param controllName the controll name of this portlet fields table
+     */
+    @Override
+    public void setControllName(String controllName)
+    {
+        model.setControllName(controllName);
+    }
 
-	/**
-	 * Sets the controll type of this portlet fields table.
-	 *
-	 * @param controllType the controll type of this portlet fields table
-	 */
-	@Override
-	public void setControllType(String controllType) {
-		model.setControllType(controllType);
-	}
 
-	/**
-	 * Sets the ID of this portlet fields table.
-	 *
-	 * @param id the ID of this portlet fields table
-	 */
-	@Override
-	public void setId(long id) {
-		model.setId(id);
-	}
+    /**
+     * Sets the controll type of this portlet fields table.
+     *
+     * @param controllType the controll type of this portlet fields table
+     */
+    @Override
+    public void setControllType(String controllType)
+    {
+        model.setControllType(controllType);
+    }
 
-	/**
-	 * Sets whether this portlet fields table is mandatory.
-	 *
-	 * @param mandatory the mandatory of this portlet fields table
-	 */
-	@Override
-	public void setMandatory(boolean mandatory) {
-		model.setMandatory(mandatory);
-	}
 
-	/**
-	 * Sets the portlet name of this portlet fields table.
-	 *
-	 * @param portletName the portlet name of this portlet fields table
-	 */
-	@Override
-	public void setPortletName(String portletName) {
-		model.setPortletName(portletName);
-	}
+    /**
+     * Sets the ID of this portlet fields table.
+     *
+     * @param id the ID of this portlet fields table
+     */
+    @Override
+    public void setId(long id)
+    {
+        model.setId(id);
+    }
 
-	/**
-	 * Sets the primary key of this portlet fields table.
-	 *
-	 * @param primaryKey the primary key of this portlet fields table
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
 
-	/**
-	 * Sets whether this portlet fields table is system mandatory.
-	 *
-	 * @param systemMandatory the system mandatory of this portlet fields table
-	 */
-	@Override
-	public void setSystemMandatory(boolean systemMandatory) {
-		model.setSystemMandatory(systemMandatory);
-	}
+    /**
+     * Sets whether this portlet fields table is mandatory.
+     *
+     * @param mandatory the mandatory of this portlet fields table
+     */
+    @Override
+    public void setMandatory(boolean mandatory)
+    {
+        model.setMandatory(mandatory);
+    }
 
-	@Override
-	protected PortletFieldsTableWrapper wrap(
-		PortletFieldsTable portletFieldsTable) {
 
-		return new PortletFieldsTableWrapper(portletFieldsTable);
-	}
+    /**
+     * Sets the portlet name of this portlet fields table.
+     *
+     * @param portletName the portlet name of this portlet fields table
+     */
+    @Override
+    public void setPortletName(String portletName)
+    {
+        model.setPortletName(portletName);
+    }
 
+
+    /**
+     * Sets the primary key of this portlet fields table.
+     *
+     * @param primaryKey the primary key of this portlet fields table
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
+
+
+    /**
+     * Sets whether this portlet fields table is system mandatory.
+     *
+     * @param systemMandatory the system mandatory of this portlet fields table
+     */
+    @Override
+    public void setSystemMandatory(boolean systemMandatory)
+    {
+        model.setSystemMandatory(systemMandatory);
+    }
+
+
+    @Override
+    protected PortletFieldsTableWrapper wrap(PortletFieldsTable portletFieldsTable)
+    {
+        return new PortletFieldsTableWrapper(portletFieldsTable);
+    }
 }
