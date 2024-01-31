@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.extension.service.impl;
 
 import com.alepo.se.extension.model.PortletFieldsPermission;
@@ -23,29 +20,31 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the portlet fields permission local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are
- * added, rerun ServiceBuilder to copy their definitions into the
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
  * <code>com.alepo.se.extension.service.PortletFieldsPermissionLocalService</code>
  * interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security
- * checks based on the propagated JAAS credentials because this service can only
- * be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see PortletFieldsPermissionLocalServiceBaseImpl
  */
 @Component(property = "model.class.name=com.alepo.se.extension.model.PortletFieldsPermission", service = AopService.class)
-public class PortletFieldsPermissionLocalServiceImpl extends PortletFieldsPermissionLocalServiceBaseImpl {
+public class PortletFieldsPermissionLocalServiceImpl extends PortletFieldsPermissionLocalServiceBaseImpl
+{
 
-	public List<PortletFieldsPermission> getByPortletNameAndRoleName(String portletName, String roleName)
-			throws SystemException {
-		return portletFieldsPermissionPersistence.findByPortletNameAndRoleName(portletName, roleName);
-	}
+    public List<PortletFieldsPermission> getByPortletNameAndRoleName(String portletName, String roleName) throws SystemException
+    {
+        return portletFieldsPermissionPersistence.findByPortletNameAndRoleName(portletName, roleName);
+    }
 }
