@@ -24,12 +24,14 @@ public class CheckUnusedClass
     {
         logger.info("Call CheckUnusedClass");
     }
-    
+
+
     public void checkUnusedMethod()
     {
         logger.info("Check unused methd CheckUnusedClass");
     }
-    
+
+
     public int checkIntUnusedMethod()
     {
         logger.info("Check unused methd CheckUnusedClass");

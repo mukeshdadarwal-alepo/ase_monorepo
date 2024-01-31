@@ -4,7 +4,10 @@ import java.util.Set;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 @ProviderType
-public interface ProcessorClassService {
-	public Set<String> getProcessorClasses();
+public interface ProcessorClassService
+{
+
+    public Set<String> getProcessorClasses();
 }

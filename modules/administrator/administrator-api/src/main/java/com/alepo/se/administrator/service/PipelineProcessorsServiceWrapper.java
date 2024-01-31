@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link PipelineProcessorsService}.
@@ -23,38 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see PipelineProcessorsService
  * @generated
  */
-public class PipelineProcessorsServiceWrapper
-	implements PipelineProcessorsService,
-			   ServiceWrapper<PipelineProcessorsService> {
+public class PipelineProcessorsServiceWrapper implements PipelineProcessorsService, ServiceWrapper<PipelineProcessorsService>
+{
 
-	public PipelineProcessorsServiceWrapper(
-		PipelineProcessorsService pipelineProcessorsService) {
+    public PipelineProcessorsServiceWrapper(PipelineProcessorsService pipelineProcessorsService)
+    {
+        _pipelineProcessorsService = pipelineProcessorsService;
+    }
 
-		_pipelineProcessorsService = pipelineProcessorsService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _pipelineProcessorsService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _pipelineProcessorsService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public PipelineProcessorsService getWrappedService() {
-		return _pipelineProcessorsService;
-	}
 
-	@Override
-	public void setWrappedService(
-		PipelineProcessorsService pipelineProcessorsService) {
+    @Override
+    public PipelineProcessorsService getWrappedService()
+    {
+        return _pipelineProcessorsService;
+    }
 
-		_pipelineProcessorsService = pipelineProcessorsService;
-	}
 
-	private PipelineProcessorsService _pipelineProcessorsService;
+    @Override
+    public void setWrappedService(PipelineProcessorsService pipelineProcessorsService)
+    {
+        _pipelineProcessorsService = pipelineProcessorsService;
+    }
 
+    private PipelineProcessorsService _pipelineProcessorsService;
 }

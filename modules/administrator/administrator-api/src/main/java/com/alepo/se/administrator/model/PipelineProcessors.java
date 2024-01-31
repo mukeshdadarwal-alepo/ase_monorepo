@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.annotation.ImplementationClassName;
@@ -20,43 +17,49 @@ import com.liferay.portal.kernel.util.Accessor;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
- * The extended model interface for the PipelineProcessors service. Represents a row in the &quot;pipelineprocessors&quot; database table, with each column mapped to a property of this class.
+ * The extended model interface for the PipelineProcessors service. Represents a row in
+ * the &quot;pipelineprocessors&quot; database table, with each column mapped to a
+ * property of this class.
  *
  * @author Brian Wing Shun Chan
  * @see PipelineProcessorsModel
  * @generated
  */
-@ImplementationClassName(
-	"com.alepo.se.administrator.model.impl.PipelineProcessorsImpl"
-)
+@ImplementationClassName("com.alepo.se.administrator.model.impl.PipelineProcessorsImpl")
 @ProviderType
-public interface PipelineProcessors
-	extends PersistedModel, PipelineProcessorsModel {
+public interface PipelineProcessors extends PersistedModel, PipelineProcessorsModel
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this interface directly. Add methods to <code>com.alepo.se.administrator.model.impl.PipelineProcessorsImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface.
-	 */
-	public static final Accessor<PipelineProcessors, Long>
-		PROCESSOR_INDEX_ACCESSOR = new Accessor<PipelineProcessors, Long>() {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this interface directly. Add methods to
+     * <code>com.alepo.se.administrator.model.impl.PipelineProcessorsImpl</code> and rerun
+     * ServiceBuilder to automatically copy the method declarations to this interface.
+     */
+    public static final Accessor<PipelineProcessors, Long> PROCESSOR_INDEX_ACCESSOR = new Accessor<PipelineProcessors, Long>()
+    {
 
-			@Override
-			public Long get(PipelineProcessors pipelineProcessors) {
-				return pipelineProcessors.getProcessorIndex();
-			}
+        @Override
+        public Long get(PipelineProcessors pipelineProcessors)
+        {
+            return pipelineProcessors.getProcessorIndex();
+        }
 
-			@Override
-			public Class<Long> getAttributeClass() {
-				return Long.class;
-			}
 
-			@Override
-			public Class<PipelineProcessors> getTypeClass() {
-				return PipelineProcessors.class;
-			}
+        @Override
+        public Class<Long> getAttributeClass()
+        {
+            return Long.class;
+        }
 
-		};
 
+        @Override
+        public Class<PipelineProcessors> getTypeClass()
+        {
+            return PipelineProcessors.class;
+        }
+    };
 }

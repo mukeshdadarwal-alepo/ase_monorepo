@@ -50,16 +50,19 @@ public interface EncoderAlgoIntf
      * @throws Exception the exception
      */
     boolean matches(String enteredPassword, String encryptedPassword) throws Exception;
-    
+
+
     /*
-	 * encryptOrDecrypt_stc will be used only for STC for encryption and decryption of password
-	 */
-	default String encryptOrDecrypt_stc(String encryptedOrDecryptedText) throws Exception {
-		byte[] data = encryptedOrDecryptedText.getBytes("UTF-8");
-		byte[] key = new byte[] { (byte) Integer.parseInt("24") };
-		byte[] digest = new byte[data.length];
-		for (int i = 0; i < data.length; i++)
-			digest[i] = Integer.valueOf(key[i % key.length] ^ data[i]).byteValue();
-		return new String(digest);
-	}
+     * encryptOrDecrypt_stc will be used only for STC for encryption and decryption of
+     * password
+     */
+    default String encryptOrDecrypt_stc(String encryptedOrDecryptedText) throws Exception
+    {
+        byte[] data = encryptedOrDecryptedText.getBytes("UTF-8");
+        byte[] key = new byte[]{(byte) Integer.parseInt("24")};
+        byte[] digest = new byte[data.length];
+        for (int i = 0; i < data.length; i++)
+            digest[i] = Integer.valueOf(key[i % key.length] ^ data[i]).byteValue();
+        return new String(digest);
+    }
 }

@@ -30,8 +30,8 @@ public final class DateUtil
 
 
     /**
-     * This function return date if calculated validity date which is after the cutrrent date. If not then it will throw an exception
-     * CAN_NOT_ADJUST_DAYS.
+     * This function return date if calculated validity date which is after the cutrrent
+     * date. If not then it will throw an exception CAN_NOT_ADJUST_DAYS.
      * 
      * 
      * @param currentValidityDate the current validity date
@@ -58,7 +58,8 @@ public final class DateUtil
 
 
     /**
-     * Return the calculated date which is based on the validity date, duration option and transaction type.
+     * Return the calculated date which is based on the validity date, duration option and
+     * transaction type.
      * 
      * <pre>
      *      Transaction Type : Will be Credit/Debit
@@ -73,8 +74,7 @@ public final class DateUtil
      * @return the date
      * @throws AlepoRollBackException the alepo roll back exception
      */
-    public static Date calculateDate(Date date, String transactionType, String durationOption, String duration)
-            throws AlepoRollBackException
+    public static Date calculateDate(Date date, String transactionType, String durationOption, String duration) throws AlepoRollBackException
     {
         int durationDays = 0, durationMonths = 0, durationMinutes = 0, durationSecond = 0;
         if (StringUtils.isNotBlank(duration))
@@ -122,7 +122,8 @@ public final class DateUtil
 
 
     /**
-     * Calculates and returns the difference in days based on service start date and end date.
+     * Calculates and returns the difference in days based on service start date and end
+     * date.
      * 
      * @param serviceStartDate
      * @param serviceEndDate

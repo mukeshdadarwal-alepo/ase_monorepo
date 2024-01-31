@@ -70,8 +70,9 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
                     "LOGINTRACKER", "DATATABLEVIEWPREFERENCES", "CORRELATIONIDS", "CREDITTRANSFERHISTORY", "TROUBLETICKETSHISTORY", "ENTITYLOCKS",
                     "SALESORDER", "SALESORDERDETAILS", "CASHREGISTERLEDGER", "USERBANKLOG", "USER_");
             //
-            skipTableList = Arrays.asList(GetterUtil.getString(SystemConfigurationsLocalServiceUtil
-                    .getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail")).split(","));
+            skipTableList = Arrays.asList(GetterUtil.getString(
+                    SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail"))
+                    .split(","));
             //
             defaultSkipOperationName = Arrays.asList("addSubscriberMigration");
         }

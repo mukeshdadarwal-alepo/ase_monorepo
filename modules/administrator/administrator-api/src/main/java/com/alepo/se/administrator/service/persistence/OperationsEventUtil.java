@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service.persistence;
 
 import com.alepo.se.administrator.model.OperationsEvent;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the operations event service. This utility wraps <code>com.alepo.se.administrator.service.persistence.impl.OperationsEventPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the operations event service. This utility wraps
+ * <code>com.alepo.se.administrator.service.persistence.impl.OperationsEventPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,322 +43,374 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see OperationsEventPersistence
  * @generated
  */
-public class OperationsEventUtil {
+public class OperationsEventUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(OperationsEvent operationsEvent) {
-		getPersistence().clearCache(operationsEvent);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(OperationsEvent operationsEvent)
+    {
+        getPersistence().clearCache(operationsEvent);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, OperationsEvent> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<OperationsEvent> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, OperationsEvent> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<OperationsEvent> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<OperationsEvent> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<OperationsEvent> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<OperationsEvent> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<OperationsEvent> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static OperationsEvent update(OperationsEvent operationsEvent) {
-		return getPersistence().update(operationsEvent);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<OperationsEvent> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end,
+            OrderByComparator<OperationsEvent> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static OperationsEvent update(
-		OperationsEvent operationsEvent, ServiceContext serviceContext) {
 
-		return getPersistence().update(operationsEvent, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static OperationsEvent update(OperationsEvent operationsEvent)
+    {
+        return getPersistence().update(operationsEvent);
+    }
 
-	/**
-	 * Returns the operations event where commandName = &#63; or throws a <code>NoSuchOperationsEventException</code> if it could not be found.
-	 *
-	 * @param commandName the command name
-	 * @return the matching operations event
-	 * @throws NoSuchOperationsEventException if a matching operations event could not be found
-	 */
-	public static OperationsEvent findByCommandName(String commandName)
-		throws com.alepo.se.administrator.exception.
-			NoSuchOperationsEventException {
 
-		return getPersistence().findByCommandName(commandName);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static OperationsEvent update(OperationsEvent operationsEvent, ServiceContext serviceContext)
+    {
+        return getPersistence().update(operationsEvent, serviceContext);
+    }
 
-	/**
-	 * Returns the operations event where commandName = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param commandName the command name
-	 * @return the matching operations event, or <code>null</code> if a matching operations event could not be found
-	 */
-	public static OperationsEvent fetchByCommandName(String commandName) {
-		return getPersistence().fetchByCommandName(commandName);
-	}
 
-	/**
-	 * Returns the operations event where commandName = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param commandName the command name
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching operations event, or <code>null</code> if a matching operations event could not be found
-	 */
-	public static OperationsEvent fetchByCommandName(
-		String commandName, boolean useFinderCache) {
+    /**
+     * Returns the operations event where commandName = &#63; or throws a
+     * <code>NoSuchOperationsEventException</code> if it could not be found.
+     *
+     * @param commandName the command name
+     * @return the matching operations event
+     * @throws NoSuchOperationsEventException if a matching operations event could not be
+     *             found
+     */
+    public static OperationsEvent findByCommandName(String commandName) throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
+    {
+        return getPersistence().findByCommandName(commandName);
+    }
 
-		return getPersistence().fetchByCommandName(commandName, useFinderCache);
-	}
 
-	/**
-	 * Removes the operations event where commandName = &#63; from the database.
-	 *
-	 * @param commandName the command name
-	 * @return the operations event that was removed
-	 */
-	public static OperationsEvent removeByCommandName(String commandName)
-		throws com.alepo.se.administrator.exception.
-			NoSuchOperationsEventException {
+    /**
+     * Returns the operations event where commandName = &#63; or returns <code>null</code>
+     * if it could not be found. Uses the finder cache.
+     *
+     * @param commandName the command name
+     * @return the matching operations event, or <code>null</code> if a matching
+     *         operations event could not be found
+     */
+    public static OperationsEvent fetchByCommandName(String commandName)
+    {
+        return getPersistence().fetchByCommandName(commandName);
+    }
 
-		return getPersistence().removeByCommandName(commandName);
-	}
 
-	/**
-	 * Returns the number of operations events where commandName = &#63;.
-	 *
-	 * @param commandName the command name
-	 * @return the number of matching operations events
-	 */
-	public static int countByCommandName(String commandName) {
-		return getPersistence().countByCommandName(commandName);
-	}
+    /**
+     * Returns the operations event where commandName = &#63; or returns <code>null</code>
+     * if it could not be found, optionally using the finder cache.
+     *
+     * @param commandName the command name
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching operations event, or <code>null</code> if a matching
+     *         operations event could not be found
+     */
+    public static OperationsEvent fetchByCommandName(String commandName, boolean useFinderCache)
+    {
+        return getPersistence().fetchByCommandName(commandName, useFinderCache);
+    }
 
-	/**
-	 * Caches the operations event in the entity cache if it is enabled.
-	 *
-	 * @param operationsEvent the operations event
-	 */
-	public static void cacheResult(OperationsEvent operationsEvent) {
-		getPersistence().cacheResult(operationsEvent);
-	}
 
-	/**
-	 * Caches the operations events in the entity cache if it is enabled.
-	 *
-	 * @param operationsEvents the operations events
-	 */
-	public static void cacheResult(List<OperationsEvent> operationsEvents) {
-		getPersistence().cacheResult(operationsEvents);
-	}
+    /**
+     * Removes the operations event where commandName = &#63; from the database.
+     *
+     * @param commandName the command name
+     * @return the operations event that was removed
+     */
+    public static OperationsEvent removeByCommandName(String commandName) throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
+    {
+        return getPersistence().removeByCommandName(commandName);
+    }
 
-	/**
-	 * Creates a new operations event with the primary key. Does not add the operations event to the database.
-	 *
-	 * @param operationsEventIndex the primary key for the new operations event
-	 * @return the new operations event
-	 */
-	public static OperationsEvent create(long operationsEventIndex) {
-		return getPersistence().create(operationsEventIndex);
-	}
 
-	/**
-	 * Removes the operations event with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param operationsEventIndex the primary key of the operations event
-	 * @return the operations event that was removed
-	 * @throws NoSuchOperationsEventException if a operations event with the primary key could not be found
-	 */
-	public static OperationsEvent remove(long operationsEventIndex)
-		throws com.alepo.se.administrator.exception.
-			NoSuchOperationsEventException {
+    /**
+     * Returns the number of operations events where commandName = &#63;.
+     *
+     * @param commandName the command name
+     * @return the number of matching operations events
+     */
+    public static int countByCommandName(String commandName)
+    {
+        return getPersistence().countByCommandName(commandName);
+    }
 
-		return getPersistence().remove(operationsEventIndex);
-	}
 
-	public static OperationsEvent updateImpl(OperationsEvent operationsEvent) {
-		return getPersistence().updateImpl(operationsEvent);
-	}
+    /**
+     * Caches the operations event in the entity cache if it is enabled.
+     *
+     * @param operationsEvent the operations event
+     */
+    public static void cacheResult(OperationsEvent operationsEvent)
+    {
+        getPersistence().cacheResult(operationsEvent);
+    }
 
-	/**
-	 * Returns the operations event with the primary key or throws a <code>NoSuchOperationsEventException</code> if it could not be found.
-	 *
-	 * @param operationsEventIndex the primary key of the operations event
-	 * @return the operations event
-	 * @throws NoSuchOperationsEventException if a operations event with the primary key could not be found
-	 */
-	public static OperationsEvent findByPrimaryKey(long operationsEventIndex)
-		throws com.alepo.se.administrator.exception.
-			NoSuchOperationsEventException {
 
-		return getPersistence().findByPrimaryKey(operationsEventIndex);
-	}
+    /**
+     * Caches the operations events in the entity cache if it is enabled.
+     *
+     * @param operationsEvents the operations events
+     */
+    public static void cacheResult(List<OperationsEvent> operationsEvents)
+    {
+        getPersistence().cacheResult(operationsEvents);
+    }
 
-	/**
-	 * Returns the operations event with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param operationsEventIndex the primary key of the operations event
-	 * @return the operations event, or <code>null</code> if a operations event with the primary key could not be found
-	 */
-	public static OperationsEvent fetchByPrimaryKey(long operationsEventIndex) {
-		return getPersistence().fetchByPrimaryKey(operationsEventIndex);
-	}
 
-	/**
-	 * Returns all the operations events.
-	 *
-	 * @return the operations events
-	 */
-	public static List<OperationsEvent> findAll() {
-		return getPersistence().findAll();
-	}
+    /**
+     * Creates a new operations event with the primary key. Does not add the operations
+     * event to the database.
+     *
+     * @param operationsEventIndex the primary key for the new operations event
+     * @return the new operations event
+     */
+    public static OperationsEvent create(long operationsEventIndex)
+    {
+        return getPersistence().create(operationsEventIndex);
+    }
 
-	/**
-	 * Returns a range of all the operations events.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of operations events
-	 * @param end the upper bound of the range of operations events (not inclusive)
-	 * @return the range of operations events
-	 */
-	public static List<OperationsEvent> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the operations events.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of operations events
-	 * @param end the upper bound of the range of operations events (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of operations events
-	 */
-	public static List<OperationsEvent> findAll(
-		int start, int end,
-		OrderByComparator<OperationsEvent> orderByComparator) {
+    /**
+     * Removes the operations event with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param operationsEventIndex the primary key of the operations event
+     * @return the operations event that was removed
+     * @throws NoSuchOperationsEventException if a operations event with the primary key
+     *             could not be found
+     */
+    public static OperationsEvent remove(long operationsEventIndex) throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
+    {
+        return getPersistence().remove(operationsEventIndex);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the operations events.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of operations events
-	 * @param end the upper bound of the range of operations events (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of operations events
-	 */
-	public static List<OperationsEvent> findAll(
-		int start, int end,
-		OrderByComparator<OperationsEvent> orderByComparator,
-		boolean useFinderCache) {
+    public static OperationsEvent updateImpl(OperationsEvent operationsEvent)
+    {
+        return getPersistence().updateImpl(operationsEvent);
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the operations events from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns the operations event with the primary key or throws a
+     * <code>NoSuchOperationsEventException</code> if it could not be found.
+     *
+     * @param operationsEventIndex the primary key of the operations event
+     * @return the operations event
+     * @throws NoSuchOperationsEventException if a operations event with the primary key
+     *             could not be found
+     */
+    public static OperationsEvent findByPrimaryKey(long operationsEventIndex)
+            throws com.alepo.se.administrator.exception.NoSuchOperationsEventException
+    {
+        return getPersistence().findByPrimaryKey(operationsEventIndex);
+    }
 
-	/**
-	 * Returns the number of operations events.
-	 *
-	 * @return the number of operations events
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static OperationsEventPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns the operations event with the primary key or returns <code>null</code> if
+     * it could not be found.
+     *
+     * @param operationsEventIndex the primary key of the operations event
+     * @return the operations event, or <code>null</code> if a operations event with the
+     *         primary key could not be found
+     */
+    public static OperationsEvent fetchByPrimaryKey(long operationsEventIndex)
+    {
+        return getPersistence().fetchByPrimaryKey(operationsEventIndex);
+    }
 
-	private static ServiceTracker
-		<OperationsEventPersistence, OperationsEventPersistence>
-			_serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(
-			OperationsEventPersistence.class);
+    /**
+     * Returns all the operations events.
+     *
+     * @return the operations events
+     */
+    public static List<OperationsEvent> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-		ServiceTracker<OperationsEventPersistence, OperationsEventPersistence>
-			serviceTracker =
-				new ServiceTracker
-					<OperationsEventPersistence, OperationsEventPersistence>(
-						bundle.getBundleContext(),
-						OperationsEventPersistence.class, null);
 
-		serviceTracker.open();
+    /**
+     * Returns a range of all the operations events.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of operations events
+     * @param end the upper bound of the range of operations events (not inclusive)
+     * @return the range of operations events
+     */
+    public static List<OperationsEvent> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Returns an ordered range of all the operations events.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of operations events
+     * @param end the upper bound of the range of operations events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of operations events
+     */
+    public static List<OperationsEvent> findAll(int start, int end, OrderByComparator<OperationsEvent> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the operations events.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>OperationsEventModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of operations events
+     * @param end the upper bound of the range of operations events (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of operations events
+     */
+    public static List<OperationsEvent> findAll(int start, int end, OrderByComparator<OperationsEvent> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Removes all the operations events from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of operations events.
+     *
+     * @return the number of operations events
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static OperationsEventPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<OperationsEventPersistence, OperationsEventPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(OperationsEventPersistence.class);
+        ServiceTracker<OperationsEventPersistence, OperationsEventPersistence> serviceTracker = new ServiceTracker<OperationsEventPersistence, OperationsEventPersistence>(
+                bundle.getBundleContext(), OperationsEventPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

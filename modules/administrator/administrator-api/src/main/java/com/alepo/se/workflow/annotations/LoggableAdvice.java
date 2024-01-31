@@ -11,78 +11,77 @@ import java.lang.annotation.Annotation;
 import java.lang.reflect.Method;
 import java.util.Map;
 
+
 /**
  * @author Shuyang Zhou
  */
-public class LoggableAdvice extends ChainableMethodAdvice {
+public class LoggableAdvice extends ChainableMethodAdvice
+{
 
-	@Override
-	public Object createMethodContext(Class<?> targetClass, Method method,
-			Map<Class<? extends Annotation>, Annotation> annotations) {
+    @Override
+    public Object createMethodContext(Class<?> targetClass, Method method, Map<Class<? extends Annotation>, Annotation> annotations)
+    {
+        Loggable loggable = (Loggable) annotations.get(Loggable.class);
+        if (loggable == null)
+        {
+            return null;
+        }
+        Class<?> returnType = method.getReturnType();
+        _log.info("LoggableAdvice.createMethodContext()" + returnType);
+        if (!BaseModel.class.isAssignableFrom(returnType))
+        {
+            if (_log.isWarnEnabled())
+            {
+                _log.warn(method + " does not have a valid return type");
+            }
+            return null;
+        }
+        return new LoggableContext(returnType.getName(), loggable.level(), _getServiceContextParameterIndex(method));
+    }
 
-		Loggable loggable = (Loggable) annotations.get(Loggable.class);
 
-		if (loggable == null) {
-			return null;
-		}
+    @Override
+    protected void afterReturning(AopMethodInvocation aopMethodInvocation, Object[] arguments, Object result) throws Throwable
+    {
+        if (result == null)
+        {
+            return;
+        }
+        _log.debug("In the loggable Advice");
+        LoggableContext indexableContext = aopMethodInvocation.getAdviceMethodContext();
+        String name = indexableContext._name;
+        _log.debug("Skipping indexing read only index for " + name);
+        return;
+    }
 
-		Class<?> returnType = method.getReturnType();
-		_log.info("LoggableAdvice.createMethodContext()" + returnType);
-		if (!BaseModel.class.isAssignableFrom(returnType)) {
-			if (_log.isWarnEnabled()) {
-				_log.warn(method + " does not have a valid return type");
-			}
 
-			return null;
-		}
+    private int _getServiceContextParameterIndex(Method method)
+    {
+        Class<?>[] parameterTypes = method.getParameterTypes();
+        for (int i = parameterTypes.length - 1; i >= 0; i--)
+        {
+            if (ServiceContext.class.isAssignableFrom(parameterTypes[i]))
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
 
-		return new LoggableContext(returnType.getName(), loggable.level(), _getServiceContextParameterIndex(method));
-	}
+    private static final Log _log = LogFactoryUtil.getLog(LoggableAdvice.class);
 
-	@Override
-	protected void afterReturning(AopMethodInvocation aopMethodInvocation, Object[] arguments, Object result)
-			throws Throwable {
+    private static class LoggableContext
+    {
 
-		if (result == null) {
-			return;
-		}
+        private LoggableContext(String name, String level, int serviceContextIndex)
+        {
+            _name = name;
+            _level = level;
+            _serviceContextIndex = serviceContextIndex;
+        }
 
-		_log.debug("In the loggable Advice");
-
-		LoggableContext indexableContext = aopMethodInvocation.getAdviceMethodContext();
-
-		String name = indexableContext._name;
-		_log.debug("Skipping indexing read only index for " + name);
-		return;
-	}
-
-	private int _getServiceContextParameterIndex(Method method) {
-		Class<?>[] parameterTypes = method.getParameterTypes();
-
-		for (int i = parameterTypes.length - 1; i >= 0; i--) {
-			if (ServiceContext.class.isAssignableFrom(parameterTypes[i])) {
-				return i;
-			}
-		}
-
-		return -1;
-	}
-
-	private static final Log _log = LogFactoryUtil.getLog(LoggableAdvice.class);
-
-	private static class LoggableContext {
-
-		private LoggableContext(String name, String level, int serviceContextIndex) {
-
-			_name = name;
-			_level = level;
-			_serviceContextIndex = serviceContextIndex;
-		}
-
-		private final String _level;
-		private final String _name;
-		private final int _serviceContextIndex;
-
-	}
-
+        private final String _level;
+        private final String _name;
+        private final int _serviceContextIndex;
+    }
 }

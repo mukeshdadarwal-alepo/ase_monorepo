@@ -117,13 +117,13 @@ public class CRUDUtil
                         String primaryKey = methods.get(StringPoolExt.PRIMARYKEY).invoke(entityImplObj).toString();
                         if (!objVal.equals(primaryKey))
                         {
-                        	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                            throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
                                     GetterUtil.getString(columnValue, StringPoolExt.NULL));
                         }
                     }
                     else if (listObj.size() > 1)
                     {
-                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
                                 GetterUtil.getString(columnValue, StringPoolExt.NULL));
                     }
                 }
@@ -131,7 +131,7 @@ public class CRUDUtil
                 {
                     if (!listObj.isEmpty())
                     {
-                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
                                 GetterUtil.getString(columnValue, StringPoolExt.NULL));
                     }
                 }

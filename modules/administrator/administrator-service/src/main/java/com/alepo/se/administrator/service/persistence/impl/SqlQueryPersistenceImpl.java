@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service.persistence.impl;
 
 import com.alepo.se.administrator.exception.NoSuchSqlQueryException;
@@ -61,6 +58,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the sql query service.
  *
@@ -72,1239 +70,1214 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {SqlQueryPersistence.class, BasePersistence.class})
-public class SqlQueryPersistenceImpl
-	extends BasePersistenceImpl<SqlQuery> implements SqlQueryPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>SqlQueryUtil</code> to access the sql query persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		SqlQueryImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-	private FinderPath _finderPathWithPaginationFindByDatabaseType;
-	private FinderPath _finderPathWithoutPaginationFindByDatabaseType;
-	private FinderPath _finderPathCountByDatabaseType;
-
-	/**
-	 * Returns all the sql queries where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @return the matching sql queries
-	 */
-	@Override
-	public List<SqlQuery> findByDatabaseType(String databasetype) {
-		return findByDatabaseType(
-			databasetype, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the sql queries where databasetype = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param databasetype the databasetype
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @return the range of matching sql queries
-	 */
-	@Override
-	public List<SqlQuery> findByDatabaseType(
-		String databasetype, int start, int end) {
-
-		return findByDatabaseType(databasetype, start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the sql queries where databasetype = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param databasetype the databasetype
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching sql queries
-	 */
-	@Override
-	public List<SqlQuery> findByDatabaseType(
-		String databasetype, int start, int end,
-		OrderByComparator<SqlQuery> orderByComparator) {
-
-		return findByDatabaseType(
-			databasetype, start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the sql queries where databasetype = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param databasetype the databasetype
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of matching sql queries
-	 */
-	@Override
-	public List<SqlQuery> findByDatabaseType(
-		String databasetype, int start, int end,
-		OrderByComparator<SqlQuery> orderByComparator, boolean useFinderCache) {
-
-		databasetype = Objects.toString(databasetype, "");
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindByDatabaseType;
-				finderArgs = new Object[] {databasetype};
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindByDatabaseType;
-			finderArgs = new Object[] {
-				databasetype, start, end, orderByComparator
-			};
-		}
-
-		List<SqlQuery> list = null;
-
-		if (useFinderCache) {
-			list = (List<SqlQuery>)finderCache.getResult(
-				finderPath, finderArgs);
-
-			if ((list != null) && !list.isEmpty()) {
-				for (SqlQuery sqlQuery : list) {
-					if (!databasetype.equals(sqlQuery.getDatabasetype())) {
-						list = null;
-
-						break;
-					}
-				}
-			}
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					3 + (orderByComparator.getOrderByFields().length * 2));
-			}
-			else {
-				sb = new StringBundler(3);
-			}
-
-			sb.append(_SQL_SELECT_SQLQUERY_WHERE);
-
-			boolean bindDatabasetype = false;
-
-			if (databasetype.isEmpty()) {
-				sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_3);
-			}
-			else {
-				bindDatabasetype = true;
-
-				sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_2);
-			}
-
-			if (orderByComparator != null) {
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-			}
-			else {
-				sb.append(SqlQueryModelImpl.ORDER_BY_JPQL);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindDatabasetype) {
-					queryPos.add(databasetype);
-				}
-
-				list = (List<SqlQuery>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					finderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Returns the first sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching sql query
-	 * @throws NoSuchSqlQueryException if a matching sql query could not be found
-	 */
-	@Override
-	public SqlQuery findByDatabaseType_First(
-			String databasetype, OrderByComparator<SqlQuery> orderByComparator)
-		throws NoSuchSqlQueryException {
-
-		SqlQuery sqlQuery = fetchByDatabaseType_First(
-			databasetype, orderByComparator);
-
-		if (sqlQuery != null) {
-			return sqlQuery;
-		}
-
-		StringBundler sb = new StringBundler(4);
-
-		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-		sb.append("databasetype=");
-		sb.append(databasetype);
-
-		sb.append("}");
-
-		throw new NoSuchSqlQueryException(sb.toString());
-	}
-
-	/**
-	 * Returns the first sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching sql query, or <code>null</code> if a matching sql query could not be found
-	 */
-	@Override
-	public SqlQuery fetchByDatabaseType_First(
-		String databasetype, OrderByComparator<SqlQuery> orderByComparator) {
-
-		List<SqlQuery> list = findByDatabaseType(
-			databasetype, 0, 1, orderByComparator);
-
-		if (!list.isEmpty()) {
-			return list.get(0);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Returns the last sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching sql query
-	 * @throws NoSuchSqlQueryException if a matching sql query could not be found
-	 */
-	@Override
-	public SqlQuery findByDatabaseType_Last(
-			String databasetype, OrderByComparator<SqlQuery> orderByComparator)
-		throws NoSuchSqlQueryException {
-
-		SqlQuery sqlQuery = fetchByDatabaseType_Last(
-			databasetype, orderByComparator);
-
-		if (sqlQuery != null) {
-			return sqlQuery;
-		}
-
-		StringBundler sb = new StringBundler(4);
-
-		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-
-		sb.append("databasetype=");
-		sb.append(databasetype);
-
-		sb.append("}");
-
-		throw new NoSuchSqlQueryException(sb.toString());
-	}
-
-	/**
-	 * Returns the last sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching sql query, or <code>null</code> if a matching sql query could not be found
-	 */
-	@Override
-	public SqlQuery fetchByDatabaseType_Last(
-		String databasetype, OrderByComparator<SqlQuery> orderByComparator) {
-
-		int count = countByDatabaseType(databasetype);
-
-		if (count == 0) {
-			return null;
-		}
-
-		List<SqlQuery> list = findByDatabaseType(
-			databasetype, count - 1, count, orderByComparator);
-
-		if (!list.isEmpty()) {
-			return list.get(0);
-		}
-
-		return null;
-	}
-
-	/**
-	 * Returns the sql queries before and after the current sql query in the ordered set where databasetype = &#63;.
-	 *
-	 * @param sqlid the primary key of the current sql query
-	 * @param databasetype the databasetype
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the previous, current, and next sql query
-	 * @throws NoSuchSqlQueryException if a sql query with the primary key could not be found
-	 */
-	@Override
-	public SqlQuery[] findByDatabaseType_PrevAndNext(
-			long sqlid, String databasetype,
-			OrderByComparator<SqlQuery> orderByComparator)
-		throws NoSuchSqlQueryException {
-
-		databasetype = Objects.toString(databasetype, "");
-
-		SqlQuery sqlQuery = findByPrimaryKey(sqlid);
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			SqlQuery[] array = new SqlQueryImpl[3];
-
-			array[0] = getByDatabaseType_PrevAndNext(
-				session, sqlQuery, databasetype, orderByComparator, true);
-
-			array[1] = sqlQuery;
-
-			array[2] = getByDatabaseType_PrevAndNext(
-				session, sqlQuery, databasetype, orderByComparator, false);
-
-			return array;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	protected SqlQuery getByDatabaseType_PrevAndNext(
-		Session session, SqlQuery sqlQuery, String databasetype,
-		OrderByComparator<SqlQuery> orderByComparator, boolean previous) {
-
-		StringBundler sb = null;
-
-		if (orderByComparator != null) {
-			sb = new StringBundler(
-				4 + (orderByComparator.getOrderByConditionFields().length * 3) +
-					(orderByComparator.getOrderByFields().length * 3));
-		}
-		else {
-			sb = new StringBundler(3);
-		}
-
-		sb.append(_SQL_SELECT_SQLQUERY_WHERE);
-
-		boolean bindDatabasetype = false;
-
-		if (databasetype.isEmpty()) {
-			sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_3);
-		}
-		else {
-			bindDatabasetype = true;
-
-			sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_2);
-		}
-
-		if (orderByComparator != null) {
-			String[] orderByConditionFields =
-				orderByComparator.getOrderByConditionFields();
-
-			if (orderByConditionFields.length > 0) {
-				sb.append(WHERE_AND);
-			}
-
-			for (int i = 0; i < orderByConditionFields.length; i++) {
-				sb.append(_ORDER_BY_ENTITY_ALIAS);
-				sb.append(orderByConditionFields[i]);
-
-				if ((i + 1) < orderByConditionFields.length) {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-					}
-					else {
-						sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-					}
-				}
-				else {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(WHERE_GREATER_THAN);
-					}
-					else {
-						sb.append(WHERE_LESSER_THAN);
-					}
-				}
-			}
-
-			sb.append(ORDER_BY_CLAUSE);
-
-			String[] orderByFields = orderByComparator.getOrderByFields();
-
-			for (int i = 0; i < orderByFields.length; i++) {
-				sb.append(_ORDER_BY_ENTITY_ALIAS);
-				sb.append(orderByFields[i]);
-
-				if ((i + 1) < orderByFields.length) {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(ORDER_BY_ASC_HAS_NEXT);
-					}
-					else {
-						sb.append(ORDER_BY_DESC_HAS_NEXT);
-					}
-				}
-				else {
-					if (orderByComparator.isAscending() ^ previous) {
-						sb.append(ORDER_BY_ASC);
-					}
-					else {
-						sb.append(ORDER_BY_DESC);
-					}
-				}
-			}
-		}
-		else {
-			sb.append(SqlQueryModelImpl.ORDER_BY_JPQL);
-		}
-
-		String sql = sb.toString();
-
-		Query query = session.createQuery(sql);
-
-		query.setFirstResult(0);
-		query.setMaxResults(2);
-
-		QueryPos queryPos = QueryPos.getInstance(query);
-
-		if (bindDatabasetype) {
-			queryPos.add(databasetype);
-		}
-
-		if (orderByComparator != null) {
-			for (Object orderByConditionValue :
-					orderByComparator.getOrderByConditionValues(sqlQuery)) {
-
-				queryPos.add(orderByConditionValue);
-			}
-		}
-
-		List<SqlQuery> list = query.list();
-
-		if (list.size() == 2) {
-			return list.get(1);
-		}
-		else {
-			return null;
-		}
-	}
-
-	/**
-	 * Removes all the sql queries where databasetype = &#63; from the database.
-	 *
-	 * @param databasetype the databasetype
-	 */
-	@Override
-	public void removeByDatabaseType(String databasetype) {
-		for (SqlQuery sqlQuery :
-				findByDatabaseType(
-					databasetype, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null)) {
-
-			remove(sqlQuery);
-		}
-	}
-
-	/**
-	 * Returns the number of sql queries where databasetype = &#63;.
-	 *
-	 * @param databasetype the databasetype
-	 * @return the number of matching sql queries
-	 */
-	@Override
-	public int countByDatabaseType(String databasetype) {
-		databasetype = Objects.toString(databasetype, "");
-
-		FinderPath finderPath = _finderPathCountByDatabaseType;
-
-		Object[] finderArgs = new Object[] {databasetype};
-
-		Long count = (Long)finderCache.getResult(finderPath, finderArgs);
-
-		if (count == null) {
-			StringBundler sb = new StringBundler(2);
-
-			sb.append(_SQL_COUNT_SQLQUERY_WHERE);
-
-			boolean bindDatabasetype = false;
-
-			if (databasetype.isEmpty()) {
-				sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_3);
-			}
-			else {
-				bindDatabasetype = true;
-
-				sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_2);
-			}
-
-			String sql = sb.toString();
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				QueryPos queryPos = QueryPos.getInstance(query);
-
-				if (bindDatabasetype) {
-					queryPos.add(databasetype);
-				}
-
-				count = (Long)query.uniqueResult();
-
-				finderCache.putResult(finderPath, finderArgs, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	private static final String _FINDER_COLUMN_DATABASETYPE_DATABASETYPE_2 =
-		"sqlQuery.databasetype = ?";
-
-	private static final String _FINDER_COLUMN_DATABASETYPE_DATABASETYPE_3 =
-		"(sqlQuery.databasetype IS NULL OR sqlQuery.databasetype = '')";
-
-	public SqlQueryPersistenceImpl() {
-		setModelClass(SqlQuery.class);
-
-		setModelImplClass(SqlQueryImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(SqlQueryTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the sql query in the entity cache if it is enabled.
-	 *
-	 * @param sqlQuery the sql query
-	 */
-	@Override
-	public void cacheResult(SqlQuery sqlQuery) {
-		entityCache.putResult(
-			SqlQueryImpl.class, sqlQuery.getPrimaryKey(), sqlQuery);
-	}
-
-	/**
-	 * Caches the sql queries in the entity cache if it is enabled.
-	 *
-	 * @param sqlQueries the sql queries
-	 */
-	@Override
-	public void cacheResult(List<SqlQuery> sqlQueries) {
-		for (SqlQuery sqlQuery : sqlQueries) {
-			if (entityCache.getResult(
-					SqlQueryImpl.class, sqlQuery.getPrimaryKey()) == null) {
-
-				cacheResult(sqlQuery);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all sql queries.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		entityCache.clearCache(SqlQueryImpl.class);
-
-		finderCache.clearCache(SqlQueryImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the sql query.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(SqlQuery sqlQuery) {
-		entityCache.removeResult(SqlQueryImpl.class, sqlQuery);
-	}
-
-	@Override
-	public void clearCache(List<SqlQuery> sqlQueries) {
-		for (SqlQuery sqlQuery : sqlQueries) {
-			entityCache.removeResult(SqlQueryImpl.class, sqlQuery);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		finderCache.clearCache(SqlQueryImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			entityCache.removeResult(SqlQueryImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new sql query with the primary key. Does not add the sql query to the database.
-	 *
-	 * @param sqlid the primary key for the new sql query
-	 * @return the new sql query
-	 */
-	@Override
-	public SqlQuery create(long sqlid) {
-		SqlQuery sqlQuery = new SqlQueryImpl();
-
-		sqlQuery.setNew(true);
-		sqlQuery.setPrimaryKey(sqlid);
-
-		return sqlQuery;
-	}
-
-	/**
-	 * Removes the sql query with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param sqlid the primary key of the sql query
-	 * @return the sql query that was removed
-	 * @throws NoSuchSqlQueryException if a sql query with the primary key could not be found
-	 */
-	@Override
-	public SqlQuery remove(long sqlid) throws NoSuchSqlQueryException {
-		return remove((Serializable)sqlid);
-	}
-
-	/**
-	 * Removes the sql query with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the sql query
-	 * @return the sql query that was removed
-	 * @throws NoSuchSqlQueryException if a sql query with the primary key could not be found
-	 */
-	@Override
-	public SqlQuery remove(Serializable primaryKey)
-		throws NoSuchSqlQueryException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			SqlQuery sqlQuery = (SqlQuery)session.get(
-				SqlQueryImpl.class, primaryKey);
-
-			if (sqlQuery == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchSqlQueryException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(sqlQuery);
-		}
-		catch (NoSuchSqlQueryException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected SqlQuery removeImpl(SqlQuery sqlQuery) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(sqlQuery)) {
-				sqlQuery = (SqlQuery)session.get(
-					SqlQueryImpl.class, sqlQuery.getPrimaryKeyObj());
-			}
-
-			if (sqlQuery != null) {
-				session.delete(sqlQuery);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (sqlQuery != null) {
-			clearCache(sqlQuery);
-		}
-
-		return sqlQuery;
-	}
-
-	@Override
-	public SqlQuery updateImpl(SqlQuery sqlQuery) {
-		boolean isNew = sqlQuery.isNew();
-
-		if (!(sqlQuery instanceof SqlQueryModelImpl)) {
-			InvocationHandler invocationHandler = null;
-
-			if (ProxyUtil.isProxyClass(sqlQuery.getClass())) {
-				invocationHandler = ProxyUtil.getInvocationHandler(sqlQuery);
-
-				throw new IllegalArgumentException(
-					"Implement ModelWrapper in sqlQuery proxy " +
-						invocationHandler.getClass());
-			}
-
-			throw new IllegalArgumentException(
-				"Implement ModelWrapper in custom SqlQuery implementation " +
-					sqlQuery.getClass());
-		}
-
-		SqlQueryModelImpl sqlQueryModelImpl = (SqlQueryModelImpl)sqlQuery;
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(sqlQuery);
-			}
-			else {
-				sqlQuery = (SqlQuery)session.merge(sqlQuery);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		entityCache.putResult(
-			SqlQueryImpl.class, sqlQueryModelImpl, false, true);
-
-		if (isNew) {
-			sqlQuery.setNew(false);
-		}
-
-		sqlQuery.resetOriginalValues();
-
-		return sqlQuery;
-	}
-
-	/**
-	 * Returns the sql query with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the sql query
-	 * @return the sql query
-	 * @throws NoSuchSqlQueryException if a sql query with the primary key could not be found
-	 */
-	@Override
-	public SqlQuery findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchSqlQueryException {
-
-		SqlQuery sqlQuery = fetchByPrimaryKey(primaryKey);
-
-		if (sqlQuery == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchSqlQueryException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return sqlQuery;
-	}
-
-	/**
-	 * Returns the sql query with the primary key or throws a <code>NoSuchSqlQueryException</code> if it could not be found.
-	 *
-	 * @param sqlid the primary key of the sql query
-	 * @return the sql query
-	 * @throws NoSuchSqlQueryException if a sql query with the primary key could not be found
-	 */
-	@Override
-	public SqlQuery findByPrimaryKey(long sqlid)
-		throws NoSuchSqlQueryException {
-
-		return findByPrimaryKey((Serializable)sqlid);
-	}
-
-	/**
-	 * Returns the sql query with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param sqlid the primary key of the sql query
-	 * @return the sql query, or <code>null</code> if a sql query with the primary key could not be found
-	 */
-	@Override
-	public SqlQuery fetchByPrimaryKey(long sqlid) {
-		return fetchByPrimaryKey((Serializable)sqlid);
-	}
-
-	/**
-	 * Returns all the sql queries.
-	 *
-	 * @return the sql queries
-	 */
-	@Override
-	public List<SqlQuery> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the sql queries.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @return the range of sql queries
-	 */
-	@Override
-	public List<SqlQuery> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the sql queries.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of sql queries
-	 */
-	@Override
-	public List<SqlQuery> findAll(
-		int start, int end, OrderByComparator<SqlQuery> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the sql queries.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sql queries
-	 * @param end the upper bound of the range of sql queries (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of sql queries
-	 */
-	@Override
-	public List<SqlQuery> findAll(
-		int start, int end, OrderByComparator<SqlQuery> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<SqlQuery> list = null;
-
-		if (useFinderCache) {
-			list = (List<SqlQuery>)finderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_SQLQUERY);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_SQLQUERY;
-
-				sql = sql.concat(SqlQueryModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<SqlQuery>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					finderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the sql queries from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (SqlQuery sqlQuery : findAll()) {
-			remove(sqlQuery);
-		}
-	}
-
-	/**
-	 * Returns the number of sql queries.
-	 *
-	 * @return the number of sql queries
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)finderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_SQLQUERY);
-
-				count = (Long)query.uniqueResult();
-
-				finderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return entityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "sqlid";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_SQLQUERY;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return SqlQueryModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the sql query persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new SqlQueryModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-
-		_finderPathWithPaginationFindByDatabaseType = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByDatabaseType",
-			new String[] {
-				String.class.getName(), Integer.class.getName(),
-				Integer.class.getName(), OrderByComparator.class.getName()
-			},
-			new String[] {"databasetype"}, true);
-
-		_finderPathWithoutPaginationFindByDatabaseType = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByDatabaseType",
-			new String[] {String.class.getName()},
-			new String[] {"databasetype"}, true);
-
-		_finderPathCountByDatabaseType = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByDatabaseType",
-			new String[] {String.class.getName()},
-			new String[] {"databasetype"}, false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		entityCache.removeCache(SqlQueryImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	@Reference
-	protected EntityCache entityCache;
-
-	@Reference
-	protected FinderCache finderCache;
-
-	private static final String _SQL_SELECT_SQLQUERY =
-		"SELECT sqlQuery FROM SqlQuery sqlQuery";
-
-	private static final String _SQL_SELECT_SQLQUERY_WHERE =
-		"SELECT sqlQuery FROM SqlQuery sqlQuery WHERE ";
-
-	private static final String _SQL_COUNT_SQLQUERY =
-		"SELECT COUNT(sqlQuery) FROM SqlQuery sqlQuery";
-
-	private static final String _SQL_COUNT_SQLQUERY_WHERE =
-		"SELECT COUNT(sqlQuery) FROM SqlQuery sqlQuery WHERE ";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "sqlQuery.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No SqlQuery exists with the primary key ";
-
-	private static final String _NO_SUCH_ENTITY_WITH_KEY =
-		"No SqlQuery exists with the key {";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		SqlQueryPersistenceImpl.class);
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return finderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class SqlQueryModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			SqlQueryModelImpl sqlQueryModelImpl = (SqlQueryModelImpl)baseModel;
-
-			long columnBitmask = sqlQueryModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(sqlQueryModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						sqlQueryModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(sqlQueryModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return SqlQueryImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return SqlQueryTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			SqlQueryModelImpl sqlQueryModelImpl, String[] columnNames,
-			boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] = sqlQueryModelImpl.getColumnOriginalValue(
-						columnName);
-				}
-				else {
-					arguments[i] = sqlQueryModelImpl.getColumnValue(columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class SqlQueryPersistenceImpl extends BasePersistenceImpl<SqlQuery> implements SqlQueryPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use <code>SqlQueryUtil</code>
+     * to access the sql query persistence. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = SqlQueryImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+    private FinderPath _finderPathWithPaginationFindByDatabaseType;
+    private FinderPath _finderPathWithoutPaginationFindByDatabaseType;
+    private FinderPath _finderPathCountByDatabaseType;
+
+
+    /**
+     * Returns all the sql queries where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @return the matching sql queries
+     */
+    @Override
+    public List<SqlQuery> findByDatabaseType(String databasetype)
+    {
+        return findByDatabaseType(databasetype, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the sql queries where databasetype = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param databasetype the databasetype
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @return the range of matching sql queries
+     */
+    @Override
+    public List<SqlQuery> findByDatabaseType(String databasetype, int start, int end)
+    {
+        return findByDatabaseType(databasetype, start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sql queries where databasetype = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param databasetype the databasetype
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching sql queries
+     */
+    @Override
+    public List<SqlQuery> findByDatabaseType(String databasetype, int start, int end, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return findByDatabaseType(databasetype, start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sql queries where databasetype = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param databasetype the databasetype
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching sql queries
+     */
+    @Override
+    public List<SqlQuery> findByDatabaseType(String databasetype, int start, int end, OrderByComparator<SqlQuery> orderByComparator,
+            boolean useFinderCache)
+    {
+        databasetype = Objects.toString(databasetype, "");
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindByDatabaseType;
+                finderArgs = new Object[]{databasetype};
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindByDatabaseType;
+            finderArgs = new Object[]{databasetype, start, end, orderByComparator};
+        }
+        List<SqlQuery> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SqlQuery>) finderCache.getResult(finderPath, finderArgs);
+            if ((list != null) && !list.isEmpty())
+            {
+                for (SqlQuery sqlQuery : list)
+                {
+                    if (!databasetype.equals(sqlQuery.getDatabasetype()))
+                    {
+                        list = null;
+                        break;
+                    }
+                }
+            }
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
+            }
+            else
+            {
+                sb = new StringBundler(3);
+            }
+            sb.append(_SQL_SELECT_SQLQUERY_WHERE);
+            boolean bindDatabasetype = false;
+            if (databasetype.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_3);
+            }
+            else
+            {
+                bindDatabasetype = true;
+                sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_2);
+            }
+            if (orderByComparator != null)
+            {
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+            }
+            else
+            {
+                sb.append(SqlQueryModelImpl.ORDER_BY_JPQL);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindDatabasetype)
+                {
+                    queryPos.add(databasetype);
+                }
+                list = (List<SqlQuery>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Returns the first sql query in the ordered set where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sql query
+     * @throws NoSuchSqlQueryException if a matching sql query could not be found
+     */
+    @Override
+    public SqlQuery findByDatabaseType_First(String databasetype, OrderByComparator<SqlQuery> orderByComparator) throws NoSuchSqlQueryException
+    {
+        SqlQuery sqlQuery = fetchByDatabaseType_First(databasetype, orderByComparator);
+        if (sqlQuery != null)
+        {
+            return sqlQuery;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("databasetype=");
+        sb.append(databasetype);
+        sb.append("}");
+        throw new NoSuchSqlQueryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the first sql query in the ordered set where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching sql query, or <code>null</code> if a matching sql query
+     *         could not be found
+     */
+    @Override
+    public SqlQuery fetchByDatabaseType_First(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        List<SqlQuery> list = findByDatabaseType(databasetype, 0, 1, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the last sql query in the ordered set where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sql query
+     * @throws NoSuchSqlQueryException if a matching sql query could not be found
+     */
+    @Override
+    public SqlQuery findByDatabaseType_Last(String databasetype, OrderByComparator<SqlQuery> orderByComparator) throws NoSuchSqlQueryException
+    {
+        SqlQuery sqlQuery = fetchByDatabaseType_Last(databasetype, orderByComparator);
+        if (sqlQuery != null)
+        {
+            return sqlQuery;
+        }
+        StringBundler sb = new StringBundler(4);
+        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+        sb.append("databasetype=");
+        sb.append(databasetype);
+        sb.append("}");
+        throw new NoSuchSqlQueryException(sb.toString());
+    }
+
+
+    /**
+     * Returns the last sql query in the ordered set where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching sql query, or <code>null</code> if a matching sql query
+     *         could not be found
+     */
+    @Override
+    public SqlQuery fetchByDatabaseType_Last(String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        int count = countByDatabaseType(databasetype);
+        if (count == 0)
+        {
+            return null;
+        }
+        List<SqlQuery> list = findByDatabaseType(databasetype, count - 1, count, orderByComparator);
+        if (!list.isEmpty())
+        {
+            return list.get(0);
+        }
+        return null;
+    }
+
+
+    /**
+     * Returns the sql queries before and after the current sql query in the ordered set
+     * where databasetype = &#63;.
+     *
+     * @param sqlid the primary key of the current sql query
+     * @param databasetype the databasetype
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next sql query
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    @Override
+    public SqlQuery[] findByDatabaseType_PrevAndNext(long sqlid, String databasetype, OrderByComparator<SqlQuery> orderByComparator)
+            throws NoSuchSqlQueryException
+    {
+        databasetype = Objects.toString(databasetype, "");
+        SqlQuery sqlQuery = findByPrimaryKey(sqlid);
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SqlQuery[] array = new SqlQueryImpl[3];
+            array[0] = getByDatabaseType_PrevAndNext(session, sqlQuery, databasetype, orderByComparator, true);
+            array[1] = sqlQuery;
+            array[2] = getByDatabaseType_PrevAndNext(session, sqlQuery, databasetype, orderByComparator, false);
+            return array;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    protected SqlQuery getByDatabaseType_PrevAndNext(Session session, SqlQuery sqlQuery, String databasetype,
+            OrderByComparator<SqlQuery> orderByComparator, boolean previous)
+    {
+        StringBundler sb = null;
+        if (orderByComparator != null)
+        {
+            sb = new StringBundler(
+                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
+        }
+        else
+        {
+            sb = new StringBundler(3);
+        }
+        sb.append(_SQL_SELECT_SQLQUERY_WHERE);
+        boolean bindDatabasetype = false;
+        if (databasetype.isEmpty())
+        {
+            sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_3);
+        }
+        else
+        {
+            bindDatabasetype = true;
+            sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_2);
+        }
+        if (orderByComparator != null)
+        {
+            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
+            if (orderByConditionFields.length > 0)
+            {
+                sb.append(WHERE_AND);
+            }
+            for (int i = 0; i < orderByConditionFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByConditionFields[i]);
+                if ((i + 1) < orderByConditionFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(WHERE_GREATER_THAN);
+                    }
+                    else
+                    {
+                        sb.append(WHERE_LESSER_THAN);
+                    }
+                }
+            }
+            sb.append(ORDER_BY_CLAUSE);
+            String[] orderByFields = orderByComparator.getOrderByFields();
+            for (int i = 0; i < orderByFields.length; i++)
+            {
+                sb.append(_ORDER_BY_ENTITY_ALIAS);
+                sb.append(orderByFields[i]);
+                if ((i + 1) < orderByFields.length)
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC_HAS_NEXT);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC_HAS_NEXT);
+                    }
+                }
+                else
+                {
+                    if (orderByComparator.isAscending() ^ previous)
+                    {
+                        sb.append(ORDER_BY_ASC);
+                    }
+                    else
+                    {
+                        sb.append(ORDER_BY_DESC);
+                    }
+                }
+            }
+        }
+        else
+        {
+            sb.append(SqlQueryModelImpl.ORDER_BY_JPQL);
+        }
+        String sql = sb.toString();
+        Query query = session.createQuery(sql);
+        query.setFirstResult(0);
+        query.setMaxResults(2);
+        QueryPos queryPos = QueryPos.getInstance(query);
+        if (bindDatabasetype)
+        {
+            queryPos.add(databasetype);
+        }
+        if (orderByComparator != null)
+        {
+            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(sqlQuery))
+            {
+                queryPos.add(orderByConditionValue);
+            }
+        }
+        List<SqlQuery> list = query.list();
+        if (list.size() == 2)
+        {
+            return list.get(1);
+        }
+        else
+        {
+            return null;
+        }
+    }
+
+
+    /**
+     * Removes all the sql queries where databasetype = &#63; from the database.
+     *
+     * @param databasetype the databasetype
+     */
+    @Override
+    public void removeByDatabaseType(String databasetype)
+    {
+        for (SqlQuery sqlQuery : findByDatabaseType(databasetype, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        {
+            remove(sqlQuery);
+        }
+    }
+
+
+    /**
+     * Returns the number of sql queries where databasetype = &#63;.
+     *
+     * @param databasetype the databasetype
+     * @return the number of matching sql queries
+     */
+    @Override
+    public int countByDatabaseType(String databasetype)
+    {
+        databasetype = Objects.toString(databasetype, "");
+        FinderPath finderPath = _finderPathCountByDatabaseType;
+        Object[] finderArgs = new Object[]{databasetype};
+        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
+        if (count == null)
+        {
+            StringBundler sb = new StringBundler(2);
+            sb.append(_SQL_COUNT_SQLQUERY_WHERE);
+            boolean bindDatabasetype = false;
+            if (databasetype.isEmpty())
+            {
+                sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_3);
+            }
+            else
+            {
+                bindDatabasetype = true;
+                sb.append(_FINDER_COLUMN_DATABASETYPE_DATABASETYPE_2);
+            }
+            String sql = sb.toString();
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                QueryPos queryPos = QueryPos.getInstance(query);
+                if (bindDatabasetype)
+                {
+                    queryPos.add(databasetype);
+                }
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(finderPath, finderArgs, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+    private static final String _FINDER_COLUMN_DATABASETYPE_DATABASETYPE_2 = "sqlQuery.databasetype = ?";
+    private static final String _FINDER_COLUMN_DATABASETYPE_DATABASETYPE_3 = "(sqlQuery.databasetype IS NULL OR sqlQuery.databasetype = '')";
+
+
+    public SqlQueryPersistenceImpl()
+    {
+        setModelClass(SqlQuery.class);
+        setModelImplClass(SqlQueryImpl.class);
+        setModelPKClass(long.class);
+        setTable(SqlQueryTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the sql query in the entity cache if it is enabled.
+     *
+     * @param sqlQuery the sql query
+     */
+    @Override
+    public void cacheResult(SqlQuery sqlQuery)
+    {
+        entityCache.putResult(SqlQueryImpl.class, sqlQuery.getPrimaryKey(), sqlQuery);
+    }
+
+
+    /**
+     * Caches the sql queries in the entity cache if it is enabled.
+     *
+     * @param sqlQueries the sql queries
+     */
+    @Override
+    public void cacheResult(List<SqlQuery> sqlQueries)
+    {
+        for (SqlQuery sqlQuery : sqlQueries)
+        {
+            if (entityCache.getResult(SqlQueryImpl.class, sqlQuery.getPrimaryKey()) == null)
+            {
+                cacheResult(sqlQuery);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all sql queries.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        entityCache.clearCache(SqlQueryImpl.class);
+        finderCache.clearCache(SqlQueryImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the sql query.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(SqlQuery sqlQuery)
+    {
+        entityCache.removeResult(SqlQueryImpl.class, sqlQuery);
+    }
+
+
+    @Override
+    public void clearCache(List<SqlQuery> sqlQueries)
+    {
+        for (SqlQuery sqlQuery : sqlQueries)
+        {
+            entityCache.removeResult(SqlQueryImpl.class, sqlQuery);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        finderCache.clearCache(SqlQueryImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            entityCache.removeResult(SqlQueryImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new sql query with the primary key. Does not add the sql query to the
+     * database.
+     *
+     * @param sqlid the primary key for the new sql query
+     * @return the new sql query
+     */
+    @Override
+    public SqlQuery create(long sqlid)
+    {
+        SqlQuery sqlQuery = new SqlQueryImpl();
+        sqlQuery.setNew(true);
+        sqlQuery.setPrimaryKey(sqlid);
+        return sqlQuery;
+    }
+
+
+    /**
+     * Removes the sql query with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param sqlid the primary key of the sql query
+     * @return the sql query that was removed
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    @Override
+    public SqlQuery remove(long sqlid) throws NoSuchSqlQueryException
+    {
+        return remove((Serializable) sqlid);
+    }
+
+
+    /**
+     * Removes the sql query with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the sql query
+     * @return the sql query that was removed
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    @Override
+    public SqlQuery remove(Serializable primaryKey) throws NoSuchSqlQueryException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SqlQuery sqlQuery = (SqlQuery) session.get(SqlQueryImpl.class, primaryKey);
+            if (sqlQuery == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchSqlQueryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(sqlQuery);
+        }
+        catch (NoSuchSqlQueryException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected SqlQuery removeImpl(SqlQuery sqlQuery)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(sqlQuery))
+            {
+                sqlQuery = (SqlQuery) session.get(SqlQueryImpl.class, sqlQuery.getPrimaryKeyObj());
+            }
+            if (sqlQuery != null)
+            {
+                session.delete(sqlQuery);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (sqlQuery != null)
+        {
+            clearCache(sqlQuery);
+        }
+        return sqlQuery;
+    }
+
+
+    @Override
+    public SqlQuery updateImpl(SqlQuery sqlQuery)
+    {
+        boolean isNew = sqlQuery.isNew();
+        if (!(sqlQuery instanceof SqlQueryModelImpl))
+        {
+            InvocationHandler invocationHandler = null;
+            if (ProxyUtil.isProxyClass(sqlQuery.getClass()))
+            {
+                invocationHandler = ProxyUtil.getInvocationHandler(sqlQuery);
+                throw new IllegalArgumentException("Implement ModelWrapper in sqlQuery proxy " + invocationHandler.getClass());
+            }
+            throw new IllegalArgumentException("Implement ModelWrapper in custom SqlQuery implementation " + sqlQuery.getClass());
+        }
+        SqlQueryModelImpl sqlQueryModelImpl = (SqlQueryModelImpl) sqlQuery;
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(sqlQuery);
+            }
+            else
+            {
+                sqlQuery = (SqlQuery) session.merge(sqlQuery);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        entityCache.putResult(SqlQueryImpl.class, sqlQueryModelImpl, false, true);
+        if (isNew)
+        {
+            sqlQuery.setNew(false);
+        }
+        sqlQuery.resetOriginalValues();
+        return sqlQuery;
+    }
+
+
+    /**
+     * Returns the sql query with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the sql query
+     * @return the sql query
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    @Override
+    public SqlQuery findByPrimaryKey(Serializable primaryKey) throws NoSuchSqlQueryException
+    {
+        SqlQuery sqlQuery = fetchByPrimaryKey(primaryKey);
+        if (sqlQuery == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchSqlQueryException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return sqlQuery;
+    }
+
+
+    /**
+     * Returns the sql query with the primary key or throws a
+     * <code>NoSuchSqlQueryException</code> if it could not be found.
+     *
+     * @param sqlid the primary key of the sql query
+     * @return the sql query
+     * @throws NoSuchSqlQueryException if a sql query with the primary key could not be
+     *             found
+     */
+    @Override
+    public SqlQuery findByPrimaryKey(long sqlid) throws NoSuchSqlQueryException
+    {
+        return findByPrimaryKey((Serializable) sqlid);
+    }
+
+
+    /**
+     * Returns the sql query with the primary key or returns <code>null</code> if it could
+     * not be found.
+     *
+     * @param sqlid the primary key of the sql query
+     * @return the sql query, or <code>null</code> if a sql query with the primary key
+     *         could not be found
+     */
+    @Override
+    public SqlQuery fetchByPrimaryKey(long sqlid)
+    {
+        return fetchByPrimaryKey((Serializable) sqlid);
+    }
+
+
+    /**
+     * Returns all the sql queries.
+     *
+     * @return the sql queries
+     */
+    @Override
+    public List<SqlQuery> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the sql queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @return the range of sql queries
+     */
+    @Override
+    public List<SqlQuery> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sql queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of sql queries
+     */
+    @Override
+    public List<SqlQuery> findAll(int start, int end, OrderByComparator<SqlQuery> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the sql queries.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SqlQueryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sql queries
+     * @param end the upper bound of the range of sql queries (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of sql queries
+     */
+    @Override
+    public List<SqlQuery> findAll(int start, int end, OrderByComparator<SqlQuery> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<SqlQuery> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SqlQuery>) finderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_SQLQUERY);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_SQLQUERY;
+                sql = sql.concat(SqlQueryModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<SqlQuery>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the sql queries from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (SqlQuery sqlQuery : findAll())
+        {
+            remove(sqlQuery);
+        }
+    }
+
+
+    /**
+     * Returns the number of sql queries.
+     *
+     * @return the number of sql queries
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) finderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_SQLQUERY);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return entityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "sqlid";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_SQLQUERY;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return SqlQueryModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the sql query persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new SqlQueryModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+        _finderPathWithPaginationFindByDatabaseType = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByDatabaseType",
+                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"databasetype"}, true);
+        _finderPathWithoutPaginationFindByDatabaseType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findByDatabaseType",
+                new String[]{String.class.getName()}, new String[]{"databasetype"}, true);
+        _finderPathCountByDatabaseType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByDatabaseType",
+                new String[]{String.class.getName()}, new String[]{"databasetype"}, false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        entityCache.removeCache(SqlQueryImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = administratorPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    @Reference
+    protected EntityCache entityCache;
+    @Reference
+    protected FinderCache finderCache;
+    private static final String _SQL_SELECT_SQLQUERY = "SELECT sqlQuery FROM SqlQuery sqlQuery";
+    private static final String _SQL_SELECT_SQLQUERY_WHERE = "SELECT sqlQuery FROM SqlQuery sqlQuery WHERE ";
+    private static final String _SQL_COUNT_SQLQUERY = "SELECT COUNT(sqlQuery) FROM SqlQuery sqlQuery";
+    private static final String _SQL_COUNT_SQLQUERY_WHERE = "SELECT COUNT(sqlQuery) FROM SqlQuery sqlQuery WHERE ";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "sqlQuery.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No SqlQuery exists with the primary key ";
+    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No SqlQuery exists with the key {";
+    private static final Log _log = LogFactoryUtil.getLog(SqlQueryPersistenceImpl.class);
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return finderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class SqlQueryModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            SqlQueryModelImpl sqlQueryModelImpl = (SqlQueryModelImpl) baseModel;
+            long columnBitmask = sqlQueryModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(sqlQueryModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= sqlQueryModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(sqlQueryModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return SqlQueryImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return SqlQueryTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(SqlQueryModelImpl sqlQueryModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = sqlQueryModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = sqlQueryModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

@@ -462,9 +462,8 @@ public class GenericCRUDPortlet extends GenericPortlet
             throw new AlepoCustomException("ProcessUniqueCheck", AdminErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION, exception, exception.getMessage());
         }
     }
-    
-    
-    
+
+
     public ActionResponseClass processMultipleDependentDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
         int deleteCount = 0;
@@ -474,11 +473,11 @@ public class GenericCRUDPortlet extends GenericPortlet
         Map<String, String[]> parameterMap = new HashMap<String, String[]>();
         try
         {
-			Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
-			parameterMap.put("pKeys", pKeys);
+            Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
+            parameterMap.put("pKeys", pKeys);
             for (int i = 0; i < pKeys.length; i++)
             {
-            	int count = 0;
+                int count = 0;
                 Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
                 if (methods.containsKey(StringPoolExt.PRIMARYKEY))
                 {
@@ -495,38 +494,39 @@ public class GenericCRUDPortlet extends GenericPortlet
                             {
                                 String[] tempData = entityVal.split(",");
                                 noofentities = tempData.length;
-                                for(int j=0; j<tempData.length; j++) {
-                            		String[] eachData = tempData[j].split(":");
-                                	String entityName = eachData[0];
-                                	String columnName = eachData[1];     
-									Object columnValue = methods.get(columnName).invoke(actualImplObj);
-									Class<?> entityClass = Class.forName(entityName);
-									Class<?> entityDependentUtilClass = UIHelper.returnEntityUTIL(entityClass);
-									DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, entityDependentUtilClass.getClassLoader())
-											.add(PropertyFactoryUtil.forName(columnName).eq(columnValue))
-											.setProjection(ProjectionFactoryUtil.max(columnName));
-									Method queryMethod = entityDependentUtilClass.getMethod("dynamicQuery",
-											DynamicQuery.class);
-									Object list = queryMethod.invoke(null, query);
-									List listObj = (List) list;
-									logger.debug("Value = " + GetterUtil.getInteger(String.valueOf(listObj.get(0))));
-									if (listObj.size() > 0 && (listObj.get(0) != null))
-									{
-										delete = false;
-									}else{
-										count++;
-									}
-                            	}
+                                for (int j = 0; j < tempData.length; j++)
+                                {
+                                    String[] eachData = tempData[j].split(":");
+                                    String entityName = eachData[0];
+                                    String columnName = eachData[1];
+                                    Object columnValue = methods.get(columnName).invoke(actualImplObj);
+                                    Class<?> entityClass = Class.forName(entityName);
+                                    Class<?> entityDependentUtilClass = UIHelper.returnEntityUTIL(entityClass);
+                                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, entityDependentUtilClass.getClassLoader())
+                                            .add(PropertyFactoryUtil.forName(columnName).eq(columnValue))
+                                            .setProjection(ProjectionFactoryUtil.max(columnName));
+                                    Method queryMethod = entityDependentUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
+                                    Object list = queryMethod.invoke(null, query);
+                                    List listObj = (List) list;
+                                    logger.debug("Value = " + GetterUtil.getInteger(String.valueOf(listObj.get(0))));
+                                    if (listObj.size() > 0 && (listObj.get(0) != null))
+                                    {
+                                        delete = false;
+                                    }
+                                    else
+                                    {
+                                        count++;
+                                    }
+                                }
                             }
                         }
                     }
-                    if (count==noofentities)
+                    if (count == noofentities)
                     {
                         Method delMethod = entityUtilClass.getMethod(StringPoolExt.DELETE + entity.getSimpleName(),
                                 methods.get(StringPoolExt.PRIMARYKEY).getReturnType());
                         logger.debug("Deleting " + pKeys[i]);
-                        delMethod.invoke(null,
-                                AjaxHelper.getValueByType(methods.get(StringPoolExt.PRIMARYKEY).getReturnType(), pKeys[i]));
+                        delMethod.invoke(null, AjaxHelper.getValueByType(methods.get(StringPoolExt.PRIMARYKEY).getReturnType(), pKeys[i]));
                         deleteCount++;
                     }
                 }
@@ -534,14 +534,14 @@ public class GenericCRUDPortlet extends GenericPortlet
             // chenge response here...
             if (deleteCount != pKeys.length)
             {
-                return new ActionResponseClass(1, deleteCount + " Record(s) deleted successfully, "
-                        + (pKeys.length - deleteCount) + " Dependent record(s) can't be deleted");
+                return new ActionResponseClass(1,
+                        deleteCount + " Record(s) deleted successfully, " + (pKeys.length - deleteCount) + " Dependent record(s) can't be deleted");
             }
         }
-		catch (Exception e)
+        catch (Exception e)
         {
             throw new AlepoCustomException("DEPENDANT_DELETE_" + entity.getSimpleName(), AdminErrorCodes.KEY_FAILED, e, e.getMessage());
         }
         return new ActionResponseClass(0, deleteCount + " Record(s) deleted successfully");
-    }  
+    }
 }
