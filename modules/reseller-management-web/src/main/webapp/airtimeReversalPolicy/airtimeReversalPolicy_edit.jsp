@@ -70,7 +70,7 @@
       var limitPerMonthValue=limitPerMonth.val();
       
 			if(Number(reveresalTimeLimitValue) == 0){
-        $(reveresalTimeLimit).after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Please enter the values in Reversal Time Limit</label>');
+        $("#reversaltimeunit").after('<label generated="true" class="error manualCheck" style="display: inline;">Please enter the values in Reversal Time Limit</label>');
 					returnVal = false;
 	    		}
        if((Number(limitPerMonthValue)!=0 || Number(limitPerDayValue)!=0) && (Number(limitPerDayValue)>Number(limitPerMonthValue))){
@@ -120,17 +120,13 @@
 	            			</label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:div class="col-md-6 pb-2 px-0">
-								<alepo-core:input type="number" name="reversaltimelimit" id="reversaltimelimit" min="0" value="${airTimeReversalPolicy.reversalTimeLimit}"  class="required"/>	
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2 px-4">
-								<alepo-core:select name="reversaltimeunit" id="reversaltimeunit">	
+								<alepo-core:input type="number" name="reversaltimelimit" id="reversaltimelimit" min="0" value="${airTimeReversalPolicy.reversalTimeLimit}"  class="required" style="width:46%"/>
+								<alepo-core:select name="reversaltimeunit" id="reversaltimeunit" style="width:46%">	
 					                <c:forEach items="${timeUnitMap}" var="timeUnitEntry">
 					                  <option value="${timeUnitEntry.key}" 
 					                    <c:out value="${timeUnitEntry.key==airTimeReversalPolicy.reversalTimeUnit?'selected':''}" />>${timeUnitEntry.value}</option>
 					                </c:forEach>    
-		            			</alepo-core:select>
-	            			</alepo-core:div>
+		            			</alepo-core:select>	
 						</alepo-core:div>
 					 </alepo-core:div>  
 	        
