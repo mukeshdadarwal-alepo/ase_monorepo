@@ -54,7 +54,7 @@
 	{
 		bindBackButton(data);
 	}
-	var onSuccessCallBackAssociated = function(data){
+	var onSuccessCallBackAssociatedSO = function(data){
 		showSuccessAlert('#oTableDisPlanServicesCost','<liferay-ui:message key="associateProducts_AssociatePlans_ASSOCIATION_SUCCESS"/>');
 	}
 	
@@ -63,7 +63,7 @@
 		var planIndex = $("#planIndex").val();
 		var actionUrl = "<%=assosiateServiceOptionURL%>";
 		actionUrl = actionUrl.replace("PLAN_INDEX", planIndex);
-		confirmDelRecords('delmultiple', actionUrl, oTableDisPlanServicesCost,'', 'Are you sure you want to associate this service option to plan '+ planName +' ?','json','soIndex','check',false,onSuccessCallBackAssociated); 
+		confirmDelRecords('delmultiple', actionUrl, oTableDisPlanServicesCost,'', 'Are you sure you want to associate this service option to plan '+ planName +' ?','json','soIndex','check',false,onSuccessCallBackAssociatedSO); 
 		oTablePlanServicesCost.draw(true);
 	}
 
