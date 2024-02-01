@@ -17,6 +17,8 @@ import com.alepo.se.utils.io.FileUtils;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.workflow.utils.SqlQueriesUtil;
 
 
 /**
@@ -27,7 +29,7 @@ public class TemplateHelper
 {
 
     private static Log logger = LogFactoryUtil.getLog(TemplateHelper.class);
-
+    private static final String EXPORT_CUSTOM_QUERIES = "ExportCustomQueries";
 
     public static void tplWriter(String fileName, List<String> writingContent)
     {
@@ -207,13 +209,52 @@ public class TemplateHelper
     }
 
 
+//     public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit)
+//             throws Exception, SystemException
+//     {
+//         List<String> returnList = new ArrayList<String>();
+//         String customQuery = buildQuery(tableName, columnList, whereclause);
+//         logger.debug("custom query form " + customQuery);
+//         List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(customQuery, start, maxLimit);
+//         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
+//         {
+//             Object valueString = (Object) iterator.next();
+//             List<String> forCommaIssue = new ArrayList<String>();
+//             if (valueString.getClass().isArray())
+//             {
+//                 Object[] values = (Object[]) valueString;
+//                 for (Object object : values)
+//                 {
+//                     String stringValue = String.valueOf(object);
+//                     if (stringValue.contains(","))
+//                     {
+//                         stringValue = stringValue.replaceAll(",", " ");
+//                     }
+//                     forCommaIssue.add(stringValue);
+//                 }
+//                 returnList.add(StringUtils.join(forCommaIssue, ","));
+//             }
+//             else
+//             {
+//                 String values = String.valueOf(valueString);
+//                 returnList.add(values);
+//             }
+//         }
+//         return returnList;
+//     }
+// }
+
     public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit)
             throws Exception, SystemException
     {
         List<String> returnList = new ArrayList<String>();
-        String customQuery = buildQuery(tableName, columnList, whereclause);
-        logger.debug("custom query form " + customQuery);
-        List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(customQuery, start, maxLimit);
+        String customQuery = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin",
+                                    EXPORT_CUSTOM_QUERIES, tableName);
+        // String customQuery = SqlQueriesUtil.getInstance().getQuery(tableName);
+        String baseQuery = "SELECT %s FROM (%s) as subquery";
+        baseQuery = String.format(baseQuery, columnList, customQuery);
+        logger.debug("baseQuery form " + baseQuery);
+        List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(baseQuery, start, maxLimit);
         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
         {
             Object valueString = (Object) iterator.next();
@@ -230,7 +271,7 @@ public class TemplateHelper
                     }
                     forCommaIssue.add(stringValue);
                 }
-                returnList.add(StringUtils.join(forCommaIssue, ","));
+                returnList.add(StringUtils.join(forCommaIssue, "|"));
             }
             else
             {

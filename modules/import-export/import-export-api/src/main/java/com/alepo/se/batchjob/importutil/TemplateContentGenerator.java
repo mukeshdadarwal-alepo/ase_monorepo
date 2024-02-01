@@ -215,6 +215,133 @@ public class TemplateContentGenerator
     }
 
 
+    // public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert) throws AlepoCustomException
+    // {
+    //     String[] columns = shredDataType(columnList, true).split("\\,", -1);
+    //     String[] dataValues = new String[dataToInsert.size()];
+    //     String[] invalidDaaValues = null;
+    //     Map<String, String[]> resultMap = new HashMap<String, String[]>();
+    //     int j = 0;
+    //     for (Iterator iterator = dataToInsert.iterator(); iterator.hasNext();)
+    //     {
+    //         String _data = (String) iterator.next();
+    //         String[] _columnData = _data.split("\\,", -1);
+    //         StringBuilder returnValuesString = new StringBuilder();
+    //         boolean validBankRecordFlag = true;
+    //         for (int i = 0; i < columns.length; i++)
+    //         {
+    //             try
+    //             {
+    //                 // code to check for valid banks
+    //                 if (columns[i].contains("Bank") && null != _columnData[i] && _columnData[i].contains(":"))
+    //                 {
+    //                     String[] bankName = _columnData[i].split(":");
+    //                     List<Object> bankList = CustomQueryLocalServiceUtil
+    //                             .queryResultSet("Select * from banktypes where bankname = '" + bankName[0] + "'", null, null, null);
+    //                     logger.debug("Bank List : " + bankList.toString());
+    //                     if (bankList.size() == 0)
+    //                     {
+    //                         logger.debug("No Bank Defined with name - [" + bankName[0] + "]");
+    //                         logger.debug("Record not imported - [" + _data + "]");
+    //                         invalidDaaValues = _columnData;
+    //                         validBankRecordFlag = false;
+    //                         break;
+    //                     }
+    //                     else
+    //                     {
+    //                         List<Object> bankIndex = CustomQueryLocalServiceUtil
+    //                                 .queryResultSet("Select banktypeindex from banktypes where bankname = '" + bankName[0] + "'", null, null, null);
+    //                         _columnData[i] = _columnData[i].replaceAll(bankName[0], bankIndex.get(0).toString());
+    //                         logger.debug("After replacing bank name with its index [" + _columnData[i] + "]");
+    //                         validBankRecordFlag = true;
+    //                     }
+    //                 }
+    //             }
+    //             catch (SystemException e1)
+    //             {
+    //                 e1.printStackTrace();
+    //             }
+    //             if (columns[i].split("=").length == 2)
+    //             {
+    //                 if (_columnData[i].equals("") || _columnData[i].equals(" "))
+    //                 {
+    //                     _columnData[i] = columns[i].split("=")[1];
+    //                 }
+    //             }
+    //             else
+    //             {
+    //                 if (getDataType(columnList.split(",")[i]).equalsIgnoreCase("[S]"))
+    //                 {
+    //                     if ((_columnData[i].startsWith("\"") && _columnData[i].endsWith("\"")))
+    //                     {
+    //                         _columnData[i] = _columnData[i].replace("\"", "\'");
+    //                     }
+    //                     else if (!_columnData[i].startsWith("\'") && !_columnData[i].endsWith("\'"))
+    //                     {
+    //                         String str = _columnData[i];
+    //                         try
+    //                         {
+    //                             if (columns[i].equalsIgnoreCase("password"))
+    //                             {
+    //                                 EncoderAlgo algo = EncoderFactory.createAlgoFactory("com.alepo.product.ase.model.impl.PrePayCardsImpl");
+    //                                 str = algo.encrypt(_columnData[i]) == null ? "" : algo.encrypt(_columnData[i]);
+    //                             }
+    //                         }
+    //                         catch (Exception e)
+    //                         {
+    //                             // TODO: handle exception
+    //                         }
+    //                         _columnData[i] = "\'" + str + "\'";
+    //                     }
+    //                 }
+    //                 else if (getDataType(columnList.split(",")[i]).startsWith("[D"))
+    //                 {
+    //                     // Code Added by Jayshree to support specific Db Format
+    //                     String _dataType = getDataType(columnList.split(",")[i]);
+    //                     if (_dataType.contains("{"))
+    //                     {
+    //                         String _dateFormat = columnList.substring(columnList.indexOf("{") + 1, columnList.indexOf("}"));
+    //                         if (_dateFormat != null)
+    //                             // earlier code _columnData[i] =
+    //                             // AjaxHelper.getDbDateFormat(_columnData[i],
+    //                             // _dateFormat);
+    //                             _columnData[i] = AjaxHelper.getDbDateFormat(_columnData[i]);
+    //                     }
+    //                     else
+    //                     {
+    //                         if (!_columnData[i].startsWith("\'") && !_columnData[i].endsWith("\'"))
+    //                         {
+    //                             _columnData[i] = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(_columnData[i]));
+    //                         }
+    //                     }
+    //                 }
+    //                 else if (getDataType(columnList.split(",")[i]).equalsIgnoreCase("[I]"))
+    //                 {
+    //                     if (!_columnData[i].startsWith("\'") && !_columnData[i].endsWith("\'"))
+    //                     {
+    //                         _columnData[i] = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(_columnData[i]));
+    //                     }
+    //                 }
+    //             }
+    //             returnValuesString.append(_columnData[i]);
+    //             if (i != columns.length - 1)
+    //             {
+    //                 returnValuesString.append(",");
+    //             }
+    //         }
+    //         if (validBankRecordFlag)
+    //         {
+    //             dataValues[j++] = returnValuesString.toString();
+    //         }
+    //     }
+    //     resultMap.put("validDataValues", dataValues);
+    //     if (invalidDaaValues != null)
+    //     {
+    //         resultMap.put("inValidDataValues", invalidDaaValues);
+    //     }
+    //     return resultMap;
+    // }
+
     public static Map<String, String[]> parseInsertableData(String columnList, List<String> dataToInsert) throws AlepoCustomException
     {
         String[] columns = shredDataType(columnList, true).split("\\,", -1);
@@ -225,7 +352,7 @@ public class TemplateContentGenerator
         for (Iterator iterator = dataToInsert.iterator(); iterator.hasNext();)
         {
             String _data = (String) iterator.next();
-            String[] _columnData = _data.split("\\,", -1);
+            String[] _columnData = _data.split("\\|", -1);
             StringBuilder returnValuesString = new StringBuilder();
             boolean validBankRecordFlag = true;
             for (int i = 0; i < columns.length; i++)
@@ -326,7 +453,7 @@ public class TemplateContentGenerator
                 returnValuesString.append(_columnData[i]);
                 if (i != columns.length - 1)
                 {
-                    returnValuesString.append(",");
+                    returnValuesString.append("|");
                 }
             }
             if (validBankRecordFlag)
@@ -341,6 +468,7 @@ public class TemplateContentGenerator
         }
         return resultMap;
     }
+
 
 
     public static String shredDataType(String columnList, boolean flag)
