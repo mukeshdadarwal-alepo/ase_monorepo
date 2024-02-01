@@ -206,8 +206,8 @@
 		<select id="transferFromAffiliateCheck" style="display:none;">
 			<option value="in">In</option>
 		</select>
-		 <input class="search width-80 inp-bdr-0" readonly="readonly" id="transferFromAffiliates" type="text" value="" name="table.StockTransferNotes.TRANSFERFROM"   searchcondition="transferFromAffiliateCheck" />
-		 <button id="affiliate-TRANSFERFROM-search" type="button" value="&nbsp;" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700, 600);" class="btn btn-outline-primary mt-1">
+		 <input class="search width-80 inp-bdr-0" readonly="readonly" id="transferFromAffiliates" type="text" value="" name="table.AirtimeTransferHistory.TRANSFERFROM"   searchcondition="transferFromAffiliateCheck" />
+		 <button id="affiliate-TRANSFERFROM-search" type="button" value="&nbsp;" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700, 600, 'affiliatesPopup');" class="btn btn-outline-primary mt-1">
 				<i class="fa-solid fa-magnifying-glass"></i>
 			</button>
 	</div>		
@@ -217,8 +217,8 @@
 		<select id="transferToAffiliate"  style="display:none;">
 					 <option value="in">In</option>
 		</select>
-		<input class="search width-80 inp-bdr-0" readonly="readonly" id="transferTo" type="text" value="" searchcondition="transferToAffiliate" name="table.StockTransferNotes.TRANSFERTO"/>		
-		<button id="affiliate-TRANSFERTO-search" type="button" value="&nbsp;" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL2%>',700, 600);" class="btn btn-outline-primary mt-1">
+		<input class="search width-80 inp-bdr-0" readonly="readonly" id="transferTo" type="text" value="" searchcondition="transferToAffiliate" name="table.AirtimeTransferHistory.TRANSFERTO"/>		
+		<button id="affiliate-TRANSFERTO-search" type="button" value="&nbsp;" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL2%>',700, 600, 'affiliatesPopup');" class="btn btn-outline-primary mt-1">
 				<i class="fa-solid fa-magnifying-glass"></i>
 			</button>
 	</div>		
@@ -231,12 +231,7 @@ function openAirTimePopUp(historyIndex){
 }
 
 jQuery(document).ready(function() {
-    $("select[multiple]").multiSelect({
-        oneOrMoreSelected: '*',
-        showTooltip: true,
-        selectableHeader: "<div class='custom-header'>Selectable items</div>",
-        selectionHeader: "<div class='custom-header'>Selected items</div>"
-    });
+    $("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 });   
 </script>
 

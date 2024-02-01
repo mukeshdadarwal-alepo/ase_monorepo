@@ -52,7 +52,7 @@ function downloadReciept(airtimeReversalIndex){
 	datatableColumns="
   table.airtimereversals.AIRTIMEREVERSALINDEX,
   table.affiliates.AFFILIATENAME,
-  table.users.USERID,
+  table.users.userId,
   table.dispatchorderdetail.ITEMTOTAL,
   [d]table.airtimereversals.TRANSACTIONDATE,
   table.airtimereversals.REMARK,
@@ -65,9 +65,6 @@ function downloadReciept(airtimeReversalIndex){
 	entityClass="<%=AirtimeReversals.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	hidddenColumnsIndex="" 
 	addVisible="false" 
 	aaSorting="[[ 4, \"desc\" ]]"
 	deleteVisible="false" 
