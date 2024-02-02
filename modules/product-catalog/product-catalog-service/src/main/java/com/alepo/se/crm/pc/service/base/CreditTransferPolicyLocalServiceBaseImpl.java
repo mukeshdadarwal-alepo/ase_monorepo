@@ -75,6 +75,8 @@ import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.transaction.Transactional;
 import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PortalUtil;
+import java.util.Optional;
+import com.liferay.petra.string.StringPool;
 
 import java.io.Serializable;
 import java.lang.reflect.Field;
@@ -132,6 +134,7 @@ public abstract class CreditTransferPolicyLocalServiceBaseImpl extends BaseLocal
     public CreditTransferPolicy addCreditTransferPolicy(CreditTransferPolicy creditTransferPolicy)
     {
         creditTransferPolicy.setNew(true);
+        creditTransferPolicy.setDataCommissionUnit(Optional.ofNullable(creditTransferPolicy.getDataCommissionUnit()).filter(dataCommissionUnit -> !dataCommissionUnit.isBlank()).orElse(StringPool.SPACE));
         return creditTransferPolicyPersistence.update(creditTransferPolicy);
     }
 
