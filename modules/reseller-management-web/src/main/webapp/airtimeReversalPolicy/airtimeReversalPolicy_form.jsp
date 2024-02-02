@@ -27,7 +27,7 @@
       var limitPerMonthValue=limitPerMonth.val();
       
 			if(Number(reveresalTimeLimitValue) == 0 && $('#policyName').val()){
-       $("#reversaltimeunit").after('<label generated="true" class="error manualCheck" style="display: inline;"><br>Please enter the values in Reversal Time Limit</label>');
+       $("#reversaltimeunit").after('<label generated="true" class="error manualCheck" style="display: inline;">Please enter the values in Reversal Time Limit</label>');
 					returnVal = false;
 	    		}
        if((Number(limitPerMonthValue)!=0 || Number(limitPerDayValue)!=0) && (Number(limitPerDayValue)>Number(limitPerMonthValue))){
@@ -78,15 +78,11 @@
                         </label>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                    	<alepo-core:div class="col-md-6 pb-2 px-0">
-                        <alepo-core:input type="number" name="reversaltimelimit" id="reversaltimelimit" min="0" value="0" class="required" />	
-                        </alepo-core:div>
-                        <alepo-core:div class="col-md-6 pb-2 px-4">
-	                        <alepo-core:select name="reversaltimeunit" id="reversaltimeunit">	
+                        <alepo-core:input type="number" name="reversaltimelimit" id="reversaltimelimit" min="0" value="0" class="required" style="width:46%"/>
+                        <alepo-core:select name="reversaltimeunit" id="reversaltimeunit" style="width:46%">	
 	                            <option value="0">Hour</option>
 	                            <option value="1">Minute</option>
-	                        </alepo-core:select>
-                        </alepo-core:div>
+	                    </alepo-core:select>
                     </alepo-core:div>
                 </alepo-core:div>  
                 <alepo-core:div dependson="limitperday" class="col-md-6 pb-2">
