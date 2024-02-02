@@ -22,21 +22,19 @@ import java.util.Map;
 
 /**
  * <p>
- * This class is a wrapper for {@link CustomInventoryQuery}.
+ * This class is a wrapper for {@link CustomQuery}.
  * </p>
  *
  * @author Brian Wing Shun Chan
- * @see CustomInventoryQuery
+ * @see CustomQuery
  * @generated
  */
-public class CustomInventoryQueryWrapper
-	extends BaseModelWrapper<CustomInventoryQuery>
-	implements CustomInventoryQuery, ModelWrapper<CustomInventoryQuery> {
+public class CustomQueryWrapper
+	extends BaseModelWrapper<CustomQuery>
+	implements CustomQuery, ModelWrapper<CustomQuery> {
 
-	public CustomInventoryQueryWrapper(
-		CustomInventoryQuery customInventoryQuery) {
-
-		super(customInventoryQuery);
+	public CustomQueryWrapper(CustomQuery customQuery) {
+		super(customQuery);
 	}
 
 	@Override
@@ -58,9 +56,9 @@ public class CustomInventoryQueryWrapper
 	}
 
 	/**
-	 * Returns the primary key of this custom inventory query.
+	 * Returns the primary key of this custom query.
 	 *
-	 * @return the primary key of this custom inventory query
+	 * @return the primary key of this custom query
 	 */
 	@Override
 	public long getPrimaryKey() {
@@ -68,9 +66,9 @@ public class CustomInventoryQueryWrapper
 	}
 
 	/**
-	 * Returns the query ID of this custom inventory query.
+	 * Returns the query ID of this custom query.
 	 *
-	 * @return the query ID of this custom inventory query
+	 * @return the query ID of this custom query
 	 */
 	@Override
 	public long getQueryId() {
@@ -83,9 +81,9 @@ public class CustomInventoryQueryWrapper
 	}
 
 	/**
-	 * Sets the primary key of this custom inventory query.
+	 * Sets the primary key of this custom query.
 	 *
-	 * @param primaryKey the primary key of this custom inventory query
+	 * @param primaryKey the primary key of this custom query
 	 */
 	@Override
 	public void setPrimaryKey(long primaryKey) {
@@ -93,9 +91,9 @@ public class CustomInventoryQueryWrapper
 	}
 
 	/**
-	 * Sets the query ID of this custom inventory query.
+	 * Sets the query ID of this custom query.
 	 *
-	 * @param queryId the query ID of this custom inventory query
+	 * @param queryId the query ID of this custom query
 	 */
 	@Override
 	public void setQueryId(long queryId) {
@@ -103,10 +101,8 @@ public class CustomInventoryQueryWrapper
 	}
 
 	@Override
-	protected CustomInventoryQueryWrapper wrap(
-		CustomInventoryQuery customInventoryQuery) {
-
-		return new CustomInventoryQueryWrapper(customInventoryQuery);
+	protected CustomQueryWrapper wrap(CustomQuery customQuery) {
+		return new CustomQueryWrapper(customQuery);
 	}
 
 }

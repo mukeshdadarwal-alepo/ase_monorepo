@@ -14,7 +14,8 @@
 
 package com.alepo.se.crm.inventory.service.impl;
 
-import com.alepo.se.crm.inventory.service.base.CustomInventoryQueryLocalServiceBaseImpl;
+import com.alepo.se.crm.inventory.service.base.CustomQueryLocalServiceBaseImpl;
+
 import com.liferay.portal.aop.AopService;
 
 import java.util.List;
@@ -23,34 +24,33 @@ import java.util.Map;
 import org.osgi.service.component.annotations.Component;
 
 /**
- * The implementation of the custom inventory query local service.
+ * The implementation of the custom query local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.inventory.service.CustomInventoryQueryLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.inventory.service.CustomQueryLocalService</code> interface.
  *
  * <p>
  * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
- * @see CustomInventoryQueryLocalServiceBaseImpl
+ * @see CustomQueryLocalServiceBaseImpl
  */
 @Component(
-	property = "model.class.name=com.alepo.se.crm.inventory.model.CustomInventoryQuery",
+	property = "model.class.name=com.alepo.se.crm.inventory.model.CustomQuery",
 	service = AopService.class
 )
-public class CustomInventoryQueryLocalServiceImpl
-	extends CustomInventoryQueryLocalServiceBaseImpl {
+public class CustomQueryLocalServiceImpl
+	extends CustomQueryLocalServiceBaseImpl {
 
 	/*
 	 * NOTE FOR DEVELOPERS:
 	 *
-	 * Never reference this class directly. Use <code>com.alepo.se.crm.inventory.service.CustomInventoryQueryLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.inventory.service.CustomInventoryQueryLocalServiceUtil</code>.
+	 * Never reference this class directly. Use <code>com.alepo.se.crm.inventory.service.CustomQueryLocalService</code> via injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use <code>com.alepo.se.crm.inventory.service.CustomQueryLocalServiceUtil</code>.
 	 */
     public List<Object>  queryResultSet(String customQuery, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
             int startCount, int maxCount)
     {
-        return customInventoryQueryFinder.queryResultSet(customQuery, filters, entityMap, filterClause, startCount, maxCount);
+        return customQueryFinder.queryResultSet(customQuery, filters, entityMap, filterClause, startCount, maxCount);
     }
-
 }

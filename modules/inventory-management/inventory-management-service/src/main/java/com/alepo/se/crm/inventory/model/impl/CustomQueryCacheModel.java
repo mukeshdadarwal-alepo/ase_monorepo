@@ -14,7 +14,7 @@
 
 package com.alepo.se.crm.inventory.model.impl;
 
-import com.alepo.se.crm.inventory.model.CustomInventoryQuery;
+import com.alepo.se.crm.inventory.model.CustomQuery;
 
 import com.liferay.petra.lang.HashUtil;
 import com.liferay.petra.string.StringBundler;
@@ -26,13 +26,13 @@ import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
 /**
- * The cache model class for representing CustomInventoryQuery in entity cache.
+ * The cache model class for representing CustomQuery in entity cache.
  *
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class CustomInventoryQueryCacheModel
-	implements CacheModel<CustomInventoryQuery>, Externalizable {
+public class CustomQueryCacheModel
+	implements CacheModel<CustomQuery>, Externalizable {
 
 	@Override
 	public boolean equals(Object object) {
@@ -40,14 +40,14 @@ public class CustomInventoryQueryCacheModel
 			return true;
 		}
 
-		if (!(object instanceof CustomInventoryQueryCacheModel)) {
+		if (!(object instanceof CustomQueryCacheModel)) {
 			return false;
 		}
 
-		CustomInventoryQueryCacheModel customInventoryQueryCacheModel =
-			(CustomInventoryQueryCacheModel)object;
+		CustomQueryCacheModel customQueryCacheModel =
+			(CustomQueryCacheModel)object;
 
-		if (queryId == customInventoryQueryCacheModel.queryId) {
+		if (queryId == customQueryCacheModel.queryId) {
 			return true;
 		}
 
@@ -70,15 +70,14 @@ public class CustomInventoryQueryCacheModel
 	}
 
 	@Override
-	public CustomInventoryQuery toEntityModel() {
-		CustomInventoryQueryImpl customInventoryQueryImpl =
-			new CustomInventoryQueryImpl();
+	public CustomQuery toEntityModel() {
+		CustomQueryImpl customQueryImpl = new CustomQueryImpl();
 
-		customInventoryQueryImpl.setQueryId(queryId);
+		customQueryImpl.setQueryId(queryId);
 
-		customInventoryQueryImpl.resetOriginalValues();
+		customQueryImpl.resetOriginalValues();
 
-		return customInventoryQueryImpl;
+		return customQueryImpl;
 	}
 
 	@Override

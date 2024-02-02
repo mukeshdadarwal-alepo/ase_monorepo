@@ -21,7 +21,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface CustomInventoryQueryFinder {
+public interface CustomQueryFinder {
 
 	public java.util.List<Object> queryResultSet(
 			String customQuery, String[] filters,

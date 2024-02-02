@@ -16,7 +16,7 @@ package com.alepo.se.crm.inventory.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.exception.*;
-import com.alepo.se.crm.inventory.model.CustomInventoryQuery;
+import com.alepo.se.crm.inventory.model.CustomQuery;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery;
@@ -43,13 +43,13 @@ import java.util.Map;
 import org.osgi.annotation.versioning.ProviderType;
 
 /**
- * Provides the local service interface for CustomInventoryQuery. Methods of this
+ * Provides the local service interface for CustomQuery. Methods of this
  * service will not have security checks based on the propagated JAAS
  * credentials because this service can only be accessed from within the same
  * VM.
  *
  * @author Brian Wing Shun Chan
- * @see CustomInventoryQueryLocalServiceUtil
+ * @see CustomQueryLocalServiceUtil
  * @generated
  */
 @ProviderType
@@ -60,37 +60,36 @@ import org.osgi.annotation.versioning.ProviderType;
 		AlepoRollBackException.class
 	}
 )
-public interface CustomInventoryQueryLocalService
+public interface CustomQueryLocalService
 	extends BaseLocalService, PersistedModelLocalService {
 
 	/*
 	 * NOTE FOR DEVELOPERS:
 	 *
-	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.crm.inventory.service.impl.CustomInventoryQueryLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the custom inventory query local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link CustomInventoryQueryLocalServiceUtil} if injection and service tracking are not available.
+	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.crm.inventory.service.impl.CustomQueryLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the custom query local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link CustomQueryLocalServiceUtil} if injection and service tracking are not available.
 	 */
 
 	/**
-	 * Adds the custom inventory query to the database. Also notifies the appropriate model listeners.
+	 * Adds the custom query to the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
-	 * <strong>Important:</strong> Inspect CustomInventoryQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
 	 * </p>
 	 *
-	 * @param customInventoryQuery the custom inventory query
-	 * @return the custom inventory query that was added
+	 * @param customQuery the custom query
+	 * @return the custom query that was added
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public CustomInventoryQuery addCustomInventoryQuery(
-		CustomInventoryQuery customInventoryQuery);
+	public CustomQuery addCustomQuery(CustomQuery customQuery);
 
 	/**
-	 * Creates a new custom inventory query with the primary key. Does not add the custom inventory query to the database.
+	 * Creates a new custom query with the primary key. Does not add the custom query to the database.
 	 *
-	 * @param queryId the primary key for the new custom inventory query
-	 * @return the new custom inventory query
+	 * @param queryId the primary key for the new custom query
+	 * @return the new custom query
 	 */
 	@Transactional(enabled = false)
-	public CustomInventoryQuery createCustomInventoryQuery(long queryId);
+	public CustomQuery createCustomQuery(long queryId);
 
 	/**
 	 * @throws PortalException
@@ -99,33 +98,31 @@ public interface CustomInventoryQueryLocalService
 		throws PortalException;
 
 	/**
-	 * Deletes the custom inventory query from the database. Also notifies the appropriate model listeners.
+	 * Deletes the custom query from the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
-	 * <strong>Important:</strong> Inspect CustomInventoryQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
 	 * </p>
 	 *
-	 * @param customInventoryQuery the custom inventory query
-	 * @return the custom inventory query that was removed
+	 * @param customQuery the custom query
+	 * @return the custom query that was removed
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public CustomInventoryQuery deleteCustomInventoryQuery(
-		CustomInventoryQuery customInventoryQuery);
+	public CustomQuery deleteCustomQuery(CustomQuery customQuery);
 
 	/**
-	 * Deletes the custom inventory query with the primary key from the database. Also notifies the appropriate model listeners.
+	 * Deletes the custom query with the primary key from the database. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
-	 * <strong>Important:</strong> Inspect CustomInventoryQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
 	 * </p>
 	 *
-	 * @param queryId the primary key of the custom inventory query
-	 * @return the custom inventory query that was removed
-	 * @throws PortalException if a custom inventory query with the primary key could not be found
+	 * @param queryId the primary key of the custom query
+	 * @return the custom query that was removed
+	 * @throws PortalException if a custom query with the primary key could not be found
 	 */
 	@Indexable(type = IndexableType.DELETE)
-	public CustomInventoryQuery deleteCustomInventoryQuery(long queryId)
-		throws PortalException;
+	public CustomQuery deleteCustomQuery(long queryId) throws PortalException;
 
 	/**
 	 * @throws PortalException
@@ -153,7 +150,7 @@ public interface CustomInventoryQueryLocalService
 	 * Performs a dynamic query on the database and returns a range of the matching rows.
 	 *
 	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.CustomInventoryQueryModelImpl</code>.
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.CustomQueryModelImpl</code>.
 	 * </p>
 	 *
 	 * @param dynamicQuery the dynamic query
@@ -169,7 +166,7 @@ public interface CustomInventoryQueryLocalService
 	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
 	 *
 	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.CustomInventoryQueryModelImpl</code>.
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.CustomQueryModelImpl</code>.
 	 * </p>
 	 *
 	 * @param dynamicQuery the dynamic query
@@ -204,44 +201,42 @@ public interface CustomInventoryQueryLocalService
 		DynamicQuery dynamicQuery, Projection projection);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public CustomInventoryQuery fetchCustomInventoryQuery(long queryId);
+	public CustomQuery fetchCustomQuery(long queryId);
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public ActionableDynamicQuery getActionableDynamicQuery();
 
 	/**
-	 * Returns a range of all the custom inventory queries.
+	 * Returns a range of all the custom queries.
 	 *
 	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.CustomInventoryQueryModelImpl</code>.
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.CustomQueryModelImpl</code>.
 	 * </p>
 	 *
-	 * @param start the lower bound of the range of custom inventory queries
-	 * @param end the upper bound of the range of custom inventory queries (not inclusive)
-	 * @return the range of custom inventory queries
+	 * @param start the lower bound of the range of custom queries
+	 * @param end the upper bound of the range of custom queries (not inclusive)
+	 * @return the range of custom queries
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public List<CustomInventoryQuery> getCustomInventoryQueries(
-		int start, int end);
+	public List<CustomQuery> getCustomQueries(int start, int end);
 
 	/**
-	 * Returns the number of custom inventory queries.
+	 * Returns the number of custom queries.
 	 *
-	 * @return the number of custom inventory queries
+	 * @return the number of custom queries
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public int getCustomInventoryQueriesCount();
+	public int getCustomQueriesCount();
 
 	/**
-	 * Returns the custom inventory query with the primary key.
+	 * Returns the custom query with the primary key.
 	 *
-	 * @param queryId the primary key of the custom inventory query
-	 * @return the custom inventory query
-	 * @throws PortalException if a custom inventory query with the primary key could not be found
+	 * @param queryId the primary key of the custom query
+	 * @return the custom query
+	 * @throws PortalException if a custom query with the primary key could not be found
 	 */
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public CustomInventoryQuery getCustomInventoryQuery(long queryId)
-		throws PortalException;
+	public CustomQuery getCustomQuery(long queryId) throws PortalException;
 
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
@@ -266,17 +261,16 @@ public interface CustomInventoryQueryLocalService
 		Map<String, Object> filterClause, int startCount, int maxCount);
 
 	/**
-	 * Updates the custom inventory query in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
+	 * Updates the custom query in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
 	 * <p>
-	 * <strong>Important:</strong> Inspect CustomInventoryQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * <strong>Important:</strong> Inspect CustomQueryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
 	 * </p>
 	 *
-	 * @param customInventoryQuery the custom inventory query
-	 * @return the custom inventory query that was updated
+	 * @param customQuery the custom query
+	 * @return the custom query that was updated
 	 */
 	@Indexable(type = IndexableType.REINDEX)
-	public CustomInventoryQuery updateCustomInventoryQuery(
-		CustomInventoryQuery customInventoryQuery);
+	public CustomQuery updateCustomQuery(CustomQuery customQuery);
 
 }

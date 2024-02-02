@@ -27,23 +27,18 @@ import java.util.List;
  * @generated
  */
 @Deprecated
-public class CustomInventoryQuerySoap implements Serializable {
+public class CustomQuerySoap implements Serializable {
 
-	public static CustomInventoryQuerySoap toSoapModel(
-		CustomInventoryQuery model) {
-
-		CustomInventoryQuerySoap soapModel = new CustomInventoryQuerySoap();
+	public static CustomQuerySoap toSoapModel(CustomQuery model) {
+		CustomQuerySoap soapModel = new CustomQuerySoap();
 
 		soapModel.setQueryId(model.getQueryId());
 
 		return soapModel;
 	}
 
-	public static CustomInventoryQuerySoap[] toSoapModels(
-		CustomInventoryQuery[] models) {
-
-		CustomInventoryQuerySoap[] soapModels =
-			new CustomInventoryQuerySoap[models.length];
+	public static CustomQuerySoap[] toSoapModels(CustomQuery[] models) {
+		CustomQuerySoap[] soapModels = new CustomQuerySoap[models.length];
 
 		for (int i = 0; i < models.length; i++) {
 			soapModels[i] = toSoapModel(models[i]);
@@ -52,17 +47,14 @@ public class CustomInventoryQuerySoap implements Serializable {
 		return soapModels;
 	}
 
-	public static CustomInventoryQuerySoap[][] toSoapModels(
-		CustomInventoryQuery[][] models) {
-
-		CustomInventoryQuerySoap[][] soapModels = null;
+	public static CustomQuerySoap[][] toSoapModels(CustomQuery[][] models) {
+		CustomQuerySoap[][] soapModels = null;
 
 		if (models.length > 0) {
-			soapModels =
-				new CustomInventoryQuerySoap[models.length][models[0].length];
+			soapModels = new CustomQuerySoap[models.length][models[0].length];
 		}
 		else {
-			soapModels = new CustomInventoryQuerySoap[0][0];
+			soapModels = new CustomQuerySoap[0][0];
 		}
 
 		for (int i = 0; i < models.length; i++) {
@@ -72,21 +64,18 @@ public class CustomInventoryQuerySoap implements Serializable {
 		return soapModels;
 	}
 
-	public static CustomInventoryQuerySoap[] toSoapModels(
-		List<CustomInventoryQuery> models) {
+	public static CustomQuerySoap[] toSoapModels(List<CustomQuery> models) {
+		List<CustomQuerySoap> soapModels = new ArrayList<CustomQuerySoap>(
+			models.size());
 
-		List<CustomInventoryQuerySoap> soapModels =
-			new ArrayList<CustomInventoryQuerySoap>(models.size());
-
-		for (CustomInventoryQuery model : models) {
+		for (CustomQuery model : models) {
 			soapModels.add(toSoapModel(model));
 		}
 
-		return soapModels.toArray(
-			new CustomInventoryQuerySoap[soapModels.size()]);
+		return soapModels.toArray(new CustomQuerySoap[soapModels.size()]);
 	}
 
-	public CustomInventoryQuerySoap() {
+	public CustomQuerySoap() {
 	}
 
 	public long getPrimaryKey() {

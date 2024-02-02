@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <custom-sql>
-    <sql id="com.alepo.se.crm.inventory.service.persistence.impl.CustomInventoryQueryFinder.queryResultSet">
+    <sql id="com.alepo.se.crm.inventory.service.persistence.impl.CustomQueryFinder.queryResultSet">
         <![CDATA[
             SELECT * FROM systemconfigurations where configKey = ?
         ]]>

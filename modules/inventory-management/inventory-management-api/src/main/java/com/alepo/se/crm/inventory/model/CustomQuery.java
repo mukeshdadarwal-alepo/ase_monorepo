@@ -21,30 +21,29 @@ import com.liferay.portal.kernel.util.Accessor;
 import org.osgi.annotation.versioning.ProviderType;
 
 /**
- * The extended model interface for the CustomInventoryQuery service. Represents a row in the &quot;CustomInventoryQuery&quot; database table, with each column mapped to a property of this class.
+ * The extended model interface for the CustomQuery service. Represents a row in the &quot;QustomQuery&quot; database table, with each column mapped to a property of this class.
  *
  * @author Brian Wing Shun Chan
- * @see CustomInventoryQueryModel
+ * @see CustomQueryModel
  * @generated
  */
 @ImplementationClassName(
-	"com.alepo.se.crm.inventory.model.impl.CustomInventoryQueryImpl"
+	"com.alepo.se.crm.inventory.model.impl.CustomQueryImpl"
 )
 @ProviderType
-public interface CustomInventoryQuery
-	extends CustomInventoryQueryModel, PersistedModel {
+public interface CustomQuery extends CustomQueryModel, PersistedModel {
 
 	/*
 	 * NOTE FOR DEVELOPERS:
 	 *
-	 * Never modify this interface directly. Add methods to <code>com.alepo.se.crm.inventory.model.impl.CustomInventoryQueryImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface.
+	 * Never modify this interface directly. Add methods to <code>com.alepo.se.crm.inventory.model.impl.CustomQueryImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface.
 	 */
-	public static final Accessor<CustomInventoryQuery, Long> QUERY_ID_ACCESSOR =
-		new Accessor<CustomInventoryQuery, Long>() {
+	public static final Accessor<CustomQuery, Long> QUERY_ID_ACCESSOR =
+		new Accessor<CustomQuery, Long>() {
 
 			@Override
-			public Long get(CustomInventoryQuery customInventoryQuery) {
-				return customInventoryQuery.getQueryId();
+			public Long get(CustomQuery customQuery) {
+				return customQuery.getQueryId();
 			}
 
 			@Override
@@ -53,8 +52,8 @@ public interface CustomInventoryQuery
 			}
 
 			@Override
-			public Class<CustomInventoryQuery> getTypeClass() {
-				return CustomInventoryQuery.class;
+			public Class<CustomQuery> getTypeClass() {
+				return CustomQuery.class;
 			}
 
 		};

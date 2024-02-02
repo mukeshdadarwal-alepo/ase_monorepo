@@ -18,20 +18,20 @@ import com.liferay.portal.kernel.exception.NoSuchModelException;
 /**
  * @author Brian Wing Shun Chan
  */
-public class NoSuchCustomInventoryQueryException extends NoSuchModelException {
+public class NoSuchCustomQueryException extends NoSuchModelException {
 
-	public NoSuchCustomInventoryQueryException() {
+	public NoSuchCustomQueryException() {
 	}
 
-	public NoSuchCustomInventoryQueryException(String msg) {
+	public NoSuchCustomQueryException(String msg) {
 		super(msg);
 	}
 
-	public NoSuchCustomInventoryQueryException(String msg, Throwable throwable) {
+	public NoSuchCustomQueryException(String msg, Throwable throwable) {
 		super(msg, throwable);
 	}
 
-	public NoSuchCustomInventoryQueryException(Throwable throwable) {
+	public NoSuchCustomQueryException(Throwable throwable) {
 		super(throwable);
 	}
 
