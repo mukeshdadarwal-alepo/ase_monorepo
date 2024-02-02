@@ -7,6 +7,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
@@ -33,8 +34,9 @@ public final class CustomQueryHelper
 
 
     public List<Object> queryResultSet(StringBuilder queryString, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
-            int startCount, int maxCount, Session session, List<Object> queryList) throws SystemException
+            int startCount, int maxCount, Session session) throws SystemException
     {
+        List<Object> queryList = new ArrayList<Object>();
         if (filterClause != null && !filterClause.isEmpty())
         {
             for (Iterator iterator = filterClause.keySet().iterator(); iterator.hasNext();)

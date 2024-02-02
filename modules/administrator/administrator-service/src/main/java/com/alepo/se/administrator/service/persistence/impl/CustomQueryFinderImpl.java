@@ -49,8 +49,7 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
         try
         {
             session = openSession();
-            queryList = CustomQueryHelper.getInstance().queryResultSet(queryString, filters, entityMap, filterClause, startCount, maxCount, session,
-                    queryList);
+            queryList = CustomQueryHelper.getInstance().queryResultSet(queryString, filters, entityMap, filterClause, startCount, maxCount, session);
         }
         catch (Exception e)
         {
