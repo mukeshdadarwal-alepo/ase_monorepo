@@ -506,4 +506,9 @@
 			<finder-column name="dispatchOrderDetailIndex" />
 		</finder>
 	</entity>
+  <!-- CustomInventoryQuery -->
+	<entity name="CustomInventoryQuery" table="CustomInventoryQuery"
+		local-service="true" remote-service="false">
+		<column name="queryId" type="long" primary="true" />
+	</entity>
 </service-builder>
