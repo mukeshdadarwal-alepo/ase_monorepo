@@ -1,9 +1,4 @@
-
-
-
-
 <%@ include file="../init.jsp"%>
-
 
 <%
     actionURL.setParameter("ENTITY", "com.alepo.se.crm.reseller.model.AirTimeReversalPolicy");
@@ -32,12 +27,17 @@
 	}
 	request.setAttribute("airTimeReversalPolicy", airTimeReversalPolicy);  
   request.setAttribute("timeUnitMap", timeMap);
+
+    long affiliate360PLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
+	PortletURL affiliate360URL = PortletURLFactoryUtil.create(request ,"affiliates_WAR_resellermanagement", affiliate360PLID ,PortletRequest.RENDER_PHASE);
+	affiliate360URL.setParameter("mvcPath","/affiliates/affiliates_form.jsp");
+	affiliate360URL.setParameter("CMD","form");
+	affiliate360URL.setParameter("recId",String.valueOf(affiliateIndex));
 %>
 
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('airtime-ReversalPolicy-general-fm', false, true);
-		initAll();
 	});
  
  	function back(){
@@ -46,17 +46,7 @@
 
 	function onSuccessExecute(data){
 		<% if(isOverride || "update".equalsIgnoreCase(requestType)){%>
-		var url = Liferay.PortletURL.createRenderURL();
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement")%>');
-		url.setPortletId('affiliates_WAR_resellermanagement');
-		url.setParameter("mvcPath","/affiliates/affiliates_form.jsp");
-		url.setParameter("CMD","form");
-		url.setParameter("recId",<%=affiliateIndex%>);
-		url.setPortletMode("view");
-		url.setWindowState("normal");
-		window.location = url.toString();
-		<%}else{%>
-		location.reload();
+			location.href="<%=affiliate360URL.toString()%>";
 		<%}%>
 	}
    function checkFieldValue(){
