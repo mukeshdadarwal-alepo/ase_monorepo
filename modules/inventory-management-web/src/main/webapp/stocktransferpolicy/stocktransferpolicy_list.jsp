@@ -1,9 +1,6 @@
 <%@ include file="../init.jsp"%>
 
 <%
-	PortletURL generateStockNote = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	generateStockNote.setParameter("CMD", "generateStockTransferNote");
-	
 	StringBuilder pushVariables = new StringBuilder("appFilter=");
 
 	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)
@@ -19,10 +16,7 @@
 	renderURL.setParameter("mvcPath", "/stocktransferpolicy/stocktransferpolicy_edit.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
-	
-	
 %>
-
 
 <script type="text/javascript">
  function createLink(policyIndex,policyName){
@@ -31,8 +25,6 @@
     return '<a href='+url+'>'+policyName+'</a>';
  }
  </script>	
-
- 
 
 <alepo-datatable:datatable tableIdentifier="oTableStockTransferPolicy"  
   datatableColumns="

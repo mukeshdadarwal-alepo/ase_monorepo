@@ -74,7 +74,7 @@
 	<div class="row px-4 taglib-search-iterator">
 		<alepo-core:div dependson="stockTransferPolicyName" class="col-md-6">
 			<alepo-core:div class="row">
-				<label><alepo-core:message key="PolicyName"></alepo-core:message></label> <font color="red">*</font>
+				<label><alepo-core:message key="POLICYNAME"></alepo-core:message></label> <font color="red">*</font>
 			</alepo-core:div>
 			<alepo-core:div class="row">
 					<alepo-core:input class="required" id="stockTransferPolicyName" name="stockTransferPolicyName" />
@@ -83,7 +83,7 @@
 		<alepo-core:div dependson="allowOutsideHierarchy" class="col-md-6">
 			  <alepo-core:div class="row pt-4">
 			  		<alepo-core:check checked="" id="allowOutsideHierarchy" dependson="allowOutsideHierarchy"  name="allowOutsideHierarchy" />
-					<label><alepo-core:message key="StockTransferPolicy_allowOutsideHierarchy" dependson="allowOutsideHierarchy"/></label>
+					<label><alepo-core:message key="STOCKTRANSFERPOLICY_ALLOWOUTSIDEHIERARCHY" dependson="allowOutsideHierarchy"/></label>
 			  </alepo-core:div>
 		</alepo-core:div>
 			  <alepo-core:div class="col-md-6 pb-4">
