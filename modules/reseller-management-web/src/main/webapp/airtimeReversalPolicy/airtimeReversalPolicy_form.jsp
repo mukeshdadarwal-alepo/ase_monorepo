@@ -13,7 +13,6 @@
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('airtimeReversalPolicy-general-fm', false, true);
-   initAll();
 	});
  
  function checkFieldValue(){
