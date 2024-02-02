@@ -12,7 +12,6 @@
 package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryTypeException;
@@ -22,6 +21,7 @@ import com.alepo.se.crm.inventory.model.SalesOrderDetail;
 import com.alepo.se.crm.inventory.model.StockTransferItems;
 import com.alepo.se.crm.inventory.model.StockTransferNotes;
 import com.alepo.se.crm.inventory.model.impl.InventoryRepositoryImpl;
+import com.alepo.se.crm.inventory.service.CustomInventoryQueryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil;
@@ -808,8 +808,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         logger.debug("customQuery : " + customQuery);
         Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
         classMap.put("inventoryRepository", InventoryRepositoryImpl.class);
-        List<InventoryRepository> inventoryRepositoryList = (List) CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap,
-                filterClause, 100000);
+        List<InventoryRepository> inventoryRepositoryList = (List) CustomInventoryQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap,
+                filterClause, 0, 99999);
         return inventoryRepositoryList;
     }
 
@@ -836,8 +836,8 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         logger.debug("customQuery : " + customQuery);
         Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
         classMap.put("inventoryRepository", InventoryRepositoryImpl.class);
-        List<InventoryRepository> inventoryRepositoryList = (List) CustomQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap,
-                filterClause);
+        List<InventoryRepository> inventoryRepositoryList = (List) CustomInventoryQueryLocalServiceUtil.queryResultSet(customQuery, null, classMap,
+                filterClause, 0, 99999);
         if (inventoryRepositoryList.isEmpty())
         {
             throw new NoSuchInventoryRepositoryException("Invevntory not available with serailnumber : " + serialNumber);
