@@ -193,5 +193,147 @@
     </changeSet>
     <changeSet author='ratnesh.sachan' id='24January2024_21:15:00_tag'>
         <tagDatabase tag='12.0.0_24January2024_21:15:00' />
-    </changeSet> 		
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='02February2024_18:00:00'>
+        <comment>CRMUP-81 : New column in table customfieldsentity is added to maintain order of customFields</comment>
+        <sql>
+            <![CDATA[
+				ALTER TABLE customfieldsentity ADD COLUMN ORDERNUMBER INT(4) NULL DEFAULT 0 AFTER FIELDLENGTH;
+				
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMDATE5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMFIELD5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'Affiliates') and (FIELDNAME = 'CUSTOMNUMFIELD5');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'Plan') and (FIELDNAME = 'CUSTOMINFO1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'Plan') and (FIELDNAME = 'CUSTOMINFO2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'Plan') and (FIELDNAME = 'CUSTOMINFO3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'Plan') and (FIELDNAME = 'CUSTOMINFO4');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD6');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD7');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD8');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD9');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMFIELD10');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'Subscriber') and (FIELDNAME = 'CUSTOMNUMFIELD5');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO6');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO7');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO8');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO9');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO10');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO11');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO12');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO13');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO14');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO15');
+				UPDATE customfieldsentity SET ORDERNUMBER = '16' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO16');
+				UPDATE customfieldsentity SET ORDERNUMBER = '17' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO17');
+				UPDATE customfieldsentity SET ORDERNUMBER = '18' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO18');
+				UPDATE customfieldsentity SET ORDERNUMBER = '19' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO19');
+				UPDATE customfieldsentity SET ORDERNUMBER = '20' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO20');
+				UPDATE customfieldsentity SET ORDERNUMBER = '21' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO21');
+				UPDATE customfieldsentity SET ORDERNUMBER = '22' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO22');
+				UPDATE customfieldsentity SET ORDERNUMBER = '23' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO23');
+				UPDATE customfieldsentity SET ORDERNUMBER = '24' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO24');
+				UPDATE customfieldsentity SET ORDERNUMBER = '25' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO25');
+				UPDATE customfieldsentity SET ORDERNUMBER = '26' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO26');
+				UPDATE customfieldsentity SET ORDERNUMBER = '27' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO27');
+				UPDATE customfieldsentity SET ORDERNUMBER = '28' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO28');
+				UPDATE customfieldsentity SET ORDERNUMBER = '29' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO29');
+				UPDATE customfieldsentity SET ORDERNUMBER = '30' WHERE (ENTITYNAME = 'SubscriberDetail') AND (FIELDNAME = 'CUSTOMINFO30');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField6');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField7');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField8');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField9');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'SystemUserExtended') AND (FIELDNAME = 'customField10');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'SystemUserExtended') and (FIELDNAME = 'customNumField5');
+
+				UPDATE customfieldsentity SET ORDERNUMBER = '1' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField1');
+				UPDATE customfieldsentity SET ORDERNUMBER = '2' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField2');
+				UPDATE customfieldsentity SET ORDERNUMBER = '3' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField3');
+				UPDATE customfieldsentity SET ORDERNUMBER = '4' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField4');
+				UPDATE customfieldsentity SET ORDERNUMBER = '5' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField5');
+				UPDATE customfieldsentity SET ORDERNUMBER = '6' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField6');
+				UPDATE customfieldsentity SET ORDERNUMBER = '7' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField7');
+				UPDATE customfieldsentity SET ORDERNUMBER = '8' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField8');
+				UPDATE customfieldsentity SET ORDERNUMBER = '9' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField9');
+				UPDATE customfieldsentity SET ORDERNUMBER = '10' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField10');
+				UPDATE customfieldsentity SET ORDERNUMBER = '11' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField11');
+				UPDATE customfieldsentity SET ORDERNUMBER = '12' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField12');
+				UPDATE customfieldsentity SET ORDERNUMBER = '13' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField13');
+				UPDATE customfieldsentity SET ORDERNUMBER = '14' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField14');
+				UPDATE customfieldsentity SET ORDERNUMBER = '15' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField15');
+				UPDATE customfieldsentity SET ORDERNUMBER = '16' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField16');
+				UPDATE customfieldsentity SET ORDERNUMBER = '17' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField17');
+				UPDATE customfieldsentity SET ORDERNUMBER = '18' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField18');
+				UPDATE customfieldsentity SET ORDERNUMBER = '19' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField19');
+				UPDATE customfieldsentity SET ORDERNUMBER = '20' WHERE (ENTITYNAME = 'TroubleTickets') AND (FIELDNAME = 'customField20');
+				]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					ALTER TABLE customfieldsentity DROP COLUMN ORDERNUMBER;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='02February2024_18:00:00_tag'>
+        <tagDatabase tag='12.0.0_02February2024_18:00:00' />
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='02February2024_18:10:00'>
+        <comment>CRMUP-749 : appFilter where clause is unnecessarily being added twice</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'select SELECT_CLAUSE from airtimereversalpolicy where WHERE_CLAUSE' WHERE QUERYID = 'AirTimeReversalPolicy.list';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'select SELECT_CLAUSE from airtimereversalpolicy where 1=1 AND WHERE_CLAUSE' WHERE QUERYID = 'AirTimeReversalPolicy.list';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='02February2024_18:10:00_tag'>
+        <tagDatabase tag='12.0.0_02February2024_18:10:00' />
+    </changeSet>
+	
 </databaseChangeLog>
