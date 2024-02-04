@@ -10,8 +10,6 @@
 	renderURL.setParameter("mvcPath", "/airtimeReversalPolicy/airtimeReversalPolicy_edit.jsp");
 	renderURL.setParameter("recId", "replaceRecId");
 	renderURL.setParameter("CMD", "edit");
-	StringBuilder pushVariables = new StringBuilder("appFilter=");
-	pushVariables.append(",table.airtimereversalpolicy.AFFILIATEINDEX:0");
 %>
 
 <script type="text/javascript">
@@ -22,7 +20,7 @@
 		return renderURL;
 	}
 	function getAffiliateIndex(formId, data){
-		data['appFilter']="<%=pushVariables.toString()%>";
+		data['appFilter']="table.airtimereversalpolicy.AFFILIATEINDEX:0";
 	}
 
 </script>
@@ -45,14 +43,15 @@
 		sAjaxSource="<%=cleanResourceURL.toString() %>"
 		addMvcPath="/airtimeReversalPolicy/airtimeReversalPolicy_form.jsp"
     	hidddenColumnsIndex="1,4,5,6,7" 
-		deleteVisible="false" 
+		deleteVisible="true" 
 		addVisible="true"	
 		languageKeyPrefix="AIRTIMEREVERSALPOLICY"
 		deleteKeyColumnIndex="1"
 		showUpdateLink="true" 
 		addUpdateWithPopup="false"
 		aaSorting="[[ 2, 'asc' ]]"
-		beforecallbackfunction="getAffiliateIndex" >
+		beforecallbackfunction="getAffiliateIndex"
+		deleteCMD="deleteAirtimereversalpolicy">
    		<fnrender columnIndex="5"> 
 			if(row['reversalTimeUnit']==0){
 			  	return "Hour";		
@@ -63,10 +62,5 @@
 		<fnrender columnIndex="2"> 
 		     var url = returnRenderURL(row['airtimeReversalPolicyIndex']);
 			 return '<a href="'+ url +'">' + row['policyName'] +'<a>';
- 		</fnrender>
- 		<actionHTML>
-		<input type="Button" id="oTableAirTimeReversalPolicy_delete-button" class="delete-button float-right"
-			value="<liferay-ui:message key="AIRTIMEREVERSALPOLICY_DELETE"/>"
-			onClick="javascript:confirmDelRecords('delmultiple', '<%=actionURL.toString()%>',oTableAirTimeReversalPolicy,'oTableAirTimeReversalPolicy-list','','json');"  style="display: none;"/>
-		</actionHTML>  
+ 		</fnrender> 
 </alepo-datatable:datatable> 
