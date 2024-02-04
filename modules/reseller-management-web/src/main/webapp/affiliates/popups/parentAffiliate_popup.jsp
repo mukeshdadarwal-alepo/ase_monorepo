@@ -32,12 +32,22 @@
 						
 %>
 <script type="text/javascript">
-var eleSelector= ""	;
-function returnJavascript(affiliateName)
-{	
-    parent.document.getElementById(eleSelector.substring(1)).value = affiliateName;
-	$('#parentAffiliate-cancel-button').click();
-}
+	var eleSelector= ""	;
+	function returnJavascript(affiliateName)
+	{	
+		 if(parent.hasOwnProperty("1"))
+		{	
+			parent.window[0].jQuery("#alepo-hierarchy-fm #parentAffiliateName").val(affiliateName);
+			return $('#parentAffiliate-cancel-button').click();
+		}
+		else if(parent.hasOwnProperty("0"))
+		{
+			parent.document.getElementById(eleSelector.substring(1)).value = affiliateName;
+			return $('#parentAffiliate-cancel-button').click();
+		}	
+	    
+		
+	}
 	
 	jQuery(document).ready(function() {         
 		eleSelector="<%=eleSelector%>";					
