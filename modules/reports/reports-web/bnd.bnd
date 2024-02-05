@@ -659,5 +659,6 @@ Import-Package: !com.sun*,\
 	!org.tukaani*,\
 	!org.xmlpull*,\
 	!com.bea.jvm*,\
+	!waffle.windows.auth*,\
 	!schemasMicrosoftComOfficePowerpoint*,\
 	*
