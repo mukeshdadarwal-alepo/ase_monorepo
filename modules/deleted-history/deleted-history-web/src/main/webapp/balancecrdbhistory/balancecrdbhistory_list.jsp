@@ -34,9 +34,8 @@ input[name=table.b.userid]{
 	addMvcPath=""
 	updateMvcPath=""
     hidddenColumnsIndex="6,7,8,9,10"
-	addVisible="false"
-	sortedColumnIndex="1"
-	aaSorting="[[1,'asc']]">
+	sortedColumnIndex="0,1,2,3,4,10"
+	addVisible="false">
 	
 	<searchColumnCriterias columnName="table.a.charge">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
@@ -51,15 +50,15 @@ input[name=table.b.userid]{
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-        return removeLastZeroOfDate(oObj.aData[0]);
+        return toDateTimeFormat(row[0]);
     </fnrender>	
 		
 	<fnrender columnIndex="2"> 
-        return removeLastZeroOfDate(oObj.aData[2]);				
+        return toDateTimeFormat(row[2]);				
     </fnrender>	
 		
 	<fnrender columnIndex="4"> 
-        if(parseInt(oObj.aData[4])==1)
+        if(parseInt(row[4])==1)
 		{
 			return "Credit";
 		}
@@ -67,11 +66,11 @@ input[name=table.b.userid]{
     </fnrender>	
 	
 	 <fnrender columnIndex=5">
-	    return GLCodeName(oObj.aData[5]);
+	    return GLCodeName(row[5]);
     </fnrender>
 	
 	<fnrender columnIndex="7"> 
-       if(parseInt(oObj.aData[7])==0)
+       if(parseInt(row[7])==0)
 	   {
 			return "Sysop";
 		}

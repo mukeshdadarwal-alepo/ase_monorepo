@@ -6,7 +6,7 @@
                                           {
                                                 select: "<portlet:namespace/>country",
                                                 selectId: "countryId",
-                                                selectDesc: "nameCurrentValue",
+                                                selectDesc: "name",
                                                 selectVal: "<%=userDetailsHistoryObject.getCountry() %>",
                                                 selectData: Liferay.Address.getCountries
                                           },
@@ -22,69 +22,92 @@
                         }
                   );
 </script>
+<style type="text/css">
+.addressdetails-fm input[type="text"],input[type="password"] {
+	width: 185px;
+}
+.addressdetails-fm textarea 
+{
+    height: 30px;
+	width: 185px;
+    min-width: 80px;
+}
+.addressdetails-fm select {
+ min-width: 192px;
+ width: 185px;
+ max-width: 192px;
+}
+</style>
 <div id="addressdetails<%=updatePage%>">
 
 <fieldset>
 	<legend><liferay-ui:message key="ADDRESS_DETAILS"/></legend>
 	<form id="addressdetails-fm<%=updatePage%>" name="<portlet:namespace/>fm" method="POST" class="addressdetails-fm">
 		<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=usersHistoryObject.getUserIndex()%>" />
-		<div class="container-fluid">
-				<div class="row px-4" >
-                    <div class="col-md-6 pb-2" <%=getDisplay("address1")%>>
-                        <div class="row">
-                            <label><liferay-ui:message key="ADDRESS1" /></label><%=getRequiredFont("address1")%>
-                        </div>
-                        <div class="row">
-                            <input type="text" name="<portlet:namespace/>address1" class="<%=getRequiredClass("address1")%>" <%=getDisabled("address1")%> value="<%=userDetailsHistoryObject.getEncryptedAddress1()%>" />
-                        </div>
-                    </div>
-                    
-                    <div class="col-md-6 pb-2" <%=getDisplay("country")%> >
-                        <div class="row">
-                            <label for="country"><liferay-ui:message key="COUNTRY" /><%=getRequiredFont("country")%></label>
-                        </div>
-                        <div class="row">
-                            <select name="<portlet:namespace/>country" id="<portlet:namespace/>country"  class="<%=getRequiredClass("country")%>" <%=getDisabled("country")%>></select>
-                        </div>
-                    </div>
-                    
-                    <div class="col-md-6 pb-2" <%=getDisplay("address2")%>>
-                        <div class="row">
-                            <label><liferay-ui:message key="ADDRESS2" /></label><%=getRequiredFont("address2")%>
-                        </div>
-                        <div class="row">
-                                <input type="text" name="<portlet:namespace/>address2" class="<%=getRequiredClass("address2")%>" <%=getDisabled("address2")%> value="<%=userDetailsHistoryObject.getEncryptedAddress2()%>" />
-                        </div>
-                    </div>
-                    
-                    <div class="col-md-6 pb-2" <%=getDisplay("state")%>>
-                        <div class="row">
-                            <label for="state"><liferay-ui:message key="STATE" /><%=getRequiredFont("state")%></label>
-                        </div>
-                        <div class="row">
-                            <select id="<portlet:namespace/>state"  class="<%=getRequiredClass("state")%>" name="<portlet:namespace/>state" <%=getDisabled("state")%>></select>
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 pb-2" <%=getDisplay("city")%>>
-                        <div class="row">
-                            <label><liferay-ui:message key="CITY" /></label><%=getRequiredFont("city")%>
-                        </div>
-                        <div class="row">
-                            <input type="text" name="<portlet:namespace/>city" class="<%=getRequiredClass("city")%>" <%=getDisabled("city")%> value="<%=userDetailsHistoryObject.getEncryptedCity()%>" />
-                        </div>
-                    </div>
-
-                    <div class="col-md-6 pb-2" <%=getDisplay("zip")%>>
-                        <div class="row">
-                            <label><liferay-ui:message key="ZIP" /></label><%=getRequiredFont("zip")%>
-                        </div>
-                        <div class="row">
-                            <input type="text" name="<portlet:namespace/>zip" class="<%=getRequiredClass("zip")%> digits" <%=getDisabled("")%> value="<%=userDetailsHistoryObject.getEncryptedZip()%>" />
-                        </div>
-                    </div>
-				</div>
-		</div>
+		<table class="taglib-search-iterator" width="100%">
+			<tr>
+				<td width="50%">
+					<table>
+						<tr <%=getDisplay("address1")%>>
+							<td width="25%"><label><liferay-ui:message key="ADDRESS1" /></label><%=getRequiredFont("address1")%></td>
+							<td width="25%">
+								<input type="text" name="<portlet:namespace/>address1"
+								class="<%=getRequiredClass("address1")%>"
+								<%=getDisabled("address1")%>
+								value="<%=userDetailsHistoryObject.getAddress1()%>" />
+							</td>
+							
+						</tr>
+						<tr <%=getDisplay("address2")%>>
+							<td><label><liferay-ui:message key="ADDRESS2" /></label><%=getRequiredFont("address2")%></td>
+							<td>
+								<input type="text" name="<portlet:namespace/>address2"
+									class="<%=getRequiredClass("address2")%>"
+									<%=getDisabled("address2")%>
+									value="<%=userDetailsHistoryObject.getAddress2()%>" />
+							</td>
+						</tr>
+						<tr <%=getDisplay("city")%>>
+							<td><label><liferay-ui:message key="CITY" /></label><%=getRequiredFont("city")%></td>
+							<td>
+								<input type="text" name="<portlet:namespace/>city"
+									class="<%=getRequiredClass("city")%>" <%=getDisabled("city")%>
+									value="<%=userDetailsHistoryObject.getCity()%>" />
+							</td>
+						</tr>
+					</table>
+				</td>
+				<td width="50%">
+					<table>
+						<tr <%=getDisplay("country")%>>
+							<td width="25%">
+								<label for="country"><liferay-ui:message key="COUNTRY" />
+								<%=getRequiredFont("country")%></label></td>
+							<td width="25%"> 
+								<select name="<portlet:namespace/>country" id="<portlet:namespace/>country"  class="<%=getRequiredClass("country")%>" <%=getDisabled("country")%>>
+							    </select>
+							</td>
+						</tr>
+						<tr <%=getDisplay("state")%>>
+							<td>
+								<label for="state"><liferay-ui:message key="STATE" /><%=getRequiredFont("state")%></label></td>
+							<td>
+								<select id="<portlet:namespace/>state"  class="<%=getRequiredClass("state")%>" 
+										name="<portlet:namespace/>state" <%=getDisabled("state")%>></select>
+							</td>
+						</tr>
+						<tr <%=getDisplay("zip")%>>
+							<td><label><liferay-ui:message key="ZIP" /></label><%=getRequiredFont("zip")%></td>
+							<td>
+								<input type="text" name="<portlet:namespace/>zip"
+									class="<%=getRequiredClass("zip")%> digits" <%=getDisabled("")%>
+									value="<%=userDetailsHistoryObject.getZip()%>" />
+							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+		</table>
 	</form>
 </fieldset>
 </div>
@@ -115,7 +138,7 @@ $(document).ready(function() {
 	loadState('<%=userDetailsHistoryObject.getCountry()%>', $('#addressdetails-fm<%=updatePage%> [name=<portlet:namespace/>country]').attr('stateElementName'));
 	$('#addressdetails-fm<%=updatePage%> [name=<portlet:namespace/>state]').val('<%=userDetailsHistoryObject.getState()%>');
 	jQuery(".changeBut1").click(function(){
-		popup('<liferay-ui:message key="ADDRESS_DETAILS"/>','<%=updateUrl%>');			
+		modalPopup('<liferay-ui:message key="ADDRESS_DETAILS"/>','<%=updateUrl%>');			
 });
 $("#addressdetails-fm<%=updatePage%> input,#addressdetails-fm<%=updatePage%> textarea").each(function(){
 	jQuery(this).attr('readonly','readonly');			

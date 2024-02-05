@@ -20,8 +20,8 @@ if(recId1==null){
 	if(recId1!=null){
 	}
 }
-PortletURL popupURL = renderResponse.createRenderURL(); 
- popupURL.setParameter("struts_action", "/ase/accounthistory_action"); 
+PortletURL popupURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE); 
+ popupURL.setParameter("mvcPath", "/ase/accounthistory_action"); 
  popupURL.setParameter("CMD", "history"); 
  if(recId1!=null){
  popupURL.setParameter("userIndex", recId1);
@@ -129,10 +129,10 @@ jQuery(document).ready(function() {
 function reDrawTable(){
 	setDefaultSearchDate('searchAccountHistory', 'fromDateCheck', 'toDateCheck');
 	try{
-		oTablehistoryLog.fnDraw(true);
+		oTablehistoryLog.draw(true);
 	}catch(err){}
 	try{
-		oTablehistoryDeletedLog.fnDraw(true);
+		oTablehistoryDeletedLog.draw(true);
 	}catch(err){}
 }
 

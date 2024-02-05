@@ -3,7 +3,7 @@
 
 
 
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/html/js/advanced_search.js?t=16899"></script>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/advanced_search.js?t=16899"></script>
 <form id="searchBundledPkgTransHistory">
 	
 				<table class="taglib-search-iterator">

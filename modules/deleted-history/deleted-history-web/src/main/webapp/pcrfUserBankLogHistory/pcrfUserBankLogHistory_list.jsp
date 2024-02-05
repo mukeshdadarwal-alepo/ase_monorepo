@@ -30,6 +30,7 @@
 	addMvcPath=""
 	updateMvcPath=""	
     hidddenColumnsIndex="5"
+	sortedColumnIndex="0,1,2,4"
 	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.ublh.historydate">
 	
 	<searchColumnCriterias columnName="table.ublh.TRANSACTIONVALUE">
@@ -44,7 +45,7 @@
 	  
 	
     <fnrender columnIndex="3"> 
-      if(parseFloat(oObj.aData[3]) == "1")
+      if(parseFloat(row[3]) == "1")
 	    {
 	        return "Credit";
 	    } 
@@ -54,15 +55,15 @@
 	    }
    </fnrender>
  	<fnrender columnIndex="4"> 
-	if((oObj.aData[4] != null) || (oObj.aData[4] != "")) 
+	if((row[4] != null) || (row[4] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(oObj.aData[4]) < 0) 
+			if(parseFloat(row[4]) < 0) 
 			{
-				transactionValue = parseFloat(oObj.aData[4]) * (-1);
+				transactionValue = parseFloat(row[4]) * (-1);
 			} else 
 			{				
-				transactionValue = parseFloat(oObj.aData[4]);
+				transactionValue = parseFloat(row[4]);
 			}
 			var convertedValue = convertByteToGbMbKb(transactionValue);
 			return convertedValue;

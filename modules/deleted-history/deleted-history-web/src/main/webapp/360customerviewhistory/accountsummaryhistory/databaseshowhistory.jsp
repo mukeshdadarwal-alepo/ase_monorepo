@@ -17,8 +17,8 @@
 %>
 
 <script type="text/javascript" language="javascript"
-	src="<%=ctxPath%>/html/js/custom.js"></script>
-<link href="<%=ctxPath%>/html/css/custom.css?14" rel="stylesheet" type="text/css" />	
+	src="<%=ctxPath%>/js/custom.js"></script>
+<link href="<%=ctxPath%>/css/custom.css?14" rel="stylesheet" type="text/css" />	
 
 <div style="width : 250px;">
 	<fieldset>

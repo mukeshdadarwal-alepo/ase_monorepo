@@ -161,7 +161,7 @@ function onSuccessExecute(data){
 <% }else{%>
 $(document).ready(function() {
 	jQuery(".changeBut3").click(function(){
-		popup('<liferay-ui:message key="PAYMENT_DETAILS"/>','<%=updateUrl%>');		
+		modalPopup('<liferay-ui:message key="PAYMENT_DETAILS"/>','<%=updateUrl%>');		
 	});
 	$('#paymentdetails-fm<%=updatePage%> [name=<portlet:namespace/>creditHolderCountry]').val('<%=userDetailsHistoryObject.getCreditHolderCountry()%>');
 		$('#paymentdetails-fm<%=updatePage%> [name=<portlet:namespace/>creditHolderCountry]').change(function(){

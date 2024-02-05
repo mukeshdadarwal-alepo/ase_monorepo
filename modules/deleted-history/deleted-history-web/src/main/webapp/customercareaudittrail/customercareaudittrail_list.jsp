@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp" %>
 
 <%
-ResourceURL resourceURL = renderResponse.createResourceURL();
+ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 resourceURL.setParameter("BLOCK_MODE", "true");
 resourceURL.setParameter("queryId", "accounthistory_deleted.list");
 
@@ -57,9 +57,6 @@ resourceURL.setParameter("queryId", "accounthistory_deleted.list");
 		TableToolsInit.oFeatures.bCopy = false;
 		TableToolsInit.oFeatures.bXls = false;
 		oTablehistoryDeletedLog = jQuery('#alepo-usershistory-deleted-users-table').dataTable({
-			"oColVis": {
-                            "aiExclude": [6]
-                     },
 			"bProcessing": true,
 			"bServerSide": true,
 			"sAjaxSource": '<%=resourceURL%>',
@@ -87,30 +84,30 @@ resourceURL.setParameter("queryId", "accounthistory_deleted.list");
 								{"sName" : "table.users.userId" , "bVisible": true, "bSortable": true,  "aTargets": [1]},
 								{"sName" : "[d]table.operationshistory.eventdate", "bVisible": true, "bSortable": true,  "aTargets": [2],
 									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[2]);
+										return toDateTimeFormat(row[2]);
 									}
 								
 								},
 								{"sName" : "table.operationshistory.UPDATESUMMARY" ,"bVisible": false, "bSortable": false,  "aTargets": [3],
 										"fnRender": function ( oObj ) {
 											return '<div style="width:100px; word-wrap: break-word;">' + 
-														oObj.aData[3].replace(".0","") +
+														row[3].replace(".0","") +
 													'</div>';
 										}
 									},
 								{"sName" : "table.OPERATIONSEVENT.displayeventname", "bVisible": true, "bSortable": false,  "aTargets": [4],
 									"fnRender": function ( oObj ) {
-										return oObj.aData[4]+' ['+oObj.aData[5]+']';
+										return row[4]+' ['+row[5]+']';
 									}
 								
 								},
 								{"sName" : "table.OPERATIONSEVENT.commandname", "bVisible": false, "bSortable": false,  "aTargets": [5]},
-								{"sName" : "table.operationshistory.SOURCE", "bVisible": false, "bSortable": false,  "aTargets": [6]},
+								{"sName" : "table.operationshistory.SOURCE", "bVisible": true, "bSortable": false,  "aTargets": [6]},
 								{"sName" : "table.operationshistory.OPERATORID" , "bVisible": true, "bSortable": false,  "aTargets": [7]},
 								{"sName" : "table.operationshistory.COMMENTS" , "bVisible": false, "bSortable": false, "aTargets": [8],
 									"fnRender": function ( oObj ) {
 										return '<div style="max-width:100px; word-wrap: break-word;">' + 
-											oObj.aData[8].replace(".0","") +
+											row[8].replace(".0","") +
 											'</div>';
 									}
 								},

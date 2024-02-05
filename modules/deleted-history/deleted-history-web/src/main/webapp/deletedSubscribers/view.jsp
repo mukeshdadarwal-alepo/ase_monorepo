@@ -11,13 +11,13 @@
 	Log logger=LogFactoryUtil.getLog(Subscriptions.class);
 
     String strutsPath = "/history/subscribers_action";
-    actionURL.setParameter("struts_action", strutsPath);
+    actionURL.setParameter("mvcPath", strutsPath);
     actionURL.setParameter("CMD", "delete");
     actionURL.setParameter("ENTITY",Subscriptions.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='checkAll(this);'/>";
     
-	PortletURL editURL = renderResponse.createRenderURL();
-    editURL.setParameter("struts_action",strutsPath);
+	PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    editURL.setParameter("mvcPath",strutsPath);
     editURL.setParameter("CMD","modify");
     editURL.setParameter("ENTITY",Subscriptions.class.getName());
 	
@@ -79,11 +79,12 @@
 	queryId="SUBSCRIPTIONSHISTORY_LIST"
 	entityClass="<%=Subscriptions.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	languageKeyPrefix=""
 	hidddenColumnsIndex="2,7,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31"
-	addVisible="false"
-	sortedColumnIndex="1"
-	aaSorting="[[1,'asc']]">
+	addVisible="false"		
+	>
 	<searchColumnCriterias columnName="table.S.SUBSCRIBERID">
         eq=Is,like=Contains
 	</searchColumnCriterias>
@@ -112,7 +113,7 @@
 	
 	<fnrender columnIndex="9"> 
 		var checkboxHtml ='No';
-			if(oObj.aData[9]=="1"){
+			if(row[9]=="1"){
 				checkboxHtml = 'Yes';
 			}
 			return checkboxHtml;

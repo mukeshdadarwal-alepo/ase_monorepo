@@ -56,40 +56,8 @@ Map<Integer, Map<String, String[]>> productResultMap = (Map<Integer, Map<String,
 								</select>
 								<input class="search" id="city" type="text" name="table.UserDetails.zip" size="25" searchCondition="zipCheck"/>
 							</td>
-						</tr>
-						<tr>
-							<td>
-								<label><liferay-ui:message key="ADVANCESEARCH_WORK_PHONE" /></label><br/>
-								<select id="phoneWorkCheck" style="width: 120px;">
-									<option value="eq">Is</option>
-									<option value="sw">StartsWith</option>
-									<option value="ew">EndsWith</option>
-									<option value="like">Contains</option>
-								</select>
-								<input class="search" id="city" type="text" name="table.UserDetails.phoneWork" size="25" searchCondition="phoneWorkCheck"/>
-							</td>
-							<td>
-								<label><liferay-ui:message key="ADVANCESEARCH_FAX" /></label><br/>
-								<select id="phoneFaxCheck" style="width: 120px;">
-									<option value="eq">Is</option>
-									<option value="sw">StartsWith</option>
-									<option value="ew">EndsWith</option>
-									<option value="like">Contains</option>
-								</select>
-								<input class="search"  type="text" name="table.UserDetails.phoneFax" size="25" searchCondition="phoneFaxCheck"/>
-							</td>
-						</tr>
-						<tr>
-							<td>
-								<label><liferay-ui:message key="ADVANCESEARCH_CUSTOM_INFO1" /></label><br/>
-								<select id="customInfo1Check" style="width: 120px;">
-									<option value="eq">Is</option>
-									<option value="sw">StartsWith</option>
-									<option value="ew">EndsWith</option>
-									<option value="like">Contains</option>
-								</select>
-								<input class="search" id="city" type="text" name="table.UserDetails.customInfo1" size="25" searchCondition="customInfo1Check"/>
-							</td>
+						</tr>						
+						<tr>							
 							<td>
 								<label><liferay-ui:message key="ADVANCESEARCH_CUSTOM_INFO3" /></label><br/>
 								<select id="customInfo3Check"  style="width: 120px;">
@@ -100,17 +68,6 @@ Map<Integer, Map<String, String[]>> productResultMap = (Map<Integer, Map<String,
 								</select>
 								<input class="search" id="city" type="text" name="table.UserDetails.customInfo3" size="25" searchCondition="customInfo3Check"/>
 							</td>
-							</tr>
-						<tr>
-							<!--<td>
-								<label><liferay-ui:message key="ADVANCESEARCH_CUSTOM_INFO2" /></label><br/>
-								<select id="customInfo2Check" style="width: 120px;">
-									<option value="eq">Equals</option>
-									<option value="like">Contains</option>
-								</select>
-								<input class="search" id="city" type="text" name="table.UserDetails.customInfo2" size="25" searchCondition="customInfo2Check"/>
-							</td>
-						-->
 							<td>
 								<label><liferay-ui:message key="ADVANCESEARCH_CUSTOM_INFO4" /></label><br/>
 								<select id="customInfo4Check" style="width: 120px;">
@@ -121,6 +78,17 @@ Map<Integer, Map<String, String[]>> productResultMap = (Map<Integer, Map<String,
 								</select>
 								<input class="search" id="city" type="text" name="table.UserDetails.customInfo4" size="25" searchCondition="customInfo4Check"/>
 							</td>
+						</tr>
+						<tr>
+							<!--<td>
+								<label><liferay-ui:message key="ADVANCESEARCH_CUSTOM_INFO2" /></label><br/>
+								<select id="customInfo2Check" style="width: 120px;">
+									<option value="eq">Equals</option>
+									<option value="like">Contains</option>
+								</select>
+								<input class="search" id="city" type="text" name="table.UserDetails.customInfo2" size="25" searchCondition="customInfo2Check"/>
+							</td>
+						-->
 						</tr>
 					</table>
 				</liferay-ui:section>

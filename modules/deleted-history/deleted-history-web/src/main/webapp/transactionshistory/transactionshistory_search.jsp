@@ -4,7 +4,7 @@
 
 <%@ include file="../init.jsp" %>
 
-<script type="text/javascript" src="<%=ctxPath%>/html/js/advanced_search.js?t=9"></script>
+<script type="text/javascript" src="<%=ctxPath%>/js/advanced_search.js?t=9"></script>
 
 <script type="text/javascript">
 	jQuery(document).ready(function() {

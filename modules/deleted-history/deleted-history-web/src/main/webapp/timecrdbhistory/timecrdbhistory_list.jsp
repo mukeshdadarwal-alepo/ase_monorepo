@@ -49,20 +49,20 @@
 				<%if(isShowable("historydate")){%>{"sName" : "table.a.historydate", "bVisible": true, "bSortable": true,  "aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 
 					{
-						return removeLastZeroOfDate(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 0)]);
+						return removeLastZeroOfDate(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 0)]);
 					}
 				},<%}countColumns++;%>
 				<%if(isShowable("userid")){%>{"sName" : "table.b.userid", "bVisible": true, "bSortable": true ,"aTargets": [<%=countColumn++%>]},<%}countColumns++;%>
 				<%if(isShowable("createdate")){%>{"sName" : "table.a.adjustedonDate", "bVisible": true, "bSortable": true,  "aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 
 					{
-						return removeLastZeroOfDate(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 2)]);
+						return removeLastZeroOfDate(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 2)]);
 					}
 				},<%}countColumns++;%>
 				<%if(isShowable("type")){%>{"sName" : "table.a.transactionType" , "bVisible": true, "bSortable": true,  "aTargets": [<%=countColumn++%>],
 					"fnRender": function ( oObj ) 
 					{
-						if(parseInt(oObj.aData[getIndex('<%=countColumns%>', '<%=countColumn%>', 3)]) == 1)
+						if(parseInt(row[getIndex('<%=countColumns%>', '<%=countColumn%>', 3)]) == 1)
 						{
 							return "Credit";
 						}

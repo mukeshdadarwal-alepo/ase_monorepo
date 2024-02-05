@@ -21,7 +21,7 @@
 	groupsNasAttributes = GroupsLocalServiceUtil.getGroups(groupIndex).getNasAttributes();
 	//System.out.println("groupsNasAttributes:"+groupsNasAttributes);
 	
-	actionURL.setParameter("struts_action", "/ase/customerview_action");
+	actionURL.setParameter("mvcPath", "/ase/customerview_action");
 	actionURL.setParameter("CMD", "changeProfile");
 	actionURL.setParameter("ENTITY", Users.class.getName());
 %>

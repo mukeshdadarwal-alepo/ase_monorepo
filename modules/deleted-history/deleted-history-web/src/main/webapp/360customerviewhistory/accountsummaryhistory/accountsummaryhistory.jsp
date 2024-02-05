@@ -5,40 +5,31 @@
 
 
 
+<%@ include file="../../init.jsp"%>
 
 
 
 
 
 
-<%@page import="com.liferay.portal.kernel.service.LayoutLocalServiceUtil"%>
-<%@page import="com.alepo.se.crm.archive.service.SubscriberDetailHistoryLocalServiceUtil"%>
-<%@page import="java.util.List"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.DynamicQuery"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil"%>
-<%@page import="com.alepo.se.crm.archive.service.SubscriberHistoryLocalServiceUtil"%>
-<%@page import="com.alepo.se.crm.archive.model.SubscriberDetailHistory"%>
-<%@page import="com.alepo.se.crm.archive.model.SubscriberHistory"%>
-<%@ include file="../../init.jsp" %>
 <%
 	String recId = (String) request.getParameter("recId");
 	SubscriberHistory usersHistoryObject = null;
 	SubscriberDetailHistory userDetailsHistoryObject = null;
 	DynamicQuery userHistoryQuery = SubscriberHistoryLocalServiceUtil.dynamicQuery().add(
-	        PropertyFactoryUtil.forName("userIndex").eq(Long.parseLong(recId)));
+	        PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<SubscriberHistory> usersHistoryObjecthistoryList = (List)SubscriberHistoryLocalServiceUtil.dynamicQuery(userHistoryQuery);
 	for (Object object : usersHistoryObjecthistoryList) {
 	     usersHistoryObject = (SubscriberHistory) object;
 	}
 	DynamicQuery userDetailsHistoryObjectHistoryQuery = SubscriberDetailHistoryLocalServiceUtil.dynamicQuery().add(
-	        PropertyFactoryUtil.forName("userIndex").eq(Long.parseLong(recId)));
+	        PropertyFactoryUtil.forName("primaryKey.userIndex").eq(Long.parseLong(recId)));
 	List<SubscriberDetailHistory> userDetailsHistoryObjecthistoryList = (List)SubscriberDetailHistoryLocalServiceUtil.dynamicQuery(userDetailsHistoryObjectHistoryQuery);
 	for (Object object : userDetailsHistoryObjecthistoryList) {
 	     userDetailsHistoryObject = (SubscriberDetailHistory) object;
 	}
 	request.setAttribute(SubscriberHistory.class.getName(), usersHistoryObject);
 	request.setAttribute(SubscriberDetailHistory.class.getName(), userDetailsHistoryObject);
-	
 %>
 
  <%
@@ -50,7 +41,7 @@
 	 
 
 	<% 
-// 		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerdetails_WAR_ase5231");
+		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerdetails_WAR_ase5231");
 		String section = "Server";
 		String key = "File1";
 	%>
@@ -68,6 +59,43 @@
 		//alert("alert1");
 		Liferay.Popup.close(this);
 		})	
+	
+	$('#alepo-acountSummary-fm').ajaxForm({
+		beforeSubmit: function(){
+			$('.response').remove();
+			if($('#alepo-acountSummary-fm').valid()){
+				$.blockUI({ message: '<h3><img src="<%=ctxPath%>/images/wait30trans.gif" /> Processing...</h3>' }); 
+				return true;
+			}
+			return false;
+		}, 
+	    success:    function(data) { 
+			$('.customtabs').before(data);
+			$.unblockUI(); 
+		}
+	})	
+		TableToolsInit.sSwfPath = swfPath;
+		TableToolsInit.oFeatures.bPrint = false;
+		TableToolsInit.oFeatures.bCopy = false;
+		TableToolsInit.oFeatures.bXls = false;
+		$("#collapse_block1").click(function(){
+			$("#table1").toggle("slow");
+			var $image = $("#collapse_block1");
+			if ($image.attr("src") == "/ase-5.2.3.1/images/arrow_up.png")
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_down.png");
+			else
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_up.png");
+		});	
+		
+		$("#collapse_block2").click(function(){
+			$("#table2").toggle("slow");	
+			var $image = $("#collapse_block2");
+			if ($image.attr("src") == "/ase-5.2.3.1/images/arrow_up.png")
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_down.png");
+			else
+   					$image.attr("src", "/ase-5.2.3.1/images/arrow_up.png");	
+		});	
+	});
 	
 	</script>
 	
@@ -89,33 +117,46 @@
 		}
 		
 		.content-tab {
+		    border: 1px solid #B3C6C4;
 		    width: 100%;
-		}
+}
 	</style>
-
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/custom.js">		
+</script>
 <link href="<%=ctxPath%>/css/custom.css?14" rel="stylesheet" type="text/css" />	
 <div class="customtabs crudform">
-	<div class="container-fluid">
-		<div class="row px-4" >
-			<div class="col-md-6 pb-2 pr-4">
-				<div class="row ">
-					<%@ include file="accountsummaryhistory_includes/accountInformationHistory.jsp"%>
-				</div>
-				<div class="row ">
-					<%@ include file="accountsummaryhistory_includes/otherDetailsHistory.jsp"%>
-				</div>
-			</div>
-			<div class="col-md-6 pb-2 pl-4">
-				<!--<div class="row">
-<%-- 					<%@ include file="accountsummaryhistory_includes/banksAndBalances.jsp"%>  --%>
-				</div>-->
-				<div class="row">
-					<%@ include file="accountsummaryhistory_includes/serviceDetailsHistory.jsp"%> 
-				</div>
-				<div class="row">
-					<%@ include file="accountsummaryhistory_includes/serviceInformationHistory.jsp"%> 
-				</div>
-			</div>
-		</div>
+	<table class="taglib-search-iterator" width="100%">
+		<tr>
+			<td width="50%" valign="top">
+				<table width="100%">
+					<tr>
+						<td>
+							
+							<%@ include file="accountsummaryhistory_includes/accountInformationHistory.jsp"%>
+						</td>								
+					</tr>
+					<!--<tr>
+			<td colspan="2">	
+				<%@ include file="accountsummaryhistory_includes/otherDetailsHistory.jsp"%>
+			</td>
+		</tr>
+				--></table>
+			</td>
+			<td width="50%" valign="top">
+				<table width="100%">
+					<tr>
+						<td>
+							<%@ include file="accountsummaryhistory_includes/banksAndBalances.jsp"%>
+						</td>								
+					</tr>
+					<tr>
+						<td>
+							<%@ include file="accountsummaryhistory_includes/serviceDetailsHistory.jsp"%>
+						</td>								
+					</tr>
+				</table>
+			</td>
+		</tr>
+		
+	</table>
 	</div>
-</div>
