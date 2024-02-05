@@ -96,7 +96,7 @@ function OptionvalidateFields() {
 		rollOverRuleValue = 0;
 		rolloverpolicyindex = 0;
 		bankValidityValue = "";
-		selectedValue = parseFloat($("#bankType"+i).val());
+		selectedValue = ($("#bankType"+i).val());
 		creditBank = $("#creditBank"+i).val();
 		if(creditBank.length == 0){
 			creditBank = 0;
