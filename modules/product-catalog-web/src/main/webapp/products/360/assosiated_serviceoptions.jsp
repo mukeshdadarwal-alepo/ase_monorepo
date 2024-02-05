@@ -232,7 +232,7 @@
 									return '<a href="javascript:;;" onclick=getEditUrl("'+row['serviceIndex']+'") >'+row['serviceName']+'</a>';
 								</fnrender>	
 						
-								<fnrender columnIndex="6"> 
+								<fnrender columnIndex="7"> 
 									return '<div id="'+row['planserviceoptionindex']+'" class="idHolder" >'+'<a href="javascript:;;" onclick=getEditUrl1("'+row['serviceOptionIndex']+'","'+row['serviceIndex']+'")>'+(row['serviceoptionname'])+'</a></div>';
 								</fnrender>	
 						
