@@ -132,7 +132,8 @@ public abstract class SubscriptionIdentifierLocalServiceBaseImpl
 
 		subscriptionIdentifier.setNew(true);
 		subscriptionIdentifier.setSubscriptionType(Optional.ofNullable(subscriptionIdentifier.getSubscriptionType()).filter(identifier -> !identifier.isBlank()).orElse(StringPool.SPACE));
-		return subscriptionIdentifierPersistence.update(subscriptionIdentifier);
+	    subscriptionIdentifier.setIdentifierValue(Optional.ofNullable(subscriptionIdentifier.getIdentifierValue()).filter(identifierValue -> !identifierValue.isBlank()).orElse(StringPool.SPACE));
+	    return subscriptionIdentifierPersistence.update(subscriptionIdentifier);
 	}
 
 	/**
