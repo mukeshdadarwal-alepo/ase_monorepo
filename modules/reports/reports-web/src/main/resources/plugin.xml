@@ -2402,4 +2402,6 @@
 <extension-point id="dataSource" name="Open Data Access Design and Run-time Extension" schema="schema/datasource.exsd"/>
      <extension-point id="dynamicResultSet" name="ODA Dynamic Result Set" schema="schema/dynamicResultSet.exsd"/>
 <extension-point id="org.eclipse.datatools.connectivity.oda.dynamicResultSet" name="Dynamic Result Set Extension" schema="schema/dynamicResultSet.exsd" />
+<extension-point id="org.eclipse.datatools.connectivity.oda.dataSource" name="ODA Dynamic Result Set" schema="schema/datasource.exsd" />
+
 </plugin>

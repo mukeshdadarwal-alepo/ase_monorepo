@@ -99,7 +99,7 @@ public class ReportCommonUtil
      * @param pReportParamList the report param list
      * @param parameterMap the input param map
      */
-    public static void setPassedParametersAsDefaults(IGetParameterDefinitionTask ptaskParameterDefinition, List<ReportParameters> pReportParamList,
+    public static void setPassedParametersAsDefaults(IRunAndRenderTask ptaskParameterDefinition, List<ReportParameters> pReportParamList,
             Map<String, String> pInputParamMap)
     {
         // Iterate through the report parameter list. Check if the parameter

@@ -15,6 +15,7 @@ import com.liferay.portal.util.PropsUtil;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
@@ -22,6 +23,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.eclipse.birt.report.engine.api.IGetParameterDefinitionTask;
@@ -172,7 +174,7 @@ public final class ReportUtil
             else
             {
                 this.reportUtil.parseQueryString(InputParamMap, psQueryString);
-                ReportCommonUtil.getInstance().setPassedParametersAsDefaults(taskParameterDefinition, reportParamList, InputParamMap);
+                ReportCommonUtil.getInstance().setPassedParametersAsDefaults(pRunAndRenderTask, reportParamList, InputParamMap);
                 logger.trace("In HandleParameters, bReportFormatReceieved::::" + bReportFormatReceieved);
                 if (!bReportFormatReceieved)
                 {
@@ -246,7 +248,7 @@ public final class ReportUtil
             {
                 logger.trace("No form parameters, no format received, query string received... : ");
                 this.reportUtil.parseQueryString(InputParamMap, psQueryString);
-                ReportCommonUtil.getInstance().setPassedParametersAsDefaults(taskParameterDefinition, reportParamList, InputParamMap);
+                ReportCommonUtil.getInstance().setPassedParametersAsDefaults(pRunAndRenderTask, reportParamList, InputParamMap);
                 pasReportFormat[0] = ((String) InputParamMap.get("ReportFormat"));
             }
             else
@@ -341,7 +343,15 @@ public final class ReportUtil
                 tempQueryStringBuffer.append(contextEntry.getValue());
             }
             logger.trace("tempQueryString =>" + tempQueryStringBuffer.toString());
-            handleParameters(tempQueryStringBuffer.toString(), design, task, false, asReportFormat, "", CATALINA_HOME);
+            // handleParameters(tempQueryStringBuffer.toString(), design, task, false,
+            // asReportFormat, "", CATALINA_HOME);
+            Map<String, String> params = Arrays.stream(tempQueryStringBuffer.toString().split("&")).map(pair -> pair.split("="))
+                    .collect(Collectors.toMap(pair -> pair[0], pair -> pair[1]));
+            // Iterate through the map and set parameter values
+            for (Map.Entry<String, String> entry : params.entrySet())
+            {
+                task.setParameterValue(entry.getKey(), entry.getValue());
+            }
             PDFRenderOption pdfOptions = new PDFRenderOption();
             pdfOptions.setOutputFormat("pdf");
             String reportPath = ctx.getValue("outputfileName").toString();
@@ -361,7 +371,7 @@ public final class ReportUtil
         }
         catch (Exception e)
         {
-           logger.info(e);
+            logger.info(e);
         }
         catch (Throwable e)
         {
