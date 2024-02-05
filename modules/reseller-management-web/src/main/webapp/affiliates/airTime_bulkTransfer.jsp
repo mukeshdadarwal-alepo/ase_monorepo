@@ -29,7 +29,7 @@ $ = jQuery = oldJQuery;
 	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport");
 	PortletURL templateURL = PortletURLFactoryUtil.create(httpRequest ,pName, plidServiceVal ,PortletRequest.RENDER_PHASE);	
 	templateURL.setWindowState(LiferayWindowState.POP_UP);
-	templateURL.setParameter("mvcPath","/importutility/importutility_form.jsp");
+	templateURL.setParameter("mvcPath","/importutility/importutility_template.jsp");
 	templateURL.setParameter("CMD","viewtemplate");
 	actionURL.setParameter("CMD","import");
 	long affiliateIndex = GetterUtil.getLong(request.getParameter("affiliateIndex"),0);
@@ -65,7 +65,7 @@ jQuery(document).ready(function() {
 
 	
 function showTemplate(){
-					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>', '<%=templateURL%>&templateName=AirTimeTransfer',600,700);
+					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>', '<%=templateURL%>&templateName=AirTimeTransfer',500,600);
 					return false;
 }
 function viewStatusInfo(entityData){	
