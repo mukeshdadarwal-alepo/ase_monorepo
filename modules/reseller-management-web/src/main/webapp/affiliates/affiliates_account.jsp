@@ -94,7 +94,7 @@
 	 	bankTableRenderURL.setParameter("recId", String.valueOf(affiliates.getUserIndex()));
 		walletBalance =BankInstancesLocalServiceUtil.getWalletBalance(affiliates.getUserIndex());
 
-		updateAccountStatusRenderURL.setWindowState(LiferayWindowState.NORMAL);
+		updateAccountStatusRenderURL.setWindowState(LiferayWindowState.POP_UP);
 		updateAccountStatusRenderURL.setParameter("mvcPath", "/affiliates/update_AccountStatus.jsp");
 		updateAccountStatusRenderURL.setParameter("CMD", "updateAccountStatus");
 		updateAccountStatusRenderURL.setParameter("affiliateName", affiliates.getAffiliateName());
@@ -405,18 +405,21 @@
             <% if (recordId != 0L )  { %>
             <alepo-core:div class="col-md-6 pb-2 pt-2 px-0">
 	           <alepo-core:div class="row">
-	                <alepo-core:div class="col-md-4 pb-2">
+	                <alepo-core:div class="col-md-2 pb-2 pt-1">
 	                    <label><alepo-core:message key="affiliates_accountStatus" /></label>
 	                </alepo-core:div>
-	                <alepo-core:div class="col-md-6 pb-2">
+	                <alepo-core:div class="col-md-3 pb-2 pt-1">
 	                    <span class="<%=accountStatus%>" ><%=accountStatus %></span>
+	                </alepo-core:div>  
+	                <alepo-core:div class="col-md-4 pb-2 px-0"> 
 	                    <% if(loggedInAffiliateIndex <= 0 && !serviceProviderNameFlag
 	                     ){%>
-	                    <a href="javascript: ;;"  onClick="modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>', '<%=updateAccountStatusRenderURL %>');  return false;">
-	                        <div  class="edit-icon" id="block1_edit_accountStatus"></div>
-	                    </a>                            
+		                    <button id="affiliates_accountStatus" type="button" class="btn btn-outline-primary" value="&nbsp;"
+	                    		onclick="javascript:modalPopup('<liferay-ui:message key="UPDATEAFFILIATESTATUS"/>','<%=updateAccountStatusRenderURL%>',500,400);">
+								<i class="fa-solid fa-magnifying-glass"></i>
+							</button>                          
 	                    <% }%>
-	                </alepo-core:div>
+	               	</alepo-core:div>
                </alepo-core:div> 
            	 </alepo-core:div>
             <%}%>

@@ -51,17 +51,16 @@
 	}
 	
 </script>
-<fieldset>
 	
-    <div class="card">
+    <div class="container-fluid">
         <form id="alepo-affiliate-status-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" style="max-width: 500px;">
             <div class="alepo-card-body">
                 <div class="taglib-search-iterator row px-4">
                     <alepo-core:div class="col-md-6 pb-2">
-                        <alepo-core:div width="20%" class="row">
+                        <alepo-core:div class="row">
                             <label><alepo-core:message key="CHANGE_TO"  dependson="accountStatus"/></label>
                         </alepo-core:div>
-                        <alepo-core:div width="30%" dependson="accountStatus" class="row">
+                        <alepo-core:div dependson="accountStatus" class="row">
                             <alepo-core:select name="accountStatus"  id="accountStatus" class="" >
                                 <option value="">--Select--</option>
                             <%for (Iterator<String> iterator = affiliateStateKey.iterator(); iterator.hasNext();)
@@ -82,9 +81,7 @@
                         </div>
                     </alepo-core:div>
                 </div>
-                <br/>
-                <hr/>
-                <br/>
+
             </div>
             <div class="actions alepo-card-footer p-3 mx-2">
                 <alepo-core:submit  id="update-button" languageKey="UPDATE" dependson="update"/> 
@@ -92,4 +89,3 @@
             </div>
         </form>
     </div>
-</fieldset>
