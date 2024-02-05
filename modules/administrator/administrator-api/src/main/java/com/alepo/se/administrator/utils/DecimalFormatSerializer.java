@@ -7,10 +7,13 @@ import com.google.gson.JsonSerializer;
 
 import java.lang.reflect.Type;
 import java.text.DecimalFormat;
-public class DecimalFormatSerializer  implements JsonSerializer<DecimalFormat>
+
+
+public class DecimalFormatSerializer implements JsonSerializer<DecimalFormat>
 {
+
     public JsonElement serialize(DecimalFormat data, Type typeOfSrc, JsonSerializationContext context)
     {
-       return new JsonPrimitive(data.toString());
+        return new JsonPrimitive(data.toString());
     }
 }

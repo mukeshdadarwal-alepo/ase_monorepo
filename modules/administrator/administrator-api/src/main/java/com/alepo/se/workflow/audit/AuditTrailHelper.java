@@ -43,10 +43,10 @@ public class AuditTrailHelper
     private static List<String> defaultSkipTableNames = new ArrayList<>();
     private static List<String> skipTableList = new ArrayList<>();
 
-    
+
     private AuditTrailHelper()
     {
-    	try
+        try
         {
             defaultSkipTableNames = Arrays.asList("ACTIONLOG", "OPERATIONSHISTORY", "OPERATIONSERRORHISTORY", "CONFIGURATIONS",
                     "BATCHIMPORTEDRECORDS", "BATCHIMPORTFILES", "STOCKTRANSFERNOTES", "STOCKTRANSFERITEMS", "NOTIFICATIONS", "WEBPAYMENTLOGS",
@@ -54,8 +54,9 @@ public class AuditTrailHelper
                     "LOGINTRACKER", "DATATABLEVIEWPREFERENCES", "CORRELATIONIDS", "CREDITTRANSFERHISTORY", "TROUBLETICKETSHISTORY", "ENTITYLOCKS",
                     "SALESORDER", "SALESORDERDETAILS", "CASHREGISTERLEDGER", "USERBANKLOG");
             //
-            skipTableList = Arrays.asList(GetterUtil.getString(SystemConfigurationsLocalServiceUtil
-                    .getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail")).split(","));
+            skipTableList = Arrays.asList(GetterUtil.getString(
+                    SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "SkipAuditTrail"))
+                    .split(","));
             //
         }
         catch (Exception ex)
@@ -63,7 +64,8 @@ public class AuditTrailHelper
             logger.error("Error in setting table names to skip audit trail: " + ex.getMessage());
         }
     }
-    
+
+
     /**
      * Returns the single instance of audit trail helper.
      * 
@@ -162,13 +164,13 @@ public class AuditTrailHelper
      */
     public void addActionLog(int operation, Object obj)
     {
-    	String stringObject = StringPool.BLANK;
+        String stringObject = StringPool.BLANK;
         try
         {
             String tableName = (String) obj.getClass().getField("TABLE_NAME").get(obj);
             if (!canSkipToAuditLog(tableName))
             {
-            	logger.info("Audit Information = operation:" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
+                logger.info("Audit Information = operation:" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
                 logger.trace("Audit Information = operation: :" + operation + ", tableName:" + tableName + " and Object : " + stringObject);
                 //
                 stringObject = getActionLogDataAsJSONString(obj);
@@ -187,7 +189,7 @@ public class AuditTrailHelper
         catch (IllegalAccessException | NoSuchFieldException | SecurityException | IllegalArgumentException | NoSuchMethodException
                 | InvocationTargetException e)
         {
-        	logger.debug("Failed to add audit trail for operation :" + operation + " and Object : " + stringObject);
+            logger.debug("Failed to add audit trail for operation :" + operation + " and Object : " + stringObject);
             logger.debug("With error : " + e.getMessage());
         }
     }
@@ -264,15 +266,17 @@ public class AuditTrailHelper
      */
     private static boolean canSkipToAuditLog(String tableName)
     {
-    	return getDefaultSkipTableNames().contains(tableName.toUpperCase())
-                || getSkipTableList().contains(tableName.toUpperCase()) || getSkipTableList().contains(tableName.toLowerCase());
+        return getDefaultSkipTableNames().contains(tableName.toUpperCase()) || getSkipTableList().contains(tableName.toUpperCase())
+                || getSkipTableList().contains(tableName.toLowerCase());
     }
-    
+
+
     public static List<String> getDefaultSkipTableNames()
     {
         return defaultSkipTableNames;
     }
-    
+
+
     public static List<String> getSkipTableList()
     {
         return skipTableList;

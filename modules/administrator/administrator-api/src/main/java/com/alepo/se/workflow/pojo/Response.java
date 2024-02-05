@@ -1,170 +1,203 @@
 /**
  * Response.java
  *
- * This file was auto-generated from WSDL
- * by the Apache Axis 1.4 Apr 22, 2006 (06:55:48 PDT) WSDL2Java emitter.
+ * This file was auto-generated from WSDL by the Apache Axis 1.4 Apr 22, 2006 (06:55:48
+ * PDT) WSDL2Java emitter.
  */
-
 package com.alepo.se.workflow.pojo;
 
 @Deprecated
-public class Response implements java.io.Serializable {
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
+public class Response implements java.io.Serializable
+{
 
-	private java.lang.String errorCode;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
+    private java.lang.String errorCode;
+    private java.lang.String errorMessage;
+    private com.alepo.se.workflow.pojo.KeyParam[] keyParam;
+    private com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray;
 
-	private java.lang.String errorMessage;
 
-	private com.alepo.se.workflow.pojo.KeyParam[] keyParam;
+    public Response()
+    {
+    }
 
-	private com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray;
 
-	public Response() {
-	}
+    public Response(java.lang.String errorCode, java.lang.String errorMessage, com.alepo.se.workflow.pojo.KeyParam[] keyParam,
+            com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray)
+    {
+        this.errorCode = errorCode;
+        this.errorMessage = errorMessage;
+        this.keyParam = keyParam;
+        this.keyParamArray = keyParamArray;
+    }
 
-	public Response(java.lang.String errorCode, java.lang.String errorMessage,
-			com.alepo.se.workflow.pojo.KeyParam[] keyParam, com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray) {
-		this.errorCode = errorCode;
-		this.errorMessage = errorMessage;
-		this.keyParam = keyParam;
-		this.keyParamArray = keyParamArray;
-	}
 
-	/**
-	 * Returns the error code value for this response.
-	 * 
-	 * @return errorCode
-	 */
-	public java.lang.String getErrorCode() {
-		return errorCode;
-	}
+    /**
+     * Returns the error code value for this response.
+     * 
+     * @return errorCode
+     */
+    public java.lang.String getErrorCode()
+    {
+        return errorCode;
+    }
 
-	/**
-	 * Sets the error code value for this response.
-	 * 
-	 * @param errorCode
-	 */
-	public void setErrorCode(java.lang.String errorCode) {
-		this.errorCode = errorCode;
-	}
 
-	/**
-	 * Returns the error message value for this response.
-	 * 
-	 * @return errorMessage
-	 */
-	public java.lang.String getErrorMessage() {
-		return errorMessage;
-	}
+    /**
+     * Sets the error code value for this response.
+     * 
+     * @param errorCode
+     */
+    public void setErrorCode(java.lang.String errorCode)
+    {
+        this.errorCode = errorCode;
+    }
 
-	/**
-	 * Sets the error message value for this response.
-	 * 
-	 * @param errorMessage
-	 */
-	public void setErrorMessage(java.lang.String errorMessage) {
-		this.errorMessage = errorMessage;
-	}
 
-	/**
-	 * Returns the key parameter value for this response.
-	 * 
-	 * @return keyParam
-	 */
-	public com.alepo.se.workflow.pojo.KeyParam[] getKeyParam() {
-		return keyParam;
-	}
+    /**
+     * Returns the error message value for this response.
+     * 
+     * @return errorMessage
+     */
+    public java.lang.String getErrorMessage()
+    {
+        return errorMessage;
+    }
 
-	/**
-	 * Sets the key parameter value for this response.
-	 * 
-	 * @param keyParam
-	 */
-	public void setKeyParam(com.alepo.se.workflow.pojo.KeyParam[] keyParam) {
-		this.keyParam = keyParam;
-	}
 
-	/**
-	 * Returns the key parameter array value for this response.
-	 * 
-	 * @return keyParamArray
-	 */
-	public com.alepo.se.workflow.pojo.KeyParamArray[] getKeyParamArray() {
-		return keyParamArray;
-	}
+    /**
+     * Sets the error message value for this response.
+     * 
+     * @param errorMessage
+     */
+    public void setErrorMessage(java.lang.String errorMessage)
+    {
+        this.errorMessage = errorMessage;
+    }
 
-	/**
-	 * Sets the key parameter array value for this response.
-	 * 
-	 * @param keyParamArray
-	 */
-	public void setKeyParamArray(com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray) {
-		this.keyParamArray = keyParamArray;
-	}
 
-	private java.lang.Object __equalsCalc = null;
+    /**
+     * Returns the key parameter value for this response.
+     * 
+     * @return keyParam
+     */
+    public com.alepo.se.workflow.pojo.KeyParam[] getKeyParam()
+    {
+        return keyParam;
+    }
 
-	public synchronized boolean equals(java.lang.Object obj) {
-		if (!(obj instanceof Response)) {
-			return false;
-		}
-		Response other = (Response) obj;
-		if (this == obj) {
-			return true;
-		}
-		if (__equalsCalc != null) {
-			return (__equalsCalc == obj);
-		}
-		__equalsCalc = obj;
-		boolean equals;
-		equals = true
-				&& ((this.errorCode == null && other.getErrorCode() == null)
-						|| (this.errorCode != null && this.errorCode.equals(other.getErrorCode())))
-				&& ((this.errorMessage == null && other.getErrorMessage() == null)
-						|| (this.errorMessage != null && this.errorMessage.equals(other.getErrorMessage())))
-				&& ((this.keyParam == null && other.getKeyParam() == null)
-						|| (this.keyParam != null && java.util.Arrays.equals(this.keyParam, other.getKeyParam())))
-				&& ((this.keyParamArray == null && other.getKeyParamArray() == null) || (this.keyParamArray != null
-						&& java.util.Arrays.equals(this.keyParamArray, other.getKeyParamArray())));
-		__equalsCalc = null;
-		return equals;
-	}
 
-	private boolean __hashCodeCalc = false;
+    /**
+     * Sets the key parameter value for this response.
+     * 
+     * @param keyParam
+     */
+    public void setKeyParam(com.alepo.se.workflow.pojo.KeyParam[] keyParam)
+    {
+        this.keyParam = keyParam;
+    }
 
-	public synchronized int hashCode() {
-		if (__hashCodeCalc) {
-			return 0;
-		}
-		__hashCodeCalc = true;
-		int hashCode = 1;
-		if (getErrorCode() != null) {
-			hashCode += getErrorCode().hashCode();
-		}
-		if (getErrorMessage() != null) {
-			hashCode += getErrorMessage().hashCode();
-		}
-		if (getKeyParam() != null) {
-			for (int i = 0; i < java.lang.reflect.Array.getLength(getKeyParam()); i++) {
-				java.lang.Object obj = java.lang.reflect.Array.get(getKeyParam(), i);
-				if (obj != null && !obj.getClass().isArray()) {
-					hashCode += obj.hashCode();
-				}
-			}
-		}
-		if (getKeyParamArray() != null) {
-			for (int i = 0; i < java.lang.reflect.Array.getLength(getKeyParamArray()); i++) {
-				java.lang.Object obj = java.lang.reflect.Array.get(getKeyParamArray(), i);
-				if (obj != null && !obj.getClass().isArray()) {
-					hashCode += obj.hashCode();
-				}
-			}
-		}
-		__hashCodeCalc = false;
-		return hashCode;
-	}
-//TODO:
+
+    /**
+     * Returns the key parameter array value for this response.
+     * 
+     * @return keyParamArray
+     */
+    public com.alepo.se.workflow.pojo.KeyParamArray[] getKeyParamArray()
+    {
+        return keyParamArray;
+    }
+
+
+    /**
+     * Sets the key parameter array value for this response.
+     * 
+     * @param keyParamArray
+     */
+    public void setKeyParamArray(com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray)
+    {
+        this.keyParamArray = keyParamArray;
+    }
+
+    private java.lang.Object __equalsCalc = null;
+
+
+    public synchronized boolean equals(java.lang.Object obj)
+    {
+        if (!(obj instanceof Response))
+        {
+            return false;
+        }
+        Response other = (Response) obj;
+        if (this == obj)
+        {
+            return true;
+        }
+        if (__equalsCalc != null)
+        {
+            return (__equalsCalc == obj);
+        }
+        __equalsCalc = obj;
+        boolean equals;
+        equals = true
+                && ((this.errorCode == null && other.getErrorCode() == null)
+                        || (this.errorCode != null && this.errorCode.equals(other.getErrorCode())))
+                && ((this.errorMessage == null && other.getErrorMessage() == null)
+                        || (this.errorMessage != null && this.errorMessage.equals(other.getErrorMessage())))
+                && ((this.keyParam == null && other.getKeyParam() == null)
+                        || (this.keyParam != null && java.util.Arrays.equals(this.keyParam, other.getKeyParam())))
+                && ((this.keyParamArray == null && other.getKeyParamArray() == null)
+                        || (this.keyParamArray != null && java.util.Arrays.equals(this.keyParamArray, other.getKeyParamArray())));
+        __equalsCalc = null;
+        return equals;
+    }
+
+    private boolean __hashCodeCalc = false;
+
+
+    public synchronized int hashCode()
+    {
+        if (__hashCodeCalc)
+        {
+            return 0;
+        }
+        __hashCodeCalc = true;
+        int hashCode = 1;
+        if (getErrorCode() != null)
+        {
+            hashCode += getErrorCode().hashCode();
+        }
+        if (getErrorMessage() != null)
+        {
+            hashCode += getErrorMessage().hashCode();
+        }
+        if (getKeyParam() != null)
+        {
+            for (int i = 0; i < java.lang.reflect.Array.getLength(getKeyParam()); i++)
+            {
+                java.lang.Object obj = java.lang.reflect.Array.get(getKeyParam(), i);
+                if (obj != null && !obj.getClass().isArray())
+                {
+                    hashCode += obj.hashCode();
+                }
+            }
+        }
+        if (getKeyParamArray() != null)
+        {
+            for (int i = 0; i < java.lang.reflect.Array.getLength(getKeyParamArray()); i++)
+            {
+                java.lang.Object obj = java.lang.reflect.Array.get(getKeyParamArray(), i);
+                if (obj != null && !obj.getClass().isArray())
+                {
+                    hashCode += obj.hashCode();
+                }
+            }
+        }
+        __hashCodeCalc = false;
+        return hashCode;
+    }
+    // TODO:
 }

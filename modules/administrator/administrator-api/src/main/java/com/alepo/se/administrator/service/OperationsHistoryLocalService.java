@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -41,259 +38,305 @@ import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
- * Provides the local service interface for OperationsHistory. Methods of this
- * service will not have security checks based on the propagated JAAS
- * credentials because this service can only be accessed from within the same
- * VM.
+ * Provides the local service interface for OperationsHistory. Methods of this service
+ * will not have security checks based on the propagated JAAS credentials because this
+ * service can only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see OperationsHistoryLocalServiceUtil
  * @generated
  */
 @ProviderType
-@Transactional(
-	isolation = Isolation.PORTAL,
-	rollbackFor = {
-		PortalException.class, SystemException.class,
-		AlepoRollBackException.class
-	}
-)
-public interface OperationsHistoryLocalService
-	extends BaseLocalService, PersistedModelLocalService {
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+public interface OperationsHistoryLocalService extends BaseLocalService, PersistedModelLocalService
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.administrator.service.impl.OperationsHistoryLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the operations history local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link OperationsHistoryLocalServiceUtil} if injection and service tracking are not available.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this interface directly. Add custom service methods to
+     * <code>com.alepo.se.administrator.service.impl.OperationsHistoryLocalServiceImpl</
+     * code> and rerun ServiceBuilder to automatically copy the method declarations to
+     * this interface. Consume the operations history local service via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
+     * OperationsHistoryLocalServiceUtil} if injection and service tracking are not
+     * available.
+     */
+    /**
+     * Adds the operation history.
+     *
+     * @param remoteIp the remote ip
+     * @param operationComment the operation comment
+     * @param source the source
+     * @param operatorId the operator id
+     * @param userIndex the user index
+     * @param updateSummary the update summary
+     * @param operationsEventIndex the operations event index
+     * @return the operations history
+     * @throws SystemException the system exception
+     */
+    public OperationsHistory addOperationsHistory(long remoteIp, String operationComment, String source, String operatorId, long userIndex,
+            String updateSummary, long operationsEventIndex) throws SystemException;
 
-	/**
-	 * Adds the operation history.
-	 *
-	 * @param remoteIp             the remote ip
-	 * @param operationComment     the operation comment
-	 * @param source               the source
-	 * @param operatorId           the operator id
-	 * @param userIndex            the user index
-	 * @param updateSummary        the update summary
-	 * @param operationsEventIndex the operations event index
-	 * @return the operations history
-	 * @throws SystemException the system exception
-	 */
-	public OperationsHistory addOperationsHistory(
-			long remoteIp, String operationComment, String source,
-			String operatorId, long userIndex, String updateSummary,
-			long operationsEventIndex)
-		throws SystemException;
 
-	/**
-	 * Adds the operations history to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect OperationsHistoryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param operationsHistory the operations history
-	 * @return the operations history that was added
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public OperationsHistory addOperationsHistory(
-		OperationsHistory operationsHistory);
+    /**
+     * Adds the operations history to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect OperationsHistoryLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param operationsHistory the operations history
+     * @return the operations history that was added
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public OperationsHistory addOperationsHistory(OperationsHistory operationsHistory);
 
-	/**
-	 * Creates a new operations history with the primary key. Does not add the operations history to the database.
-	 *
-	 * @param eventLogIndex the primary key for the new operations history
-	 * @return the new operations history
-	 */
-	@Transactional(enabled = false)
-	public OperationsHistory createOperationsHistory(long eventLogIndex);
 
-	/**
-	 * @throws PortalException
-	 */
-	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
+    /**
+     * Creates a new operations history with the primary key. Does not add the operations
+     * history to the database.
+     *
+     * @param eventLogIndex the primary key for the new operations history
+     * @return the new operations history
+     */
+    @Transactional(enabled = false)
+    public OperationsHistory createOperationsHistory(long eventLogIndex);
 
-	/**
-	 * Deletes the operations history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect OperationsHistoryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param eventLogIndex the primary key of the operations history
-	 * @return the operations history that was removed
-	 * @throws PortalException if a operations history with the primary key could not be found
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public OperationsHistory deleteOperationsHistory(long eventLogIndex)
-		throws PortalException;
 
-	/**
-	 * Deletes the operations history from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect OperationsHistoryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param operationsHistory the operations history
-	 * @return the operations history that was removed
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public OperationsHistory deleteOperationsHistory(
-		OperationsHistory operationsHistory);
+    /**
+     * @throws PortalException
+     */
+    public PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
-		throws PortalException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> T dslQuery(DSLQuery dslQuery);
+    /**
+     * Deletes the operations history with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect OperationsHistoryLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param eventLogIndex the primary key of the operations history
+     * @return the operations history that was removed
+     * @throws PortalException if a operations history with the primary key could not be
+     *             found
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public OperationsHistory deleteOperationsHistory(long eventLogIndex) throws PortalException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public DynamicQuery dynamicQuery();
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
+    /**
+     * Deletes the operations history from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect OperationsHistoryLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param operationsHistory the operations history
+     * @return the operations history that was removed
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public OperationsHistory deleteOperationsHistory(OperationsHistory operationsHistory);
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.administrator.model.impl.OperationsHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end);
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.administrator.model.impl.OperationsHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator);
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException;
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(DynamicQuery dynamicQuery);
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(
-		DynamicQuery dynamicQuery, Projection projection);
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> T dslQuery(DSLQuery dslQuery);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public OperationsHistory fetchOperationsHistory(long eventLogIndex);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public ActionableDynamicQuery getActionableDynamicQuery();
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public DynamicQuery dynamicQuery();
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public OperationsHistory getByUserAndEventIndex(
-		long userIndex, long operationsEventIndex);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-	/**
-	 * Returns a range of all the operations histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.administrator.model.impl.OperationsHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of operations histories
-	 * @param end the upper bound of the range of operations histories (not inclusive)
-	 * @return the range of operations histories
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public List<OperationsHistory> getOperationsHistories(int start, int end);
 
-	/**
-	 * Returns the number of operations histories.
-	 *
-	 * @return the number of operations histories
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public int getOperationsHistoriesCount();
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.administrator.model.impl.OperationsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end);
 
-	/**
-	 * Returns the operations history with the primary key.
-	 *
-	 * @param eventLogIndex the primary key of the operations history
-	 * @return the operations history
-	 * @throws PortalException if a operations history with the primary key could not be found
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public OperationsHistory getOperationsHistory(long eventLogIndex)
-		throws PortalException;
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public String getOSGiServiceIdentifier();
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.administrator.model.impl.OperationsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator);
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
 
-	/**
-	 * Updates the operations history in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect OperationsHistoryLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param operationsHistory the operations history
-	 * @return the operations history that was updated
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public OperationsHistory updateOperationsHistory(
-		OperationsHistory operationsHistory);
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery);
 
+
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public OperationsHistory fetchOperationsHistory(long eventLogIndex);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public ActionableDynamicQuery getActionableDynamicQuery();
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public OperationsHistory getByUserAndEventIndex(long userIndex, long operationsEventIndex);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+
+
+    /**
+     * Returns a range of all the operations histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.administrator.model.impl.OperationsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of operations histories
+     * @param end the upper bound of the range of operations histories (not inclusive)
+     * @return the range of operations histories
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<OperationsHistory> getOperationsHistories(int start, int end);
+
+
+    /**
+     * Returns the number of operations histories.
+     *
+     * @return the number of operations histories
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public int getOperationsHistoriesCount();
+
+
+    /**
+     * Returns the operations history with the primary key.
+     *
+     * @param eventLogIndex the primary key of the operations history
+     * @return the operations history
+     * @throws PortalException if a operations history with the primary key could not be
+     *             found
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public OperationsHistory getOperationsHistory(long eventLogIndex) throws PortalException;
+
+
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public String getOSGiServiceIdentifier();
+
+
+    /**
+     * @throws PortalException
+     */
+    @Override
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
+
+
+    /**
+     * Updates the operations history in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect OperationsHistoryLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param operationsHistory the operations history
+     * @return the operations history that was updated
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public OperationsHistory updateOperationsHistory(OperationsHistory operationsHistory);
 }

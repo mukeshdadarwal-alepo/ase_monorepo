@@ -12,10 +12,8 @@ public class QueryNotFoundException extends Exception
 
     /** The _error code. */
     private Integer _errorCode;
-    
     /** The _error message. */
     private String _errorMessage;
-    
     /** The _parameters. */
     private String _parameters;
 

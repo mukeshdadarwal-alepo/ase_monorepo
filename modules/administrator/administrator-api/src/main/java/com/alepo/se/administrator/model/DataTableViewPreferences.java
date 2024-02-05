@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.administrator.model;
 
 import com.liferay.portal.kernel.annotation.ImplementationClassName;
@@ -20,83 +17,96 @@ import com.liferay.portal.kernel.util.Accessor;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
- * The extended model interface for the DataTableViewPreferences service. Represents a row in the &quot;DataTableViewPreferences&quot; database table, with each column mapped to a property of this class.
+ * The extended model interface for the DataTableViewPreferences service. Represents a row
+ * in the &quot;DataTableViewPreferences&quot; database table, with each column mapped to
+ * a property of this class.
  *
  * @author Brian Wing Shun Chan
  * @see DataTableViewPreferencesModel
  * @generated
  */
-@ImplementationClassName(
-	"com.alepo.se.administrator.model.impl.DataTableViewPreferencesImpl"
-)
+@ImplementationClassName("com.alepo.se.administrator.model.impl.DataTableViewPreferencesImpl")
 @ProviderType
-public interface DataTableViewPreferences
-	extends DataTableViewPreferencesModel, PersistedModel {
+public interface DataTableViewPreferences extends DataTableViewPreferencesModel, PersistedModel
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this interface directly. Add methods to <code>com.alepo.se.administrator.model.impl.DataTableViewPreferencesImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface.
-	 */
-	public static final Accessor<DataTableViewPreferences, Long>
-		PL_ID_ACCESSOR = new Accessor<DataTableViewPreferences, Long>() {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this interface directly. Add methods to
+     * <code>com.alepo.se.administrator.model.impl.DataTableViewPreferencesImpl</code> and
+     * rerun ServiceBuilder to automatically copy the method declarations to this
+     * interface.
+     */
+    public static final Accessor<DataTableViewPreferences, Long> PL_ID_ACCESSOR = new Accessor<DataTableViewPreferences, Long>()
+    {
 
-			@Override
-			public Long get(DataTableViewPreferences dataTableViewPreferences) {
-				return dataTableViewPreferences.getPlId();
-			}
+        @Override
+        public Long get(DataTableViewPreferences dataTableViewPreferences)
+        {
+            return dataTableViewPreferences.getPlId();
+        }
 
-			@Override
-			public Class<Long> getAttributeClass() {
-				return Long.class;
-			}
 
-			@Override
-			public Class<DataTableViewPreferences> getTypeClass() {
-				return DataTableViewPreferences.class;
-			}
+        @Override
+        public Class<Long> getAttributeClass()
+        {
+            return Long.class;
+        }
 
-		};
-	public static final Accessor<DataTableViewPreferences, Long>
-		USER_ID_ACCESSOR = new Accessor<DataTableViewPreferences, Long>() {
 
-			@Override
-			public Long get(DataTableViewPreferences dataTableViewPreferences) {
-				return dataTableViewPreferences.getUserId();
-			}
+        @Override
+        public Class<DataTableViewPreferences> getTypeClass()
+        {
+            return DataTableViewPreferences.class;
+        }
+    };
+    public static final Accessor<DataTableViewPreferences, Long> USER_ID_ACCESSOR = new Accessor<DataTableViewPreferences, Long>()
+    {
 
-			@Override
-			public Class<Long> getAttributeClass() {
-				return Long.class;
-			}
+        @Override
+        public Long get(DataTableViewPreferences dataTableViewPreferences)
+        {
+            return dataTableViewPreferences.getUserId();
+        }
 
-			@Override
-			public Class<DataTableViewPreferences> getTypeClass() {
-				return DataTableViewPreferences.class;
-			}
 
-		};
-	public static final Accessor<DataTableViewPreferences, String>
-		TABLE_ID_ACCESSOR = new Accessor<DataTableViewPreferences, String>() {
+        @Override
+        public Class<Long> getAttributeClass()
+        {
+            return Long.class;
+        }
 
-			@Override
-			public String get(
-				DataTableViewPreferences dataTableViewPreferences) {
 
-				return dataTableViewPreferences.getTableId();
-			}
+        @Override
+        public Class<DataTableViewPreferences> getTypeClass()
+        {
+            return DataTableViewPreferences.class;
+        }
+    };
+    public static final Accessor<DataTableViewPreferences, String> TABLE_ID_ACCESSOR = new Accessor<DataTableViewPreferences, String>()
+    {
 
-			@Override
-			public Class<String> getAttributeClass() {
-				return String.class;
-			}
+        @Override
+        public String get(DataTableViewPreferences dataTableViewPreferences)
+        {
+            return dataTableViewPreferences.getTableId();
+        }
 
-			@Override
-			public Class<DataTableViewPreferences> getTypeClass() {
-				return DataTableViewPreferences.class;
-			}
 
-		};
+        @Override
+        public Class<String> getAttributeClass()
+        {
+            return String.class;
+        }
 
+
+        @Override
+        public Class<DataTableViewPreferences> getTypeClass()
+        {
+            return DataTableViewPreferences.class;
+        }
+    };
 }

@@ -11,10 +11,12 @@ import com.liferay.portal.kernel.transaction.Transactional;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = { PortalException.class, SystemException.class,
-		AlepoRollBackException.class })
-public interface PipelineWorkflowProcessService {
-	public void process(TransactionCommitHandlerVO handlerObject)
-			throws AlepoRollBackException, TransactionCommitExeception, ErrorCodeProcessorException;
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+public interface PipelineWorkflowProcessService
+{
+
+    public void process(TransactionCommitHandlerVO handlerObject)
+            throws AlepoRollBackException, TransactionCommitExeception, ErrorCodeProcessorException;
 }

@@ -20,7 +20,8 @@ import org.json.JSONException;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class GenericAjaxProcessor extends Ajax processor class to add, filter, search and list the final value.
+ * The class GenericAjaxProcessor extends Ajax processor class to add, filter, search and
+ * list the final value.
  */
 public class GenericAjaxProcessor extends AjaxProcessor
 {
@@ -40,7 +41,8 @@ public class GenericAjaxProcessor extends AjaxProcessor
     /*
      * Filters the result set.
      * 
-     * @see com.alepo.util.tools.ajax.AjaxProcessor#filterResultSet(java.util.List, java.util.List)
+     * @see com.alepo.util.tools.ajax.AjaxProcessor#filterResultSet(java.util.List,
+     * java.util.List)
      */
     @Override
     protected List<Object> filterResultSet(List<String> sColumns, List<Object> items)
@@ -53,7 +55,8 @@ public class GenericAjaxProcessor extends AjaxProcessor
     /*
      * Adds to the JSON array.
      * 
-     * @see com.alepo.util.tools.ajax.AjaxProcessor#addToJasonArray(org.json.JSONArray, int, java.lang.String, java.lang.Object)
+     * @see com.alepo.util.tools.ajax.AjaxProcessor#addToJasonArray(org.json.JSONArray,
+     * int, java.lang.String, java.lang.Object)
      */
     @Override
     protected void addToJasonArray(JSONArray ja, int i, String entityAttr, Object obj)
@@ -73,7 +76,8 @@ public class GenericAjaxProcessor extends AjaxProcessor
     /*
      * Searches the value.
      * 
-     * @see com.alepo.util.tools.ajax.AjaxProcessor#valueToSearch(java.lang.String, java.lang.String)
+     * @see com.alepo.util.tools.ajax.AjaxProcessor#valueToSearch(java.lang.String,
+     * java.lang.String)
      */
     @Override
     protected Object valueToSearch(String column, String searchValue)
@@ -100,7 +104,9 @@ public class GenericAjaxProcessor extends AjaxProcessor
     /*
      * Adds the customer filter.
      * 
-     * @see com.alepo.util.tools.ajax.AjaxProcessor#addCustomFilter(com.liferay.portal.kernel .dao.orm.Junction, java.lang.String, java.lang.String)
+     * @see
+     * com.alepo.util.tools.ajax.AjaxProcessor#addCustomFilter(com.liferay.portal.kernel
+     * .dao.orm.Junction, java.lang.String, java.lang.String)
      */
     @Override
     protected void addCustomFilter(Junction columnFilter, String entityAttr, String searchValue)
@@ -111,7 +117,8 @@ public class GenericAjaxProcessor extends AjaxProcessor
     /*
      * Displays the value.
      * 
-     * @see com.alepo.util.tools.ajax.AjaxProcessor#valueToDisplay(java.lang.String, java.lang.Object, java.lang.Object)
+     * @see com.alepo.util.tools.ajax.AjaxProcessor#valueToDisplay(java.lang.String,
+     * java.lang.Object, java.lang.Object)
      */
     @Override
     protected Object valueToDisplay(String sColumn, Object item, Object value)

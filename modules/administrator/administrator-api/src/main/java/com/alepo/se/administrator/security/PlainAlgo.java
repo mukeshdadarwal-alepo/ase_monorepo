@@ -20,7 +20,9 @@ public class PlainAlgo extends EncoderAlgo
     }
 
 
-    /* Decrypts the string.
+    /*
+     * Decrypts the string.
+     * 
      * @see com.alepo.security.EncoderAlgoIntf#decrypt(java.lang.String)
      */
     public String decrypt(String encryptedText) throws Exception
@@ -31,7 +33,9 @@ public class PlainAlgo extends EncoderAlgo
     }
 
 
-    /* Encrypts the string.
+    /*
+     * Encrypts the string.
+     * 
      * @see com.alepo.security.EncoderAlgoIntf#encrypt(java.lang.String)
      */
     public String encrypt(String plainText) throws Exception

@@ -17,7 +17,8 @@ import java.util.Properties;
 
 
 /**
- * The class KeyMappingProcessor is used to map the key process request and return the processed map.
+ * The class KeyMappingProcessor is used to map the key process request and return the
+ * processed map.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class KeyMappingProcessor extends RequestProcessorAbstract
@@ -91,7 +92,9 @@ public class KeyMappingProcessor extends RequestProcessorAbstract
     /*
      * Processes the request.
      * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

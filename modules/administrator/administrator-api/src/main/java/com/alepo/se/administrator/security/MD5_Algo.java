@@ -25,7 +25,7 @@ public class MD5_Algo extends EncoderAlgo
 
 
     /**
-     *  The _log.
+     * The _log.
      *
      * @param objectType the object type
      */
@@ -216,7 +216,8 @@ public class MD5_Algo extends EncoderAlgo
             return null;
         }
         /**
-         * Transformation set #1: The password first, since that is what is most unknown Magic string Raw salt
+         * Transformation set #1: The password first, since that is what is most unknown
+         * Magic string Raw salt
          */
         ctx.update(password.getBytes(Charset.defaultCharset()));
         ctx.update(magic.getBytes(Charset.defaultCharset()));
@@ -231,8 +232,9 @@ public class MD5_Algo extends EncoderAlgo
             ctx.update(finalState, 0, pl > 16 ? 16 : pl);
         }
         /**
-         * the original code claimed that finalState was being cleared to keep dangerous bits out of memory, but doing this is also required in order
-         * to get the right output.
+         * the original code claimed that finalState was being cleared to keep dangerous
+         * bits out of memory, but doing this is also required in order to get the right
+         * output.
          */
         clearbits(finalState);
         /* Then something really weird... */
@@ -249,8 +251,9 @@ public class MD5_Algo extends EncoderAlgo
         }
         finalState = ctx.digest();
         /**
-         * and now, just to make sure things don't run too fast On a 60 Mhz Pentium this takes 34 msec, so you would need 30 seconds to build a 1000
-         * entry dictionary... (The above timings from the C version)
+         * and now, just to make sure things don't run too fast On a 60 Mhz Pentium this
+         * takes 34 msec, so you would need 30 seconds to build a 1000 entry dictionary...
+         * (The above timings from the C version)
          */
         for (int i = 0; i < 1000; i++)
         {

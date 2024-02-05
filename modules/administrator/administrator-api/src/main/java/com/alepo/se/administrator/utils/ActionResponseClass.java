@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.HashSet;
 import java.util.Set;
 
+
 // TODO: Auto-generated Javadoc
 /**
  * The class ActionResponse represents the portlet response to an action request.
@@ -39,7 +40,8 @@ public class ActionResponseClass
 
 
     /**
-     * Instantiates a new action response class based on status code, status text and object entity.
+     * Instantiates a new action response class based on status code, status text and
+     * object entity.
      * 
      * @param statusCode the status code
      * @param statusText the status text
@@ -54,7 +56,8 @@ public class ActionResponseClass
 
 
     /**
-     * Instantiates a new action response class based on status code, status text and JSON object additional attributes.
+     * Instantiates a new action response class based on status code, status text and JSON
+     * object additional attributes.
      * 
      * @param statusCode the status code
      * @param statusText the status text
@@ -105,7 +108,8 @@ public class ActionResponseClass
 
 
     /**
-     * Instantiates a new action response class based on operation, status key and multiple arguments.
+     * Instantiates a new action response class based on operation, status key and
+     * multiple arguments.
      *
      * @param operation the operation
      * @param statusKey the status key
@@ -202,10 +206,12 @@ public class ActionResponseClass
         this.statusText = status.getStatusMessage();
     }
 
+
     private Set<Long> getSuccessStatusCodes()
     {
         return successStatusCodes;
     }
+
 
     public boolean isSucceeded()
     {

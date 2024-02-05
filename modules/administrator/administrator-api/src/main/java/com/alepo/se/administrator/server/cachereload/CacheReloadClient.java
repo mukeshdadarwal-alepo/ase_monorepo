@@ -30,7 +30,8 @@ import java.util.Map;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class CacheReloadClient is used to reload the cache client request while connecting to server via socket.
+ * The class CacheReloadClient is used to reload the cache client request while connecting
+ * to server via socket.
  */
 public final class CacheReloadClient
 {
@@ -357,8 +358,9 @@ public final class CacheReloadClient
                 logger.info("response value pass for parsing:::" + new String(resSize, Charset.defaultCharset()).substring(0, resLength));
                 String[] resArray = parseResponse(new String(resSize, Charset.defaultCharset()).substring(0, resLength));
                 /*
-                 * The response status field. This parameter may have one of the following values: 0 = Success. 1 = Authentication failure. 2 =
-                 * Application reported failure.
+                 * The response status field. This parameter may have one of the following
+                 * values: 0 = Success. 1 = Authentication failure. 2 = Application
+                 * reported failure.
                  */
                 String responseStatus = resArray[0];
                 logger.info("Response status: " + responseStatus);
@@ -411,7 +413,8 @@ public final class CacheReloadClient
         // Generate the random string
         long randomStr = Calendar.getInstance().getTimeInMillis();
         /*
-         * Generate the authentication string. It is the MD5 digest of (command+parameter+random_str+shared-secret).
+         * Generate the authentication string. It is the MD5 digest of
+         * (command+parameter+random_str+shared-secret).
          */
         logger.info("Data send to authenticator: " + command + ":" + param + ":" + randomStr + ":" + accessCardTmplPath);
         String authenticationStr = getAuthenticator(command, param, randomStr, accessCardTmplPath);

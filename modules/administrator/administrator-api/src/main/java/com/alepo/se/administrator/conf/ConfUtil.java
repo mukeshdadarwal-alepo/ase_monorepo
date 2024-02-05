@@ -27,6 +27,7 @@ public class ConfUtil
     /** The Constant log_. */
     private final static Log log_ = LogFactoryUtil.getLog(ConfUtil.class);
 
+
     /**
      * Returns the single instance of conf util.
      *
