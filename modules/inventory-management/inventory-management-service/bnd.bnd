@@ -10,6 +10,7 @@ Export-Package:\
 	com.alepo.se.crm.inventory.model.impl
 Import-Package:\
 	!org.aspectj.runtime.internal,\
+	com.alepo.se.administrator.utils*,\
 	!com.bea.jvm,\
 	*
 DynamicImport-Package: *
