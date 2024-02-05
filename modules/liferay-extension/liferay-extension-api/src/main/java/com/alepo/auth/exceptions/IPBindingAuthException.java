@@ -12,8 +12,8 @@ import com.liferay.portal.kernel.security.auth.AuthException;
 public class IPBindingAuthException extends AuthException
 {
 
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = -1945947703307295118L;
+    /**
+     * 
+     */
+    private static final long serialVersionUID = -1945947703307295118L;
 }

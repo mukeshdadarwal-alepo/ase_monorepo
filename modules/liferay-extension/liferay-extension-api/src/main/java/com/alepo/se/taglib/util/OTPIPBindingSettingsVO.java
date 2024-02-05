@@ -9,20 +9,18 @@ import java.util.Map;
 
 // TODO: Auto-generated Javadoc
 /**
- * The class OTPIPBindingSettingsVO is used to bind the OTP IP settings by enabling the OTP IP binding methods.
+ * The class OTPIPBindingSettingsVO is used to bind the OTP IP settings by enabling the
+ * OTP IP binding methods.
  */
 public class OTPIPBindingSettingsVO
 {
 
     /** The otp enabled. */
     private boolean otpEnabled;
-    
     /** The otp methods. */
     private String otpMethods;
-    
     /** The ip binding enabled. */
     private boolean ipBindingEnabled;
-    
     /** The ip binding methods. */
     private Map<String, String> ipBindingMethods = new HashMap<String, String>();
 
