@@ -1,4 +1,4 @@
-
+<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%
 long affiliateIndex=GetterUtil.getLong((String) request.getParameter("affiliateIndex"), 0);
 %>

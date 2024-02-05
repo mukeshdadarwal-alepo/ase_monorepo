@@ -1,22 +1,6 @@
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 
-
-
-
-
-
 <%
-	String strutsPath="/ase/stocktransfer_view";
-	PortletURL generateStockNote = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	generateStockNote.setParameter("CMD", "generateStockTransferNote");
-	generateStockNote.setParameter("mvcPath", strutsPath);
-	
 	StringBuilder pushVariables = new StringBuilder("appFilter=");
 
 	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)
@@ -29,13 +13,10 @@
 	}
 	StringBuilder searchColumns = new StringBuilder("table.STOCKTRANSFERPOLICY.STOCKTRANSFERPOLICYNAME");
 	
-	renderURL.setParameter("mvcPath", "/stocktransferpolicy/view.jsp");
+	renderURL.setParameter("mvcPath", "/stocktransferpolicy/stocktransferpolicy_edit.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("policyIndex", "policyIndex_Val");
-	
-	
 %>
-
 
 <script type="text/javascript">
  function createLink(policyIndex,policyName){
@@ -44,8 +25,6 @@
     return '<a href='+url+'>'+policyName+'</a>';
  }
  </script>	
-
- 
 
 <alepo-datatable:datatable tableIdentifier="oTableStockTransferPolicy"  
   datatableColumns="
@@ -64,15 +43,13 @@
   addUpdateWithPopup="false"
   entityClass="<%=StockTransferPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
+	addMvcPath="/stocktransferpolicy/stocktransferpolicy_form.jsp"
   addVisible="true"
   deleteVisible="true"
   deleteKeyColumnIndex="1"
   hidddenColumnsIndex="1,4,5" deleteCMD="deleteStockTransferPolicy">
   <fnrender columnIndex="2"> 
-  return createLink(row['POLICYINDEX'],row['STOCKTRANSFERPOLICYNAME']);
+    return createLink(row['POLICYINDEX'],row['STOCKTRANSFERPOLICYNAME']);
   </fnrender>
-  <actionHTML>
-    </actionHTML> 
+  
 </alepo-datatable:datatable>

@@ -73,7 +73,7 @@
 	request.setAttribute("deleteItem",deleteItem);
 	  
 	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
+	affListURL.setParameter("mvcPath", "/inventoryrepository/transferTo_popup.jsp");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#alepo-inventorytransfer-fm #affiliateIndex");
@@ -84,6 +84,7 @@
 %>
 <script type="text/javascript">
 	jQuery(document).ready(function() {
+	$('button .search-button').removeClass('btn-primary');
 		$('#alepo-inventorytransfer-fm').ajaxForm({
 			dataType: 'json',
 			beforeSubmit: function(){
@@ -126,7 +127,7 @@
 	    			msgString+='</span>';
 	    			
 	                $("#alepo-list").before(msgString);
-					oTable.draw(true);
+					//oTable.draw(true);
 					$('.cancel').click();
 					$('.response').fadeOut(10000);
 				}else{
@@ -137,7 +138,7 @@
 	    			}
 	    			msgString+='</span>';
 	                $("#alepo-list").before(msgString);
-					oTable.draw(true);
+					//oTable.draw(true);
 					$('.cancel').click();
 					$('.response').fadeOut(10000);
 				}
@@ -149,13 +150,13 @@
 				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
 				msgString+='</span>';
 				$("#alepo-list").before(msgString);
-				oTable.draw(true);
+				//oTable.draw(true);
 				$('.cancel').click();
 				$('.response').fadeOut(10000);
 				$('[name='+'<%=plns%>'+'check]').removeAttr('checked');
 			}
 		});
-		$('.cancel').click(function(){
+		$('#cancel-button').click(function(){
 		  Liferay.Popup.close(this);
 	  });
 	  $('#affiliateIndex').change(function(){
@@ -216,25 +217,23 @@
 <div class="card">
 <form id="alepo-inventorytransfer-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	<liferay-ui:error exception="<%= AlepoRollBackException.class %>" message="policynotdefined" />
-	<h4 class="alepo-card-header generic-text-color">
+
 	<div class="alepo-card-body">
 		<div class="taglib-search-iterator row px-4">
 			<alepo-core:div dependson="tranferInventoryItem" class="col-md-6 pb-2">
-				<alepo-core:div  colspan="2" class="row">
+				<alepo-core:div class="row">
 					<label class="floatRight"><alepo-core:message key="TRANSFER_TO"></alepo-core:message><font color="red">*</font></label></label>
 				</alepo-core:div>
 				<alepo-core:div colspan="2" class="row">
-					<alepo-core:input name="transferTo" readonly="readonly" class="required" id="affiliateIndex">						
-					</alepo-core:input>
-					<input id="affiliate-assign-search" class="search-button" type="button" value="&nbsp;"
-					onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>');">
+					<alepo-core:input name="transferTo" readonly="readonly" class="required width80"  id="affiliateIndex"></alepo-core:input>
+					<button id="affiliate-assign-search" class="search-button btn btn-outline-primary mt-1"  value="&nbsp;" type="button" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700,600,'affiliateListPopup');"><i class="fa-solid fa-magnifying-glass" ></i></button>
 				</alepo-core:div>
-			</alepo-core:div>
+			</alepo-core:div> 
 			<alepo-core:div class="col-md-6 pb-2">
-				<alepo-core:div colspan="2" class="row">
+				<alepo-core:div  class="row">
 					<label class="floatRight"><alepo-core:message key="TRANSFER_TYPE"/><font color="red">*</font></label>
 				</alepo-core:div>
-				<alepo-core:div colspan="2" class="row">
+				<alepo-core:div  class="row">
 					<alepo-core:select name="transferType" id="transferType">
 						<option value="">--None--</option>
 						<c:forEach items="${StockTransferType}" var="transferType">
@@ -252,18 +251,18 @@
 					</alepo-core:div>
 				</alepo-core:div>
 				
-				<alepo-core:div class="col-md-6 pb-2">
-					<div colspan="6"><hr/></div>
+				<alepo-core:div class="col-md-12 pb-2">
+					<div ><hr/></div>
 				</alepo-core:div>
 				
 				
-		<alepo-core:div dependson="transferoption" class="col-md-6 pb-2">
+		<alepo-core:div dependson="transferoption" class="col-md-12 pb-2">
 				<alepo-core:div class="row">
 					<label><alepo-core:message key="TRANSFER_OPTION"/></label>
 				</alepo-core:div>
-				<alepo-core:div colspan="2" class="row">
-				<div class="taglib-search-iterator row px-4">
-					<alepo-core:div class="col-md-6 pb-2">
+				<alepo-core:div  class="row">
+				<div class="taglib-search-iterator row px-4 pb-2 justify-content-around">
+
 					<alepo-core:div class="row">
 					<%if(isShowable("WaiveAllCharges")){%>
 					<input type="radio" name="<portlet:namespace/>modeType" id="twaive"  class="required" checked="checked"  value="waivecharge" onchange="javascript:modifyParent();"/>
@@ -271,7 +270,7 @@
 					<%}%>
 					</alepo-core:div>
 					
-					<alepo-core:div class="row">	</alepo-core:div>
+
 					
 					<alepo-core:div class="row">
 						<%if(isShowable("NoOverrideCharges")){%>
@@ -279,8 +278,8 @@
 						<label class="align-top"><alepo-core:message key="TRANSFER_NOOVERRIDE"  /></label>
 						<%}%>
 					</alepo-core:div>
-					
-					<alepo-core:div class="row"></alepo-core:div>
+
+
 					
 					<alepo-core:div class="row">
 						<%if(isShowable("OverrideCharges")){%>
@@ -289,32 +288,31 @@
 						<%}%>
 					</alepo-core:div>
 					
-					</alepo-core:div>
+
 					</div>
 				  </alepo-core:div>	
 				  
 			</alepo-core:div>
 				
-				<alepo-core:div dependson="comment" class="col-md-6 pb-2">
-					<alepo-core:div colspan="2" class="row">
+				<alepo-core:div dependson="comment" class="col-md-12 pb-2">
+					<alepo-core:div  class="row">
 						<label class="floatRight" ><alepo-core:message key="COMMENT" dependson="comment"/></label>
 					</alepo-core:div>
-					<alepo-core:div colspan="2" class="row">	
+					<alepo-core:div  class="row">
 						<textarea id="comment" name="<portlet:namespace/>comment" class="required" maxchars="1024" size="300"/></textarea>
 					</alepo-core:div>
 				</alepo-core:div>
 		</div>
 		
-		 <%@ include file="inventoryTypeWiseCost.jsp"%>
-			<span id="processing">&nbsp;</span>
-			<hr/>
-			<br/>
-			<div class="actions alepo-card-footer p-3 mx-2">
-				<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />">
-				<input id="cancel-button" type="button" class="cancel"value="<liferay-ui:message key="CANCEL" />" />
-			</div>
+		<%@ include file="inventoryTypeWiseCost.jsp"%>
+		<span id="processing">&nbsp;</span>
+		<hr/>
+		<br/>
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />">
+			<input id="cancel-button" type="button" class="cancel" value="<liferay-ui:message key="CANCEL" />" />
+		</div>
 	</div>
-	</h4>
 	
 	<input type="hidden" value ="${transferFrom}" name="transferFrom" />
 	<c:forEach items="${deleteItem}" var="item">

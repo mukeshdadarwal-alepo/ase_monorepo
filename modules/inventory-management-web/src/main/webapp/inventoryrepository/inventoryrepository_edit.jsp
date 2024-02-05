@@ -218,7 +218,7 @@ function validateStatusTo(){
                 </label>
               </alepo-core:div>
               <alepo-core:div class="row">
-                <alepo-core:input name="quarantinePeriod" maxlength="11" min="0" class="number" />
+                <alepo-core:input name="quarantinePeriod" value="${inventoryRepository.quarantinePeriod}" maxlength="11" min="0" class="number" />
               </alepo-core:div>
              <alepo-core:div class="row pt-4">
               <label class="mr-2 pt-2">
@@ -689,17 +689,12 @@ function validateStatusTo(){
 
 <script type="text/javascript">
   jQuery(document).ready(function() {
-    $(".invent").hide();
-    makeAjaxSubmit("alepo-inventory-fm", false, true);
-
-   var inventoryType='<%=inventoryRepository.getInventoryTypeIndex()%>';
-    var defaultLabel= '<liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_1" />';
-    var url = '<%=actionInvURL%>';
-    onChangeInventoryType(inventoryType, defaultLabel, url, 'add');
-    $('#inventoryTypeIndex').change(function() {
-      onChangeInventoryType($(this).val(), defaultLabel, url, 'add');
-    });
-  });
+  		var defaultLabel= '<liferay-ui:message key="INVENTORY_REPOSITORY_INPUT_DATA_1" />';
+  		var inventoryType='<%=inventoryRepository.getInventoryTypeIndex()%>';
+  		var url='<%=actionInvURL%>';
+  		onChangeInventoryType(inventoryType,defaultLabel,url,'update');
+  		$('#cost').val('<%=inventoryRepository.getCost()%>');
+  	});
   $("#reset-button").click(function() {
     resetInventoryForm();
   });
