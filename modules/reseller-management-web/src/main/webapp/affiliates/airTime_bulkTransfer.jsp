@@ -25,8 +25,8 @@ $ = jQuery = oldJQuery;
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	Log logger=LogFactoryUtil.getLog("airTime_bulkTransfer.jsp");
-	String pName = "importutility_WAR_importexport";
-	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport");
+	String pName = "importutility_WAR_importexportweb";
+	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexportweb");
 	PortletURL templateURL = PortletURLFactoryUtil.create(httpRequest ,pName, plidServiceVal ,PortletRequest.RENDER_PHASE);	
 	templateURL.setWindowState(LiferayWindowState.POP_UP);
 	templateURL.setParameter("mvcPath","/importutility/importutility_template.jsp");
