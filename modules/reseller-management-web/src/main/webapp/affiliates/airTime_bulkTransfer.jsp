@@ -25,11 +25,11 @@ $ = jQuery = oldJQuery;
 <%
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	Log logger=LogFactoryUtil.getLog("airTime_bulkTransfer.jsp");
-	String pName = "importutility_WAR_importexport";
-	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport");
+	String pName = "importutility_WAR_importexportweb";
+	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexportweb");
 	PortletURL templateURL = PortletURLFactoryUtil.create(httpRequest ,pName, plidServiceVal ,PortletRequest.RENDER_PHASE);	
 	templateURL.setWindowState(LiferayWindowState.POP_UP);
-	templateURL.setParameter("mvcPath","/importutility/importutility_form.jsp");
+	templateURL.setParameter("mvcPath","/importutility/importutility_template.jsp");
 	templateURL.setParameter("CMD","viewtemplate");
 	actionURL.setParameter("CMD","import");
 	long affiliateIndex = GetterUtil.getLong(request.getParameter("affiliateIndex"),0);
@@ -65,7 +65,7 @@ jQuery(document).ready(function() {
 
 	
 function showTemplate(){
-					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>', '<%=templateURL%>&templateName=AirTimeTransfer',600,700);
+					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>', '<%=templateURL%>&templateName=AirTimeTransfer',500,600);
 					return false;
 }
 function viewStatusInfo(entityData){	
@@ -79,14 +79,14 @@ function viewStatusInfo(entityData){
 
 <div class="uploadContentsDiv">
 <div class="container-fluid">
-    <form id="affiliate-wallet-transferimport-form" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" enctype="multipart/form-data">
+    <form id="affiliate-wallet-transferimport-form" name="_<%= pName %>_fm" action="<%=actionURL%>" method="POST" enctype="multipart/form-data">
                 <alepo-core:div class="row px-4 taglib-search-iterator">
                     <alepo-core:div class="col-md-6 pb-2 pt-4">
                         <alepo-core:div class="row pb-2">
                             <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>
                         </alepo-core:div>
                         <alepo-core:div class="row pb-2">
-                            <input type="file"   accept="txt" id="myFile"  name="<portlet:namespace/>dataFile" class="documentFile required"/>
+                            <input type="file"   accept="txt" id="myFile"  name="_<%= pName %>_dataFile" class="documentFile required"/>
                             <a href="#" id="viewTemplate" onclick="return showTemplate();" >View Template</a>				
                         </alepo-core:div>
                     </alepo-core:div>
@@ -96,7 +96,7 @@ function viewStatusInfo(entityData){
                             <label><alepo-core:message key="ISSUED_BY"/></label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
-                            <input id="issuedBy" type="text" name="<portlet:namespace/>issuedBy" value='${issuedBy}'/>
+                            <input id="issuedBy" type="text" name="_<%= pName %>_issuedBy" value='${issuedBy}'/>
                         </alepo-core:div>
                     </alepo-core:div>		
                     <alepo-core:div class="col-md-6 pb-2">
@@ -104,7 +104,7 @@ function viewStatusInfo(entityData){
                             <label><alepo-core:message key="COMMENT" /></label><font color="red">*</font>
                         </alepo-core:div>
                         <alepo-core:div class="row">	
-                            <textarea id="TransferComment" name="<portlet:namespace/>comment" class="required" maxchars="1024" size="300"/></textarea>
+                            <textarea id="TransferComment" name="_<%= pName %>_comment" class="required" maxchars="1024" size="300"/></textarea>
                         </alepo-core:div>
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 pb-2">
@@ -112,7 +112,7 @@ function viewStatusInfo(entityData){
                             <label><liferay-ui:message key="NUMBER_OF_THREADS"/></label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
-                            <select name="<portlet:namespace/>numberOfThreads"  class="required">
+                            <select name="_<%= pName %>_numberOfThreads"  class="required">
                                 <option value="1">1</option>
                                 <option value="10">10</option>
                                 <option value="20">20</option>

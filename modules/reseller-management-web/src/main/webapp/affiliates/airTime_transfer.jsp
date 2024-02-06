@@ -66,10 +66,10 @@
 	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "Message.properties");
 	String currencySymbol = constantsMap.get("currencySymbol");
 	 
-	String pName = "inventoryrepository_WAR_inventorymanagement";
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagement");
+	String pName = "inventoryrepository_WAR_inventorymanagementweb";
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagementweb");
 	PortletURL affListURL = PortletURLFactoryUtil.create(httpRequest ,pName, plidVal ,PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
+	affListURL.setParameter("mvcPath", "/inventoryrepository/transferTo_popup.jsp");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#alepo-hierarchy-fm #affiliateIndex");
@@ -82,7 +82,7 @@
 	jQuery(document).ready(function() 
 	{
 		$('.selectParent').hide();
-			$('[name=parentAffiliateName]').val('0');
+			$('[name=_<%= pName %>_parentAffiliateName]').val('0');
 		makeAjaxSubmit('alepo-hierarchy-fm', false, true);
     });
 	function onSuccessExecute(data){
@@ -92,7 +92,7 @@
 </script>
 
 <div class="container-fluid">
-    <form id="alepo-hierarchy-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" >
+    <form id="alepo-hierarchy-fm" name="_<%= pName %>_fm" action="<%=actionURL%>" method="POST" >
             <div class="taglib-search-iterator row px-4">
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row">
@@ -100,7 +100,7 @@
                     </alepo-core:div>
                     <alepo-core:div class="row">
                         <span><%=affiliate.getAffiliateName() %></span>
-                        <input type="hidden" name="<portlet:namespace/>transferFrom" value="<%=affiliate.getAffiliateName() %>" />
+                        <input type="hidden" name="_<%= pName %>_transferFrom" value="<%=affiliate.getAffiliateName() %>" />
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2" dependson="tranferInventoryItem">
@@ -108,7 +108,7 @@
                         <label><alepo-core:message key="TRANSFER_TO"></alepo-core:message></label>
                     </alepo-core:div>
                     <alepo-core:div class="row" >
-                        <alepo-core:input name="transferTo" class="width80 mr-3 required" id="affiliateIndex">						
+                        <alepo-core:input name="_<%= pName %>_transferTo" class="width80 mr-3 required" id="affiliateIndex">						
                         </alepo-core:input>
                         <button id="affiliate-assign-search" class="btn btn-outline-primary" value="&nbsp;"
                     	onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700,800);">
@@ -120,7 +120,7 @@
                         <label><alepo-core:message key="SELECT_BANK"></alepo-core:message> <font color="red">*</font></label>
                     </alepo-core:div>
                     <alepo-core:div class="row" >
-                        <alepo-core:select name="sourceBankName" class="required"  id="sourceBankName" >
+                        <alepo-core:select name="_<%= pName %>_sourceBankName" class="required"  id="sourceBankName" >
                             <option value="">--None--</option>
                             <% if (isAssociateAffiliateWithPlan)
                             {%>
@@ -144,7 +144,7 @@
                         <label><alepo-core:message key="cr_allowedToTransferAmount"></alepo-core:message> <font color="red">*</font></label>
                     </alepo-core:div>
                     <alepo-core:div class="row" >
-                        <alepo-core:input name="transactionValue" class="number required" min="0" id="transactionValue" />
+                        <alepo-core:input name="_<%= pName %>_transactionValue" class="number required" min="0" id="transactionValue" />
                     </alepo-core:div>
                 </alepo-core:div>		
                 <alepo-core:div class="col-md-6 pb-2">
@@ -152,7 +152,7 @@
                         <label><liferay-ui:message key="Comments" />	<font color="red">*</font></label>
                     </div>
                     <div class="row">
-                        <textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
+                        <textarea name="_<%= pName %>_operationComment" class="required" maxlength="750"></textarea>
                     </div>
                 </alepo-core:div>
             </div>
