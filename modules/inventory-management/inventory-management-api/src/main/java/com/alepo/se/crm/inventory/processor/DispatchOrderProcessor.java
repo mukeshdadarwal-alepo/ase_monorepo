@@ -274,12 +274,12 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     private void addDispatchOrderDetails(DelegateContext ctx, DispatchOrder dispatchOrder, String downloadFilePath)
             throws SystemException, PortalException, AlepoRollBackException
     {
-        String[] salesOrderDetailIndexArray = ctx.getHTTPParameterMap().get("salesOrderDetailIndexArray");
+        String[] salesOrderDetailIndexArray = ctx.getHTTPParameterMap().get("salesOrderDetailIndexArray[]");
         logger_.info("salesOrderDetailIndexArray.." + salesOrderDetailIndexArray.length);
         String[] serialNumberArray = new String[salesOrderDetailIndexArray.length];
-        if (ctx.containsKey("serialNumberArray"))
+        if (ctx.containsKey("serialNumberArray[]"))
         {
-            serialNumberArray = ctx.getHTTPParameterMap().get("serialNumberArray");
+            serialNumberArray = ctx.getHTTPParameterMap().get("serialNumberArray[]");
         }
         double orderCostTotal = 0L;
         double orderTaxTotal = 0L;
@@ -294,7 +294,7 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
                     serialNumberArray, i, dispatchOrder.getAffiliateIndex(), ctx);
             logger_.info("inventoryRepository..." + inventoryRepository.getInventoryItem() + " " + inventoryRepository.getCost());
             // Calculate line item cost
-            ctx.setValue("serialNumberArray", serialNumberArray);
+            ctx.setValue("serialNumberArray[]", serialNumberArray);
             long quantity = salesOrderDetail.getQuantity();
             double itemCost = inventoryRepository.getCost();
             double itemCostTotal = (itemCost * quantity);
