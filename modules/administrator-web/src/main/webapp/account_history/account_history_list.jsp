@@ -9,25 +9,40 @@ String queryId = StringPool.BLANK;
 String datatableColumns=StringPool.BLANK;
 String searchColumns=StringPool.BLANK;
 String sortedColumnIndex=StringPool.BLANK;
+String hiddenColumnIndex=StringPool.BLANK;
+String aaSortingIndex=StringPool.BLANK;
+String fnRender1Index=StringPool.BLANK;
+String fnRender2Index=StringPool.BLANK;
+String fnRender3Index=StringPool.BLANK;
 if(!isFromCust360){
 	queryId = "accounthistory_active.list";
 	datatableColumns = "table.users.userId,[d]table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId";
-	if(additionalColumns.length()>0){
+	if(additionalColumns != null && additionalColumns.length()>0){
 		datatableColumns += ","+additionalColumns;
 	}
 	datatableColumns += ",null";
-	searchColumns = "table.OPERATIONSHISTORY.SOURCE,table.OPERATIONSHISTORY.OPERATORID,table.USERS.userid,table.OPERATIONSHISTORY.operationsEventIndex,[d]table.OPERATIONSHISTORY.eventdate";
-	if(additionalColumns.length()>0){
+	searchColumns = "table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.OPERATIONSHISTORY.operationsEventIndex,table.users.userId,[d]table.operationshistory.eventdate";
+	if(additionalColumns != null && additionalColumns.length()>0){
 	    searchColumns += ","+additionalColumns;
 	}
+	hiddenColumnIndex="2,4,7,8,9,11,12";
 	sortedColumnIndex = "0,1";
+	aaSortingIndex = "[[ 1, 'desc' ]]";
+	fnRender1Index="2";
+	fnRender2Index="7";
+	fnRender3Index="3";
 }
 else
 {
     queryId = "accounthistory_user.list";
     datatableColumns = "[d]table.operationshistory.eventdate,table.operationshistory.UPDATESUMMARY,table.OPERATIONSEVENT.displayeventname,table.OPERATIONSEVENT.commandname,table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.operationshistory.COMMENTS,table.operationshistory.EVENTLOGINDEX,table.operationshistory.userIndex,[ip]table.operationshistory.sourceIp,table.operationshistory.transactionId,table.operationshistory.instanceId,null";
-	searchColumns = "table.OPERATIONSHISTORY.SOURCE,table.OPERATIONSHISTORY.OPERATORID,table.OPERATIONSHISTORY.operationsEventIndex,[d]table.OPERATIONSHISTORY.eventdate";
+	searchColumns = "table.operationshistory.SOURCE,table.operationshistory.OPERATORID,table.OPERATIONSHISTORY.operationsEventIndex,[d]table.operationshistory.eventdate";
+	hiddenColumnIndex="1,3,6,7,8,10,11";
 	sortedColumnIndex = "0";
+	aaSortingIndex = "[[ 0, 'desc' ]]";
+	fnRender1Index="1";
+	fnRender2Index="6";
+	fnRender3Index="2";
 }
 
 PortletURL summaryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
@@ -118,7 +133,7 @@ function userFilter(formId, data){
 	searchColumns="<%=searchColumns %>"
 	queryId="<%=queryId %>" 	
 	languageKeyPrefix="ACCOUNT_HISTORY"
-	hidddenColumnsIndex="4,7,8,9,11,12"
+	hidddenColumnsIndex="<%=hiddenColumnIndex%>"
 	entityClass="<%=OperationsHistory.class.getName() %>"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
@@ -127,14 +142,17 @@ function userFilter(formId, data){
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false"
 	dateRangeRestriction="table.OPERATIONSHISTORY.eventdate:10"
 	beforecallbackfunction="userFilter"
-	aaSorting="[[ 1, 'desc' ]]" >
+	aaSorting="<%=aaSortingIndex %>" >
 	<searchColumnValues columnName="table.OPERATIONSHISTORY.operationsEventIndex">
           <%=SearchCriteriasHelper.getCriteriaByMap(operationEventMap, true)%>
 	 </searchColumnValues>
-	<fnrender columnIndex="2">
+	<fnrender columnIndex="<%=fnRender1Index%>">
 			return returnRenderURL(row['EVENTLOGINDEX'],row['UPDATESUMMARY']) ;
 	</fnrender>
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="<%=fnRender2Index%>">
 			return '<div style="max-width:100px; word-wrap: break-word;">' + row['COMMENTS'] +'</div>';
+	</fnrender>
+	<fnrender columnIndex="<%=fnRender3Index%>">
+			return row['displayeventname']+" ["+row['commandname']+"]";
 	</fnrender>
 </alepo-datatable:datatable>
