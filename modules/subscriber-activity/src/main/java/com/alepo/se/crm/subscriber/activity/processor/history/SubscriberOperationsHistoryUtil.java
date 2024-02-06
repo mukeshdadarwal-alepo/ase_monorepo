@@ -759,7 +759,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         if (objectToLog != null && !StringUtils.isEmpty(String.valueOf(objectToLog)))
         {
             // Remove last Modify from the comparison list as this is internally modified
-            Map<String, Method> methodMap = UIHelper.getGetterMethodsFromObject(objectToLog, "String");
+            Map<String, Method> methodMap = UIHelper.getGetterMethodsFromObject(objectToLog);
             methodMap.remove("LASTMODIFY");
             // USE Encrypted Password
             methodMap.remove("PASSWORD");
