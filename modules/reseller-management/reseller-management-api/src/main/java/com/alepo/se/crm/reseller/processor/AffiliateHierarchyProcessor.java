@@ -335,7 +335,7 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
         DelegateResponse response = getNewResponseObject();
         try
         {
-            long parentAffiliateIndex = GetterUtil.getLong(ctx.getStringValue("parentAffiliateIndex"), 0);
+            long parentAffiliateIndex = GetterUtil.getLong(ctx.getValue("parentAffiliateIndex"), 0);
             boolean isRoot = parentAffiliateIndex == 0 ? true : false;
             int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
             //TODO : Check working for below code
