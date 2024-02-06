@@ -650,6 +650,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                     if (!actionHTML.contains("float-right") && actionHTML.toLowerCase().contains("button")) 
                     {
                         actionHTML = actionHTML.replaceAll("class='(.*?)'", "class='$1 float-right'");
+                        actionHTML = actionHTML.replaceAll("class=\"(.*?)\"", "class=\"$1 float-right\"");
                     }
                 }
                 else if (tagName.equalsIgnoreCase("dataTableAdditionalJs"))
