@@ -278,20 +278,20 @@ function downloadFile(ele){
 	downloadReciept(downloadFile);
 }
 function showModal(){
-	$('#myModal.modal').css('display','block');
+	$('#myModal.modal').removeClass('d-none').addClass('d-block');
 	$('#myModal.fade').css('opacity','100');
 }
 function hideModal(){
-	$('#myModal.modal').css('display','none');
+	$('#myModal.modal').removeClass('d-block').addClass('d-none');
 	$('#myModal.fade').css('opacity','0');
 }
 
 function showResponseModal(){
-	$('#responseModal.modal').css('display','block');
+	$('#responseModal.modal').removeClass('d-none').addClass('d-block');
 	$('#responseModal.fade').css('opacity','100');
 }
 function hideResponseModal(){
-	$('#responseModal.modal').css('display','none');
+	$('#responseModal.modal').removeClass('d-block').addClass('d-none');
 	$('#responseModal.fade').css('opacity','0');
 }
 
@@ -359,7 +359,7 @@ function returnOrder(){
 		var ele=$('#returnCart');
 		$.ajax({
 			type: "POST",
-			url: ctxPath+'/html/inventorysale/return.jsp',
+			url: ctxPath+'/inventorysale/return.jsp',
 			//async:   false,
 			dataType: 'html',
 			data: {'returnItems':returnItems,'returnReasons':returnReasons,'returnRemarks':returnRemarks},

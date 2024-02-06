@@ -40,7 +40,6 @@ function downloadRecieptForReturn(returnIndex){
 	return false;
 }
 </script>
-<link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
 <script type="text/javascript" src="<%=ctxPath%>/js/sales.js?t=<%=timeStamp%>"></script>
 
@@ -238,8 +237,7 @@ try{
 </form>
 
 <%}catch(Exception e){%>
-    <div class="alert alert-danger fade in alert-dismissable">
-	    <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
+    <div class="alert alert-danger">
 	    Only affiliate can perform the inventory sale.
 	</div>
 <%} %>

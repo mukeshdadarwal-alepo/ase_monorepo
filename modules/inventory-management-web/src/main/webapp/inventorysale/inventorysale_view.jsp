@@ -72,7 +72,7 @@ try{
 			</div>
 		</div>
 		<!-- Modal -->
-		<div id="myModal" class="modal display-content fade" role="dialog">
+		<div id="myModal" class="modal fade d-none" role="dialog">
 		  <div class="modal-dialog">
 		    <!-- Modal content-->
 		    <div class="modal-content">
@@ -94,7 +94,7 @@ try{
 		</div>
 		</form>	
 		
-		<div id="responseModal" class="modal display-content fade" role="dialog">
+		<div id="responseModal" class="modal fade d-none" role="dialog">
 		  <div class="modal-dialog">
 		    <!-- Modal content-->
 		    <div class="modal-content">
