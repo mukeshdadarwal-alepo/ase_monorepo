@@ -55,8 +55,6 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
 {
 
     private static Log logger = LogFactoryUtil.getLog(PostAmountTransition.class);
-    protected Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
-    protected DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
 
 
     /*
@@ -70,6 +68,8 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
     public void process(Subscriber subscriber, SubscriberState sourceState, SubscriberState finalState, SubscriberEvents e, StateFullContext ctx)
             throws Exception
     {
+        Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+        DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
         boolean isPrepaidUser = false;
         Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
         payment.setUserIndex(subscriber.getSubscriberIndex());

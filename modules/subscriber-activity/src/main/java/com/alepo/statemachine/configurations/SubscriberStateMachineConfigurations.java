@@ -21,12 +21,16 @@ import com.alepo.statemachine.activities.SwitchProductEOPTransition;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
  * The class SubscriberStateMachineConfigurations is used to create the varied state
  * machine configurations for a subscriber.
  */
+@Component(immediate = true, service = StateMachineConfig.class)
 public class SubscriberStateMachineConfigurations implements StateMachineConfig
 {
 
@@ -52,6 +56,7 @@ public class SubscriberStateMachineConfigurations implements StateMachineConfig
      * 
      * @see com.alepo.statemachine.StateMachineConfig#loadConfigurations()
      */
+    @Activate
     @Override
     public void loadConfigurations() throws Exception
     {
