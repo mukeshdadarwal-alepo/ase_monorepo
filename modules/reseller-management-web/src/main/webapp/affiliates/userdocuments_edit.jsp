@@ -49,8 +49,8 @@
 		documentFile: true
 	});
 	
-	populateDocumentEdit($("[name=_<%= pName %>_documentType]",$("#alepo-userdocuments-editfm")));
-	$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
+	populateDocumentEdit($("#affiliateDocument"));
+	$("#affiliateDocument").val('<%=document.getDocument()%>');
  }); 
  
  function onSuccessExecute(data){		
@@ -66,10 +66,10 @@
  function populateDocumentEdit(field){
 	var val = $(field).val();
 	var attrVal = $("option[value="+val+"]",$(field)).attr("systemKey");
-	$("[name=_<%= pName %>_document] option",$("#alepo-userdocuments-editfm")).each(function() {
+	$("#affiliateDocument option").each(function() {
 	    $(this).remove();
 	});
-	$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-editfm")).append('<option value=""><liferay-ui:message key="SELECT"/></option>');
+	$("#affiliateDocument").append('<option value=""><liferay-ui:message key="SELECT"/></option>');
 	if(val!=""){
 		<%
 		if(userDocumentsDocNames!=null){
@@ -81,7 +81,7 @@
 					for(String value :values){
 						%>	
 						if(attrVal == '<%=key%>'){
-							$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-editfm")).append('<option value="<%=value%>"><%=value%></option>');
+							$("#affiliateDocument").append('<option value="<%=value%>"><%=value%></option>');
 						}
 						<%
 					}
