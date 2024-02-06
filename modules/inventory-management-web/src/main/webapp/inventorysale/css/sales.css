@@ -266,5 +266,8 @@ i:hover {
 	border-radius: 5px;
 }
 .portlet-barebone .panel, .portlet-borderless .panel {
-  background-color: #fff !important;
+  	background-color: #fff !important;
+}
+.modal.display-content{
+	display: contents;
 }

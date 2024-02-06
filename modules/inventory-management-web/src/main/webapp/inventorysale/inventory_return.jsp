@@ -42,7 +42,7 @@ function downloadRecieptForReturn(returnIndex){
 </script>
 <link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
-<script src="<%=ctxPath %>/inventorysale/js/sales.js?t=<%=timeStamp %>"></script>
+<script type="text/javascript" src="<%=ctxPath%>/js/sales.js?t=<%=timeStamp%>"></script>
 
 <%
 try{

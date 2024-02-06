@@ -100,7 +100,7 @@ renderURL.setParameter("CMD", "view");
     <div id="search-list-panel">
         <div class="accordion" id="alepo-search-accordion-searchtab">
             <div class="card">
-                <div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color" data-toggle="collapse" data-target="#collapse--searchtab" aria-expanded="true">
+                <div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color" data-toggle="collapse" data-target="#collapse-searchtab" aria-expanded="true">
                     <a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapse-searchtab" aria-expanded="true">Search Inventory</a>
                 </div>
                 <div id="collapse-searchtab" class="collapse show" data-parent="#alepo-search-accordion-searchtab">

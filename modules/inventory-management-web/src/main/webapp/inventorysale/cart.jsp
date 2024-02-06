@@ -484,13 +484,9 @@
                             </div>
                         </div>
                         <div class="panel-footer">
-                            <div class="row nowrap ">
-                                <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
+                            <div class="row flex flex-row-reverse">
+                                	<button class="btn btn-outline-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class="">Make Payment</span></button>
                                     <button class="btn btn-outline-primary" onclick="return goBackToCart();"><span class="">< Back</span></button>
-                                </div>
-                                <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                    <button class="btn btn-outline-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class="">Make Payment</span></button>
-                                </div>
                             </div>
                         </div>
                     </div>

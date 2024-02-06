@@ -71,6 +71,47 @@ try{
 				<jsp:directive.include file="cart.jsp" />
 			</div>
 		</div>
+		<!-- Modal -->
+		<div id="myModal" class="modal display-content fade" role="dialog">
+		  <div class="modal-dialog">
+		    <!-- Modal content-->
+		    <div class="modal-content">
+		      <div class="modal-header">
+		        <h4 class="modal-title">Successful Order</h4>
+		        <button type="button" class="close modalClose" data-dismiss="modal">&times;</button>
+		      </div>
+		      <div class="modal-body">
+		        <p class="response">Congratulations ! You have successfully placed the order. </p>
+		        <p> <a id="downloadLink" onclick="downloadReciept1()" >Click here</a> to download the receipt.  </p>
+		        <input type="hidden" name="dispatchOrderIndex1" id="dispatchOrderIndex1">
+		      </div>
+		      <div class="flex flex-row-reverse modal-footer">
+		        <button type="button" onclick="location.reload();"  class="btn btn-outline-primary modalClose" data-dismiss="modal">Close</button>
+		      </div>
+		    </div>
+		
+		  </div>
+		</div>
+		</form>	
+		
+		<div id="responseModal" class="modal display-content fade" role="dialog">
+		  <div class="modal-dialog">
+		    <!-- Modal content-->
+		    <div class="modal-content">
+		      <div class="modal-header">
+		        <h4 class="modal-title"></h4>
+		        <button type="button" class="close responseModalClose" data-dismiss="modal">&times;</button>
+		      </div>
+		      <div class="modal-body">
+		        
+		      </div>
+		      <div class="flex flex-row-reverse modal-footer">
+		        <button type="button"  class="btn btn-outline-primary responseModalClose" data-dismiss="modal">Close</button>
+		      </div>
+		    </div>
+		
+		  </div>
+		</div>
 </form>	
 
 <%}catch(Exception e){%>    
