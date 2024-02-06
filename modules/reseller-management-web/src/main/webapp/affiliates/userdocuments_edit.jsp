@@ -1,9 +1,4 @@
-
-
-
-
-
-
+<%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%@ include file="../init.jsp"%>
 
 <%
@@ -86,10 +81,6 @@
 					for(String value :values){
 						%>	
 						if(attrVal == '<%=key%>'){
-							console.log("Values:",values);
-    	                    console.log("Value:",value);
-                        	console.log("key",<%=key%>);
-                        	console.log("attrVal2:", attrVal);
 							$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-editfm")).append('<option value="<%=value%>"><%=value%></option>');
 						}
 						<%
@@ -131,7 +122,7 @@ $('#verifiedBy1').show();
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="affiliateDocumentType"/></label>
 									</alepo-core:div>
 									<alepo-core:div class="row">
-										<alepo-core:select name="documentType"  id="documentType" onchange="populateDocumentEdit(this)">
+										<alepo-core:select name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocumentEdit(this)">
 											<option value=""><liferay-ui:message key="SELECT"/></option>
 											<%
 											String documentType = GetterUtil.getString(document.getDocumentType());
@@ -158,7 +149,7 @@ $('#verifiedBy1').show();
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="affiliateDocument"/></label>
 									</alepo-core:div>
 									<alepo-core:div class="row">
-										<alepo-core:select name="document"  id="document">
+										<alepo-core:select name="_<%= pName %>_document"  id="document">
 											<option value=""><liferay-ui:message key="SELECT"/></option>										
 										</alepo-core:select>
 									</alepo-core:div>
@@ -182,7 +173,7 @@ $('#verifiedBy1').show();
 									<%
 										if(updateViewStatusFlag) {	%>
 									<alepo-core:div class="row">
-										<alepo-core:select name="verificationStatus"  id="verificationStatus1" onchange="verificationStatus(this.value)">
+										<alepo-core:select name="_<%= pName %>_verificationStatus"  id="verificationStatus1" onchange="verificationStatus(this.value)">
 											<%
 											String varificationStatus = GetterUtil.getString(document.getVerificationStatus());
 											if(userDocumentsVerificationStatus!=null){
