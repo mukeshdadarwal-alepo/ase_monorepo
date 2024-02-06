@@ -174,17 +174,16 @@
 	function excludeReset()
 	{
 		<%if(StringUtils.isNotEmpty(userId)){%>
-			$('[name=table.users.userId]').val('<%=userId%>');
-			$('[name=table.users.userId]').attr('readonly', 'readonly');
+			$("[name='table.users.userId']").val('<%=userId%>');
+			$("[name='table.users.userId']").attr('readonly', 'readonly');
 			oPayments.draw(true);
 		<%}%>
 	}
 	
 	jQuery(document).ready(function() {
-		 $('[name=table.Payments.paymentMethod]').attr('style','width:268px;height:22px;'); 
 		<%if(StringUtils.isNotEmpty(userId)){%>
-			$('[name=table.users.userId]').val('<%=userId%>');
-			$('[name=table.users.userId]').attr('readonly', 'readonly');			
+			$("[name='table.users.userId']").val('<%=userId%>');
+			$("[name='table.users.userId']").attr('readonly', 'readonly');			
 		<%}%>				
 		
 	});
@@ -281,14 +280,14 @@
 		table.Payments.paymentInfo10,
 		table.Payments.customDate1,
 		table.Payments.customDate2,
-		Actions,
+		ACTIONS,
 		table.UserDetails.language"
 	searchColumns="<%=searchColumns %>"
 	queryId="paymentLogs.list" 	
 	languageKeyPrefix="PaymentLogs"
 	entityClass="<%= Payments.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="5,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,26"
+	hidddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,26"
 	sortedColumnIndex="1"
 	addVisible="false"
 	deleteVisible="false"
