@@ -90,19 +90,19 @@
 			viewPaymentsURL.setParameter("userId", subscriber.getSubscriberId());
 			viewPaymentsURL.setParameter("userIndex", String.valueOf(subscriber.getSubscriberIndex()));
 			viewPaymentsURL.setParameter("recId", String.valueOf(subscriber.getSubscriberIndex()));
-			viewPaymentsURL.setParameter("from360", "from360");
+			viewPaymentsURL.setParameter("from360", "true");
 			viewPaymentsURL.setParameter("refreshTime",String.valueOf(currentTime));
 
 			long portletHistoryPLID = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "accounthistory_WAR_administrator");
 			portletHistoryURL = PortletURLFactoryUtil.create(request ,"accounthistory_WAR_administrator", portletHistoryPLID ,PortletRequest.RENDER_PHASE);
-			portletHistoryURL.setWindowState(LiferayWindowState.NORMAL);
+			portletHistoryURL.setWindowState(LiferayWindowState.POP_UP);
 			portletHistoryURL.setParameter("mvcPath", "/account_history/account_history_list.jsp");
 			portletHistoryURL.setParameter("CMD","tabview");
 			portletHistoryURL.setParameter("displayActive", String.valueOf(true));
 			portletHistoryURL.setParameter("displayDeleted", String.valueOf(false));
 			portletHistoryURL.setParameter("userId", subscriber.getSubscriberId());
 			portletHistoryURL.setParameter("recId",String.valueOf(subscriber.getSubscriberIndex()));
-			portletHistoryURL.setParameter("from360","true");
+			portletHistoryURL.setParameter("isFromCust360","true");
 			portletHistoryURL.setParameter("refreshTime",String.valueOf(currentTime));
 			
 			affiliateServiceOrderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
