@@ -99,7 +99,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         {
             affiliateHierarchy.setChildHierarchyData(updateChildHierarchyData(affiliateHierarchy));
             affiliateHierarchy.setLevel(getLevel(affiliateHierarchy));
-            affiliateHierarchy = super.addAffiliateHierarchy(affiliateHierarchy);
+            affiliateHierarchy = super.updateAffiliateHierarchy(affiliateHierarchy);
             createOrUpdateHierarchy(affiliateHierarchy.getAffiliateIndex(), affiliateHierarchy.getParentAffiliateIndex(),
                     affiliateHierarchy.getLevel());
         }
