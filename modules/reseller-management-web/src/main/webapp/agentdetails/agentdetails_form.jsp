@@ -205,7 +205,7 @@
 	PortletURL renderURL1 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderURL1.setParameter("CMD","changepassword");
-	renderURL1.setParameter("mvcPath", "/liferayusers/agentdetails_changepassword_form.jsp");
+	renderURL1.setParameter("mvcPath", "/agentdetails/agentdetails_changepassword_form.jsp");
 	renderURL1.setWindowState(LiferayWindowState.POP_UP);
 	renderURL1.setParameter("p_u_i_d",selectedUser.getUserId()+"");
 	
@@ -218,7 +218,13 @@
 	        source =sourceArray[0]; 
 	    }
 	  }catch(Exception e){
-	  }  
+	  }
+
+	long affiliate360PLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
+	PortletURL affiliate360URL = PortletURLFactoryUtil.create(request ,"affiliates_WAR_resellermanagement", affiliate360PLID ,PortletRequest.RENDER_PHASE);
+	affiliate360URL.setParameter("mvcPath","/affiliates/affiliates_form.jsp");
+	affiliate360URL.setParameter("CMD","form");
+	affiliate360URL.setParameter("recId",affiliateUser);  
 %>
 
 
@@ -268,45 +274,16 @@
 				</div>
 			</div>
 			<% }else{%>
-			<div class="col-md-6 pb-2">
+			<div class="col-md-6 pb-2 pt-3">
 				<div class="row">
 					<label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
-				</div>
-				<div class="row">
+					&nbsp;&nbsp;
 					 <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','330');return false;">
                            <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
-                        </a>
+                    </a>
 				</div>
 			</div>
 			<% } %>
-			<div class="col-md-6 pb-2 myaccount">
-				<%
-                    List<PasswordPolicy> passwordPolicies = PasswordPolicyLocalServiceUtil.getPasswordPolicies(0,PasswordPolicyLocalServiceUtil.getPasswordPoliciesCount());			
-                %>
-				<div class="row">
-					<label>
-                        <alepo-core:message key="SYSUSERPASSWORDPOLICY" />
-                    </label>
-				</div>
-				<div class="row">
-					<select  id="systemUserPasswordPolicy" name="_<%= pName %>_passwordPolicy" class="" >
-                           <%for (PasswordPolicy policy : passwordPolicies) {				
-                              String selected = "";
-                              if(createUser){
-                              	if(policy.isDefaultPolicy()){
-                              		selected = "selected=selected";
-                              	}
-                              }else{
-                              	if(PasswordPolicyRelLocalServiceUtil.hasPasswordPolicyRel(policy.getPasswordPolicyId(),User.class.getName(),selectedUser.getUserId())){
-                              		selected = "selected=selected";
-                              	}				
-                              }			
-                              %>
-                           <option <%=selected %> value="<%=policy.getPrimaryKey() %>"><%=policy.getName() %></option>
-                           <%} %>
-                        </select>
-				</div>
-			</div>
 			<div class="col-md-6 pb-2 myaccount departments">
 				<%			
                         PortletURL portletURLGroup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
@@ -434,7 +411,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
+					<input type="text" type="text" name="_<%= pName %>_phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
 					<%if(!createUser &&  selecteUserMobile.getNumber().isEmpty()){%>
                        	<liferay-ui:icon-help message="phoneNumber3-help" />
                     <%}%>
@@ -737,7 +714,7 @@
         <%}else{ %>
           	<alepo-core:submit class="save-button" languageKey="UPDATE" onclick="return saveCustomerForm();" dependson="update"/>
         <% }%>
-         	<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="location.href='<%=renderURL.toString()%>'">
+         	<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="location.href='<%=affiliate360URL.toString()%>'">
       </div>
       <input  type="hidden" value="<%=selectedUser.getUserId() %>" name="_<%= pName %>_p_u_i_d">
 	</div>

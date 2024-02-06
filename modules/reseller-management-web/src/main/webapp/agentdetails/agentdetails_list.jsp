@@ -48,8 +48,11 @@
         affiliateIndex = request.getParameter("affiliateIndex");
     }
     
-    actionURL.setParameter("CMD", "processDelete");
-    actionURL.setParameter("ENTITY", User.class.getName());
+	String pName = "liferayusers_WAR_liferayextension"; 
+    long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	PortletURL deleteURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);
+    deleteURL.setParameter("CMD", "processDelete");
+    deleteURL.setParameter("ENTITY", User.class.getName());
     
     PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(),
             PortletRequest.RENDER_PHASE);
@@ -61,8 +64,8 @@
         addURL.setParameter("affiliateIndex", affiliateIndex);
         addURL.setParameter("affiliateType", affiliateType + "");
     }
-    
     addURL.setWindowState(LiferayWindowState.NORMAL);
+
     String strutsPath1 = "/ase/usersimport_action";
     PortletURL importURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(),
             PortletRequest.RENDER_PHASE);
@@ -106,7 +109,7 @@
 	<%
 		PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
         	themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-		editURL.setWindowState(LiferayWindowState.POP_UP);
+		editURL.setWindowState(LiferayWindowState.NORMAL);
 		editURL.setParameter("mvcPath", "/agentdetails/agentdetails_form.jsp");
 		editURL.setParameter("CMD", "u_edit");
 		if(affiliateIndex != null && !StringUtils.isEmpty(affiliateIndex)) {
@@ -199,7 +202,7 @@
         [d]table.user_.lastlogindate,
 		[d]table.user_.createdate,
 		[d]table.user_.modifiedDate,
-		table.user_.firstName,
+		table.user_.firstName@fullName,
 		table.user_.lastName,
 		table.user_.emailAddress,
 		table.group_concat(ROLE_.name)"
@@ -215,18 +218,19 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	entityClass="<%=User.class.getName()%>"
 	beforecallbackfunction="pushfunction"
-	hidddenColumnsIndex="1,4,5,6,7"
+	hidddenColumnsIndex="1,4,5,6,8"
 	sortedColumnIndex="2,3"
 	addVisible="false"
 	deleteKeyColumnIndex="1"
-	aaSorting="[[ 2, 'asc' ],[ 3, 'asc' ]]"
-	deleteCMD="processDelete"
-	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false">
+	aaSorting="[[ 2, 'asc' ]]"
+	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">
 	<searchColumnValues columnName="table.role_.roleId">
 	[multiselect]=All,<% for (String roleName : applicationRoleMap.keySet()){%>										
 		<%=applicationRoleMap.get(roleName)%>=<%=roleName%>,
 		<%}%>
 	</searchColumnValues>
+	<searchColumnCriterias columnName="table.user_.status">      
+	</searchColumnCriterias>
 	<searchColumnValues columnName="table.user_.status">
 	=Select,0=Active,5=Inactive
 	</searchColumnValues>
@@ -237,8 +241,8 @@
 		if(row['status']== 5) return "Inactive";
 		else if(row['status']== 0)  return "Active";
 	</fnrender>
-	<fnrender columnIndex="4">
-		return (row['firstName']  + " " + row['lastName']);
+	<fnrender columnIndex="7">
+		return (row['firstName@fullName']  + " " + row['lastName']);
 	</fnrender>
 	
 	<actionHTML>
@@ -248,9 +252,9 @@
     <%}%>
 	<%	if(affiliateIndex == null || StringUtils.isEmpty(affiliateIndex)) { %>
 	    <alepo-core:button id="add-button" languageKey="IMPORT_SYSTEM_USERS" onClick="openImportUsersPopup();"/>
-		<%}%>
-		
-		
+	<%}%>
+	<input id="oTableAgentDetails_delete-button" class="delete-button btn btn-primary" type="button" value="<liferay-ui:message key="DELETE_AGENT_DETAILS"/>" 
+	onclick="javascript:confirmDelRecords('delmultiple','<%=deleteURL.toString()%>',oTableAgentDetails,'#oTableAgentDetails-list','','json');" style="display: none;">
 	</actionHTML>
 	
 </alepo-datatable:datatable>	
