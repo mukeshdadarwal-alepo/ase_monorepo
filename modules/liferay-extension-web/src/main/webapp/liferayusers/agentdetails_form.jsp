@@ -274,34 +274,6 @@
 				</div>
 			</div>
 			<% } %>
-			<div class="col-md-6 pb-2 myaccount">
-				<%
-                    List<PasswordPolicy> passwordPolicies = PasswordPolicyLocalServiceUtil.getPasswordPolicies(0,PasswordPolicyLocalServiceUtil.getPasswordPoliciesCount());			
-                %>
-				<div class="row">
-					<label>
-                        <alepo-core:message key="SYSUSERPASSWORDPOLICY" />
-                    </label>
-				</div>
-				<div class="row">
-					<select  id="systemUserPasswordPolicy" name="<portlet:namespace/>passwordPolicy" class="" >
-                           <%for (PasswordPolicy policy : passwordPolicies) {				
-                              String selected = "";
-                              if(createUser){
-                              	if(policy.isDefaultPolicy()){
-                              		selected = "selected=selected";
-                              	}
-                              }else{
-                              	if(PasswordPolicyRelLocalServiceUtil.hasPasswordPolicyRel(policy.getPasswordPolicyId(),User.class.getName(),selectedUser.getUserId())){
-                              		selected = "selected=selected";
-                              	}				
-                              }			
-                              %>
-                           <option <%=selected %> value="<%=policy.getPrimaryKey() %>"><%=policy.getName() %></option>
-                           <%} %>
-                        </select>
-				</div>
-			</div>
 			<div class="col-md-6 pb-2 myaccount departments">
 				<%			
                         PortletURL portletURLGroup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
