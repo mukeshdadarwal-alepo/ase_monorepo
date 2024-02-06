@@ -1,6 +1,19 @@
+<%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="com.alepo.se.crm.inventory.model.InventoryType"%>
+<%@page import="com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.util.ParamUtil"%>
+<%@page import="com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.inventory.service.SalesOrderLocalServiceUtil"%>
+<%@page import="java.util.Arrays"%>
+<%@page import="java.util.ArrayList"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.inventory.model.SalesOrderDetail"%>
+<%@page import="java.util.List"%>
 <%@page import="java.text.DecimalFormat"%>
-    <%@page import="com.alepo.se.crm.inventory.exception.NoSuchSalesOrderException"%>
-        <%@page import="java.text.NumberFormat"%>
+<%@page import="com.alepo.se.crm.inventory.exception.NoSuchSalesOrderException"%>
+<%@page import="java.text.NumberFormat"%>
+<%@page import="com.alepo.se.taglib.util.LiferayExtensionHelper"%>
+
             <%
 
 	Long orderIndex=0L;
@@ -344,7 +357,7 @@
                                             Amount Paid:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <span><%=currencyName%></span>><input class="textbox number width-80" type="text" name="CashGiven" id="CashGiven" value="<%=nFormat.format(orderTotal) %>">
+                                            <span><%=currencyName%></span>><input class="textbox form-control disp-inline number width-80" type="text" name="CashGiven" id="CashGiven" value="<%=nFormat.format(orderTotal) %>">
                                             <input class="textbox" type="hidden" name="CashReturn" id="CashReturn" value="0">
                                             <input class="textbox" type="hidden" name="total" id="total" value="<%=orderTotal %>">
 
@@ -373,7 +386,7 @@
                                             Amount Paid:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <span><%=currencyName%></span><input class="textbox width-80 number" type="text" name="ChequeAmount" id="ChequeAmount" value="0">
+                                            <span><%=currencyName%></span><input class="textbox form-control disp-inline width-80 number" type="text" name="ChequeAmount" id="ChequeAmount" value="0">
                                         </div>
                                     </div>
                                     <div class="row">
@@ -381,7 +394,7 @@
                                             Cheque Number:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <div id="ChequeNumberDiv"><input class="textbox width-80 number" type="text" name="ChequeNumber" id="ChequeNumber"></div>
+                                            <div id="ChequeNumberDiv"><input class="textbox form-control disp-inline width-80 number" type="text" name="ChequeNumber" id="ChequeNumber"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -397,7 +410,7 @@
                                             Amount Paid:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <span><%=currencyName%></span><input class="textbox  width-80 number" type="text" name="CreditAmount" id="CreditAmount" value="0">
+                                            <span><%=currencyName%></span><input class="textbox form-control disp-inline  width-80 number" type="text" name="CreditAmount" id="CreditAmount" value="0">
                                         </div>
                                     </div>
                                     <div class="row">
@@ -405,7 +418,7 @@
                                             Card Number (last 4 digits):
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <div id="CreditNumberDiv"><input class="textbox width-80 number" type="text" name="CreditNumber" id="CreditNumber"></div>
+                                            <div id="CreditNumberDiv"><input class="textbox form-control width-80 number" type="text" name="CreditNumber" id="CreditNumber"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -421,7 +434,7 @@
                                             Amount Paid:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <span><%=currencyName%></span><input class="textbox width-80 number" type="text" name="DebitAmount" id="DebitAmount" value="0">
+                                            <span><%=currencyName%></span><input class="textbox form-control disp-inline width-80 number" type="text" name="DebitAmount" id="DebitAmount" value="0">
                                         </div>
                                     </div>
                                     <div class="row">
@@ -429,7 +442,7 @@
                                             Card Number (last 4 digits):
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <div id="DebitNumberDiv"><input class="textbox width-80 number" type="text" name="DebitNumber" id="DebitNumber"></div>
+                                            <div id="DebitNumberDiv"><input class="textbox form-control width-80 number" type="text" name="DebitNumber" id="DebitNumber"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -443,7 +456,7 @@
                             </div>
                             <div class='row'>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'>Customer Name</div>
-                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap'><input class="textbox" type="text" name="customerName" id="customerName"> </div>
+                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap'><input class="textbox form-control" type="text" name="customerName" id="customerName"> </div>
                             </div>
                             <div class='row'>
                                 <div class='col-lg-12 col-md-12 col-xs-12 nowrap'></div>
@@ -451,7 +464,7 @@
                             <div class='row'>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'>Mobile Number / MSISDN</div>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap'>
-                                    <%		
+                                    <%
 						for (SalesOrderDetail salesOrderDetail : orderDetailList) {
 							String inventoriesType = salesOrderDetail.getInventoryTypeName() ;
 							isMandatory = mandatoryInventoryList.contains(inventoriesType);
@@ -460,7 +473,7 @@
 							}
 						}%>
                                         <input type="hidden" id="isMSISDNMandatory" value="<%=isMandatory%>">
-                                        <input class="textbox <%= isMandatory ? " required " : " " %>" type="text" name="mobileNo" id="mobileNo"></div>
+                                        <input class="textbox form-control <%= isMandatory ? " required " : " " %>" type="text" name="mobileNo" id="mobileNo"></div>
                             </div>
                             <div class='row'>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'>Remark</div>
@@ -473,10 +486,10 @@
                         <div class="panel-footer">
                             <div class="row nowrap ">
                                 <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                    <button class="btn btn-outline-primary" onclick="return goBackToCart();"><span class="mx-5">< Back</span></button>
+                                    <button class="btn btn-outline-primary" onclick="return goBackToCart();"><span class="">< Back</span></button>
                                 </div>
                                 <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                    <button class="btn btn-outline-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class="mx-4">Make Payment</span></button>
+                                    <button class="btn btn-outline-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class="">Make Payment</span></button>
                                 </div>
                             </div>
                         </div>

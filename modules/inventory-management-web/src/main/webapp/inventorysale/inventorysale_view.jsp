@@ -73,11 +73,8 @@ try{
 		</div>
 </form>	
 
-                    <%}catch(Exception e){
-
-%>    
- <div class="alert alert-danger fade in alert-dismissable">
-	    <a href="#" class="close" data-dismiss="alert" aria-label="close" title="close">×</a>
+<%}catch(Exception e){%>    
+ <div class="alert alert-danger">
 	    Only affiliate can perform the inventory sale.
-	</div>
+</div>
                         <%} %>

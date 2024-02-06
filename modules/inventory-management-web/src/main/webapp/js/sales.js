@@ -230,8 +230,6 @@ function placeOrder(){
 			salesOrderDetailIndexArray.push(salesOrderDetailElementArr[i].value);
 			serialNumberArray.push(serialNumberElementArr[i].value);
 	}
-	 
-	console.log(orderIndex,salesOrderDetailIndexArray,serialNumberArray,paymentMethodObj);
 	var ele=$('#makepaymentbtn');
 	$.ajax({
 		type: "POST",
