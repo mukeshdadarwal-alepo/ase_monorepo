@@ -1,4 +1,3 @@
-<%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%@ include file="../init.jsp"%>
 
 <%
@@ -48,9 +47,7 @@
 	jQuery.validator.addClassRules("documentFile", {
 		documentFile: true
 	});
-	
-	populateDocumentEdit($("#affiliateDocument"));
-	$("#affiliateDocument").val('<%=document.getDocument()%>');
+		
  }); 
  
  function onSuccessExecute(data){		
@@ -59,13 +56,13 @@
 	}
   
  function resetEditForm(){
-	$("#alepo-userdocuments-editfm").resetForm();
-	populateDocumentEdit($("[name=_<%= pName %>_documentType]",$("#alepo-userdocuments-editfm")));
-	$("[name=_<%= pName %>_document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
- }
+		$("#alepo-userdocuments-editfm").resetForm();
+		populateDocumentEdit($("[name=<portlet:namespace/>documentType]",$("#alepo-userdocuments-editfm")));
+		$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
+	 }
  function populateDocumentEdit(field){
 	var val = $(field).val();
-	var attrVal = $("option[value="+val+"]",$(field)).attr("systemKey");
+	var attrVal = $("option[value='"+val+"']",$(field)).attr("systemKey");
 	$("#affiliateDocument option").each(function() {
 	    $(this).remove();
 	});
@@ -95,7 +92,7 @@
 
 function verificationStatus(obj){
 if(obj=="Pending"){
-$("[name=_<%= pName %>_verifiedBy]",$("#alepo-userdocuments-editfm")).val('<%=document.getVerifiedBy()%>');
+$("#verifiedBy1").val('<%=document.getVerifiedBy()%>');
 $('#verifiedBy1').hide();
 }else{
 var verified = '<%=document.getVerifiedBy() %>';
@@ -103,7 +100,7 @@ var verified = '<%=document.getVerifiedBy() %>';
 	{	
 		verified = '<%=user.getScreenName() %>';
 	}
-$("[name=_<%= pName %>_verifiedBy]",$("#alepo-userdocuments-editfm")).val(verified);
+$("#verifiedBy1").val(verified);
 $('#verifiedBy1').show();
 }
 }
@@ -111,7 +108,7 @@ $('#verifiedBy1').show();
 </script>
 
 <div class="container-fluid">
-<form id="alepo-userdocuments-editfm" class="crudform" name="_<%= pName %>_fm" action="<%= actionURL %>" method="POST">
+<form id="alepo-userdocuments-editfm" class="crudform" name="_<%= pName %>_fm"  action="<%= actionURL %>" method="POST">
 	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="USERDOCUMENTS_UPLOAD"/></h4>
 		<div class="taglib-search-iterator row px-4">
 			<alepo-core:div class="col-md-6 pb-2">	
@@ -122,7 +119,7 @@ $('#verifiedBy1').show();
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="affiliateDocumentType"/></label>
 									</alepo-core:div>
 									<alepo-core:div class="row">
-										<alepo-core:select name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocumentEdit(this)">
+										<select  name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocumentEdit(this)">										
 											<option value=""><liferay-ui:message key="SELECT"/></option>
 											<%
 											String documentType = GetterUtil.getString(document.getDocumentType());
@@ -136,7 +133,7 @@ $('#verifiedBy1').show();
 											<%	}
 											}
 											%>
-										</alepo-core:select>
+										</select>
 									</alepo-core:div>
 							</alepo-core:div>					
 							<alepo-core:div class="col-md-6 pb-2">	
@@ -149,9 +146,9 @@ $('#verifiedBy1').show();
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="affiliateDocument"/></label>
 									</alepo-core:div>
 									<alepo-core:div class="row">
-										<alepo-core:select name="_<%= pName %>_document"  id="document">
+										<select class="alepo-customtag-element" name="_<%= pName %>_document"  id="affiliateDocument">
 											<option value=""><liferay-ui:message key="SELECT"/></option>										
-										</alepo-core:select>
+										</select>
 									</alepo-core:div>
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2">					
@@ -173,7 +170,7 @@ $('#verifiedBy1').show();
 									<%
 										if(updateViewStatusFlag) {	%>
 									<alepo-core:div class="row">
-										<alepo-core:select name="_<%= pName %>_verificationStatus"  id="verificationStatus1" onchange="verificationStatus(this.value)">
+										<select class="alepo-customtag-element" name="_<%= pName %>_verificationStatus"  id="verificationStatus1" onchange="verificationStatus(this.value)">
 											<%
 											String varificationStatus = GetterUtil.getString(document.getVerificationStatus());
 											if(userDocumentsVerificationStatus!=null){
@@ -185,7 +182,7 @@ $('#verifiedBy1').show();
 											<%	}
 											}
 											%>
-										</alepo-core:select>
+										</select>
 									</alepo-core:div>
 									<%	} else  { %>
 									<alepo-core:div class="row">
