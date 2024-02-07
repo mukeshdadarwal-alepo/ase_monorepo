@@ -1,15 +1,11 @@
-
-
-
-
 <%@include file="../../../init.jsp"%>
 <%@include file="banktypes.js.jsp" %>
+<%@page import="com.alepo.se.crm.reseller.model.*"%>
+<%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.billing.model.UserAccumulateDays"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
 
-<style>
-.alepo-block table{
-	font: 11px "Open Sans",sans-serif
-}
-</style>
+
 <%
 	String identifierName=(String)request.getParameter("identifierName");
 	String identifierVal=(String)request.getParameter("identifierVal");
@@ -71,18 +67,16 @@
 			  table.bt.bankCategory,
 			  table.bi.balance,
 			  table.bi.creditLimit,
-			  table.bi.accumulatedusage,
+			  table.bi.accumulatedUsage,
 			  [d]table.bi.validityDate,
 			  table.bi.isUnlimitedBank,
 			  table.bt.isExternalBank,
 			  Adjust"
 	pushVariables = "appFilter=table.bi.crmSystemId:${subscriber.subscriberIndex}"
 	queryId="VANILLABANKINSTANCES.LIST"
-    languageKeyPrefix=""
+    languageKeyPrefix="AirTime_Allowances"
     entityClass="<%=BankInstances.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
     hidddenColumnsIndex="0,1,3,8,9"
 	addVisible="false"
 	deleteVisible="false">
@@ -144,9 +138,7 @@
  queryId="GETAFFILIATEALLOWANCES.LIST"
  languageKeyPrefix="AFFILIATEALLOWANCES"
  entityClass="<%=AffiliateAllowances.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
+ processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
  hidddenColumnsIndex="0,2,5,6,7"
  addVisible="false"
  deleteVisible="false">
