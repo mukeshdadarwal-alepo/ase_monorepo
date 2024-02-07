@@ -3,14 +3,17 @@
 <%@ include file="../init.jsp"%>
 <%
 long timeStamp=new Date().getTime();
+	String inventoryRepositoryTableIdentifier = request.getParameter("inventoryTableIdentifier");
 	PortletURL tab1Url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	tab1Url.setParameter("CMD","quantityBased");
 	tab1Url.setParameter("mvcPath","/inventoryrepository/quantityBasedTransfer.jsp");
+	tab1Url.setParameter("inventoryTableIdentifier",inventoryRepositoryTableIdentifier);
 	tab1Url.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL tab2Url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	tab2Url.setParameter("CMD","fileBased");
 	tab2Url.setParameter("mvcPath","/inventoryrepository/inventorybulktransfer_form.jsp");
+	tab2Url.setParameter("inventoryTableIdentifier",inventoryRepositoryTableIdentifier);
 	tab2Url.setWindowState(LiferayWindowState.POP_UP); 
 %>
 

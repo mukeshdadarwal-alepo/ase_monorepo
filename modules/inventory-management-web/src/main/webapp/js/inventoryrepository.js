@@ -136,15 +136,27 @@ function checkAllInventory(obj)
 		checkDeleteAllInventory();
 }
 
-function checkDeleteAllInventory() {
+function checkDeleteAllInventory(statusMap) {
 	
 		var items = document.getElementsByName("deleteItem");
-		checkedCount=0;
-		var inventoryStatus = $("#status").val();
-		
-		for (i=0; i< items.length; i++){
+		let checkedCount=0;
+		let checkedItem='',inventoryStatus='';
+
+
+		for (let i=0; i< items.length; i++){
 	        if(items[i].checked)
 	        {
+				checkedItem=items[i];
+				let checkedItemValuesMap = checkedItem.value.split("-");
+				let temp='';
+				if(checkedItemValuesMap.length > 3){
+					temp= checkedItemValuesMap[1]+'-'+checkedItemValuesMap[2];
+					if(statusMap[temp]){
+						inventoryStatus = statusMap[temp];
+					}
+				}else{
+					inventoryStatus = statusMap[checkedItemValuesMap[1]];
+				}
 	            checkedCount += 1;
 	        }
 		}
@@ -166,18 +178,18 @@ function checkDeleteAllInventory() {
        	}
 		return false;
 	}
-function checkAllRevInventory() {
+function checkAllRevInventory(statusMap) {
 		var items = document.getElementsByName("deleteItem");
 		
 		size = items.length;
-		console.log("this is the size of checklist",size);
+
 		if(size == getCheckedCountInventory()) {  
 			document.getElementsByName("check")[0].checked = true;
 			
 		} else {
 			document.getElementsByName("check")[0].checked = false;
 		}
-		checkDeleteAllInventory();
+		checkDeleteAllInventory(statusMap);
 	}
 	function getCheckedCountInventory() {
 		var items = document.getElementsByName("deleteItem");

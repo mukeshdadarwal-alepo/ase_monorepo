@@ -15,6 +15,7 @@
 
 <%
 	Log logger=LogFactoryUtil.getLog("inventorybulktransfer_form.jsp");
+	String inventoryRepositoryTableIdentifier = request.getParameter("inventoryTableIdentifier");
 	String pName = "importutility_WAR_importexport";
     long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
 	PortletURL templateURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
@@ -62,7 +63,7 @@
 		$('#alepo-bulkinventorytransfer-fm').ajaxForm({
 			dataType: 'json',
 			beforeSubmit: function(){
-				$('.response').remove();
+				parent.window.jQuery(".response").remove();
 				$(".downloadlink").remove();
 				if($('#alepo-bulkinventorytransfer-fm').valid()){
 					$('#processing').addClass('processing');
@@ -94,10 +95,10 @@
 	    			}
 	    			msgString+='</span>';
 	    			
-	                $("#alepo-list").before(msgString);
-					oTable.draw(true);
+	                parent.window.jQuery(".alepo-list-header").before(msgString);
+					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
-					$('.response').fadeOut(10000);
+					parent.window.jQuery(".response").fadeOut(10000);
 				}else{
 					$('#processing').removeClass('processing');
 	    			var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
@@ -105,10 +106,10 @@
 	    				msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.pdfFile+'\')">Download Stock Transfer Note</a>)';
 	    			}
 	    			msgString+='</span>';
-	                $("#alepo-list").before(msgString);
-					oTable.draw(true);
+	                parent.window.jQuery(".alepo-list-header").before(msgString);
+					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
-					$('.response').fadeOut(10000);
+					parent.window.jQuery(".response").fadeOut(10000);
 				}
 		    	
 			},
@@ -116,10 +117,10 @@
 			{
 				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
 				msgString+='</span>';
-				$("#alepo-list").before(msgString);
-				oTable.draw(true);
+				parent.window.jQuery(".alepo-list-header").before(msgString);
+				parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 				$('.cancel').click();
-				$('.response').fadeOut(10000);
+				parent.window.jQuery(".response").fadeOut(10000);
 				
 			}
 		});
@@ -183,7 +184,7 @@
                 <div class="taglib-search-iterator row px-4">
                   
                     <alepo-core:div class="d-flex justify-content-center col-md-12 py-4">
-                            <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label> <input type="file" accept="txt" id="myFile" name="<portlet:namespace/>dataFile" class="documentFile pl-4 required"/>
+                            <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label> <input type="file" accept="text/plain" id="myFile" name="<portlet:namespace/>dataFile" class="documentFile pl-4 required"/>
                             <a href="#" id="viewTemplate" onclick="return showTemplate();">View Template</a>
                        
 
