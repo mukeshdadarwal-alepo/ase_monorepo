@@ -7,7 +7,8 @@ Export-Package: \
 	com.alepo.se.crm.subscriber.activity.*,\
 	com.alepo.statemachine,\
 	com.alepo.statemachine.activities,\
-	com.alepo.statemachine.configurations
+	com.alepo.statemachine.configurations,\
+    com.alepo.se.crm.subscriber.activity.processor.inventory
 DynamicImport-Package: *
 -liferay-aggregate-resource-bundles:\
 	com.alepo.se.language

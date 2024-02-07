@@ -100,7 +100,7 @@ public class InventoryTransferFacade
         logger_.debug(" transferFrom :" + transferFrom + "\n transferTo :" + transferTo + "\n issuedBy :" + issuedBy + "\n comment :" + comment
                 + "\n inventoryIndexArray " + Arrays.toString(inventoryIndexArray));
         long noteIndex = ctx.containsKey("noteIndex")
-                ? Long.parseLong(ctx.getStringValue("noteIndex"))
+                ? (Long) ctx.getValue("noteIndex")
                 : CounterLocalServiceUtil.increment(StockTransferNotes.class.getName());
         ctx.setValue("noteIndex", noteIndex);
         statusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "InventoryStatus");
