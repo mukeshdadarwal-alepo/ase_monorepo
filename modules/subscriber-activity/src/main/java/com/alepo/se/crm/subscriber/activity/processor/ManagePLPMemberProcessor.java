@@ -93,7 +93,7 @@ public class ManagePLPMemberProcessor extends RequestProcessorAbstract
     {
         try
         {
-            PLPMembers member = (PLPMembers) UIHelper.getObjectByType(ctx.getKeyparamMap(), PLPMembers.class);
+            PLPMembers member = (PLPMembers) UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(PLPMembers.class));
             PLPMembersLocalServiceUtil.updatePLPMembers(member);
         }
         catch (Exception ex)
@@ -107,7 +107,7 @@ public class ManagePLPMemberProcessor extends RequestProcessorAbstract
     {
         try
         {
-            PLPMembers member = (PLPMembers) UIHelper.getObjectByType(ctx.getKeyparamMap(), PLPMembers.class);
+            PLPMembers member = (PLPMembers) UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(PLPMembers.class));
             PLPMembersLocalServiceUtil.deletePLPMembers(member);
         }
         catch (Exception ex)

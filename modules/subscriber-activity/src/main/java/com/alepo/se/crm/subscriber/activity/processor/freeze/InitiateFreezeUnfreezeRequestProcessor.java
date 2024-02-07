@@ -196,14 +196,14 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
         FreezeRequests requestImplObj = null;
         try
         {
-            entityImplObj = (FreezeRequests) UIHelper.getObjectByType(ctx.getKeyparamMap(), FreezeRequests.class);
+            entityImplObj = (FreezeRequests) UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(FreezeRequests.class));
             entityImplObj.setFreezeRequestIndex(CounterLocalServiceUtil.increment(FreezeRequests.class.getName()));
             entityImplObj.setFreezeRequestDate(new Date());
             entityImplObj.setStatus(PENDING);
             requestImplObj = FreezeRequestsLocalServiceUtil.addFreezeRequests(entityImplObj);
             logger.info("Freeze request created done.");
         }
-        catch (IllegalArgumentException | IllegalAccessException | InvocationTargetException | SystemException e)
+        catch (IllegalArgumentException | IllegalAccessException | InvocationTargetException | SystemException | ClassNotFoundException e)
         {
             logger.error(e.getCause());
             throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
