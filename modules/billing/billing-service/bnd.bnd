@@ -11,6 +11,7 @@ Export-Package:\
 Import-Package:\
 	!org.aspectj.runtime.internal,\
 	!com.bea.jvm,\
+	com.alepo.se.administrator.utils*,\
 	\
 	!groovyjarjarantlr
 	*

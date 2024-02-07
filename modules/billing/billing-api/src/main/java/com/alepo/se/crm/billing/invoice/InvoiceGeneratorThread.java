@@ -2,13 +2,14 @@ package com.alepo.se.crm.billing.invoice;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
+import com.alepo.se.crm.billing.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -136,10 +137,17 @@ public class InvoiceGeneratorThread extends Thread
         queryStr = queryStr.replace("[startIndex]", Long.toString(this.startIndex));
         queryStr = queryStr.replace("[endIndex]", Long.toString(this.endIndex));
         Map<String, Class<?>> classMap = new HashMap<String, Class<?>>();
-        classMap.put("bills", Bills.class);
+        try
+        {
+            classMap.put("bills", UIHelper.returnEntityIMPL(Bills.class));
+        }
+        catch (ClassNotFoundException e)
+        {
+            e.printStackTrace();
+        }
         String[] billsFilter = new String[]{};
         logger.fatal("Executing Query  : " + queryStr);
-        List<Bills> billList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, billsFilter, classMap, null);
+        List<Bills> billList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, billsFilter, classMap, null, 0, 9999);
         return billList;
     }
 
