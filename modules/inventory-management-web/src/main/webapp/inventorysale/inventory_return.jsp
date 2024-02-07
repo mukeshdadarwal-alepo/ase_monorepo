@@ -113,12 +113,12 @@ try{
 			<div id="returnOrderSummary" class="col-lg-4 col-md-4 col-xs-4">
 				<div class="panel cart">
 					<div  class="panel-title">
-						Order Summary
+						<liferay-ui:message key="ORDER_SUMMARY" />
 					</div>
 					<div  class="panel-body " >
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Order Number :
+								<liferay-ui:message key="ORDER_NUMBER" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${dispatchOrder.dispatchOrderIndex}
@@ -126,7 +126,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Order Date :
+								<liferay-ui:message key="ORDER_DATE" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${dispatchOrder.dispatchDate}
@@ -134,7 +134,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Customer Name :
+								<liferay-ui:message key="CUSTOMER_NAME" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${dispatchOrder.customerName}
@@ -142,7 +142,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Mobile Number :
+								<liferay-ui:message key="MOBILE_NUMBER" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${dispatchOrder.customerMobile}
@@ -150,7 +150,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Order Processed By :
+								<liferay-ui:message key="ORDER_PROCESSED_BY" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								${screenName}
@@ -158,7 +158,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Total Tax :
+								<liferay-ui:message key="TOTAL_TAX" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								<alepo-core:span currencyFormat="true" >${dispatchOrder.taxTotal}</alepo-core:span>
@@ -166,7 +166,7 @@ try{
 						</div>
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Total Discount :
+								<liferay-ui:message key="TOTAL_DISCOUNT" />
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 							<alepo-core:span currencyFormat="true" >${dispatchOrder.discountTotal}</alepo-core:span>
@@ -176,7 +176,7 @@ try{
 					<div  class="panel-footer">
 						<div class="row nowrap">
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap text-right">
-								Total Amount :
+								<liferay-ui:message key="TOTAL_AMOUNT" /> :
 							</div>
 							<div class="col-lg-6 col-md-6 col-xs-6 nowrap ">
 								<alepo-core:span currencyFormat="true" >${dispatchOrder.totalPayable}</alepo-core:span>
@@ -189,7 +189,7 @@ try{
 			<div id="returnOrderDetail" class="col-lg-4 col-md-4 col-xs-4">
 					<div class="panel cart" >
 						<div  class="panel-title">
-							Order Detail
+							<liferay-ui:message key="ORDER_DETAIL" />
 						</div>
 						<div  class="panel-body" style="padding-top: 0;">								
 								<c:forEach items="${returnDetailList}" var="returnItem">
@@ -201,7 +201,7 @@ try{
 														<p style="font-weight:bold">${returnItem.inventoryType.inventoryTypeName}</p >
 													</div>
 													<div  style="float:left;width: 30%;padding: 10px;" class="col-lg-6 col-md-6 col-xs-6 nowrap">						
-														<p> Sr. No. : <label>${returnItem.dispatchOrderDetail.serialNumber} </label></p >
+														<p><liferay-ui:message key="SR_NO" /> :<label>${returnItem.dispatchOrderDetail.serialNumber} </label></p >
 													</div>
 													<div  style="float:left; width: 10%" class="col-lg-2 col-md-2 col-xs-2 nowrap">
 														<label class="container">
@@ -218,13 +218,13 @@ try{
 												</div>
 												<div class="row nowrap ">
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap">
-														Price : 
+														<liferay-ui:message key="PRICE" /> : 
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap text-right">
 														<alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.cost}</alepo-core:span>
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap">
-														Discount : 
+														<liferay-ui:message key="DISCOUNT" /> : 
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap text-right">
 														<alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.discountTotal}</alepo-core:span>				
@@ -233,13 +233,13 @@ try{
 												</div>
 												<div class="row nowrap ">
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap">
-														Tax : 
+														<liferay-ui:message key="TAX" /> : 
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap text-right">
 														<alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.taxTotal}</alepo-core:span>				
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap">
-														Total : 
+														<liferay-ui:message key="TOTAL" /> : 
 													</div>
 													<div class="col-lg-3 col-md-3 col-xs-3 nowrap text-right">
 														<alepo-core:span currencyFormat="true" >${returnItem.dispatchOrderDetail.itemTotal}</alepo-core:span>				
@@ -248,10 +248,10 @@ try{
 												<hr style="margin-bottom: 0px;">
 												<div class="row nowrap ">
 													<div class="col-lg-4 col-md-4 col-xs-4 nowrap">
-														<label>Reason :</label> 	 
+														<label><liferay-ui:message key="REASON" /> :</label> 	 
 													</div>
 													<div class="col-lg-8 col-md-8 col-xs-8 nowrap">
-														<label>Remark :</label> 				
+														<label><liferay-ui:message key="REMARK" /> :</label> 				
 													</div>
 												</div>
 												
@@ -289,6 +289,6 @@ try{
 
 <%}catch(Exception e){%>
     <div class="alert alert-danger">
-	    Only affiliate can perform the inventory sale.
+	    <liferay-ui:message key="ONLY_AFFILIATE_CAN_PERFORM_INVENTORY_SALE" />
 	</div>
 <%} %>

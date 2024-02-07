@@ -108,14 +108,14 @@ renderURL.setParameter("CMD", "view");
                         <div class="form-group">
                             <div class="row px-4">
                                 <div class="col-md-4">
-                                    <label for="table.a.subscriberId">Serial Number</label>
+                                    <label for="table.a.subscriberId"><liferay-ui:message key="SERIAL_NUMBER" /></label>
                                     <br>
                                     <div class="form-group search-field-group input-group ">
                                         <input type="text" value="" id="serialNumber" />
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <label for="table.a.SubscriptionIdentifier">Tags</label>
+                                    <label for="table.a.SubscriptionIdentifier"><liferay-ui:message key="TAGS" /></label>
                                     <br>
                                     <input type="text" list="tags" name="tags" id="searchTags">
                                     <datalist id="tags">
@@ -128,7 +128,7 @@ renderURL.setParameter("CMD", "view");
 								</datalist>
                                 </div>
                                 <div class="col-md-4">
-                                    <label for="table.a.SubscriptionType">Inventory Type</label>
+                                    <label for="table.a.SubscriptionType"><liferay-ui:message key="INVENTORY_TYPE" /></label>
                                     <br>
                                     <input type="text" list="inventoryType" name="inventoryTypes" id="inventoryTypeID">
                                     <datalist id="inventoryType">
