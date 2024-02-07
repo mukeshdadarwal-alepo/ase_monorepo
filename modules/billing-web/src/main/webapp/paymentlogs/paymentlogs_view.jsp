@@ -297,10 +297,10 @@
 	beforecallbackfunction="pushFunctionPaymentsLogs"
 	dataColumnToAddDefaultDateSerach="table.paymentLogs.createDate"
 	aaSorting="[[1,'desc']]">
-	<searchColumnCriterias columnName='table.Payments.paymentMethod'>
+	<searchColumnCriterias columnName="table.Payments.paymentMethod">        
 	</searchColumnCriterias>
-	<searchColumnValues columnName='table.Payments.paymentMethod'>
-         <%= SearchCriteriasHelper.getCriteriaByMap(paymentMethodMap, true)%>
+	<searchColumnValues columnName="table.Payments.paymentMethod">
+        <%= SearchCriteriasHelper.getCriteriaByMap(paymentMethodMap, true)%>
 	</searchColumnValues>
 	
 	<fnrender columnIndex="25">
