@@ -1,36 +1,20 @@
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.subscriber.service.*"%>
+<%@page import="com.alepo.se.crm.reseller.service.*"%>
+<%@page import="com.alepo.se.crm.reseller.model.*"%>
+<%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState"%>
+<%@page import="com.alepo.se.crm.billing.service.*"%>
+<%@page import="com.alepo.se.taglib.util.*"%>
+<%@page import="com.alepo.se.utils.user.UserObjectThreadLocal"%>
+<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
 
 
 <%
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_ase5231");
 	boolean isAffiliate = GetterUtil.getBoolean(ParamUtil.get(request, "isAffiliate", "false"), false);
 	boolean associateAffiliateWithPlan = GetterUtil.getBoolean(ParamUtil.get(request, "associateAffiliateWithPlan", "false"), false);
 
-	String userIndex = (String) request.getParameter("recId");
+	String userIndex =(String) request.getParameter("recId");
 	Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	SubscriberDetail userDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userIndex));
 	long productIndex = users.getProductIndex();
@@ -124,24 +108,24 @@
 	actionURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL currencyExchangeRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
+	currencyExchangeRateURL.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	currencyExchangeRateURL.setParameter("CMD", "convertCurrency");
 		
 	PortletURL newManualRenewURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	setParameter("mvcPath", "/360customerview/view.jsp");
+	newManualRenewURL.setParameter("mvcPath", "/360customerview/view.jsp");
 	newManualRenewURL.setParameter("subscriberId", userId);
 	newManualRenewURL.setParameter("CMD", "manualRenew");
 	newManualRenewURL.setParameter("operationComment", "Auto renew after post payment.");
 	
 	PortletURL newChangePlanURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	setParameter("mvcPath", "/changeproductnow/changeproductnow_form.jsp");
+	newChangePlanURL.setParameter("mvcPath", "/changeproductnow/changeproductnow_form.jsp");
 	newChangePlanURL.setParameter("subscriberIndex", userIndex);	
 	newChangePlanURL.setParameter("productIndex", String.valueOf(users.getProductIndex()));
 	newChangePlanURL.setParameter("CMD", "changeproductnow");
 	newChangePlanURL.setWindowState(LiferayWindowState.POP_UP);
 
 	PortletURL paymentPromotionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
+	paymentPromotionURL.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	paymentPromotionURL.setParameter("CMD", "getPaymentPromotion");
 	paymentPromotionURL.setParameter("paymentMethod", "PAYMENTMETHOD");
 	paymentPromotionURL.setParameter("transactionType", "TRANSACTIONTYPE");
