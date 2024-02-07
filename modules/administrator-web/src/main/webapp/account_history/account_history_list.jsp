@@ -143,6 +143,8 @@ function userFilter(formId, data){
 	dateRangeRestriction="table.OPERATIONSHISTORY.eventdate:10"
 	beforecallbackfunction="userFilter"
 	aaSorting="<%=aaSortingIndex %>" >
+	<searchColumnCriterias columnName="table.OPERATIONSHISTORY.operationsEventIndex">        
+	</searchColumnCriterias>
 	<searchColumnValues columnName="table.OPERATIONSHISTORY.operationsEventIndex">
           <%=SearchCriteriasHelper.getCriteriaByMap(operationEventMap, true)%>
 	 </searchColumnValues>
