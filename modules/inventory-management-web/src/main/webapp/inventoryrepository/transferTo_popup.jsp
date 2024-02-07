@@ -23,7 +23,7 @@
                 }
 			}
 	
-			String className = "com.alepo.product.ase.processor.AffiliateHierarchyCollaborator";
+			String className = "com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator";
 			if (allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy)
             {                
                 appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchChildAndSiblings@"+affiliateIndex+"&false:customFilter$in");        
