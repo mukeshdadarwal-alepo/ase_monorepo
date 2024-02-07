@@ -13,6 +13,7 @@ import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -20,7 +21,8 @@ import org.apache.commons.lang.StringUtils;
  * and processes the input request.
  * 
  */
-public class SystemConfigValidateProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class SystemConfigValidateProcessor extends RequestProcessorAbstract
 {
 
     /** The entity class. */
