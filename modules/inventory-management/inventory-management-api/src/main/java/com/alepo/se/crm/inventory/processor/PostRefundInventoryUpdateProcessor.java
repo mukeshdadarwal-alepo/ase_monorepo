@@ -51,7 +51,7 @@ public class PostRefundInventoryUpdateProcessor extends RequestProcessorAbstract
                 Affiliates affiliates = AffiliatesLocalServiceUtil.getAffiliates(LiferayExtensionHelper.getLoggedInAffiliateIndex());
                 affiliateName = affiliates.getAffiliateName();
             }
-            String[] dispatchItemIndexArray = GetterUtil.getString(ctx.getValue("dispatchItemIndexArray").toString()).split(",");
+            String[] dispatchItemIndexArray = GetterUtil.getString(ctx.getValue("dispatchItemIndexArray[]").toString()).split(",");
             for (int index = 0; index < dispatchItemIndexArray.length; index++)
             {
                 DispatchOrderDetail dispatchOrderDetail = DispatchOrderDetailLocalServiceUtil
