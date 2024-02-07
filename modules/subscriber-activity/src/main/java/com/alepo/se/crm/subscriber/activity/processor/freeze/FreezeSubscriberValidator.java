@@ -29,6 +29,7 @@ import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang.time.DateUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -46,6 +47,7 @@ import org.apache.commons.lang.time.DateUtils;
  * @author KailasChougule
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class FreezeSubscriberValidator extends RequestProcessorAbstract
 {
 
