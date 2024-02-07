@@ -11,6 +11,7 @@ Export-Package:\
 Import-Package:\
 	!org.aspectj.runtime.internal,\
 	com.alepo.se.administrator.utils*,\
+	com.alepo.se.administrator.utils*,\
     com.alepo.se.crm.subscriber.activity.processor.inventory,\
 	!com.bea.jvm,\
 	*
