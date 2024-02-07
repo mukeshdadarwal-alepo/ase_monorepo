@@ -62,15 +62,7 @@
 	bulkTransfer.setParameter("CMD", "bulkTransfer");
 	bulkTransfer.setParameter("affiliateIndex", String.valueOf(recordId));
 	
-	PortletURL postPaymentURL= PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagementweb", plidVal ,PortletRequest.RENDER_PHASE);
-	postPaymentURL.setParameter("mvcPath", "/postpayment/postpayment_form.jsp");
-	postPaymentURL.setParameter("CMD", "form"); 
-	postPaymentURL.setWindowState(LiferayWindowState.POP_UP);
-	postPaymentURL.setParameter("recId", String.valueOf(subscriber.getSubscriberIndex()));
-	postPaymentURL.setParameter("userId",subscriber.getSubscriberId());
-	postPaymentURL.setParameter("userType","1");
-	postPaymentURL.setParameter("isAffiliate","true");
-	postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithPlan);
+	
 	
 	PortletURL	updateAccountStatusRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	if(recordId == 0L){
@@ -350,7 +342,18 @@
 		 }
 	}
 </script>
+<%
+PortletURL postPaymentURL= PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagementweb", plidVal ,PortletRequest.RENDER_PHASE);
+postPaymentURL.setParameter("mvcPath", "/postpayment/postpayment_form.jsp");
+postPaymentURL.setParameter("CMD", "form"); 
+postPaymentURL.setWindowState(LiferayWindowState.POP_UP);
+postPaymentURL.setParameter("recId", String.valueOf(subscriber.getSubscriberIndex()));
+postPaymentURL.setParameter("userId",subscriber.getSubscriberId());
+postPaymentURL.setParameter("userType","1");
+postPaymentURL.setParameter("isAffiliate","true");
+postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithPlan);
 
+%>
 <div class="card">
   <form id="alepo-affiliates-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
     <div class="alepo-card-body border-bottom card-border-color">
