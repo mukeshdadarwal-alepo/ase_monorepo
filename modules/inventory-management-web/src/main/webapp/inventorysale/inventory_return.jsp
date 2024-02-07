@@ -26,6 +26,10 @@
 	downloadURL.setWindowState(WindowState.NORMAL);
 	downloadURL.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
 	downloadURL.setParameter("CMD", "downloadRefundFile");
+	
+	renderURL.setParameter("mvcPath", "/inventorysale/return.jsp");
+	renderURL.setParameter("CMD", "view");
+	renderURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <script type="text/javascript">
 	var ctxPath='<%=ctxPath%>';
@@ -37,6 +41,57 @@
 
 function downloadRecieptForReturn(returnIndex){
 	 window.open('<%=downloadURL%>&returnIndex='+returnIndex);
+	return false;
+}
+
+function returnOrder(){
+	var returnItems=new Array();
+	var returnReasons=new Array();
+	var returnRemarks=new Array();
+	var url = '<%=renderURL%>';
+	try{
+		if($('input[type=checkbox]:checked').length==0){
+			alert('Please check the item to be returned');
+			$('.checkmark').css('background-color', '#ff4444');
+			return false;
+		}
+		$('input[type=checkbox]:checked').each(function (index){
+			returnItems.push($(this).val());
+		});
+		
+		$('[name=reason]').each(function (index){
+			returnReasons.push($(this).val());
+		});
+		
+		$('[name=remark]').each(function (index){
+			returnRemarks.push($(this).val());
+		});
+		console.log(returnItems,returnReasons,returnRemarks);
+		var ele=$('#returnCart');
+		$.ajax({
+			type: "POST",
+			url: url,
+			//async:   false,
+			dataType: 'html',
+			data: {'returnItems':returnItems,'returnReasons':returnReasons,'returnRemarks':returnRemarks},
+			beforeSend: function()
+			{
+				downloading = $(ele).html();
+				$(ele).html('<span class="processing">&nbsp;</span>');
+			},
+			success: function(data)
+			{
+				$(ele).html(data);
+			},
+			error: function(data)
+			{
+				$(ele).html('Error occurred!');
+			}
+		});
+	}catch(e){
+		console.log('Error ',e);
+		return false;
+	}
 	return false;
 }
 </script>
@@ -136,16 +191,10 @@ try{
 						<div  class="panel-title">
 							Order Detail
 						</div>
-						<div  class="panel-body" style="padding-top: 0;">
-								<div class="row nowrap">
-									<div class="col-lg-12 col-md-12 col-xs-12 nowrap text-right">
-										<button id="returnorderbtn" class="btn btn-outline-primary" onclick="return returnOrder();"><span>Return</span></button>
-									</div>	
-								</div>
-								
+						<div  class="panel-body" style="padding-top: 0;">								
 								<c:forEach items="${returnDetailList}" var="returnItem">
-									<div class="panel cart" style="box-shadow: none;margin-top: -5px;">
-										<div  class="panel-body"  >
+									<div class="panel cart" style="box-shadow: none;">
+										
 											<div class='item <c:if test = "${returnItem.dispatchOrderDetail.isReturned}">returnedItem </c:if>'  >
 												<div class="row nowrap" >
 													<div  style="float:left; width: 60%;padding: 10px;" class="col-lg-4 col-md-4 col-xs-4 nowrap">						
@@ -220,12 +269,14 @@ try{
 													</div>
 												</div>
 											</div>
-										</div>
-										<div  class="panel-footer">
-										</div>	
 									</div>	
 								</c:forEach>
 						</div>
+						<div  class="modal-footer">
+							<div class="col-lg-12 col-md-12 col-xs-12 nowrap text-right">
+								<button id="returnorderbtn" class="btn btn-outline-primary" onclick="return returnOrder();"><span>Return</span></button>
+							</div>	
+						</div>	
 					</div>	
 			</div>
 		
