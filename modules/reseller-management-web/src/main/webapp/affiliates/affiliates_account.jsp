@@ -62,8 +62,7 @@
 	bulkTransfer.setParameter("CMD", "bulkTransfer");
 	bulkTransfer.setParameter("affiliateIndex", String.valueOf(recordId));
 	
-	PortletURL postPaymentURL= PortletURLFactoryUtil.create(httpRequest ,"customerview_WAR_subscribermanagement", plidVal ,PortletRequest.RENDER_PHASE);
-	postPaymentURL = PortletURLFactoryUtil.create(httpRequest ,"customerview_WAR_subscribermanagement", plidVal ,PortletRequest.RENDER_PHASE);
+	PortletURL postPaymentURL= PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagementweb", plidVal ,PortletRequest.RENDER_PHASE);
 	postPaymentURL.setParameter("mvcPath", "/postpayment/postpayment_form.jsp");
 	postPaymentURL.setParameter("CMD", "form"); 
 	postPaymentURL.setWindowState(LiferayWindowState.POP_UP);
@@ -625,7 +624,7 @@
 			<alepo-core:div class="col-md-6 pb-2">
                 <alepo-core:div class="row">
                     <label style="width:30%"><alepo-core:message key="AIRTIME_Wallet" /></label>
-                   <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', '<%=airTimeTransferRenderURL %>',550,600);  return false;"><alepo-core:message key="AIRTIME_TRANSFER"/></a> 
+                   <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', '<%=airTimeTransferRenderURL %>',550,600,'airtimeTransferPopup');  return false;"><alepo-core:message key="AIRTIME_TRANSFER"/></a> 
 				   / <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', '<%=bulkTransfer %>',550,600);  return false;"><alepo-core:message key="WALLET_BULK_TRANSFER"/></a>                 
 				</alepo-core:div>
             </alepo-core:div>
