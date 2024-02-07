@@ -263,14 +263,13 @@
 				</div>
 			</div>
 			<% }else{%>
-			<div class="col-md-6 pb-2">
+			<div class="col-md-6 pb-2 pt-3">
 				<div class="row">
 					<label> <alepo-core:message key="SYSUSERPASSWORD" />  </label>
-				</div>
-				<div class="row">
+					&nbsp;&nbsp;
 					 <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>','<%=renderURL1 %>','450','330');return false;">
                            <liferay-ui:message key="SYSUSERCHANGEPASSWORD_LINK"/>
-                        </a>
+                    </a>
 				</div>
 			</div>
 			<% } %>
