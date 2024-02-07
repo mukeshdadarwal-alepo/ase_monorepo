@@ -274,7 +274,7 @@ try{
 						</div>
 						<div  class="modal-footer">
 							<div class="col-lg-12 col-md-12 col-xs-12 nowrap text-right">
-								<button id="returnorderbtn" class="btn btn-outline-primary" onclick="return returnOrder();"><span>Return</span></button>
+								<button id="returnorderbtn" class="btn btn-outline-primary" onclick="return returnOrder();"><span><liferay-ui:message key="RETURN" /></span></button>
 							</div>	
 						</div>	
 					</div>	
