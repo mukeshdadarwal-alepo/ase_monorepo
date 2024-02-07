@@ -125,7 +125,7 @@ public class SalesOrderProcessor extends RequestProcessorAbstract
     }
 
 
-    private void createSalesOrderDetail(String serialNumber, Long inventoryTypeIndex, long orderIndex, double cost, long quantity, String deviceType)
+    private void createSalesOrderDetail(String serialNumber, long inventoryTypeIndex, long orderIndex, double cost, long quantity, String deviceType)
             throws PortalException, SystemException, AlepoCustomException
     {
         SalesOrderDetail salesOrderDetail = null;
@@ -135,7 +135,7 @@ public class SalesOrderProcessor extends RequestProcessorAbstract
         {
             String affiliateName = AffiliatesLocalServiceUtil.getAffiliates(LiferayExtensionHelper.getLoggedInAffiliateIndex()).getAffiliateName();
             logger_.info("affiliateName" + affiliateName);
-            InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getRandomAvailableInventory(inventoryTypeIndex.intValue(),
+            InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getRandomAvailableInventory((int)inventoryTypeIndex,
                     affiliateName, orderIndex);
             logger_.info("inventoryRepository" + inventoryRepository);
             if (inventoryRepository == null)
