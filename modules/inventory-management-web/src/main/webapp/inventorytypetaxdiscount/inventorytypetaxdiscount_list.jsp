@@ -122,7 +122,7 @@ function returnRenderURL(dataValue,policyName)
             url.setParameter("mvcPath", "/taxtypes/taxtypes_form.jsp");
             url.setParameter("CMD", "edit");
         	url.setParameter("fromInventorySales","true");
-        	url.setWindowState(LiferayWindowState.POP_UP)
+        	url.setWindowState(LiferayWindowState.POP_UP);
 			url.setParameter("recId","dataValue");
 
         %>

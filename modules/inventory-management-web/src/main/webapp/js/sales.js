@@ -33,8 +33,8 @@ function addOrderToCart(inventoryTypeIndex,ele,deviceType,serailNumber,stock,sub
 		{
 		
 			downloading = $(ele).html();
-			$('#responselabel').remove();
-			$(ele).html('<span class="processing">&nbsp;</span>');
+			//$('#responselabel').remove();
+			//$(ele).html('<span class="processing">&nbsp;</span>');
 		},
 		success: function(data)
 		{
@@ -45,7 +45,8 @@ function addOrderToCart(inventoryTypeIndex,ele,deviceType,serailNumber,stock,sub
 				fillCartDetailsForm(orderIndex);
 			}else{
 				console.log('Error ');
-				$('#cartDetails').before('<label id="responselabel"  class="error1">'+data.statusText+'</label>');
+				//$('#cartDetails').before('<label id="responselabel"  class="error1">'+data.statusText+'</label>');
+				showErrorAlert('#inventory-sales-fm', data.statusText);
 			}
 			$('#searchresult').html('');
 			$(ele).html(downloading);
@@ -62,7 +63,7 @@ function fillCartDetailsForm(orderIndex){
 	var ele=$('#cartDetails');
 	$.ajax({
 		type: "GET",
-		url: ctxPath+'/html/inventorysale/cart.jsp',
+		url: ctxPath+'/inventorysale/cart.jsp',
 		//async:   false,
 		dataType: 'html',
 		data: {'orderIndex':orderIndex},
@@ -78,6 +79,7 @@ function fillCartDetailsForm(orderIndex){
 		error: function(data)
 		{
 			$(ele).html('Error occurred!');
+			showErrorAlert('#inventory-sales-fm', 'Error occurred!');
 		}
 	});
 }
@@ -228,8 +230,6 @@ function placeOrder(){
 			salesOrderDetailIndexArray.push(salesOrderDetailElementArr[i].value);
 			serialNumberArray.push(serialNumberElementArr[i].value);
 	}
-	 
-	console.log(orderIndex,salesOrderDetailIndexArray,serialNumberArray,paymentMethodObj);
 	var ele=$('#makepaymentbtn');
 	$.ajax({
 		type: "POST",
@@ -240,13 +240,14 @@ function placeOrder(){
 		{
 			downloading = $(ele).html();
 			$('.addbutton').css('display','none');
-			$('#responselabel').remove();
+			//$('#responselabel').remove();
 			$(ele).html('<span class="processing">&nbsp;</span>');
 		},
 		success: function(data)
 		{
 			if(data.statusCode==0){
-				$('#response').append('<label id="responselabel"  class="success1">'+data.statusText+'</label>');
+				//$('#response').append('<label id="responselabel"  class="success1">'+data.statusText+'</label>');
+				showSuccessAlert('#inventory-sales-fm', data.statusText);
 				$('#orderIndex').val(0);
 				$('#makepaymentbtn').css('disabled','disabled');
 				openPopup(data.additional.downloadFilePath);
@@ -254,7 +255,8 @@ function placeOrder(){
 				//downloadReciept(data.additional.downloadFilePath);
 				fillCartDetailsForm(0);
 			}else{
-				$('#response').append('<label id="responselabel" class="error1">'+data.statusText+'</label>');
+				//$('#response').append('<label id="responselabel" class="error1">'+data.statusText+'</label>');
+				showErrorAlert('#inventory-sales-fm', data.statusText);
 			}
 			$('.addbutton').css('display','');
 			$(ele).html(downloading);
@@ -276,25 +278,26 @@ function downloadFile(ele){
 	downloadReciept(downloadFile);
 }
 function showModal(){
-	$('#myModal.modal').css('display','block');
+	$('#myModal.modal').removeClass('d-none').addClass('d-block');
 	$('#myModal.fade').css('opacity','100');
 }
 function hideModal(){
-	$('#myModal.modal').css('display','none');
+	$('#myModal.modal').removeClass('d-block').addClass('d-none');
 	$('#myModal.fade').css('opacity','0');
 }
 
 function showResponseModal(){
-	$('#responseModal.modal').css('display','block');
+	$('#responseModal.modal').removeClass('d-none').addClass('d-block');
 	$('#responseModal.fade').css('opacity','100');
 }
 function hideResponseModal(){
-	$('#responseModal.modal').css('display','none');
+	$('#responseModal.modal').removeClass('d-block').addClass('d-none');
 	$('#responseModal.fade').css('opacity','0');
 }
 
 function goToPayment(){
-	$('#responselabel').remove();
+	
+	//$('#responselabel').remove();
 	$(".cart").slideUp("slow", function() { $(this).css('display','none') });
 	$(".makePayment").slideUp("slow", function() { $(this).css('display','block') });
 	return false;
@@ -302,7 +305,7 @@ function goToPayment(){
 
 function goBackToCart(){
 	$('.error1').remove();
-	$('#responselabel').remove();
+	//$('#responselabel').remove();
        resetOnBackButton(); 
 	$(".makePayment").slideUp("slow", function() { $(this).css('display','none') });
 	$(".cart").slideUp("slow", function() { $(this).css('display','block') });
@@ -356,7 +359,7 @@ function returnOrder(){
 		var ele=$('#returnCart');
 		$.ajax({
 			type: "POST",
-			url: ctxPath+'/html/inventorysale/return.jsp',
+			url: ctxPath+'/inventorysale/return.jsp',
 			//async:   false,
 			dataType: 'html',
 			data: {'returnItems':returnItems,'returnReasons':returnReasons,'returnRemarks':returnRemarks},
@@ -408,7 +411,7 @@ function processRefund(ele){
 			beforeSend: function()
 			{
 				downloading = $(ele).html();
-				$('#responselabel').remove();
+				//$('#responselabel').remove();
 				$(ele).html('<span class="processing">&nbsp;</span>');
 			},
 			success: function(data)
@@ -418,7 +421,8 @@ function processRefund(ele){
 					downloadRecieptForReturn(data.additional.index);
 					location.reload();
 				}else{
-					$('#returnCart').before('<label id="responselabel"  class="error1">'+data.statusText+'</label>');
+					//$('#returnCart').before('<label id="responselabel"  class="error1">'+data.statusText+'</label>');
+					showErrorAlert('#inventory-sales-fm', data.statusText);
 				}
 				$(ele).html(downloading);
 			},
