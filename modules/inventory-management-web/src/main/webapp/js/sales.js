@@ -96,7 +96,6 @@ function removeItemFromOrder(salesOrderIndex,salesOrderDetailIndex,orderSize){
 	return false;
 }
 function removeItem(salesOrderIndex,salesOrderDetailIndex,deleteOrder){
-	console.log('salesOrderIndex : ',salesOrderIndex,' salesOrderDetailIndex :',salesOrderDetailIndex,' deleteOrder :',deleteOrder);
 	var ele=$('#item_'+salesOrderDetailIndex);
 	$.ajax({
 		type: "POST",
@@ -182,8 +181,7 @@ function placeOrder(){
                	    paymentMethodObj.push(obj);
                    }
              } 	
-        }          
-       console.log("Object::::",paymentMethodObj);
+        }
 	var salesOrderDetailIndexArray = [];
 	var serialNumberArray = [];
 	var salesOrderDetailElementArr =  document.getElementsByName("salesOrderDetailIndex");
@@ -349,7 +347,6 @@ function processRefund(ele){
 		returnReasons = $('[name=returnReason]').val();
 		remarks = $('[name=returnRemark]').val();
 		
-		console.log('dispatchItemIndexArray',dispatchItemIndexArray,'returnReasons',returnReasons,'returnRemarks',remarks);
 		$.ajax({
 			type: "POST",
 			url: processRefundURL,
