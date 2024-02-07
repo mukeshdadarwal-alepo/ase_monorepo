@@ -183,13 +183,13 @@
                 <div style="margin: 1px;">
                     <div class="panel cart">
                         <div  class="panel-title">
-                            Cart
+                            <liferay-ui:message key="CART" />
                         </div>
                         <div  class="panel-body " >
                             <%if(orderIndex!=0){%>
                                 <div class='row'  >
                                     <div class="col-lg-5 col-md-5 col-xs-5 nowrap">
-                                        <label>Order No :</label>
+                                        <label><liferay-ui:message key="ORDER_NO" /> :</label>
                                     </div>
                                     <div class="col-lg-5 col-md-5 col-xs-5 nowrap">
                                         &nbsp;<span><%=orderIndex %></span>
@@ -204,9 +204,9 @@
                                 <%} %>
                                     <%if(orderDetailList.size()>0){%>
                                         <div class='row' >
-                                            <div class='col-lg-4 col-md-4 col-xs-4 nowrap '><label>Serial No.</label></div>
-                                            <div class='col-lg-4 col-md-4 col-xs-4 nowrap '><label>Details</label></div>
-                                            <div class='col-lg-3 col-md-3 col-xs-3 nowrap '><label>Price</label></div>
+                                            <div class='col-lg-4 col-md-4 col-xs-4 nowrap '><label><liferay-ui:message key="SERIAL_NO" /></label></div>
+                                            <div class='col-lg-4 col-md-4 col-xs-4 nowrap '><label><liferay-ui:message key="DETAILS" /></label></div>
+                                            <div class='col-lg-3 col-md-3 col-xs-3 nowrap '><label><liferay-ui:message key="PRICE" /></label></div>
                                         </div>
                                         <%}else{%>
                                             <div class='row' >
@@ -251,7 +251,7 @@
                                                         </div>
                                                         <%if(salesOrderDetail.getTaxExclusiveAmount() != itemTotal){%>
                                                             <div class='row detail'>
-                                                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '>Tax Exclusive Amount</div>
+                                                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="TAX_EXCLUSIVE_AMOUNT" /></div>
                                                                 <div class='col-lg-3 col-md-3 col-xs-3 nowrap'>
                                                                     <%=currencyName%>
                                                                         <%=nFormat.format(salesOrderDetail.getTaxExclusiveAmount()) %>
@@ -260,14 +260,14 @@
                                                             <%}%>
                                                             <%if(inventoryType.getSubcategory() == 5){%>
                                                             	 <div class='row detail'>
-                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '>Quantity : </div>
+                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="QUANTITY" /> : </div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap'>
                                                                         <%=salesOrderDetail.getQuantity()%>
                                                                     </div>
                                                                 </div>
                                                             <%}%>
                                                                 <div class='row detail'>
-                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '>Discount
+                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="DISCOUNT" />
                                                                         <%=salesOrderDetail.getDiscountPercent() %>%</div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap'>
                                                                         <%=currencyName%>
@@ -275,14 +275,14 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class='row detail'>
-                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '>Discount Flat </div>
+                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="DISCOUNT_FLAT" /></div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap  '>
                                                                         <%=currencyName%>
                                                                             <%=nFormat.format(salesOrderDetail.getDiscountFlat()) %>
                                                                     </div>
                                                                 </div>
                                                                 <div class='row detail'>
-                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '>Discount Total </div>
+                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="DISCOUNT_TOTAL" /></div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap  '>
                                                                         <%=currencyName%>
                                                                             <%=nFormat.format(discountItemTotal) %>
@@ -290,7 +290,7 @@
                                                                 </div>
                                                                 <div class='row detail'>
                                                                     <div class='col-lg-6 col-md-6 col-xs-6 nowrap '>
-                                                                        <%=salesOrderDetail.getTaxPercent() %> % Tax</label>
+                                                                        <%=salesOrderDetail.getTaxPercent() %><liferay-ui:message key="PERCENT_TAX" /></label>
                                                                     </div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap'>
                                                                         <%=currencyName%>
@@ -310,10 +310,10 @@
                                 <%}else{%>
                                     <div class="row nowrap ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <label style="margin-top: 6px;" class="selectpaymentdiv">Total : <span id="carttotal"><%=currencyName%><%=nFormat.format(orderTotal) %></span></label>
+                                            <label style="margin-top: 6px;" class="selectpaymentdiv"><liferay-ui:message key="TOTAL" /> :<span id="carttotal"><%=currencyName%><%=nFormat.format(orderTotal) %></span></label>
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <button class="btn btn-outline-primary selectpaymentdiv" id="selectpaymentbtn" onclick="return goToPayment();"><span class="mx-5">Continue</span></button>
+                                            <button class="btn btn-outline-primary selectpaymentdiv" id="selectpaymentbtn" onclick="return goToPayment();"><span class="mx-5"><liferay-ui:message key="CONTINUE" /></span></button>
                                         </div>
 
                                     </div>
@@ -324,12 +324,12 @@
 
                     <div class="panel makePayment">
                         <div class="panel-title">
-                            Make Payment
+                            <liferay-ui:message key="MAKE_PAYMENT" />
                         </div>
                         <div class="panel-body">
                             <div class="row nowrap">
                                 <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                    <label>Total :</label>
+                                    <label><liferay-ui:message key="TOTAL" /></label>
                                 </div>
                                 <div class="col-lg-3 col-md-3 col-xs-3 nowrap">
                                     <span><%=currencyName%><%=nFormat.format(orderTotal) %></span>
@@ -337,7 +337,7 @@
                             </div>
                             <div class="row nowrap">
                                 <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                    <label>Remaining Amount:</label>
+                                    <label><liferay-ui:message key="REMAINING_AMOUNT" /></label>
                                 </div>
                                 <div class="col-lg-3 col-md-3 col-xs-3 nowrap">
                                     <div>
@@ -347,14 +347,14 @@
 
 
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 py-2 nowrap'><h5>Payment Options</h5> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 py-2 nowrap'><h5><liferay-ui:message key="PAYMENT_OPTIONS" /></h5> </div>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 py-2 nowrap'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCash" name="paymentMethodCash" value="0" checked> Cash</span> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 py-2 nowrap'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCash" name="paymentMethodCash" value="0" checked> <liferay-ui:message key="CASH" /></span> </div>
                                 <div id='PaymentsCash'>
                                     <div class="row ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 pl-5 nowrap">
-                                            Amount Paid:
+                                            <liferay-ui:message key="AMOUNT_PAID" />
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <span><%=currencyName%></span>><input class="textbox form-control disp-inline number width-80" type="text" name="CashGiven" id="CashGiven" value="<%=nFormat.format(orderTotal) %>">
@@ -365,7 +365,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-6 col-md-6 col-xs-6 pl-5 nowrap">
-                                            Change Return:
+                                            <liferay-ui:message key="CHANGE_RETURN" />:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <div id="return">
@@ -379,11 +379,11 @@
                             <div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCheque" name="paymentMethodCheque" value="4"> Cheque </span> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCheque" name="paymentMethodCheque" value="4"> <liferay-ui:message key="CHEQUE" /> </span> </div>
                                 <div id='PaymentsCheque'>
                                     <div class="row ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            Amount Paid:
+                                            <liferay-ui:message key="AMOUNT_PAID" />:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <span><%=currencyName%></span><input class="textbox form-control disp-inline width-80 number" type="text" name="ChequeAmount" id="ChequeAmount" value="0">
@@ -391,7 +391,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            Cheque Number:
+                                            <liferay-ui:message key="CHEQUE_NUMBER" />:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <div id="ChequeNumberDiv"><input class="textbox form-control disp-inline width-80 number" type="text" name="ChequeNumber" id="ChequeNumber"></div>
@@ -403,11 +403,11 @@
                             <div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCredit" name="paymentMethodCredit" value="1"> Credit Card </span> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCredit" name="paymentMethodCredit" value="1"> <liferay-ui:message key="CREDIT_CARD" /> </span> </div>
                                 <div id='PaymentsCredit'>
                                     <div class="row ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            Amount Paid:
+                                            <liferay-ui:message key="AMOUNT_PAID" />:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <span><%=currencyName%></span><input class="textbox form-control disp-inline  width-80 number" type="text" name="CreditAmount" id="CreditAmount" value="0">
@@ -415,7 +415,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            Card Number (last 4 digits):
+                                            <liferay-ui:message key="CARD_NUMBER_LAST_4_DIGITS" />:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <div id="CreditNumberDiv"><input class="textbox form-control width-80 number" type="text" name="CreditNumber" id="CreditNumber"></div>
@@ -427,11 +427,11 @@
 							<div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodDebit" name="paymentMethodDebit" value="2"> Debit Card </span> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodDebit" name="paymentMethodDebit" value="2"> <liferay-ui:message key="DEBIT_CARD" /> </span> </div>
                                 <div id='PaymentsDebit'>
                                     <div class="row ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            Amount Paid:
+                                            <liferay-ui:message key="AMOUNT_PAID" />
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <span><%=currencyName%></span><input class="textbox form-control disp-inline width-80 number" type="text" name="DebitAmount" id="DebitAmount" value="0">
@@ -439,7 +439,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            Card Number (last 4 digits):
+                                            <liferay-ui:message key="CARD_NUMBER_LAST_4_DIGITS" />:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <div id="DebitNumberDiv"><input class="textbox form-control width-80 number" type="text" name="DebitNumber" id="DebitNumber"></div>
@@ -450,19 +450,19 @@
 							<div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap'><h5>Customer Detail</h5> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap'><h5><liferay-ui:message key="CUSTOMER_DETAIL" /></h5> </div>
                             </div>
                             <div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'>Customer Name</div>
+                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><liferay-ui:message key="CUSTOMER_NAME" /></div>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap'><input class="textbox form-control" type="text" name="customerName" id="customerName"> </div>
                             </div>
                             <div class='row'>
                                 <div class='col-lg-12 col-md-12 col-xs-12 nowrap'></div>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'>Mobile Number / MSISDN</div>
+                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><liferay-ui:message key="MOBILE_NUMBER_MSISDN" /></div>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap'>
                                     <%
 						for (SalesOrderDetail salesOrderDetail : orderDetailList) {
@@ -476,7 +476,7 @@
                                         <input class="textbox form-control <%= isMandatory ? " required " : " " %>" type="text" name="mobileNo" id="mobileNo"></div>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'>Remark</div>
+                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><liferay-ui:message key="REMARK" /></div>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap'><textarea name="remark" id="remark"></textarea></div>
                             </div>
                             <div class='row'>
@@ -485,8 +485,8 @@
                         </div>
                         <div class="panel-footer">
                             <div class="row flex flex-row-reverse">
-                                	<button class="btn btn-outline-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class="">Make Payment</span></button>
-                                    <button class="btn btn-outline-primary" onclick="return goBackToCart();"><span class="">< Back</span></button>
+                                	<button class="btn btn-outline-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class=""><liferay-ui:message key="MAKE_PAYMENT" /></span></button>
+                                    <button class="btn btn-outline-primary" onclick="return goBackToCart();"><span class=""><liferay-ui:message key="ARROW_BACK" /></span></button>
                             </div>
                         </div>
                     </div>

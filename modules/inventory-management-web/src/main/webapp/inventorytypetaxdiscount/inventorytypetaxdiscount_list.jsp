@@ -156,6 +156,7 @@ function returnRenderURL(dataValue,policyName)
 		deleteVisible="true" 
 		addVisible="<%=invSalesConfigAddButton%>"
 		showUpdateLink="true"
+		linkColumnIndex="2"
 		deleteKeyColumnIndex="1" 
 		addUpdateWithPopup="false">
 		<fnrender columnIndex="8"> 

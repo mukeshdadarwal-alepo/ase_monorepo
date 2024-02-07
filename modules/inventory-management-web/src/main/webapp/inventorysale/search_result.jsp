@@ -46,7 +46,7 @@ try{
                         <div class="row nowrap ">
                             <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                 <br>
-                                <label>Price : <alepo-core:span currencyFormat="true" ><%=inventoryRepository.getCost()%></alepo-core:span></label>
+                                <label><liferay-ui:message key="PRICE" /> : <alepo-core:span currencyFormat="true" ><%=inventoryRepository.getCost()%></alepo-core:span></label>
                                 <input type="hidden" value="<%=inventoryRepository.getCost() %>" id="<%=inventoryType.getInventoryTypeIndex()%>_cost"/>
                             </div>
                             <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
@@ -61,7 +61,7 @@ try{
                             </div>
                             <div class="col-lg-7 col-md-7 col-xs-7 nowrap">
                                 <button class="btn btn-outline-primary" id="<%=inventoryType.getInventoryTypeIndex() %>_addbutton" onclick="return addOrderToCart('<%=inventoryType.getInventoryTypeIndex() %>',this, '<%=inventoryTypes %>','<%=inventoryRepository.getSerialNumber()%>')">
-									<span><i style="font-size:10pt" class="fa fa-shopping-cart" aria-hidden="true"></i> &nbsp; Add To Cart </span></button>
+									<span><i style="font-size:10pt" class="fa fa-shopping-cart" aria-hidden="true"></i> &nbsp; <liferay-ui:message key="ADD_TO_CART" /> </span></button>
                             </div>
                         </div>
                     </div>
@@ -73,7 +73,7 @@ try{
                 <div class="col-lg-12 col-md-12 col-xs-12">
                     <div class="panel">
                         <div  class="panel-body">
-                            <span class="error1">Inventory Not Available.</span>
+                            <span class="error1"><liferay-ui:message key="RESULT_INVENTORY_NOT_AVAILABLE" /></span>
                         </div>
                     </div>
                 </div>

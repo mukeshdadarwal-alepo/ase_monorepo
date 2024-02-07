@@ -96,7 +96,6 @@ function removeItemFromOrder(salesOrderIndex,salesOrderDetailIndex,orderSize){
 	return false;
 }
 function removeItem(salesOrderIndex,salesOrderDetailIndex,deleteOrder){
-	console.log('salesOrderIndex : ',salesOrderIndex,' salesOrderDetailIndex :',salesOrderDetailIndex,' deleteOrder :',deleteOrder);
 	var ele=$('#item_'+salesOrderDetailIndex);
 	$.ajax({
 		type: "POST",
@@ -182,8 +181,7 @@ function placeOrder(){
                	    paymentMethodObj.push(obj);
                    }
              } 	
-        }          
-       console.log("Object::::",paymentMethodObj);
+        }
 	var salesOrderDetailIndexArray = [];
 	var serialNumberArray = [];
 	var salesOrderDetailElementArr =  document.getElementsByName("salesOrderDetailIndex");
@@ -334,55 +332,7 @@ function openMessagePopup(titleMsg,bodyMsg){
 	showResponseModal()
 	return false;
 }
-function returnOrder(){
-	var returnItems=new Array();
-	var returnReasons=new Array();
-	var returnRemarks=new Array();
-	try{
-		if($('input[type=checkbox]:checked').length==0){
-			alert('Please check the item to be returned');
-			$('.checkmark').css('background-color', '#ff4444');
-			return false;
-		}
-		$('input[type=checkbox]:checked').each(function (index){
-			returnItems.push($(this).val());
-		});
-		
-		$('[name=reason]').each(function (index){
-			returnReasons.push($(this).val());
-		});
-		
-		$('[name=remark]').each(function (index){
-			returnRemarks.push($(this).val());
-		});
-		
-		var ele=$('#returnCart');
-		$.ajax({
-			type: "POST",
-			url: ctxPath+'/inventorysale/return.jsp',
-			//async:   false,
-			dataType: 'html',
-			data: {'returnItems':returnItems,'returnReasons':returnReasons,'returnRemarks':returnRemarks},
-			beforeSend: function()
-			{
-				downloading = $(ele).html();
-				$(ele).html('<span class="processing">&nbsp;</span>');
-			},
-			success: function(data)
-			{
-				$(ele).html(data);
-			},
-			error: function(data)
-			{
-				$(ele).html('Error occurred!');
-			}
-		});
-	}catch(e){
-		console.log('Error ',e);
-		return false;
-	}
-	return false;
-}
+
 function processRefund(ele){
 	try{
 		
@@ -394,20 +344,14 @@ function processRefund(ele){
 			dispatchItemIndexArray.push($(this).val());
 		});
 		
-		$('[name=returnReason]').each(function(index){
-			returnReasonsArray.push($(this).val());
-		});
+		returnReasons = $('[name=returnReason]').val();
+		remarks = $('[name=returnRemark]').val();
 		
-		$('[name=returnRemark]').each(function(index){
-			returnRemarksArray.push($(this).val());
-		});
-		
-		console.log('dispatchItemIndexArray',dispatchItemIndexArray,'returnReasonsArray',returnReasonsArray,'returnRemarksArray',returnRemarksArray);
 		$.ajax({
 			type: "POST",
 			url: processRefundURL,
 			dataType: 'json',
-			data: {'dispatchItemIndexArray':dispatchItemIndexArray,'returnReasonsArray':returnReasonsArray,'returnRemarksArray':returnRemarksArray},
+			data: {'dispatchItemIndexArray':dispatchItemIndexArray,'returnReasons':returnReasons,'returnRemarks':remarks},
 			beforeSend: function()
 			{
 				downloading = $(ele).html();

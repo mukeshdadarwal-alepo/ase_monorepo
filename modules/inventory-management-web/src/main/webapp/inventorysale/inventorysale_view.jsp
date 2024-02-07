@@ -77,16 +77,16 @@ try{
 		    <!-- Modal content-->
 		    <div class="modal-content">
 		      <div class="modal-header">
-		        <h4 class="modal-title">Successful Order</h4>
+		        <h4 class="modal-title"><liferay-ui:message key="SUCCESSFUL_ORDER" /></h4>
 		        <button type="button" class="close modalClose" data-dismiss="modal">&times;</button>
 		      </div>
 		      <div class="modal-body">
-		        <p class="response">Congratulations ! You have successfully placed the order. </p>
-		        <p> <a id="downloadLink" onclick="downloadReciept1()" >Click here</a> to download the receipt.  </p>
+		        <p class="response"><liferay-ui:message key="CONGRATULATIONS_ORDER_PLACED_SUCCESSFULLY" /></p>
+		        <p> <a id="downloadLink" onclick="downloadReciept1()" ><liferay-ui:message key="CLICK_HERE" /></a> <liferay-ui:message key="TO_DOWNLOAD_RECEIPT" />  </p>
 		        <input type="hidden" name="dispatchOrderIndex1" id="dispatchOrderIndex1">
 		      </div>
 		      <div class="flex flex-row-reverse modal-footer">
-		        <button type="button" onclick="location.reload();"  class="btn btn-outline-primary modalClose" data-dismiss="modal">Close</button>
+		        <button type="button" onclick="location.reload();"  class="btn btn-outline-primary modalClose" data-dismiss="modal"><liferay-ui:message key="CLOSE" /></button>
 		      </div>
 		    </div>
 		
@@ -106,7 +106,7 @@ try{
 		        
 		      </div>
 		      <div class="flex flex-row-reverse modal-footer">
-		        <button type="button"  class="btn btn-outline-primary responseModalClose" data-dismiss="modal">Close</button>
+		        <button type="button"  class="btn btn-outline-primary responseModalClose" data-dismiss="modal"><liferay-ui:message key="CLOSE" /></button>
 		      </div>
 		    </div>
 		
@@ -116,6 +116,6 @@ try{
 
 <%}catch(Exception e){%>    
  <div class="alert alert-danger">
-	    Only affiliate can perform the inventory sale.
+	<liferay-ui:message key="ONLY_AFFILIATE_CAN_PERFORM_INVENTORY_SALE" />
 </div>
                         <%} %>
