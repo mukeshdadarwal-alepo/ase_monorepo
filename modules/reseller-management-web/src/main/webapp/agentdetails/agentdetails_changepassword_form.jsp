@@ -4,7 +4,9 @@
 <%@ include file="../init.jsp"%>
 
 <%	
-	//actionURL.setParameter("mvcPath", "/ase/agentdetails_action");	
+	String pName = "liferayusers_WAR_liferayextension"; 
+    long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	actionURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);	
 	actionURL.setParameter("ENTITY", SystemUserExtended.class.getName());
 	actionURL.setParameter("CMD", "processChangePassword");
 	
@@ -18,15 +20,15 @@
 </script>
 
 <div class="container-fluid">
-<form id="alepo-changePassword-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-	<input type="hidden" name="<portlet:namespace/>p_u_i_d" value="<%=selectedUser.getUserId() %>" />
+<form id="alepo-changePassword-fm" name="_<%= pName %>_fm" action="<%= actionURL %>" method="POST">
+	<input type="hidden" name="_<%= pName %>_p_u_i_d" value="<%=selectedUser.getUserId() %>" />
 	<div class="row px-4 taglib-search-iterator">
 		<div class="col-sm-6 pb-2">
 			<div class="row">
 				<label><liferay-ui:message key="SYSUSERPASSWORD" /><font color="red">*</font></label>
 			</div>
 			<div class="row">
-				<input type="password"  id="nasSecretId"  name="<portlet:namespace/>password" autocomplete="off" class="required " value=""/>
+				<input type="password"  id="nasSecretId"  name="_<%= pName %>_password" autocomplete="off" class="required " value=""/>
 			</div>
 		</div>
 		<div class="col-sm-6 pb-2">
@@ -34,13 +36,13 @@
 				<label><liferay-ui:message key="SYSUSERCONFIRMPASSWORD" /><font color="red">*</font></label>
 			</div>
 			<div class="row">
-				<input type="password" id="confirmPassword" equalTo="#nasSecretId"	name="<portlet:namespace/>confirmPassword" autocomplete="off" class="required" />
+				<input type="password" id="confirmPassword" equalTo="#nasSecretId"	name="_<%= pName %>_confirmPassword" autocomplete="off" class="required" />
 			</div>
 		</div>
 		<% if(!myaccount){ %>
 		<div class="col-sm-6 pb-2">
 			<div class="row">
-				<input type="checkbox" id="systemUserPasswordReset" name="<portlet:namespace/>passwordReset" /> <span><b><liferay-ui:message key="SYSUSERRESETPASSWORD" /></b></span>
+				<input type="checkbox" id="systemUserPasswordReset" name="_<%= pName %>_passwordReset" /> <span><b><liferay-ui:message key="SYSUSERRESETPASSWORD" /></b></span>
 			</div>
 		</div>
 		<% } %>
