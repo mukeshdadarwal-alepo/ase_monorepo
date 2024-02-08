@@ -1,4 +1,5 @@
 <%@ include	file="../init.jsp"%>
+<jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
 
 <%
 	String pName = "userdocuments_WAR_subscribermanagementweb"; 
@@ -15,13 +16,16 @@
 	String userIndex = request.getParameter("recId");
 	
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	downloadURL.setParameter("mvcPath", ""); //TODO :Check and add for mvcPath
 	downloadURL.setParameter("CMD", "downloadFile");
 	
 	renderURL.setParameter("mvcPath", "/affiliates/userdocuments_edit.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("ENTITY", UserDocuments.class.getName());
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
+	
+	Map<String,String> userDocumentsDocNames = ConfUtil.getConfiguration("admin","","AffiliateDocumentNames");	
+	Map<String,String> userDocumentsDocTypes = ConfUtil.getConfiguration("admin","","AffiliateDocumentTypes");	
+	Map<String,String> userDocumentsVerificationStatus = ConfUtil.getConfiguration("admin","","UserDocuments_VerificationStatus");
 %>
 <script type="text/javascript">
 $(document).ready(function() {
@@ -39,7 +43,45 @@ $(document).ready(function() {
 			tr.addClass('shown');
 		}
 	});
+
+	$("select[name='table.ud.documentType']").change(function(){
+    		var val = $(this).val();
+			var attrVal = $("option[value='"+val+"']",$(this)).attr("systemKey");
+			$("[name='table.ud.document'] option").each(function() {
+	    	$(this).remove();
+			});
+			$("select[name='table.ud.document']").append('<option value=""><liferay-ui:message key="ALL"/></option>');
+			if(val!=""){
+			<%
+			if(userDocumentsDocNames!=null){
+				Iterator<String> iter = userDocumentsDocTypes.keySet().iterator();
+					while(iter.hasNext()){
+			    		String key = iter.next();
+			      		if(userDocumentsDocNames.containsKey(key)){
+			  				String values[] =userDocumentsDocNames.get(key).split(","); 
+							for(String value :values){
+							%>	
+							if(attrVal == '<%=key%>'){
+								$("select[name='table.ud.document']").append("<option value=<%=value%>><%=value%></option>");
+						}
+						<%
+					}
+			    }
+			}
+		}
+		%>
+	}
+  	});
 	
+	
+	if(<%=request.getParameter("from360")%> == true)
+	{
+		$("[name='table.u.userId']").prop('readonly', true);
+	}
+	else
+	{
+		$("[name='table.u.userId']").prop('readonly', false);
+	}
 });
 		function onSuccessExecute(data){		
 			oTableAffiliateDocument.draw(true);	
@@ -69,7 +111,9 @@ $(document).ready(function() {
 		
 		function userFilter(formId, data){
 			<% if(userIndex!=null && !userIndex.trim().equals("")){%>
-				data['appFilter']= "table.parentuser.userIndex:<%=userIndex%>";
+				data['appFilter']= "table.parentuser.userIndex:<%=userIndex%>,table.ud.isAffiliateDocument:1";
+			<% }else {%>
+				data['appFilter']= "table.ud.isAffiliateDocument:1";
 			<% } %>
 		}
 		function deleteuserDocument()
@@ -95,6 +139,13 @@ $(document).ready(function() {
 		table.t1.createdBy,
 		table.t1.lastUpdatedBy,
 		details"
+	searchColumns="
+		table.ud.documentType,
+		table.ud.document,
+		table.u.userId@affiliate,
+		table.ud.verificationStatus,
+		[d]table.ud.createdDate,
+		[d]table.ud.lastModifiedDate"
 	queryId="userdocument.list" 
 	languageKeyPrefix="USERDOCUMENTS_LIST"
 	entityClass="<%=UserDocuments.class.getName()%>"
@@ -107,11 +158,34 @@ $(document).ready(function() {
 	addVisible="false"
 	usePostMethod="true"
 	deleteVisible="false" >
+	<searchColumnValues columnName="table.ud.document">
+		=All
+	</searchColumnValues>
+	<searchColumnCriterias columnName="table.ud.document"> 
+		[hidden]like=Contains
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.ud.verificationStatus">
+		<%=SearchCriteriasHelper.getCriteriaByMap(userDocumentsVerificationStatus, true) %>
+	</searchColumnValues>
+	<searchColumnCriterias columnName="table.ud.verificationStatus"> 
+	</searchColumnCriterias>
+
+	<searchFieldHTML columnName="table.ud.documentType">
+	<select class="search form-control" name="table.ud.documentType" searchcondition="UD_DOCUMENTTYPE">
+		<option value=""><liferay-ui:message key="ALL"/></option>
+		<%
+		if(userDocumentsDocTypes!=null){
+			Iterator<String> iter = userDocumentsDocTypes.keySet().iterator();
+			while(iter.hasNext()){
+				String key = iter.next();
+		%>
+				<option systemKey="<%=key %>" value="<%=userDocumentsDocTypes.get(key)%>"><%= userDocumentsDocTypes.get(key)%></option>
+		<%}}%>
+		</select>		
+	</searchFieldHTML>
+
 	<fnrender columnIndex="2"> 
 		return '<liferay-ui:message key="AFFILIATE_NAME" /> : '+row['userId'];
-	</fnrender>
-	<fnrender columnIndex="3"> 
-		return  '<a href="#" onclick="return createRenderUrl(\''+row['documentIndex']+'\')">'+row['documentType']+'</a>';
 	</fnrender>
 	<fnrender columnIndex="4"> 
 		return  '<a href="#" onclick="return createRenderUrl(\''+row['documentIndex']+'\')">'+row['document']+'</a>';
