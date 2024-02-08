@@ -68,10 +68,7 @@ public class SubscriberRenderAction extends GenericPortlet
         {
             renderServiceParameterPage(renderRequest, renderResponse);
         }
-        else
-        {
-            super.renderSpecific(renderRequest, renderResponse);
-        }
+        super.renderSpecific(renderRequest, renderResponse);
     }
 
 

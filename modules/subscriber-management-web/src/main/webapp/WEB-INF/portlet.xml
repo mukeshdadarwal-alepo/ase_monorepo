@@ -2,7 +2,7 @@
     <portlet>
         <portlet-name>addcustomerwizard</portlet-name>
         <display-name>addcustomerwizard</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.SubscriberRenderAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
