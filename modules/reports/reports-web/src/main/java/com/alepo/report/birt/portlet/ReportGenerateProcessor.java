@@ -1,16 +1,23 @@
 package com.alepo.report.birt.portlet;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
@@ -35,6 +42,11 @@ public class ReportGenerateProcessor extends RequestProcessorAbstract
         response.setStatusKey(operation, AdminErrorCodes.KEY_SUCCESS);
         try
         {
+            if (ctx.containsKey("design-file") && ctx.getStringValue("design-file").equalsIgnoreCase("fetchFromSubscriberBillingPolicy")
+                    && ctx.containsKey("billSubscriberIndex"))
+            {
+                getDesignFile(GetterUtil.getLong(ctx.getValue("billSubscriberIndex")), ctx);
+            }
             ReportUtil rptAction = ReportUtil.getInstance();
             if (ctx.containsKey("outputfilePath") && ctx.containsKey("outputfileName"))
             {
@@ -60,5 +72,20 @@ public class ReportGenerateProcessor extends RequestProcessorAbstract
             response.setStatusKey(operation, BasicErrorCodes.KEY_PRINTMESSAGE, th.getMessage());
         }
         return response;
+    }
+
+
+    private void getDesignFile(long billIndex, DelegateContext ctx) throws PortalException, SystemException
+    {
+        String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+        Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(billIndex);
+        String designFile = "invoice.rptdesign";
+        if (StringUtils.isNotEmpty(subscriber.fetchBillingPolicy().getInvoiceTemplate())
+                && subscriber.fetchBillingPolicy().getInvoiceTemplate().endsWith(".rptdesign"))
+        {
+            designFile = subscriber.fetchBillingPolicy().getInvoiceTemplate();
+        }
+        String templateFileName = outputfilePath + File.separator + designFile;
+        ctx.setValue("design-file", templateFileName);
     }
 }
