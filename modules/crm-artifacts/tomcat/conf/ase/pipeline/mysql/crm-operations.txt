@@ -2796,3 +2796,6 @@ JavaProcessor@|@com.alepo.se.crm.inventory.processor.GenerateTransferNotePostPro
 Operation@|@generateStockTransferNote
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendStockNoteMailParam|STOCK_TRANSFER_NOTE_EMAIL|true|false
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@pdfFile|noteIndex
+
+[generateBatchInvoice][This operation is used to generate invoice in bulk]
+Operation@|@generateReport
