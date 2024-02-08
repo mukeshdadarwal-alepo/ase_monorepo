@@ -15,6 +15,7 @@ import com.rits.cloning.Cloner;
 import java.util.Date;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Objects;
 import java.util.TreeMap;
 import java.util.concurrent.ConcurrentSkipListMap;
 
@@ -139,8 +140,8 @@ public class DelegateContext implements StateFullContext
             keyLocal = BACKWORD_COMPATIBILITY_KEYMAPPING.get(keyLocal);
         }
         return keyparamMap.get(keyLocal) == null
-                ? GetterUtil.getString(keyparamMap.get(key), StringPool.BLANK)
-                : GetterUtil.getString(keyparamMap.get(keyLocal), StringPool.BLANK);
+                ? Objects.toString(keyparamMap.get(key), StringPool.BLANK)
+                : Objects.toString(keyparamMap.get(keyLocal), StringPool.BLANK);
     }
 
 
