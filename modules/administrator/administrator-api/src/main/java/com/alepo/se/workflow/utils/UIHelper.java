@@ -39,6 +39,7 @@ import javax.portlet.PortletRequest;
 import javax.servlet.http.HttpServletRequest;
 
 import org.apache.commons.beanutils.BeanUtils;
+import org.apache.commons.beanutils.BeanUtilsBean;
 import org.apache.commons.beanutils.PropertyUtils;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.framework.Bundle;
@@ -413,6 +414,7 @@ public final class UIHelper
             }
             else if (!blankValueCheck)
             {
+            	BeanUtilsBean.getInstance().getConvertUtils().register(false, false, 0);
                 BeanUtils.setProperty(destBean, fieldName, fieldValue);
             }
         }
