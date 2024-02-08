@@ -1,15 +1,8 @@
-
-
-
 <%@include file="../init.jsp"%>
-
-
-
-
-
-
-
-
+<%@page import="java.text.DecimalFormat"%>
+<%@page import="com.alepo.se.crm.pc.model.*"%>
+<%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil"%>
 
 <%! Log logger=LogFactoryUtil.getLog("com.alepo.serviceslist_jsp"); %>
 <%
@@ -25,11 +18,11 @@
 	Services service=ServicesLocalServiceUtil.getServices((long)serviceIndex);
 	ServiceOptions serviceOption=ServiceOptionsLocalServiceUtil.getServiceOptions((long)serviceOptionIndex);  
 	//
-	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement5231");
-	String pNameInv = "inventoryrepository_WAR_inventorymanagement5231";
-	PortletURL pUsersURL = new PortletURLImpl(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
+	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagementweb");
+	String pNameInv = "inventoryrepository_WAR_inventorymanagementweb";
+	PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
 	pUsersURL.setWindowState(LiferayWindowState.POP_UP);
-	pUsersURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
+	pUsersURL.setParameter("mvcPath","/inventoryrepository/inventory_popup.jsp");
 	pUsersURL.setParameter("CMD", "popup");
 	pUsersURL.setParameter("subscriberIndex", subscriberIndex+"");
 	
@@ -39,25 +32,25 @@
 	Boolean serviceAlreadyPurchased=(Boolean)request.getAttribute("serviceAlreadyPurchased");
 	Map<String, String> alreadyPurchasedParameterMap = (Map<String, String>)request.getAttribute("alreadyPurchasedParameters");
 	
-	String pCUGName = "cug_WAR_ratingcharging5231";
-	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
-	PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
+	String pCUGName = "cug_WAR_ratingcharging";
+	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pCUGName);
+	PortletURL cugListURL = PortletURLFactoryUtil.create(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
 	cugListURL.setWindowState(LiferayWindowState.POP_UP);
-	cugListURL.setParameter("mvcPath","/ase/cug_action");
+	cugListURL.setParameter("mvcPath","/cug/cug_list.jsp");
 	cugListURL.setParameter("showAddButton","false");
 	
-	String pChannelName = "services_WAR_productcatalog5231";
-	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
-	PortletURL channelListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
+	String pChannelName = "services_WAR_productcatalog";
+	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pChannelName);
+	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 	channelListURL.setWindowState(LiferayWindowState.POP_UP);
-	channelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
+	channelListURL.setParameter("mvcPath","/serviceparameters/externalSystemList.jsp");
 	channelListURL.setParameter("CMD","selectchannellist");
 
-	String pChannelNames = "services_WAR_productcatalog5231";
-	long plidchannelsVals=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
-	PortletURL getChannelListURL = new PortletURLImpl(request, pChannelNames, plidchannelsVals, PortletRequest.RENDER_PHASE);
+	String pChannelNames = "services_WAR_productcatalog";
+	long plidchannelsVals=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pChannelNames);
+	PortletURL getChannelListURL = PortletURLFactoryUtil.create(request, pChannelNames, plidchannelsVals, PortletRequest.RENDER_PHASE);
 	getChannelListURL.setWindowState(LiferayWindowState.POP_UP);
-	getChannelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
+	getChannelListURL.setParameter("mvcPath","/serviceparameters/externalSystemList.jsp");
 	getChannelListURL.setParameter("CMD","channellist");
 %>
 <script type="text/javascript">

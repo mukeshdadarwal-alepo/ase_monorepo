@@ -1,21 +1,17 @@
-
 <%@include file="../init.jsp"%>
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.subscriber.web.ServiceOptionConf"%>
+<%@page import="com.liferay.portal.kernel.model.Role"%>
+<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
+<%@page import="com.alepo.se.utils.user.UserObjectThreadLocal"%>
 
 <%
     Log logger = LogFactoryUtil.getLog("com.alepo.serviceoptionslist_jsp");
     long timeStamp=new Date().getTime();
     String subscriberIndex=ParamUtil.getString(request, "subscriberIndex","0");
-    String strutsPath = "/ase/addcustomerwizard_action";
     PortletURL serviceParamURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     serviceParamURL.setWindowState(LiferayWindowState.POP_UP);
-    serviceParamURL.setParameter("mvcPath", strutsPath);
+    serviceParamURL.setParameter("mvcPath", "/addcustomerwizard/serviceparameterpage.jsp");
     serviceParamURL.setParameter("subscriberIndex",subscriberIndex);
     serviceParamURL.setParameter("CMD", "serviceparameterpage");
     //
@@ -28,7 +24,7 @@
             isSupervisorRoleAssigned = true;
             break;
         } ;
-    }
+    }  
 %>
 <html>
 <head>
