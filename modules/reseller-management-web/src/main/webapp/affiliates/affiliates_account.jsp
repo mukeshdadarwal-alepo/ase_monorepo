@@ -615,7 +615,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
             </alepo-core:div>
 			<%}%>
 			
-			<alepo-core:div class="col-md-6 pb-2">
+			<alepo-core:div class="col-md-6 pb-4">
                 <alepo-core:div class="row">
                     <label style="width:30%"><alepo-core:message key="REMAINING_CREDIT_LIMIT" /></label>
                     <%=currencySymbol%><alepo-core:span id="affMaxR"  currencyFormat="true" ><%=remainingCreditLimit%></alepo-core:span>
@@ -624,7 +624,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 			<%--Added following changes for JIRA SER-7596 --%>
             <%	if (!(loggedInAffiliatePartnerType == 3 && loggedInAffiliateId!=null &&  !loggedInAffiliateId.equals(affiliates.getAffiliateName()) )) 
                { %>
-			<alepo-core:div class="col-md-6 pb-2">
+			<alepo-core:div class="col-md-6 pb-4">
                 <alepo-core:div class="row">
                     <label style="width:30%"><alepo-core:message key="AIRTIME_Wallet" /></label>
                    <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', '<%=airTimeTransferRenderURL %>',550,600,'airtimeTransferPopup');  return false;"><alepo-core:message key="AIRTIME_TRANSFER"/></a> 
