@@ -103,8 +103,6 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.ValidateAirtimeReversalPolicyProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.reseller.model.AirTimeReversalPolicy","command":"delete"}
 
-[clearCahe]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.ClearCacheProcessor@|@
 
 [updatePersonalDetails][This operation is used to update Subscriber's personal details]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
