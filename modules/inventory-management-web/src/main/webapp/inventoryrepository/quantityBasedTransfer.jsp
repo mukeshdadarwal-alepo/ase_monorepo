@@ -235,7 +235,7 @@ var  autoAcceptSet = new Set();
 		   success: function(data){			   		   
 			   $("#quantityBasedInventoryTransferView").css("display","none");
 			   $("#InventoryTransferView").html(data);			   
-				$("#alepo-inventorytransfer-fm #cancel-button").after('<input id="back-button" type="button" class="return-button" value="Back" />');
+				$("#alepo-inventorytransfer-fm #cancel-button").after('<input id="back-button" type="button" class="return-button btn btn-primary" value="Back" />');
 				$("#alepo-inventorytransfer-fm #cancel-button").css("display","none");				
 				$("#alepo-inventorytransfer-fm #back-button").click(function(){
 					$("#quantityBasedInventoryTransferView").css("display","block");
