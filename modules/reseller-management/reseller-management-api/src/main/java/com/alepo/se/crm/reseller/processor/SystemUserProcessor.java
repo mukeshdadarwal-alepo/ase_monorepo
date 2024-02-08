@@ -23,7 +23,6 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
 import com.liferay.petra.string.StringPool;
-import com.liferay.portal.kernel.dao.orm.ORMException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -57,8 +56,17 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 import org.osgi.service.component.annotations.Component;
 
+import com.liferay.portal.kernel.exception.AddressCityException;
+import com.liferay.portal.kernel.exception.AddressStreetException;
+import com.liferay.portal.kernel.exception.AddressZipException;
+import com.liferay.portal.kernel.exception.ContactNameException;
+import com.liferay.portal.kernel.exception.PhoneNumberException;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.exception.UserEmailAddressException;
+import com.liferay.portal.kernel.exception.UserIdException;
+import com.liferay.portal.kernel.exception.UserPasswordException;
+import com.liferay.portal.kernel.exception.UserScreenNameException;
 
 
 /**
@@ -101,34 +109,30 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     {
         DelegateResponse response = new DelegateResponse();
         String cmd = getConfigurationParamName();
-        String errorMessageKey = StringPool.BLANK;
         try
         {
-            if (cmd.equals("ADD"))
+            switch (cmd)
             {
-                return addSystemUser(ctx);
-            }
-            else if (cmd.equals("UPDATE"))
-            {
-                return updateSystemUser(ctx);
-            }
-            else if (cmd.equals("SETPIN"))
-            {
-                return setSystemUserPIN(ctx);
-            }
-            else if (cmd.equals("AUTHPIN"))
-            {
-                return authenticatePIN(ctx);
+                case "ADD" :
+                    return addSystemUser(ctx);
+                case "UPDATE" :
+                    return updateSystemUser(ctx);
+                case "SETPIN" :
+                    return setSystemUserPIN(ctx);
+                case "AUTHPIN" :
+                    return authenticatePIN(ctx);
+                default :
+                    throw new IllegalArgumentException("Invalid command: " + cmd);
             }
         }
-        catch (PortalException ex)
+        catch (PortalException | SystemException ex)
         {
-            errorMessageKey = ex.getMessage();
-            response.setStatusKey(ctx.getOperationCode(), LanguageUtil.get(CommonUtils.getUserLocale(), errorMessageKey));
+            setErrorMessageKey(response, ctx, ex);
         }
-        catch (ORMException e)
+        catch (RuntimeException e)
         {
-            if (e.getMessage().contains("Duplicate entry") && e.getMessage().contains("UQ_systemuserextended_mobile"))
+            String errorMessageKey = e.getMessage();
+            if (e.getCause().getMessage().contains("UQ_systemuserextended_mobile"))
             {
                 errorMessageKey = LiferayExtensionErrorKeys.KEY_MOBILE_NUMBER_ALREADY_EXISTS_ERROR;
             }
@@ -139,6 +143,111 @@ public class SystemUserProcessor extends RequestProcessorAbstract
             response.setStatus(e);
         }
         return response;
+    }
+
+
+    private void setErrorMessageKey(DelegateResponse response, DelegateContext ctx, Exception e)
+    {
+        String errorMessageKey = e.getMessage();
+        //
+        if (e.getCause() instanceof UserScreenNameException.MustNotBeDuplicate)
+        {
+            errorMessageKey = "the-screen-name-you-requested-is-already-taken";
+        }
+        else if (e.getCause() instanceof UserScreenNameException.MustNotBeReserved)
+        {
+            errorMessageKey = "the-screen-name-you-requested-is-reserved";
+        }
+        else if (e.getCause() instanceof UserScreenNameException.MustValidate)
+        {
+            errorMessageKey = "Please enter a valid User ID.";
+        }
+        else if (e.getCause() instanceof UserScreenNameException)
+        {
+            errorMessageKey = "Please enter a valid User ID.";
+        }
+        else if (e.getCause() instanceof UserEmailAddressException.MustNotBeDuplicate)
+        {
+            errorMessageKey = "the-email-address-you-requested-is-already-taken";
+        }
+        else if (e.getCause() instanceof UserEmailAddressException.MustNotBeReserved)
+        {
+            errorMessageKey = "the-email-address-you-requested-is-reserved";
+        }
+        else if (e.getCause() instanceof UserEmailAddressException)
+        {
+            errorMessageKey = "please-enter-a-valid-email-address";
+        }
+        else if (e.getCause() instanceof ContactNameException.MustHaveFirstName)
+        {
+            errorMessageKey = "please-enter-a-valid-first-name";
+        }
+        else if (e.getCause() instanceof ContactNameException.MustHaveLastName)
+        {
+            errorMessageKey = "please-enter-a-valid-last-name";
+        }
+        else if (e.getCause() instanceof UserIdException.MustNotBeReserved)
+        {
+            errorMessageKey = "the-user-id-you-requested-is-reserved";
+        }
+        else if (e.getCause() instanceof UserIdException.MustNotBeNull)
+        {
+            errorMessageKey = "please-enter-a-valid-user-id";
+        }
+        else if (e.getCause() instanceof AddressCityException)
+        {
+            errorMessageKey = "please-enter-a-valid-city";
+        }
+        else if (e.getCause() instanceof AddressStreetException)
+        {
+            errorMessageKey = "please-enter-a-valid-street";
+        }
+        else if (e.getCause() instanceof AddressZipException)
+        {
+            errorMessageKey = "please-enter-a-valid-zip";
+        }
+        else if (e.getCause() instanceof NumberFormatException)
+        {
+            errorMessageKey = "please-enter-a-valid-phone-number";
+        }
+        else if (e.getCause() instanceof PhoneNumberException)
+        {
+            errorMessageKey = "please-enter-a-valid-phone-number";
+        }
+        if (e.getCause() instanceof UserPasswordException.MustNotBeRecentlyUsed)
+        {
+            errorMessageKey = "that-password-has-already-been-used-please-enter-in-a-different-password";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustNotBeTrivial)
+        {
+            errorMessageKey = "that-password-uses-common-words-please-enter-in-a-password-that-is-harder-to-guess-i-e-contains-a-mix-of-numbers-and-letters";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustBeLonger)
+        {
+            errorMessageKey = "that-password-is-too-short-or-too-long-please-make-sure-your-password-is-between-x-and-512-characters";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustNotBeChanged)
+        {
+            errorMessageKey = "your-password-cannot-be-changed";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustNotBeEqualToCurrent)
+        {
+            errorMessageKey = "your-new-password-cannot-be-the-same-as-your-old-password-please-enter-in-a-different-password";
+        }
+        if (e.getCause() instanceof UserPasswordException.MustNotBeChangedYet)
+        {
+            errorMessageKey = "you-cannot-change-your-password-yet-please-wait-at-least-x-before-changing-your-password-again";
+        }
+        else if (e.getCause() instanceof UserPasswordException.MustMatch)
+        {
+            errorMessageKey = "the-passwords-you-entered-do-not-match-each-other-please-re-enter-your-password";
+        }
+        else if (e.getCause() instanceof UserPasswordException)
+        {
+            errorMessageKey = "that-password-is-invalid-please-enter-in-a-different-password";
+        }
+        //
+        response.setStatusKey(ctx.getOperationCode(), LanguageUtil.get(CommonUtils.getUserLocale(), errorMessageKey));
     }
 
 
@@ -158,8 +267,6 @@ public class SystemUserProcessor extends RequestProcessorAbstract
         {
             try
             {
-                ctx.setValue("rolename", ctx.getValue("role"));
-                ctx.setValue("email", ctx.getValue("emailAddress"));
                 String affiliateId = ctx.getStringValue("affiliateId");
                 Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(affiliateId);
                 if (aff == null)
@@ -402,9 +509,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
             return response;
         }
         ctx.setValue("deviceToken", sysUser.getDeviceToken().toString());
-        ctx.setOperationCode("fetchSystemUserByAttribute");
-        response = DelegateHandler.getInstance().process(ctx);
-        return response;
+        return DelegateHandler.getInstance().process(ctx, "fetchSystemUserByAttribute");
     }
 
 
