@@ -49,6 +49,7 @@
 <%@page import="com.alepo.se.crm.inventory.model.*"%>
 <%@page import="com.alepo.se.crm.billing.model.*"%>
 <%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.pc.model.*"%>
 <%@page import="com.alepo.se.crm.inventory.service.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 
