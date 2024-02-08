@@ -111,9 +111,6 @@ $('#verifiedBy1').show();
 <form id="alepo-userdocuments-editfm" class="crudform" name="_<%= pName %>_fm"  action="<%= actionURL %>" method="POST">
 	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="USERDOCUMENTS_UPLOAD"/></h4>
 		<div class="taglib-search-iterator row px-4">
-			<alepo-core:div class="col-md-6 pb-2">	
-				<alepo-core:div class="row" valign="top">
-						<div class="taglib-search-iterator row px-4">
 							<alepo-core:div class="col-md-6 pb-2" dependson="affiliateDocumentType">			
 									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="affiliateDocumentType"/></label>
@@ -134,13 +131,10 @@ $('#verifiedBy1').show();
 											}
 											%>
 										</select>
-									</alepo-core:div>
-							</alepo-core:div>					
-							<alepo-core:div class="col-md-6 pb-2">	
-									<alepo-core:div class="row">
 										<input type="hidden" class="userIndex" name="_<%= pName %>_subscriberIndex" value="<%=document.getSubscriberIndex()%>" />
 									</alepo-core:div>
-								</alepo-core:div>	
+							</alepo-core:div>					
+								
 							<alepo-core:div class="col-md-6 pb-2" dependson="affiliateDocument">					
 									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENT" dependson="affiliateDocument"/></label>
@@ -159,10 +153,7 @@ $('#verifiedBy1').show();
 									<b> <%=document.getFilename()%>  </b>								
 								</alepo-core:div>	
 							</alepo-core:div>
-						</div>
-					</alepo-core:div>
-					<alepo-core:div class="row">
-						<div class="taglib-search-iterator row px-4">
+
 							<alepo-core:div class="col-md-6 pb-2" dependson="affiliateVerificationStatus">		
 									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="affiliateVerificationStatus"/></label>
@@ -210,9 +201,6 @@ $('#verifiedBy1').show();
 									<textarea  name="_<%= pName %>_description" maxlengh="250"  maxlength="50" ><%=document.getDescription() %></textarea>
 								</alepo-core:div>
 							</alepo-core:div>
-						</div>					
-					</alepo-core:div>
-			</alepo-core:div>
 		</div>					
 
 		<div class="actions alepo-card-footer p-3 mx-2">

@@ -136,7 +136,7 @@
 	try{
 		if (isAssociateAffiliateWithPlan)
 		{
-			billingPolicyName=BillingPolicyLocalServiceUtil.getBillingPolicy(subscriber.getBillingPolicyIndex()).getBillingPolicyName();
+			billingPolicyName=BillingPolicyLocalServiceUtil.getBillingPolicyName(subscriber.getBillingPolicyIndex());
 			planName=PlanLocalServiceUtil.getPlanName(subscriber.getProductIndex());
 			List<ServicesTransactions> transactionList =ServicesTransactionsLocalServiceUtil.getServiceTransactionsBySubscriberIndex(subscriber.getSubscriberIndex());
 		if(transactionList!=null && !transactionList.isEmpty())
@@ -585,7 +585,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                   {%>
 				  &nbsp;
                <alepo-core:span dependson="PostPayment">
-                  <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="POSTPAYMENTS"/>', '<%=postPaymentURL %>',600,600);  return false;"><alepo-core:message key="POSTPAYMENTS"/></a>
+                  <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="POSTPAYMENTS"/>', '<%=postPaymentURL %>',600,800);  return false;"><alepo-core:message key="POSTPAYMENTS"/></a>
                </alepo-core:span>
                <%}%>
 
@@ -632,7 +632,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 				</alepo-core:div>
             </alepo-core:div>
 			<% } %>			
-			<alepo-core:div class="col-md-12" dependson="bankChart">
+			<alepo-core:div class="col-md-12 px-0" dependson="bankChart">
                 <div id="content-panel"></div>
             </alepo-core:div>
 			<%	} %>			
