@@ -67,7 +67,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberBy
 JavaProcessor@|@com.alepo.se.crm.subscriber.wsrc.processor.GetSubscriberInfoProcessor@|@
 
 [addSystemUser]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@screenName,emailAddress,role,firstName,lastName,userMobile
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@screenName,email,rolename,firstName,lastName,mobile
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAllowedStateProcessor@|@Active
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.SystemUserProcessor@|@ADD
 
