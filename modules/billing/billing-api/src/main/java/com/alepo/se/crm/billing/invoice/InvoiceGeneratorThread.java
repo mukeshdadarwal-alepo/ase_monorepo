@@ -1,7 +1,6 @@
 package com.alepo.se.crm.billing.invoice;
 
 import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
 import com.alepo.se.crm.billing.service.CustomQueryLocalServiceUtil;
@@ -10,7 +9,6 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -81,7 +79,9 @@ public class InvoiceGeneratorThread extends Thread
         DelegateContext reportContext = new DelegateContext();
         reportContext.setOperationCode("generateBatchInvoice");
         reportContext.setValue("billIndex", bills.getBillIndex());
-        reportContext.setValue("design-file", getDesignFile(bills));
+        // moved design-file login to reports module since invoiceTemplate was not resolved here.
+        reportContext.setValue("design-file", "fetchFromSubscriberBillingPolicy");
+        reportContext.setValue("billSubscriberIndex", bills.getUserIndex());
         reportContext.setValue("vatPercentage", ConfUtil.getInstance().getKeyValue("Misc", "VatPercentage", "Message.properties"));
         // SER-5198:startInvoiceGenerations path for generating invoices is different
         String invoicePath = InvoicePathUtil.getInvoicePath(bills.getCreateDate(), bills.getBillIndex() + "", "invoices");
@@ -102,30 +102,6 @@ public class InvoiceGeneratorThread extends Thread
             logger.error("Failed to generate invoice pdf because ::" + response.getStatusMessage() + "[" + response.getStatusCode() + "]");
         }
         return null;
-    }
-
-
-    private String getDesignFile(Bills bills) throws PortalException, SystemException, AlepoCustomException
-    {
-        String designFile = "";
-        try
-        {
-            InvoiceTemplateInf invoiceTemplateObj = (InvoiceTemplateInf) Class.forName("com.alepo.product.invoice.InvoiceTemplate").newInstance();
-            designFile = invoiceTemplateObj.getDesignFile(bills);
-        }
-        catch (InstantiationException e)
-        {
-            throw new AlepoCustomException("invoiceGeneration", "FAILED", e.getMessage());
-        }
-        catch (IllegalAccessException e)
-        {
-            throw new AlepoCustomException("invoiceGeneration", "FAILED", e.getMessage());
-        }
-        catch (ClassNotFoundException e)
-        {
-            throw new AlepoCustomException("invoiceGeneration", "FAILED", e.getMessage());
-        }
-        return designFile;
     }
 
 
