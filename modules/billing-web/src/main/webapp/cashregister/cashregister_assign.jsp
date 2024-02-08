@@ -10,7 +10,7 @@
     request.setAttribute("cashRegister", cashRegister);
     String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
     RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
-    String affiliateIndex=String.valueOf(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+    String affiliateIndex=String.valueOf(LiferayExtensionHelper.getLoggedInAffiliateIndex());
     String queryString = "";
     if(affiliateIndex!=null){
 	  	queryString = SqlQueriesUtil.getInstance().getQuery("LIFERAYEXTENSION.SYSTEMAFFILIATEUSERS");
