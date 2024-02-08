@@ -2783,3 +2783,16 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.affiliate.Deplete
 [postAmountForAffiliate][This operation is used for post payment for Affiliate.]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateAndDebitAffiliateBalance@|@Active,Inactive
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.PostPaymentAffiliateProcessor@|@
+
+[generateReport][This operation is used to generate report.]
+JavaProcessor@|@com.alepo.report.birt.portlet.ReportGenerateProcessor@|@
+
+[generateStockTransferNote][This operation is used to generate stock transfer note.]
+JavaProcessor@|@com.alepo.se.crm.inventory.processor.GenerateTransferNotePreProcessor@|@
+Operation@|@generateReport
+JavaProcessor@|@com.alepo.se.crm.inventory.processor.GenerateTransferNotePostProcessor@|@
+
+[sendStockNoteMail][This operation is used to send stock note mail to affiliate.]
+Operation@|@generateStockTransferNote
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendStockNoteMailParam|STOCK_TRANSFER_NOTE_EMAIL|true|false
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@pdfFile|noteIndex
