@@ -69,22 +69,6 @@
 	int count=1;
 %>
 
-<style>
-.crudform input[type="text"] {
-    width: 270px;
-}
-
-.crudform textarea {
-    height: 45px;
-    width: 270px;
-}
-.crudform select {
-    width: 275px;
-}
-	.text{
- 		text-align:left;
- 	}
-</style>
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 <script>
 
