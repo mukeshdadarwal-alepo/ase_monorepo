@@ -6,7 +6,6 @@ package com.alepo.se.crm.reseller.vo;
 import java.util.Date;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class AffiliateSubscriberDetail.
  */

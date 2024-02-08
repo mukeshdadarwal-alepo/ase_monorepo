@@ -375,7 +375,7 @@ public class AffiliateHierarchyLocalServiceImpl extends AffiliateHierarchyLocalS
         }
         catch (SystemException e)
         {
-            // TODO: handle exception
+            throw new AlepoRollBackException(ResellerErrorCode.KEY_FAILED_TO_GET_CHILD_AFFILIATE);
         }
         return list;
     }

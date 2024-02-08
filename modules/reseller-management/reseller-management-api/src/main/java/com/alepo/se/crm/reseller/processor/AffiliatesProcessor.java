@@ -37,7 +37,6 @@ import java.util.Date;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class AffiliatesProcessor extends the generic entity processor to perform
  * functional operations on stream of elements associated with the type "affiliates".
