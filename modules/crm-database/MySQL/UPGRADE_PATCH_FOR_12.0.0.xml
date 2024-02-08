@@ -335,5 +335,26 @@
     <changeSet author='shubham.mahajan' id='02February2024_18:10:00_tag'>
         <tagDatabase tag='12.0.0_02February2024_18:10:00' />
     </changeSet>
-	
+	<changeSet author='shubham.mahajan' id='08February2024_10:10:00'>
+        <comment>CRMUP-81: Replaced deprecated column name 'active_' by 'status' in query 'getActiveSystemUsersByAffiliateIndex' and limit removed in count query</comment>
+        <sql>
+            <![CDATA[
+				update sqlquery set sqlquery="SELECT usr.USERID,usr.screenName FROM user_ usr LEFT JOIN systemuserextended sysUser ON (sysUser.USERID=usr.userId) WHERE usr.status=0 AND sysUser.AFFILIATEINDEX=AFF_INDEX" WHERE queryid='getActiveSystemUsersByAffiliateIndex';
+				
+				update sqlquery set sqlquery="SELECT count(*) FROM USER_  LEFT JOIN SYSTEMUSEREXTENDED ON SYSTEMUSEREXTENDED.USERID=USER_.USERID  WHERE SYSTEMUSEREXTENDED.affiliateIndex = @affiliateIndex@    GROUP BY USER_.SCREENNAME" WHERE queryid = 'systemaffiliateusers.count';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					update sqlquery set sqlquery="SELECT usr.USERID,usr.screenName FROM user_ usr LEFT JOIN systemuserextended sysUser ON (sysUser.USERID=usr.userId) WHERE usr.active_=1 AND sysUser.AFFILIATEINDEX=AFF_INDEX" WHERE queryid='getActiveSystemUsersByAffiliateIndex';
+					
+					update sqlquery set sqlquery="SELECT count(*) FROM USER_  LEFT JOIN SYSTEMUSEREXTENDED ON SYSTEMUSEREXTENDED.USERID=USER_.USERID  WHERE SYSTEMUSEREXTENDED.affiliateIndex = @affiliateIndex@    GROUP BY USER_.SCREENNAME limit 1" WHERE queryid = 'systemaffiliateusers.count';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='08February2024_10:10:00_tag'>
+        <tagDatabase tag='12.0.0_08February2024_10:10:00' />
+    </changeSet>
 </databaseChangeLog>
