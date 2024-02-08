@@ -11,7 +11,7 @@
     String subscriberIndex=ParamUtil.getString(request, "subscriberIndex","0");
     PortletURL serviceParamURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     serviceParamURL.setWindowState(LiferayWindowState.POP_UP);
-    serviceParamURL.setParameter("mvcPath", strutsPath);
+    serviceParamURL.setParameter("mvcPath", "/addcustomerwizard/serviceparameterpage.jsp");
     serviceParamURL.setParameter("subscriberIndex",subscriberIndex);
     serviceParamURL.setParameter("CMD", "serviceparameterpage");
     //
