@@ -230,11 +230,11 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
         {
             String query = SqlQueriesUtil.getInstance().getQuery(UPDATE_DISPATCH_ORDER);
             query = query.replace("REWARD_POINT", "'" + getRewardPoint(subscribeIndex) + "'");
-            query = query.replace("DISPATCH_ORDER_INDEX", ctx.getStringValue("dispatchOrderIndex"));
+            query = query.replace("DISPATCH_ORDER_INDEX", String.valueOf(ctx.getValue("dispatchOrderIndex")));
             logger.info("Executing query:" + query);
             int count = CustomQueryLocalServiceUtil.queryExecute(query, null);
             if (count > 0)
-                logger.info("Updated 1 record in dispatch order table under index:" + ctx.getStringValue("dispatchOrderIndex"));
+                logger.info("Updated 1 record in dispatch order table under index:" + String.valueOf(ctx.getValue("dispatchOrderIndex")));
         }
         catch (SystemException e)
         {
