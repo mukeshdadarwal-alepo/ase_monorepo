@@ -6,6 +6,9 @@ configurations {
 dependencies {
 	compileOnly group: "com.liferay.portal", name: "release.portal.api"
 	compileOnly project(":modules:administrator:administrator-api")
+	compileOnly project(":modules:subscriber-management:subscriber-management-service")
+	compileOnly project(":modules:subscriber-management:subscriber-management-api")
+	compileOnly project(":modules:product-catalog:product-catalog-api")
 	compileOnly project(":modules:reports:reports-api")
 	compileOnly 'commons-io:commons-io:2.8.0'
 	compileOnly 'commons-lang:commons-lang:2.6'
