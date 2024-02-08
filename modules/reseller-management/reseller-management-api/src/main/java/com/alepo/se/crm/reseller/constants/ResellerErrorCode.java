@@ -93,5 +93,7 @@ public interface ResellerErrorCode extends BasicErrorCodes
     public static final String KEY_DUPLICATE_PHONE_NUMBER = "DUPLICATE_PHONE_NUMBER";
     
     public static final String KEY_POST_PAYMENT_TO_AFFILIATE_FAILED = "POST_PAYMENT_TO_AFFILIATE_FAILED";
-    public static final String KEY_POST_PAYMENT_TO_AFFILIATE_SUCCESS = "postPaymentAffiliate_keySuccess";   
+    public static final String KEY_POST_PAYMENT_TO_AFFILIATE_SUCCESS = "postPaymentAffiliate_keySuccess";
+    
+    public static final String KEY_FAILED_TO_GET_CHILD_AFFILIATE = "FAILED_TO_GET_CHILD_AFFILIATE";
 }

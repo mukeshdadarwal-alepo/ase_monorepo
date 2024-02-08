@@ -220,7 +220,6 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
             long parentAffiliateIndex = GetterUtil.getLong(ctx.getStringValue("parentAffiliateIndex"), 0);
             int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
             logger.debug("affiliateIndex : " + affiliateIndex);
-            //TODO : Check working for below code
             AffiliateHierarchy parentAffiliateHierarchy = AffiliateHierarchyLocalServiceUtil.createAffiliateHierarchy(0L);
             if (parentAffiliateIndex > 0)
             {
@@ -338,7 +337,6 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
             long parentAffiliateIndex = GetterUtil.getLong(ctx.getValue("parentAffiliateIndex"), 0);
             boolean isRoot = parentAffiliateIndex == 0 ? true : false;
             int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
-            //TODO : Check working for below code
             AffiliateHierarchy parentAffiliateHierarchy = AffiliateHierarchyLocalServiceUtil.createAffiliateHierarchy(0L);
             Affiliates affiliate = (Affiliates) ctx.getValue("entity");
             logger.debug("affiliate : " + affiliate);
@@ -346,7 +344,6 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
             {
                 parentAffiliateHierarchy = validateParent(parentAffiliateIndex);
             }
-            //TODO : Check working for below code
             AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.createAffiliateHierarchy(0L);
             affiliateHierarchy.setAffiliateIndex(affiliate.getAffiliateIndex());
             affiliateHierarchy.setAffiliateName(affiliate.getAffiliateName());
