@@ -558,13 +558,13 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                      if (isAssociateAffiliateWithPlan){%>
                   <alepo-core:div class="col-md-6 pb-2" >
                      <alepo-core:div class="row" dependson="billingPolicyIndex">
-                        <label style="width:30%"><alepo-core:message key="AFFILIATE_DETAILS_ASSOCIATE_ACCOUNT"/></label>
+                        <label style="width:40%"><alepo-core:message key="AFFILIATE_DETAILS_ASSOCIATE_ACCOUNT"/></label>
                         <%=billingPolicyName%>            
                      </alepo-core:div>
                   </alepo-core:div>
                   <alepo-core:div class="col-md-6 pb-2" >
                      <alepo-core:div class="row" dependson="productName">
-                        <label style="width:30%"><alepo-core:message key="PRODUCT_NAME"/></label>
+                        <label style="width:40%"><alepo-core:message key="PRODUCT_NAME"/></label>
                         <%=planName %> 
                      </alepo-core:div>
                   </alepo-core:div>
@@ -577,7 +577,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
          <%  if (recordId != 0L){%>
 		 <alepo-core:div class="col-md-6 pb-2">
                 <alepo-core:div class="row">
-                    <label style="width:30%"><alepo-core:message key="CREDITTRANSFER_PAYMENT_BALANCE" /></label>
+                    <label style="width:40%"><alepo-core:message key="CREDITTRANSFER_PAYMENT_BALANCE" /></label>
 					<%=currencySymbol%><alepo-core:span id="afftotalBalance" currencyFormat="true" > <%=userPaymentBalance%></alepo-core:span>&nbsp;
 
                <!-- SER-6878-->
@@ -594,7 +594,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 			<%if (isAssociateAffiliateWithPlan){%>
 			<alepo-core:div class="col-md-6 pb-2">
                 <alepo-core:div class="row">
-                    <label style="width:30%"><alepo-core:message key="Service" /></label>
+                    <label style="width:40%"><alepo-core:message key="Service" /></label>
                     <%=serviceName%>
                 </alepo-core:div>
             </alepo-core:div>
@@ -602,14 +602,14 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 			
 			<alepo-core:div class="col-md-6 pb-2">
                 <alepo-core:div class="row">
-                    <label style="width:30%"><alepo-core:message key="ALLOCATED_CREDIT_LIMIT" /></label>
+                    <label style="width:40%"><alepo-core:message key="ALLOCATED_CREDIT_LIMIT" /></label>
                     <%=currencySymbol%><alepo-core:span  id="affMaxl" currencyFormat="true" ><%=allocatedCreditLimit%> </alepo-core:span>
                 </alepo-core:div>
             </alepo-core:div>			
 			<%if (isAssociateAffiliateWithPlan){%>
 			<alepo-core:div class="col-md-6">
                 <alepo-core:div class="row">
-                    <label style="width:30%"><alepo-core:message key="Service Option" /></label>
+                    <label style="width:40%"><alepo-core:message key="Service Option" /></label>
                     <%=ServiceOptionName%>
                 </alepo-core:div>
             </alepo-core:div>
@@ -617,7 +617,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 			
 			<alepo-core:div class="col-md-6 pb-4">
                 <alepo-core:div class="row">
-                    <label style="width:30%"><alepo-core:message key="REMAINING_CREDIT_LIMIT" /></label>
+                    <label style="width:40%"><alepo-core:message key="REMAINING_CREDIT_LIMIT" /></label>
                     <%=currencySymbol%><alepo-core:span id="affMaxR"  currencyFormat="true" ><%=remainingCreditLimit%></alepo-core:span>
                 </alepo-core:div>
             </alepo-core:div>		
@@ -626,7 +626,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                { %>
 			<alepo-core:div class="col-md-6 pb-4">
                 <alepo-core:div class="row">
-                    <label style="width:30%"><alepo-core:message key="AIRTIME_Wallet" /></label>
+                    <label style="width:40%"><alepo-core:message key="AIRTIME_Wallet" /></label>
                    <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', '<%=airTimeTransferRenderURL %>',550,600,'airtimeTransferPopup');  return false;"><alepo-core:message key="AIRTIME_TRANSFER"/></a> 
 				   / <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', '<%=bulkTransfer %>',700,800);  return false;"><alepo-core:message key="WALLET_BULK_TRANSFER"/></a>                 
 				</alepo-core:div>
