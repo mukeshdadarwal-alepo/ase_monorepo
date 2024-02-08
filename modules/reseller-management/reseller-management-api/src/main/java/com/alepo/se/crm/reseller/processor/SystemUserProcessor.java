@@ -20,39 +20,12 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
-import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.Address;
-import com.liferay.portal.kernel.model.Company;
-import com.liferay.portal.kernel.model.Contact;
-import com.liferay.portal.kernel.model.Country;
-import com.liferay.portal.kernel.model.EmailAddress;
-import com.liferay.portal.kernel.model.Phone;
-import com.liferay.portal.kernel.model.Region;
-import com.liferay.portal.kernel.model.User;
-import com.liferay.portal.kernel.model.UserGroupRole;
-import com.liferay.portal.kernel.model.Website;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
-import com.liferay.portal.kernel.service.AddressLocalServiceUtil;
-import com.liferay.portal.kernel.service.CompanyLocalServiceUtil;
-import com.liferay.portal.kernel.service.CountryServiceUtil;
-import com.liferay.portal.kernel.service.RegionServiceUtil;
-import com.liferay.portal.kernel.service.ServiceContext;
-import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
-import com.liferay.portal.model.impl.AddressImpl;
-import com.liferay.portal.model.impl.UserImpl;
 
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.List;
-
-import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 import org.osgi.service.component.annotations.Component;
 
@@ -261,8 +234,16 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     private DelegateResponse addSystemUser(DelegateContext ctx) throws AlepoCustomException, PortalException
     {
         DelegateResponse response = new DelegateResponse();
-        long affiliateIndex = 0l;
-        boolean userActiveFlag = false;
+        SystemUserHelper.addUser(ctx.getKeyparamMap(), UserObjectThreadLocal.getObject().getUser().getUserId(), CompanyThreadLocal.getCompanyId(),
+                getUserStatus(ctx));
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        response.setValue("status", BasicErrorCodes.KEY_SUCCESS);
+        return response;
+    }
+
+
+    private boolean getUserStatus(DelegateContext ctx) throws AlepoCustomException
+    {
         if (ctx.containsKey("affiliateId"))
         {
             try
@@ -273,8 +254,8 @@ public class SystemUserProcessor extends RequestProcessorAbstract
                 {
                     throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_AFFILIATE_NOT_FOUND, affiliateId);
                 }
-                affiliateIndex = aff.getAffiliateIndex();
-                userActiveFlag = (aff.getAccountStatus() == AffiliateState.Active.getIntValue());
+                ctx.setValue("affiliateIndex", aff.getAffiliateIndex());
+                return (aff.getAccountStatus() == AffiliateState.Active.getIntValue());
             }
             catch (SystemException e)
             {
@@ -282,12 +263,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
                         "Error while getting affiliate: " + e.getMessage());
             }
         }
-        ctx.setValue("affiliateIndex", affiliateIndex);
-        SystemUserHelper.addUser(ctx.getKeyparamMap(), UserObjectThreadLocal.getObject().getUser().getUserId(), CompanyThreadLocal.getCompanyId(),
-                userActiveFlag);
-        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
-        response.setValue("status", BasicErrorCodes.KEY_SUCCESS);
-        return response;
+        return false;
     }
 
 
@@ -301,72 +277,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     private DelegateResponse updateSystemUser(DelegateContext ctx) throws PortalException, AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
-        String password1 = StringPool.BLANK;
-        String smsSn = GetterUtil.getString(ctx.getStringValue("smsSn"), StringPool.BLANK);
-        String aimSn = GetterUtil.getString(ctx.getStringValue("aimSn"), StringPool.BLANK);
-        String facebookSn = GetterUtil.getString(ctx.getStringValue("facebookSn"), StringPool.BLANK);
-        String icqSn = GetterUtil.getString(ctx.getStringValue("icqSn"), StringPool.BLANK);
-        String jabberSn = GetterUtil.getString(ctx.getStringValue("jabberSn"), StringPool.BLANK);
-        String msnSn = GetterUtil.getString(ctx.getStringValue("msnSn"), StringPool.BLANK);
-        String mySpaceSn = GetterUtil.getString(ctx.getStringValue("mySpaceSn"), StringPool.BLANK);
-        String skypeSn = GetterUtil.getString(ctx.getStringValue("skypeSn"), StringPool.BLANK);
-        String twitterSn = GetterUtil.getString(ctx.getStringValue("twitterSn"), StringPool.BLANK);
-        String ymSn = GetterUtil.getString(ctx.getStringValue("ymSn"), StringPool.BLANK);
-        String reminderQueryQuestion = GetterUtil.getString(ctx.getStringValue("reminderQueryQuestion"), StringPool.BLANK);
-        String reminderQueryAnswer = GetterUtil.getString(ctx.getStringValue("reminderQueryAnswer"), StringPool.BLANK);
-        int prefixId = GetterUtil.getInteger(ctx.getStringValue("prefixId"), 0);
-        int suffixId = GetterUtil.getInteger(ctx.getStringValue("suffixId"), 0);
-        List<UserGroupRole> userGroupRoles = new ArrayList<UserGroupRole>();
-        List<Website> websites = new ArrayList<Website>();
-        List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
-        List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
-        ServiceContext serviceContext = new ServiceContext();
-        int birthdayMonth = Calendar.JANUARY;
-        int birthdayDay = 1;
-        int birthdayYear = 1970;
-        Company company = CompanyLocalServiceUtil.getCompanyByWebId(PropsUtil.get("company.default.web.id"));
-        User actualUser = UserLocalServiceUtil.getUserByScreenName(company.getCompanyId(), ctx.getStringValue("screenName"));
-        User user = (User) UIHelper.getObjectByType(ctx.getKeyparamMap(), UserImpl.class);
-        UIHelper.copyBean(actualUser, user, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
-        user = actualUser;
-        List<Address> addresses = new ArrayList<Address>();
-        addresses.add(updateAddresses(ctx, user));
-        List<Phone> phones = SystemUserHelper.getPhones(ctx.getKeyparamMap());
-        SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
-        long[] roleIds = SystemUserHelper.getAlepoRolesLongArray(ctx.getKeyparamMap(), "");
-        SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(ctx.getKeyparamMap(), SystemUserExtended.class);
-        UIHelper.copyBean(extendedUserActual, extendedUser, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
-        if (roleIds.length < 1)
-        {
-            roleIds = user.getRoleIds();
-        }
-        if (ctx.containsKey("userMobile"))
-        {
-            extendedUserActual.setMobile(Long.parseLong((ctx.getStringValue("userMobile"))));
-        }
-        user = SystemUserExtendedLocalServiceUtil.updateUser(user.getUserId(), user.getPassword(), password1, password1, false, reminderQueryQuestion,
-                reminderQueryAnswer, user.getScreenName(), user.getEmailAddress(), user.getOpenId(), user.getLanguageId(), user.getTimeZoneId(),
-                user.getGreeting(), user.getComments(), user.getFirstName(), user.getMiddleName(), user.getLastName(), prefixId, suffixId,
-                user.getMale(), birthdayMonth, birthdayDay, birthdayYear, smsSn, aimSn, facebookSn, icqSn, jabberSn, msnSn, mySpaceSn, skypeSn,
-                twitterSn, ymSn, user.getJobTitle(), user.getGroupIds(), user.getOrganizationIds(), roleIds, userGroupRoles, user.getUserGroupIds(),
-                addresses, emailAddresses, phones, websites, announcementsDeliveries, serviceContext, user.getPasswordPolicy().getPrimaryKey(),
-                extendedUserActual);
-        logger_.info("Updated System User: " + user);
-        boolean userActiveFlag = user.getStatus() == 0 ? true : false;
-        boolean userLockoutFlag = user.getLockout();
-        if (!StringUtils.isEmpty(ctx.getStringValue("userActive")))
-        {
-            userActiveFlag = GetterUtil.getBoolean((String) ctx.getValue("userActive"));
-        }
-        if (!StringUtils.isEmpty(ctx.getStringValue("userLockout")))
-        {
-            userLockoutFlag = GetterUtil.getBoolean((String) ctx.getValue("userLockout"));
-        }
-        int status = userActiveFlag ? 0 : 5;
-        user.setStatus(status);
-        UserLocalServiceUtil.updateLockout(user, userLockoutFlag);
-        UserLocalServiceUtil.updateUser(user);
-        UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
+        SystemUserHelper.updateSystemUser(ctx.getKeyparamMap(), CompanyThreadLocal.getCompanyId());
         // TODO: To be checked and remove this comment after testing. The keycloak
         // password update is removed from here.
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
@@ -510,47 +421,5 @@ public class SystemUserProcessor extends RequestProcessorAbstract
         }
         ctx.setValue("deviceToken", sysUser.getDeviceToken().toString());
         return DelegateHandler.getInstance().process(ctx, "fetchSystemUserByAttribute");
-    }
-
-
-    /*
-     * updates the address of given user .
-     * 
-     * @param DelegateContext the DelegateContext
-     * 
-     * @param User the user
-     * 
-     * @returns Address the Address
-     */
-    private static Address updateAddresses(DelegateContext ctx, User user) throws AlepoCustomException, PortalException
-    {
-        Address newAddress = new AddressImpl();
-        List<Address> addresses = AddressLocalServiceUtil.getAddresses(user.getCompanyId(), Contact.class.getName(), user.getContactId());
-        if (addresses.size() > 0)
-        {
-            newAddress = addresses.get(0);
-        }
-        Address oldAddress = (Address) UIHelper.getObjectByType(ctx.getKeyparamMap(), AddressImpl.class);
-        UIHelper.copyBean(newAddress, oldAddress, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
-        if (ctx.containsKey("country"))
-        {
-            String countryName = ctx.getStringValue("country");
-            Country country = CountryServiceUtil.getCountryByName(CompanyThreadLocal.getCompanyId(), countryName);
-            newAddress.setCountryId(country.getCountryId());
-            if (ctx.containsKey("state"))
-            {
-                String stateName = ctx.getStringValue("state");
-                List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId(), true);
-                for (Region region : regions)
-                {
-                    if (region.getName().equalsIgnoreCase(stateName))
-                    {
-                        newAddress.setRegionId(region.getRegionId());
-                        break;
-                    }
-                }
-            }
-        }
-        return newAddress;
     }
 }
