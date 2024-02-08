@@ -346,7 +346,7 @@ public final class ReportUtil
             // handleParameters(tempQueryStringBuffer.toString(), design, task, false,
             // asReportFormat, "", CATALINA_HOME);
             Map<String, String> params = Arrays.stream(tempQueryStringBuffer.toString().split("&")).map(pair -> pair.split("="))
-                    .collect(Collectors.toMap(pair -> pair[0], pair -> pair[1]));
+                    .collect(Collectors.toMap(pair -> pair[0], pair -> pair.length > 1 ? pair[1] : ""));
             // Iterate through the map and set parameter values
             for (Map.Entry<String, String> entry : params.entrySet())
             {
