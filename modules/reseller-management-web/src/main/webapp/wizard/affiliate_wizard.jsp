@@ -7,8 +7,7 @@
     //
 %>
 <portlet:actionURL var="actionURLajx">
-    <portlet:param name="mvcPath" value="/ase/customerdetails_action"/>
-    <portlet:param name="CMD" value="addSubscriptionService"/>//TODO : Check and add for mvcpath
+    <portlet:param name="CMD" value="addSubscriptionService"/>
     <portlet:param name="subscriberId" value="<%=subscriber.getSubscriberId() %>"/>
     <portlet:param name="productName" value="<%=subscriber.getProductName() %>"/>
     <portlet:param name="isPurchaseRequest" value="true"/>

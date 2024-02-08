@@ -62,15 +62,7 @@
 	bulkTransfer.setParameter("CMD", "bulkTransfer");
 	bulkTransfer.setParameter("affiliateIndex", String.valueOf(recordId));
 	
-	PortletURL postPaymentURL= PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagementweb", plidVal ,PortletRequest.RENDER_PHASE);
-	postPaymentURL.setParameter("mvcPath", "/postpayment/postpayment_form.jsp");
-	postPaymentURL.setParameter("CMD", "form"); 
-	postPaymentURL.setWindowState(LiferayWindowState.POP_UP);
-	postPaymentURL.setParameter("recId", String.valueOf(subscriber.getSubscriberIndex()));
-	postPaymentURL.setParameter("userId",subscriber.getSubscriberId());
-	postPaymentURL.setParameter("userType","1");
-	postPaymentURL.setParameter("isAffiliate","true");
-	postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithPlan);
+	
 	
 	PortletURL	updateAccountStatusRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	if(recordId == 0L){
@@ -144,7 +136,7 @@
 	try{
 		if (isAssociateAffiliateWithPlan)
 		{
-			billingPolicyName=BillingPolicyLocalServiceUtil.getBillingPolicy(subscriber.getBillingPolicyIndex()).getBillingPolicyName();
+			billingPolicyName=BillingPolicyLocalServiceUtil.getBillingPolicyName(subscriber.getBillingPolicyIndex());
 			planName=PlanLocalServiceUtil.getPlanName(subscriber.getProductIndex());
 			List<ServicesTransactions> transactionList =ServicesTransactionsLocalServiceUtil.getServiceTransactionsBySubscriberIndex(subscriber.getSubscriberIndex());
 		if(transactionList!=null && !transactionList.isEmpty())
@@ -350,7 +342,18 @@
 		 }
 	}
 </script>
+<%
+PortletURL postPaymentURL= PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagementweb", plidVal ,PortletRequest.RENDER_PHASE);
+postPaymentURL.setParameter("mvcPath", "/postpayment/postpayment_form.jsp");
+postPaymentURL.setParameter("CMD", "form"); 
+postPaymentURL.setWindowState(LiferayWindowState.POP_UP);
+postPaymentURL.setParameter("recId", String.valueOf(subscriber.getSubscriberIndex()));
+postPaymentURL.setParameter("userId",subscriber.getSubscriberId());
+postPaymentURL.setParameter("userType","1");
+postPaymentURL.setParameter("isAffiliate","true");
+postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithPlan);
 
+%>
 <div class="card">
   <form id="alepo-affiliates-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
     <div class="alepo-card-body border-bottom card-border-color">
@@ -582,7 +585,7 @@
                   {%>
 				  &nbsp;
                <alepo-core:span dependson="PostPayment">
-                  <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="POSTPAYMENTS"/>', '<%=postPaymentURL %>',600,600);  return false;"><alepo-core:message key="POSTPAYMENTS"/></a>
+                  <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="POSTPAYMENTS"/>', '<%=postPaymentURL %>',600,800);  return false;"><alepo-core:message key="POSTPAYMENTS"/></a>
                </alepo-core:span>
                <%}%>
 
@@ -612,7 +615,7 @@
             </alepo-core:div>
 			<%}%>
 			
-			<alepo-core:div class="col-md-6 pb-2">
+			<alepo-core:div class="col-md-6 pb-4">
                 <alepo-core:div class="row">
                     <label style="width:30%"><alepo-core:message key="REMAINING_CREDIT_LIMIT" /></label>
                     <%=currencySymbol%><alepo-core:span id="affMaxR"  currencyFormat="true" ><%=remainingCreditLimit%></alepo-core:span>
@@ -621,15 +624,15 @@
 			<%--Added following changes for JIRA SER-7596 --%>
             <%	if (!(loggedInAffiliatePartnerType == 3 && loggedInAffiliateId!=null &&  !loggedInAffiliateId.equals(affiliates.getAffiliateName()) )) 
                { %>
-			<alepo-core:div class="col-md-6 pb-2">
+			<alepo-core:div class="col-md-6 pb-4">
                 <alepo-core:div class="row">
                     <label style="width:30%"><alepo-core:message key="AIRTIME_Wallet" /></label>
                    <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', '<%=airTimeTransferRenderURL %>',550,600,'airtimeTransferPopup');  return false;"><alepo-core:message key="AIRTIME_TRANSFER"/></a> 
-				   / <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', '<%=bulkTransfer %>',550,600);  return false;"><alepo-core:message key="WALLET_BULK_TRANSFER"/></a>                 
+				   / <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', '<%=bulkTransfer %>',700,800);  return false;"><alepo-core:message key="WALLET_BULK_TRANSFER"/></a>                 
 				</alepo-core:div>
             </alepo-core:div>
 			<% } %>			
-			<alepo-core:div class="col-md-12" dependson="bankChart">
+			<alepo-core:div class="col-md-12 px-0" dependson="bankChart">
                 <div id="content-panel"></div>
             </alepo-core:div>
 			<%	} %>			

@@ -92,7 +92,7 @@
 </script>
 
 <div class="container-fluid">
-    <form id="alepo-hierarchy-fm" class="crudform" name="_<%= pName %>_fm" action="<%=actionURL%>" method="POST" >
+    <form id="alepo-hierarchy-fm" class="crudform" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" >
             <div class="taglib-search-iterator row px-4">
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row">
