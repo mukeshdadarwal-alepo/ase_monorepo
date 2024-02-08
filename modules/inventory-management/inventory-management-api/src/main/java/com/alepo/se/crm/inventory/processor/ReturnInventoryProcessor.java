@@ -53,8 +53,9 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
         //
         try
         {
-            String[] dispatchItemIndexArray = GetterUtil.getString(ctx.getValue("dispatchItemIndexArray").toString()).split(",");
+            String[] dispatchItemIndexArray = GetterUtil.getString(ctx.getValue("dispatchItemIndexArray[]").toString()).split(",");
             String returnRemarks = (String) ctx.getValue("returnRemarks");
+            String returnReasons = (String) ctx.getValue("returnReasons");
             int index = 0;
             double refundAmount = 0;
             long dispatchOrderIndex = 0;
@@ -68,6 +69,7 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
                 salesReturnDetail.setReturnIndex(salesReturn.getReturnIndex());
                 salesReturnDetail.setDispatchOrderItemIndex(dispatchOrderDetail.getDispatchOrderDetailIndex());
                 salesReturnDetail.setRemark(returnRemarks);
+                salesReturnDetail.setReason(returnReasons);
                 salesReturnDetail.setRefund(dispatchOrderDetail.getItemTotal());
                 SalesReturnDetailLocalServiceUtil.addSalesReturnDetail(salesReturnDetail);
                 updateDispathDetails(dispatchOrderDetail);
@@ -77,9 +79,10 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
             salesReturn.setDispatchOrderIndex(dispatchOrderIndex);
             salesReturn.setRefundTotal(refundAmount);
             salesReturn.setDateOfReturn(ctx.getDateStamp());
+            String downloadFilePath = setParametersForPdfGeneration(ctx, salesReturn);
+            salesReturn.setDownloadFilePath(downloadFilePath);
             salesReturn.setPerformedBy(LiferayExtensionHelper.getLoggedInUserId());
             salesReturn = SalesReturnLocalServiceUtil.addSalesReturn(salesReturn);
-            String downloadFilePath = setParametersForPdfGeneration(ctx, salesReturn);
             ctx.setValue("downloadFilePath", downloadFilePath);
             ctx.setValue("DispatchOrderIndex", dispatchOrderIndex);
             delegateResponse.setValue("downloadFilePath", downloadFilePath);

@@ -50,9 +50,9 @@ public class RefundProcessor extends RequestProcessorAbstract
         //
         try
         {
-            String[] dispatchItemIndexArray = GetterUtil.getString(ctx.getValue("dispatchItemIndexArray").toString()).split(",");
-            String[] returnReasonsArray = GetterUtil.getString(ctx.getValue("returnReasonsArray").toString()).split(",");
-            String[] returnRemarksArray = GetterUtil.getString(ctx.getValue("returnRemarksArray").toString()).split(",");
+            String[] dispatchItemIndexArray = GetterUtil.getString(ctx.getValue("dispatchItemIndexArray[]").toString()).split(",");
+            String[] returnReasonsArray = GetterUtil.getString(ctx.getValue("returnReasonsArray[]").toString()).split(",");
+            String[] returnRemarksArray = GetterUtil.getString(ctx.getValue("returnRemarksArray[]").toString()).split(",");
             int index = 0;
             double refundAmount = 0;
             long dispatchOrderIndex = 0;
