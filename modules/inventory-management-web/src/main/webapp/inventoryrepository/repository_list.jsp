@@ -21,7 +21,7 @@ long timeStamp=new Date().getTime();
   	downloadResource.setParameter("mvcPath", "/inventorytype/inventorytype_view.jsp");
   	downloadResource.setParameter("dir", "stock_transfer_notes");
   	downloadResource.setParameter("group", "Misc");
-  	downloadResource.setParameter("key", "GlobalFileBasePath");
+ 	downloadResource.setParameter("key", "GlobalFileBasePath");
   	downloadResource.setParameter("downloadRequest", "downloadRequest");
 	String dir =  "logs" + File.separator + "import" + File.separator;
 	ResourceURL downloaderrorResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
@@ -41,6 +41,7 @@ long timeStamp=new Date().getTime();
     editURL.setParameter("CMD","transfer");
 	editURL.setParameter("origAffiliateName","origAffiliateNameVal");
     editURL.setParameter("deleteItem","deleteItemVal");
+	editURL.setParameter("inventoryTableIdentifier", "oTableInventory");
     editURL.setWindowState(LiferayWindowState.POP_UP);
         
    
@@ -54,6 +55,7 @@ long timeStamp=new Date().getTime();
     PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     addURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
     addURL.setParameter("CMD", "form");
+	addURL.setParameter("inventoryTableIdentifier", "oTableInventory");
     addURL.setWindowState(LiferayWindowState.NORMAL);
     
     PortletURL blackListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
@@ -68,18 +70,27 @@ long timeStamp=new Date().getTime();
     editURL2.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_edit.jsp");
      editURL2.setParameter("CMD", "edit");
      editURL2.setParameter("recId", "recId_value");
+	 editURL2.setParameter("inventoryTableIdentifier", "oTableInventory");
      editURL2.setWindowState(LiferayWindowState.NORMAL);
 	
 	PortletURL depletion = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     depletion.setParameter("mvcPath", "/inventoryrepository/inventorydepletion_form.jsp");
     depletion.setParameter("CMD", "depletion");
+	depletion.setParameter("inventoryTableIdentifier", "oTableInventory");
     depletion.setWindowState(LiferayWindowState.POP_UP);
     
 	PortletURL bulkTransferPopupUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     bulkTransferPopupUrl.setParameter("mvcPath","/inventoryrepository/bulkTransfer_view.jsp");
     bulkTransferPopupUrl.setParameter("CMD","bulkTransfer");
+	bulkTransferPopupUrl.setParameter("inventoryTableIdentifier", "oTableInventory");
     bulkTransferPopupUrl.setWindowState(LiferayWindowState.POP_UP);
-	
+
+
+	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
+	if(loggedInAffiliateIndex > 0)
+	{
+		session.setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX, loggedInAffiliateIndex);
+	}
 	
     String affiliateName = "";
     if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
@@ -123,6 +134,7 @@ $(document).ready(function() {
 	  return $.ajax({async: false}).getResponseHeader( 'Date' );
 	}
 	var statusMap =  new Object();
+	var reverseStatusMap = new Object();
 	<%
 		Iterator<Map.Entry<String, String>>itr1 = states.entrySet().iterator();
 		while (itr1.hasNext())
@@ -130,6 +142,7 @@ $(document).ready(function() {
 			Map.Entry<String, String> entry = itr1.next();
 	%>
 		statusMap['<%=entry.getKey()%>'] = '<%=entry.getValue()%>';
+		reverseStatusMap['<%=entry.getValue()%>'] = '<%=entry.getKey()%>';
 	<%}%>
 
 	
@@ -514,7 +527,7 @@ $(document).ready(function() {
 		<fnrender columnIndex="0">
         	return "<input type='checkbox' name='deleteItem' value='" + row['inventoryrepositoryindex'] 
         		+ "-"+renderStatus(row['quarantineperiod@repopqp'],row['releasedate'],row['status'],row['quarantineperiod@typeqp'])
-        		+"-"+row['location']+"' onClick='"+ "" + "checkAllRevInventory(this);' />";
+        		+"-"+row['location']+"' onClick='"+ "" + "checkAllRevInventory(reverseStatusMap);' />";
     	</fnrender>
 		<fnrender columnIndex="1">
         	return  '<a href="javascript:;;" onclick="return createLink('+row['inventoryrepositoryindex']+')">' + row['inventoryitem'] + '</a>';
@@ -557,11 +570,11 @@ $(document).ready(function() {
 		<% }%>
 	
 	
-			<input id="blackList-button" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BLACKLIST"/>" style="display: none;"
-				onClick="javascript:confirmDelRecordsInventory('multipleBlackList','<%=blackListURL.toString()%>',oTable,'#alepo-list');"/>
+			<input id="blackList-button" type="Button" class="btn btn-primary float-right" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_BLACKLIST"/>" style="display: none;"
+				onClick="javascript:confirmDelRecordsInventory('multipleBlackList','<%=blackListURL.toString()%>','oTableInventory','#alepo-list');"/>
 			
 			
-			<input id="whiteList-button" type="Button" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_WHITELIST"/>" style="display: none;"
+			<input id="whiteList-button" type="Button" class="btn btn-primary float-right" value="<liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_WHITELIST"/>" style="display: none;"
 				onClick="javascript:confirmDelRecordsInventory('multipleWhiteList','<%=whiteListURL.toString()%>',oTable,'#alepo-list');"/>	
 		
 
@@ -575,8 +588,7 @@ $(document).ready(function() {
 		onClick="javascript:transferInventory('<%= editURL %>','<%=plns%>');" />
 			
 			<%if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null && RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
-			<input id="Inventory_depletion" type="Button" value="<liferay-ui:message key="Inventory_depletion"/>" 
-				onClick="modalPopup('<liferay-ui:message key="Inventory_depletion" />','<%=depletion%>','');"/>
+			<input id="Inventory_depletion" type="Button" class="btn btn-primary float-right" value="<liferay-ui:message key="Inventory_depletion"/>" onClick="modalPopup('<liferay-ui:message key="Inventory_depletion" />','<%=depletion%>','800','400');"/>
 	
 			<%}%>
 			<% if(isShowable("bulktransferButton")){%>

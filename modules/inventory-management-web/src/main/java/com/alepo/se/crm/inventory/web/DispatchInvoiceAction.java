@@ -199,7 +199,7 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         logger.info("Fetching record from Inventory Type entity");
         InventoryType inventoryTypeObj = null;
-        String[] salesOrderDetailArray = String.valueOf(req.getParameter("salesOrderDetailIndexArray")).split(",");
+        String[] salesOrderDetailArray = String.valueOf(req.getParameter("salesOrderDetailIndexArray[]")).split(",");
         for (String salesOrderDetailIndex : salesOrderDetailArray)
         {
             SalesOrderDetail salesOrderDetail = SalesOrderDetailLocalServiceUtil.getSalesOrderDetail(GetterUtil.getLong(salesOrderDetailIndex, 0));
@@ -225,7 +225,7 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         logger.info("Fetching record from Affiliate Id");
         InventoryType inventoryTypeObj = null;
-        String salesOrderDetailIndex = String.valueOf(req.getParameter("salesOrderDetailIndexArray")).split(",")[0];
+        String salesOrderDetailIndex = String.valueOf(req.getParameter("salesOrderDetailIndexArray[]")).split(",")[0];
         SalesOrderDetail salesOrderDetail = SalesOrderDetailLocalServiceUtil.getSalesOrderDetail(GetterUtil.getLong(salesOrderDetailIndex, 0));
         SalesOrder sales = SalesOrderLocalServiceUtil.getSalesOrder(salesOrderDetail.getSalesOrderIndex());
         return AffiliatesLocalServiceUtil.getAffiliates(sales.getAffiliateIndex()).getAffiliateName();

@@ -39,6 +39,12 @@
 	request.setAttribute("stockTransferPolicy",stockTransferPolicy);
 	request.setAttribute("affiliates", affiliates);
 	List<TaxTypes> taxTypesList = TaxTypesLocalServiceUtil.getTaxTypeses(0,TaxTypesLocalServiceUtil.getTaxTypesesCount());
+
+	long affiliate360PLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
+	PortletURL affiliate360URL = PortletURLFactoryUtil.create(request ,"affiliates_WAR_resellermanagement", affiliate360PLID ,PortletRequest.RENDER_PHASE);
+	affiliate360URL.setParameter("mvcPath","/affiliates/affiliates_form.jsp");
+	affiliate360URL.setParameter("CMD","form");
+	affiliate360URL.setParameter("recId",String.valueOf(affiliateIndex));
 %>
 <script type="text/javascript">
 	jQuery(document).ready(function(){
@@ -60,15 +66,7 @@
 	}
 	function goToAffiliateAccountPageUrl()
 	{
-		var url = Liferay.PortletURL.createRenderURL();
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
-		url.setPortletId('affiliates_WAR_resellermanagement5231');
-		url.setParameter("mvcPath", "/affiliates/view.jsp");
-		url.setParameter("CMD","form");
-		url.setParameter("recId",<%=affiliateIndex%>);
-		url.setPortletMode("view");
-		url.setWindowState("normal");
-		window.location = url.toString();
+		location.href="<%=affiliate360URL.toString()%>";
 	}
 </script>	
  
@@ -85,7 +83,7 @@
 	<div class="row px-4 taglib-search-iterator">
 		<%if(affiliateIndex>0){%>				
 		<alepo-core:div dependson="affiliateIndex" class="col-md-6">
-			<alepo-core:div class="row">
+			<alepo-core:div class="row pt-4">
 				<label><alepo-core:message key="AFFILIATE_NAME"></alepo-core:message></label>
 				<span style="margin-left:10%">${affiliates.affiliateName} </span>
 			</alepo-core:div>
@@ -93,7 +91,7 @@
 		<%}if(isOverride){%>
 		<alepo-core:div dependson="stockTransferPolicyName" class="col-md-6">
 			<alepo-core:div class="row">
-				<label><alepo-core:message key="PolicyName"></alepo-core:message> <font color="red">*</font></label></label>
+				<label><alepo-core:message key="POLICYNAME"></alepo-core:message> <font color="red">*</font></label></label>
 			</alepo-core:div>
 			<alepo-core:div class="row">
 					<alepo-core:input class="required" id="stockTransferPolicyName" name="stockTransferPolicyName" value="${stockTransferPolicy.stockTransferPolicyName}"/>
@@ -101,8 +99,8 @@
 		</alepo-core:div>
 		<%}else{%>
 		<alepo-core:div dependson="stockTransferPolicyName" class="col-md-6">
-			<alepo-core:div class="row">
-				<label><alepo-core:message key="PolicyName"></alepo-core:message></label>
+			<alepo-core:div class="row pt-4">
+				<label><alepo-core:message key="POLICYNAME"></alepo-core:message></label>
 				<span style="margin-left:10%">${stockTransferPolicy.stockTransferPolicyName} </span>
 				<input type="hidden" class="required" id="stockTransferPolicyName" name="stockTransferPolicyName" value="${stockTransferPolicy.stockTransferPolicyName}" />
 			</alepo-core:div>
@@ -111,12 +109,12 @@
 		<alepo-core:div dependson="allowOutsideHierarchy" class="col-md-6">
 			  <alepo-core:div class="row pt-4">
 			  		<alepo-core:check id="allowOutsideHierarchy" dependson="allowOutsideHierarchy"  name="allowOutsideHierarchy" checked="${stockTransferPolicy.allowOutsideHierarchy}"/>
-					<label><alepo-core:message key="StockTransferPolicy_allowOutsideHierarchy" dependson="allowOutsideHierarchy"/></label>
+					<label><alepo-core:message key="STOCKTRANSFERPOLICY_ALLOWOUTSIDEHIERARCHY" dependson="allowOutsideHierarchy"/></label>
 			  </alepo-core:div>
 		</alepo-core:div>
 			  <alepo-core:div class="col-md-6 pb-4">
 			  		<alepo-core:div class="row pt-4">
-			  			<alepo-core:check checked="" id="allowExternalToInternalTransfers" dependson="allowExternalToInternalTransfers"  name="allowExternalToInternalTransfers" />
+			  			<alepo-core:check id="allowExternalToInternalTransfers" dependson="allowExternalToInternalTransfers"  name="allowExternalToInternalTransfers" checked="${stockTransferPolicy.allowExternalToInternalTransfers}"/>
 						<label><alepo-core:message key="StockTransferPolicy_allowExternalToInternalTransfers" dependson="allowExternalToInternalTransfers"/></label>
 			  		</alepo-core:div>
 			  </alepo-core:div>
