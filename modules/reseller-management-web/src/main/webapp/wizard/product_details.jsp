@@ -44,9 +44,8 @@
 	
 	//
     HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
-	long renderServicesPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "addcustomerwizard_WAR_subscribermanagement5231");
-	PortletURL renderServices = PortletURLFactoryUtil.create(httpRequest ,"addcustomerwizard_WAR_subscribermanagement5231", renderServicesPLID ,PortletRequest.RENDER_PHASE);
-	renderServices.setParameter("p_p_state","exclusive");
+	long renderServicesPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "addcustomerwizard_WAR_subscribermanagementweb");
+	PortletURL renderServices = PortletURLFactoryUtil.create(httpRequest ,"addcustomerwizard_WAR_subscribermanagementweb", renderServicesPLID ,PortletRequest.RENDER_PHASE);
 	renderServices.setWindowState(LiferayWindowState.POP_UP);
 	renderServices.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
 	renderServices.setParameter("CMD","serviceoptionslist");
