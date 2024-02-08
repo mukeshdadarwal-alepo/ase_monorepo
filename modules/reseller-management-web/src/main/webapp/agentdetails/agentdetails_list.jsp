@@ -120,46 +120,6 @@
 		var url = '<%=editURL%>' + '&<%=plns%>' + 'p_u_i_d=' + id;
 		return '<a href="' + url + '">' + display + '</a>';
 	}
-	//TODO: Column "PhoneNumbers" is removed from table as fnRender calls the below function but queryId
-	//"liferayextension.systemusersphonenumbers" is removed from CRM database
-	function updatePhoneNo(userid) {
-		var aoLData = [];
-		aoLData.push( 
-			{ "name": "queryId",			"value": "liferayextension.systemusersphonenumbers"},
-			{ "name": "searchColumns", 		"value": "table.user_.userid"},
-			{ "name": "searchValues", 		"value": ""+userid},
-			{ "name": "searchConditions", 	"value": "eq"},
-			{ "name": "sColumns", 			"value": "table.phone.number_"},
-			{ "name": "iDisplayStart", 		"value": "0"},
-			{ "name": "iDisplayLength", 	"value": "1000"},
-			{ "name": "sEcho", 				"value": "1"}
-		);
-		var data = "";
-		$.ajax({
-	        url:  '<%=resourceURL%>',
-	        type: 'GET',
-	        dataType: 'json',
-	        data: aoLData,
-	        async: false,
-	        beforeSend: function(){
-	                return true;
-	        },
-	        success: function(json) {
-				var aodata = json.aaData;
-	            for(var i = 0; i < aodata.length ; i++) {
-					if(data != "") {
-						data = data + ", "+ aodata[i][0];
-					 } else {
-					    data = data +aodata[i][0];
-					}
-	            }
-	            return data;
-	        },
-	        error: function(error, data){
-	        }
-        });
-        return data;
-	}
 	
 	function pushfunction(formId, data){
 		var appFilter = '';
