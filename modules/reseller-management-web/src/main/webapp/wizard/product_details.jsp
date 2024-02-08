@@ -1,53 +1,11 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <%
 	PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	postRequest.setWindowState(LiferayWindowState.POP_UP);
 	
-	
-	//
-    HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	long renderServicesPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "addcustomerwizard_WAR_subscribermanagementweb");
-	PortletURL renderServices = PortletURLFactoryUtil.create(httpRequest ,"addcustomerwizard_WAR_subscribermanagementweb", renderServicesPLID ,PortletRequest.RENDER_PHASE);
+	PortletURL renderServices = PortletURLFactoryUtil.create(request ,"addcustomerwizard_WAR_subscribermanagementweb", renderServicesPLID ,PortletRequest.RENDER_PHASE);
 	renderServices.setWindowState(LiferayWindowState.POP_UP);
-	renderServices.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
+	renderServices.setParameter("mvcPath", "/addcustomerwizard/serviceoptionslist.jsp");
 	renderServices.setParameter("CMD","serviceoptionslist");
 	renderServices.setParameter("fromAddSubscriber","true");
 		
@@ -61,7 +19,7 @@
 %>
 <input id="renderServices" type="hidden" value="<%=renderServices%>"/>
 <alepo-core:div class="row px-3 taglib-search-iterator">
-	<alepo-core:div class="col-md-6 pb-2 px-0">	
+	<alepo-core:div class="col-md-6 pb-2">	
 		<alepo-core:div class="row">
 			<label for="transferPolicy"><alepo-core:message key="STOCK_TRANSFER_POLICY"/><font color="red">*</font></label>
 		</alepo-core:div>
@@ -88,7 +46,7 @@
 		</alepo-core:div>
 	</alepo-core:div>
 	<%if (isAssociateAffiliateWithPlan) {%>
-	<alepo-core:div class="col-md-6 pb-2 px-0">	
+	<alepo-core:div class="col-md-6 pb-2">	
 		<alepo-core:div class="row">
 			<label for="productIndex"><alepo-core:message key="PRODUCT_TYPE"  dependson="productName"/><font color="red">*</font></label>
 		</alepo-core:div>
@@ -109,7 +67,7 @@
 		</alepo-core:div>
 	</alepo-core:div>
 	<%}else{%>
-	<alepo-core:div class="col-md-6 pb-2 px-0">
+	<alepo-core:div class="col-md-6 pb-2">
 		<alepo-core:div class="row">
 			<label for="creditLimit"><alepo-core:message key="CREDIT_LIMIT" dependson="creditLimit"/></label>
 		</alepo-core:div>
@@ -118,10 +76,10 @@
 		</alepo-core:div>
 	</alepo-core:div>
 	<%}%>
-</alepo-core:div>
+</alepo-core:div>	 
 <div>
 	<div id="ServiceViewer"></div>
-</div>	 
+</div>
 
 <div id="loadingdivcontent" style="display:none;">
 <div class="loadingdiv" style="text-align:center">
@@ -203,7 +161,6 @@ function callServiceList() {
 		   },
 		   error: function(data){
 			   $("#ServiceViewer").html('');
-			   console.log('Something went wrong');
 			   $(".crudform").before('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
 				$.unblockUI();
 		   },
