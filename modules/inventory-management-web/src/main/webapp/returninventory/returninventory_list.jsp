@@ -164,7 +164,7 @@ function goToReturn(){
 	             {
 		             'data': 'action',
 		             'name': 'action',
-		             'title': 'mapping_action',
+		             'title': 'Action',
 		             'render': function (  data, type, row  ) { 
 		            	 if(checked==="checked" && row['isreturned']==0){
 							orderItems.add( row['dispatchorderdetailindex'] );
@@ -179,38 +179,38 @@ function goToReturn(){
 	            {
                     'data': 'dispatchorderdetailindex',
                     'name': 'table.dod.dispatchorderdetailindex',
-                    'title': 'mapping_dispatchorderdetailindex'
+                    'title': 'Sr. No.'
                 },
                 {
                     'data': 'dispatchorderindex',
                     'name': 'table.do.dispatchorderindex',
-                    'title': 'mapping_dispatchorderindex'
+                    'title': 'Dispatchorderindex'
                 },
                 {
                     'data': 'inventoryitem',
                     'name': 'table.ir.inventoryitem',
-                    'title': 'mapping_inventoryitem'
+                    'title': 'INVENTORYITEM'
                 },
                 {
                     'data': 'inventorytypename',
                     'name': 'table.it.inventorytypename',
-                    'title': 'mapping_inventorytypename'
+                    'title': 'Inventory Type'
                 },
                 {
                     'data': 'serialnumber',
                     'name': 'table.dod.serialnumber',
-                    'title': 'mapping_serialnumber'
+                    'title': 'Serial Number'
                 },
                 {
                     'data': 'cost',
                     'name': 'table.dod.cost',
-                    'title': 'mapping_cost',
+                    'title': 'Cost',
                     'render': function (  data, type, row  ) { return currencyFormater(data,'<%=currencyPattern%>'); }
                 },
                 {
                     'data': 'isreturned',
                     'name': 'table.dod.isreturned',
-                    'title': 'mapping_isreturned'
+                    'title': 'is Returned'
                 }
 
             ]
