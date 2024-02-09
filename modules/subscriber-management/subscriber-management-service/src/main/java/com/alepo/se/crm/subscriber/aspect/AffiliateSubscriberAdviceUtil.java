@@ -65,6 +65,8 @@ public class AffiliateSubscriberAdviceUtil
             {
                 BillingPolicy billingPolicy = BillingPolicyLocalServiceUtil.getBillingPolicy(affiliateSubscriber.getBillingPolicyIndex());
                 subscriber.setBillingPolicyIndex(affiliateSubscriber.getBillingPolicyIndex());
+                subscriber.setMaxDebt(billingPolicy.getMaxPaymentDebt());
+           	 	subscriber.setPIndex(affiliateSubscriber.getPlanIndex());
                 subscriberDetail.setAddress1(affiliateSubscriberDetail.get_address1());
                 subscriberDetail.setMobile(affiliateSubscriberDetail.get_mobile());
                 subscriberDetail.setEmail(affiliateSubscriberDetail.get_email());
@@ -79,6 +81,7 @@ public class AffiliateSubscriberAdviceUtil
             subscriber.checkSubscriberIdForDuplicate();
             subscriber.setSubscriberIndex(CounterLocalServiceUtil.increment(Subscriber.class.getName(), 1));
             subscriber.setEnableSelfCare(false);
+            subscriber.setIsAffiliate(true);
             subscriber = SubscriberLocalServiceUtil.addAffiliateAsSubscriber(subscriber);
             LOGGER.info("Affiliate Subscriber : " + subscriber);
             subscriberDetail.setUserIndex(subscriber.getSubscriberIndex());
@@ -139,6 +142,7 @@ public class AffiliateSubscriberAdviceUtil
             if (isAssociateAffiliateWithPlan)
             {
                 BeanUtils.copyProperties(affiliateSubscriber, actualSubscriber);
+				SubscriberLocalServiceUtil.updateAffiliateAsSubscriber(actualSubscriber);                
                 subscriberDetail.setAddress1(affiliateSubscriberDetail.get_address1());
                 subscriberDetail.setMobile(affiliateSubscriberDetail.get_mobile());
                 subscriberDetail.setEmail(affiliateSubscriberDetail.get_email());
