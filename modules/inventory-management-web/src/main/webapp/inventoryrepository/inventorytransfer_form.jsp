@@ -239,7 +239,7 @@
 					</alepo-core:div>
 					<alepo-core:div colspan="2" class="row">
 						<alepo-core:input name="transferTo" readonly="readonly" class="required width80"  id="affiliateIndex"></alepo-core:input>
-						<button id="affiliate-assign-search" class="search-button btn btn-outline-primary mt-1"  value="&nbsp;" type="button" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700,600,'affiliateListPopup');"><i class="fa-solid fa-magnifying-glass" ></i></button>
+						<button id="affiliate-assign-search" class=" btn btn-outline-primary mt-1"  value="&nbsp;" type="button" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700,600,'affiliateListPopup');"><i class="fa-solid fa-magnifying-glass" ></i></button>
 					</alepo-core:div>
 				</alepo-core:div>
 				<alepo-core:div class="col-md-6 pb-2">
