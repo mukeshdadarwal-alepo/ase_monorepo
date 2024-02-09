@@ -16,7 +16,7 @@
     renderURL.setParameter("mvcPath", "/returninventory/return.jsp");
     renderURL.setParameter("CMD", "return");
 	renderURL.setParameter("dispatchOrderItems","replaceDispatchOrderItems");
-    renderURL.setWindowState(LiferayWindowState.NORMAL);
+    renderURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <style type="text/css">
 
@@ -53,7 +53,7 @@ function goToReturn(){
 	//alert(dispatchOrderItems);
 	url = url.replace('replaceDispatchOrderItems', dispatchOrderItems);
 	//alert(url);
-	modalPopup('Return Inventory', url);
+	modalPopup('Return Inventory', url , 600 ,400);
 }
 	function getTable(row) {
         var str = "";
