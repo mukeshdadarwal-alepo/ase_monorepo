@@ -72,7 +72,7 @@
 </script>
 
 <%if(rbaUtility.hasRole("POS Agent", user.getUserId())){%>
-  <span id="instructionMessage">Please Click On Current Balance To Withdraw Cash From Cash Till.</span>  
+  <span id="instructionMessage">Please Click On Current Balance To Withdraw Cash From Cash Till.</span>  <br><br>
 <%}%>
 
 <alepo-datatable:datatable tableIdentifier="oTableCashRegister"

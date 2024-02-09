@@ -172,7 +172,7 @@
 			}
 		});
 	}
-	function closeForm()
+	function redirectList()
 	{
 		location.href='<%=renderURL.toString()%>';
 	}
@@ -279,7 +279,7 @@
 			<%}else{ %>
 				<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' dependson="update"/>
 			<%} %>				
-			<alepo-core:button class="cancel-button"  languageKey="Close" onclick="closeForm()"/> 
+			<alepo-core:button class="cancel-button"  languageKey="Close" onclick="redirectList()"/>
 			</alepo-core:div>
 </form>
 </alepo-core:div>
