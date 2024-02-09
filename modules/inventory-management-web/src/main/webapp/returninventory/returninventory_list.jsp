@@ -24,18 +24,13 @@
 <script type="text/javascript">
 var orderItems = new Set();
 $(document).ready(function() {
-		// Add event listener for opening and closing details
 		$('#oTableDispatchOrder-table').on('click', 'td.dt-control', function() {
 			var tr = $(this).closest('tr');
 			var row = oTableDispatchOrder.row(tr);
-
 			if (row.child.isShown()) {
-				// This row is already open - close it
 				row.child.hide();
 				tr.removeClass('shown');
 			} else {
-				// Open this row
-
 				row.child(getTable(row.data())).show();
 				tr.addClass('shown');
 				loadDataTable(row.data(),"");
@@ -60,26 +55,9 @@ function goToReturn(){
 	//alert(url);
 	modalPopup('Return Inventory', url);
 }
-function details(dispatchOrderIndex) {
-		var img = document.getElementById("img-" + dispatchOrderIndex);
-		var nTr = img.parentNode.parentNode;
-
-		if (img.src.match('plus')){
-			img.src = "/wintersky-theme/images/ase/minus.png";
-			var aData = oTableDispatchOrder.fnGetData(nTr);
-			oTableDispatchOrder.fnOpen(nTr, getTable(dispatchOrderIndex), 'details');
-			loadDataTable(dispatchOrderIndex,"");
-		}
-		else if (img.src.match('minus')) {
-			/* This row is already open - close it */
-			img.src = "/wintersky-theme/images/ase/plus.png";
-			oTableDispatchOrder.fnClose(nTr);
-			var aData = oTableDispatchOrder.fnGetData(nTr);
-		}
-	}
 	function getTable(row) {
         var str = "";
-        str = str + "<table id='alepo-dispatch-order-table-" + row['dispatchOrderIndex'] + "' class='display' >";
+        str = str + "<table id='alepo-dispatch-order-table-" + row['dispatchorderindex'] + "' class='display' >";
         str = str + "<thead>";
         str = str + "	<tr class='portlet-section-header results-header'>";
         str = str + "<th>";
@@ -118,7 +96,6 @@ function details(dispatchOrderIndex) {
     }
 
 	function loadDataTable(row, checked) {
-
         jQuery('#alepo-dispatch-order-table-' + row['dispatchorderindex']).DataTable({
             'processing': true,
             'serverSide': true,
@@ -174,22 +151,32 @@ function details(dispatchOrderIndex) {
                 },
                 {
                     'targets': 6,
-                    'visible': false,
+                    'visible': true,
                     'orderable': false
                 },
                 {
                     'targets': 7,
-                    'visible': true,
+                    'visible': false,
                     'orderable': false
                 }
             ],
             'columns': [
-             {
-             'data': 'action',
-             'name': 'action',
-             'title': 'mapping_action'
-             },
-            {
+	             {
+		             'data': 'action',
+		             'name': 'action',
+		             'title': 'mapping_action',
+		             'render': function (  data, type, row  ) { 
+		            	 if(checked==="checked" && row['isreturned']==0){
+							orderItems.add( row['dispatchorderdetailindex'] );
+						}
+						else if(checked=="unchecked" && row['isreturned']==0){
+							orderItems.delete( row['dispatchorderdetailindex'] );
+						}
+						var checkBox = '<input type="checkbox" name="dispatchOrderItem-' + row['dispatchorderindex'] + '" id="orderItemDetail-' + row['dispatchorderdetailindex'] + '" onClick="checkAllSelected(' + row['dispatchorderindex'] + ',' + row['dispatchorderdetailindex'] + '); " ' + (row['isreturned']==1?'disabled':(checked=='checked'||orderItems.has(row['dispatchorderdetailindex'])?'checked':' ' )) + ' />';
+						
+						return checkBox; }
+	             },
+	            {
                     'data': 'dispatchorderdetailindex',
                     'name': 'table.dod.dispatchorderdetailindex',
                     'title': 'mapping_dispatchorderdetailindex'
@@ -217,7 +204,8 @@ function details(dispatchOrderIndex) {
                 {
                     'data': 'cost',
                     'name': 'table.dod.cost',
-                    'title': 'mapping_cost'
+                    'title': 'mapping_cost',
+                    'render': function (  data, type, row  ) { return currencyFormater(data,'<%=currencyPattern%>'); }
                 },
                 {
                     'data': 'isreturned',
@@ -250,22 +238,22 @@ function details(dispatchOrderIndex) {
 	}
 	function checksAllRev(dispatchOrderIndex){
 		var parent = document.getElementById("dispatchOrder-" + dispatchOrderIndex);
-		var img = document.getElementById("img-" + dispatchOrderIndex);
-		var nTr = img.parentNode.parentNode;
-		if (parent.checked==true && img.src.match('plus')){
-			img.src = "/wintersky-theme/images/ase/minus.png";
-			var aData = oTableDispatchOrder.fnGetData(nTr);
-			oTableDispatchOrder.fnOpen(nTr, getTable(dispatchOrderIndex), 'details');
-			loadDataTable(dispatchOrderIndex,"checked");
+		$('#oTableDispatchOrder-table').on('click', 'td input[type="checkbox"][name="deleteItem"]', function() {
+			var parent = document.getElementById("dispatchOrder-" + dispatchOrderIndex);
+			var tr = $(this).closest('tr');
+			var row = oTableDispatchOrder.row(tr);
+			if (parent.checked==true){
+				row.child(getTable(row.data())).show();
+				tr.addClass('shown');
+				loadDataTable(row.data(),"checked");
+				checkAllItems(dispatchOrderIndex);
 
-		}
-		else if (parent.checked==false && img.src.match('plus')){
-			var aData = oTableDispatchOrder.fnGetData(nTr);
-			oTableDispatchOrder.fnOpen(nTr, getTable(dispatchOrderIndex), 'details');
-			loadDataTable(dispatchOrderIndex,"unchecked");
-			oTableDispatchOrder.fnClose(nTr);
-		}
-		checkAllItems(dispatchOrderIndex);
+			}
+			else if (parent.checked==false){
+				loadDataTable(row.data(),"unchecked");
+			}
+			
+		});
 	}
 	function checkAllItems(dispatchOrderIndex){
 		var parent = document.getElementById("dispatchOrder-" + dispatchOrderIndex);
