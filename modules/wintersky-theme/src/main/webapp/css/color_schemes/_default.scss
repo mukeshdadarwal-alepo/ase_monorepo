@@ -713,6 +713,12 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 .notificationwrapper .crudform textarea, .notificationwrapper .crudform input[type="text"] , .notificationwrapper .crudform input[type="number"] , .notificationwrapper .crudform input[type="password"] , .notificationwrapper .crudform select{
     width: 92%;
 }
+
+.aleposewrapper .crudform textarea {
+	padding-top: 0px;
+    padding-bottom: 0px;
+    height: 58px;
+}
  
 .aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="number"], .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select ,
 .notificationwrapper .crudform input[type="text"] ,  .notificationwrapper .crudform input[type="number"], .notificationwrapper .crudform input[type="password"] , .notificationwrapper .crudform select{
