@@ -218,7 +218,7 @@
                             </label>
                         </alepo-core:div>
                         <alepo-core:div class="row">
-                            <alepo-core:input name="quarantinePeriod" value="${inventoryRepository.quarantinePeriod}" value="${inventoryRepository.quarantinePeriod}" maxlength="11" min="0" class="number" />
+                            <alepo-core:input name="quarantinePeriod" value="${inventoryRepository.quarantinePeriod}"  maxlength="11" min="0" class="number" />
                         </alepo-core:div>
                         <alepo-core:div class="row pt-4">
                             <label class="mr-2 pt-2">
