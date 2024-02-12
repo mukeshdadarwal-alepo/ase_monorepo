@@ -28,7 +28,7 @@
                               {
                                     select: "<portlet:namespace/>country",
                                     selectId: "countryId",
-                                    selectDesc: "name",
+                                    selectDesc: "nameCurrentValue",
                                     selectVal: "<%=subscriberDetailOj.getCountry() %>",
                                     selectData: Liferay.Address.getCountries
                               },
