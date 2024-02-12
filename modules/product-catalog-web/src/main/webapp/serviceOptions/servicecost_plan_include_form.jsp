@@ -111,15 +111,6 @@ function bindBackButton(){
 	
 }
 
-function backResultTest(data){
-  	if($(".portlet-msg-success",$(".response ")).length>0){
-			$('#resultMessage').show();
-			$('#resultMessage').attr('class','portlet-msg-success');
-		}else{
-		   $('#resultMessage').hide();
-   }
-}
-
 function loadAddPlanPage(){
 	 var URL='<%=getPlanCreatePageUrl%>';
 	 
@@ -155,7 +146,6 @@ $(document).ready(function(){
 });
 
 function dissociatePlanFromServiceOption(){
-		   $("#resultMessage").hide()
 			var count=getCheckedcount();
 			confirmDelRecords('delmultiple', '<%=deleteUrl.toString()%>',oTableDisPlanServicesCost,'oTableDisPlanServicesCost-list',count +' Record(s) selected. Are you sure to disassociate?','json');
 }
@@ -217,7 +207,6 @@ function testpushnew(formId, data){
 				<input id="load-plan-listPage" class="add-button float-right" type="Button" value="<liferay-ui:message key="ASSOSIATE_WITH_EXISTING_PLAN"/>" onclick="associatewithexistingplan()"/>
 				<input id="load-plan-addPage" class="add-button float-right" type="Button" value="<liferay-ui:message key="ASSOSIATE_NEW_PLAN"/>"  onclick="loadAddPlanPage()"/>
 				<input id="delete-button" class="oTableDisPlanServicesCost_delete-button float-right" type="Button"  value="<liferay-ui:message key="DELETE_PLAN_ASSOSIATION"/>" style="display: none;" onclick="dissociatePlanFromServiceOption()" />
-				<label  id="resultMessage" style="display:none" ><alepo-core:message key="ASSOCIATION_DONE_SUCCESSFULLY"/></label>
 			</actionHTML>
 			
 			

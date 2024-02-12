@@ -80,17 +80,13 @@ function getAccountName(accountIndex)
 			  }
 	}
 	
-	var onSuccessCallBack = function(data){
-		showSuccessAlert('', '<liferay-ui:message key="assoicateService_GenericAction_RECORD_DELETED_SUCCESSFULLY"/>');
-		backButton();
-	}
-
 	function associatePlan()
 	{
 		confirmDelRecords('delmultiple', actionUrl, oTablePlanNotAssosiated,'#oTablePlanNotAssosiated-list','Are you sure to associate this plan to Service name:'+serviceName+ 
-				' and  Service Option Name:'+serviceOptionName+' ?','json','productIndex','check',false,onSuccessCallBack);
+				' and  Service Option Name:'+serviceOptionName+' ?','json','productIndex','check');
 		//$('#oTablePlanServicesCost-list').find('.delete-button').css('display','none');
 		oTablePlanNotAssosiated.draw(true);
+		backButton();
 	}
 	
 	function backButton(){
