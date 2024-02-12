@@ -111,7 +111,7 @@
 				{
 
 					$('#processing').removeClass('processing');
-					var msgString='<span class="response portlet-msg-success"> ';
+					var msgString='';
 					console.log('data.additional',data);
 					if(data.additional){
 
@@ -135,33 +135,29 @@
 					}else{
 						msgString+=data.statusText;
 					}
-					msgString+='</span>';
-
-					parent.window.jQuery(".alepo-list-header").before(msgString);
+					parent.showSuccessAlert('#oTableInventory-list', msgString);
 					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
 					parent.window.jQuery(".response").fadeOut(10000);
 				}else{
 					$('#processing').removeClass('processing');
-					var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
+					var msgString=''+ data.statusText;
 
 					if(data.additional && data.additional.pdfFile){
 						msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.pdfFile+'\')">Download Stock Transfer Note</a>)';
 					}
-					msgString+='</span>';
-					parent.window.jQuery(".alepo-list-header").before(msgString);
+					parent.showErrorAlert('#oTableInventory-list', msgString);
 					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
 					parent.window.jQuery(".response").fadeOut(10000);
 				}
 				$('[name='+'<%=plns%>'+'check]').removeAttr('checked');
 				parent.window.jQuery('#transfer-button').css('display', 'none');
+				parent.window.jQuery('#delete-button').css('display', 'none');
 			},
 			error: function(data)
 			{
-				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
-				msgString+='</span>';
-				parent.window.jQuery(".alepo-list-header").before(msgString);
+				parent.showErrorAlert('#oTableInventory-list', data.statusText);
 				parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 				$('.cancel').click();
 				parent.window.jQuery(".response").fadeOut(10000);
@@ -239,7 +235,7 @@
 					</alepo-core:div>
 					<alepo-core:div colspan="2" class="row">
 						<alepo-core:input name="transferTo" readonly="readonly" class="required width80"  id="affiliateIndex"></alepo-core:input>
-						<button id="affiliate-assign-search" class="search-button btn btn-outline-primary mt-1"  value="&nbsp;" type="button" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700,600,'affiliateListPopup');"><i class="fa-solid fa-magnifying-glass" ></i></button>
+						<button id="affiliate-assign-search" class=" btn btn-outline-primary mt-1"  value="&nbsp;" type="button" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700,600,'affiliateListPopup');"><i class="fa-solid fa-magnifying-glass" ></i></button>
 					</alepo-core:div>
 				</alepo-core:div>
 				<alepo-core:div class="col-md-6 pb-2">
