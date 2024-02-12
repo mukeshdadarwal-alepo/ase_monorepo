@@ -28,4 +28,5 @@ Import-Package: !org.apache.avalon.*,\
 	!bsh.*,\
 	*
 -check: EXPORTS
+DynamicImport-Package: *
 -includeresource: META-INF/service.xml=../payment-gateway-service/service.xml
