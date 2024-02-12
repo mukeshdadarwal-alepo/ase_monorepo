@@ -273,7 +273,7 @@
 			
 			select : "country",
 			selectId : "countryId",
-			selectDesc : "name",
+			selectDesc : "nameCurrentValue",
 			selectVal :  "<%=affiliates.getCountry()%>",
 			selectData : Liferay.Address.getCountries
 		}, {
