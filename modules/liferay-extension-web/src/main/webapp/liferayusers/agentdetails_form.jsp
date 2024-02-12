@@ -747,7 +747,7 @@
          				{
          					select: "<portlet:namespace/>addressCountryId1",
          					selectId: "countryId",
-         					selectDesc: "name",
+         					selectDesc: "nameCurrentValue",
          					selectVal: "<%=selecteUserAddress.getCountryId() %>",
          					selectData: Liferay.Address.getCountries
          				},
