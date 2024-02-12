@@ -214,7 +214,7 @@ public class SystemUserExtendedUtil
      * @throws NoSuchSystemUserExtendedException if a matching system user extended could
      *             not be found
      */
-    public static SystemUserExtended findByMobileNumber(long mobile) throws com.alepo.se.extension.exception.NoSuchSystemUserExtendedException
+    public static SystemUserExtended findByMobileNumber(Long mobile) throws com.alepo.se.extension.exception.NoSuchSystemUserExtendedException
     {
         return getPersistence().findByMobileNumber(mobile);
     }
@@ -228,7 +228,7 @@ public class SystemUserExtendedUtil
      * @return the matching system user extended, or <code>null</code> if a matching
      *         system user extended could not be found
      */
-    public static SystemUserExtended fetchByMobileNumber(long mobile)
+    public static SystemUserExtended fetchByMobileNumber(Long mobile)
     {
         return getPersistence().fetchByMobileNumber(mobile);
     }
@@ -243,7 +243,7 @@ public class SystemUserExtendedUtil
      * @return the matching system user extended, or <code>null</code> if a matching
      *         system user extended could not be found
      */
-    public static SystemUserExtended fetchByMobileNumber(long mobile, boolean useFinderCache)
+    public static SystemUserExtended fetchByMobileNumber(Long mobile, boolean useFinderCache)
     {
         return getPersistence().fetchByMobileNumber(mobile, useFinderCache);
     }
@@ -255,7 +255,7 @@ public class SystemUserExtendedUtil
      * @param mobile the mobile
      * @return the system user extended that was removed
      */
-    public static SystemUserExtended removeByMobileNumber(long mobile) throws com.alepo.se.extension.exception.NoSuchSystemUserExtendedException
+    public static SystemUserExtended removeByMobileNumber(Long mobile) throws com.alepo.se.extension.exception.NoSuchSystemUserExtendedException
     {
         return getPersistence().removeByMobileNumber(mobile);
     }
@@ -267,7 +267,7 @@ public class SystemUserExtendedUtil
      * @param mobile the mobile
      * @return the number of matching system user extendeds
      */
-    public static int countByMobileNumber(long mobile)
+    public static int countByMobileNumber(Long mobile)
     {
         return getPersistence().countByMobileNumber(mobile);
     }

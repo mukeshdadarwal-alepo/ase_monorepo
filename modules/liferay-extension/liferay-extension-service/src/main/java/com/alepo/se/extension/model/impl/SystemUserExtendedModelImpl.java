@@ -1025,14 +1025,14 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
 
 
     @Override
-    public long getMobile()
+    public Long getMobile()
     {
         return _mobile;
     }
 
 
     @Override
-    public void setMobile(long mobile)
+    public void setMobile(Long mobile)
     {
         if (_columnOriginalValues == Collections.EMPTY_MAP)
         {
@@ -1047,7 +1047,7 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
      *             {@link #getColumnOriginalValue(String)}
      */
     @Deprecated
-    public long getOriginalMobile()
+    public Long getOriginalMobile()
     {
         return GetterUtil.getLong(this.<Long> getColumnOriginalValue("Mobile"));
     }
@@ -1404,7 +1404,11 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
         {
             systemUserExtendedCacheModel.pin = null;
         }
-        systemUserExtendedCacheModel.mobile = getMobile();
+        Long mobile = getMobile();
+        if (mobile != null)
+        {
+            systemUserExtendedCacheModel.mobile = mobile;
+        }
         systemUserExtendedCacheModel.deviceToken = getDeviceToken();
         String deviceToken = systemUserExtendedCacheModel.deviceToken;
         if ((deviceToken != null) && (deviceToken.length() == 0))
@@ -1502,7 +1506,7 @@ public class SystemUserExtendedModelImpl extends BaseModelImpl<SystemUserExtende
     private long _affiliateIndex;
     private String _pushNotificationToken;
     private String _pin;
-    private long _mobile;
+    private Long _mobile;
     private String _deviceToken;
     private String _keycloakId;
 

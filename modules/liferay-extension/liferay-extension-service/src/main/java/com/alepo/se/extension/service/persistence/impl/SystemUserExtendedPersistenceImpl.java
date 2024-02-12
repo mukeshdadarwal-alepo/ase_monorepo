@@ -327,7 +327,7 @@ public class SystemUserExtendedPersistenceImpl extends BasePersistenceImpl<Syste
      *             not be found
      */
     @Override
-    public SystemUserExtended findByMobileNumber(long mobile) throws NoSuchSystemUserExtendedException
+    public SystemUserExtended findByMobileNumber(Long mobile) throws NoSuchSystemUserExtendedException
     {
         SystemUserExtended systemUserExtended = fetchByMobileNumber(mobile);
         if (systemUserExtended == null)
@@ -356,7 +356,7 @@ public class SystemUserExtendedPersistenceImpl extends BasePersistenceImpl<Syste
      *         system user extended could not be found
      */
     @Override
-    public SystemUserExtended fetchByMobileNumber(long mobile)
+    public SystemUserExtended fetchByMobileNumber(Long mobile)
     {
         return fetchByMobileNumber(mobile, true);
     }
@@ -372,7 +372,7 @@ public class SystemUserExtendedPersistenceImpl extends BasePersistenceImpl<Syste
      *         system user extended could not be found
      */
     @Override
-    public SystemUserExtended fetchByMobileNumber(long mobile, boolean useFinderCache)
+    public SystemUserExtended fetchByMobileNumber(Long mobile, boolean useFinderCache)
     {
         Object[] finderArgs = null;
         if (useFinderCache)
@@ -387,7 +387,7 @@ public class SystemUserExtendedPersistenceImpl extends BasePersistenceImpl<Syste
         if (result instanceof SystemUserExtended)
         {
             SystemUserExtended systemUserExtended = (SystemUserExtended) result;
-            if (mobile != systemUserExtended.getMobile())
+            if (!Objects.equals(mobile, systemUserExtended.getMobile()))
             {
                 result = null;
             }
@@ -404,7 +404,7 @@ public class SystemUserExtendedPersistenceImpl extends BasePersistenceImpl<Syste
                 session = openSession();
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(mobile);
+                queryPos.add(mobile.longValue());
                 List<SystemUserExtended> list = query.list();
                 if (list.isEmpty())
                 {
@@ -424,7 +424,7 @@ public class SystemUserExtendedPersistenceImpl extends BasePersistenceImpl<Syste
                             {
                                 finderArgs = new Object[]{mobile};
                             }
-                            _log.warn("SystemUserExtendedPersistenceImpl.fetchByMobileNumber(long, boolean) with parameters ("
+                            _log.warn("SystemUserExtendedPersistenceImpl.fetchByMobileNumber(Long, boolean) with parameters ("
                                     + StringUtil.merge(finderArgs)
                                     + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
                         }
@@ -461,7 +461,7 @@ public class SystemUserExtendedPersistenceImpl extends BasePersistenceImpl<Syste
      * @return the system user extended that was removed
      */
     @Override
-    public SystemUserExtended removeByMobileNumber(long mobile) throws NoSuchSystemUserExtendedException
+    public SystemUserExtended removeByMobileNumber(Long mobile) throws NoSuchSystemUserExtendedException
     {
         SystemUserExtended systemUserExtended = findByMobileNumber(mobile);
         return remove(systemUserExtended);
@@ -475,7 +475,7 @@ public class SystemUserExtendedPersistenceImpl extends BasePersistenceImpl<Syste
      * @return the number of matching system user extendeds
      */
     @Override
-    public int countByMobileNumber(long mobile)
+    public int countByMobileNumber(Long mobile)
     {
         FinderPath finderPath = _finderPathCountByMobileNumber;
         Object[] finderArgs = new Object[]{mobile};
@@ -492,7 +492,7 @@ public class SystemUserExtendedPersistenceImpl extends BasePersistenceImpl<Syste
                 session = openSession();
                 Query query = session.createQuery(sql);
                 QueryPos queryPos = QueryPos.getInstance(query);
-                queryPos.add(mobile);
+                queryPos.add(mobile.longValue());
                 count = (Long) query.uniqueResult();
                 finderCache.putResult(finderPath, finderArgs, count);
             }
