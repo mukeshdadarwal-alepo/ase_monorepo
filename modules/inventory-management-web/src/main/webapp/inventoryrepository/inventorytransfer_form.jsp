@@ -111,7 +111,7 @@
 				{
 
 					$('#processing').removeClass('processing');
-					var msgString='<span class="response portlet-msg-success"> ';
+					var msgString='';
 					console.log('data.additional',data);
 					if(data.additional){
 
@@ -135,33 +135,29 @@
 					}else{
 						msgString+=data.statusText;
 					}
-					msgString+='</span>';
-
-					parent.window.jQuery(".alepo-list-header").before(msgString);
+					parent.showSuccessAlert('#oTableInventory-list', msgString);
 					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
 					parent.window.jQuery(".response").fadeOut(10000);
 				}else{
 					$('#processing').removeClass('processing');
-					var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
+					var msgString=''+ data.statusText;
 
 					if(data.additional && data.additional.pdfFile){
 						msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.pdfFile+'\')">Download Stock Transfer Note</a>)';
 					}
-					msgString+='</span>';
-					parent.window.jQuery(".alepo-list-header").before(msgString);
+					parent.showErrorAlert('#oTableInventory-list', msgString);
 					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
 					parent.window.jQuery(".response").fadeOut(10000);
 				}
 				$('[name='+'<%=plns%>'+'check]').removeAttr('checked');
 				parent.window.jQuery('#transfer-button').css('display', 'none');
+				parent.window.jQuery('#delete-button').css('display', 'none');
 			},
 			error: function(data)
 			{
-				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
-				msgString+='</span>';
-				parent.window.jQuery(".alepo-list-header").before(msgString);
+				parent.showErrorAlert('#oTableInventory-list', data.statusText);
 				parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 				$('.cancel').click();
 				parent.window.jQuery(".response").fadeOut(10000);
