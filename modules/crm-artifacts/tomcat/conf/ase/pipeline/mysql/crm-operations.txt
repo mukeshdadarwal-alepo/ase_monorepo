@@ -103,8 +103,6 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.ValidateAirtimeReversalPolicyProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.reseller.model.AirTimeReversalPolicy","command":"delete"}
 
-[clearCahe]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.ClearCacheProcessor@|@
 
 [updatePersonalDetails][This operation is used to update Subscriber's personal details]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
@@ -1906,7 +1904,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 
 [getServiceOptionsConfiguration][Deletes users from the bill test target list]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@product
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"product:plans.planName:eq;serviceName:services.servicename:eq;purchaseOption:serviceoptions.purchaseOption:ne;subscriptionType:services.subscriptionType:in;optionalServices:serviceoptions.purchaseOption:in;","response":"services.servicename:servicename;serviceoptions.serviceoptionname:serviceoptionname;serviceoptions.description:description;serviceoptions.serviceIndex:serviceIndex;serviceoptions.purchaseOption:purchaseOption;serviceoptions.serviceOptionIndex:serviceOptionIndex;serviceoptions.setupFeeInstalmentPeriod:setupFeeInstalmentPeriod;services.subscriptionType:subscriptionType;serviceoptions.currency:currency;serviceoptions.autorenew:autorenew;serviceoptions.purchaseCount:purchaseCount","query":"GETSERVICEOPTIONSCONFIGURATION","maxresultset":"9999","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"product:plans.planName:eq;serviceName:services.servicename:eq;purchaseOption:serviceoptions.purchaseOption:ne;subscriptionType:services.subscriptionType:in;optionalServices:serviceoptions.purchaseOption:in;","response":"services.servicename:servicename;services.serviceDisplayname:serviceDisplayname;serviceoptions.serviceoptionname:serviceoptionname;serviceoptions.serviceoptiondisplayname:serviceoptiondisplayname;serviceoptions.description:description;serviceoptions.serviceIndex:serviceIndex;serviceoptions.purchaseOption:purchaseOption;serviceoptions.serviceOptionIndex:serviceOptionIndex;serviceoptions.setupFeeInstalmentPeriod:setupFeeInstalmentPeriod;services.subscriptionType:subscriptionType;serviceoptions.currency:currency;serviceoptions.autorenew:autorenew;serviceoptions.purchaseCount:purchaseCount","query":"GETSERVICEOPTIONSCONFIGURATION","maxresultset":"9999","orderby":"ASC"}
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.post.ServiceOptionsConfigurationPostProcessor@|@
 
 [getPlanContractList][Deletes users from the bill test target list]
@@ -2783,3 +2781,19 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.affiliate.Deplete
 [postAmountForAffiliate][This operation is used for post payment for Affiliate.]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateAndDebitAffiliateBalance@|@Active,Inactive
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.PostPaymentAffiliateProcessor@|@
+
+[generateReport][This operation is used to generate report.]
+JavaProcessor@|@com.alepo.report.birt.portlet.ReportGenerateProcessor@|@
+
+[generateStockTransferNote][This operation is used to generate stock transfer note.]
+JavaProcessor@|@com.alepo.se.crm.inventory.processor.GenerateTransferNotePreProcessor@|@
+Operation@|@generateReport
+JavaProcessor@|@com.alepo.se.crm.inventory.processor.GenerateTransferNotePostProcessor@|@
+
+[sendStockNoteMail][This operation is used to send stock note mail to affiliate.]
+Operation@|@generateStockTransferNote
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendStockNoteMailParam|STOCK_TRANSFER_NOTE_EMAIL|true|false
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@pdfFile|noteIndex
+
+[generateBatchInvoice][This operation is used to generate invoice in bulk]
+Operation@|@generateReport
