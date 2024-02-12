@@ -2797,3 +2797,161 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@pdfF
 
 [generateBatchInvoice][This operation is used to generate invoice in bulk]
 Operation@|@generateReport
+
+[refillAccountByOffer][This will provide the list of user who have recharged N time in last X days]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.DebitBalanceBasedOnPCOfferProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.GetCreditLineProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.airtimetransfer.DebitAffiliateBankProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillAccountByOfferProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubscriberRewardPointHistoryProcessor@|@
+
+[creditLineRecovery]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"definition":"PostpaidRecovery"}
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.GetCreditLineProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.provisioning.processor.FFMRestCallProcessor@|@{"externalSystem":"FFM","jsonParameters":"subscriberId;definition;DataToRecover;transactionId"}
+
+[RenewSubscriberService][This operation call in case of batch auto renew.]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.SetBankBalanceToZeroProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.RenewSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bonusPoint.BonusPointAccrualProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.RollOverProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@
+Operation@|@creditLineRecovery
+
+[refillAccountByVoucher][This will provide the list of user who have recharged N time in last X days]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.GetCreditLineProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillAccountByVoucherProcessor@|@
+
+[ResetCreditLine]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.GetCreditLineProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.bank.ResetCreditLineProcessor@|@
+
+[emailInvoice][This pipeline operation will be used to email invoice to a specific user.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@billIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.RequiredParameterForEmailInvoiceProcessor@|@
+JavaProcessor@|@com.alepo.report.birt.portlet.ReportGenerateProcessor@|@
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendInvoiceParam|ONDEMAND_SEND_INVOICE|false|true
+
+[generateAirtimeInvoice][This Operation is used to generate Airtime invoice.]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GenerateAirTimeTransferInvoicePreProcessor@|@
+Operation@|@generateReport
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GenerateAirTimeTransferInvoicePostProcessor@|@
+
+[getOperationsHistory][This Operation is used to fetch Operation History Object]
+JavaProcessor@|@com.alepo.se.administrator.processor.generic.OperationsHistoryAPIProcessor@|@
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"fromEventDate:ophist.EVENTDATE:ge;toEventDate:ophist.EVENTDATE:le;subscriberId:us.userid:eq;performedBy:ophist.OPERATORID:eq;operationEventName:opevent.COMMANDNAME:eq;affiliateIndex:uds.AFFILIATEINDEX:eq;","response":"ophist.OPERATORID:PerformedBy;opevent.COMMANDNAME:operationEventName;ophist.EVENTLOGINDEX:eventLogIndex;ophist.USERINDEX:userIndex;us.USERID:userId;ophist.EVENTDATE:eventDate;ophist.UPDATESUMMARY:updateSummary;ophist.COMMENTS:comments;ophist.SOURCE:source;ophist.SOURCEIP:sourceIP;ophist.TRANSACTIONID:transactionID;","query":"select [SELECT_CLAUSE] from operationshistory ophist left join users us on us.userindex=ophist.userindex left join userdetails uds on ophist.userindex=uds.userindex join operationsevent opevent on opevent.OPERATIONSEVENTINDEX=ophist.OPERATIONSEVENTINDEX where 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
+
+[downloadInvoice]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@billIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.RequiredParameterForEmailInvoiceProcessor@|@
+JavaProcessor@|@com.alepo.report.birt.portlet.ReportGenerateProcessor@|@
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@pdfFile
+
+[downloadPayment][This Operation is used to transfer Airtime wallet using Affiliate MSISDN number.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@paymentnumber
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.administrator.conf.ConfUtil;
+
+String paymentnumber = String.valueOf(ctx.getValue("paymentnumber"));
+String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath","Message.properties");
+String templateFile=outputfilePath+File.separator+"paymentreceipt.rptdesign";
+String outputfileName = "paymentReceipt"+paymentnumber+".pdf";
+outputfilePath = outputfilePath +File.separator+"payment_receipt"+File.separator;
+logger.info("paymentnumber:"+Integer.parseInt(paymentnumber));
+ctx.setValue("design-file",templateFile);
+ctx.setValue("outputfilePath", outputfilePath);
+ctx.setValue("outputfileName", outputfileName);
+</beanshell>
+JavaProcessor@|@com.alepo.report.birt.portlet.ReportGenerateProcessor@|@
+JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@pdfFile
+
+[emailPayment][This pipeline operation will be used to email invoice to a specific user.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@paymentnumber
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+BeanShell@|@BeanShellProcessor
+<beanshell>
+import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+
+SubscriberDetail subscriberDetail=ctx.getValue(SubscriberDetail.class.getName());
+ctx.setValue("email",subscriberDetail.getEmail()); 
+String paymentnumber = String.valueOf(ctx.getValue("paymentnumber")); 
+String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath","Message.properties"); 
+String templateFile=outputfilePath+File.separator+"paymentreceipt.rptdesign"; 
+String outputfileName = "paymentReceipt"+paymentnumber+".pdf"; 
+outputfilePath = outputfilePath +File.separator+"payment_receipt"+File.separator; 
+logger.info("paymentnumber:"+Integer.parseInt(paymentnumber)); 
+ctx.setValue("design-file",templateFile); 
+ctx.setValue("outputfilePath", outputfilePath); 
+ctx.setValue("outputfileName", outputfileName); 
+ctx.setValue("downloadFilePath", outputfilePath+outputfileName);
+</beanshell>
+JavaProcessor@|@com.alepo.report.birt.portlet.ReportGenerateProcessor@|@
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@sendPaymentReceiptParam|EMAIL_SEND_PAYMENT_RECEIPT|false|false
+
+[updateNotificationPreferences]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubNotificationPreferencesProcessor@|@UPDATE
+
+[fetchPromotionalNotPreferences]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubNotificationPreferencesProcessor@|@Fetch
+
+[generateAirtimeReverseInvoice]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GenerateAirTimeReverseInvoicePreProcessor@|@
+Operation@|@generateReport
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GenerateAirTimeReverseInvoicePostProcessor@|@
+
+[searchUserInHierarchy]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.userhierarchy.fetchSubscriberInHierarchyProcessor@|@
+
+[getItemsfromPackage]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@packagename
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.packageitem.ListPCPackageItemListProcessor@|@
+
+[generateInvoice][This operation is used to generate the invoice for postpaid user.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,invoiceData
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@generateinvoice
+
+[cancelInvoice][This operation is used to cancel the invoice for postpaid user.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,billIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@cancelinvoice
+
+[regenerateInvoice][This operation is used to cancel the existing invoice and create new invoice for postpaid user.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId,invoiceData
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.billing.BillingExecuteProcessor@|@regenerateinvoice
+
+[GetInvoiceDetails][This api gives invoice details]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@billIndex
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.invoice.InvoiceDetailsProcessor@|@
+
+[logRefillOfferOperationHistory][This will log the operation history for erefill done using offer.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@refillByOffer
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillHistoryLogProcessor@|@
+
+[logRefillVoucherOperationHistory][This will log the operation history for erefill done using voucher.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@RefillByVoucher
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillHistoryLogProcessor@|@
+
+[listAllServicesOfSubscriber][This operation will return all the services of the subscriber.]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@subscriberId
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"subscriberId:U.userId:eq;","response":"S.serviceIndex:serviceIndex;S.serviceName:serviceName;S.serviceDisplayName:serviceDisplayName;S.description:serviceDescription;SO.serviceOptionIndex:serviceOptionIndex;SO.serviceOptionName:serviceOptionName;SO.serviceOptionDisplayName:serviceOptionDisplayName;SO.description:serviceOptionDescription;SO.purchaseOption:purchaseOption;SO.providesTokens:providesTokens;SO.purchaseCount:purchaseCount;SO.autoRenew:autoRenew;(case when SO.purchaseOption=2 and SO.CANCELALLOWED=1 and (DATEDIFF(sysdate(), ST.startdate) >= SO.CancelAllowedAfterDays) then 1 else 0 end)enableWebCancel:enableWebCancel;SO.autoTopUp:autoTopUp;SO.setUpFeeInstalmentPeriod:setUpFeeInstalmentPeriod;ST.serviceTransactionIndex:serviceTransactionIndex;ST.state:serviceState;ST.serviceActivationDate[d]:serviceActivationDate;ST.servicePurchaseDate[d]:servicePurchaseDate;ST.startDate[d]:serviceStartDate;ST.endDate[d]:serviceEndDate;ST.suspendDate[d]:serviceSuspendDate;(case when ST.state in (5,0) AND (ST.endDate < @APPLICATION_DATE@) then 5 else ST.state end)serviceStatus:serviceStatus;U.contractIndex:userContractIndex;","query":"getAllServicesOfSubscriber","maxresultset":"99","orderby":"DESC"}
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.post.ListAllServicesOfSubscriberPostProcessor@|@
+
+[TriggerFreezeBatchScheduler]
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@inventorySaleSMSParam|FREEZE_BATCH|false|false
+
+[reindexEntity]
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubscriberReIndexProcessor@|@
