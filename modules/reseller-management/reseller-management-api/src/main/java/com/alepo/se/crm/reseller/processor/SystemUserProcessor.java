@@ -6,7 +6,6 @@ import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.reseller.constants.AffiliateState;
-import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
@@ -25,6 +24,8 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
+
+import java.util.Map;
 
 import org.apache.commons.lang.math.NumberUtils;
 import org.osgi.service.component.annotations.Component;
@@ -234,36 +235,27 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     private DelegateResponse addSystemUser(DelegateContext ctx) throws AlepoCustomException, PortalException
     {
         DelegateResponse response = new DelegateResponse();
+        Affiliates affiliate = getAffiliate(ctx.getKeyparamMap());
+        ctx.setValue("affiliateIndex", affiliate.getAffiliateIndex());
+        ctx.setValue("email", SystemUserHelper.getString(ctx.getKeyparamMap(), "emailAddress"));
+        boolean status = (affiliate.getAccountStatus() == AffiliateState.Active.getIntValue());
         SystemUserHelper.addUser(ctx.getKeyparamMap(), UserObjectThreadLocal.getObject().getUser().getUserId(), CompanyThreadLocal.getCompanyId(),
-                getUserStatus(ctx));
+                status);
         response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         response.setValue("status", BasicErrorCodes.KEY_SUCCESS);
         return response;
     }
 
 
-    private boolean getUserStatus(DelegateContext ctx) throws AlepoCustomException
+    private Affiliates getAffiliate(Map<String, Object> map)
     {
-        if (ctx.containsKey("affiliateId"))
+        if (map.containsKey("affiliateId"))
         {
-            try
-            {
-                String affiliateId = ctx.getStringValue("affiliateId");
-                Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(affiliateId);
-                if (aff == null)
-                {
-                    throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_AFFILIATE_NOT_FOUND, affiliateId);
-                }
-                ctx.setValue("affiliateIndex", aff.getAffiliateIndex());
-                return (aff.getAccountStatus() == AffiliateState.Active.getIntValue());
-            }
-            catch (SystemException e)
-            {
-                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_AFFILIATE_NOT_FOUND,
-                        "Error while getting affiliate: " + e.getMessage());
-            }
+            String affiliateId = (String) map.get("affiliateId");
+            Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(affiliateId);
+            return aff;
         }
-        return false;
+        return AffiliatesLocalServiceUtil.createAffiliates(0L);
     }
 
 
@@ -277,6 +269,8 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     private DelegateResponse updateSystemUser(DelegateContext ctx) throws PortalException, AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
+        Affiliates affiliate = getAffiliate(ctx.getKeyparamMap());
+        ctx.setValue("affiliateIndex", affiliate.getAffiliateIndex());
         SystemUserHelper.updateSystemUser(ctx.getKeyparamMap(), CompanyThreadLocal.getCompanyId());
         // TODO: To be checked and remove this comment after testing. The keycloak
         // password update is removed from here.
