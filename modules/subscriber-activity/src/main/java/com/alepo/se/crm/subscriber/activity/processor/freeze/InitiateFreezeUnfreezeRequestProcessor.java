@@ -3,12 +3,8 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.model.FreezeRequests;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.FreezeRequestsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -17,23 +13,28 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-import java.lang.reflect.InvocationTargetException;
 import java.util.Date;
 import java.util.List;
 
 import org.apache.commons.lang.time.DateUtils;
+import org.osgi.service.component.annotations.Component;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.FreezeRequests;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 /**
- * This process initiate the Freeze and Unfreeze subscriber request. Based on operation command.
+ * This process initiate the Freeze and Unfreeze subscriber request. Based on operation
+ * command.
  * 
  * @author KailasChougule
  */
@@ -60,7 +61,9 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -89,7 +92,7 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
                 FreezeRequests freezeRequest = createFreezeRequest(ctx);
                 if (freezeRequest != null)
                 {
-                    if(!subscriber.isPrepaid())
+                    if (!subscriber.isPrepaid())
                     {
                         updateFreezeOnExpitationDate(subscriber);
                     }
@@ -169,7 +172,8 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
 
 
     /**
-     * For postpaid subscriber we will update onExpireAction value as 5 (FREEZE) for FrezeEPO request.   
+     * For postpaid subscriber we will update onExpireAction value as 5 (FREEZE) for
+     * FrezeEPO request.
      * 
      * @param subscriber
      * @throws PortalException
@@ -203,7 +207,7 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
             requestImplObj = FreezeRequestsLocalServiceUtil.addFreezeRequests(entityImplObj);
             logger.info("Freeze request created done.");
         }
-        catch (IllegalArgumentException | IllegalAccessException | InvocationTargetException | SystemException e)
+        catch (IllegalArgumentException | SystemException e)
         {
             logger.error(e.getCause());
             throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());

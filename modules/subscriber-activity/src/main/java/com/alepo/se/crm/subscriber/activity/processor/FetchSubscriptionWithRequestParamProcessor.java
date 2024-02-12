@@ -72,7 +72,7 @@ public class FetchSubscriptionWithRequestParamProcessor extends RequestProcessor
             ctx.setValue("subscriptionIndex", fetchFromDatabase.getSubscriptionIndex() + "");
             ctx.setValue(Subscriptions.class.getName(), fetchFromDatabase);
         }
-        catch (SystemException | IllegalArgumentException | IllegalAccessException | InvocationTargetException | ClassNotFoundException e)
+        catch (SystemException | ClassNotFoundException e)
         {
             throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage());
         }
