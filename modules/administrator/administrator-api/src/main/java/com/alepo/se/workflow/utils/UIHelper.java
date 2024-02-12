@@ -146,15 +146,17 @@ public final class UIHelper
      * @param clas the clas
      * @return the object by type
      * @throws AlepoCustomException the alepo custom exception
-     * @throws NumberFormatException the number format exception
-     * @throws IllegalArgumentException the illegal argument exception
-     * @throws IllegalAccessException the illegal access exception
-     * @throws InvocationTargetException the invocation target exception
      */
-    public static Object getObjectByType(Map<String, Object> propertyMap, Class<?> clas)
-            throws AlepoCustomException, NumberFormatException, IllegalArgumentException, IllegalAccessException, InvocationTargetException
+    public static Object getObjectByType(Map<String, Object> propertyMap, Class<?> clas) throws AlepoCustomException
     {
-        return getObject(propertyMap, clas);
+        try
+        {
+            return getObject(propertyMap, clas);
+        }
+        catch (RuntimeException e)
+        {
+            throw new AlepoCustomException("getObjectByType", BasicErrorCodes.KEY_FAILED, e.getMessage());
+        }
     }
 
 
@@ -289,26 +291,20 @@ public final class UIHelper
                 method.invoke(object, AjaxHelper.getValueByType(appClass, values[0]));
             }
             else
-            { // String
+            {
+                // String
                 method.invoke(object, new Object[]{getInvocationStringFromValues(values)});
             }
         }
         catch (RuntimeException e)
         {
-            _log.info(e.getMessage());
-            _log.debug(e);
+            _log.warn(e.getMessage());
             throw new AlepoCustomException(StringPool.BLANK, BasicErrorCodes.KEY_INVALID_DATA_RECEIVED, e,
                     method.getName().replaceFirst(StringPoolExt.SET, StringPool.BLANK), value);
         }
-        catch (Exception e)
+        catch (ClassNotFoundException | IllegalAccessException | InvocationTargetException e)
         {
-            _log.info(e.getMessage());
-            _log.debug(e);
-            if (e.getCause() instanceof AlepoRollBackException)
-            {
-                AlepoRollBackException rollbackException = (AlepoRollBackException) e.getCause();
-                throw new AlepoCustomException(rollbackException);
-            }
+            _log.warn("Error occurred" + e.getMessage());
             throw new AlepoCustomException(StringPool.BLANK, BasicErrorCodes.KEY_INVALID_DATA_RECEIVED, e,
                     method.getName().replaceFirst(StringPoolExt.SET, StringPool.BLANK), value);
         }
@@ -992,17 +988,6 @@ public final class UIHelper
     }
 
 
-    // TODO
-    /*
-     * public static Object convertXMLToObject(String className, String xmlString) throws
-     * UnsupportedEncodingException { try { Class clazz = xyz_deprecated(className);
-     * JAXBContext context = JAXBContext.newInstance(clazz); Unmarshaller un =
-     * context.createUnmarshaller(); InputStream stream = new
-     * ByteArrayInputStream(xmlString.getBytes("UTF-8")); return un.unmarshal(stream); }
-     * catch (JAXBException | ClassNotFoundException e) { _log.error(e);
-     * _log.debug("Error Occurred while unmarshalling ....." + e.getMessage()); return
-     * null; } }
-     */
     public static String getNonNullStringValue(Object string)
     {
         return string == null ? StringPool.BLANK : GetterUtil.getString(String.valueOf(string));
