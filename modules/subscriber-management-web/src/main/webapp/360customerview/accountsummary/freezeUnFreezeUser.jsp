@@ -227,13 +227,13 @@ jQuery(document).ready(function() {
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
         	<c:choose>
 				<c:when test="${mode eq 'Freeze'}">
-        			<alepo-core:submit id="save-button freeze-button" class="freeze-button btn btn-primary" languageKey="FREEZE_BUTTON" dependson="freeze" onclick="return checkConfirmation()"/>
+        			<alepo-core:submit id="freeze-button" class="freeze-button btn btn-primary" languageKey="FREEZE_BUTTON" dependson="freeze" onclick="return checkConfirmation()"/>
         		</c:when>
 				<c:when test="${mode ne 'Freeze' && freezeRequestIndex eq null }">
-        			<alepo-core:submit id="save-button unfreeze-button" class="unfreeze-button btn btn-primary" languageKey="UNFREEZE_BUTTON" dependson="unfreeze" onclick="return checkConfirmation()"/>
+        			<alepo-core:submit id="unfreeze-button" class="unfreeze-button btn btn-primary" languageKey="UNFREEZE_BUTTON" dependson="unfreeze" onclick="return checkConfirmation()"/>
         		</c:when>
 				<c:otherwise>
-        			<alepo-core:submit id="save-button unfreeze-button" class="unfreeze-button btn btn-primary" languageKey="CANCEL_REQUEST" dependson="unfreeze" onclick="return checkConfirmation()"/>
+        			<alepo-core:submit id="unfreeze-button" class="unfreeze-button btn btn-primary" languageKey="CANCEL_REQUEST" dependson="unfreeze" onclick="return checkConfirmation()"/>
         		</c:otherwise>
 			</c:choose>
             <alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
