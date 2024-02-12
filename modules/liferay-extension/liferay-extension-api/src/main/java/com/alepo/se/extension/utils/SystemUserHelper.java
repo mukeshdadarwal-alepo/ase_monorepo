@@ -6,6 +6,7 @@ import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.announcements.kernel.model.AnnouncementsDelivery;
@@ -22,7 +23,6 @@ import com.liferay.portal.kernel.model.Group;
 import com.liferay.portal.kernel.model.ListType;
 import com.liferay.portal.kernel.model.PasswordPolicy;
 import com.liferay.portal.kernel.model.Phone;
-import com.liferay.portal.kernel.model.Region;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.model.UserGroup;
 import com.liferay.portal.kernel.model.UserGroupRole;
@@ -45,6 +45,7 @@ import com.liferay.portal.kernel.util.TimeZoneUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.model.impl.AddressImpl;
 import com.liferay.portal.model.impl.PhoneImpl;
+import com.liferay.portal.model.impl.RegionImpl;
 import com.liferay.portal.model.impl.UserImpl;
 
 import java.util.ArrayList;
@@ -190,6 +191,92 @@ public class SystemUserHelper
     }
 
 
+    /*
+     * updates the address of given user .
+     * 
+     * @param DelegateContext the DelegateContext
+     * 
+     * @param User the user
+     * 
+     * @returns Address the Address
+     */
+    private static List<Address> updateAddresses(Map<String, Object> dataMap, User user) throws AlepoCustomException, PortalException
+    {
+        List<Address> addressesList = new ArrayList<Address>();
+        String street1 = getString(dataMap, "address1");
+        String street2 = getString(dataMap, "address2");
+        dataMap.put("street1", street1);
+        dataMap.put("street2", street2);
+        String city = getString(dataMap, "city");
+        String zip = getString(dataMap, "zip");
+        if (!Validator.isNull(street1) || !Validator.isNull(street2) || !Validator.isNull(city) || !Validator.isNull(zip))
+        {
+            Address newAddress = new AddressImpl();
+            List<Address> addresses = AddressLocalServiceUtil.getAddresses(user.getCompanyId(), Contact.class.getName(), user.getContactId());
+            if (addresses.size() > 0)
+            {
+                newAddress = addresses.get(0);
+            }
+            Address oldAddress = (Address) UIHelper.getObjectByType(dataMap, AddressImpl.class);
+            UIHelper.copyBean(newAddress, oldAddress, dataMap.keySet().toArray(new String[]{}));
+            long countryId = getContryId(getString(dataMap, "country"));
+            newAddress.setCountryId(countryId);
+            newAddress.setRegionId(getRegionId(countryId, getString(dataMap, "state")));
+            addressesList.add(newAddress);
+        }
+        return addressesList;
+    }
+
+
+    /**
+     * Returns the country id.
+     * 
+     * @param countryName the country name
+     * @return the contry id
+     */
+    public static long getContryId(String countryName)
+    {
+        try
+        {
+            Country country = CountryServiceUtil.getCountryByName(CompanyThreadLocal.getCompanyId(), countryName);
+            return country.getCountryId();
+        }
+        catch (PortalException | SystemException e)
+        {
+            logger.error("Error getting countryId: " + e.getMessage());
+            return 0;
+        }
+        catch (NullPointerException e)
+        {
+            logger.warn("Country with the given name does not exist ");
+            return 0;
+        }
+    }
+
+
+    /**
+     * Returns the region id.
+     * 
+     * @param countryId the country id
+     * @param stateName the state name
+     * @return the region id
+     */
+    public static long getRegionId(long countryId, String stateName)
+    {
+        try
+        {
+            long regionId = RegionServiceUtil.getRegions(countryId, true).stream().filter(region -> region.getName().equalsIgnoreCase(stateName))
+                    .findFirst().orElse(new RegionImpl()).getRegionId();
+            return regionId;
+        }
+        catch (SystemException | NullPointerException e)
+        {
+            logger.error("Error getting regionId: ", e);
+            return 0;
+        }
+    }
+
+
     /**
      * Returns the integer.
      * 
@@ -304,54 +391,6 @@ public class SystemUserHelper
 
 
     /**
-     * Returns the country id.
-     * 
-     * @param countryName the country name
-     * @return the contry id
-     */
-    public static long getContryId(String countryName)
-    {
-        try
-        {
-            Country country = CountryServiceUtil.getCountryByName(CompanyThreadLocal.getCompanyId(), countryName);
-            return country.getCountryId();
-        }
-        catch (PortalException | SystemException e)
-        {
-            logger.error("Error getting countryId: ", e);
-            return 0;
-        }
-    }
-
-
-    /**
-     * Returns the region id.
-     * 
-     * @param countryId the country id
-     * @param stateName the state name
-     * @return the region id
-     */
-    public static long getRegionId(long countryId, String stateName)
-    {
-        try
-        {
-            for (Region region : RegionServiceUtil.getRegions(countryId))
-            {
-                if (region.getName().equalsIgnoreCase(stateName))
-                {
-                    return region.getRegionId();
-                }
-            }
-        }
-        catch (SystemException e)
-        {
-            logger.error("Error getting regionId: ", e);
-        }
-        return 0;
-    }
-
-
-    /**
      * this method is used to get systemUserextended based on email,screenName or
      * deviceToken
      * 
@@ -440,7 +479,7 @@ public class SystemUserHelper
         long[] communitiesIds = {};
         try
         {
-            String groupName = GetterUtil.getString(SystemUserHelper.getMapValue(dataMap, param), StringPool.BLANK);
+            String groupName = GetterUtil.getString(getMapValue(dataMap, param), StringPool.BLANK);
             if (StringUtils.isNotBlank(groupName))
             {
                 DynamicQuery query = GroupLocalServiceUtil.dynamicQuery();
@@ -491,7 +530,7 @@ public class SystemUserHelper
     private static long[] getUserGroupIds(Map<String, Object> dataMap, String param)
     {
         long[] userGroupIds = {};
-        String deptNames = GetterUtil.get(SystemUserHelper.getMapValue(dataMap, param), StringPool.BLANK);
+        String deptNames = GetterUtil.get(getMapValue(dataMap, param), StringPool.BLANK);
         if (StringUtils.isNotEmpty(deptNames))
         {
             String[] deptNamesArray = deptNames.split(",");
@@ -535,7 +574,7 @@ public class SystemUserHelper
     {
         try
         {
-            String passwordPolicyName = GetterUtil.getString(SystemUserHelper.getMapValue(dataMap, param), StringPool.BLANK);
+            String passwordPolicyName = GetterUtil.getString(getMapValue(dataMap, param), StringPool.BLANK);
             if (StringUtils.isNotBlank(passwordPolicyName))
             {
                 DynamicQuery query = PasswordPolicyLocalServiceUtil.dynamicQuery();
@@ -573,21 +612,21 @@ public class SystemUserHelper
         boolean autoScreenName = false;
         boolean male = true;
         //
-        String password1 = SystemUserHelper.getString(dataMap, "password", "password");
+        String password1 = getString(dataMap, "password", "password");
         String password2 = password1;
-        String screenName = SystemUserHelper.getString(dataMap, "screenName");
-        String emailAddress = SystemUserHelper.getString(dataMap, "email");
-        String languageId = SystemUserHelper.getString(dataMap, "language");
+        String screenName = getString(dataMap, "screenName");
+        String emailAddress = getString(dataMap, "email");
+        String languageId = getString(dataMap, "language");
         String timeZoneId = TimeZoneUtil.getDefault().getID();
-        String firstName = SystemUserHelper.getString(dataMap, "firstName");
-        String middleName = SystemUserHelper.getString(dataMap, "middleName");
-        String lastName = SystemUserHelper.getString(dataMap, "lastName");
-        int prefixId = SystemUserHelper.getInteger(dataMap, "prefixId");
-        int suffixId = SystemUserHelper.getInteger(dataMap, "suffixId");
-        int birthdayMonth = SystemUserHelper.getInteger(dataMap, "birthdayMonth", 01);
-        int birthdayDay = SystemUserHelper.getInteger(dataMap, "birthdayDay", 01);
-        int birthdayYear = SystemUserHelper.getInteger(dataMap, "birthdayYear", 1970);
-        String jobTitle = SystemUserHelper.getString(dataMap, "jobTitle");
+        String firstName = getString(dataMap, "firstName");
+        String middleName = getString(dataMap, "middleName");
+        String lastName = getString(dataMap, "lastName");
+        int prefixId = getInteger(dataMap, "prefixId");
+        int suffixId = getInteger(dataMap, "suffixId");
+        int birthdayMonth = getInteger(dataMap, "birthdayMonth", 01);
+        int birthdayDay = getInteger(dataMap, "birthdayDay", 01);
+        int birthdayYear = getInteger(dataMap, "birthdayYear", 1970);
+        String jobTitle = getString(dataMap, "jobTitle");
         long passwordPolicy = getPassworPolicyIds(dataMap, "passwordPolicy", companyId);
         long groupIds[] = getCommunitiesIds(dataMap, "communities", companyId);
         long[] roleIds = getAlepoRolesLongArray(dataMap, "rolename");
@@ -595,13 +634,13 @@ public class SystemUserHelper
         {
             throw new AlepoCustomException("", LiferayExtensionErrorKeys.ADD_AGENT_FAILED, "The role is missing in the record");
         }
-        long[] organizationIds = SystemUserHelper.getLongArray(dataMap, "organizationsSearchContainerPrimaryKeys");
+        long[] organizationIds = getLongArray(dataMap, "organizationsSearchContainerPrimaryKeys");
         long[] userGroupIds = getUserGroupIds(dataMap, "department");
-        String openId = SystemUserHelper.getString(dataMap, "openId");
+        String openId = getString(dataMap, "openId");
         String source = getSourceString(dataMap, "source");
-        List<Address> addresses = SystemUserHelper.getAddresses(dataMap);
+        List<Address> addresses = getAddresses(dataMap);
         List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
-        List<Phone> phones = SystemUserHelper.getPhones(dataMap);
+        List<Phone> phones = getPhones(dataMap);
         List<Website> websites = new ArrayList<Website>();
         List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
         ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
@@ -649,51 +688,50 @@ public class SystemUserHelper
 
     private static String getSourceString(Map<String, Object> dataMap, String param)
     {
-        return GetterUtil.getString(SystemUserHelper.getMapValue(dataMap, param), StringPoolExt.SOURCE_ADMIN);
+        return GetterUtil.getString(getMapValue(dataMap, param), StringPoolExt.SOURCE_ADMIN);
     }
 
 
     public static void updateSystemUser(Map<String, Object> dataMap, long companyId) throws PortalException, AlepoCustomException
     {
-        String screenName = SystemUserHelper.getString(dataMap, "screenName");
-        String smsSn = SystemUserHelper.getString(dataMap, "smsSn");
-        String aimSn = SystemUserHelper.getString(dataMap, "aimSn");
-        String facebookSn = SystemUserHelper.getString(dataMap, "facebookSn");
-        String icqSn = SystemUserHelper.getString(dataMap, "icqSn");
-        String jabberSn = SystemUserHelper.getString(dataMap, "jabberSn");
-        String msnSn = SystemUserHelper.getString(dataMap, "msnSn");
-        String mySpaceSn = SystemUserHelper.getString(dataMap, "mySpaceSn");
-        String skypeSn = SystemUserHelper.getString(dataMap, "skypeSn");
-        String twitterSn = SystemUserHelper.getString(dataMap, "twitterSn");
-        String ymSn = SystemUserHelper.getString(dataMap, "ymSn");
-        String reminderQueryQuestion = SystemUserHelper.getString(dataMap, "reminderQueryQuestion");
-        String reminderQueryAnswer = SystemUserHelper.getString(dataMap, "reminderQueryAnswer");
-        int prefixId = SystemUserHelper.getInteger(dataMap, "prefixId", 0);
-        int suffixId = SystemUserHelper.getInteger(dataMap, "suffixId", 0);
+        String screenName = getString(dataMap, "screenName");
+        String smsSn = getString(dataMap, "smsSn");
+        String aimSn = getString(dataMap, "aimSn");
+        String facebookSn = getString(dataMap, "facebookSn");
+        String icqSn = getString(dataMap, "icqSn");
+        String jabberSn = getString(dataMap, "jabberSn");
+        String msnSn = getString(dataMap, "msnSn");
+        String mySpaceSn = getString(dataMap, "mySpaceSn");
+        String skypeSn = getString(dataMap, "skypeSn");
+        String twitterSn = getString(dataMap, "twitterSn");
+        String ymSn = getString(dataMap, "ymSn");
+        String reminderQueryQuestion = getString(dataMap, "reminderQueryQuestion");
+        String reminderQueryAnswer = getString(dataMap, "reminderQueryAnswer");
+        int prefixId = getInteger(dataMap, "prefixId", 0);
+        int suffixId = getInteger(dataMap, "suffixId", 0);
         List<UserGroupRole> userGroupRoles = new ArrayList<UserGroupRole>();
         List<Website> websites = new ArrayList<Website>();
         List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
         List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
         ServiceContext serviceContext = new ServiceContext();
-        int birthdayMonth = SystemUserHelper.getInteger(dataMap, "birthdayMonth", 01);
-        int birthdayDay = SystemUserHelper.getInteger(dataMap, "birthdayDay", 01);
-        int birthdayYear = SystemUserHelper.getInteger(dataMap, "birthdayYear", 1970);
+        int birthdayMonth = getInteger(dataMap, "birthdayMonth", 01);
+        int birthdayDay = getInteger(dataMap, "birthdayDay", 01);
+        int birthdayYear = getInteger(dataMap, "birthdayYear", 1970);
         User actualUser = UserLocalServiceUtil.getUserByScreenName(companyId, screenName);
         User user = (User) UIHelper.getObjectByType(dataMap, UserImpl.class);
         UIHelper.copyBean(actualUser, user, dataMap.keySet().toArray(new String[]{}));
         user = actualUser;
-        List<Address> addresses = new ArrayList<Address>();
-        addresses.add(updateAddresses(dataMap, user));
-        List<Phone> phones = SystemUserHelper.getPhones(dataMap);
+        List<Address> addresses = updateAddresses(dataMap, user);
+        List<Phone> phones = getPhones(dataMap);
         SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
-        long[] roleIds = SystemUserHelper.getAlepoRolesLongArray(dataMap, "rolename");
+        long[] roleIds = getAlepoRolesLongArray(dataMap, "rolename");
         SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(dataMap, SystemUserExtended.class);
         UIHelper.copyBean(extendedUserActual, extendedUser, dataMap.keySet().toArray(new String[]{}));
         if (roleIds.length < 1)
         {
             roleIds = user.getRoleIds();
         }
-        extendedUserActual.setMobile(GetterUtil.getLong(dataMap.get("mobile"), 0));
+        extendedUserActual.setMobile((Long) dataMap.get("mobile"));
         user = SystemUserExtendedLocalServiceUtil.updateUser(user.getUserId(), user.getPassword(), StringPool.BLANK, StringPool.BLANK, false,
                 reminderQueryQuestion, reminderQueryAnswer, user.getScreenName(), user.getEmailAddress(), user.getOpenId(), user.getLanguageId(),
                 user.getTimeZoneId(), user.getGreeting(), user.getComments(), user.getFirstName(), user.getMiddleName(), user.getLastName(), prefixId,
@@ -709,47 +747,5 @@ public class SystemUserHelper
         UserLocalServiceUtil.updateLockout(user, userLockoutFlag);
         UserLocalServiceUtil.updateUser(user);
         UserLocalServiceUtil.updateAgreedToTermsOfUse(user.getUserId(), true);
-    }
-
-
-    /*
-     * updates the address of given user .
-     * 
-     * @param DelegateContext the DelegateContext
-     * 
-     * @param User the user
-     * 
-     * @returns Address the Address
-     */
-    private static Address updateAddresses(Map<String, Object> dataMap, User user) throws AlepoCustomException, PortalException
-    {
-        Address newAddress = new AddressImpl();
-        List<Address> addresses = AddressLocalServiceUtil.getAddresses(user.getCompanyId(), Contact.class.getName(), user.getContactId());
-        if (addresses.size() > 0)
-        {
-            newAddress = addresses.get(0);
-        }
-        Address oldAddress = (Address) UIHelper.getObjectByType(dataMap, AddressImpl.class);
-        UIHelper.copyBean(newAddress, oldAddress, dataMap.keySet().toArray(new String[]{}));
-        if (dataMap.containsKey("country"))
-        {
-            String countryName = SystemUserHelper.getString(dataMap, "country");
-            Country country = CountryServiceUtil.getCountryByName(CompanyThreadLocal.getCompanyId(), countryName);
-            newAddress.setCountryId(country.getCountryId());
-            if (dataMap.containsKey("state"))
-            {
-                String stateName = SystemUserHelper.getString(dataMap, "state");
-                List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId(), true);
-                for (Region region : regions)
-                {
-                    if (region.getName().equalsIgnoreCase(stateName))
-                    {
-                        newAddress.setRegionId(region.getRegionId());
-                        break;
-                    }
-                }
-            }
-        }
-        return newAddress;
     }
 }
