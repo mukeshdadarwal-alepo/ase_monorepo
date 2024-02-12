@@ -20,6 +20,7 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class TaxTypeValidationProcessor extends RequestProcessorAbstract
 {
@@ -83,16 +84,6 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
                 }
             }
         }
-        catch (IllegalArgumentException illArg)
-        {
-            logger_.error(illArg);
-            throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_CONFIG_PARAM_MISSING, illArg, illArg.getMessage());
-        }
-        catch (IllegalAccessException illAcc)
-        {
-            logger_.error(illAcc);
-            throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_CONFIG_PARAM_MISSING, illAcc, illAcc.getMessage());
-        }
         catch (ClassNotFoundException noClass)
         {
             logger_.error(noClass);
@@ -103,7 +94,7 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
             logger_.error(oException);
             throw new AlepoCustomException(ctx.getOperationCode(), oException.getErrorKey(), oException, oException.getMessage());
         }
-        catch (InvocationTargetException invoTarget)
+        catch (RuntimeException invoTarget)
         {
             if (invoTarget.getCause() instanceof AlepoRollBackException)
             {
@@ -118,11 +109,6 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
             logger_.error(invoTarget);
             throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_INVALID_PARAMETER_VALUE, invoTarget,
                     invoTarget.getMessage());
-        }
-        catch (Exception e)
-        {
-            logger_.error(e);
-            throw new AlepoCustomException(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_UNKNOWN_ERROR, e);
         }
     }
 
