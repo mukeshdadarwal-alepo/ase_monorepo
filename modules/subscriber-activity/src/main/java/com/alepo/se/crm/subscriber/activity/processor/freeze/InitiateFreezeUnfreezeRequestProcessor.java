@@ -200,7 +200,7 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
         FreezeRequests requestImplObj = null;
         try
         {
-            entityImplObj = (FreezeRequests) UIHelper.getObjectByType(ctx.getKeyparamMap(), FreezeRequests.class);
+            entityImplObj = (FreezeRequests) UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(FreezeRequests.class));
             entityImplObj.setFreezeRequestIndex(CounterLocalServiceUtil.increment(FreezeRequests.class.getName()));
             entityImplObj.setFreezeRequestDate(new Date());
             entityImplObj.setStatus(PENDING);

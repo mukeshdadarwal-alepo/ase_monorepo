@@ -87,8 +87,8 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
-        String userIndex = ctx.getStringValue("subscriberIndex");
-        String dispatchOrderIndex = ctx.getStringValue("dispatchOrderIndex");
+        String userIndex = ctx.getValue("subscriberIndex").toString();
+        String dispatchOrderIndex = ctx.getValue("dispatchOrderIndex").toString();
         try
         {
             DispatchOrder dispatchOrder = DispatchOrderLocalServiceUtil.getDispatchOrder(Long.valueOf(dispatchOrderIndex));

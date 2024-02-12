@@ -39,7 +39,7 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
 
     /** The logger_. */
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
-    private String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
+    private String pcrfDataBank = "";
 
 
     /*
@@ -53,6 +53,7 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
     public void process(Subscriber sourceSubscriber, SubscriberState sourceState, SubscriberState targetState, SubscriberEvents event,
             StateFullContext context) throws Exception
     {
+        pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");
         String destSubscriberId = (String) context.getValue("gifteeSubscriberId");
         validateAndFetchDestinationSubscriber(sourceSubscriber.getSubscriberId(), destSubscriberId);
         String unlimitedToken = ConfUtil.getInstance().getKeyValue("GiftAllowanceGuard", "unlimitedToken", "Message.properties");

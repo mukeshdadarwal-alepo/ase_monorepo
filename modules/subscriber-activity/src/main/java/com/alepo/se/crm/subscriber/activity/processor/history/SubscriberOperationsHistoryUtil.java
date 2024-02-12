@@ -155,7 +155,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 logger_.info("Skipping Operation History as Event is not configured for Command [" + ctx.getOperationCode() + "]");
                 return response;
             }
-            logger_.info("Ip-Address Of client : " + UserObjectThreadLocal.getObject().getRemoteIp());
+            logger_.info("Ip-Address Of client : " + UserObjectThreadLocal.getObject());
             if (!ctx.containsKey("isCustomHistoryLogging") && isAddDelete(ctx, operationsEvent))
             {
                 return response;
@@ -340,10 +340,10 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                     buff.append("[Old Values: " + oldAttributes + "]");
                 }
                 operationsHistory.setUpdateSummary(buff.toString());
-                if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp()))
+                if (!StringUtils.isEmpty(getRemoteIp()))
                 {
-                    logger_.debug("Operation initiated from source Ip source Ip :" + UserObjectThreadLocal.getObject().getRemoteIp());
-                    operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(UserObjectThreadLocal.getObject().getRemoteIp()));
+                    logger_.debug("Operation initiated from source Ip source Ip :" + getRemoteIp());
+                    operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(getRemoteIp()));
                 }
                 String remark1 = "";
                 if ((StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
@@ -413,6 +413,17 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     }
 
 
+    private static String getRemoteIp()
+    {
+        if (UserObjectThreadLocal.getObject() != null)
+        {
+            return UserObjectThreadLocal.getObject().getRemoteIp();
+        }
+        logger_.info("Unable to get Ip adddress since UserObjectThreadLocal.getObject() is null ");
+        return "";
+    }
+
+
     /**
      * Returns the value for allowed access type.
      *
@@ -468,10 +479,10 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         operationsHistory.setEventLogIndex(CounterLocalServiceUtil.increment(OperationsHistory.class.getName()));
         operationsHistory.setEventDate(new Date());
         operationsHistory.setOperationsEventIndex(operationsEvent.getOperationsEventIndex());
-        if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp()))
+        if (!StringUtils.isEmpty(getRemoteIp()))
         {
-            logger_.debug("Operation initiated from source IP :" + UserObjectThreadLocal.getObject().getRemoteIp());
-            operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(UserObjectThreadLocal.getObject().getRemoteIp()));
+            logger_.debug("Operation initiated from source IP :" + getRemoteIp());
+            operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(getRemoteIp()));
         }
         String remark1 = "";
         if ((StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
@@ -748,7 +759,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         if (objectToLog != null && !StringUtils.isEmpty(String.valueOf(objectToLog)))
         {
             // Remove last Modify from the comparison list as this is internally modified
-            Map<String, Method> methodMap = UIHelper.getGetterMethodsFromObject(objectToLog, "String");
+            Map<String, Method> methodMap = UIHelper.getGetterMethodsFromObject(objectToLog);
             methodMap.remove("LASTMODIFY");
             // USE Encrypted Password
             methodMap.remove("PASSWORD");

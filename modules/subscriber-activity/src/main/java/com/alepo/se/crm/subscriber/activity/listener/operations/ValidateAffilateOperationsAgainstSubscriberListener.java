@@ -9,6 +9,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.listener.DelegatePreOperationListener;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -19,12 +20,29 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.Arrays;
 import java.util.List;
 
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
+import org.osgi.service.component.annotations.Reference;
 
+@Component(immediate = true, service = DelegatePreOperationListener.class)
 public class ValidateAffilateOperationsAgainstSubscriberListener implements DelegatePreOperationListener
 {
 
     private static Log logger = LogFactoryUtil.getLog(ValidateAffilateOperationsAgainstSubscriberListener.class);
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
 
+
+    @Activate
+    @Modified
+    protected void activate(BundleContext bundleContext)
+    {
+        logger.debug("ValidateAffilateOperationsAgainstSubscriberListener.activate()");
+        _delegateHandlerService.registerPreListener(this);
+    }
+    
     @Override
     public void processContext(DelegateContext ctx) throws AlepoCustomException
     {
