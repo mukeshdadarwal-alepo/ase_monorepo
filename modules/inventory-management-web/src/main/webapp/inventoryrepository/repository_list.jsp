@@ -18,19 +18,18 @@ long timeStamp=new Date().getTime();
 
 <%
 	ResourceURL downloadResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloadResource.setParameter("mvcPath", "/inventorytype/inventorytype_view.jsp");
+	downloadResource.setParameter("mvcPath", "/inventorytype/inventorytype_view.jsp");
   	downloadResource.setParameter("dir", "stock_transfer_notes");
   	downloadResource.setParameter("group", "Misc");
  	downloadResource.setParameter("key", "GlobalFileBasePath");
   	downloadResource.setParameter("downloadRequest", "downloadRequest");
 	String dir =  "logs" + File.separator + "import" + File.separator;
 	ResourceURL downloaderrorResource = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-  	downloaderrorResource.setParameter("mvcPath", "/inventorytype/inventorytype_view.jsp");
-  	downloaderrorResource.setParameter("dir", dir);
+	downloaderrorResource.setParameter("mvcPath", "/inventorytype/inventorytype_view.jsp");
+	downloaderrorResource.setParameter("dir", dir);
   	downloaderrorResource.setParameter("downloadRequest", "downloadRequest");
 	
 	int countColumn = 0;
-    String strutsPath = "/ase/inventoryrepository_action";
     
     actionURL.setParameter("CMD", "deleteInventoryItem");
     actionURL.setParameter("ENTITY", InventoryRepository.class.getName());
@@ -392,11 +391,13 @@ $(document).ready(function() {
 	function openTransferNotePopUp(downloadFilePath){
 			if(downloadFilePath.endsWith(".pdf"))
 			{
-				window.open('<%=downloadResource%>&fileName='+downloadFilePath);	
+				window.open('<%=downloadResource%>&fileName='+downloadFilePath);
+				return false;
 			}
 			else
 			{
-				window.open('<%=downloaderrorResource%>&fileName='+downloadFilePath);	
+				window.open('<%=downloaderrorResource%>&fileName='+downloadFilePath);
+				return false;
 			}
 
 		

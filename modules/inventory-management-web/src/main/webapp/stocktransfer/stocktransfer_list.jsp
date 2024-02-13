@@ -4,10 +4,8 @@
 <script type="text/javascript">
 var transferTypeMap = new Map();
 <%
-	String strutsPath="/ase/stocktransfer_view";
     ResourceURL generateStockNote = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	generateStockNote.setParameter("CMD", "generateStockTransferNote");
-	generateStockNote.setParameter("mvcPath", strutsPath);
 	generateStockNote.setParameter("generateOperation", "generateOperation");
 	generateStockNote.setParameter("downloadRequest", "downloadRequest");
 	generateStockNote.setParameter("fileName", "fileName");
@@ -182,7 +180,7 @@ var transferTypeMap = new Map();
 	  <%}%>
     }
 	
-    return '<input '+disabled+'  type="checkbox" onclick="checkAllRev();" value="'+ row['NOTEINDEX'] +'" name="deleteItem" title="Only In-Transit transfer can be accepted!" >'; 
+    return '<input ' + disabled + ' type="checkbox" onclick="checkAllRev(); checkDeleteAll(\'deleteItem\', \'InvStatus\');" value="' + row['NOTEINDEX'] + '" name="deleteItem" title="Only In-Transit transfer can be accepted!" >';
   </fnrender>
   <actionHTML>
       <alepo-core:button id="accept-button" class="delete-button apply-button" style="display:none;" languageKey="ACCEPT" onClick="return acceptTransfer(this);"/>
@@ -190,13 +188,13 @@ var transferTypeMap = new Map();
       <alepo-core:button id="reject-button" class="delete-button reject-button" style="display:none;" languageKey="REJECT" onClick="return rejectTransfer(this);"/>
       <%} %>
       <%if(!isAffiliate) {%>
-		      <label class="delete-button" style="display:none;padding-left: 0px !important;background: none !important"><liferay-ui:message key="INV_STATUS"  /></label>
-		      <select id="destInventoryStatus" class="delete-button" style="display:none;padding-left: 0px !important;background: none !important">
+		      <select id="destInventoryStatus" class="InvStatus w-25" style="display:none;">
 		      <option value="">None</option>
 			  <%for(Map.Entry<String, String> entrySet : statusList.entrySet()){%>
 		          	<option value="<%=entrySet.getKey()%>"><%=entrySet.getValue()%></option>
 			  <%}%>
-    			</select>
+    		  </select>
+    		<label class="InvStatus p-2" style="display:none;"><liferay-ui:message key="INV_STATUS"  /></label>
     	<%} %>
     </actionHTML> 
 </alepo-datatable:datatable>
@@ -224,6 +222,7 @@ $(document).ready(function() {
 	});
 function openTransferNotePopUp(noteIndex,ele){
 	window.open('<%=generateStockNote%>&noteIndex='+noteIndex+'&userId=<%=user.getScreenName()%>');
+	return false;
 }
 
 function sendStockNoteMail(noteIndex,ele){
