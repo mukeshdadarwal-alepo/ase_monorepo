@@ -2,8 +2,10 @@
 <%@page import="com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException"%>
 <%@page import="org.apache.commons.lang.time.DateUtils"%>
 <%@page import="com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalServiceUtil"%>
-
-<link rel="stylesheet" type="text/css" href="/wintersky-theme/css/ase/onclick_div.css">
+<%@page import="java.text.DateFormat"%>
+<%@page import="java.text.SimpleDateFormat"%>
+<%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState"%>
+<%@page import="com.liferay.petra.string.StringPool"%>	
 <%
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
@@ -193,6 +195,39 @@
 			}
 			return false;
 		});
+		
+		$('.accountInformationCard ul.dropdown-menu a').click(function(event) {
+		    event.preventDefault();
+		    // Add your desired functionality here
+		    if($(this).parent().attr('class').indexOf('changePassword')>-1){
+		    	modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',550,550);
+		    }else if($(this).parent().attr('class').indexOf('resetPassword')>-1){
+		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',450,350);
+		    }else if($(this).parent().attr('class').indexOf('sendSms')>-1){
+		    	modalPopup('<liferay-ui:message key="SEND_SMS" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',400,350);
+		    }else if($(this).parent().attr('class').indexOf('viewPassword')>-1){
+		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',450,300);
+		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
+		    	confirmUnBlockDialog("UnBlock",300,300);
+		    }else if($(this).parent().attr('class').indexOf('block')>-1){
+		    	confirmBlockDialog("Block",300,300);
+		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
+		    	confirmUnFreezeDialog("Unfreeze",450,280);
+		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
+		    	confirmFreezeDialog("Freeze",450,550);
+		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
+		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,300);
+		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
+		    	modalPopup('<liferay-ui:message key="FINALISE_USER" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp',550,300);
+		    }else if($(this).parent().attr('class').indexOf('revokeSuspendDunning')>-1){
+		    	revokeSuspendDunningPopup();
+		    }else if($(this).parent().attr('class').indexOf('resumeDunning')>-1){
+		    	resumeDunningPopup();
+		    }else if($(this).parent().attr('class').indexOf('removeDunning')>-1){
+		    	 removeDunningPopup();
+		    }
+		  });
+
 		if('<%=subscriberObj.getPaymentType()%>' == 0)
 		{
 			$("#paymentType").val(0);
@@ -366,121 +401,90 @@
 </script>
 
 
-<alepo-core:div id="block1" dependson="accountInformation"  width="100%">
-	<table width="100%" class="header-style">
-		<tr>
-			<td align="left">
-				<h4>&nbsp; <liferay-ui:message key="ACCOUNT_INFORMATION"/></h4>
-			</td>
-			<td>
-				<alepo-core:div tabindex="0" class="onclick-dropdown"> <div id="accountInformationmenu" class="onclick-Menu" ></div>
-					<alepo-core:ul class="onclick-dropdown-content">
-						<c:choose>
-							<c:when test="${_currentState ne 'FINALISED'}">
-								<alepo-core:li  class="menu-link" dependson="changePassword">
-									<a href="javascript: void(0);" style="color:#0080C0" class="changePassword" id="changePasswordURL" onClick="modalPopup('<liferay-ui:message key="CHANGE" />', '${openPageUrl}&CMD=changePassword');">
-										<liferay-ui:message key="CHANGE_PASSWORD" />
-									</a>
-								</alepo-core:li>
-								<c:choose>
-									<c:when test="${cusPojo.subscriber.passwordEncryptionMethod eq '1'}">
-										<alepo-core:li  class="menu-link" dependson="resetPassword">
-											<a href="javascript: void(0);" style="color:#0080C0" class="resetPassword" id="resetPasswordURL" onClick="modalPopup('<liferay-ui:message key="RESET_PASSWORD"/>', '${openPageUrl}&CMD=smspassword');">
-												<liferay-ui:message key="RESET_PASSWORD" />
-											</a>
-										</alepo-core:li>
-									</c:when>
-									<c:otherwise>
-										<alepo-core:li  class="menu-link" dependson="sendSms">
-											<a href="javascript: void(0);" style="color:#0080C0" class="sendSms" id="sendSmsURL" onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />', '${openPageUrl}&CMD=smspassword');">
-												<liferay-ui:message key="SEND_SMS_PASSWORD" />
-											</a>
-										</alepo-core:li>
-									</c:otherwise>
-								</c:choose>
-							</c:when>
-						</c:choose>
-						
-						<alepo-core:li class="menu-link" dependson="viewPassword" >
-							<a href="javascript: void(0);" style="color:#0080C0" class="viewPassword" id="viewPasswordURL" onClick="modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />', '${openPageUrl}&CMD=viewPassword');">
-								<liferay-ui:message key="VIEW_PASSWORD" />
-							</a>
-						</alepo-core:li>
-						
-						<c:choose>
-							<c:when test="${_currentState ne 'FINALIZED'}">
-								<c:choose>
-									<c:when test="${not empty cusPojo.subscriber.accountStatusDate &&  cusPojo.subscriber.accountStatus eq 6}">
-										<alepo-core:li  class="menu-link" dependson="unBlock" >
-											<a href="javascript: void(0);" style="color:#0080C0" id="unBlockURL" onclick='confirmUnBlockDialog("UnBlock");'><liferay-ui:message key="UNBLOCK" /></a> 
-										</alepo-core:li>
-									</c:when>
-									<c:otherwise>
-										<alepo-core:li  class="menu-link" dependson="block" >
-											<a href="javascript: void(0);" style="color:#0080C0" id="blockURL" onclick='confirmBlockDialog("Block");' ><liferay-ui:message key="BLOCK" /></a> 
-										</alepo-core:li>
-									</c:otherwise>
-								</c:choose>
-							</c:when>
-						</c:choose>
-						
-						<c:if test="${isActive eq 'true'}">
+<alepo-core:div id="block1" dependson="accountInformation"  class="card customer360card accountInformationCard">
+	
+	<div class="alepo-card-header generic-text-color">
+			<h4 ><liferay-ui:message key="ACCOUNT_INFORMATION"/> </h4>	
+			<liferay-ui:icon-menu direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
+					<c:choose>
+						<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
+							<%if(isShowable("changePassword")) {%>
+							<liferay-ui:icon message="CHANGE_PASSWORD" target="_blank" id="changePasswordURL" cssClass="changePassword" url="#"/>
+							<%} %>
 							<c:choose>
-								<c:when test="${cusPojo.subscriber.accountStatus eq 8}">
-									<alepo-core:li  class="menu-link" dependson="unFreeze" >
-										<a href="javascript: void(0);" style="color:#0080C0" id="unFreezeURL" onclick='confirmUnFreezeDialog("Unfreeze");'><liferay-ui:message key="UNFREEZE_ACCOUNT" /></a> 
-									</alepo-core:li>
+								<c:when test="${cusPojo.subscriber.passwordEncryptionMethod eq '1'}">
+									<%if(isShowable("resetPassword")) {%>
+									<liferay-ui:icon  message="RESET_PASSWORD" target="_blank" id="resetPasswordURL" cssClass="resetPassword" url="#"/>
+									<%} %>
 								</c:when>
 								<c:otherwise>
-									<alepo-core:li  class="menu-link" dependson="freeze" >
-										<a href="javascript: void(0);" style="color:#0080C0" id="freezeURL" onclick='confirmFreezeDialog("Freeze");' ><liferay-ui:message key="FREEZE_ACCOUNT" /></a> 
-									</alepo-core:li>
-								</c:otherwise>
+									<%if(isShowable("sendSms")) {%>
+									<liferay-ui:icon message="SEND_SMS_PASSWORD" target="_blank" id="sendSmsURL" cssClass="sendSms" url="#"/>
+									<%} %>
+								</c:otherwise>	
 							</c:choose>
+						</c:when>
+					</c:choose>		
+					<%if(isShowable("viewPassword")) {%>
+					<liferay-ui:icon  message="VIEW_PASSWORD" target="_blank" id="viewPasswordURL" cssClass="viewPassword" url="#"/>
+					<%} %>
+					
+					<c:choose>
+						<c:when test="${_currentState ne 'FINALIZED'}">
+								<c:choose>
+									<c:when test="${not empty cusPojo.subscriber.accountStatusDate &&  cusPojo.subscriber.accountStatus eq 6}">
+										<%if(isShowable("unBlock")) {%>
+										<liferay-ui:icon  message="UNBLOCK" target="_blank" id="unBlockURL"  cssClass="unBlock" url="#"/>
+										<%} %>
+									</c:when>
+									<c:otherwise>
+										<%if(isShowable("block")) {%>
+										<liferay-ui:icon  message="BLOCK" target="_blank" id="blockURL"  cssClass="block" url="#"/>
+										<%} %>
+									</c:otherwise>
+								</c:choose>
+						</c:when>
+					</c:choose>
+					
+					<c:if test="${isActive eq 'true'}">
+						<c:choose>
+							<c:when test="${cusPojo.subscriber.accountStatus eq 8}">
+								<%if(isShowable("unFreeze")) {%>
+								<liferay-ui:icon  message="UNFREEZE_ACCOUNT" target="_blank" id="unFreezeURL"  cssClass="unFreeze" url="#"/>
+								<%} %>
+							</c:when>
+							<c:otherwise>
+								<%if(isShowable("freeze")) {%>
+								<liferay-ui:icon  message="FREEZE_ACCOUNT" target="_blank" id="freezeURL"  cssClass="freeze" url="#"/>
+								<%} %>
+							</c:otherwise>
+						</c:choose>
+					</c:if>
+					<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'FINALIZED' }">
+						<%if(isShowable("finalizeUser")) {%>
+						<liferay-ui:icon  message="FINALISE_USER" target="_blank" id="finalizeUserURL"  cssClass="finalize" url="#"/>
+						<%} %>
+					</c:if>
+					<c:if test="${not cusPojo.subscriber.isPrepaid && cusPojo.subscriber.state ne 'FINALIZED' && cusPojo.subscriber.state ne 'EXPIRED' && cusPojo.subscriber.state ne 'INACTIVE' && cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
+						<%if(isShowable("finalizeUserEop")) {%>
+						<liferay-ui:icon  message="FINALISEUSER_EOP" target="_blank" id="finalizeUserEndOfPeriodURL"  cssClass="finalizeUserEop" url="#"/>
+						<%} %>
+					</c:if>
+					<c:if test="${_currentState eq 'DUNNING' &&  cusPojo.subscriberDetail.paymentResponsible eq 'true'  }">
+						<%if(isShowable("revokeSuspendDunning")) {%>
+						<liferay-ui:icon  message="REVOKE_SUSPEND_DUNNING" target="_blank" id="revokeSuspendDunningURL"  cssClass="revokeSuspendDunning" url="#"/>
+						<%} %>
+						<c:if test="${cusPojo.subscriber.dunningActionStatus eq 3}">	
+							<%if(isShowable("resumeDunningURL")) {%>
+						<liferay-ui:icon  message="RESUME_DUNNING" target="_blank" id="resumeDunningURL"  cssClass="resumeDunningURL" url="#"/>
+						<%} %>
 						</c:if>
-						
-						<c:if test="${not cusPojo.subscriber.isPrepaid && _currentState ne 'FINALIZED' }">
-							<alepo-core:li dependson="finalizeUser" >
-								<a href="javascript: void(0);"  style="color:#0080C0" id="finalizeUserURL" class="finalize" onClick="modalPopup('<liferay-ui:message key="FINALISE_USER" />', '${openPageUrl}&CMD=finalizeUser');"><liferay-ui:message key="FINALISE_USER" /></a>
-							</alepo-core:li>
-						</c:if>
-						
-						<c:if test="${not cusPojo.subscriber.isPrepaid && _currentState ne 'FINALIZED' && _currentState ne 'EXPIRED' && _currentState ne 'INACTIVE' && _currentState ne 'BLOCKED' && _currentState ne 'UNAPPROVED' }">
-							<alepo-core:li dependson="finalizeUserEop">
-								<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />', '${openPageUrl}&CMD=finalizeUser&endPeriod=true');">
-									<liferay-ui:message key="FINALISEUSER_EOP" />
-								</a>
-							</alepo-core:li>
-						</c:if>
-						
-							<c:if test="${_currentState eq 'DUNNING' &&  cusPojo.subscriberDetail.paymentResponsible eq 'true'  }">
-								<alepo-core:li dependson="revokeSuspendDunning">
-									<a href="javascript: void(0);" style="color: #0080C0"
-										id="revokeSuspendDunningURL"
-										onClick="revokeSuspendDunningPopup();"> <liferay-ui:message
-											key="REVOKE_SUSPEND_DUNNING" />
-									</a>
-								</alepo-core:li>
-								<c:if test="${cusPojo.subscriber.dunningActionStatus eq 3}">									
-									<alepo-core:li dependson="resumeDunningURL">
-										<a href="javascript: void(0);" style="color: #0080C0"
-											id="resumeDunningURL" onClick="resumeDunningPopup();"> <liferay-ui:message
-												key="RESUME_DUNNING" />
-										</a>
-									</alepo-core:li>
-								</c:if>
-								<alepo-core:li dependson="removeDunning">
-									<a href="javascript: void(0);" style="color: #0080C0"
-										id="removeDunningURL" onClick="removeDunningPopup();"> <liferay-ui:message
-											key="REMOVE_FROM_DUNNING" />
-									</a>
-								</alepo-core:li>
-							</c:if>
-					</alepo-core:ul>
-				</alepo-core:div>
-			</td>
-		</tr>
-	</table>
+						<%if(isShowable("removeDunning")) {%>
+						<liferay-ui:icon  message="REMOVE_FROM_DUNNING" target="_blank" id="removeDunningURL"  cssClass="removeDunning" url="#"/>
+						<%} %>
+					</c:if>
+			</liferay-ui:icon-menu>
+	</div>
 	<div class="alepo-block"> 
 		<alepo-core:div class="panel-body" dependson="accountInformation">
 			<alepo-core:div class="row nowrap" dependson="subscriberId" id="block1_subscriberId">

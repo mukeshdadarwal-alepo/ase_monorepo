@@ -761,7 +761,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	}
 	
 	
-	function confirmBlockDialog(ele, _width=450, _height=630){
+	function confirmBlockDialog(ele, _width=450, _height=330){
 		<%if(childSubscribers.length>0){ %>
 			if(confirm('<liferay-ui:message key="BLOCK_CONFIRM_MSG" />')){
 		<%}%>
@@ -771,7 +771,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 			}
 		<%}%>
 	}
-	function confirmUnBlockDialog(ele, _width=450, _height=630){
+	function confirmUnBlockDialog(ele, _width=450, _height=330){
 		<%if(childSubscribers.length>0){ %>
 		if(confirm('<liferay-ui:message key="UNBLOCK_CONFIRM_MSG" />')){
 		<%}%>	
@@ -792,7 +792,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	<%	}	%>
 	}
 	
-	function confirmUnFreezeDialog(ele, _width=450, _height=280) {
+	function confirmUnFreezeDialog(ele, _width=450, _height=320) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="UNFREEZE_CONFIRM_MSG" />')) {
 	<%		} %>	
