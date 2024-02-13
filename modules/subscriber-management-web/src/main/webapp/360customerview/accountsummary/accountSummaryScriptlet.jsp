@@ -14,11 +14,12 @@
 <%@page import="com.liferay.portal.kernel.portlet.*"%>
 <%@page import="com.alepo.se.crm.subscriber.service.*"%>
 <%@page import="com.liferay.portal.kernel.log.*"%>
-<%@page import="com.alepo.se.crm.subscriber.constants.SubscriberState"%>
+<%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState" %>
 <%@page import="com.alepo.se.workflow.handler.*"%>
 <%@page import="java.text.*"%>
 <%@page import="java.util.*"%>
 <%@page import="com.alepo.se.crm.subscriber.activity.processor.*"%>
+<%@page import="com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil"%>
 <%
 
 	final Log logger = LogFactoryUtil.getLog("accountSummaryScriptlet.jsp");
@@ -143,7 +144,7 @@
 	maxPaymentDebt = billingPolicy.getMaxPaymentDebt();
     
 	PortletURL creditTransferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    creditTransferURLsetParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
+    creditTransferURL.setParameter("mvcPath", "/360customerview/accountsummary/paymentResponsible.jsp");
     creditTransferURL.setParameter("CMD", "creditTransfer");
     creditTransferURL.setWindowState(LiferayWindowState.POP_UP);
     creditTransferURL.setParameter("userId", subscriber.getSubscriberId());
@@ -251,7 +252,9 @@
 	        }
 	    }
 	}
-	
+	double advancePayment = billingPolicy.isIsPrepaid()
+			? 0
+			: PaymentAllocationLocalServiceUtil.getAdvancePayment(Long.parseLong(recId));
 	request.setAttribute("subscriberRewardPoints", SubscriberRewardPointLocalServiceUtil.getActiveRewardPoints(Long.parseLong(recId))) ;
 	request.setAttribute("quickLinksEnabled", quickLinkEnabled);
 	request.setAttribute("bankChartEnabled", bankChartEnabled);
@@ -259,23 +262,29 @@
 	request.setAttribute(SubscriberDetail.class.getName(), subscriberDetail);
 	request.setAttribute("isMBR", isMBR);
 	request.setAttribute("isAlepoPCRFDeployed", isAlepoPCRFDeployed);
-	
+	request.setAttribute("advancePayment", advancePayment);
 %>
 	
 	
 <liferay-portlet:renderURL var="viewTransactionsURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewtransactions_WAR_billing")%>' 
-	portletName="viewtransactions_WAR_billing">
-	<liferay-portlet:param name="mvcPath" value="/viewtransactions/viewtransactions_list.jsp" />
+	portletName="viewFinancialStatements_WAR_billing">
+	<liferay-portlet:param name="mvcPath" value="/viewFinancialStatements/viewFinancialStatement_list.jsp" />
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}"/>
 	<liferay-portlet:param name="CMD" value="view"/>
 </liferay-portlet:renderURL >
-    
-<liferay-portlet:renderURL windowState="pop_up" varImpl="openPageUrl">
+
+<!-- TODO : Remove duplicate code for creating 'openPageUrl'-->
+<!--  <liferay-portlet:renderURL windowState="pop_up" varImpl="openPageUrl">
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
-</liferay-portlet:renderURL>			
+</liferay-portlet:renderURL>	-->		
 			
-			
+<liferay-portlet:renderURL windowState="pop_up" varImpl="revokeFinalizeUrl">
+	<portlet:param name="struts_action" value="/ase/revokefinalize_action" />
+	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
+	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
+</liferay-portlet:renderURL>
+		
 <!-- Url for block/unblock subscriber -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="blockUnblockURL">
 	<portlet:param name="mvcPath" value="/360customerview/accountsummary/blockUnBlockUser.jsp" />
@@ -353,7 +362,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	<portlet:param name="mvcPath" value="/bankcrdb/bankcrdb_form.jsp" />
 	<portlet:param name="CMD" value="form" />
 	<portlet:param name="isFromCust360" value="true" />
-	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberIndex}" />
+	<portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}" />
 </liferay-portlet:renderURL>
 
 <liferay-portlet:renderURL  windowState="pop_up" varImpl="changeEOP_URL">

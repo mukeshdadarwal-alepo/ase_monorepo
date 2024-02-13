@@ -1,32 +1,7 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.pc.model.FreezeAccountPolicy"%>
+<%@page import="com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException"%>
+<%@page import="org.apache.commons.lang.time.DateUtils"%>
+<%@page import="com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalServiceUtil"%>
 
 <link rel="stylesheet" type="text/css" href="/wintersky-theme/css/ase/onclick_div.css">
 <%
@@ -181,7 +156,7 @@
         viewTransferredInvoices = true;
     }
     
-    PortletURL viewTransferredInvoicesURL = new PortletURLImpl(request, "transferredinvoices_WAR_billing5231", LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"transferredinvoices_WAR_billing5231"), PortletRequest.RENDER_PHASE);
+    PortletURL viewTransferredInvoicesURL = PortletURLFactoryUtil.create(request, "transferredinvoices_WAR_billing5231", LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"transferredinvoices_WAR_billing5231"), PortletRequest.RENDER_PHASE);
     viewTransferredInvoicesURL.setWindowState(LiferayWindowState.POP_UP);
     viewTransferredInvoicesURL.setParameter("mvcPath", "/transferredInvoices/transferredinvoices_view.jsp");
     viewTransferredInvoicesURL.setParameter("userId",subscriberObj.getSubscriberId());
@@ -977,7 +952,7 @@
 					
 						<c:if test="${ _currentState ne 'BLOCKED' && _currentState ne 'UNAPPROVED' }">
 							<alepo-core:li dependson="manualBillingInfo">
-								<a href="javascript: void(0);" style="color:#0080C0" class="postPayment"  onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="MANUAL_BILLING_INFORMATION"/>_"/>', '${balanceAdjustment}');  return false;">
+								<a href="javascript: void(0);" style="color:#0080C0" class="postPayment"  onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>', '${balanceAdjustment}');  return false;">
 									<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
 						 		</a> &nbsp;	
 						 	</alepo-core:li>
