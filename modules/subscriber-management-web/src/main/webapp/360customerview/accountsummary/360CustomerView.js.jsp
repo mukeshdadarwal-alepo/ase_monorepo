@@ -1,12 +1,5 @@
 <jsp:directive.include file="../../init.jsp"/>
 
-
-
-
-
-
-
-
 <%
 	String recId = (String) request.getParameter("recId");
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
@@ -246,7 +239,7 @@
 		<%
 		String emailName = "subscriberdetails_WAR_subscribermanagement5231";
 		long emailPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement5231");
-		PortletURL emailUrl = new PortletURLImpl(request, emailName, emailPlidVal, PortletRequest.RENDER_PHASE);
+		PortletURL emailUrl = PortletURLFactoryUtil.create(request, emailName, emailPlidVal, PortletRequest.RENDER_PHASE);
 		emailUrl.setParameter("mvcPath", "/subscriberdetails/sendSmsToSubscribers.jsp"); 
 		emailUrl.setParameter("CMD", "sendemail");
 		emailUrl.setWindowState(LiferayWindowState.POP_UP);
@@ -259,7 +252,7 @@
 		<%
 		String smsName = "subscriberdetails_WAR_subscribermanagement5231";
 		long smsPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement5231");
-		PortletURL smsUrl = new PortletURLImpl(request, smsName, smsPlidVal, PortletRequest.RENDER_PHASE);
+		PortletURL smsUrl = PortletURLFactoryUtil.create(request, smsName, smsPlidVal, PortletRequest.RENDER_PHASE);
 		smsUrl.setParameter("mvcPath", "/subscriberdetails/sendSmsToSubscribers.jsp"); 
 		smsUrl.setParameter("CMD", "sendpassword");
 		smsUrl.setWindowState(LiferayWindowState.POP_UP);

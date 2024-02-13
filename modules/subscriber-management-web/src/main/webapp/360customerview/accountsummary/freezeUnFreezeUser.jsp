@@ -1,17 +1,20 @@
 <%@ include file="../../init.jsp"%>
-
+<%@page import="java.text.DateFormat"%>
+<%@page import="java.text.SimpleDateFormat"%>
 
 
 <%
 	String mode = (String) request.getParameter("mode");
-    String subscriberId = request.getParameter("recId");
-    String subscriberIndex = request.getParameter("userIndex");
+	String subscriberId = request.getParameter("recId");
+	String subscriberIndex = request.getParameter("userIndex");
     String freezeUnFreezeMessage = "";
     String fixedFreezeFee = "0";
     String freezeFeePerBillingCycle = "0" ;
 	String endFreezeDate = "";
 	String startFreezeDate = "";
 	String freezeRequestIndex = null;
+	SimpleDateFormat df = new SimpleDateFormat("dd-MMM-yyyy");
+	String currentDate = df.format(new Date());
 	
 	List<FreezeRequests> freezeRequestsList = null;
 	FreezeRequests freezeRequests = null;
@@ -77,31 +80,37 @@
 	request.setAttribute("freezeRequestIndex", freezeRequestIndex);
 %>
 <script type="text/javascript">
-    jQuery(document).ready(function() {
-     	makeAjaxSubmit('alepo-freezeunfreeze-fm', true, true);
-		<%if(!subscriber.isPrepaid()){%>
-		$("#fromDate_Field").val('<%=freezeStartDate %>');
-		<%}%>
-		$( ".datePicker" ).datepicker({
-			showButtonPanel: true,
-			showOn: "both",
-			changeMonth: true,
-			changeYear: true,
-	        buttonImage: "/wintersky-theme/images/ase/calendar.png",
-	        dateFormat: "MM dd, yy",
-	        buttonImageOnly: true,
-	        onSelect: function(selectedDate) {	
-	        	 if(selectedDate != '') {
-	            	$(this).val(displayDateFormat.format(new Date(selectedDate + " 00:00:00")));
-	            	$("#"+$(this).attr("id")+"_Field").val(searchDateFormat.format(new Date(selectedDate + " 00:00:00")));
-	        	 }
-	        	 else
-	        	 {
-	        		 $("#"+$(this).attr("id")+"_Field").val("");
-	        	 }
-	         }
-		});
-    });
+jQuery(document).ready(function() {
+ 	makeAjaxSubmit('alepo-freezeunfreeze-fm', true, true);
+ 	
+ 	$( ".datePicker" ).datepicker({
+		showButtonPanel: true,
+		changeMonth: true,
+		changeYear: true,
+		yearRange: "1900:2100",
+        dateFormat: "MM dd, yy",
+        buttonImageOnly: true,
+        onSelect: function(selectedDate) {	
+        	 if(selectedDate != '') {
+        		 $(this).val(getDisplayDateFormat().format(new Date(selectedDate + " 00:00:00")));
+            	$("#"+$(this).attr("id")+"_Field").val(getSearchDateFormat().format(new Date(selectedDate)));
+				if("toDate" == $(this).attr("id"))
+				{
+					var today = new Date();
+					hour = today.getHours();
+					minuts = today.getMinutes();
+					second = today.getSeconds();
+					var currentTime = hour + ":" + minuts + ":" + second;
+					$("#"+$(this).attr("id")+"_Field").val(getDisplayDateFormat().format(new Date(selectedDate)) + " " + currentTime);
+				}
+        	 }
+        	 else
+        	 {
+        		 $("#"+$(this).attr("id")+"_Field").val("");
+        	 }
+         }
+	});
+});
     
     function onSuccessExecute(data)
     {
@@ -127,7 +136,7 @@
        	return flag;
     }
 </script>
-<fieldset>
+<alepo-core:div class="container-fluid">
     <form id="alepo-freezeunfreeze-fm" name="fm" action="${actionURL}" method="POST">
         <input type="hidden" name="loggedInUserId" value="${loggedInUserId}"/>
 		<input type="hidden" name="fixedFreezeFee" value="${fixedFreezeFee}"/>
@@ -135,98 +144,99 @@
 		<input type="hidden" name="subscriberIndex" value="${subscriberIndex}"/>
 		<input type="hidden" name="active" value="0"/>
 		<input type="hidden" name="freezeFeePerBillingCycle" value="${freezeFeePerBillingCycle}"/>
-        <table class="taglib-search-iterator" width="90%">
-            <alepo-core:tr >
-				<alepo-core:td width="50%">
-                    <table class="taglib-search-iterator">
+        <alepo-core:div class="taglib-search-iterator row px-4">
 	                    <c:if test="${mode eq 'Freeze'}">
-	                        <alepo-core:tr dependson="startFreezeDate">
-								<alepo-core:td>
+	                        <alepo-core:div class="col-md-12 pb-2" dependson="startFreezeDate">
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FROMDATE" dependson="startFreezeDate"/></label>
-								</alepo-core:td>
-								<alepo-core:td>
+								</alepo-core:div>
+								<alepo-core:div class="row">
 									<%if(subscriber.isPrepaid()){%>
-										<alepo-core:input name="startFreezeDate1" id="fromDate" readonly="readonly" class="fromDate search sqlDate datePicker notPastDate"/>
+										<alepo-core:input name="startFreezeDate1" id="fromDate" readonly="readonly" value="<%=currentDate %>"/>
 									<%}else{%>
-										<label id="fromDateField" style="text-align:left;"><%=freezeStartDate%></label>
+										<label id="fromDateField" ><%=currentDate %></label>
 									<%}%>
-									<input type="hidden" name="<portlet:namespace/>startFreezeDate" id="fromDate_Field" readonly="readonly" />
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="endFreezeDate">
-								<alepo-core:td>
+									<input type="hidden" name="<portlet:namespace/>startFreezeDate" id="fromDate_Field" readonly="readonly" value="<%=currentDate %> 00:00:00"/>
+								</alepo-core:div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-12 pb-2" dependson="endFreezeDate">
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="FREEZEACCOUNTPOLICY_TODATE" dependson="endFreezeDate"/></label>
-								</alepo-core:td>
-								<alepo-core:td>
-									<alepo-core:input name="endFreezeDate1" id="toDate" readonly="readonly" class="datePicker notPastDate"/>
-									<input type="hidden" name="<portlet:namespace/>endFreezeDate" id="toDate_Field" readonly="readonly" />
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="fixedFreezeFee">
-								<alepo-core:td>
-									<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FIXEDFREEZEFEE" dependson="fixedFreezeFee"/></label>
-								</alepo-core:td>
-								<alepo-core:td>
-									<label id="fixedFreezeFee" for="fixedFreezeFee" style="text-align:left;">${currencySymbol} ${fixedFreezeFee}</label>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="freezeFeePerBillingCycle">
-								<alepo-core:td>
-									<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
-								</alepo-core:td>
-								<alepo-core:td>
-									<label id="freezeFeePerBillingCycle" for="freezeFeePerBillingCycle" style="text-align:left;">${currencySymbol} ${freezeFeePerBillingCycle}</label>
-								</alepo-core:td>
-							</alepo-core:tr>
-							<alepo-core:tr dependson="operationComments">
-								<alepo-core:td>
+								</alepo-core:div>
+								<alepo-core:div class="row">
+									<alepo-core:input name="endFreezeDate1" id="toDate" readonly="readonly" class="datePicker"/>
+									<input type="hidden" name="<portlet:namespace/>endFreezeDate" id="toDate_Field" readonly="readonly" class="datePicker form-control dateTime toDate hasDatepicker datetimepicker valid" />
+								</alepo-core:div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-12 pb-2 px-0" dependson="fixedFreezeFee">
+								<alepo-core:div class="row">
+									<alepo-core:div class="col-md-3 pb-2">
+										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FIXEDFREEZEFEE" dependson="fixedFreezeFee"/></label>
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
+										<label id="fixedFreezeFee" for="fixedFreezeFee" >${currencySymbol} ${fixedFreezeFee}</label>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-12 pb-2 px-0" dependson="freezeFeePerBillingCycle">
+								<alepo-core:div class="row">
+									<alepo-core:div class="col-md-3 pb-2">
+										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
+									</alepo-core:div>
+									<alepo-core:div class="col-md-6 pb-2">
+										<label id="freezeFeePerBillingCycle" for="freezeFeePerBillingCycle" >${currencySymbol} ${freezeFeePerBillingCycle}</label>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+							
+							<alepo-core:div class="col-md-12 pb-2" dependson="operationComments">
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="Comments" dependson="operationComments"/></label>
-	                            </alepo-core:td>
-								<alepo-core:td>
+	                            </alepo-core:div>
+								<alepo-core:div class="row">
 	                                <textarea name="<portlet:namespace/>operationComments" id="operationComments" class="required" maxchars="750"></textarea>
-	                            </alepo-core:td>
-	                        </alepo-core:tr>
+	                            </alepo-core:div>
+	                        </alepo-core:div>
 						</c:if>
+						
 						<c:if test="${mode ne 'Freeze'}">
 							<c:if test="${freezeRequestIndex eq null}">
-								<alepo-core:tr dependson="unFreezeDuration">
-									<alepo-core:td>
+								<alepo-core:div class="col-md-12 pb-2" dependson="unFreezeDuration">
+									<alepo-core:div class="row">
 										<label><alepo-core:message key="FREEZE_UPTO" dependson="unFreezeDuration"/></label>
-									</alepo-core:td>
-									<alepo-core:td>
-										<label id="freezeDuration" style="text-align:left;"><%=freezeDuration%></label>
-									</alepo-core:td>
-								</alepo-core:tr>
+									</alepo-core:div>
+									<alepo-core:div class="row">
+										<label id="freezeDuration"><%=freezeDuration%></label>
+									</alepo-core:div>
+								</alepo-core:div>
 							</c:if>
-	                        <alepo-core:tr dependson="unFreezeComments">
-								<alepo-core:td>
+	                        <alepo-core:div class="col-md-12 pb-2" dependson="unFreezeComments">
+								<alepo-core:div class="row">
 									<label><alepo-core:message key="Comments" dependson="unFreezeComments"/></label>
-	                            </alepo-core:td>
-								<alepo-core:td>
+	                            </alepo-core:div>
+								<alepo-core:div class="row">
 	                                <textarea name="<portlet:namespace/>unFreezeComments" id="unFreezeComments" class="required" maxchars="750"></textarea>
-	                            </alepo-core:td>
-	                        </alepo-core:tr>
+	                            </alepo-core:div>
+	                        </alepo-core:div>
 						</c:if>
-                    </table>
-                </alepo-core:td>
-			</alepo-core:tr>
-        </table>
-        <br>
-        <hr>
-        <br>
-        <alepo-core:div class="actions">
+        </alepo-core:div>
+
+        <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
         	<c:choose>
 				<c:when test="${mode eq 'Freeze'}">
-        			<alepo-core:submit id="freeze-button" class="freeze-button" languageKey="FREEZE_BUTTON" dependson="freeze" onclick="return checkConfirmation()"/>
+        			<alepo-core:submit id="freeze-button" class="freeze-button btn btn-primary" languageKey="FREEZE_BUTTON" dependson="freeze" onclick="return checkConfirmation()"/>
         		</c:when>
 				<c:when test="${mode ne 'Freeze' && freezeRequestIndex eq null }">
-        			<alepo-core:submit id="unfreeze-button" class="unfreeze-button" languageKey="UNFREEZE_BUTTON" dependson="unfreeze" onclick="return checkConfirmation()"/>
+        			<alepo-core:submit id="unfreeze-button" class="unfreeze-button btn btn-primary" languageKey="UNFREEZE_BUTTON" dependson="unfreeze" onclick="return checkConfirmation()"/>
         		</c:when>
 				<c:otherwise>
-        			<alepo-core:submit id="unfreeze-button" class="unfreeze-button" languageKey="CANCEL_REQUEST" dependson="unfreeze" onclick="return checkConfirmation()"/>
+        			<alepo-core:submit id="unfreeze-button" class="unfreeze-button btn btn-primary" languageKey="CANCEL_REQUEST" dependson="unfreeze" onclick="return checkConfirmation()"/>
         		</c:otherwise>
 			</c:choose>
             <alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
         </alepo-core:div>
     </form>
-</fieldset>
+</alepo-core:div>

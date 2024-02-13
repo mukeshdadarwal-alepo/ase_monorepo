@@ -50,29 +50,25 @@
 	}
 	</script>
 	
-<fieldset>	
-	
 
-
-<div class="card">
+<div class="container-fluid">
   <form id="alepo-changePassword-fm" name="fm" action="<%= actionURL %>" method="POST">
     <DIV id="passwordAlert"></div>
     <input type="hidden" name="subscriberIndex" value="<%=recId%>" />
-    <div class="alepo-card-body">
-      <div class="taglib-search-iterator row px-4">
-        <alepo-core:div class="col-md-6 pb-2" dependson="password">
+      <alepo-core:div class="taglib-search-iterator row px-4">
+        <alepo-core:div class="col-md-12 pb-2" dependson="password">
           <alepo-core:div class="row"><label><alepo-core:message key="NEW_PASSWORD" /><font color="red">*</font></label></alepo-core:div>
           <alepo-core:div class="row">
           <input type="hidden" name="oldPassword" value="<%=users.getPassword() %>" />
           <input class="alepo-customtag-element required" type="password" name="password" autocomplete="off" 
             id="passwordId" onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><alepo-core:message key="TT_PASSWORD"/></font>')" value=""/></alepo-core:div>
         </alepo-core:div>
-        <alepo-core:div class="col-md-6 pb-2" dependson="password">
+        <alepo-core:div class="col-md-12 pb-2" dependson="password">
           <alepo-core:div class="row"><label><alepo-core:message key="CONFIRM_PASSWORD" /><font color="red">*</font></label></alepo-core:div>
           <alepo-core:div class="row"><input class="alepo-customtag-element required" type="password"	name="confirmPassword" autocomplete="off"   id="confirmPasswordId" onblur="chkPWD();"  			
             onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><alepo-core:message key="TT_CONFIRM_PASSWORD"/></font>')" /></alepo-core:div>
         </alepo-core:div>
-        <alepo-core:div class="col-md-6 pb-2" dependson="forcePassword">
+        <alepo-core:div class="col-md-12 pb-2" dependson="forcePassword">
           <alepo-core:div class="row"><label><alepo-core:message key="BYPASS_PASSWORD_POLICY" /></label></alepo-core:div>
           <alepo-core:div class="row">
             <select class="alepo-customtag-element"   name="forcePassword" id="forcePassword" >
@@ -81,7 +77,7 @@
             </select>
           </alepo-core:div>
         </alepo-core:div>
-        <alepo-core:div class="col-md-6 pb-2" dependson="forceChangePassword">
+        <alepo-core:div class="col-md-12 pb-2" dependson="forceChangePassword">
           <alepo-core:div class="row"><label> <alepo-core:message key="FORCE_PASSWORD_CHANGE" /></label></alepo-core:div>
           <alepo-core:div class="row">
             <select  class="alepo-customtag-element"  name="forceChangePassword" >
@@ -90,19 +86,17 @@
             </select>
           </alepo-core:div>
         </alepo-core:div>
-        <alepo-core:div class="col-md-6 pb-2" dependson="operationcomment">
+        <alepo-core:div class="col-md-12 pb-2" dependson="operationcomment">
           <alepo-core:div class="row"><label><alepo-core:message key="Comments"/><font color="red">*</font></label>
           </alepo-core:div>
           <alepo-core:div class="row">
           <textarea name="operationcomment" class="required"  maxchars="750"></textarea>
           </alepo-core:div>
         </alepo-core:div>
-      </div>
-    </div>
+      </alepo-core:div>
     <div class="actions alepo-card-footer p-3 mx-2"> 
       <alepo-core:submit id="update-button" onclick="return chkPWD()" class="submitbutton" languageKey='UPDATE'/>
       <alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
     </div>
   </form>
 </div>
-</fieldset>
