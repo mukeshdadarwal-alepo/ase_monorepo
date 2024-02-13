@@ -1,11 +1,11 @@
 
 <span class="transfer" style="display:none;">
 	<div class="alepo-card">
-		<div class="alepo-card-body">
 			<div class="row px-4">
 				<div class="taglib-search-iterator" width="30%">
-					<alepo-core:div class="col-md-12 pb-2">
-						<hr/><a class="seperator" href="javascript: return false;"><label><alepo-core:message key="INVENTORY_PRICE_FOR_AFFILIATE" /></label></a>
+					<alepo-core:div class="col-md-12 px-0 pb-2">
+					    <fieldset>
+						    <legend><label><alepo-core:message key="INVENTORY_PRICE_FOR_AFFILIATE" /></label></legend>
 						<alepo-core:div id="stocktransferpolicyTable" class="display stocktransferpolicyTable">
 					
 								<alepo-core:div class="row">
@@ -69,11 +69,9 @@
 							</alepo-core:div>
 							<%}}%>
 						</alepo-core:div>
+						</fieldset>
 					</alepo-core:div>
 				</div>
 			</div>
-			<br />
-			<div class="actions alepo-card-footer p-3 mx-2"></div>
-		</div>
 	</div>
 </span>

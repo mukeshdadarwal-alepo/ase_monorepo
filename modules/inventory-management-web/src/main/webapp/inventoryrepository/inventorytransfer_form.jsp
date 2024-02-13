@@ -185,19 +185,19 @@
 					}
 		});
 		$('.transfer').css('display','none');
-		$('.transfer').attr("disabled", "disabled");
+		$('.transfer').prop("disabled", "disabled");
 	});
 	function modifyParent()
 	{
 		if($('#toverride').is(":checked"))
 		{
 			$('.transfer').css('display','block');
-			$('.transfer').attr("disabled", "");
+			$('.transfer').prop("disabled", "");
 		}
 		else
 		{
 			$('.transfer').css('display','none');
-			$('.transfer').attr("disabled", "disabled");
+			$('.transfer').prop("disabled", "disabled");
 		}
 	}
 
@@ -214,9 +214,6 @@
 		
 </script>
 <style>
-.floatRight{
-	float:right;
-}
 .align-top{
 	vertical-align:top;
 }
@@ -231,7 +228,7 @@
 			<div class="taglib-search-iterator row px-4">
 				<alepo-core:div dependson="tranferInventoryItem" class="col-md-6 pb-2">
 					<alepo-core:div class="row">
-						<label class="floatRight"><alepo-core:message key="TRANSFER_TO"></alepo-core:message><font color="red">*</font></label></label>
+						<label class="float-right"><alepo-core:message key="TRANSFER_TO"></alepo-core:message><font color="red">*</font></label></label>
 					</alepo-core:div>
 					<alepo-core:div colspan="2" class="row">
 						<alepo-core:input name="transferTo" readonly="readonly" class="required width80"  id="affiliateIndex"></alepo-core:input>
@@ -240,7 +237,7 @@
 				</alepo-core:div>
 				<alepo-core:div class="col-md-6 pb-2">
 					<alepo-core:div  class="row">
-						<label class="floatRight"><alepo-core:message key="TRANSFER_TYPE"/><font color="red">*</font></label>
+						<label class="float-right"><alepo-core:message key="TRANSFER_TYPE"/><font color="red">*</font></label>
 					</alepo-core:div>
 					<alepo-core:div  class="row">
 						<alepo-core:select name="transferType" id="transferType">
@@ -260,22 +257,17 @@
 					</alepo-core:div>
 				</alepo-core:div>
 
-				<alepo-core:div class="col-md-12 pb-2">
-					<div ><hr/></div>
-				</alepo-core:div>
 
-
-				<alepo-core:div dependson="transferoption" class="col-md-12 pb-2">
-					<alepo-core:div class="row">
-						<label><alepo-core:message key="TRANSFER_OPTION"/></label>
-					</alepo-core:div>
+				<alepo-core:div dependson="transferoption" class="col-md-12 px-0 pb-2">
+				    <fieldset>
+				        <legend><label><alepo-core:message key="TRANSFER_OPTION"/></label></legend>
 					<alepo-core:div  class="row">
 						<div class="taglib-search-iterator row px-4 pb-2 justify-content-around">
 
 							<alepo-core:div class="row">
 								<%if(isShowable("WaiveAllCharges")){%>
 								<input type="radio" name="<portlet:namespace/>modeType" id="twaive"  class="required" checked="checked"  value="waivecharge" onchange="javascript:modifyParent();"/>
-								<label class="align-top"><alepo-core:message key="TRANSFER_WAIVE"  /></label>
+								<label class="align-top px-2"><alepo-core:message key="TRANSFER_WAIVE"  /></label>
 								<%}%>
 							</alepo-core:div>
 
@@ -284,7 +276,7 @@
 							<alepo-core:div class="row">
 								<%if(isShowable("NoOverrideCharges")){%>
 								<input type="radio" name="<portlet:namespace/>modeType" id="tnooverride"  class="required" value="nooverride" onchange="javascript:modifyParent();" />
-								<label class="align-top"><alepo-core:message key="TRANSFER_NOOVERRIDE"  /></label>
+								<label class="align-top px-2"><alepo-core:message key="TRANSFER_NOOVERRIDE"  /></label>
 								<%}%>
 							</alepo-core:div>
 
@@ -293,19 +285,19 @@
 							<alepo-core:div class="row">
 								<%if(isShowable("OverrideCharges")){%>
 								<input type="radio" name="<portlet:namespace/>modeType" id="toverride"  class="required" value="override" onchange="javascript:modifyParent();"/>
-								<label class="align-top" ><alepo-core:message key="TRANSFER_OVERRIDE"  /></label>
+								<label class="align-top px-2" ><alepo-core:message key="TRANSFER_OVERRIDE"  /></label>
 								<%}%>
 							</alepo-core:div>
 
 
 						</div>
 					</alepo-core:div>
-
+                 </fieldset>
 				</alepo-core:div>
 
 				<alepo-core:div dependson="comment" class="col-md-12 pb-2">
 					<alepo-core:div  class="row">
-						<label class="floatRight" ><alepo-core:message key="COMMENT" dependson="comment"/></label>
+						<label class="float-right" ><alepo-core:message key="COMMENT" dependson="comment"/></label>
 					</alepo-core:div>
 					<alepo-core:div  class="row">
 						<textarea id="comment" name="<portlet:namespace/>comment" class="required" maxchars="1024" size="300"/></textarea>
@@ -315,8 +307,6 @@
 
 			<%@ include file="inventoryTypeWiseCost.jsp"%>
 			<span id="processing">&nbsp;</span>
-			<hr/>
-			<br/>
 			<div class="actions alepo-card-footer p-3 mx-2">
 				<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />">
 				<input id="cancel-button" type="button" class="cancel" value="<liferay-ui:message key="CANCEL" />" />
