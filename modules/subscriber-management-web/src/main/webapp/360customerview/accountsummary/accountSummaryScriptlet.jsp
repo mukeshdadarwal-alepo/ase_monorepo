@@ -324,7 +324,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	<liferay-portlet:param name="userType" value="1"/>
 </liferay-portlet:renderURL >
 
-<liferay-portlet:renderURL windowState="exclusive" varImpl="generateProformaInvoiceUrl">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="generateProformaInvoiceUrl">
 	<portlet:param name="mvcPath" value="/ase/proformainvoice_action" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
@@ -372,7 +372,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	<liferay-portlet:param name="CMD" value="eopform"/>
 </liferay-portlet:renderURL >
 
-<liferay-portlet:renderURL  windowState="exclusive" varImpl="revokechangePlanEOP_URL">
+<liferay-portlet:renderURL  windowState="pop_up" varImpl="revokechangePlanEOP_URL">
  	<liferay-portlet:param name="mvcPath" value="/ase/revokeendofperiod_action" />
 	<liferay-portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}"/>
 	<liferay-portlet:param name="productIndex" value="0"/>
@@ -396,7 +396,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 </liferay-portlet:renderURL>
 
 <!-- Url for voucher refill by offer -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="refillByDynamicBalanceURL">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="refillByDynamicBalanceURL">
 		<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 		<portlet:param name="subscriberIndex" value="${param.recId}" />
 		<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
@@ -493,7 +493,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 </liferay-portlet:renderURL >
 
 <!-- Generic Url; CMD appended to it to achieve specific functionality -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="openPageUrl">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="openPageUrl">
 	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 	<portlet:param name="recId" value="${param.recId}" />
 	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
@@ -523,7 +523,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 </liferay-portlet:renderURL >
 
 <!-- Url for approve account -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="approveAccountURL">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="approveAccountURL">
 	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
@@ -531,7 +531,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 </liferay-portlet:renderURL>
 
 <!-- Url for approve account -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="approvePaymentPendingURL">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="approvePaymentPendingURL">
 	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
@@ -539,8 +539,8 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 </liferay-portlet:renderURL>
 
 <!-- Url for revoke/suspend dunning actions -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="revokeSuspendDunningURL">
-	<portlet:param name="mvcPath" value="/ase/dunningAction" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="revokeSuspendDunningURL">
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/revokeSuspendDunning.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="revokeSuspendDunning" />
@@ -549,43 +549,43 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 </liferay-portlet:renderURL>
 
 <!-- Url for resume dunning actions -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="resumeDunningURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="resumeDunningURL">
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/resumeDunning.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="resumeDunning" />
 </liferay-portlet:renderURL>
 
 <!-- Url for remove customer from dunning -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="removeDunningURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="removeDunningURL">
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/removeDunning.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="removeDunning" />
 </liferay-portlet:renderURL>
 
 <!-- Urls for Contract Purchase, Update, Terminate -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="terminateContractURL">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="terminateContractURL">
   <liferay-portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
   <liferay-portlet:param name="subscriberIndex" value="${cusPojo.subscriber.subscriberIndex}"/> 
   <liferay-portlet:param name="contractIndex" value="${cusPojo.subscriber.contractIndex}"/>
   <liferay-portlet:param name="CMD" value="terminateContractView"/>
 </liferay-portlet:renderURL>
 
-<liferay-portlet:renderURL windowState="exclusive" varImpl="purchaseContractURL">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="purchaseContractURL">
   <liferay-portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
   <liferay-portlet:param name="subscriberIndex" value="${cusPojo.subscriber.subscriberIndex}"/> 
   <liferay-portlet:param name="CMD" value="purchaseContractView"/>
 </liferay-portlet:renderURL>
 
 <!-- Urls for Apply OTC -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="applyOTCChargeView">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="applyOTCChargeView">
   <liferay-portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
   <liferay-portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}"/> 
   <liferay-portlet:param name="CMD" value="applyOTCChargeView"/>
 </liferay-portlet:renderURL>
 
-<liferay-portlet:renderURL windowState="exclusive" varImpl="listOTCCharges">
+<liferay-portlet:renderURL windowState="pop_up" varImpl="listOTCCharges">
   <liferay-portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
   <liferay-portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}"/> 
   <liferay-portlet:param name="CMD" value="listOTCCharges"/>
