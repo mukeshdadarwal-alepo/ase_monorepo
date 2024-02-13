@@ -184,7 +184,7 @@ div .panel-primary a{
 	<c:if test="${ cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
 		<alepo-core:div class="row" dependson="manualBillingInfo">
 			<div class="col-lg-12">
-				<a href="javascript: void(0);" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/> ', '${balanceAdjustment}');  return false;">
+				<a href="javascript: void(0);" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="MANUAL_BILLING_INFORMATION"/>_"/>', '${balanceAdjustment}');  return false;">
 					<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
 				</a>
 			</div>
@@ -238,7 +238,7 @@ div .panel-primary a{
 		<c:if test="${cusPojo.isRewardPointPolicyDefine }" >
 			<alepo-core:div class="row" dependson="rewardPointRedem">
 				<div class="col-lg-12">
-				<a href="javascript: void(0);" class="quickLinkRewardPointRedem" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM"/> ', '${rewardPointRedeemURL}');  return false;">
+					<a href="javascript: void(0);" class="quickLinkRewardPointRedem" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="REWARD_POINT_REDEEM"/>_"/>', '${rewardPointRedeemURL}');  return false;">
 						<liferay-ui:message key="REWARD_POINT_REDEEM"/>
 					</a>
 				</div>
@@ -270,7 +270,7 @@ div .panel-primary a{
 	
 	<alepo-core:div class="row"  dependson="rewardPointStatement">
 		<div class="col-lg-12">
-			<a href="javascript: void(0);"  class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT"/>', '${rewardPointStatementURL}');  return false;">
+			<a href="javascript: void(0);"  class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="REWARD_POINT_STATEMENT"/>_"/>', '${rewardPointStatementURL}');  return false;">
 				<liferay-ui:message key="REWARD_POINT_STATEMENT"/>
 			</a>
 		</div>
