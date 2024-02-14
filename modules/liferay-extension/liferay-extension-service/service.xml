@@ -64,7 +64,7 @@
 		<column name="affiliateIndex" type="long" db-name="AffiliateIndex" />
 		<column name="pushNotificationToken" type="String" db-name="PushNotificationToken" />
 		<column name="pin" type="String" db-name="Pin" />
-		<column name="mobile" type="long" db-name="Mobile" />
+		<column name="mobile" type="Long" db-name="Mobile" />
 		<column name="deviceToken" type="String" db-name="DeviceToken" />
 		<column name="keycloakId" type="String" db-name="keycloakId" />
 		<finder return-type="SystemUserExtended" name="DeviceToken">

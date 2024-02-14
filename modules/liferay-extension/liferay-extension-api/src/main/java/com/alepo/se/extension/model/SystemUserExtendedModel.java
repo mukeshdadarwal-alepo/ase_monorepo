@@ -594,7 +594,7 @@ public interface SystemUserExtendedModel extends BaseModel<SystemUserExtended>
      *
      * @return the mobile of this system user extended
      */
-    public long getMobile();
+    public Long getMobile();
 
 
     /**
@@ -602,7 +602,7 @@ public interface SystemUserExtendedModel extends BaseModel<SystemUserExtended>
      *
      * @param mobile the mobile of this system user extended
      */
-    public void setMobile(long mobile);
+    public void setMobile(Long mobile);
 
 
     /**

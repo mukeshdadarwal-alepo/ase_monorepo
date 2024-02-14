@@ -513,7 +513,7 @@ public class SystemUserExtendedWrapper extends BaseModelWrapper<SystemUserExtend
      * @return the mobile of this system user extended
      */
     @Override
-    public long getMobile()
+    public Long getMobile()
     {
         return model.getMobile();
     }
@@ -969,7 +969,7 @@ public class SystemUserExtendedWrapper extends BaseModelWrapper<SystemUserExtend
      * @param mobile the mobile of this system user extended
      */
     @Override
-    public void setMobile(long mobile)
+    public void setMobile(Long mobile)
     {
         model.setMobile(mobile);
     }

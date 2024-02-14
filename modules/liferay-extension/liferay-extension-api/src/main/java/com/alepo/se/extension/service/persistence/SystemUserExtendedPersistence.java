@@ -103,7 +103,7 @@ public interface SystemUserExtendedPersistence extends BasePersistence<SystemUse
      * @throws NoSuchSystemUserExtendedException if a matching system user extended could
      *             not be found
      */
-    public SystemUserExtended findByMobileNumber(long mobile) throws NoSuchSystemUserExtendedException;
+    public SystemUserExtended findByMobileNumber(Long mobile) throws NoSuchSystemUserExtendedException;
 
 
     /**
@@ -114,7 +114,7 @@ public interface SystemUserExtendedPersistence extends BasePersistence<SystemUse
      * @return the matching system user extended, or <code>null</code> if a matching
      *         system user extended could not be found
      */
-    public SystemUserExtended fetchByMobileNumber(long mobile);
+    public SystemUserExtended fetchByMobileNumber(Long mobile);
 
 
     /**
@@ -126,7 +126,7 @@ public interface SystemUserExtendedPersistence extends BasePersistence<SystemUse
      * @return the matching system user extended, or <code>null</code> if a matching
      *         system user extended could not be found
      */
-    public SystemUserExtended fetchByMobileNumber(long mobile, boolean useFinderCache);
+    public SystemUserExtended fetchByMobileNumber(Long mobile, boolean useFinderCache);
 
 
     /**
@@ -135,7 +135,7 @@ public interface SystemUserExtendedPersistence extends BasePersistence<SystemUse
      * @param mobile the mobile
      * @return the system user extended that was removed
      */
-    public SystemUserExtended removeByMobileNumber(long mobile) throws NoSuchSystemUserExtendedException;
+    public SystemUserExtended removeByMobileNumber(Long mobile) throws NoSuchSystemUserExtendedException;
 
 
     /**
@@ -144,7 +144,7 @@ public interface SystemUserExtendedPersistence extends BasePersistence<SystemUse
      * @param mobile the mobile
      * @return the number of matching system user extendeds
      */
-    public int countByMobileNumber(long mobile);
+    public int countByMobileNumber(Long mobile);
 
 
     /**

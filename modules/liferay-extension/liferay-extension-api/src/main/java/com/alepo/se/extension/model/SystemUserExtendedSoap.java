@@ -492,13 +492,13 @@ public class SystemUserExtendedSoap implements Serializable
     }
 
 
-    public long getMobile()
+    public Long getMobile()
     {
         return _mobile;
     }
 
 
-    public void setMobile(long mobile)
+    public void setMobile(Long mobile)
     {
         _mobile = mobile;
     }
@@ -556,7 +556,7 @@ public class SystemUserExtendedSoap implements Serializable
     private long _affiliateIndex;
     private String _pushNotificationToken;
     private String _pin;
-    private long _mobile;
+    private Long _mobile;
     private String _deviceToken;
     private String _keycloakId;
 }
