@@ -13,12 +13,14 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * @author alepo
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class PostAmountValidator extends RequestProcessorAbstract
 {
 
