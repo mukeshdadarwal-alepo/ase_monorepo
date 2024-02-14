@@ -52,8 +52,9 @@
 <liferay-ui:tabs names="List" backURL="<%= redirect %>"/>
 
 <%
+	private static Log logger = LogFactoryUtil.getLog("search.jsp");
 	PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement5231");
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagementweb");
 	List<String> fileds = SubscriberIndexerHelper.getInstance().getConfiguredFields();
 	String[] searchColumns = SubscriberIndexerHelper.getSearchColumns();
 	
@@ -139,8 +140,8 @@
 				continue;
 			}
 	
-			String pName = "customerview_WAR_subscribermanagement5231";
-			PortletURL rowURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+			String pName = "customerview_WAR_subscribermanagementweb";
+			PortletURL rowURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 			rowURL.setWindowState(WindowState.NORMAL);
 			rowURL.setParameter("mvcPath", "/360customerview/view.jsp");
 			rowURL.setParameter("redirect", currentURL);
@@ -188,7 +189,3 @@
 %>
 
 </form>
-
-<%!
-	private static Log logger = LogFactoryUtil.getLog("search.jsp");
-%>

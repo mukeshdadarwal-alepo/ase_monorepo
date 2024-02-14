@@ -25,7 +25,7 @@ function callSearch()
 </script>
 <div>
 	<liferay-portlet:renderURL varImpl="searchURL">
-		<portlet:param name="mvcPath" value="/ase/subscriberdetails_action" />
+		<portlet:param name="mvcPath" value="/subscriberdetails/search.jsp" />
 		<portlet:param name="CMD" value="searchGlobal"/>
 	</liferay-portlet:renderURL>
 </div>
