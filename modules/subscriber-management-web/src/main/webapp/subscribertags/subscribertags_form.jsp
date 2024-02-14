@@ -38,36 +38,39 @@
 		oTableSubscriberTags.fnDraw(false);
 	}
 </script>
+<div class="card">
 <form id="add-subscribertagsform" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
- <fieldset>
-		<table class="taglib-search-iterator">
-			<tr align="left" >
-				<td><label>	<liferay-ui:message key="subscribertags_configValue"/><font color="red">*</font></label>							
-				</td>
-				<td >
+	<h4 class="alepo-card-header generic-text-color">subscribertags_configValue</h4>
+	<div class="alepo-card-body">
+		<div class="row px-4 taglib-search-iterator">
+			<div class="col-md-6 pb-2" >
+				<div class="row"><label>	<liferay-ui:message key="subscribertags_configValue"/><font color="red">*</font></label>							
+				</div>
+				<div class="row">
 					<input type="hidden" name="<portlet:namespace/>subSystemIndex" value="1"/>
 					<input type="hidden" name="<portlet:namespace/>configGroup" value="SubscriberTags"/>
 					<input type="hidden" name="<portlet:namespace/>valueType" value="text"/>
 					<input type="hidden" name="<portlet:namespace/>disabled" value="false"/>
 					<input type="hidden" name="<portlet:namespace/>configValue" id="configValue" value=""/>
 					<input type="text" name="<portlet:namespace/>configKey" id="configKey" value="" class="configKey required" maxchars="75"/>
-				</td>
-			</tr>
-			<tr align="left" >
-				<td>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" >
+				<div class="row">
 					<label>	<liferay-ui:message key="CONGURATION_DESCRIPTION"/></label>
-				</td>
-				<td>
+				</div>
+				<div class="row">
 					<textarea name="<portlet:namespace/>description"></textarea>
-				</td>
-			</tr>
-		</table>
+				</div>
+			</div>
+		</div>
 		<br/>
 		<hr/>
 		<br/>
-		<div class="actions">
+		<div class="actions alepo-card-footer p-3 mx-2">
 			<input type="submit" class="save-button" value="<liferay-ui:message key="SAVE_BUTTON"/>" >
 			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/>
 		</div>
-	 </fieldset>		
+	</div>
 </form>
+</div>
