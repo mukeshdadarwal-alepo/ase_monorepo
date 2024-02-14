@@ -14,11 +14,14 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import org.osgi.service.component.annotations.Component;
+
 
 // TODO: Auto-generated Javadoc
 /**
  * The class BankMappingProcessor is used to manage and map the subscriber's bank details.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class BankMappingProcessor extends RequestProcessorAbstract
 {
 

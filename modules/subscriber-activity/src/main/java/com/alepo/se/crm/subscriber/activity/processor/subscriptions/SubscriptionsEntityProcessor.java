@@ -15,7 +15,9 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.InvocationTargetException;
 
+import org.osgi.service.component.annotations.Component;
 
+@Component(service = RequestProcessorAbstract.class)
 public class SubscriptionsEntityProcessor extends RequestProcessorAbstract
 {
 
@@ -59,7 +61,7 @@ public class SubscriptionsEntityProcessor extends RequestProcessorAbstract
                 ctx.setValue("subscriptionIndex", subscriptions.getSubscriptionIndex());
             }
         }
-        catch (IllegalArgumentException | ClassNotFoundException | AlepoCustomException e)
+        catch (IllegalArgumentException | ClassNotFoundException | AlepoCustomException | IllegalAccessException | InvocationTargetException e)
         {
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
         }
