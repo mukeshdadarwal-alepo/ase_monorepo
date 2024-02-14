@@ -1,9 +1,3 @@
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"/>
-<jsp:directive.page isELIgnored="false"/>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.SystemConfigurations"%>
-<%@page import="com.alepo.ase.utils.CommonUtils"%>
-<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%> 
 <jsp:directive.include file="../init.jsp" />
 <%
 	actionURL.setParameter("CMD","deleteSubscriberTags");
@@ -17,7 +11,7 @@
 	PortletURL openDeletePopup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	openDeletePopup.setParameter("mvcPath", "/subscribertags/subscribertags_delete.jsp");
 	openDeletePopup.setParameter("CMD", "delete"); 
-	openDeletePopup.setWindowState(LiferayWindowState.EXCLUSIVE);
+	openDeletePopup.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL addSubscriberTagsURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     addSubscriberTagsURL.setParameter("mvcPath", "/subscribertags/subscribertags_form.jsp");
@@ -31,7 +25,7 @@ function deleteSubscriberTag(configKey,tagaction){
 	popupurl = '<%= openDeletePopup %>' 
 	+ '&tagaction='+ tagaction
 	+ '&configKey=' + configKey;
-	modalPopup('<liferay-ui:message key="DELETE_AND_DIS"/>', popupurl);	
+	modalPopup('<liferay-ui:message key="DELETE_AND_DIS"/>', popupurl,450,405);	
 }
 function addSubscriberTags(){
 	modalPopup('<liferay-ui:message key="ADD_SUBSCRIBER_TAG"/>',"<%=addSubscriberTagsURL.toString()%>",500,550);
@@ -47,12 +41,15 @@ function addSubscriberTags(){
 		Delete,
 		DELETE_AND_DIS"
 	searchColumns="table.subscribertags.configKey"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	queryId="SUBSCRIBERTAGS.LIST" 	
 	languageKeyPrefix="BANKTYPES"
+	addMvcPath="/subscribertags/subscribertags_form.jsp"
 	entityClass="<%=SystemConfigurations.class.getName()%>"
 	hidddenColumnsIndex="0,1,4" 
 	addVisible="true" 
-	addUpdateWithPopup="true">
+	addUpdateWithPopup="true"
+	popupWidthHeight = "450,410">
 	
 	<fnrender columnIndex="4"> 
         return '<a href="javascript:;;"  onclick=deleteSubscriberTag("'+row['configKey']+'","delete") ><liferay-ui:message key="DELETE" /></a>';

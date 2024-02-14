@@ -1,21 +1,8 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.product.ase.model.SystemConfigurations"%>
-<%@page import="com.liferay.portal.kernel.util.StringPool"%>
-<%@page import="com.alepo.product.ase.service.persistence.SystemConfigurationsPK"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.alepo.product.ase.service.persistence.SystemConfigurationsPK"%>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
 <%
 
-	String struts_path = "/ase/subscribertags_action";
 	String configKey=ParamUtil.getString(request, "configKey");
 	String tagaction=ParamUtil.getString(request, "tagaction");
-	actionURL.setParameter("struts_action", struts_path);
 	actionURL.setParameter("CMD","deleteSubscriberTag");
 	actionURL.setParameter("ENTITY",SystemConfigurations.class.getName());
 	actionURL.setParameter("tagaction",tagaction);
@@ -26,7 +13,7 @@
 		makeAjaxSubmit('delete-subscribertags-form', false, true);
 	});
 	function onSuccessExecute(data){		
-		oTableSubscriberTags.fnDraw(false);
+		parent.oTableSubscriberTags.draw(false);
 	}
 </script>
 <div class="card">

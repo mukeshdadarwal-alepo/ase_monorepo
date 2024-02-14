@@ -17,6 +17,7 @@
 <liferay-theme:defineObjects />
 <portlet:defineObjects />
 <!-- Liferay Dependancies -->
+<%@page import="com.liferay.portal.kernel.exception.*"%>
 <%@page import="com.liferay.portal.kernel.log.*"%>
 <%@page import="com.liferay.portal.kernel.util.*"%>
 <%@page import="com.liferay.portal.kernel.dao.orm.*"%>
