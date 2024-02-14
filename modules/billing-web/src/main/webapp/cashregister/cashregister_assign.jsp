@@ -1,5 +1,5 @@
 <%@include file="../init.jsp"%>
-
+<%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%
 	final Log logger = LogFactoryUtil.getLog("AssignCashRegister.jsp");
 	actionURL.setParameter("ENTITY", CashRegister.class.getName());	
