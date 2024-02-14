@@ -1,6 +1,7 @@
 package com.alepo.se.workflow.handler.aspect;
 
 import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -51,7 +52,10 @@ public class LoggingAspect
     @AfterReturning("@annotation(com.alepo.se.workflow.annotations.Loggable)")
     public void afterReturningLogAspect(JoinPoint joinPoint)
     {
-        MDCHelper.removeMDCValuesFromContext();
+        if (DelegateHandlerThreadLocal.getThreadObect().isInitialState())
+        {
+            MDCHelper.removeMDCValuesFromContext();
+        }
     }
 
 
