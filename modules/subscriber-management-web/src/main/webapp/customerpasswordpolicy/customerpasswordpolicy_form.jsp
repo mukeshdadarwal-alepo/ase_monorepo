@@ -1,27 +1,8 @@
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.model.impl.ListTypeImpl"%>
-<%@page import="com.liferay.portal.kernel.util.LocaleUtil"%>
-<%@page import="com.liferay.portal.util.PropsValues"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.GroupSearchTerms"%>
-<%@page import="com.liferay.portlet.enterpriseadmin.search.GroupSearch"%>
-<%@page import="com.liferay.portal.kernel.dao.search.SearchContainer"%>
-<%@page import="com.liferay.portal.PortalException"%>
-<%@page import="com.liferay.portal.SystemException"%>
-<%@page import="com.liferay.portal.service.*"%>
-<%@page import="com.liferay.portal.model.*"%>
-<%@page import="com.alepo.product.ase.common.utils.RoleBasedAccessUtility"%>
-<%@page import="com.alepo.product.ase.service.AffiliatesLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.model.Affiliates"%>
-<%@page import="com.alepo.product.ase.model.CustomerPasswordPolicy"%>
-<%@page import="com.alepo.product.ase.service.CustomerPasswordPolicyLocalServiceUtil"%>
-<%@page import="org.apache.commons.lang.StringUtils"%>
-<%@page import="org.springframework.util.CollectionUtils"%>
+
 <%@ include file="../init.jsp" %>
 
-<%	
-	actionURL.setParameter("mvcPath", "/ase/customerpasswordpolicy_action");
-	actionURL.setParameter("ENTITY", "com.alepo.se.administrator.model.CustomerPasswordPolicy");		
+<%
+	actionURL.setParameter("ENTITY", "com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy");
 	actionURL.setParameter("CMD", "updateCustomerPasswordPolicy");
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
 
@@ -96,7 +77,7 @@
 	</div>
 	<div class="alepo-card-body">
 		<div class="taglib-search-iterator row px-4">
-			<alepo-core:div class="col-md-6 pb-2">
+			<alepo-core:div class="col-md-12 pb-2">
 			<alepo-core:div class="row">
 			
 			<div class="taglib-search-iterator row px-4">
@@ -134,8 +115,8 @@
 							<alepo-core:message key="PASSWORD_VALIDITY" dependson="validity"/>
 						</label>
 					</alepo-core:div>
-					<alepo-core:div class="row"> <alepo-core:input  type="text" name="validity" id="validity" class="number" value="<%=customerPasswordPolicy.getValidity()%>" />
-						<select name="validityUnit" id="validityUnit">
+					<alepo-core:div class="row"> <alepo-core:input  type="text" name="validity" id="validity" class="number w-50" value="<%=customerPasswordPolicy.getValidity()%>" />
+						<select name="validityUnit" id="validityUnit" class="w-25">
 							<%
 								for(Integer opts:validityUnitsMap.keySet()){ 
 								String selected = "";
@@ -195,8 +176,8 @@
 							<alepo-core:message key="PASSWORD_LOCKOUT_DURATION" dependson="lockoutDuration"/>
 						</label>
 					</alepo-core:div>
-					<alepo-core:div class="row"><alepo-core:input  type="text" name="lockoutDuration" id="lockoutDuration" class="number" value="<%=customerPasswordPolicy.getLockoutDuration()%>" />
-					<select name="lockoutDurationUnit" id="lockoutDurationUnit">
+					<alepo-core:div class="row"><alepo-core:input  type="text" name="lockoutDuration" id="lockoutDuration" class="number w-50" value="<%=customerPasswordPolicy.getLockoutDuration()%>" />
+					<select name="lockoutDurationUnit" id="lockoutDurationUnit" class="w-25">
 					<%
 						for(Integer opts:lockoutDurationUnitMap.keySet()){ 
 							String selected = "";
@@ -216,7 +197,7 @@
 				
 			<div class="taglib-search-iterator row px-4">
 				
-				<alepo-core:div class="notificationEnabled" dependson="notificationEnabled" class="col-md-6 pb-2">
+				<alepo-core:div class="notificationEnabled col-md-6 pb-2" dependson="notificationEnabled" >
 					<alepo-core:div class="row">
 						<label>
 							<alepo-core:message key="NOTIFICATIONS" />
@@ -239,8 +220,8 @@
 						</label>
 					</alepo-core:div>
 				
-					<alepo-core:div class="row"> <alepo-core:input  type="text" name="notificationPeriod" id="notificationPeriod" class="number" value="<%=customerPasswordPolicy.getNotificationPeriod()%>" />
-					<select name="notificationPeriodUnit" id="notificationPeriodUnit">
+					<alepo-core:div class="row"> <alepo-core:input  type="text" name="notificationPeriod" id="notificationPeriod" class="number w-50" value="<%=customerPasswordPolicy.getNotificationPeriod()%>" />
+					<select name="notificationPeriodUnit" id="notificationPeriodUnit" class="w-25">
 					<%
 						for(Integer opts:notificationPeriodUnitsMap.keySet()){ 
 							String selected = "";
@@ -260,8 +241,6 @@
 		</div>
 		<input type="hidden" id="policyIndex" name="policyIndex" value="<%=index%>">
 	</div>
-	<hr/>
-	<br/>
 	<div class="actions alepo-card-footer p-3 mx-2">
 		<input class="save-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick="return saveCustomerForm();">
 		<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
