@@ -518,7 +518,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             // Add user
             SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest,
                     UIHelper.returnEntityIMPL(SystemUserExtended.class));
-            extendedUser.setMobile((int) ParamUtil.getLong(actionRequest, "phoneNumber3", 0));
+            extendedUser.setMobile(ParamUtil.getLong(actionRequest, "phoneNumber3", 0));
             User creatorUser = PortalUtil.getUser(actionRequest);
             user = SystemUserExtendedLocalServiceUtil.addUser(creatorUser.getUserId(), themeDisplay.getCompanyId(), false, password1, password2,
                     autoScreenName, screenName, emailAddress, openId, themeDisplay.getLocale(), languageId, timeZoneId, firstName, middleName,
@@ -533,7 +533,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest,
                     UIHelper.returnEntityIMPL(SystemUserExtended.class));
             extendedUser.setUserId(user.getUserId());
-            extendedUser.setMobile((int) ParamUtil.getLong(actionRequest, "phoneNumber3", 0));
+            extendedUser.setMobile(ParamUtil.getLong(actionRequest, "phoneNumber3", 0));
             try
             {
                 SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
@@ -583,7 +583,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObject(actionRequest,
                     UIHelper.returnEntityIMPL(SystemUserExtended.class));
             extendedUser.setUserId(user.getUserId());
-            extendedUser.setMobile((int) ParamUtil.getLong(actionRequest, "phoneNumber3", 0));
+            extendedUser.setMobile(ParamUtil.getLong(actionRequest, "phoneNumber3", 0));
             try
             {
                 SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
