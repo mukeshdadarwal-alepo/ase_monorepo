@@ -207,7 +207,7 @@ public class InitiateFreezeUnfreezeRequestProcessor extends RequestProcessorAbst
             requestImplObj = FreezeRequestsLocalServiceUtil.addFreezeRequests(entityImplObj);
             logger.info("Freeze request created done.");
         }
-        catch (IllegalArgumentException | SystemException e)
+        catch (IllegalArgumentException | SystemException | ClassNotFoundException e)
         {
             logger.error(e.getCause());
             throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
