@@ -19,6 +19,7 @@
         <portlet id="billtesttarget"/>
         <portlet id="testbillrun"/>
         <portlet id="viewtestinvoices"/>
+        <portlet id="subscribertags"/>
         <portlet id="customerpasswordpolicy"/>
     </category>
 </display>
