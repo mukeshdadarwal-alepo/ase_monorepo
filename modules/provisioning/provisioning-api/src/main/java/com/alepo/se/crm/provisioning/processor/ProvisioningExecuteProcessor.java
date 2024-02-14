@@ -22,7 +22,7 @@ import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
@@ -46,6 +46,7 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONObject;
+import org.osgi.service.component.annotations.Component;
 
 
 // TODO: Auto-generated Javadoc
@@ -53,12 +54,14 @@ import org.json.JSONObject;
  * The class ProvisioningExecuteProcessor executes the provisioning processor and
  * populates response for every action.
  */
-public class ProvisioningExecuteProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ProvisioningExecuteProcessor extends RequestProcessorAbstract
 {
 
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(ProvisioningExecuteProcessor.class);
     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
+    SimpleDateFormat provisioningDateFormat = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss", Locale.getDefault());
 
 
     /**
@@ -236,14 +239,33 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
             }
             logger.info("provisioningDate :" + provisioningDate + " subscriberIndex :" + subscriberIndex);
             Map<String, String> httpRequestParameterMap = getProvisioningParameterFromContext(ctx);
-            retryProvisioningLog(provisioningLogIndex, AjaxHelper.convertStringToDate(provisioningDate), httpRequestParameterMap);
+            retryProvisioningLog(provisioningLogIndex, getProvisioningDate(provisioningDate), httpRequestParameterMap);
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
         }
-        catch (PortalException | SystemException | AlepoCustomException e)
+        catch (PortalException | SystemException | AlepoCustomException | ParseException e)
         {
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_FAILED_TO_RETRY_PROVISIONING, e.getMessage());
         }
         return response;
+    }
+
+
+    private Date getProvisioningDate(String provisioningDate) throws AlepoCustomException, ParseException
+    {
+        Date provisioningFormatedDate = null;
+        try
+        {
+            provisioningFormatedDate = AjaxHelper.convertStringToDate(provisioningDate);
+        }
+        catch (AlepoCustomException e)
+        {
+            logger.info("unable to parse date.");
+        }
+        if (provisioningFormatedDate == null)
+        {
+            provisioningFormatedDate = AjaxHelper.convertStringToDate(AjaxHelper.formatDate(provisioningDateFormat.parse(provisioningDate)));
+        }
+        return provisioningFormatedDate;
     }
 
 
@@ -288,7 +310,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessor
         ProvisioningUtil util = new ProvisioningUtil(provisioningTarget, provisioningLog.getCommandName(), servicesTransactions.getServiceIndex());
         //
         String scriptFilePath = util.getScriptFilePath();
-        //String scriptFilePath = util.getScriptFilePath(serviceIndex);
+        // String scriptFilePath = util.getScriptFilePath(serviceIndex);
         // Get service parameter list
         Map<String, Object> entityMap = new LinkedHashMap<String, Object>();
         List<ServiceParameters> serviceParametersList = null;
