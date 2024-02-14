@@ -61,7 +61,7 @@ public class SubscriptionsEntityProcessor extends RequestProcessorAbstract
                 ctx.setValue("subscriptionIndex", subscriptions.getSubscriptionIndex());
             }
         }
-        catch (IllegalArgumentException | ClassNotFoundException | AlepoCustomException | IllegalAccessException | InvocationTargetException e)
+        catch (IllegalArgumentException | ClassNotFoundException | AlepoCustomException e)
         {
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
         }
