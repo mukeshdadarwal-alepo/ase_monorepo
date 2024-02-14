@@ -213,7 +213,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         try
         {
             long pKey = CounterLocalServiceUtil.increment(Payments.class.getName());
-            Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
+            Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(Payments.class));
             payment.setUserIndex(subscriberIndex);
             payment.setAmount(amountToPost);
             payment.setPaymentInfo2(ctx.getStringValue("invoiceNumber"));
@@ -222,22 +222,12 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                     GetterUtil.getString((String) ctx.getValue("description")), null, "Debit");
             logger_.debug("Payment logged for Affiliate: " + payment.toString());
         }
-        catch (PortalException e)
+        catch (PortalException | SystemException | AlepoRollBackException | AlepoCustomException |ClassNotFoundException e)
         {
             logger_.error(e.getMessage());
         }
-        catch (SystemException e)
-        {
-            logger_.error(e.getMessage());
-        }
-        catch (AlepoRollBackException e)
-        {
-            logger_.error(e.getErrorMessage());
-        }
-        catch (AlepoCustomException e)
-        {
-            logger_.error(e.getErrorMessage());
-        }
+        
+     
     }
 
 
