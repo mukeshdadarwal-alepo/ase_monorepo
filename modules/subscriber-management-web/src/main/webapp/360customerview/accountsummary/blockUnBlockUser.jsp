@@ -30,27 +30,21 @@
 <form id="alepo-suspendandunsuspend-fm" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="POST">
 	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-	<alepo-core:div class="taglib-search-iterator">
-		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-12 pb-2">
-				<alepo-core:div class="taglib-search-iterator">
-					<alepo-core:div class="row" id="comment">
+	<alepo-core:div class="taglib-search-iterator row px-4">
+					<alepo-core:div class="col-md-12 pb-2" id="comment">
 						
-						<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<%=blcokUnBlockMessage%>
 						</alepo-core:div>
 					</alepo-core:div>					
-					<alepo-core:div class="row">
-						<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="col-md-12 pb-2">
+						<alepo-core:div class="row">
 							<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
 						</alepo-core:div>
-						<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="row">
 							<textarea name="<portlet:namespace/>operationComment" class="required" maxchars="750"></textarea>
 						</alepo-core:div>
 					</alepo-core:div>
-				</alepo-core:div>
-			</alepo-core:div>
-		</alepo-core:div>
 	</alepo-core:div>
 
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">	
