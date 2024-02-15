@@ -69,7 +69,7 @@ jQuery(document).ready(function() {
 	    <%}
 	%>
 	  $("[name='table.s.configkey']").change(function(){
-		    var ele = "[name=table.affiliates.partnerSubType]";
+		    var ele = "[name='table.affiliates.partnerSubType']";
 			$(ele).html("");
 			$(ele).append(new Option("All", ""));
 			var partnerType = $("[name='table.s.configkey']").val(); 
@@ -120,6 +120,7 @@ function onSuccessExecute(data){
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
 	deleteKeyColumnIndex="2"
+	aaSorting="[[ 1, 'asc' ]]"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	hidddenColumnsIndex="1,6,10" addVisible="false" deleteCMD="deleteAffiliates" >
 	
