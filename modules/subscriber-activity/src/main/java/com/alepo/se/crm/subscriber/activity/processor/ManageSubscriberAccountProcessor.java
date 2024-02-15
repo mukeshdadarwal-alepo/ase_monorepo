@@ -146,8 +146,7 @@ public class ManageSubscriberAccountProcessor extends GenericEntityProcessor
             ctx.setValue("accountIndex", subscriberAccount.getAccountIndex());
             ctx.setValue("modifiedDate", currentDate);
             ctx.setValue(SubscriberAccount.class.getName(), subscriberAccount);
-            String entiryClasses = "com.alepo.product.ase.model.SubscriberAccount";
-            Object oldObject = ctx.getValue(entiryClasses);
+            Object oldObject = ctx.getValue(SubscriberAccount.class.getName());
             ctx.overRideOldObjectValue("oldObject", (SubscriberAccount) org.apache.commons.beanutils.BeanUtils.cloneBean(oldObject));
             response = super.processUpdate(ctx, entityClass_);
             // Update PaymentType in Users table
