@@ -1,20 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@include file="../init.jsp"%>
 
 <%
@@ -29,11 +12,6 @@
 		parentAffiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateHierarchy.getParentAffiliateIndex());
 	}
 	String strutsPath = "/ase/affiliates_view";
-	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setWindowState(LiferayWindowState.NORMAL);
-	addURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
-	addURL.setParameter("CMD", "form");
-	addURL.setParameter("recId", String.valueOf(affiliateIndex));
 	
    	PortletURL	parentAffiliateRenderURL= PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	parentAffiliateRenderURL.setWindowState(LiferayWindowState.POP_UP);
@@ -54,9 +32,8 @@
 		makeAjaxSubmit('alepo-hierarchy-fm', false, true);
     });
 	function onSuccessExecute(data){
-// 		Liferay.Popup.close(this);
-<%-- 		var URL = "<%=addURL%>"; --%>
-// 		window.location = URL; 
+		Liferay.Popup.close(this);
+		window.parent.location.reload();
 	}
 	function modifyParent()
 	{
@@ -81,15 +58,11 @@
 <div class="container-fluid">
     <form id="alepo-hierarchy-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" >
             <div class="taglib-search-iterator row px-4">
-                <alepo-core:div class="col-md-6 pb-2 px-0">
+                <alepo-core:div class="col-md-6 pb-2">
                 	<alepo-core:div class="row">
-	                    <alepo-core:div class="col-md-5 pb-2">
-	                        <label><alepo-core:message key="AFFILIATE_NAME"  dependson="affiliateName"/></label>
-	                    </alepo-core:div>
-	                    <alepo-core:div class="col-md-6 pb-2">
-	                        <span><%=affiliateHierarchy.getAffiliateName() %></span>
-	                        <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliateHierarchy.getAffiliateIndex() %>" />
-	                    </alepo-core:div>
+	                	<label class="mr-3"><alepo-core:message key="AFFILIATE_NAME"  dependson="affiliateName"/></label>
+	                    <span><%=affiliateHierarchy.getAffiliateName() %></span>
+	                    <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliateHierarchy.getAffiliateIndex() %>" />
                    	</alepo-core:div> 
                 </alepo-core:div>
                 
@@ -125,7 +98,7 @@
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2">
                     <div class="row">
-                        <label><liferay-ui:message key="Comments" />    <font color="red">*</font></label>
+                        <label><liferay-ui:message key="COMMENTS" />    <font color="red">*</font></label>
                     </div>
                     <div class="row">
                         <textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>

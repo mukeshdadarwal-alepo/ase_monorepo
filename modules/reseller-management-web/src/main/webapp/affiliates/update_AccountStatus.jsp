@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 <%@include file="../init.jsp"%>
 
 <%
@@ -23,12 +11,6 @@
 	String affliateAccount = String.valueOf(affiliates.getAccountStatus());
 	Map<String, String> affiliateStateMap = new HashMap<String, String>();
 
-	PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	addURL.setWindowState(LiferayWindowState.NORMAL);
-	addURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
-	addURL.setParameter("CMD", "form");
-	addURL.setParameter("recId", String.valueOf(affiliates.getAffiliateIndex()));
-	
 	AffiliateState[] values = AffiliateState.values();
 	for (AffiliateState affiliateStatus : values)
      {
@@ -46,8 +28,7 @@
     });
 	function onSuccessExecute(data){
 		Liferay.Popup.close(this);
-		var URL = "<%=addURL%>";
-		window.location = URL; 
+		window.parent.location.reload();
 	}
 	
 </script>
