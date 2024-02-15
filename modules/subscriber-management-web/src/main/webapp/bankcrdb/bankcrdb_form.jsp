@@ -1,19 +1,9 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp" %>
-
+<%@page import="com.alepo.se.crm.rc.model.BankTypes" %>
+<%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil" %>
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 <%
+	Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
 	String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
 	boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
 	
@@ -30,9 +20,6 @@
 	String identifierValue=ParamUtil.getString(request, "identifierValue");
 	boolean disableDebit=ParamUtil.getBoolean(request, "disableDebit");
  
-	
-	
-	
 	PortletURL actionURLajx = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	actionURLajx.setWindowState(LiferayWindowState.POP_UP);
 	actionURLajx.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
@@ -147,15 +134,6 @@
 		var bankCategory = '<%=bankTypessRecord.getBankCategory()%>';
 		var categoryValue = getCategoryValue(bankCategory);
 		var changeValue = $("#bankBalance").val();
-		if(changeValue == 0)
-		{			
-			$("p.error").text("Enter non-zero numeric value");
-			return false;
-		}
-		else
-		{
-			$("p.error").text("");
-		}
 		var convertedChangeValue = convertBigUnitToSmallUnit(categoryValue, changeValue);
 		var transactionType = $("#transactionType").val();
 		
@@ -182,52 +160,31 @@
 	}
 </script>
 
-<style>
-.error
-{
-   font-weight:bold;
-   color:red;
-}
-
-</style>
-
-<fieldset>
-	
-
-    <div class="card">
+<div class="container-fluid">
         <form id="alepo-bankcrdb-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-            <div class="alepo-card-body">
-                <div class="row px-4">
-                    <div class="col-md-6 pb-2">
-                        <div class="row">
-                            <div id="DataContainer" style="display : none;"><%=session.getAttribute("status")%></div>
-                            <input type="hidden" name="<portlet:namespace/><%=identifierName %>" value="<%=identifierValue %>" />
-                        </div>
-                    </div>
-                </div>
+                <div id="DataContainer" style="display : none;"><%=session.getAttribute("status")%></div>
+                <input type="hidden" name="<portlet:namespace/><%=identifierName %>" value="<%=identifierValue %>" />
                 <div class="row px-4 taglib-search-iterator">
                     <div class="col-md-6 pb-2">
-                        <div class="row" valign="top">
-                            <label><liferay-ui:message key="USER_ID" /></label>
-                        </div>
-                        <div class="row" valign="top">
+                        <div class="row">
+                            <label class="mr-5"><liferay-ui:message key="USER_ID" /></label>
                             <b><%=user_Id %></b>
                             <input type="hidden" name="<portlet:namespace/>crmSystemId" value="<%=userIndex_crdb %>" class="" id="crmSystemId"/>
                             <input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=user_crdb.getSubscriberId() %>" />
                         </div>
                     </div>
                     <div class="col-md-6 pb-2">
-                        <div class="row" valign="top">
-                            <label><liferay-ui:message key="BANK_NAME" /></label>
-                        </div>
-                        <div class="row" valign="top">
+                        <div class="row">
+                            <label class="mr-4"><liferay-ui:message key="BANK_NAME" /></label>
                             <b for="bankName"><%=bankTypessRecord.getBankName() %></b>
                             <input type="hidden" name="<portlet:namespace/>BankName" value="<%=bankTypessRecord.getBankName() %>"/>
                             <input type="hidden" name="<portlet:namespace/>bankTypeIndex" value="<%=bankTypessRecord.getBankTypeIndex() %>" class=""   id="bankTypeIndex"/>
                         </div>
                     </div>
                     <div class="col-md-6 pb-2">
-                        <div class="row"><label><liferay-ui:message key="TRANSACTION_TYPE"/></label></div>
+                        <div class="row">
+                        	<label><liferay-ui:message key="TRANSACTION_TYPE"/></label>
+                        </div>
                         <div class="row">
                             <select id="transactionType" name="<portlet:namespace/>transactionType" class=""   >
                                 <option value="Credit">Credit</option>
@@ -244,10 +201,8 @@
                         <div class="row">
                             <%if(bankTypessRecord.getBankCategory()==1){%>
                                 <input type="text" name="<portlet:namespace/>btest" class="required RegularExpression" expression="^[0-9\\.]*$"  id="bankBalance" />
-                                <p class="error"></p>
                             <%}else{%>
                                 <input type="text" name="<portlet:namespace/>btest" class="required RegularExpression" expression="^[0-9\\.:]*$" id="bankBalance" />
-                                <p class="error"></p>
                             <%}%>
                             <input type="hidden" name="<portlet:namespace/>balance" id="balance" class="" />
                             <input type="hidden" name="<portlet:namespace/>transactionValue" id="transactionValue" class="" />
@@ -255,22 +210,16 @@
                     </div>
                     <div class="col-md-6 pb-2">
                         <div class="row">
-                            <label><liferay-ui:message key="Comments" />	<font color="red">*</font></label>
+                            <label><liferay-ui:message key="COMMENTS" />	<font color="red">*</font></label>
                         </div>
                         <div class="row">
                             <textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
                         </div>
                     </div>
                 </div>
-                <br/>
-                <hr/>
-                <br/>
-            </div>
             <div class="actions alepo-card-footer p-3 mx-2">
                 <input id="update-button" class="update-button" type="submit" onclick="return chkValidity()" value="<liferay-ui:message key="UPDATE" />" />
                 <input id="cancel-button" class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);" />
             </div>
         </form>
     </div>
-
-</fieldset>

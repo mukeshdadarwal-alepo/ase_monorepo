@@ -2,6 +2,7 @@
 <%@page import="java.text.DecimalFormat"%>
 <%@page import="com.alepo.se.crm.pc.model.*"%>
 <%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.inventory.model.InventoryType"%>
 <%@page import="com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil"%>
 
 <%! Log logger=LogFactoryUtil.getLog("com.alepo.serviceslist_jsp"); %>
