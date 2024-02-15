@@ -50,8 +50,8 @@
 	<liferay-portlet:param name="CMD" value="form"/>
 </liferay-portlet:renderURL >
 
-<liferay-portlet:renderURL windowState="exclusive" varImpl="bankAdjustForAffiliateURL">
-	<portlet:param name="mvcPath" value="/ase/bankcrdb_action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="bankAdjustForAffiliateURL">
+	<portlet:param name="mvcPath" value="/bankcrdb/bankcrdb_form.jsp" />
 	<portlet:param name="CMD" value="form" />
 	<portlet:param name="from360" value="from360" />
 	<portlet:param name="userIndex" value="${subscriber.subscriberIndex}" />
@@ -74,7 +74,7 @@
 			  Adjust"
 	pushVariables = "appFilter=table.bi.crmSystemId:${subscriber.subscriberIndex}"
 	queryId="VANILLABANKINSTANCES.LIST"
-    languageKeyPrefix="AirTime_Allowances"
+    languageKeyPrefix="AFFILIATEALLOWANCES"
     entityClass="<%=BankInstances.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
     hidddenColumnsIndex="0,1,3,8,9"
@@ -141,22 +141,23 @@
  processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
  hidddenColumnsIndex="0,2,5,6,7"
  addVisible="false"
+ aaSorting="[[ 1, 'asc' ]]"
  deleteVisible="false">
  <fnrender columnIndex="3"> 
-	if(row[6] == 1) {
+	if(row['isUnlimitedBank'] == 1) {
 		return 'Unlimited';
 	}else{
-		return getValueWithUnit(row[3],row[2]);
+		return getValueWithUnit(row['balance'],row['bankCategory']);
 	}
 </fnrender>
 <fnrender columnIndex="8"> 
-	if(row[6] == 1) {
+	if(row['isUnlimitedBank'] == 1) {
 		return  '';
 	}else{
-		if(row[2]=='1' && row[7]=='1'){
+		if(row['bankCategory']=='1' && row['isExternalBank']=='1'){
 			return '';
 		}else{
-			return getAdjustmentForAffiliateURL(row[0],row[1]);
+			return getAdjustmentForAffiliateURL(row['bankInstanceIndex'],row['bankName']);
 		}
 	}
 </fnrender>
@@ -194,8 +195,8 @@
 	if('<%=enableBankOperations%>' === 'true')
 	{
 		<%if(isShowable("bankadjust") ) { %>
-		adjustmentForAffiliateURL +='<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_adjust_for_affiliate" '
-		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '" );\'>Allowance</a>';
+		adjustmentForAffiliateURL +='<a href="javascript: void(0);" class="bank_adjust_for_affiliate" '
+		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '", 500, 500);\'>Allowance</a>';
 		<% } %>
 	}
 	else
