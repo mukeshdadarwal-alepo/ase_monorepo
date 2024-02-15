@@ -54,7 +54,7 @@ public class PostPaymentAffiliateProcessor extends RequestProcessorAbstract {
 			Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateName);
 			logger.info("Affiliate: " + affiliate);
 			
-			Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), Payments.class);
+			Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(Payments.class));
 			long pKey = CounterLocalServiceUtil.increment(Payments.class.getName());
 			payment.setPrimaryKey(pKey);
 			payment.setPaymentMethod(Integer.valueOf(ctx.getStringValue("paymentMethod")));
@@ -100,7 +100,7 @@ public class PostPaymentAffiliateProcessor extends RequestProcessorAbstract {
 			response.setValue("paymentNumber", paymentNumber);
 			response.setStatusKey(operation, ResellerErrorCode.KEY_POST_PAYMENT_TO_AFFILIATE_SUCCESS, paymentNumber);
 		}
-		catch (AlepoCustomException e) 
+		catch (AlepoCustomException | ClassNotFoundException e) 
 		{
 			logger.info("Error while fetching the payment object through context");
 			response.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.KEY_POST_PAYMENT_TO_AFFILIATE_FAILED, "Error while fetching the payment object through context");
@@ -118,6 +118,7 @@ public class PostPaymentAffiliateProcessor extends RequestProcessorAbstract {
 			response.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.KEY_POST_PAYMENT_TO_AFFILIATE_FAILED, "Error while converting currency rates");
 			e.printStackTrace();
 		}
+		
 		return response;
 	}
 }
