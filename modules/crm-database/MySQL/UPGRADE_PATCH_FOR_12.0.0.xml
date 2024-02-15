@@ -358,21 +358,25 @@
         <tagDatabase tag='12.0.0_08February2024_10:10:00' />
     </changeSet>
 	<changeSet author='ratnesh.sachan' id='15February2024_10:10:00'>
-        <comment>CRMUP-897: activateAccount API corrected emtity class references</comment>
-        <sql>
-            <![CDATA[
-				update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.SubscriberDetail,com.alepo.se.crm.subscriber.model.Subscriber' where COMMANDNAME='activateAccount';
-			]]>
-        </sql>
-        <rollback>
-            <sql>
-                <![CDATA[
-					update operationsEvent set Entityclass='com.alepo.product.ase.model.SubscriberDetail,com.alepo.product.ase.model.Subscriber' where COMMANDNAME='activateAccount';
+	<comment>CRMUP-897: activateAccount API corrected emtity class references</comment>
+	<sql>
+	<![CDATA[
+					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.SubscriberDetail,com.alepo.se.crm.subscriber.model.Subscriber' where COMMANDNAME='activateAccount';
+					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.Subscriber' where Entityclass='com.alepo.product.ase.model.Subscribers';
+					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.ServicesTransactions,com.alepo.se.crm.subscriber.model.Subscriber' where COMMANDNAME='suspendSubscriptions';
 				]]>
-            </sql>
-        </rollback>
-    </changeSet>
-    <changeSet author='ratnesh.sachan' id='15February2024_10:10:00_tag'>
-        <tagDatabase tag='12.0.0_15February2024_10:10:00' />
-    </changeSet>
+	</sql>
+	<rollback>
+	<sql>
+	<![CDATA[
+						update operationsEvent set Entityclass='com.alepo.product.ase.model.SubscriberDetail,com.alepo.product.ase.model.Subscriber' where COMMANDNAME='activateAccount';
+						update operationsEvent set Entityclass='com.alepo.product.ase.model.Subscribers' where Entityclass='com.alepo.se.crm.subscriber.model.Subscriber';
+						update operationsEvent set Entityclass='com.alepo.product.ase.model.ServicesTransactions,com.alepo.product.ase.model.Subscriber' where COMMANDNAME='suspendSubscriptions';
+					]]>
+	</sql>
+	</rollback>
+	</changeSet>
+	<changeSet author='ratnesh.sachan' id='15February2024_10:10:00_tag'>
+	<tagDatabase tag='12.0.0_15February2024_10:10:00' />
+	</changeSet>
 </databaseChangeLog>
