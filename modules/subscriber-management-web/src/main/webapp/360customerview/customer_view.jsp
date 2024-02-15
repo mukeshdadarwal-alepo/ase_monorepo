@@ -51,9 +51,7 @@
 	}
 
 %>
-<link href="<%=ctxPath %>/360customerview/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/360customerview/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
-<link href="<%=ctxPath %>/360customerview/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
+
 <link href="<%=ctxPath %>/360customerview/css/custom.css?t=<%=timeStamp %>" rel="stylesheet">
 
 
