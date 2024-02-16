@@ -273,8 +273,6 @@ JavaProcessor@|@com.alepo.se.crm.pc.processor.AssociatePlans@|@{"entityClass":"c
 [suspendSubscriber][This processor deletes the sub category attached to a category in trouble ticket.]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.SubscriberActivityProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@
-
 
 [cloneServiceDefinition][This operation is used to De-Activate BankTypes]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Services","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"serviceName"}
@@ -543,7 +541,6 @@ JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateHierarchyProcessor@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@BLOCKED
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.billing.processor.CancelFixedValidityServiceProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@ExpireServices
 
 
 [updateSubscriberDocument][This operation is used for updating the User document records]
@@ -992,7 +989,6 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 [expireSubscriberService][this operation used by billing to expire subscriber services]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.billing.processor.ExpiredSubscriberServiceProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@expireSubscriberService
 
 
 [updateDiscountPolicy][This operation is used to De-Activate BankTypes]
