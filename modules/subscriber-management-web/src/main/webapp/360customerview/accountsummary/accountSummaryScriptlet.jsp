@@ -539,7 +539,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for revoke/suspend dunning actions -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="revokeSuspendDunningURL">
-	<portlet:param name="mvcPath" value="/ase/dunningAction" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/revokeSuspendDunning.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="revokeSuspendDunning" />
@@ -549,7 +549,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for resume dunning actions -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="resumeDunningURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+	<portlet:param name="mvcPath" /360customerview/accountsummary/resumeDunning.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="resumeDunning" />
@@ -557,7 +557,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for remove customer from dunning -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="removeDunningURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/removeDunning.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="removeDunning" />
@@ -758,7 +758,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	}
 	
 	
-	function confirmBlockDialog(ele, _width=450, _height=630){
+	function confirmBlockDialog(ele, _width=450, _height=330){
 		<%if(childSubscribers.length>0){ %>
 			if(confirm('<liferay-ui:message key="BLOCK_CONFIRM_MSG" />')){
 		<%}%>
@@ -768,7 +768,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 			}
 		<%}%>
 	}
-	function confirmUnBlockDialog(ele, _width=450, _height=630){
+	function confirmUnBlockDialog(ele, _width=450, _height=330){
 		<%if(childSubscribers.length>0){ %>
 		if(confirm('<liferay-ui:message key="UNBLOCK_CONFIRM_MSG" />')){
 		<%}%>	
@@ -789,7 +789,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	<%	}	%>
 	}
 	
-	function confirmUnFreezeDialog(ele, _width=450, _height=280) {
+	function confirmUnFreezeDialog(ele, _width=450, _height=320) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="UNFREEZE_CONFIRM_MSG" />')) {
 	<%		} %>	
