@@ -7,6 +7,9 @@ import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.batchjob.model.BatchImportLogs;
 import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
 import com.alepo.se.utils.user.UserThreadObject;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -180,6 +183,7 @@ public class ImportFileProcessor implements Runnable
                 if (!isCancelled())
                 {
                     logger_.info("Import Process Completed. Shutting down the Service Executors");
+                    triggerPostImportOperation(importData);
                     statusReporter_.logStatus();
                     logImportStatus(2, "Import Process Completed.");
                 }
@@ -328,4 +332,37 @@ public class ImportFileProcessor implements Runnable
     {
         statusReporter_.logStatus();
     }
+
+	/**
+	 * Triggers post import operations if defined in the import data. It uses
+	 * delegate handlers to process any additional tasks or operations required
+	 * after the main import process is completed successfully.
+	 *
+	 * @param importData
+	 *            contains the metadata related to the import job
+	 */
+	private void triggerPostImportOperation(BatchImportData importData) {
+
+		try {
+			DelegateContext ctx = new DelegateContext();
+			ctx.setValue("commandName", importData.getCommandName());
+			String postImportOperationsRaw =
+				importData.getPostImportOperation();
+
+			if (postImportOperationsRaw != null &&
+				!postImportOperationsRaw.isEmpty()) {
+				String[] postImportOperations =
+					postImportOperationsRaw.split(",");
+
+				for (String operation : postImportOperations) {
+					ctx.setOperationCode(operation);
+					DelegateResponse response =
+						DelegateHandler.getInstance().process(ctx);
+				}
+			}
+		}
+		catch (Exception e) {
+			logger_.error(e);
+		}
+	}
 }

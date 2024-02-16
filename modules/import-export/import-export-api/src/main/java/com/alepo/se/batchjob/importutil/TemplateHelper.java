@@ -162,7 +162,7 @@ public class TemplateHelper
             String[] columns = TemplateContentGenerator.shredDataType(columnList, false).split("\\,", -1);
             String[][] valuesArray = new String[columns.length][fileData.size()];
             int j = 0;
-            Map<String, String[]> allDataValues = TemplateContentGenerator.parseInsertableData(columnList, fileData);
+            Map<String, String[]> allDataValues = TemplateContentGenerator.parseInsertableData(columnList, fileData, 0);
             String[] dataRow = allDataValues.get("validDataValues");
             for (int k = 0; k < dataRow.length; k++)
             {
@@ -209,52 +209,21 @@ public class TemplateHelper
     }
 
 
-//     public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit)
-//             throws Exception, SystemException
-//     {
-//         List<String> returnList = new ArrayList<String>();
-//         String customQuery = buildQuery(tableName, columnList, whereclause);
-//         logger.debug("custom query form " + customQuery);
-//         List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(customQuery, start, maxLimit);
-//         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
-//         {
-//             Object valueString = (Object) iterator.next();
-//             List<String> forCommaIssue = new ArrayList<String>();
-//             if (valueString.getClass().isArray())
-//             {
-//                 Object[] values = (Object[]) valueString;
-//                 for (Object object : values)
-//                 {
-//                     String stringValue = String.valueOf(object);
-//                     if (stringValue.contains(","))
-//                     {
-//                         stringValue = stringValue.replaceAll(",", " ");
-//                     }
-//                     forCommaIssue.add(stringValue);
-//                 }
-//                 returnList.add(StringUtils.join(forCommaIssue, ","));
-//             }
-//             else
-//             {
-//                 String values = String.valueOf(valueString);
-//                 returnList.add(values);
-//             }
-//         }
-//         return returnList;
-//     }
-// }
-
     public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit)
             throws Exception, SystemException
     {
         List<String> returnList = new ArrayList<String>();
-        String customQuery = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin",
-                                    EXPORT_CUSTOM_QUERIES, tableName);
-        // String customQuery = SqlQueriesUtil.getInstance().getQuery(tableName);
-        String baseQuery = "SELECT %s FROM (%s) as subquery";
-        baseQuery = String.format(baseQuery, columnList, customQuery);
-        logger.debug("baseQuery form " + baseQuery);
-        List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(baseQuery, start, maxLimit);
+        String buildQuery = "";
+
+		if (whereclause.equals("1")) {
+			buildQuery = SqlQueriesUtil.getInstance().getQuery(tableName);
+		}
+		else {
+			buildQuery = buildQuery(tableName, columnList, whereclause);
+		}
+
+        List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(buildQuery, start, maxLimit);
+        String[] columns = columnList.split(",");
         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
         {
             Object valueString = (Object) iterator.next();
@@ -262,16 +231,36 @@ public class TemplateHelper
             if (valueString.getClass().isArray())
             {
                 Object[] values = (Object[]) valueString;
+                int i = 0;
                 for (Object object : values)
                 {
                     String stringValue = String.valueOf(object);
-                    if (stringValue.contains(","))
-                    {
-                        stringValue = stringValue.replaceAll(",", " ");
-                    }
+
+					if (whereclause.equals("1") &&
+						tableName.equalsIgnoreCase("Add/Update Group") &&
+						((columns[i].equalsIgnoreCase("AllowedAccessTypes")) ||
+							(columns[i].toLowerCase().contains(
+								"customnumfield")) ||
+							(columns[i].equalsIgnoreCase("RemoteIp")))) {
+						stringValue =
+							TemplateContentGenerator.handleGroupsExport(
+								stringValue, columns[i]);
+					}
+					if (whereclause.equals("1") &&
+						tableName.equalsIgnoreCase("Add/Update NAS") &&
+						((columns[i].equalsIgnoreCase("NasIP")))) {
+						stringValue = TemplateContentGenerator.handleNASExport(
+							stringValue, columns[i]);
+					}
                     forCommaIssue.add(stringValue);
+                    i++;
                 }
-                returnList.add(StringUtils.join(forCommaIssue, "|"));
+				if (whereclause.equals("1")) {
+					returnList.add(StringUtils.join(forCommaIssue, "|"));
+				}
+				else {
+					returnList.add(StringUtils.join(forCommaIssue, ","));
+				}
             }
             else
             {

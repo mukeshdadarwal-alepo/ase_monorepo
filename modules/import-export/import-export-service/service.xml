@@ -18,6 +18,9 @@
 		<column name="tplTables" type="String" db-name="tplTables" />
 		<column name="selectedFields" type="String" db-name="selectedFields" />
 		<column name="whereClause" type="String" db-name="whereClause" />
+		<column name="outputFormat" type="int" db-name="outputFormat" />
+		<column name="queryType" type="int" db-name="queryType" />
+		<column name="queryId" type="String" db-name="queryId" />
 	</entity>
 	<!-- Import Utility Entities -->
 	<entity name="BatchImportLogs" table="batchimportlogs"
