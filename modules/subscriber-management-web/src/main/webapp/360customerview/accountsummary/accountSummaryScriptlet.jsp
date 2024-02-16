@@ -597,7 +597,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	function openPopUp(type, _width=450, _height=300){
 		var blockUnBlockSubscriberURL="${blockUnblockURL}";
 		 blockUnBlockSubscriberURL=blockUnBlockSubscriberURL.replace('replace',type);
-		 modalPopup( type+" Customer Account",blockUnBlockSubscriberURL);
+		 modalPopup( type+" Customer Account",blockUnBlockSubscriberURL,500,350);
 	}
 
 	function freezeUnFreezePopUp(type, _width, _height)

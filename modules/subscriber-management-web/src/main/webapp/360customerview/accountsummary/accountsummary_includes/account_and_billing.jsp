@@ -204,19 +204,19 @@
 		    if($(this).parent().attr('class').indexOf('changePassword')>-1){
 		    	modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',550,550);
 		    }else if($(this).parent().attr('class').indexOf('resetPassword')>-1){
-		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',450,350);
+		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',500,350);
 		    }else if($(this).parent().attr('class').indexOf('sendSms')>-1){
-		    	modalPopup('<liferay-ui:message key="SEND_SMS" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',400,350);
+		    	modalPopup('<liferay-ui:message key="SEND_SMS" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',500,350);
 		    }else if($(this).parent().attr('class').indexOf('viewPassword')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',450,300);
+		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',400,280);
 		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
 		    	confirmUnBlockDialog("UnBlock",300,300);
 		    }else if($(this).parent().attr('class').indexOf('block')>-1){
 		    	confirmBlockDialog("Block",300,300);
 		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
-		    	confirmUnFreezeDialog("Unfreeze",450,280);
+		    	confirmUnFreezeDialog("Unfreeze",450,350);
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
-		    	confirmFreezeDialog("Freeze",450,550);
+		    	confirmFreezeDialog("Freeze",450,480);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
 		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,300);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
@@ -232,17 +232,17 @@
 		$('.billingInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('postPayment')>-1){
-		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','${openPageUrl}&mvcPath=/postpayment/postpayment_form.jsp',750,900);
+		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','${openPageUrl}&mvcPath=/postpayment/postpayment_form.jsp',700,800);
 		    }else if($(this).parent().attr('class').indexOf('viewInvoices')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','${viewInvoiceURL}',700,900);
+		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','${viewInvoiceURL}',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransferredInvoices')>-1){
 		    	modalPopup('<liferay-ui:message key="CUSTOMER_VIEWTRANSFERREDINVOICES" />','<%=viewTransferredInvoicesURL%>',700,900);
 		    }else if($(this).parent().attr('class').indexOf('viewPayments')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />','${viewPaymentURL}',700,900);
+		    	modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />','${viewPaymentURL}',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransactions')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />','${viewTransactionsURL}',700,700);
 		    }else if($(this).parent().attr('class').indexOf('balanceAdjustment')>-1){
-		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','${balanceAdjustment}',550,700);
+		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','${balanceAdjustment}',600,550);
 		    }else if($(this).parent().attr('class').indexOf('raiseOTCCharges')>-1){
 		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','${applyOTCChargeView}',550,700);
 		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){

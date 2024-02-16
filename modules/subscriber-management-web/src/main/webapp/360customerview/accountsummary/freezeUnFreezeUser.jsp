@@ -171,22 +171,18 @@ jQuery(document).ready(function() {
 							</alepo-core:div>
 							
 							<alepo-core:div class="col-md-12 pb-2 px-0" dependson="fixedFreezeFee">
-								<alepo-core:div class="row">
-									<alepo-core:div class="col-md-3 pb-2">
+								<alepo-core:div class="row px-3">
 										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FIXEDFREEZEFEE" dependson="fixedFreezeFee"/></label>
-									</alepo-core:div>
-									<alepo-core:div class="col-md-6 pb-2">
+									<alepo-core:div class="ml-8">
 										<label id="fixedFreezeFee" for="fixedFreezeFee" >${currencySymbol} ${fixedFreezeFee}</label>
 									</alepo-core:div>
 								</alepo-core:div>
 							</alepo-core:div>
 							
 							<alepo-core:div class="col-md-12 pb-2 px-0" dependson="freezeFeePerBillingCycle">
-								<alepo-core:div class="row">
-									<alepo-core:div class="col-md-3 pb-2">
+								<alepo-core:div class="row px-3">
 										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
-									</alepo-core:div>
-									<alepo-core:div class="col-md-6 pb-2">
+									<alepo-core:div class="ml-7">
 										<label id="freezeFeePerBillingCycle" for="freezeFeePerBillingCycle" >${currencySymbol} ${freezeFeePerBillingCycle}</label>
 									</alepo-core:div>
 								</alepo-core:div>
