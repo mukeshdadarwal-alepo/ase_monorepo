@@ -549,7 +549,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for resume dunning actions -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="resumeDunningURL">
-	<portlet:param name="mvcPath" /360customerview/accountsummary/resumeDunning.jsp" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/resumeDunning.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="resumeDunning" />
