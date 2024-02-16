@@ -108,6 +108,7 @@
 	
 	/* For accountsummary */
     long plidViewInvoice=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing");
+    long plidFinancialTransactions=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewFinancialStatements_WAR_billing");
 	long plidValBalanceAdjustment=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"ManualBilling_WAR_billing");
 	
 	//Scriptlet For Subscription section 
@@ -266,8 +267,7 @@
 %>
 	
 	
-<liferay-portlet:renderURL var="viewTransactionsURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewtransactions_WAR_billing")%>' 
-	portletName="viewFinancialStatements_WAR_billing">
+<liferay-portlet:renderURL var="viewTransactionsURL" windowState="pop_up" plid='<%=plidFinancialTransactions%>' portletName="viewFinancialStatements_WAR_billing">
 	<liferay-portlet:param name="mvcPath" value="/viewFinancialStatements/viewFinancialStatement_list.jsp" />
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}"/>
 	<liferay-portlet:param name="CMD" value="view"/>
