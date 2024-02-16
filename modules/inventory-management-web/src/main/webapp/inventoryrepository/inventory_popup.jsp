@@ -4,25 +4,26 @@
 
 <%
 	Log logger = LogFactoryUtil.getLog("inventory_popup_jsp");
+
 	boolean fromAddSubscriber = ParamUtil.getBoolean(request, "fromAddSubscriber",false);
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex",0);
 	String queryId="inventory_allocation.list";
 	String queryUserFilter="userIndex=0";
 	if(!fromAddSubscriber){
-	    queryId="inventory_allocation_services.list";
-	   	if(subscriberIndex>0){
-	   	 	queryUserFilter="userIndex="+subscriberIndex;	    
-	   	}
+    	queryId="inventory_allocation_services.list";
+   		if(subscriberIndex>0){
+   	 		queryUserFilter="userIndex="+subscriberIndex;	    
+   		}
 	}
-	
+
 	String inventoryTypeIndex = request.getParameter("inventoryTypeIndex");   
     logger.debug("inventoryTypeIndex : "+inventoryTypeIndex);
     
     String counter = request.getParameter("counter");
-    logger.debug("counter : "+counter); 
-	
-	String serviceOptionElementName = request.getParameter("serviceOptionElementName");
-	
+    logger.debug("counter : "+counter);
+    
+    String serviceOptionElementName = request.getParameter("serviceOptionElementName");
+    
     logger.debug("loginuserid : "+session.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
     
     String parameter=request.getParameter("parameter");   
@@ -64,6 +65,7 @@
   	templatePath1.append("modelClass="+InventoryRepository.class.getName()+"&");    
   	templatePath1.append("sColumns="+columns+"&");    
   	templatePath1.append("appFilter=inventoryRepositoryIndex:");
+  	
   	StringBuilder inputColumns = new StringBuilder();
   	inputColumns.append("InputData1%2CInputData2%2CInputData3%2CInputData4%2CInputData5%2CInputData6%2CInputData7%2CInputData8%2CInputData9%2CInputData10%2CInputData11%2CInputData12%2CInputData13%2CInputData14%2CInputData15%2CInputData16"+
   	  		"%2CInputData17%2CInputData18%2CInputData19%2CInputData20%2CInputData21%2CInputData22%2CInputData23%2CInputData24%2CInputData25%2CInputData26%2CInputData27%2CInputData28%2CInputData29%2CInputData30");
@@ -97,46 +99,43 @@
 });
 
 	function getAppFilter(formId, data)
-	{	
-		data['appFilter']="table.inventorytype.inventorytypeindex:"+<%=inventoryTypeIndex%>+
+	{	var appendFilter = "";
 		<%if(!StringUtils.isEmpty(affiliateName)) { %>
-		",table.location:"+<%=affiliateName%>
+			appendFilter = ",table.location:"+<%=affiliateName%>;
 		<%}%>;
+		data['appFilter']="table.inventorytype.inventorytypeindex:"+<%=inventoryTypeIndex%>+appendFilter;
+		data['replaceValues']="<%=queryUserFilter%>";
 	}
 	function setInventory(inventoryRespositoryIndex)
-	{
+	{	
 		var columns = '<%=columns%>'.split('%2C');
-		var path = '<%=templatePath1%>'+inventoryRespositoryIndex;
-		jQuery.getJSON( path, null, function (json) {
-			var obj = json.aaData[0];
-			for(var i = 0; i<columns.length; i++)
-			{
-				var id;
-				var columnName = columns[i];
-				var columnValue = obj[i];
-				<% 
-					Iterator<String> iterator = keyValueMap.keySet().iterator();
-					while(iterator.hasNext()) {
-					String key = iterator.next();
-				%>
-				var objMapKey = '<%=key%>';
-				var objMapValue = "<%=keyValueMap.get(key)%>";
-				if(objMapKey == columnName)
-				{
-					id = "<%=keyValueMap.get(key)%>";
-					if(columnValue != undefined && columnValue != '' && columnValue != null && columnValue.length>0)
-					{
-						jQuery('#service-renderer #'+id+"_"+<%=serviceOptionIndex%>).val(columnValue);
-						jQuery('#outputDataId<%=serviceOptionElementName%>_'+id).val(columnValue);
-					}
-				}
-				<%  } %>
-			}
-		});
-		jQuery('#alepo-serviceparameters-fm #defaultValue').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-		jQuery('#service-renderer #outputDataId<%=counter%>' ).val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-		jQuery('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-		$('#searchInventoryRepository .cancel-button').click();
+		var path = `<%=templatePath1%>` +inventoryRespositoryIndex+ `` ;
+		// TODO : Check for the need for below code
+// 		jQuery.getJSON( path, null, function (json) {
+// 			var obj = json.aaData[0];
+// 			for(var i = 0; i<columns.length; i++)
+// 			{
+// 				var id;
+// 				var columnName = columns[i];
+// 				var columnValue = obj[i];
+<%-- 				<%  --%>
+// 					Iterator<String> iterator = keyValueMap.keySet().iterator();
+// 					while(iterator.hasNext()) {
+// 					String key = iterator.next();
+<%-- 				%> --%>
+<%-- 				var objMapKey = '<%=key%>'; --%>
+<%-- 				var objMapValue = "<%=keyValueMap.get(key)%>"; --%>
+// 				if(objMapKey == columnName)
+// 				{
+<%-- 					id = "<%=keyValueMap.get(key)%>"; --%>
+<%-- 					jQuery('#service-renderer #'+id+"_"+<%=serviceOptionIndex%>).val(columnValue); --%>
+// 				}
+<%-- 				<%  } %> --%>
+// 			}
+// 		});
+		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(),'defaultValue');
+		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(), 'outputDataId<%=counter%>');
+		closePopup('listsPopup');
 	}
 	
 	function getTableData()
@@ -322,36 +321,6 @@
 		sOut += "</table>";
 		return sOut;
 	}
-	
-	
-	function sessionCallsDetails(id) 
-	{
-		var nTr = id.parentNode.parentNode;
-		if ( id.src.match('minus') )
-		{
-		    /* This row is already open - close it */
-		    id.src = "/wintersky-theme/images/ase/plus.png";
-		    oTableInventoryPopup.fnClose( nTr );
-		}
-		else
-		{
-           	/* Open this row */
-           	id.src = "/wintersky-theme/images/ase/minus.png";
-           	var aData = oTableInventoryPopup.fnGetData(nTr);
-	        var obj = new Array();
-			var tableData = getTableData();
-			var url = '<%=getInputParam%>'+aData[1];
-			jQuery.getJSON( url, null, function (json) 
-			{
-				obj = json.aaData[0];
-				for(var j = 0; j < obj.length; j++)
-				{
-					tableData = tableData.replace('undefined', obj[j]);
-				}
-				oTableInventoryPopup.fnOpen(nTr, tableData, 'details');
-			});
-		}
-	}
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableInventoryPopup" 
@@ -368,7 +337,7 @@
 				table.inventoryType.inventoryTypeIndex,
 				null"
 		searchColumns="table.inventoryitem"
-		queryId="inventory_allocation.list"
+		queryId="<%=queryId%>"
 		entityClass="<%=InventoryRepository.class.getName()%>"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		languageKeyPrefix="INVENTORY_REPOSITORY"
