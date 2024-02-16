@@ -665,9 +665,9 @@
    <%if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
 		<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 	<%}%>
-      <alepo-core:div class="row px-4 taglib-search-iterator">
+      <alepo-core:div class="row px-2 taglib-search-iterator">
       
-         <alepo-core:div class="col-md-6 pb-2">
+         <alepo-core:div class="col-sm-12 pb-2 px-4">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="USER_ID" /></label>
             	<alepo-core:div class="ml-6"><label><%=userId%></label></alepo-core:div>
@@ -681,7 +681,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-md-6 pb-2">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="TRANSACTION_TYPE" /><font color="red">*</font></label>
             </alepo-core:div>
@@ -696,7 +696,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-md-6 pb-2">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="AMOUNT" /></label>
             </alepo-core:div>
@@ -705,7 +705,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-md-6 pb-2">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="PREFERRED_CURRENCY" /></label>
             </alepo-core:div>
@@ -740,7 +740,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-md-6 pb-2">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
             <alepo-core:div class="row">
             	<label> <liferay-ui:message key="PAYMENT_MODE" /></label>
             </alepo-core:div>
@@ -757,7 +757,7 @@
 			   </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-md-6 pb-2">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
             <alepo-core:div class="row">
             	<label> <liferay-ui:message key="RECEIVER" /></label>
             </alepo-core:div>
@@ -766,7 +766,26 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-md-6 pb-2" id="exchangeRateDiv" style="display:none;">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label> <liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+				<textarea id="descchq" maxchars="500" style="height: 45px;"></textarea>
+				<textarea name="<portlet:namespace/>description" class="required" maxchars="500" style="height: 45px;" id="desc"></textarea>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+				<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" style="height: 45px;" class="required"></textarea>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-6 pb-2 px-4" id="exchangeRateDiv" style="display:none;">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="DEFAULT_CURRENCY_NAME" /></label>
 				<label for="defaultCurrencyName"></label>
@@ -781,7 +800,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-md-12 pb-2">
+         <alepo-core:div class="col-sm-12 pb-2 px-4">
             <alepo-core:div class="row">
             <%if (isAgingFeatureEnabled) { %>
 				<jsp:include page="postpayment_content.jsp"></jsp:include>
@@ -789,29 +808,10 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-md-6 pb-2">
-            <alepo-core:div class="row">
-            	<label> <liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
-            </alepo-core:div>
-            <alepo-core:div class="row">
-				<textarea id="descchq" maxchars="500"></textarea>
-				<textarea name="<portlet:namespace/>description" class="required" maxchars="500" id="desc"></textarea>
-            </alepo-core:div>
-         </alepo-core:div>
-         
-         <alepo-core:div class="col-md-6 pb-2">
-            <alepo-core:div class="row">
-            	<liferay-ui:message key="Comments" /><font color="red">*</font>
-            </alepo-core:div>
-            <alepo-core:div class="row">
-				<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-            </alepo-core:div>
-         </alepo-core:div>
-         
          <alepo-core:div id="chequeDetails"style="display: none;">
          <fieldset><legend><label><alepo-core:message key="CHEQUE_DETAILS"/></label></legend>
             <alepo-core:div class="taglib-search-iterator row px-4">
-				 <alepo-core:div class="col-md-6 pb-2">
+				 <alepo-core:div class="col-sm-6 pb-2 px-4">
 				 	<alepo-core:div class="row">
 				 		 <label><liferay-ui:message key="REAL_BANK_NAME" /><font color="red">*</font></label>
 				 	</alepo-core:div>
@@ -820,7 +820,7 @@
 				 	</alepo-core:div>
 				 </alepo-core:div>
 				 
-				 <alepo-core:div class="col-md-6 pb-2">
+				 <alepo-core:div class="col-sm-6 pb-2 px-4">
 				 	<alepo-core:div class="row">
 				 		 <label><liferay-ui:message key="CHEQUE_NUMBER" /><font color="red">*</font></label>
 				 	</alepo-core:div>
@@ -829,7 +829,7 @@
 				 	</alepo-core:div>
 				 </alepo-core:div>
 				 
-				 <alepo-core:div class="col-md-6 pb-2">
+				 <alepo-core:div class="col-sm-6 pb-2 px-4">
 				 	<alepo-core:div class="row">
 				 		 <label><liferay-ui:message key="CHEQUE_DATE" /><font color="red">*</font></label>
 				 	</alepo-core:div>
