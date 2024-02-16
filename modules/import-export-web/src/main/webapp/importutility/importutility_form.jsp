@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp" %>
+<jsp:directive.page import="org.json.JSONObject"/>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <script type="text/javascript" language="javascript" src="/o/import-export/js/formatting.js"></script>
 <%
@@ -18,7 +19,14 @@
 	PortletURL renderURL3 = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
   	renderURL3.setWindowState(LiferayWindowState.POP_UP);
   	renderURL3.setParameter("mvcPath","/importutility/importutility_status.jsp");
-   	renderURL3.setParameter("CMD", "edit"); 	  
+   	renderURL3.setParameter("CMD", "edit");
+    
+    Map<String, String> postimportOperations = ConfUtil.getInstance().getKeyValues("PostImportOperations", "");
+    JSONObject jsonPostimportOperations = new JSONObject();
+    for (Map.Entry<String, String> entry : postimportOperations.entrySet()) {
+        jsonPostimportOperations.put(entry.getKey(), entry.getValue());
+    }
+    String jsonStringPostimportOperations = jsonPostimportOperations.toString();  
  %>
 <script type="text/javascript">
    jQuery(document).ready(function() {
@@ -44,6 +52,28 @@
 		displayPage('<%=renderURL3%>&fromimport=true&recId='+entityData.BatchImportLogIndex, 'importStatusDiv', 'viewStatusDummy','uploadContentsDiv');
    }
    function viewStatusDummy(data){}
+
+   var postimportOperations = JSON.parse('<%= jsonStringPostimportOperations %>');
+
+    function updatePostImportOperation() {
+      var commandNameSelect = document
+          .querySelector('[name="<portlet:namespace/>commandName"]');
+      var postImportOperationSelect = document
+          .getElementById('postImportOperation');
+
+      postImportOperationSelect.innerHTML = '<option value=""><liferay-ui:message key="None"/></option>';
+
+      var selectedCommand = commandNameSelect.value;
+      var relatedValue = postimportOperations[selectedCommand];
+      if (relatedValue) {
+        postImportOperationSelect.innerHTML = '';
+        var optionElement = document.createElement('option');
+        optionElement.value = relatedValue;
+        optionElement.textContent = relatedValue;
+        optionElement.selected = true;
+        postImportOperationSelect.appendChild(optionElement);
+      }
+    }
 </script>
 
 <div class="card uploadContentsDiv">
@@ -55,7 +85,7 @@
               <label><liferay-ui:message key="COMMAND_NAME"/> <font color="red">*</font></label>
             </div>
             <div class="col-md-3">
-              <select name="<portlet:namespace/>commandName" class="required" >
+              <select name="<portlet:namespace/>commandName" class="required" onchange="updatePostImportOperation()">
                 <option value=""><liferay-ui:message key="SELECT"/></option>
                 <% 
                 if(importOperations!=null){
@@ -88,6 +118,16 @@
                  <option value="20">20</option>
                  <option value="30">30</option>
               </select>
+            </div>
+          </div>
+          <div class="row px-4 pb-2" style="display: none;">
+            <div class="col-md-3">
+              <label><liferay-ui:message key="POST_IMPORT_OPERATIONS"/></label>
+            </div>
+            <div class="col-md-3">
+              <select name="<portlet:namespace/>postImportOperation" id="postImportOperation">
+                <option value=""><liferay-ui:message key="None"/></option>
+            </select>
             </div>
           </div>
           <div class="row px-4 pb-2 uploadProgressDiv" style="display:none">

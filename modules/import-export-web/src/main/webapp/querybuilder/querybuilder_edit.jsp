@@ -5,6 +5,7 @@
 <%@page import="com.liferay.portal.kernel.log.Log"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
 <%@page import="java.util.Date"%>
+<%@page import="com.alepo.aaa.ems.services.service.*"%>
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
 <%
@@ -37,7 +38,6 @@ exportUrl.setParameter("mvcPath", "/querybuilder/querybuilder_edit.jsp");
 
 cleanResourceURL.setParameter("downloadRequest", "downloadRequest");
 cleanResourceURL.setParameter("fileName", "FILE_NAME");
-
 %>
 <%!
 String getDisplay(String name){
@@ -60,8 +60,23 @@ var updateURL = "<%=updateURL%>";
 jQuery(document).ready(function() {
 
 	makeAjaxSubmit('alepo-eportTemplate-updatefm', false, true);
+
+	checkQueryTypeAndToggleFieldset();
+	$("input[name='<portlet:namespace/>queryType']").change(function(){
+		checkQueryTypeAndToggleFieldset();
+	});
 });
 
+function checkQueryTypeAndToggleFieldset() {
+	var queryType = $("input[name='<portlet:namespace/>queryType']:checked").val();
+	if(queryType == "0") {
+		$("#handleBuildQuery").show();
+		$("#handleCustomQuery").hide();
+	} else {
+		$("#handleCustomQuery").show();
+		$("#handleBuildQuery").hide();
+	}
+}
 
 function changeUrlToExport(){
 	$("#alepo-eportTemplate-updatefm").attr("action","<%=exportUrl%>");
@@ -85,7 +100,7 @@ function changeUrlToExport(){
 			$('#downloadcontainer').hide();
 		}
 	}
- 		
+
 </script>
 	<%
 		String userId = "";
@@ -138,30 +153,92 @@ function changeUrlToExport(){
 				<input type="hidden" name="<portlet:namespace/>lastUpdatedOn" readonly="readonly" value="<%=currDate%>" />
 			</div>
 		</div>
-		<div class="col-sm-6 pb-2" <%=getDisplay("selectedFields")%>>
+		<div class="col-md-6 pb-2" <%=getDisplay("outputFormat")%>>
 			<div class="row">
-				<label><liferay-ui:message key="SELECTED_FIELDS"/><%=getRequiredFont("selectedFields")%></label>
-			</div>
-			<div class="row">
-				<textarea name="<portlet:namespace/>selectedFields" style="width: 92%;height:100px;" id="selectedFields" class="<%=getRequiredClass("selectedFields")%>" <%=getDisabled("selectedFields")%> ><%=exportTemplate.getSelectedFields()%></textarea>
-			</div>
-		</div>
-		<div class="col-sm-6 pb-2" <%=getDisplay("tplTables")%>>
-			<div class="row">
-				<label><liferay-ui:message key="TPL_TABLES" /></label>
-			</div>
-			<div class="row">
-				<textarea name="<portlet:namespace/>tplTables"  id="tplTables" style="height:100px;" class="<%=getRequiredClass("tplTables")%>" <%=getDisabled("tplTables")%> ><%=exportTemplate.getTplTables()%></textarea>
+				<label><liferay-ui:message key="OUTPUT_FORMAT"/></label>
+				<%
+				int outputFormatValue = exportTemplate.getOutputFormat();
+				%>
+				<input type="radio" name="<portlet:namespace/>outputFormat" value="0" <%=outputFormatValue == 0?"checked":"" %> /> .csv&nbsp;
+				<input type="radio" name="<portlet:namespace/>outputFormat" value="1" <%=outputFormatValue == 1?"checked":"" %> /> .txt	
 			</div>
 		</div>
-		<div class="col-sm-12 pb-2" <%=getDisplay("whereClause")%> >
+		<div class="col-md-6 pb-2" <%=getDisplay("queryType")%>>
 			<div class="row">
-				<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
-			</div>
-			<div class="row">
-				<textarea class="txtarea_fullpage" name="<portlet:namespace/>whereClause"  id="whereClause" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=exportTemplate.getWhereClause()%></textarea>
+				<label><liferay-ui:message key="QUERY_TYPE"/></label>
+				<%
+				int queryTypeValue = exportTemplate.getQueryType();
+				%>
+				<input type="radio" name="<portlet:namespace/>queryType" value="0" <%=queryTypeValue == 0?"checked":"" %>   /> Build Query&nbsp;
+				<input type="radio" name="<portlet:namespace/>queryType" value="1" <%=queryTypeValue == 1?"checked":"" %>  /> Custom Query	
 			</div>
 		</div>
+		<fieldset style="width: 96%" id="handleBuildQuery">
+			<div class="row">
+				<div class="col-sm-6 pb-2" <%=getDisplay("selectedFields")%>>
+					<div class="row">
+						<label><liferay-ui:message key="SELECTED_FIELDS"/><%=getRequiredFont("selectedFields")%></label>
+					</div>
+					<div class="row">
+						<textarea name="<portlet:namespace/>selectedFields" style="width: 92%;height:100px;" id="selectedFields" class="<%=getRequiredClass("selectedFields")%>" <%=getDisabled("selectedFields")%> ><%=exportTemplate.getSelectedFields()%></textarea>
+					</div>
+				</div>
+				<div class="col-sm-6 pb-2" <%=getDisplay("tplTables")%>>
+					<div class="row">
+						<label><liferay-ui:message key="TPL_TABLES" /></label>
+					</div>
+					<div class="row">
+						<textarea name="<portlet:namespace/>tplTables"  id="tplTables" style="height:100px;" class="<%=getRequiredClass("tplTables")%>" <%=getDisabled("tplTables")%> ><%=exportTemplate.getTplTables()%></textarea>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-12 pb-2" <%=getDisplay("whereClause")%> >
+				<div class="row">
+					<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
+				</div>
+				<div class="row">
+					<textarea class="txtarea_fullpage" name="<portlet:namespace/>whereClause"  id="whereClause" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=exportTemplate.getWhereClause()%></textarea>
+				</div>
+			</div>	
+		</fieldset>
+		<fieldset style="width: 96%" id="handleCustomQuery">
+			<div class="col-md-6 pb-2" <%=getDisplay("entityName")%>>
+				<div class="row">
+					<label><liferay-ui:message key="ENTITY_NAME"/></label>
+				</div>
+				<div class="row">
+					<Select name="<portlet:namespace/>entityName"
+						class="<%=getRequiredClass("entityName")%>"
+						<%=getDisabled("entityName")%>>
+						<option value="">None</option>
+					</Select>
+				</div>
+			</div>
+			<div class="col-md-6 pb-2" <%=getDisplay("queryId")%>>
+				<div class="row">
+					<label><liferay-ui:message key="QUERY_ID"/></label>
+				</div>
+				<div class="row">
+					<Select name="<portlet:namespace/>queryId"
+						class="<%=getRequiredClass("queryId")%>"
+						<%=getDisabled("queryId")%>>
+						<option value="">None</option>
+						<%
+							DynamicQuery query = DynamicQueryFactoryUtil.forClass(SqlQuery.class).add(PropertyFactoryUtil.forName("exportEnabled").eq(true));
+							List<SqlQuery> sqlQueryList = SqlQueryLocalServiceUtil.dynamicQuery(query);
+					
+							for (Object obj : sqlQueryList)
+							{
+								SqlQuery sqlQueryObj = (SqlQuery) obj;
+						%>
+						<option value="<%=sqlQueryObj.getQueryid()%>" <%= (sqlQueryObj.getQueryid().equalsIgnoreCase(exportTemplate.getQueryId()))?"selected":""%> ><%=sqlQueryObj.getQueryid()%></option>					
+						<%
+							}
+						%>
+					</Select>
+				</div>
+			</div>
+		</fieldset>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
 		<input id="export-button" onclick="changeUrlToExport()" type="submit" value="<liferay-ui:message key="EXPORT" />" />

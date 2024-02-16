@@ -4,6 +4,11 @@
 <%@page import="com.alepo.se.batchjob.model.ExportTemplate"%>
 <%@page import="com.alepo.se.workflow.utils.AjaxHelper"%>
 <%@page import="java.util.Date"%>
+<%@page import="com.alepo.aaa.ems.services.service.*"%>
+<%@page import="org.json.JSONObject"%>
+<%@page import="org.json.JSONArray"%>
+<%@page import="java.util.Iterator"%>
+
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/multiselect.jsp" %>
 
@@ -52,6 +57,10 @@
 	PortletURL cancelUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	cancelUrl.setParameter("mvcPath","/querybuilder/querybuilder_view.jsp");
 	cancelUrl.setParameter("CMD", "view");
+
+	String jsonString = "{ \"Groups\": [ \"Add/Update Group\", \"Delete Groups\" ], \"Speedmaps\": [ \"Add/Update Speedmap\", \"Delete Speedmaps\" ], \"GroupsNetworkService\": [ \"Add GroupsNetworkService\", \"Update GroupsNetworkService\", \"Delete GroupsNetworkService\" ], \"NAS\": [ \"Add/Update NAS\", \"Delete NAS\" ], \"Proxy Targets\": [ \"Add/Update ProxyTargets\", \"Delete ProxyTargets\" ], \"IP Pools\": [ \"Add/Update IpPool\", \"Delete IpPool\" ], \"AAA Servers\": [ \"Add/Update AAAServers\", \"Delete AAAServers\" ], \"GroupsTimeOfDay\": [ \"Add/Update GroupsTimeOfDay\", \"Delete GroupsTimeOfDay\" ], \"Users\": [ \"Add/Update Users\", \"Delete Users\" ] }";
+	JSONObject jsonObj = new JSONObject(jsonString);
+	Iterator<String> keys = jsonObj.keys();
 %>
 
 <%@page import="com.alepo.se.batchjob.importutil.TemplateContentGenerator"%>
@@ -96,6 +105,19 @@ jQuery(document).ready(function() {
 		}
 		
 	});
+
+	$("select[name='<portlet:namespace/>queryId']").change(function() {
+            var selectedQuery = $(this).val();
+
+            if(selectedQuery) {
+                $("#save-button").removeAttr("disabled");
+            } else {
+                $("#save-button").attr("disabled", "disabled");
+            }
+        });
+
+    $("select[name='<portlet:namespace/>queryId']").trigger('change');
+
 	$('#tSelect').change(function(){
 		if($(this).val()=="-1"){
 			$("#templateName").val("");
@@ -172,6 +194,13 @@ jQuery(document).ready(function() {
 	$("#export-button").click(function(){
 		$("#alepo-managetemplates-form").attr("action",actionUrl);
 	});
+	document.getElementById('radioButtonWithCondition').addEventListener('change', toggleQueryFieldset);
+    document.getElementById('radioButtonAlwaysSend').addEventListener('change', toggleQueryFieldset);
+	toggleQueryFieldset();
+
+	jQuery("select[name='<portlet:namespace/>entityName']").change(function() {
+        updateQueryIdOptions(jQuery(this).val());
+    });
 });
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-managetemplates-form', false, true);
@@ -340,7 +369,7 @@ function onSuccessExecute(data){
 		$('.response').remove();
 		var formId = '#alepo-managetemplates-form';
 		$(':password, :file', formId).val('');
-		$(':input', formId).removeAttr('checked');
+		// $(':input', formId).removeAttr('checked');
 		$("select", formId).each(function() {
 				$(this).val($("#" + $(this).attr("id") + " option:first").val());
 			});
@@ -382,6 +411,37 @@ function onSuccessExecute(data){
 			return "<> null";
 		}
 	}
+
+	function toggleQueryFieldset() {
+		var radioButtonWithCondition = document.getElementById('radioButtonWithCondition').checked;
+		var buildQueryFieldset = document.getElementById('handleBuildQuery');
+		var customQueryFieldset = document.getElementById('handleCustomQuery');
+
+		if (radioButtonWithCondition) {
+			buildQueryFieldset.style.display = 'none';
+			customQueryFieldset.style.display = '';
+		} else {
+			buildQueryFieldset.style.display = '';
+			customQueryFieldset.style.display = 'none';
+		}
+	}
+
+	function updateQueryIdOptions(selectedEntity) {
+		var jsonString = '<%=jsonString%>';
+		var jsonObj = JSON.parse(jsonString);
+		
+		var queryIdDropdown = jQuery("select[name='<portlet:namespace/>queryId']");
+		
+		queryIdDropdown.empty();
+		
+		queryIdDropdown.append(jQuery('<option></option>').val('').text('None'));
+		
+		if (jsonObj.hasOwnProperty(selectedEntity)) {
+			jsonObj[selectedEntity].forEach(function(query) {
+				queryIdDropdown.append(jQuery('<option></option>').val(query).text(query));
+			});
+		}
+	}
 </script>
 
 <div class="card">
@@ -415,173 +475,225 @@ function onSuccessExecute(data){
 					<textarea name="templateDescription" id="templateDescription" class="required"> </textarea>
 				</div>
 			</div>
-			<div class="col-md-3 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="LIST_OF_TABLES"/></label>
+			<div class="col-md-6 pb-2">
+                <div class="row">
+                    <label><liferay-ui:message key="CHOOSE_OUTPUT_FORMAT"/></label>               
+                    <input type="radio" name="<portlet:namespace/>outputFormat" value="0" checked="checked"/> csv&nbsp;
+                    <input type="radio" name="<portlet:namespace/>outputFormat" value="1" /> txt
+                </div>
+            </div>
+            <div class="col-md-6 pb-2">
+                <div class="row">
+                    <label><liferay-ui:message key="CHOOSE_QUERY_TYPE"/></label>
+                    <input type="radio" name="<portlet:namespace/>queryType" id="radioButtonAlwaysSend" value="0" checked="checked"/> Build query&nbsp;
+                    <input type="radio" name="<portlet:namespace/>queryType" id="radioButtonWithCondition" value="1" /> Custom query
+                </div>
+            </div>
+			<fieldset style="width: 96%" id="handleBuildQuery">
+				<legend><liferay-ui:message key="BUILD_QUERY"/></legend>
+					<div id="showQueryBuilder" class="row px-4">	
+						<div class="col-md-3 pb-2">
+							<div class="row">
+								<label><liferay-ui:message key="LIST_OF_TABLES"/></label>
+							</div>
+							<div class="row">
+								<select id="table-list" name="<portlet:namespace/>tplTables" size="8" style="width: 265px;height: 150px;" multiple="multiple">
+							<option value="">Select Table</option>
+							<%
+								for (Iterator iterator = tableName.iterator(); iterator.hasNext();)
+								{
+									String tableNameValue = (String) iterator.next();
+							%>
+								<option value="<%=tableNameValue%>"><%=tableNameValue%></option>
+							<%
+								}
+							%>
+							</select>
+							</div>
+						</div>	
+						<div class="col-md-3 pb-2">
+							<div class="row">
+								<label><liferay-ui:message key="LIST_OF_FIELDS"/></label>
+							</div>
+							<div class="row">
+								<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 265px;height: 150px;" multiple="multiple">
+							</select>
+							</div>
+						</div>
+						<div class="col-md-2 pb-2">
+							<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><br/><br/>
+							<input type="button" value="&nbsp;&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&gt;&gt;&nbsp;" class="btn btn-outline-secondary" id="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><br/>
+							<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn btn-outline-secondary" id="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList">
+						</div>
+						<div class="col-md-3 pb-2 pr-0">
+							<div class="row">
+								<b><liferay-ui:message key="SELECTED_FIELDS"/></b>
+							</div>
+							<div class="row">
+								<select id="selectedFields" name="<portlet:namespace/>selectedFields" size="8" style="width: 265px;height: 150px;" multiple="multiple">
+								</select>
+							</div>
+						</div>
+						<div class="col-md-1 px-0">
+								<br/>
+								<br/>
+								<br/>
+								<i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>selectedFields"></i>
+								<br/>
+								<br/>
+								<i class="btn-down fa-regular fa-circle-down iconssize" to="<portlet:namespace/>selectedFields"></i>
+							</div>
+						<div class="col-md-12 pb-2">
+							<div class="row">
+								<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
+							</div>
+							<div class="row">
+								<textarea name="<portlet:namespace/>whereClause" id="whereclause" style="width: 100%; height: 65px;" >1=1</textarea>
+							</div>
+						</div>
+						<div class="col-md-12 pb-2 px-0">
+							<input type="button" class="btn btn-outline-secondary" id="and" value=<liferay-ui:message key="AND" /> name="and"/>
+							<input type="button" class="btn btn-outline-secondary" id="or" value=<liferay-ui:message key="OR" /> name="or"/>
+							<input type="button" class="btn btn-outline-secondary" id="openbrace" value="(" name="openbrace"/>
+							<input type="button" class="btn btn-outline-secondary" id="closebrace" value=")" name="closebrace"/>
+							<input type="button" class="reset-button btn btn-outline-secondary" id="clear" value=<liferay-ui:message key="CLEAR" /> name="clear"/>
+						</div>
+						<div class="col-md-12 pb-2 px-0"  id="showColumns" style="display: none;">
+							<div class="row">
+							<div class="col-md-3">
+								<select name="<portlet:namespace/>leftColumnList" id="leftColumnList">
+								<option></option>
+								</select>
+							</div>
+							<div class="col-md-3">
+								<select name="<portlet:namespace/>columnConditon" id="columnConditon" disabled="disabled">
+								<option value="" SELECTED="selected">
+									Choose Condition
+								</option>
+								<option value="like">
+									Contains
+								</option>
+								<option value="lessthan">
+									Less Than
+								</option>
+								<option value="lessthanequal">
+									Less Than Equal
+								</option>
+								<option value="equals">
+									Equals
+								</option>
+								<option value="notequals">
+									Not Equals
+								</option>
+								<option value="greaterthan">
+									Greater Than
+								</option>
+								<option value="greaterthanequal">
+									Greater Than Equal
+								</option>
+								<option value="isnull">
+									Is Null
+								</option>
+								<option value="isnotnull">
+									Is not Null
+								</option>
+							</select>
+							</div>
+							<div class="col-md-3">
+								<select name="<portlet:namespace/>rightColumnList" id="rightColumnList">
+								<option></option>
+							</select>
+							</div>
+							<div class="col-md-3">
+								<input type="button" id="addColumnsToClause" class="btn btn-outline-secondary" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
+							</div>
+							</div>
+						</div>
+						<div class="col-md-12 pb-2 px-0">
+							<div class="row">
+							<div class="col-md-3">
+								<select name="<portlet:namespace/>columnList" id="columnList">
+									<option></option>
+								</select>
+							</div>
+							<div class="col-md-3">
+								<select name="<portlet:namespace/>conditon" id="condition" disabled="disabled">
+								<option value="" SELECTED="selected">
+									Choose Condition
+								</option>
+								<option value="like">
+									Contains
+								</option>
+								<option value="lessthan">
+									Less Than
+								</option>
+								<option value="lessthanequal">
+									Less Than Equal
+								</option>
+								<option value="equals">
+									Equals
+								</option>
+								<option value="notequals">
+									Not Equals
+								</option>
+								<option value="greaterthan">
+									Greater Than
+								</option>
+								<option value="greaterthanequal">
+									Greater Than Equal
+								</option>
+								<option value="isnull">
+									Is Null
+								</option>
+								<option value="isnotnull">
+									Is not Null
+								</option>
+							</select>
+							</div>
+							<div class="col-md-3">
+								<input type="text" id="value" name="<portlet:namespace/>value" disabled="disabled"/>
+							</div>
+							<div class="col-md-3">
+								<input type="button" class="btn btn-outline-secondary" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
+							</div>
+							</div>
+						</div>
+					</div>
+			</fieldset>
+		</div>	
+		<fieldset style="width: 96%" id="handleCustomQuery">
+			<legend><liferay-ui:message key="CUSTOM_QUERY"/></legend>
+			<div class="row"  style="padding-left: 10px;">
+				<div class="col-md-6 pb-2">
+					<div class="row" >
+						<label><liferay-ui:message key="ENTITY_NAME"/><font style="color:red">*</font></label>
+					</div>
+					<div class="row">
+						<Select name="<portlet:namespace/>entityName" onChange="updateQueryIdOptions(this.value)">
+							<option value="">None</option>
+							<%
+								while(keys.hasNext()) {
+									String key = keys.next();
+							%>
+							<option value="<%=key%>"><%=key%></option>
+							<%
+								}
+							%>
+						</Select>
+					</div>
 				</div>
-				<div class="row">
-					<select id="table-list" name="<portlet:namespace/>tplTables" size="8" style="width: 265px;height: 150px;" multiple="multiple">
-				<option value="">Select Table</option>
-				<%
-					for (Iterator iterator = tableName.iterator(); iterator.hasNext();)
-		            {
-		                String tableNameValue = (String) iterator.next();
-		        %>
-		        	<option value="<%=tableNameValue%>"><%=tableNameValue%></option>
-		        <%
-		            }
-				 %>
-				 </select>
+				<div class="col-md-6 pb-2">
+					<div class="row">
+						<label><liferay-ui:message key="SELECT_QUERY"/><font style="color:red">*</font></label>
+					</div>
+					<div class="row">
+						<Select name="<portlet:namespace/>queryId">
+							<option value="">None</option>
+						</Select>
+					</div>
 				</div>
-			</div>
-			<div class="col-md-3 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="LIST_OF_FIELDS"/></label>
-				</div>
-				<div class="row">
-					<select id="fieldList" name="<portlet:namespace/>fieldList" size="8" style="width: 265px;height: 150px;" multiple="multiple">
-				 </select>
-				</div>
-			</div>
-			<div class="col-md-2 pb-2">
-				<input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/><br/><br/>
-				<input type="button" value="&nbsp;&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&gt;&gt;&nbsp;" class="btn btn-outline-secondary" id="btn-add" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList"><br/><br/>
-				<input type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn btn-outline-secondary" id="btn-remove" to="<portlet:namespace/>selectedFields" from="<portlet:namespace/>fieldList">
-			</div>
-			<div class="col-md-3 pb-2 pr-0">
-				<div class="row">
-					<b><liferay-ui:message key="SELECTED_FIELDS"/></b>
-				</div>
-				<div class="row">
-					<select id="selectedFields" name="<portlet:namespace/>selectedFields" size="8" style="width: 265px;height: 150px;" multiple="multiple">
-					</select>
-				</div>
-			</div>
-			<div class="col-md-1 px-0">
-					<br/>
-					<br/>
-					<br/>
-					<i class="btn-up fa-regular fa-circle-up iconssize" to="<portlet:namespace/>selectedFields"></i>
-					<br/>
-					<br/>
-					<i class="btn-down fa-regular fa-circle-down iconssize" to="<portlet:namespace/>selectedFields"></i>
-				</div>
-			<div class="col-md-12 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
-				</div>
-				<div class="row">
-					<textarea name="<portlet:namespace/>whereClause" id="whereclause" style="width: 100%; height: 65px;" >1=1</textarea>
-				</div>
-			</div>
-			<div class="col-md-12 pb-2 px-0">
-				<input type="button" class="btn btn-outline-secondary" id="and" value=<liferay-ui:message key="AND" /> name="and"/>
-				<input type="button" class="btn btn-outline-secondary" id="or" value=<liferay-ui:message key="OR" /> name="or"/>
-				<input type="button" class="btn btn-outline-secondary" id="openbrace" value="(" name="openbrace"/>
-				<input type="button" class="btn btn-outline-secondary" id="closebrace" value=")" name="closebrace"/>
-				<input type="button" class="reset-button btn btn-outline-secondary" id="clear" value=<liferay-ui:message key="CLEAR" /> name="clear"/>
-			</div>
-			<div class="col-md-12 pb-2 px-0"  id="showColumns" style="display: none;">
-				<div class="row">
-				<div class="col-md-3">
-					<select name="<portlet:namespace/>leftColumnList" id="leftColumnList">
-					<option></option>
-					</select>
-				</div>
-				<div class="col-md-3">
-					<select name="<portlet:namespace/>columnConditon" id="columnConditon" disabled="disabled">
-					<option value="" SELECTED="selected">
-						Choose Condition
-					</option>
-					<option value="like">
-						Contains
-					</option>
-					<option value="lessthan">
-						Less Than
-					</option>
-					<option value="lessthanequal">
-						Less Than Equal
-					</option>
-					<option value="equals">
-						Equals
-					</option>
-					<option value="notequals">
-						Not Equals
-					</option>
-					<option value="greaterthan">
-						Greater Than
-					</option>
-					<option value="greaterthanequal">
-						Greater Than Equal
-					</option>
-					<option value="isnull">
-						Is Null
-					</option>
-					<option value="isnotnull">
-						Is not Null
-					</option>
-				</select>
-				</div>
-				<div class="col-md-3">
-					<select name="<portlet:namespace/>rightColumnList" id="rightColumnList">
-					<option></option>
-				</select>
-				</div>
-				<div class="col-md-3">
-					<input type="button" id="addColumnsToClause" class="btn btn-outline-secondary" value=<liferay-ui:message key="ADD" /> name="addColumnsToClause"/>
-				</div>
-				</div>
-			</div>
-			<div class="col-md-12 pb-2 px-0">
-				<div class="row">
-				<div class="col-md-3">
-					<select name="<portlet:namespace/>columnList" id="columnList">
-						<option></option>
-					</select>
-				</div>
-				<div class="col-md-3">
-					<select name="<portlet:namespace/>conditon" id="condition" disabled="disabled">
-					<option value="" SELECTED="selected">
-						Choose Condition
-					</option>
-					<option value="like">
-						Contains
-					</option>
-					<option value="lessthan">
-						Less Than
-					</option>
-					<option value="lessthanequal">
-						Less Than Equal
-					</option>
-					<option value="equals">
-						Equals
-					</option>
-					<option value="notequals">
-						Not Equals
-					</option>
-					<option value="greaterthan">
-						Greater Than
-					</option>
-					<option value="greaterthanequal">
-						Greater Than Equal
-					</option>
-					<option value="isnull">
-						Is Null
-					</option>
-					<option value="isnotnull">
-						Is not Null
-					</option>
-				</select>
-				</div>
-				<div class="col-md-3">
-					<input type="text" id="value" name="<portlet:namespace/>value" disabled="disabled"/>
-				</div>
-				<div class="col-md-3">
-					<input type="button" class="btn btn-outline-secondary" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
-				</div>
-				</div>
-			</div>
-		</div>
+			</div>	
+		</fieldset>	
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4 pb-4">
 		<input type="submit" id="save-button" value="<liferay-ui:message key="SAVE" />" />
