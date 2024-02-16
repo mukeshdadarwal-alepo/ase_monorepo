@@ -1,7 +1,10 @@
 package com.alepo.se.crm.provisioning.custom.model;
 
+import java.util.HashMap;
+import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
+import java.util.Map;
 
 
 public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
@@ -11,6 +14,7 @@ public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
      * 
      */
     private static final long serialVersionUID = 1L;
+
 
     @Override
     public boolean add(ProvisioningCommandVO provisioningItem)
@@ -34,8 +38,37 @@ public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
         boolean isAdded = false;
         if (!super.contains(provisioningItem))
         {
-            isAdded = super.add(provisioningItem);
+            if (validateProvisioningList(provisioningItem))
+            {
+                isAdded = super.add(provisioningItem);
+            }
         }
         return isAdded;
+    }
+
+
+    public boolean validateProvisioningList(ProvisioningCommandVO provisioningItem)
+    {
+        Map<String, String> provListMap = provisioningItem.getProvisioningParameterMap();
+        Map<String, String> baseParameterMap = new HashMap<>();
+        baseParameterMap.putAll(provListMap);
+        Iterator<ProvisioningCommandVO> iterator = super.iterator();
+        while (iterator.hasNext())
+        {
+            ProvisioningCommandVO itemInSuper = iterator.next();
+            HashMap<String, String> mapInSuper = new HashMap<>(itemInSuper.getProvisioningParameterMap());
+            // Create filtered versions of the maps for comparison
+            Map<String, String> filteredBaseMap = new HashMap<>(baseParameterMap);
+            Map<String, String> filteredSuperMap = new HashMap<>(mapInSuper);
+            // Remove serviceState and oldServiceTransactionIndex from comparison
+            filteredBaseMap.keySet().removeIf(key -> key.equalsIgnoreCase("serviceState") || key.equalsIgnoreCase("oldServiceTransactionIndex"));
+            filteredSuperMap.keySet().removeIf(key -> key.equalsIgnoreCase("serviceState") || key.equalsIgnoreCase("oldServiceTransactionIndex"));
+            if (filteredBaseMap.equals(filteredSuperMap))
+            {
+                itemInSuper.setProvisioningParameterMap(provisioningItem.getProvisioningParameterMap());
+                return false;
+            }
+        }
+        return true;
     }
 }
