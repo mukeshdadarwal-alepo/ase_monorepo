@@ -240,7 +240,7 @@
 		    }else if($(this).parent().attr('class').indexOf('viewPayments')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />','${viewPaymentURL}',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransactions')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />','${viewTransactionsURL}',700,700);
+		    	modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />','${viewTransactionsURL}',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('balanceAdjustment')>-1){
 		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','${balanceAdjustment}',600,550);
 		    }else if($(this).parent().attr('class').indexOf('raiseOTCCharges')>-1){
