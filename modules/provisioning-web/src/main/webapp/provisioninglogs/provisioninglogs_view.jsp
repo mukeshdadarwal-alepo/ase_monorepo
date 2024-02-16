@@ -197,7 +197,7 @@
 		table.ProvisioningLogs.command,
 		table.ProvisioningLogs.errorMessage,
 		table.ProvisioningLogs.retryCount,
-		table.ProvisioningLogs.dateOfProvisioning,
+		[d]table.ProvisioningLogs.dateOfProvisioning,
 		[d]table.ProvisioningLogs.lastProvisionedDate,
 		table.ProvisioningLogs.errorCode,
 		table.ProvisioningLogs.commandName,
