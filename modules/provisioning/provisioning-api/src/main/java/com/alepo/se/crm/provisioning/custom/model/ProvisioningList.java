@@ -65,6 +65,8 @@ public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
             filteredSuperMap.keySet().removeIf(key -> key.equalsIgnoreCase("serviceState") || key.equalsIgnoreCase("oldServiceTransactionIndex"));
             if (filteredBaseMap.equals(filteredSuperMap))
             {
+                // if duplicate request found then overriding list with new provisioning
+                // list object
                 itemInSuper.setProvisioningParameterMap(provisioningItem.getProvisioningParameterMap());
                 return false;
             }
