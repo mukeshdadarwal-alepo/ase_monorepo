@@ -341,6 +341,10 @@
 			 }
 		 }
 	}
+	
+	function setDefaultValue(value,eleID){
+		jQuery('#'+eleID).val(value);
+	}
 </script>
 <%
 PortletURL postPaymentURL= PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagementweb", plidVal ,PortletRequest.RENDER_PHASE);
