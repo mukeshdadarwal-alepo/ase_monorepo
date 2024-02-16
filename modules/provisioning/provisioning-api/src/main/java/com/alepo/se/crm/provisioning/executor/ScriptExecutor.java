@@ -141,11 +141,15 @@ public class ScriptExecutor
                 ? String.valueOf(soapResponse.getKeyparamMap().get("jobName"))
                 : StringPool.BLANK;
         boolean deleteLogOnSuccess = GetterUtil.getBoolean(provisionConfMap.get("deleteLogOnSuccess"), false);
-        if (statusCode == 0 && deleteLogOnSuccess)
+        if (statusCode == 0)
         {
             // In case of success no need to keep log
-            ProvisioningLogsLocalServiceUtil.deleteProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
-                    provisioningCommandVO.getDateOfProvisioning().getTime());
+            if (deleteLogOnSuccess)
+            {
+                ProvisioningLogsLocalServiceUtil.deleteProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex(),
+                        provisioningCommandVO.getDateOfProvisioning().getTime());
+            }
+            ProvisioningUtil.updateProvisioningLog(provisioningCommandVO, statusCode, statusMessage, jobName, this.currentDate);
         }
         else
         {
