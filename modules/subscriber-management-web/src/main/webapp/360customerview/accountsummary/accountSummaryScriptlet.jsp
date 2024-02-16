@@ -494,7 +494,6 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Generic Url; CMD appended to it to achieve specific functionality -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="openPageUrl">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 	<portlet:param name="recId" value="${param.recId}" />
 	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
 </liferay-portlet:renderURL>
@@ -524,7 +523,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for approve account -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="approveAccountURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/approveAccount.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="approveAccount" />
@@ -532,7 +531,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for approve account -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="approvePaymentPendingURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/approvePaymentPending.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="approvePaymentPending" />
@@ -540,7 +539,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for revoke/suspend dunning actions -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="revokeSuspendDunningURL">
-	<portlet:param name="mvcPath" value="/360customerview/accountsummary/revokeSuspendDunning.jsp" />
+	<portlet:param name="mvcPath" value="/ase/dunningAction" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="revokeSuspendDunning" />
@@ -550,7 +549,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for resume dunning actions -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="resumeDunningURL">
-	<portlet:param name="mvcPath" value="/360customerview/accountsummary/resumeDunning.jsp" />
+	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="resumeDunning" />
@@ -558,7 +557,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for remove customer from dunning -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="removeDunningURL">
-	<portlet:param name="mvcPath" value="/360customerview/accountsummary/removeDunning.jsp" />
+	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="removeDunning" />
@@ -609,14 +608,12 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	function approveAccountPopUp()
 	{
 		var approveAccountURL = "${approveAccountURL}";
-		modalPopup("Approve Account", approveAccountURL);
+		modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', approveAccountURL, '500', '300');
 	}
 	function approvePaymentPendingPopUp()
 	{
-		console.log("approvePaymentPendingPopUp....");
 		var approvePaymentPendingURL = "${approvePaymentPendingURL}";
-		console.log("approvePaymentPendingPopUp....",approvePaymentPendingURL);
-		modalPopup("Approve Payment Pending", approvePaymentPendingURL);
+		modalPopup('<liferay-ui:message key="APPROVE_PAYMENT_PENDING" />', approvePaymentPendingURL, '500', '300');
 	}
 	function revokeSuspendDunningPopup()
 	{
@@ -761,7 +758,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	}
 	
 	
-	function confirmBlockDialog(ele, _width=450, _height=330){
+	function confirmBlockDialog(ele, _width=450, _height=630){
 		<%if(childSubscribers.length>0){ %>
 			if(confirm('<liferay-ui:message key="BLOCK_CONFIRM_MSG" />')){
 		<%}%>
@@ -771,7 +768,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 			}
 		<%}%>
 	}
-	function confirmUnBlockDialog(ele, _width=450, _height=330){
+	function confirmUnBlockDialog(ele, _width=450, _height=630){
 		<%if(childSubscribers.length>0){ %>
 		if(confirm('<liferay-ui:message key="UNBLOCK_CONFIRM_MSG" />')){
 		<%}%>	
@@ -792,7 +789,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	<%	}	%>
 	}
 	
-	function confirmUnFreezeDialog(ele, _width=450, _height=320) {
+	function confirmUnFreezeDialog(ele, _width=450, _height=280) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="UNFREEZE_CONFIRM_MSG" />')) {
 	<%		} %>	

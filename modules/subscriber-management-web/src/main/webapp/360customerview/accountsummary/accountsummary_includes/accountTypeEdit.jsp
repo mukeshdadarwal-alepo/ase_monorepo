@@ -1,11 +1,5 @@
-
 <%@ include file="../../../init.jsp"%>
-
-
-
-
-
-
+<%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 
 <script type="text/javascript" src="/o/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '">
 </script>
@@ -82,7 +76,7 @@ function onSuccessExecute(data){
 	 parent.$('#reload-account-summary').click();
 	 $('.update-button').remove();
 }
-function setNameandIndexValue(index,name){
+function setNameAndIndexValue(index,name){
 	jQuery('#index').val(index);
 	jQuery('#name').val(name);
 }
@@ -164,88 +158,79 @@ function formValidation(){
   var idxchild=<%=userDetails.getUserIndex()%>
   var idxparent=$('#index').val();
   if(idxchild==idxparent){
-      document. getElementById("errorMsg").innerHTML = "<p style='color: red; font-size: 0.500em;'>A Child can not be parent of itself please select another parent !</p>";
-	  document. getElementById("BUTTON_ID"). disabled = true;
-	  $('#BUTTON_ID').hide();
+      document.getElementById("errorMsg").innerHTML = "<p style='color: red; font-size: 0.500em;'>A Child can not be parent of itself please select another parent !</p>";
+	  document.getElementById("updateAccountType").disabled = true;
+	  $('#updateAccountType').hide();
   } 
 }
 	
 function activateSubmitButton(){
-     document. getElementById("errorMsg").innerHTML="";
-	 document. getElementById("BUTTON_ID"). disabled = false;
-	 $('#BUTTON_ID').show();
+     document.getElementById("errorMsg").innerHTML="";
+	 document.getElementById("updateAccountType").disabled = false;
+	 $('#updateAccountType').show();
 }	
 </script>
-<alepo-core:div class="container-fluid">
-<form id="accountTypeEdit-fm" action="<%=accountInforUpdateURL%>" method="POST">
-			<alepo-core:div id="updateAccountTypeTable">
-					<alepo-core:div class="row px-4">
-						<alepo-core:div class="col-md-12 pb-2 pt-1">
-							<%
-							    if (request.getAttribute("mbrParentIndex") == null)
-							    {
-							%>
-								<input type="radio" id="is_ind" name="<portlet:namespace/>isMBR" value="false"  
-									onclick="hideMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()==0)){%>checked="checked"<%}%>/>
-								&nbsp;&nbsp;<liferay-ui:message key="INDIVIDUAL_ACCOUNT"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-								<input type="radio" id="is_mbr" name="<portlet:namespace/>isMBR" value="true" 
-									onclick="hideOnlyMbrUserContainer();" <%if(userDetails.isIsMbr()){%>checked="checked"<%} %> <%if(childToParentFlag){%>disabled="disabled"<%} %>/>
-								&nbsp;&nbsp;<liferay-ui:message key="PARENT_ACCOUNT"/>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-								<input type="radio" id="is_not_mbr" <%if(userDetails.isIsMbr()){%>disabled="disabled"<%}%>
-									name="<portlet:namespace/>isMBR" value="false"																		
-									onclick="showMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()!=0)){%>checked="checked"<%}%>/>
-								&nbsp;&nbsp;<liferay-ui:message key="CHILD_ACCOUNT" />
-							<%
-							    }
-							%>
-						</alepo-core:div>
-					</alepo-core:div>
-					<alepo-core:div class="row px-4">
-						<alepo-core:div class="col-md-12 pb-2" id="mbrUserContainer">
-								<div id="parentBlock">
-									<b for="mbrUserIndex" class="row px-4">
-											<liferay-ui:message key="PARENT_ACCOUNT" /></b>
-									<div class="row px-4">
-										<input type="hidden" name="mbrUserIndex" id="index"
-										value="<%=""%>">					
-											<input type="text" name="mbrUserName" readonly="readonly" id="name" value="<%=""%>">
-										<%
-											if (request.getAttribute("mbrParentIndex") == null)
-											{
-										%>
-										<portlet:renderURL var="mbrSearchUrl"
-											windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-											<portlet:param name="mvcPath"
-												value="/360customerview/accountsummary/userpopup.jsp" />
-											<portlet:param name="CMD" value="user_popup" />
-										</portlet:renderURL>
 
-										<button  type="button" name="search" class="btn btn-outline-primary"
-											onclick="activateSubmitButton(); var acWindow = modalPopup('Parent User','<%=mbrSearchUrl%>',800,600,'listsPopup'); acWindow.focus();"><i class="fa-solid fa-magnifying-glass"></i></button>
-								</div>
-								<div id="paymentResponsibleBlock" style="display:none">
-									<br>
-									<input type="checkbox" id="payRes"/>&nbsp;
-									<b><liferay-ui:message key="PAYMENT_RESPONSIBLE" /></b>
-									<input type="hidden" id="paymentResponsible"  name="paymentResponsible" <% if(userDetails.getPaymentResponsible()){%>value="true"<%}else{%>value="false"<%}%>/> 
-								</div>	
-								<%
-								    }
-								%>
-						
-						</alepo-core:div>
-					</alepo-core:div>
-					<alepo-core:div class="row px-4">
-						<alepo-core:div class="col-md-12 pb-2">
-							<b><liferay-ui:message key="Comments" /></b><font color="red">*</font>
-						<br>
-							<textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
-						</alepo-core:div>
-					</alepo-core:div>
-				</alepo-core:div>
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-			<input type="submit" class="update-button" value="<liferay-ui:message key="UPDATE"/>">
-			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-		</alepo-core:div>
-	</form>
+<alepo-core:div class="container-fluid">
+   <form id="accountTypeEdit-fm" action="<%=accountInforUpdateURL%>" method="POST">
+   	<legend id="errorMsg"></legend>
+      <alepo-core:div class="row px-4" id="updateAccountTypeTable">
+         <alepo-core:div class="col-md-12 pb-4 pt-2 px-0">
+            <div class="row">
+            <%if (request.getAttribute("mbrParentIndex") == null){%>
+            <div class="col-4">
+               <input type="radio" class="mr-2" id="is_ind" name="<portlet:namespace/>isMBR" value="false"  
+                  onclick="hideMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()==0)){%>checked="checked"<%}%>/><liferay-ui:message key="INDIVIDUAL_ACCOUNT"/>
+            </div>
+            <div class="col-4">
+               <input type="radio" class="mr-2" id="is_mbr" name="<portlet:namespace/>isMBR" value="true" 
+                  onclick="hideOnlyMbrUserContainer();" <%if(userDetails.isIsMbr()){%>checked="checked"<%} %> <%if(childToParentFlag){%>disabled="disabled"<%} %>/><liferay-ui:message key="PARENT_ACCOUNT"/>
+            </div>
+            <div class="col-4">
+               <input type="radio" class="mr-2" id="is_not_mbr" <%if(userDetails.isIsMbr()){%>disabled="disabled"<%}%>
+                  name="<portlet:namespace/>isMBR" value="false"																		
+                  onclick="showMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()!=0)){%>checked="checked"<%}%>/><liferay-ui:message key="CHILD_ACCOUNT" />
+            </div>
+               <%}%>
+            </div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-12 pb-4" id="mbrUserContainer">
+            <div class="row" id="parentBlock">
+               <b class="pt-2" for="mbrUserIndex"><liferay-ui:message key="PARENT_ACCOUNT" /></b>
+               <input type="hidden" name="mbrUserIndex" id="index" value="<%=""%>">					
+               <input type="text" name="mbrUserName" readonly="readonly" id="name" style="width:60%;margin-left: 15px;" value="<%=""%>">
+               <%
+                  if (request.getAttribute("mbrParentIndex") == null)
+                  {
+                  %>
+               <portlet:renderURL var="mbrSearchUrl"
+                  windowState="pop_up">
+                  <portlet:param name="mvcPath" value="/360customerview/accountsummary/userpopup.jsp" />
+                  <portlet:param name="CMD" value="user_popup" />
+               </portlet:renderURL>
+               <button  type="button" name="search" class="btn btn-outline-primary"
+                  onclick="activateSubmitButton(); modalPopup('<liferay-ui:message key="PARENT_USER" />','<%=mbrSearchUrl%>',800,600,'listsPopup');"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+            <div class="row" id="paymentResponsibleBlock" style="display:none">
+               <input type="checkbox" id="payRes"/>&nbsp;
+               <b><liferay-ui:message key="PAYMENT_RESPONSIBLE" /></b>
+               <input type="hidden" id="paymentResponsible"  name="paymentResponsible" <% if(userDetails.getPaymentResponsible()){%>value="true"<%}else{%>value="false"<%}%>/> 
+            </div>
+            <%}%>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-12 pb-2">
+            <div class="row">
+               <b><liferay-ui:message key="COMMENTS" /></b>
+               <font color="red">*</font>
+            </div>
+            <div class="row">
+               <textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
+            </div>
+         </alepo-core:div>
+      </alepo-core:div>
+      <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+         <input type="submit" id="updateAccountType" class="update-button" value="<liferay-ui:message key="UPDATE"/>" onclick="formValidation()">
+         <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+      </alepo-core:div>
+   </form>
 </alepo-core:div>
