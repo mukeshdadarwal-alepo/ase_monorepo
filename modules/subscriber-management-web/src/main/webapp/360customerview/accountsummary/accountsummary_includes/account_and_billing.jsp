@@ -557,8 +557,9 @@
 						<c:choose>
 							<c:when test="${_currentState ne 'FINALIZED'}">
 							<alepo-core:span  dependson="userAccountType" >
-								<a href="javascript: void(0);"  style="color:#0080C0" class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />', '${openPageUrl}&CMD=accountTypeEdit');">
-									<div  class="edit-icon" id="block1_edit_accounttype"></div>
+								<a href="javascript: void(0);"  style="color:#0080C0" class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />', 
+								'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '700', '400');">
+									<i class="fa-solid fa-square-pen" id="block1_edit_accounttype"></i>
 								</a>
 								
 								<%if(isParentChildType) {%>
@@ -641,7 +642,7 @@
 						</c:choose>
 						<alepo-core:div dependson="updateAffiliate" >
 							<a href="javascript: void(0);" style="color:#0080C0"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>', '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}');">			
-							<div class="edit-icon" id="block2_affiliateId_edit"></div>
+							<i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square"></i>
 							</a>
 						</alepo-core:div>
 					</div>

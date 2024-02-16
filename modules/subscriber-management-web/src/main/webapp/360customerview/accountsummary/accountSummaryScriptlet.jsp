@@ -494,7 +494,6 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Generic Url; CMD appended to it to achieve specific functionality -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="openPageUrl">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
 	<portlet:param name="recId" value="${param.recId}" />
 	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
 </liferay-portlet:renderURL>
@@ -524,7 +523,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for approve account -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="approveAccountURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/approveAccount.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="approveAccount" />
@@ -532,7 +531,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Url for approve account -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="approvePaymentPendingURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/approvePaymentPending.jsp" />
 	<portlet:param name="userIndex" value="${param.recId}" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="approvePaymentPending" />
@@ -609,14 +608,12 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	function approveAccountPopUp()
 	{
 		var approveAccountURL = "${approveAccountURL}";
-		modalPopup("Approve Account", approveAccountURL);
+		modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', approveAccountURL, '500', '300');
 	}
 	function approvePaymentPendingPopUp()
 	{
-		console.log("approvePaymentPendingPopUp....");
 		var approvePaymentPendingURL = "${approvePaymentPendingURL}";
-		console.log("approvePaymentPendingPopUp....",approvePaymentPendingURL);
-		modalPopup("Approve Payment Pending", approvePaymentPendingURL);
+		modalPopup('<liferay-ui:message key="APPROVE_PAYMENT_PENDING" />', approvePaymentPendingURL, '500', '300');
 	}
 	function revokeSuspendDunningPopup()
 	{
