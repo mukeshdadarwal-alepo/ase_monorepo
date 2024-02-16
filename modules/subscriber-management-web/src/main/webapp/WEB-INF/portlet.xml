@@ -126,7 +126,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/360customerview/view.jsp</value>
+            <value>/360customerview/customer_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
