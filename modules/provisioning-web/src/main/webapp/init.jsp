@@ -18,6 +18,7 @@
 <portlet:defineObjects />
 <!-- Liferay Dependancies -->
 <%@page import="com.liferay.portal.kernel.log.*"%>
+<%@page import="com.liferay.portal.kernel.model.*"%>
 <%@page import="com.liferay.portal.kernel.util.*"%>
 <%@page import="com.liferay.portal.kernel.dao.orm.*"%>
 <%@page import="com.liferay.portal.kernel.portlet.*"%>

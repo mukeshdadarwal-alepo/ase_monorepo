@@ -4,8 +4,6 @@
 <%@ include file="../init.jsp"%>
 <%
 Log logger = LogFactoryUtil.getLog("PROVISIONINGLO.JSP");
-String strutsActionPath = "/ase/provisioninglogs_action";
-actionURL.setParameter("struts_action", strutsActionPath);
 actionURL.setParameter("ENTITY", ProvisioningLogs.class.getName());
 actionURL.setParameter("CMD", "provisioningCommandExecute");
 ProvisioningLogs provisioningLog = null;
