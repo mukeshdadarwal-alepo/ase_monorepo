@@ -849,7 +849,7 @@
 						<c:choose>
 							<c:when test="${_currentState ne 'FINALIZED'}">
 							 <alepo-core:span dependson="hotlineStatus_edit" >
-								<a href="javascript: void(0);"  style="color:#0080C0" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="HOTLINESTATUS" />', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=hotlineStatus');">
+								<a href="javascript: void(0);"  style="color:#0080C0" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="HOTLINESTATUS" />', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=hotlineStatus&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 500, 400);">
 									<i id="block1_edit_hotlineStatus" class="fa-solid fa-pen-to-square"></i>
 								</a>
 							</alepo-core:span>	

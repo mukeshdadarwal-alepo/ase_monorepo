@@ -34,12 +34,7 @@
 		makeAjaxSubmit('accountInfoEdit-fm', false, true);
 	});
 	function onSuccessExecute(data){
-		
-		var newUserId = $("#accountInfoEdit-fm #subscriberId").val();
-		
-			parent.$('#reload-account-summary').click();
-		
-		
+	    parent.$('#reload-account-summary').click();
 	}
 	function onlockoutchange(lockout){
 	if(lockout.checked){
@@ -55,34 +50,29 @@
 	 
 	}
 </script>
-<alepo-core:div class="container-fluid">
-<form id="accountInfoEdit-fm" action="<%=accountInforUpdateURL%>" method="POST">
-		
-		<alepo-core:div class="taglib-search-iterator">
-		<!--	<alepo-core:tr dependson="subscriberId" class="cDisplay" id="subscriberId">
-				<alepo-core:td><label><alepo-core:message key="USER_I_D"/></label></alepo-core:td>
-				<alepo-core:td><input type="text" value="<%=subscriber.getSubscriberId()%>" class="userId"  name="newUserId"></alepo-core:td>
-			</alepo-core:tr> -->
-			<alepo-core:div class="row px-4 cDisplay" dependson="lockout" id="lockout">
-				<alepo-core:div class="col-md-6 pb-2" ><label><alepo-core:message key="LOCKOUT"/></label></alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
-				<%if (subscriber.isLockout()){%>
-				<input type="checkbox"
-						name="lockoutTemp" value="true" onchange="onlockoutchange(this)" 
-						class="lockout"	/>
-						<label><alepo-core:message key="UNLOCK" /></label>
+
+<div class="container-fluid">
+   <form id="accountInfoEdit-fm" action="<%=accountInforUpdateURL%>" method="POST">
+      <alepo-core:div class="row px-4">
+	  	 <alepo-core:div class="col-md-6 pb-2 cDisplay" dependson="lockout" id="lockout">
+            <alepo-core:div class="row">
+               <label class="mr-2"><alepo-core:message key="UNLOCK_LABEL"/></label>
+               <%if (subscriber.isLockout()){%>
+				<input type="checkbox" name="lockoutTemp" value="true" onchange="onlockoutchange(this)" class="lockout"	/>
 					<input type="hidden" name="lockout"  value="<%=subscriber.isLockout() ? "true" : "false"%>"/>
 					<input type="hidden"  name="lockoutTime" value="<%=AjaxHelper.formatDate(subscriber.getLockoutTime())%>"/>
 					<input type="hidden"  name="lockoutCount" value="<%=subscriber.getLockoutCount()%>"/>
 				<%}else{%>
 					<alepo-core:message key="SELFCARE_NOT_LOCKED"/>
 				<%}%>
-				</alepo-core:div>
-			</alepo-core:div>
-			<alepo-core:div class="row px-4 cDisplay" dependson="hotlineStatus" id="hotlineStatus">
-				<alepo-core:div class="col-md-6 pb-2"><label><alepo-core:message key="HOTLINE_STATUS"/></label></alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
-				<select name="hotlineStatus" class="hotlineStatus" >
+            </alepo-core:div>
+         </alepo-core:div>	
+         <alepo-core:div class="col-md-6 pb-2 cDisplay" dependson="hotlineStatus" id="hotlineStatus">
+            <alepo-core:div class="row">
+               <label><alepo-core:message key="HOTLINE_STATUS"/></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+               <select name="hotlineStatus" class="hotlineStatus" >
 				<%	
 					String hotlineStatus=String.valueOf(subscriber.getHotLineStatus());
 					System.out.println("hotlineStatus from subscriber is:----"+hotlineStatus);
@@ -97,22 +87,20 @@
 					<option	value="<%=val%>" <%=(val.equals(hotlineStatus)) ? "selected" : "" %>><%=objMapHotlineStatus.get(val)%></option>
 					<%}} %>
 				</select>
-				</alepo-core:div>
-			</alepo-core:div>
-			<alepo-core:div class="row px-4 cDisplay" dependson="enableSelfCare" id="enableSelfCare">
-				<alepo-core:div class="col-md-6 pb-2">
-				<label><alepo-core:message key="ENABLE_SELF_CARE_ACCESS" /></label>
-				</alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
+            </alepo-core:div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-6 pb-2 cDisplay" dependson="enableSelfCare" id="enableSelfCare">
+            <alepo-core:div class="row">
 				<alepo-core:check  id="enableSelfCare" dependson="enableSelfCare"  checked="${subscriber.enableSelfCare eq true}" name="enableSelfCare" />
-				</alepo-core:div>
-			</alepo-core:div>
-			<alepo-core:div class="row px-4 cDisplay" dependson="discountPolicyIndex" id="discountPolicyIndex">
-				<alepo-core:div class="col-md-6 pb-2">
-					<label><alepo-core:message key="DISCOUNT_POLICY_INDEX" /></label>
-				</alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
-						<select name="discountPolicyIndex" class="discountPolicyIndex" multiple="multiple">
+               <label><alepo-core:message key="ENABLE_SELF_CARE_ACCESS" /></label>
+            </alepo-core:div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-6 pb-2 cDisplay" dependson="discountPolicyIndex" id="discountPolicyIndex">
+            <alepo-core:div class="row">
+               <label><alepo-core:message key="DISCOUNT_POLICY_INDEX" /></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+               <select name="discountPolicyIndex" class="discountPolicyIndex" multiple="multiple">
 						<%
 						    String discountPolicyIndex = "";
 							if(subscriber.getDiscountPolicyIndex() != null){
@@ -139,30 +127,44 @@
 							}
 						%>
 					</select>
-				</alepo-core:div>
-			</alepo-core:div>
-			<alepo-core:div class="row px-4 cDisplay" dependson="startDate" id="startDate">
-				<alepo-core:div class="col-md-6 pb-2"><label><alepo-core:message key="START_DATE"/></label></alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2"><input type="text" name="startDate"  readonly="readonly" value="<%=AjaxHelper.formatDate(subscriber.getStartDate())%>" class="dateTime"  /></alepo-core:div>
-			</alepo-core:div>
-			<alepo-core:div class="row px-4 cDisplay" dependson="expiryDate" id="expiryDate">
-				<alepo-core:div class="col-md-6 pb-2"><label><alepo-core:message key="PREPAID_EXPIRY_DATE"/></label></alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2"><input type="text" name="expiryDate" class="dateTime"  value="<%=AjaxHelper.formatDate(subscriber.getExpiryDate()) %>" /></alepo-core:div>				
-			</alepo-core:div>
-			<alepo-core:div class="row px-4 cDisplay" dependson="gracePeriodExpiration" id="gracePeriodExpiration">
-				<alepo-core:div class="col-md-6 pb-2"><label><alepo-core:message key="GRACE_PERIOD_DATE"/></label></alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2"><input type="text" name="gracePeriodExpiration" class="dateTime"  value="<%=AjaxHelper.formatDate(subscriber.getGracePeriodExpiration()) %>" /></alepo-core:div>				
-			</alepo-core:div>
-			<alepo-core:div class="row px-4" dependson="operationcomment" >
-				<alepo-core:div class="col-md-6 pb-2"><label><alepo-core:message key="Comments"/> <font color="red">*</font></label> </alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
-				<textarea name="operationcomment"  	class="required operationcomment" maxchars="750"></textarea>
-				</alepo-core:div>
-			</alepo-core:div>
-		</alepo-core:div>
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-			<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE'/>
-			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
-		</alepo-core:div>
-</form>
-</alepo-core:div>
+            </alepo-core:div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-6 pb-2 cDisplay" dependson="startDate" id="startDate">
+            <alepo-core:div class="row">
+               <label><alepo-core:message key="START_DATE"/></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+               <input type="text" name="startDate"  readonly="readonly" value="<%=AjaxHelper.formatDate(subscriber.getStartDate())%>" class="dateTime"  />
+            </alepo-core:div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-6 pb-2 cDisplay" dependson="expiryDate" id="expiryDate">
+            <alepo-core:div class="row">
+               <label><alepo-core:message key="PREPAID_EXPIRY_DATE"/></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+               <input type="text" name="expiryDate" class="dateTime"  value="<%=AjaxHelper.formatDate(subscriber.getExpiryDate()) %>" />
+            </alepo-core:div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-6 pb-2 cDisplay" dependson="gracePeriodExpiration" id="gracePeriodExpiration">
+            <alepo-core:div class="row">
+               <label><alepo-core:message key="GRACE_PERIOD_DATE"/></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+               <input type="text" name="gracePeriodExpiration" class="dateTime"  value="<%=AjaxHelper.formatDate(subscriber.getGracePeriodExpiration()) %>" />
+            </alepo-core:div>
+         </alepo-core:div>
+         <alepo-core:div class="col-md-6 pb-2" dependson="operationcomment">
+            <alepo-core:div class="row">
+               <label><alepo-core:message key="COMMENTS"/> <font color="red">*</font></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+               <textarea name="operationcomment" class="required operationcomment" maxchars="750"></textarea>
+            </alepo-core:div>
+         </alepo-core:div>
+      </alepo-core:div>
+      <div class="actions alepo-card-footer p-3 mx-2"> 
+         <alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE'/>
+		 <alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
+      </div>
+   </form>
+</div>
