@@ -557,8 +557,9 @@
 						<c:choose>
 							<c:when test="${_currentState ne 'FINALIZED'}">
 							<alepo-core:span  dependson="userAccountType" >
-								<a href="javascript: void(0);"  style="color:#0080C0" class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />', '${openPageUrl}&CMD=accountTypeEdit');">
-									<div  class="edit-icon" id="block1_edit_accounttype"></div>
+								<a href="javascript: void(0);"  style="color:#0080C0" class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />', 
+								'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '700', '400');">
+									<i class="fa-solid fa-square-pen" id="block1_edit_accounttype"></i>
 								</a>
 								
 								<%if(isParentChildType) {%>
@@ -640,8 +641,9 @@
 							</c:otherwise>
 						</c:choose>
 						<alepo-core:div dependson="updateAffiliate" >
-							<a href="javascript: void(0);" style="color:#0080C0"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>', '${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}');">			
-							<div class="edit-icon" id="block2_affiliateId_edit"></div>
+							<a href="javascript: void(0);" style="color:#0080C0"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>', 
+							'${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp');, 400, 400">			
+							<i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square"></i>
 							</a>
 						</alepo-core:div>
 					</div>
@@ -718,8 +720,8 @@
 							</c:otherwise>
 						</c:choose>
 						<alepo-core:span dependson="enableSelfCareAccess_edit" >
-							<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=enableSelfCare');">
-								<div id="block1-enableselfcareaccess-edit" class="edit-icon"></div>
+							<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=enableSelfCare&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp');">
+								<i id="block1-enableselfcareaccess-edit" class="fa-solid fa-pen-to-square"></i>
 							</a>
 						</alepo-core:span>
 					</div>
@@ -788,7 +790,7 @@
 	    			<div class="col-lg-6 col-md-6 col-xs-6"><label for="startDate">${cusPojo.subscriber.startDateString}</label>
 					 <alepo-core:span  dependson="startDate_edit" >
 						<a href="javascript: void(0);" style="color:#0080C0"  class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate');">
-							<div  class="edit-icon" id="block2_startDate_change"></div>
+							<i id="block2_startDate_change" class="fa-solid fa-pen-to-square"></i>
 						</a>
 					</alepo-core:span>	
 					</div>
@@ -825,7 +827,7 @@
 							<c:when test="${_currentState ne 'FINALIZED'}">
 							 <alepo-core:span dependson="hotlineStatus_edit" >
 								<a href="javascript: void(0);"  style="color:#0080C0" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="HOTLINESTATUS" />', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=hotlineStatus');">
-									<div  class="edit-icon" id="block1_edit_hotlineStatus"></div>
+									<i id="block1_edit_hotlineStatus" class="fa-solid fa-pen-to-square"></i>
 								</a>
 							</alepo-core:span>	
 							</c:when>
@@ -851,7 +853,9 @@
 		    			<div class="col-lg-6 col-md-6 col-xs-6  addDataPass">
 							<c:choose>
 								<c:when test="${_currentState ne 'FINALIZED'}">
-									<a href="javascript: void(0);"  style="color:#0080C0" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass');" ><div  class="edit-icon" id="block1_edit_addDataPass"></div></a>
+									<a href="javascript: void(0);"  style="color:#0080C0" class="editHotlineStatus" onClick="modalPopup('<liferay-ui:message key="ADDDATAPASS" />', '${openPageUrl}&CMD=AddDataPass');" >
+									<i id="block1_edit_addDataPass" class="fa-solid fa-pen-to-square"></i>
+									</a>
 								</c:when>
 							</c:choose>
 						</div>
@@ -868,8 +872,8 @@
 					<div class="col-lg-6 col-md-6 col-xs-6 invoicePreference"> 
 						${invoicePreference}
 						<alepo-core:span   dependson="invoicePreference">
-						   <a href="javascript: void(0);" style="color:#0080C0" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="Update Invoice Preference" />', '${openPageUrl}&CMD=InvoicePreferenceEdit');">
-							<div class="edit-icon" id="block1_edit_invoicePreference"></div>
+						   <a href="javascript: void(0);" style="color:#0080C0" class="editInvoicePreference" onClick="modalPopup('<liferay-ui:message key="UPDATE_INVOICE_PREFERENCE" />', '${openPageUrl}&CMD=InvoicePreferenceEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/invoicePreferenceEdit.jsp', 400, 350);">
+							<i id="block1_edit_invoicePreference" class="fa-solid fa-pen-to-square"></i>
 						   </a>
 						</alepo-core:span>
 					</div>
@@ -886,7 +890,7 @@
 						<liferay-ui:message key="VIEW_PREFERENCES"/>
 						<alepo-core:span>
 						   <a href="javascript: void(0);" style="color:#0080C0" class="editNotificationPreference" onClick="modalPopup('<liferay-ui:message key="NOTIFICATION_PREFERENCE" />', '${openPageUrl}&CMD=NotificationPreferencesView&userIndex=<%=recId%>');">
-							<div class="edit-icon" id="block1_edit_notificationPreference"></div>
+							<i id="block1_edit_notificationPreference" class="fa-solid fa-pen-to-square"></i>
 						   </a>
 						</alepo-core:span>
 					</div>

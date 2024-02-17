@@ -1,6 +1,5 @@
 <%@ include file="../init.jsp"%>
-
-
+<%@page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper" %>
 
 <%
 	Map<String, String> PartnerTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","PartnerType");
@@ -12,9 +11,9 @@
 		jQuery("#affiliateName").val(userName);
 		$('.cancel-button-userpopu').click();	
 	}
-	
 </script>
-         <alepo-datatable:datatable tableIdentifier="oTableAffiliateUsers"
+
+<alepo-datatable:datatable tableIdentifier="oTableAffiliateUsers"
  datatableColumns=
  "table.affiliates.AFFILIATEINDEX,
   table.affiliates.AFFILIATENAME,
@@ -28,12 +27,8 @@
     languageKeyPrefix="AFFILIATES"
     entityClass="<%=Subscriber.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
     hidddenColumnsIndex="0"
-	addVisible="false"
-	
->
+	addVisible="false">
 	<searchColumnCriterias columnName="table.affiliates.PARTNERTYPE">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.affiliates.PARTNERTYPE">

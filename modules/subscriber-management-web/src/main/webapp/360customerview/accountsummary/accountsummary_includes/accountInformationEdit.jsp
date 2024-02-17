@@ -1,14 +1,4 @@
-
 <jsp:directive.include file="../../../init.jsp"/>
-
-
-
-
-
-
-
-
-
 
 <% if(request.getParameter("conditional")!=null && request.getParameter("conditional").equals("true") ){ %>
 	<style>
@@ -30,7 +20,6 @@
     PortletURL accountInforUpdateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     request.setAttribute("subscriber", subscriber);
     accountInforUpdateURL.setParameter("subscriberIndex", recId);
-    accountInforUpdateURL.setParameter("mvcPath", "/360customerview/view.jsp");
     accountInforUpdateURL.setParameter("CMD", "UpdateAccountInformation");
     accountInforUpdateURL.setParameter("ENTITY", Subscriber.class.getName());
 %>
@@ -50,10 +39,7 @@
 		
 			parent.$('#reload-account-summary').click();
 		
-		//var url ="http://localhost:8080/group/admin/360view?p_p_id=customerview_WAR_subscribermanagement5231&p_p_lifecycle=0&p_p_state=normal&p_p_col_id=column-1&p_p_col_count=1&_customerview_WAR_subscribermanagement5231_mvcPath=%2Fase%2Fcustomerview_action&_customerview_WAR_subscribermanagement5231_CMD=view&recId=MyId&refreshTime=1463121864880";
-		// url = url.replace("MyId","<%= request.getParameter("recId")%>");
 		
-		 //window.location.assign(url);
 	}
 	function onlockoutchange(lockout){
 	if(lockout.checked){
