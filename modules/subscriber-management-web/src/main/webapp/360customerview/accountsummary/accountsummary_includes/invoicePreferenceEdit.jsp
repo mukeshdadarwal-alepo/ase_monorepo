@@ -38,7 +38,7 @@
       <alepo-core:div class="row px-4">
          <alepo-core:div class="col-md-6 pb-2" >
             <alepo-core:div class="row">
-               <liferay-ui:message key="SEND_INVOICE_VIA" />
+               <label><liferay-ui:message key="SEND_INVOICE_VIA" /></label>
             </alepo-core:div>
             <alepo-core:div class="row">
                <alepo-core:select name="invoicePreference" id="invoicePreference">
