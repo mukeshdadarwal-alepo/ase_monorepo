@@ -108,6 +108,7 @@
 	
 	/* For accountsummary */
     long plidViewInvoice=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing");
+    long plidFinancialTransactions=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewFinancialStatements_WAR_billing");
 	long plidValBalanceAdjustment=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"ManualBilling_WAR_billing");
 	
 	//Scriptlet For Subscription section 
@@ -266,8 +267,7 @@
 %>
 	
 	
-<liferay-portlet:renderURL var="viewTransactionsURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewtransactions_WAR_billing")%>' 
-	portletName="viewFinancialStatements_WAR_billing">
+<liferay-portlet:renderURL var="viewTransactionsURL" windowState="pop_up" plid='<%=plidFinancialTransactions%>' portletName="viewFinancialStatements_WAR_billing">
 	<liferay-portlet:param name="mvcPath" value="/viewFinancialStatements/viewFinancialStatement_list.jsp" />
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}"/>
 	<liferay-portlet:param name="CMD" value="view"/>
@@ -319,7 +319,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 </liferay-portlet:renderURL >
 
 <liferay-portlet:renderURL windowState="pop_up" varImpl="generateProformaInvoiceUrl">
-	<portlet:param name="mvcPath" value="/ase/proformainvoice_action" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/proformaInvoice.jsp" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="proformainvoice" />
@@ -559,27 +559,27 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 <!-- Urls for Contract Purchase, Update, Terminate -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="terminateContractURL">
-  <liferay-portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+  <liferay-portlet:param name="mvcPath" value="/contract/terminateContract_view.jsp" />
   <liferay-portlet:param name="subscriberIndex" value="${cusPojo.subscriber.subscriberIndex}"/> 
   <liferay-portlet:param name="contractIndex" value="${cusPojo.subscriber.contractIndex}"/>
   <liferay-portlet:param name="CMD" value="terminateContractView"/>
 </liferay-portlet:renderURL>
 
 <liferay-portlet:renderURL windowState="pop_up" varImpl="purchaseContractURL">
-  <liferay-portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+  <liferay-portlet:param name="mvcPath" value="/contract/purchaseContract_view.jsp" />
   <liferay-portlet:param name="subscriberIndex" value="${cusPojo.subscriber.subscriberIndex}"/> 
   <liferay-portlet:param name="CMD" value="purchaseContractView"/>
 </liferay-portlet:renderURL>
 
 <!-- Urls for Apply OTC -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="applyOTCChargeView">
-  <liferay-portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+  <liferay-portlet:param name="mvcPath" value="/360customerview/accountsummary/applyOTCChargeView.jsp" />
   <liferay-portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}"/> 
   <liferay-portlet:param name="CMD" value="applyOTCChargeView"/>
 </liferay-portlet:renderURL>
 
 <liferay-portlet:renderURL windowState="pop_up" varImpl="listOTCCharges">
-  <liferay-portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
+  <liferay-portlet:param name="mvcPath" value="/360customerview/accountsummary/listOTCCharges.jsp" />
   <liferay-portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}"/> 
   <liferay-portlet:param name="CMD" value="listOTCCharges"/>
 </liferay-portlet:renderURL>
@@ -590,7 +590,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	function openPopUp(type, _width=450, _height=300){
 		var blockUnBlockSubscriberURL="${blockUnblockURL}";
 		 blockUnBlockSubscriberURL=blockUnBlockSubscriberURL.replace('replace',type);
-		 modalPopup( type+" Customer Account",blockUnBlockSubscriberURL);
+		 modalPopup( type+" Customer Account",blockUnBlockSubscriberURL,500,350);
 	}
 
 	function freezeUnFreezePopUp(type, _width, _height)

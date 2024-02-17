@@ -258,10 +258,10 @@
 }
 
 </style>	
-<fieldset>
+<alepo-core:div class="container-fluid">
 	<form id="alepo-proformaInvoice-fm" name="<portlet:namespace/>fm"  method="POST">
 
-		<table  class="taglib-search-iterator">
+		<alepo-core:div  class="taglib-search-iterator">
 			
 
 		<fieldset class="ui-accordion-header">
@@ -272,14 +272,12 @@
 			</table>
 			
 		</fieldset>
-		<br>
-		<hr>
-		<br>
-		<div class="actions">
+
+		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 			<input type="button" class="save-button" id="terminateContractSubmitBTN" value="<liferay-ui:message key="DOWNLOAD"/>" onclick="return openInvoicePopUp()" /> 
-			<input type="button" class="email-button" value="<liferay-ui:message key="SEND_EMAIL"/>"  onclick="sendEmail();" />
-		</div>
+			<input type="button" class="email-button btn btn-primary" value="<liferay-ui:message key="SEND_EMAIL"/>"  onclick="sendEmail();" />
+		</alepo-core:div>
 		
-		</table>
+		</alepo-core:div>
 	</form>
-</fieldset>
+</alepo-core:div>

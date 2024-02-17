@@ -119,14 +119,14 @@
     <portlet>
         <portlet-name>customerview</portlet-name>
         <display-name>customerview</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.CustomerViewAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/360customerview/view.jsp</value>
+            <value>/360customerview/customer_view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>

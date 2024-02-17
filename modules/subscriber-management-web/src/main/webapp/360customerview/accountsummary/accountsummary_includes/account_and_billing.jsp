@@ -158,9 +158,11 @@
         viewTransferredInvoices = true;
     }
     
-    PortletURL viewTransferredInvoicesURL = PortletURLFactoryUtil.create(request, "transferredinvoices_WAR_billing5231", LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"transferredinvoices_WAR_billing5231"), PortletRequest.RENDER_PHASE);
+	String pName1 = "transferredinvoices_WAR_billing"; 
+	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName1);
+    PortletURL viewTransferredInvoicesURL = PortletURLFactoryUtil.create(request, pName1, plidVal1, PortletRequest.RENDER_PHASE);
     viewTransferredInvoicesURL.setWindowState(LiferayWindowState.POP_UP);
-    viewTransferredInvoicesURL.setParameter("mvcPath", "/transferredInvoices/transferredinvoices_view.jsp");
+    viewTransferredInvoicesURL.setParameter("mvcPath", "/transferredInvoices/transferredinvoices_list.jsp");
     viewTransferredInvoicesURL.setParameter("userId",subscriberObj.getSubscriberId());
     viewTransferredInvoicesURL.setParameter("from360", "true");
     viewTransferredInvoicesURL.setParameter("CMD", "view");
@@ -202,19 +204,19 @@
 		    if($(this).parent().attr('class').indexOf('changePassword')>-1){
 		    	modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',550,550);
 		    }else if($(this).parent().attr('class').indexOf('resetPassword')>-1){
-		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',450,350);
+		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',500,350);
 		    }else if($(this).parent().attr('class').indexOf('sendSms')>-1){
-		    	modalPopup('<liferay-ui:message key="SEND_SMS" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',400,350);
+		    	modalPopup('<liferay-ui:message key="SEND_SMS" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',500,350);
 		    }else if($(this).parent().attr('class').indexOf('viewPassword')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',450,300);
+		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',400,280);
 		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
 		    	confirmUnBlockDialog("UnBlock",300,300);
 		    }else if($(this).parent().attr('class').indexOf('block')>-1){
 		    	confirmBlockDialog("Block",300,300);
 		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
-		    	confirmUnFreezeDialog("Unfreeze",450,280);
+		    	confirmUnFreezeDialog("Unfreeze",450,350);
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
-		    	confirmFreezeDialog("Freeze",450,550);
+		    	confirmFreezeDialog("Freeze",450,480);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
 		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,300);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
@@ -227,7 +229,28 @@
 		    	 removeDunningPopup();
 		    }
 		  });
-
+		$('.billingInformationCard ul.dropdown-menu a').click(function(event) {
+		    event.preventDefault();
+		    if($(this).parent().attr('class').indexOf('postPayment')>-1){
+		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','${openPageUrl}&mvcPath=/postpayment/postpayment_form.jsp',700,800);
+		    }else if($(this).parent().attr('class').indexOf('viewInvoices')>-1){
+		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','${viewInvoiceURL}',1100,800);
+		    }else if($(this).parent().attr('class').indexOf('viewTransferredInvoices')>-1){
+		    	modalPopup('<liferay-ui:message key="CUSTOMER_VIEWTRANSFERREDINVOICES" />','<%=viewTransferredInvoicesURL%>',1100,900);
+		    }else if($(this).parent().attr('class').indexOf('viewPayments')>-1){
+		    	modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />','${viewPaymentURL}',1100,800);
+		    }else if($(this).parent().attr('class').indexOf('viewTransactions')>-1){
+		    	modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />','${viewTransactionsURL}',1100,800);
+		    }else if($(this).parent().attr('class').indexOf('balanceAdjustment')>-1){
+		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','${balanceAdjustment}',600,550);
+		    }else if($(this).parent().attr('class').indexOf('raiseOTCCharges')>-1){
+		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','${applyOTCChargeView}',550,500);
+		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){
+		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','${listOTCCharges}',1000,800);
+		    }else if($(this).parent().attr('class').indexOf('generatePerformaInvoice')>-1){
+		    	modalPopup('<liferay-ui:message key="PROFORMA_INVOICE" />','${generateProformaInvoiceUrl}',450,300);
+		    }   
+		});
 		if('<%=subscriberObj.getPaymentType()%>' == 0)
 		{
 			$("#paymentType").val(0);
@@ -910,91 +933,53 @@
 	</div>
 </alepo-core:div>
 
-<alepo-core:div id="block2">
-	<table width="100%" class="header-style">
-		<tr>
-			<td align="left">
-				<h4>&nbsp;<liferay-ui:message key="BILLING_INFORMATION"/></h4>
-			</td>
-			<td>
-				<alepo-core:div tabindex="0" class="onclick-dropdown">
-					<div id="billingmenu" class="onclick-Menu" ></div>
-					<alepo-core:ul class="onclick-dropdown-content">
-		 				<!--  Change password link -->
-						<c:choose>
+<alepo-core:div id="block2" dependson="billingInformation"  class="card customer360card billingInformationCard">
+	<div class="alepo-card-header generic-text-color">
+			<h4 ><liferay-ui:message key="BILLING_INFORMATION"/> </h4>	
+			<liferay-ui:icon-menu direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
+					<c:choose>
 					  		<c:when test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
-					    		<alepo-core:li  class="menu-link postPaymentURL" dependson="postPaymentURL">
-									<a href="javascript: void(0);" style="color:#0080C0" class="postPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT"/>', '${postPaymentURL}');  return false;">
-										<liferay-ui:message key="POSTPAYMENTS"/>
-									</a> 
-								</alepo-core:li>
+					    		<%if(isShowable("postPaymentURL")) {%>
+					    			<liferay-ui:icon  message="POSTPAYMENTS" target="_blank" id="postPaymentURL" cssClass="postPayment" url="#"/>
+					    		<%} %>
 					  		</c:when>
-						</c:choose>
-					
-						<alepo-core:li  class="menu-link viewInvoice" dependson="viewInvoice" >
-							<a href="javascript: void(0);" style="color:#0080C0" id="viewInvoices" class="viewInvoices" onClick="modalPopup('<liferay-ui:message key="VIEW_INVOICES"/>', '${viewInvoiceURL}');">
-								<liferay-ui:message key="CUSTOMER_VIEWINVOICES" />
-							</a>
-						</alepo-core:li>
-						
-						<%if(viewTransferredInvoices) 
-						{%>
-						<alepo-core:li  class="menu-link viewTransferredInvoices" dependson="viewTransferredInvoices" >
-							<a href="javascript: void(0);" id="viewTransferredInvoices" style="color:#0080C0" onClick="modalPopup('<liferay-ui:message key="VIEW_TRANSFERRED_INVOICES"/>', '<%=viewTransferredInvoicesURL%>');">
-								<liferay-ui:message key="CUSTOMER_VIEWTRANSFERREDINVOICES"/>
-							</a>
-						</alepo-core:li>
-						<%}%>
-											
-						<alepo-core:li  class="menu-link viewPayment" dependson="viewPayment" >
-							<a href="javascript: void(0);" style="color:#0080C0" id="viewPayments" class="menu-link viewPayments" onClick="modalPopup('<liferay-ui:message key="VIEW_PAYMENTS"/>', '${viewPaymentURL}');">
-								<liferay-ui:message key="CUSTOMER_VIEWPAYMENTS" />
-							</a> 
-						</alepo-core:li>
-					
-						<alepo-core:li  class="menu-link viewTransactions" dependson="viewTransactions" >
-							<a href="javascript: void(0);" style="color:#0080C0" class="menu-link viewPayments" onClick="modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS"/>', '${viewTransactionsURL}');">
-								<liferay-ui:message key="CUSTOMER_TOTALTRANSACTION" />
-							</a> 
-						</alepo-core:li>
-					
-						<c:if test="${ _currentState ne 'BLOCKED' && _currentState ne 'UNAPPROVED' }">
-							<alepo-core:li dependson="manualBillingInfo">
-								<a href="javascript: void(0);" style="color:#0080C0" class="postPayment"  onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>', '${balanceAdjustment}');  return false;">
-									<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
-						 		</a> &nbsp;	
-						 	</alepo-core:li>
-					 	</c:if>
-						
-						<c:if test="${!cusPojo.subscriber.isPrepaid }">
-						<alepo-core:li  class="menu-link raiseOTCCharges" dependson="raiseOTCCharges" >
-							<a href="javascript: void(0);" style="color:#0080C0" id="raiseOTCCharges" class="menu-link raiseOTCCharges" onClick="modalPopup('<liferay-ui:message key="raiseOTCCharges" />', '${applyOTCChargeView}');">
-								<liferay-ui:message key="raiseOTCCharges" />
-							</a> 
-						</alepo-core:li>
-						</c:if>
-						
-						<c:if test="${!cusPojo.subscriber.isPrepaid }">
-						<alepo-core:li  class="menu-link viewOTCCharges" dependson="viewOTCCharges" >
-							<a href="javascript: void(0);" style="color:#0080C0" id="viewOTCCharges" class="menu-link viewOTCCharges" onClick="modalPopup('<liferay-ui:message key="viewOTCCharges" />', '${listOTCCharges}');">
-								<liferay-ui:message key="viewOTCCharge" />
-							</a> 
-						</alepo-core:li>
-						</c:if>
-						
-						<c:if test="${!cusPojo.subscriber.isPrepaid && _currentState ne 'FINALIZED' &&  _currentState ne 'NOT_STARTED' }">
-							<alepo-core:li  class="menu-link generatePerformaInvoice" dependson="generatePerformaInvoice" >
-								<a href="javascript: void(0);" style="color:#0080C0" id="generatePerformaInvoice" class="menu-link generatePerformaInvoice" onClick="modalPopup('<liferay-ui:message key="PROFORMA_INVOICE" />', '${generateProformaInvoiceUrl}');">
-									<liferay-ui:message key="GENERATE_PROFORMA_BILL" />
-								</a> 
-							</alepo-core:li>
-						</c:if>
+					</c:choose>
+					<%if(isShowable("viewInvoice")) {%>
+						<liferay-ui:icon  message="CUSTOMER_VIEWINVOICES" target="_blank" id="viewInvoiceURL" cssClass="viewInvoices" url="#"/>
+					<%} %>
+					<%if(viewTransferredInvoices) {%>
+						<%if(isShowable("viewTransferredInvoices")) {%>
+									<liferay-ui:icon  message="CUSTOMER_VIEWTRANSFERREDINVOICES" target="_blank" id="viewTransferredInvoicesURL" cssClass="viewTransferredInvoices" url="#"/>
+					<%}}%>
+					<%if(isShowable("viewPayment")) {%>
+						<liferay-ui:icon  message="CUSTOMER_VIEWPAYMENTS" target="_blank" id="viewPayments" cssClass="viewPayments" url="#"/>
+					<%} %>
+					<%if(isShowable("viewTransactions")) {%>
+						<liferay-ui:icon  message="CUSTOMER_TOTALTRANSACTION" target="_blank" id="viewTransactionsURL" cssClass="viewTransactions" url="#"/>
+					<%} %>
+					<c:if test="${ _currentState ne 'BLOCKED' && _currentState ne 'UNAPPROVED' }">
+						<%if(isShowable("manualBillingInfo")) {%>
+							<liferay-ui:icon  message="MANUAL_BILLING_INFORMATION" target="_blank" id="balanceAdjustment" cssClass="balanceAdjustment" url="#"/>
+						<%} %>	
+					</c:if>
+					<c:if test="${!cusPojo.subscriber.isPrepaid }">
+						<%if(isShowable("raiseOTCCharges")) {%>
+							<liferay-ui:icon  message="raiseOTCCharges" target="_blank" id="raiseOTCCharges" cssClass="raiseOTCCharges" url="#"/>
+						<%} %>												
+					</c:if>
+					<c:if test="${!cusPojo.subscriber.isPrepaid }">
+						<%if(isShowable("viewOTCCharges")) {%>
+							<liferay-ui:icon  message="viewOTCCharge" target="_blank" id="viewOTCCharges" cssClass="viewOTCCharges" url="#"/>
+						<%} %>						
+					</c:if>
+					<c:if test="${!cusPojo.subscriber.isPrepaid && _currentState ne 'FINALIZED' &&  _currentState ne 'NOT_STARTED' }">
+						<%if(isShowable("generatePerformaInvoice")) {%>
+							<liferay-ui:icon  message="GENERATE_PROFORMA_BILL" target="_blank" id="generatePerformaInvoice" cssClass="generatePerformaInvoice" url="#"/>						
+						<%} %>				
+					</c:if>					
+			</liferay-ui:icon-menu>
+	</div>
 
-					</alepo-core:ul>
-				</alepo-core:div>
-			</td>
-		</tr>
-	</table>
 	<div class="alepo-block"> 
 		<alepo-core:div class="panel-body" dependson="billingInformation">
 			

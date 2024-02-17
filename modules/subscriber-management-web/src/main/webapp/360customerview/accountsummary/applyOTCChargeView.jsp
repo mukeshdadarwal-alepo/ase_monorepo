@@ -8,7 +8,6 @@
 
 <%
 	String subscriberId=request.getParameter("subscriberId");
-	String strutsPath = "/ase/openPageOn360Action";
 	
 	actionURL.setParameter("CMD", "postCharge");
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
@@ -84,27 +83,13 @@
 			
 </script>
 
-<style>
-#OTCform{
-	margin:30px;
-	margin-top:20px;
-}
-textarea{
-	height:60px!important;
-}
-#charge{
-	width:60px;
-	height:20px;
-}
-</style>
 
-<fieldset>
+
 <div id="OTCform" >
-<div class="card">
+<div class="container-fluid">
     <form id="alepo-raiseotccharges-fm" name="alepo-raiseotccharges-fm" action="<%=actionURL%>" method="POST">
         <input type="hidden" id="UserId" name="subscriberId" value="<%=subscriberId%>"/>
         <input type="hidden" id="Glcode" name="glcode" value=""/>
-        <div class="alepo-card-body">
             <div class="row px-4 taglib-search-iterator">
                 <alepo-core:div dependson="chargeName" class="col-md-6 pb-2">
                     <alepo-core:div class="row">
@@ -129,7 +114,7 @@ textarea{
                         </alepo-core:span>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <input id="charge" Onchange="CalculateTax()" type="textbox" class="required" name="Charge"></input>&nbsp;<%=currencySymbol%>
+                        <input id="charge" Onchange="CalculateTax()" type="text" class="required" name="Charge"></input>&nbsp;<%=currencySymbol%>
                     </alepo-core:div>
                 </alepo-core:div>
                 <span id="chargeRow"></span>
@@ -139,8 +124,8 @@ textarea{
                         <alepo-core:span>
                             <label><alepo-core:message key="OTC_Tax" dependson="otcTax" />&nbsp;&nbsp;</label>
                         </alepo-core:span>
+                    <alepo-core:div class="ml-7" id="tax">
                     </alepo-core:div>
-                    <alepo-core:div class="row" id="tax">
                     </alepo-core:div>
                 </alepo-core:div>
                 
@@ -149,8 +134,8 @@ textarea{
                         <alepo-core:span>
                             <label><alepo-core:message key="OTC_Total" dependson="otcAmount" />&nbsp;&nbsp;</label>
                         </alepo-core:span>
+                    <alepo-core:div class="ml-6" id="amount">
                     </alepo-core:div>
-                    <alepo-core:div class="row" id="amount">
                     </alepo-core:div>
                 </alepo-core:div>
                 
@@ -165,10 +150,7 @@ textarea{
                     </alepo-core:div>
                 </alepo-core:div>
             </div>
-        </div>
-        <br>
-        <hr>
-        <br>
+
         <div class="actions alepo-card-footer p-3 mx-2"> 
             <input id="update-button" type="submit" value="<liferay-ui:message key="APPLY_OTC_CHARGE"/>">
             <input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
@@ -176,4 +158,3 @@ textarea{
     </form>
 </div>
 </div>
-</fieldset>

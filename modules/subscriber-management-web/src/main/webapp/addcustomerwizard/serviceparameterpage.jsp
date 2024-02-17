@@ -67,9 +67,9 @@
 						'&serviceOptionElementName='+serviceOptionElementName;
 			
 			if(affName != "") {
-				modalPopup("Inventory", url+"&fromAddUserAffiliateName="+affName);
+				modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName ,'700','600');
 			} else {
-				modalPopup("<liferay-ui:message key="INVENTORY"/>", url);
+				modalPopup('<liferay-ui:message key="INVENTORY"/>', url, '700','600');
 			}
 		}
 		
@@ -254,8 +254,9 @@
 												class='<%=validation.replaceAll(","," ") +" "+regexClass %>'/>
 									</td>
 									<td> 
-										<input type="button" class="search-button" id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" 
-										onClick="renderURLInv('<%=bundledInventoryParameter %>', '<%=serviceOptionIndex %>', '<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>', '<%=serviceParameter.getInventoryTypeIndex() %>','<%=serviceOptionElementName%>')">
+										<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button" 
+										onClick="renderURLInv('<%=bundledInventoryParameter %>', '<%=serviceOptionIndex %>', '<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>', '<%=serviceParameter.getInventoryTypeIndex() %>','<%=serviceOptionElementName%>')" 
+										class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
 									</td>
 								</tr>
 							</table>
