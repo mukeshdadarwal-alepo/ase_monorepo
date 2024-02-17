@@ -1,25 +1,5 @@
 <html>
 	
-	
-	
-	
-	
-	
-	
-	
-		
-	
-	
-	
-	
-	
-	
-	
-    
-    
-	 
-	
-	
 	<%@include file="../init.jsp"%>
 
 <%! Log logger=LogFactoryUtil.getLog("com.alepo.serviceslist_jsp"); %>
@@ -202,12 +182,12 @@
 
 	<script type="text/javascript">
 		function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex)
-		{
-		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement5231");
-			String pNameInv = "inventoryrepository_WAR_inventorymanagement5231";
-			PortletURL pUsersURL = new PortletURLImpl(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
+		{	
+		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagementweb");
+			String pNameInv = "inventoryrepository_WAR_inventorymanagementweb";
+			PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
 			pUsersURL.setWindowState(LiferayWindowState.POP_UP);
-			pUsersURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
+			pUsersURL.setParameter("mvcPath", "/inventoryrepository/inventory_popup.jsp");
 			pUsersURL.setParameter("CMD", "popup");
 			pUsersURL.setParameter("fromAddSubscriber", fromAddSubscriber);
 			pUsersURL.setParameter("subscriberIndex", ""+subscriberIndex);
@@ -220,9 +200,9 @@
 						'&serviceOptionIndex=' + serviceOptionIndex + 
 						'&counter=' + appendCounterId ;
 			if(affName != "") {
-				modalPopup("Inventory", url+"&fromAddUserAffiliateName="+affName);
+				modalPopup('<liferay-ui:message key="INVENTORY"/>', url+"&fromAddUserAffiliateName="+affName, '600', '600');
 			} else {
-				modalPopup("<liferay-ui:message key="INVENTORY"/>", url);
+				modalPopup('<liferay-ui:message key="INVENTORY"/>', url, '600', '600');
 			}
 		}
 	
@@ -682,8 +662,9 @@
 															name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" <%=keyValueMap.get("displayType").equals("3")?"readonly":"" %> class="<%=keyValueMap.get("validation")%>" />
 														</td>
 														<td>
-															<input <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> class="search-button" type="button" id="inventoryid<%=serviceOptionIndex%>"  
-																	onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'/> 
+															<button <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> id="inventoryid<%=serviceOptionIndex%>" name="search" type="button" 
+															onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>' 
+															class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button> 
 														</td>
 													</tr>
 											<%	} 
@@ -1169,8 +1150,9 @@
 																<input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' <%=keyValueMap.get("displayType").equals("3")?"readonly":"" %> type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
 														</td>
 														<td>
-															<input <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> class="search-button" type="button" id="inventoryid<%=serviceOptionIndex%>"  
-																	onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'/>
+															<button <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> id="inventoryid<%=serviceOptionIndex%>" name="search" type="button" 
+															onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>' 
+															class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
 														</td>
 													</tr>
 										<%		} 

@@ -73,6 +73,7 @@
 	}
 	else
 	{
+	    
 	    userPaymentBalance = users.getUserPaymentBalance();
 	    actionURL.setParameter("CMD", "postAmount");
 	    downloadResource.setParameter("language", userDetails.getLanguage());
@@ -651,25 +652,25 @@
 </script>
 <br/>
 
-<div class="changeProductLink" dependson="changeProduct" style="display:none;">
-	<div class="col-lg-12">
+<alepo-core:div class="changeProductLink" dependson="changeProduct" style="display:none;">
+	<alepo-core:div class="col-lg-12">
 		<a href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=newChangePlanURL%>');  return false;	">
 			<liferay-ui:message key="NOW" /> 
 		</a>
-	</div>
-</div>
+	</alepo-core:div>
+</alepo-core:div>
 
-<div class="container-fluid">
+<alepo-core:div class="container-fluid">
    <form id="alepo-postpayments-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
    <%if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
 		<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 	<%}%>
-      <div class="row px-4">
+      <alepo-core:div class="row px-2 taglib-search-iterator">
       
-         <div class="col-md-6 pb-2">
-            <div class="row">
+         <alepo-core:div class="col-sm-12 pb-2 px-4">
+            <alepo-core:div class="row">
             	<label><liferay-ui:message key="USER_ID" /></label>
-            	<label><%=userId%></label>
+            	<alepo-core:div class="ml-6"><label><%=userId%></label></alepo-core:div>
 				<input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=userId%>" />
 				<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=userIndex%>" />
 				<input type="hidden" name="<portlet:namespace/>postType" value="Total" />
@@ -677,14 +678,14 @@
 				<input type="hidden" name="<portlet:namespace/>isAffiliateLogged" value="<%=RoleBasedAccessUtility.getInstance().hasRole("POS Admin", user.getUserId())%>" />
 				<input type="hidden" name="<portlet:namespace/>payableAmount" id="payableAmount"/>
 				<input type="hidden" class="convertedCurrencyAmount"/>
-            </div>
-         </div>
+            </alepo-core:div>
+         </alepo-core:div>
          
-         <div class="col-md-6 pb-2">
-            <div class="row">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
+            <alepo-core:div class="row">
             	<label><liferay-ui:message key="TRANSACTION_TYPE" /><font color="red">*</font></label>
-            </div>
-            <div class="row">
+            </alepo-core:div>
+            <alepo-core:div class="row">
             	<select id="transactionType" name="<portlet:namespace/>transactionType" onchange="checkTransactionType(); transactionTypeChange();" class="required">
 					<option value="">---Select---</option>
 					<option value="Credit">Credit</option>
@@ -692,23 +693,23 @@
 					<option value="Debit">Debit</option>
 					<%}%>
 				</select>
-            </div>
-         </div>
+            </alepo-core:div>
+         </alepo-core:div>
          
-         <div class="col-md-6 pb-2">
-            <div class="row">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
+            <alepo-core:div class="row">
             	<label><liferay-ui:message key="AMOUNT" /></label>
-            </div>
-            <div class="row">
+            </alepo-core:div>
+            <alepo-core:div class="row">
             	<input type="text" name="<portlet:namespace/>amount" value="0" id="amount" maxlength="11" size="25" class="number"/>
-            </div>
-         </div>
+            </alepo-core:div>
+         </alepo-core:div>
          
-         <div class="col-md-6 pb-2">
-            <div class="row">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
+            <alepo-core:div class="row">
             	<label><liferay-ui:message key="PREFERRED_CURRENCY" /></label>
-            </div>
-            <div class="row">
+            </alepo-core:div>
+            <alepo-core:div class="row">
             	<alepo-core:select name="currency" id="paymentCurrency" onchange="checkCurrency()" configGroup="PreferredCurrency">
 			   <%if (PostPaymentWithPreferredCurrency.equalsIgnoreCase("true"))
 				{%>
@@ -736,123 +737,116 @@
 				}
 				%>
 				</alepo-core:select>
-            </div>
-         </div>
+            </alepo-core:div>
+         </alepo-core:div>
          
-         <div class="col-md-6 pb-2">
-            <div class="row">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
+            <alepo-core:div class="row">
             	<label> <liferay-ui:message key="PAYMENT_MODE" /></label>
-            </div>
-            <div class="row">
+            </alepo-core:div>
+            <alepo-core:div class="row">
             	<alepo-core:select name="paymentMethod" id="paymentMethod" class="required" onchange="showpayment()">
 				<c:forEach items="${paymentMethodMap}" var="paymentMethodEntry">
 					<option value="${paymentMethodEntry.key}" <c:out value="${paymentMethodsIndex == paymentMethodEntry.key? 'selected' : ''}" /> >${paymentMethodEntry.value}</option>
 				</c:forEach>
 				</alepo-core:select>
-				<div id="paymentPromotionDiv" style="display:none;">
+				<alepo-core:div id="paymentPromotionDiv" style="display:none;">
 					<span><label for="paymentPromotionString" class="paymentPromotionLabel"></label></span>
-				</div>
-            </div>
-         </div>
+				</alepo-core:div>
+				
+			   </alepo-core:div>
+         </alepo-core:div>
          
-         <div class="col-md-6 pb-2">
-            <div class="row">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
+            <alepo-core:div class="row">
             	<label> <liferay-ui:message key="RECEIVER" /></label>
-            </div>
-            <div class="row">
+            </alepo-core:div>
+            <alepo-core:div class="row">
             	<input type="text" name="<portlet:namespace/>paymentReceiver" size="25" value="<%=UserObjectThreadLocal.getObject().getUser().getScreenName()%>" readonly="readonly" class="" />
-            </div>
-         </div>
+            </alepo-core:div>
+         </alepo-core:div>
          
-         <div class="col-md-6 pb-2" id="exchangeRateDiv" style="display:none;">
-            <div class="row">
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label> <liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+				<textarea id="descchq" maxchars="500" style="height: 45px;"></textarea>
+				<textarea name="<portlet:namespace/>description" class="required" maxchars="500" style="height: 45px;" id="desc"></textarea>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-6 pb-2 px-4">
+            <alepo-core:div class="row">
+            	<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+            </alepo-core:div>
+            <alepo-core:div class="row">
+				<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" style="height: 45px;" class="required"></textarea>
+            </alepo-core:div>
+         </alepo-core:div>
+         
+         <alepo-core:div class="col-sm-6 pb-2 px-4" id="exchangeRateDiv" style="display:none;">
+            <alepo-core:div class="row">
             	<label><liferay-ui:message key="DEFAULT_CURRENCY_NAME" /></label>
 				<label for="defaultCurrencyName"></label>
-            </div>
-            <div class="row">
+            </alepo-core:div>
+            <alepo-core:div class="row">
             	<label><liferay-ui:message key="CURRENCY_EXCHANGE_RATE" /></label>
 				<label for="currencyExchangeRate"></label>
-            </div>
-            <div class="row">
+            </alepo-core:div>
+            <alepo-core:div class="row">
             	<label><liferay-ui:message key="TOTAL_AMOUNT_TO_ADJUST" /></label>
 				<label for="totalAmountToPost"></label>
-            </div>
-         </div>
+            </alepo-core:div>
+         </alepo-core:div>
          
-         <div class="col-md-12 pb-2">
-            <div class="row">
+         <alepo-core:div class="col-sm-12 pb-2 px-4">
+            <alepo-core:div class="row">
             <%if (isAgingFeatureEnabled) { %>
 				<jsp:include page="postpayment_content.jsp"></jsp:include>
 			<%}%>
-            </div>
-         </div>
+            </alepo-core:div>
+         </alepo-core:div>
          
-         <div class="col-md-6 pb-2">
-            <div class="row">
-            	<label> <liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
-            </div>
-            <div class="row">
-				<textarea id="descchq" maxchars="500"></textarea>
-				<textarea name="<portlet:namespace/>description" class="required" maxchars="500" id="desc"></textarea>
-            </div>
-         </div>
+         <alepo-core:div id="chequeDetails"style="display: none;">
+         <fieldset><legend><label><alepo-core:message key="CHEQUE_DETAILS"/></label></legend>
+            <alepo-core:div class="taglib-search-iterator row px-4">
+				 <alepo-core:div class="col-sm-6 pb-2 px-4">
+				 	<alepo-core:div class="row">
+				 		 <label><liferay-ui:message key="REAL_BANK_NAME" /><font color="red">*</font></label>
+				 	</alepo-core:div>
+				 	<alepo-core:div class="row">
+				 		 <input type="text" name="<portlet:namespace/>bankName" size="25" id="bankName">
+				 	</alepo-core:div>
+				 </alepo-core:div>
+				 
+				 <alepo-core:div class="col-sm-6 pb-2 px-4">
+				 	<alepo-core:div class="row">
+				 		 <label><liferay-ui:message key="CHEQUE_NUMBER" /><font color="red">*</font></label>
+				 	</alepo-core:div>
+				 	<alepo-core:div class="row">
+				 		 <input type="text" name="<portlet:namespace/>chequeNumber" size="25" id="chequeNumber">
+				 	</alepo-core:div>
+				 </alepo-core:div>
+				 
+				 <alepo-core:div class="col-sm-6 pb-2 px-4">
+				 	<alepo-core:div class="row">
+				 		 <label><liferay-ui:message key="CHEQUE_DATE" /><font color="red">*</font></label>
+				 	</alepo-core:div>
+				 	<alepo-core:div class="row">
+				 		 <input type="text" name="<portlet:namespace/>chequeDate" size="25" id="chequeDate" readonly="readonly" class="dateTime">
+				 	</alepo-core:div>
+				 </alepo-core:div>           
+            </alepo-core:div>
+        </fieldset>
+     </alepo-core:div>
          
-         <div class="col-md-6 pb-2">
-            <div class="row">
-            	<liferay-ui:message key="Comments" /><font color="red">*</font>
-            </div>
-            <div class="row">
-				<textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-            </div>
-         </div>
-         
-         <div id="chequeDetails" style="display: none;">
-         <fieldset>
-            <legend>
-               <liferay-ui:message key="CHEQUE_DETAILS" />
-            </legend>
-            <table class="taglib-search-iterator" width="100%">
-               <tr>
-                  <td>
-                     <label>
-                        <liferay-ui:message key="REAL_BANK_NAME" />
-                        <font color="red">*</font>
-                     </label>
-                  </td>
-                  <td>
-                     <input type="text" name="<portlet:namespace/>bankName" size="25" id="bankName">
-                  </td>
-                  <td>
-                     <label>
-                        <liferay-ui:message key="CHEQUE_NUMBER" />
-                        <font color="red">*</font>
-                     </label>
-                  </td>
-                  <td>
-                     <input type="text" name="<portlet:namespace/>chequeNumber" size="25" id="chequeNumber">
-                  </td>
-               </tr>
-               <tr>
-                  <td>
-                     <label>
-                        <liferay-ui:message key="CHEQUE_DATE" />
-                        <font color="red">*</font>
-                     </label>
-                  </td>
-                  <td>
-                     <input type="text" name="<portlet:namespace/>chequeDate" size="25" id="chequeDate" readonly="readonly" class="dateTime">
-                  </td>
-               </tr>
-            </table>
-         </fieldset>
-      </div>
-         
-      </div>
+      </alepo-core:div>
       
-      <div class="actions alepo-card-footer p-3 mx-2">
+      <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
           <input type="submit" class="save-button" id="postPaymentSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');" /> 
           <input type="reset" class="reset-button" id="postPaymentResetBTN" value="<liferay-ui:message key="RESET"/>" /> 
           <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
-      </div>
+      </alepo-core:div>
    </form>
-</div>
+</alepo-core:div>
