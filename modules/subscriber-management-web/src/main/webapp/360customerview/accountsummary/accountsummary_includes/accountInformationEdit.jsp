@@ -56,13 +56,14 @@
       <alepo-core:div class="row px-4">
 	  	 <alepo-core:div class="col-md-6 pb-2 cDisplay" dependson="lockout" id="lockout">
             <alepo-core:div class="row">
-               <label class="mr-2"><alepo-core:message key="UNLOCK_LABEL"/></label>
                <%if (subscriber.isLockout()){%>
-				<input type="checkbox" name="lockoutTemp" value="true" onchange="onlockoutchange(this)" class="lockout"	/>
+					<input type="checkbox" name="lockoutTemp" value="true" onchange="onlockoutchange(this)" class="lockout"	/>
 					<input type="hidden" name="lockout"  value="<%=subscriber.isLockout() ? "true" : "false"%>"/>
 					<input type="hidden"  name="lockoutTime" value="<%=AjaxHelper.formatDate(subscriber.getLockoutTime())%>"/>
 					<input type="hidden"  name="lockoutCount" value="<%=subscriber.getLockoutCount()%>"/>
+					<label><alepo-core:message key="UNLOCK_LABEL"/></label>
 				<%}else{%>
+					<label class="mr-2"><alepo-core:message key="UNLOCK_LABEL"/></label>
 					<alepo-core:message key="SELFCARE_NOT_LOCKED"/>
 				<%}%>
             </alepo-core:div>
