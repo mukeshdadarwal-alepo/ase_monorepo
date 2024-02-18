@@ -581,8 +581,8 @@
 							<c:when test="${_currentState ne 'FINALIZED'}">
 							<alepo-core:span  dependson="userAccountType" >
 								<a href="javascript: void(0);"  style="color:#0080C0" class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />', 
-								'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '700', '400');">
-									<i class="fa-solid fa-square-pen" id="block1_edit_accounttype"></i>
+								'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '700', '420');">
+									<i class="fa-solid fa-pen-to-square" id="block1_edit_accounttype"></i>
 								</a>
 								
 								<%if(isParentChildType) {%>

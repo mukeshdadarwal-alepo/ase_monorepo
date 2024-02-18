@@ -29,7 +29,8 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
     hidddenColumnsIndex="0"
     aaSorting="[[ 1, 'asc' ]]"
-	addVisible="false">
+	addVisible="false"
+	sAjaxSource="<%=cleanResourceURL.toString() %>">
 	<searchColumnCriterias columnName="table.affiliates.PARTNERTYPE">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.affiliates.PARTNERTYPE">

@@ -1,7 +1,6 @@
 <%@ include file="../../../init.jsp"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 
-<script type="text/javascript" src="/o/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '">
 </script>
 <%
     String recId = (String) request.getParameter("recId");
@@ -12,8 +11,7 @@
     accountInforUpdateURL.setParameter("mvcPath", "/360customerview/view.jsp");
     accountInforUpdateURL.setParameter("CMD", "updateAccountType");
     accountInforUpdateURL.setParameter("ENTITY", SubscriberDetail.class.getName());
-%>
-<%
+
     boolean userActive = false;
 	String customerHierarchyControlValue = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc","CustomerHierarchyControl");
 	SubscriberDetail userDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(new Long(recId));
@@ -35,11 +33,8 @@
 			logger.info("parentSubscriberIndex ="+ parentSubscriber.getSubscriberIndex() +" parentSubscriberId ="+ parentSubscriber.getSubscriberId());
 	    }
 	}
-    DynamicQuery query = SubscriberDetailLocalServiceUtil.dynamicQuery()
-	.add(PropertyFactoryUtil.forName("mbrUserIndex").ge((int)userDetails.getUserIndex()));
+    DynamicQuery query = SubscriberDetailLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("mbrUserIndex").eq((int)userDetails.getUserIndex()));
 	List<Object> childUserList=SubscriberDetailLocalServiceUtil.dynamicQuery(query);
-	logger.info(""+userDetails.getMbrUserIndex());
-	logger.info(""+childUserList.size());
 	if(userDetails.isIsMbr() && childUserList.size()>0){
 	    parentHasChild=true;
 	}
@@ -56,6 +51,17 @@
 
 <script type="text/javascript">
 jQuery(document).ready(function() {
+	<%if(parentHasChild){%>
+    	$('#updateAccountTypeTable').remove();
+    	$('.update-button').remove();
+		$("#accountTypeEdit-fm").find('legend').after('<span style="color:red;"><liferay-ui:message key="CANNOT_CHANGE_ACCOUNT_TYPE"/></span><br><br>');
+    <%}%>
+	
+	<%if(isParent){%>
+		$("#accountTypeEdit-fm").find('legend').after('<span style="color:red;"><liferay-ui:message key="REMOVE_CHILD_UNDER_ACCOUNT"/></span><br><br>');
+		$("#is_ind").attr('disabled', 'disabled');
+    <%}%>
+    
 	if ($('#paymentResponsible').val() == "true") {
 		$("#payRes").prop('checked', 'checked');
 		if(<%=customerHierarchyControlValue%> == "1" && <%=parentSubscriberPaymentResponsible%> == "0") {
@@ -141,31 +147,18 @@ function hideView() {
     }
 	$('#paymentResponsibleBlock').show();
 }
-<%if(parentHasChild){
-    %>
-    $('#updateAccountTypeTable').remove();
-    $('.update-button').remove();
-    $("#accountTypeEdit-fm").find('legend').after('<span style="color:red;">Parent account has active child hence can not change account type!</span><br><br>');
-    <%}%>
-	
-	<%if(isParent){
-    %>
-    $("#accountTypeEdit-fm").find('legend').after('<span style="color:red;">Please remove child under this account to switch to individual account</span><br><br>');
-	$("#is_ind").attr('disabled', 'disabled');
-    <%}%>
 	
 function formValidation(){
   var idxchild=<%=userDetails.getUserIndex()%>
   var idxparent=$('#index').val();
   if(idxchild==idxparent){
-      document.getElementById("errorMsg").innerHTML = "<p style='color: red; font-size: 0.500em;'>A Child can not be parent of itself please select another parent !</p>";
+      showErrorAlert('', '<liferay-ui:message key="CHILD_CANNOT_BE_PARENT_OF_ITSELF"/>');
 	  document.getElementById("updateAccountType").disabled = true;
 	  $('#updateAccountType').hide();
   } 
 }
 	
 function activateSubmitButton(){
-     document.getElementById("errorMsg").innerHTML="";
 	 document.getElementById("updateAccountType").disabled = false;
 	 $('#updateAccountType').show();
 }	
@@ -173,7 +166,7 @@ function activateSubmitButton(){
 
 <alepo-core:div class="container-fluid">
    <form id="accountTypeEdit-fm" action="<%=accountInforUpdateURL%>" method="POST">
-   	<legend id="errorMsg"></legend>
+   <legend id="errorMsg"></legend>
       <alepo-core:div class="row px-4" id="updateAccountTypeTable">
          <alepo-core:div class="col-md-12 pb-4 pt-2 px-0">
             <div class="row">
@@ -184,7 +177,7 @@ function activateSubmitButton(){
             </div>
             <div class="col-4">
                <input type="radio" class="mr-2" id="is_mbr" name="<portlet:namespace/>isMBR" value="true" 
-                  onclick="hideOnlyMbrUserContainer();" <%if(userDetails.isIsMbr()){%>checked="checked"<%} %> <%if(childToParentFlag){%>disabled="disabled"<%} %>/><liferay-ui:message key="PARENT_ACCOUNT"/>
+                  onclick="hideOnlyMbrUserContainer();" <%if(userDetails.isIsMbr()){%>checked="checked"<%} %> <%if(childToParentFlag){%>disabled="disabled"<%} %>/><liferay-ui:message key="ROOT_ACCOUNT"/>
             </div>
             <div class="col-4">
                <input type="radio" class="mr-2" id="is_not_mbr" <%if(userDetails.isIsMbr()){%>disabled="disabled"<%}%>
@@ -209,7 +202,7 @@ function activateSubmitButton(){
                   <portlet:param name="CMD" value="user_popup" />
                </portlet:renderURL>
                <button  type="button" name="search" class="btn btn-outline-primary"
-                  onclick="activateSubmitButton(); modalPopup('<liferay-ui:message key="PARENT_USER" />','<%=mbrSearchUrl%>',800,600,'listsPopup');"><i class="fa-solid fa-magnifying-glass"></i></button>
+                  onclick="activateSubmitButton(); modalPopup('<liferay-ui:message key="PARENT_USER" />','<%=mbrSearchUrl%>',700,600,'listsPopup');"><i class="fa-solid fa-magnifying-glass"></i></button>
             </div>
             <div class="row" id="paymentResponsibleBlock" style="display:none">
                <input type="checkbox" id="payRes"/>&nbsp;
