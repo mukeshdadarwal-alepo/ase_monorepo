@@ -627,10 +627,10 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	
 	function getURL(userId, userIndex){
 		<%
-			String pName = "customerview_WAR_subscribermanagement";
+			String pName = "customerview_WAR_subscribermanagementweb";
 			PortletURL pURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-			pURL.setWindowState(WindowState.NORMAL);
-			pURL.setParameter("mvcPath", "/360customerview/view.jsp");
+			pURL.setWindowState(LiferayWindowState.NORMAL);
+			pURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 			pURL.setParameter("CMD", "view");
 			%>
 			var url = '<%=pURL%>'+ '&userIndex=' +  userIndex + '&_' + '<%=pName%>' + '_recId=' + userIndex + '&userId=' + userId ;
