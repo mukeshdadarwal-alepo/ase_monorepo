@@ -665,7 +665,7 @@
 						</c:choose>
 						<alepo-core:div dependson="updateAffiliate" >
 							<a href="javascript: void(0);" style="color:#0080C0"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>', 
-							'${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp');, 400, 400">			
+							'${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 430, 350);">			
 							<i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square"></i>
 							</a>
 						</alepo-core:div>

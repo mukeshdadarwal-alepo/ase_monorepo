@@ -12,14 +12,16 @@
 
 <script type="text/javascript">
 jQuery(document).ready(function(){
-	makeAjaxSubmit('affiliateEdit-fm', false, true);
+	makeAjaxSubmit('affiliateEdit-fm', false, true, false, false, true);
 });
 function onSuccessExecute(data){
-	var boundary = $(affiliateUpdateTable).parent().parent();
 	if(data.statusCode == 0)
 	{
-		$('.response').remove(); 
-		$(boundary).before('<span class="response portlet-msg-success"> '+ "Affiliate Updated successfully" +' </span>');
+		showSuccessAlert('', '<liferay-ui:message key="AFFILIATE_UPDATED_SUCCESS"/>');
+	}
+	else
+	{
+		showErrorAlert('', data.statusText);
 	}
 	$('#reload-account-summary').click();
 	$('.update-button').remove();
@@ -31,19 +33,19 @@ function onSuccessExecute(data){
       <alepo-core:div class="row px-4" id="affiliateUpdateTable">
          <alepo-core:div class="col-md-6 pb-2" >
             <alepo-core:div class="row">
-            	<b class="pt-2"><liferay-ui:message key="AFFILIATE_ID" /></b><font color="red" class="pt-1">*</font>
+            	<label class="pt-2"><liferay-ui:message key="AFFILIATE_ID" /><font color="red">*</font></label>
 				<alepo-core:input type="text" readonly="readonly" id="affiliateName"  name="affiliateName" class="required" style="width:55%;margin-left:10px;" value="<%=affiliateName%>" />
 				<portlet:renderURL var="affiliateByUrl" windowState="pop_up">
 		        <portlet:param name="mvcPath" value="/addcustomerwizard/affiliate_popup.jsp" />
 				<portlet:param name="CMD" value="affiliateIdUpdate_popup" />
 				</portlet:renderURL>
-				<button id="search-button" type="button" name="searchActiveAffiliates" class="btn btn-outline-primary"  onclick="javascript:modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>', '${affiliateByUrl}', 600, 400);">
+				<button type="button" name="searchActiveAffiliates" class="btn btn-outline-primary"  onclick="javascript:modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>', '${affiliateByUrl}', 700, 600, 'affiliateListPopup');">
 					<i class="fa-solid fa-magnifying-glass"></i></button>
             </alepo-core:div>
          </alepo-core:div>
          <alepo-core:div class="col-md-6 pb-2" >
             <alepo-core:div class="row">
-               <b><liferay-ui:message key="COMMENTS" /></b><font color="red">*</font>
+               <label><liferay-ui:message key="COMMENTS" /><font color="red">*</font></label>
             </alepo-core:div>
             <alepo-core:div class="row">
                <textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>

@@ -8,26 +8,27 @@
 <script type="text/javascript">
 	function setUser( userIndex, userName )
 	{	
-		jQuery("#affiliateName").val(userName);
-		$('.cancel-button-userpopu').click();	
+		parent.window[0].jQuery("#affiliateName").val(userName);
+		closePopup('affiliateListPopup');	
 	}
 </script>
 
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableAffiliateUsers"
- datatableColumns=
- "table.affiliates.AFFILIATEINDEX,
-  table.affiliates.AFFILIATENAME,
-  table.affiliates.PARTNERTYPE"
-  searchColumns="
-  table.affiliates.AFFILIATENAME,
-  table.affiliates.PARTNERTYPE"
-  
-   queryId="AFFILIATEPOPUP.QUERY"
+	datatableColumns="
+		 table.affiliates.AFFILIATEINDEX,
+         table.affiliates.AFFILIATENAME,
+         table.affiliates.PARTNERTYPE"
+	searchColumns="
+		table.affiliates.AFFILIATENAME,
+		table.affiliates.PARTNERTYPE"
+	queryId="AFFILIATEPOPUP.QUERY"
     deleteVisible="false"
     languageKeyPrefix="AFFILIATES"
     entityClass="<%=Subscriber.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
     hidddenColumnsIndex="0"
+    aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false">
 	<searchColumnCriterias columnName="table.affiliates.PARTNERTYPE">
 	</searchColumnCriterias>
@@ -45,5 +46,5 @@
 		}
 	</fnrender>
 </alepo-datatable:datatable>	
-<input type="button" id='cancel-button' class="cancel-button-userpopu" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-	
+<input type="button" id='cancel-button' class="float-right" value="<liferay-ui:message key="CANCEL"/>" onClick="closePopup('affiliateListPopup');">
+</div>
