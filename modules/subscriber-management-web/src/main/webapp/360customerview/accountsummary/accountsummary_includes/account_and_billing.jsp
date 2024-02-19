@@ -1026,7 +1026,7 @@
 				</div>
 			</alepo-core:div>
 		
-		<alepo-core:div class="row nowrap" id="block2_mainWalletBalance_PreferredCurrency" dependson="mainWalletBalance" hidden="hidden">
+		<alepo-core:div class="row nowrap" id="block2_mainWalletBalance_PreferredCurrency" dependson="mainWalletBalance" style="display: none;">
 				<div class="col-lg-6 col-md-6 col-xs-6">
 					<label class="pull-text-right">
 						<liferay-ui:message key="MAIN_WALLET_BALANCE"/>
@@ -1074,7 +1074,7 @@
 				</div>
 			</alepo-core:div>
 		
-			<alepo-core:div class="row nowrap" id="block2_outstandingBalance_PreferredCurrency" dependson="outstandingBalance" hidden="hidden">
+			<alepo-core:div class="row nowrap" id="block2_outstandingBalance_PreferredCurrency" dependson="outstandingBalance" style="display: none;">
 				<div class="col-lg-6 col-md-6 col-xs-6">
 					<label class="pull-text-right">
 						<liferay-ui:message key="OUTSTANDING_BALANCE"/>
@@ -1107,7 +1107,7 @@
 						<label for="advancePayment">${currencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${advancePayment}</alepo-core:span></label>
 					</div>
 				</alepo-core:div>
-				<alepo-core:div class="row nowrap" id="block2_isPrepaid_PreferredCurrency" dependson="advancePayment" hidden="hidden">
+				<alepo-core:div class="row nowrap" id="block2_isPrepaid_PreferredCurrency" dependson="advancePayment" style="display: none;">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="UNALLOCATED_ADVANCE_PAYMENT" /></label>
 					</div>
@@ -1124,18 +1124,23 @@
 				<div class="col-lg-6 col-md-6 col-xs-6">  
 					<label for="allowedOutstanding">${currencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${cusPojo.subscriber.maxDebt}</alepo-core:span></label>
 				<%	if(isShowable("updateMaxDebt")) { %>
-						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit');">
-							<div  class="edit-icon" id="block1_edit_maxDebt"></div>
+						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 430, 370);">
+							<i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square"></i>
 						</a>
 				<% 	} %>
 				</div>
 			</alepo-core:div>
-			<alepo-core:div class="row nowrap" id="block2_allowedOutstanding_PreferredCurrency" dependson="maxDebt" hidden="hidden">
+			<alepo-core:div class="row nowrap" id="block2_allowedOutstanding_PreferredCurrency" dependson="maxDebt" style="display: none;">
 				<div class="col-lg-6 col-md-6 col-xs-6">
 					<label class="pull-text-right"><liferay-ui:message key="MAX_DEBT" /></label>
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6">  
 					<label for="allowedOutstanding">${preferredCurrencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${maxdebitBalanceBasedOnPreferredCurrency}</alepo-core:span></label>
+					<%	if(isShowable("updateMaxDebt")) { %>
+						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit');">
+							<i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square"></i>
+						</a>
+				<% 	} %>
 				</div>
 			</alepo-core:div>
 		<br>
@@ -1180,7 +1185,7 @@
 						</c:otherwise>
 					</c:choose>
 					<a href="javascript: void(0);" style="color:#0080C0"  class="changeDiscountPolicy" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=discountPolicyIndex&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 450, 380);">
-						<div  class="edit-icon" id="block2_discount_edit"></div>
+						<i id="block2_discount_edit" class="fa-solid fa-pen-to-square"></i>
 					</a>
 				</div>
 			</alepo-core:div>
@@ -1209,7 +1214,7 @@
 								 <label for="expiryDate">${cusPojo.subscriber.expiryDateString}</label>
 								 <alepo-core:span dependson="expiryDateEdit" >
 									<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=expiryDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 450, 380);">
-										<div  class="edit-icon" id="block2_expiryDate_change"/>
+										<i id="block2_expiryDate_change" class="fa-solid fa-pen-to-square"></i>
 									</a>
 								  </alepo-core:span>
 								</c:otherwise>
