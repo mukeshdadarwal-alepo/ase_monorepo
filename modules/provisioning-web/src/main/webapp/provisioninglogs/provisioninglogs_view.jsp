@@ -38,9 +38,113 @@
 	if(configuredLimit  >0 ){
 	    limit = "table.ProvisioningLogs.dateOfProvisioning:"+configuredLimit ;
 	}
+
+	User u = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
 %>
 <script type="text/javascript">
-	
+	$(document).ready(function() {
+    		$('#oTableProvisioningLogs-table').on('click', 'td.dt-control', function() {
+    			var tr = $(this).closest('tr');
+    			var row = oTableProvisioningLogs.row(tr);
+    			if (row.child.isShown()) {
+    				row.child.hide();
+    				tr.removeClass('shown');
+    			} else {
+    				row.child(getTable(row.data())).show();
+    				tr.addClass('shown');
+    				loadDataTable(row.data());
+    			}
+    		});
+    });
+    function getTable(row){
+    		  var str ="";
+    		  str = str+"<table id='alepo-provisioningretrylog-table-"+row['provisioningLogIndex']+"' class='display' >";
+    		  str = str+"<thead>";
+    		  str = str+"	<tr class='portlet-section-header results-header'>";
+    		  	str = str+"<th>";
+    			str = str+"<liferay-ui:message key='PROVISIONINGLOGS_PROVISIONEDDATE' />";
+    			str = str+"</th>";
+    			str = str+"<th>";
+    			str = str+"<liferay-ui:message key='PROVISIONINGLOGS_RETRIEDBY' />";
+    			str = str+"</th>";
+    			str = str+"<th>";
+    			str = str+"<liferay-ui:message key='PROVISIONINGLOGS_COMMAND' />";
+    			str = str+"</th>";
+    			str = str+"</tr>";
+    			str = str+"</thead>";
+    			str = str+"<tbody>";
+    			str = str+"<tr class='odd'>";
+    			str = str+"<td colspan='14' class='dataTables_empty' >Loading data from server</td>";
+    			str = str+"</tr>";
+    			str = str+"</tbody>";
+    			str = str+"</table>";
+    			return str;
+    }
+
+    function loadDataTable(row) {
+            jQuery('#alepo-provisioningretrylog-table-' + row['provisioningLogIndex']).DataTable({
+                'processing': true,
+                'serverSide': true,
+                'colReorder': true,
+                'pagingType': 'full_numbers',
+                'dom': '<"alptabletop">r<"alptablewrapper"t>ip<"alptablebottom">',
+                'autoWidth': false,
+                'sTaglibTable': 'true',
+                'ajax': {
+                    'url': '<%=cleanResourceURL.toString()%>',
+                    'type': 'POST',
+                    'data': function(data,callback) {
+                        data['processorType'] = 'com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor';
+                        data['queryId'] = 'provisioningretrylog.list';
+                        data['appFilter'] = 'table.ProvisioningRetryLogs.provisioningLogIndex:' + row['provisioningLogIndex'];
+                        return data;
+                    }
+                },
+                'drawCallback': function(settings) {
+                    var api = this.api();
+                },
+                'columnDefs': [{
+                        'targets': 0,
+                        'visible': true,
+                        'orderable': true
+                    },
+                    {
+                        'targets': 1,
+                        'visible': true,
+                        'orderable': true
+                    },
+                    {
+                        'targets': 2,
+                        'visible': true,
+                        'orderable': true
+                    }
+                ],
+                'columns': [
+    	            {
+                        'data': 'dateOfProvisioning',
+                        'name': '[d]table.ProvisioningRetryLogs.dateOfProvisioning',
+                        'title': 'Provisioning Date',
+                        'render': function (  data, type, row  ) { return toDateTimeFormat(data); }
+                    },
+                    {
+                        'data': 'screenName',
+                        'name': 'table.user_.screenName',
+                        'title': 'ScreenName',
+                        'render': function (  data, type, row  ) { if(data=='<%=u.getScreenName()%>'){
+                            return '<liferay-ui:message key='PROVISIONINGLOGS_SCRIPT' />';
+                        }
+                            return data; }
+                    },
+                    {
+                        'data': 'command',
+                        'name': 'table.ProvisioningRetryLogs.command',
+                        'title': 'Command',
+                        'render': function (  data, type, row  ) { return '<div style="width:700px;word-wrap:break-word">'+data+'</div>'; }
+                    }
+
+                ]
+            });
+        }
 
 	function editURL(recordId,dateOfProvisioning,userIndex)
 	{
@@ -82,104 +186,36 @@
 			data['appFilter']= "table.ProvisioningLogs.userIndex:<%=userIndex%>";
 		<%}%>
 	}
-	function checkDeleteAll() 
-	{
-		var items = document.getElementsByName("deleteItem");
-		checkedCount = 0;
-		for (i = 0; i < items.length; i++)
-		{
-	        if(items[i].checked)
-	        {
-	            checkedCount += 1;
-	        }
-		}
-       	if(checkedCount >= 1)
-       	{
-			$('#execute').css("display","");
-			$('.execute').css("display","");
-       	}
-       	else
-       	{
-       		$('#execute').css("display","none");
-       		$('.execute').css("display","none");
-       	}
-		return false;
-	}
-	function wrapFunction(){
-		checkAllRev(undefined,undefined,undefined,'oTableProvisioningLogs');
-		checkDeleteAll();
-	}
-	function checkAllRev(elementName, checkBoxName, buttonIdToHideShow,tableId) {
-		if (typeof(elementName) == "undefined" || typeof(elementName) != "string"){
-			elementName = "deleteItem";
-			}
-		if(typeof(checkBoxName) == "undefined"){
-				checkBoxName = "check";
-		}
-		
-		var items = document.getElementsByName(elementName);
-		size = items.length;
-		
-		if(size == getCheckedCount(elementName)) 
-		{
-			$('[name="'+checkBoxName+'"]').prop('checked', true);
-		} 
-		else 
-		{    
-			$('[name="'+checkBoxName+'"]').prop('checked', false);
-		}
-		
-		checkDeleteAll(elementName,buttonIdToHideShow);
-	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableProvisioningLogs"	
 	datatableColumns="
-		checkbox,
 		table.ProvisioningLogs.provisioningLogIndex,
 		table.ProvisioningLogs.provisioningLogIdentifier,
-		table.userId,
+		table.USERS.userId,
 		table.ProvisioningLogs.operationName,
 		table.ProvisioningLogs.jobName,
 		table.ProvisioningLogs.command,
-		table.ProvisioningLogs.command,
-		table.ProvisioningLogs.errorCode,
-		table.ProvisioningLogs.errorMessage,
 		table.ProvisioningLogs.errorMessage,
 		table.ProvisioningLogs.retryCount,
-		table.ProvisioningLogs.retryCount,
 		[d]table.ProvisioningLogs.dateOfProvisioning,
-		[d]table.ProvisioningLogs.dateOfProvisioning,
-		[d]table.ProvisioningLogs.lastProvisionedDate,
 		[d]table.ProvisioningLogs.lastProvisionedDate,
 		table.ProvisioningLogs.errorCode,
 		table.ProvisioningLogs.commandName,
-		table.ProvisioningLogs.commandName,
 		table.ProvisioningLogs.serviceTransactionIndex,
-		table.ProvisioningLogs.serviceTransactionIndex,
-		table.ProvisioningLogs.PROVISIONINGTARGETNAME,
-		table.ProvisioningLogs.PROVISIONINGTARGETNAME,
+		table.PROVISIONINGTARGETS.PROVISIONINGTARGETNAME,
 		table.ProvisioningLogs.provisioningTransactionId,
 		table.ProvisioningLogs.userIndex,
-		table.ProvisioningLogs.userIndex"
-		table.ProvisioningLogs.jobName,
-		table.ProvisioningLogs.provisioningTransactionId"
+		null"
 	searchColumns="<%=searchColumns %>"
-	searchColumns="<%=searchColumns %>"
-	queryId="PROVISIONINGLOG.LIST" 	
-	queryId="PROVISIONINGLOG.LIST" 	
-	languageKeyPrefix="PROVISIONING"
+	queryId="PROVISIONINGLOG.LIST"
 	languageKeyPrefix="PROVISIONING"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=ProvisioningLogs.class.getName()%>"
-	entityClass="<%=ProvisioningLogs.class.getName()%>"
-	hidddenColumnsIndex="1,2,6,7,8,9,13,15,16"
-	hidddenColumnsIndex="1,2,3,4,10,12,14,15,16"
-	sortedColumnIndex="2,3,4,5,6,7,8,9,10,11,12,16" 
-	sortedColumnIndex="1,2,3,4,5,6,7,8,9,10"
+	hidddenColumnsIndex="0,1,5,6,7,11,12,13,15"
+	sortedColumnIndex="0,1,2,3,4,5,6,7,8,9,10,14"
 	addVisible="false"
 	updateMvcPath="/provisioninglogs/provisioninglogs_form.jsp"
-	aaSorting="[[ 1, 'desc' ]]"
+	aaSorting="[[ 0, 'desc' ]]"
 	deleteVisible="false" showUpdateLink="true"
 	addUpdateWithPopup="true" 
 	popupWidthHeight = "650,450"
@@ -200,43 +236,19 @@
 	 <searchColumnCriterias columnName="table.ProvisioningLogs.errorCode">
             eq=Equals
     </searchColumnCriterias>
-    <fnrender columnIndex="0">
-    	if(row['errorCode'] == 0){
-    		return '';
-    	}else{
-    		return '<input type="checkbox" name="deleteItem"' + ' value="'+ row['provisioningLogIndex'] +'@'+ row['dateOfProvisioning'] +'@'+ row['userIndex'] + '" onClick="wrapFunction()" />';
-    	}
+    <fnrender columnIndex="5">
+        if(row['errorCode'] == 0){
+            return '<div style="width:320px;word-wrap:break-word">'+row['command']+'</div>';
+        }
+        return '<a href="#" onclick="return editURL(\''+row['provisioningLogIndex']+'\',\''+ row['dateOfProvisioning'] +'\',\''+ row['userIndex'] +'\')"><div style="width:320px;word-wrap:break-word">'+row['command'] + '</div></a>';
     </fnrender>
-    <fnrender columnIndex="3">
-		if(row['errorCode'] == 0){
-			return '<div style="width:250px;word-wrap:break-word"> Provisioning Successful - Subscriber :'+ row['userId']+'</div>';
-		}
-		return '<a href="#" onclick="return editURL(\''+row['provisioningLogIndex']+'\',\''+ row['dateOfProvisioning'] +'\',\''+ row['userIndex'] +'\')"><div style="width:320px;word-wrap:break-word"> Retry Failed Provisioning - Subscriber :'+ row['userId']+ '</div></a>';
-	</fnrender>
-	<fnrender columnIndex="6">
-		if(row['userId']==""){
-			return 'Manual Provisioning';
-		}
-		return 'UserId : '+row['userId'];
-	</fnrender>
-	<fnrender columnIndex="5">
-		if(row['errorCode'] == 0){
-			return '<div style="width:320px;word-wrap:break-word">'+row['command']+'</div>';
-		}
-		return '<a href="#" onclick="return editURL(\''+row['provisioningLogIndex']+'\',\''+ row['dateOfProvisioning'] +'\',\''+ row['userIndex'] +'\')"><div style="width:320px;word-wrap:break-word">'+row['command'] + '</div></a>';
-	</fnrender>
-	<fnrender columnIndex="6">
-		return provisioningStatus(row['errorCode']);
-	</fnrender>	
+    <fnrender columnIndex="9">
+        return toDateTimeFormat(row['lastProvisionedDate']);
+    </fnrender>
+    <fnrender columnIndex="10">
+        return provisioningStatus(row['errorCode']);
+    </fnrender>
 	<rowGroupingJS columnName="userId">
-			return group +' ('+rows.count()+')' ;
+			return group + ' ('+rows.count()+')' ;
 	</rowGroupingJS>
-	<actionHTML>
-		<div  id="execute-button">
-			<span class="actions">
-				<input id="save-button" class="execute float-right" type="Button" value="<liferay-ui:message key="PROVISIONINGLOGS_EXECUTE"/>"
-				onClick="javascript:confirmDelRecords('delmultiple','<%=actionURL.toString()%>',oTableProvisioningLogs,'#alepo-provisioninglog-fm','Are you sure you want to execute selected provisionig commands?','json');" style="display:none"/>
-			</span>
-		</div>
-	</actionHTML>
 </alepo-datatable:datatable>
