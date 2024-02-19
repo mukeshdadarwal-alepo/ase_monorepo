@@ -40,6 +40,8 @@ public class SqlQueryTable extends BaseTable<SqlQueryTable> {
 		"databasetype", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<SqlQueryTable, String> description = createColumn(
 		"description", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SqlQueryTable, Boolean> exportEnabled = createColumn(
+		"exportEnabled", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
 
 	private SqlQueryTable() {
 		super("sqlquery", SqlQueryTable::new);

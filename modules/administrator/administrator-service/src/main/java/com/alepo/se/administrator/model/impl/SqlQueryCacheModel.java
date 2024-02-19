@@ -60,7 +60,7 @@ public class SqlQueryCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(11);
+		StringBundler sb = new StringBundler(13);
 
 		sb.append("{sqlid=");
 		sb.append(sqlid);
@@ -72,6 +72,8 @@ public class SqlQueryCacheModel
 		sb.append(databasetype);
 		sb.append(", description=");
 		sb.append(description);
+		sb.append(", exportEnabled=");
+		sb.append(exportEnabled);
 		sb.append("}");
 
 		return sb.toString();
@@ -111,6 +113,8 @@ public class SqlQueryCacheModel
 			sqlQueryImpl.setDescription(description);
 		}
 
+		sqlQueryImpl.setExportEnabled(exportEnabled);
+
 		sqlQueryImpl.resetOriginalValues();
 
 		return sqlQueryImpl;
@@ -123,6 +127,8 @@ public class SqlQueryCacheModel
 		sqlquery = objectInput.readUTF();
 		databasetype = objectInput.readUTF();
 		description = objectInput.readUTF();
+
+		exportEnabled = objectInput.readBoolean();
 	}
 
 	@Override
@@ -156,6 +162,8 @@ public class SqlQueryCacheModel
 		else {
 			objectOutput.writeUTF(description);
 		}
+
+		objectOutput.writeBoolean(exportEnabled);
 	}
 
 	public long sqlid;
@@ -163,5 +171,6 @@ public class SqlQueryCacheModel
 	public String sqlquery;
 	public String databasetype;
 	public String description;
+	public boolean exportEnabled;
 
 }

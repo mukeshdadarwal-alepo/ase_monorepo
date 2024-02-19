@@ -46,6 +46,7 @@ public class SqlQueryWrapper
 		attributes.put("sqlquery", getSqlquery());
 		attributes.put("databasetype", getDatabasetype());
 		attributes.put("description", getDescription());
+		attributes.put("exportEnabled", isExportEnabled());
 
 		return attributes;
 	}
@@ -81,6 +82,12 @@ public class SqlQueryWrapper
 		if (description != null) {
 			setDescription(description);
 		}
+
+		Boolean exportEnabled = (Boolean)attributes.get("exportEnabled");
+
+		if (exportEnabled != null) {
+			setExportEnabled(exportEnabled);
+		}
 	}
 
 	/**
@@ -101,6 +108,16 @@ public class SqlQueryWrapper
 	@Override
 	public String getDescription() {
 		return model.getDescription();
+	}
+
+	/**
+	 * Returns the export enabled of this sql query.
+	 *
+	 * @return the export enabled of this sql query
+	 */
+	@Override
+	public boolean getExportEnabled() {
+		return model.getExportEnabled();
 	}
 
 	/**
@@ -143,6 +160,16 @@ public class SqlQueryWrapper
 		return model.getSqlquery();
 	}
 
+	/**
+	 * Returns <code>true</code> if this sql query is export enabled.
+	 *
+	 * @return <code>true</code> if this sql query is export enabled; <code>false</code> otherwise
+	 */
+	@Override
+	public boolean isExportEnabled() {
+		return model.isExportEnabled();
+	}
+
 	@Override
 	public void persist() {
 		model.persist();
@@ -166,6 +193,16 @@ public class SqlQueryWrapper
 	@Override
 	public void setDescription(String description) {
 		model.setDescription(description);
+	}
+
+	/**
+	 * Sets whether this sql query is export enabled.
+	 *
+	 * @param exportEnabled the export enabled of this sql query
+	 */
+	@Override
+	public void setExportEnabled(boolean exportEnabled) {
+		model.setExportEnabled(exportEnabled);
 	}
 
 	/**
