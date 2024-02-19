@@ -1,6 +1,5 @@
 <%@ include file="../init.jsp"%>
-
-
+<%@page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper" %>
 
 <%
 	Map<String, String> PartnerTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","PartnerType");
@@ -9,31 +8,29 @@
 <script type="text/javascript">
 	function setUser( userIndex, userName )
 	{	
-		jQuery("#affiliateName").val(userName);
-		$('.cancel-button-userpopu').click();	
+		parent.window[0].jQuery("#affiliateName").val(userName);
+		closePopup('affiliateListPopup');	
 	}
-	
 </script>
-         <alepo-datatable:datatable tableIdentifier="oTableAffiliateUsers"
- datatableColumns=
- "table.affiliates.AFFILIATEINDEX,
-  table.affiliates.AFFILIATENAME,
-  table.affiliates.PARTNERTYPE"
-  searchColumns="
-  table.affiliates.AFFILIATENAME,
-  table.affiliates.PARTNERTYPE"
-  
-   queryId="AFFILIATEPOPUP.QUERY"
+
+<div class="container-fluid">
+<alepo-datatable:datatable tableIdentifier="oTableAffiliateUsers"
+	datatableColumns="
+		 table.affiliates.AFFILIATEINDEX,
+         table.affiliates.AFFILIATENAME,
+         table.affiliates.PARTNERTYPE"
+	searchColumns="
+		table.affiliates.AFFILIATENAME,
+		table.affiliates.PARTNERTYPE"
+	queryId="AFFILIATEPOPUP.QUERY"
     deleteVisible="false"
     languageKeyPrefix="AFFILIATES"
     entityClass="<%=Subscriber.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
     hidddenColumnsIndex="0"
+    aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"
-	
->
+	sAjaxSource="<%=cleanResourceURL.toString() %>">
 	<searchColumnCriterias columnName="table.affiliates.PARTNERTYPE">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.affiliates.PARTNERTYPE">
@@ -50,5 +47,5 @@
 		}
 	</fnrender>
 </alepo-datatable:datatable>	
-<input type="button" id='cancel-button' class="cancel-button-userpopu" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
-	
+<input type="button" id='cancel-button' class="float-right" value="<liferay-ui:message key="CANCEL"/>" onClick="closePopup('affiliateListPopup');">
+</div>
