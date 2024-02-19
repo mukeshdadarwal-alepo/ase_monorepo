@@ -188,4 +188,47 @@ public interface ExportTemplateModel extends BaseModel<ExportTemplate> {
 	 */
 	public void setWhereClause(String whereClause);
 
+	/**
+	 * Returns the output format of this export template.
+	 *
+	 * @return the output format of this export template
+	 */
+	public int getOutputFormat();
+
+	/**
+	 * Sets the output format of this export template.
+	 *
+	 * @param outputFormat the output format of this export template
+	 */
+	public void setOutputFormat(int outputFormat);
+
+	/**
+	 * Returns the query type of this export template.
+	 *
+	 * @return the query type of this export template
+	 */
+	public int getQueryType();
+
+	/**
+	 * Sets the query type of this export template.
+	 *
+	 * @param queryType the query type of this export template
+	 */
+	public void setQueryType(int queryType);
+
+	/**
+	 * Returns the query ID of this export template.
+	 *
+	 * @return the query ID of this export template
+	 */
+	@AutoEscape
+	public String getQueryId();
+
+	/**
+	 * Sets the query ID of this export template.
+	 *
+	 * @param queryId the query ID of this export template
+	 */
+	public void setQueryId(String queryId);
+
 }

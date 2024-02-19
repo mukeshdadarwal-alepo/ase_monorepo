@@ -42,6 +42,9 @@ public class ExportTemplateSoap implements Serializable {
 		soapModel.setTplTables(model.getTplTables());
 		soapModel.setSelectedFields(model.getSelectedFields());
 		soapModel.setWhereClause(model.getWhereClause());
+		soapModel.setOutputFormat(model.getOutputFormat());
+		soapModel.setQueryType(model.getQueryType());
+		soapModel.setQueryId(model.getQueryId());
 
 		return soapModel;
 	}
@@ -172,6 +175,30 @@ public class ExportTemplateSoap implements Serializable {
 		_whereClause = whereClause;
 	}
 
+	public int getOutputFormat() {
+		return _outputFormat;
+	}
+
+	public void setOutputFormat(int outputFormat) {
+		_outputFormat = outputFormat;
+	}
+
+	public int getQueryType() {
+		return _queryType;
+	}
+
+	public void setQueryType(int queryType) {
+		_queryType = queryType;
+	}
+
+	public String getQueryId() {
+		return _queryId;
+	}
+
+	public void setQueryId(String queryId) {
+		_queryId = queryId;
+	}
+
 	private long _templateIndex;
 	private String _templateName;
 	private String _templateDescription;
@@ -181,5 +208,8 @@ public class ExportTemplateSoap implements Serializable {
 	private String _tplTables;
 	private String _selectedFields;
 	private String _whereClause;
+	private int _outputFormat;
+	private int _queryType;
+	private String _queryId;
 
 }

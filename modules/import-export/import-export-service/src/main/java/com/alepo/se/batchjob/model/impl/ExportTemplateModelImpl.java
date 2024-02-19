@@ -73,7 +73,8 @@ public class ExportTemplateModelImpl
 		{"templateDescription", Types.VARCHAR}, {"createdBy", Types.VARCHAR},
 		{"lastUpdatedBy", Types.VARCHAR}, {"lastUpdatedOn", Types.TIMESTAMP},
 		{"tplTables", Types.VARCHAR}, {"selectedFields", Types.VARCHAR},
-		{"whereClause", Types.VARCHAR}
+		{"whereClause", Types.VARCHAR}, {"outputFormat", Types.INTEGER},
+		{"queryType", Types.INTEGER}, {"queryId", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -89,10 +90,13 @@ public class ExportTemplateModelImpl
 		TABLE_COLUMNS_MAP.put("tplTables", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("selectedFields", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("whereClause", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("outputFormat", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("queryType", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("queryId", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table exporttemplate (templateIndex LONG not null primary key,templateName VARCHAR(75) null,templateDescription VARCHAR(75) null,createdBy VARCHAR(75) null,lastUpdatedBy VARCHAR(75) null,lastUpdatedOn DATE null,tplTables VARCHAR(75) null,selectedFields VARCHAR(75) null,whereClause VARCHAR(75) null)";
+		"create table exporttemplate (templateIndex LONG not null primary key,templateName VARCHAR(75) null,templateDescription VARCHAR(75) null,createdBy VARCHAR(75) null,lastUpdatedBy VARCHAR(75) null,lastUpdatedOn DATE null,tplTables VARCHAR(75) null,selectedFields VARCHAR(75) null,whereClause VARCHAR(75) null,outputFormat INTEGER,queryType INTEGER,queryId VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table exporttemplate";
 
@@ -153,6 +157,9 @@ public class ExportTemplateModelImpl
 		model.setTplTables(soapModel.getTplTables());
 		model.setSelectedFields(soapModel.getSelectedFields());
 		model.setWhereClause(soapModel.getWhereClause());
+		model.setOutputFormat(soapModel.getOutputFormat());
+		model.setQueryType(soapModel.getQueryType());
+		model.setQueryId(soapModel.getQueryId());
 
 		return model;
 	}
@@ -353,6 +360,20 @@ public class ExportTemplateModelImpl
 		attributeSetterBiConsumers.put(
 			"whereClause",
 			(BiConsumer<ExportTemplate, String>)ExportTemplate::setWhereClause);
+		attributeGetterFunctions.put(
+			"outputFormat", ExportTemplate::getOutputFormat);
+		attributeSetterBiConsumers.put(
+			"outputFormat",
+			(BiConsumer<ExportTemplate, Integer>)
+				ExportTemplate::setOutputFormat);
+		attributeGetterFunctions.put("queryType", ExportTemplate::getQueryType);
+		attributeSetterBiConsumers.put(
+			"queryType",
+			(BiConsumer<ExportTemplate, Integer>)ExportTemplate::setQueryType);
+		attributeGetterFunctions.put("queryId", ExportTemplate::getQueryId);
+		attributeSetterBiConsumers.put(
+			"queryId",
+			(BiConsumer<ExportTemplate, String>)ExportTemplate::setQueryId);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -530,6 +551,56 @@ public class ExportTemplateModelImpl
 		_whereClause = whereClause;
 	}
 
+	@JSON
+	@Override
+	public int getOutputFormat() {
+		return _outputFormat;
+	}
+
+	@Override
+	public void setOutputFormat(int outputFormat) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_outputFormat = outputFormat;
+	}
+
+	@JSON
+	@Override
+	public int getQueryType() {
+		return _queryType;
+	}
+
+	@Override
+	public void setQueryType(int queryType) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_queryType = queryType;
+	}
+
+	@JSON
+	@Override
+	public String getQueryId() {
+		if (_queryId == null) {
+			return "";
+		}
+		else {
+			return _queryId;
+		}
+	}
+
+	@Override
+	public void setQueryId(String queryId) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_queryId = queryId;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -593,6 +664,9 @@ public class ExportTemplateModelImpl
 		exportTemplateImpl.setTplTables(getTplTables());
 		exportTemplateImpl.setSelectedFields(getSelectedFields());
 		exportTemplateImpl.setWhereClause(getWhereClause());
+		exportTemplateImpl.setOutputFormat(getOutputFormat());
+		exportTemplateImpl.setQueryType(getQueryType());
+		exportTemplateImpl.setQueryId(getQueryId());
 
 		exportTemplateImpl.resetOriginalValues();
 
@@ -741,6 +815,18 @@ public class ExportTemplateModelImpl
 			exportTemplateCacheModel.whereClause = null;
 		}
 
+		exportTemplateCacheModel.outputFormat = getOutputFormat();
+
+		exportTemplateCacheModel.queryType = getQueryType();
+
+		exportTemplateCacheModel.queryId = getQueryId();
+
+		String queryId = exportTemplateCacheModel.queryId;
+
+		if ((queryId != null) && (queryId.length() == 0)) {
+			exportTemplateCacheModel.queryId = null;
+		}
+
 		return exportTemplateCacheModel;
 	}
 
@@ -823,6 +909,9 @@ public class ExportTemplateModelImpl
 	private String _tplTables;
 	private String _selectedFields;
 	private String _whereClause;
+	private int _outputFormat;
+	private int _queryType;
+	private String _queryId;
 
 	public <T> T getColumnValue(String columnName) {
 		Function<ExportTemplate, Object> function =
@@ -860,6 +949,9 @@ public class ExportTemplateModelImpl
 		_columnOriginalValues.put("tplTables", _tplTables);
 		_columnOriginalValues.put("selectedFields", _selectedFields);
 		_columnOriginalValues.put("whereClause", _whereClause);
+		_columnOriginalValues.put("outputFormat", _outputFormat);
+		_columnOriginalValues.put("queryType", _queryType);
+		_columnOriginalValues.put("queryId", _queryId);
 	}
 
 	private transient Map<String, Object> _columnOriginalValues;
@@ -890,6 +982,12 @@ public class ExportTemplateModelImpl
 		columnBitmasks.put("selectedFields", 128L);
 
 		columnBitmasks.put("whereClause", 256L);
+
+		columnBitmasks.put("outputFormat", 512L);
+
+		columnBitmasks.put("queryType", 1024L);
+
+		columnBitmasks.put("queryId", 2048L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}
