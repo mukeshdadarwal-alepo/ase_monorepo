@@ -199,7 +199,7 @@ function closeForm(url) {
 	location.href=url;
 }
 
-function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack) {
+function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallBack, onErrorCallBack, customMsg) {
 	var actionHTML;
 	clearAlert();
 	jQuery('#' + formId).addClass('crudform error');
@@ -221,7 +221,9 @@ function makeAjaxSubmit(formId, doFormReset, extendSuccessAction, onSuccessCallB
 				 * If extendSuccessAction is true do not show show 	
 				 */
 				if (isSucceeded(data.statusCode) ) {
-					showSuccessAlert($('#' + formId), data.statusText);
+					if(!customMsg){
+						showSuccessAlert($('#' + formId), data.statusText);
+					}
 					if(extendSuccessAction){
 						
 						extendSuccessActionCall(data, extendSuccessAction, onSuccessCallBack);
