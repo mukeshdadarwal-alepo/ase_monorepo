@@ -71,10 +71,12 @@ function checkQueryTypeAndToggleFieldset() {
 	var queryType = $("input[name='<portlet:namespace/>queryType']:checked").val();
 	if(queryType == "0") {
 		$("#handleBuildQuery").show();
-		$("#handleCustomQuery").hide();
+        $("#handleCustomQuery").hide().find('input, textarea, select').prop('disabled', true);
+        $("#handleBuildQuery").find('input, textarea, select').prop('disabled', false);
 	} else {
 		$("#handleCustomQuery").show();
-		$("#handleBuildQuery").hide();
+        $("#handleBuildQuery").hide().find('input, textarea, select').prop('disabled', true);
+        $("#handleCustomQuery").find('input, textarea, select').prop('disabled', false);
 	}
 }
 
@@ -197,26 +199,14 @@ function changeUrlToExport(){
 					<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
 				</div>
 				<div class="row">
-					<textarea class="txtarea_fullpage" name="<portlet:namespace/>whereClause"  id="whereClause" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=exportTemplate.getWhereClause()%></textarea>
+					<textarea class="txtarea_fullpage" name="<portlet:namespace/>whereClause" id="whereClause" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=queryTypeValue == 0 ? exportTemplate.getWhereClause() : ""%></textarea>
 				</div>
 			</div>	
 		</fieldset>
 		<fieldset style="width: 96%" id="handleCustomQuery">
-			<div class="col-md-6 pb-2" <%=getDisplay("entityName")%>>
-				<div class="row">
-					<label><liferay-ui:message key="ENTITY_NAME"/></label>
-				</div>
-				<div class="row">
-					<Select name="<portlet:namespace/>entityName"
-						class="<%=getRequiredClass("entityName")%>"
-						<%=getDisabled("entityName")%>>
-						<option value="">None</option>
-					</Select>
-				</div>
-			</div>
 			<div class="col-md-6 pb-2" <%=getDisplay("queryId")%>>
 				<div class="row">
-					<label><liferay-ui:message key="QUERY_ID"/></label>
+					<label><liferay-ui:message key="SELECT_QUERY"/></label>
 				</div>
 				<div class="row">
 					<Select name="<portlet:namespace/>queryId"
@@ -238,6 +228,14 @@ function changeUrlToExport(){
 					</Select>
 				</div>
 			</div>
+			<div class="col-sm-12 pb-2" <%=getDisplay("whereClause")%> >
+				<div class="row">
+					<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
+				</div>
+				<div class="row">
+					<textarea class="txtarea_fullpage" name="<portlet:namespace/>whereClause" id="whereClauseCustomQuery" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=queryTypeValue == 1 ? exportTemplate.getWhereClause() : ""%></textarea>
+				</div>
+			</div>	
 		</fieldset>
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">

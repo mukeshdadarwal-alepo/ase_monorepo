@@ -198,9 +198,7 @@ jQuery(document).ready(function() {
     document.getElementById('radioButtonAlwaysSend').addEventListener('change', toggleQueryFieldset);
 	toggleQueryFieldset();
 
-	jQuery("select[name='<portlet:namespace/>entityName']").change(function() {
-        updateQueryIdOptions(jQuery(this).val());
-    });
+
 });
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-managetemplates-form', false, true);
@@ -442,10 +440,29 @@ function onSuccessExecute(data){
 			});
 		}
 	}
+
+	function handleSubmit() {
+		var buildQueryRadioButton = document.getElementById('radioButtonAlwaysSend');
+
+		var fieldsets = {
+			'build': document.getElementById('handleBuildQuery').querySelectorAll('input, select, textarea'),
+			'custom': document.getElementById('handleCustomQuery').querySelectorAll('input, select, textarea')
+		};
+
+		if (buildQueryRadioButton.checked) {
+			Array.from(fieldsets.custom).forEach(function(element) { element.disabled = true; });
+			Array.from(fieldsets.build).forEach(function(element) { element.disabled = false; });
+		} else {
+			Array.from(fieldsets.build).forEach(function(element) { element.disabled = true; });
+			Array.from(fieldsets.custom).forEach(function(element) { element.disabled = false; });
+		}
+		return true; 
+	}
+
 </script>
 
 <div class="card">
-<form id="alepo-managetemplates-form" class="crudform"  name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+<form id="alepo-managetemplates-form" class="crudform"  name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST" onsubmit="return handleSubmit();">
   <h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="QUERY_BUILDER"/></h4>
 	<div class="alepo-card-body">
 		<div id="downloadcontainer" class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section">
@@ -665,34 +682,37 @@ function onSuccessExecute(data){
 			<legend><liferay-ui:message key="CUSTOM_QUERY"/></legend>
 			<div class="row"  style="padding-left: 10px;">
 				<div class="col-md-6 pb-2">
-					<div class="row" >
-						<label><liferay-ui:message key="ENTITY_NAME"/><font style="color:red">*</font></label>
-					</div>
-					<div class="row">
-						<Select name="<portlet:namespace/>entityName" onChange="updateQueryIdOptions(this.value)">
-							<option value="">None</option>
-							<%
-								while(keys.hasNext()) {
-									String key = keys.next();
-							%>
-							<option value="<%=key%>"><%=key%></option>
-							<%
-								}
-							%>
-						</Select>
-					</div>
-				</div>
-				<div class="col-md-6 pb-2">
 					<div class="row">
 						<label><liferay-ui:message key="SELECT_QUERY"/><font style="color:red">*</font></label>
 					</div>
 					<div class="row">
 						<Select name="<portlet:namespace/>queryId">
 							<option value="">None</option>
+							<%
+								DynamicQuery query = DynamicQueryFactoryUtil.forClass(SqlQuery.class).add(PropertyFactoryUtil.forName("exportEnabled").eq(true));
+								List<SqlQuery> sqlQueryList = SqlQueryLocalServiceUtil.dynamicQuery(query);
+						
+								for (Object obj : sqlQueryList)
+								{
+									SqlQuery sqlQueryObj = (SqlQuery) obj;
+							%>
+							<option value="<%=sqlQueryObj.getQueryid()%>"><%=sqlQueryObj.getQueryid()%></option>
+							
+							<%
+								}
+							%>
 						</Select>
 					</div>
 				</div>
 			</div>	
+			<div class="col-md-12 pb-2">
+				<div class="row">
+					<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
+				</div>
+				<div class="row">
+					<textarea name="<portlet:namespace/>whereClause" id="whereClauseCustomQuery" style="width: 100%; height: 65px;" >1=1</textarea>
+				</div>
+			</div>
 		</fieldset>	
 	</div>
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-4 pb-4">

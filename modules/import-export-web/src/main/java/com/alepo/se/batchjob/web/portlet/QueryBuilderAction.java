@@ -138,16 +138,14 @@ public class QueryBuilderAction extends GenericCRUDPortlet
 			StringUtils.join(parameterMap.get("tplTables"), ',');
 		String fileName =
 			StringUtils.join(parameterMap.get("templateName"), ',');
+        String whereClause = StringUtils.join(parameterMap.get("whereClause"), ',');
 
 		String columnList = "";
-		String whereClause = "";
 		String entityHeaders = "";
         
 		if (queryType == 0) {
 			columnList =
 				StringUtils.join(parameterMap.get("selectedFields"), ',');
-			whereClause =
-				StringUtils.join(parameterMap.get("whereClause"), ',');
 		}
 		else if (queryType == 1) {
 			String queryIdTemplateMapping =
@@ -167,7 +165,6 @@ public class QueryBuilderAction extends GenericCRUDPortlet
 			String[] lines = entityHeaders.split("\n");
 			entityHeaders = lines[0];
 			columnList = entityHeaders.replace("@", "").replace("|", ",");
-			whereClause = "1";
 		}
 
         // String fileLocation = ConfUtil.get("tpl.file.location");
@@ -216,14 +213,14 @@ public class QueryBuilderAction extends GenericCRUDPortlet
 				templteGenerator = TemplateContentGenerator.parseInsertableData(
 					columnList,
 					TemplateHelper.exportData(
-						tableNames, columnList, whereClause, count, 1000),
+						tableNames, columnList, whereClause, count, 1000, queryType),
 					outputFormat);
 			}
 			else if (queryType == 1) {
 				templteGenerator = TemplateContentGenerator.parseInsertableData(
 					columnList,
 					TemplateHelper.exportData(
-						querId, columnList, whereClause, count, 1000),
+						querId, columnList, whereClause, count, 1000, queryType),
 					outputFormat);
 			}
 
