@@ -110,9 +110,9 @@ $.validator.addMethod( "accept", function( value, element, param ) {
 				}
 				
 				// Check for non-empty file
-                if (file.size === 0) {
-                    return false; 
-                }
+				if (file.size === 0) {
+					return false; 
+				}
 			}
 		}
 	}
