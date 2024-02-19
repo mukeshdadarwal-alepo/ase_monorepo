@@ -1137,7 +1137,7 @@
 				<div class="col-lg-6 col-md-6 col-xs-6">  
 					<label for="allowedOutstanding">${preferredCurrencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${maxdebitBalanceBasedOnPreferredCurrency}</alepo-core:span></label>
 					<%	if(isShowable("updateMaxDebt")) { %>
-						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit');">
+						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 430, 370);">
 							<i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square"></i>
 						</a>
 				<% 	} %>
