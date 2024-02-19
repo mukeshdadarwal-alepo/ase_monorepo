@@ -322,7 +322,6 @@
 				loadDataTable(row.data());
 			}
 		});
-		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		
 	});
 	
@@ -683,7 +682,7 @@
 		queryId="customer.query"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		entityClass="<%=Subscriber.class.getName()%>"
-		languageKeyPrefix=""
+		languageKeyPrefix="CUSTOMER_DETAILS"
 		sortedColumnIndex="1,2,3,4,5,7,8,9,10" 
 		hidddenColumnsIndex="3,4,6,8,9,10" 
 		deleteVisible="false" 
@@ -692,7 +691,8 @@
 		showUpdateLink="false" 
 		addUpdateWithPopup="false"
 		usePostMethod="true"
-		beforecallbackfunction="getAppFilter">
+		beforecallbackfunction="getAppFilter"
+		pushVariables="DISPLAY_ALL=false">
 
 		<fnrender columnIndex="0">
         	return '<input type="checkbox" name="<portlet:namespace/>deleteItem"' +  ' value="'+ row['userIndex'] + '"' + ' onClick="checkAllRev();" />';
