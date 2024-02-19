@@ -38,7 +38,7 @@ Date currentTime=new Date();
 
 		<form id="releaseId" action="<%=submitURL%>" method="POST">
 		    <!-- SmartWizard html -->
-		    <div id="smartwizard" dir="rtl-">
+		    <div id="smartwizard">
 		        <ul class="nav nav-progress">
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-1">
@@ -49,13 +49,13 @@ Date currentTime=new Date();
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-2">
 		                <span class="num">2</span>
-		                Account Information
+		                Subscription Information
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-3">
 		                <span class="num">3</span>
-		                Subscription Information
+		                Account Information
 		              </a>
 		            </li>
 		            <li class="nav-item">
