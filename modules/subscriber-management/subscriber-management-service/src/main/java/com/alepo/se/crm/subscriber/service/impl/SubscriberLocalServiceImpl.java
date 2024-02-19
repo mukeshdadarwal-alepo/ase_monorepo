@@ -959,6 +959,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
         {
             subscriber.updatePaymentStatus();
             subscriber.activateAccountAndSetDates(subscriber.fetchPlan());
+            SubscriberLocalServiceUtil.updateSubscriber(subscriber);
         }
     }
 
