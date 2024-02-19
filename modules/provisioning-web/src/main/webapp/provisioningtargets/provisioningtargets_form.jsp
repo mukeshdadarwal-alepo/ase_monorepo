@@ -223,7 +223,7 @@
 			    
 			    <alepo-core:div class="col-md-6 pb-2" dependson="basicauth">
 			        <alepo-core:div class="row" dependson="basicauth">
-			        	<alepo-core:check checked="${provisioningTargets.active eq true}" name="active" />
+			        	<alepo-core:check checked="${provisioningTargets.basicAuth eq true}" name="basicauth" />
 			            <label>
 			                <alepo-core:message key="p_basicauth" />
 			            </label>
