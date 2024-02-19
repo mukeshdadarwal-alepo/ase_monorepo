@@ -108,6 +108,11 @@ $.validator.addMethod( "accept", function( value, element, param ) {
 				if ( !file.type.match( regex ) ) {
 					return false;
 				}
+				
+				// Check for non-empty file
+                if (file.size === 0) {
+                    return false; 
+                }
 			}
 		}
 	}
@@ -115,7 +120,7 @@ $.validator.addMethod( "accept", function( value, element, param ) {
 	// Either return true because we've validated each file, or because the
 	// browser does not support element.files and the FileList feature
 	return true;
-}, $.validator.format( "Please enter a value with a valid mimetype." ) );
+}, $.validator.format( "Please enter a value with a valid mimetype and non-empty content." ) );
 
 $.validator.addMethod( "alphanumeric", function( value, element ) {
 	return this.optional( element ) || /^\w+$/i.test( value );
@@ -1626,6 +1631,11 @@ jQuery.validator.addMethod("selectQueryOnly", function(value, element, regexval)
 }, "<br />Select query only");		
 jQuery.validator.addClassRules("selectQueryOnly", {
 	selectQueryOnly: true
-});	
+});
+
+jQuery.validator.addMethod("noSpecialChar", function(value, element) {	
+	  return this.optional(element) || /^[a-zA-Z0-9\s]+$/.test(value);
+}, "No Special Character is allowed");
+
 return $;
 }));
