@@ -3,6 +3,7 @@
  */
 package com.alepo.se.batchjob.importutil;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
@@ -12,6 +13,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.List;
 
@@ -84,6 +86,7 @@ public class ImportExecutor implements Runnable
         {
             CompanyThreadLocal.setCompanyId(userThreadObject.getUser().getCompanyId());
             UserObjectThreadLocal.setObject(userThreadObject);
+            String IsOperationLimitNotConsider =  GetterUtil.getString(ConfUtil.get("SkipLimitRestrictionForBatchImport"), "true");
             DelegateContext ctx = new DelegateContext(StringPoolExt.SOURCE_IMPORT);
             ctx.setOperationCode(command_);
             ctx.setValue("isImport", true);
@@ -102,7 +105,10 @@ public class ImportExecutor implements Runnable
             }
 			if (!ctx.containsKey("apiversion")) {
 				ctx.setValue("apiversion", "12.0");
-			}
+            }
+            if(IsOperationLimitNotConsider.equals("true")){
+                ctx.setValue("skipOperationLimitCheck",true);
+			}    
             DelegateResponse response = DelegateHandler.getInstance().process(ctx);
             if (response.isSucceeded())
             {
