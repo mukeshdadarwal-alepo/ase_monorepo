@@ -83,12 +83,12 @@ Date currentTime=new Date();
 		          
 		          <div id="step-2" class="tab-pane" role="tabpanel" aria-labelledby="step-2">
 		            <fieldset id="form-2" class="row row-cols-1 ms-5 me-5 needs-validation no-show" novalidate>
-		              <jsp:include page="/addcustomerwizard/subscription_info.jsp" />
+		              <jsp:include page="/addcustomerwizard/product_details.jsp" />
 		            </fieldset>
 		          </div>
 		          <div id="step-3" class="tab-pane" role="tabpanel" aria-labelledby="step-3">
 		            <fieldset id="form-3" class="row row-cols-1 ms-5 me-5 needs-validation no-show" novalidate>
-		              <jsp:include page="/addcustomerwizard/product_details.jsp" />
+		              <jsp:include page="/addcustomerwizard/subscription_info.jsp" />
 		            </fieldset>  
 		          </div>
 		          <div id="step-4" class="tab-pane" role="tabpanel" aria-labelledby="step-4">
