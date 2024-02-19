@@ -31,20 +31,23 @@ public class SelfcareForceLogOutInAppNotificationProcessor extends RequestProces
     {
         DelegateResponse response = DelegateResponse.createResponse();
         response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_SUCCESS);
-        Subscriber oldSubscriberObject = (Subscriber) ctx.getValue("oldObject");
-        Subscriber newSubscriberObject = (Subscriber) ctx.getValue("newObject");
-        boolean oldEnableSelfCare = oldSubscriberObject.getEnableSelfCare();
-        boolean newEnableSelfCare = newSubscriberObject.getEnableSelfCare();
-        if (oldEnableSelfCare && !newEnableSelfCare)
+        if (ctx.getValue("oldObject") instanceof Subscriber)
         {
-            logger.info("Selfcare is disabled from enabled");
-            DelegateContext Notificationctx = new DelegateContext();
-            Notificationctx.setValue("subscriberId", newSubscriberObject.getSubscriberId());
-            Notificationctx.setValue("subscriberIndex", newSubscriberObject.getSubscriberIndex());
-            Notificationctx.setOperationCode("sendInAppNotificationForForceSelfcareLogout");
-            logger.info("-------sendInAppNotificationForForceSelfcareLogout------------");
-            DelegateResponse notificationResponse = DelegateHandler.getInstance().process(Notificationctx);
-            logger.debug("Response:" + notificationResponse.getStatusCode() + ">>" + notificationResponse.getStatusMessage());
+            Subscriber oldSubscriberObject = (Subscriber) ctx.getValue("oldObject");
+            Subscriber newSubscriberObject = (Subscriber) ctx.getValue("newObject");
+            boolean oldEnableSelfCare = oldSubscriberObject.getEnableSelfCare();
+            boolean newEnableSelfCare = newSubscriberObject.getEnableSelfCare();
+            if (oldEnableSelfCare && !newEnableSelfCare)
+            {
+                logger.info("Selfcare is disabled from enabled");
+                DelegateContext Notificationctx = new DelegateContext();
+                Notificationctx.setValue("subscriberId", newSubscriberObject.getSubscriberId());
+                Notificationctx.setValue("subscriberIndex", newSubscriberObject.getSubscriberIndex());
+                Notificationctx.setOperationCode("sendInAppNotificationForForceSelfcareLogout");
+                logger.info("-------sendInAppNotificationForForceSelfcareLogout------------");
+                DelegateResponse notificationResponse = DelegateHandler.getInstance().process(Notificationctx);
+                logger.debug("Response:" + notificationResponse.getStatusCode() + ">>" + notificationResponse.getStatusMessage());
+            }
         }
         return response;
     }
