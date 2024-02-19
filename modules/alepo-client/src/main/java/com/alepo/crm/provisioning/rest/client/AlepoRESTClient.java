@@ -133,7 +133,7 @@ public class AlepoRESTClient
         try
         {
             logInput("GET : " + url);
-            URI uri = URI.create(url + "?" + getQueryString());
+            URI uri = URI.create(getQueryString()==""? url : url + "?" + getQueryString());
             HttpRequest request = HttpRequest.newBuilder()//
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
                     .header("Accept", MediaType.APPLICATION_JSON).uri(uri).GET().build();
