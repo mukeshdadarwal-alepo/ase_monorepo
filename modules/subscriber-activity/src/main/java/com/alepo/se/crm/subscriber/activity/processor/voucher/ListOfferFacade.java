@@ -10,6 +10,7 @@ import com.alepo.se.crm.pc.model.TagsAndTokens;
 import com.alepo.se.crm.pc.service.RewardPointPoliciesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -34,10 +35,9 @@ import java.util.Set;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
-
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONException;
+import com.liferay.portal.kernel.json.JSONObject;
 
 // TODO: Auto-generated Javadoc
 /**
@@ -69,7 +69,7 @@ public class ListOfferFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCGateWay");
-            restClient = null; // TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             logger_.debug("Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
         }
         catch (SystemException e)

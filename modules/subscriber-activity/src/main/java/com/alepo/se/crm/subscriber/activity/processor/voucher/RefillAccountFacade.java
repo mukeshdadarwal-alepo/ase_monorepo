@@ -5,6 +5,7 @@ import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -62,11 +63,10 @@ public class RefillAccountFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("ApplicationGateWay");
-            restClient = null;// TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            restClient =  ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             rechargeWithVoucherURL = provisioningTargets.getWebServiceEndPoint() + "/subscriber/";
             rechargeWithOfferURL = provisioningTargets.getWebServiceEndPoint() + "/recharge/offer/";
-            // logger_.debug("Detected the configured rest server." +
-            // provisioningTargets.getWebServiceEndPoint());
+            logger_.debug("Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
         }
         catch (SystemException e)
         {
