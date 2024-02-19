@@ -205,21 +205,21 @@ public class TemplateHelper
 
     public static List<String> exportData(String tableName, String columnList, String whereclause) throws Exception, SystemException
     {
-        return exportData(tableName, columnList, whereclause, 0, 10000);
+        return exportData(tableName, columnList, whereclause, 0, 10000, 0);
     }
 
 
-    public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit)
+    public static List<String> exportData(String tableName, String columnList, String whereclause, int start, int maxLimit, int queryType)
             throws Exception, SystemException
     {
         List<String> returnList = new ArrayList<String>();
         String buildQuery = "";
 
-		if (whereclause.equals("1")) {
-			buildQuery = SqlQueriesUtil.getInstance().getQuery(tableName);
+		if (queryType == 0) {
+            buildQuery = buildQuery(tableName, columnList, whereclause);
 		}
-		else {
-			buildQuery = buildQuery(tableName, columnList, whereclause);
+		else if(queryType == 1) {
+			buildQuery = SqlQueriesUtil.getInstance().getQuery(tableName) + " where " + whereclause;
 		}
 
         List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(buildQuery, start, maxLimit);
@@ -236,7 +236,7 @@ public class TemplateHelper
                 {
                     String stringValue = String.valueOf(object);
 
-					if (whereclause.equals("1") &&
+					if (queryType == 1 &&
 						tableName.equalsIgnoreCase("Add/Update Group") &&
 						((columns[i].equalsIgnoreCase("AllowedAccessTypes")) ||
 							(columns[i].toLowerCase().contains(
@@ -246,7 +246,7 @@ public class TemplateHelper
 							TemplateContentGenerator.handleGroupsExport(
 								stringValue, columns[i]);
 					}
-					if (whereclause.equals("1") &&
+					if (queryType == 1 &&
 						tableName.equalsIgnoreCase("Add/Update NAS") &&
 						((columns[i].equalsIgnoreCase("NasIP")))) {
 						stringValue = TemplateContentGenerator.handleNASExport(
@@ -255,11 +255,11 @@ public class TemplateHelper
                     forCommaIssue.add(stringValue);
                     i++;
                 }
-				if (whereclause.equals("1")) {
-					returnList.add(StringUtils.join(forCommaIssue, "|"));
+				if (queryType == 0) {
+                    returnList.add(StringUtils.join(forCommaIssue, ","));
 				}
-				else {
-					returnList.add(StringUtils.join(forCommaIssue, ","));
+				else if(queryType == 1) {
+					returnList.add(StringUtils.join(forCommaIssue, "|"));
 				}
             }
             else
