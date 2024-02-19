@@ -174,6 +174,9 @@
 <script type="text/javascript">
 	jQuery(document).ready(function()
 	{
+		$("#showMoreAccContent").hide();
+		$("#showMoreBillContent").hide();
+		
 		<%if (!isParentChildType) {%>
          	$('#tab-15').hide();
 		<%}%>	
@@ -181,21 +184,6 @@
 		$("#gotoViewUserHierarchy").click(function()
 		{
 			$('#tab-15').click();
-		});
-		
-		$(".collapsable").click(function(){
-			var collapsable = $(this).hasClass("collapse");
-			var handler = $(this).attr("handler");
-			if(collapsable){
-				$("."+handler).hide();
-				$(".collapsable.expand[handler='"+handler+"']").show();
-				$(".collapsable.collapse[handler='"+handler+"']").hide();
-			}else{
-				$("."+handler).show();
-				$(".collapsable.expand[handler='"+handler+"']").hide();
-				$(".collapsable.collapse[handler='"+handler+"']").show();
-			}
-			return false;
 		});
 		
 		$('.accountInformationCard ul.dropdown-menu a').click(function(event) {
@@ -421,6 +409,16 @@
 	%>
 	var currSymbol = CurrrMap.get('${billingInfo.lastPayment.paymentCurrency}');
 	document.getElementById('currencySymbolCls').innerHTML=currSymbol;
+	
+	function showMore(section, collapse) {
+		$("#" + section).show();
+	    $("#" + collapse).hide();
+	}
+	
+	function showLess(section, collapse) {
+	    $("#" + section).hide();
+	    $("#" + collapse).show();
+	}
 </script>
 
 
@@ -508,8 +506,8 @@
 					</c:if>
 			</liferay-ui:icon-menu>
 	</div>
-	<div class="alepo-block"> 
-		<alepo-core:div class="panel-body" dependson="accountInformation">
+	<div class="alepo-card-body"> 
+		<alepo-core:div dependson="accountInformation">
 			<alepo-core:div class="row nowrap" dependson="subscriberId" id="block1_subscriberId">
 				<div class="col-lg-6 col-md-6 col-xs-6 ">
 					<label class="pull-text-right"><liferay-ui:message key="SUBSCRIBERID" /></label>
@@ -655,6 +653,8 @@
 						<label class="pull-text-right"><liferay-ui:message key="AFFILIATE_ID"/></label>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6 affiliateId">
+					 <div class="col-lg-12 col-md-12 col-xs-12">
+					  <div class="row">
 						<c:choose>
 							<c:when test="${empty cusPojo.subscriberDetail.affiliateName}">
 								<liferay-ui:message key="NONE" />
@@ -663,12 +663,15 @@
 								${cusPojo.subscriberDetail.affiliateName}
 							</c:otherwise>
 						</c:choose>
+						&nbsp;
 						<alepo-core:div dependson="updateAffiliate" >
 							<a href="javascript: void(0);" style="color:#0080C0"  class="changeAffiliate" onclick="modalPopup('<liferay-ui:message key="UPDATE_AFFILIATE_ID"/>', 
 							'${openPageUrl}&CMD=affiliateIdUpdate&conditional=true&toDisplay=affiliateIdUpdate&affiliateName=${cusPojo.subscriberDetail.affiliateName}&affiliateIndex=${cusPojo.subscriberDetail.affiliateIndex}&mvcPath=/360customerview/accountsummary/accountsummary_includes/affiliateUpdate.jsp', 430, 350);">			
 							<i id="block2_affiliateId_edit" class="fa-solid fa-pen-to-square"></i>
 							</a>
 						</alepo-core:div>
+					  </div>
+					  </div>	
 					</div>
 				</div>
 			</alepo-core:div>	
@@ -691,13 +694,16 @@
 				</div>
 			</alepo-core:div>	
 		<%	}	%>
-			<alepo-core:div class="row collapsable expand nowrap" handler="a-collapse">
+		
+			
+			<alepo-core:div class="row nowrap">
 				<div class="col-lg-6 col-md-6 col-xs-6 "></div>
 				<div class="col-lg-6 col-md-6 col-xs-6 ">
-					<a href="javascript: void(0);"  style="color:#0080C0" ><div class="collapsable-expand" id="block1_expand_img"></div></a>
+					<a href="javascript: void(0);" id="show_more1" onClick="showMore('showMoreAccContent', 'show_more1');" style="float:right;"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
 				</div>
 			</alepo-core:div>
 			
+		<div id="showMoreAccContent">	
 			<c:choose>
 				<c:when test="${cusPojo.subscriberDetail.mbrUserIndex gt 0}">
 					<alepo-core:div class="row collapsable expand nowrap a-collapse" dependson="parentMbrUser" id="block1_parentMbrUser">
@@ -922,14 +928,13 @@
 			</alepo-core:div>
 			<%}%>
 		
-			<alepo-core:div class="collapsable nowrap collapse"  handler="a-collapse" style="display:none">
+			<alepo-core:div class="row nowrap">
 				<div class="col-lg-6 col-md-6 col-xs-6 "></div>
 				<div class="col-lg-6 col-md-6 col-xs-6 ">
-					<a href="javascript: void(0);" style="color:#0080C0">
-						<div class="collapsable-collapse" id="block1_collapse_img"></div>
-					</a>
+					<a href="javascript: void(0);" id="show_less1" onClick="showLess('showMoreAccContent', 'show_less1');" style="float:right;"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
 				</div>
 			</alepo-core:div>
+		  </div>
 		</alepo-core:div>
 	</div>
 </alepo-core:div>
@@ -981,11 +986,8 @@
 			</liferay-ui:icon-menu>
 	</div>
 
-	<div class="alepo-block"> 
-		<alepo-core:div class="panel-body" dependson="billingInformation">
-			
-		
-
+	<div class="alepo-card-body"> 
+		<alepo-core:div dependson="billingInformation">
 				<alepo-core:div class="row nowrap" id="block__PreferredCurrency" dependson="PreferredCurrency">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="Preferred_Currency"/> (${cusPojo.subscriberDetail.preferredCurrency})</label>
@@ -1222,15 +1224,14 @@
 				</c:choose>
 			</alepo-core:div>
 		
-			<alepo-core:div class="row collapsable expand nowrap" id="block2_expand" handler="b-collapse">
-				<div class="col-lg-6 col-md-6 col-xs-6"></div>
-				<div class="col-lg-6 col-md-6 col-xs-6">
-					<a href="javascript: void(0);"  style="color:#0080C0">
-						<div class="collapsable-expand" id="block1_expand_img"></div>
-					</a>
+			<alepo-core:div class="row nowrap">
+				<div class="col-lg-6 col-md-6 col-xs-6 "></div>
+				<div class="col-lg-6 col-md-6 col-xs-6 ">
+					<a href="javascript: void(0);" id="show_more2" onClick="showMore('showMoreBillContent', 'show_more2');" style="float:right;"><liferay-ui:message key="SHOW_MORE" />&nbsp;<i class="fa-solid fa-angle-right"></i></a>
 				</div>
 			</alepo-core:div>
 		
+		 <div id="showMoreBillContent">
 			<c:if test="${not cusPojo.subscriber.isPrepaid}">
 				<alepo-core:div class="row b-collapse nowrap" id="block2_lastInvoiceDate" dependson="lastInvoiceDate">
 					<div class="col-lg-6 col-md-6 col-xs-6">
@@ -1373,14 +1374,13 @@
 				</alepo-core:div>
 			</alepo-core:div>
 			
-			<alepo-core:div style="display:none"  id="block2_collapse" class="collapsable collapse nowrap"  handler="b-collapse">
-				<div class="col-lg-6 col-md-6 col-xs-6" class="pull-text-right"></div>
-				<div class="col-lg-6 col-md-6 col-xs-6">
-					<a href="javascript: void(0);" style="color:#0080C0">
-						<div id="block2_collapse_img" class="collapsable-collapse"></div>
-					</a>
+			<alepo-core:div class="row nowrap">
+				<div class="col-lg-6 col-md-6 col-xs-6 "></div>
+				<div class="col-lg-6 col-md-6 col-xs-6 ">
+					<a href="javascript: void(0);" id="show_less2" onClick="showLess('showMoreBillContent', 'show_less2');" style="float:right;"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
 				</div>
 			</alepo-core:div>
+		 </div>
 		</alepo-core:div>
 	</div>
 </alepo-core:div>
