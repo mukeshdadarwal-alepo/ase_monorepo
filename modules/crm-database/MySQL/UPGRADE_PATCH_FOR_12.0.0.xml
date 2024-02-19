@@ -379,4 +379,24 @@
 	<changeSet author='ratnesh.sachan' id='15February2024_10:10:00_tag'>
 	<tagDatabase tag='12.0.0_15February2024_10:10:00' />
 	</changeSet>
+	
+	<changeSet author='shubham.mahajan' id='19February2024_10:10:00'>
+        <comment>CRMUP-41 : Updated PortletID and CMD in customerViewTabs for Tab Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagementweb', CMD = '/360customerview/accountsummary/accountsummary.jsp&CMD=accountsummary' WHERE (TABNAME = 'ACCOUNT');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'accountsummary' WHERE (TABNAME = 'ACCOUNT');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='19February2024_10:10:00_tag'>
+        <tagDatabase tag='12.0.0_19February2024_10:10:00' />
+    </changeSet>
+	
 </databaseChangeLog>
