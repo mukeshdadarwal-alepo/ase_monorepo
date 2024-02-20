@@ -818,4 +818,82 @@
             <role-name>user</role-name>
         </security-role-ref>
     </portlet>
+    <portlet>
+        <portlet-name>smsportlet</portlet-name>
+        <display-name>smsportlet</display-name>
+        <portlet-class>com.alepo.se.crm.subscriber.web.ProcessSmsAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/subscriberdetails/sendSmsToSubscribers.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>SMS Portlet</title>
+            <short-title>SMS Portlet</short-title>
+            <keywords>SMS Portlet</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
+    <portlet>
+        <portlet-name>emailportlet</portlet-name>
+        <display-name>emailportlet</display-name>
+        <portlet-class>com.alepo.se.crm.subscriber.web.ProcessEmailAction</portlet-class>
+        <init-param>
+            <name>template-path</name>
+            <value>/</value>
+        </init-param>
+        <init-param>
+            <name>view-template</name>
+            <value>/subscriberdetails/sendEmailToSubscribers.jsp</value>
+        </init-param>
+        <init-param>
+            <name>config-template</name>
+            <value>/fieldpermission/fieldpermission_list.jsp</value>
+        </init-param>
+        <expiration-cache>0</expiration-cache>
+        <supports>
+            <mime-type>text/html</mime-type>
+        </supports>
+        <resource-bundle>content.Language</resource-bundle>
+        <portlet-info>
+            <title>Email Portlet</title>
+            <short-title>Email Portlet</short-title>
+            <keywords>Email Portlet</keywords>
+        </portlet-info>
+        <security-role-ref>
+            <role-name>administrator</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>guest</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>power-user</role-name>
+        </security-role-ref>
+        <security-role-ref>
+            <role-name>user</role-name>
+        </security-role-ref>
+    </portlet>
 </portlet-app>

@@ -1,6 +1,7 @@
 <%@include file="../init.jsp" %>
 <%
-	boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false);
+	/* TODO: Review the usage of isGlobalSearchEnabled */
+	/* boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false); */
 %>
 <br/>
 <script type="text/javascript">
@@ -56,7 +57,7 @@ function callSearch()
 	<liferay-ui:section>
 		<div dependson="sendEmail">
 				<jsp:include page="/subscriberdetails/sendEmailToSubscribers.jsp" />
-		</div>
+		</div> 
 	</liferay-ui:section>
 </liferay-ui:tabs>
 </alepo-core:div>	
