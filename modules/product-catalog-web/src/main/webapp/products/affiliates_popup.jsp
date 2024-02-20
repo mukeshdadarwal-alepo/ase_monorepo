@@ -7,41 +7,36 @@
 %>
 <script type="text/javascript">
 var eleSelector= "<%=eleSelector%>";
-
 var displaySelector= "<%=displaySelector%>";
-var affIndexes = "";
 var affNames = "";
-window.onload = function () {
-  affIndexes = $(eleSelector).val();
-  affNames = $(displaySelector).val();
-  console.log("onload affNames",affNames);	
-};
 
+jQuery(document).ready(function () {
+	eleSelector = "<%=eleSelector%>";
+    displaySelector = "<%=displaySelector%>";
+    affNames = parent.window.$(displaySelector).val();
+});
+	
 function selectAffiliates()
 {
-  var values=$(eleSelector).val();
-  var names=$(displaySelector).val();
-  $("#oTableAffiliates-table input[name=deleteItem]:checked").each(function(i, obj) {
+  var values="";
+  var names="";
+  $("#oTableAffiliates-table input[name='deleteItem']:checked").each(function(i, obj) {
     var val = $(this).val().replace("@","");
-    if(!values.includes(val+",") && !values.includes(","+val))
-    {
-      values += ","+val;
-    }
-    if(!names.includes($(this).attr("affiliateName")+",") && !names.includes(","+$(this).attr("affiliateName")))
-    {
-      names += ","+$(this).attr("affiliateName");
-    }
-  });
-  if(values.charAt(0) === ",")
-  {
-    values = values.slice(1);
-  }
-  if(names.charAt(0) === ","){
-    names = names.slice(1);
-  }
-  $(eleSelector).val(values);
-  $(displaySelector).val(names);
-  $('.ui-dialog-titlebar-close').click();
+    var name = $(this).attr("affiliateName");
+    values=values+","+val;
+    names=names+","+name;
+  })
+  if(values.charAt(0) == ",")	
+	 {
+		values = values.slice(1);
+	 }
+  if(names.charAt(0) == ",")	
+	 {
+		names = names.slice(1);
+	 }
+  parent.window.$(eleSelector).val(values);
+  parent.window.$(displaySelector).val(names);
+  Liferay.Util.getWindow('affiliatesPopup').destroy();
 }
 
 function addNoSelect(formId, data)
@@ -49,45 +44,6 @@ function addNoSelect(formId, data)
   data['ADD_NO_SELECT']="ADD_NO_SELECT";
 }
 
-function checkAffiliate(ele)
-{
-  if(ele.checked)
-    {return;}
-  var values=$(eleSelector).val();
-  var names=$(displaySelector).val();
-  var val = $(ele).val().replace("@","");
-  var name = $(ele).attr("affiliateName");
-  if(values.includes(val+","))
-  {
-    values = values.replace(val+",","");
-  }
-  else if (values.includes(","+val))
-  {
-	  values = values.replace(","+val,"");
-  }
-  else
-  {
-	  values = values.replace(val,"");
-  }
-  if(names.includes(name+",")) 
-  {
-		names = names.replace(name+",","");  
-  }	  
-  else if (names.includes(","+name))
-  {
-	  names = names.replace(","+name,"");  
-  }
-  else 
-  {
-	 names = names.replace(name,"");  
-  }
-  $(eleSelector).val(values);
-  $(displaySelector).val(names);
-}
-jQuery(document).ready(function () {
-	eleSelector = "<%=eleSelector%>";
-    displaySelector = "<%=displaySelector%>";
-	});
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
@@ -104,9 +60,8 @@ jQuery(document).ready(function () {
 	beforecallbackfunction="addNoSelect"
 	hidddenColumnsIndex="2" addVisible="false"  deleteVisible="false" aaSorting="[[0,'asc']]">	
 	<fnrender columnIndex="0"> 
-		var affilName = row['affiliateIndex'];
-	  if(affNames.includes(affilName)){
-		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	
+	  if(affNames.includes(row['affiliateName'])){
+		 return '<input type="checkbox" name="deleteItem" checked value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	
 		}
 		else
 		{
