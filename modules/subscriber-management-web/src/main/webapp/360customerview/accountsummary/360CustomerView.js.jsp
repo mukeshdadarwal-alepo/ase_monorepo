@@ -161,7 +161,8 @@
 
 	
 	function openTab(index){
-		$('#tabs').tabs('select', index);
+		$( "#alepo-tabs" ).tabs();
+		$( "#alepo-tabs" ).tabs( "option", "active", index );
 	}
 
 	jQuery(document).ready(function(){
@@ -192,28 +193,6 @@
 				$.unblockUI();
 			}
 		});
-		
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		$("#collapse_block1").click(function(){
-			$("#table1").toggle("slow");
-			var $image = $("#collapse_block1");
-			if ($image.attr("src") == "/ase-5.2.3.1/images/arrow_up.png")
-   				$image.attr("src", "/ase-5.2.3.1/images/arrow_down.png");
-			else
-   				$image.attr("src", "/ase-5.2.3.1/images/arrow_up.png");
-		});	
-		
-		$("#collapse_block2").click(function(){
-			$("#table2").toggle("slow");	
-			var $image = $("#collapse_block2");
-			if ($image.attr("src") == "/ase-5.2.3.1/images/arrow_up.png")
-   					$image.attr("src", "/ase-5.2.3.1/images/arrow_down.png");
-			else
-   					$image.attr("src", "/ase-5.2.3.1/images/arrow_up.png");	
-		});	
 	});
 
 	function reloadCompletePage(userId, userIndex){
