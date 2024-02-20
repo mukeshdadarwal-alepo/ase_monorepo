@@ -23,21 +23,19 @@
 	{
 		parent.window[0].setNameAndIndexValue(userIndex,userName);
 		if(paymentresponsible==0 && <%=customerHierarchyControlValue%> == "1") {
-			jQuery("#payRes").prop('checked', true);
-			jQuery("#payRes").prop('disabled', true);
-			jQuery("#paymentResponsible").val('true');
+			parent.window[0].jQuery("#payRes").prop('checked', true);
+			parent.window[0].jQuery("#payRes").prop('disabled', true);
+			parent.window[0].jQuery("#paymentResponsible").val('true');
 		} else {
-			jQuery("#payRes").prop('checked', false);
-			jQuery("#payRes").prop('disabled', false);
-			jQuery("#paymentResponsible").val('false');
+			parent.window[0].jQuery("#payRes").prop('checked', false);
+			parent.window[0].jQuery("#payRes").prop('disabled', false);
+			parent.window[0].jQuery("#paymentResponsible").val('false');
 		}
 		closePopup('listsPopup');
-		setUser(userIndex , userName );
 	}
 	
 	function getQueryID(formId, data)
 	{
-		console.log("enableParentQuery: " + <%=enableParentQuery%> + " customerHierarchyControlValue: " +<%=customerHierarchyControlValue%>);
 		<%if (enableParentQuery && (customerHierarchyControlValue.equals("0") || customerHierarchyControlValue.equals("1"))){%>
 			data['queryId']="customerMbr0_1.query";
 		<%}else if (enableParentQuery && customerHierarchyControlValue.equals("2")){%>
@@ -52,10 +50,11 @@
 	}
 </script>
 
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableCustomerDetails"
 	datatableColumns="
-		table.users.userIndex,
-		table.users.userId,
+		table.users.UserIndex,
+		table.users.UserId,
 		table.userDetails.firstName,
 		table.userDetails.lastName,
 		table.userDetails.email,
@@ -65,22 +64,24 @@
 		table.users.customField4,
 		table.userDetails.firstName,
 		table.userDetails.lastName,
-		table.userDetails.mobile,
+		table.UserDetails.mobile,
 		table.userDetails.email"
 	deleteVisible="false"
 	aaSorting="[[ 1, 'asc' ]]"
-	languageKeyPrefix="users"
+	languageKeyPrefix="USERS"
 	entityClass="<%=Subscriber.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0,2,3,4,6"
 	addVisible="false"
 	beforecallbackfunction="getQueryID"
-	sortedColumnIndex="1">
+	sortedColumnIndex="1"
+	sAjaxSource="<%=cleanResourceURL.toString() %>">
 	
 	<fnrender columnIndex="1"> 
-		return "<a href=\"#\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\',\'" + row['paymentresponsible'] +"\');\">" + row['userId'] + "</a>";
+		return "<a href=\"#\" onclick=\"returnJavascript(\'"+ row['UserIndex'] + "\',\'" + row['UserId'] +"\',\'" + row['paymentresponsible'] +"\');\">" + row['UserId'] + "</a>";
 	</fnrender>	
 	<fnrender columnIndex="5">
 		return  row['firstName'] + " " + row['lastName'];
 	</fnrender>
 </alepo-datatable:datatable>	
+</div>
