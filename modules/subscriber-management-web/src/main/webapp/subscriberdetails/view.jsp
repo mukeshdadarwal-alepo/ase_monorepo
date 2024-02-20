@@ -1,34 +1,22 @@
 <%@include file="../init.jsp" %>
+<%
+	boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false);
+%>
+<br/>
 <script type="text/javascript">
 var oTableCustomerDetails;
 function callSearch()
 	{
-		 if($('#<portlet:namespace/>country').val() > 0)
-         {
-                 $('#countryValue').val($('#<portlet:namespace/>country').val());
-         }
-         else
-         {
-                $('#countryValue').val("");
-         }
-         if($('#<portlet:namespace/>state').val() > 0)
-         {
-                 $('#stateValue').val($('#<portlet:namespace/>state').val());
-         }
-         else
-         {
-                 $('#stateValue').val("");
-         }
-	oTableCustomerDetails.draw(true);
-	oTableDeletedCustomerDetails.draw(true);
+		if($('#<portlet:namespace/>country').val() > 0){
+			$('#countryValue').val($('#<portlet:namespace/>country').val());
+		}
+		if($('#<portlet:namespace/>state').val() > 0){
+			$('#stateValue').val($('#<portlet:namespace/>state').val());
+		}
+		oTableCustomerDetails.draw(true);
+		oTableDeletedCustomerDetails.draw(true);
 }
 </script>
-<div>
-	<liferay-portlet:renderURL varImpl="searchURL">
-		<portlet:param name="mvcPath" value="/subscriberdetails/search.jsp" />
-		<portlet:param name="CMD" value="searchGlobal"/>
-	</liferay-portlet:renderURL>
-</div>
 
 <%
 	String nameString = "CUSTOMER_DETAILS";
@@ -45,6 +33,9 @@ function callSearch()
 
 
 
+<alepo-core:div>
+	<jsp:include page="subscriberdetails_search.jsp" />
+</alepo-core:div>
 
 <alepo-core:div class="card" id="alepo-liferay-tabs">
 <liferay-ui:tabs names="<%=nameString %>" refresh="false">
