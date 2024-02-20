@@ -67,7 +67,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberBy
 JavaProcessor@|@com.alepo.se.crm.subscriber.wsrc.processor.GetSubscriberInfoProcessor@|@
 
 [addSystemUser]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@screenName,emailAddress,role,firstName,lastName,userMobile
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@screenName,emailAddress,rolename,firstName,lastName,mobile
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateAllowedStateProcessor@|@Active
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.SystemUserProcessor@|@ADD
 
@@ -308,7 +308,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.SetSubscr
 
 [AddDataPass]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@callMethod
-JavaProcessor@|@com.alepo.se.crm.provisioning.processor.ExternalSystemCallProcessor@|@PCRF
+JavaProcessor@|@com.alepo.se.crm.provisioning.processor.ExternalSystemCallProcessor@|@PCRF,Basic
 
 [updateBankTypes][This operation is used to update BankTypes]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.rc.model.BankTypes","command":"update","uniqueCheckColumns":"bankName,creditLimitTokenLabel"}
