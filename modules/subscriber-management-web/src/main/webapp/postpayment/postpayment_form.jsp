@@ -800,14 +800,6 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-sm-12 pb-2 px-4">
-            <alepo-core:div class="row">
-            <%if (isAgingFeatureEnabled) { %>
-				<jsp:include page="postpayment_content.jsp"></jsp:include>
-			<%}%>
-            </alepo-core:div>
-         </alepo-core:div>
-         
          <alepo-core:div id="chequeDetails"style="display: none;">
          <fieldset><legend><label><alepo-core:message key="CHEQUE_DETAILS"/></label></legend>
             <alepo-core:div class="taglib-search-iterator row px-4">
@@ -849,4 +841,7 @@
           <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
       </alepo-core:div>
    </form>
+    <%if (isAgingFeatureEnabled) { %>
+		<jsp:include page="postpayment_content.jsp"></jsp:include>
+	<%}%>
 </alepo-core:div>

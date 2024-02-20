@@ -120,12 +120,10 @@
         accountIndex = String.valueOf(subscriberAccount.getAccountIndex());
         editSubscriberAccount.setParameter("accountIndex", accountIndex);
     }
-    editSubscriberAccount.setParameter("mvcPath", "/360customerview/view.jsp");
     editSubscriberAccount.setParameter("SubscriberIndex", String.valueOf(subscriberObj.getSubscriberIndex()));
     editSubscriberAccount.setParameter("ENTITY", SubscriberAccount.class.getName());
     PortletURL editItemizedBill = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     editItemizedBill.setParameter("CMD", "UpdateAccountInformation");
-    editItemizedBill.setParameter("mvcPath", "/360customerview/view.jsp");
     editItemizedBill.setParameter("SubscriberIndex", String.valueOf(subscriberObj.getSubscriberIndex()));
     editItemizedBill.setParameter("ENTITY", Subscriber.class.getName());
     SubscriberDetail subdetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(new Long(recId));
@@ -171,6 +169,7 @@
 	Map<String,String> currenciesMap = ConfUtil.getInstance().getKeyValues("[PreferredCurrency]", "admin.conf");
     
 %>
+<link href="<%=ctxPath %>/360customerview/css/toggle-switch.css?t=<%=timeStamp %>" rel="stylesheet">
 <script type="text/javascript">
 	jQuery(document).ready(function()
 	{
@@ -181,10 +180,6 @@
          	$('#tab-15').hide();
 		<%}%>	
 
-		$("#gotoViewUserHierarchy").click(function()
-		{
-			$('#tab-15').click();
-		});
 		
 		$('.accountInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
@@ -220,7 +215,7 @@
 		$('.billingInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('postPayment')>-1){
-		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','${openPageUrl}&mvcPath=/postpayment/postpayment_form.jsp',700,800);
+		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','${openPageUrl}&mvcPath=/postpayment/postpayment_form.jsp',1000,800);
 		    }else if($(this).parent().attr('class').indexOf('viewInvoices')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','${viewInvoiceURL}',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransferredInvoices')>-1){
@@ -408,7 +403,9 @@
 		<%}
 	%>
 	var currSymbol = CurrrMap.get('${billingInfo.lastPayment.paymentCurrency}');
-	document.getElementById('currencySymbolCls').innerHTML=currSymbol;
+	if(typeof currSymbol !== 'undefined'){
+		document.getElementById('currencySymbolCls').innerHTML=currSymbol;
+	}
 	
 	function showMore(section, collapse) {
 		$("#" + section).show();
@@ -585,7 +582,8 @@
 								
 								<%if(isParentChildType) {%>
 									</br>
-									<a href="javascript: void(0);" id="gotoViewUserHierarchy" style="color:#0080C0" ><liferay-ui:message key="VIEW_HIERARCHY"/></a>
+									
+									<a href="javascript:;;" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("VIEW_USER_HIERARCHY") %>);"><liferay-ui:message key="VIEW_HIERARCHY" /></a>
 								<%}%>
 																
 							</alepo-core:span>
@@ -687,7 +685,7 @@
 							${cusPojo.subscriber.expiryDateString}
 							<%--<%=subscriber.getExpiryDate() %>--%>
 						</alepo-core:td>
-						<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '${revokeFinalizeUrl}&CMD=revokeFinalisation&endPeriod=true');">
+						<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '${revokeFinalizeUrl}&CMD=revokeFinalisation&endPeriod=true', 400, 400);">
 							Revoke
 						</a> 
 					</alepo-core:tr>
@@ -919,7 +917,7 @@
 					<div class="col-lg-6 col-md-6 col-xs-6 notificationPreference"> 
 						<liferay-ui:message key="VIEW_PREFERENCES"/>
 						<alepo-core:span>
-						   <a href="javascript: void(0);" style="color:#0080C0" class="editNotificationPreference" onClick="modalPopup('<liferay-ui:message key="NOTIFICATION_PREFERENCE" />', '${openPageUrl}&CMD=NotificationPreferencesView&userIndex=<%=recId%>');">
+						   <a href="javascript: void(0);" style="color:#0080C0" class="editNotificationPreference" onClick="modalPopup('<liferay-ui:message key="NOTIFICATION_PREFERENCE" />', '${openPageUrl}&CMD=NotificationPreferencesView&userIndex=<%=recId%>&mvcPath=/notificationpreferences/notificationPreferences_view.jsp', 600, 600);">
 							<i id="block1_edit_notificationPreference" class="fa-solid fa-pen-to-square"></i>
 						   </a>
 						</alepo-core:span>
@@ -931,7 +929,7 @@
 			<alepo-core:div class="row nowrap">
 				<div class="col-lg-6 col-md-6 col-xs-6 "></div>
 				<div class="col-lg-6 col-md-6 col-xs-6 ">
-					<a href="javascript: void(0);" id="show_less1" onClick="showLess('showMoreAccContent', 'show_less1');" style="float:right;"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
+					<a href="javascript: void(0);" id="show_less1" onClick="showLess('showMoreAccContent', 'show_more1');" style="float:right;"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
 				</div>
 			</alepo-core:div>
 		  </div>
@@ -993,12 +991,10 @@
 						<label class="pull-text-right"><liferay-ui:message key="Preferred_Currency"/> (${cusPojo.subscriberDetail.preferredCurrency})</label>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6">
-						<div class="col-lg-3 col-md-3 col-xs-3">	
-							<label class="switch">
-								<input type="checkbox" name="PreferredCurrency" id="PreferredCurrency" onchange="changeofPreferredCurrencyToggle();">
-								<div class="slider round"></div>
-							</label>		
-						</div>
+						<label class="switch">
+							<input type="checkbox" name="PreferredCurrency" id="PreferredCurrency" onchange="changeofPreferredCurrencyToggle();">
+							<div class="slider round"></div>
+						</label>		
 					</div>
 				</alepo-core:div>
 		
@@ -1026,7 +1022,7 @@
 				</div>
 			</alepo-core:div>
 		
-		<alepo-core:div class="row nowrap" id="block2_mainWalletBalance_PreferredCurrency" dependson="mainWalletBalance" hidden="hidden">
+		<alepo-core:div class="row nowrap" id="block2_mainWalletBalance_PreferredCurrency" dependson="mainWalletBalance" style="display: none;">
 				<div class="col-lg-6 col-md-6 col-xs-6">
 					<label class="pull-text-right">
 						<liferay-ui:message key="MAIN_WALLET_BALANCE"/>
@@ -1074,7 +1070,7 @@
 				</div>
 			</alepo-core:div>
 		
-			<alepo-core:div class="row nowrap" id="block2_outstandingBalance_PreferredCurrency" dependson="outstandingBalance" hidden="hidden">
+			<alepo-core:div class="row nowrap" id="block2_outstandingBalance_PreferredCurrency" dependson="outstandingBalance" style="display: none;">
 				<div class="col-lg-6 col-md-6 col-xs-6">
 					<label class="pull-text-right">
 						<liferay-ui:message key="OUTSTANDING_BALANCE"/>
@@ -1107,7 +1103,7 @@
 						<label for="advancePayment">${currencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${advancePayment}</alepo-core:span></label>
 					</div>
 				</alepo-core:div>
-				<alepo-core:div class="row nowrap" id="block2_isPrepaid_PreferredCurrency" dependson="advancePayment" hidden="hidden">
+				<alepo-core:div class="row nowrap" id="block2_isPrepaid_PreferredCurrency" dependson="advancePayment" style="display: none;">
 					<div class="col-lg-6 col-md-6 col-xs-6">
 						<label class="pull-text-right"><liferay-ui:message key="UNALLOCATED_ADVANCE_PAYMENT" /></label>
 					</div>
@@ -1124,18 +1120,23 @@
 				<div class="col-lg-6 col-md-6 col-xs-6">  
 					<label for="allowedOutstanding">${currencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${cusPojo.subscriber.maxDebt}</alepo-core:span></label>
 				<%	if(isShowable("updateMaxDebt")) { %>
-						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit');">
-							<div  class="edit-icon" id="block1_edit_maxDebt"></div>
+						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 430, 370);">
+							<i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square"></i>
 						</a>
 				<% 	} %>
 				</div>
 			</alepo-core:div>
-			<alepo-core:div class="row nowrap" id="block2_allowedOutstanding_PreferredCurrency" dependson="maxDebt" hidden="hidden">
+			<alepo-core:div class="row nowrap" id="block2_allowedOutstanding_PreferredCurrency" dependson="maxDebt" style="display: none;">
 				<div class="col-lg-6 col-md-6 col-xs-6">
 					<label class="pull-text-right"><liferay-ui:message key="MAX_DEBT" /></label>
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6">  
 					<label for="allowedOutstanding">${preferredCurrencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${maxdebitBalanceBasedOnPreferredCurrency}</alepo-core:span></label>
+					<%	if(isShowable("updateMaxDebt")) { %>
+						<a href="javascript: void(0);" style="color:#0080C0" id="editAllowedOutstanding" onClick="modalPopup('<liferay-ui:message key="UPDATE_MAX_DEBT"/>', '${openPageUrl}&CMD=maxDebtEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/maxDebtEdit.jsp', 430, 370);">
+							<i id="block1_edit_maxDebt" class="fa-solid fa-pen-to-square"></i>
+						</a>
+				<% 	} %>
 				</div>
 			</alepo-core:div>
 		<br>
@@ -1180,7 +1181,7 @@
 						</c:otherwise>
 					</c:choose>
 					<a href="javascript: void(0);" style="color:#0080C0"  class="changeDiscountPolicy" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=discountPolicyIndex&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 450, 380);">
-						<div  class="edit-icon" id="block2_discount_edit"></div>
+						<i id="block2_discount_edit" class="fa-solid fa-pen-to-square"></i>
 					</a>
 				</div>
 			</alepo-core:div>
@@ -1209,7 +1210,7 @@
 								 <label for="expiryDate">${cusPojo.subscriber.expiryDateString}</label>
 								 <alepo-core:span dependson="expiryDateEdit" >
 									<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=expiryDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 450, 380);">
-										<div  class="edit-icon" id="block2_expiryDate_change"/>
+										<i id="block2_expiryDate_change" class="fa-solid fa-pen-to-square"></i>
 									</a>
 								  </alepo-core:span>
 								</c:otherwise>
@@ -1267,21 +1268,24 @@
 						<label class="pull-text-right"><liferay-ui:message key="ENABLE_DIRECT_DEBIT"/></label>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6">
-						<div class="col-lg-3 col-md-3 col-xs-3">	
-							<label class="switch">
-								<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
-								<div class="slider round"></div>
-							</label>		
-						</div>
-						<c:if test="${cusPojo.subscriber.paymentType eq 1}">
-						<div class="col-lg-9 col-md-9 col-xs-9">	
-							<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails');">
-								<label><liferay-ui:message key="EDIT_DETAILS"/></label>
-							</a>		
-						</div>
-						</c:if>
+						<div class="row">
+    						<div class="col">
+      							<label class="switch">
+									<input type="checkbox" name="paymentType" id="paymentType" onchange="changePaymentType();">
+									<div class="slider round"></div>
+								</label>
+    						</div>
+    						<div class="col">
+     						 	<c:if test="${cusPojo.subscriber.paymentType eq 1}">
+									<div class="col-lg-9 col-md-9 col-xs-9">	
+									<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 450);">
+										<liferay-ui:message key="EDIT_DETAILS"/>
+									</a>		
+									</div>
+								</c:if>
+   						 	</div>
+  						</div>
 					</div>
-					
 				</alepo-core:div>
 			</alepo-core:div>
 			
@@ -1308,7 +1312,7 @@
 				<div class="col-lg-6 col-md-6 col-xs-6">
 					<label for="autoDataTopup"><%=autoTopUpValue%></label>
 					<% if(autoTopUpValue == "Yes") { %>
-						<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="AUTO_DATA_TOP_UP_DETAILS"/>', '${openPageUrl}&CMD=autoTopupDetails');">
+						<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="AUTO_DATA_TOP_UP_DETAILS"/>', '${openPageUrl}&CMD=autoTopupDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/autoTopupDetails.jsp', 400, 300);">
 							View Details
 						</a>
 					<%}%>
@@ -1364,12 +1368,10 @@
 						<label class="pull-text-right"><liferay-ui:message key="ITEMIZED_BILL"/></label>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6">
-						<div class="col-lg-3 col-md-3 col-xs-3">	
 							<label class="switch">
-								<input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
+  								<input type="checkbox" name="itemizedBill" id="itemizedBill" onchange="changeItemizedBillType();">
 								<div class="slider round"></div>
 							</label>		
-						</div>
 					</div>				
 				</alepo-core:div>
 			</alepo-core:div>
@@ -1377,7 +1379,7 @@
 			<alepo-core:div class="row nowrap">
 				<div class="col-lg-6 col-md-6 col-xs-6 "></div>
 				<div class="col-lg-6 col-md-6 col-xs-6 ">
-					<a href="javascript: void(0);" id="show_less2" onClick="showLess('showMoreBillContent', 'show_less2');" style="float:right;"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
+					<a href="javascript: void(0);" id="show_less2" onClick="showLess('showMoreBillContent', 'show_more2');" style="float:right;"><liferay-ui:message key="SHOW_LESS" />&nbsp;<i class="fa-solid fa-angle-up"></i></a>
 				</div>
 			</alepo-core:div>
 		 </div>

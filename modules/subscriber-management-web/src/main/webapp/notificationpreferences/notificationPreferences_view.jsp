@@ -6,18 +6,18 @@
 	String subscriberIndex=ParamUtil.getString(request, "userIndex");
 	PortletURL tab1Url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	tab1Url.setParameter("CMD","NotificationPreferencesEdit");
-	tab1Url.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
+	tab1Url.setParameter("mvcPath", "/notificationpreferences/notificationPreferences_list.jsp");
 	tab1Url.setParameter("subscriberIndex",subscriberIndex);
 	tab1Url.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL mauticTabUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	mauticTabUrl.setParameter("CMD","CampaignPreferencesEdit");
-	mauticTabUrl.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
+	mauticTabUrl.setParameter("mvcPath", "/notificationpreferences/campaignPreferences_list.jsp");
 	mauticTabUrl.setParameter("subscriberIndex",subscriberIndex);
 	mauticTabUrl.setWindowState(LiferayWindowState.POP_UP);	
 		
 %>
-<script type="text/javascript" src="/subscriber-management-5.2.3.1/notificationpreferences/custom.js?t=<%=timeStamp %>">
+<script type="text/javascript" src="<%=ctxPath%>/notificationpreferences/custom.js?t=<%=timeStamp %>">
 </script>
 <script type="text/javascript">
 	 jQuery(document).ready(function(){
