@@ -1,16 +1,5 @@
 <%@ include file="../init.jsp" %>
 
-
-
-
-
-
-
-
-
-
-
-
 <%
 	String eventType=ParamUtil.getString(request, "eventType");
 	String pushVariables="appFilter=table.eventtype.TYPENAME:" +eventType;	
@@ -129,8 +118,6 @@ var subscriberIndex = '';
 	table.event.eventCategory"
 	entityClass="<%=SubscriberNotificationPreferences.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
 	queryId="<%=queryToProcess%>"
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="UserNotificationPreferences"

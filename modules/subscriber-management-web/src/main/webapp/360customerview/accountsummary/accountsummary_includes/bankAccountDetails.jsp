@@ -1,14 +1,5 @@
-
 <jsp:directive.include file="../../../init.jsp" />
 
-
-
-
-
-
-
-<script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=' + <%=request.getSession().getCreationTime()%> + '">
-</script>
 <%
     final Log logger = LogFactoryUtil.getLog("bankAccountDetails.jsp");
     String subscriberIndex = (String) request.getParameter("recId");
@@ -117,8 +108,7 @@
 	
 </script>
 	 
-<fieldset>
-<div class="card">
+<div class="container-fluid">
     <form id="alepo-bankAccountDetails-fm" name="fm" action="${actionURL}" method="POST" class="bankAccountFormPadding">
 		<input type="hidden" name="subscriberIndex" value="${subscriberIndex}" />
 		<input type="hidden" name="status" value="0" />
@@ -207,14 +197,10 @@
 				</alepo-core:div>
 			</alepo-core:div>
 		</div>
-		<br/>
-		<hr/>
-		<br/>
 		<div class="actions alepo-card-footer p-3 mx-2"> 
 			<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick=""/>
 			<input id="reset-button" type="button" onclick="resetForm('alepo-bankAccountDetails-fm');" value="<liferay-ui:message key="RESET" />"/>
 			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
 		</div>
 	</form>
-    </div>
-</fieldset>
+</div>
