@@ -23,6 +23,8 @@ Date currentTime=new Date();
 	
 	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/demo.js?<%=currentTime%>"></script>
 	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/custom.js?<%=currentTime%>"></script>
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/tagsinput/tagsinput.js?t=<%=currentTime%>"></script>
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/js_wizard/wizard_custom.js?<%=currentTime%>"></script>
 	<script type="text/javascript">
 			var plidVal='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231")%>';
 			var planMap = {};
@@ -34,8 +36,10 @@ Date currentTime=new Date();
 		});
 		
 	</script>	
-	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/wizard_custom.js?<%=currentTime%>"></script>
-
+    <style type="text/css">
+    @import "<%=ctxPath%>/css/css_wizard/togglebutton.css?<%=currentTime%>";
+    @import "<%=ctxPath%>/js/tagsinput/tagsinput.css?t=<%=currentTime%>";
+    </style>
 		<form id="releaseId" action="<%=submitURL%>" method="POST">
 		    <!-- SmartWizard html -->
 		    <div id="smartwizard">

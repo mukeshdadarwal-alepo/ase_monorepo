@@ -8,9 +8,9 @@
 
 <script type="text/javascript">
 	function setUser( userIndex, userName )
-	{	
-		jQuery("#affiliateName").val(userName);
-		$('.cancel-button-userpopu').click();	
+	{
+	    parent.document.getElementById('affiliateName').value =userName;
+		$('.cancel-button-userpopu').click();
 	}
 	
 </script>

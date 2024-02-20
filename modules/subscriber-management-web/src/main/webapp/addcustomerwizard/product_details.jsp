@@ -36,8 +36,8 @@
 <%
     PortletURL renderServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","serviceoptionslist");
-	renderServices.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
-	renderServices.setWindowState(LiferayWindowState.POP_UP);
+	renderServices.setParameter("mvcPath", "/addcustomerwizard/serviceoptionslist.jsp");
+	renderServices.setWindowState(LiferayWindowState.EXCLUSIVE);
 	//Newly added
 	renderServices.setParameter("fromAddSubscriber","true");
 		
@@ -141,7 +141,7 @@
 
 <div id="loadingdivcontent" style="display:none;">
 	<div class="loadingdiv" style="text-align:center">
-		<img src="${pageContext.request.contextPath}/images/loading.gif" />
+		<img src="<%=ctxPath%>/images/loading.gif" />
 	</div>
 </div>
 <script type="text/javascript">
@@ -166,12 +166,14 @@
 					$('#subscriberId').attr('readonly',true);
 					
 					//Disable auto-generate customerId flag
-					$("input[name='userGenerateModeAdmin']").attr("disabled", true);
+					$("input[name='userGenerateModeAdmin']").prop("disabled", true);
 				}
 			}
 		});
 		
 		$('#productName').change(function (){
+		    $('.productDescription').html('');
+            callServiceList();
 			if(msisdnAsCustomerId.toLowerCase() == "true"){	
 				MSISDN = undefined;
 				$('#subscriberId').val("");
@@ -181,4 +183,38 @@
 		});
 		
      });
+</script>
+<script type="text/javascript">
+var planMap = {};
+function callServiceList() {
+	var productName = $("#productName").val();
+	$('.response').remove();
+	
+	if (productName != "" && productName != undefined) {
+		$('.productDescription').html(planMap[productName]);
+			$.blockUI({
+				message : "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>"
+			});
+		$("#avptreepane").html($("#loadingdivcontent").html());
+		var renderServiceURL=$('#renderServices').val();
+		var renderURL=renderServiceURL+'&product='+ encodeURIComponent(productName);
+		$.ajax({
+		   url: renderURL,
+		   success: function(data){
+			   $("#ServiceViewer").html(data);
+				$.unblockUI();
+		   },
+		   error: function(data){
+			   $("#ServiceViewer").html('');
+			   console.log('Something went wrong');
+			   $(".crudform").before('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
+				$.unblockUI();
+		   },
+		   timeout: 3000
+		});
+		
+	} else {
+		$("#ServiceViewer").html("");
+	}
+}
 </script>

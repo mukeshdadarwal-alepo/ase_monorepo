@@ -172,7 +172,7 @@
 		<fieldset><legend><h2><alepo-core:message key="CONTACT_INFORMATION" /></h2></legend>
 				<div class="taglib-search-iterator row px-4">
 					<alepo-core:div class="col-md-6 pb-2">
-						<alepo-core:div class="row" clase="">
+						<alepo-core:div class="row" >
 							<label>
 								<alepo-core:message key="CUSTOMER_DETAILS_MOBILE" /></label>
 						</alepo-core:div>
@@ -305,7 +305,7 @@
 								<alepo-core:div class="row"><input type="hidden" name="referredByUserIndex" id="userIndex"/>
 									<alepo-core:input type="text" readonly="readonly" id="referredByUserId"  name="referredByUserId" class="width60" />
 									<portlet:renderURL var="referredByUrl" windowState="pop_up">
-											<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
+											<portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
 											<portlet:param name="CMD" value="referreduser_popup" />
 									</portlet:renderURL>
 									<button type="button" name="searchReferingUser" onclick="var acWindow = modalPopup('<liferay-ui:message key="REFERRED_BY_USER"/>','<%=referredByUrl%>',700, 600);" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
@@ -328,7 +328,7 @@
 								<alepo-core:input type="text" readonly="readonly" id="affiliateName"  value="<%=loggedInAffiliateId%>" name="affiliateName" class="width60" />
 								<% if (loggedInAffiliateIndex <=	 0){%>
 									<portlet:renderURL var="affiliateByUrl" windowState="pop_up">
-											<portlet:param name="mvcPath" value="/ase/addcustomerwizard_action" />
+											<portlet:param name="mvcPath" value="/addcustomerwizard/affiliate_popup.jsp" />
 											<portlet:param name="CMD" value="affiliate_popup" />
 									</portlet:renderURL>
 									<button type="button" name="searchActiveAffiliates" onclick="var acWindow = modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>','<%=affiliateByUrl%>',700, 600); acWindow.focus();" class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>

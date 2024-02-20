@@ -8,15 +8,15 @@ $().ready(function() {
 
 	$(".datePicker").datepicker({
 		showButtonPanel : true,
-		showOn : "both",
 		changeMonth : true,
 		changeYear : true,
-		buttonImage : "/wintersky-theme/images/ase/calendar.png",
 		dateFormat : "MM dd, yy",
-		buttonImageOnly : true,
+		buttonImageOnly: false,
+        yearRange: "1900:2100",
+		maxDate: new Date(),
 		onSelect : function(selectedDate) {
-		$(this).val(displayDateFormat.format(new Date(selectedDate+ " 00:00:00")));
-					$('[name=dateOfBirth]').val(searchDateFormat.format(new Date(selectedDate+ " 00:00:00")));
+		$(this).val(getDisplayDateFormat().format(new Date(selectedDate+ " 00:00:00")));
+					$('[name=dateOfBirth]').val(getSearchDateFormat().format(new Date(selectedDate+ " 00:00:00")));
 				}
 	});
 
@@ -40,14 +40,14 @@ jQuery(function() {
 	new Liferay.DynamicSelect([ {
 		select : "country",
 		selectId : "countryId",
-		selectDesc : "name",
-		selectVal : "",
+		selectDesc : "nameCurrentValue",
+		selectVal : "0",
 		selectData : Liferay.Address.getCountries
 	}, {
 		select : "state",
 		selectId : "regionId",
 		selectDesc : "name",
-		selectVal : "",
+		selectVal : "0",
 		selectData : Liferay.Address.getRegions
 	} ]);
 });
