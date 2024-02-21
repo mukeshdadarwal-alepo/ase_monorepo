@@ -59,13 +59,14 @@
 		}
 		logger.debug("keyValueMap : "+keyValueMap.toString()); 
 	}
-  	StringBuilder templatePath1 = new StringBuilder(); 
-  	templatePath1.append(PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE)+"&");
-  	templatePath1.append("iDisplayLength=1&");
-  	templatePath1.append("modelClass="+InventoryRepository.class.getName()+"&");    
-  	templatePath1.append("sColumns="+columns+"&");    
-  	templatePath1.append("appFilter=inventoryRepositoryIndex:");
-  	
+    
+    PortletURL inventoryParamURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+    inventoryParamURL.setParameter("iDisplayLength", "1");
+    inventoryParamURL.setParameter("modelClass", InventoryRepository.class.getName());
+    inventoryParamURL.setParameter("sColumns", columns.toString());
+    inventoryParamURL.setParameter("appFilter", "inventoryRepositoryIndex:invRepoIndex");
+    
   	StringBuilder inputColumns = new StringBuilder();
   	inputColumns.append("InputData1%2CInputData2%2CInputData3%2CInputData4%2CInputData5%2CInputData6%2CInputData7%2CInputData8%2CInputData9%2CInputData10%2CInputData11%2CInputData12%2CInputData13%2CInputData14%2CInputData15%2CInputData16"+
   	  		"%2CInputData17%2CInputData18%2CInputData19%2CInputData20%2CInputData21%2CInputData22%2CInputData23%2CInputData24%2CInputData25%2CInputData26%2CInputData27%2CInputData28%2CInputData29%2CInputData30");
@@ -106,33 +107,47 @@
 		data['appFilter']="table.inventorytype.inventorytypeindex:"+<%=inventoryTypeIndex%>+appendFilter;
 		data['replaceValues']="<%=queryUserFilter%>";
 	}
+	
 	function setInventory(inventoryRespositoryIndex)
 	{	
+		var obj;
 		var columns = '<%=columns%>'.split('%2C');
-		var path = `<%=templatePath1%>` +inventoryRespositoryIndex+ `` ;
-		// TODO : Check for the need for below code
-// 		jQuery.getJSON( path, null, function (json) {
-// 			var obj = json.aaData[0];
-// 			for(var i = 0; i<columns.length; i++)
-// 			{
-// 				var id;
-// 				var columnName = columns[i];
-// 				var columnValue = obj[i];
-<%-- 				<%  --%>
-// 					Iterator<String> iterator = keyValueMap.keySet().iterator();
-// 					while(iterator.hasNext()) {
-// 					String key = iterator.next();
-<%-- 				%> --%>
-<%-- 				var objMapKey = '<%=key%>'; --%>
-<%-- 				var objMapValue = "<%=keyValueMap.get(key)%>"; --%>
-// 				if(objMapKey == columnName)
-// 				{
-<%-- 					id = "<%=keyValueMap.get(key)%>"; --%>
-<%-- 					jQuery('#service-renderer #'+id+"_"+<%=serviceOptionIndex%>).val(columnValue); --%>
-// 				}
-<%-- 				<%  } %> --%>
-// 			}
-// 		});
+		var inventoryParamURL = '<%=inventoryParamURL%>';
+		inventoryParamURL = inventoryParamURL.replace("invRepoIndex",inventoryRespositoryIndex);
+		$.ajax({
+			  url: inventoryParamURL,
+			  type: 'GET',
+			  dataType: 'json',
+			  success: function(data) {
+				obj = data.aaData[0];
+				for(var i = 0; i<columns.length; i++)
+				{
+					var id;
+					var columnName = columns[i];
+					var columnValue = obj[i];
+					<% 
+						Iterator<String> iterator = keyValueMap.keySet().iterator();
+						while(iterator.hasNext()) {
+						String key = iterator.next();
+					%>
+					var objMapKey = '<%=key%>';
+					var objMapValue = "<%=keyValueMap.get(key)%>";
+					if(objMapKey == columnName)
+					{
+						id = "<%=keyValueMap.get(key)%>";
+						if(columnValue != undefined && columnValue != '' && columnValue != null && columnValue.length>0)
+						{
+							parent.setDefaultValue(columnValue, "outputDataId<%=serviceOptionElementName%>_" +id);
+							parent.setDefaultValue(columnValue, id+"_"+<%=serviceOptionIndex%>);
+						}
+					}
+					<%  } %>
+				}
+			  },
+			  error: function(xhr, status, error) {
+			    console.error("Error: " + error);
+			  }
+		});
 		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(),'defaultValue');
 		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(), 'outputDataId<%=counter%>');
 		closePopup('listsPopup');
