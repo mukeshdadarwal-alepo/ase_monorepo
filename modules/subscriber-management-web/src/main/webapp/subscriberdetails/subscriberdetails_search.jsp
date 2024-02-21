@@ -85,7 +85,7 @@ jQuery(document).ready(function()
 					<jsp:include page="advanceSearch.jsp"></jsp:include>					
 				</alepo-core:div>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-					<input id="search-button" class="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableCustomerDetails.draw(true); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"/>
+					<input id="search-button" class="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="callSearch(); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"/>
 					<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('oTableCustomerDetails-search');oTableCustomerDetails.draw(true);"/>
 				</alepo-core:div>
 				</div>
