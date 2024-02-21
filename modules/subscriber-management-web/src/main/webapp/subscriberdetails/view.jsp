@@ -1,34 +1,26 @@
 <%@include file="../init.jsp" %>
+<%
+	/* TODO: Review the usage of isGlobalSearchEnabled */
+	/* boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false); */
+%>
+<br/>
 <script type="text/javascript">
 var oTableCustomerDetails;
 function callSearch()
 	{
-		 if($('#<portlet:namespace/>country').val() > 0)
-         {
-                 $('#countryValue').val($('#<portlet:namespace/>country').val());
-         }
-         else
-         {
-                $('#countryValue').val("");
-         }
-         if($('#<portlet:namespace/>state').val() > 0)
-         {
-                 $('#stateValue').val($('#<portlet:namespace/>state').val());
-         }
-         else
-         {
-                 $('#stateValue').val("");
-         }
-	oTableCustomerDetails.draw(true);
-	oTableDeletedCustomerDetails.draw(true);
+		if(document.getElementById('<portlet:namespace/>country').value > 0){
+			document.getElementById('countryValue').value = document.getElementById('<portlet:namespace/>country').value;
+		}else{
+			document.getElementById('countryValue').value = "";
+		}
+		if(document.getElementById('<portlet:namespace/>state').value > 0){
+			document.getElementById('stateValue').value = document.getElementById('<portlet:namespace/>state').value;
+		}else{
+			document.getElementById('stateValue').value = "";
+		}
+		oTableCustomerDetails.draw(true);
 }
 </script>
-<div>
-	<liferay-portlet:renderURL varImpl="searchURL">
-		<portlet:param name="mvcPath" value="/subscriberdetails/search.jsp" />
-		<portlet:param name="CMD" value="searchGlobal"/>
-	</liferay-portlet:renderURL>
-</div>
 
 <%
 	String nameString = "CUSTOMER_DETAILS";
@@ -45,6 +37,9 @@ function callSearch()
 
 
 
+<alepo-core:div>
+	<jsp:include page="subscriberdetails_search.jsp" />
+</alepo-core:div>
 
 <alepo-core:div class="card" id="alepo-liferay-tabs">
 <liferay-ui:tabs names="<%=nameString %>" refresh="false">
@@ -65,7 +60,7 @@ function callSearch()
 	<liferay-ui:section>
 		<div dependson="sendEmail">
 				<jsp:include page="/subscriberdetails/sendEmailToSubscribers.jsp" />
-		</div>
+		</div> 
 	</liferay-ui:section>
 </liferay-ui:tabs>
 </alepo-core:div>	

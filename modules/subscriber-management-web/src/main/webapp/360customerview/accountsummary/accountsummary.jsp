@@ -2,7 +2,8 @@
 <jsp:directive.include file= "accountSummaryScriptlet.jsp"/> 
 
 <%
-	request.setAttribute("_currentState", currentState.name()); 
+	request.setAttribute("_currentState", currentState.name());
+	long timeStamp=new Date().getTime();
 %>
 
 <form id="alepo-acountSummary-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
