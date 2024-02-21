@@ -84,12 +84,11 @@
 	affListURL.setParameter("mvcPath", "/products/affiliates_popup.jsp");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
-	affListURL.setParameter("affiliateELE", "input[name=_Products_WAR_productcatalog5231_productAffiliates]");
-	affListURL.setParameter("affiliateDisplayELE", "#checkAffiliateNames");
 %>
 
 <script type="text/javascript">
 	jQuery(document).ready(function() {
+		$('#alepo-products-fm-customfields .col-sm-6.pb-2').addClass('col-sm-12').removeClass('col-sm-6');
 		<%	if(clone != null) { %>
 			$("#planName_to_display_on_tab").val("");
 		<%	}	%>
@@ -241,13 +240,13 @@
 	<%}else if (mode.equals("edit")) { %>
 		<alepo-core:message key="PLANS_UPDATE_HEADER" /></h4>
 	<%}%>
-	<div class="alepo-card-body">
-		<div  class="taglib-search-iterator row px-4">
-			<div class="col-md-12 pb-2">
+	<alepo-core:div class="alepo-card-body">
+		<alepo-core:div  class="taglib-search-iterator row px-2">
+			<alepo-core:div class="col-md-5 pb-2">
 				<fieldset>
 					<legend><alepo-core:message key="GENERAL_INFORMATION" /></legend>
-					<div class="taglib-search-iterator row px-4">
-						<alepo-core:div dependson="planName" class="col-md-6 pb-2">
+					<alepo-core:div class="taglib-search-iterator row px-4">
+						<alepo-core:div dependson="planName" class="col-sm-12 pb-2">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="PRODUCTS_PRODUCT_NAME"  dependson="planName"/></label>
 							</alepo-core:div>
@@ -255,7 +254,7 @@
 								<alepo-core:input type="text"  maxchars="240" id='planName_to_display_on_tab' name="planName" class="" value="${autoregAccounts.planName}"> </alepo-core:input>
 							</alepo-core:div>
 						</alepo-core:div>
-						<alepo-core:div dependson="description" class="col-md-6 pb-2">
+						<alepo-core:div dependson="description" class="col-sm-12 pb-2">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="PRODUCTS_DESCRIPTION" dependson="description"/></label>
 							</alepo-core:div>
@@ -263,7 +262,7 @@
 								<alepo-core:textarea name="description" id="description" maxchars="720"	class="">${autoregAccounts.description}</alepo-core:textarea>
 							</alepo-core:div>
 						</alepo-core:div>
-						<alepo-core:div dependson="billingPolicyIndex" class="col-md-6 pb-2">
+						<alepo-core:div dependson="billingPolicyIndex" class="col-sm-12 pb-2">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="PRODUCTS_ACCOUNTINDEX" dependson="billingPolicyIndex"/></label>
 							</alepo-core:div>
@@ -276,13 +275,14 @@
 									</c:forEach>
 								</alepo-core:select>
 							</alepo-core:div>
-							<alepo-core:div dependson="autoApprove" class="col-md-6 pb-2">
+						</alepo-core:div>	
+						<alepo-core:div dependson="autoApprove" class="col-sm-12 pb-2">
 								<alepo-core:div class="row pt-4">
 									<alepo-core:check  id="autoApprove" dependson="autoApprove" checked="${autoregAccounts.autoApprove eq true}" name="autoApprove" /><label><alepo-core:message key="PRODUCTS_AUTO_APPROVE" /></label>
 								</alepo-core:div>
-							</alepo-core:div>
 						</alepo-core:div>
-						<alepo-core:div dependson="active" class="col-md-6 pb-2">
+						
+						<alepo-core:div dependson="active" class="col-sm-12 pb-2">
 						   	<alepo-core:div class="row pt-4">
 					   	<% if (mode.equals("form") || mode.equals("360")) { %>
 					    		<alepo-core:check name="active" checked="true"/>
@@ -292,17 +292,18 @@
 						<label><alepo-core:message key="ACTIVE"/></label>
 						   </alepo-core:div>
 						</alepo-core:div>
-						<alepo-core:div class="col-md-6 pb-2">
-							<alepo-core:div colspan="3" id="alepo-products-fm-customfields" class="row">								
+						<alepo-core:div class="col-sm-12 pb-2 px-0">
+							<alepo-core:div id="alepo-products-fm-customfields">								
 									<customfields:customfields entity="Plan" recordId="<%=String.valueOf(autoregAccounts.getPlanIndex())%>" />
 					      	</alepo-core:div>
-				      	</alepo-core:div>
-					</div>
+					   	</alepo-core:div>   	
+					</alepo-core:div>
 				</fieldset>
-				<div class="row"></div>
+			</alepo-core:div>	
+			<alepo-core:div class="col-md-7 pb-2">
 				<fieldset>
 					<legend><alepo-core:message key="PURCHASE_AVAILABILITY_OPTION" /></legend>
-					<div class="row px-4">
+					<alepo-core:div class="row px-2">
 				<%	if(autoregAccounts.getStartDate() != null) {
 						sd = AjaxHelper.formatDate(autoregAccounts.getStartDate());
 					}
@@ -330,9 +331,9 @@
 								<alepo-core:input type="text" name="endDate"  readonly="readonly" id="endDate"  class="dateTime notPastDate" value="<%=ed%>"></alepo-core:input> 
 							</alepo-core:div>
 						</alepo-core:div>
-					</div>
+					</alepo-core:div>
 					<br/>
-					<div class="taglib-search-iterator row px-4">
+					<alepo-core:div class="taglib-search-iterator row px-4">
 						<alepo-core:div class="col-md-12 pb-2">
 							<alepo-core:div dependson="availableOnDay" class="row">
 								<label><alepo-core:message key="RESTRICT_AVAIBILITY_TO"/></label>
@@ -346,10 +347,10 @@
 								<input type="hidden" id="availableOnDay" value="<%=availableOnDay %>" name="<portlet:namespace/>availableOnDays" />
 							</alepo-core:div>
 						</alepo-core:div>
-					</div>
+					</alepo-core:div>
 					<br />
-					  <div id="alepo-products-fm-lowerpart" >
-					<div class="taglib-search-iterator row px-4"  >
+					  <alepo-core:div id="alepo-products-fm-lowerpart" >
+					<alepo-core:div class="taglib-search-iterator row px-2"  >
 						<alepo-core:div class="col-md-6 pb-2">
 							<alepo-core:div dependson="productLocation" class="row">
 								<label><alepo-core:message key="ALLOWED_LOCATIONS" dependson="productLocation"/></label>
@@ -442,14 +443,14 @@
 								<alepo-core:textarea name="tagToken" id="tagToken">${tags}</alepo-core:textarea>
 							</alepo-core:div>
 						</alepo-core:div>
-					</div>
-					</div>
+					</alepo-core:div>
+					</alepo-core:div>
 				</fieldset>
-			</div>
-		</div>
+			</alepo-core:div>
+		</alepo-core:div>
 		<input type="hidden" id='planIndex' name="planIndex" value="<%=autoregAccounts.getPlanIndex()%>"/>
-		</div>
-		<div class="actions alepo-card-footer p-3 mx-2">
+		</alepo-core:div>
+		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 	<%	if (mode.equals("form")) { %>
 			<alepo-core:submit id="save-button" languageKey="SAVE" onclick="return check();" dependson="save"/>
 			<input id="reset-button" type="button" value="<alepo-core:message key="RESET" />" onclick="resetProductAddForm();">
@@ -477,7 +478,7 @@
 	<%			}
 			}
 	    }	%>
-		</div>
+		</alepo-core:div>
 </form>
 </alepo-core:div>
 <style type="text/css">
