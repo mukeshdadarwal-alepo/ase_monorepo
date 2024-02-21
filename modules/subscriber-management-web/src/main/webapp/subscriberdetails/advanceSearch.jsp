@@ -367,10 +367,10 @@
 												<option value="eq" >Is</option>								
 											</select>
 										</alepo-core:div>	
-											<select id="isMBR" class="search customer-search-select" name="table.billingpolicies.isroot" searchCondition="isroot" >
+											<select id="isMBR" class="search customer-search-select" name="table.userhierarchy.isroot" searchCondition="isroot" >
 												<option value="" >Both</option>
-												<option value="1" >Prepaid</option>
-												<option value="0" >Postpaid</option>
+												<option value="1" >Root</option>
+												<option value="0" >Child</option>
 											</select>
 									</alepo-core:div>
 								</alepo-core:div>			
