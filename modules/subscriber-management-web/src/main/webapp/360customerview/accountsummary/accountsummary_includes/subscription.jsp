@@ -12,7 +12,7 @@
 		    }else if($(this).parent().attr('class').indexOf('changePlanEOP')>-1){
 		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','${ changeEOP_URL}', 600, 600);
 		    }else if($(this).parent().attr('class').indexOf('manualRenewal')>-1){
-		    	modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp&CMD=manualrenew&autoRenew=1', 500, 450);
+		    	modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/manualRenew.jsp&CMD=manualrenew&autoRenew=1', 500, 450);
 		    }else if($(this).parent().attr('class').indexOf('manageServices')>-1){
 		    	return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);
 		    }else if($(this).parent().attr('class').indexOf('purchaseContract')>-1){
