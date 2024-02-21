@@ -1,12 +1,5 @@
-
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.billing.service.InstalmentChargeLocalServiceUtil"%>
 
 
 	
@@ -18,13 +11,13 @@ String productIndex=String.valueOf(subscriberTC.getProductIndex());
 
 PortletURL renderServices=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 renderServices.setParameter("CMD","contractServicelist");
-renderServices.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
+renderServices.setParameter("mvcPath", "/contract/contractServicelist.jsp");
 renderServices.setParameter("planIndex",productIndex);
 renderServices.setParameter("subscriberIndex",subscriberIndexdTC);
 renderServices.setWindowState(LiferayWindowState.POP_UP);
 
 PortletURL purchaseContractURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-purchaseContractURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
+purchaseContractURL.setParameter("mvcPath", "/contract/purchaseContract_view.jsp");
 purchaseContractURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 purchaseContractURL.setParameter("CMD", "purchaseContract");
 
@@ -89,26 +82,23 @@ $(document).ready(function()
  });
 </script>
 
-<fieldset>
 
-         <div class="card">
-<h4 class="alepo-card-header generic-text-color"></h4>
+<alepo-core:div class="container-fluid">
 <form id="alepo-purchasecontract-fm" name="<portlet:namespace/>fm" action="<%=purchaseContractURL%>" method="POST">
-<div class="alepo-card-body">
-<div class="row px-4 taglib-search-iterator">
-    <div class="col-md-6 pb-2">
-    <div class="row">
+<alepo-core:div class="row px-4 taglib-search-iterator">
+    <alepo-core:div class="col-md-6 pb-2">
+    <alepo-core:div class="row">
         <label><liferay-ui:message key="USER_ID" /></label>
-    </div>
-    <div class="row">
+    </alepo-core:div>
+    <alepo-core:div class="row">
         <span id="subscriberId"><b><%=subscriberTC.getSubscriberId()%></b></span>
-    </div>
-</div>
-    <div class="col-md-6 pb-2">
-    <div class="row">
+    </alepo-core:div>
+</alepo-core:div>
+    <alepo-core:div class="col-md-6 pb-2">
+    <alepo-core:div class="row">
         <label><liferay-ui:message key="ContractName" /><font color="red">*</font></label>
-    </div>
-    <div class="row">
+    </alepo-core:div>
+    <alepo-core:div class="row">
         <select name="<portlet:namespace/>contractIndex"  class="alepo-customtag-element" id="contractIndex"  class="required sort" >
             <option value=""> --- Select --- </option>
             <%
@@ -120,35 +110,32 @@ $(document).ready(function()
                     <option value="<%=objMap.get("description")%>" hidden="true" id="<%=objMap.get("contractIndex")%>" ></option>
                 <%}%>
         </select>
-    </div>
-</div>
-<div class="col-md-6 pb-2">
-    <div class="row">
+    </alepo-core:div>
+</alepo-core:div>
+<alepo-core:div class="col-md-6 pb-2">
+    <alepo-core:div class="row">
         <label><liferay-ui:message key="Contract Description" /></label>
-    </div>
-    <div class="row">
+    </alepo-core:div>
+    <alepo-core:div class="row">
         <span id="contractDescription"> </span>
-    </div>
-</div> 
-<div class="col-md-6 pb-2"><div class="row">
-    <div id="ServiceViewer"></div>
-</div>
-</div>
-<div class="col-md-6 pb-2">
-<div class="row">
+    </alepo-core:div>
+</alepo-core:div> 
+<alepo-core:div class="col-md-6 pb-2"><alepo-core:div class="row">
+    <alepo-core:div id="ServiceViewer"></alepo-core:div>
+</alepo-core:div>
+</alepo-core:div>
+<alepo-core:div class="col-md-6 pb-2">
+<alepo-core:div class="row">
     <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-</div>
-<div class="row">   
+</alepo-core:div>
+<alepo-core:div class="row">   
     <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-</div>
-</div>
- </div>
- <div class="actions alepo-card-footer p-3 mx-2">
- <hr>
+</alepo-core:div>
+</alepo-core:div>
+ </alepo-core:div>
+ <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
  <input type="submit" class="save-button" id="purchaseContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" /> 
  <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
- </div>
- </div>
+ </alepo-core:div>
 </form>
-</div>
-</fieldset>
+</alepo-core:div>

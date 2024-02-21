@@ -19,7 +19,7 @@
 			<%@ include file="accountsummary_includes/account_and_billing.jsp"%>
 		</alepo-core:div>
 		<alepo-core:div class="col-lg-5  col-md-5 col-sm-5">
-		<!--TODO: Include JSP : accountsummary_includes/subscription.jsp -->
+			<%@ include file="accountsummary_includes/subscription.jsp"%>
 		</alepo-core:div>
 		<c:if test="${not quickLinksEnabled}">
 			<alepo-core:div class="col-lg-4  col-md-4">

@@ -1,19 +1,6 @@
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.billing.service.InstalmentChargeLocalServiceUtil"%>
 <%
-	DecimalFormat decimalFormat = new DecimalFormat("0.00");
 	int SETUP_FEE_CHARGE_TYPE = 11;
 	final Log logger = LogFactoryUtil.getLog("changeproductNOW_form.jsp");
 	String subscriberIndex=(String)request.getParameter("subscriberIndex");
@@ -26,7 +13,7 @@
 	
 	PortletURL renderServices=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	renderServices.setParameter("CMD","servicelist");
-	renderServices.setParameter("mvcPath", "/subscriberdetails/customerdetails_form.jsp");
+	renderServices.setParameter("mvcPath", "/addcustomerwizard/servicelist.jsp");
 	renderServices.setParameter("subscriberId",subscriber.getSubscriberId());
 	renderServices.setParameter("fromChangeProduct","true");
 	renderServices.setWindowState(LiferayWindowState.POP_UP);
@@ -92,13 +79,10 @@
 		return false;
 	}
 </script>
-<alepo-core:div class="container-fluid">
  
 
-<div class="card">
+<div class="container-fluid">
 <form id="change-productnow-form" name="<portlet:namespace/>fm" action="<%=actionURL%>"	method="POST">
-<div class="alepo-card-header generic-text-color"><fieldset></div>
-<div class="alepo-card-body">
 <%
 long planIndex = subscriber.getProductIndex();
 long userIndex = Long.parseLong(subscriberIndex);
@@ -138,26 +122,26 @@ for (ServicesTransactions servicesTransaction : servicesTransactions)
 session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
 %>
 
-	<alepo-core:div class="taglib-search-iterator">
-		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-6 pb-2">
+	<alepo-core:div class="taglib-search-iterator row px-4">
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row">
 				<label><liferay-ui:message key="USER_ID" /></label>
+				<alepo-core:div class="ml-10">
+				     <%=subscriber.getSubscriberId()%>
+				</alepo-core:div>
 			</alepo-core:div>
-			<alepo-core:div class="col-md-6 pb-2">
-				<b><%=subscriber.getSubscriberId()%></b>
-			</alepo-core:div>
-			<alepo-core:div class="col-md-6 pb-2">
-				<div class="row"><input type="hidden" name="subscriberIndex" value="<%=subscriberIndex %>"/>
-				<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/></div>
+			<alepo-core:div class="row">
+				<input type="hidden" name="subscriberIndex" value="<%=subscriberIndex %>"/>
+				<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
 			</alepo-core:div>
 		</alepo-core:div>
 		
-		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-6 pb-2">
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row">
 				<label><liferay-ui:message key="CHANGE_PRODUCT" /><font color="red">*</font></label>
 			</alepo-core:div>
-			<alepo-core:div class="col-md-6 pb-2">
-				<div class="row"><select name="<portlet:namespace/>productIndex"  class="alepo-customtag-element" id="productIndex"  class="required sort" >
+			<alepo-core:div class="row">
+				<select name="<portlet:namespace/>productIndex"  class="alepo-customtag-element" id="productIndex"  class="required sort" >
 					<option value=""> --- Select --- </option>
 						<%
 						for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
@@ -181,33 +165,31 @@ session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
 						%>
 							<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
 						<%}}%>
-					</select></div>
+					</select>
 				</alepo-core:div>
 		</alepo-core:div>
-		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-6 pb-2">
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row">
 				<div id="ServiceViewer"><label><liferay-ui:message key="PLAN_SELECT"/></label> </div>
 			</alepo-core:div>	
 		</alepo-core:div>		
 	
-		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-6 pb-2">
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row">
 				<label> <liferay-ui:message	key="Comments" /> <font color="red">*</font></label> 
 			</alepo-core:div>	
-			<alepo-core:div class="col-md-6 pb-2">
-				<div class="row"><textarea id="operationComment"	name="<portlet:namespace/>operationComment" maxchars="750" cols="50" rows="5" class="required"></textarea> </div>
+			<alepo-core:div class="row">
+				<textarea id="operationComment"	name="<portlet:namespace/>operationComment" maxchars="750" cols="50" rows="5" class="required"></textarea>
 			</alepo-core:div>	
 		</alepo-core:div>
 	</alepo-core:div>
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2">			
 				
-		<div class="row"><input class="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick=" return finalizeconfirmation();">
-		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/></div>
+		<input class="update-button" type="submit" value="<liferay-ui:message key="UPDATE" />" onclick=" return finalizeconfirmation();">
+		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);"/>
 	</alepo-core:div>
-</div>
 </form>
 </div>
-</alepo-core:div>	
 	<div id="loadingdivcontent" style="display:none;">
 		<div class="loadingdiv" style="text-align:center">
 			<img src="<%=ctxPath%>/images/loading.gif" />
@@ -241,4 +223,29 @@ session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
        });
      });
 </script>
- 
+<style type="text/css">	
+	#ServiceViewer table th,#ServiceViewer table td{
+		padding:4px;	
+	}
+	#ServiceViewer table tr.header{
+		font-weight:bold;
+		background:#eee;
+		border:#999 1px solid; 
+	}
+	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
+		padding:6px;
+	}
+	
+	#ServiceViewer table{
+		border:#999 1px solid;
+	}
+	#main-content{
+		position:unset !important;
+	}
+	.search-button{
+		background-color:transparent !important;
+	}
+	.aleposewrapper .crudform textarea, .aleposewrapper .crudform input[type="text"], .aleposewrapper .crudform input[type="password"], .aleposewrapper .crudform select, .notificationwrapper .crudform textarea, .notificationwrapper .crudform input[type="text"], .notificationwrapper .crudform input[type="password"], .notificationwrapper .crudform select {
+    width: 100% !important;
+}
+</style>
