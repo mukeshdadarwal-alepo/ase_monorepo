@@ -141,7 +141,6 @@
 	});
 </script>
 <style type="text/css">		
-@import "<%=ctxPath%>/css_wizard/smart_wizard.css?<%=currentTime%>";
 @import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
 </style>
 
