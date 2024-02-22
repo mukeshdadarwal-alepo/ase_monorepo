@@ -28,6 +28,7 @@ import com.alepo.se.notification.service.persistence.NotificationObjPersistence;
 import com.alepo.se.notification.service.persistence.SMPPConfigurationPersistence;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
@@ -54,6 +55,7 @@ import java.io.Serializable;
 import java.lang.reflect.Field;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.sql.DataSource;
 
@@ -95,7 +97,7 @@ public abstract class EventLocalServiceBaseImpl
 	@Override
 	public Event addEvent(Event event) {
 		event.setNew(true);
-
+		event.setDisplayName(Optional.ofNullable(event.getDisplayName()).filter(displayName -> !displayName.isBlank()).orElse(StringPool.SPACE));
 		return eventPersistence.update(event);
 	}
 
@@ -325,6 +327,7 @@ public abstract class EventLocalServiceBaseImpl
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public Event updateEvent(Event event) {
+	    event.setDisplayName(Optional.ofNullable(event.getDisplayName()).filter(displayName -> !displayName.isBlank()).orElse(StringPool.SPACE));
 		return eventPersistence.update(event);
 	}
 
