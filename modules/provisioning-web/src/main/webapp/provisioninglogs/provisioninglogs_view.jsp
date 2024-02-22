@@ -43,6 +43,16 @@
 %>
 <script type="text/javascript">
 	$(document).ready(function() {
+		if(<%=isFromCust360%> == true)
+		{
+			document.getElementsByName("table.USERS.userId")[0].setAttribute('readonly', true);
+			document.getElementsByName("table.ProvisioningLogs.userIndex")[0].setAttribute('readonly', true);
+		}
+		else
+		{
+			document.getElementsByName("table.USERS.userId")[0].setAttribute('readonly', false);
+			document.getElementsByName("table.ProvisioningLogs.userIndex")[0].setAttribute('readonly', false);
+		}
     		$('#oTableProvisioningLogs-table').on('click', 'td.dt-control', function() {
     			var tr = $(this).closest('tr');
     			var row = oTableProvisioningLogs.row(tr);
