@@ -109,32 +109,36 @@
 	function setInventory(inventoryRespositoryIndex)
 	{	
 		var columns = '<%=columns%>'.split('%2C');
-		var path = `<%=templatePath1%>` +inventoryRespositoryIndex+ `` ;
-		// TODO : Check for the need for below code
-// 		jQuery.getJSON( path, null, function (json) {
-// 			var obj = json.aaData[0];
-// 			for(var i = 0; i<columns.length; i++)
-// 			{
-// 				var id;
-// 				var columnName = columns[i];
-// 				var columnValue = obj[i];
-<%-- 				<%  --%>
-// 					Iterator<String> iterator = keyValueMap.keySet().iterator();
-// 					while(iterator.hasNext()) {
-// 					String key = iterator.next();
-<%-- 				%> --%>
-<%-- 				var objMapKey = '<%=key%>'; --%>
-<%-- 				var objMapValue = "<%=keyValueMap.get(key)%>"; --%>
-// 				if(objMapKey == columnName)
-// 				{
-<%-- 					id = "<%=keyValueMap.get(key)%>"; --%>
-<%-- 					jQuery('#service-renderer #'+id+"_"+<%=serviceOptionIndex%>).val(columnValue); --%>
-// 				}
-<%-- 				<%  } %> --%>
-// 			}
-// 		});
-		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(),'defaultValue');
-		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(), 'outputDataId<%=counter%>');
+		var path = '<%=templatePath1%>'+inventoryRespositoryIndex;
+		jQuery.getJSON( path, null, function (json) {
+			var obj = json.aaData[0];
+			for(var i = 0; i<columns.length; i++)
+			{
+				var id;
+				var columnName = columns[i];
+				var columnValue = obj[i];
+				<%
+					Iterator<String> iterator = keyValueMap.keySet().iterator();
+					while(iterator.hasNext()) {
+					String key = iterator.next();
+				%>
+				var objMapKey = '<%=key%>';
+				var objMapValue = "<%=keyValueMap.get(key)%>";
+				if(objMapKey == columnName)
+				{
+					id = "<%=keyValueMap.get(key)%>";
+					if(columnValue != undefined && columnValue != '' && columnValue != null && columnValue.length>0)
+					{
+						jQuery('#service-renderer #'+id+"_"+<%=serviceOptionIndex%>).val(columnValue);
+						jQuery('#outputDataId<%=serviceOptionElementName%>_'+id).val(columnValue);
+					}
+				}
+				<%  } %>
+			}
+		});
+		parent.jQuery('#alepo-serviceparameters-fm #defaultValue').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+		parent.jQuery('#service-renderer #outputDataId<%=counter%>' ).val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+		parent.jQuery('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
 		closePopup('listsPopup');
 	}
 	
