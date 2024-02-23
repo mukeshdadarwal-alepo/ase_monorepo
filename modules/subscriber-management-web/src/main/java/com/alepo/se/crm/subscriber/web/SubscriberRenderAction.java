@@ -5,6 +5,7 @@ package com.alepo.se.crm.subscriber.web;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.portlet.GenericPortlet;
+import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
 import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
 import com.alepo.se.crm.pc.model.ServiceOptions;
@@ -49,7 +50,7 @@ import org.apache.commons.lang.StringUtils;
  * The class SubscriberAction will be used to retrieve the list of subscriber and render
  * it on JSPs. It also converts the request parameters to API compatible parameters.
  */
-public class SubscriberRenderAction extends GenericPortlet
+public class SubscriberRenderAction extends SubscriberAction
 {
 
     Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[Supported_Currencies]", "admin.conf");
@@ -70,6 +71,12 @@ public class SubscriberRenderAction extends GenericPortlet
         }
         super.renderSpecific(renderRequest, renderResponse);
     }
+
+    public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
+    {
+        return super.processSpecific(actionRequest, url ,entity);
+    }
+
 
 
     private void renderServiceParameterPage(RenderRequest renderRequest, RenderResponse renderResponse)

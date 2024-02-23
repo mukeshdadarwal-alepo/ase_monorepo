@@ -15,10 +15,8 @@
 	
 	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"addcustomerwizard_WAR_subscribermanagementweb");
 	String pNameADD = "addcustomerwizard_WAR_subscribermanagementweb";
-	PortletURL addURLwizard = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	PortletURL addURLwizard = PortletURLFactoryUtil.create(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	addURLwizard.setWindowState(WindowState.NORMAL);
-	addURLwizard.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
-	addURLwizard.setParameter("CMD", "view");
 	
 	PortletURL addSubscriptionsURLwizard = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addSubscriptionsURLwizard.setWindowState(WindowState.NORMAL);

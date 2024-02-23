@@ -88,7 +88,9 @@ function showConfirm() {
     $('.gracePeriodDays').html($('[name=' + nameSpaceExtract + 'gracePeriodDays]').val());
     $('.language').html($('[name=' + nameSpaceExtract + 'language]').val());
     $('.referredByUser').html($('[name=' + nameSpaceExtract + 'referredByUserId]').val());
-
+     if($('[name='+nameSpaceExtract+'promotionalCode]').val()!=null){
+    		        $('.promotionalCodeValue').html($('[name='+nameSpaceExtract+'promotionalCode]').val());
+     }
     if ($('#country').val() != 0) {
         $('.country').html($('#country option:selected').html());
         if ($('#state').val() != 0) {
@@ -96,6 +98,7 @@ function showConfirm() {
         }
     }
     $('.userCategory').html($('[name=' + nameSpaceExtract + 'userCategory] option:selected').html());
+    $('.userSubCategory').html($('[name='+nameSpaceExtract+'userSubCategory] option:selected').html());
     $('.mobile').html($('[name=' + nameSpaceExtract + 'mobile]').val());
     $('.phoneHome').html($('[name=' + nameSpaceExtract + 'phoneHome]').val());
     $('.email').html($('[name=' + nameSpaceExtract + 'email]').val());
@@ -103,7 +106,8 @@ function showConfirm() {
     $('.userId').html($('[name=' + nameSpaceExtract + 'subscriberId]').val());
     $('.userIdentificationNo').html($('[name=' + nameSpaceExtract + 'userIdentificationNo]').val());
     $('.password').html($('[name=password]').val());
-    $('.productName').html($('[name=' + nameSpaceExtract + 'productName] option:selected').html());
+    $('.productName').html($('#productName').val());
+
     var customFieldsHtml = '<alepo-core:div class="col-md-6 content-tab"><alepo-core:div  class="card addcustomercard"><div class="alepo-card-header generic-text-color card-header card-header-padding bg-white border-bottom card-border-color"><label>Additional Details</label></div><div class="alepo-card-body card-body card-border-color">';
     $("[name^='CUSTOMINFO']","#step-4").each(function () {
         if ($.trim($(this).val()) != "") {
@@ -115,46 +119,72 @@ function showConfirm() {
     customFieldsHtml += '</div></alepo-core:div></alepo-core:div>';
 
     $("#customInfo").html(customFieldsHtml);
+    var currency = document.getElementById("currency").value;
+    var totalPeriodFees = 0.0;
+    var totalSetupFees = 0.0;
+   	var totalDepositFees = 0.0;
+   	var decimalPlaces = document.getElementById("decimalPlaces").value;
+    var serviceHtml='<style>.subscriptioninfo td {border: 1px solid #CCC;} ul li, ol ul li {list-style: disc;}</style>'+
+    							'<br><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
+    							'<caption><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
+                                '<tr style="background-color: #dddddd;"><td><label style="text-align: center;">Sr.No</label></td><td><label style="text-align: center;">Service</label></td><td><label style="text-align: center;">Service Option</label></td><td style="width:12%;"><label style="text-align: center;">Period<br>Fees ('+currency+')</label></td><td style="width:12%;"><label style="text-align: center;">Setup<br>Fees ('+currency+')'+
+                                '</label></td><td style="width:12%;"><label style="text-align: center;">Deposit<br>Fees ('+currency+')</label></td></tr>';
 
-    var serviceHtml = '<div class="taglib-search-iterator">';
-    $("#service-renderer [name=services]").each(function () {
-        if ($(this).is(":checked")) {
-            var serviceName = $(this).attr('optionval').split('>');
-            serviceHtml += '<alepo-core:div class="row px-4"><alepo-core:div class="col-md-6 pb-2"><label>Service:</label></alepo-core:div><alepo-core:div class="col-md-6" ><label>' + serviceName[0] + '</label></alepo-core:div></alepo-core:div>';
-            var serviceIndex = $(this).val();
-            $("#service-renderer [name=serviceOptionIndex" + serviceIndex + "]").each(function () {
-                if ($(this).is(":checked")) {
+                var counter = 1;
+                $('#service-renderer [type=radio]').each(function(){
+    				if($(this).is(":checked")){
 
-                    var optionIndex = $(this).val().split('-');
-                    var optionName = $(this).attr('optionval').split('-');
-                    serviceHtml += '<alepo-core:div class="row px-4"><alepo-core:div class="col-md-6 pb-2"><label>Option:</label></alepo-core:div><alepo-core:div class="col-md-6" >' + optionName[1] + '</alepo-core:div></alepo-core:div>';
-                    if (typeof $("#service-renderer [name=parameterName_" + serviceIndex + "]").val() != "undefined") {
-                        $("#service-renderer [name=parameterName_" + serviceIndex + "]").each(function () {
-                            var parameterName = $(this).val();
-                            var parameterValue = $('[name=parameterValue_' + serviceIndex + parameterName + ']').val();
-                            var parameterAttr = $('[name=parameterValue_' + serviceIndex + parameterName + ']').css("display");
-                            if (parameterAttr != "none") {
-                                serviceHtml += '<alepo-core:div class="row px-4"><alepo-core:div class="col-md-6 pb-2"><label>' + parameterName + '</label></alepo-core:div><alepo-core:div class="col-md-6" >' + parameterValue + '</alepo-core:div></alepo-core:div>';
-                            }
-                        });
-                    } else {
-                        $("#service-renderer [name=parameterName_" + optionIndex[0] + "]").each(function () {
-                            var parameterName = $(this).val();
-                            var parameterValue = $('[name=parameterValue_' + optionIndex[0] + parameterName + ']').val();
-                            var parameterAttr = $('[name=parameterValue_' + optionIndex[0] + parameterName + ']').css("display");
-                            if (parameterAttr != "none") {
-                                serviceHtml += '<alepo-core:div class="row px-4"><alepo-core:div class="col-md-6 pb-2"><label>' + parameterName + '</label></alepo-core:div><alepo-core:div class="col-md-6" >' + parameterValue + '</alepo-core:div></alepo-core:div>';
-                            }
-                        });
-                    }
-                }
+    				var serviceName=$(this).attr('optionname').split('@')[0];
+    				var optionName=$(this).attr('optionname').split('@')[1];
+    				var serviceoptionindex=$(this).attr('counterval');
+    				var periodfees = currencyFormater(document.getElementById("Actual_PeriodFee_"+serviceoptionindex).value,decimalPlaces);
+    				var setupfees = currencyFormater(document.getElementById("Actual_SetupFee_"+serviceoptionindex).value,decimalPlaces);
+    				var depositfees = currencyFormater(document.getElementById("Actual_DepositFee_"+serviceoptionindex).value,decimalPlaces);
+    				totalPeriodFees+=parseFloat(periodfees);
+    				totalSetupFees+=parseFloat(setupfees);
+    				totalDepositFees+=parseFloat(depositfees);
 
-            });
-        }
-    });
+    			    serviceHtml+='<tr><td style="text-align: center">'+counter+'</td><td><label style="text-align: left;">Name : </label><p id="serviceName_SOIndex_'+serviceoptionindex+'" style="display:inline;">'+serviceName+'<p><label style="text-align: left;">Parameters :</label></p>';
 
-    serviceHtml += "</div>";
-    $("#serviceview").html(serviceHtml);
+    			 var optionElementName=$(this).attr('name');
+    			 $('#service-renderer [name=parameterName_'+optionElementName+']').each(function(){
+    			 	if($(this).attr('displayType')!=4){
+    				serviceHtml+='<p id="parameterName_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'" style=display:inline;">'+$(this).val()+'</p> :<p id="parameterValue_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'" style="display:inline;">'+$('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']').val()+'</p><br>';
+    				}
+    			});
+    			    serviceHtml+='</td><td style="text-align: center" id="optionName_'+serviceoptionindex+'">'+optionName+'</td>'+
+                                 '<td style="text-align: center" id="periodFee_'+serviceoptionindex+'">'+periodfees+'</td><td style="text-align: center" id="setupFee_'+serviceoptionindex+'">'+setupfees+'</td>'+
+                                 '<td style="text-align: center" id="depositFee_'+serviceoptionindex+'">'+depositfees+'</td></tr>';
+                    counter++;
+    			    }
+    			});
+    			totalPeriodFees = currencyFormater(totalPeriodFees,decimalPlaces);
+    			totalSetupFees = currencyFormater(totalSetupFees,decimalPlaces);
+    			totalDepositFees = currencyFormater(totalDepositFees,decimalPlaces);
+    			serviceHtml+='<tr><td></td><td style="text-align: center"><label style="text-align:center;">Total</label></td><td></td><td style="text-align: center" id="totalPeriodFee">'+totalPeriodFees+'</td>'+
+    			'<td style="text-align: center" id="totalSetupFee">'+totalSetupFees+'</td><td style="text-align: center" id="totalDepositFee">'+totalDepositFees+'</td></tr></table>';
+    			serviceHtml += '<br><div class="row">';
+                serviceHtml += '<div class="col-md-12  mt-1" style=" background:#dddddd;">';
+                serviceHtml += '<label style="text-align: left">Note :</label>';
+                serviceHtml += '<ul>';
+                serviceHtml += '<li>Displayed payable amount is exclusive of discounts, taxes and proration.</li>';
+                serviceHtml += '<li>One time charges will be invoiced only for the first period.</li>';
+                serviceHtml += '</ul>';
+                serviceHtml += '</div>';
+
+                serviceHtml += '<div class="col-md-12 mt-1" style=" background:#dddddd;">';
+                serviceHtml += '<div style="width:75%;text-align:right;"><label>Monthly Recurring charges (' + currency + ') :</label></div>';
+                serviceHtml += '<div style="text-align:center;" id="monthlyRecurringCharges">' + totalPeriodFees + '</div>';
+                serviceHtml += '<div style="width:75%;text-align:right;"><label>One Time Charges (' + currency + ') :</label></div>';
+                serviceHtml += '<div style="text-align:center;" id="totalOneTimeCharges">' + currencyFormater(parseFloat(totalSetupFees) + parseFloat(totalDepositFees), decimalPlaces) + '</div>';
+                serviceHtml += '<hr>';
+                serviceHtml += '<div style="width:75%;text-align:right;"><label>Total Payable (' + currency + ') :</label></div>';
+                serviceHtml += '<div style="text-align:center;" id="totalPayableCharges">' + currencyFormater(parseFloat(totalPeriodFees) + parseFloat(totalSetupFees) + parseFloat(totalDepositFees), decimalPlaces) + '</div>';
+                serviceHtml += '</div>';
+
+                serviceHtml += '</div><br>';
+
+    			$("#serviceview").html(serviceHtml);
     setTimeout(function () {
         $('#smartwizard').smartWizard("fixHeight");
     }, 200);
