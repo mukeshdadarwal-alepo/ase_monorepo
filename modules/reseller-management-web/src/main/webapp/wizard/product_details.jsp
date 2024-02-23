@@ -83,7 +83,7 @@
 
 <div id="loadingdivcontent" style="display:none;">
 <div class="loadingdiv" style="text-align:center">
-	<img src="${pageContext.request.contextPath}/images/loading.gif" />
+	<img src="/o/alepo-theme/images/ase/loading.gif" />
 	</div>
 </div>
 <script type="text/javascript">
@@ -115,7 +115,6 @@ function fetchProductsAndUpdateList(data){
 		}
 		if(data.additional && data.additional.rowMap){
 			var productMap = data.additional.rowMap;
-			console.log('productMap:',productMap);
 			$.each( productMap, function(index,value){					
 					var planName=value.planName;
 					planMap[planName] = value.description;
@@ -144,7 +143,7 @@ function callServiceList() {
 	if (productName != "" && productName != undefined) {
 		$('.productDescription').html(planMap[productName]);
 			$.blockUI({
-				message : "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>"
+				message : "<h2><img src='/o/alepo-theme/images/ase/loading.gif' /> Loading data, Please wait...</h2>"
 			});
 		$("#avptreepane").html($("#loadingdivcontent").html());
 		// call ajax to populate services...
@@ -161,7 +160,7 @@ function callServiceList() {
 		   },
 		   error: function(data){
 			   $("#ServiceViewer").html('');
-			   $(".crudform").before('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
+			    showErrorAlert('', '<liferay-ui:message key="SOMETHING_WENT_WRONG"/>');
 				$.unblockUI();
 		   },
 		   timeout: 3000
