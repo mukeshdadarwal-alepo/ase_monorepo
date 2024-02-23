@@ -17,6 +17,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
@@ -33,8 +34,14 @@ import java.util.List;
 import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
+import org.osgi.service.component.annotations.Reference;
 
 
+@Component(immediate = true, service = DelegatePostOperationListener.class)
 public class SubscriberLockListener implements DelegatePostOperationListener
 {
 
@@ -43,6 +50,24 @@ public class SubscriberLockListener implements DelegatePostOperationListener
     int operationRetryCount = 0;
     String postLockOutOperation;
     private Map<String, String> objMap;
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
+
+
+    @Activate
+    @Modified
+    protected void activate(BundleContext bundleContext)
+    {
+        logger.debug("SubscriberLockListener.activate()");
+        try
+        {
+            _delegateHandlerService.registerPostListener(this);
+        }
+        catch (Exception ex)
+        {
+            logger.error("Error in executing post response: " + ex.getMessage());
+        }
+    }
 
 
     private void initializeSubscriberLockListener()

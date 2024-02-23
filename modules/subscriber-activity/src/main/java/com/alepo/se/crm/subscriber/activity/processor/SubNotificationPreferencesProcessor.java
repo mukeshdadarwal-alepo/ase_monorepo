@@ -39,6 +39,7 @@ import java.util.TreeMap;
 import java.util.UUID;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -49,6 +50,7 @@ import org.apache.commons.lang.StringUtils;
  * 
  *
  */
+@Component(service = RequestProcessorAbstract.class)
 public class SubNotificationPreferencesProcessor extends RequestProcessorAbstract
 {
 

@@ -3,6 +3,7 @@ package com.alepo.se.crm.subscriber.activity.processor.chatbotlog;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -16,12 +17,37 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
+import org.osgi.service.component.annotations.Reference;
 
+@Component(immediate = true, service = DelegatePostOperationListener.class)
 public class ChatbotLogListener implements DelegatePostOperationListener
 {
 
     private static Log logger = LogFactoryUtil.getLog(ChatbotLogListener.class);
     private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
+
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
+
+
+    @Activate
+    @Modified
+    protected void activate(BundleContext bundleContext)
+    {
+        logger.debug("ChatbotLogListener.activate()");
+        try
+        {
+            _delegateHandlerService.registerPostListener(this);
+        }
+        catch (Exception ex)
+        {
+            logger.error("Error in executing post response: " + ex.getMessage());
+        }
+    }
 
 
     @Override
