@@ -25,7 +25,7 @@ import java.util.Iterator;
 import java.util.List;
 
 import org.json.JSONException;
-import org.json.JSONObject;
+import com.liferay.portal.kernel.json.JSONObject;
 
 
 /**
