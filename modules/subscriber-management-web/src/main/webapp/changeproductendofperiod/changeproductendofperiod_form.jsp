@@ -1,20 +1,7 @@
-
-
-
-
 <%@ include file="../init.jsp" %>
-
-
-
-
-
-
-
-
-
+<%@page import="com.alepo.se.crm.billing.service.InstalmentChargeLocalServiceUtil"%>
 
 <%
-	DecimalFormat decimalFormat = new DecimalFormat("0.00");
 	int SETUP_FEE_CHARGE_TYPE = 11;
 	final Log logger = LogFactoryUtil.getLog("changeproductendofperiod_form.jsp");
 
@@ -74,9 +61,9 @@
 	}
 	
 </script>
-<alepo-core:div class="container">
+<alepo-core:div class="container-fluid">
 <form id="changeproduct-eop-fm" name="<portlet:namespace/>fm"  action="<%= actionURL %>" method="POST">
-	<alepo-core:div class="taglib-search-iterator" >
+	<alepo-core:div class="taglib-search-iterator row px-4" >
 		<%
 			    long planIndex = subscriber.getProductIndex();
 			    long SubscriberIndex = subscriber.getSubscriberIndex();
@@ -102,70 +89,78 @@
 			        {	
 			%>
 			<alepo-core:div class="row px-4">
-				<alepo-core:div class="col-md-6 pb-2">Balance setup fee $<alepo-core:span currencyFormat="true" ><%=balanceSetupFee%></alepo-core:span> will be charged for <%=ServiceOptions.getServiceOptionName()%> of <%=planName%> on switching to a new plan
+				<alepo-core:div class="col-md-12 pb-2">Balance setup fee $<alepo-core:span currencyFormat="true" ><%=balanceSetupFee%></alepo-core:span> will be charged for <%=ServiceOptions.getServiceOptionName()%> of <%=planName%> on switching to a new plan
 			</alepo-core:div>
 			</alepo-core:div>
 			<%
 			    	}
 			    }
 			%>
-		<alepo-core:div class="row px-4">
-	 			<alepo-core:div class="col-md-6 pb-2"><label><liferay-ui:message key="NEXT_PERIOD"/><input type="hidden" name="listType" value="eop"/></label></alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2"><b>(<%=subscriber.getExpiryDate()!=null?(DateUtil.getDate(subscriber.getExpiryDate(),AjaxHelper.getAlepoDateFormat(),Locale.getDefault())):" " %>) Operation for user : <%=subscriber.getSubscriberId() %> </b></alepo-core:div>
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row">
+	 			<label><liferay-ui:message key="NEXT_PERIOD"/><input type="hidden" name="listType" value="eop"/></label>
+				<alepo-core:div class="ml-6">
+					<b>(<%=subscriber.getExpiryDate()!=null?(DateUtil.getDate(subscriber.getExpiryDate(),AjaxHelper.getAlepoDateFormat(),Locale.getDefault())):" " %>) Operation for user : <%=subscriber.getSubscriberId() %> </b>
+				</alepo-core:div>
+			</alepo-core:div>	
 		</alepo-core:div>
-		<alepo-core:div class="row px-4">
-				<alepo-core:div class="col-md-6 pb-2"><label><liferay-ui:message key="OPERATION"/> </label></alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row">
+				<label><liferay-ui:message key="OPERATION"/> </label>
+				<alepo-core:div class="ml-7">
 					<span><liferay-ui:message key="CHANGE_PLAN"/><input type="hidden" name="<portlet:namespace/>onExpireAction" value="1"/></span>
 				</alepo-core:div>
+			</alepo-core:div>	
 		</alepo-core:div>
-		<alepo-core:div class="row px-4">
-			 	<alepo-core:div class="col-md-6 pb-2"><label><liferay-ui:message key="NEXT_PRODUCT_TYPE"/><font color="red">*</font></label></alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2"><select id="productIndex" class="required sort"  name="<portlet:namespace/>productIndex"> 
-				<option value=""></option>
-				<%
-				for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
-				{
-				    Map<String, String> objMap = rowMap[index];
-				  %>  
-				    <script>
-					planMap["<%=objMap.get("planIndex")%>"] ="<%=objMap.get("description") %>";
-					</script>
-				<%
-				    if(affIndex != null && (affIndex.equals(objMap.get("affiliateIndex")) || objMap.get("affiliateIndex").equals("0"))){
-				    	//logger.info("plan== " + objMap.get("planName") + " available for affilaite");
-					    if(subscriber.getProductName().equalsIgnoreCase(objMap.get("planName"))){
-					        continue;
-					    }
-				%>			
-					<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
-				<%
-				}else if(affIndex == null){	
-						//logger.info("in else block");
-					    if(subscriber.getProductName().equalsIgnoreCase(objMap.get("planName"))){
-					        continue;
-					    }
-				%>
-					<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
-				<%}}%>
-			</select>
+		
+		<alepo-core:div class="col-md-12 pb-2">
+			 	<alepo-core:div class="row">
+			 		<label><liferay-ui:message key="NEXT_PRODUCT_TYPE"/><font color="red">*</font></label>
+			 	</alepo-core:div>
+				<alepo-core:div class="row">
+					<select id="productIndex" class="required sort"  name="<portlet:namespace/>productIndex"> 
+					<option value=""></option>
+					<%
+					for (int index = 0; (rowMap!=null && index < rowMap.length); index++)
+					{
+					    Map<String, String> objMap = rowMap[index];
+					  %>  
+					    <script>
+						planMap["<%=objMap.get("planIndex")%>"] ="<%=objMap.get("description") %>";
+						</script>
+					<%
+					    if(affIndex != null && (affIndex.equals(objMap.get("affiliateIndex")) || objMap.get("affiliateIndex").equals("0"))){
+					    	//logger.info("plan== " + objMap.get("planName") + " available for affilaite");
+						    if(subscriber.getProductName().equalsIgnoreCase(objMap.get("planName"))){
+						        continue;
+						    }
+					%>			
+						<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
+					<%
+					}else if(affIndex == null){	
+							//logger.info("in else block");
+						    if(subscriber.getProductName().equalsIgnoreCase(objMap.get("planName"))){
+						        continue;
+						    }
+					%>
+						<option value="<%=objMap.get("planIndex")%>"  <%= (objUserDetails.getNewPlanIndex()!=0 && (objUserDetails.getNewPlanIndex()== Integer.parseInt(objMap.get("planIndex")))) ?"selected":""  %> ><%=objMap.get("planName")%></option>
+					<%}}%>
+				</select>
 			</alepo-core:div>
 		</alepo-core:div>
-		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-6 pb-2"><label><liferay-ui:message key="DESCRIPTION"/></label> 
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row">
+				<label><liferay-ui:message key="DESCRIPTION"/></label> 
 			</alepo-core:div>
-			<alepo-core:div class="col-md-6 pb-2"><b><liferay-ui:message key="DESCRIPTION"/></b> <br /> 
+			<alepo-core:div class="row">
 				<textarea  class="productDescription" readonly="readonly" maxchars="750" cols="50" rows="5"></textarea>
 			</alepo-core:div>
 		</alepo-core:div>
-		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-6 pb-2">
+
+		<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row"><label><liferay-ui:message key="Comments"/></label> 
 			</alepo-core:div>
-		</alepo-core:div>
-		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-6 pb-2"><label><liferay-ui:message key="Comments"/></label> 
-			</alepo-core:div>
-			<alepo-core:div class="col-md-6 pb-2">
+			<alepo-core:div class="row">
 				 <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="50" rows="5" class="required"></textarea>
 			</alepo-core:div>
 		</alepo-core:div>

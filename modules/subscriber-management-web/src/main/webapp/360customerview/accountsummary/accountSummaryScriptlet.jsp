@@ -300,8 +300,8 @@
 </liferay-portlet:renderURL>
 
 <liferay-portlet:renderURL  windowState="pop_up" 
-plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, "changeproductnow_WAR_subscribermanagement")%>' 
-portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
+plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, "changeproductnow_WAR_subscribermanagementweb")%>' 
+portletName="changeproductnow_WAR_subscribermanagementweb" varImpl="changePlanURL">
 	<liferay-portlet:param name="mvcPath" value="/changeproductnow/changeproductnow_form.jsp" />
 	<liferay-portlet:param name="subscriberIndex" value="${cusPojo.subscriber.subscriberIndex}"/> 
 	<liferay-portlet:param name="productIndex" value="${cusPojo.subscriber.productIndex }"/>
