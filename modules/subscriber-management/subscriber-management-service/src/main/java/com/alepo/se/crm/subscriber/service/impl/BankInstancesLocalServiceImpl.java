@@ -431,6 +431,7 @@ public class BankInstancesLocalServiceImpl extends BankInstancesLocalServiceBase
             subscriberBank.setBalance(updatedBalance);
             UserBankLogLocalServiceUtil.addUserBankLog(subscriberBank.getCrmSystemId(), transactionValue, subscriberBank.getBankTypeIndex(),
                     transactionType, operationComment);
+            BankInstancesLocalServiceUtil.updateBankInstances(subscriberBank);
             return subscriberBank;
         }
         // in case of zero transaction value we allowing the bank refill to support extend
