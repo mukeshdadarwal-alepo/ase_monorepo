@@ -99,7 +99,7 @@
 	startTime = ratePlanPeriod.getStartTime() + "";
 	endTime = ratePlanPeriod.getEndTime() + "";
 	
-	String callRatePortlet = "voicerates_WAR_ratingcharging5231";
+	String callRatePortlet = "voicerates_WAR_ratingcharging";
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest);
 	long callRatePLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), callRatePortlet);
 	
