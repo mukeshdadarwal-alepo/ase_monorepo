@@ -8,7 +8,7 @@
 		var url = Liferay.PortletURL.createActionURL();
 	 	url.setWindowState('exclusive');
 	 	url.setPlid(plid);
-	 	url.setPortletId('troubleticket_WAR_troubleticket5231');
+	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("struts_action","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getGroupMembers");
 	 	url.setParameter("recId", troubleTicketIndex);
@@ -166,7 +166,7 @@
 	 	var url = Liferay.PortletURL.createActionURL();
 	 	url.setWindowState('exclusive');
 	 	url.setPlid(plid);
-	 	url.setPortletId('troubleticket_WAR_troubleticket5231');
+	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("recId", troubleTicketIndex);
 	 	url.setParameter("struts_action","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getSubcategory");
@@ -221,7 +221,7 @@
 	 	var url = Liferay.PortletURL.createActionURL();
 	 	url.setWindowState('exclusive');
 	 	url.setPlid(plid);
-	 	url.setPortletId('troubleticket_WAR_troubleticket5231');
+	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("recId", troubleTicketIndex);
 	 	url.setParameter("struts_action","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getSubcategory");
@@ -284,7 +284,7 @@
 	 	var url = Liferay.PortletURL.createActionURL();
 	 	url.setWindowState('exclusive');
 	 	url.setPlid(plid);
-	 	url.setPortletId('troubleticket_WAR_troubleticket5231');
+	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("recId", troubleTicketIndex);
 	 	url.setParameter("struts_action","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getTTCategoryList");
@@ -317,7 +317,7 @@
 	 	var url = Liferay.PortletURL.createActionURL();
 	 	url.setWindowState('exclusive');
 	 	url.setPlid(plid);
-	 	url.setPortletId('troubleticket_WAR_troubleticket5231');
+	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("recId", troubleTicketIndex);
 	 	url.setParameter("struts_action","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getTTCategoryListForBothCustomerAndAffiliate");
@@ -345,7 +345,7 @@
 	 	var url = Liferay.PortletURL.createActionURL();
 	 	url.setWindowState('exclusive');
 	 	url.setPlid(plid);
-	 	url.setPortletId('troubleticket_WAR_troubleticket5231');
+	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("recId", troubleTicketIndex);
 	 	url.setParameter("struts_action","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getSubcategory");
@@ -380,7 +380,7 @@
 	 	var userDetailsURL = Liferay.PortletURL.createActionURL();
 	 	userDetailsURL.setWindowState('exclusive');
 	 	userDetailsURL.setPlid(plid);
-	 	userDetailsURL.setPortletId('troubleticket_WAR_troubleticket5231');
+	 	userDetailsURL.setPortletId('troubleticket_WAR_troubleticket');
 	 	userDetailsURL.setParameter("struts_action","/ase/troubleticket_action");
 	 	userDetailsURL.setParameter("CMD","getUserTemplate");
 	 	if (userIndex != '0'){
@@ -425,7 +425,7 @@
 		var notesURL = Liferay.PortletURL.createRenderURL();
 		notesURL.setWindowState('exclusive');
 		notesURL.setPlid(plid);
-		notesURL.setPortletId('troubleticket_WAR_troubleticket5231');
+		notesURL.setPortletId('troubleticket_WAR_troubleticket');
 		notesURL.setParameter("CMD","notes");
 		notesURL.setPortletMode("view");
 		notesURL.setParameter("recId",troubleTicketIndex);
@@ -442,7 +442,7 @@
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setWindowState('exclusive');
 		url.setPlid(plid);
-		url.setPortletId('troubleticket_WAR_troubleticket5231');
+		url.setPortletId('troubleticket_WAR_troubleticket');
 		url.setParameter("CMD","attachment");
 		url.setPortletMode("view");
 		url.setParameter("recId",troubleTicketIndex);
@@ -454,7 +454,7 @@
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setWindowState('exclusive');
 		url.setPlid(plid);
-		url.setPortletId('troubleticket_WAR_troubleticket5231');
+		url.setPortletId('troubleticket_WAR_troubleticket');
 		url.setParameter("CMD","edit");
 		url.setPortletMode("view");
 		url.setParameter("recId",troubleTicketIndex);

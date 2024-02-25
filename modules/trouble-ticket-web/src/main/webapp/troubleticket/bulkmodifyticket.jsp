@@ -33,7 +33,7 @@
 	Map<String, String> disallowedStatusMap = ConfUtil.getInstance().getKeyValues("[TTBulkModifyDisallowedStatus]", "Message.properties");
 	String disallowedStatus = disallowedStatusMap.get("TTBulkModifyDisallowedStatus");
 	List<String> disallowedStatusArray = Arrays.asList(disallowedStatus.split(","));
-	long troubleTicketPlidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231");
+	long troubleTicketPlidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
 	actionURL.setParameter("CMD", "bulkModifyTickets");
 	actionURL.setParameter("struts_action", "/ase/troubleticket_action");
     actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
@@ -210,8 +210,8 @@
 			var userId360= $('[name=<portlet:namespace/>customerName]').val();
 			if(userindex360 != null && userId360 != null)
 			{
-				<% String pName = "customerview_WAR_subscribermanagement5231";
-				long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement5231");
+				<% String pName = "customerview_WAR_subscribermanagement";
+				long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
 		        PortletURL pUsersURL = new PortletURLImpl(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
 		        pUsersURL.setWindowState(WindowState.NORMAL);
 		        pUsersURL.setParameter("struts_action", "/ase/customerview_action");
@@ -230,8 +230,8 @@
 			var affiliateName= $('[name=<portlet:namespace/>affiliateName]').val();
 			if(userindex360 != null && userId360 != null)
 			{
-			<% String apName = "affiliates_WAR_resellermanagement5231";
-			long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231");
+			<% String apName = "affiliates_WAR_resellermanagement";
+			long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
 	        PortletURL afPUsersURL = new PortletURLImpl(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
 	        afPUsersURL.setWindowState(WindowState.NORMAL);
 	        afPUsersURL.setParameter("struts_action", "/ase/affiliates_view");
@@ -251,12 +251,12 @@
 		<%if(!StringUtils.isEmpty(mbrTickets.toString())) {%>
 			if(curStatus != '') {
 				popup('Update Ticket Status','<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=troubleTicketPlidVal%>" 
-						portletName="troubleticket_WAR_troubleticket5231">
+						portletName="troubleticket_WAR_troubleticket">
 						<liferay-portlet:param name="struts_action" value="/ase/troubleticket_action" />
 						<liferay-portlet:param name="CMD" value="confirmationpopup" />
 						<liferay-portlet:param name="popupMode" value="true"/>
 						<liferay-portlet:param name="mbrTickets" value="<%=mbrTickets.toString()%>"/>
-						<liferay-portlet:param name="updateChild" value="[name=_troubleticket_WAR_troubleticket5231_updateChild]"/>
+						<liferay-portlet:param name="updateChild" value="[name=_troubleticket_WAR_troubleticket_updateChild]"/>
 						</liferay-portlet:renderURL >');
 			}
 		<%}%>

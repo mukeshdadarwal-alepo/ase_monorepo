@@ -129,7 +129,7 @@
 	</legend>
 		<div class="actions">
 			<%
-			long troubleTicketPlidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231");
+			long troubleTicketPlidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
 			%>
 			<input class="add-button" type="Button" value="<liferay-ui:message key="ADD_ATTACHMENTS"/>" onclick="addAttachments('<%=troubleTicketPlidVal%>')" />
 			<%if(!isAffiliateloggedIn){%>

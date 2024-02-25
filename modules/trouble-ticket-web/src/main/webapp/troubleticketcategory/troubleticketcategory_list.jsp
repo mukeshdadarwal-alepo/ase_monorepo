@@ -1,8 +1,8 @@
 <%
-	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketsubcategory_WAR_troubleticket5231"); 
-	long plidVal2=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketcategory_WAR_troubleticket5231");
-	PortletURL addQyeryTypeURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
-	PortletURL editQyeryTypeURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
+	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketsubcategory_WAR_troubleticket"); 
+	long plidVal2=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketcategory_WAR_troubleticket");
+	PortletURL addQyeryTypeURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
+	PortletURL editQyeryTypeURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
 	String strutsPath = "/ase/troubleticketsubcategory_action";
 	addQyeryTypeURL.setParameter("struts_action", strutsPath);
 	addQyeryTypeURL.setParameter("CMD", "form");
@@ -88,7 +88,7 @@
 			return false;
 		}else{
 			var categoryName = $(elem).parent().text().replace('<liferay-ui:message key="UPDATE" /><liferay-ui:message key="DELETE" />',"");
-			var previousrequest=$.post('<liferay-portlet:actionURL  windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>" plid="<%=plidVal2 %>" 	portletName="troubleticketcategory_WAR_troubleticket5231"><liferay-portlet:param name="struts_action" value="/ase/troubleticketcategory_action" /><liferay-portlet:param name="CMD" value="delete"/>
+			var previousrequest=$.post('<liferay-portlet:actionURL  windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>" plid="<%=plidVal2 %>" 	portletName="troubleticketcategory_WAR_troubleticket"><liferay-portlet:param name="struts_action" value="/ase/troubleticketcategory_action" /><liferay-portlet:param name="CMD" value="delete"/>
 					</liferay-portlet:actionURL >&deleteCategory='+categoryName+'',function(data){
 						var json = JSON.parse(data);
 						JSON.stringify(json);
