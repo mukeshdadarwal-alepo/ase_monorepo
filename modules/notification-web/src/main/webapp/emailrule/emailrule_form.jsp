@@ -37,8 +37,8 @@
 	}
 	
 	String strutsPath = "/querybuilder/querybuilder_action";
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"querybuilder_WAR_alepoutils5231");
-	PortletURL editURL = PortletURLFactoryUtil.create(request, "querybuilder_WAR_alepoutils5231", plidVal, PortletRequest.RENDER_PHASE);
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"querybuilder_WAR_alepoutils");
+	PortletURL editURL = PortletURLFactoryUtil.create(request, "querybuilder_WAR_alepoutils", plidVal, PortletRequest.RENDER_PHASE);
 	editURL.setParameter("struts_action", strutsPath);
 	editURL.setParameter("CMD", "editform");
 	editURL.setParameter("recId", "recIdValue");
@@ -69,7 +69,7 @@
 	List<Event> events = EventLocalServiceUtil.getEvents(0, EventLocalServiceUtil.getEventsCount());
 	List<ExportTemplate> queryTemplates  = ExportTemplateServiceUtil.getExportTemplates(0, ExportTemplateServiceUtil.getExportTemplatesCount());
 	
-	String portletId = "CronBuilder_WAR_notification5231";
+	String portletId = "CronBuilder_WAR_notification";
 	long cronBuilderPlidVal = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
 %>
 
@@ -144,11 +144,11 @@
 	}
 	
 	function viewBuildPopup(){
-		popup('Build Cron Expression', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=cronBuilderPlidVal%>" portletName="CronBuilder_WAR_notification5231">
+		popup('Build Cron Expression', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=cronBuilderPlidVal%>" portletName="CronBuilder_WAR_notification">
 			<liferay-portlet:param name="struts_action" value="/notify/cronbuilder_action" />
 			<liferay-portlet:param name="popupMode" value="true"/>
-			<liferay-portlet:param name="assignField" value="[name=_emailrule_WAR_notification5231_runSchedule]"/>
-			<liferay-portlet:param name="assignCronDescriptionField" value="[name=_emailrule_WAR_notification5231_runScheduleDescription]"/>
+			<liferay-portlet:param name="assignField" value="[name=_emailrule_WAR_notification_runSchedule]"/>
+			<liferay-portlet:param name="assignCronDescriptionField" value="[name=_emailrule_WAR_notification_runScheduleDescription]"/>
 		</liferay-portlet:renderURL >');
 	}
 	
