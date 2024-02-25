@@ -31,7 +31,7 @@
 	Map<String, String[]> resultValuesCustomer = new HashMap<String, String[]>();
 	Map<Long, String> activeScreenNamesMap = new HashMap<Long, String>();
 		
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagementweb");
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 	long plidVal1 = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing");
 	long recordId = GetterUtil.getLong(request.getParameter("recId"));
  	
@@ -79,7 +79,7 @@
 	 	affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliates.getAffiliateIndex());
 	 	subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(String.valueOf(affiliates.getUserIndex())));
 	 	
-	 	bankTableRenderURL = PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagementweb", plidVal ,PortletRequest.RENDER_PHASE);
+	 	bankTableRenderURL = PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagement", plidVal ,PortletRequest.RENDER_PHASE);
 	 	bankTableRenderURL.setParameter("mvcPath", "/360customerview/accountsummary/accountsummary_includes/subscriptionBanksForAffiliate.jsp");
 	 	bankTableRenderURL.setParameter("CMD", "subscriptionBanksForAffiliate"); 
 	 	bankTableRenderURL.setWindowState(LiferayWindowState.POP_UP);
@@ -347,7 +347,7 @@
 	}
 </script>
 <%
-PortletURL postPaymentURL= PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagementweb", plidVal ,PortletRequest.RENDER_PHASE);
+PortletURL postPaymentURL= PortletURLFactoryUtil.create(request ,"customerview_WAR_subscribermanagement", plidVal ,PortletRequest.RENDER_PHASE);
 postPaymentURL.setParameter("mvcPath", "/postpayment/postpayment_form.jsp");
 postPaymentURL.setParameter("CMD", "form"); 
 postPaymentURL.setWindowState(LiferayWindowState.POP_UP);
