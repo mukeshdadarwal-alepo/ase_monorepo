@@ -48,7 +48,7 @@
 
     function validateStatusTo(){
         var statusFrom = '<%=statusFrom%>';
-        var statusTo = $("select[name=_inventoryrepository_WAR_inventorymanagementweb_status]").val();
+        var statusTo = $("select[name=_inventoryrepository_WAR_inventorymanagement_status]").val();
         if(statusFrom == "Held" && statusTo == "0")
         {
             $("#releaseDate").val("");
