@@ -384,7 +384,7 @@
         <comment>CRMUP-41 : Updated PortletID and CMD in customerViewTabs for Tab Account</comment>
         <sql>
             <![CDATA[
-				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagementweb', CMD = '/360customerview/accountsummary/accountsummary.jsp&CMD=accountsummary' WHERE (TABNAME = 'ACCOUNT');
+				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/accountsummary/accountsummary.jsp&CMD=accountsummary' WHERE (TABNAME = 'ACCOUNT');
 			]]>
         </sql>
         <rollback>
