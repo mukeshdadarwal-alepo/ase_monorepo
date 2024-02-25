@@ -158,7 +158,7 @@
     <portlet>
         <portlet-name>autoapprove</portlet-name>
         <display-name>Approve Accounts</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.SubscriberAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
