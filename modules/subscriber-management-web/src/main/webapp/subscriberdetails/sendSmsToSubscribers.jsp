@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp"%>
 <%
-	String smsPname = "smsportlet_WAR_subscribermanagementweb";
+	String smsPname = "smsportlet_WAR_subscribermanagement";
 	long smsplidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,smsPname );
 	PortletURL smsActionUrl = PortletURLFactoryUtil.create(request, smsPname, smsplidValADD, PortletRequest.ACTION_PHASE);
     smsActionUrl.setParameter("CMD", "sendbulksms");

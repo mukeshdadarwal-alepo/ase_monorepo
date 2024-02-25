@@ -127,7 +127,7 @@
 	String subscriberId = ParamUtil.getString(request, "subscriberId", null);
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex", 0);
 	String subscriptionType = ParamUtil.getString(request, "subscriptionType", "");
-    long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagementweb");
+    long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
     Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     String currencySymbol = constantsMap.get("CurrencySymbol");
     
@@ -185,8 +185,8 @@
 	<script type="text/javascript">
 		function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex)
 		{	
-		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagementweb");
-			String pNameInv = "inventoryrepository_WAR_inventorymanagementweb";
+		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
+			String pNameInv = "inventoryrepository_WAR_inventorymanagement";
 			PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
 			pUsersURL.setWindowState(LiferayWindowState.POP_UP);
 			pUsersURL.setParameter("mvcPath", "/inventoryrepository/inventory_popup.jsp");
