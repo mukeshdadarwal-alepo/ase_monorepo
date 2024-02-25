@@ -15,8 +15,8 @@
 <script type="text/javascript">
 	function renderURL(userId, userIndex) {
 	<%
-		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerviewhistory_WAR_deletedhistory5231");
-		String pName = "customerviewhistory_WAR_deletedhistory5231";
+		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerviewhistory_WAR_deletedhistory");
+		String pName = "customerviewhistory_WAR_deletedhistory";
 		PortletURL pURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pURL.setWindowState(WindowState.NORMAL);
 		pURL.setParameter("mvcPath", "/history/customerviewhistory_action");

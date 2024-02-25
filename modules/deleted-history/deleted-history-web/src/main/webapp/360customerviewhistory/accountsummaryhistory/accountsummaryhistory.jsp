@@ -41,7 +41,7 @@
 	 
 
 	<% 
-		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerdetails_WAR_ase5231");
+		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerdetails_WAR_ase");
 		String section = "Server";
 		String key = "File1";
 	%>
