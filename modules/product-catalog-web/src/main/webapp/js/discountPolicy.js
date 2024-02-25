@@ -76,7 +76,7 @@ function onChangeDiscountType(obj)
         $('.referralCount').hide();
         $('.minReferralRevenue').hide();
         $('#referralCount').val("");
-        $("input[name=_Discountpolicies_WAR_productcatalog5231_minReferralRevenue]").val("");
+        $("input[name=_Discountpolicies_WAR_productcatalog_minReferralRevenue]").val("");
     }
     
     if (obj == 1 || obj == 0) {

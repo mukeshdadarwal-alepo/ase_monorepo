@@ -58,7 +58,7 @@ function disableProrateFirstPeriod()
 {
 	$("#prorateFirstPeriod").attr('disabled','disabled');
 	$('#prorateFirstPeriod').removeAttr('checked');
-	$('[name=_accounttypes_WAR_ocsbusinessconfig5231_billRelativeFirstPeriod]').val("false");
+	$('[name=_accounttypes_WAR_ocsbusinessconfig_billRelativeFirstPeriod]').val("false");
 }
 	
 function resetBillDateOptions(selectedOption) 
@@ -84,7 +84,7 @@ function resetNoCycleRelatedData(cycleDuration)
   	document.getElementById("cyclicandbonuses").style.visibility = 'visible'; 
   	$('#cyclicandbonuses').removeAttr('style');
   	$("#isPrepaid").removeAttr("checked");
-  	$('[name=_BillingPolicy_WAR_productcatalog5231_isPrepaid]').val(0);
+  	$('[name=_BillingPolicy_WAR_productcatalog_isPrepaid]').val(0);
   	$("[name=isPrepaid]").val("false");
 }
  
@@ -131,13 +131,13 @@ function ShowBillingDate(i)
             
 		//No Cycle implies Prepaid is mandatory
 		$("#isPrepaid").attr("checked","checked");
-		$('[name=_BillingPolicy_WAR_productcatalog5231_isPrepaid]').val(1);
+		$('[name=_BillingPolicy_WAR_productcatalog_isPrepaid]').val(1);
 		$("[name=isPrepaid]").val('true');
       
 		//No Cycle implies Bill in advance is mandatory
 		$("#isBillInAdvance").attr("checked","checked");
 		$("#isBillInAdvance").attr("disabled","disabled");
-		$("[name=_BillingPolicy_WAR_productcatalog5231_isBillInAdvance]").val(true);
+		$("[name=_BillingPolicy_WAR_productcatalog_isBillInAdvance]").val(true);
       
 		//No Cycle implies No Prorate first period applicable
 		disableProrateFirstPeriod();
@@ -289,18 +289,18 @@ jQuery(document).ready(function()
 			// $('[name=prorateFirstPeriod]').val(false);
                       $('#prorateFirstPeriod').removeAttr('checked'); 
                        $('#prorateFirstPeriod').attr('disabled','disabled');
-			$('[name=_accounttypes_WAR_ocsbusinessconfig5231_billRelativeFirstPeriod]').val("false");		
+			$('[name=_accounttypes_WAR_ocsbusinessconfig_billRelativeFirstPeriod]').val("false");		
 			//$('#cyclicandbonuses').hide();
 			$('[name=isPrepaid]').val(true);
 			$("#isBillInAdvance").attr("checked","checked");
 			$("#isBillInAdvance").attr("disabled","disabled");
-			$("[name=_BillingPolicy_WAR_productcatalog5231_isBillInAdvance]").val(true);
+			$("[name=_BillingPolicy_WAR_productcatalog_isBillInAdvance]").val(true);
 			
 		}
 		else{
 			$("#isBillInAdvance").removeAttr("checked");
 			$("#isBillInAdvance").removeAttr("disabled");
-			$("[name=_BillingPolicy_WAR_productcatalog5231_isBillInAdvance]").val(false);
+			$("[name=_BillingPolicy_WAR_productcatalog_isBillInAdvance]").val(false);
 			$("#billNoCycleId").removeAttr("checked");
 			$('#accountPeriodDaily').attr('checked','checked');
 			$('[name=isPrepaid]').val(false);
@@ -319,7 +319,7 @@ jQuery(document).ready(function()
  			$("#isPrepaid").attr("disabled",true);
  			$('[name=isPrepaid]').attr("readonly",true);
 		   // $('#checkForCyclesBeforeInvoicing').attr("readonly",true);
-		    $('#_accounttypes_WAR_ocsbusinessconfig5231_billRelativeFirstPeriod').attr("disabled",true);
+		    $('#_accounttypes_WAR_ocsbusinessconfig_billRelativeFirstPeriod').attr("disabled",true);
 		
 			$('[name=cycleDuration]').each(function() {
 					 if($(this).is(':checked')){
