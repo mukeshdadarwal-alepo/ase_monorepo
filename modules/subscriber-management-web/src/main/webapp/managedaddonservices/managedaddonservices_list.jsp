@@ -93,8 +93,8 @@
 	ServiceState[] values = ServiceState.values();
 	Map<String, String> subscriptionTypeMap = ConfUtil.getInstance().getKeyValues("[SubscriptionTypes]", "Message.properties");
 	
-	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"addcustomerwizard_WAR_subscribermanagement5231");
-	String pNameADD = "addcustomerwizard_WAR_subscribermanagement5231";
+	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"addcustomerwizard_WAR_subscribermanagement");
+	String pNameADD = "addcustomerwizard_WAR_subscribermanagement";
 	PortletURL addSubscriptionsURLwizard = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	addSubscriptionsURLwizard.setWindowState(WindowState. NORMAL);
 	addSubscriptionsURLwizard.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");

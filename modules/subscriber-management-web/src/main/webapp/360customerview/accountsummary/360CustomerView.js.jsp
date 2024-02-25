@@ -9,8 +9,8 @@
 
 	List<CustomerViewTab> customerViewTabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabs(0, CustomerViewTabLocalServiceUtil.getCustomerViewTabsCount());
 
-	PortletURL refreshURL_360head = PortletURLFactoryUtil.create(httpRequest, "customerview_WAR_subscribermanagement5231",
-	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "customerview_WAR_subscribermanagement5231"), 
+	PortletURL refreshURL_360head = PortletURLFactoryUtil.create(httpRequest, "customerview_WAR_subscribermanagement",
+	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "customerview_WAR_subscribermanagement"), 
 	        PortletRequest.RENDER_PHASE);
 	refreshURL_360head.setParameter("p_p_state", "exclusive");
 	refreshURL_360head.setParameter("CMD", "360head");
@@ -18,8 +18,8 @@
 	refreshURL_360head.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
 	refreshURL_360head.setParameter("userId", subscriber.getSubscriberId());
 
-	PortletURL customerview_refreshURL = PortletURLFactoryUtil.create(httpRequest, "customerview_WAR_subscribermanagement5231", 
-	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "customerview_WAR_subscribermanagement5231"), 
+	PortletURL customerview_refreshURL = PortletURLFactoryUtil.create(httpRequest, "customerview_WAR_subscribermanagement", 
+	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "customerview_WAR_subscribermanagement"), 
 	        PortletRequest.RENDER_PHASE);
 	customerview_refreshURL.setParameter("p_p_state", "exclusive");
 	customerview_refreshURL.setParameter("CMD", "_CMD_");
@@ -27,8 +27,8 @@
 	customerview_refreshURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
 	customerview_refreshURL.setParameter("userId", subscriber.getSubscriberId());
 
-	PortletURL accounthistory_refreshURL = PortletURLFactoryUtil.create(httpRequest, "accounthistory_WAR_administrator5231", 
-	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "accounthistory_WAR_administrator5231"), 
+	PortletURL accounthistory_refreshURL = PortletURLFactoryUtil.create(httpRequest, "accounthistory_WAR_administrator", 
+	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "accounthistory_WAR_administrator"), 
 	        PortletRequest.RENDER_PHASE);
 	accounthistory_refreshURL.setParameter("p_p_state", "exclusive");
 	accounthistory_refreshURL.setParameter("CMD", "_CMD_");
@@ -39,8 +39,8 @@
 	accounthistory_refreshURL.setParameter("displayActive", "true");
 	accounthistory_refreshURL.setParameter("displayDeleted", "false");
 
-	PortletURL troubleticket_refreshURL = PortletURLFactoryUtil.create(httpRequest, "troubleticket_WAR_troubleticket5231", 
-	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "troubleticket_WAR_troubleticket5231"), 
+	PortletURL troubleticket_refreshURL = PortletURLFactoryUtil.create(httpRequest, "troubleticket_WAR_troubleticket", 
+	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "troubleticket_WAR_troubleticket"), 
 	        PortletRequest.RENDER_PHASE);
 	troubleticket_refreshURL.setParameter("p_p_state", "exclusive");
 	troubleticket_refreshURL.setParameter("CMD", "_CMD_");
@@ -48,8 +48,8 @@
 	troubleticket_refreshURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
 	troubleticket_refreshURL.setParameter("userId", subscriber.getSubscriberId());
 
-	PortletURL pcrfaccumulatedusage_refreshURL = PortletURLFactoryUtil.create(httpRequest, "pcrfaccumulatedusage_WAR_subscribermanagement5231", 
-	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "pcrfaccumulatedusage_WAR_subscribermanagement5231"), 
+	PortletURL pcrfaccumulatedusage_refreshURL = PortletURLFactoryUtil.create(httpRequest, "pcrfaccumulatedusage_WAR_subscribermanagement", 
+	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "pcrfaccumulatedusage_WAR_subscribermanagement"), 
 	        PortletRequest.RENDER_PHASE);
 	pcrfaccumulatedusage_refreshURL.setParameter("p_p_state", "exclusive");
 	pcrfaccumulatedusage_refreshURL.setParameter("CMD", "_CMD_");
@@ -57,8 +57,8 @@
 	pcrfaccumulatedusage_refreshURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
 	pcrfaccumulatedusage_refreshURL.setParameter("userId", subscriber.getSubscriberId());
 
-	PortletURL userdocuments_refreshURL = PortletURLFactoryUtil.create(httpRequest, "userdocuments_WAR_subscribermanagement5231", 
-	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "userdocuments_WAR_subscribermanagement5231"), 
+	PortletURL userdocuments_refreshURL = PortletURLFactoryUtil.create(httpRequest, "userdocuments_WAR_subscribermanagement", 
+	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "userdocuments_WAR_subscribermanagement"), 
 	        PortletRequest.RENDER_PHASE);
 	userdocuments_refreshURL.setParameter("p_p_state", "exclusive");
 	userdocuments_refreshURL.setParameter("CMD", "_CMD_");
@@ -66,8 +66,8 @@
 	userdocuments_refreshURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
 	userdocuments_refreshURL.setParameter("userId", subscriber.getSubscriberId());
 
-	PortletURL provisioninglogs_refreshURL = PortletURLFactoryUtil.create(httpRequest, "provisioninglogs_WAR_provisioning5231", 
-	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "provisioninglogs_WAR_provisioning5231"), 
+	PortletURL provisioninglogs_refreshURL = PortletURLFactoryUtil.create(httpRequest, "provisioninglogs_WAR_provisioning", 
+	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "provisioninglogs_WAR_provisioning"), 
 	        PortletRequest.RENDER_PHASE);
 	provisioninglogs_refreshURL.setParameter("p_p_state", "exclusive");
 	provisioninglogs_refreshURL.setParameter("CMD", "_CMD_");
@@ -75,8 +75,8 @@
 	provisioninglogs_refreshURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
 	provisioninglogs_refreshURL.setParameter("userId", subscriber.getSubscriberId());
 	
-	PortletURL sessioncalls_refreshURL = PortletURLFactoryUtil.create(httpRequest, "sessioncalls_WAR_ratingcharging5231", 
-	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "sessioncalls_WAR_ratingcharging5231"), 
+	PortletURL sessioncalls_refreshURL = PortletURLFactoryUtil.create(httpRequest, "sessioncalls_WAR_ratingcharging", 
+	        PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), "sessioncalls_WAR_ratingcharging"), 
 	        PortletRequest.RENDER_PHASE);
 	sessioncalls_refreshURL.setParameter("p_p_state", "exclusive");
 	sessioncalls_refreshURL.setParameter("CMD", "_CMD_");
@@ -114,25 +114,25 @@
 	         
 	  	switch(portletIdMap.get(tabId)) 
 	  	{
-	  		case 'customerview_WAR_subscribermanagement5231':
+	  		case 'customerview_WAR_subscribermanagement':
 	  			refreshURL = '<%=customerview_refreshURL%>';
 	  			break;
-	  		case 'accounthistory_WAR_administrator5231':
+	  		case 'accounthistory_WAR_administrator':
 		  		refreshURL = '<%=accounthistory_refreshURL%>';
 		  		break;
-		  	case 'troubleticket_WAR_troubleticket5231':
+		  	case 'troubleticket_WAR_troubleticket':
 	  			refreshURL = '<%=troubleticket_refreshURL%>';
 	  			break;	  
-	  		case 'pcrfaccumulatedusage_WAR_subscribermanagement5231':
+	  		case 'pcrfaccumulatedusage_WAR_subscribermanagement':
 		  		refreshURL = '<%=pcrfaccumulatedusage_refreshURL%>';
 		  		break;	  
-	  		case 'userdocuments_WAR_subscribermanagement5231':
+	  		case 'userdocuments_WAR_subscribermanagement':
 		  	  	refreshURL = '<%=userdocuments_refreshURL%>';
 		  	  	break;	  	    
-	  		case 'provisioninglogs_WAR_provisioning5231':
+	  		case 'provisioninglogs_WAR_provisioning':
 		  	   	refreshURL = '<%=provisioninglogs_refreshURL%>';
 		  	   	break;	   	  	    
-	  		case 'sessioncalls_WAR_ratingcharging5231':
+	  		case 'sessioncalls_WAR_ratingcharging':
 		  	   	refreshURL = '<%=sessioncalls_refreshURL%>';
 		  	   	break;
 	  		default:
@@ -198,11 +198,11 @@
 	function reloadCompletePage(userId, userIndex){
 		//alert("reloading page");
 		<%
-		long plidVal11 = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
+		long plidVal11 = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 		%>
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setPlid('<%=plidVal11%>');
-		url.setPortletId('customerview_WAR_subscribermanagement5231');
+		url.setPortletId('customerview_WAR_subscribermanagement');
 		url.setPortletMode("view");
 		url.setParameter("mvcPath", "/360customerview/view.jsp");
 		url.setParameter("CMD", "view");
@@ -216,8 +216,8 @@
 	
 	function sendEmail() {	
 		<%
-		String emailName = "subscriberdetails_WAR_subscribermanagement5231";
-		long emailPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement5231");
+		String emailName = "subscriberdetails_WAR_subscribermanagement";
+		long emailPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement");
 		PortletURL emailUrl = PortletURLFactoryUtil.create(request, emailName, emailPlidVal, PortletRequest.RENDER_PHASE);
 		emailUrl.setParameter("mvcPath", "/subscriberdetails/sendSmsToSubscribers.jsp"); 
 		emailUrl.setParameter("CMD", "sendemail");
@@ -229,8 +229,8 @@
 	
 	function sendSms() {
 		<%
-		String smsName = "subscriberdetails_WAR_subscribermanagement5231";
-		long smsPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement5231");
+		String smsName = "subscriberdetails_WAR_subscribermanagement";
+		long smsPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement");
 		PortletURL smsUrl = PortletURLFactoryUtil.create(request, smsName, smsPlidVal, PortletRequest.RENDER_PHASE);
 		smsUrl.setParameter("mvcPath", "/subscriberdetails/sendSmsToSubscribers.jsp"); 
 		smsUrl.setParameter("CMD", "sendpassword");

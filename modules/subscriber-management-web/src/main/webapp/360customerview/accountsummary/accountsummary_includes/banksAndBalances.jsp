@@ -116,11 +116,11 @@
     redeemHistoryURL.setParameter("userIndex",String.valueOf(subscriber.getSubscriberIndex()));
 	redeemHistoryURL.setParameter("from360", "from360");
     
-	long plidPost=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
-	long plidValInv=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing5231");
-	long plidValBalanceAdjustment=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"ManualBilling_WAR_billing5231");
-	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rewardPointStatement_WAR_subscribermanagement5231");
-	String pName1 = "viewinvoice_WAR_billing5231";
+	long plidPost=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
+	long plidValInv=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing");
+	long plidValBalanceAdjustment=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"ManualBilling_WAR_billing");
+	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rewardPointStatement_WAR_subscribermanagement");
+	String pName1 = "viewinvoice_WAR_billing";
 	
 	PortletURL viewInvoiceURL = new PortletURLImpl(request, pName1, plidValInv, PortletRequest.RENDER_PHASE);
 	viewInvoiceURL.setWindowState(LiferayWindowState.POP_UP);
@@ -206,8 +206,8 @@
 	{
 		var urledit = Liferay.PortletURL.createRenderURL();
 	    urledit.setWindowState("POP_UP");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "useraccumulatedays_WAR_billing5231")%>');
-		urledit.setPortletId('useraccumulatedays_WAR_billing5231');
+		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "useraccumulatedays_WAR_billing")%>');
+		urledit.setPortletId('useraccumulatedays_WAR_billing');
 		urledit.setParameter("CMD","form");
 		urledit.setPortletMode("view");
 		urledit.setParameter("mvcPath", "/useraccumulatedays/useraccumulatedays_form.jsp");
@@ -223,8 +223,8 @@
 	{
 		var urledit = Liferay.PortletURL.createRenderURL();
 	    urledit.setWindowState("POP_UP");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "useraccumulatedays_WAR_billing5231")%>');
-		urledit.setPortletId('useraccumulatedays_WAR_billing5231');
+		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "useraccumulatedays_WAR_billing")%>');
+		urledit.setPortletId('useraccumulatedays_WAR_billing');
 		urledit.setParameter("CMD","view");
 		urledit.setPortletMode("view");
 		urledit.setParameter("mvcPath", "/useraccumulatedays/useraccumulatedays_form.jsp");
@@ -238,8 +238,8 @@
 	
 </script>
 
-<liferay-portlet:renderURL var="viewPayments" windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"payments_WAR_ase5231")%>'  
-	portletName="payments_WAR_ase5231">
+<liferay-portlet:renderURL var="viewPayments" windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"payments_WAR_ase")%>'  
+	portletName="payments_WAR_ase">
 	<liferay-portlet:param name="mvcPath" value="/ase/payments_view" />
 	<liferay-portlet:param name="userId" value="<%=userId%>"/>
 	<liferay-portlet:param name="from360" value="from360"/>
@@ -247,8 +247,8 @@
 </liferay-portlet:renderURL >
 
 
-<liferay-portlet:renderURL var="viewTotalTransaction" windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewtransactions_WAR_ase5231")%>' 
-	portletName="viewtransactions_WAR_ase5231">
+<liferay-portlet:renderURL var="viewTotalTransaction" windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewtransactions_WAR_ase")%>' 
+	portletName="viewtransactions_WAR_ase">
 	<liferay-portlet:param name="mvcPath" value="/ase/viewtransactions_view" />
 	<liferay-portlet:param name="userId" value="<%=userId%>"/>
 	<liferay-portlet:param name="CMD" value="view"/>
@@ -522,7 +522,7 @@
 			<alepo-core:td nowrap="nowrap">
 			<%	if(subscriberDetail.getMbrUserIndex() == 0 && subscriber.getAccountStatus() != 6) { %>					
 							<a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidPost%>" 
-								portletName="customerview_WAR_subscribermanagement5231">
+								portletName="customerview_WAR_subscribermanagement">
 								<liferay-portlet:param name="mvcPath" value="/ase/postpayment_action" />
 								<liferay-portlet:param name="recId" value="<%=recId%>"/>
 								<liferay-portlet:param name="CMD" value="form"/>
@@ -545,7 +545,7 @@
 			<%	if(currentState!=SubscriberState.BLOCKED || currentState!=SubscriberState.UNAPPROVED) { %>
 					 &nbsp;	
 				     <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="MANUAL_BILLING_INFORMATION"/>_"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValBalanceAdjustment%>" 
-									portletName="ManualBilling_WAR_billing5231">
+									portletName="ManualBilling_WAR_billing">
 									<liferay-portlet:param name="mvcPath" value="/ase/balanceadjustment_action" />
 									<liferay-portlet:param name="recId" value="<%=recId%>"/>
 									<liferay-portlet:param name="CMD" value="form"/>
@@ -566,7 +566,7 @@
 		<%	if(currentState != SubscriberState.FINALIZED || currentState!=SubscriberState.BLOCKED || currentState!=SubscriberState.UNAPPROVED  || currentState!=SubscriberState.INACTIVE) { %>
 			    <%if(isRewardPolicyDefine){ %>
 			          <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="REWARD_POINT_REDEEM"/>_"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
-									portletName="rewardPointStatement_WAR_subscribermanagement5231">
+									portletName="rewardPointStatement_WAR_subscribermanagement">
 									<liferay-portlet:param name="mvcPath" value="/ase/rewardPointStatement_action" />
 									<liferay-portlet:param name="CMD" value="form"/>
 									<liferay-portlet:param name="userId" value="<%=userId%>"/>
@@ -575,7 +575,7 @@
 			         				 <liferay-ui:message key="REWARD_POINT_REDEEM"/></a>
 			     <%}} %> 
 			   		 &nbsp; <a href="javascript: void(0);" class="postPayment" onClick="modalPopup('<liferay-ui:message key="<LIFERAY-UI:MESSAGE_KEY="REWARD_POINT_STATEMENT"/>_"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidValRewardStatement%>" 
-									portletName="rewardPointStatement_WAR_subscribermanagement5231">
+									portletName="rewardPointStatement_WAR_subscribermanagement">
 									<liferay-portlet:param name="mvcPath" value="/ase/rewardPointStatement_action" />
 									<liferay-portlet:param name="CMD" value="view"/>
 									<liferay-portlet:param name="userId" value="<%=userId%>"/>								

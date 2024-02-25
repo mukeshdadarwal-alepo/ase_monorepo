@@ -64,9 +64,9 @@
 	cancelURL.setParameter("mvcPath", "/ase/customerdetails_view");
 	
 	
-	String pName = "customerview_WAR_ase5231";
+	String pName = "customerview_WAR_ase";
 	
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_ase5231");
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_ase");
 	PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	pUsersURL.setWindowState(WindowState.NORMAL);
 	setParameter("mvcPath", "/360customerview/view.jsp");

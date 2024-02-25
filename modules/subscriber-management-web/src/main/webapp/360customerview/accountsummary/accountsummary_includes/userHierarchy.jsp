@@ -86,7 +86,7 @@
 		function showUser(event, treeId, treeNode) {
 		    var url = '<%=viewUserURL%>' + 
 					'&userIndex=' +  treeId.userIndex + 
-					'&_' + "customerview_WAR_subscribermanagement5231" + 
+					'&_' + "customerview_WAR_subscribermanagement" + 
 					'_recId=' + treeId.userIndex + 
 					'&userId=' + treeId.id + 
 					'&refreshTime=<%=millis%>';
