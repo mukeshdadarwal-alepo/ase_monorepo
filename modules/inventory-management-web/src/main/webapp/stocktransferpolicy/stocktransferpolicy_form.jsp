@@ -38,8 +38,8 @@
 	function goToAffiliatePageUrl()
 	{
 		var url = Liferay.PortletURL.createRenderURL();
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
-		url.setPortletId('affiliates_WAR_resellermanagement5231');
+		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement")%>');
+		url.setPortletId('affiliates_WAR_resellermanagement');
 		url.setParameter("mvcPath", "/affiliates/view.jsp");
 		url.setParameter("CMD","view");
 		url.setPortletMode("view");
@@ -50,8 +50,8 @@
 	function goToAffiliateAccountPageUrl()
 	{
 		var url = Liferay.PortletURL.createRenderURL();
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
-		url.setPortletId('affiliates_WAR_resellermanagement5231');
+		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement")%>');
+		url.setPortletId('affiliates_WAR_resellermanagement');
 		url.setParameter("mvcPath", "/affiliates/view.jsp");
 		url.setParameter("CMD","form");
 		url.setParameter("recId",<%=affiliateIndex%>);

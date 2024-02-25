@@ -91,8 +91,8 @@ renderURL.setParameter("CMD", "view");
     });
 </script>
 <%
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement5231");
-	String pName = "dispatchorder_WAR_inventorymanagement5231";
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement");
+	String pName = "dispatchorder_WAR_inventorymanagement";
 	PortletURL returnRenderURL1 = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	returnRenderURL1.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
     returnRenderURL1.setParameter("CMD", "view");
