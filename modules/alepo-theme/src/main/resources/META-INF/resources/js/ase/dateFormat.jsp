@@ -12,7 +12,7 @@ json.put("dateFormat", ConfUtil.get("admin.date.format", "dd-MMM-yyyy"));
 json.put("timeFormat", ConfUtil.get("admin.time.format", "HH:mm:ss"));
 json.put("serverDateTime", AjaxHelper.formatDate(new Date()));
 try{
-json.put("customFieldPid",PortalUtil.getPlidFromPortletId(Long.parseLong(request.getParameter("scopeId")), "customfields_WAR_alepoutils5231"));
+json.put("customFieldPid",PortalUtil.getPlidFromPortletId(Long.parseLong(request.getParameter("scopeId")), "customfields_WAR_alepoutils"));
 }
 catch(Exception e){
     log("customFieldPid", e);
