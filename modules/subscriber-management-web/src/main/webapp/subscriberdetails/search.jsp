@@ -54,7 +54,7 @@
 <%
 	private static Log logger = LogFactoryUtil.getLog("search.jsp");
 	PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagementweb");
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
 	List<String> fileds = SubscriberIndexerHelper.getInstance().getConfiguredFields();
 	String[] searchColumns = SubscriberIndexerHelper.getSearchColumns();
 	
@@ -140,7 +140,7 @@
 				continue;
 			}
 	
-			String pName = "customerview_WAR_subscribermanagementweb";
+			String pName = "customerview_WAR_subscribermanagement";
 			PortletURL rowURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 			rowURL.setWindowState(WindowState.NORMAL);
 			rowURL.setParameter("mvcPath", "/360customerview/view.jsp");

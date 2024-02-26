@@ -9,8 +9,8 @@
 	actionURL.setParameter("CMD", "updateSubscriberTags");
 	actionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	
-	String importStatusName = "importutility_WAR_importexport5231";
-	long importStatusPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport5231");
+	String importStatusName = "importutility_WAR_importexport";
+	long importStatusPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport");
   
   
 	PortletURL importStatusURL = new PortletURLImpl(request, importStatusName, importStatusPlidVal, PortletRequest.RENDER_PHASE);
