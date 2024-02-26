@@ -241,17 +241,17 @@
 					var sendEmail = '<a href="#" style="float:right;" onclick="send_Email('+ data.additional.paymentNumber +',this)"><liferay-ui:message key="SEND_EMAIL" /></a>';
 					transactionTypeChange();
 					clearAndHidePromotionDiv();
-					$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-success"> '+ message + sendEmail+ '</span>');
+					$('#alepo-postpayments-fm').parent().before('<span class="response portlet-msg-success"> '+ message + sendEmail+ '</span>');
 					if(typeof data.additional.paymentPromotionType !== 'undefined')
 					{
 						var paymentPromotionType = data.additional.paymentPromotionType;
 						if(paymentPromotionType === "Cashback")
 						{
-							$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-success"> '+ data.additional.valueString + '&nbsp;<liferay-ui:message key="CASHBACK_SUCCESSFULLY_CREDITED" /></span>');
+							$('#alepo-postpayments-fm').parent().before('<span class="response portlet-msg-success"> '+ data.additional.valueString + '&nbsp;<liferay-ui:message key="CASHBACK_SUCCESSFULLY_CREDITED" /></span>');
 						}
 						else
 						{
-							$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-success"> '+ data.additional.valueString + '&nbsp;<liferay-ui:message key="REWARDPOINT_SUCCESSFULLY_CREDITED" /> </span>');
+							$('#alepo-postpayments-fm').parent().before('<span class="response portlet-msg-success"> '+ data.additional.valueString + '&nbsp;<liferay-ui:message key="REWARDPOINT_SUCCESSFULLY_CREDITED" /> </span>');
 						}	
 					}
 				<%	if((isBackDatedUserExpiry) && (isPrepaid == false)) { %>
@@ -274,7 +274,7 @@
 				else
 				{
 					$('#alepo-postpayments-fm').find('.actions').html(actionHTML);
-					$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+					$('#alepo-postpayments-fm').parent().before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
 				}
 			}
 		});
@@ -347,7 +347,7 @@
 					}
 					else
 					{
-						$('#alepo-postpayments-fm').parent('<filedset>').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+						$('#alepo-postpayments-fm').parent().before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
 					}
 				});	
 			}
@@ -545,7 +545,7 @@
 				if(json.statusCode == "0")
 				{
 					$(".autoRenewClose").trigger("click");
-					$('#alepo-acountSummary-fm').parent('<filedset>').before('<span class="response portlet-msg-success"> '+ json.statusText +' </span>');
+					$('#alepo-acountSummary-fm').parent().before('<span class="response portlet-msg-success"> '+ json.statusText +' </span>');
 					setTimeout(function() {
 						$('#reload-account-summary').click();
 					}, 1000);
@@ -553,7 +553,7 @@
 				else
 				{
 					$(".autoRenewClose").trigger("click");
-					$('#alepo-acountSummary-fm').parent('<filedset>').before('<span class="response portlet-msg-error"> '+ json.statusText +' </span>');
+					$('#alepo-acountSummary-fm').parent().before('<span class="response portlet-msg-error"> '+ json.statusText +' </span>');
 					setTimeout(function() {
 						$('#reload-account-summary').click();
 					}, 1000);
@@ -563,7 +563,7 @@
 			error: function(data)
 			{
 				$(".autoRenewClose").trigger("click");
-				$('#alepo-acountSummary-fm').parent('<filedset>').before('<span class="response portlet-msg-error"> '+ json.statusText +' </span>');
+				$('#alepo-acountSummary-fm').parent().before('<span class="response portlet-msg-error"> '+ json.statusText +' </span>');
 				setTimeout(function() {
 					$('#reload-account-summary').click();
 				}, 1000);

@@ -1,20 +1,24 @@
 <%@include file="../init.jsp" %>
 <%
-	boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false);
+	/* TODO: Review the usage of isGlobalSearchEnabled */
+	/* boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false); */
 %>
 <br/>
 <script type="text/javascript">
 var oTableCustomerDetails;
 function callSearch()
 	{
-		if($('#<portlet:namespace/>country').val() > 0){
-			$('#countryValue').val($('#<portlet:namespace/>country').val());
+		if(document.getElementById('<portlet:namespace/>country').value > 0){
+			document.getElementById('countryValue').value = document.getElementById('<portlet:namespace/>country').value;
+		}else{
+			document.getElementById('countryValue').value = "";
 		}
-		if($('#<portlet:namespace/>state').val() > 0){
-			$('#stateValue').val($('#<portlet:namespace/>state').val());
+		if(document.getElementById('<portlet:namespace/>state').value > 0){
+			document.getElementById('stateValue').value = document.getElementById('<portlet:namespace/>state').value;
+		}else{
+			document.getElementById('stateValue').value = "";
 		}
 		oTableCustomerDetails.draw(true);
-		oTableDeletedCustomerDetails.draw(true);
 }
 </script>
 
@@ -56,7 +60,7 @@ function callSearch()
 	<liferay-ui:section>
 		<div dependson="sendEmail">
 				<jsp:include page="/subscriberdetails/sendEmailToSubscribers.jsp" />
-		</div>
+		</div> 
 	</liferay-ui:section>
 </liferay-ui:tabs>
 </alepo-core:div>	

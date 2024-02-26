@@ -1,9 +1,8 @@
 <%@ include file="../init.jsp"%>
 <%
-	String smsPname = "smsportlet_WAR_subscribermanagement";
+	String smsPname = "smsportlet_WAR_subscribermanagementweb";
 	long smsplidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,smsPname );
 	PortletURL smsActionUrl = PortletURLFactoryUtil.create(request, smsPname, smsplidValADD, PortletRequest.ACTION_PHASE);
-    smsActionUrl.setParameter("mvcPath", "/ase/processSms_action");
     smsActionUrl.setParameter("CMD", "sendbulksms");
     smsActionUrl.setParameter("ENTITY", Subscriber.class.getName());
     boolean isIndividualSMS = GetterUtil.getBoolean(request.getParameter("isFromCustomerList"));
@@ -37,8 +36,6 @@
         smsActionUrl.setParameter("eventType", "sendbulksms");
     }
 %>
-
-
 <script type="text/javascript"><!--
 $(document).ready(function(){
 	jQuery.validator.addMethod("multipleMobiles", function(toVal, element) {

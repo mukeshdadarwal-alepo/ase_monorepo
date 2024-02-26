@@ -13,10 +13,9 @@
 		SysopEmail = confMap.get("SysopEmail");
 	}
 
-	String emailUrlPname = "emailportlet_WAR_subscribermanagement";
+	String emailUrlPname = "emailportlet_WAR_subscribermanagementweb";
 	long emailPlidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,emailUrlPname );
 	PortletURL emailActionUrl = PortletURLFactoryUtil.create(request, emailUrlPname, emailPlidValADD, PortletRequest.ACTION_PHASE);
-	emailActionUrl.setParameter("mvcPath", "/ase/processemail_action");
 	emailActionUrl.setParameter("CMD", "sendemail");	
 	emailActionUrl.setParameter("ENTITY", Subscriber.class.getName());
 	

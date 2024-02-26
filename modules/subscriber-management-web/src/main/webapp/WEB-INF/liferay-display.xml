@@ -21,5 +21,8 @@
         <portlet id="viewtestinvoices"/>
         <portlet id="subscribertags"/>
         <portlet id="customerpasswordpolicy"/>
+        <portlet id="smsportlet"/>
+        <portlet id="emailportlet"/>
+        <portlet id="changeproductnow"/>
     </category>
 </display>

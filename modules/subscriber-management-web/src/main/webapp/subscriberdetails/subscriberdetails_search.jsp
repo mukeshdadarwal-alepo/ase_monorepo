@@ -20,7 +20,7 @@
 
 <%@ include file="../init.jsp" %>
 <%
-	boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false);
+	/* boolean isGlobalSearchEnabled = GetterUtil.getBoolean(PropsUtil.get("alepo.globalsearch.enabled"), false); */
 %>
 
 <style>
@@ -33,9 +33,10 @@
 <script type="text/javascript">
 jQuery(document).ready(function() 
 {
-	<%if(!isGlobalSearchEnabled){ %>
-		jQuery('#advancedSearchOptions').css('display', '');
-	<%}%>
+	<%-- // TODO: Review the usage of isGlobalSearchEnabled 
+	// <%if(!isGlobalSearchEnabled){ %>
+	// 	jQuery('#advancedSearchOptions').css('display', '');
+	// <%}%> --%>
 
 
 	var queryParams = getQueryParameters();
@@ -49,6 +50,26 @@ jQuery(document).ready(function()
 });
 
 </script>
+
+<%-- TODO: Review the usage of isGlobalSearchEnabled
+<table class="taglib-search-iterator">
+	<%if(isGlobalSearchEnabled){ %>
+	<tr id="advancedSearchOptionsLink" >
+		<td colspan="3">
+			<a href="#" onclick="jQuery('#advancedSearchOptionsLink').css('display', 'none');jQuery('#advancedSearchOptions').css('display', '');return false;"><liferay-ui:message key="SHOW_ADVANCED_SEARCH" /></a>
+		</td>
+	</tr>
+	<%} %>
+	
+	<tr id="advancedSearchOptions" style="display: none;">
+		<td colspan="3">
+			<br/>
+			<%if(isGlobalSearchEnabled){ %>
+			<hr><a class="seperator" class="seperator" href="#" onclick="jQuery('#advancedSearchOptionsLink').css('display', '');jQuery('#advancedSearchOptions').css('display', 'none');return false;"><liferay-ui:message key="HIDE_ADVANCED_SEARCH" /></a>
+			<%} %>
+		</td>
+	</tr>
+</table> --%>			
 
 <form id="oTableCustomerDetails-search">
 <div class="accordion" id="alepo-search-accordion-oTableCustomerDetails-Acc-searchtab">
@@ -64,7 +85,7 @@ jQuery(document).ready(function()
 					<jsp:include page="advanceSearch.jsp"></jsp:include>					
 				</alepo-core:div>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-					<input id="search-button" class="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="oTableCustomerDetails.draw(true); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"/>
+					<input id="search-button" class="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="callSearch(); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"/>
 					<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('oTableCustomerDetails-search');oTableCustomerDetails.draw(true);"/>
 				</alepo-core:div>
 				</div>
