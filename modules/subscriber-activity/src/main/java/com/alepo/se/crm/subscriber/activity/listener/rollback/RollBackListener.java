@@ -7,10 +7,17 @@ import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
+import com.alepo.se.workflow.handler.DelegateHandlerService;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+
+import org.osgi.framework.BundleContext;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Modified;
+import org.osgi.service.component.annotations.Reference;
 
 
 /**
@@ -22,11 +29,30 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
  * 
  * @see RollBackEvent
  */
+@Component(immediate = true, service = DelegatePostOperationListener.class)
 public class RollBackListener implements DelegatePostOperationListener
 {
 
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(RollBackListener.class);
+    @Reference
+    private DelegateHandlerService _delegateHandlerService;
+
+
+    @Activate
+    @Modified
+    protected void activate(BundleContext bundleContext)
+    {
+        logger.debug("RollBackListener.activate()");
+        try
+        {
+            _delegateHandlerService.registerPostListener(this);
+        }
+        catch (Exception ex)
+        {
+            logger.error("Error in executing post response: " + ex.getMessage());
+        }
+    }
 
 
     /**
