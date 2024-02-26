@@ -11,12 +11,14 @@
 
 <%@ include file="../init.jsp" %>
 <% 
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagementweb");
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 	
-	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"addcustomerwizard_WAR_subscribermanagementweb");
-	String pNameADD = "addcustomerwizard_WAR_subscribermanagementweb";
-	PortletURL addURLwizard = PortletURLFactoryUtil.create(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
+	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"addcustomerwizard_WAR_subscribermanagement");
+	String pNameADD = "addcustomerwizard_WAR_subscribermanagement";
+	PortletURL addURLwizard = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addURLwizard.setWindowState(WindowState.NORMAL);
+	addURLwizard.setParameter("mvcPath", "/addcustomerwizard/addcustomerwizard_list.jsp");
+	addURLwizard.setParameter("CMD", "view");
 	
 	PortletURL addSubscriptionsURLwizard = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	addSubscriptionsURLwizard.setWindowState(WindowState.NORMAL);
@@ -266,7 +268,7 @@
 	
 	function renderURL(userId, userIndex, withoutAnchor) {
 	<%
-		String pName = "customerview_WAR_subscribermanagementweb";
+		String pName = "customerview_WAR_subscribermanagement";
 		PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
 		pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");

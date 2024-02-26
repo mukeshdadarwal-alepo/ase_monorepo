@@ -124,7 +124,7 @@ function showConfirm() {
     var totalSetupFees = 0.0;
    	var totalDepositFees = 0.0;
    	var decimalPlaces = document.getElementById("decimalPlaces").value;
-    var serviceHtml='<style>.subscriptioninfo td {border: 1px solid #CCC;} ul li, ol ul li {list-style: disc;}</style>'+
+    var serviceHtml='<style>.subscriptioninfo td {border: 1px solid #CCC;} .note ul li, .note ol ul li {list-style: disc;}</style>'+
     							'<br><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
     							'<caption><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
                                 '<tr style="background-color: #dddddd;"><td><label style="text-align: center;">Sr.No</label></td><td><label style="text-align: center;">Service</label></td><td><label style="text-align: center;">Service Option</label></td><td style="width:12%;"><label style="text-align: center;">Period<br>Fees ('+currency+')</label></td><td style="width:12%;"><label style="text-align: center;">Setup<br>Fees ('+currency+')'+
@@ -164,7 +164,7 @@ function showConfirm() {
     			serviceHtml+='<tr><td></td><td style="text-align: center"><label style="text-align:center;">Total</label></td><td></td><td style="text-align: center" id="totalPeriodFee">'+totalPeriodFees+'</td>'+
     			'<td style="text-align: center" id="totalSetupFee">'+totalSetupFees+'</td><td style="text-align: center" id="totalDepositFee">'+totalDepositFees+'</td></tr></table>';
     			serviceHtml += '<br><div class="row">';
-                serviceHtml += '<div class="col-md-12  mt-1" style=" background:#dddddd;">';
+                serviceHtml += '<div class="col-md-12 note mt-1" style=" background:#dddddd;">';
                 serviceHtml += '<label style="text-align: left">Note :</label>';
                 serviceHtml += '<ul>';
                 serviceHtml += '<li>Displayed payable amount is exclusive of discounts, taxes and proration.</li>';
