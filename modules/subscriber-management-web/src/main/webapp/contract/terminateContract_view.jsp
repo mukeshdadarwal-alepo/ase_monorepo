@@ -1,9 +1,5 @@
-
 <%@ include file="../init.jsp"%>
-
-
-
-
+<%@page import="org.apache.commons.lang.time.DateUtils"%>
 <%
 	String subscriberIndexdTC = (String) request.getParameter("subscriberIndex");
 	Subscriber subscriberTC = SubscriberLocalServiceUtil.getSubscriber(new Long(subscriberIndexdTC));
@@ -22,19 +18,16 @@
 	String currencySymbolTC = currencySymbolMapTC.get("CurrencySymbol");
 	
 	PortletURL terminateContractURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	terminateContractURL.setParameter("mvcPath", "/postpayment/postpayment_msg.jsp");
 	terminateContractURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 	terminateContractURL.setParameter("CMD", "terminateContract");
 	
 	
 	PortletURL terminateContractFeesListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	terminateContractFeesListURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	terminateContractFeesListURL.setParameter("CMD", "getTerminateContractFeesList");
 	terminateContractFeesListURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 	terminateContractFeesListURL.setParameter("contractIndex", String.valueOf(subscriberTC.getContractIndex()));
 	
 	PortletURL revisedServicesFeesListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	revisedServicesFeesListURL.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");
 	revisedServicesFeesListURL.setParameter("CMD", "getRevisedServicesFeesList");
 	revisedServicesFeesListURL.setParameter("subscriberId", subscriberTC.getSubscriberId());
 	
@@ -64,6 +57,7 @@
 	
 	function onSuccessExecute(data)	
 	{
+		showSuccessAlert('alepo-terminateContract-fm',data.statusText , 10000);
 		refreshAfterAutoRenewPage();
 		$("#terminateContractSubmitBTN").hide();
 	}
@@ -152,9 +146,9 @@
 								"	<td style='text-align:right;margin-right:50px;'>[FEE_NAME]</td> " +
 								"	<td>[CURRENCY_SYMBOL] &nbsp;[FEE_AMOUNT]</td> " +
 								"	<td> " +
-								"		<div> " +
+								"		<alepo-core:div> " +
 								"			&nbsp; " +
-								"		</div> " +
+								"		</alepo-core:div> " +
 								"	</td> " +
 								"</tr>";
 									
@@ -268,12 +262,12 @@
 								"	<td style='text-align:right;margin-right:50px;'>[FEE_NAME]</td> " +
 								"	<td>[CURRENCY_SYMBOL] &nbsp;[FEE_AMOUNT]</td> " +
 								"	<td> " +
-								"		<div> " +
+								"		<alepo-core:div> " +
 								"			<liferay-ui:message key='WAIVE_OFF'/> " +
 								"			<input type='text' name='[TFWAIVE_FEE_AMOUNT_SERVICE_FEE_CHILD]' class='waiverfeesAmount number' onchange='calcualateFeesToBePaid(this)'></input> " +
 								"			<input type='hidden' value='[FEE_TYPE_INDEX]' name='[TFFEE_TYPE_INDEX_SERVICE_FEE_CHILD]'></input> " +
 								"			<input type='hidden' value='[FEE_TYPE_GLCODE]' name='[TFFEE_GLCODE_SERVICE_FEE_CHILD]'></input> " +
-								"		</div> " +
+								"		</alepo-core:div> " +
 								"	</td> " +
 								"</tr>";
 		var tfRowCount = parseInt('0');
@@ -349,21 +343,18 @@
 	}
 </script>
 
-<fieldset>
 	
          
 
-<div class="card">
+<alepo-core:div class="container-fluid">
     <form id="alepo-terminateContract-fm" name="<portlet:namespace/>fm" action="<%=terminateContractURL%>" method="POST">
 	    <input type='hidden' value='0' name='terminateFeesToBePaid' id="terminateFeesToBePaid" />
-	    <div class='alepo-card-body'>
-            <div class="generic-text-color alepo-card-header">
+            <alepo-core:div class="generic-text-color alepo-card-header">
                 <h4><alepo-core:message key="CURRENT_CONTRACT_DETAILS" /></h4>
-            </div>
-	    	<div class="taglib-search-iterator row px-4">
-		    	<alepo-core:div class="col-md-6 pb-2">
-			    	<alepo-core:div valign="top" class="row" >
-					    <alepo-core:div class="taglib-search-iterator" dependson="terminationMSG" >
+            </alepo-core:div>
+	    	<alepo-core:div class="taglib-search-iterator row px-4">
+		    	<alepo-core:div class="col-md-12 pb-2">
+					    <alepo-core:div class="row" dependson="terminationMSG" >
 						    <br/>
 						    <label>
 							    <liferay-ui:message key="YOU_HAVE_SUBSCRIBED_TO_A_CONTRATUAL_PLAN"/>&nbsp;"${contractName}"&nbsp;
@@ -373,44 +364,50 @@
 							    <liferay-ui:message key="TERMINATION_REMAINING_MONTH"/>&nbsp;${remainingMonths}&nbsp;<liferay-ui:message key="MONTHS"/>!
 						    </label>
 					    </alepo-core:div>
-			    	</alepo-core:div>
 		    	</alepo-core:div>
-		    	<alepo-core:div class="col-md-6 pb-2">
-			    	<alepo-core:div valign="top" class="row" >
-					    <alepo-core:div class="taglib-search-iterator" dependson="terminationMSG" >
+		    	<alepo-core:div class="col-md-12 pb-2">
+					    <alepo-core:div class="row" dependson="terminationMSG" >
 						    <liferay-ui:message key="THE_EARLY_TERMINATION_FEE_TOBE_PAID"/>&nbsp;
 						    <span class="feeToPaid" id="feesToBePaid">${currencySymbolTC}&nbsp;</span>
 						    <span class="feeToPaid" id="feesToBePaid">0</span>
 					    </alepo-core:div>
+			    </alepo-core:div>
+		    
+		    <br/>
+		    <fieldset class="ui-accordion-header" style="padding-bottom: 5px">
+			<legend><label><alepo-core:message key="CURRENT_CONTRACT_DETAILS" /></label></legend>
+			<alepo-core:div class="row">
+				<alepo-core:div class="col-md-12 pb-2">
+					<alepo-core:div id="terminateFeeListConfiguration">
+				</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+			</fieldset>
+		    <br/>
+		    <fieldset class="ui-accordion-header" style="padding-bottom: 5px">
+			<legend><label><alepo-core:message key="REVISED_FEE_FOR_THE" />&nbsp;${subscriberPlanName}</label></legend>
+			<alepo-core:div class="row">
+				<alepo-core:div class="col-md-12 pb-2">
+					<alepo-core:div id="revisedServicesFeesListConfiguration">
+				</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		    		    
+		    <alepo-core:div class="row px-4">
+			    <alepo-core:div class="col-md-12 pb-2">
+				    <alepo-core:div class="row">
+					    <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+				    </alepo-core:div>
+				    <alepo-core:div class="row">	
+					    <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
 				    </alepo-core:div>
 			    </alepo-core:div>
-		    </div>
-		    <br/>
-		    <div class="taglib-search-iterator row px-4">
-			    <div id="terminateFeeListConfiguration">
-			    </div>
-		    </div>
-		    <br/>
-		    <div class="taglib-search-iterator row px-4">
-			    <div id="revisedServicesFeesListConfiguration">
-			    </div>
-		    </div>
-		    <br/>
-		    <div class="taglib-search-iterator row px-4">
-			    <div class="col-md-6 pb-2">
-				    <div class="row">
-					    <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-				    </div>
-				    <div class="row">	
-					    <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
-				    </div>
-			    </div>
-		    </div>
-	    </div>
-	    <div class="actions alepo-card-footer p-3 mx-2">
-		    <input type="submit" class="save-button" id="terminateContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" onclick="return validateTerminationFees()" /> 
+		    </alepo-core:div>
+		    </fieldset>
+		  </alepo-core:div>  
+	    <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		    <input type="submit" class="save-button" id="terminateContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" /> 
 		    <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
-	    </div>
+	    </alepo-core:div>
     </form>
-</div>
-</fieldset>
+</alepo-core:div>
