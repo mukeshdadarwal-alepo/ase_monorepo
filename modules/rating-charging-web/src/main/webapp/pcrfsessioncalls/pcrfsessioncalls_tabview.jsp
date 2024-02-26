@@ -5,8 +5,8 @@
 
 <%	
 	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
-	String sessioncallsPortlet= "pcrfsessioncalls_WAR_ase5231";
-	String activesessionsPortlet= "activesessions_WAR_ase5231";
+	String sessioncallsPortlet= "pcrfsessioncalls_WAR_ase";
+	String activesessionsPortlet= "activesessions_WAR_ase";
 	long sessioncalls = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), sessioncallsPortlet);
 	long activesessions = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), activesessionsPortlet);
 	
