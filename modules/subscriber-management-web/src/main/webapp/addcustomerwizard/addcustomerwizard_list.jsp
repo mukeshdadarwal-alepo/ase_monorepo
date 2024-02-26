@@ -24,7 +24,7 @@ Date currentTime=new Date();
 	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/demo.js?<%=currentTime%>"></script>
 	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/custom.js?<%=currentTime%>"></script>
 	<script type="text/javascript">
-			var plidVal='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231")%>';
+			var plidVal='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement")%>';
 			var planMap = {};
 			var postRequest="<%=postRequest%>";
 

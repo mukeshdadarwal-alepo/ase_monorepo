@@ -95,8 +95,8 @@
 	<portlet:param name="from360" value="from360" />
 	<portlet:param name="userIndex" value="<%=subscriberIndex %>" />
 </liferay-portlet:renderURL>
-<liferay-portlet:renderURL var="bankValidityAdjustURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"useraccumulatedays_WAR_billing5231")%>'  
-	portletName="useraccumulatedays_WAR_billing5231">
+<liferay-portlet:renderURL var="bankValidityAdjustURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"useraccumulatedays_WAR_billing")%>'  
+	portletName="useraccumulatedays_WAR_billing">
 	<liferay-portlet:param name="mvcPath" value="/ase/useraccumulatedays_action" />
 	<liferay-portlet:param name="userId" value="<%=subscriberId %>"/>
 	<liferay-portlet:param name="ENTITY" value="<%=UserAccumulateDays.class.getName()%>"/>
