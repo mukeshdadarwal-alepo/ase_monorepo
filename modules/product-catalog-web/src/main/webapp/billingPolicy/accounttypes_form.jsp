@@ -195,13 +195,13 @@ function setDefualtValue(){
 	document.getElementById("newAccountIndexId").disabled=true;
 	document.getElementById("newAccountIndexId").value=0;
 	 $('#checkForCyclesBeforeInvoicing').val("1");
-	 $('[name=_BillingPolicy_WAR_productcatalog5231_maxPaymentDebt]').val("99999999");
-	 $('[name=_BillingPolicy_WAR_productcatalog5231_gracePeriodDays]').val("0");
-	 $('[name=_BillingPolicy_WAR_productcatalog5231_billingThreshold]').val("0");
-	 $('[name=_BillingPolicy_WAR_productcatalog5231_maxBalanceThenBill]').val("0");
-	 $('[name=_BillingPolicy_WAR_productcatalog5231_isActive_checkBox]').attr("checked","checked");
-	 $('[name=_BillingPolicy_WAR_productcatalog5231_isActive]').val("true");
-	 $('[name=_BillingPolicy_WAR_productcatalog5231_isActive_checkBox]').attr("checked","checked");
+	 $('[name=_BillingPolicy_WAR_productcatalog_maxPaymentDebt]').val("99999999");
+	 $('[name=_BillingPolicy_WAR_productcatalog_gracePeriodDays]').val("0");
+	 $('[name=_BillingPolicy_WAR_productcatalog_billingThreshold]').val("0");
+	 $('[name=_BillingPolicy_WAR_productcatalog_maxBalanceThenBill]').val("0");
+	 $('[name=_BillingPolicy_WAR_productcatalog_isActive_checkBox]').attr("checked","checked");
+	 $('[name=_BillingPolicy_WAR_productcatalog_isActive]').val("true");
+	 $('[name=_BillingPolicy_WAR_productcatalog_isActive_checkBox]').attr("checked","checked");
 	 $('#accountPeriodDaily').attr("checked","checked");
 	 ShowBillingDate($("[name=cycleDuration]:checked"));
 	 

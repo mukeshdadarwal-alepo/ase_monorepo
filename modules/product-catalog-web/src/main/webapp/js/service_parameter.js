@@ -356,10 +356,10 @@ function setValuesInUpdate(serviceParametersEntity){
 	
 	if(serviceParametersEntity && serviceParametersEntity!='null'){
 		if('OVERRIDE'==mode){
-			$('input[name=_services_WAR_productcatalog5231_serviceParameterIndex]').val(0);
+			$('input[name=_services_WAR_productcatalog_serviceParameterIndex]').val(0);
 		}
-		$('input[name=_services_WAR_productcatalog5231_serviceIndex]').val($('#serviceIndex').val());
-		$('input[name=_services_WAR_productcatalog5231_serviceOptionIndex]').val($('#serviceOptionIndex').val());
+		$('input[name=_services_WAR_productcatalog_serviceIndex]').val($('#serviceIndex').val());
+		$('input[name=_services_WAR_productcatalog_serviceOptionIndex]').val($('#serviceOptionIndex').val());
 		
 		var jsonObject=$.parseJSON(serviceParametersEntity);
 		var storeValueIn=jsonObject.StoreValueIn.split('.');

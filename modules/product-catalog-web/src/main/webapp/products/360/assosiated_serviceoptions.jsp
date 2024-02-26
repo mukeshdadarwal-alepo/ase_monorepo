@@ -84,8 +84,8 @@
 	function backurl(){
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setWindowState("exclusive");
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "products_WAR_ocsbusinessconfig5231")%>');
-		url.setPortletId('products_WAR_ocsbusinessconfig5231');
+		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "products_WAR_ocsbusinessconfig")%>');
+		url.setPortletId('products_WAR_ocsbusinessconfig');
 		url.setParameter("CMD","assasoisiatedServiceOptions");
 		url.setPortletMode("view");
 		url.setParameter('recId',"<%=request.getParameter("planrecId")%>");
