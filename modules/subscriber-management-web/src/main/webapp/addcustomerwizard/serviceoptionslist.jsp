@@ -10,7 +10,7 @@
     long timeStamp=new Date().getTime();
     String subscriberIndex=ParamUtil.getString(request, "subscriberIndex","0");
     PortletURL serviceParamURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    serviceParamURL.setWindowState(LiferayWindowState.POP_UP);
+    serviceParamURL.setWindowState(LiferayWindowState.EXCLUSIVE);
     serviceParamURL.setParameter("mvcPath", "/addcustomerwizard/serviceparameterpage.jsp");
     serviceParamURL.setParameter("subscriberIndex",subscriberIndex);
     serviceParamURL.setParameter("CMD", "serviceparameterpage");
@@ -37,28 +37,25 @@
             return false;
         }else{
             if(!$(this).is(":checked")){
-                $('[optionval='+serviceIndex+']').removeAttr('checked');
+                $('[optionval='+serviceIndex+']').prop('checked',false);
                 hideUncheckedParameterView();
             }
             return true;
         }
     }
     
-    function checkIfServiceIsChecked(serviceIndex,serviceOptionIndex,serviceOptionElementName,ele)
-    {
-        serviceOptionElementName=$(ele).attr('name');
-        if($('[serviceid=services'+serviceIndex+']').attr('checked')){
-            console.log('Selection will be changed ');
-            $('[type=button][name='+serviceOptionElementName+']').css('display','');
-            //Check if other addon service selected, if yes de-select them
-            $('[optionval='+serviceIndex+']').each(function(){
-                if($(this).attr('counterval') != serviceOptionIndex){
-                    $(this).removeAttr('checked');
-                }
-            });
-            displayServiceParametersPage(serviceOptionElementName,serviceIndex,serviceOptionIndex);
+function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOptionElementName, ele) {
+        serviceOptionElementName = $(ele).prop('name');
+
+        if ($('[serviceid=services' + serviceIndex + ']').prop('checked')) {
+            $('[type=button][name=' + serviceOptionElementName + ']').css('display', '');
+
+            // Uncheck other addon services
+            $('[optionval=' + serviceIndex + ']').not(ele).prop('checked', false);
+
+            displayServiceParametersPage(serviceOptionElementName, serviceIndex, serviceOptionIndex);
             return true;
-        }else{
+        } else {
             console.log('Selection will not be changed');
             hideUncheckedParameterView();
             return false;
@@ -73,7 +70,7 @@
             return false;
         }
         var serviceOptionRadioName=serviceOptionElementName;
-        if(!$('[name='+serviceOptionRadioName+']').attr('checked')){
+        if(!$('[name='+serviceOptionRadioName+']').prop('checked')){
             return false;
         }
         var $rowElement=$('[id='+serviceOptionElementName+']').clone();
@@ -83,12 +80,12 @@
         $buttonElement.after('<input type="button" class="cancel-button" value="Remove" onclick="return removeInstance(this)"/>');
         $($rowElement).find("[type=button][value='Add']").remove();
         var $radioElement=$rowElement.find('input[type=radio]');
-        var radioElementName=$radioElement.attr('name');
+        var radioElementName=$radioElement.prop('name');
         var serviceOptionRealName = radioElementName.split('_')[0]+'_'+radioElementName.split('_')[1];
         
         counter=counter+1;
         var serviceOptionNewName=serviceOptionRealName+'_'+counter;
-        $radioElement.attr('name',serviceOptionNewName);
+        $radioElement.prop('name',serviceOptionNewName);
         
         //Hide parametersview blank for newly added element 
         var $parametersviewNewName='optionview'+serviceIndex+'_'+optionIndex+'_'+counter;
@@ -96,7 +93,7 @@
         var $parametersview=$rowElement.find('.parametersview');
         //console.log('$parametersview : ',$parametersview);
         $parametersview.html('');
-        $parametersview.attr('id',$parametersviewNewName);
+        $parametersview.prop('id',$parametersviewNewName);
         
         var $rowHTML='<tbody id='+serviceOptionNewName+' style="background:#eee">'+$rowElement.html()+'</tbody>';
         $('[id='+serviceOptionElementName+']').after($rowHTML);
@@ -126,11 +123,14 @@
     function hideUncheckedParameterView(){
         $('.serviceMessage').html('');
         $("input[type='radio']:not(:checked)").each(function(){
-            var bodyid=$(this).attr('name');
+            var bodyid=$(this).prop('name');
             //console.log('Not selected radio buttons ',bodyid);
             $('[id=optionview'+bodyid+']').html('');
         });
-        
+
+    function setDefaultValue(value,eleID){
+    		jQuery('#'+eleID).val(value);
+    	}
     }
 </script>
 <style>
@@ -144,16 +144,18 @@
 }
 </style>
 <div class="portal-add-content" id="service-renderer">
-<liferay-ui:panel-container id="panel-manage-container" extended="true" persistState="<%= true %>">
-    <table class='taglib-search-iterator'>
-        <tr class='header' style="background-color: #9fa6b1;color: #000;">
-            <th width="5%"></th>
-            <th width="47%"><liferay-ui:message key="SERVICES"/></th>
-            <th width="15%"><liferay-ui:message key="PERIOD_FEES"/></th>
-            <th width="15%"><liferay-ui:message key="SETUP_FEES"/></th>
-            <th width="15%"><liferay-ui:message key="DEPOSIT_FEES"/></th>
-        </tr>
-    </table>        
+<liferay-ui:panel-container id="panel-manage-container">
+<table class="table table-bordered">
+        <thead class="thead-dark">
+            <tr>
+                <th scope="col" width="5%"></th>
+                <th scope="col" width="47%"><liferay-ui:message key="SERVICES"/></th>
+                <th scope="col" width="15%"><liferay-ui:message key="PERIOD_FEES"/></th>
+                <th scope="col" width="15%"><liferay-ui:message key="SETUP_FEES"/></th>
+                <th scope="col" width="15%"><liferay-ui:message key="DEPOSIT_FEES"/></th>
+            </tr>
+        </thead>
+    </table>
     <div class="service-renderer-div">
     <%
         if (request.getAttribute("serviceOptionListMap") != null)
@@ -163,8 +165,8 @@
                 String title=String.valueOf(entry.getKey());
                 title=StringUtils.isEmpty(title)?"ACCOUNT LEVEL":title;
                 %>
-                  <liferay-ui:panel id='<%=title %>' title='<%=title %>'> 
-                    <table width='100%' class='taglib-search-iterator serviceTable'>
+                  <liferay-ui:panel id='<%=title %>' title='<%=title %>'>
+                    <table width='100%' class='table table-bordered serviceTable'>
                     <%
                     String oldServiceName="";
                     List<ServiceOptionConf> serviceOptionList = (List<ServiceOptionConf>)  entry.getValue();
@@ -249,7 +251,7 @@
                                 <%if((session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") || isSupervisorRoleAssigned) { 
                                     if(serviceOptionConf.getSetupFees()>0 && "1".equals(serviceOptionConf.getSetupFeeInstalmentPeriod())){ %>
                                         <input type="text" placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionConf.getServiceOptionName()%>_SetupFeeWaiverAmount" 
-                                            name="<%=serviceOptionConf.getServiceOptionName()%>_SetupFeeWaiverAmount" class="SetupFeeWaiverAmount number" style="width: 80px;" />               
+                                            name="<%=serviceOptionConf.getServiceOptionName()%>_SetupFeeWaiverAmount" class="SetupFeeWaiverAmount number form-control" style="width: 80px;" />
                                     <%}
                                 }%>
                                 </td>
@@ -258,7 +260,7 @@
                                     if(serviceOptionConf.getServiceOptionDeposit()>0){ %>
                                     <input type="text" placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" 
                                             id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount" style="width: 80px"
-                                            name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount" class="waiverDepositAmount number" size="12px" />
+                                            name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount" class="waiverDepositAmount number form-control" size="12px" />
                                     <input type="hidden" class="actualDepositAmount" value="<%=serviceOptionConf.getServiceOptionDeposit()%>">
                                         <%}
                                     }%>

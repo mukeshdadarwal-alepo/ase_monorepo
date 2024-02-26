@@ -163,7 +163,7 @@
 					$('#subscriberId').val(MSISDN);
 					
 					//Restrict customerId as read-only
-					$('#subscriberId').attr('readonly',true);
+					$('#subscriberId').prop('readonly',true);
 					
 					//Disable auto-generate customerId flag
 					$("input[name='userGenerateModeAdmin']").prop("disabled", true);
@@ -172,9 +172,7 @@
 		});
 		
 		$('#productName').change(function (){
-		    $('.productDescription').html('');
-            callServiceList();
-			if(msisdnAsCustomerId.toLowerCase() == "true"){	
+			if(msisdnAsCustomerId.toLowerCase() == "true"){
 				MSISDN = undefined;
 				$('#subscriberId').val("");
 				$('#subscriberId').attr('readonly',false);
@@ -183,38 +181,4 @@
 		});
 		
      });
-</script>
-<script type="text/javascript">
-var planMap = {};
-function callServiceList() {
-	var productName = $("#productName").val();
-	$('.response').remove();
-	
-	if (productName != "" && productName != undefined) {
-		$('.productDescription').html(planMap[productName]);
-			$.blockUI({
-				message : "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>"
-			});
-		$("#avptreepane").html($("#loadingdivcontent").html());
-		var renderServiceURL=$('#renderServices').val();
-		var renderURL=renderServiceURL+'&product='+ encodeURIComponent(productName);
-		$.ajax({
-		   url: renderURL,
-		   success: function(data){
-			   $("#ServiceViewer").html(data);
-				$.unblockUI();
-		   },
-		   error: function(data){
-			   $("#ServiceViewer").html('');
-			   console.log('Something went wrong');
-			   $(".crudform").before('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
-				$.unblockUI();
-		   },
-		   timeout: 3000
-		});
-		
-	} else {
-		$("#ServiceViewer").html("");
-	}
-}
 </script>
