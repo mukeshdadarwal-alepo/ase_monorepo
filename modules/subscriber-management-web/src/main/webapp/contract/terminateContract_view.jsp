@@ -1,5 +1,4 @@
 <%@ include file="../init.jsp"%>
-<%@page import="org.apache.commons.lang.time.DateUtils"%>
 <%
 	String subscriberIndexdTC = (String) request.getParameter("subscriberIndex");
 	Subscriber subscriberTC = SubscriberLocalServiceUtil.getSubscriber(new Long(subscriberIndexdTC));
