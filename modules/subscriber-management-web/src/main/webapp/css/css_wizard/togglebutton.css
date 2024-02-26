@@ -56,11 +56,12 @@
 	}
 	.active .toggle-text{
 	  color: #FFF;
+	  left: 30px;
 	}
 	
 	.toggle-text {
-		left:46px;
-		top:6px;
+		left:30px;
+		top:1px;
 	}
 	.PENDING{
 		font-weight: bold;

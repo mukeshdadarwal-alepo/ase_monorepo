@@ -41,6 +41,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import javax.portlet.PortletException;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
+import javax.portlet.ActionRequest;
+import javax.portlet.PortletURL;
 
 import org.apache.commons.lang.StringUtils;
 
