@@ -180,7 +180,7 @@ function checkDriveAccountVisibility(){
 		}
 		else
 		{
-       $("input[name=_services_WAR_productcatalog5231_DriveAccountValidity]").val("false");
+       $("input[name=_services_WAR_productcatalog_DriveAccountValidity]").val("false");
        $("#DriveAccountValidity").attr("checked","");
 			$("#isDriveAccountValidityRow").attr("style","display:none");
       
@@ -203,7 +203,7 @@ function enableExpiryDays(skipeValueSet) {
 		$(".validityDays").val('1');
 		}
 		$(".perpetual").removeAttr("checked");
-		$('[name=_services_WAR_productcatalog5231_perpetual]').val("false");
+		$('[name=_services_WAR_productcatalog_perpetual]').val("false");
 		$(".perpetual").attr("disabled","disabled");
 		$(".expiresafterRadio").val("false");
 		$(".autorenewRadio").val("false");
@@ -221,7 +221,7 @@ function enableExpiryDays(skipeValueSet) {
 		$(".recurringFeeCycle").val('1');
 		}
 		$(".perpetual").removeAttr("checked");
-		$('[name=_services_WAR_productcatalog5231_perpetual]').val("false");
+		$('[name=_services_WAR_productcatalog_perpetual]').val("false");
 		$(".perpetual").attr("disabled","disabled");
 		$(".expiresafterRadio").val("false");
 		$(".autorenewRadio").val("true");
@@ -231,7 +231,7 @@ function enableExpiryDays(skipeValueSet) {
 	{
 		$(".perpetual").removeAttr("disabled");
 		$(".perpetual").attr("checked","checked");
-		$('[name=_services_WAR_productcatalog5231_perpetual]').val("true");
+		$('[name=_services_WAR_productcatalog_perpetual]').val("true");
 		$(".recurringFeeCycle").val('0');
 		$(".recurringFeeCycle").attr("readonly","readonly");
 		
