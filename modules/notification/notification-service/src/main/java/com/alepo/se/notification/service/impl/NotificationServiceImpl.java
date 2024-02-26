@@ -96,25 +96,7 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
         TriggerResponse[] response = new TriggerResponse[events.length];
         LicenseValidator lic = LicenseValidator.getInstance();
         _log.info("eventName:  " + events[0].getEventName());
-        // TODO: License Check should be removed from here
-        try
-        {
-            lic.checklicenseForAfterExpirey();
-        }
-        catch (LicenseValidationException e1)
-        {
-            if (!events[0].getEventName().contains("LICENSEEXPIRATION_NOTIFICATION"))
-            {
-                TriggerResponse res = null;
-                _log.error("failed to process message " + e1.getMessage());
-                _log.debug(e1);
-                res = new TriggerResponse();
-                res.setStatusCode(100);
-                res.setStatusMessage((new StringBuilder()).append(e1.getMessage()).toString());
-                response[0] = res;
-                return response;
-            }
-        }
+        // removed license check from notifications
         Map<String, String> notificationInstances = ConfUtil.getInstance().getKeyValues("[NotificationFW]", "admin.conf");
         notificationDisable = GetterUtil.getBoolean(notificationInstances.get("disable.notification.framework"), false);
         boolean isLiferayMessageBusDisabled = GetterUtil.getBoolean(notificationInstances.get("disable.liferay.messagebus"), true);
