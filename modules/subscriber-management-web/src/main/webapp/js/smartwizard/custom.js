@@ -106,7 +106,9 @@ function showConfirm() {
     $('.userId').html($('[name=' + nameSpaceExtract + 'subscriberId]').val());
     $('.userIdentificationNo').html($('[name=' + nameSpaceExtract + 'userIdentificationNo]').val());
     $('.password').html($('[name=password]').val());
-    $('.productName').html($('#productName').val());
+    var productNameElement = document.getElementById("productName");
+    var productName = productNameElement.value;
+    $('.productName').html(productName);
 
     var customFieldsHtml = '<alepo-core:div class="col-md-6 content-tab"><alepo-core:div  class="card addcustomercard"><div class="alepo-card-header generic-text-color card-header card-header-padding bg-white border-bottom card-border-color"><label>Additional Details</label></div><div class="alepo-card-body card-body card-border-color">';
     $("[name^='CUSTOMINFO']","#step-4").each(function () {
