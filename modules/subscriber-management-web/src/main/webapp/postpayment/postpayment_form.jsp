@@ -168,7 +168,7 @@
 				$('.response').remove();
 			<%	if (isAgingFeatureEnabled) { %>
 					var allocatedAmount = 0.0;
-					$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() {
+					$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() {
 						allocatedAmount+=parseFloat($(this).find(':input.allocatedAmount').val());
 					});
 					if((allocatedAmount < parseFloat($('#amount').val())) && $('.manual-allocation').css('display')!='none') {
@@ -268,7 +268,7 @@
 						}
 				<%	} %>
 				<%	if (isAgingFeatureEnabled) {	%>
-						oTablePaymetAllocation.draw(true);
+						oTablePaymetAllocation-table.draw(true);
 				<%	}	%>
 				}
 				else
@@ -290,7 +290,7 @@
 		else
 		{
 			$("#alepo-unpaidinvoice-list").hide();
-			$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() 
+			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 			{
 				var invoiceAmount = parseFloat('0');
 				$(this).find(':input.allocatedAmount').val(invoiceAmount.toFixed(2));
@@ -596,7 +596,7 @@
 	{
 		$("#alepo-unpaidinvoice-list").show();
 		var totalOutstanding = 0.0;
-			$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() {
+			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() {
 				var unpaidAmount = parseFloat($(this).find("td:nth-child(3)").html().replace('<%=defaultCurrencySymbol%>','').trim());
 				totalOutstanding += unpaidAmount;
 			});
@@ -619,7 +619,7 @@
 					paymentAmount = parseFloat($(".convertedCurrencyAmount").val());
 				}
 				
-				$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() 
+				$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 				{
 					var invoiceAmount = parseFloat($(this).find("td:nth-child(3)").html().replace('<%=defaultCurrencySymbol%>','').trim());
 					if(paymentAmount >= invoiceAmount)
