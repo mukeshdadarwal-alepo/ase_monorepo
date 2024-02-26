@@ -20,8 +20,8 @@
 	goToReturnURL .setParameter("CMD", "return");
 	goToReturnURL .setParameter("ENTITY", DispatchOrder.class.getName());
 	
-	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement5231");
-	String pNameADD = "dispatchorder_WAR_inventorymanagement5231";
+	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement");
+	String pNameADD = "dispatchorder_WAR_inventorymanagement";
 	PortletURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadURL.setWindowState(WindowState.NORMAL);
 	downloadURL.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");

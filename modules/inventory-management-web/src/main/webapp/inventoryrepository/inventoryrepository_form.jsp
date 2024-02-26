@@ -594,6 +594,6 @@
 
   function resetInventoryForm() {
     resetForm('alepo-inventory-fm');
-    $("[name=_inventoryrepository_WAR_inventorymanagementweb_location]").val('<%=PropsUtil.get("ServiceProviderName")%>');
+    $("[name=_inventoryrepository_WAR_inventorymanagement_location]").val('<%=PropsUtil.get("ServiceProviderName")%>');
   }
 </script>

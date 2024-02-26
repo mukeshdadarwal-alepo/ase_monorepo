@@ -30,7 +30,7 @@
 	actionURL1.setParameter("ENTITY", AirTimeReversalPolicy.class.getName());
 	String url = actionURL1.toString();
     url = url.replace("affiliate-billing-policy","airtime-reversal-policy");
-	url = url.replaceAll("stocktransferpolicy_WAR_inventorymanagementweb","airtimereversalpolicy_WAR_resellermanagement");
+	url = url.replaceAll("stocktransferpolicy_WAR_inventorymanagement","airtimereversalpolicy_WAR_resellermanagement");
  
   ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
@@ -42,8 +42,8 @@
 function goToAffiliateAccountPageUrl()
 	{
 		var url = Liferay.PortletURL.createRenderURL();
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231")%>');
-		url.setPortletId('affiliates_WAR_resellermanagement5231');
+		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement")%>');
+		url.setPortletId('affiliates_WAR_resellermanagement');
 		url.setParameter("mvcPath", "/affiliates/view.jsp");
 		url.setParameter("CMD","form");
 		url.setParameter("recId",<%=affiliateIndex%>);
@@ -122,7 +122,7 @@ function deleteAirtimeReversalPolicy(element){
 	if(policyType === "Airtime Reversal Policy"){ 
 		url ='<%=renderURL1%>';
 		url = url.replace("affiliate-billing-policy","airtime-reversal-policy");
-		url = url.replaceAll("stocktransferpolicy_WAR_inventorymanagementweb","airtimereversalpolicy_WAR_resellermanagement");
+		url = url.replaceAll("stocktransferpolicy_WAR_inventorymanagement","airtimereversalpolicy_WAR_resellermanagement");
 		url = url.replaceAll("_policyIndex","_recId");
 	}
 
