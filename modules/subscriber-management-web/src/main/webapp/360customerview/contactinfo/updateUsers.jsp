@@ -18,8 +18,8 @@ String operationComment=request.getParameter("operationComment");
 	    	  if($('#updateusers-fm').valid()){
 	    	  	console.log( 'operationComment:', $('#operationComment').val());
 	        	// Access the parent window and call the function
-	    	  	window.parent['<%=functionId%>UpdateOperationComment']($('#operationComment').val());
-	        	window.parent['<%=functionId%>SubmitClick']();
+				parent[0].window.jQuery($("#<%=operationComment%>").val($("#operationComment").val()));
+				parent[0].window.jQuery($('#<%=formId%>').submit()); 
 	        	$('[name=popup-close]').click();
 	    	  }
 	      }
