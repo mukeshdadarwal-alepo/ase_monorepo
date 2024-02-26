@@ -48,32 +48,32 @@ Date currentTime=new Date();
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-1">
 		                <div class="num">1</div>
-		                Customer Information
+		               <alepo-core:message key="CUSTOMER_INFORMATION" />
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-2">
 		                <span class="num">2</span>
-		                Subscription Information
+		                <alepo-core:message key="SUBSCRIPTION_INFORMATION" />
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-3">
 		                <span class="num">3</span>
-		                Account Information
+		                <alepo-core:message key="ACCOUNT_INFORMATION" />
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link " href="#step-4">
 		                <span class="num">4</span>
-		                Additional Details
+		                <alepo-core:message key="ADDITIONAL_DETAILS" />
 		              </a>
 		            </li>
 		            
 		            <li class="nav-item">
 		              <a class="nav-link " href="#step-5">
 		                <span class="num">5</span>
-		                Confirm Details
+		                <alepo-core:message key="CONFIRM_DETAILS" />
 		              </a>
 		            </li>
 		        </ul>
