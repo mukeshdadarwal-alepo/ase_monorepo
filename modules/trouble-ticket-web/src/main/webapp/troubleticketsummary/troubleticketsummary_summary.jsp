@@ -20,11 +20,11 @@
 		Affiliates affiliate=AffiliatesLocalServiceUtil.getAffiliates(LiferayExtensionHelper.getLoggedInAffiliateIndex());
 	    affiliateName=affiliate.getAffiliateName();
 	}
-	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"troubleticketutils_WAR_troubleticket5231");
-	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231");
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"troubleticketutils_WAR_troubleticket");
+	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
 
 	String strutsPath = "/ase/troubleticket_action";
-	PortletURL searchURL = new PortletURLImpl(request, "troubleticket_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
+	PortletURL searchURL = new PortletURLImpl(request, "troubleticket_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
 	searchURL.setParameter("struts_action", strutsPath);
 	searchURL.setParameter("CMD", "view");
 	

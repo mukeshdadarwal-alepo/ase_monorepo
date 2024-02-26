@@ -1,6 +1,6 @@
 <%
-	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketsubcategory_WAR_troubleticket5231"); 
-	PortletURL addURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
+	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketsubcategory_WAR_troubleticket"); 
+	PortletURL addURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
 	String strutsPath = "/ase/troubleticketsubcategory_action";
 	addURL.setParameter("struts_action", strutsPath);
 	addURL.setParameter("CMD", "form");

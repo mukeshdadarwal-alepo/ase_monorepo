@@ -80,7 +80,7 @@
 		}
 		function showTickets(event, treeId, treeNode) {
 		    var url = '<%=viewUserURL%>' + 
-					'&_' + "troubleticket_WAR_troubleticket5231" + 
+					'&_' + "troubleticket_WAR_troubleticket" + 
 					'_recId=' + treeId.name +  
 					'&refreshTime=<%=millis%>';
 			window.location = url;

@@ -68,8 +68,8 @@
 		}
 	}
 	
-	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"troubleticket_WAR_troubleticket5231");
-	String pNameADD = "troubleticket_WAR_troubleticket5231";
+	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"troubleticket_WAR_troubleticket");
+	String pNameADD = "troubleticket_WAR_troubleticket";
 	
 	PortletURL bulkmodifyURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	bulkmodifyURL.setWindowState(WindowState.NORMAL);
@@ -139,8 +139,8 @@
 	{
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setWindowState('exclusive');
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231")%>');
-		url.setPortletId('troubleticket_WAR_troubleticket5231');
+		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket")%>');
+		url.setPortletId('troubleticket_WAR_troubleticket');
 		url.setParameter("CMD","edit");
 		url.setPortletMode("view");
 		url.setParameter("recId",dataValue);
@@ -159,8 +159,8 @@
 	{
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setWindowState('exclusive');
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231")%>');
-		url.setPortletId('troubleticket_WAR_troubleticket5231');
+		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket")%>');
+		url.setPortletId('troubleticket_WAR_troubleticket');
 		url.setParameter("CMD","form");	
 		// adding details from customer 360
 		<%if(_from360 !=null){%>
@@ -290,8 +290,8 @@
 		
 		var bulkModifyUrls = Liferay.PortletURL.createRenderURL();
 		bulkModifyUrls.setWindowState('exclusive');
-		bulkModifyUrls.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231")%>');
-		bulkModifyUrls.setPortletId('troubleticket_WAR_troubleticket5231');
+		bulkModifyUrls.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket")%>');
+		bulkModifyUrls.setPortletId('troubleticket_WAR_troubleticket');
 		bulkModifyUrls.setParameter("CMD","bulkmodify");	
 		bulkModifyUrls.setParameter("ticketIndex",ticketIndex);
 		

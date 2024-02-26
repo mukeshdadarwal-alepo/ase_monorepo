@@ -1,8 +1,8 @@
 <%
 ResourceURL standardReplyURL = renderResponse.createResourceURL();
 standardReplyURL.setParameter("BLOCK_MODE", "true");
-long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket5231");
-PortletURL addReplay = new PortletURLImpl(request, "ttstandardreply_WAR_troubleticket5231", plidVal1, PortletRequest.RENDER_PHASE);
+long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket");
+PortletURL addReplay = new PortletURLImpl(request, "ttstandardreply_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
 String strutsPath = "/ase/ttstandardreply_action";
 addReplay.setParameter("struts_action", strutsPath);
 addReplay.setParameter("CMD", "form");
@@ -16,8 +16,8 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 		{
 			var url = Liferay.PortletURL.createRenderURL();
 			url.setWindowState('exclusive');
-			url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket5231")%>');
-			url.setPortletId('ttstandardreply_WAR_troubleticket5231');
+			url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket")%>');
+			url.setPortletId('ttstandardreply_WAR_troubleticket');
 			url.setParameter("CMD","edit");
 			url.setParameter("recId",dataValue);
 			return '<a href="javascript:modalPopup(\'Update Reply\',\'' + url + '\');">' + displayVal + '</a>';

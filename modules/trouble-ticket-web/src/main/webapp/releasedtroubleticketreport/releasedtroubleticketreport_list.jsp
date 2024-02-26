@@ -4,8 +4,8 @@
 	{
 		var url = Liferay.PortletURL.createRenderURL();
 		url.setWindowState('exclusive');
-		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket5231")%>');
-		url.setPortletId('troubleticket_WAR_troubleticket5231');
+		url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket")%>');
+		url.setPortletId('troubleticket_WAR_troubleticket');
 		url.setParameter("CMD","edit");
 		url.setPortletMode("view");
 		//url.setParameter("struts_action","/ase/troubleticket_action");
