@@ -50,7 +50,7 @@
 	{
 	     userDetails = (SubscriberDetailHistory) object;
 	}
-	/* String portletId= "prepaycards_WAR_prepaycards5231";
+	/* String portletId= "prepaycards_WAR_prepaycards";
 	long plid1 = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), portletId);
 	PortletURL portletURL = PortletURLFactoryUtil.create(httpRequest ,portletId, plid1 ,PortletRequest.RENDER_PHASE);
 	portletURL.setParameter("p_p_state","exclusive"); */
