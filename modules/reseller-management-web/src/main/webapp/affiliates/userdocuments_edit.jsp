@@ -3,7 +3,7 @@
 <%
 	UserDocuments document = UserDocumentsLocalServiceUtil.getUserDocuments(GetterUtil.getLong(request.getParameter("documentIndex")));
 	request.setAttribute("document",document);
-	String pName = "userdocuments_WAR_subscribermanagementweb"; 
+	String pName = "userdocuments_WAR_subscribermanagement"; 
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
 	actionURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);	
 	actionURL.setParameter("CMD","updateSubscriberDocument");	

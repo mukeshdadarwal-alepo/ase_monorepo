@@ -2,7 +2,7 @@
 <jsp:directive.page import="com.alepo.se.taglib.datatable.SearchCriteriasHelper"/>
 
 <%
-	String pName = "userdocuments_WAR_subscribermanagementweb"; 
+	String pName = "userdocuments_WAR_subscribermanagement"; 
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
 	actionURL2 = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);	
     actionURL2.setParameter("CMD", "delete");

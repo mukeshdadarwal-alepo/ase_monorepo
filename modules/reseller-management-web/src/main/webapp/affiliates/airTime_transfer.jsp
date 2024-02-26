@@ -66,8 +66,8 @@
 	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "Message.properties");
 	String currencySymbol = constantsMap.get("currencySymbol");
 	 
-	String pName = "inventoryrepository_WAR_inventorymanagementweb";
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagementweb");
+	String pName = "inventoryrepository_WAR_inventorymanagement";
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "inventoryrepository_WAR_inventorymanagement");
 	PortletURL affListURL = PortletURLFactoryUtil.create(httpRequest ,pName, plidVal ,PortletRequest.RENDER_PHASE);
 	affListURL.setParameter("mvcPath", "/inventoryrepository/transferTo_popup.jsp");
 	affListURL.setParameter("CMD", "transferToList");	

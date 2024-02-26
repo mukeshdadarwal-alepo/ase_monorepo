@@ -70,7 +70,7 @@
 			systemUserURL.setParameter("affiliateType", String.valueOf(affiliates.getPartnerType()));
 			systemUserURL.setParameter("refreshTime",String.valueOf(currentTime));
 			
-			String pName = "stocktransferpolicy_WAR_inventorymanagementweb"; 
+			String pName = "stocktransferpolicy_WAR_inventorymanagement"; 
     		long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
 			transferPolicyURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 			transferPolicyURL.setWindowState(LiferayWindowState.POP_UP);

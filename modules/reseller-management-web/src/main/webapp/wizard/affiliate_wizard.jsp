@@ -31,13 +31,13 @@
 }
 </style>
 <script type="text/javascript">
-    var plidVal='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231")%>';
+    var plidVal='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement")%>';
     var planMap = {};
     var postRequest="<%=postRequest%>";
     function renderURL() {
 	<%
-		String pName = "customerview_WAR_subscribermanagement5231";
-		long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
+		String pName = "customerview_WAR_subscribermanagement";
+		long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
 		pUsersURL.setParameter("mvcPath", "/360customerview/view.jsp");

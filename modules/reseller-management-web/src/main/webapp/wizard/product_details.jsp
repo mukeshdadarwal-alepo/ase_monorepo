@@ -2,8 +2,8 @@
 <%
 	PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	
-	long renderServicesPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "addcustomerwizard_WAR_subscribermanagementweb");
-	PortletURL renderServices = PortletURLFactoryUtil.create(request ,"addcustomerwizard_WAR_subscribermanagementweb", renderServicesPLID ,PortletRequest.RENDER_PHASE);
+	long renderServicesPLID=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "addcustomerwizard_WAR_subscribermanagement");
+	PortletURL renderServices = PortletURLFactoryUtil.create(request ,"addcustomerwizard_WAR_subscribermanagement", renderServicesPLID ,PortletRequest.RENDER_PHASE);
 	renderServices.setWindowState(LiferayWindowState.POP_UP);
 	renderServices.setParameter("mvcPath", "/addcustomerwizard/serviceoptionslist.jsp");
 	renderServices.setParameter("CMD","serviceoptionslist");
