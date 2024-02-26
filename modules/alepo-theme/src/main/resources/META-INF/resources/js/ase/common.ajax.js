@@ -1080,7 +1080,7 @@ function loadCustomFileds(entityName, recordId, divIdToPopulate){
 	customFieldsURL.setParameter("recId",recordId);
 	customFieldsURL.setWindowState("exclusive");
 	customFieldsURL.setPlid(customFieldPid);
-	customFieldsURL.setPortletId("customfields_WAR_alepoutils5231");
+	customFieldsURL.setPortletId("customfields_WAR_alepoutils");
 	$.ajaxq('ajaxQueue', {
 		mode:'queue',
 		type: "get",
