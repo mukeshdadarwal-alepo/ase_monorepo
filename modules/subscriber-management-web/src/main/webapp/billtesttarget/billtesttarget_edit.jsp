@@ -71,7 +71,7 @@ function checkAll(obj){
 <ul class="tabs ui-tabs">
 
 	<li class="current first"
-		id="_subscriberdetails_WAR_subscribermanagement5231_tabs1ListTabsId">
+		id="_subscriberdetails_WAR_subscribermanagement_tabs1ListTabsId">
 		<span> List </span>
 	</li>
 	<li class="toggle last"><a href="/group/admin/test-bill-view"

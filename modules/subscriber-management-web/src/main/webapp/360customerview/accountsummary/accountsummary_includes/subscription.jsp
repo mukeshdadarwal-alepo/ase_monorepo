@@ -4,6 +4,22 @@
 
 <script type="text/javascript">
 	jQuery(document).ready(function(){
+		$('.subscriptionCard ul.dropdown-menu a').click(function(event) {
+		    event.preventDefault();
+		    // Add your desired functionality here
+		    if($(this).parent().attr('class').indexOf('changeProduct')>-1){
+		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','${changePlanURL}',600,600);
+		    }else if($(this).parent().attr('class').indexOf('changePlanEOP')>-1){
+		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','${ changeEOP_URL}', 600, 600);
+		    }else if($(this).parent().attr('class').indexOf('manualRenewal')>-1){
+		    	modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/manualRenew.jsp&CMD=manualrenew&autoRenew=1', 500, 450);
+		    }else if($(this).parent().attr('class').indexOf('manageServices')>-1){
+		    	return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);
+		    }else if($(this).parent().attr('class').indexOf('purchaseContract')>-1){
+		    	modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />','${ purchaseContractURL}', 600, 600);
+		    }
+		 });
+		
 		$(".bank-block").hide();
 		$(".service-block").hide();			
 		var cls=getSubscribedOfferBlockCls();		
@@ -138,11 +154,37 @@
 	</alepo-core:div>
 </c:if>
 
-<alepo-core:div id="block3" class="card customer360card subscriptionCard">
-	<div class="alepo-card-header generic-text-color">
-		<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
+<alepo-core:div class="card customer360card subscriptionCard" id="block3">
+	<div class="alepo-card-header">
+			<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
+			<liferay-ui:icon-menu direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
+				
+				<c:if test="${cusPojo.subscriber.state ne 'FINALIZED' }">
+					<%if(isShowable("changeProduct")) {%>
+							<liferay-ui:icon  message="NOW" target="_blank" id="changeProduct" cssClass="changeProduct" url="#"/>
+					<%} %>
+				</c:if>
+				<c:if test="${_currentState ne 'EXPIRED' && _currentState ne 'BLOCKED' && _currentState ne 'UNAPPROVED' }">
+					<%if(isShowable("changePlanEOP")) {%>
+							<liferay-ui:icon  message="END_OF_PERIOD" target="_blank" id="changePlanEOP" cssClass="changePlanEOP" url="#"/>
+					<%} %>
+				</c:if>	
+				<c:if test="${not cusPojo.subscriber.isPrepaid  && _currentState ne 'ACTIVE'}">
+							<liferay-ui:icon  message="MANUAL_RENEW" target="_blank" id="manualRenewal" cssClass="manualRenewal" url="#"/>
+				</c:if>
+				<c:if test="${_currentState ne 'FINALIZED' }">
+					<%if(isShowable("manageServices")) {%>
+							<liferay-ui:icon  message="MANAGE_SERVICES" target="_blank" id="manageServicesURL" cssClass="manageServices" url="#"/>
+					<%} %>
+				</c:if>	
+				 <c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex eq 0}">
+				 	<%if(isShowable("purchaseContract")) {%>
+							<liferay-ui:icon  message="PURCHASE_CONTRACT" target="_blank" id="purchaseContractURL" cssClass="purchaseContract" url="#"/>
+					<%} %>
+				 </c:if>	
+			</liferay-ui:icon-menu>
 	</div>
-	<!-- TODO: Add lexicon along with link menu -->
+
 	<div class="alepo-card-body"> 
 		<alepo-core:div dependson="subscription">
 			<alepo-core:div class="row nowrap" dependson="planName" id="block3_planName">

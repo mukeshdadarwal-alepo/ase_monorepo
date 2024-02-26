@@ -1,6 +1,8 @@
 <html>
 	
 	<%@include file="../init.jsp"%>
+	<%@page import="java.text.DecimalFormat"%>
+	
 
 <%! Log logger=LogFactoryUtil.getLog("com.alepo.serviceslist_jsp"); %>
 
@@ -125,7 +127,7 @@
 	String subscriberId = ParamUtil.getString(request, "subscriberId", null);
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex", 0);
 	String subscriptionType = ParamUtil.getString(request, "subscriptionType", "");
-    long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement5231");
+    long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
     Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
     String currencySymbol = constantsMap.get("CurrencySymbol");
     
@@ -152,28 +154,28 @@
 
 	}
 	
-	String pName = "services_WAR_productcatalog5231";
-	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
-	PortletURL externalSystemList = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
+	String pName = "services_WAR_productcatalogweb";
+	long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalogweb");
+	PortletURL externalSystemList = PortletURLFactoryUtil.create(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
 	externalSystemList.setWindowState(LiferayWindowState.POP_UP);
-	setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
+	externalSystemList.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	externalSystemList.setParameter("CMD","externalSystemList");
 	
-	String pCUGName = "cug_WAR_ratingcharging5231";
-	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
-	PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
+	String pCUGName = "cug_WAR_ratingchargingweb";
+	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingchargingweb");
+	PortletURL cugListURL = PortletURLFactoryUtil.create(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
 	cugListURL.setWindowState(LiferayWindowState.POP_UP);
-	cugListURL.setParameter("mvcPath","/ase/cug_action");
+	cugListURL.setParameter("mvcPath","/cug/cug_form.jsp");
 	cugListURL.setParameter("showAddButton","false");
 	
-	String pChannelName = "services_WAR_productcatalog5231";
-	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
-	PortletURL channelListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
+	String pChannelName = "services_WAR_productcatalogweb";
+	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalogweb");
+	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 	channelListURL.setWindowState(LiferayWindowState.POP_UP);
 	channelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	channelListURL.setParameter("CMD","selectchannellist");
 	
-	PortletURL packageListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
+	PortletURL packageListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 	packageListURL.setWindowState(LiferayWindowState.POP_UP);
 	packageListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	packageListURL.setParameter("CMD","channellist");
@@ -183,8 +185,8 @@
 	<script type="text/javascript">
 		function renderURLInv(parameter, serviceOptionIndex, appendCounterId, inventoryTypeIndex)
 		{	
-		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagementweb");
-			String pNameInv = "inventoryrepository_WAR_inventorymanagementweb";
+		<%	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
+			String pNameInv = "inventoryrepository_WAR_inventorymanagement";
 			PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
 			pUsersURL.setWindowState(LiferayWindowState.POP_UP);
 			pUsersURL.setParameter("mvcPath", "/inventoryrepository/inventory_popup.jsp");

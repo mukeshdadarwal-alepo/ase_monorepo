@@ -38,7 +38,7 @@
 
 
 <%
-	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
+	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 	PortletURL showxpiredServices = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	showxpiredServices.setParameter("mvcPath", "/360customerview/view.jsp");
 	showxpiredServices.setParameter("CMD", "ShowExpiredServices"); 
@@ -196,7 +196,7 @@
 			   
 			    <liferay-ui:message key="CHANGE_PRODUCT" /> 
 				<a href="javascript:;;"	class="changeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
-					portletName="customerview_WAR_subscribermanagement5231">
+					portletName="customerview_WAR_subscribermanagement">
      					<liferay-portlet:param name="mvcPath" value="/ase/changeproductnow_action" />
 						<liferay-portlet:param name="subscriberIndex" value="<%=recId%>"/> 
 						<liferay-portlet:param name="productIndex" value="<%=String.valueOf(productIndex) %>"/>
@@ -208,7 +208,7 @@
 		 <%if(subscriber.getState()==SubscriberState.ACTIVE && subscriber.getType()==SubscriberType.CYCLIC){%> 
 				/
 				<a href="javascript:;;" class="endOfPeriod" onClick="modalPopup('<liferay-ui:message key="END_OF_PERIOD" />', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal1 %>" 
-					portletName="customerview_WAR_subscribermanagement5231">
+					portletName="customerview_WAR_subscribermanagement">
 	     				<liferay-portlet:param name="mvcPath" value="/ase/changeproductendofperiod_action" />
 						<liferay-portlet:param name="userIndex" value="<%=recId%>"/>
 						<liferay-portlet:param name="productIndex" value="<%=String.valueOf(productIndex)%>"/>
@@ -232,7 +232,7 @@
 			<%
 				HttpServletRequest httpRequestt = PortalUtil.getHttpServletRequest(renderRequest); 
 				httpRequestt = PortalUtil.getOriginalServletRequest(httpRequestt);
-				String ratePlanPortlet= "cug_WAR_ocsbusinessconfig5231";
+				String ratePlanPortlet= "cug_WAR_ocsbusinessconfig";
 				boolean cugDisplayFlag = false;
 				long ratePlanPLID = PortalUtil.getPlidFromPortletId(themeDisplay.getScopeGroupId(), ratePlanPortlet);
 				PortletURL cugURL = PortletURLFactoryUtil.create(httpRequestt ,ratePlanPortlet, ratePlanPLID ,PortletRequest.RENDER_PHASE);

@@ -146,7 +146,7 @@
 	
 	function getURL(userId, userIndex){
 		<%
-			String pName = "customerview_WAR_subscribermanagement5231";
+			String pName = "customerview_WAR_subscribermanagement";
 			PortletURL pURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 			pURL.setWindowState(WindowState.NORMAL);
 			pURL.setParameter("mvcPath", "/360customerview/view.jsp");
