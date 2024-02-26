@@ -19,8 +19,8 @@
 	Services service=ServicesLocalServiceUtil.getServices((long)serviceIndex);
 	ServiceOptions serviceOption=ServiceOptionsLocalServiceUtil.getServiceOptions((long)serviceOptionIndex);  
 	//
-	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagementweb");
-	String pNameInv = "inventoryrepository_WAR_inventorymanagementweb";
+	long plidValInv = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"inventoryrepository_WAR_inventorymanagement");
+	String pNameInv = "inventoryrepository_WAR_inventorymanagement";
 	PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pNameInv, plidValInv, PortletRequest.RENDER_PHASE);
 	pUsersURL.setWindowState(LiferayWindowState.POP_UP);
 	pUsersURL.setParameter("mvcPath","/inventoryrepository/inventory_popup.jsp");

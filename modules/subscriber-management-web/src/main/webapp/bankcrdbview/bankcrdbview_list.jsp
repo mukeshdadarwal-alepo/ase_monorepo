@@ -16,7 +16,7 @@
     String userIndex = request.getParameter("userIndex");
     String bankName = request.getParameter("bankName");
 
-long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement5231");
+long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 
 Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
 	String opearionsList = configMap.get("HideOpearionEvents");
@@ -45,7 +45,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 
 	function renderURL(userId,userIndex){
 		<%
-		String pName = "customerview_WAR_subscribermanagement5231";
+		String pName = "customerview_WAR_subscribermanagement";
 		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(WindowState.NORMAL);
 		pUsersURL.setParameter("mvcPath", "/360customerview/view.jsp");

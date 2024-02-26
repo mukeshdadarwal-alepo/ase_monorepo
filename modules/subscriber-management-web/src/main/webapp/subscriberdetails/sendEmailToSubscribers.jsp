@@ -13,7 +13,7 @@
 		SysopEmail = confMap.get("SysopEmail");
 	}
 
-	String emailUrlPname = "emailportlet_WAR_subscribermanagementweb";
+	String emailUrlPname = "emailportlet_WAR_subscribermanagement";
 	long emailPlidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,emailUrlPname );
 	PortletURL emailActionUrl = PortletURLFactoryUtil.create(request, emailUrlPname, emailPlidValADD, PortletRequest.ACTION_PHASE);
 	emailActionUrl.setParameter("CMD", "sendemail");	

@@ -126,7 +126,7 @@ function getUser360User(userIndex, userId) {
 	var urledit = Liferay.PortletURL.createRenderURL();
 	urledit.setWindowState("NORMAL");
 	urledit.setPlid(plidVal);
-	urledit.setPortletId('customerview_WAR_subscribermanagement5231');
+	urledit.setPortletId('customerview_WAR_subscribermanagement');
 	urledit.setParameter("CMD", "view");
 	urledit.setPortletMode("view");
 	urledit.setParameter("struts_action", "/ase/customerview_action");

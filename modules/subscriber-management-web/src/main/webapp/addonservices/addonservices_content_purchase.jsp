@@ -144,30 +144,30 @@ Map<String, String> currencyOptionList = ConfUtil.getInstance().getKeyValues("[S
 		<hr/>
 		<br/>
 		<%
-			String pName = "services_WAR_ocsbusinessconfig5231";
-			//long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_ocsbusinessconfig5231");
-			long plidServiceVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_ocsbusinessconfig5231");
+			String pName = "services_WAR_ocsbusinessconfig";
+			//long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_ocsbusinessconfig");
+			long plidServiceVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_ocsbusinessconfig");
 			PortletURL externalSystemList = new PortletURLImpl(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
 			externalSystemList.setWindowState(LiferayWindowState.POP_UP);
 			externalSystemList.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 			externalSystemList.setParameter("CMD","externalSystemList");
 			
-			String pCUGName = "cug_WAR_ratingcharging5231";
-			long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging5231");
+			String pCUGName = "cug_WAR_ratingcharging";
+			long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging");
 			PortletURL cugListURL = new PortletURLImpl(request, pCUGName, plidCUGVal, PortletRequest.RENDER_PHASE);
 			cugListURL.setWindowState(LiferayWindowState.POP_UP);
 			cugListURL.setParameter("mvcPath","/ase/cug_action");
 			cugListURL.setParameter("showAddButton","false");
 			
-			String pChannelName = "services_WAR_productcatalog5231";
-			long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
+			String pChannelName = "services_WAR_productcatalog";
+			long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog");
 			PortletURL channelListURL = new PortletURLImpl(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
 			channelListURL.setWindowState(LiferayWindowState.POP_UP);
 			channelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 			channelListURL.setParameter("CMD","selectchannellist");
 
-			String pChannelNames = "services_WAR_productcatalog5231";
-			long plidchannelsVals=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog5231");
+			String pChannelNames = "services_WAR_productcatalog";
+			long plidchannelsVals=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog");
 			PortletURL getChannelListURL = new PortletURLImpl(request, pChannelNames, plidchannelsVals, PortletRequest.RENDER_PHASE);
 			getChannelListURL.setWindowState(LiferayWindowState.POP_UP);
 			getChannelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");

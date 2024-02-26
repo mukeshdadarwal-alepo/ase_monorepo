@@ -5,7 +5,7 @@
 	actionURL.setParameter("ENTITY", Subscriber.class.getName());
 	actionURL.setParameter("overridePrimaryKeyWith", "subscriberIndex");
 	
-    String pName = "customerview_WAR_subscribermanagementweb"; 
+    String pName = "customerview_WAR_subscribermanagement"; 
     long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
     
 	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
