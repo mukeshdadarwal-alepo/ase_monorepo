@@ -184,6 +184,14 @@
                                     <alepo-core:div class="col-md-6">
                                         <span class="paymentMethod"></span>
                                     </alepo-core:div>
+                                </alepo-core:div>`
+                                <alepo-core:div class="row px-4">
+                                    <alepo-core:div class="col-md-6 pb-2">
+                                        <label for="gracePeriodDays"><liferay-ui:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label>
+                                    </alepo-core:div>
+                                    <alepo-core:div class="col-md-6">
+                                        <span class="gracePeriodDays"></span>
+                                    </alepo-core:div>
                                 </alepo-core:div>
                                 <alepo-core:div class="row px-4">
                                     <alepo-core:div class="col-md-6 pb-2">
