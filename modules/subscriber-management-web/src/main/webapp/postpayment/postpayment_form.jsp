@@ -268,7 +268,7 @@
 						}
 				<%	} %>
 				<%	if (isAgingFeatureEnabled) {	%>
-						oTablePaymetAllocation-table.draw(true);
+						oTablePaymetAllocation.draw(true);
 				<%	}	%>
 				}
 				else

@@ -26,7 +26,7 @@
 				else
 				{
 					$("#alepo-unpaidinvoice-list").hide();
-					$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() 
+					$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 					{
 						var invoiceAmount = parseFloat('0');
 						$(this).find(':input.allocatedAmount').val(invoiceAmount.toFixed(2));
