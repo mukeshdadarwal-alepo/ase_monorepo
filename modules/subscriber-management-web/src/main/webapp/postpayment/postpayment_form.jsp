@@ -241,7 +241,7 @@
 					var sendEmail = '<a href="#" style="float:right;" onclick="send_Email('+ data.additional.paymentNumber +',this)"><liferay-ui:message key="SEND_EMAIL" /></a>';
 					transactionTypeChange();
 					clearAndHidePromotionDiv();
-					$('#alepo-postpayments-fm').parent().before('<span class="response portlet-msg-success"> '+ message + sendEmail+ '</span>');
+					showSuccessAlert('alepo-postpayments-fm', message + sendEmail, 10000);
 					if(typeof data.additional.paymentPromotionType !== 'undefined')
 					{
 						var paymentPromotionType = data.additional.paymentPromotionType;
