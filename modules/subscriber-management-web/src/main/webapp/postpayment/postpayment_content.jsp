@@ -9,7 +9,7 @@
 %>
 
 <script type="text/javascript">
-	var oTablePaymetAllocation-table;
+	var oTablePaymetAllocation;
 	var invTypeWindow;
 	var unPaidInvoiceRowCount = 0;
 	
@@ -49,7 +49,7 @@
 		});
 		
 		function onSuccessExecute(data){
-			oTablePaymetAllocation-table.draw(true);
+			oTablePaymetAllocation.draw(true);
 			if(unPaidInvoiceRowCount > 0)
 			{
 				$("#alepo-unpaidinvoice-list").show();
