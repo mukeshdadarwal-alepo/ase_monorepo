@@ -7,9 +7,9 @@
 
 <script type="text/javascript">
 	function setUser( userIndex, userName )
-	{	
-		parent.window[0].jQuery("#affiliateName").val(userName);
-		closePopup('affiliateListPopup');	
+	{
+	    parent.document.getElementById('affiliateName').value =userName;
+		$('.cancel-button-userpopu').click();
 	}
 </script>
 

@@ -31,16 +31,16 @@
 
 	function setUser( userIndex, userName, paymentresponsible)
 	{
-		$("[name=mbrUserIndex]").val(userIndex);
-		$("[name=mbrUserName]").val(userName);
+	    parent.document.getElementByName('mbrUserIndex').value =userIndex;
+        parent.document.getElementByName('mbrUserName').value =userName;
 		if(paymentresponsible==0 && <%=customerHierarchyControlValue%> == "1") {
-			$("#paymentResponsible").attr('checked', true);
-			$("#paymentResponsible").attr('disabled', true);
-			$("[name=paymentResponsible]").val('true');
+			 parent.$("#paymentResponsible").prop('checked', true);
+			 parent.$("#paymentResponsible").prop('disabled', true);
+			 parent.$("[name=paymentResponsible]").val('true');
 		} else {
-			$("#paymentResponsible").attr('checked', false);
-			$("#paymentResponsible").attr('disabled', false);
-			$("[name=paymentResponsible]").val('false');
+			 parent.$("#paymentResponsible").prop('checked', false);
+			 parent.$("#paymentResponsible").prop('disabled', false);
+			 parent.$("[name=paymentResponsible]").val('false');
 		}
 		$('.cancel-button-userpopu').click();	
 	}

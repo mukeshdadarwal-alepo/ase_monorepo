@@ -44,7 +44,7 @@
 
 /***************************/
 .simple-tags {
-	border: 1px solid #1e87f0;
+	border: 2px solid var(--form-border-inactive) !important;
 	box-sizing: border-box;
 	display: -webkit-box;
 	display: flex;

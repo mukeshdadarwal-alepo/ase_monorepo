@@ -1,8 +1,5 @@
 var previousrequest;
 $(document).ready(function() {
-	$("#subscriptionTypeSelect").chosen({
-		rtl : true
-	});
 	$("#productName").change(function() {
 		$('.productDescription').html('');
 		var productName=$("#productName").val();
@@ -48,9 +45,9 @@ function callServiceList() {
 	}
 	if (productName != "" && productName != undefined) {
 		$('.productDescription').html(planMap[productName]);
-			$.blockUI({
-				message : "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>"
-			});
+		$.blockUI({
+			message : "<h2><img src='/o/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>"
+		});
 		$("#avptreepane").html($("#loadingdivcontent").html());
 		// call ajax to populate services...
 		if (previousrequest != null) {
@@ -91,4 +88,6 @@ function callServiceList() {
 	} else {
 		$("#ServiceViewer").html("");
 	}
+		$('.tab-content').removeAttr('style');
+        $('.tab-content').attr('style', 'height: auto');
 }
