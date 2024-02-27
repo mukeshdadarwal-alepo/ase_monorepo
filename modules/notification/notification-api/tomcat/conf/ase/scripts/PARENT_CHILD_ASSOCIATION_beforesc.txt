@@ -1,0 +1,99 @@
+import org.apache.commons.lang.StringUtils;	
+import java.util.*;
+import com.alepo.notification.processors.vo.*;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
+import com.liferay.portal.kernel.log.*;
+import com.liferay.portal.kernel.dao.orm.*;
+import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.liferay.portal.kernel.util.*;
+
+	Long subscriberIndex = null;
+	
+
+	List<String> eventList = new ArrayList<String>();
+	eventList.add("PARENT_LINKED_CHILD_PUSH");
+	eventList.add("CHILD_LINKED_PUSH");
+   eventList.add("PARENT_LINKED_CHILD_INAPP");
+
+	DataItem[] dataItems = request.getDataItems();
+	List<DataItem> dataItemsList = new ArrayList<DataItem>();
+	try {
+    	DataItem item = request.containsItem("mbrUserIndex");
+        if (item != null) {
+            String subIndex = item.getValue();
+            subscriberIndex = Long.parseLong(subIndex);
+        }
+      
+        for (DataItem dataItem : dataItems) {
+              logger.info(dataItem);
+              if ("firstname".equalsIgnoreCase(dataItem.getKey())) {
+                  dataItemsList.add(new DataItem("CHILDFIRSTNAME", dataItem.getValue()));
+				  resultMap.put("CHILDFIRSTNAME", dataItem.getValue());
+              } else if ("lastname".equalsIgnoreCase(dataItem.getKey())) {
+                  dataItemsList.add(new DataItem("CHILDLASTNAME", dataItem.getValue()));
+				  resultMap.put("CHILDLASTNAME", dataItem.getValue());
+              } else if ("subscriberId".equalsIgnoreCase(dataItem.getKey())) {
+                  dataItemsList.add(new DataItem("CHILDSUBSCRIBERID", dataItem.getValue()));
+				  resultMap.put("CHILDSUBSCRIBERID", dataItem.getValue());
+              }
+        }
+            
+        logger.info("Parent Subscriber Index  " + subscriberIndex);
+        if (subscriberIndex != null && subscriberIndex != 0L) {
+            SubscriberDetail subscriber = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
+            Subscriber user = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+             
+			String email = subscriber.getEmail();
+            if (StringUtils.isNotBlank(email))
+            {
+			  eventList.add("PARENT_LINKED_CHILD_EMAIL");
+			  dataItemsList.add(new DataItem("PARENTEMAIL", email));
+            }
+
+
+            String mobile = subscriber.getMobile();
+            if (StringUtils.isNotBlank(mobile))
+            {
+              eventList.add("PARENT_LINKED_CHILD_SMS");
+			  dataItemsList.add(new DataItem("PARENTMOBILE", mobile));
+            }
+          
+            DataItem emailItem = request.containsItem("email");
+            if (emailItem != null) {
+              eventList.add("CHILD_LINKED_EMAIL");
+			  dataItemsList.add(new DataItem("CHILDEMAIL", emailItem.getValue()));
+            }
+          
+            DataItem mobileItem = request.containsItem("mobile");
+            if (mobileItem != null) {
+              eventList.add("CHILD_LINKED_SMS");
+			  dataItemsList.add(new DataItem("CHILDMOBILE", mobileItem.getValue()));
+            }
+          
+            dataItemsList.add(new DataItem("PARENTFIRSTNAME", subscriber.getFirstName()));
+			resultMap.put("PARENTFIRSTNAME", subscriber.getFirstName());
+            dataItemsList.add(new DataItem("PARENTLASTNAME", subscriber.getLastName()));
+			resultMap.put("PARENTLASTNAME",subscriber.getLastName());
+            dataItemsList.add(new DataItem("PARENTSUBSCRIBERID", user.getSubscriberId()));
+			resultMap.put("PARENTSUBSCRIBERID", user.getSubscriberId());
+              
+            for (String eventName : eventList) {
+              logger.info("Triggering event : " + eventName);
+              request.setEventName(eventName);
+              request.setSync(true);
+              request.setDataItems(dataItemsList.toArray(new DataItem[dataItemsList.size()]));
+              TriggerRequest[] requestArr = new TriggerRequest[1];
+              requestArr[0] = request;
+              TriggerResponse[] respArray = NotificationServiceUtil.trigger(requestArr);
+              if (respArray != null && respArray.length > 0)
+			  {
+                  resultMap.put(eventName, "" + respArray[0].getStatusCode());
+              }
+            }
+        }
+      } catch (Exception e) {
+        logger.error(e);
+      }
