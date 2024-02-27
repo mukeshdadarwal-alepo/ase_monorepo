@@ -81,9 +81,7 @@
 			var regExp = new RegExp("<%= passwordPattern %>");
 			var validPassword = regExp.test(passwordField);
 			if (!(validPassword)) {
-				$('#passwordAlert')
-						.html(
-								'<div class="response portlet-msg-error">The password must be of minimum 8 characters and it should consists of at least three of Uppercase Letters or Lowercase Letters, Special Characters and/or Numerals</div>');
+				showErrorAlert('releaseId', 'The password must be of minimum 8 characters and it should consists of at least three of Uppercase Letters or Lowercase Letters, Special Characters and/or Numerals');
 				$("#passwordId").val("");
 				$("#confirmPasswordId").val("");
 				return false;
