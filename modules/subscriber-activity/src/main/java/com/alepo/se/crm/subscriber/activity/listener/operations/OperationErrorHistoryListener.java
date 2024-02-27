@@ -4,6 +4,7 @@
 package com.alepo.se.crm.subscriber.activity.listener.operations;
 
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsErrorHistoryUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
@@ -43,7 +44,6 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(OperationErrorHistoryListener.class);
     private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
-
     @Reference
     private DelegateHandlerService _delegateHandlerService;
 
@@ -55,6 +55,8 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
         logger.debug("OperationErrorHistoryListener.activate()");
         _delegateHandlerService.registerPostListener(this);
     }
+
+
     /*
      * (non-Javadoc)
      * 
@@ -69,7 +71,8 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
         if (response != null && response.getStatusCode() != null && response.getStatusCode() != 0)
         {
             String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
-            SubscriberOperationsErrorHistoryUtil errorHistoryThread = new SubscriberOperationsErrorHistoryUtil(ctx, response, requestId);
+            SubscriberOperationsErrorHistoryUtil errorHistoryThread = new SubscriberOperationsErrorHistoryUtil(ctx, response, requestId,
+                    UserObjectThreadLocal.getObject());
             executor.execute(errorHistoryThread);
         }
     }
@@ -89,6 +92,7 @@ public class OperationErrorHistoryListener implements DelegatePostOperationListe
 
         /** The integer. */
         private final AtomicInteger integer = new AtomicInteger(1);
+
 
         @Override
         public Thread newThread(Runnable runnable)
