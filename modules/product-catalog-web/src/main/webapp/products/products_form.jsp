@@ -279,13 +279,13 @@
 							</alepo-core:div>
 						</alepo-core:div>	
 						<alepo-core:div dependson="autoApprove" class="col-sm-12 pb-2">
-								<alepo-core:div class="row pt-4">
+								<alepo-core:div class="row pt-2">
 									<alepo-core:check  id="autoApprove" dependson="autoApprove" checked="${autoregAccounts.autoApprove eq true}" name="autoApprove" /><label><alepo-core:message key="PRODUCTS_AUTO_APPROVE" /></label>
 								</alepo-core:div>
 						</alepo-core:div>
 						
 						<alepo-core:div dependson="active" class="col-sm-12 pb-2">
-						   	<alepo-core:div class="row pt-4">
+						   	<alepo-core:div class="row pt-2">
 					   	<% if (mode.equals("form") || mode.equals("360")) { %>
 					    		<alepo-core:check name="active" checked="true"/>
 					    <% } else { %>
@@ -305,7 +305,7 @@
 			<alepo-core:div class="col-md-7 pb-2">
 				<fieldset>
 					<legend><alepo-core:message key="PURCHASE_AVAILABILITY_OPTION" /></legend>
-					<alepo-core:div class="row px-2">
+					<alepo-core:div class="row px-4">
 				<%	if(autoregAccounts.getStartDate() != null) {
 						sd = AjaxHelper.formatDate(autoregAccounts.getStartDate());
 					}
@@ -352,8 +352,8 @@
 					</alepo-core:div>
 					<br />
 					  <alepo-core:div id="alepo-products-fm-lowerpart" >
-					<alepo-core:div class="taglib-search-iterator row px-2"  >
-						<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="taglib-search-iterator row px-4 pb-2"  >
+						<alepo-core:div class="col-md-12 pb-4">
 							<alepo-core:div dependson="productLocation" class="row">
 								<label><alepo-core:message key="ALLOWED_LOCATIONS" dependson="productLocation"/></label>
 							</alepo-core:div>
@@ -384,7 +384,7 @@
 							</alepo-core:div>
 						<%	}	%>
 						</alepo-core:div>
-						<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="col-md-12 pb-4">
 							<alepo-core:div dependson="productAffiliates" class="row">
 								<label><alepo-core:message key="ALLOWED_AFFILIATES"/></label>
 							</alepo-core:div>
@@ -419,7 +419,7 @@
 								</alepo-core:div>
 						<%	} %>			
 						</alepo-core:div>
-						<alepo-core:div dependson="allowedRoles" class="col-md-6 pb-2">
+						<alepo-core:div dependson="allowedRoles" class="col-md-12 pb-4">
 							<alepo-core:div class="row">
 								<label><liferay-ui:message key="ALLOWED_ROLES" /></label>
 							</alepo-core:div>
@@ -437,7 +437,7 @@
 								</alepo-core:select>
 							</alepo-core:div>
 						</alepo-core:div>
-						<alepo-core:div dependson="tagToken" class="col-md-6 pb-2">
+						<alepo-core:div dependson="tagToken" class="col-md-12 pb-4">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="PLAN_TAG" dependson="tagToken"/></label>
 							</alepo-core:div>
