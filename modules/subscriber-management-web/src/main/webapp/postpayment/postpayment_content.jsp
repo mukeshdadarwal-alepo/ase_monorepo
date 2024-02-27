@@ -70,10 +70,6 @@
 		table.a.total,
 		table.a.UnpaidAmount,
 		textBox"
-	searchColumns="table.a.BillIndex,
-		table.a.total,
-		table.a.UnpaidAmount,
-		textBox"
 	queryId="BILLSALLOCATION.LIST" 
 	languageKeyPrefix="OVERRIDE_AUTOMATIC_ALLOCATION" 
 	entityClass="<%= Bills.class.getName()%>"
