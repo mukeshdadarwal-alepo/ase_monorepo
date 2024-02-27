@@ -9,13 +9,16 @@ import com.alepo.se.administrator.service.OperationsErrorHistoryLocalServiceUtil
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Date;
 
@@ -33,8 +36,13 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
 
     /** The logger_. */
     private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsErrorHistoryUtil.class);
-    DelegateContext ctx = new DelegateContext();
-    DelegateResponse response = new DelegateResponse();
+    private DelegateContext ctx = new DelegateContext();
+    private DelegateResponse response = new DelegateResponse();
+    private UserThreadObject userThreadObject;
+    //
+    private String subscriberIndex;
+    private String subscriberId;
+    private String requestId;
 
 
     public SubscriberOperationsErrorHistoryUtil()
@@ -42,16 +50,18 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
     }
 
 
-    public SubscriberOperationsErrorHistoryUtil(DelegateContext context, DelegateResponse response, String requestId)
+    public SubscriberOperationsErrorHistoryUtil(DelegateContext context, DelegateResponse response, String requestId,
+            UserThreadObject userThreadObject)
     {
         this.ctx = context;
         this.response = response;
-        String subscriberIndex = context.getStringValue("subscriberIndex");
-        String subscriberId = context.getStringValue("subscriberId");
-        MDC.put("subscriberIndex", subscriberIndex);
-        MDC.put("subscriberId", subscriberId);
-        MDC.put("RequestId", requestId);
-        MDC.put("instanceId", Subsystem.INSTANCE_ID);
+        this.userThreadObject = userThreadObject;
+        String subscriberIndex = GetterUtil.getString(ctx.getStringValue("subscriberIndex"), StringPool.BLANK);
+        String subscriberId = GetterUtil.getString(ctx.getStringValue("subscriberId"), StringPool.BLANK);
+        this.subscriberIndex = subscriberIndex;
+        this.subscriberId = subscriberId;
+        this.requestId = requestId;
+        this.userThreadObject = userThreadObject;
     }
 
 
@@ -112,9 +122,9 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
                     ctx.setValue("transactionId", transactionID);
                 }
                 operationsErrorHistory.setTransactionID(transactionID);
-                logger_.debug("operationsErrorHistory : " + operationsErrorHistory);
                 operationsErrorHistory.setInstanceId(UIHelper.getNonNullStringValue(MDC.get("instanceId")));
                 OperationsErrorHistoryLocalServiceUtil.addOperationsErrorHistory(operationsErrorHistory);
+                logger_.debug("operationsErrorHistory : " + operationsErrorHistory);
             }
             catch (Exception e)
             {
@@ -147,14 +157,16 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
     @Override
     public void run()
     {
-        try
+        OperationsEvent operationsEvent = ctx.getOperationEvent();
+        if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
         {
+            MDC.put("subscriberIndex", subscriberIndex);
+            MDC.put("subscriberId", subscriberId);
+            MDC.put("RequestId", requestId);
+            MDC.put("instanceId", Subsystem.INSTANCE_ID);
+            UserObjectThreadLocal.setObject(this.userThreadObject);
             // find out if we have to write operation history...
             writeErrorHistory(ctx, response);
-        }
-        catch (Exception ex)
-        {
-            logger_.error("Failed to write operation history ::" + ex.getMessage());
         }
     }
 }

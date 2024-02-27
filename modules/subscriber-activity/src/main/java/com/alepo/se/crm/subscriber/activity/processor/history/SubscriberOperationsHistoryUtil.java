@@ -13,12 +13,12 @@ import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
+import com.alepo.se.utils.PipelineOperationsConstants;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.pojo.Subsystem;
@@ -27,11 +27,9 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
@@ -49,6 +47,9 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
+
 
 // TODO: Auto-generated Javadoc
 /**
@@ -61,8 +62,12 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     /** The logger_. */
     private static Log logger_ = LogFactoryUtil.getLog(SubscriberOperationsHistoryUtil.class);
     private static Set<String> invoiceOperationCodes = new TreeSet<>(String.CASE_INSENSITIVE_ORDER);
-    DelegateContext ctx = new DelegateContext();
-    DelegateResponse delegateResponse = new DelegateResponse();
+    private DelegateContext ctx = new DelegateContext();
+    private UserThreadObject userThreadObject;
+    //
+    private String subscriberIndex;
+    private String subscriberId;
+    private String requestId;
 
 
     public SubscriberOperationsHistoryUtil()
@@ -70,16 +75,13 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     }
 
 
-    public SubscriberOperationsHistoryUtil(DelegateContext context, DelegateResponse delegateResponse, String requestId)
+    public SubscriberOperationsHistoryUtil(DelegateContext context, DelegateResponse delegateResponse, String requestId,
+            UserThreadObject userThreadObject)
     {
         this.ctx = context;
-        this.delegateResponse = delegateResponse;
-        String subscriberIndex = context.getStringValue("subscriberIndex");
-        String subscriberId = context.getStringValue("subscriberId");
-        MDC.put("subscriberIndex", subscriberIndex);
-        MDC.put("subscriberId", subscriberId);
-        MDC.put("RequestId", requestId);
-        MDC.put("instanceId", Subsystem.INSTANCE_ID);
+        this.userThreadObject = userThreadObject;
+        subscriberIndex = context.getStringValue("subscriberIndex");
+        subscriberId = context.getStringValue("subscriberId");
     }
 
 
@@ -89,6 +91,11 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         OperationsEvent operationsEvent = ctx.getOperationEvent();
         if (operationsEvent != null && operationsEvent.isOperationHistorySupported())
         {
+            MDC.put("subscriberIndex", subscriberIndex);
+            MDC.put("subscriberId", subscriberId);
+            MDC.put("RequestId", requestId);
+            MDC.put("instanceId", Subsystem.INSTANCE_ID);
+            UserObjectThreadLocal.setObject(this.userThreadObject);
             SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
         }
     }
@@ -114,10 +121,11 @@ public class SubscriberOperationsHistoryUtil implements Runnable
      * @param ctx the ctx
      * @return the delegate response
      */
+    @SuppressWarnings("unchecked")
     public static DelegateResponse writeOperationsHistory(String operation, OperationsEvent operationsEvent, DelegateContext ctx)
     {
-        //TODO :  Add operations in PipelineOperationsConstants invoiceOperationCodes.addAll(Arrays.asList(PipelineOperationsConstants.GENERATEINVOICE, PipelineOperationsConstants.CANCELINVOICE,
-        //        PipelineOperationsConstants.REGENERATEINVOICE));
+        invoiceOperationCodes.addAll(Arrays.asList(PipelineOperationsConstants.GENERATEINVOICE, PipelineOperationsConstants.CANCELINVOICE,
+                PipelineOperationsConstants.REGENERATEINVOICE));
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         String subscriberId = StringPool.BLANK;
@@ -473,6 +481,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
      * @return true, if is adds the delete
      * @throws Exception the exception
      */
+    @SuppressWarnings({"unused", "unchecked"})
     private static boolean isAddDelete(DelegateContext ctx, OperationsEvent operationsEvent) throws Exception
     {
         OperationsHistory operationsHistory = OperationsHistoryLocalServiceUtil.createOperationsHistory(0L);
@@ -583,6 +592,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     }
 
 
+    @SuppressWarnings("unchecked")
     private static String logModifiedAttribute(DelegateContext ctx, OperationsEvent operationsEvent, Object oldObject, boolean b)
     {
         StringBuilder buff = new StringBuilder();
@@ -621,6 +631,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
      * @param isNewObject the is new object
      * @return the string
      */
+    @SuppressWarnings("unchecked")
     private static String logObjectInfo(DelegateContext ctx, OperationsEvent operationsEvent, Object objectToLog, boolean isNewObject)
     {
         StringBuilder buff = new StringBuilder();
@@ -750,7 +761,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         String fieldsUpdated = StringPool.BLANK;
         if (StringUtils.isNotEmpty(operationsEvent.getFieldsUpdated().trim()))
         {
-            fieldsUpdated = operationsEvent.getFieldsUpdated().trim().toUpperCase(new ThemeDisplay().getLocale().getDefault());
+            fieldsUpdated = operationsEvent.getFieldsUpdated().trim().toUpperCase(UserObjectThreadLocal.getObject().getUserLocale().getDefault());
             if (!fieldsUpdated.endsWith(",") && (objectToLog != null && !StringUtils.isEmpty(String.valueOf(objectToLog))))
             {
                 fieldsUpdated += ",";

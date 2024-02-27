@@ -7,6 +7,7 @@ import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperatio
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.utils.PipelineOperationsConstants;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -36,6 +37,7 @@ public class SubscriberTagThread extends Thread
     private static final Log logger = LogFactoryUtil.getLog(SubscriberTagThread.class);
     private AtomicInteger subscribersUpdated = new AtomicInteger(0);
     DelegateContext context;
+
 
     public SubscriberTagThread(String tag, long startIndex, long endIndex, DelegateContext context)
     {
@@ -87,7 +89,8 @@ public class SubscriberTagThread extends Thread
         String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
         DelegateResponse response = DelegateResponse.createResponse();
         response.setStatusKey(PipelineOperationsConstants.DELETESUBSCRIBERTAGS, SubscriberActivityErrorKeys.KEY_SUCCESS);
-        SubscriberOperationsHistoryUtil historyThread = new SubscriberOperationsHistoryUtil(context, response, requestId);
+        SubscriberOperationsHistoryUtil historyThread = new SubscriberOperationsHistoryUtil(context, response, requestId,
+                UserObjectThreadLocal.getObject());
         // Intentionally calling run method, no thread spwaning required.
         historyThread.run();
     }

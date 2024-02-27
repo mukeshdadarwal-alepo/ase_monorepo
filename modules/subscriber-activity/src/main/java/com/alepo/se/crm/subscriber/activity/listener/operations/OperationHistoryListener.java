@@ -4,6 +4,7 @@
 package com.alepo.se.crm.subscriber.activity.listener.operations;
 
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateHandlerService;
@@ -42,8 +43,7 @@ public class OperationHistoryListener implements DelegatePostOperationListener
 
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(OperationHistoryListener.class);
-    private static ExecutorService executor = Executors.newFixedThreadPool(5,new AsyncThreadFactory());
-    
+    private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
     @Reference
     private DelegateHandlerService _delegateHandlerService;
 
@@ -55,6 +55,7 @@ public class OperationHistoryListener implements DelegatePostOperationListener
         logger.debug("OperationHistoryListener.activate()");
         _delegateHandlerService.registerPostListener(this);
     }
+
 
     /*
      * (non-Javadoc)
@@ -70,7 +71,8 @@ public class OperationHistoryListener implements DelegatePostOperationListener
         if (response.getStatusCode() == 0)
         {
             String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
-            SubscriberOperationsHistoryUtil historyThread = new SubscriberOperationsHistoryUtil(ctx, response, requestId);
+            SubscriberOperationsHistoryUtil historyThread = new SubscriberOperationsHistoryUtil(ctx, response, requestId,
+                    UserObjectThreadLocal.getObject());
             executor.execute(historyThread);
         }
     }
@@ -90,6 +92,7 @@ public class OperationHistoryListener implements DelegatePostOperationListener
 
         /** The integer. */
         private final AtomicInteger integer = new AtomicInteger(1);
+
 
         @Override
         public Thread newThread(Runnable runnable)
