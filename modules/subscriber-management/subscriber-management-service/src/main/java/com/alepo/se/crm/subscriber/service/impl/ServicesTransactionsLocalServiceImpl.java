@@ -2726,6 +2726,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         }
         serviceTransaction.setDeposit(depositFee);
         serviceTransaction.setDepositWaiverAmount(waiverAmount);
+        updateServicesTransactions(serviceTransaction);
     }
 
 
@@ -2762,6 +2763,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_SETUP_FEE);
         }
         serviceTransaction.setSetupFeeWaiverAmount(setupFeeWaiverAmount);
+        updateServicesTransactions(serviceTransaction);
     }
 
 
