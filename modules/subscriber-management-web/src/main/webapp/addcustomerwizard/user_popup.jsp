@@ -31,8 +31,8 @@
 
 	function setUser( userIndex, userName, paymentresponsible)
 	{
-	    parent.document.getElementByName('mbrUserIndex').value =userIndex;
-        parent.document.getElementByName('mbrUserName').value =userName;
+	    parent.document.getElementById('mbrUserIndex').value =userIndex;
+        parent.document.getElementById('mbrUserName').value =userName;
 		if(paymentresponsible==0 && <%=customerHierarchyControlValue%> == "1") {
 			 parent.$("#paymentResponsible").prop('checked', true);
 			 parent.$("#paymentResponsible").prop('disabled', true);
@@ -42,7 +42,7 @@
 			 parent.$("#paymentResponsible").prop('disabled', false);
 			 parent.$("[name=paymentResponsible]").val('false');
 		}
-		$('.cancel-button-userpopu').click();	
+		$('.cancel-button-userpopup').click();
 	}
 	function pushAffiliateIndex(searchFormId,aoData)
 	{
@@ -78,7 +78,7 @@
 	sortedColumnIndex="1"
 	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="1"> 
-       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + row['userId'] + "</a>"; 
+       return "<a href=\"javascript:;;\" onclick=\"setUser(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\',\'" + row['paymentresponsible'] +"\');\">" + row['userId'] + "</a>";
     </fnrender>	
     <fnrender columnIndex="4">
      return  row['firstName'] + " " + row['lastName'];
