@@ -1,4 +1,4 @@
-import com.alepo.delegate.service.facade.GenerateRenewServiceRecords;
+import com.alepo.se.crm.subscriber.activity.service.facade.GenerateRenewServiceRecords;
 
 try
 {

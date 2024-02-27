@@ -1,0 +1,12 @@
+import com.alepo.se.crm.subscriber.activity.service.facade.PostSwitchPlanRequests;
+try
+{
+  PostSwitchPlanRequests switchPlanInstance =PostSwitchPlanRequests.getInstance("FFM");
+  switchPlanInstance.postRequests("GETUSERSFORSWITCHPLAN.LIST",50,"switchPlanEOP");
+  resultMap.put("returnCode","102");
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+  resultMap.put("returnCode","100");
+}

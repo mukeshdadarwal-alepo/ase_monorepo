@@ -1,0 +1,13 @@
+import com.alepo.se.crm.subscriber.activity.service.facade.UpdatePostpaidSubscriberServices;
+
+		try
+        {
+            UpdatePostpaidSubscriberServices updateServices = UpdatePostpaidSubscriberServices.getInstance(false, 999);
+            updateServices.processSubscriberRecords("ACTIVEPOSTPAIDSUBSCRIBERS.LIST");
+          	resultMap.put("returnCode", "102");
+        }
+        catch (Exception e)
+        {
+            resultMap.put("returnCode", "100");  
+            logger.debug(e);
+        }

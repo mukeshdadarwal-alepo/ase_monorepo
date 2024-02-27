@@ -1,0 +1,12 @@
+import com.alepo.se.crm.subscriber.activity.processor.AutoTopUpProcessor;
+try
+{
+  AutoTopUpProcessor autoTopUpProcessor =AutoTopUpProcessor.getInstance();
+    autoTopUpProcessor.autoTopUp(0);
+    resultMap.put("returnCode","102");
+}
+catch (Exception e)
+{
+  logger.error(e.getMessage());
+  resultMap.put("returnCode","100");
+}
