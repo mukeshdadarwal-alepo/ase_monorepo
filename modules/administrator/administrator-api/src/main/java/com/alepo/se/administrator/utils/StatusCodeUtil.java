@@ -161,7 +161,14 @@ public class StatusCodeUtil implements StatusCodeService
         statusMessage = getOperationMessage(locale, languageKey, statusKey, operationStatusKey);
         if (args != null)
         {
-            statusMessage = replaceArguments(statusMessage, args);
+            if (statusKey.equalsIgnoreCase(statusMessage) && args.length > 0 && StringUtils.isNotEmpty(args[0]))
+            {
+                statusMessage = args[0];
+            }
+            else
+            {
+                statusMessage = replaceArguments(statusMessage, args);
+            }
         }
         return statusMessage;
     }
