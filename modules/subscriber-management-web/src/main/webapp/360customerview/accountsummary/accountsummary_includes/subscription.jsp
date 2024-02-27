@@ -98,6 +98,7 @@
 <alepo-core:div class="card customer360card contractCard" id="block5">
 		<div class="alepo-card-header">
 				<h4 ><liferay-ui:message key="CONTRACT"/> </h4>	
+				<div id="contractmenu" class="onclick-Menu" >
 				<liferay-ui:icon-menu id="contractmenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
 					<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
 						<%if(isShowable("terminateContract")) {%>
@@ -105,12 +106,13 @@
 						<%} %>
 					</c:if>
 					<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
-<%-- 						<%if(isShowable("updateContract")) {%> --%>
-<!-- 								<liferay-ui:icon  message="UPDATE_CONTRACT" target="_blank" id="updateContract" cssClass="updateContract" url="#"/> -->
-<%-- 						<%} %> --%>
+						<%if(isShowable("updateContract")) {%>
+								<liferay-ui:icon  message="UPDATE_CONTRACT" target="_blank" id="updateContract" cssClass="updateContract" url="#"/>
+						<%} %>
 					</c:if>
 					
 				</liferay-ui:icon-menu>
+				</div>
 		</div>
 
 		<div class="alepo-block">
@@ -155,6 +157,7 @@
 <alepo-core:div class="card customer360card subscriptionCard" id="block3">
 	<div class="alepo-card-header">
 			<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
+			<div id="subscriptionmenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu id="subscriptionmenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
 				
 				<c:if test="${cusPojo.subscriber.state ne 'FINALIZED' }">
@@ -181,6 +184,7 @@
 					<%} %>
 				 </c:if>	
 			</liferay-ui:icon-menu>
+			</div>
 	</div>
 
 	<div class="alepo-card-body"> 
