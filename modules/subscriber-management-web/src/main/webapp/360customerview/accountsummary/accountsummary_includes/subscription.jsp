@@ -19,7 +19,15 @@
 		    	modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />','${ purchaseContractURL}', 600, 600);
 		    }
 		 });
-		
+		$('.contractCard ul.dropdown-menu a').click(function(event) {
+		    event.preventDefault();
+		    // Add your desired functionality here
+		    if($(this).parent().attr('class').indexOf('terminateContract')>-1){
+		    	modalPopup('<liferay-ui:message key="TERMINATE_CONTRACT" />','${terminateContractURL}',600,800);
+		    }else if($(this).parent().attr('class').indexOf('updateContract')>-1){
+		    	modalPopup('<liferay-ui:message key="UPDATE_CONTRACT" />',' ', 600, 600);
+		    }
+		 });
 		$(".bank-block").hide();
 		$(".service-block").hide();			
 		var cls=getSubscribedOfferBlockCls();		
@@ -86,35 +94,27 @@
 		
 </script>
 <c:if test="${cusPojo.subscriber.contractIndex ne 0}">
-	<alepo-core:div id="block5">
-		<table style="width:100%" class="header-style">
-			<tr>
-				<td align="left">
-					<h4 >&nbsp;<liferay-ui:message key="CONTRACT"/></h4>
-				</td>
-				<td>
-					<alepo-core:div tabindex="0" class="onclick-dropdown">
-						<div id="contractmenu" class="onclick-Menu" ></div> 
-						<alepo-core:ul class="onclick-dropdown-content">
-							<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
-								<alepo-core:li class="menu-link" dependson="terminateContract">
-									<a href="javascript: void(0);" style="color:#0080C0" class="terminateContract" id="terminateContract" onClick="modalPopup('<liferay-ui:message key="TERMINATE_CONTRACT" />', '${terminateContractURL}');  return false;">
-										<liferay-ui:message key="TERMINATE_CONTRACT" /> 
-									</a>
-								</alepo-core:li>
-							</c:if>
-							<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
-								<alepo-core:li class="menu-link" dependson="updateContract" style="display:none;">
-									<a href="javascript: void(0);" style="color:#0080C0" class="updateContract" onClick="modalPopup('<liferay-ui:message key="UPDATE_CONTRACT" />', '');  return false;">
-										<liferay-ui:message key="UPDATE_CONTRACT" /> 
-									</a>
-								</alepo-core:li>
-							</c:if>
-						</alepo-core:ul>
-					</alepo-core:div>
-				</td>
-			</tr>
-		</table>
+
+<alepo-core:div class="card customer360card contractCard" id="block5">
+		<div class="alepo-card-header">
+				<h4 ><liferay-ui:message key="CONTRACT"/> </h4>	
+				<div id="contractmenu" class="onclick-Menu" >
+				<liferay-ui:icon-menu id="contractmenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
+					<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
+						<%if(isShowable("terminateContract")) {%>
+								<liferay-ui:icon  message="TERMINATE_CONTRACT" target="_blank" id="terminateContract" cssClass="terminateContract" url="#"/>
+						<%} %>
+					</c:if>
+					<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
+						<%if(isShowable("updateContract")) {%>
+								<liferay-ui:icon  message="UPDATE_CONTRACT" target="_blank" id="updateContract" cssClass="updateContract" url="#"/>
+						<%} %>
+					</c:if>
+					
+				</liferay-ui:icon-menu>
+				</div>
+		</div>
+
 		<div class="alepo-block">
 			<alepo-core:div class="panel-body" dependson="contract">
 				<alepo-core:div class="row nowrap" dependson="contractName" id="block5_contractName">
@@ -157,7 +157,8 @@
 <alepo-core:div class="card customer360card subscriptionCard" id="block3">
 	<div class="alepo-card-header">
 			<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
-			<liferay-ui:icon-menu direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
+			<div id="subscriptionmenu" class="onclick-Menu" >
+			<liferay-ui:icon-menu id="subscriptionmenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
 				
 				<c:if test="${cusPojo.subscriber.state ne 'FINALIZED' }">
 					<%if(isShowable("changeProduct")) {%>
@@ -183,6 +184,7 @@
 					<%} %>
 				 </c:if>	
 			</liferay-ui:icon-menu>
+			</div>
 	</div>
 
 	<div class="alepo-card-body"> 

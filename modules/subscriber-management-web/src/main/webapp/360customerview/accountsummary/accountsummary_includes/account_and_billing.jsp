@@ -423,7 +423,8 @@
 	
 	<div class="alepo-card-header generic-text-color">
 			<h4 ><liferay-ui:message key="ACCOUNT_INFORMATION"/> </h4>	
-			<liferay-ui:icon-menu direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
+			<div id="accountInformationmenu" class="onclick-Menu" >
+			<liferay-ui:icon-menu id="accountInformationmenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
 					<c:choose>
 						<c:when test="${cusPojo.subscriber.state ne 'FINALIZED'}">
 							<%if(isShowable("changePassword")) {%>
@@ -502,6 +503,7 @@
 						<%} %>
 					</c:if>
 			</liferay-ui:icon-menu>
+			</div>
 	</div>
 	<div class="alepo-card-body"> 
 		<alepo-core:div dependson="accountInformation">
@@ -940,6 +942,7 @@
 <alepo-core:div id="block2" dependson="billingInformation"  class="card customer360card billingInformationCard">
 	<div class="alepo-card-header generic-text-color">
 			<h4 ><liferay-ui:message key="BILLING_INFORMATION"/> </h4>	
+			<div id="billingmenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
 					<c:choose>
 					  		<c:when test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
@@ -982,6 +985,7 @@
 						<%} %>				
 					</c:if>					
 			</liferay-ui:icon-menu>
+			</div>
 	</div>
 
 	<div class="alepo-card-body"> 
