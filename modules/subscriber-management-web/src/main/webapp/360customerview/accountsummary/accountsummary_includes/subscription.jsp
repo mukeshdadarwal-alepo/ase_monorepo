@@ -98,16 +98,16 @@
 <alepo-core:div class="card customer360card contractCard" id="block5">
 		<div class="alepo-card-header">
 				<h4 ><liferay-ui:message key="CONTRACT"/> </h4>	
-				<liferay-ui:icon-menu id="contractMenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
+				<liferay-ui:icon-menu id="contractmenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
 					<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
 						<%if(isShowable("terminateContract")) {%>
 								<liferay-ui:icon  message="TERMINATE_CONTRACT" target="_blank" id="terminateContract" cssClass="terminateContract" url="#"/>
 						<%} %>
 					</c:if>
 					<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
-						<%if(isShowable("updateContract")) {%>
-								<liferay-ui:icon  message="UPDATE_CONTRACT" target="_blank" id="updateContract" cssClass="updateContract" url="#"/>
-						<%} %>
+<%-- 						<%if(isShowable("updateContract")) {%> --%>
+<!-- 								<liferay-ui:icon  message="UPDATE_CONTRACT" target="_blank" id="updateContract" cssClass="updateContract" url="#"/> -->
+<%-- 						<%} %> --%>
 					</c:if>
 					
 				</liferay-ui:icon-menu>
@@ -155,7 +155,7 @@
 <alepo-core:div class="card customer360card subscriptionCard" id="block3">
 	<div class="alepo-card-header">
 			<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
-			<liferay-ui:icon-menu id="subscriptionMenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
+			<liferay-ui:icon-menu id="subscriptionmenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
 				
 				<c:if test="${cusPojo.subscriber.state ne 'FINALIZED' }">
 					<%if(isShowable("changeProduct")) {%>
