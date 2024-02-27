@@ -6,7 +6,6 @@
 <%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState" %>
 <%
 	PortletURL contactDetailsActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	contactDetailsActionURL.setParameter("mvcPath", "/360customerview/view.jsp");
 	contactDetailsActionURL.setParameter("CMD", "updateContactDetails");
 	contactDetailsActionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	

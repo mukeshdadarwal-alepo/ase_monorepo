@@ -6,7 +6,6 @@
 
 <%
 	PortletURL addressDetailsActionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	addressDetailsActionURL.setParameter("mvcPath", "/360customerview/view.jsp");
 	addressDetailsActionURL.setParameter("CMD", "updateAddressDetails");
 	addressDetailsActionURL.setParameter("ENTITY", SubscriberDetail.class.getName());
 	

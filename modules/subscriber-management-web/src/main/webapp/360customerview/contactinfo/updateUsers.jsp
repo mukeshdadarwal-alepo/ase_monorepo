@@ -14,17 +14,13 @@ String operationComment=request.getParameter("operationComment");
 <script>
 	
 		$(document).ready(function() {
-	      function submitParentForm() {
-	    	  if($('#updateusers-fm').valid()){
-	    	  	console.log( 'operationComment:', $('#operationComment').val());
-	        	// Access the parent window and call the function
-				parent[0].window.jQuery($("#<%=operationComment%>").val($("#operationComment").val()));
-				parent[0].window.jQuery($('#<%=formId%>').submit()); 
-	        	$('[name=popup-close]').click();
-	    	  }
-	      }
-
-	      $('#u1').click(submitParentForm);
+			$("#u1").click(function(){
+				if($('#updateusers-fm').valid()){
+					parent.window.jQuery("#<%=operationComment%>").val($("#operationComment").val());
+					parent.window.jQuery('#<%=formId%>').submit();
+					$('[name=popup-close]').click();
+				}			
+			});
 	    });
 		
 	
