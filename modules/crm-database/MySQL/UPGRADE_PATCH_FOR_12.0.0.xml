@@ -471,5 +471,19 @@
     </changeSet>
 	<changeSet author='ratnesh.sachan' id='26February2024_14:10:00_tag'>
         <tagDatabase tag='12.0.26February2024_14:10:00' />
+    </changeSet>
+	<changeSet author='Ruhi Sharma' id='27February2024_12:00:00'>
+        <comment>CRMUP-970 : regionName has been replaced with regionId</comment>
+        <sql>
+            <![CDATA[UPDATE sqlquery SET SQLQuery = 'SELECT SELECT_CLAUSE from TaxTypes join region on TaxTypes.state=region.regionid left join taxtypesextended on TaxTypes.TAXTYPEINDEX=taxtypesextended.TAXTYPEINDEX where WHERE_CLAUSE' WHERE QUERYID = 'TAXTYPES.LIST';]]>
+        </sql>
+        <rollback>
+            <sql>
+            	<![CDATA[UPDATE sqlquery SET SQLQuery = 'SELECT SELECT_CLAUSE from TaxTypes join region on TaxTypes.state=region.name left join taxtypesextended on TaxTypes.TAXTYPEINDEX=taxtypesextended.TAXTYPEINDEX where WHERE_CLAUSE' WHERE QUERYID = 'TAXTYPES.LIST';]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='Ruhi Sharma' id='27February2024_12:00:00_tag'>
+        <tagDatabase tag='12.0.0_27February2024_12:00:00' />
     </changeSet>	
 </databaseChangeLog>
