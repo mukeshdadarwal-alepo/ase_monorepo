@@ -1,23 +1,6 @@
 <html>
-	
-	
-	
-	
-	
-		
-	
-	
-	
-	
-	
-	
-	
-	
-    
-    
-    
-	
-	<%@include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant"%>	
+<%@include file="../init.jsp"%>
 <%
     Log logger = LogFactoryUtil.getLog("com.alepo.contractServicelist_jsp");
     

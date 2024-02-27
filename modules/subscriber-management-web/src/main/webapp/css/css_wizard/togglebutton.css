@@ -39,7 +39,7 @@
     cursor:pointer;
     -ms-filter: "progid:DXImageTransform.Microsoft.Alpha(Opacity=0)";
   }
-  .active{
+  .toggle-btn.active{
   	background : url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAmUlEQVQ4T6WT0RWDMAhFeZs4ipu0mawZpaO4yevBc6hUIWLNd+4NeQDk5sE/PMkZwFvZywKSTxF5iUgH0C4JHGyF97IggFVSqyCFga0CvQSg70Mdwd8QSSr4sGBMcgavAgdvwQCtApvA2uKr1x7Pu++06ItrF5LXPB/CP4M0kKTwYRIDyRAOR9lJTuF0F0hOAJbKopVHOZN9ACS0UgowIx8ZAAAAAElFTkSuQmCC') no-repeat 10px center #8c8f93;
   }
   
@@ -56,11 +56,12 @@
 	}
 	.active .toggle-text{
 	  color: #FFF;
+	  left: 30px;
 	}
 	
 	.toggle-text {
-		left:46px;
-		top:6px;
+		left:30px;
+		top:1px;
 	}
 	.PENDING{
 		font-weight: bold;

@@ -168,7 +168,7 @@
 				$('.response').remove();
 			<%	if (isAgingFeatureEnabled) { %>
 					var allocatedAmount = 0.0;
-					$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() {
+					$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() {
 						allocatedAmount+=parseFloat($(this).find(':input.allocatedAmount').val());
 					});
 					if((allocatedAmount < parseFloat($('#amount').val())) && $('.manual-allocation').css('display')!='none') {
@@ -290,7 +290,7 @@
 		else
 		{
 			$("#alepo-unpaidinvoice-list").hide();
-			$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() 
+			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 			{
 				var invoiceAmount = parseFloat('0');
 				$(this).find(':input.allocatedAmount').val(invoiceAmount.toFixed(2));
@@ -596,7 +596,7 @@
 	{
 		$("#alepo-unpaidinvoice-list").show();
 		var totalOutstanding = 0.0;
-			$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() {
+			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() {
 				var unpaidAmount = parseFloat($(this).find("td:nth-child(3)").html().replace('<%=defaultCurrencySymbol%>','').trim());
 				totalOutstanding += unpaidAmount;
 			});
@@ -619,7 +619,7 @@
 					paymentAmount = parseFloat($(".convertedCurrencyAmount").val());
 				}
 				
-				$("#alepo-paymentallocation-table").find('tbody').children("tr").each(function() 
+				$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 				{
 					var invoiceAmount = parseFloat($(this).find("td:nth-child(3)").html().replace('<%=defaultCurrencySymbol%>','').trim());
 					if(paymentAmount >= invoiceAmount)
@@ -834,14 +834,14 @@
      </alepo-core:div>
          
       </alepo-core:div>
-      
+      <%if (isAgingFeatureEnabled) { %>
+		<jsp:include page="postpayment_content.jsp"></jsp:include>
+	<%}%>
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
           <input type="submit" class="save-button" id="postPaymentSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');" /> 
           <input type="reset" class="reset-button" id="postPaymentResetBTN" value="<liferay-ui:message key="RESET"/>" /> 
           <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
       </alepo-core:div>
    </form>
-    <%if (isAgingFeatureEnabled) { %>
-		<jsp:include page="postpayment_content.jsp"></jsp:include>
-	<%}%>
+    
 </alepo-core:div>

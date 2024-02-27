@@ -23,6 +23,9 @@ Date currentTime=new Date();
 	
 	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/demo.js?<%=currentTime%>"></script>
 	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/custom.js?<%=currentTime%>"></script>
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/tagsinput/tagsinput.js?t=<%=currentTime%>"></script>
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/js_wizard/wizard_custom.js?<%=currentTime%>"></script>
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/js_wizard/custom.js?<%=currentTime%>"></script>
 	<script type="text/javascript">
 			var plidVal='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement")%>';
 			var planMap = {};
@@ -34,41 +37,43 @@ Date currentTime=new Date();
 		});
 		
 	</script>	
-	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/wizard_custom.js?<%=currentTime%>"></script>
-
+    <style type="text/css">
+    @import "<%=ctxPath%>/css/css_wizard/togglebutton.css?<%=currentTime%>";
+    @import "<%=ctxPath%>/js/tagsinput/tagsinput.css?t=<%=currentTime%>";
+    </style>
 		<form id="releaseId" action="<%=submitURL%>" method="POST">
 		    <!-- SmartWizard html -->
-		    <div id="smartwizard" dir="rtl-">
+		    <div id="smartwizard">
 		        <ul class="nav nav-progress">
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-1">
 		                <div class="num">1</div>
-		                Customer Information
+		               <alepo-core:message key="CUSTOMER_INFORMATION" />
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-2">
 		                <span class="num">2</span>
-		                Account Information
+		                <alepo-core:message key="SUBSCRIPTION_INFORMATION" />
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link" href="#step-3">
 		                <span class="num">3</span>
-		                Subscription Information
+		                <alepo-core:message key="ACCOUNT_INFORMATION" />
 		              </a>
 		            </li>
 		            <li class="nav-item">
 		              <a class="nav-link " href="#step-4">
 		                <span class="num">4</span>
-		                Additional Details
+		                <alepo-core:message key="ADDITIONAL_DETAILS" />
 		              </a>
 		            </li>
 		            
 		            <li class="nav-item">
 		              <a class="nav-link " href="#step-5">
 		                <span class="num">5</span>
-		                Confirm Details
+		                <alepo-core:message key="CONFIRM_DETAILS" />
 		              </a>
 		            </li>
 		        </ul>
@@ -83,12 +88,12 @@ Date currentTime=new Date();
 		          
 		          <div id="step-2" class="tab-pane" role="tabpanel" aria-labelledby="step-2">
 		            <fieldset id="form-2" class="row row-cols-1 ms-5 me-5 needs-validation no-show" novalidate>
-		              <jsp:include page="/addcustomerwizard/subscription_info.jsp" />
+		              <jsp:include page="/addcustomerwizard/product_details.jsp" />
 		            </fieldset>
 		          </div>
 		          <div id="step-3" class="tab-pane" role="tabpanel" aria-labelledby="step-3">
 		            <fieldset id="form-3" class="row row-cols-1 ms-5 me-5 needs-validation no-show" novalidate>
-		              <jsp:include page="/addcustomerwizard/product_details.jsp" />
+		              <jsp:include page="/addcustomerwizard/subscription_info.jsp" />
 		            </fieldset>  
 		          </div>
 		          <div id="step-4" class="tab-pane" role="tabpanel" aria-labelledby="step-4">
