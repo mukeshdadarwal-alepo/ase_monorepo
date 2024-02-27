@@ -1,4 +1,4 @@
-import com.alepo.delegate.service.facade.MauticSubscriberUpdateFacade;
+import com.alepo.se.crm.subscriber.activity.service.facade.MauticSubscriberUpdateFacade;
 try
 {
   MauticSubscriberUpdateFacade mauticSubscriberUpdateFacade =MauticSubscriberUpdateFacade.getInstance(500);
