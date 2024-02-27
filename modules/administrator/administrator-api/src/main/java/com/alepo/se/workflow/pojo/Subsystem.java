@@ -44,7 +44,7 @@ public class Subsystem
     private int iteration_;
     /** The is wsrc_. */
     private boolean isWsrc_;
-    public static final String INSTANCE_ID = GetterUtil.get(PortalUtil.getPortalProperties().getProperty("instanceId"), StringPool.BLANK);
+    public static final String INSTANCE_ID = GetterUtil.get(System.getenv("INSTANCE_ID"), StringPool.BLANK);
     public static final String ALLOWED_API_ROLES_FOR_API = GetterUtil.get(PortalUtil.getPortalProperties().getProperty("allowedRolesForApi"), "API");
 
 
