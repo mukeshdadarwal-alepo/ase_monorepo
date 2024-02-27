@@ -985,8 +985,9 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
             updatedSubscriber = updateSubscriber(subscriber);
             processUnSuspendChildSubscriber(updatedSubscriber);
         }
-        else {
-           updateSubscriber(subscriber);
+        else
+        {
+            updatedSubscriber = updateSubscriber(subscriber);
         }
         return updatedSubscriber;
     }
