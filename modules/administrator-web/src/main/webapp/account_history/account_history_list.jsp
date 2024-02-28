@@ -105,13 +105,15 @@ function fnFormatOperationHistoryActiveDetails(aData )
 
 $(document).ready(function() {
 	// Add event listener for opening and closing details`
-	if(<%=isFromCust360%> == true)
-	{
-		document.getElementsByName("table.operationshistory.userIndex")[0].setAttribute('readonly', true);
-	}
-	else
-	{
-		document.getElementsByName("table.operationshistory.userIndex")[0].setAttribute('readonly', false);
+	if(document.getElementsByName("table.operationshistory.userIndex")[0] != undefined){
+		if(<%=isFromCust360%> == true)
+		{
+			document.getElementsByName("table.operationshistory.userIndex")[0].setAttribute('readonly', true);
+		}
+		else
+		{
+			document.getElementsByName("table.operationshistory.userIndex")[0].setAttribute('readonly', false);
+		}
 	}
 	$('#oTablehistoryLog-table tbody').on('click', 'td.dt-control', function() {
 		var tr = $(this).closest('tr');
