@@ -504,4 +504,22 @@
 	<changeSet author='sparsh.gupta' id='28February2024_10:10:00_tag'>
         <tagDatabase tag='12.0.28February2024_10:10:00' />
     </changeSet>
+	<changeSet author='sparsh.gupta' id='28February2024_15:10:00'>
+        <comment>CRMUP-33 : View EDR and CMD in for customer 360 Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'sessioncalls_WAR_ratingcharging', CMD = '/sessioncalls/sessioncalls_list.jsp&CMD=view' WHERE (TABNAME = 'VIEW_EDR');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'sessioncalls_WAR_ratingcharging5231', CMD = 'view' WHERE (TABNAME = 'VIEW_EDR');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='28February2024_15:10:00_tag'>
+        <tagDatabase tag='12.0.28February2024_15:10:00' />
+    </changeSet>
 </databaseChangeLog>
