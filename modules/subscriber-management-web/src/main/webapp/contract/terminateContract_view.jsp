@@ -56,7 +56,6 @@
 	
 	function onSuccessExecute(data)	
 	{
-		showSuccessAlert('alepo-terminateContract-fm',data.statusText , 10000);
 		refreshAfterAutoRenewPage();
 		$("#terminateContractSubmitBTN").hide();
 	}
@@ -141,13 +140,12 @@
 							  "	</tr>";
 		
 		var serviceOptionFees = "<tr> " +
-								"	<td>&nbsp;</td> " +
-								"	<td style='text-align:right;margin-right:50px;'>[FEE_NAME]</td> " +
+								"	<td>[FEE_NAME]</td> " +
 								"	<td>[CURRENCY_SYMBOL] &nbsp;[FEE_AMOUNT]</td> " +
 								"	<td> " +
-								"		<alepo-core:div> " +
+								"		<div> " +
 								"			&nbsp; " +
-								"		</alepo-core:div> " +
+								"		</div> " +
 								"	</td> " +
 								"</tr>";
 									
@@ -256,19 +254,22 @@
 								"	</td> " +
 							  "	</tr>";
 
-		var tfServiceOptionFees = "<tr> " +
-								"	<td>&nbsp;</td> " +
-								"	<td style='text-align:right;margin-right:50px;'>[FEE_NAME]</td> " +
-								"	<td>[CURRENCY_SYMBOL] &nbsp;[FEE_AMOUNT]</td> " +
-								"	<td> " +
-								"		<alepo-core:div> " +
+		var tfServiceOptionFees = "<div class='row px-2 pb-2'> " +
+								"	<div class='col-md-6'>[FEE_NAME]</div> " +
+								"	<div class='col-md-6'>[CURRENCY_SYMBOL] &nbsp;[FEE_AMOUNT]</div> " +
+								"</div > " +	
+								"<div class='row px-4'> " +								
+								"		<div class='col-md-12 pb-2'> " +
+								"		<div class='row'> " +								
 								"			<liferay-ui:message key='WAIVE_OFF'/> " +
-								"			<input type='text' name='[TFWAIVE_FEE_AMOUNT_SERVICE_FEE_CHILD]' class='waiverfeesAmount number' onchange='calcualateFeesToBePaid(this)'></input> " +
+								"		</div> " +								
+								"		<div class='row'> " +			
+								"			<input type='text' name='[TFWAIVE_FEE_AMOUNT_SERVICE_FEE_CHILD]' class='waiverfeesAmount number form-control' onchange='calcualateFeesToBePaid(this)'></input> " +
 								"			<input type='hidden' value='[FEE_TYPE_INDEX]' name='[TFFEE_TYPE_INDEX_SERVICE_FEE_CHILD]'></input> " +
 								"			<input type='hidden' value='[FEE_TYPE_GLCODE]' name='[TFFEE_GLCODE_SERVICE_FEE_CHILD]'></input> " +
-								"		</alepo-core:div> " +
-								"	</td> " +
-								"</tr>";
+								"		</div> " +
+								"		</div> " +
+								"</div>";
 		var tfRowCount = parseInt('0');
 		var tfFeeRowCount = parseInt('0');
 		var totalTerminateFee = parseFloat('0.0');
@@ -373,22 +374,18 @@
 			    </alepo-core:div>
 		    
 		    <br/>
-		    <fieldset class="ui-accordion-header" style="padding-bottom: 5px">
+		    <fieldset class="ui-accordion-header col-md-12" style="padding-bottom: 5px">
 			<legend><label><alepo-core:message key="CURRENT_CONTRACT_DETAILS" /></label></legend>
-			<alepo-core:div class="row">
-				<alepo-core:div class="col-md-12 pb-2">
-					<alepo-core:div id="terminateFeeListConfiguration">
-				</alepo-core:div>
+			<alepo-core:div class="row px-2">
+					<alepo-core:div id="terminateFeeListConfiguration" class="col-md-12">
 				</alepo-core:div>
 			</alepo-core:div>
 			</fieldset>
 		    <br/>
-		    <fieldset class="ui-accordion-header" style="padding-bottom: 5px">
+		    <fieldset class="ui-accordion-header col-md-12" style="padding-bottom: 5px">
 			<legend><label><alepo-core:message key="REVISED_FEE_FOR_THE" />&nbsp;${subscriberPlanName}</label></legend>
-			<alepo-core:div class="row">
-				<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="row px-4">
 					<alepo-core:div id="revisedServicesFeesListConfiguration">
-				</alepo-core:div>
 				</alepo-core:div>
 			</alepo-core:div>
 		    		    

@@ -6,7 +6,6 @@
 	jQuery(document).ready(function(){
 		$('.subscriptionCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
-		    // Add your desired functionality here
 		    if($(this).parent().attr('class').indexOf('changeProduct')>-1){
 		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','${changePlanURL}',600,600);
 		    }else if($(this).parent().attr('class').indexOf('changePlanEOP')>-1){
@@ -21,9 +20,8 @@
 		 });
 		$('.contractCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
-		    // Add your desired functionality here
 		    if($(this).parent().attr('class').indexOf('terminateContract')>-1){
-		    	modalPopup('<liferay-ui:message key="TERMINATE_CONTRACT" />','${terminateContractURL}',600,800);
+		    	modalPopup('<liferay-ui:message key="TERMINATE_CONTRACT" />','${terminateContractURL}',800,800);
 		    }else if($(this).parent().attr('class').indexOf('updateContract')>-1){
 		    	modalPopup('<liferay-ui:message key="UPDATE_CONTRACT" />',' ', 600, 600);
 		    }
@@ -99,7 +97,7 @@
 		<div class="alepo-card-header">
 				<h4 ><liferay-ui:message key="CONTRACT"/> </h4>	
 				<div id="contractmenu" class="onclick-Menu" >
-				<liferay-ui:icon-menu id="contractmenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
+				<liferay-ui:icon-menu id="contractmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
 					<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
 						<%if(isShowable("terminateContract")) {%>
 								<liferay-ui:icon  message="TERMINATE_CONTRACT" target="_blank" id="terminateContract" cssClass="terminateContract" url="#"/>
@@ -158,7 +156,7 @@
 	<div class="alepo-card-header">
 			<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
 			<div id="subscriptionmenu" class="onclick-Menu" >
-			<liferay-ui:icon-menu id="subscriptionmenu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
+			<liferay-ui:icon-menu id="subscriptionmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
 				
 				<c:if test="${cusPojo.subscriber.state ne 'FINALIZED' }">
 					<%if(isShowable("changeProduct")) {%>

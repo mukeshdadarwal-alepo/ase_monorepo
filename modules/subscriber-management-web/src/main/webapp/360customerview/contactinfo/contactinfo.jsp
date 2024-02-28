@@ -77,9 +77,9 @@
 			</alepo-core:div>
 		</alepo-core:div>
 		<alepo-core:div class="card" >
-			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="contact_details">     
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="contact_address">     
 					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
-						<liferay-ui:message key="CONTACT_DETAILS" />
+						<liferay-ui:message key="ADDRESS_DETAILS" />
 					</a>
 			</alepo-core:div>
 			<alepo-core:div id="collapseTwo" class="collapse show" data-parent="#alepo-users-accordion">
@@ -93,12 +93,28 @@
 			</alepo-core:div>
 		</alepo-core:div>
 		<alepo-core:div class="card" >
-			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" id="additional_user_detail">     
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" id="contact_details">     
 					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
-						<liferay-ui:message key="ADDITIONAL_USERS_INFORMATION" />
+						<liferay-ui:message key="CONTACT_DETAILS" />
 					</a>
 			</alepo-core:div>
 			<alepo-core:div id="collapseThree" class="collapse show" data-parent="#alepo-users-accordion">
+				<alepo-core:div class="card-body">
+					<alepo-core:div class="row">
+						<alepo-core:div class="col-md-12 pb-2 taglib-search-iterator">
+ 							<%@ include file="contactInfo_includes/contact_details.jsp" %> 
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="card" >
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" id="additional_user_detail">     
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseFour">
+						<liferay-ui:message key="ADDITIONAL_USERS_INFORMATION" />
+					</a>
+			</alepo-core:div>
+			<alepo-core:div id="collapseFour" class="collapse show" data-parent="#alepo-users-accordion">
 				<alepo-core:div class="card-body">
 					<alepo-core:div class="row">
 						<alepo-core:div class="col-md-12 pb-2 taglib-search-iterator">
@@ -109,12 +125,12 @@
 			</alepo-core:div>
 		</alepo-core:div>
 		<alepo-core:div class="card" >
-			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" id="additional_detail">     
-					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseFour">
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseFive" aria-expanded="true" id="additional_detail">     
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseFive">
 						<liferay-ui:message key="ADDITIONAL_INFORMATION" />
 					</a>
 			</alepo-core:div>
-			<alepo-core:div id="collapseFour" class="collapse show" data-parent="#alepo-users-accordion">
+			<alepo-core:div id="collapseFive" class="collapse show" data-parent="#alepo-users-accordion">
 				<alepo-core:div class="card-body">
 					<alepo-core:div class="row">
 						<alepo-core:div class="col-md-12 pb-2 taglib-search-iterator" >
