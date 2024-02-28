@@ -4,6 +4,7 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -77,7 +78,7 @@ public class FetchServiceBanks extends RequestProcessorAbstract
         SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
         ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCRF");
         // TODO: fix compilation issue
-        AlepoRESTClient restClient = null;// ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+        AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         String url = provisioningTargets.getWebServiceEndPoint() + "subscriptions/" + subscriberId + "/limits";
         if (subscriberDetail.isIsMbr() || subscriberDetail.getMbrUserIndex() != 0)
         {

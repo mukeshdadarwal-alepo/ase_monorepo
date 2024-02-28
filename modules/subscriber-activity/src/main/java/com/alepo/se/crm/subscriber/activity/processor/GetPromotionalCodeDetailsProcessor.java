@@ -8,6 +8,7 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.pc.model.Plan;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -52,8 +53,7 @@ public class GetPromotionalCodeDetailsProcessor extends RequestProcessorAbstract
         {
             ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PromotionalManager");
             logger_.info("provi: " + provisioningTargets);
-            // TODO: resolve compilaiton
-            AlepoRESTClient restClient = null;// ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             Map<String, Object> requestMap = ctx.getKeyparamMap();
             String location = "";
             String contract = "";
