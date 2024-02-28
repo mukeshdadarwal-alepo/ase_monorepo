@@ -125,7 +125,6 @@ $(document).ready(function() {
 			tr.removeClass('shown');
 		} else {
 			// Open this row
-			console.log(row.data());
 			row.child(fnFormatOperationHistoryActiveDetails(row.data())).show();
 			tr.addClass('shown');
 		}
