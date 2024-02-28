@@ -156,7 +156,7 @@ $(document).ready(function() {
 
 	function userFilter(formId, data){
 		<%if(isFromCust360) { %>
-			data['appFilter']= "table.users.userId:<%=userId%>";
+			data['appFilter']= "table.a.subscriberId:<%=userId%>";
 		<% } %>
 	}
 </script>
