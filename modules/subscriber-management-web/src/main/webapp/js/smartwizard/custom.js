@@ -29,7 +29,7 @@ function onConfirm() {
 }
 
 function showConfirm() {
-    var nameSpaceExtract = "_addcustomerwizard_WAR_subscribermanagementweb_";
+    var nameSpaceExtract = "_addcustomerwizard_WAR_subscribermanagement_";
     var date = $('[name=' + nameSpaceExtract + 'dateOfBirth1]').val();
     if (date != "") {
         date = Date.parse(date);

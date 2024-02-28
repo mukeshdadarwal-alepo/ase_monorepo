@@ -81,9 +81,7 @@
 			var regExp = new RegExp("<%= passwordPattern %>");
 			var validPassword = regExp.test(passwordField);
 			if (!(validPassword)) {
-				$('#passwordAlert')
-						.html(
-								'<div class="response portlet-msg-error">The password must be of minimum 8 characters and it should consists of at least three of Uppercase Letters or Lowercase Letters, Special Characters and/or Numerals</div>');
+				showErrorAlert('releaseId', 'The password must be of minimum 8 characters and it should consists of at least three of Uppercase Letters or Lowercase Letters, Special Characters and/or Numerals');
 				$("#passwordId").val("");
 				$("#confirmPasswordId").val("");
 				return false;
@@ -203,8 +201,8 @@ $("input[name=searchCouponCodes]").show();
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2 pt-4" id="mbrUserContainer">
 							<alepo-core:div id="parentBlock" class="row">
-								<input type="hidden" name="mbrUserIndex" id="index" value="">
-								<input type="text"  name="mbrUserName" readonly="readonly" class="width80" id="name" value="">
+								<input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
+								<input type="text"  name="mbrUserName" id="mbrUserName" readonly="readonly" class="width80" value="">
 								<portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
 									<portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
 									<portlet:param name="CMD" value="parent_popup" />

@@ -60,9 +60,7 @@ function chkPWD() {
 	if (isStrongPassword()) {
 		var pass = document.getElementById("passwordId").value;
 		if (pass.indexOf(' ') >= 0) {
-			$('#passwordAlert')
-					.html(
-							'<div class="response portlet-msg-error">Password should not contain white space.</div>');
+            showErrorAlert('releaseId', 'Password should not contain white space.');
 			$("#passwordId").val("");
 			$("#confirmPasswordId").val("");
 			return false;
@@ -70,9 +68,7 @@ function chkPWD() {
 
 		if (document.getElementById("passwordId").value != document
 				.getElementById("confirmPasswordId").value) {
-			$('#passwordAlert')
-					.html(
-							'<div class="response portlet-msg-error">Please ensure that your password & confirm password are the same.</div>');
+			showErrorAlert('releaseId', 'Please ensure that your password & confirm password are the same.');
 			$("#passwordId").val("");
 			$("#confirmPasswordId").val("");
 			return false;
