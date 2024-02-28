@@ -77,7 +77,6 @@ public class FetchServiceBanks extends RequestProcessorAbstract
         String subscriberId = ctx.getStringValue("subscriberId");
         SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
         ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PCRF");
-        // TODO: fix compilation issue
         AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         String url = provisioningTargets.getWebServiceEndPoint() + "subscriptions/" + subscriberId + "/limits";
         if (subscriberDetail.isIsMbr() || subscriberDetail.getMbrUserIndex() != 0)
