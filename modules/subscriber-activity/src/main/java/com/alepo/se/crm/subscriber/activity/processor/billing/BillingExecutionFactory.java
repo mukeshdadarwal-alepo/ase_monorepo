@@ -10,6 +10,7 @@ import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.model.Payments;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
 import com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.billing.BillingExecutor;
@@ -501,10 +502,8 @@ public final class BillingExecutionFactory {
 
     public void callPromotionalManagerAPI(DelegateContext context, String promotionalDiscountIndex) {
         try {
-            ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil
-                    .getProvisioningTargets("PromotionalManager");
-            // TODO: compilation issue resolution
-            AlepoRESTClient restClient = null;// ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PromotionalManager");
+            AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(context.getStringValue("subscriberId"));
             restClient.addParameter("subscriberId", subscriber.getSubscriberId());
             restClient.addParameter("userIndex", String.valueOf(subscriber.getSubscriberIndex()));
