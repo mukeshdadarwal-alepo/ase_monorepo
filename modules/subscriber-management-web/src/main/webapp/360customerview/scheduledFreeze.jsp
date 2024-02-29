@@ -1,7 +1,3 @@
-<jsp:directive.page
-	import="com.alepo.se.taglib.datatable.SearchCriteriasHelper" />
-
-
 <%@ include file="../init.jsp"%>
 
 <%
@@ -9,17 +5,23 @@
 			cancelFreezeRequest.setParameter("mvcPath", "/360customerview/view.jsp");
 			cancelFreezeRequest.setParameter("CMD", "cancelFreezeRequest");
 			cancelFreezeRequest.setParameter("ENTITY", FreezeRequests.class.getName());
+
+	boolean isFromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("isFromCust360")),false);
+	String userId="";
+	if( request.getParameter("userId")!=null &&  !request.getParameter("userId").equals("")){
+		userId = request.getParameter("userId");		
+	}
+	PortletURL cancelFreezeURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	cancelFreezeURL.setWindowState(LiferayWindowState.POP_UP);
+	cancelFreezeURL.setParameter("mvcPath", "/360customerview/accountsummary/freezeUnFreezeUser.jsp");
+	cancelFreezeURL.setParameter("CMD", "freezeUnFreezeURLForm");
+	cancelFreezeURL.setParameter("userIndex", (String) request.getParameter("recId"));
+	cancelFreezeURL.setParameter("recId", (String) request.getParameter("recId"));
+	cancelFreezeURL.setParameter("subscriberId", (String) request.getParameter("userId"));
+	cancelFreezeURL.setParameter("mode", "Unfreeze");
+	cancelFreezeURL.setParameter("freezeRequestIndex", "replace");
 %>
 <!-- Url for cancel freeze request -->
-<liferay-portlet:renderURL windowState="exclusive" varImpl="cancelFreezeURL">
-	<portlet:param name="mvcPath" value="/ase/openPageOn360Action" />
-	<portlet:param name="userIndex" value="${param.recId}" />
-	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberId}" />
-	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
-	<portlet:param name="CMD" value="freezeUnFreezeURLForm" />
-	<portlet:param name="mode" value="Unfreeze" />
-	<portlet:param name="freezeRequestIndex" value="replace" />
-</liferay-portlet:renderURL>
 <script>
 	jQuery(document).ready(function(){
 		jQuery("[name='table.USERS.USERID']").prop("readonly","readonly");
@@ -27,9 +29,16 @@
 	
 	function cancelFreezePopUp(freezeRequestIndex)
 	{
-		var cancelFreezeRequestURL = "${cancelFreezeURL}";
+		var cancelFreezeRequestURL = "<%=cancelFreezeURL.toString()%>";
 		cancelFreezeRequestURL = cancelFreezeRequestURL.replace('replace',freezeRequestIndex);
 		modalPopup('<liferay-ui:message key="CANCEL_REQUEST" />', cancelFreezeRequestURL);
+	}
+
+	function userFilter(formId, data)
+	{
+		<%if(isFromCust360) { %>
+			data['appFilter']= "table.USERS.USERID:<%=userId%>";
+		<% } %>
 	}
 
 </script>
@@ -47,10 +56,12 @@
 	queryId="FREEZEREQUESTS.LIST" languageKeyPrefix="FREEZEREQUESTS"
 	entityClass="<%=FreezeRequests.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	addMvcPath=""
 	updateMvcPath=""
 	hidddenColumnsIndex="0,5" addVisible="false" deleteVisible="false"
-	showUpdateLink="false" addUpdateWithPopup="false">
+	showUpdateLink="false" addUpdateWithPopup="false"
+	beforecallbackfunction="userFilter">
 	<fnrender columnIndex="1"> 
 		return 'FreezeSubscriber'; 
 	</fnrender>
