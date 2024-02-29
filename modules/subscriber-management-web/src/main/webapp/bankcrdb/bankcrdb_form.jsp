@@ -1,9 +1,9 @@
 <%@ include file="../init.jsp" %>
+<%@include file="../bankcrdbview/banktypes.js.jsp" %>
 <%@page import="com.alepo.se.crm.rc.model.BankTypes" %>
 <%@page import="com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil" %>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 <%
-	Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
 	String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
 	boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
 	
@@ -20,11 +20,6 @@
 	String identifierValue=ParamUtil.getString(request, "identifierValue");
 	boolean disableDebit=ParamUtil.getBoolean(request, "disableDebit");
  
-	PortletURL actionURLajx = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	actionURLajx.setWindowState(LiferayWindowState.POP_UP);
-	actionURLajx.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
-	actionURLajx.setParameter("CMD", "ajaxcallaction");	
-
 	boolean isAffiliate = false;
 	
 	String mode = (String)request.getParameter("CMD");
@@ -99,29 +94,6 @@
         <%}%>
 	}
 
-	function onChangeBigUnitToSmallUnit() {
-		var bankCategory = '<%=bankTypessRecord.getBankCategory()%>';
-
-		<%if(isAffiliate && !isAssociateAffiliateWithPlan) {%>
-            var defaultValue = '<%=affiliateAllowanceRecord.getBalance()%>';
-        <%} else {%>
-            var defaultValue = '<%=bankInstanceRecord.getBalance()%>';
-        <%}%>
-		
-		var categoryValue = getCategoryValue(bankCategory);
-		var changeValue = $("#bankBalance").val();
-		var convertedChangeValue = convertBigUnitToSmallUnit(categoryValue, changeValue);
-		var transactionType = $("#transactionType").val();
-		
-		$("#transactionValue").val(parseFloat(convertedChangeValue));
-		if(transactionType == "Credit") {
-			convertedChangeValue = parseFloat(defaultValue) + parseFloat(convertedChangeValue);
-		} else {
-			convertedChangeValue = parseFloat(defaultValue) - parseFloat(convertedChangeValue);
-		}
-		$("#balance").val(parseFloat(convertedChangeValue));
-	}
-
 	function chkValidity(){
 		<%if(isAffiliate && !isAssociateAffiliateWithPlan) {%>
             var defaultValue = '<%=affiliateAllowanceRecord.getBalance()%>';
@@ -164,21 +136,29 @@
         <form id="alepo-bankcrdb-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
                 <div id="DataContainer" style="display : none;"><%=session.getAttribute("status")%></div>
                 <input type="hidden" name="<portlet:namespace/><%=identifierName %>" value="<%=identifierValue %>" />
-                <div class="row px-4 taglib-search-iterator">
+                <div class="row px-4">
                     <div class="col-md-6 pb-2">
                         <div class="row">
-                            <label class="mr-5"><liferay-ui:message key="USER_ID" /></label>
-                            <b><%=user_Id %></b>
-                            <input type="hidden" name="<portlet:namespace/>crmSystemId" value="<%=userIndex_crdb %>" class="" id="crmSystemId"/>
-                            <input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=user_crdb.getSubscriberId() %>" />
+                        	<div class="col-3 px-0">
+                            	<label><liferay-ui:message key="CUSTOMER_ID" /></label>
+                            </div>
+                            <div class="col-9">
+                            	<b><%=user_Id %></b>
+                            	<input type="hidden" name="<portlet:namespace/>crmSystemId" value="<%=userIndex_crdb %>" class="" id="crmSystemId"/>
+                            	<input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=user_crdb.getSubscriberId() %>" />
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-6 pb-2">
                         <div class="row">
-                            <label class="mr-4"><liferay-ui:message key="BANK_NAME" /></label>
-                            <b for="bankName"><%=bankTypessRecord.getBankName() %></b>
-                            <input type="hidden" name="<portlet:namespace/>BankName" value="<%=bankTypessRecord.getBankName() %>"/>
-                            <input type="hidden" name="<portlet:namespace/>bankTypeIndex" value="<%=bankTypessRecord.getBankTypeIndex() %>" class=""   id="bankTypeIndex"/>
+                        	<div class="col-3 px-0">
+                            	<label><liferay-ui:message key="BANK_NAME" /></label>
+                            </div>
+                            <div class="col-9">
+                            	<b for="bankName"><%=bankTypessRecord.getBankName() %></b>
+                            	<input type="hidden" name="<portlet:namespace/>BankName" value="<%=bankTypessRecord.getBankName() %>"/>
+                            	<input type="hidden" name="<portlet:namespace/>bankTypeIndex" value="<%=bankTypessRecord.getBankTypeIndex() %>" class=""   id="bankTypeIndex"/>
+                            </div>
                         </div>
                     </div>
                     <div class="col-md-6 pb-2">
@@ -210,7 +190,7 @@
                     </div>
                     <div class="col-md-6 pb-2">
                         <div class="row">
-                            <label><liferay-ui:message key="COMMENTS" />	<font color="red">*</font></label>
+                            <label><liferay-ui:message key="COMMENTS" /><font color="red">*</font></label>
                         </div>
                         <div class="row">
                             <textarea name="<portlet:namespace/>operationComment" class="required" maxlength="750"></textarea>
