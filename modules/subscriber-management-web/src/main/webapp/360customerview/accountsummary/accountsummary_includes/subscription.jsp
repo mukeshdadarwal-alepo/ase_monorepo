@@ -28,7 +28,7 @@
 		 });
 		$('.usagebalanceCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
-		    if($(this).parent().attr('class').indexOf('refillByPhysicalVoucherURL')>-1){
+		    if($(this).parent().attr('class').indexOf('refillByPhysicalVoucher')>-1){
 		    	modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','${refillByPhysicalVoucherURL}', 800,800);
 		    }else if($(this).parent().attr('class').indexOf('vocuherRefillByOfferURL')>-1){
 		    	modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />','${vocuherRefillByOfferURL}', 800, 800);
@@ -40,7 +40,7 @@
 	 			createStatementLink();
 	 		}else if($(this).parent().attr('class').indexOf('createValidityStatementLink')>-1){
 	 			createValidityStatementLink('');
-	 		}else if($(this).parent().attr('class').indexOf('creditlineURL')>-1){
+	 		}else if($(this).parent().attr('class').indexOf('SOSCreditURL')>-1){
 		    	modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />','${SOSCreditURL}', 600, 600);
 	 		}else if($(this).parent().attr('class').indexOf('manageSharing')>-1){
 		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','${manageSharingURL}', 600, 600);
@@ -377,7 +377,7 @@
 					<liferay-ui:icon  message="ADJUST_VALIDITY_STATEMENT" target="_blank" id="createValidityStatementLink" cssClass="createValidityStatementLink" url="#"/>
 				<%} %>	
 				<%if(isShowable("creditlineURL")) {%>
-					<liferay-ui:icon  message="CREDIT_LINE_STATEMENT" target="_blank" id="createValidityStatementLink" cssClass="SOSCreditURL" url="#"/>
+					<liferay-ui:icon  message="CREDIT_LINE_STATEMENT" target="_blank" id="creditlineURL" cssClass="SOSCreditURL" url="#"/>
 				<%} %>
 				<c:if test="${isAlepoPCRFDeployed}">
 					<c:if test="${not cusPojo.subscriber.isPrepaid && isMBR && _currentState eq 'ACTIVE'}">
