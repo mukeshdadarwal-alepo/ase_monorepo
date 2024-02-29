@@ -1070,4 +1070,9 @@
 		<column name="notificationPeriod" type="int" db-name="notificationperiod" />
 		<column name="notificationPeriodUnit" type="int" db-name="notificationperiodunit" />
 	</entity>
+	<!-- CustomQuery -->
+	<entity name="CustomQuery" table="QustomQuery"
+		local-service="true" remote-service="false">
+		<column name="queryId" type="long" primary="true" />
+	</entity>
 </service-builder>
