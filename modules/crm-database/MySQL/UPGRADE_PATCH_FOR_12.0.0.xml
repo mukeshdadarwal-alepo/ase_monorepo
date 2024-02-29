@@ -505,7 +505,7 @@
         <tagDatabase tag='12.0.28February2024_10:10:00' />
     </changeSet>
 	<changeSet author='jitendra.jaware' id='28February2024_14:10:00'>
-        <comment>CRMUP-1106 : Backward compatibility flag added so that userid is also accepted as input in place of subscriberId</comment>
+        <comment>CRMUP-1106 : Backward compatibility flag added so that userid/userIndex is also accepted as input in place of subscriberId/userId</comment>
         <sql>
             <![CDATA[
 				INSERT INTO `systemconfigurations` (`CONFIGKEY`, `CONFIGVALUE`, `VALUETYPE`, `SUBSYSTEMINDEX`, `CONFIGGROUP`, `DESCRIPTION`, `LISTVALUE`, `DISABLED`, `WhoCanUpdate`, `tags`) VALUES ('processBackwardCompatibility', 'true', 'text', 1, 'Misc', NULL, NULL, 0, '0', NULL);
