@@ -117,7 +117,7 @@ jQuery(document).ready(function() {
     	$('#reload-account-summary').click();
     	$('#update-button').css('display','none');
     	$('#comment').hide();
-		oTableFreezeRequests.draw(true);
+		parent.oTableFreezeRequests.draw(true);
     }
     
     function checkConfirmation() 
