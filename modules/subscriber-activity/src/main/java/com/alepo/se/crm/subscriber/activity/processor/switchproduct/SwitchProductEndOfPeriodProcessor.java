@@ -3,6 +3,9 @@ package com.alepo.se.crm.subscriber.activity.processor.switchproduct;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.inventory.threadlocal.CanceledInventoriesThreadLocal;
+import com.alepo.se.crm.pc.exception.NoSuchPlanException;
+import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.utils.SwitchProductOnExpiryUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
@@ -42,12 +45,15 @@ public class SwitchProductEndOfPeriodProcessor extends RequestProcessorAbstract
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
-        DelegateResponse delegateResponse = new DelegateResponse();
+        DelegateResponse delegateResponse = DelegateResponse.createResponse();
         try
         {
             SubscriberUtil.addSubscriberInContext(ctx);
             long newProductIndex = GetterUtil.getLong(ctx.getStringValue("newProductIndex"));
             long subscriberIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex")));
+            // Check if new plan exists
+            PlanLocalServiceUtil.getPlan(newProductIndex);
+            //
             CanceledInventoriesThreadLocal.setOperationName(PipelineOperationsConstants.SWITCHPRODUCTEOP);
             //
             CanceledBankInstancesThreadLocal.setOperationName(PipelineOperationsConstants.SWITCHPRODUCTEOP);
@@ -85,17 +91,20 @@ public class SwitchProductEndOfPeriodProcessor extends RequestProcessorAbstract
             // CanceledBankInstancesThreadLocal.removeBankInstances(subscriberIndex);
             // CanceledServiceOptionThreadLocal.removeServiceOption(subscriberIndex);
         }
+        catch (NoSuchPlanException e)
+        {
+            logger_.error("Error occurred while setting the plan : " + e.getMessage());
+            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_NO_SUCH_PLAN_EXIST);
+        }
         catch (PortalException | SystemException | AlepoRollBackException | NumberFormatException e)
         {
-            logger_.debug(e.getCause());
-            delegateResponse = getNewResponseObject();
+            logger_.error("Error occurred while setting the plan : " + e.getMessage());
             delegateResponse.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION);
         }
         catch (AlepoCustomException e)
         {
-            logger_.debug(e.getCause());
-            delegateResponse = getNewResponseObject();
-            delegateResponse.setStatus(e);
+            logger_.error("Error occurred while setting the plan : " + e.getMessage());
+            delegateResponse.setStatus(ctx.getOperationCode(), e);
         }
         return delegateResponse;
     }
