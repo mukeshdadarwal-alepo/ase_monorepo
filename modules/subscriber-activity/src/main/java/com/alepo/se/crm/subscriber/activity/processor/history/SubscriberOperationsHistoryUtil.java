@@ -80,8 +80,9 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     {
         this.ctx = context;
         this.userThreadObject = userThreadObject;
-        subscriberIndex = context.getStringValue("subscriberIndex");
-        subscriberId = context.getStringValue("subscriberId");
+        this.subscriberIndex = context.getStringValue("subscriberIndex");
+        this.subscriberId = context.getStringValue("subscriberId");
+        this.requestId = requestId;
     }
 
 
