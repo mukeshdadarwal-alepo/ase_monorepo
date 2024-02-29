@@ -18,7 +18,6 @@ import com.alepo.se.administrator.security.EncoderAlgo;
 import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.administrator.utils.DateUtil;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.pc.model.BillingPolicy;
@@ -36,10 +35,6 @@ import com.alepo.se.crm.subscriber.enums.SubscriberEvents;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.enums.SubscriberType;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
-import com.alepo.se.crm.subscriber.model.BankInstances;
-import com.alepo.se.crm.subscriber.model.ServicesTransactions;
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -55,8 +50,6 @@ import com.alepo.stateful.exception.NoTransitionPossibleExeption;
 import com.alepo.stateful.exception.TargetStateMisMatchException;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -73,10 +66,17 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
-import java.util.TimeZone;
 import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.ServicesTransactions;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 /**
@@ -94,6 +94,10 @@ import org.apache.commons.lang.StringUtils;
 public class SubscriberImpl extends SubscriberBaseImpl
 {
 
+    /**
+     * 
+     */
+    private static final long serialVersionUID = 1L;
     /** The Constant log_. */
     private static final Log log_ = LogFactoryUtil.getLog(SubscriberImpl.class);
     /** The Constant STATE_DEFINERS. */
