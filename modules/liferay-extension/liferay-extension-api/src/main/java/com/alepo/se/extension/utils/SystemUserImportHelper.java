@@ -12,6 +12,7 @@ import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.LocaleUtil;
+import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.io.File;
@@ -85,9 +86,9 @@ public class SystemUserImportHelper
                         else
                         {
                             logger.debug("In ELSE");
-                            User u = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
+                            User u = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
                             LogWriterVO logWriterVO = UserImportUtil.getInstance().importUser(columnsNamesArray, data, u.getUserId(),
-                                    CompanyThreadLocal.getCompanyId());
+                                    PortalUtil.getDefaultCompanyId());
                             listLogWriterVO.add(logWriterVO);
                             if (logWriterVO.getErrorCode().equals("0"))
                             {
