@@ -522,4 +522,22 @@
 	<changeSet author='sparsh.gupta' id='28February2024_15:10:00_tag'>
         <tagDatabase tag='12.0.28February2024_15:10:00' />
     </changeSet>
+	<changeSet author='sparsh.gupta' id='29February2024_18:10:00'>
+        <comment>CRMUP-33 : Scheduled Freeze and CMD in for customer 360 Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/scheduledFreeze.jsp&CMD=scheduledFreeze' WHERE (TABNAME = 'SCHEDULED_FREEZE');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'scheduledFreeze' WHERE (TABNAME = 'SCHEDULED_FREEZE');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='29February2024_18:10:00_tag'>
+        <tagDatabase tag='12.0.29February2024_18:10:00' />
+    </changeSet>
 </databaseChangeLog>
