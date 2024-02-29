@@ -504,6 +504,24 @@
 	<changeSet author='sparsh.gupta' id='28February2024_10:10:00_tag'>
         <tagDatabase tag='12.0.28February2024_10:10:00' />
     </changeSet>
+	<changeSet author='jitendra.jaware' id='28February2024_14:10:00'>
+        <comment>CRMUP-1106 : Backward compatibility flag added so that userid/userIndex is also accepted as input in place of subscriberId/userId</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO `systemconfigurations` (`CONFIGKEY`, `CONFIGVALUE`, `VALUETYPE`, `SUBSYSTEMINDEX`, `CONFIGGROUP`, `DESCRIPTION`, `LISTVALUE`, `DISABLED`, `WhoCanUpdate`, `tags`) VALUES ('processBackwardCompatibility', 'true', 'text', 1, 'Misc', NULL, NULL, 0, '0', NULL);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM systemconfigurations WHERE configKey = 'processBackwardCompatibility';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='jitendra.jaware' id='28February2024_14:10:00_tag'>
+        <tagDatabase tag='12.0.28February2024_14:10:00' />
+    </changeSet>
 	<changeSet author='sparsh.gupta' id='28February2024_15:10:00'>
         <comment>CRMUP-33 : View EDR and CMD in for customer 360 Account</comment>
         <sql>
