@@ -950,7 +950,7 @@ public class AlepoRESTClient
                     .header("Authorization", authorizationHeader)//
                     .header("Content-Type", MediaType.APPLICATION_JSON)//
                     .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(buildFormData()).build();
+                    .POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString())).build();
             //
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
@@ -985,7 +985,7 @@ public class AlepoRESTClient
                     .header("Authorization", authorizationHeader)//
                     .header("Content-Type", MediaType.APPLICATION_JSON)//
                     .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(buildFormData()).build();
+                    .POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString())).build();
             //
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
