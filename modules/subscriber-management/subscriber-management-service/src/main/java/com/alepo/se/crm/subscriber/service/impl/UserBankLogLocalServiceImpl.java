@@ -12,10 +12,10 @@
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.UserBankLog;
 import com.alepo.se.crm.subscriber.model.impl.UserBankLogImpl;
+import com.alepo.se.crm.subscriber.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.UserBankLogLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.base.UserBankLogLocalServiceBaseImpl;
 import com.alepo.se.workflow.helper.ContextHelperUtil;
@@ -62,8 +62,8 @@ public class UserBankLogLocalServiceImpl extends UserBankLogLocalServiceBaseImpl
      * @throws SystemException the system exception
      * @throws NoSuchOperationsEventException the no such operations event exception
      */
-    public void addUserBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType) throws SystemException,
-            NoSuchOperationsEventException
+    public void addUserBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType)
+            throws SystemException, NoSuchOperationsEventException
     {
         UserBankLog userBankLog = createUserBankLog(CounterLocalServiceUtil.increment(UserBankLog.class.getName()));
         userBankLog.setCreateDate(new Date());
@@ -75,9 +75,10 @@ public class UserBankLogLocalServiceImpl extends UserBankLogLocalServiceBaseImpl
         userBankLog.setOperationsEventIndex(ContextHelperUtil.getOpereationIndex());
         UserBankLogLocalServiceUtil.addUserBankLog(userBankLog);
     }
-    
-    public void addUserBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType, String remark) throws SystemException,
-    NoSuchOperationsEventException
+
+
+    public void addUserBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType, String remark)
+            throws SystemException, NoSuchOperationsEventException
     {
         UserBankLog userBankLog = createUserBankLog(CounterLocalServiceUtil.increment(UserBankLog.class.getName()));
         userBankLog.setCreateDate(new Date());
@@ -90,9 +91,10 @@ public class UserBankLogLocalServiceImpl extends UserBankLogLocalServiceBaseImpl
         userBankLog.setOperationsEventIndex(ContextHelperUtil.getOpereationIndex());
         UserBankLogLocalServiceUtil.addUserBankLog(userBankLog);
     }
-    
-    public void addBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType) throws SystemException,
-    NoSuchOperationsEventException
+
+
+    public void addBankLog(String userIndex, double balance, Long bankTypeIndex, String transactionType)
+            throws SystemException, NoSuchOperationsEventException
     {
         UserBankLog userBankLog = createUserBankLog(CounterLocalServiceUtil.increment(UserBankLog.class.getName()));
         userBankLog.setCreateDate(new Date());
@@ -140,7 +142,7 @@ public class UserBankLogLocalServiceImpl extends UserBankLogLocalServiceBaseImpl
         UserBankMap.put("USERBANKLOG", UserBankLogImpl.class);
         try
         {
-            userBankLogList = CustomQueryLocalServiceUtil.queryResultSet(queryFetchBankLog, null, UserBankMap, null);
+            userBankLogList = CustomQueryLocalServiceUtil.queryResultSet(queryFetchBankLog, null, UserBankMap, null, 0, 9999);
         }
         catch (SystemException e)
         {
