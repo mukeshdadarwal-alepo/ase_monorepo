@@ -840,9 +840,8 @@
           <input type="reset" class="reset-button" id="postPaymentResetBTN" value="<liferay-ui:message key="RESET"/>" /> 
           <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
       </alepo-core:div>
-      <%if (isAgingFeatureEnabled) { %>
-		<jsp:include page="postpayment_content.jsp"></jsp:include>
-	 <%}%>
    </form>
-    
+    <%if (isAgingFeatureEnabled) { %>
+		<jsp:include page="postpayment_content.jsp"></jsp:include>
+	<%}%>
 </alepo-core:div>
