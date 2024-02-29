@@ -61,7 +61,7 @@
 	}	
 </script>
 
-<div class="card">
+<div class="container-fluid">
 	<form id="alepo-physicalvoucherrefill-fm" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="POST">
 	<c:if test="${noOfOffers > 0}">
