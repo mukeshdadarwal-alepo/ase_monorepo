@@ -558,4 +558,22 @@
 	<changeSet author='sparsh.gupta' id='29February2024_18:10:00_tag'>
         <tagDatabase tag='12.0.29February2024_18:10:00' />
     </changeSet>
+	<changeSet author='kapish.tikkiwal' id='01March2024_12:00:00'>
+        <comment>CRMUP-858 : Removed escape character causing error in sql </comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET sqlquery='SELECT [SELECT_CLAUSE] from payments left join users on payments.UserIndex=users.Userindex Left Join UserDetails On UserDetails.UserIndex =users.UserIndex Left Join SystemConfigurations s On (s.configGroup=\'UserCategory\' and s.configkey = UserDetails.UserCategory) where 1=1 [WHERE_CLAUSE] order by payments.createDate [ORDERBY_CLAUSE]'WHERE queryid='GETPAYMENTLIST';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY='SELECT [SELECT_CLAUSE] from payments left join users on payments.UserIndex=users.Userindex Left Join UserDetails On UserDetails.UserIndex =users.UserIndex Left Join SystemConfigurations s On (s.configGroup=\\\'UserCategory\\\' and s.configkey = UserDetails.UserCategory) where 1=1 [WHERE_CLAUSE] order by payments.createDate [ORDERBY_CLAUSE]' where QUERYID='GETPAYMENTLIST';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='kapish.tikkiwal' id='01March2024_12:00:00_tag'>
+        <tagDatabase tag='12.0.01March2024_12:00:00'/>
+    </changeSet>
 </databaseChangeLog>
