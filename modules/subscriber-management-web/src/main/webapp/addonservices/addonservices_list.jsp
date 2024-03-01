@@ -1,13 +1,5 @@
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState" %>
 <%
     Log logger=LogFactoryUtil.getLog("addonservices_list_jsp");
     String subscriberIndex = (String) request.getParameter("recId");
