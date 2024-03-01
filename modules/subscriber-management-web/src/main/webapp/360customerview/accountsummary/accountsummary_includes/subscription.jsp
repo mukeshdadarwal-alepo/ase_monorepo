@@ -35,17 +35,17 @@
 // 		    }else if($(this).parent().attr('class').indexOf('refillByDynamicBalanceURL')>-1){
 // 		    	modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />','${refillByDynamicBalanceURL}', 600, 600);
 		    }else if($(this).parent().attr('class').indexOf('expiredBanks')>-1){
-		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','${showxpiredBanks}', 800, 500);
+		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','${showxpiredBanks}', 900, 500);
 	 		}else if($(this).parent().attr('class').indexOf('createStatementLink')>-1){
 	 			createStatementLink();
 	 		}else if($(this).parent().attr('class').indexOf('createValidityStatementLink')>-1){
 	 			createValidityStatementLink('');
 	 		}else if($(this).parent().attr('class').indexOf('SOSCreditURL')>-1){
-		    	modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />','${SOSCreditURL}', 600, 600);
+		    	modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />','${SOSCreditURL}', 900, 600);
 	 		}else if($(this).parent().attr('class').indexOf('manageSharing')>-1){
 		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','${manageSharingURL}', 600, 600);
 	 		}else if($(this).parent().attr('class').indexOf('recurringGiftDetails')>-1){
-		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','${recurringGift}', 600, 600);
+		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','${recurringGift}', 900, 500);
 	 		}
 		 });
 		$(".bank-block").hide();
