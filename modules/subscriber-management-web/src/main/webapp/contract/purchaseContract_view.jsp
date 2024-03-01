@@ -142,7 +142,7 @@ $(document).ready(function()
 </alepo-core:div>
     <alepo-core:div class="col-md-6 pb-2">
     <alepo-core:div class="row">
-        <label><liferay-ui:message key="ContractName" /><font color="red">*</font></label>
+        <label><liferay-ui:message key="CONTRACT_NAME" /><font color="red">*</font></label>
     </alepo-core:div>
     <alepo-core:div class="row">
         <select name="<portlet:namespace/>contractIndex"  class="alepo-customtag-element" id="contractIndex"  class="required sort" >
@@ -160,13 +160,13 @@ $(document).ready(function()
 </alepo-core:div>
 <alepo-core:div class="col-md-6 pb-2">
     <alepo-core:div class="row">
-        <label><liferay-ui:message key="Contract Description" /></label>
+        <label><liferay-ui:message key="CONTRACT_DESCRIPTION" /></label>
         <alepo-core:div class="ml-6"> <span id="contractDescription"> </span></alepo-core:div>
     </alepo-core:div>
 </alepo-core:div> 
 <alepo-core:div class="col-md-6 pb-2">
 <alepo-core:div class="row">
-    <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+    <label><liferay-ui:message key="COMMENTS" /><font color="red">*</font></label>
 </alepo-core:div>
 <alepo-core:div class="row">   
     <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
