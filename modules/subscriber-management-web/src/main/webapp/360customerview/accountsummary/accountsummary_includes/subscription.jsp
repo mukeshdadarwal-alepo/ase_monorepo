@@ -1,6 +1,5 @@
-
-<%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
 <%@include file="banktypes.js.jsp" %>
+<%@page import="com.liferay.petra.string.StringPool"%>
 
 <script type="text/javascript">
 	jQuery(document).ready(function(){
@@ -78,7 +77,6 @@
 	}
 	
 	function renderBankTable(){
-		console.log('Rendering Bank Table');
 		var identifierText=$("#block3_identifier").val();
 		var identifierVal=identifierText.split('-')[0];
 		var identifierName=identifierText.split('-')[1];
@@ -231,7 +229,7 @@
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6  identifier">
 					<div class="row"> 
-					<select name="block3_identifier" style="width:65%">
+					<select name="block3_identifier" id="block3_identifier" style="width:65%">
     					<c:forEach items="${sInfo.blocks}" var="block"> 
 							<option value="${block.indentifier}-${block.iType}">
 								<c:if test="${not empty block.indentifier }" > 
@@ -241,7 +239,7 @@
 						</c:forEach>
   					</select>
   					&nbsp;
-  					<a href="javascript:;;" id="gotoServices" class="pt-2" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="SERVICES" />&nbsp;></a>
+  					<a href="javascript:;;" id="gotoServices" style="margin-top:10px" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="SERVICES" />&nbsp;></a>
   				   </div>
 				</div>
 			</alepo-core:div>
@@ -389,15 +387,16 @@
 				<%if(isShowable("recurringGiftDetails")) {%>
 					<liferay-ui:icon  message="RECURRING_GIFT" target="_blank" id="recurringGiftDetails" cssClass="recurringGiftDetails" url="#"/>
 				<%} %>	
-			</liferay-ui:icon-menu>	
-
-	<div class="alepo-block"> 
-		<alepo-core:div class="panel-body" dependson="subscriptionBanks">
+			</liferay-ui:icon-menu>
+			</div>	
+	</div>
+	<div class="alepo-card-body"> 
+		<alepo-core:div dependson="subscriptionBanks">
 			<c:if test="${bankChartEnabled}">
-				<!-- TODO:Include JSPs  subscriptionBanksChart.jsp-->
+				<!--TODO: Include JSP : subscriptionBanksChart.jsp -->
 			</c:if>
 			<c:if test="${!bankChartEnabled}">
-				<!-- TODO:Include JSPs  subscriptionBanksTabular.jsp-->
+				<!--TODO: Include JSP : subscriptionBanksTabular.jsp -->
 			</c:if>
 		</alepo-core:div>
 	</div>	
