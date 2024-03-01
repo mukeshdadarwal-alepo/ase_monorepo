@@ -6,7 +6,7 @@
 %>
 
 <script type="text/javascript">
-function pushFunctionInvoices(formId, data){
+function pushFunction(formId, data){
 		data['appFilter']= "table.bi.crmSystemId:<%=userIndex%>";
 }
 </script>
@@ -29,7 +29,7 @@ function pushFunctionInvoices(formId, data){
 	sortedColumnIndex="0,1,2,3,5,6"
 	aaSorting="[[ 4, 'desc' ]]"
 	addVisible="false"
-	beforecallbackfunction="pushFunctionInvoices"
+	beforecallbackfunction="pushFunction"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">	
 	<fnrender columnIndex="1">
 		if(row['isSharedBank'] == 1) {
