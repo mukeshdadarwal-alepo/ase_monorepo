@@ -234,7 +234,7 @@ div .panel-primary a{
 		</div>
 	</alepo-core:div>
 	</c:if>
-	<c:if test="${cusPojo.subscriber.state ne 'FINALISED' && cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED'  && cusPojo.subscriber.state ne 'INACTIVE' }"  >
+	<c:if test="${cusPojo.subscriber.state ne 'FINALIZED' && cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED'  && cusPojo.subscriber.state ne 'INACTIVE' }"  >
 		<c:if test="${cusPojo.isRewardPointPolicyDefine }" >
 			<alepo-core:div class="row" dependson="rewardPointRedem">
 				<div class="col-lg-12">
