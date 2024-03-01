@@ -37,7 +37,7 @@
 		    }else if($(this).parent().attr('class').indexOf('expiredBanks')>-1){
 		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','${showxpiredBanks}', 800, 500);
 	 		}else if($(this).parent().attr('class').indexOf('createStatementLink')>-1){
-	 			modalPopup('<liferay-ui:message key="ADJUST_BANK_STATEMENT" />','${createStatementLink}', 800, 500);
+	 			createStatementLink();
 	 		}else if($(this).parent().attr('class').indexOf('createValidityStatementLink')>-1){
 	 			createValidityStatementLink('');
 	 		}else if($(this).parent().attr('class').indexOf('SOSCreditURL')>-1){
