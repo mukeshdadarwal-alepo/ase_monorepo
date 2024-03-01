@@ -7,7 +7,6 @@
 
 <%
 	PortletURL resetUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	resetUrl.setParameter("mvcPath", "/creditLinePurchase/creditLinePurchase_list.jsp");
 	resetUrl.setParameter("CMD","ResetCreditLine");
 	resetUrl.setParameter("ENTITY",CreditLineStatement.class.getName());
 	String userIndex="" ;
@@ -54,7 +53,7 @@ function pushfunction(searchFormId,aoData)
 	var userIndex="<%=userIndex%>";
 	if(userIndex != '')
 	{
-		aoData.push({ 'name':'appFilter','value':'table.users.userIndex:'+userIndex});
+		aoData['appFilter']= "table.users.userIndex:<%=userIndex%>";
 	}
 }
 function excludeReset()
@@ -102,6 +101,7 @@ jQuery(document).ready(function() {
 	aaSorting="[[ 2, 'asc' ]]"
     entityClass="<%=CreditLineStatement.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
     hidddenColumnsIndex="1,7,3,12"
 	addVisible="false" deleteVisible="false">	
 	
