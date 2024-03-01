@@ -16,8 +16,10 @@
 	request.setAttribute("scratchCardEnabled",configuration.get("scratchCardEnabled"));
 	//logger_.info("fetching subscription identifier for , subscriberID: "+subscriberID+" , subscriberIndex :"+subscriberIndex);
 	Subscriber subscriber=SubscriberLocalServiceUtil.getSubscriber(subscriberID);
-	Map<String, String> subscriptionIdentifierMap = ServicesTransactionsLocalServiceUtil.fetchUnqiueServiceIdentifierMap(
-            subscriber.getSubscriberIndex(), subscriber.getProductIndex());
+// 	Map<String, String> subscriptionIdentifierMap = ServicesTransactionsLocalServiceUtil.fetchUnqiueServiceIdentifierMap(
+//             subscriber.getSubscriberIndex(), subscriber.getProductIndex());
+	Map<String, String> subscriptionIdentifierMap = SubscriptionIdentifierLocalServiceUtil.fetchUnqiueSubscriptionIdentifierKeyValueMap(
+            subscriber.getSubscriberIndex());
    // logger_.info("fetching subscription identifier for , subscriberID: "+subscriptionIdentifierMap.size());
     request.setAttribute("idMap", subscriptionIdentifierMap);
 %>
@@ -56,15 +58,12 @@
 <form id="alepo-physicalvoucherrefill-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
 	<input type="hidden" id="identifier" name="" value=""/>
-	<alepo-core:div class="taglib-search-iterator">
-		<alepo-core:div class="row px-4">
-			<alepo-core:div class="col-md-6 pb-2">
-				<alepo-core:div class="taglib-search-iterator">
-						<alepo-core:div class="row px-4">
-							<alepo-core:div class="col-md-6 pb-2">
+	<alepo-core:div class="taglib-search-iterator row px-4">
+						<alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="SELECT_SUBSCRIPTION" /> <font color="red">*</font></label>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="row">
 								<alepo-core:select name="subscriptionIdentifier" class="required">
 										<option value="">--Select Subscription--</option>
 										<c:forEach items="${idMap}" var="identifier">
@@ -76,53 +75,50 @@
 				<!-- this below block is visible depend on  scratchCardEnabled system configuration -->
 					<c:choose>
 					<c:when test="${scratchCardEnabled}">
-						<alepo-core:div class="row px-4">
-							<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
 								<label>
 									<alepo-core:message key="SCRATCH_CARD"  /></label>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="row">
 								<alepo-core:input name="pin"  id="pin"   />
 								 <input type="hidden" name="<portlet:namespace/>voucherId"  id="voucherId"   />
 							</alepo-core:div>
 						</alepo-core:div>
 					 </c:when>
 					 <c:when test="${ not scratchCardEnabled}">
-					    <alepo-core:div class="row px-4">
-							<alepo-core:div class="col-md-6 pb-2">
+					    <alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
 								<label>
 									<alepo-core:message key="PREPAID_CARD_ID"  /></label>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="row">
 								<alepo-core:input name="voucherId"  id="voucherId"   />
 							</alepo-core:div>
 						</alepo-core:div>
-						<alepo-core:div class="row px-4">
-							<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
 								<label>
 									<alepo-core:message key="CARD_PASSWORD" /></label>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="row">
 								<alepo-core:input name="pin" id="pin" />
 							</alepo-core:div>
 						</alepo-core:div>
 					 </c:when>
 					 </c:choose>
-						<alepo-core:div class="row px-4">
-							<alepo-core:div class="col-md-6 pb-2">
-								<label><alepo-core:message key="Comments" /><font color="red">*</font></label>
+						<alepo-core:div class="col-sm-12 pb-2">
+							<alepo-core:div class="row">
+								<label><alepo-core:message key="COMMENTS" /><font color="red">*</font></label>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
+							<alepo-core:div class="row">
 								<alepo-core:textarea name="operationComment" class="required" maxchars="750"></alepo-core:textarea>
 							</alepo-core:div>
 						</alepo-core:div>
-				</alepo-core:div>
-			</alepo-core:div>
-		</alepo-core:div>
 	</alepo-core:div>
 	
 	<alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
-			<alepo-core:submit class="save-button" id="save-button" languageKey="Recharge"/>
+			<alepo-core:submit class="save-button" id="save-button" languageKey="RECHARGE"/>
 	</alepo-core:div>
 </form>
 </alepo-core:div>
