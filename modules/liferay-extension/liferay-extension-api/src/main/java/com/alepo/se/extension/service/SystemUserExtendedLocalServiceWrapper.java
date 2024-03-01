@@ -11,6 +11,8 @@
  */
 package com.alepo.se.extension.service;
 
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.ServiceWrapper;
 
 
@@ -405,11 +407,11 @@ public class SystemUserExtendedLocalServiceWrapper implements ServiceWrapper<Sys
 
 
     @Override
-    public void updateAddresses(long userId, String className, long classPK, java.util.List<com.liferay.portal.kernel.model.Address> addresses,
+    public void updateAddresses(User user, String className, long classPK, java.util.List<com.liferay.portal.kernel.model.Address> addresses,
             com.liferay.portal.kernel.service.ServiceContext serviceContext)
             throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
     {
-        _systemUserExtendedLocalService.updateAddresses(userId, className, classPK, addresses, serviceContext);
+        _systemUserExtendedLocalService.updateAddresses(user, className, classPK, addresses, serviceContext);
     }
 
 

@@ -20,7 +20,6 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.liferay.mail.kernel.model.MailMessage;
 import com.liferay.mail.kernel.service.MailServiceUtil;
-import javax.mail.internet.InternetAddress;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -44,15 +43,17 @@ import com.liferay.portal.kernel.service.WebsiteLocalServiceUtil;
 import com.liferay.portal.kernel.service.persistence.UserUtil;
 import com.liferay.portal.kernel.util.PrefsPropsUtil;
 import com.liferay.portal.kernel.util.PropsKeys;
+import com.liferay.portal.kernel.util.StringUtil;
 
 import java.io.IOException;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
+import javax.mail.internet.InternetAddress;
+
 import org.apache.commons.lang.ArrayUtils;
 import org.osgi.service.component.annotations.Component;
-import com.liferay.portal.kernel.util.StringUtil;
 
 
 /**
@@ -133,7 +134,7 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
                 UserUtil.setUserGroups(user.getUserId(), userGroupIds);
             }
             // addresses, emailAddresses, phones, websites, announcementsDelivers,
-            updateAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), addresses, serviceContext);
+            updateAddresses(user, Contact.class.getName(), user.getContactId(), addresses, serviceContext);
             updateEmailAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), emailAddresses, serviceContext);
             updatePhones(user.getUserId(), Contact.class.getName(), user.getContactId(), phones, serviceContext);
             updateWebsites(user.getUserId(), Contact.class.getName(), user.getContactId(), websites, serviceContext);
@@ -226,7 +227,7 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
             {
                 GroupLocalServiceUtil.addUserGroups(userId, groupIds);
             }
-            updateAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), addresses, serviceContext);
+            updateAddresses(user, Contact.class.getName(), user.getContactId(), addresses, serviceContext);
             updateEmailAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), emailAddresses, serviceContext);
             updatePhones(user.getUserId(), Contact.class.getName(), user.getContactId(), phones, serviceContext);
             updateWebsites(user.getUserId(), Contact.class.getName(), user.getContactId(), websites, serviceContext);
@@ -288,7 +289,7 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
                     twitterSn, jobTitle, user.getGroupIds(), organizationIds, user.getRoleIds(), userGroupRoles, user.getUserGroupIds(),
                     serviceContext);
             // addresses, emailAddresses, phones, websites, announcementsDelivers
-            updateAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), addresses, serviceContext);
+            updateAddresses(user, Contact.class.getName(), user.getContactId(), addresses, serviceContext);
             updateEmailAddresses(user.getUserId(), Contact.class.getName(), user.getContactId(), emailAddresses, serviceContext);
             updatePhones(user.getUserId(), Contact.class.getName(), user.getContactId(), phones, serviceContext);
             updateWebsites(user.getUserId(), Contact.class.getName(), user.getContactId(), websites, serviceContext);
@@ -346,36 +347,52 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
      * @see com.alepo.product.ase.service.SystemUserExtendedLocalService#updateAddresses(
      * long, java.lang.String, long, java.util.List)
      */
-    @SuppressWarnings("deprecation")
-    public void updateAddresses(long userId, String className, long classPK, List<Address> addresses, ServiceContext serviceContext)
+    public void updateAddresses(User user, String className, long classPK, List<Address> addresses, ServiceContext serviceContext)
             throws PortalException, SystemException
     {
         Set<Long> addressIds = new HashSet<Long>();
         for (Address address : addresses)
         {
             long addressId = address.getAddressId();
-            String street1 = address.getStreet1();
-            String street2 = address.getStreet2();
-            String street3 = address.getStreet3();
-            String city = address.getCity();
-            String zip = address.getZip();
-            long regionId = address.getRegionId();
-            long countryId = address.getCountryId();
-            int typeId = (int) address.getTypeId();
-            boolean mailing = address.isMailing();
-            boolean primary = address.isPrimary();
             if (addressId <= 0)
             {
-                address = AddressLocalServiceUtil.addAddress(userId, className, classPK, street1, street2, street3, city, zip, regionId, countryId,
-                        typeId, mailing, primary, serviceContext);
+                address = createAddress(user, className, classPK, address, serviceContext);
                 addressId = address.getAddressId();
             }
             else
             {
-                AddressLocalServiceUtil.updateAddress(addressId, street1, street2, street3, city, zip, regionId, countryId, typeId, mailing, primary);
+                updateAddress(address);
             }
             addressIds.add(addressId);
         }
+    }
+
+
+    private void updateAddress(Address address)
+    {
+        Address updateAddress = AddressLocalServiceUtil.fetchAddress(address.getAddressId());
+        updateAddress.setCity(address.getCity());
+        updateAddress.setStreet1(address.getStreet1());
+        updateAddress.setStreet2(address.getStreet2());
+        updateAddress.setStreet3(address.getStreet3());
+        updateAddress.setCountryId(address.getCountryId());
+        updateAddress.setRegionId(address.getRegionId());
+        updateAddress.setZip(address.getZip());
+        AddressLocalServiceUtil.updateAddress(updateAddress);
+    }
+
+
+    private Address createAddress(User user, String className, long classPK, Address address, ServiceContext serviceContext)
+    {
+        long addressId = counterLocalService.increment();
+        address.setUuid(serviceContext.getUuid());
+        address.setCompanyId(user.getCompanyId());
+        address.setUserId(user.getUserId());
+        address.setUserName(user.getFullName());
+        address.setClassNameId(classNameLocalService.getClassNameId(className));
+        address.setClassPK(classPK);
+        address.setAddressId(addressId);
+        return AddressLocalServiceUtil.addAddress(address);
     }
 
 

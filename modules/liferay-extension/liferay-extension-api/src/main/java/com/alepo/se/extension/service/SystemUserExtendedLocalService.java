@@ -337,7 +337,7 @@ public interface SystemUserExtendedLocalService extends BaseLocalService, Persis
     public int getSystemUserExtendedsCount();
 
 
-    public void updateAddresses(long userId, String className, long classPK, List<Address> addresses, ServiceContext serviceContext)
+    public void updateAddresses(User user, String className, long classPK, List<Address> addresses, ServiceContext serviceContext)
             throws PortalException, SystemException;
 
 

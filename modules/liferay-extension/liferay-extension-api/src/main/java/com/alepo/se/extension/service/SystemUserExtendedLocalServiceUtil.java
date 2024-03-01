@@ -12,16 +12,15 @@
 package com.alepo.se.extension.service;
 
 import com.alepo.se.extension.model.SystemUserExtended;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.PersistedModel;
+import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
-
 import java.util.List;
 
 
@@ -385,10 +384,10 @@ public class SystemUserExtendedLocalServiceUtil
     }
 
 
-    public static void updateAddresses(long userId, String className, long classPK, List<com.liferay.portal.kernel.model.Address> addresses,
+    public static void updateAddresses(User user, String className, long classPK, List<com.liferay.portal.kernel.model.Address> addresses,
             com.liferay.portal.kernel.service.ServiceContext serviceContext) throws PortalException, SystemException
     {
-        getService().updateAddresses(userId, className, classPK, addresses, serviceContext);
+        getService().updateAddresses(user, className, classPK, addresses, serviceContext);
     }
 
 
