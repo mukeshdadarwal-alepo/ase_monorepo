@@ -17,13 +17,12 @@
     
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
     if(!isFromCust360){
-        searchColumns += "table.b.UserId,";
+        searchColumns += "table.b.UserId,table.a.BillIndex,[d]table.a.CreateDate,table.a.isactive";
         
     }else{
     	isFromCust360=true;
-    	 searchColumns += "[hidden]table.b.userIndex,";
+    	searchColumns += "table.a.BillIndex,[d]table.a.CreateDate,table.a.isactive";
     }
-    searchColumns += "table.a.BillIndex,[d]table.a.CreateDate,table.a.isactive";
     
     ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadURL.setParameter("CMD", "downloadFile");
@@ -152,6 +151,16 @@ jQuery(document).ready(function() {
 				%>
 		pcMap.set('<%=key%>','<%=value%>');
 	<%}%>
+	if(document.getElementsByName("table.b.UserId")[0] != undefined){
+		if(<%=isFromCust360%> == true)
+		{
+			document.getElementsByName("table.b.UserId")[0].setAttribute('readonly', true);
+		}
+		else
+		{
+			document.getElementsByName("table.b.UserId")[0].setAttribute('readonly', false);
+		}
+	}
 	
 });
 
