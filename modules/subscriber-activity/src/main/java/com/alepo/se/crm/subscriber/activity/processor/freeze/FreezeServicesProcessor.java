@@ -32,7 +32,7 @@ import java.text.ParseException;
  * 
  * <pre>
  *     Freeze Service : BarringStatus = 1
- *                      State = FREEZE (7)
+ *                      State = FREEZE (8)
  * </pre>
  * 
  * @author KailasChougule

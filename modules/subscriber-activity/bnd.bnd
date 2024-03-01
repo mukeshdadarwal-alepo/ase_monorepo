@@ -7,5 +7,6 @@ Export-Package: \
 	com.alepo.se.crm.subscriber.activity*,\
 	com.alepo.statemachine*,\
     !org.json.*
+DynamicImport-Package: *
 -liferay-aggregate-resource-bundles:\
 	com.alepo.se.language
