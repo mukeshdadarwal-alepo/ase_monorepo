@@ -81,7 +81,51 @@ $(document).ready(function()
    });
  });
 </script>
+<style type="text/css">
+#contractViewer table th, #contractViewer table td {
+	padding: 4px;
+}
 
+#contractViewer table tr.header {
+	font-weight: bold;
+	background: #eee;
+	border: #999 1px solid;
+}
+
+#contractViewer table tr.header td, #contractViewer table tr.header th {
+	padding: 6px;
+}
+
+#contractViewer table {
+	border: #999 1px solid;
+}
+
+#ServiceViewer table th, #ServiceViewer table td {
+	padding: 4px;
+}
+
+#ServiceViewer table tr.header {
+	font-weight: bold;
+	background: #eee;
+	border: #999 1px solid;
+}
+
+#ServiceViewer table tr.header td, #ServiceViewer table tr.header th {
+	padding: 6px;
+}
+
+#ServiceViewer table {
+	border: #999 1px solid;
+}
+
+.contractSubHeader {
+	font-weight: bold;
+	background: #eee;
+	border: 0;
+	text-align: left;
+	color: #000000;
+}
+</style>
 
 <alepo-core:div class="container-fluid">
 <form id="alepo-purchasecontract-fm" name="<portlet:namespace/>fm" action="<%=purchaseContractURL%>" method="POST">
@@ -120,8 +164,9 @@ $(document).ready(function()
         <span id="contractDescription"> </span>
     </alepo-core:div>
 </alepo-core:div> 
-<alepo-core:div class="col-md-6 pb-2"><alepo-core:div class="row">
-    <alepo-core:div id="ServiceViewer"></alepo-core:div>
+<alepo-core:div class="col-md-6 pb-2">
+<alepo-core:div class="row">
+    <div id="ServiceViewer"></div>
 </alepo-core:div>
 </alepo-core:div>
 <alepo-core:div class="col-md-6 pb-2">

@@ -43,11 +43,16 @@
 	 			console.log('selected value in else : '+$(this).val());
 	 		 }
 	 	 });
-	 	jQuery('#pcOfferTable').dataTable({
- 			"sPaginationType": "full_numbers",
-			"bAutoWidth": false,
-			"aoColumns": [{ "bSortable": false },{ "bSortable": false }]
- 		});
+	 	$('#pcOfferTable').dataTable({
+	 	    "sPaginationType": "full_numbers",
+	 	    "bAutoWidth": false,
+	 	    "aoColumns": [
+	 	        { "bSortable": false },
+	 	        { "bSortable": false },
+	 	        { "bSortable": false }, 
+	 	        { "bSortable": false } 
+	 	    ]
+	 	});
 	 });
 	function onSuccessExecute(data){
 		$('#reload-account-summary').click();
@@ -55,18 +60,15 @@
 		$('#comment').hide();
 	}	
 </script>
-<fieldset>
 
-         <div class="card"><form id="alepo-physicalvoucherrefill-fm" name="<portlet:namespace/>fm"
+<div class="container-fluid">
+	<form id="alepo-physicalvoucherrefill-fm" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="POST">
 	<c:if test="${noOfOffers > 0}">
 		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
 		<input type="hidden" id="identifier" name="" value=""/>
 		<div class="taglib-search-iterator row px-4">
-			<alepo-core:div class="col-md-6 pb-2" valign="top">
-				<alepo-core:div class="row">
-					<div class="taglib-search-iterator row px-4">
-							<alepo-core:div class="col-md-6 pb-2" dependson="subscriptionIdentifier">
+							<alepo-core:div class="col-md-12 pb-2" dependson="subscriptionIdentifier">
 								<alepo-core:div class="row">
 										<label><alepo-core:message key="SELECT_SUBSCRIPTION" dependson="subscriptionIdentifier"/><font color="red">*</font></label>
 								</alepo-core:div>
@@ -79,37 +81,40 @@
 									</alepo-core:select>		
 								</alepo-core:div>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div class="row" colspan="2"><hr></alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div class="row" colspan="2">
-									<div class="taglib-search-iterator row px-4" class="display" id="pcOfferTable">
-										<thead>
-											<alepo-core:div class="col-md-6 pb-2">		
-												<th><liferay-ui:message key="OFFER_NAME" /><br></th>
-												<th><liferay-ui:message key="OFFER_DESCRIPTION" /><br></th>
-												<th><liferay-ui:message key="OFFER_PRICE" /><br></th>
-												<th><liferay-ui:message key="SELECT_OFFER" /><br></th>
-											</alepo-core:div>
-										</thead>
-										<tbody>
-											<c:forEach items="${offerList}" var="offerObject">
-												<alepo-core:div class="col-md-6 pb-2">
-													<alepo-core:div class="row">${offerObject.name}</alepo-core:div>
-													<alepo-core:div class="row">${offerObject.description}</alepo-core:div>
-													<alepo-core:div class="row"><alepo-core:span currencyFormat="true" >${offerObject.price}</alepo-core:span></alepo-core:div>
-													<alepo-core:div class="row"><input class="required" type="radio" name="offerId" value="${offerObject.id}"></alepo-core:div>
-												</alepo-core:div>
-											</c:forEach>
-										</tbody>
-									</div>
+
+							<alepo-core:div class="col-md-12 pb-2">
+								<alepo-core:div class="row">
 								</alepo-core:div>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div class="row" colspan="2"><hr></alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
+							
+							<fieldset class="w80">
+								<alepo-core:div class="col-md-12 pb-2 pt-2 px-3 w80">
+									<alepo-core:div class="row">
+										<table class="display taglib-search-iterator" id="pcOfferTable" >
+											<thead>
+												<alepo-core:tr>		
+													<th><liferay-ui:message key="OFFER_NAME" /><br></th>
+													<th><liferay-ui:message key="OFFER_DESCRIPTION" /><br></th>
+													<th><liferay-ui:message key="OFFER_PRICE" /><br></th>
+													<th><liferay-ui:message key="SELECT_OFFER" /><br></th>
+												</alepo-core:tr>
+											</thead>
+											<tbody>
+												<c:forEach items="${offerList}" var="offerObject">
+													<alepo-core:tr>
+														<alepo-core:td>${offerObject.name}</alepo-core:td>
+														<alepo-core:td>${offerObject.description}</alepo-core:td>
+														<alepo-core:td><alepo-core:span currencyFormat="true" >${offerObject.price}</alepo-core:span></alepo-core:td>
+														<alepo-core:td><input class="required" type="radio" name="offerId" value="${offerObject.id}"></alepo-core:td>
+													</alepo-core:tr>
+												</c:forEach>
+											</tbody>
+										</table>
+									</alepo-core:div>
+								</alepo-core:div>
+							</fieldset>
+
+							<alepo-core:div class="col-md-12 pb-2">
 								<alepo-core:div class="row">
 									<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
 									</alepo-core:div>
@@ -117,23 +122,15 @@
 									<textarea name="<portlet:namespace/>operationComment" class="required" maxchars="750"></textarea>
 								</alepo-core:div>
 							</alepo-core:div>
-					</div>
-				</alepo-core:div>
-			</alepo-core:div>
 		</div>
-		<div class="alepo-card-body">
-			<br>
-			<hr>
-			<br>
+
 			<div class="actions alepo-card-footer p-3 mx-2"> 
 				<alepo-core:submit id="save-button" type="submit" languageKey="RECHRGE"/>
 				<alepo-core:button class="cancel-button" onclick="Liferay.Popup.close(this);" languageKey="CANCEL" />
 			</div>
-		</div>
 	</c:if>
 	<c:if test="${noOfOffers == 0}">
 		<label><alepo-core:message key="OFFERS_UNAVAILABLE"/></label>
-	</c:if></div>
+	</c:if>
 </form> </div>
 
-</fieldset>
