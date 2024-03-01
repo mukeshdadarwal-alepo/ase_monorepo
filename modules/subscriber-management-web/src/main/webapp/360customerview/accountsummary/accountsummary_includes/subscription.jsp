@@ -393,10 +393,10 @@
 	<div class="alepo-card-body"> 
 		<alepo-core:div dependson="subscriptionBanks">
 			<c:if test="${bankChartEnabled}">
-				<%@ include file="subscriptionBanksChart.jsp"%>
+				<!--TODO: Include JSP : subscriptionBanksChart.jsp -->
 			</c:if>
 			<c:if test="${!bankChartEnabled}">
-				<%@ include file="subscriptionBanksTabular.jsp"%>
+				<!--TODO: Include JSP : subscriptionBanksTabular.jsp -->
 			</c:if>
 		</alepo-core:div>
 	</div>	

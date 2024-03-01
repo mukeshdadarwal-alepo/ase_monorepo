@@ -250,7 +250,6 @@
 
 </script>
 <form id="banksfrm"  name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
-<fieldset width="100%">
 	<div > 
 	<a href="javascript:void(0)"> <div class="accordian1" id="accor1" onClick="getBanksByCategory('Wallet');" style="background-color:#616378"> <b><liferay-ui:message key="WALLET_BANK_ACCORDIAN"/> </b> </div> </a>		
 		<table class="alepo-block1" id="walletbankssection" width="100%"></table> 
@@ -268,5 +267,4 @@
 	</table>
 	<input type="submit" style="display: none;" class="save1-button"/>
 </div>
-</fieldset>
 </form>
