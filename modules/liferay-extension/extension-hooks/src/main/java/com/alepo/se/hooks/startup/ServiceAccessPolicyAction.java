@@ -16,24 +16,18 @@ package com.alepo.se.hooks.startup;
 import com.liferay.portal.kernel.events.ActionException;
 import com.liferay.portal.kernel.events.LifecycleAction;
 import com.liferay.portal.kernel.events.LifecycleEvent;
-import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
-import com.liferay.portal.kernel.service.ServiceContext;
-import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.security.service.access.policy.model.SAPEntry;
 import com.liferay.portal.security.service.access.policy.service.SAPEntryLocalService;
-
-import java.util.HashMap;
-import java.util.Locale;
-import java.util.Map;
+import com.liferay.portal.security.service.access.policy.service.SAPEntryLocalServiceUtil;
 
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
+
+import com.liferay.portal.kernel.exception.PortalException;
 
 
 @Component(immediate = true, property = {"key=application.startup.events"}, service = LifecycleAction.class)
@@ -53,53 +47,20 @@ public class ServiceAccessPolicyAction implements LifecycleAction
     @Override
     public void processLifecycleEvent(LifecycleEvent lifecycleEvent) throws ActionException
     {
-        _log.debug("Checking and creating service access policy  ");
-        String accessPolicyName = "CURRENT_USER_ENTRY";
-        long companyId = CompanyThreadLocal.getCompanyId();
-        // If policy does not exist create it
-        if (!checkIfServiceAccessPolicyExist(companyId, accessPolicyName))
-        {
-            createServiceAccessPolicy(companyId, accessPolicyName);
-        }
-    }
-
-
-    private boolean checkIfServiceAccessPolicyExist(long companyId, String accessPolicyName)
-    {
         try
         {
-            SAPEntry existingSAPEntry = _sapEntryLocalService.getSAPEntry(companyId, accessPolicyName);
-            _log.debug("Checking if the service access policy exist with name " + accessPolicyName + " existingSAPEntry :" + existingSAPEntry);
-            // If not equal to null then exists
-            return existingSAPEntry != null;
+            _log.info("ServiceAccessPolicyAction activated successfully initialized! ");
+            SAPEntry sapEntry = _sapEntryLocalService.getSAPEntry(CompanyThreadLocal.getCompanyId(), "SYSTEM_DEFAULT");
+            String allowedServiceSignatures = sapEntry.getAllowedServiceSignatures();
+            String signature = "com.liferay.portal.kernel.service.UserService#getCurrentUser";
+            if (!allowedServiceSignatures.contains(signature))
+                allowedServiceSignatures += "\n" + signature;
+            sapEntry.setAllowedServiceSignatures(allowedServiceSignatures);
+            SAPEntryLocalServiceUtil.updateSAPEntry(sapEntry);
         }
         catch (PortalException e)
         {
-            _log.warn("Failed to get Service Access Policy with name " + accessPolicyName + " Error :" + e.getMessage());
-            return false;
-        }
-    }
-
-
-    public void createServiceAccessPolicy(long companyId, String accessPolicyName)
-    {
-        boolean defaultSAPEntry = false;
-        boolean enabled = true;
-        String allowedServiceSignatures = "com.liferay.portal.kernel.service.UserService#getCurrentUser";
-        ServiceContext serviceContext = new ServiceContext();
-        // Set additional service context attributes if needed
-        try
-        {
-            Map<Locale, String> titleMap = new HashMap<>();
-            titleMap.put(LocaleUtil.US, "User Service Access Policy to check if the user is logged in or not");
-            User user = UserLocalServiceUtil.getDefaultUser(companyId);
-            SAPEntry sapEntry = _sapEntryLocalService.addSAPEntry(user.getUserId(), allowedServiceSignatures, defaultSAPEntry, enabled,
-                    accessPolicyName, titleMap, serviceContext);
-            _log.info("Service Access Policy created successfully with ID: " + sapEntry.getSapEntryId());
-        }
-        catch (PortalException e)
-        {
-            _log.warn("Failed to create Service Access Policy with name " + accessPolicyName + " Error :" + e.getMessage());
+            _log.warn("Error occurred while updating the SAP entry!" + e.getMessage());
         }
     }
 
