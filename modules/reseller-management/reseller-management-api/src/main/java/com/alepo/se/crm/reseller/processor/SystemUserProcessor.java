@@ -27,6 +27,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.Map;
 
+import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 import org.osgi.service.component.annotations.Component;
 
@@ -413,7 +414,10 @@ public class SystemUserProcessor extends RequestProcessorAbstract
             response.setValue("status", LiferayExtensionErrorKeys.KEY_INVALID_PIN);
             return response;
         }
-        ctx.setValue("deviceToken", sysUser.getDeviceToken().toString());
+        if (StringUtils.isNotBlank(sysUser.getDeviceToken()))
+        {
+            ctx.setValue("deviceToken", sysUser.getDeviceToken().toString());
+        }
         return DelegateHandler.getInstance().process(ctx, "fetchSystemUserByAttribute");
     }
 }
