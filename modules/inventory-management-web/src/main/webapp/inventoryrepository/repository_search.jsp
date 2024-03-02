@@ -50,6 +50,8 @@ optionMap['<%=key%>'] = optionArray;
 	            $("#advancedSearchOptionsLink").text(($("#advancedSearchOptionsLink").text() == 'Hide Advanced Options') ? 'Show Advanced Options' : 'Hide Advanced Options').fadeIn("fast");
 	        })
 	    });
+		
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 });
 	function populateSubCategory(value){
 		var selector1 = document.getElementsByName('table.inventorytype.InventorySubType');
@@ -203,14 +205,11 @@ optionMap['<%=key%>'] = optionArray;
 								<br />
 								<div class="form-group search-field-group input-group " style="padding-bottom: 0.5em;">
 									<div class="input-group-prepend">
-										<select id="InventoryTypeCheck" style="width: 125px;">
-											<option value="eq">Is</option>
-											<option value="sw">StartsWith</option>
-											<option value="ew">EndsWith</option>
-											<option value="like">Contains</option>
+										<select  style="width: 125px;display: none;" id="InventoryTypeCheck">
+											<option value="in">Is</option>
 										</select>
 									</div>
-									<select class="search" name="table.inventorytype.inventorytypename" searchCondition="InventoryTypeCheck">
+									<select class="search" multiple="multiple" name="table.inventorytype.inventorytypename" searchCondition="InventoryTypeCheck">
 										<option value="">All</option>
 											<%List<InventoryType> inventoryTypeList = (InventoryTypeLocalServiceUtil.getInventoryTypes(0,
 										     InventoryTypeLocalServiceUtil.getInventoryTypesCount()));
