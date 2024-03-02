@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 <%@ include file="../init.jsp"%>
 <% long timeStamp=new Date().getTime();%>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/360customerview/js/jquery.treeview.js?<%=timeStamp %>"></script>
@@ -35,37 +21,29 @@
 			logger.info("subscriberId : "+ subscriberId);
 	}
 	
-	
-	//added ajax specific code
-	HttpServletRequest httpRequest = PortalUtil.getHttpServletRequest(renderRequest); 
-	httpRequest = PortalUtil.getOriginalServletRequest(httpRequest);
-	PortletDisplay portletDislay = themeDisplay.getPortletDisplay();
-	String portletId = portletDislay.getId();
-	
-	
 	String strutsPath = "/ase/managedaddonservices_action";
 	PortletURL treepaneURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	treepaneURL.setWindowState(LiferayWindowState.POP_UP);
-	treepaneURL.setParameter("mvcPath", strutsPath);
+	treepaneURL.setParameter("mvcPath", "/managedaddonservices/subscriptiontreepane.jsp");
 	treepaneURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	treepaneURL.setParameter("CMD", "subscriptiontreepane");
 	
 	PortletURL serviceListURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	serviceListURL.setWindowState(LiferayWindowState.POP_UP);
-	serviceListURL.setParameter("mvcPath", strutsPath);
+	serviceListURL.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_list.jsp");
 	serviceListURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	serviceListURL.setParameter("CMD", "list");
 
 	PortletURL allowanceURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	allowanceURL.setWindowState(LiferayWindowState.POP_UP);
-	allowanceURL.setParameter("mvcPath", strutsPath);
+	allowanceURL.setParameter("mvcPath", "/360customerview/subscriptions/subscriberallowances.jsp");
 	allowanceURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	allowanceURL.setParameter("subscriberId",subscriberId);
 	allowanceURL.setParameter("CMD", "subscriberallowances");
 	
 	PortletURL allowanceChartURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	allowanceChartURL.setWindowState(LiferayWindowState.POP_UP);
-	allowanceChartURL.setParameter("mvcPath", strutsPath);
+	allowanceChartURL.setParameter("mvcPath", "/360customerview/subscriptions/subscriberallowanceschart.jsp");
 	allowanceChartURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
 	allowanceChartURL.setParameter("subscriberId",subscriberId);
 	allowanceChartURL.setParameter("CMD", "subscriberallowanceschart");
