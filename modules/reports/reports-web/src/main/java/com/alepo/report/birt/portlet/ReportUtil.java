@@ -17,6 +17,7 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -37,6 +38,7 @@ public final class ReportUtil
 
     /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(ReportUtil.class);
+    private static String invoiceType = Objects.requireNonNullElse(ConfUtil.getInstance().getKeyValue("BirtReport", "InvoiceType", ""), "pdf");
 
 
     /**
@@ -61,7 +63,7 @@ public final class ReportUtil
             throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_PRINTMESSAGE, "Design file not given in context!");
         }
         String reportPrefix = ctx.getValue("design-file").toString();
-        String queryString = "ReportFormat=pdf&CurrencySymbol=Dollar";
+        String queryString = "ReportFormat=" + invoiceType + "&CurrencySymbol=Dollar";
         if (ctx.containsKey("language") && StringUtils.isNotBlank(ctx.getStringValue("language")))
         {
             Map<String, String> paramPreferredLanguageLocale = ConfUtil.getConfiguration("admin", "", "PreferredLanguageLocale");
@@ -136,9 +138,10 @@ public final class ReportUtil
                 task.setParameterValue(entry.getKey(), entry.getValue());
             }
             PDFRenderOption pdfOptions = new PDFRenderOption();
-            pdfOptions.setOutputFormat("pdf");
+            pdfOptions.setOutputFormat(invoiceType);
             String reportPath = ctx.getValue("outputfileName").toString();
             String sOutputFileName = ctx.getValue("outputfilePath").toString() + reportPath;
+            sOutputFileName = verifyFileExtension(sOutputFileName);
             String sRelativePath = ctx.getValue("outputfilePath").toString() + reportPath;
             ctx.setValue("pdfFile", sOutputFileName);
             logger.trace("PDF file loc : " + sOutputFileName + " PDF relative loc : " + sRelativePath);
@@ -160,6 +163,17 @@ public final class ReportUtil
         {
             throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage());
         }
+    }
+
+
+    private String verifyFileExtension(String filename)
+    {
+        if (filename == null || filename.endsWith(invoiceType))
+        {
+            return filename; // Return the original filename if it's null or doesn't end
+                             // with .pdf
+        }
+        return filename.substring(0, filename.lastIndexOf(".pdf")) + "." + invoiceType;
     }
 
 

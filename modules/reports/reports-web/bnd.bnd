@@ -232,10 +232,6 @@ Export-Package: com.alepo.report.birt*,\
 	org.apache.xmlbeans.xml.stream,\
 	org.apache.xmlbeans.xml.stream.utils,\
 	org.eclipse.birt.core.exception,\
-	org.eclipse.birt.core.framework,\
-	org.eclipse.birt.core.framework.jar,\
-	org.eclipse.birt.core.framework.eclipse,\
-	org.eclipse.birt.core.framework.osgi,\
 	org.eclipse.birt.core.i18n,\
 	org.eclipse.birt.report.engine.api,\
 	org.apache.commons.cli,\
