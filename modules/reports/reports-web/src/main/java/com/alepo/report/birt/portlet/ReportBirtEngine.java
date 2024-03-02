@@ -26,8 +26,6 @@ import org.eclipse.birt.report.engine.api.IReportEngine;
 import org.eclipse.birt.report.engine.api.IReportEngineFactory;
 
 
-
-
 // TODO: Auto-generated Javadoc
 /**
  * The class ReportBirtEngine initializes the birt engine to create reports.
@@ -92,9 +90,9 @@ public class ReportBirtEngine
                         level = Level.INFO;
                     if (log.isTraceEnabled())
                         level = Level.ALL;
-                    config.setLogConfig(CATALINA_HOME+"/logs/", level);
+                    config.setLogConfig(CATALINA_HOME + "/logs/", level);
                     config.setEngineHome("");
-                    config.setEngineHome(CATALINA_HOME+"/webapps/ROOT/platform");
+                    config.setEngineHome(CATALINA_HOME + "/webapps/ROOT/platform");
                     HTMLRenderOption emitterConfig = new HTMLRenderOption();
                     emitterConfig.setActionHandler(new HTMLActionHandler());
                     HTMLServerImageHandler imageHandler = new HTMLServerImageHandler();
@@ -110,7 +108,7 @@ public class ReportBirtEngine
                     catch (BirtException e)
                     {
                         logger.error("Failed to start BIRT engine:: " + e);
-                        return null; //Return null if BIRT engine startup fails
+                        return null; // Return null if BIRT engine startup fails
                     }
                 }
             }
@@ -178,81 +176,5 @@ public class ReportBirtEngine
             sQueryStringBuffer.append(entry.getValue());
         }
         return sQueryStringBuffer.toString();
-    }
-
-
-    private static void loadEngineProps()
-    {
-        try
-        {
-            // Config File must be in classpath
-            ClassLoader cl = Thread.currentThread().getContextClassLoader();
-            InputStream in = null;
-            in = cl.getResourceAsStream(configFile);
-            configProps.load(in);
-            in.close();
-        }
-        catch (Exception e)
-        {
-            e.printStackTrace();
-        }
-    }
-
-
-    private static void ReadConfigProperties(String sConfigFilePath)
-    {
-        reportProps.setProperty("ALEPO_DS_DriverClass", confMap.get("DB_DRIVER_CLASS"));
-        reportProps.setProperty("ALEPO_DS_DBURL", confMap.get("DB_URL"));
-        reportProps.setProperty("ALEPO_DS_USERID", confMap.get("DB_USER_NAME"));
-        reportProps.setProperty("ALEPO_DS_PASSWORD", confMap.get("DB_PASSWORD"));
-    }
-
-
-    public String GetReportProperty(String sPropertyName)
-    {
-        String sPropertyValue = reportProps.getProperty(sPropertyName);
-        return sPropertyValue;
-    }
-
-
-    public static synchronized String GetAllReportPropertyAsQueryString()
-    {
-        String sQueryString = "";
-        boolean bFirst = true;
-        Enumeration keys = reportProps.keys();
-        for (Enumeration e = reportProps.elements(); e.hasMoreElements();)
-        {
-            if (bFirst == false)
-                sQueryString = sQueryString + "&";
-            bFirst = false;
-            sQueryString = sQueryString + keys.nextElement().toString() + "=" + e.nextElement().toString();
-        }
-        return sQueryString;
-    }
-
-
-    public static synchronized Map<String, String[]> GetAllReportPropertyMap()
-    {
-        Map<String, String[]> repostPropertyMap = new HashMap<String, String[]>();
-        Enumeration keys = reportProps.keys();
-        for (Enumeration e = reportProps.elements(); e.hasMoreElements();)
-        {
-            repostPropertyMap.put(keys.nextElement().toString(), toArray(e.nextElement().toString()));
-        }
-        return repostPropertyMap;
-    }
-
-
-    // To get the database specific report design file location
-    public static String getRptLocation()
-    {
-        return confMap.get("DB_VENDOR");
-    }
-
-
-    private static String[] toArray(String parameter)
-    {
-        String[] valueArray = {parameter};
-        return valueArray;
     }
 }
