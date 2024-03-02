@@ -3,6 +3,7 @@ package com.alepo.se.workflow.handler;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.stateful.context.StateFullContext;
 import com.liferay.petra.string.StringPool;
@@ -58,6 +59,7 @@ public class DelegateContext implements StateFullContext
     public DelegateContext()
     {
         this(StringPoolExt.SOURCE_ADMIN);
+        this.user_ = this.getUser();
     }
 
 
@@ -109,6 +111,18 @@ public class DelegateContext implements StateFullContext
      */
     public User getUser()
     {
+        if (user_ == null)
+        {
+            LogFactoryUtil.getLog(this.getClass())
+                    .fatal("Not sure how User Object is Null." + " This should ideally never occur, " + "just in case returning Default User");
+            try
+            {
+                return UserObjectThreadLocal.getObject().getUser();
+            }
+            catch (Exception e)
+            {
+            }
+        }
         return user_;
     }
 
