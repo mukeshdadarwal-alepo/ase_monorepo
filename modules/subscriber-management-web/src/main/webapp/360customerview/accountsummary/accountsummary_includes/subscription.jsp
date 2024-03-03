@@ -28,7 +28,7 @@
 		$('.usagebalanceCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('refillByPhysicalVoucher')>-1){
-		    	modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','${refillByPhysicalVoucherURL}', 800,800);
+		    	modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','${refillByPhysicalVoucherURL}', 800,650);
 		    }else if($(this).parent().attr('class').indexOf('vocuherRefillByOfferURL')>-1){
 		    	modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />','${vocuherRefillByOfferURL}', 800, 800);
 // 		    }else if($(this).parent().attr('class').indexOf('refillByDynamicBalanceURL')>-1){
@@ -42,7 +42,7 @@
 	 		}else if($(this).parent().attr('class').indexOf('SOSCreditURL')>-1){
 		    	modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />','${SOSCreditURL}', 900, 600);
 	 		}else if($(this).parent().attr('class').indexOf('manageSharing')>-1){
-		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','${manageSharingURL}', 600, 600);
+		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','${manageSharingURL}', 600, 500);
 	 		}else if($(this).parent().attr('class').indexOf('recurringGiftDetails')>-1){
 		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','${recurringGift}', 900, 500);
 	 		}
