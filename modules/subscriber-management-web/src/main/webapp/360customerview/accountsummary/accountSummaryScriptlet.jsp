@@ -667,7 +667,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	{
 		var urledit='<%=bankStatementURL%>';		
 		var localizedLang = '<liferay-ui:message key="VIEW_BANK_CR_DB" />';
-		modalPopup(localizedLang, urledit.toString(),820,600);
+		modalPopup(localizedLang, urledit.toString(),900,600);
 		return false;
 	}
 	
@@ -675,7 +675,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	{
 		var urledit='<%=ValidityStatementURL%>';
 		var localizedLang = '<liferay-ui:message key="ADJUST_VALIDITY" />';
-		modalPopup(localizedLang, urledit.toString(),820,600);
+		modalPopup(localizedLang, urledit.toString(),900,600);
 		return false;
 	}
 	
