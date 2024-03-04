@@ -109,7 +109,12 @@
 	}
 	
 	function setInventory(inventoryRespositoryIndex)
-	{	
+	{
+	   <%if(fromAddSubscriber){%>
+        parent.jQuery('#alepo-serviceparameters-fm #defaultValue').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+        parent.jQuery('#service-renderer #outputDataId<%=counter%>' ).val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+        parent.jQuery('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+       <%}else{%>
 		var obj;
 		var columns = '<%=columns%>'.split('%2C');
 		var inventoryParamURL = '<%=inventoryParamURL%>';
@@ -150,7 +155,8 @@
 		});
 		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(),'defaultValue');
 		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(), 'outputDataId<%=counter%>');
-		closePopup('listsPopup');
+		<%}%>
+        closePopup('listsPopup');
 	}
 	
 	function getTableData()
