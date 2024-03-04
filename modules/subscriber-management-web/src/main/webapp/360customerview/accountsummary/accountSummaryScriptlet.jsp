@@ -110,6 +110,8 @@
     long plidViewInvoice=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing");
     long plidFinancialTransactions=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewFinancialStatements_WAR_billing");
 	long plidValBalanceAdjustment=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"ManualBilling_WAR_billing");
+	long plidcreateStatementLink=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_billing");
+	long plidcreateValidityStatementLink=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"useraccumulatedays_WAR_billing");
 	
 	//Scriptlet For Subscription section 
 	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
@@ -176,9 +178,26 @@
 	bankTableRenderURL.setWindowState(LiferayWindowState.POP_UP);
 	bankTableRenderURL.setParameter("recId", recId);
 	
+	String pNameBank="customerview_WAR_billing";
+	PortletURL bankStatementURL = PortletURLFactoryUtil.create(request, pNameBank, plidcreateStatementLink, PortletRequest.RENDER_PHASE);
+	bankStatementURL.setWindowState(LiferayWindowState.POP_UP);
+	bankStatementURL.setParameter("CMD","view");
+	bankStatementURL.setParameter("mvcPath","/bankcrdbview/bankcrdbview_view.jsp");
+	bankStatementURL.setParameter("ENTITY",UserBankLog.class.getName());
+	bankStatementURL.setParameter("userId",subscriber.getSubscriberId());
+	
+	String pNameValidityBank="useraccumulatedays_WAR_billing";
+	PortletURL ValidityStatementURL=PortletURLFactoryUtil.create(request, pNameValidityBank, plidcreateValidityStatementLink, PortletRequest.RENDER_PHASE);
+	ValidityStatementURL.setWindowState(LiferayWindowState.POP_UP);
+	ValidityStatementURL.setParameter("CMD","view");
+	ValidityStatementURL.setParameter("mvcPath","/useraccumulatedays/useraccumulatedays_view.jsp");
+	ValidityStatementURL.setParameter("ENTITY",UserAccumulateDays.class.getName());
+	ValidityStatementURL.setParameter("userId",subscriber.getSubscriberId());
+	ValidityStatementURL.setParameter("bankName","");				
+					
+					
 	long plidPost=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 	long plidValRewardStatement=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rewardPointStatement_WAR_subscribermanagement");
-	
 	boolean quickLinkEnabled=true;
 	boolean bankChartEnabled=true;
 	Map<String, String> quickLinkMap =null;
@@ -274,7 +293,7 @@
 </liferay-portlet:renderURL >
 
 <liferay-portlet:renderURL windowState="pop_up" varImpl="revokeFinalizeUrl">
-	<portlet:param name="struts_action" value="/ase/revokefinalize_action" />
+	<portlet:param name="struts_action" value="/360customerview/accountsummary/revokeFinalisation.jsp" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
 </liferay-portlet:renderURL>
@@ -328,7 +347,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 <liferay-portlet:renderURL  windowState="pop_up" varImpl="viewInvoiceURL" plid="<%=plidViewInvoice%>" portletName="viewinvoice_WAR_billing">
 	<liferay-portlet:param name="mvcPath" value="/viewinvoice/viewinvoice_list.jsp" />
 	<liferay-portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}"/>
-	<liferay-portlet:param name="isFromCust360" value="true"/>
+	<liferay-portlet:param name="from360" value="true"/>
 	<liferay-portlet:param name="userType" value="1"/>
 	<liferay-portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}"/>
 </liferay-portlet:renderURL >
@@ -410,7 +429,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 <!-- Url for Manage Sharing -->
 <liferay-portlet:renderURL windowState="pop_up" varImpl="manageSharingURL"
   plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "manageSharing_WAR_subscribermanagement")%>' portletName="manageSharing_WAR_subscribermanagement">
-	<portlet:param name="mvcPath" value="/ase/manageSharing_action" />
+	<portlet:param name="mvcPath" value="/manageSharing/childSharedLimits_list.jsp" />
 	<portlet:param name="subscriberIndex" value="${param.recId}" />
 	<portlet:param name="subscriberId" value="${cusPojo.subscriber.subscriberId}" />
 	<portlet:param name="CMD" value="view" />
@@ -441,7 +460,7 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 
 
 <liferay-portlet:renderURL var="recurringGift" windowState="POP_UP" >
-	<liferay-portlet:param name="mvcPath" value="/ase/customerview_action" />
+	<liferay-portlet:param name="mvcPath" value="/360customerview/accountsummary/accountsummary_includes/recurringGiftList.jsp" />
 	<liferay-portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex }"/>	
 	<liferay-portlet:param name="CMD" value="RecurringGift"/>
 </liferay-portlet:renderURL >
@@ -643,37 +662,20 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 		modalPopup('<liferay-ui:message key="POST_BANK_CR_DB" />', url);
 		return url;
 	}
-
+	
 	function createStatementLink()
 	{
-		var urledit = Liferay.PortletURL.createRenderURL();
-	    urledit.setWindowState("POP_UP");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_billing")%>');
-		urledit.setPortletId('customerview_WAR_billing');
-		urledit.setParameter("CMD","view");
-		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/bankcrdbview/bankcrdbview_view.jsp");
-		urledit.setParameter("ENTITY",'<%=UserBankLog.class.getName()%>');
-		urledit.setParameter("userId","${cusPojo.subscriber.subscriberId}");		
+		var urledit='<%=bankStatementURL%>';		
 		var localizedLang = '<liferay-ui:message key="VIEW_BANK_CR_DB" />';
-		modalPopup(localizedLang, urledit.toString());
+		modalPopup(localizedLang, urledit.toString(),900,600);
 		return false;
 	}
 	
 	function createValidityStatementLink(bankName)
 	{
-		var urledit = Liferay.PortletURL.createRenderURL();
-	    urledit.setWindowState("POP_UP");
-		urledit.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "useraccumulatedays_WAR_billing")%>');
-		urledit.setPortletId('useraccumulatedays_WAR_billing');
-		urledit.setParameter("CMD","view");
-		urledit.setPortletMode("view");
-		urledit.setParameter("mvcPath","/useraccumulatedays/useraccumulatedays_view.jsp");
-		urledit.setParameter("ENTITY",'<%=UserAccumulateDays.class.getName()%>');
-		urledit.setParameter("userId","${cusPojo.subscriber.subscriberId}");
-		urledit.setParameter("bankName","");
+		var urledit='<%=ValidityStatementURL%>';
 		var localizedLang = '<liferay-ui:message key="ADJUST_VALIDITY" />';
-		modalPopup(localizedLang, urledit.toString());
+		modalPopup(localizedLang, urledit.toString(),900,600);
 		return false;
 	}
 	
