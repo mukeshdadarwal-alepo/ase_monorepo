@@ -2708,7 +2708,7 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 [checkEligibleAffiliateHierarchy] [This operation will be used to check whether the passed affiliate falls in the same hierarchy as the logged in one or not]
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliateHierarchyProcessor@|@ELIGIBLE
 
-[GetSystemUserDetailsById][This operation will be used to check whether the passed affiliate falls in the same hierarchy as the logged in one or not]
+[GetSystemUserDetailsById]
 JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"systemUserId:ur.screenName:eq;","response":"ur.screenName:systemUserId;concat(if(ur.firstname <> '',ur.firstname,\"\"),if(ur.middlename <> '',concat(\" \",ur.middlename),\"\"),if(ur.lastname <> '',concat(\" \",ur.lastname),\"\")):systemUserName;sys.mobile:mobileNumber;ur.emailAddress:emailId;concat(IF(ad.street1 <> '', ad.street1, ' '),', ',IFNULL(ad.street2, ''),', ',IFNULL(ad.city, ''),', ',IF(ad.regionId > 0,concat((SELECT rg.name FROM region rg WHERE rg.regionId = ad.regionId),', '),''),IFNULL(ad.zip, '')):addressDetails;","query":"select [SELECT_CLAUSE] from user_ ur left join systemuserextended sys on ur.userid = sys.userid left join address ad on ur.userId=ad.userId where 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
 
 [erefillSuccessNotificationTrigger]
