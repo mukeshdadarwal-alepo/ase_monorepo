@@ -834,14 +834,14 @@
      </alepo-core:div>
          
       </alepo-core:div>
-      <%if (isAgingFeatureEnabled) { %>
-		<jsp:include page="postpayment_content.jsp"></jsp:include>
-	<%}%>
+      
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
           <input type="submit" class="save-button" id="postPaymentSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" onclick="addBanks(0,'bankName','chequeNumber','chequeDate');" /> 
           <input type="reset" class="reset-button" id="postPaymentResetBTN" value="<liferay-ui:message key="RESET"/>" /> 
           <input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);" />
       </alepo-core:div>
    </form>
-    
+    <%if (isAgingFeatureEnabled) { %>
+		<jsp:include page="postpayment_content.jsp"></jsp:include>
+	<%}%>
 </alepo-core:div>

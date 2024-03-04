@@ -314,17 +314,27 @@
 		$("#alepo-managesharing-fm").before('<span class="response portlet-msg-error"> ' + data.statusText + ' [Error code '+ data.statusCode +' ]</span>');
 		setDefaultValues();
 	}
+	function convertByteToGbMbKb(byteData)
+	{
+			var byte_data   = byteData;
+			var gbData = Math.floor(byte_data / 1073741824);
+			var mbData = Math.floor((byte_data - (gbData * 1073741824)) / 1048576);
+			var kbData = Math.floor((byte_data - (gbData * 1073741824) - (mbData * 1048576)) / 1024);
+
+		    if(isNaN(gbData)) { gbData = 0;}
+		    if(isNaN(mbData)) { mbData = 0;}
+		    if(isNaN(kbData)) { kbData = 0;}
+			
+		    var data = gbData+':'+mbData +':'+kbData ;
+		    return data+"(GB:MB:KB)";
+	}
 </script>
 
-<fieldset>
 	<form id="alepo-managesharing-fm" name="<portlet:namespace/>fm" action="<%=actionURL2%>" method="POST">
 		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
 		<input type="hidden" id="childSubscribers" name="childSubscribers" />
-		<table class="taglib-search-iterator">
-			<alepo-core:tr valign="top">
-				<alepo-core:td>
-					<table class="taglib-search-iterator">
-						<%-- <alepo-core:tr style="display:none;">
+		<alepo-core:div class="taglib-search-iterator row px-4">
+						<%-- <alepo-core:div class="col-md-6 pb-2" style="display:none;">
 							<alepo-core:td>
 								<label><alepo-core:message key="SHARING_BANKS"/></label>
 							</alepo-core:td>
@@ -334,50 +344,41 @@
 									<option value=""> PCRF Shared Bank </option>
 								</alepo-core:select>
 							</alepo-core:td>
-						</alepo-core:tr> --%>
-						<alepo-core:tr dependson="sharingLimit">
-							<alepo-core:td>
+						</alepo-core:div class="col-md-6 pb-2"> --%>
+						<alepo-core:div class="col-md-6 pb-2" dependson="sharingLimit">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="SHARING_LIMIT" dependson="sharingLimit"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
-								<div style="float:left;">
-									<alepo-core:input name="sharingLimit" id="sharingLimit" maxchars="32" size="18" dependson="sharingLimit" />
-									<label style="float:right;" for="bankUnit">(GB:MB:KB)</label>
+							</alepo-core:div>
+							<alepo-core:div class="row">
+								<alepo-core:input name="sharingLimit" id="sharingLimit" class="w80" maxchars="32" size="18" dependson="sharingLimit" />
+								<div>
+									<label for="bankUnit">(GB:MB:KB)</label>
 								</div>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr dependson="manageSharingComments">
-							<alepo-core:td>
+							</alepo-core:div>
+						</alepo-core:div>
+						<alepo-core:div class="col-md-6 pb-2" dependson="manageSharingComments">
+							<alepo-core:div class="row">
 								<label><alepo-core:message key="MANAGESHARING_COMMENTS" dependson="manageSharingComments"/></label>
-							</alepo-core:td>
-							<alepo-core:td>
+							</alepo-core:div>
+							<alepo-core:div class="row">
 								<alepo-core:textarea name="comments" id="comments" class="comments required" maxchars="50" cols="5" rows="1" dependson="manageSharingComments"></alepo-core:textarea>
-							</alepo-core:td>
-						</alepo-core:tr>
-						<alepo-core:tr>
-							<alepo-core:td>
-								&nbsp;
-							</alepo-core:td>
-							<alepo-core:td>
-								<div class="actions">
-									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button" languageKey='APPLY' dependson="apply"/>
-								</div>
-							</alepo-core:td>
-						</alepo-core:tr>
-					</table>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
+							</alepo-core:div>
+						</alepo-core:div>
+
+						<div class="actions alepo-card-footer p-3 mx-2">
+									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button float-right" languageKey='APPLY' dependson="apply"/>
+						</div>
+		</alepo-core:div>
 		<table class="display">
 			<thead>
 				<tr class="portlet-section-header results-header">
-					<th class="sorting_disabled"><liferay-ui:message key="SUBSCRIBERID" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="PRODUCTS_PRODUCT_NAME" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="MSISDN" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="IMSI" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th>
-					<th class="sorting_disabled"><liferay-ui:message key="LIMIT"/>&nbsp; (GB:MB:KB)</th>
-					<th class="sorting_disabled"><input type='checkbox' name='check' onClick='checkAll(this);'/></th>
+					<th width="15%" class="sorting_disabled"><liferay-ui:message key="SUBSCRIBERID" /></th>
+					<th width="15%" class="sorting_disabled"><liferay-ui:message key="PRODUCTS_PRODUCT_NAME" /></th>
+					<th width="15%" class="sorting_disabled"><liferay-ui:message key="MSISDN" /></th>
+					<th width="15%" class="sorting_disabled"><liferay-ui:message key="IMSI" /></th>
+					<th width="15%" class="sorting_disabled"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th>
+					<th width="15%" class="sorting_disabled"><liferay-ui:message key="LIMIT"/>&nbsp; (GB:MB:KB)</th>
+					<th width="15%" class="sorting_disabled"><input type='checkbox' name='check' onClick='checkAll(this);'/></th>
 				</tr>
 			</thead>
 			<tbody id="oTableChildUserTBody">
@@ -388,4 +389,3 @@
 			<alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
 		</div> --%>
 	</form>
-</fieldset>

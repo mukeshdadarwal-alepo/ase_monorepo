@@ -1,6 +1,5 @@
-
-<%@ taglib uri="http://www.alepo.com/core" prefix="alepo-core"%>
 <%@include file="banktypes.js.jsp" %>
+<%@page import="com.liferay.petra.string.StringPool"%>
 
 <script type="text/javascript">
 	jQuery(document).ready(function(){
@@ -25,6 +24,28 @@
 		    }else if($(this).parent().attr('class').indexOf('updateContract')>-1){
 		    	modalPopup('<liferay-ui:message key="UPDATE_CONTRACT" />',' ', 600, 600);
 		    }
+		 });
+		$('.usagebalanceCard ul.dropdown-menu a').click(function(event) {
+		    event.preventDefault();
+		    if($(this).parent().attr('class').indexOf('refillByPhysicalVoucher')>-1){
+		    	modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','${refillByPhysicalVoucherURL}', 800,650);
+		    }else if($(this).parent().attr('class').indexOf('vocuherRefillByOfferURL')>-1){
+		    	modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />','${vocuherRefillByOfferURL}', 800, 800);
+// 		    }else if($(this).parent().attr('class').indexOf('refillByDynamicBalanceURL')>-1){
+// 		    	modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />','${refillByDynamicBalanceURL}', 600, 600);
+		    }else if($(this).parent().attr('class').indexOf('expiredBanks')>-1){
+		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','${showxpiredBanks}', 900, 500);
+	 		}else if($(this).parent().attr('class').indexOf('createStatementLink')>-1){
+	 			createStatementLink();
+	 		}else if($(this).parent().attr('class').indexOf('createValidityStatementLink')>-1){
+	 			createValidityStatementLink('');
+	 		}else if($(this).parent().attr('class').indexOf('SOSCreditURL')>-1){
+		    	modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />','${SOSCreditURL}', 900, 600);
+	 		}else if($(this).parent().attr('class').indexOf('manageSharing')>-1){
+		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','${manageSharingURL}', 600, 500);
+	 		}else if($(this).parent().attr('class').indexOf('recurringGiftDetails')>-1){
+		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','${recurringGift}', 900, 500);
+	 		}
 		 });
 		$(".bank-block").hide();
 		$(".service-block").hide();			
@@ -56,7 +77,6 @@
 	}
 	
 	function renderBankTable(){
-		console.log('Rendering Bank Table');
 		var identifierText=$("#block3_identifier").val();
 		var identifierVal=identifierText.split('-')[0];
 		var identifierName=identifierText.split('-')[1];
@@ -209,7 +229,7 @@
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6  identifier">
 					<div class="row"> 
-					<select name="block3_identifier" style="width:65%">
+					<select name="block3_identifier" id="block3_identifier" style="width:65%">
     					<c:forEach items="${sInfo.blocks}" var="block"> 
 							<option value="${block.indentifier}-${block.iType}">
 								<c:if test="${not empty block.indentifier }" > 
@@ -219,7 +239,7 @@
 						</c:forEach>
   					</select>
   					&nbsp;
-  					<a href="javascript:;;" id="gotoServices" class="pt-2" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="SERVICES" />&nbsp;></a>
+  					<a href="javascript:;;" id="gotoServices" style="margin-top:10px" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="SERVICES" />&nbsp;></a>
   				   </div>
 				</div>
 			</alepo-core:div>
@@ -329,64 +349,54 @@
 	</div>
 </alepo-core:div>
 
-<alepo-core:div  id="block4">
-	<table width="100%" class="header-style">
-		<tr>
-			<td align="left">
-				<h4 >&nbsp; <liferay-ui:message key="USAGAE_BALANCE_SECTION"/></h4>
-			</td>
-			<td>
-				<alepo-core:div tabindex="0" class="onclick-dropdown"> <div id="usagebalancemenu" class="onclick-Menu"> </div>
-					<alepo-core:ul class="onclick-dropdown-content">
-						<alepo-core:li  class="menu-link refillByPhysicalVoucher" dependson="refillByPhysicalVoucherURL" >
-							<a href="javascript: void(0);" id="voucherrefill" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />', '${refillByPhysicalVoucherURL}');"><liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" /></a>
-						</alepo-core:li>
-						<alepo-core:li  class="menu-link vocuherRefillByOfferURL" dependson="vocuherRefillByOfferURL" >
-							<a href="javascript: void(0);" id="erefill" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />', '${vocuherRefillByOfferURL}');"><liferay-ui:message key="REFILL_BY_OFFER" /></a>
-						</alepo-core:li>
-						<!--<alepo-core:li  class="menu-link refillByDynamicBalanceURL" dependson="refillByDynamicBalanceURL" >
-							<a href="javascript: void(0);" id="erefill" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />', '${refillByDynamicBalanceURL}');"><liferay-ui:message key="REFILL_DYNAMIC_BALANCE" /></a>
-						</alepo-core:li>-->
-						<c:if test="${_currentState ne 'FINALIZED' }">
-							<alepo-core:li  class="menu-link" dependson="expiredBanks">
-								<a href="javascript: void(0);" style="color:#0080C0"  class="expiredBanks" onClick="modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />', '${showxpiredBanks}');"><liferay-ui:message key="SHOW_EXPIRED_BANKS" /></a>
-							</alepo-core:li>
-						</c:if>
-						<alepo-core:li class="menu-link" dependson="createStatementLink">
-							<a href="javascript: void(0);" style="color:#0080C0"   id="createStatementLink" onClick="createStatementLink()"  ><liferay-ui:message key="ADJUST_BANK_STATEMENT" /></a>
-						</alepo-core:li>
-						<alepo-core:li class="menu-link" dependson="createValidityStatementLink">
-							<a href="javascript: void(0);" style="color:#0080C0"   id="createValidityStatementLink" onClick="createValidityStatementLink('')"  ><liferay-ui:message key="ADJUST_VALIDITY_STATEMENT" /></a>
-						</alepo-core:li>
-						<alepo-core:li  class="menu-link SOSCreditURL" dependson="creditlineURL" >
-							<a href="javascript: void(0);" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />', '${SOSCreditURL}');"><liferay-ui:message key="CREDIT_LINE_STATEMENT" /></a>
-						</alepo-core:li>
-						<c:if test="${isAlepoPCRFDeployed}">
-							<c:if test="${not cusPojo.subscriber.isPrepaid && isMBR && _currentState eq 'ACTIVE'}">
-								<alepo-core:li  class="menu-link" dependson="manageSharing" >
-									<a href="javascript: void(0);" style="color:#0080C0"  onClick="modalPopup('<liferay-ui:message key="MANAGE_SHARING" />', '${manageSharingURL}');"><liferay-ui:message key="MANAGE_SHARING" /></a>
-								</alepo-core:li>
-							</c:if>
-						</c:if>
-						
-					
-						<alepo-core:li class="menu-link" dependson="recurringGiftDetails">
-							<a href="javascript: void(0);"style="color:#0080C0" onClick="modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS"/>', '${recurringGift}');"><liferay-ui:message key="RECURRING_GIFT"/></a>
-						</alepo-core:li>
-					
-						
-					</alepo-core:ul>
-				</alepo-core:div>
-			</td>
-		</tr>
-	</table>
-	<div class="alepo-block"> 
-		<alepo-core:div class="panel-body" dependson="subscriptionBanks">
+<alepo-core:div class="card customer360card usagebalanceCard" id="block4">
+	<div class="alepo-card-header">
+			<h4 ><liferay-ui:message key="USAGAE_BALANCE_SECTION"/> </h4>	
+			<div id="usagebalancemenu" class="onclick-Menu" >
+			<liferay-ui:icon-menu id="usagebalancemenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
+				<%if(isShowable("refillByPhysicalVoucherURL")) {%>
+					<liferay-ui:icon  message="REFILL_BY_PHYSICAL_VOUCHER" target="_blank" id="voucherrefill" cssClass="refillByPhysicalVoucher" url="#"/>
+				<%} %>
+				<%if(isShowable("vocuherRefillByOfferURL")) {%>
+					<liferay-ui:icon  message="REFILL_BY_OFFER" target="_blank" id="erefill" cssClass="vocuherRefillByOfferURL" url="#"/>
+				<%} %>
+<%-- 				<%if(isShowable("refillByDynamicBalanceURL")) {%> --%>
+<!-- 					<liferay-ui:icon  message="REFILL_DYNAMIC_BALANCE" target="_blank" id="erefill" cssClass="refillByDynamicBalanceURL" url="#"/> -->
+<%-- 				<%} %> --%>
+				<c:if test="${_currentState ne 'FINALIZED' }">
+					<%if(isShowable("expiredBanks")) {%>
+						<liferay-ui:icon  message="SHOW_EXPIRED_BANKS" target="_blank" id="expiredBanks" cssClass="expiredBanks" url="#"/>
+					<%} %>
+				</c:if>
+				<%if(isShowable("createStatementLink")) {%>
+					<liferay-ui:icon  message="ADJUST_BANK_STATEMENT" target="_blank" id="createStatementLink" cssClass="createStatementLink" url="#"/>
+				<%} %>	
+				<%if(isShowable("createValidityStatementLink")) {%>
+					<liferay-ui:icon  message="ADJUST_VALIDITY_STATEMENT" target="_blank" id="createValidityStatementLink" cssClass="createValidityStatementLink" url="#"/>
+				<%} %>	
+				<%if(isShowable("creditlineURL")) {%>
+					<liferay-ui:icon  message="CREDIT_LINE_STATEMENT" target="_blank" id="creditlineURL" cssClass="SOSCreditURL" url="#"/>
+				<%} %>
+				<c:if test="${isAlepoPCRFDeployed}">
+					<c:if test="${not cusPojo.subscriber.isPrepaid && isMBR && _currentState eq 'ACTIVE'}">
+						<%if(isShowable("manageSharing")) {%>
+							<liferay-ui:icon  message="MANAGE_SHARING" target="_blank" id="manageSharing" cssClass="manageSharing" url="#"/>
+						<%} %>	
+					</c:if>
+				</c:if>	
+				<%if(isShowable("recurringGiftDetails")) {%>
+					<liferay-ui:icon  message="RECURRING_GIFT" target="_blank" id="recurringGiftDetails" cssClass="recurringGiftDetails" url="#"/>
+				<%} %>	
+			</liferay-ui:icon-menu>
+			</div>	
+	</div>
+	<div class="alepo-card-body"> 
+		<alepo-core:div dependson="subscriptionBanks">
 			<c:if test="${bankChartEnabled}">
-				<!-- TODO:Include JSPs  subscriptionBanksChart.jsp-->
+				<!--TODO: Include JSP : subscriptionBanksChart.jsp -->
 			</c:if>
 			<c:if test="${!bankChartEnabled}">
-				<!-- TODO:Include JSPs  subscriptionBanksTabular.jsp-->
+				<!--TODO: Include JSP : subscriptionBanksTabular.jsp -->
 			</c:if>
 		</alepo-core:div>
 	</div>	

@@ -1,12 +1,6 @@
-
-
-
-
-
-
-
-
 <%@ include file="../../../init.jsp"%>
+<%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState" %>
+
 <%
 	Log logger=LogFactoryUtil.getLog("expiredServicesList.jsp");
 	String userIndex = (String) request.getParameter("recId");
@@ -22,7 +16,7 @@
 	PortletURL updateURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	updateURL.setParameter("userIndex",userIndex);
 	updateURL.setParameter("subscriberId",userId);
-	updateURL.setParameter("mvcPath",strutsPath);
+	updateURL.setParameter("mvcPath","/managedaddonservices/managedaddonservices_form.jsp");
 	updateURL.setParameter("CMD","form");
 	updateURL.setParameter("Name","serviceName");
 	updateURL.setParameter("OptionName","serviceOptionName");

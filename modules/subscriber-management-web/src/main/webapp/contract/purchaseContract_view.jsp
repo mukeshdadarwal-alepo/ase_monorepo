@@ -64,7 +64,7 @@ $(document).ready(function()
             
             $("#contractDescription").html($("#"+contractIndex).val());
             $("#contractViewer").css("display","block"); 
-            $.blockUI({ message: "<h2><img src='/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
+            $.blockUI({ message: "<h2><img src='/o/wintersky-theme/images/ajax/loader-small.gif' /> Loading data, Please wait...</h2>" });
             $("#avptreepane").html($("#loadingdivcontent").html());                
             
             
@@ -81,7 +81,55 @@ $(document).ready(function()
    });
  });
 </script>
+<style type="text/css">
+#contractViewer table th, #contractViewer table td {
+	padding: 4px;
+}
 
+#contractViewer table tr.header {
+	font-weight: bold;
+	background: #eee;
+	border: #999 1px solid;
+}
+
+#contractViewer table tr.header td, #contractViewer table tr.header th {
+	padding: 6px;
+}
+
+#contractViewer table {
+	border: #999 1px solid;
+}
+
+#ServiceViewer table th, #ServiceViewer table td {
+	padding: 4px;
+}
+
+#ServiceViewer table tr.header {
+	font-weight: bold;
+	background: #eee;
+	border: #999 1px solid;
+}
+
+#ServiceViewer table tr.header td, #ServiceViewer table tr.header th {
+	padding: 6px;
+}
+
+#ServiceViewer{
+	height: 115px;
+}
+
+#ServiceViewer table {
+	border: #999 1px solid;
+}
+
+.contractSubHeader {
+	font-weight: bold;
+	background: #eee;
+	border: 0;
+	text-align: left;
+	color: #000000;
+}
+</style>
 
 <alepo-core:div class="container-fluid">
 <form id="alepo-purchasecontract-fm" name="<portlet:namespace/>fm" action="<%=purchaseContractURL%>" method="POST">
@@ -89,14 +137,12 @@ $(document).ready(function()
     <alepo-core:div class="col-md-6 pb-2">
     <alepo-core:div class="row">
         <label><liferay-ui:message key="USER_ID" /></label>
-    </alepo-core:div>
-    <alepo-core:div class="row">
-        <span id="subscriberId"><b><%=subscriberTC.getSubscriberId()%></b></span>
+        <alepo-core:div class="ml-6"> <span id="subscriberId"><b><%=subscriberTC.getSubscriberId()%></b></span> </alepo-core:div>
     </alepo-core:div>
 </alepo-core:div>
     <alepo-core:div class="col-md-6 pb-2">
     <alepo-core:div class="row">
-        <label><liferay-ui:message key="ContractName" /><font color="red">*</font></label>
+        <label><liferay-ui:message key="CONTRACT_NAME" /><font color="red">*</font></label>
     </alepo-core:div>
     <alepo-core:div class="row">
         <select name="<portlet:namespace/>contractIndex"  class="alepo-customtag-element" id="contractIndex"  class="required sort" >
@@ -114,24 +160,24 @@ $(document).ready(function()
 </alepo-core:div>
 <alepo-core:div class="col-md-6 pb-2">
     <alepo-core:div class="row">
-        <label><liferay-ui:message key="Contract Description" /></label>
-    </alepo-core:div>
-    <alepo-core:div class="row">
-        <span id="contractDescription"> </span>
+        <label><liferay-ui:message key="CONTRACT_DESCRIPTION" /></label>
+        <alepo-core:div class="ml-6"> <span id="contractDescription"> </span></alepo-core:div>
     </alepo-core:div>
 </alepo-core:div> 
-<alepo-core:div class="col-md-6 pb-2"><alepo-core:div class="row">
-    <alepo-core:div id="ServiceViewer"></alepo-core:div>
-</alepo-core:div>
-</alepo-core:div>
 <alepo-core:div class="col-md-6 pb-2">
 <alepo-core:div class="row">
-    <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+    <label><liferay-ui:message key="COMMENTS" /><font color="red">*</font></label>
 </alepo-core:div>
 <alepo-core:div class="row">   
     <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
 </alepo-core:div>
 </alepo-core:div>
+<alepo-core:div class="col-md-6 pb-2 mr-5 ml-2 pt-2">
+<alepo-core:div class="row">
+    <div id="ServiceViewer"></div>
+</alepo-core:div>
+</alepo-core:div>
+
  </alepo-core:div>
  <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
  <input type="submit" class="save-button" id="purchaseContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" /> 
