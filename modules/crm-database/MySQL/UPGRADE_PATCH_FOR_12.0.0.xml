@@ -618,4 +618,22 @@
     <changeSet author='shubham.mahajan' id='04March2024_10:10:00_tag'>
         <tagDatabase tag='12.0.0_04March2024_10:10:00' />
     </changeSet>
+	<changeSet author='sparsh.gupta' id='03March2024_13:10:00'>
+        <comment>CRMUP-1126 : view User Hierarchy and CMD in for customer 360 Account</comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/viewUserHierarchy.jsp&CMD=viewUserHierarchy' WHERE (TABNAME = 'VIEW_USER_HIERARCHY');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'viewUserHierarchy' WHERE (TABNAME = 'VIEW_USER_HIERARCHY');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='sparsh.gupta' id='03March2024_13:10:00_tag'>
+        <tagDatabase tag='12.0.03March2024_13:10:00' />
+    </changeSet>
 </databaseChangeLog>
