@@ -10,6 +10,10 @@ submitURL.setWindowState(LiferayWindowState.NORMAL);
 
 PortletURL postRequest = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 postRequest.setWindowState(LiferayWindowState.NORMAL);
+long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement");
+String pNameADD = "subscriberdetails_WAR_subscribermanagement";
+PortletURL backURL = PortletURLFactoryUtil.create(request,  pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
+backURL.setParameter("mvcPath", "/subscriberdetails/view.jsp");
 Date currentTime=new Date();
 %>
 <!-- Animate CSS for the css animation support if needed -->
@@ -35,7 +39,17 @@ Date currentTime=new Date();
 			onRefresh();
 			makeAjaxSubmit('releaseId', false, true);
 		});
-		
+
+		function onCancel() {
+            var stepInfo = $('#smartwizard').smartWizard("getStepInfo");
+            if(stepInfo.currentStep != 0){
+            $('#smartwizard').smartWizard("reset");
+            document.getElementById("releaseId").reset();
+            $('#smartwizard').smartWizard("goToStep", 1);
+            }else{
+                location.href='<%=backURL.toString()%>';
+            }
+        }
 	</script>	
     <style type="text/css">
     @import "<%=ctxPath%>/css/css_wizard/togglebutton.css?<%=currentTime%>";

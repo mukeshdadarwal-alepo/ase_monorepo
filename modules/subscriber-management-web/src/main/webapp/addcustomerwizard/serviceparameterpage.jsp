@@ -25,6 +25,7 @@
 	pUsersURL.setWindowState(LiferayWindowState.POP_UP);
 	pUsersURL.setParameter("mvcPath","/inventoryrepository/inventory_popup.jsp");
 	pUsersURL.setParameter("CMD", "popup");
+	pUsersURL.setParameter("fromAddSubscriber", "true");
 	pUsersURL.setParameter("subscriberIndex", subscriberIndex+"");
 	
 	//	
