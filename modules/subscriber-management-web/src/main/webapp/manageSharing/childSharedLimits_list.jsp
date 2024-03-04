@@ -50,7 +50,6 @@
 			data: {},
 			success: function(json)
 			{	
-				console.log("Response:", json);
 				if(json && json.statusCode == "0" && json.additional && json.additional.childListJSON)
 				{
 						loadChildSharedAllocation(json.additional.childListJSON);
