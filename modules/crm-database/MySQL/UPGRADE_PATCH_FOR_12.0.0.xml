@@ -361,7 +361,7 @@
 	<comment>CRMUP-897: activateAccount API corrected emtity class references</comment>
 	<sql>
 	<![CDATA[
-					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.SubscriberDetail,com.alepo.se.crm.subscriber.model.Subscriber' where COMMANDNAME='activateAccount';
+					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.SubscriberDetail,com.alepo.se.crm.subscriber.model.Subscriber',ROLLBACKSUPPORTED='1' where COMMANDNAME='activateAccount';
 					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.Subscriber' where Entityclass='com.alepo.product.ase.model.Subscribers';
 					update operationsEvent set Entityclass='com.alepo.se.crm.subscriber.model.ServicesTransactions,com.alepo.se.crm.subscriber.model.Subscriber' where COMMANDNAME='suspendSubscriptions';
 				]]>
@@ -369,7 +369,7 @@
 	<rollback>
 	<sql>
 	<![CDATA[
-						update operationsEvent set Entityclass='com.alepo.product.ase.model.SubscriberDetail,com.alepo.product.ase.model.Subscriber' where COMMANDNAME='activateAccount';
+						update operationsEvent set Entityclass='com.alepo.product.ase.model.SubscriberDetail,com.alepo.product.ase.model.Subscriber',ROLLBACKSUPPORTED='0' where COMMANDNAME='activateAccount';
 						update operationsEvent set Entityclass='com.alepo.product.ase.model.Subscribers' where Entityclass='com.alepo.se.crm.subscriber.model.Subscriber';
 						update operationsEvent set Entityclass='com.alepo.product.ase.model.ServicesTransactions,com.alepo.product.ase.model.Subscriber' where COMMANDNAME='suspendSubscriptions';
 					]]>
