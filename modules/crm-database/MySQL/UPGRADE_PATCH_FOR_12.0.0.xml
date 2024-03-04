@@ -576,4 +576,22 @@
 	<changeSet author='kapish.tikkiwal' id='01March2024_12:00:00_tag'>
         <tagDatabase tag='12.0.01March2024_12:00:00'/>
     </changeSet>
+	<changeSet author='shubham.mahajan' id='03March2024_10:10:00'>
+        <comment>CRMUP-575 : Added Query for EventTypes List</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('EventType.list', 'SELECT SELECT_CLAUSE FROM EventType WHERE WHERE_CLAUSE', 'ALL', 'List down the event types');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE FROM sqlquery WHERE QUERYID = 'EventType.list';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='03March2024_10:10:00_tag'>
+        <tagDatabase tag='12.0.0_03March2024_10:10:00' />
+    </changeSet>
 </databaseChangeLog>
