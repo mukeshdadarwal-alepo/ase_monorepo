@@ -49,22 +49,19 @@
 			url: '<%=actionURL%>',
 			data: {},
 			success: function(json)
-			{
-				if(json.statusCode == "0")
+			{	
+				console.log("Response:", json);
+				if(json && json.statusCode == "0" && json.additional && json.additional.childListJSON)
 				{
-					if(typeof json.additional.childListJSON !== 'undefined')
-					{
 						loadChildSharedAllocation(json.additional.childListJSON);
-					}
 				}
 				else
 				{
 					console.log("No data found");
 				}
 			},
-			error: function(data)
-			{
-				//$.unblockUI();
+			error: function(xhr, status, error) {
+			    console.error("AJAX Error:", status, error);
 			}
 		});
 	}
@@ -345,7 +342,7 @@
 								</alepo-core:select>
 							</alepo-core:td>
 						</alepo-core:div class="col-md-6 pb-2"> --%>
-						<alepo-core:div class="col-md-6 pb-2" dependson="sharingLimit">
+						<alepo-core:div class="col-md-12 pb-2" dependson="sharingLimit">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="SHARING_LIMIT" dependson="sharingLimit"/></label>
 							</alepo-core:div>
@@ -356,7 +353,7 @@
 								</div>
 							</alepo-core:div>
 						</alepo-core:div>
-						<alepo-core:div class="col-md-6 pb-2" dependson="manageSharingComments">
+						<alepo-core:div class="col-md-12 pb-2" dependson="manageSharingComments">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="MANAGESHARING_COMMENTS" dependson="manageSharingComments"/></label>
 							</alepo-core:div>
@@ -369,21 +366,57 @@
 									<alepo-core:submit id="save-button" onClick="return submitChildSharedLimit();" class="save-button float-right" languageKey='APPLY' dependson="apply"/>
 						</div>
 		</alepo-core:div>
-		<table class="display">
-			<thead>
-				<tr class="portlet-section-header results-header">
-					<th width="15%" class="sorting_disabled"><liferay-ui:message key="SUBSCRIBERID" /></th>
-					<th width="15%" class="sorting_disabled"><liferay-ui:message key="PRODUCTS_PRODUCT_NAME" /></th>
-					<th width="15%" class="sorting_disabled"><liferay-ui:message key="MSISDN" /></th>
-					<th width="15%" class="sorting_disabled"><liferay-ui:message key="IMSI" /></th>
-					<th width="15%" class="sorting_disabled"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th>
-					<th width="15%" class="sorting_disabled"><liferay-ui:message key="LIMIT"/>&nbsp; (GB:MB:KB)</th>
-					<th width="15%" class="sorting_disabled"><input type='checkbox' name='check' onClick='checkAll(this);'/></th>
-				</tr>
-			</thead>
-			<tbody id="oTableChildUserTBody">
-			</tbody>
-		</table>
+<!-- 		<table class="display"> -->
+<!-- 			<thead> -->
+<!-- 				<tr class="portlet-section-header results-header"> -->
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="SUBSCRIBERID" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="PRODUCTS_PRODUCT_NAME" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="MSISDN" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="IMSI" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th> --%>
+<%-- 					<th width="15%" class="sorting_disabled"><liferay-ui:message key="LIMIT"/>&nbsp; (GB:MB:KB)</th> --%>
+<!-- 					<th width="15%" class="sorting_disabled"><input type='checkbox' name='check' onClick='checkAll(this);'/></th> -->
+<!-- 				</tr> -->
+<!-- 			</thead> -->
+<!-- 			<tbody id="oTableChildUserTBody"> -->
+<!-- 			</tbody> -->
+<!-- 		</table> -->
+		
+		
+
+<div class="card">
+    <form id="oTableChildUserTBody-list">
+       <div class="alepo-list-header card-header list-header-padding bg-white border-bottom card-border-color">
+          <div class="row">
+             <div class="col-4 generic-text-color list-header-align">
+                <liferay-ui:message key="USER_HIERARCHY_LIST" />
+             </div>
+          </div>
+       </div>
+       <div class="alepo-card-body card-body card-border-color">
+            <div id="oTableChildUserTBody_wrapper" class="dataTables_wrapper no-footer">
+                <div class="alptablewrapper">
+                    <table id="oTableChildUserTBody_List" class="display dataTable no-footer" aria-describedby="oTableChildUserTBody_info">
+                        <thead>
+                            <tr class="portlet-section-header results-header">
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="SUBSCRIBERID" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="PRODUCTS_PRODUCT_NAME" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="MSISDN" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="IMSI" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="MANAGESHARING_EXPIRYDATE" /></th>
+                                <th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="LIMIT" />&nbsp; (GB:MB:KB)</th>
+                            	<th class="sorting_disabled" rowspan="1" colspan="1"><input type='checkbox' name='check' onClick='checkAll(this);'/></th>                      
+                            </tr>
+                        </thead>
+                        <tbody id="oTableChildUserTBody">
+				 		</tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+		
 		<br/>
 		<%-- <div class="actions">
 			<alepo-core:button class="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
