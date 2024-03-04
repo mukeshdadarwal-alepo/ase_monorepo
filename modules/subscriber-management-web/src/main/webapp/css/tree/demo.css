@@ -126,8 +126,8 @@
     opacity: 0.8;
 }
 .ztree li span.button.diy01_ico_open, .ztree li span.button.diy01_ico_close{
-	background: url(/reseller-management-5.2.3.1/html/css/tree/zTreeStyle/img/diy/10.png) 0 0 no-repeat;
-}
+	background: url(/o/reseller-management/css/tree/zTreeStyle/img/diy/10.png) 0 0 no-repeat;
+} 
 .ztree li span.button.diy02_ico_open, .ztree li span.button.diy02_ico_close{
-	background: url(/reseller-management-5.2.3.1/html/css/tree/zTreeStyle/img/diy/11.png) 0 0 no-repeat;
+	background: url(/o/reseller-management/css/tree/zTreeStyle/img/diy/11.png) 0 0 no-repeat;
 }
