@@ -1,11 +1,4 @@
-function onCancel() {
-    // Reset wizard
-    $('#smartwizard').smartWizard("reset");
 
-    // Reset form
-    document.getElementById("releaseId").reset();
-    $('#smartwizard').smartWizard("goToStep", 1);
-}
 
 function onRefresh(){
     if (performance.navigation.type === 1) {

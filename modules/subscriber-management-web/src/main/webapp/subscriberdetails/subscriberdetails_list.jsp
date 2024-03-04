@@ -680,6 +680,7 @@
 		queryId="customer.query"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		entityClass="<%=Subscriber.class.getName()%>"
+		sAjaxSource="<%=cleanResourceURL.toString() %>"
 		languageKeyPrefix="CUSTOMER_DETAILS"
 		sortedColumnIndex="1,2,3,4,5,7,8,9,10" 
 		hidddenColumnsIndex="3,4,6,8,9,10" 
