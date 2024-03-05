@@ -40,7 +40,15 @@
 	cugListURL.setWindowState(LiferayWindowState.POP_UP);
 	cugListURL.setParameter("mvcPath","/cug/cug_list.jsp");
 	cugListURL.setParameter("showAddButton","false");
-	
+
+    String pName = "services_WAR_productcatalog";
+    long plidServiceVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_productcatalog");
+    PortletURL externalSystemList = PortletURLFactoryUtil.create(request, pName, plidServiceVal, PortletRequest.RENDER_PHASE);
+    externalSystemList.setWindowState(LiferayWindowState.POP_UP);
+    externalSystemList.setParameter("mvcPath","/serviceparameters/externalSystemList.jsp");
+    externalSystemList.setParameter("CMD","externalSystemList");
+    externalSystemList.setParameter("eleID","defaultValue");
+
 	String pChannelName = "services_WAR_productcatalog";
 	long plidchannelsVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pChannelName);
 	PortletURL channelListURL = PortletURLFactoryUtil.create(request, pChannelName, plidchannelsVal, PortletRequest.RENDER_PHASE);
@@ -83,20 +91,30 @@
 		function openCUGLISTPopup(eleID){
 			var url='<%=cugListURL.toString()%>&eleID=outputDataId'+eleID;
 			var popupWindowTitle='CUG List';
-			modalPopup(popupWindowTitle,url);	
+			modalPopup(popupWindowTitle,url, '700','600');
 		}
 		function showChannels(packageName,appendCounterId,serviceOptionIndex){
 			var channelNames = jQuery('#outputDataId'+appendCounterId).val();
 			var url='<%=channelListURL.toString()%>&packageName='+packageName+'&counter=' + appendCounterId+'&previousChannel='+ channelNames+'&serviceOptionIndex='+serviceOptionIndex;
 			var popupWindowTitle='Select Channel';
-			modalPopup(popupWindowTitle,url);	
+			modalPopup(popupWindowTitle,url, '700','600');
 		}
 
+        function openExternalPopup(eleID){
+        	var externalProcessor='listAccessProfileTemplate';
+        	console.log("eleID : ",eleID);
+        	if(externalProcessor!=''){
+        	    var url='<%=externalSystemList.toString()%>&operation='+externalProcessor+'&eleID=outputDataId'+eleID;
+        		var popupWindowTitle='External System List';
+        		modalPopup(popupWindowTitle,url ,'700','600');
+        	}
+        }
 		function viewDetailsChannelList(packageName){
 			var popupWindowTitle='Item List';
 			url = '<%=getChannelListURL%>&packageName='+packageName;
-			modalPopup(popupWindowTitle,url);
+			modalPopup(popupWindowTitle,url, '700','600');
 		}
+
 </script>
 <input type="hidden" name="serviceOptions" value="<%=serviceOptionElementName %>"/>
 <table id="serviceParameters<%=serviceOptionElementName %>" style="background:#eee;"> 
@@ -279,9 +297,10 @@
 								 			id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 								 			class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'>
 								</td>
-								<td> 
-									<input type="button" class="search-button"  id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>"
-									onclick="openExternalPopup('<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>');"/>
+								<td>
+									<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
+                                    onclick="openExternalPopup('<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>');"
+                                    class="search-button btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
 								</td>
 							</tr></table>
 					<%
@@ -294,12 +313,13 @@
 									<input 	type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %> 
 											maxlength="50" style="width: 120px;" value="<%=stiValue%>" 
 							 				name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
-							 				class='<%=validation.replaceAll(","," ") +" "+regexClass %>'
-							 				id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%> form-control"/>
+							 				class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'
+							 				id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"/>
 							 	</td>
 							 	<td>
-									<input type="button" class="search-button" id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" 
-									onclick="openCUGLISTPopup('<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>');">
+									<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
+                                    onClick="openCUGLISTPopup('<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>');"
+                                    class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
 								</td>
 							</tr>
 						</table>
@@ -321,8 +341,9 @@
 								</td>
 								<% if(displayType!=3) { %>
 								<td>
-									<input type="button" class="search-button"  id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>"
-									onclick="showChannels('<%=packageName%>','<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>','<%=result%>');">
+									<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
+                                    onClick="showChannels('<%=packageName%>','<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>','<%=result%>');"
+                                    class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
 								</td>
 								<% } %>
 							</tr>
