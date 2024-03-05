@@ -266,8 +266,7 @@ public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
         }
         catch (PortalException | SystemException e)
         {
-            logger.debug("Error sending the bulk notification !");
-            e.printStackTrace();
+            logger.debug("Error sending the bulk notification ! "+e.getMessage());
         }
     }
 
@@ -335,8 +334,7 @@ public class BulkModifyTicketsProcessor extends RequestProcessorAbstract
         }
         catch (NumberFormatException | PortalException | SystemException e)
         {
-            logger.debug("Error while updating the Hierarchy Type !");
-            e.printStackTrace();
+            logger.debug("Error while updating the Hierarchy Type ! "+e.getMessage());
         }
     }
 
