@@ -57,7 +57,7 @@ public class GiftCreditProcessor extends RequestProcessorAbstract
             catch (NumberFormatException | PortalException | SystemException e)
             {
                 // TODO Auto-generated catch block
-                e.printStackTrace();
+                logger_.error("Error occurred: "+e.getMessage());
             }
         }
         catch (AlepoCustomException e)

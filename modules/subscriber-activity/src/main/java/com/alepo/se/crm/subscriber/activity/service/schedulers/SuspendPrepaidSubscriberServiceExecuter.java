@@ -103,8 +103,7 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
         }
         catch (Exception e)
         {
-            e.printStackTrace();
-            logger.error("erorr in expireing subscriber service " + e);
+            logger.error("erorr in expireing subscriber service " + e.getMessage());
         }
     }
 

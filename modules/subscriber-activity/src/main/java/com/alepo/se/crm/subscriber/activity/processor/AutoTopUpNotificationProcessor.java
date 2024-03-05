@@ -79,7 +79,6 @@ public class AutoTopUpNotificationProcessor {
 			}
 		} catch (SystemException | PortalException e) {
 			logger.error("Error while excuting query : "+ e.getMessage());
-			e.printStackTrace();
 		}
 		
 	}

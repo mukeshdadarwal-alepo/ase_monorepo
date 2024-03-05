@@ -432,7 +432,7 @@ public final class ServiceBankFacade
         }
         catch (AlepoCustomException | AlepoRollBackException | PortalException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred in fetching credit line: "+e.getMessage());
         }
         return creditLineStatement;
     }

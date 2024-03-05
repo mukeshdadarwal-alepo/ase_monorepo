@@ -180,11 +180,11 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
         }
         catch (NoSuchTagsAndTokensException e)
         {
-            e.printStackTrace();
+            logger_.warn("No such tags and tokens exist with given info: "+e.getMessage());
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         return planTag;
     }

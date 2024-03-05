@@ -95,7 +95,7 @@ public class PurchaseContractProcessor extends RequestProcessorAbstract
         }
         catch (SystemException | NumberFormatException | PortalException | AlepoRollBackException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_ADD_CONTRACT);
         }
         return response;

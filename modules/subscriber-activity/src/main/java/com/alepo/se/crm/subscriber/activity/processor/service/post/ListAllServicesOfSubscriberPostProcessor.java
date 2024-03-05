@@ -104,7 +104,6 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
             catch (NumberFormatException | SystemException e)
             {
                 logger.error("Error while adding the alacarte tag info for service option index " + serviceOptionIndex + " : " + e.getMessage());
-                e.printStackTrace();
             }
             addServiceOptionFees(tempMap, serviceOptionIndex, userContractIndex);
             updateServiceStatus(tempMap, serviceStatus);
@@ -120,7 +119,6 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
             catch (SystemException | PortalException e)
             {
                 logger.error("Error while fetching the service options for the service option index " + serviceOptionIndex + " : " + e.getMessage());
-                e.printStackTrace();
             }
             logger.info("Added the updated data for the service transaction with service transaction index " + serviceTransactionIndex
                     + " in the response.");
@@ -166,7 +164,7 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
         }
         catch (NumberFormatException | PortalException | SystemException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
         for (Object paramKey : serviceParamMap.keySet().toArray())
         {
@@ -219,7 +217,6 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
         {
             logger.error("Error while adding the service parameters for the service option index " + serviceOptions.getServiceOptionIndex() + " : "
                     + e.getMessage());
-            e.printStackTrace();
         }
     }
 
@@ -264,7 +261,6 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
         catch (SystemException e)
         {
             logger.error("Error while fetching the service option fees for the service option index " + serviceOptionIndex + " : " + e.getMessage());
-            e.printStackTrace();
         }
         Map<String, String> defaultFeesMap = new HashMap<String, String>()
         {
@@ -303,7 +299,6 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
                     {
                         logger.error("Error while fetching the service option contract fees for the service option index " + serviceOptionIndex
                                 + " and contract index " + userContractIndex + " : " + e.getMessage());
-                        e.printStackTrace();
                     }
                 }
                 tempMap.put(feeName, feeAmount);
@@ -329,7 +324,6 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
         catch (PortalException | SystemException e)
         {
             logger.error("Error while fetching the feestype for the fee type index " + feeTypeIndex + " : " + e.getMessage());
-            e.printStackTrace();
         }
         return feeNameAndFeeIndex;
     }

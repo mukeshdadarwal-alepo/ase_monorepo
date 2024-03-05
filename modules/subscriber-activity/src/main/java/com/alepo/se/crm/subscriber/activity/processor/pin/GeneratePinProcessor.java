@@ -103,7 +103,7 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), "Unable to set PIN", e.getMessage());
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         return response;
     }
@@ -118,7 +118,7 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred in encrypting PIN: "+e.getMessage());
         }
         return null;
     }
@@ -166,7 +166,7 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_AUTHENTICATION_FAILURE, e.getMessage());
-            e.printStackTrace();
+            logger_.error("Error occurred in authenticating subscriber PIN: "+e.getMessage());
         }
         return response;
     }
@@ -191,7 +191,7 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
         catch (NoSuchSubscriberException | SystemException e)
         {
             logger_.info("Unable fetch Subscriber Details for given subscriberId");
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         return subscriber;
     }
@@ -217,7 +217,7 @@ public class GeneratePinProcessor extends RequestProcessorAbstract
         catch (AlepoCustomException e)
         {
             response.setStatusKey(ctx.getOperationCode(), "Unable to update PIN", e.getMessage());
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         return response;
     }

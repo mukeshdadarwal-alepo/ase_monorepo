@@ -363,7 +363,7 @@ public class SubscriberLoginFacade
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         return null;
     }

@@ -55,7 +55,7 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
         }
         catch (SystemException | AlepoRollBackException e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         response = validateIfDriveAccountValidityExist(ctx);
         if (response.getStatusCode() != 0)
@@ -228,7 +228,7 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
             }
             catch (Exception e)
             {
-                e.printStackTrace();
+                logger.error("Error occurred: "+e.getMessage());
             }
         }
         return response;
