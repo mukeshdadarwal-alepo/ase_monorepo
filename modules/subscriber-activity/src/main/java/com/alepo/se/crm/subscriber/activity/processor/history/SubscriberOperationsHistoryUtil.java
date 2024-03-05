@@ -21,6 +21,7 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.MDCHelper;
 import com.alepo.se.workflow.pojo.Subsystem;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
@@ -80,8 +81,9 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     {
         this.ctx = context;
         this.userThreadObject = userThreadObject;
-        subscriberIndex = context.getStringValue("subscriberIndex");
-        subscriberId = context.getStringValue("subscriberId");
+        this.subscriberIndex = context.getStringValue("subscriberIndex");
+        this.subscriberId = context.getStringValue("subscriberId");
+        this.requestId = requestId;
     }
 
 
@@ -399,7 +401,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                 }
                 else
                 {
-                    transactionID = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
+                    transactionID = MDCHelper.get("RequestId");
                     logger_.info("transactionID  ..............:" + transactionID);
                     ctx.setValue("transactionId", transactionID);
                 }
