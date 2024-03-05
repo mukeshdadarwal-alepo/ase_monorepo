@@ -548,7 +548,7 @@
     <portlet>
         <portlet-name>manageSharing</portlet-name>
         <display-name>manageSharing</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.ManageSharingAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>

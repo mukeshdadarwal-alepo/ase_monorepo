@@ -9,12 +9,12 @@ if(request.getParameter("userId")!=null)
 %>
 
 <script>
-	function pushfunction(searchFormId,aoData)
+	function pushfunction(searchFormId,data)
 	{
 		var userId="<%=userId%>";
 	     if(userId != '')
 		{
-			aoData.push({ 'name':'appFilter','value':'table.USERS.USERID:'+userId});
+			data['appFilter']= "table.USERS.USERID:<%=userId%>";
 		}
 	}
 </script>
@@ -35,6 +35,7 @@ if(request.getParameter("userId")!=null)
     sortedColumnIndex="2"
 	entityClass="<%=RewardPointsStatement.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
     hidddenColumnsIndex=""
     beforecallbackfunction="pushfunction"
 	defaultDate="1" 
