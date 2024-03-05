@@ -2,6 +2,7 @@
 <%@page import="java.io.File"%>
 
 <%
+    Log logger = LogFactoryUtil.getLog("importtargetlist_form_jsp");
     String viewdbs = request.getParameter("fileName");
     String filepath = "";
     String ASE_HOME = System.getProperty("catalina.base");
@@ -28,11 +29,11 @@
     }
     catch (FileNotFoundException e)
     {
-        e.printStackTrace();
+        logger.error("Error occurred: "+e.getMessage());
     }
     catch (IOException e)
     {
-        e.printStackTrace();
+        logger.error("Error occurred: "+e.getMessage());
     }
 %>
 
