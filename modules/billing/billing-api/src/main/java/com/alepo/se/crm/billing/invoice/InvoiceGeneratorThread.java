@@ -119,7 +119,7 @@ public class InvoiceGeneratorThread extends Thread
         }
         catch (ClassNotFoundException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
         String[] billsFilter = new String[]{};
         logger.fatal("Executing Query  : " + queryStr);
