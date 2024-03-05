@@ -101,29 +101,28 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             Affiliates affiliates = (Affiliates) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
             affiliates.setAffiliateIndex(CounterLocalServiceUtil.increment(Affiliates.class.getName()));
             AffiliateSubscriber usersImpl = (AffiliateSubscriber) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriber.class);
-            AffiliateSubscriberDetail userDetailsImpl = (AffiliateSubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriberDetail.class);
-            
-            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
+            AffiliateSubscriberDetail userDetailsImpl = (AffiliateSubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(),
+                    AffiliateSubscriberDetail.class);
+            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                    "associateAffiliateWithPlan");
             boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-            logger.info("Associate Affiliate with Plan : "+isAssociateAffiliateWithPlan);
-            
+            logger.info("Associate Affiliate with Plan : " + isAssociateAffiliateWithPlan);
             if (isAssociateAffiliateWithPlan)
-            {	
-            	userDetailsImpl.set_address1(ctx.getStringValue("address"));
-            	userDetailsImpl.set_state(ctx.getStringValue("state"));
-            	userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
-            	userDetailsImpl.set_zip(ctx.getStringValue("zip"));
-            	userDetailsImpl.set_city(ctx.getStringValue("city"));
-            	userDetailsImpl.set_country(ctx.getStringValue("country"));
-            	userDetailsImpl.set_email(ctx.getStringValue("email"));
+            {
+                userDetailsImpl.set_address1(ctx.getStringValue("address"));
+                userDetailsImpl.set_state(ctx.getStringValue("state"));
+                userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
+                userDetailsImpl.set_zip(ctx.getStringValue("zip"));
+                userDetailsImpl.set_city(ctx.getStringValue("city"));
+                userDetailsImpl.set_country(ctx.getStringValue("country"));
+                userDetailsImpl.set_email(ctx.getStringValue("email"));
             }
             else
             {
-            	affiliates.setCreationDate(new Date());
-            	affiliates.setLastUpdateDate(new Date());
-            	affiliates.setUserPaymentBalance(usersImpl.get_userPaymentBalance());
+                affiliates.setCreationDate(new Date());
+                affiliates.setLastUpdateDate(new Date());
+                affiliates.setUserPaymentBalance(usersImpl.get_userPaymentBalance());
             }
-            
             String AffiliateStatusForActivationWorkFlow = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
                     "IsAffiliateAutoApprove");
             boolean IsAffiliateAutoApprove = GetterUtil.getBoolean(AffiliateStatusForActivationWorkFlow, true);
@@ -139,7 +138,6 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             {
                 affiliates.setAccountStatus(AffiliateState.Unapproved.getIntValue());
             }
-            
             affiliates = AffiliatesLocalServiceUtil.createAffiliates(affiliates, usersImpl, userDetailsImpl);
             response.setValue("entity", affiliates);
             ctx.setValue("affiliateIndex", affiliates.getAffiliateIndex());
@@ -152,14 +150,15 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         }
         catch (SystemException e)
         {
-        	if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry") && e.getMessage().contains("UQ_affiliates_phone")) 
-			{
-				throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
-			}
-			else 
-			{
-				throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
-			}
+            if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry")
+                    && e.getMessage().contains("UQ_affiliates_phone"))
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
+            }
+            else
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
+            }
         }
         catch (PortalException e)
         {
@@ -227,26 +226,24 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             AffiliateSubscriber usersImpl = (AffiliateSubscriber) UIHelper.getObject(ctx.getKeyparamMap(), AffiliateSubscriber.class);
             AffiliateSubscriberDetail userDetailsImpl = (AffiliateSubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(),
                     AffiliateSubscriberDetail.class);
-            
-            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
+            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                    "associateAffiliateWithPlan");
             boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-            logger.info("Associate Affiliate with Plan : "+isAssociateAffiliateWithPlan);
-            
+            logger.info("Associate Affiliate with Plan : " + isAssociateAffiliateWithPlan);
             if (isAssociateAffiliateWithPlan)
             {
-            	userDetailsImpl.set_address1(ctx.getStringValue("address"));
-            	userDetailsImpl.set_state(ctx.getStringValue("state"));
-            	userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
-            	userDetailsImpl.set_zip(ctx.getStringValue("zip"));
-            	userDetailsImpl.set_city(ctx.getStringValue("city"));
-            	userDetailsImpl.set_country(ctx.getStringValue("country"));
-            	userDetailsImpl.set_email(ctx.getStringValue("email"));
-            }	
+                userDetailsImpl.set_address1(ctx.getStringValue("address"));
+                userDetailsImpl.set_state(ctx.getStringValue("state"));
+                userDetailsImpl.set_mobile(ctx.getStringValue("phone"));
+                userDetailsImpl.set_zip(ctx.getStringValue("zip"));
+                userDetailsImpl.set_city(ctx.getStringValue("city"));
+                userDetailsImpl.set_country(ctx.getStringValue("country"));
+                userDetailsImpl.set_email(ctx.getStringValue("email"));
+            }
             else
             {
-            	actualAffiliates.setLastUpdateDate(new Date());
+                actualAffiliates.setLastUpdateDate(new Date());
             }
-            
             AffiliatesLocalServiceUtil.updateAffiliates(actualAffiliates, usersImpl, userDetailsImpl);
             int noOfChildAllowed = GetterUtil.getInteger(ctx.getStringValue("noOfChildAllowed"), 0);
             long affiliateIndex = affiliates.getAffiliateIndex();
@@ -281,18 +278,19 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         }
         catch (SystemException e)
         {
-        	if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry") && e.getMessage().contains("UQ_affiliates_phone")) 
-			{
-				throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
-			}
-        	else if (e.getCause() instanceof ORMException)
+            if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry")
+                    && e.getMessage().contains("UQ_affiliates_phone"))
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
+            }
+            else if (e.getCause() instanceof ORMException)
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_COLUMN_LEN_ISSUE, e, e.getCause().getMessage());
             }
-        	else
-        	{
-        		throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
-        	}
+            else
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
+            }
         }
         catch (NumberFormatException e)
         {
