@@ -77,7 +77,7 @@ public class DeleteSystemUserAPIProcessor extends RequestProcessorAbstract {
 		catch (NumberFormatException | PortalException | SystemException e) {
 
 			response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_DELETING_SYSTEM_USER);
-			logger.warn("Error occurred in deleting system user: "+e.getMessage());
+			logger.error("Error occurred in deleting system user: "+e.getMessage());
 		}
 		
 		return response;

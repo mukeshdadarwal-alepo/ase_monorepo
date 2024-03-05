@@ -318,7 +318,7 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
 			catch (SystemException e) 
 			{
 				logger.info("Error while executing the query or fetching the data from DB");
-                logger.error("Error occurred: "+e.getMessage());.printStackTrace();
+                logger.error("Error occurred: "+e.getMessage());
 			}
 			if (!(eligibleIndexList.contains(Integer.valueOf(String.valueOf(eligibleAffiliate.getAffiliateIndex()))))) 
 			{
