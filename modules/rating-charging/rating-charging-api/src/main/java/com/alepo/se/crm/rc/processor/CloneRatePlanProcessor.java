@@ -70,7 +70,7 @@ public class CloneRatePlanProcessor extends RequestProcessorAbstract
         catch (AlepoRollBackException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         catch (AlepoCustomException e)
         {
