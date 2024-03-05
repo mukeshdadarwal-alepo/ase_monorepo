@@ -230,7 +230,7 @@ public class UserImportUtil
             catch (PortalException e)
             {
                 logger.info("Failed to deactivate.");
-                e.printStackTrace();
+                logger.error("Error occurred in lock out active users: "+e.getMessage());
             }
         }
     }
