@@ -8,6 +8,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.service.schedulers.MauticUpdateSubscriberExecutor;
@@ -46,7 +47,7 @@ public final class MauticSubscriberUpdateFacade
         {
             this.threadCount = threadCount;
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("Mautic");
-            ffmClient = null; // TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
+            ffmClient = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
             mauticParam = ConfUtil.getInstance().getKeyValue("Misc", "MauticParameters", "admin.conf");
         }
         catch (NoSuchProvisioningTargetsException | SystemException ex)

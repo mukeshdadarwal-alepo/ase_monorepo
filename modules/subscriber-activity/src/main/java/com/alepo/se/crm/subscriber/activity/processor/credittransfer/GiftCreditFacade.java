@@ -6,6 +6,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.pc.model.CreditTransferPolicy;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.rc.model.BankTypes;
@@ -67,9 +68,7 @@ public class GiftCreditFacade
         try
         {
             provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("FFM");
-            // TODO: resolve compilation issue
-            restClient = null;
-            // ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+            restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
         }
         catch (SystemException e)
         {

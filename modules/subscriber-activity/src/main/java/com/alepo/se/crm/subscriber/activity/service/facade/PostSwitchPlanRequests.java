@@ -3,6 +3,7 @@ package com.alepo.se.crm.subscriber.activity.service.facade;
 import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
@@ -53,7 +54,7 @@ public final class PostSwitchPlanRequests
         try
         {
             provisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(provisioningTargetName);
-            alepoRest = null; // TODO : Check and create/add missing method ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
+            alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTarget);
             switchPlanEOPExecutor = Executors.newFixedThreadPool(Runtime.getRuntime().availableProcessors());
         }
         catch (Exception e)
