@@ -108,11 +108,11 @@ public class ExportEntityProcessor extends GenericEntityRequest
             }
             catch (PortalException e)
             {
-                e.printStackTrace();
+                log.error("Error occurred: "+e.getMessage());
             }
             catch (Exception e)
             {
-                e.printStackTrace();
+                log.error("Error occurred: "+e.getMessage());
             }
             if (!map.isEmpty())
             {
@@ -160,7 +160,7 @@ public class ExportEntityProcessor extends GenericEntityRequest
         }
         catch (InvocationTargetException e)
         {
-            e.printStackTrace();
+            log.error("Error occurred: "+e.getMessage());
         }
         return jsonObj;
     }
@@ -322,7 +322,7 @@ public class ExportEntityProcessor extends GenericEntityRequest
                             }
                             catch (Exception e)
                             {
-                                e.printStackTrace();
+                                log.error("Error occurred: "+e.getMessage());
                             }
                             prevValue = value;
                         }
@@ -340,7 +340,7 @@ public class ExportEntityProcessor extends GenericEntityRequest
             }
             catch (Exception e)
             {
-                e.printStackTrace();
+                log.error("Error occurred: "+e.getMessage());
             }
             if (childArray.length() > 0)
             {
@@ -396,7 +396,7 @@ public class ExportEntityProcessor extends GenericEntityRequest
             }
             catch (Exception e)
             {
-                e.printStackTrace();
+                log.error("Error occurred: "+e.getMessage());();
             }
             return returnParentData;
         }
@@ -543,27 +543,27 @@ public class ExportEntityProcessor extends GenericEntityRequest
         catch (NoSuchMethodException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            log.warn("Error Occured no such method exist: "+e.getMessage());
         }
         catch (SecurityException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            log.error("Error occurred: "+e.getMessage());
         }
         catch (IllegalAccessException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            log.error("Error occurred: "+e.getMessage());
         }
         catch (IllegalArgumentException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            log.error("Error occurred: "+e.getMessage());
         }
         catch (InvocationTargetException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            log.error("Error occurred in invocation of target: "+e.getMessage());
         }
         if (entity.equals("ServiceOptions"))
         {
@@ -579,16 +579,16 @@ public class ExportEntityProcessor extends GenericEntityRequest
             catch (InstantiationException e)
             {
                 log.error(e);
-                e.printStackTrace();
+                log.error("Error in instantiation: "+e.getMessage());
             }
             catch (IllegalAccessException e)
             {
                 log.error(e);
-                e.printStackTrace();
+                log.error("Error occurred: "+e.getMessage());
             }
             catch (IllegalArgumentException | InvocationTargetException | NoSuchMethodException | SecurityException e)
             {
-                e.printStackTrace();
+                log.error("Error occurred: "+e.getMessage());
             }
         }
         return object;

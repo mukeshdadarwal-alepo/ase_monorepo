@@ -72,14 +72,14 @@ public class ImportEntityProcessor extends GenericEntityRequest {
 				}
 			} catch (AlepoCustomException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				log.error("Error occurred: "+e.getMessage());
 			} catch (ClassNotFoundException e) {
 				// TODO Auto-generated catch block
-				e.printStackTrace();
+				log.error("Error occurred : "+e.getMessage());
 			}
 			return delegateResponse;
 		} catch (JSONException e) {
-			e.printStackTrace();
+			log.error("Error occurred : "+e.getMessage());
 		}
 		return null;
 	}
