@@ -49,8 +49,10 @@ function onChangeInventoryType(selectedInventoryType, defaultLabel, actionInvURL
 function transferInventory(url,plns) 
 {
 	var affiliateIndexArray = new Array();
+	var deleteItemArray = new Array();
 	var tempArray = new Array();
 	var index = 0;
+	var itemIndex = 0;
 	var data = {
 		'deleteItem' : [],
 		'origAffiliateName' : []
@@ -72,14 +74,14 @@ function transferInventory(url,plns)
 			if (array[1] == "Available" || array[1] == "Paired") 
 			{
 
-				data['deleteItem'].push(array[0]);
-				url = url.replace("deleteItemVal",array[0]);
+				//data['deleteItem'].push(array[0]);
+				deleteItemArray[itemIndex++]=array[0];
 			} 
 			else 
 			{
 				alert("The inventory should be in 'Available' state");
 				return false;
-			}
+			}	
 			if(currentAutoAccept != isAutoAcceptString)
 			{		
 				isDifferentAutoAccept=true;								
@@ -118,14 +120,15 @@ function transferInventory(url,plns)
 		alert("All selected inventory should be from same warehouse");
 		return false;
 	}
-	data['origAffiliateName'].push(affiliateIndexArray);
-	console.log(JSON.stringify(data));
+	//data['origAffiliateName'].push(affiliateIndexArray);
 	url = url.replace("origAffiliateNameVal",affiliateIndexArray);
+	url = url.replace("deleteItemVal",deleteItemArray);
 	
 	url = url + "&isDifferentAutoAccept=" + isDifferentAutoAccept;
 	console.log(url);
-	modalPopup('Transfer Inventory', url, '800','500',"transferInventoryPopup");
+	modalPopup('Transfer Inventory', url, '800','500',"transferInventoryPopup");	 
 }
+
 function checkAllInventory(obj) 
 {
 	
