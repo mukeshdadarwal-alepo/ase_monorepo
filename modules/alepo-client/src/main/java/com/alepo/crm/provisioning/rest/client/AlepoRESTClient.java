@@ -187,9 +187,8 @@ public class AlepoRESTClient
         }
         catch (Exception e)
         {
-            e.printStackTrace();
             logger.error(" RESTClient.put()");
-            logger.error(e);
+            logger.error("Error occurred: "+e.getMessage());
             return new RestResponse(9999, e.getMessage());
         }
     }

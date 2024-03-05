@@ -82,7 +82,7 @@ public class PasswordSecurity {
 			System.out.println(encodeType + "ed File: " + outputFile);
 		} catch (Exception e) {
 			logger.equals(e);
-			e.printStackTrace();
+			logger.error("Error occurred: "+e.getMessage());
 		}
 	}
 
@@ -172,7 +172,7 @@ public class PasswordSecurity {
 			byte[] plainText = cipher.doFinal(cleartext);
 			return new String(plainText);
 		} catch (Exception e) {
-			e.printStackTrace();
+			logger.error("Error occurred in decrypting: "+e.getMessage());
 			return null;
 		}
 	}
