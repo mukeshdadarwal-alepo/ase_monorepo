@@ -7,6 +7,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.NoRecordFoundException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
+import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
@@ -95,14 +96,10 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
                 promotionalNotChannels = ConfUtil.getInstance().getKeyValue("NotificationPreferences", "promotionalNotificationChannels", null);
                 eventCategories = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "NotificationCategories");
                 provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("CampaignApp");
-                // TODO: resolve compilation issues
-                // alepoRest =
-                // ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
+                alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
                 mauticUrl = provisioningTargets.getWebServiceEndPoint() + "contacts/";
                 ffmProvisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("Mautic");
-                // TODO: resolve compilation issues
-                // ffmClient =
-                // ProvisioningHelper.getProvisioningRestClient(ffmProvisioningTarget);
+                ffmClient = ProvisioningHelper.getProvisioningRestClient(ffmProvisioningTarget);
                 isInitialized = true;
             }
             catch (SystemException | NoSuchProvisioningTargetsException e)
