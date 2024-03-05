@@ -1,5 +1,8 @@
 package com.alepo.se.administrator.utils;
 
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.io.File;
 import java.io.IOException;
 import java.nio.file.FileSystems;
@@ -13,7 +16,7 @@ import java.nio.file.WatchService;
 
 public class ResourceReloadThread implements Runnable
 {
-
+    private static final Log logger = LogFactoryUtil.getLog(ResourceReloadThread.class);
     private StatusCodeResourceBundleService statusCodeResourceBundle;
     private File watchedFolder = new File(System.getProperties().getProperty("catalina.base") + File.separator + "webapps" + File.separator + "ROOT"
             + File.separator + "WEB-INF" + File.separator + "classes");;
@@ -50,11 +53,11 @@ public class ResourceReloadThread implements Runnable
         }
         catch (IOException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
         catch (InterruptedException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
     }
 

@@ -3,6 +3,8 @@ package com.alepo.se.administrator.utils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.time.LocalDateTime;
 import java.util.StringTokenizer;
@@ -11,6 +13,7 @@ import java.util.StringTokenizer;
 public class OTPAuthenticationHelper
 {
 
+    private static final Log logger = LogFactoryUtil.getLog(OTPAuthenticationHelper.class);
     public static DelegateResponse authenticateOTP(DelegateContext ctx, String decryptedOTP)
     {
         DelegateResponse response = new DelegateResponse();
@@ -44,7 +47,7 @@ public class OTPAuthenticationHelper
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
         return response;
     }

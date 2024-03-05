@@ -193,31 +193,31 @@ public class GenericPortlet extends MVCPortlet
         catch (ClassNotFoundException | NoSuchMethodException | SecurityException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (InstantiationException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred in instantiation: "+e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (IllegalAccessException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (IllegalArgumentException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (InvocationTargetException e)
         {
             // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         return actionResponseClass;

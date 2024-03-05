@@ -178,7 +178,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
         return object;
     }
