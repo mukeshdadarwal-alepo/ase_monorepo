@@ -4,7 +4,7 @@
 
 
 <%
-	
+    Log logger = LogFactoryUtil.getLog("testbillrun_form_jsp");
 	actionURL.setParameter("CMD", "executeTestBill");
  %>
 <script type="text/javascript">
@@ -38,7 +38,8 @@ jQuery(document).ready(function() {
 		billTestTargetList = BillTestTargetLocalServiceUtil.getBillTestTargets(0,BillTestTargetLocalServiceUtil.getBillTestTargetsCount());
 	} catch (SystemException e) {
 		// TODO Auto-generated catch block
-		e.printStackTrace();
+		logger.error("Error occurred: "+e.getMessage());
+
 	}
 %>
 function onSuccessExecute(data){

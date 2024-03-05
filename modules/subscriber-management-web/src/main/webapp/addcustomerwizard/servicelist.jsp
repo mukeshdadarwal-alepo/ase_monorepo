@@ -93,8 +93,7 @@
 			    inputType = "<input size='25' style='display:"+(displayMode.equals("4")?"none":"")+"' id='"+paramterName+"_"+serviceOptionIndex+"' type='"+(validation.contains("mask")?"password":"text")+"' name='parameterValue_"+parameterVal+"' value='"+defaultValue+"' "+(displayMode.equals("3")?"readonly":"")+" maxlength='"+maxLength+"' class='"+validation+"' optionval='"+serviceName+"-"+paramterName+"'/>";
 			}
 		}catch(Exception e){
-		    e.printStackTrace();
-		    logger.error(e);
+		    logger.error(e.getMessage());
 		}
 		return inputType;
 	}
