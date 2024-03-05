@@ -42,7 +42,7 @@
 	 		}else if($(this).parent().attr('class').indexOf('SOSCreditURL')>-1){
 		    	modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />','${SOSCreditURL}', 900, 600);
 	 		}else if($(this).parent().attr('class').indexOf('manageSharing')>-1){
-		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','${manageSharingURL}', 600, 500);
+		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','${manageSharingURL}', 900, 600);
 	 		}else if($(this).parent().attr('class').indexOf('recurringGiftDetails')>-1){
 		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','${recurringGift}', 900, 500);
 	 		}
