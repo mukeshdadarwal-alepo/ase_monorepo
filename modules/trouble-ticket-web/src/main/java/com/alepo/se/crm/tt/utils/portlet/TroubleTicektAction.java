@@ -145,7 +145,7 @@ public class TroubleTicektAction extends TroubleTicketUtilsAction
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            logger.error("Error in checking duplicate file: "+e.getMessage());
         }
     }
 
