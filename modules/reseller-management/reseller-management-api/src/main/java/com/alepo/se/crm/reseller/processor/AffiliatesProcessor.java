@@ -23,11 +23,11 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.ORMException;
 import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Country;
 import com.liferay.portal.kernel.model.Region;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.CountryServiceUtil;
 import com.liferay.portal.kernel.service.RegionServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -78,7 +78,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 // This case is added only for import Affiliate
                 if (ctx.containsKey("countryName") && ctx.containsKey("stateName"))
                 {
-                    Country country = CountryServiceUtil.getCountryByName(ctx.getStringValue("countryName"));
+                    Country country = CountryServiceUtil.getCountryByName(CompanyThreadLocal.getCompanyId(), ctx.getStringValue("countryName"));
                     logger.info("countryId:" + country.getCountryId());
                     ctx.setValue("country", country.getCountryId());
                     List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId(), true);
@@ -148,18 +148,6 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         {
             throw ae;
         }
-        catch (SystemException e)
-        {
-            if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry")
-                    && e.getMessage().contains("UQ_affiliates_phone"))
-            {
-                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
-            }
-            else
-            {
-                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
-            }
-        }
         catch (PortalException e)
         {
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
@@ -171,6 +159,17 @@ public class AffiliatesProcessor extends GenericEntityProcessor
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_AFFILIATEID_NOT_AVAILABLE, e);
             }
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
+        }
+        catch (RuntimeException e)
+        {
+            if (e.getCause().getMessage().contains("UQ_affiliates_phone"))
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
+            }
+            else
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_ADD_AFFILIATE, e);
+            }
         }
         catch (Exception e)
         {
@@ -196,7 +195,7 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             // This case is added only for import Affiliate
             if (ctx.containsKey("countryName") && ctx.containsKey("stateName"))
             {
-                Country country = CountryServiceUtil.getCountryByName(ctx.getStringValue("countryName"));
+                Country country = CountryServiceUtil.getCountryByName(CompanyThreadLocal.getCompanyId(), ctx.getStringValue("countryName"));
                 logger.info("countryId:" + country.getCountryId());
                 ctx.setValue("country", country.getCountryId());
                 List<Region> regions = RegionServiceUtil.getRegions(country.getCountryId(), true);
@@ -276,10 +275,17 @@ public class AffiliatesProcessor extends GenericEntityProcessor
         {
             throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
         }
-        catch (SystemException e)
+        catch (NumberFormatException e)
         {
-            if (e.getCause() instanceof com.liferay.portal.kernel.dao.orm.ORMException && e.getMessage().contains("Duplicate entry")
-                    && e.getMessage().contains("UQ_affiliates_phone"))
+            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
+        }
+        catch (AlepoRollBackException e)
+        {
+            throw new AlepoCustomException(e);
+        }
+        catch (RuntimeException e)
+        {
+            if (e.getCause().getMessage().contains("UQ_affiliates_phone"))
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_DUPLICATE_PHONE_NUMBER, e);
             }
@@ -291,14 +297,6 @@ public class AffiliatesProcessor extends GenericEntityProcessor
             {
                 throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
             }
-        }
-        catch (NumberFormatException e)
-        {
-            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_FAIL_TO_UPDATE_AFFILIATE, e);
-        }
-        catch (AlepoRollBackException e)
-        {
-            throw new AlepoCustomException(e);
         }
         return response;
     }

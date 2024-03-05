@@ -6,6 +6,7 @@ import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.reseller.constants.AffiliateState;
+import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.extension.constants.LiferayExtensionErrorKeys;
@@ -236,7 +237,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     private DelegateResponse addSystemUser(DelegateContext ctx) throws AlepoCustomException, PortalException
     {
         DelegateResponse response = new DelegateResponse();
-        Affiliates affiliate = getAffiliate(ctx.getKeyparamMap());
+        Affiliates affiliate = getAffiliate(ctx.getOperationCode(), ctx.getKeyparamMap());
         ctx.setValue("affiliateIndex", affiliate.getAffiliateIndex());
         ctx.setValue("email", SystemUserHelper.getString(ctx.getKeyparamMap(), "emailAddress"));
         boolean status = (affiliate.getAccountStatus() == AffiliateState.Active.getIntValue());
@@ -248,15 +249,20 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     }
 
 
-    private Affiliates getAffiliate(Map<String, Object> map)
+    private Affiliates getAffiliate(String operationCode, Map<String, Object> map) throws AlepoCustomException
     {
+        Affiliates affiliate = AffiliatesLocalServiceUtil.createAffiliates(0L);
         if (map.containsKey("affiliateId"))
         {
             String affiliateId = (String) map.get("affiliateId");
-            Affiliates aff = AffiliatesLocalServiceUtil.getAffiliates(affiliateId);
-            return aff;
+            affiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateId);
+            if (affiliate == null)
+            {
+                throw new AlepoCustomException(operationCode, ResellerErrorCode.KEY_AFFILIATE_NOT_FOUND, affiliateId);
+            }
+            return affiliate;
         }
-        return AffiliatesLocalServiceUtil.createAffiliates(0L);
+        return affiliate;
     }
 
 
@@ -270,7 +276,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
     private DelegateResponse updateSystemUser(DelegateContext ctx) throws PortalException, AlepoCustomException
     {
         DelegateResponse response = new DelegateResponse();
-        Affiliates affiliate = getAffiliate(ctx.getKeyparamMap());
+        Affiliates affiliate = getAffiliate(ctx.getOperationCode(), ctx.getKeyparamMap());
         ctx.setValue("affiliateIndex", affiliate.getAffiliateIndex());
         SystemUserHelper.updateSystemUser(ctx.getKeyparamMap(), CompanyThreadLocal.getCompanyId());
         // TODO: To be checked and remove this comment after testing. The keycloak
@@ -416,7 +422,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
         }
         if (StringUtils.isNotBlank(sysUser.getDeviceToken()))
         {
-            ctx.setValue("deviceToken", sysUser.getDeviceToken().toString());
+            ctx.setValue("deviceToken", sysUser.getDeviceToken());
         }
         return DelegateHandler.getInstance().process(ctx, "fetchSystemUserByAttribute");
     }
