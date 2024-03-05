@@ -183,13 +183,12 @@ public class SubscriberImpl extends SubscriberBaseImpl
     {
         try
         {
-            Plan product = PlanLocalServiceUtil.getPlan((Long.valueOf((int) getPIndex())));
+            Plan product = PlanLocalServiceUtil.getPlan(getPIndex());
             return product.getPlanName();
         }
-        catch (Exception e)
+        catch (PortalException e)
         {
             log_.trace("fail to get product name " + e.getMessage());
-            log_.trace(e);
         }
         return null;
     }
@@ -1422,9 +1421,9 @@ public class SubscriberImpl extends SubscriberBaseImpl
             BillingPolicy billingPolicy = BillingPolicyLocalServiceUtil.getBillingPolicy(getBillingPolicyIndex());
             return billingPolicy.getMaxPaymentDebt();
         }
-        catch (Exception e)
+        catch (PortalException e)
         {
-            log_.trace(e);
+            log_.trace("BillingPolicy does not exist with " + e.getMessage());
         }
         return 0;
     }
