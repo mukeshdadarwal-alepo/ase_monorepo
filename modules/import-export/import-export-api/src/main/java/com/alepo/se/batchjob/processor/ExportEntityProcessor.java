@@ -396,7 +396,7 @@ public class ExportEntityProcessor extends GenericEntityRequest
             }
             catch (Exception e)
             {
-                log.error("Error occurred: "+e.getMessage());();
+                log.error("Error occurred: "+e.getMessage());
             }
             return returnParentData;
         }
