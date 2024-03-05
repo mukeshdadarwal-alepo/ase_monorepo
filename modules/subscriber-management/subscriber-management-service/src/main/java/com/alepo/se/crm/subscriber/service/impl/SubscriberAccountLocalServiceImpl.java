@@ -12,12 +12,16 @@
 package com.alepo.se.crm.subscriber.service.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberAccountException;
-import com.alepo.se.crm.subscriber.model.SubscriberAccount;
 import com.alepo.se.crm.subscriber.service.base.SubscriberAccountLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
-import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.service.component.annotations.Component;
+
+import com.liferay.portal.kernel.exception.SystemException;
+
+import com.alepo.se.crm.subscriber.model.SubscriberAccount;
 
 
 /**
@@ -41,7 +45,10 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.subscriber.model.SubscriberAccount", service = AopService.class)
 public class SubscriberAccountLocalServiceImpl extends SubscriberAccountLocalServiceBaseImpl
 {
-    
+
+    private final static Log logger = LogFactoryUtil.getLog(SubscriberAccountLocalServiceImpl.class);
+
+
     public SubscriberAccount getSubscriberAccountBySubscriberIndex(long subscriberIndex)
     {
         SubscriberAccount subscriberAccount = null;
@@ -51,11 +58,11 @@ public class SubscriberAccountLocalServiceImpl extends SubscriberAccountLocalSer
         }
         catch (NoSuchSubscriberAccountException e)
         {
-            e.printStackTrace();
+            logger.warn(" SubscriberAccount not found with the given subscriberIndex:" + subscriberIndex + e.getMessage());
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            logger.warn(" Failed to get SubscriberAccount with the given subscriberIndex:" + subscriberIndex + e.getMessage());
         }
         return subscriberAccount;
     }
