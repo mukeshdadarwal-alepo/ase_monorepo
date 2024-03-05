@@ -27,6 +27,7 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
@@ -251,9 +252,10 @@ public class AjaxHelper
         Method[] mth = entityClass.getMethods();
         for (int i = 0; i < mth.length; i++)
         {
-            if (mth[i].getName().startsWith(StringPoolExt.GET) && !mth[i].getName().equalsIgnoreCase("getExpandoBridge"))
+            String methodName = mth[i].getName();
+            if (UIHelper.skipGetterMethods(methodName))
             {
-                String columnName = mth[i].getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
+                String columnName = methodName.replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
                 methods.put(columnName, mth[i]);
             }
         }
@@ -274,9 +276,10 @@ public class AjaxHelper
         Method[] mth = entityClass.getMethods();
         for (int i = 0; i < mth.length; i++)
         {
-            if (mth[i].getName().startsWith(StringPoolExt.SET) && !mth[i].getName().equalsIgnoreCase("setExpandoBridge"))
+            String methodName = mth[i].getName();
+            if (UIHelper.skipSetterMethods(methodName))
             {
-                String columnName = mth[i].getName().replace(StringPoolExt.SET, StringPool.BLANK).toUpperCase(Locale.getDefault());
+                String columnName = methodName.replace(StringPoolExt.SET, StringPool.BLANK).toUpperCase(Locale.getDefault());
                 methods.put(columnName, mth[i]);
             }
         }

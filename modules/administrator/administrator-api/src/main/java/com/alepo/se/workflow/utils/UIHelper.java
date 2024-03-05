@@ -4,7 +4,6 @@
 package com.alepo.se.workflow.utils;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -341,19 +340,19 @@ public final class UIHelper
             while (iter.hasNext())
             {
                 Method m = methods.get(iter.next());
-                String fieldName = m.getName();
-                fieldName = firstCharectorToLower(m.getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK));
+                String methodName = m.getName();
+                methodName = firstCharectorToLower(methodName.replaceFirst(StringPoolExt.GET, StringPool.BLANK));
                 try
                 {
-                    setBeanProperties(destBean, sourceBean, fieldName, true);
+                    setBeanProperties(destBean, sourceBean, methodName, true);
                 }
                 catch (IllegalArgumentException ie)
                 {
-                    _log.trace(PROBLE_SETTING_THE_PROPERTY + fieldName + " " + ie.getMessage());
+                    _log.trace(PROBLE_SETTING_THE_PROPERTY + methodName + " " + ie.getMessage());
                 }
                 catch (Exception e)
                 {
-                    _log.trace(PROBLE_SETTING_THE_PROPERTY + fieldName + " " + e.getMessage());
+                    _log.trace(PROBLE_SETTING_THE_PROPERTY + methodName + " " + e.getMessage());
                 }
             }
             // non context values copying done....
@@ -410,7 +409,7 @@ public final class UIHelper
             }
             else if (!blankValueCheck)
             {
-            	BeanUtilsBean.getInstance().getConvertUtils().register(false, false, 0);
+                BeanUtilsBean.getInstance().getConvertUtils().register(false, false, 0);
                 BeanUtils.setProperty(destBean, fieldName, fieldValue);
             }
         }
@@ -608,13 +607,10 @@ public final class UIHelper
         Method[] mth = obj.getClass().getMethods();
         for (int i = 0; i < mth.length; i++)
         {
-            if (mth[i].getName().startsWith(StringPoolExt.GET) && !mth[i].getName().equalsIgnoreCase("getExpandoBridge")
-                    && !mth[i].getName().startsWith("getAttribute") && !mth[i].getName().startsWith("getColumn")
-                    && !mth[i].getName().equalsIgnoreCase("getModelAttributes") && !mth[i].getName().equalsIgnoreCase("getPrimaryKeyObj")
-                    && !mth[i].getName().equalsIgnoreCase("getClass") && !mth[i].getName().equalsIgnoreCase("getModelClass")
-                    && !mth[i].getName().equalsIgnoreCase("getEnc"))
+            String methodName = mth[i].getName();
+            if (skipGetterMethods(methodName))
             {
-                String columnName = mth[i].getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
+                String columnName = methodName.replaceFirst(StringPoolExt.GET, StringPool.BLANK).toUpperCase(Locale.getDefault());
                 methods.put(columnName, mth[i]);
             }
         }
@@ -636,8 +632,7 @@ public final class UIHelper
         for (int i = 0; i < mth.length; i++)
         {
             String methodName = mth[i].getName();
-            if (methodName.startsWith(StringPoolExt.GET) && !methodName.equalsIgnoreCase("getExpandoBridge")
-                    && !methodName.equalsIgnoreCase("getColumnOriginalValue") && !methodName.equalsIgnoreCase("getColumnValue"))
+            if (skipGetterMethods(methodName))
             {
                 if (methodName.contains(methodNameNotContains))
                 {
@@ -868,29 +863,29 @@ public final class UIHelper
         Method[] methods = entityObject.getClass().getMethods();
         for (Method m : methods)
         {
-            String fieldName = m.getName();
-            if (m.getName().startsWith(StringPoolExt.GET) && !fieldName.equalsIgnoreCase("getExpandoBridge"))
+            String methodName = m.getName();
+            if (skipGetterMethods(methodName))
             {
                 try
                 {
-                    fieldName = firstCharectorToUpper(m.getName().replaceFirst(StringPoolExt.GET, StringPool.BLANK));
+                    methodName = firstCharectorToUpper(methodName.replaceFirst(StringPoolExt.GET, StringPool.BLANK));
                     Object fieldValue = m.invoke(entityObject);
                     if (fieldValue == null)
                     {
-                        object.put(fieldName, StringPool.BLANK);
+                        object.put(methodName, StringPool.BLANK);
                     }
                     else
                     {
-                        object.put(fieldName, String.valueOf(fieldValue));
+                        object.put(methodName, String.valueOf(fieldValue));
                     }
                 }
                 catch (RuntimeException ex)
                 {
-                    object.put(fieldName, StringPool.BLANK);
+                    object.put(methodName, StringPool.BLANK);
                 }
                 catch (Exception ex)
                 {
-                    object.put(fieldName, StringPool.BLANK);
+                    object.put(methodName, StringPool.BLANK);
                 }
             }
         }
@@ -1071,5 +1066,27 @@ public final class UIHelper
             }
         }
         return result;
+    }
+
+
+    public static boolean skipGetterMethods(String methodName)
+    {
+        List<String> excludedMethods = Arrays.asList("getAttributeGetterFunctions", "getAttributeSetterBiConsumers", "getModelAttributes",
+                "getModelClass", "getModelClassName", "getExpandoBridge", "getModelAttributes", "getPrimaryKeyObj", "getClass",
+                "getColumnOriginalValue", "getColumnValue");
+        List<String> excludedMethodsStartWith = Arrays.asList("getAttribute", "getColumn", "getEnc");
+        return methodName.startsWith(StringPoolExt.GET) && excludedMethods.stream().noneMatch(methodName::equalsIgnoreCase)
+                && excludedMethodsStartWith.stream().noneMatch(methodName::startsWith);
+    }
+
+
+    public static boolean skipSetterMethods(String methodName)
+    {
+        List<String> excludedMethods = Arrays.asList("setAttributeGetterFunctions", "setAttributeSetterBiConsumers", "setModelAttributes",
+                "setModelClass", "setModelClassName", "setExpandoBridge", "setModelAttributes", "setPrimaryKeyObj", "setClass",
+                "setColumnOriginalValue", "setColumnValue");
+        List<String> excludedMethodsStartWith = Arrays.asList("setAttribute", "setColumn", "setEnc");
+        return methodName.startsWith(StringPoolExt.SET) && excludedMethods.stream().noneMatch(methodName::equalsIgnoreCase)
+                && excludedMethodsStartWith.stream().noneMatch(methodName::startsWith);
     }
 }
