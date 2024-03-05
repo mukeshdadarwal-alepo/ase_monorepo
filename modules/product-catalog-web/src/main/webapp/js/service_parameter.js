@@ -289,10 +289,10 @@ function hidePackageList(){
 	hidechannelList();
 }
 function showchannelList(){
-	$('#packageListTR').css('display','');
+	$('#packageListTR').removeClass('d-none').addClass('d-block');
 }
 function hidechannelList(){
-	$('#packageListTR').css('display','none');
+	$('#packageListTR').removeClass('d-block').addClass('d-none')
 }
 
 function hidePopupList(){
@@ -457,7 +457,7 @@ function dataSourceColumnChangeWhileLoadingUPdate(){
 					else if($('#externalProcessor').val()=='PackageList'){
 						$('#packageListTD').css('display','');
 						$("#externalProcessor").css("width", "71%");
-						$('#packageListTR').css('display','');
+						$('#packageListTR').removeClass('d-none').addClass('d-block');
 					}
 				}else{
 					hideAndResetEveryThing();

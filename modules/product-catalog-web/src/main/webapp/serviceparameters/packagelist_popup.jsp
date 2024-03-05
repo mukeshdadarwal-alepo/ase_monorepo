@@ -18,11 +18,15 @@
 		offerName=decodeURIComponent(offerName)
 		if(offerName != null)
 		{
-			jQuery('#alepo-serviceparameters-fm #packageName').val(offerName);
+			parent.window[0].jQuery('#alepo-serviceparameters-fm #packageName').val(offerName);
 			showchannelList();
 		}
 		$('#packageList .cancel-button').click();
 	}
+
+	function showchannelList(){
+    	parent.window[0].$('#packageListTR').removeClass('d-none').addClass('d-block');
+    }
 	
 	function doSearch() {
 		$('.error').hide();
@@ -180,30 +184,29 @@
 
 </script>
 <input type="hidden" id ="index" name="indexData">
-<fieldset style="overflow:auto; height:500px">
-		<legend><label><alepo-core:message key="PACKAGE_LIST"/></label></legend>
+		<h2><label><alepo-core:message key="PACKAGE_LIST"/></label></h2>
 		<jsp:include page="/serviceparameters/packagelist_search.jsp" />
-<table class="display" id="pcPackageTable alepo-table">
-	<thead>
-	<tr class="portlet-section-header results-header">		
-			<th><liferay-ui:message key="PACKAGE_NAME" /><br></th>
-			<th><liferay-ui:message key="OFFER_DESCRIPTION" /><br></th>
-			<th><liferay-ui:message key="OFFER_CATEGORY" /><br></th>
-			<th><liferay-ui:message key="ITEM_TAGS" /><br></th>
-	<tr>
-	</thead>
-<tbody>
+<div class="table-responsive alptablewrapper">
+    <table class="table table-striped table-bordered table-hover" id="pcPackageTable alepo-table">
+        <thead>
+            <tr>
+                <th><liferay-ui:message key="PACKAGE_NAME" /></th>
+                <th><liferay-ui:message key="OFFER_DESCRIPTION" /></th>
+                <th><liferay-ui:message key="OFFER_CATEGORY" /></th>
+                <th><liferay-ui:message key="ITEM_TAGS" /></th>
+            </tr>
+        </thead>
+        <tbody>
 
-</tbody>
-</table>
-<hr>
-<br>
+        </tbody>
+    </table>
+</div>
+
 <div id="packageMessage" ></div>
 <div class ="alert alert-danger fade in alert-dismissable error portlet-msg-error">
 	No Package found.
 </div>
-<br>								
-</fieldset>
-<alepo-core:div class="actions" id="packageList">
+<br>
+<alepo-core:div class="actions alepo-card-footer p-3 mx-2 d-flex flex-row-reverse row border-top pt-2" id="packageList">
 		<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>
 </alepo-core:div>	
