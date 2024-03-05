@@ -7,13 +7,12 @@
 	String strutsPath = "/ase/customerdetails_action";
 	PortletURL viewUserURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewUserURL.setWindowState(LiferayWindowState.NORMAL);
-	viewUserURL.setParameter("mvcPath", "/360customerview/view.jsp");
+	viewUserURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 	viewUserURL.setParameter("CMD", "view");
 
 	
 	PortletURL getUserHierarchy = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getUserHierarchy.setWindowState(LiferayWindowState.NORMAL);
-	getUserHierarchy.setParameter("mvcPath", strutsPath);
 	getUserHierarchy.setParameter("CMD", "getUserHierarchy");
 	String recId = (String) request.getParameter("recId");
 	
@@ -22,7 +21,6 @@
 	
 	PortletURL loadChildren = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	loadChildren.setWindowState(LiferayWindowState.NORMAL);
-	loadChildren.setParameter("mvcPath", strutsPath);
 	loadChildren.setParameter("CMD", "loadChildSubscribers");
 	
 %>
@@ -84,13 +82,13 @@
 		}
 		
 		function showUser(event, treeId, treeNode) {
-		    var url = '<%=viewUserURL%>' + 
-					'&userIndex=' +  treeId.userIndex + 
+			var url = '<%=viewUserURL%>' + 
+					'&userIndex=' +  treeNode.userIndex + 
 					'&_' + "customerview_WAR_subscribermanagement" + 
-					'_recId=' + treeId.userIndex + 
-					'&userId=' + treeId.id + 
+					'_recId=' + treeNode.userIndex + 
+					'&userId=' + treeNode.id + 
 					'&refreshTime=<%=millis%>';
-			window.location = url;
+			parent.location.href = url;
 		}
 		
 		function loadChilds(event, treeId, treeNode)
