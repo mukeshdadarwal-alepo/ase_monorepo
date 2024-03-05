@@ -30,7 +30,7 @@ public class LiferayMessageConsumer implements MessageListener
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            _log.error("Error occurred: "+e.getMessage());
         }
     }
 

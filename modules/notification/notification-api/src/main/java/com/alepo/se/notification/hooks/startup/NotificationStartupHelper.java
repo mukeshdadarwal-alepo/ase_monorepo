@@ -153,7 +153,7 @@ public class NotificationStartupHelper extends Thread
         }
         catch (IOException e)
         {
-            e.printStackTrace();
+            _log.error("Error occurred: "+e.getMessage());
         }
     }
 
@@ -244,7 +244,7 @@ public class NotificationStartupHelper extends Thread
         catch (Exception e)
         {
             _log.error("System failed to register listener!" + e.getLocalizedMessage());
-            e.printStackTrace();
+            _log.error("Error occurred: "+e.getMessage());
         }
     }
 

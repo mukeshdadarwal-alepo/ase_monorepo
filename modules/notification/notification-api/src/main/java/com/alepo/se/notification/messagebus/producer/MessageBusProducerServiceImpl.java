@@ -58,7 +58,7 @@ public class MessageBusProducerServiceImpl
         }
         catch (MessageBusException e)
         {
-            e.printStackTrace();
+            _log.error("Error occurred: "+e.getMessage());
         }
     }
 
