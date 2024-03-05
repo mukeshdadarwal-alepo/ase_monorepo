@@ -113,7 +113,6 @@ public class PasswordExpiryDaysbyScreenName extends RequestProcessorAbstract {
 
 			catch (SystemException | PortalException | NumberFormatException e) {
 				logger.error("Error while fetching the expiry date" + e.getMessage());
-				e.printStackTrace();
 			}
 
 			response.setValue("rowMap", map);

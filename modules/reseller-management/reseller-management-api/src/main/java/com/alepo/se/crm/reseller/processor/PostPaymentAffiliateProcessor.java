@@ -79,7 +79,7 @@ public class PostPaymentAffiliateProcessor extends RequestProcessorAbstract {
 			{
 				logger.info("Error while posting the payment");
 				response.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.KEY_POST_PAYMENT_TO_AFFILIATE_FAILED, "Error while posting the payment");
-				e.printStackTrace();
+				logger.error("Error occurred: "+e.getMessage());
 			}
 			
 			if (transactionType.equalsIgnoreCase("Debit"))
@@ -104,19 +104,19 @@ public class PostPaymentAffiliateProcessor extends RequestProcessorAbstract {
 		{
 			logger.info("Error while fetching the payment object through context");
 			response.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.KEY_POST_PAYMENT_TO_AFFILIATE_FAILED, "Error while fetching the payment object through context");
-			e.printStackTrace();
+			logger.error("Error occurred: "+e.getMessage());
 		} 
 		catch (SystemException e) 
 		{
 			logger.info("Error while fetching or updating data through db");
 			response.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.KEY_POST_PAYMENT_TO_AFFILIATE_FAILED, "Error while fetching or updating data through db");
-			e.printStackTrace();
+			logger.error("Error occurred: "+e.getMessage());
 		} 
 		catch (AlepoRollBackException e) 
 		{
 			logger.info("Error while converting currency rates");
 			response.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.KEY_POST_PAYMENT_TO_AFFILIATE_FAILED, "Error while converting currency rates");
-			e.printStackTrace();
+			logger.error("Error occurred: "+e.getMessage());
 		}
 		
 		return response;

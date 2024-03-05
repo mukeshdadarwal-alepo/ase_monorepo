@@ -32,7 +32,7 @@ public class CheckUpdateAffiliateFlowProcessor extends RequestProcessorAbstract 
 		catch (SystemException e) 
 		{
 			logger.info("Error while fetching the system parameter value");
-			e.printStackTrace();
+			logger.error("Error occurred: "+e.getMessage());
 		}
 		
         boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
