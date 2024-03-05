@@ -256,7 +256,7 @@ $(document).ready(function() {
     		$("#taxPolicyConfiguration").
     		append("<tr  id='taxPolicyTR-" + children + "' class='taxPolicyLocation'>" +
     				"	<td  >" +
-    				"		<select id='location-" + children + "' class='location form-control noRepeatLocation' style='width: 200px;' onChange='populateTaxPolicy("+children+","+taxTypeIndex+");populateTaxPolicyDetails("+children+");'>" +
+    				"		<select id='location-" + children + "' class='location form-control noRepeatLocation' style='width: 200px;' onChange='populateTaxPolicy("+children+","+taxTypeIndex+");'>" +
     				"		</select>" +
     				"	</td>" +				
     				"	<td  >" +
