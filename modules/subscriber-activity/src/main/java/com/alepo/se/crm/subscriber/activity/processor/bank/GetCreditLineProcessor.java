@@ -228,7 +228,7 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
             }
             catch (Exception e)
             {
-                logger.error("Error occurred: "+e.getMessage());
+                logger_.error("Error occurred: "+e.getMessage());
             }
         }
         return response;
