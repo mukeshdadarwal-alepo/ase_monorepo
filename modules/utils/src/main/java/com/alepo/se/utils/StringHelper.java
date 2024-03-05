@@ -168,7 +168,7 @@ public class StringHelper
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
         return null;
     }
@@ -284,7 +284,7 @@ public class StringHelper
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
         return properties;
     }
