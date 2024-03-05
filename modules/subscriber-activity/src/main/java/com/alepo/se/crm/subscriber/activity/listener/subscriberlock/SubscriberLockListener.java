@@ -109,7 +109,7 @@ public class SubscriberLockListener implements DelegatePostOperationListener
         {
             logger.debug("SubscriberLockListener called");
             Subscriber subscriber;
-            if (response != null && response.getStatusCode() != null && response.getStatusCode() != 0)
+            if (response.isSucceeded())
             {
                 logger.debug("Response : " + response.getStatusMessage() + " StatusCode " + response.getStatusCode());
                 initializeSubscriberLockListener();
