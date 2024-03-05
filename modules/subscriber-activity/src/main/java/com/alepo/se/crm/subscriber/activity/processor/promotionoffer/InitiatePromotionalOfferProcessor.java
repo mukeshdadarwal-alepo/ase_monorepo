@@ -24,6 +24,7 @@ import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriptionIdentifierLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -43,6 +44,7 @@ import java.util.Map.Entry;
 import java.util.UUID;
 
 import org.apache.commons.collections.CollectionUtils;
+import org.apache.log4j.MDC;
 import org.json.simple.JSONArray;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
@@ -58,19 +60,26 @@ public class InitiatePromotionalOfferProcessor implements Runnable
 {
 
     private final static Log logger = LogFactoryUtil.getLog(InitiatePromotionalOfferProcessor.class);
-    private DelegateContext context = new DelegateContext();
+    private DelegateContext ctx = new DelegateContext();
+    private UserThreadObject userThreadObject;
+    private String requestId;
 
 
-    public InitiatePromotionalOfferProcessor(DelegateContext context)
+    public InitiatePromotionalOfferProcessor(DelegateContext context, DelegateResponse delegateResponse, String requestId,
+                                             UserThreadObject userThreadObject)
     {
-        this.context = context;
+        this.ctx = context;
+        this.requestId = requestId;
+        this.userThreadObject = userThreadObject;
     }
 
 
     @Override
     public void run()
     {
-        InitiatePromotionalOfferProcessor.initiatePromotionalOffer(this.context);
+        MDC.put("RequestId", requestId);
+        UserObjectThreadLocal.setObject(this.userThreadObject);
+        InitiatePromotionalOfferProcessor.initiatePromotionalOffer(ctx);
     }
 
 
@@ -81,7 +90,7 @@ public class InitiatePromotionalOfferProcessor implements Runnable
         ctx.getKeyparamMap().putAll(context.getKeyparamMap());
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
-        if (ctx.containsKey("offerId") && (ctx.containsKey("promotionalCode") || ctx.containsKey("promotioncode")))
+        if (ctx.containsKey("offerId") && !ctx.getValue("offerId").equals(StringPoolExt.BLANK) && ((ctx.containsKey("promotionalCode") && !ctx.getValue("promotionalCode").equals(StringPoolExt.BLANK)) || (ctx.containsKey("promotioncode") && !ctx.getValue("promotioncode").equals(StringPoolExt.BLANK))))
         {
             ctx.setValue("promotionType", "Promo Code");
             ctx.setValue("purchasedPlanOrService", ctx.getStringValue("ProductName"));
