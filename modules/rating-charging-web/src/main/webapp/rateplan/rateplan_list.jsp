@@ -56,7 +56,7 @@
 	deleteVisible="false" showUpdateLink="true" addUpdateWithPopup="false">
 	
 	<fnrender columnIndex="6">
-		var ratingMethod = new Array("None.No usage rating", "Timeband based rate", "Non Timeband based rate");
+		var ratingMethod = new Array("None. No usage rating", "Timeband based rate", "Non Timeband based rate");
 		return ratingMethod[parseInt(row['RATINGMETHOD'])];
 	</fnrender>
 	<fnrender columnIndex="3">
@@ -74,7 +74,7 @@
 	<searchColumnCriterias columnName="table.rateplan.RATINGMETHOD">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.rateplan.RATINGMETHOD">
-         =All,0=None.No usage rating,1=Timeband based rate,2=Non Timeband based rate
+         =All,0=None. No usage rating,1=Timeband based rate,2=Non Timeband based rate
 	</searchColumnValues>
 	
 	<actionHTML>
