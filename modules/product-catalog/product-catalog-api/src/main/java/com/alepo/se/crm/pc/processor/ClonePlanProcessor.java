@@ -90,11 +90,11 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
         }
         catch (AlepoRollBackException e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         catch (AlepoCustomException e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_PLAN_NAME_ALREADY_EXIST, e.getMessage());
         }
         catch (Exception e)
