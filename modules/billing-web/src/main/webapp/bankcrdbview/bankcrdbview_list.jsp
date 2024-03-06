@@ -64,8 +64,6 @@
     addVisible="false"
 	entityClass="<%=UserBankLog.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""	
     hidddenColumnsIndex="6,7,8"
     sortedColumnIndex="3"
 	aaSorting="[[ 3, 'asc' ]]" 
