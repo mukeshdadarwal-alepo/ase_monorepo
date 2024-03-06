@@ -46,9 +46,9 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	function renderURL(userId,userIndex){
 		<%
 		String pName = "customerview_WAR_subscribermanagement";
-		PortletURL pUsersURL = new PortletURLImpl(request, pName, plidVal, PortletRequest.RENDER_PHASE);
-		pUsersURL.setWindowState(WindowState.NORMAL);
-		pUsersURL.setParameter("mvcPath", "/360customerview/view.jsp");
+		PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+		pUsersURL.setWindowState(LiferayWindowState.NORMAL);
+		pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime=String.valueOf(System.currentTimeMillis());
 		%>
@@ -83,8 +83,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	{
 		var userId="<%=userId%>";
 		var bankName = $('select[name="table.BANKTYPES.BANKNAME"]').val();
-		aoData.push({ 'name':'appFilter','value':'table.USERS.USERID:'+userId + ',table.BANKTYPES.BANKNAME:'+bankName});
-		
+		aoData['appFilter']="table.USERS.USERID:"+ userId+",table.BANKTYPES.BANKNAME:"+bankName;
 	}
 </script>
 
@@ -114,9 +113,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
     addVisible="false"
 	entityClass="<%=UserBankLog.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
     hidddenColumnsIndex="6,7,8"
     beforecallbackfunction="pushfunction"
     sortedColumnIndex="3"
@@ -137,7 +134,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 		for (Object obj : banktypeList) 
 		{
 			BankTypes banktypeObj = (BankTypes) obj;
-			String key=banktypeObj.getBankTypeIndex().toString();
+			String key=Long.toString(banktypeObj.getBankTypeIndex());
 			String value=banktypeObj.getBankName();
 			Integer isExternalBank=banktypeObj.getIsExternalBank();
 			
@@ -215,7 +212,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 		return renderURL(row['USERID'],row['USERINDEX']) ;
 	</fnrender>
     <fnrender columnIndex="4"> 
-      if(parseFloat(row['type']) == "1")
+      if(row['type']== "1")
 	    {
 	        return "Credit";
 	    } 
@@ -235,8 +232,8 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 			{				
 				transactionValue = parseFloat(row['TRANSACTIONVALUE']);
 			}
-			var convertedValue = convertSmallUnitToBigUnit(row['CONFIGVALUE@BANKCATEGORY'], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(row['CONFIGVALUE@BANKCATEGORY'])[0];
+			var convertedValue = convertSmallUnitToBigUnit(row['CONFIGVALUE'], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row['CONFIGVALUE'])[0];
 
 			return convertedValue + " " +unitValue;
 		} else 
