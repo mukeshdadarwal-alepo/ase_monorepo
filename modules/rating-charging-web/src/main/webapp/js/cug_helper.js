@@ -9,9 +9,10 @@ function getUpdateLink(row, updateFlag,eleID,editURL){
 function fillServiceParameterValue(reatingId,eleID){
 	console.log('reatingId :',reatingId,'eleID : ',eleID);
 	parent.window[0].jQuery('#'+eleID).val(reatingId);
+	parent.jQuery('#service-renderer #'+eleID).val(reatingId);
+    parent.window[0].$('#alepo-serviceparameters-fm #defaultValue').val(reatingId);
 	jQuery('#service-renderer').val(reatingId);
-	//$('.oTableCUG-cancel-button').click();
-	Liferay.Util.getWindow('listsPopup').destroy();
+	closePopup('listsPopup');
 }
 
 
