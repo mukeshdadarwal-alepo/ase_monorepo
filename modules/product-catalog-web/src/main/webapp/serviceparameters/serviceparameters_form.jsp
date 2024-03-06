@@ -257,7 +257,7 @@ function openChannelList(){
 	var packageName=$('#alepo-serviceparameters-fm #packageName').val();
 	popupWindowTitle='Items List';
 	url = '<%=getChannelListURL%>&packageName='+packageName;	
-	modalPopup(popupWindowTitle,url,'800','800');
+	modalPopup(popupWindowTitle,url,'800','620');	
 }
 
 function openPackageList(){
