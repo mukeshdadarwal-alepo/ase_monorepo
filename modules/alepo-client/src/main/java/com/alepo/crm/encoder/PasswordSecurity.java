@@ -142,7 +142,6 @@ public class PasswordSecurity {
 			System.arraycopy(keyPart2, 0, key, keyPart1.length, keyPart2.length);
 			return key;
 		} catch (UnsupportedEncodingException e) {
-			// TODO Auto-generated catch block
 			return null;
 		}
 	}
