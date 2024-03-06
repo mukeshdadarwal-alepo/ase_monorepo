@@ -44,8 +44,6 @@
     languageKeyPrefix=""
     entityClass="<%=BankInstances.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
     hidddenColumnsIndex="0,1,3,8,9"
     addVisible="false"
 	deleteVisible="false">
