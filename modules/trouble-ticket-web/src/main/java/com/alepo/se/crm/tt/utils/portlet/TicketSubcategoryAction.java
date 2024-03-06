@@ -165,7 +165,7 @@ public class TicketSubcategoryAction extends GenericCRUDPortlet
         }
         catch (SystemException e)
         {
-            logger.error("Error occured: "+e.getMessage());
+            logger.warn("Error occured: "+e.getMessage());
         }
         return response;
     }
