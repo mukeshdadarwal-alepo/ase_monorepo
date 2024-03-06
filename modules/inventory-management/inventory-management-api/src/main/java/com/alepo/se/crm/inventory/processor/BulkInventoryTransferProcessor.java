@@ -264,7 +264,6 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         catch (SystemException e)
         {
             logger_.error(e.getMessage());
-            logger_.debug(e);
             response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_FAILED_TO_TRANSFER_INVENTORY, "ALL");
         }
         catch (PortalException e)
