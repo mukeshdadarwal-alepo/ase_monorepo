@@ -10,18 +10,22 @@ import com.alepo.se.crm.rc.service.TieredTariffPolicyLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.logging.Logger;
 
 
 // TODO:resolve the interface
 public class PlanServiceOptionHook // implements ImportExportHook
 {
 
+    private static Log logger = LogFactoryUtil.getLog(PlanServiceOptionHook.class);
     @SuppressWarnings({"rawtypes", "unchecked"})
     public Map<String, Set<String>> process(String entity, List list, Map<String, Set<String>> map)
     {
