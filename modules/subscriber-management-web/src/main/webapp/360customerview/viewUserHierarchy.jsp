@@ -17,8 +17,9 @@
    getHierarchyListUrl.setParameter("CMD", "searchUserInHierarchy");
    
    PortletURL loadHierarchyUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-   loadHierarchyUrl.setParameter("mvcPath", "/360customerview/accountsummary/changepassword.jsp");	
+   loadHierarchyUrl.setParameter("mvcPath", "/360customerview/accountsummary/accountsummary_includes/userHierarchy.jsp");	
    loadHierarchyUrl.setParameter("CMD", "userHierarchy");
+   loadHierarchyUrl.setWindowState(LiferayWindowState.POP_UP);
    
 %>
  
@@ -111,47 +112,71 @@ function addHierarchyRowData(user_id, user_index, first_name, last_name)
 </script>
   
 <form id="viewUserHierarchySearch" class="searchForm">
-  	<table class="taglib-search-iterator" id="alepo-searchviewUserHierarchy">
-  		<tr>
-  			<alepo-core:td>
-  				<tr>
-					<alepo-core:td>
-  						<label><liferay-ui:message key="USERID"/></label>
-  						<input id="USERID" type="text" maxchars="255"/>	
-  					</alepo-core:td>
-  					<alepo-core:td>
-  						<label><liferay-ui:message key="FIRST_NAME"/></label>
-                        <input id="FIRST_NAME" type="text" maxchars="255"/>		
-  					</alepo-core:td>
-  					<alepo-core:td>
-  						<label><liferay-ui:message key="LAST_NAME"/></label>
-                        <input id="LAST_NAME" type="text" maxchars="255"/>
-  					</alepo-core:td>
-  				</tr>
-  			</alepo-core:td>
-  		</tr>
-  		<tr>
-  			<td colspan="3">
-  				<br/>
-  				<hr>
-				<br/>
-                <input id="search-button" class="search-button" TYPE="submit" onclick="addSearchValues();return false;" value='<liferay-ui:message key="SEARCH_BUTTON"/>'/>
-                <input id="reset-button" TYPE="button" onclick="resetForm('viewUserHierarchySearch');removeCurrentHierarchyList();loadDefaultHierarchy();" value='<liferay-ui:message key="RESET"/>'/>
-  			</td>
-  		</tr>
-  	</table>
+	<div class="accordion" id="alepo-search-accordion-oTableCustomerDetails-Acc-searchtab">
+		<div class="card">
+			<div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color collapsed" data-toggle="collapse" data-target="#collapse-oTableCustomerDetails-Acc-searchtab" aria-expanded="false">
+				<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse-oTableCustomerDetails-Acc-searchtab" aria-expanded="false">
+				<liferay-ui:message key="SEARCH"/>
+				</a>
+			</div>
+			<div id="collapse-oTableCustomerDetails-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-oTableCustomerDetails-Acc-searchtab" style="">
+				<div class="card-body">
+					<alepo-core:div class="taglib-search-iterator" id="alepo-searchviewUserHierarchy">
+						<div class="row">
+							<div class="col-md-4 pb-2">
+								
+								<label><liferay-ui:message key="USERID"/></label>
+								<input id="USERID" type="text" maxchars="255"/>	
+								
+							</div>
+							<div class="col-md-4 pb-2">
+								
+								<label><liferay-ui:message key="FIRST_NAME"/></label>
+								<input id="FIRST_NAME" type="text" maxchars="255"/>		
+								
+							</div>
+							<div class="col-md-4 pb-2">
+								
+								<label><liferay-ui:message key="LAST_NAME"/></label>
+								<input id="LAST_NAME" type="text" maxchars="255"/>
+								
+							</div>
+						</div>
+					</alepo-core:div>
+					<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+						<input id="search-button" class="search-button" TYPE="submit" onclick="addSearchValues(); toggleSearch('#viewUserHierarchySearch','#alepo-viewUserHierarchy-table-list'); return false;" value='<liferay-ui:message key="SEARCH_BUTTON"/>'/>
+                		<input id="reset-button" TYPE="button" onclick="resetForm('viewUserHierarchySearch');removeCurrentHierarchyList();loadDefaultHierarchy();" value='<liferay-ui:message key="RESET"/>'/>
+					</alepo-core:div>
+				</div>
+			</div>	
+		</div>
+	</div>
 </form>
   
-<fieldset>
-	<legend style="font-size:17px; padding:5px"><liferay-ui:message key="USER_HIERARCHY_LIST" /></legend>
-	<table id="alepo-viewUserHierarchy-table" class="display">
-		<thead id="hierarchyListHead">
-			<tr class="portlet-section-header results-header">
-				<th>Customer ID</th>
-				<th>First Name</th>
-				<th>Last Name</th>
-				<th>Hierarchy</th>
-			</tr>
-		</thead>
-	</table>
-</fieldset>
+<div class="card">
+	<form id="alepo-viewUserHierarchy-table-list">
+	   <div class="alepo-list-header card-header list-header-padding bg-white border-bottom card-border-color">
+		  <div class="row">
+			 <div class="col-4 generic-text-color list-header-align">
+				<liferay-ui:message key="USER_HIERARCHY_LIST" />
+			 </div>
+		  </div>
+	   </div>
+	   <div class="alepo-card-body card-body card-border-color">
+			<div id="alepo-viewUserHierarchy-table_wrapper" class="dataTables_wrapper no-footer">
+				<div class="alptablewrapper">
+					<table id="alepo-viewUserHierarchy-table" class="display dataTable no-footer" aria-describedby="alepo-viewUserHierarchy-table_info">
+						<thead id="hierarchyListHead">
+							<tr class="portlet-section-header results-header">
+								<th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="CUSTOMERS_USERID" /></th>
+								<th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="CUSTOMER_DETAILS_FIRSTNAME" /></th>
+								<th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="CUSTOMER_DETAILS_LASTNAME" /></th>
+								<th class="sorting_disabled" rowspan="1" colspan="1"><liferay-ui:message key="SEARCH_IS_MBR" /></th>
+							</tr>
+						</thead>
+					</table>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>
