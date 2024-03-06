@@ -322,7 +322,7 @@ public class ExportEntityProcessor extends GenericEntityRequest
                             }
                             catch (Exception e)
                             {
-                                log.error("Error occurred: "+e.getMessage());
+                                log.warn("Error occurred: "+e.getMessage());
                             }
                             prevValue = value;
                         }
