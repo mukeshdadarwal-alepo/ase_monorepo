@@ -66,12 +66,10 @@ public class CheckIfBillingOnAnniversaryProcessor extends RequestProcessorAbstra
         }
         catch (PortalException e)
         {
-            // TODO Auto-generated catch block
             logger_.error("Error occurred: "+e.getMessage());
         }
         catch (SystemException e)
         {
-            // TODO Auto-generated catch block
             logger_.error("Error occurred: "+e.getMessage());
         }
         return response;

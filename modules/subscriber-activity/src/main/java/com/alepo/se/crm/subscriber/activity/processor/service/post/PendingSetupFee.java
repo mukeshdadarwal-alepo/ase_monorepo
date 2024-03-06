@@ -88,17 +88,14 @@ public class PendingSetupFee extends RequestProcessorAbstract
         }
         catch (NoSuchSubscriberException e)
         {
-            // TODO Auto-generated catch block
             logger_.error("Error occurred no such subscriber exist with given info: "+e.getMessage());
         }
         catch (SystemException e)
         {
-            // TODO Auto-generated catch block
             logger_.error("Error occurred: "+e.getMessage());
         }
         catch (PortalException e)
         {
-            // TODO Auto-generated catch block
             logger_.error("Error occurred: "+e.getMessage());
         }
 

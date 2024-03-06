@@ -56,7 +56,6 @@ public class GiftCreditProcessor extends RequestProcessorAbstract
             }
             catch (NumberFormatException | PortalException | SystemException e)
             {
-                // TODO Auto-generated catch block
                 logger_.error("Error occurred: "+e.getMessage());
             }
         }
