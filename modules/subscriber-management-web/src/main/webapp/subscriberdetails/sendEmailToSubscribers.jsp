@@ -335,9 +335,11 @@
 				</alepo-core:div>
 			</alepo-core:div>
 			<alepo-core:div class="col-md-12 pb-2">
-				<alepo-core:div class="row px-4"><label> <liferay-ui:message key="BODY" /></label>
-					<br /> <textarea name="body"
-						id="editor<%=formAppend%>" cols="50" rows="5"></textarea></td>
+				<alepo-core:div class="row px-4">
+				    <label> <liferay-ui:message key="BODY" /></label>
+				</alepo-core:div>
+				<alepo-core:div class="row px-4">
+				    <textarea name="body" id="editor<%=formAppend%>" cols="50" rows="5"></textarea>
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
