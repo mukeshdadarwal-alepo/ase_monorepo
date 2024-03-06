@@ -52,7 +52,7 @@ public class EncryptDecryptSubscriberInfoServiceExecutor implements Runnable
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
     }
 
