@@ -380,7 +380,6 @@ public class OTPAuthHook implements Authenticator
         {
             logger_.info("Failed to send OTP to user " + extendedUser.getUserId());
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
         }
     }
 

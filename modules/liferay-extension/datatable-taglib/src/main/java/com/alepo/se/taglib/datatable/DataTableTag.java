@@ -1164,12 +1164,12 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         }
         catch (WindowStateException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
         catch (SystemException e1)
         {
             logger.error(e1);
-            e1.printStackTrace();
+            logger.error("Error occurred: "+e1.getMessage());
         }
         return importUrl;
     }

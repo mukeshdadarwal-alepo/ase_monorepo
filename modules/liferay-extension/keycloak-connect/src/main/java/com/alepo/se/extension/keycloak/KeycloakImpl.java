@@ -643,7 +643,7 @@ public class KeycloakImpl implements KeycloakService
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            _log.error("Error occurred: "+e.getMessage());
         }
         return null;
     }
