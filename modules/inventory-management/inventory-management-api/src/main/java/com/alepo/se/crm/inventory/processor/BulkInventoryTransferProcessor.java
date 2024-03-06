@@ -272,7 +272,6 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         }
         catch (Exception e)
         {
-            // TODO Auto-generated catch block
             logger_.warn("Error occurred in transferring inventory in bulk: "+e.getMessage());
         }
         return response;
