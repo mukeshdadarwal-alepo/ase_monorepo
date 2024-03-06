@@ -13,6 +13,8 @@
 		
 	function selectDefaultValue(value)
 	{
+	   var elemId = '<%=eleID%>';
+       parent.jQuery('#'+elemId).val(value);
 		try{
 			parent.window[0].setDefaultValue(value,'<%=eleID%>');
 		}catch(e){}
