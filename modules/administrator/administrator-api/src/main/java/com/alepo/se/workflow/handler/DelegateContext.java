@@ -59,7 +59,6 @@ public class DelegateContext implements StateFullContext
     public DelegateContext()
     {
         this(StringPoolExt.SOURCE_ADMIN);
-        this.user_ = this.getUser();
     }
 
 

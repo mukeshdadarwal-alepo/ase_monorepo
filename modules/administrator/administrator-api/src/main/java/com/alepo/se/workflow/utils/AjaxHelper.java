@@ -27,7 +27,6 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.temporal.ChronoUnit;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Collection;
 import java.util.Date;
@@ -48,19 +47,21 @@ public class AjaxHelper
 
     private static TreeMap<String, String> miscMap = (TreeMap<String, String>) ConfUtil.getConfiguration("admin", "", "Misc");
     /** The logger. */
-    private static String GLOBAL_DATE_FORMAT = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
-    private static String GLOBAL_TIME_FORMAT = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
-    private static final String CONFIG_DATE_FORMAT = GLOBAL_DATE_FORMAT + StringPool.SPACE + GLOBAL_TIME_FORMAT;
+    public static String GLOBAL_DATE_FORMAT = GetterUtil.getString(miscMap.get("admin.date.format")).trim();
+    public static String GLOBAL_TIME_FORMAT = GetterUtil.getString(miscMap.get("admin.time.format")).trim();
+    public static final String CONFIG_DATE_FORMAT = GLOBAL_DATE_FORMAT + StringPool.SPACE + GLOBAL_TIME_FORMAT;
     /** The Constant logger. */
     private static final Log LOGGER = LogFactoryUtil.getLog(AjaxHelper.class);
     /** The _config date format. This variable is used for db date date conversion */
     public static String DATABASE_DATE_FORMAT = "yyyy-MM-dd HH:mm:ss";
+    //
+    public static String ORACLE_TO_MARIADB_DATE_FORMAT = "MMM dd, yyyy HH:mm:ss";
     public static String ORACLE_TO_JAVA_DATE_FORMAT = "dd-MMM-yyyy HH:mm:ss";
     /** The service package. */
     public static final String SERVICE_PACKAGE = "com.alepo.se.administrator.service.";
     //
-    private static final String apidateFormat = GetterUtil.getString(miscMap.get("api.date.format"), GLOBAL_DATE_FORMAT);
-    private static final String apitimeFormat = GetterUtil.getString(miscMap.get("api.time.format"), GLOBAL_TIME_FORMAT);
+    public static final String API_DATE_FORMAT = GetterUtil.getString(miscMap.get("api.date.format"), GLOBAL_DATE_FORMAT);
+    public static final String API_TIME_FORMAT = GetterUtil.getString(miscMap.get("api.time.format"), GLOBAL_TIME_FORMAT);
     //
     private static final String MARIADB_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "%M %d, %Y %H:%i:%s";
     private static final String ORACLE_DATE_FORMAT_TO_CONVERT_DATE_TO_STR = "dd-Mon-yyyy HH24:MI:SS";
@@ -780,7 +781,7 @@ public class AjaxHelper
                 dateToValidate = dateToValidate + " " + "00:00:00";
             }
             SimpleDateFormat format = new SimpleDateFormat();
-            format = new SimpleDateFormat(apidateFormat + " " + apitimeFormat);
+            format = new SimpleDateFormat(API_DATE_FORMAT + " " + API_TIME_FORMAT);
             format.setLenient(false);
             date = format.parse(dateToValidate);
         }

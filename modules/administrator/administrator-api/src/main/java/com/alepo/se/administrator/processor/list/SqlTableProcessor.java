@@ -442,7 +442,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 {
                     if (columnData.getColumnName().contains("[d]"))
                     {
-                        logger_.trace("date element appending to_date , as db detected is oracle");
+                        logger_.trace("date element appending to_date ");
                         try
                         {
                             if (columnData.getCondition().equalsIgnoreCase("le") && actualValue.split(StringPoolExt.SPACE).length == 1)
@@ -653,7 +653,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 }
                 else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
                 {
-                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).parse(String.valueOf(value)));
+                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(value)));
                 }
                 else
                 {
