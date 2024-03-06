@@ -23,29 +23,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.InventoryAllocati
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.DeleteSystemUserAPIProcessor@|@
 
 [updatePostpaidService]
-BeanShell@|@BeanShellProcessor
-<beanshell>
-import com.alepo.se.crm.subscriber.model.ServicesTransactions;
-import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
-       
-        try
-        {	
-			ServicesTransactions servicesTxn = (ServicesTransactions)ctx.getValue("servicesTxn");
-			int type = servicesTxn.fetchService().getServiceType();
-            if (type == 3)
-            {
-                logger.info("rate cutter service so updating tokens");
-                ServicesTransactionsLocalServiceUtil.updateEndateInPriorityTokens(servicesTxn);
-            }		                
-            servicesTxn.setBillingActionCode(0);
-            ServicesTransactionsLocalServiceUtil.updateServicesTransactions(servicesTxn);
-            logger.info("servicesTxn updated with index:" + servicesTxn.getServiceTransactionIndex());
-        }
-        catch (Exception e)
-        {
-            logger.info(e.getMessage());
-        }
-</beanshell>
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.UpdatePostpaidServiceProcessor@|@
 
 [addPaymentPromotion]
 JavaProcessor@|@com.alepo.se.crm.pc.processor.PaymentPromotionPolicyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.PaymentPromotionPolicy","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"paymentMethod"}
