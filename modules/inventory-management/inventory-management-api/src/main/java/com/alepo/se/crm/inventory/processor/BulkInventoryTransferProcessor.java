@@ -259,7 +259,6 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         catch (AlepoCustomException ex)
         {
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
             response.setStatus(ex);
         }
         catch (SystemException e)
