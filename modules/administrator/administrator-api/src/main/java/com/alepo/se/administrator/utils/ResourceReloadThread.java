@@ -53,11 +53,11 @@ public class ResourceReloadThread implements Runnable
         }
         catch (IOException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.warn("Error occurred: "+e.getMessage());
         }
         catch (InterruptedException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.warn("Error occurred: "+e.getMessage());
         }
     }
 
