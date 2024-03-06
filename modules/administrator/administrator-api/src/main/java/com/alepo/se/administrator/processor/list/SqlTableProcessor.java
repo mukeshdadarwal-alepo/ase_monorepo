@@ -9,6 +9,7 @@ import com.alepo.se.administrator.custom.exception.NoRecordFoundException;
 import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
 import com.alepo.se.administrator.datatable.list.DatatableUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.specs.QueryContext;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -23,11 +24,14 @@ import com.alepo.se.workflow.utils.context.QueryContextImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -40,6 +44,8 @@ import java.util.regex.Matcher;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 import org.springframework.util.LinkedCaseInsensitiveMap;
+
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 // TODO: Auto-generated Javadoc
@@ -407,9 +413,10 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * @param query the query
      * @param inputMap the input map
      * @return the string
+     * @throws AlepoCustomException
      * @throws Exception the exception
      */
-    protected String appendWhereClause(String query, Map<String, String> inputMap) throws Exception
+    protected String appendWhereClause(String query, Map<String, String> inputMap) throws AlepoCustomException
     {
         if (!_withoutWhereAllowed && (_requestMap == null || _requestMap.isEmpty()))
         {
@@ -418,6 +425,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         }
         String whereClause = "";
         removeGenericNotRequiredColumn(inputMap);
+        validateDateRangeRestriction(operation, _requestMap, inputMap);
         for (Entry<String, String> inputEntry : inputMap.entrySet())
         {
             if (strictInputOperationList.contains(operation) && !_requestMap.containsKey(inputEntry.getKey()))
@@ -442,7 +450,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 {
                     if (columnData.getColumnName().contains("[d]"))
                     {
-                        logger_.trace("date element appending to_date , as db detected is oracle");
+                        logger_.trace("date element appending to_date ");
                         try
                         {
                             if (columnData.getCondition().equalsIgnoreCase("le") && actualValue.split(StringPoolExt.SPACE).length == 1)
@@ -653,7 +661,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                 }
                 else if (DBManagerUtil.getDB().getDBType() == DBType.MARIADB)
                 {
-                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).parse(String.valueOf(value)));
+                    return AjaxHelper.formatDate(new SimpleDateFormat(AjaxHelper.ORACLE_TO_MARIADB_DATE_FORMAT).parse(String.valueOf(value)));
                 }
                 else
                 {
@@ -716,5 +724,80 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
     protected void setQueryId(String _query)
     {
         this._query = _query;
+    }
+
+
+    /**
+     * Validates a date range restriction for a specific operation. The range restriction
+     * value is retrieved from System Configuration. The start and end dates are extracted
+     * from given input maps, then the difference between dates is calculated. If this
+     * difference exceeds the configured range restriction, an AlepoCustomException is
+     * thrown.
+     *
+     * @param operation the name of the operation for which date range restriction is to
+     *            be validated
+     * @param _requestMap a map containing table data with date conditions
+     * @param inputMap a map containing start and end dates as string values
+     * @throws AlepoCustomException if there is a ParseException or if the difference in
+     *             days exceeds the configured range restriction
+     */
+    public void validateDateRangeRestriction(String operation, Map<String, TableData> _requestMap, Map<String, String> inputMap)
+            throws AlepoCustomException
+    {
+        long configuredRangeRestriction = GetterUtil
+                .getLong(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ListDaysLimitRestriction", operation), -1);
+        if (configuredRangeRestriction <= 0)
+            return;
+        SimpleDateFormat sdf = new SimpleDateFormat(AjaxHelper.API_DATE_FORMAT);
+        String startDateColumn = null;
+        String endDateColumn = null;
+        boolean datePresent = false;
+        // Iterate over map to find start and end date columns
+        for (Map.Entry<String, TableData> entry : _requestMap.entrySet())
+        {
+            if (entry.getValue().getColumnName().contains("[d]") && entry.getValue().getCondition().equals("ge"))
+            {
+                startDateColumn = entry.getKey();
+                datePresent = true;
+            }
+            if (entry.getValue().getColumnName().contains("[d]") && entry.getValue().getCondition().equals("le"))
+            {
+                endDateColumn = entry.getKey();
+                datePresent = true;
+            }
+        }
+        // Extract actual dates from inputMap using column names
+        String startDateString = inputMap.get(startDateColumn);
+        String endDateString = inputMap.get(endDateColumn);
+        //
+        if (datePresent && (StringUtils.isEmpty(startDateString) || StringUtils.isEmpty(endDateString)))
+        {
+            throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION_ONE_OF_THE_DATE_IS_NOT_PROVIDED,
+                    startDateColumn, startDateString, endDateColumn, endDateString);
+        }
+        // Check if both values are not null
+        if (startDateString != null && endDateString != null)
+        {
+            Date startDate = null;
+            Date endDate = null;
+            try
+            {
+                startDate = sdf.parse(startDateString);
+                endDate = sdf.parse(endDateString);
+            }
+            catch (ParseException e)
+            {
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION, e.getMessage());
+            }
+            //
+            // Convert java.util.Date to java.time.LocalDate
+            LocalDate localDate1 = startDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate localDate2 = endDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            // Calculate difference in days
+            long daysBetween = ChronoUnit.DAYS.between(localDate1, localDate2);
+            if (daysBetween > configuredRangeRestriction)
+                throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_DUE_TO_DAYS_LIMIT_RESTRICTION,
+                        String.valueOf(configuredRangeRestriction));
+        }
     }
 }

@@ -6,6 +6,9 @@ import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
+import com.alepo.se.workflow.utils.AjaxHelper;
+
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -18,12 +21,14 @@ import java.time.format.DateTimeFormatter;
 import java.util.Date;
 
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
  * The class OperationsHistoryAPIProcessor updates the parameters for the operations
  * history
  */
+@Component(service = RequestProcessorAbstract.class)
 public class OperationsHistoryAPIProcessor extends RequestProcessor
 {
 
@@ -72,7 +77,7 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
     {
         try
         {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(AjaxHelper.GLOBAL_DATE_FORMAT);
             Integer range = Integer
                     .valueOf(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "OperationsHistoryRange"));
             logger.info("Current Range allowed between the dates: " + range);
@@ -139,7 +144,7 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
     private boolean validateFormatAndDate(String eventDate)
     {
         boolean flag = true;
-        SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
+        SimpleDateFormat formatter = new SimpleDateFormat(AjaxHelper.GLOBAL_DATE_FORMAT);
         formatter.setLenient(false);
         try
         {
@@ -148,7 +153,8 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
         }
         catch (ParseException e)
         {
-            logger.error("Incorrect Date format or Invalid Date; Please enter valid date in correct date format 'yyyy-MM-dd'");
+            logger.error(
+                    "Incorrect Date format or Invalid Date; Please enter valid date in correct date format '" + AjaxHelper.GLOBAL_DATE_FORMAT + "'");
             flag = false;
         }
         return flag;
