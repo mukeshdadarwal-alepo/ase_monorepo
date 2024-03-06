@@ -158,13 +158,11 @@ public class S2SPaymentProcessor extends RequestProcessor
         }
         catch (RuntimeException ex)
         {
-            logger_.debug(ex);
             logger_.error(ex.getMessage());
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNKNOWN_ERROR, ex.getMessage());
         }
         catch (Exception ex)
         {
-            logger_.debug(ex);
             logger_.error(ex.getMessage());
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNKNOWN_ERROR, ex.getMessage());
         }
