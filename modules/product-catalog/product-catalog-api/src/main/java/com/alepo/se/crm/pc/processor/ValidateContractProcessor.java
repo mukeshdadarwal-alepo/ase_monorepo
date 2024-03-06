@@ -65,8 +65,8 @@ public class ValidateContractProcessor extends RequestProcessorAbstract
         }
         catch (SystemException e)
         {
+            logger_.error("Error occurred: "+e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_EXECUTE_QUERY);
-            e.printStackTrace();
         }
         return response;
     }
