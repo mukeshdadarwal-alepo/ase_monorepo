@@ -76,7 +76,7 @@ public class QueryBuilderAction extends GenericCRUDPortlet
                 }
                 catch (Exception e)
                 {
-                    e.printStackTrace();
+                    logger.error("Error occurred: "+e.getMessage());
                 }
                 for (Iterator iterator = columnMap.keySet().iterator(); iterator.hasNext();)
                 {
@@ -119,7 +119,7 @@ public class QueryBuilderAction extends GenericCRUDPortlet
                 }
                 catch (Exception e)
                 {
-                    e.printStackTrace();
+                    logger.error("Error occurred: "+e.getMessage());
                 }
             }
         }
@@ -145,7 +145,7 @@ public class QueryBuilderAction extends GenericCRUDPortlet
             }
             catch (IOException e)
             {
-                e.printStackTrace();
+                logger.error("IO relater error occurred: "+e.getMessage());
             }
         }
         int count = 0;

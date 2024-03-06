@@ -95,7 +95,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             }
             catch (Exception e)
             {
-                e.printStackTrace();
+                logger.error("Error occurred in downloading import file: "+e.getMessage());
             }
             if (file != null && file.exists())
             {
@@ -105,7 +105,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
                 }
                 catch (Exception e)
                 {
-                    e.printStackTrace();
+                    logger.error("Error occurred: "+e.getMessage());
                 }
             }
         }
