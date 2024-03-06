@@ -142,7 +142,7 @@ public class FFMRestCallFacade
                 }
                 catch (JSONException e)
                 {
-                    logger_.error("Error occurred: "+e.getMessage());
+                    logger_.warn("Error occurred: "+e.getMessage());
                 }
             }
         }
