@@ -148,7 +148,6 @@ public class DES_Algo extends EncoderAlgo
         }
         catch (UnsupportedEncodingException e)
         {
-            // TODO Auto-generated catch block
             return null;
         }
     }
