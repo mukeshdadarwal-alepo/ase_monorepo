@@ -29,7 +29,6 @@
 		<%}
 		
 	} catch (SystemException e) {
-		// TODO Auto-generated catch block
 		logger.error("Error occurred: "+e.getMessage());
 	}
  %>
