@@ -66,8 +66,7 @@ public class PlanServiceOptionHook // implements ImportExportHook
         }
         catch (SystemException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.warn("Error occurred: "+e.getMessage());
         }
         DynamicQuery dynamicQuery2 = RatePlanLocalServiceUtil.dynamicQuery();
         dynamicQuery2.add(PropertyFactoryUtil.forName("name").in(rateOrTieredNames.toArray()));
@@ -93,8 +92,7 @@ public class PlanServiceOptionHook // implements ImportExportHook
         }
         catch (SystemException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.warn("Error occurred: "+e.getMessage());
         }
         DynamicQuery dynamicQuery3 = TieredTariffPolicyLocalServiceUtil.dynamicQuery();
         dynamicQuery3.add(PropertyFactoryUtil.forName("name").in(rateOrTieredNames.toArray()));
@@ -120,8 +118,7 @@ public class PlanServiceOptionHook // implements ImportExportHook
         }
         catch (SystemException e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger.warn("Error occurred: "+e.getMessage());
         }
         return map;
     }
