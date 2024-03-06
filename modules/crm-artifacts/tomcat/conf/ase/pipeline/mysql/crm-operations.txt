@@ -23,29 +23,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.InventoryAllocati
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.DeleteSystemUserAPIProcessor@|@
 
 [updatePostpaidService]
-BeanShell@|@BeanShellProcessor
-<beanshell>
-import com.alepo.se.crm.subscriber.model.ServicesTransactions;
-import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
-       
-        try
-        {	
-			ServicesTransactions servicesTxn = (ServicesTransactions)ctx.getValue("servicesTxn");
-			int type = servicesTxn.fetchService().getServiceType();
-            if (type == 3)
-            {
-                logger.info("rate cutter service so updating tokens");
-                ServicesTransactionsLocalServiceUtil.updateEndateInPriorityTokens(servicesTxn);
-            }		                
-            servicesTxn.setBillingActionCode(0);
-            ServicesTransactionsLocalServiceUtil.updateServicesTransactions(servicesTxn);
-            logger.info("servicesTxn updated with index:" + servicesTxn.getServiceTransactionIndex());
-        }
-        catch (Exception e)
-        {
-            logger.info(e.getMessage());
-        }
-</beanshell>
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.UpdatePostpaidServiceProcessor@|@
 
 [addPaymentPromotion]
 JavaProcessor@|@com.alepo.se.crm.pc.processor.PaymentPromotionPolicyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.PaymentPromotionPolicy","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"paymentMethod"}
@@ -2838,8 +2816,7 @@ Operation@|@generateReport
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GenerateAirTimeTransferInvoicePostProcessor@|@
 
 [getOperationsHistory][This Operation is used to fetch Operation History Object]
-JavaProcessor@|@com.alepo.se.administrator.processor.generic.OperationsHistoryAPIProcessor@|@
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"fromEventDate:ophist.EVENTDATE:ge;toEventDate:ophist.EVENTDATE:le;subscriberId:us.userid:eq;performedBy:ophist.OPERATORID:eq;operationEventName:opevent.COMMANDNAME:eq;affiliateIndex:uds.AFFILIATEINDEX:eq;","response":"ophist.OPERATORID:PerformedBy;opevent.COMMANDNAME:operationEventName;ophist.EVENTLOGINDEX:eventLogIndex;ophist.USERINDEX:userIndex;us.USERID:userId;ophist.EVENTDATE:eventDate;ophist.UPDATESUMMARY:updateSummary;ophist.COMMENTS:comments;ophist.SOURCE:source;ophist.SOURCEIP:sourceIP;ophist.TRANSACTIONID:transactionID;","query":"select [SELECT_CLAUSE] from operationshistory ophist left join users us on us.userindex=ophist.userindex left join userdetails uds on ophist.userindex=uds.userindex join operationsevent opevent on opevent.OPERATIONSEVENTINDEX=ophist.OPERATIONSEVENTINDEX where 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"fromEventDate:ophist.EVENTDATE[d]:ge;toEventDate:ophist.EVENTDATE[d]:le;subscriberId:us.userid:eq;performedBy:ophist.OPERATORID:eq;operationEventName:opevent.COMMANDNAME:eq;affiliateIndex:uds.AFFILIATEINDEX:eq;","response":"ophist.OPERATORID:PerformedBy;opevent.COMMANDNAME:operationEventName;ophist.EVENTLOGINDEX:eventLogIndex;ophist.USERINDEX:userIndex;us.USERID:userId;ophist.EVENTDATE[d]:eventDate;ophist.UPDATESUMMARY:updateSummary;ophist.COMMENTS:comments;ophist.SOURCE:source;ophist.SOURCEIP:sourceIP;ophist.TRANSACTIONID:transactionID;","query":"select [SELECT_CLAUSE] from operationshistory ophist left join users us on us.userindex=ophist.userindex left join userdetails uds on ophist.userindex=uds.userindex join operationsevent opevent on opevent.OPERATIONSEVENTINDEX=ophist.OPERATIONSEVENTINDEX where 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
 
 [downloadInvoice]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@billIndex
