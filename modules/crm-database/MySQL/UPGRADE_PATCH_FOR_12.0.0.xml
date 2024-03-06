@@ -636,4 +636,24 @@
 	<changeSet author='sparsh.gupta' id='03March2024_13:10:00_tag'>
         <tagDatabase tag='12.0.03March2024_13:10:00' />
     </changeSet>
+	<changeSet author='ruhi.sharma' id='06March2024_12:00:00'>
+        <comment>CRMUP-1138 : Inventory Repository API unit testing</comment>
+        <sql>
+            <![CDATA[
+				INSERT INTO `operationsevent` (`COMMANDNAME`, `DISPLAYEVENTNAME`, `FIELDSUPDATED`, `ENTITYCLASS`, `ALLOWINSERT`, `ROLESLIMIT`, `ROLLBACKSUPPORTED`, `FIELDPERMISSIONKEY`, `OPERATIONHISTORYSUPPORTED`, `RELATIVE`) VALUES ( 'reserveInventoryItems', 'Adds a new subscriber', 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName', 'com.alepo.se.crm.subscriber.model.Subscriber', 0, NULL, 1, '', 1, 0);
+				INSERT INTO `operationsevent` (`COMMANDNAME`, `DISPLAYEVENTNAME`, `FIELDSUPDATED`, `ENTITYCLASS`, `ALLOWINSERT`, `ROLESLIMIT`, `ROLLBACKSUPPORTED`, `FIELDPERMISSIONKEY`, `OPERATIONHISTORYSUPPORTED`, `RELATIVE`) VALUES ( 'releaseReservedInventoryItems', 'Adds a new subscriber', 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName', 'com.alepo.se.crm.subscriber.model.Subscriber', 0, NULL, 1, '', 1, 0);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					DELETE from `operationsevent`where `COMMANDNAME`='reserveInventoryItems';
+					DELETE from `operationsevent` where `COMMANDNAME`='releaseReservedInventoryItems';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='06March2024_12:00:00_tag'>
+        <tagDatabase tag='12.0.0_06March2024_12:00:00' />
+    </changeSet>
 </databaseChangeLog>
