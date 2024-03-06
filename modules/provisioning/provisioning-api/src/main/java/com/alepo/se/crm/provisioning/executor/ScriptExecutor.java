@@ -161,7 +161,7 @@ public class ScriptExecutor
                 }
                 catch (InterruptedException e)
                 {
-                    e.printStackTrace();
+                    logger.warn("Error occurred: "+e.getMessage());
                 }
                 extecuteScriptOrRetry(provisioningCommandVO, statusCode, statusMessage, jobName, ++retryCount, maxRetryCount);
             }

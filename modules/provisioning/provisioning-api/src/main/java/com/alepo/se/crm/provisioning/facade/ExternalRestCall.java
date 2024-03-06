@@ -89,7 +89,6 @@ public class ExternalRestCall
                     }
                     catch (com.liferay.portal.kernel.json.JSONException e1)
                     {
-                        // TODO Auto-generated catch block
                         e1.printStackTrace();
                     }
                     if (resourceURL.equalsIgnoreCase("sessions"))
@@ -140,7 +139,6 @@ public class ExternalRestCall
                                     }
                                     catch (ParseException e)
                                     {
-                                        // TODO Auto-generated catch block
                                         logger.error(e);
                                     }
                                 }
@@ -220,7 +218,6 @@ public class ExternalRestCall
                                         }
                                         catch (Exception e)
                                         {
-                                            // TODO Auto-generated catch block
                                             logger.error(e);
                                         }
                                     }
@@ -242,7 +239,6 @@ public class ExternalRestCall
                                         }
                                         catch (Exception e)
                                         {
-                                            // TODO Auto-generated catch block
                                             logger.error(e);
                                         }
                                     }
@@ -389,7 +385,6 @@ public class ExternalRestCall
             }
             catch (SystemException e1)
             {
-                // TODO Auto-generated catch block
                 logger.error(e1.getMessage());
                 logger.debug(e1);
             }
