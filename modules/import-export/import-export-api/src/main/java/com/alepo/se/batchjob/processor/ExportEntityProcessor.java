@@ -542,27 +542,22 @@ public class ExportEntityProcessor extends GenericEntityRequest
         }
         catch (NoSuchMethodException e)
         {
-            // TODO Auto-generated catch block
             log.warn("Error Occured no such method exist: "+e.getMessage());
         }
         catch (SecurityException e)
         {
-            // TODO Auto-generated catch block
             log.error("Error occurred: "+e.getMessage());
         }
         catch (IllegalAccessException e)
         {
-            // TODO Auto-generated catch block
             log.error("Error occurred: "+e.getMessage());
         }
         catch (IllegalArgumentException e)
         {
-            // TODO Auto-generated catch block
             log.error("Error occurred: "+e.getMessage());
         }
         catch (InvocationTargetException e)
         {
-            // TODO Auto-generated catch block
             log.error("Error occurred in invocation of target: "+e.getMessage());
         }
         if (entity.equals("ServiceOptions"))

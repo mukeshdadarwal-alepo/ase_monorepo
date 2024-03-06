@@ -71,10 +71,8 @@ public class ImportEntityProcessor extends GenericEntityRequest {
 					delegateResponse = importData(object, new ArrayList<ManyToMany>(), indexMapperFactory);
 				}
 			} catch (AlepoCustomException e) {
-				// TODO Auto-generated catch block
 				log.error("Error occurred: "+e.getMessage());
 			} catch (ClassNotFoundException e) {
-				// TODO Auto-generated catch block
 				log.error("Error occurred : "+e.getMessage());
 			}
 			return delegateResponse;
