@@ -103,7 +103,6 @@ public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
         }
         catch (UnsupportedEncodingException e)
         {
-            // TODO Auto-generated catch block
             return null;
         }
     }

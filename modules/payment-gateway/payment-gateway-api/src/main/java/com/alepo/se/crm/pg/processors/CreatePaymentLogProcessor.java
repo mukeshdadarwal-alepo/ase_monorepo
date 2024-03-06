@@ -45,13 +45,11 @@ public class CreatePaymentLogProcessor extends RequestProcessor
         }
         catch (AlepoCustomException ex)
         {
-            logger_.debug(ex);
             logger_.error(ex.getMessage());
             response.setStatus(ex);
         }
         catch (Exception ex)
         {
-            logger_.debug(ex);
             logger_.error(ex.getMessage());
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNKNOWN_ERROR, ex.getMessage());
         }
