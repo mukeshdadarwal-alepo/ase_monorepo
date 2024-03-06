@@ -19,6 +19,8 @@ import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -38,6 +40,7 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class TicketAttachmentProcessor extends RequestProcessorAbstract
 {
+    final protected static Log logger = LogFactoryUtil.getLog(TicketAttachmentProcessor.class);
 
     public TicketAttachmentProcessor() throws Exception
     {
@@ -214,7 +217,7 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
+            logger.warn("Error in checking duplicate file: "+e.getMessage());
         }
     }
 
