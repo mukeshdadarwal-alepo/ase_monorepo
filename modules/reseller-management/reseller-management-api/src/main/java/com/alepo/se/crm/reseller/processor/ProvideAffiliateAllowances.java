@@ -50,7 +50,7 @@ public class ProvideAffiliateAllowances extends RequestProcessorAbstract {
 		{
 			logger.info("Error while fetching the affiliate hierarchy");
 			response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_FETCHING_HIERARCHY);
-			e.printStackTrace();
+			logger.error("Error occurred: "+e.getMessage());
 		}
 		
 		if (isRoot)
@@ -83,7 +83,7 @@ public class ProvideAffiliateAllowances extends RequestProcessorAbstract {
 			{
 				logger.info("Error while providing the allowance");
 				response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_PROVIDING_ALLOWANCE);
-				e.printStackTrace();
+				logger.error("Error occurred: "+e.getMessage());
 			}
 		}
 		
@@ -108,7 +108,7 @@ public class ProvideAffiliateAllowances extends RequestProcessorAbstract {
 		catch (SystemException e) 
 		{
 			logger.info("Error while fetching the bank type index");
-			e.printStackTrace();
+			logger.error("Error occurred: "+e.getMessage());
 		}
 		return bankTypeIndex;
 	}

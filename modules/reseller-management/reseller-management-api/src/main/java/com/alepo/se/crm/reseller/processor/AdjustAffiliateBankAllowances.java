@@ -58,13 +58,13 @@ public class AdjustAffiliateBankAllowances extends RequestProcessorAbstract {
 		{
 			logger.info("Error while fetching the affiliate or updating affiliate allowances");
 			response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_ADJUSTING_ALLOWANCES, bankName);
-			e.printStackTrace();
+			logger.error("Error occurred: "+e.getMessage());
 		}
 		catch (AlepoCustomException e) 
 		{
 			logger.info("Error while fetching the bank type index");
 			response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_FETCHING_BANKTYPEINDEX, bankName);
-			e.printStackTrace();
+			logger.error("Error occurred: "+e.getMessage());
 		}
 		return response;
 	}

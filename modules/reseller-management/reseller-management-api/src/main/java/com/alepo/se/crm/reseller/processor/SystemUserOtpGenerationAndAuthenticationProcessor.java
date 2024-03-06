@@ -136,13 +136,13 @@ public class SystemUserOtpGenerationAndAuthenticationProcessor extends RequestPr
             {
                 _logger.info("unable to encrypt OTP token");
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_GENERATE_OTP, e.getMessage());
-                e.printStackTrace();
+                _logger.error("Error occurred: "+e.getMessage());
             }
         }
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_GENERATE_OTP, e.getMessage());
-            e.printStackTrace();
+            _logger.error("Error occurred: "+e.getMessage());
         }
         return response;
     }
@@ -161,7 +161,7 @@ public class SystemUserOtpGenerationAndAuthenticationProcessor extends RequestPr
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            e.printStackTrace();
+            _logger.error("Error occurred: "+e.getMessage());
         }
         return response;
     }
