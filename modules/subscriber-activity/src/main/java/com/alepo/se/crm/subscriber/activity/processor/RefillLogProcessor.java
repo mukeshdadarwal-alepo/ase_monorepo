@@ -30,6 +30,7 @@ import java.util.stream.Collectors;
 import org.apache.commons.lang.StringUtils;
 import org.json.simple.JSONArray;
 import org.json.simple.parser.JSONParser;
+import org.json.simple.parser.ParseException;
 
 
 @Component(service = RequestProcessorAbstract.class)
@@ -192,9 +193,10 @@ public class RefillLogProcessor extends RequestProcessorAbstract
                         parameterMap.put("offerCost", getValueFromMap("offercost", summaryMap));
                         parameterMap.put("voucherId", getValueFromMap("voucherid", summaryMap));
                         parameterMap.put("transactionId", getValueFromMap("transactionid", summaryMap));
-                        parameterMap.put("type", (summaryMap.containsKey("voucherid")
-                                ? LanguageUtil.get(locale, "REFILL_PHYSICAL")
-                                : LanguageUtil.get(locale, "REFILL_EREFILL")));
+                        parameterMap.put("type",
+                                (summaryMap.containsKey("voucherid")
+                                        ? LanguageUtil.get(locale, "REFILL_PHYSICAL")
+                                        : LanguageUtil.get(locale, "REFILL_EREFILL")));
                         parameterMap.put("dateOfRefill", dateTimeformat.format(eventDate));
                         mapObj.add(parameterMap);
                     }
@@ -203,9 +205,15 @@ public class RefillLogProcessor extends RequestProcessorAbstract
                 response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
             }
         }
-        catch (Exception e)
+        catch (RuntimeException e)
         {
-            logger_.error("Error occurred .." + e);
+            logger_.error("Error occurred : " + e.getMessage());
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_FAILED);
+        }
+        catch (ParseException e)
+        {
+            logger_.error("Error occurred : " + e.getMessage());
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION);
         }
         return response;
     }

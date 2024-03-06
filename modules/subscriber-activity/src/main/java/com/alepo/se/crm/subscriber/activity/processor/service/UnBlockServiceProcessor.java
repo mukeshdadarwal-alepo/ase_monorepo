@@ -16,10 +16,9 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class UpdateServiceProcessor is used to update the single or multiple services of a
- * subscriber.
+ * The class UnBlockServiceProcessor is used to update the single or multiple services of
+ * a subscriber.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class UnBlockServiceProcessor extends RequestProcessorAbstract
@@ -33,7 +32,6 @@ public class UnBlockServiceProcessor extends RequestProcessorAbstract
     public UnBlockServiceProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 
