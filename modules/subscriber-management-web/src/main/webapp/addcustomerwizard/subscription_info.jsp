@@ -34,6 +34,7 @@
 %>
 <script type="text/javascript">
 	jQuery(document).ready(function() {
+	    $("#selMulti").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		$('#paymentResponsible').attr('checked','checked');
 		$('#paymentResponsibleContainer').hide();
 		$('#enableSelfCare').change(function() {
