@@ -13,7 +13,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.TreeMap;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
@@ -86,7 +85,7 @@ public final class SqlTableConfigProcessor extends SqlTableProcessor
     @Override
     public Map<String, TableData> getRequestMap() throws AlepoCustomException
     {
-        Map<String, TableData> map = new TreeMap<String, TableData>(String.CASE_INSENSITIVE_ORDER);
+        Map<String, TableData> map = new HashMap<String, TableData>();
         if (!_withoutWhereAllowed)
         {
             if (StringUtils.isEmpty(requestStr))
