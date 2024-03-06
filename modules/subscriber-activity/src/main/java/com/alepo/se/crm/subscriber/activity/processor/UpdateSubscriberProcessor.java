@@ -131,18 +131,18 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
             }
             String entiryClasses = String.valueOf(ctx.getValue("ENTITY"));
             String entiryClassesArray[] = GetterUtil.getString(entiryClasses).split(",");
-            for (String entiryClass : entiryClassesArray)
+            for (String entityClass : entiryClassesArray)
             {
-                if (!ctx.containsKey(entiryClass))
+                if (!ctx.containsKey(entityClass))
                 {
                     throw new Exception(SubscriberActivityErrorKeys.KEY_RECORD_NOT_FOUND);
                 }
-                Object oldObject = ctx.getValue(entiryClass);
-                Class<?> entity = Class.forName(entiryClass);
+                Object oldObject = ctx.getValue(entityClass);
+                Class<?> entity = Class.forName(entityClass);
                 Object entityImplObj = UIHelper.getObjectByType(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
                 logger_.debug("Entity Object : " + entityImplObj);
                 Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
-                Object actualImplObj = BeanUtils.cloneBean(ctx.getValue(entiryClass));
+                Object actualImplObj = BeanUtils.cloneBean(ctx.getValue(entityClass));
                 UIHelper.copyBean(actualImplObj, entityImplObj, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
                 Method updateMethod = entityUtilClass.getMethod("update" + entity.getSimpleName(), entity);
                 if (oldObject == actualImplObj)
