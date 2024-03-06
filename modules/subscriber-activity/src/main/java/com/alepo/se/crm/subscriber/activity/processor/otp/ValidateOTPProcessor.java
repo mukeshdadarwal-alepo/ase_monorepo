@@ -68,7 +68,7 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            e.printStackTrace();
+            logger_.error("Error occurred in validating OTP: "+e.getMessage());
         }
         return response;
     }
@@ -168,7 +168,7 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            e.printStackTrace();
+            logger_.error("Error occurred in authenticating OTP: "+e.getMessage());
         }
         return response;
     }

@@ -160,8 +160,7 @@ public class InitiatePromotionalOfferProcessor implements Runnable
         }
         catch (PortalException | SystemException | AlepoRollBackException e)
         {
-            logger.info("Error in getting subscriber indentifier:", e);
-            e.printStackTrace();
+            logger.info("Error in getting subscriber indentifier: "+ e.getMessage());
         }
         try
         {

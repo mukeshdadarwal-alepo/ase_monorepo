@@ -110,7 +110,6 @@ public class ExpiredPrepaidSubscriberService
         catch (Exception ex)
         {
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
         }
         return prepaidSubscriberServicesList;
     }

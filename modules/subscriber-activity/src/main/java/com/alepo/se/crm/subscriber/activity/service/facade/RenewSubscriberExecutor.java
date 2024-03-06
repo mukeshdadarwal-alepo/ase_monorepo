@@ -150,7 +150,6 @@ public class RenewSubscriberExecutor implements Callable<List<String>>
 							RewardPointsStatementLocalServiceUtil.addRewardPointsStatement(rewardPointsStatement);
 						} catch (Exception e) {
 							logger.error("Error in reward point accural " + e.getMessage());
-							e.printStackTrace();
 						}
 					}
 					if (!serviceOptionsList.contains(Long.parseLong(String.valueOf(transaction[1])))) {

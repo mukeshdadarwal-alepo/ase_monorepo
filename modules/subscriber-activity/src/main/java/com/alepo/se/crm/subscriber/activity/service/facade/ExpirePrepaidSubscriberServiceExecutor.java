@@ -76,8 +76,7 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
         }
         catch (Exception e)
         {
-            e.printStackTrace();
-            logger.error("erorr in expireing subscriber service " + e);
+            logger.error("erorr in expireing subscriber service " + e.getMessage());
         }
     }
 
@@ -108,8 +107,7 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
         }
         catch (PortalException | SystemException e)
         {
-            e.printStackTrace();
-            logger.error("erorr in expireing during operations call " + e);
+            logger.error("erorr in expireing during operations call " + e.getMessage());
         }
     }
 
