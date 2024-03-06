@@ -121,20 +121,20 @@
 
                 <alepo-core:div dependson="otcTax" class="col-md-6 pb-2">
                     <alepo-core:div class="row">
-                        <alepo-core:span>
+                        <alepo-core:span class="col-4 px-0">
                             <label><alepo-core:message key="OTC_Tax" dependson="otcTax" />&nbsp;&nbsp;</label>
                         </alepo-core:span>
-                    <alepo-core:div class="ml-7" id="tax">
+                    <alepo-core:div class="col-6" id="tax">
                     </alepo-core:div>
                     </alepo-core:div>
                 </alepo-core:div>
                 
                 <alepo-core:div dependson="otcAmount" class="col-md-6 pb-2">
                     <alepo-core:div class="row">
-                        <alepo-core:span>
+                        <alepo-core:span class="col-4 px-0">
                             <label><alepo-core:message key="OTC_Total" dependson="otcAmount" />&nbsp;&nbsp;</label>
                         </alepo-core:span>
-                    <alepo-core:div class="ml-6" id="amount">
+                    <alepo-core:div class="col-6" id="amount">
                     </alepo-core:div>
                     </alepo-core:div>
                 </alepo-core:div>
