@@ -61,7 +61,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessorAbstract
     /** The _log. */
     private static Log logger = LogFactoryUtil.getLog(ProvisioningExecuteProcessor.class);
     SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss", Locale.getDefault());
-    SimpleDateFormat provisioningDateFormat = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss", Locale.getDefault());
+    SimpleDateFormat provisioningDateFormat = new SimpleDateFormat("MMM dd, yyyy HH:mm:ss", Locale.getDefault());
 
 
     /**
