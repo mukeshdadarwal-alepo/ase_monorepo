@@ -36,7 +36,7 @@ hr{
 	<alepo-core:div class="row" dependson="sendSms">
 		<div class="col-lg-12">
 			<a href="javascript:;;"  class="quickLinkSendSms" id="quickLinkSendSmsURL" 
-			onClick="modalPopup('<liferay-ui:message key="SEND_SMS" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',400,300); return false;">
+			onClick="modalPopup('<liferay-ui:message key="SEND_SMS" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',420,350); return false;">
 			<liferay-ui:message key="SEND_SMS_PASSWORD" />
 			</a>
 		</div>
@@ -138,7 +138,7 @@ hr{
 		<alepo-core:div class="row" dependson="postPayment">
 			<div class="col-lg-12">
 	    		<alepo-core:div  class="menu-link postPaymentURL" dependson="postPaymentURL">
-	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT" />', '${postPaymentURL}',800,700);  return false;	">
+	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT" />', '${postPaymentURL}',900,700);  return false;	">
 						<liferay-ui:message key="POSTPAYMENTS"/>
 					</a> 
 				</alepo-core:div>
@@ -192,7 +192,7 @@ hr{
 	<c:if test="${ cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
 		<alepo-core:div class="row" dependson="manualBillingInfo">
 			<div class="col-lg-12">
-				<a href="javascript:;;" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />', '${balanceAdjustment}',750,700);  return false;	">
+				<a href="javascript:;;" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />', '${balanceAdjustment}',750,550);  return false;	">
 					<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
 				</a>
 			</div>
@@ -205,7 +205,7 @@ hr{
 	</c:if>
 	<alepo-core:div class="row" dependson="changeProduct" >
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '${changePlanURL}',750,650);  return false;	">
+			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '${changePlanURL}',750,600);  return false;	">
 			<liferay-ui:message key="NOW" /> 
 			</a>
 		</div>
@@ -218,7 +218,7 @@ hr{
 	
 	<alepo-core:div class="row" dependson="changePlanEOP" >
 		<div class="col-lg-12">
-			<a href="javascript:;;"id="quickLinkChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />', '${changeEOP_URL}',750,650);  return false;	">
+			<a href="javascript:;;"id="quickLinkChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />', '${changeEOP_URL}',750,500);  return false;	">
 				<liferay-ui:message key="END_OF_PERIOD" />
 			</a>
 		</div>
@@ -278,7 +278,7 @@ hr{
 	
 	<alepo-core:div class="row"  dependson="rewardPointStatement">
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '${rewardPointStatementURL}',750,700);  return false;	">
+			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '${rewardPointStatementURL}',750,500);  return false;	">
 				<liferay-ui:message key="REWARD_POINT_STATEMENT"/>
 			</a>
 		</div>

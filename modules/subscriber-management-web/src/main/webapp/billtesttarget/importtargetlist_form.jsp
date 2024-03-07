@@ -13,7 +13,7 @@
 	var billTestTargetMap = new Map();
 	<%
 	
-	
+	Log logger = LogFactoryUtil.getLog("importtargetlist_form_jsp");
 	actionURL.setParameter("CMD", "importUserList");
 	List<BillTestTarget> billTestTargetList = null;
 	
@@ -29,8 +29,7 @@
 		<%}
 		
 	} catch (SystemException e) {
-		// TODO Auto-generated catch block
-		e.printStackTrace();
+		logger.error("Error occurred: "+e.getMessage());
 	}
  %>
 	//alert(billTestTargetMap.keys);
