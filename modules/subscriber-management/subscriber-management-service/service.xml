@@ -233,6 +233,9 @@
 		<column name="frequency" type="int" db-name="Frequency" />
 		<column name="nextUpcomingTopupDate" type="Date" db-name="NextUpcomingTopupDate" />
 		<column name="isAffiliate" type="boolean" db-name="isAffiliate"></column>
+		<column name="CustomDate1" type="Date" db-name="CustomDate1"></column>
+		<column name="CustomDate2" type="Date" db-name="CustomDate2"></column>
+		<column name="ReferralDiscount" type="int" db-name="ReferralDiscount"></column>
 		
 		<finder return-type="Subscriber" name="subscriberId">
 			<finder-column name="subscriberId" />
@@ -305,7 +308,10 @@
 		<column name="setupFeeWaiverAmount" type="float" db-name="SetupFeeWaiverAmount" />
 		<column name="item" type="String" db-name="Item" />
 		<column name="renewalOptions" type="int" db-name="renewalOptions" />
-		<column name="billingActionCode" type="int" db-name="billingActionPerformed" />		
+		<column name="billingActionCode" type="int" db-name="billingActionPerformed" />
+		<column name="LastModify" type="Date" db-name="LastModify" />
+		<column name="SubscriptionIndex" type="int" db-name="SubscriptionIndex" />
+		<column name="ProrateCoefficient" type="float" db-name="ProrateCoefficient" />		
 		<!-- end of service Identifers -->
 		<finder return-type="ServicesTransactions" name="FixedDateServiceTransaction">
 			<finder-column name="userIndex" />
@@ -441,6 +447,9 @@
 		<column name="depositWaiverAmount" type="float" db-name="DepositWaiverAmount" />
 		<column name="subscriptionIdentifierIndex" type="long" db-name="subscriptionIdentifierIndex" />
 		<column name="billingActionCode" type="int" db-name="billingActionPerformed" />
+		<column name="LastModify" type="Date" db-name="LastModify" />
+		<column name="SubscriptionIndex" type="int" db-name="SubscriptionIndex" />
+		<column name="LasthistoryIndex" type="int" db-name="LasthistoryIndex" />
 	</entity>
 	<!-- Dunning -->
 	<entity name="DunningNotificationLogs" table="dunningnotificationlogs"
@@ -511,6 +520,7 @@
 		<column name="features" type="String" db-name="features" />
 		<column name="previousBalance" type="Double" />
 		<column name="recurringBalance" type="Double" />
+		<column name="reservedUnits" type="Double" db-name="reservedUnits" />
 		<finder return-type="Collection" name="SubscriberBanks">
 			<finder-column name="crmSystemId" />
 		</finder>
