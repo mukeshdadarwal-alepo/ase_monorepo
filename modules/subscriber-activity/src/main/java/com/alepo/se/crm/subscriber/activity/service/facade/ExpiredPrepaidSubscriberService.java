@@ -31,6 +31,7 @@ public class ExpiredPrepaidSubscriberService
     int threadCount;
     String queryId;
 
+
     public ExpiredPrepaidSubscriberService(int threadCount)
     {
         try
@@ -77,7 +78,7 @@ public class ExpiredPrepaidSubscriberService
         }
         else
         {
-            int maxCount = GetterUtil.getInteger(String.valueOf(prepaidSubscriberServicesStatus));
+            int maxCount = GetterUtil.getInteger(prepaidSubscriberServicesStatus.get(0));
             expirePrepaidSubscriberServices(threadCount, maxCount);
         }
     }
@@ -123,6 +124,7 @@ public class ExpiredPrepaidSubscriberService
 
         /** The integer. */
         private final AtomicInteger integer = new AtomicInteger(1);
+
 
         /**
          * Instantiates a new invoice thread factory.
