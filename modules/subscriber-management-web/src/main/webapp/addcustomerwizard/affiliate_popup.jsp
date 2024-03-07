@@ -3,13 +3,21 @@
 
 <%
 	Map<String, String> PartnerTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","PartnerType");
+	boolean isFromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("isFromCust360")),false);
 %>
 
 <script type="text/javascript">
 	function setUser( userIndex, userName )
 	{
-	    parent.document.getElementById('affiliateName').value =userName;
-		$('.cancel-button-userpopu').click();
+		<%if(isFromCust360)
+		{%>
+			parent.window[0].jQuery("#affiliateName").val(userName);
+		<%}
+		else
+		{%>
+			parent.window.jQuery("#affiliateName").val(userName);
+		<%}%>
+		closePopup('affiliateListPopup');
 	}
 </script>
 
@@ -47,5 +55,5 @@
 		}
 	</fnrender>
 </alepo-datatable:datatable>	
-<input type="button" id='cancel-button' class="float-right cancel-button-userpopu" value="<liferay-ui:message key="CANCEL"/>" onClick="closePopup('affiliateListPopup');">
+<input type="button" id='cancel-button' class="float-right" value="<liferay-ui:message key="CANCEL"/>" onClick="closePopup('affiliateListPopup');">
 </div>
