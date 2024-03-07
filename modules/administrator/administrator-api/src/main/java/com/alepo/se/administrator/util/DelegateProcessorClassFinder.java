@@ -22,7 +22,7 @@ import org.springframework.context.annotation.ClassPathScanningCandidateComponen
 import org.springframework.core.type.filter.AssignableTypeFilter;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ClassFinder is used to find classes.
  */

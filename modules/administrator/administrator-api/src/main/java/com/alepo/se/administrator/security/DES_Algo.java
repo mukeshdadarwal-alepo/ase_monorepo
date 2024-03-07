@@ -19,7 +19,7 @@ import org.apache.commons.lang.StringUtils;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class DES_Algo is used for the purpose of encryption.
  */

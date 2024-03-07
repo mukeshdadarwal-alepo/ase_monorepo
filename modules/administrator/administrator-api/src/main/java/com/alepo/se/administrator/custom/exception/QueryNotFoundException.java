@@ -3,7 +3,7 @@
  */
 package com.alepo.se.administrator.custom.exception;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The Class QueryNotFoundException.
  */

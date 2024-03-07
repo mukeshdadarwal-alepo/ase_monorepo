@@ -29,7 +29,7 @@ import javax.servlet.http.HttpServletRequest;
 import org.json.JSONObject;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class WebServiceTableAjaxProcessor is used to process the web service Ajax table
  * request and display the result.

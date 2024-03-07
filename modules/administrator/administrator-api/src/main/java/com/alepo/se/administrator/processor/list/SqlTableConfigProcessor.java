@@ -19,7 +19,7 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class SqlTableConfigProcessor processes the Sql table configuration parameter and
  * fetches the response.

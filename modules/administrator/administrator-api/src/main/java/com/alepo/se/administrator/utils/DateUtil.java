@@ -14,7 +14,7 @@ import java.util.GregorianCalendar;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class DateUtil acts as a suite of utility surrounding the use of date object.
  */

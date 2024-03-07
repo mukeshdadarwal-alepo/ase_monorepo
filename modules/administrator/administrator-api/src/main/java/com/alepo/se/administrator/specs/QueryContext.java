@@ -8,7 +8,7 @@ import com.alepo.se.administrator.custom.exception.QueryNotFoundException;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The Interface QueryContext.
  */

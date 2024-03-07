@@ -7,7 +7,7 @@ import com.alepo.se.administrator.utils.Status;
 import com.alepo.se.administrator.utils.StatusCodeUtil;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class AlepoCustomException extends exception and implements Alepo's custom
  * exception.

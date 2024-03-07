@@ -10,7 +10,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ActionResponse represents the portlet response to an action request.
  */
