@@ -27,7 +27,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class TokensProvisioningUtil contains utility methods to manage the provisioning
  * tokens.

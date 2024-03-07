@@ -18,7 +18,7 @@ import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ProvisioningExecutorListener provides information on provisioning executor
  * events. This class processes the provisioning executor event and implements this

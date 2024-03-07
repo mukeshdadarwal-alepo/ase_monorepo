@@ -6,7 +6,7 @@ package com.alepo.se.crm.provisioning.custom.model;
 import com.liferay.petra.string.StringPool;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ProvisioningTokens provides information on provisioning tokens.
  */
