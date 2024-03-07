@@ -32,6 +32,7 @@ import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
+import java.util.StringJoiner;
 
 import javax.servlet.http.HttpServletRequest;
 
@@ -347,6 +348,13 @@ public class DataTableAjaxProcessor
                             keyVal[1] = filterString.substring(filterString.indexOf(":") + 1, filterString.lastIndexOf(":"));
                             keyVal[2] = filterString.substring(filterString.lastIndexOf(":") + 1);
                             keyVal[2] = (keyVal[2].equalsIgnoreCase("eq")) ? " = " : keyVal[2];
+                        }
+                        else if (keyVal.length > 2) {
+                            StringJoiner joiner = new StringJoiner(":");
+                            Arrays.stream(keyVal, 1, keyVal.length).forEach(
+                                joiner::add);
+                            keyVal[1] = joiner.toString();
+                            keyVal = Arrays.copyOf(keyVal, 2);
                         }
                         /// This code snippet taken from EMS - start
                         String value = valueToSearch(entityAttr, keyVal[1]);
