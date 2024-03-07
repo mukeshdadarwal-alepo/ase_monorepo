@@ -259,7 +259,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 			
 			String pCUGName = "cug_WAR_ratingcharging";			
 			long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,pCUGName);
-			PortletURL cugListURL = PortletURLFactoryUtil.create(request, pCUGName, plidValCug , PortletRequest.RENDER_PHASE);
+			PortletURL cugListURL = PortletURLFactoryUtil.create(request, pCUGName, plidCUGVal , PortletRequest.RENDER_PHASE);
 			cugListURL.setWindowState(LiferayWindowState.POP_UP);
 			cugListURL.setParameter("mvcPath", "/cug/cug_list.jsp");
 			cugListURL.setParameter("showAddButton","false");

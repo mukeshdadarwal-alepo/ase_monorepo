@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp"%>
+<%@page import="java.util.Map.Entry"%> 
 <% long timeStamp=new Date().getTime();%>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/360customerview/js/jquery.treeview.js?<%=timeStamp %>"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/360customerview/js/jquery.cookie.js?<%=timeStamp %>"></script>
@@ -32,7 +33,7 @@
 	serviceListURL.setWindowState(LiferayWindowState.POP_UP);
 	serviceListURL.setParameter("mvcPath", "/managedaddonservices/managedaddonservices_list.jsp");
 	serviceListURL.setParameter("subscriberIndex",String.valueOf(subscriberIndex));
-	serviceListURL.setParameter("CMD", "list");
+	serviceListURL.setParameter("CMD", "list");   
 
 	PortletURL allowanceURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	allowanceURL.setWindowState(LiferayWindowState.POP_UP);
@@ -57,13 +58,13 @@
 			<div id="scroll-pane">
 			<div id="sidetreecontrol"></div>
 				<ul class="filetree" id="tree">
-					<li><span class="cmshome"><a href="javascript: void(0);" style="margin-left:14px;" onclick="return loadAllServices();return loadLeftTreePane();">Subscriptions</a></span>
+					<li><span class="cmshome"><a href="javascript:;;" style="margin-left:14px;" onclick="return loadAllServices();return loadLeftTreePane();">Subscriptions</a></span>
 					<ul>
 					<%
 						for(Entry<String, List<SubscriptionIdentifier>> entry:identifierMap.entrySet()){%>
 				               <li>
 				               <%if(StringUtils.isNotEmpty(entry.getKey())){ %>
-				               	<span class="nodetype"><a href="javascript: void(0);" onclick="return loadContentsBySubscriptionType('<%=entry.getKey()%>')"><%=entry.getKey() %></a></span>
+				               	<span class="nodetype"><a href="javascript:;;" onclick="return loadContentsBySubscriptionType('<%=entry.getKey()%>')"><%=entry.getKey() %></a></span>
 				               	<%}%>
 				               	<ul>
 				               		<%
@@ -71,7 +72,7 @@
 				              			for(SubscriptionIdentifier subscriptionIdentifier:subscriptionList){
 				              			if(StringUtils.isNotEmpty(subscriptionIdentifier.getIdentifierValue())){
 					              			%>
-					               			<li><span class="node"><a href="javascript: void(0);"  onclick="return loadContentsByIndex('<%=subscriptionIdentifier.getSubscriptionIdentifierIndex() %>','<%=entry.getKey() %>')"><%=subscriptionIdentifier.getIdentifierKey()+"-"+subscriptionIdentifier.getIdentifierValue() %></a></span>	    
+					               			<li><span class="node"><a href="javascript:;;"  onclick="return loadContentsByIndex('<%=subscriptionIdentifier.getSubscriptionIdentifierIndex() %>','<%=entry.getKey() %>')"><%=subscriptionIdentifier.getIdentifierKey()+"-"+subscriptionIdentifier.getIdentifierValue() %></a></span>	    
 					               			<%}
 				              			}
 				               		%>
@@ -87,22 +88,74 @@
 		<%} %>
 		
 		<td width="85%" style="vertical-align: top;" >
-			<table class="taglib-search-iterator" style="width:100%">
-				<tr>
-					<td colspan="2" ><div id="subscriberdservice"></div></td>
-				</tr>
-				<tr>
-					<td colspan="2"><hr></td>
-				</tr>
-			</table>	
-			<div id="accordion">
-			<h5 class="portlet-msg-accordian"  style="height: 27px;"><a href="javascript: void(0);"><liferay-ui:message key="AVAILABLE_SERVICES"/>	</a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/addonservices/addonservices_list.jsp"></jsp:include></div>
-			<h5 class="portlet-msg-accordian" style="height: 27px;"><a href="javascript: void(0);"><liferay-ui:message key="EXPIRED_SERVICES"/>	</a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/360customerview/accountsummary/accountsummary_includes/expiredServicesList.jsp"></jsp:include></div>
-			<h5 class="portlet-msg-accordian" style="height: 27px;"><a href="javascript: void(0);"><liferay-ui:message key="SUBSCRIBER_CANCELED_SERVICES"/></a></h5>
-			<div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="/360customerview/accountsummary/accountsummary_includes/cancelServiceListPopup.jsp"></jsp:include></div>
-		</td>
+			<alepo-core:div class="container-fluid">
+				<alepo-core:div class="accordion" id="alepo-users-accordion">
+					<alepo-core:div class="card" >
+						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
+								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
+									<liferay-ui:message key="SUBSCRIBER_SERVICE"/>
+								</a>
+						</alepo-core:div>
+						<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-users-accordion">
+							<alepo-core:div class="card-body">
+								<alepo-core:div class="row">
+									<alepo-core:div id="subscriberdservice" class="col-md-12 pb-2" >
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>			
+					<alepo-core:div class="card" >
+						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
+								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
+									<liferay-ui:message key="AVAILABLE_SERVICES"/>
+								</a>
+						</alepo-core:div>
+						<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-users-accordion">
+							<alepo-core:div class="card-body">
+								<alepo-core:div class="row">
+									<alepo-core:div class="col-md-12 pb-2" >
+										<jsp:include page="/addonservices/addonservices_list.jsp"></jsp:include>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="card" >
+						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="EXPIRED_SERVICES">     
+								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
+									<liferay-ui:message key="EXPIRED_SERVICES"/>
+								</a>
+						</alepo-core:div>
+						<alepo-core:div id="collapseTwo" class="collapse show" data-parent="#alepo-users-accordion">
+							<alepo-core:div class="card-body">
+								<alepo-core:div class="row">
+									<alepo-core:div class="col-md-12 pb-2">
+										<jsp:include page="/360customerview/accountsummary/accountsummary_includes/expiredServicesList.jsp"></jsp:include>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="card" >
+						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" id="SUBSCRIBER_CANCELED_SERVICES">     
+								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
+									<liferay-ui:message key="SUBSCRIBER_CANCELED_SERVICES" />
+								</a>
+						</alepo-core:div>
+						<alepo-core:div id="collapseThree" class="collapse show" data-parent="#alepo-users-accordion">
+							<alepo-core:div class="card-body">
+								<alepo-core:div class="row">
+									<alepo-core:div class="col-md-12 pb-2">
+										<jsp:include page="/360customerview/accountsummary/accountsummary_includes/cancelServiceListPopup.jsp"></jsp:include>
+									</alepo-core:div>
+								</alepo-core:div>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div> 
+		</td> 
 	</tr>
 </table>
 <div style="display:none" id="loadingDiv">
@@ -237,8 +290,8 @@
 		$('#search-list-panel').find("legend").remove();
 	});
 
-	jQuery(document).ready(function() {
-		
+	jQuery(document).ready(function() { 
+		console.log('identifierMap',"<%=identifierMap%>");		
 		jQuery("#accordion").accordion( {
 		header : 'h5',
 		autoHeight : false

@@ -24,5 +24,6 @@
         <portlet id="smsportlet"/>
         <portlet id="emailportlet"/>
         <portlet id="changeproductnow"/>
+        <portlet id="addonservices"/>
     </category>
 </display>

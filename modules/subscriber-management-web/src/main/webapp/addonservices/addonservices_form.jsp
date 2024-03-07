@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState" %>
 <%try{
 
 	Log logger=LogFactoryUtil.getLog("addonservices_form_jsp");
@@ -29,6 +30,7 @@
 	int counter = 0;
 	
 	Subscriber subscriber=SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+	SubscriberState currentState = subscriber.getState();
 	boolean callingJSPFlag=true;
 	
 	Date currentTime=new Date();
