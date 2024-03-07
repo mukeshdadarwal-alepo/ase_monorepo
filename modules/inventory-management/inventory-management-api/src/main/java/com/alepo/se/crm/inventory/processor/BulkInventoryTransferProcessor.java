@@ -40,7 +40,7 @@ import java.util.Set;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class InventoryTransferProcessor manages inventory transfer movement from one
  * location to another.

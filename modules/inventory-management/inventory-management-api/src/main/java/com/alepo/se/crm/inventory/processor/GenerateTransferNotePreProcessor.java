@@ -26,7 +26,7 @@ import java.io.File;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class GenerateTransferNotePreProcessor reads data from the request processor and
  * generates transfer notes.

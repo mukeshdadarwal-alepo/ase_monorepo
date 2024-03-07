@@ -15,7 +15,7 @@ import java.io.File;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class GenerateTransferNotePostProcessor is used to generate the transfer note when
  * an inventory is transferred from one place to another.
