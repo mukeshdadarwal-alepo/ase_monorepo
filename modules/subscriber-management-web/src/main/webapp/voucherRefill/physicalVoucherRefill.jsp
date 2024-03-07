@@ -54,7 +54,7 @@
 		}
 	}
 </script>
-<alepo-core:div class="container">
+<alepo-core:div class="container-fluid">
 <form id="alepo-physicalvoucherrefill-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
 	<input type="hidden" id="identifier" name="" value=""/>
