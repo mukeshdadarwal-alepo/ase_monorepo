@@ -2695,7 +2695,7 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@erefillNotificationParams|EREFILL_FAILURE_NOTIFICATION_TRIGGER|false|false
 
 [addAffiliateWithPlan][This Operation is used to add Affilliate with a plan.]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@affiliateName,partnerType,productName,stockTransferPolicyName,phone,countryName,stateName
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@affiliateName,partnerType,productName,stockTransferPolicyName,phone
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Plan","sourceColumn":"planName","sourceKey" : "productName", "destinationColumn":"planIndex" ,"destinationKey" : "planIndex"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.Plan","sourceColumn":"planName","sourceKey" : "productName", "destinationColumn":"billingPolicyIndex" ,"destinationKey" : "billingPolicyIndex"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.inventory.model.StockTransferPolicy","sourceColumn":"stockTransferPolicyName","sourceKey" : "stockTransferPolicyName", "destinationColumn":"policyIndex" ,"destinationKey" : "policyIndex"}
@@ -2709,7 +2709,7 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@affiliateName|affiliateIndex
 
 [addAffiliateWithoutPlan][This Operation is used to add Affilliate without plan.]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@affiliateName,partnerType,stockTransferPolicyName,phone,countryName,stateName
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@affiliateName,partnerType,stockTransferPolicyName,phone
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"com.alepo.se.crm.inventory.model.StockTransferPolicy","sourceColumn":"stockTransferPolicyName","sourceKey" : "stockTransferPolicyName", "destinationColumn":"policyIndex" ,"destinationKey" : "policyIndex"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.ConvertContextKeyProcessor@|@{"entityClass":"SystemConfigurations","configGroup":"PartnerType","sourceColumn":"partnerType","destinationColumn":"partnerType"}
 JavaProcessor@|@com.alepo.se.crm.reseller.processor.AffiliatesProcessor@|@{"entityClass":"com.alepo.se.crm.reseller.model.Affiliates","generatePrimaryKey":"true","command":"ADD","uniqueCheckColumns":"affiliateName"}
