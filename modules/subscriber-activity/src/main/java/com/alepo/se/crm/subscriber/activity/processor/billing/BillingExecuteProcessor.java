@@ -22,7 +22,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class BillingExecuteProcessor executes the operation related to billing.
  * 

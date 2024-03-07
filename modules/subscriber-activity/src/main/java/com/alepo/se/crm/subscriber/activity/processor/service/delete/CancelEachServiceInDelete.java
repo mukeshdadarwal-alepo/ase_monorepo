@@ -20,7 +20,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class CancelEachServiceInDelete is used to cancel the existing services of a subscriber one by one. 
  */

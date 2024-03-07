@@ -20,7 +20,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class InventoryTransferProcessor manages inventory transfer movement from one
  * location to another.

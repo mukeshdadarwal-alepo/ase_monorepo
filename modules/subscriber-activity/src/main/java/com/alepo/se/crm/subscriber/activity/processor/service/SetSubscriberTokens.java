@@ -17,7 +17,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class SetSubscriberTokens allows to create a new set of tokens for the subscriber.
  */

@@ -17,7 +17,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class BalanceAdjustmentProcessor maintains the credit and debit balance of users.
  */

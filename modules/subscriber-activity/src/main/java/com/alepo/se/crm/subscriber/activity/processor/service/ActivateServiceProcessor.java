@@ -19,7 +19,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.Arrays;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class UpdateServiceProcessor is used to update the single or multiple services of a
  * subscriber.

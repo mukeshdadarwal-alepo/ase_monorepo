@@ -15,7 +15,7 @@ import org.osgi.service.component.annotations.Component;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class FetchSubscriberProcessor extends a request processor class to fetch the
  * subscriber details.

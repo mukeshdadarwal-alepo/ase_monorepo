@@ -24,7 +24,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ServiceConfigurationPostProcessor extends an request processor to process the service configurations for a subscriber.
  * 

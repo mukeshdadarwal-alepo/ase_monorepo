@@ -52,7 +52,6 @@ import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class SubscriberOperationsHistoryUtil contains the utility methods to manage the
  * operation history of a subscriber.

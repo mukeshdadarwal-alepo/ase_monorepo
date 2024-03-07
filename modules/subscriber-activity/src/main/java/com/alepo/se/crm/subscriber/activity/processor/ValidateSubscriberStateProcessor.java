@@ -15,7 +15,7 @@ import java.util.Arrays;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ValidateSubscriberStateProcessor allows to validate the existing subscriber's state.
  */

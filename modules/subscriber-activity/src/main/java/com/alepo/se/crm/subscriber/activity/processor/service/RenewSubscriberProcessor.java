@@ -19,7 +19,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class RenewSubscriberProcessor extends a request processor class to renew the services associated with the subscriber. 
  * 

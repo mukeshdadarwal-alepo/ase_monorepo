@@ -20,7 +20,7 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class RequestPasswordProcessor extends a request processor class to request
  * password operation.

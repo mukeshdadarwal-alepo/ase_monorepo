@@ -30,7 +30,7 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ExtendValidityTransition is used to extend the service validity of a subscriber.
  */

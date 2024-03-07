@@ -25,7 +25,7 @@ import java.util.List;
 import java.util.stream.Collectors;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class FetchSubscriberProcessor extends a request processor class to fetch the
  * subscriber details.

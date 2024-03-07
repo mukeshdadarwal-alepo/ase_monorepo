@@ -32,7 +32,7 @@ import java.util.Set;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ListChannelFacade list the channels
  */

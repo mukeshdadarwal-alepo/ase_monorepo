@@ -40,7 +40,7 @@ import org.json.JSONObject;
 import org.springframework.util.CollectionUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class SubscriberLoginFacade allows to perform the login operations on a subscriber.
  */

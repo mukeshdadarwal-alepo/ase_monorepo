@@ -16,7 +16,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.lang.reflect.InvocationTargetException;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class FetchSubscriptionWithRequestParamProcessor fetches the subscription service of a subscriber by sending the request parameters.
  */

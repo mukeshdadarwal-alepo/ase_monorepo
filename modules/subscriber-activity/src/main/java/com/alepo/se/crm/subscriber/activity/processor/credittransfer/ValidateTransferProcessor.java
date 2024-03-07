@@ -18,7 +18,7 @@ import java.util.List;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ValidateTransferProcessor is used to check and validate the transfer
  * associated with banks.

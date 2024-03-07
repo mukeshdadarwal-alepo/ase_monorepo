@@ -29,7 +29,7 @@ import java.util.Map.Entry;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class GiftCreditSubscriberTransition is used to perform the gift credit operation
  * for a subscriber.

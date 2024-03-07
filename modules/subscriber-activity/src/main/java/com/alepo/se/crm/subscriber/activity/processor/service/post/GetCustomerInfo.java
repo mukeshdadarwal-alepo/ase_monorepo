@@ -15,7 +15,7 @@ import java.util.Arrays;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class GetCustomerInfo extends an request processor to process the gets state of
  * subscriber in string format.

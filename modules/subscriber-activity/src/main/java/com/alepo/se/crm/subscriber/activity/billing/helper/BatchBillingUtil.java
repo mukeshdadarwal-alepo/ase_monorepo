@@ -20,7 +20,7 @@ import java.util.Date;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class BatchBillingUtil handles all the transaction operations related to billing. 
  */

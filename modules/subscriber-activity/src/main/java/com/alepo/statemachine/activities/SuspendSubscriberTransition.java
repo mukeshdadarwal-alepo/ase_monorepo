@@ -11,7 +11,7 @@ import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.context.StateFullContext;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class SuspendSubscriberTransition is used to perform the transition action to suspend the subscriber.
  */

@@ -15,7 +15,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class FetchSubscriberProcessor extends a request processor class to fetch the
  * subscriber details.

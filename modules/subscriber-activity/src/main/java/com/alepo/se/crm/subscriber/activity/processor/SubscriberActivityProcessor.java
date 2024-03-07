@@ -16,7 +16,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class SubscriberActivityProcessor is used to perform activities on the subscriber's
  * account.

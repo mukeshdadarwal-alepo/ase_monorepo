@@ -54,7 +54,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ServiceConfigurationPostProcessor extends an request processor to process the
  * service configurations for a subscriber.

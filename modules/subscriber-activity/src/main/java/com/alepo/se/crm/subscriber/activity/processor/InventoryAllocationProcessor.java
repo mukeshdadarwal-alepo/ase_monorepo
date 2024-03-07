@@ -14,7 +14,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class InventoryAllocationProcessor is used to allocate new Inventory to subscriber.
  */

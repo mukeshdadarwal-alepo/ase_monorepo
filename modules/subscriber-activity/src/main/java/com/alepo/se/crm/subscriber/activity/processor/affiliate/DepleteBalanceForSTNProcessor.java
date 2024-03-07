@@ -9,7 +9,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class DepleteBalanceForSTNProcessor provides information on balance and indicates
  * that the balance is nearing depletion.

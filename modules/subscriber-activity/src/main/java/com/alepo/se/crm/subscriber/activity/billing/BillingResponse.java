@@ -6,7 +6,7 @@ package com.alepo.se.crm.subscriber.activity.billing;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class BillingResponse provides response about the subscriber's billing account.
  */

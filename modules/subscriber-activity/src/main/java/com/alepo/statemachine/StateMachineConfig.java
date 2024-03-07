@@ -3,7 +3,7 @@
  */
 package com.alepo.statemachine;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * This is the interface for StateMachineConfig.
  */

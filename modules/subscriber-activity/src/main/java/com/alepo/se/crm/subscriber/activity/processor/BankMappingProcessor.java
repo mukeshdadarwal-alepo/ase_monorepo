@@ -17,7 +17,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class BankMappingProcessor is used to manage and map the subscriber's bank details.
  */

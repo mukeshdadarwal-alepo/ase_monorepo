@@ -20,7 +20,7 @@ import org.apache.axis.client.Stub;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class BillingServiceClient is used to communicate with web services and process the requests related to billing.
  */

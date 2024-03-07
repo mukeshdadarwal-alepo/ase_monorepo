@@ -30,7 +30,7 @@ import java.util.List;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The Class CloneUserStateUtil creates a copy of different user states i.e subscriber, subscriber detail, transaction, bank instance, bank mapping service transaction instance, inventory list and subscriber bank log list.
  */

@@ -27,7 +27,7 @@ import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class OperationHistoryListener receives operation history events. The class that is
  * interested in processing a operation history event implements this interface and the

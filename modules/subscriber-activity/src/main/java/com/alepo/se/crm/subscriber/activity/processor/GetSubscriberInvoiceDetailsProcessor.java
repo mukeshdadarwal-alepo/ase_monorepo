@@ -35,7 +35,7 @@ import java.util.Map.Entry;
 import org.apache.commons.beanutils.BeanUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class GetSubscriberInvoiceDetailsProcessor allows to process an request to get the
  * subscriber's invoice details.

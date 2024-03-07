@@ -16,7 +16,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ExpiredSubscriberServiceProcessor allows the processor to expire services associated with the subscriber.
  */

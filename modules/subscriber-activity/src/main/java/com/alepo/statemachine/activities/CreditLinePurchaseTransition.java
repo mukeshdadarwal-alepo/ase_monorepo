@@ -18,7 +18,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class CreditLinePurchaseTransition is used to perform the purchase creditLine a subscriber.
  */
