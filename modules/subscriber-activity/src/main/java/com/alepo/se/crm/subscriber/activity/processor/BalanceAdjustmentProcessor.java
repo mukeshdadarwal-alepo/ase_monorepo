@@ -13,6 +13,7 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.exception.SystemException;
+import org.osgi.service.component.annotations.Component;
 
 import java.util.Map;
 
@@ -21,6 +22,7 @@ import java.util.Map;
 /**
  * The class BalanceAdjustmentProcessor maintains the credit and debit balance of users.
  */
+@Component(service = RequestProcessorAbstract.class)
 public class BalanceAdjustmentProcessor extends RequestProcessorAbstract
 {
 
