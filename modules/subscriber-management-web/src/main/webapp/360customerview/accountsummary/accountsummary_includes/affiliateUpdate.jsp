@@ -38,6 +38,7 @@ function onSuccessExecute(data){
 				<portlet:renderURL var="affiliateByUrl" windowState="pop_up">
 		        <portlet:param name="mvcPath" value="/addcustomerwizard/affiliate_popup.jsp" />
 				<portlet:param name="CMD" value="affiliateIdUpdate_popup" />
+				<portlet:param name="isFromCust360" value="true" />
 				</portlet:renderURL>
 				<button type="button" name="searchActiveAffiliates" class="btn btn-outline-primary"  onclick="javascript:modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>', '${affiliateByUrl}', 700, 600, 'affiliateListPopup');">
 					<i class="fa-solid fa-magnifying-glass"></i></button>
