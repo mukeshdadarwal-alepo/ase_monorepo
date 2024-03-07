@@ -30,6 +30,7 @@ Date currentTime=new Date();
 	<script type="text/javascript" src="<%=request.getContextPath()%>/js/tagsinput/tagsinput.js?t=<%=currentTime%>"></script>
 	<script type="text/javascript" src="<%=request.getContextPath()%>/js/js_wizard/wizard_custom.js?<%=currentTime%>"></script>
 	<script type="text/javascript" src="<%=request.getContextPath()%>/js/js_wizard/custom.js?<%=currentTime%>"></script>
+	<script type="text/javascript" src="<%=request.getContextPath()%>/js/smartwizard/wizard_custom.js?<%=currentTime%>"></script>
 	<script type="text/javascript">
 			var plidVal='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement")%>';
 			var planMap = {};
@@ -37,7 +38,7 @@ Date currentTime=new Date();
 
 		jQuery(document).ready(function() {
 			onRefresh();
-			makeAjaxSubmit('releaseId', false, true);
+			makeAjaxSubmit('releaseId', false, true, false, false, true);
 		});
 
 		function onCancel() {
