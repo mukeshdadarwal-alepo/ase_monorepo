@@ -6,7 +6,7 @@
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 		</Appender>
 
-		<Appender name="OUT_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/out.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+		<Appender name="OUT_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/out.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 
 			<TimeBasedTriggeringPolicy />
@@ -18,7 +18,7 @@
 		  <AppenderRef ref="OUT_FILE_APPENDER"/>
 		</Async>
 		
-		<Appender name="ASE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/ase.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+		<Appender name="ASE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/ase.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 
 			<TimeBasedTriggeringPolicy />
@@ -30,7 +30,7 @@
 		  <AppenderRef ref="ASE_FILE_APPENDER"/>
 		</Async>
 		
-		<Appender name="NOTIFICATION_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/notification.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+		<Appender name="NOTIFICATION_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/notification.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 
 			<TimeBasedTriggeringPolicy />
@@ -41,7 +41,7 @@
 		  <AppenderRef ref="NOTIFICATION_FILE_APPENDER"/>
 		</Async>
 		
-		<Appender name="PERFORMANCE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/performance.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+		<Appender name="PERFORMANCE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/performance.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 
 			<TimeBasedTriggeringPolicy />
@@ -52,7 +52,7 @@
 		  <AppenderRef ref="PERFORMANCE_FILE_APPENDER"/>
 		</Async>
 		
-		<Appender name="WEBSERVICE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/webesrvice.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
+		<Appender name="WEBSERVICE_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/webesrvice.log" ignoreExceptions="false" type="RollingFile">
 			<Layout pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n" type="PatternLayout" />
 
 			<TimeBasedTriggeringPolicy />
