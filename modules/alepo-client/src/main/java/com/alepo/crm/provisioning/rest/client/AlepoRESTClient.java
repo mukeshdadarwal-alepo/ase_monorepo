@@ -32,6 +32,7 @@ import java.util.Map;
 import java.util.Map.Entry;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 
 import javax.ws.rs.core.MediaType;
@@ -133,7 +134,7 @@ public class AlepoRESTClient
         try
         {
             logInput("GET : " + url);
-            URI uri = URI.create(getQueryString()==""? url : url + "?" + getQueryString());
+            URI uri = URI.create(getQueryString() == "" ? url : url + "?" + getQueryString());
             HttpRequest request = HttpRequest.newBuilder()//
                     .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
                     .header("Accept", MediaType.APPLICATION_JSON).uri(uri).GET().build();
@@ -184,6 +185,10 @@ public class AlepoRESTClient
         catch (JSONException e)
         {
             return new RestResponse(550, e.getMessage());
+        }
+        catch (TimeoutException e)
+        {
+            return new RestResponse(500, e.getMessage());
         }
         catch (Exception e)
         {
