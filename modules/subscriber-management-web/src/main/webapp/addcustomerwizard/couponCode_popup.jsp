@@ -178,7 +178,7 @@ tr:nth-child(even) {
         			</div>
         			<div class="row px-4 pb-2">
         				<alepo-core:input name="promoCode" maxlength="253" id="promoCode" class="width80"/>
-                        <a href="javascript: void(0);" id="apply" style="color:#0080C0" onClick="checkEligibility()">Apply</a>
+                        <a href="javascript: void(0);" id="apply" style="color:#0080C0" onClick="checkEligibility()" class="p-2">Apply</a>
         			</div>
        	        <div>
     <div class="card">

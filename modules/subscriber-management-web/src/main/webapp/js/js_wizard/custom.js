@@ -1,5 +1,8 @@
 var previousrequest;
 $(document).ready(function() {
+    $("#subscriptionTypeSelect").chosen({
+    		width : "92%"
+    });
 	$("#productName").change(function() {
 		$('.productDescription').html('');
 		var productName=$("#productName").val();
