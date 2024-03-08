@@ -16,7 +16,7 @@ import javax.portlet.ActionRequest;
 import javax.portlet.PortletPreferences;
 import javax.portlet.PortletURL;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class EmailDataUpdateAction extend a generic action class request to
  * update the email data.
