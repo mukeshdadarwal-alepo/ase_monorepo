@@ -99,12 +99,13 @@
 	});
 });
 
-	function getAppFilter(formId, data)
-	{	var appendFilter = "";
+	function getAppFilterInventoryPopup(formId, data)
+	{
+		var appendFilter = "";
 		<%if(!StringUtils.isEmpty(affiliateName)) { %>
 			appendFilter = ",table.location:"+<%=affiliateName%>;
 		<%}%>;
-		data['appFilter']="table.inventorytype.inventorytypeindex:"+<%=inventoryTypeIndex%>+appendFilter;
+		data['appFilter']="table.inventorytype.inventorytypeindex:"+<%=inventoryTypeIndex%>+appendFilter; 
 		data['replaceValues']="<%=queryUserFilter%>";
 	}
 	
@@ -367,7 +368,7 @@
 		deleteVisible="false" 
 		addVisible="false" 
 		showUpdateLink="false" 
-		beforecallbackfunction="getAppFilter">
+		beforecallbackfunction="getAppFilterInventoryPopup">
 		
 		<fnrender columnIndex="1">
         	return "<a id="+row['inventoryrepositoryindex']+"-inventoryItem href='javascript:;;' onClick=javascript:setInventory('"+row['inventoryrepositoryindex']+"');>"+row['inventoryitem']+"</a>";
