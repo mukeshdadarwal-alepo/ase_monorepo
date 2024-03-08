@@ -45,11 +45,8 @@ import org.osgi.service.component.annotations.Component;
 
 /**
  * @author hussain.rana
- * 
- *         Add / Deletes /Fetches subscriber notification preferences from
- *         subscriberNotificationPreferences Table
- * 
  *
+ *         Add / Deletes /Fetches subscriber notification preferences from subscriberNotificationPreferences Table
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SubNotificationPreferencesProcessor extends RequestProcessorAbstract
@@ -57,15 +54,14 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
     /** The logger_. */
     private static final Log logger_ = LogFactoryUtil.getLog(SubNotificationPreferencesProcessor.class);
-    private static Map<String, String> eventCategories;
-    private static AlepoRESTClient alepoRest = null;
-    private static AlepoRESTClient ffmClient = null;
-    private static ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
-    private static ProvisioningTargets ffmProvisioningTarget = ProvisioningTargetsLocalServiceUtil.createProvisioningTargets(0L);
-    private static String promotionalNotificationCategory;
-    private static String mauticUrl;
-    private static String promotionalNotChannels;
-    private static boolean isInitialized = false;
+    private Map<String, String> eventCategories;
+    private AlepoRESTClient alepoRest = null;
+    private AlepoRESTClient ffmClient = null;
+    private ProvisioningTargets ffmProvisioningTarget;
+    private String promotionalNotificationCategory;
+    private String mauticUrl;
+    private String promotionalNotChannels;
+    private boolean isInitialized = false;
 
 
     public SubNotificationPreferencesProcessor(String configurationParam) throws AlepoCustomException
@@ -91,11 +87,11 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
         if (!isInitialized)
             try
             {
-                promotionalNotificationCategory = ConfUtil.getInstance().getKeyValue("NotificationPreferences", "PromotionalNotificationCategory",
-                        null);
+                promotionalNotificationCategory = ConfUtil.getInstance()
+                        .getKeyValue("NotificationPreferences", "PromotionalNotificationCategory", null);
                 promotionalNotChannels = ConfUtil.getInstance().getKeyValue("NotificationPreferences", "promotionalNotificationChannels", null);
                 eventCategories = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "NotificationCategories");
-                provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("CampaignApp");
+                ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("CampaignApp");
                 alepoRest = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
                 mauticUrl = provisioningTargets.getWebServiceEndPoint() + "contacts/";
                 ffmProvisioningTarget = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("Mautic");
@@ -111,7 +107,7 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
     /**
      * fetches list of channel preferences from mautic
-     * 
+     *
      * @param ctx
      * @return
      */
@@ -291,7 +287,7 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
     /**
      * invoke update subscriber mautic preferences call to FFM
-     * 
+     *
      * @param jArr
      * @param sub
      * @throws JSONException
@@ -326,7 +322,7 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
 
     /**
      * custom operation history logging
-     * 
+     *
      * @param ctx
      * @param isAdd
      * @param eventName
