@@ -39,7 +39,7 @@ import javax.portlet.PortletURL;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class InventoryRepositoryAction allows to perform action on the inventory type and
  * list the inventory details.
