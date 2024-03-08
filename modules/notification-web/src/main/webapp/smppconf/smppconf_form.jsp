@@ -36,7 +36,7 @@ select {
 					<label><liferay-ui:message key="SMPP_HOST"/> <font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<alepo-core:input type="text" name="<portlet:namespace/>host" class="required noSpecialChar" size="20"></alepo-core:input>
+					<alepo-core:input type="text" name="<portlet:namespace/>host" class="required " size="20"></alepo-core:input>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
