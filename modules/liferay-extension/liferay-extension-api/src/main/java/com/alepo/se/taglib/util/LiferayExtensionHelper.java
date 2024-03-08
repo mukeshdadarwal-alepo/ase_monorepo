@@ -11,7 +11,7 @@ import com.liferay.portal.kernel.model.User;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class LiferayExtensionHelper provides information about the logged in user
  * specified by the affiliate index, user id and screen name parameters.
