@@ -585,6 +585,8 @@
 		<Logger level="ALL" name="com.alepo.se" />
 		
 		<Logger level="ALL" name="com.alepo.aaa.ems" />
+		
+		<Logger level="OFF" name="com.alepo.se.extension.filters" />
 
 		<logger name="com.alepo.se.notification" level="INFO" additivity="false">
 			<AppenderRef ref="NOTIFICATION_FILE_APPENDER" />
