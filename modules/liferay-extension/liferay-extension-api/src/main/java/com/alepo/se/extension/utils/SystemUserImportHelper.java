@@ -4,23 +4,19 @@ import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
 import com.alepo.se.utils.io.FileUtils;
 import com.alepo.se.utils.pojo.LogWriterVO;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.LocaleUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
-import com.liferay.portal.kernel.util.PropsUtil;
+import com.liferay.portal.kernel.util.*;
 
 import java.io.File;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Set;
-import java.util.TreeSet;
+import java.io.IOException;
+import java.util.*;
 
 import org.apache.commons.lang.StringEscapeUtils;
 
@@ -28,7 +24,7 @@ import org.apache.commons.lang.StringEscapeUtils;
 public class SystemUserImportHelper
 {
 
-    public ActionResponseClass importSystemUser(String fileLocation) throws Exception
+    public ActionResponseClass importSystemUser(String fileLocation)
     {
         logger.info("SystemUserImportHelper.importSystemUser()");
         try
@@ -37,6 +33,12 @@ public class SystemUserImportHelper
             // code added to fetch compulsory services
             logger.debug("File Location defined in catalina.base : " + fileLocation);
             File f = new File(fileLocation);
+            File importedDir = new File(f.getParentFile() + File.separator + "imported" + f.getName());
+            boolean isCreated = importedDir.mkdirs();
+            if (!isCreated)
+            {
+                logger.warn("Imported directory is not present , it will create" + importedDir.getAbsolutePath());
+            }
             if (f.exists())
             {
                 List<String> dataFileContent = FileUtils.readContents(f);
@@ -45,9 +47,9 @@ public class SystemUserImportHelper
                 if (dataSize > 1)
                 {
                     String columnListString = dataFileContent.get(0);
-                    String columnsNames[] = columnListString.split("\\|", -1);
+                    String[] columnsNames = columnListString.split("\\|", -1);
                     List<String> columnList = new ArrayList<String>();
-                    String columnsNamesArray[] = new String[columnsNames.length];
+                    String[] columnsNamesArray = new String[columnsNames.length];
                     int j = 0;
                     for (String str : columnsNames)
                     {
@@ -63,7 +65,7 @@ public class SystemUserImportHelper
                     {
                         if (!columnsSet.contains(mandatoryColumn))
                         {
-                            throw new Exception("Missing mandatory field [" + mandatoryColumn + "] for user import.");
+                            throw new RuntimeException("Missing mandatory field [" + mandatoryColumn + "] for user import.");
                         }
                     }
                     // start import here
@@ -87,8 +89,8 @@ public class SystemUserImportHelper
                         {
                             logger.debug("In ELSE");
                             User u = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
-                            LogWriterVO logWriterVO = UserImportUtil.getInstance().importUser(columnsNamesArray, data, u.getUserId(),
-                                    CompanyThreadLocal.getCompanyId());
+                            LogWriterVO logWriterVO = UserImportUtil.getInstance()
+                                    .importUser(columnsNamesArray, data, u.getUserId(), CompanyThreadLocal.getCompanyId());
                             listLogWriterVO.add(logWriterVO);
                             if (logWriterVO.getErrorCode().equals("0"))
                             {
@@ -101,13 +103,9 @@ public class SystemUserImportHelper
                             }
                         }
                     }
-                    if (f.delete())
+                    if (FileUtil.move(f, importedDir))
                     {
-                        logger.debug("File deleted successfully");
-                    }
-                    else
-                    {
-                        logger.debug("File deletion failed. Please delete manually.");
+                        logger.debug("File moved successfully");
                     }
                     if (returnCode != 0 && returnCode == dataSize)
                     {
@@ -131,13 +129,13 @@ public class SystemUserImportHelper
                         }
                         if (returnCode == 0)
                         {
-                            return new ActionResponseClass(99999, StringEscapeUtils
-                                    .escapeHtml(dataSize + " records are not imported. \n Please see " + complete_path + " for more detail."));
+                            return new ActionResponseClass(99999, StringEscapeUtils.escapeHtml(
+                                    dataSize + " records are not imported. \n Please see " + complete_path + " for more detail."));
                         }
                         else
                         {
-                            return new ActionResponseClass(99999, StringEscapeUtils.escapeHtml(returnCode + " records successfully imported and "
-                                    + (dataSize - returnCode) + " records not are imported. \n Please see " + complete_path + " for more detail."));
+                            return new ActionResponseClass(99999, StringEscapeUtils.escapeHtml(
+                                    returnCode + " records successfully imported and " + (dataSize - returnCode) + " records not are imported. \n Please see " + complete_path + " for more detail."));
                         }
                     }
                 }
@@ -148,11 +146,14 @@ public class SystemUserImportHelper
                 return new ActionResponseClass(99999, "Nothing to import");
             }
         }
-        catch (Exception e)
+        catch (SystemException e)
         {
             logger.error(e.getMessage());
-            logger.debug(e);
             return new ActionResponseClass(99999, "Import Failed " + e.getMessage());
+        }
+        catch (PortalException | IOException e)
+        {
+            throw new RuntimeException(e);
         }
         return new ActionResponseClass(99999, "Unknown Error");
     }
@@ -166,19 +167,20 @@ public class SystemUserImportHelper
             String columnConfig = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PipelineConfig",
                     "addSystemUserMandatoryCheck");
             String[] array = columnConfig.split(",");
-            logger.debug("System user columns : " + array);
+            logger.debug("System user columns : " + Arrays.toString(array));
             return array;
         }
-        catch (Exception e)
+        catch (RuntimeException e)
         {
             logger.warn("Failed to get system user column");
             String columnConfig = GetterUtil.getString(PropsUtil.get("system.user.import.column"),
                     "screenname,password,rolename,firstname,lastname,email,userActive,mobile");
             String[] array = columnConfig.split(",");
-            logger.debug("System user columns : " + array);
+            logger.debug("System user columns : " + Arrays.toString(array));
             return array;
         }
     }
+
 
     private static final Log logger = LogFactoryUtil.getLog(SystemUserImportHelper.class);
 }
