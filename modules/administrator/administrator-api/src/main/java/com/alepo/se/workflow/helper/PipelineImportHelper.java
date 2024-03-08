@@ -30,9 +30,9 @@ public class PipelineImportHelper
 {
 
     /** The _log. */
-    private static Log _log = LogFactoryUtil.getLog(PipelineImportHelper.class);
+    private static final Log _log = LogFactoryUtil.getLog(PipelineImportHelper.class);
     /** The ase home. */
-    String ASE_HOME = "";
+    String ASE_HOME ;
 
 
     /**
@@ -58,7 +58,7 @@ public class PipelineImportHelper
             {
                 _log.warn("Import directory is not present , it will create" + importedpipelineDir.getAbsolutePath());
             }
-            _log.info("Searching pipeline files in folder :" + dir.toString());
+            _log.info("Searching pipeline files in folder :" + dir);
             File directory = new File(dir);
             File[] listFiles = directory.listFiles();
             Arrays.sort(listFiles);
@@ -95,7 +95,7 @@ public class PipelineImportHelper
                         response = new ActionResponseClass(9999, "No Contents to import");
                     }
                     JSONObject operationMap = (JSONObject) (response.getEntity() == null ? response.getAdditionalAttributes() : response.getEntity());
-                    Iterator keys = operationMap.keys();
+                    Iterator<?> keys = operationMap.keys();
                     while (keys.hasNext())
                     {
                         String operationName = (String) keys.next();
@@ -133,7 +133,7 @@ public class PipelineImportHelper
     }
 
 
-    private String getDBSpecificPipelineExportFolder() throws Exception
+    private String getDBSpecificPipelineExportFolder()
     {
         DBType dbType = DBManagerUtil.getDB().getDBType();
         String folderName = StringPool.BLANK;
