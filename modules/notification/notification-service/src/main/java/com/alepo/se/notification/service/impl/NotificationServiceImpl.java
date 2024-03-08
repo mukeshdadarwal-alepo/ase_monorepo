@@ -221,7 +221,7 @@ public class NotificationServiceImpl extends NotificationServiceBaseImpl
                         try
                         {
                             Object objectByColumnFilter = DynamicQueryHelper.getObjectByColumnFilter("subscriberId", item.getValue(),
-                                    Class.forName("com.alepo.product.ase.model.Subscriber"));
+                                    Class.forName("com.alepo.se.crm.subscriber.model.Subscriber"));
                             subscriberIndex = GetterUtil.getLong(UIHelper.invokeMethod(objectByColumnFilter, "SUBSCRIBERINDEX"));
                         }
                         catch (Exception ex)
