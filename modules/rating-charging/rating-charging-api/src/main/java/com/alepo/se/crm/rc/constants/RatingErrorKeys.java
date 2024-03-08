@@ -5,7 +5,7 @@ package com.alepo.se.crm.rc.constants;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class RatingErrorKeys provides information on rating error keys along with the error messages.
  */

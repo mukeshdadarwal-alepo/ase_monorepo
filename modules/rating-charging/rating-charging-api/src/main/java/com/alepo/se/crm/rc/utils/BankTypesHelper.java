@@ -17,7 +17,7 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 enum BankCategory {
     Time, Wallet, DataVolume, RingTones, SMS, MMS, CallerTune, BonusPoints
 }

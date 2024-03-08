@@ -40,7 +40,7 @@ import javax.portlet.ActionRequest;
 import org.apache.commons.lang.StringEscapeUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class AVPUtil is used to manage the key value pair of PCRF.
  */

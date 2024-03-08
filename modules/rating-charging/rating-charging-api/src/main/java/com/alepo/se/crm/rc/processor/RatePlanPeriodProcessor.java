@@ -28,7 +28,7 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class RatePlanPeriodProcessor is used to manage the rates and configurations for
  * specific time period (time of the day and/or time of the week).

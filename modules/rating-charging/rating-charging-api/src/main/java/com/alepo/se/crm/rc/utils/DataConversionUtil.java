@@ -11,7 +11,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class DataConversionUtil converts data into different units. For example, GB to
  * Bytes, Bytes to MB.

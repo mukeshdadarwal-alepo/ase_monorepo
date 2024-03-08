@@ -6,7 +6,7 @@ package com.alepo.se.crm.rc.utils;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class TimeConversionUtil converts time into different units. For example, hour into second or second into minute.
  * 
