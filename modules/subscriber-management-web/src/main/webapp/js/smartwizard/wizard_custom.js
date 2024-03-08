@@ -35,7 +35,6 @@ $().ready(function() {
 				return showMbrUserContainer();
 			}
 	});
-	 fetchProductsAndUpdateList();
 	
 });	
 
@@ -134,7 +133,7 @@ function getUser360User(userIndex, userId) {
 		  userId: userId,
 		  userIndex: userIndex
 		});
-	
+
 	return customerViewURL.toString();
 }
 
@@ -206,58 +205,6 @@ function loadProducts(){
 		fetchProductsAndUpdateList(selectedLocation,selectedContractType);	
 	}
 	
-}
-
-
-function fetchProductsAndUpdateList(locationIndex,contractType,data){
-	var affIndex = $("#affiliateIndex").val();	
-     var postData ={};
-	if(typeof locationIndex=="undefined" && typeof contractType=="undefined"){
-		 postData = {
-					"CMD": "getProductList"};
-	}else if (typeof contractType=="undefined"){
-		postData = {
-				"CMD": "getProductList",
-				//"locationIndex":locationIndex
-				};
-	}else if(locationIndex=='All' && contractType !=''){
-		postData = {
-		"CMD": "getProductList",
-		"contractType":contractType};
-	}else{
-	 postData = {
-			"CMD": "getProductList",	
-			//"locationIndex":locationIndex,	
-			"contractType":contractType};
-	 }
-	// Merge object2 into object1
-	$.extend( postData, data );
-	processAjaxPostRequest(postRequest,postData, function(err,data){
-		if(err){
-			alert('Failed to get product list, please try reloading page');
-			return;
-		}
-		if(data.additional && data.additional.rowMap){
-			var productMap = data.additional.rowMap;				
-			$.each( productMap, function(index,value){					
-					var planName=value.planName;
-					planMap[planName] = value.description;
-					if(typeof affIndex == "undefined"){
-						var option = $('<option />');
-						option.attr('value',planName).text(planName);
-						$('#productName').append(option);	
-					}else{
-						if(value.affiliateIndex == affIndex || value.affiliateIndex == 0){
-							var option = $('<option />');
-							option.attr('value',planName).text(planName);
-							$('#productName').append(option);	
-						}else{
-						}
-					}				
-						 
-		    });
-		}
-	});
 }
 
 function getAutoUserId(){

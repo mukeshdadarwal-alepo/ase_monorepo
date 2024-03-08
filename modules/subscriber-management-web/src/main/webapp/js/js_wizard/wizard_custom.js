@@ -123,43 +123,17 @@ function hideView(obj) {
 
 function getUser360User(userIndex, userId) {
 
-	var urledit = Liferay.PortletURL.createRenderURL();
-	urledit.setWindowState("NORMAL");
-	urledit.setPlid(plidVal);
-	urledit.setPortletId('customerview_WAR_subscribermanagement');
-	urledit.setParameter("CMD", "view");
-	urledit.setPortletMode("view");
-	urledit.setParameter("struts_action", "/ase/customerview_action");
-	urledit.setParameter("recId", userIndex);
-	urledit.setParameter("userId", userId);
-	return urledit;
-}
+	var customerViewBasePortletURL = "/group/admin/360view?p_p_id=customerview_WAR_subscribermanagement";
+	var customerViewURL = Liferay.Util.PortletURL.createRenderURL(customerViewBasePortletURL,{
+		  portletId: 'customerview_WAR_subscribermanagement',
+		  p_p_state: 'normal',
+		  recId: userIndex,
+		  userId: userId,
+		  userIndex: userIndex
+		});
 
-function onSuccessExecute(data) {
-	try {
-        var successText=data.statusText;
-        $(".portlet-msg-success").html(successText + '<a id="userIdLink"></a> Password : <span id="userPassword"></span> <span id="error-message"></span>');
-		$(".processingdiv", $('#releaseId').find('.actionBar')).remove();
-		$("a", $('#releaseId').find('.actionBar')).show();
-		$(".buttonCancel").click();
-		var url = getUser360User(data.additional.subscriberIndex,data.additional.subscriberId);
-		url = url +"&userId="+data.additional.subscriberId+"&userIndex="+data.additional.subscriberIndex;
-		$('#userIdLink').attr('href', url);
-		$('#userIdLink').html(data.additional.subscriberId);
-		$('#userPassword').html(data.additional.password);
-		if(data.additional.Message){	
-			$("#error-message").html(","+data.additional.Message)
-		}
-		$("select[name=<portlet:namespace/>productName]").val("");
-		$('#ServiceViewer').html("Please select a product!!!");
-		$('#forcePassword').attr("checked", "checked");
-		$("#subscriptionTypeSelect").val("").trigger("liszt:updated");
-	} catch (err) {
-		$(".processingdiv", $('#releaseId').find('.actionBar')).remove();
-		$("a", $('#releaseId').find('.actionBar')).show();
-	}
+	return customerViewURL.toString();
 }
-
 
 function loadProducts(){
 	$('#productName').find('option').not(':first').remove();

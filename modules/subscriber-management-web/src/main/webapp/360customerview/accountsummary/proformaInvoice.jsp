@@ -27,7 +27,6 @@
 	getGeneratedProformaInvoice.setParameter("CMD", "getProformaInvoice");
 	
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	downloadURL.setParameter("mvcPath", "/viewtestinvoices/viewtestinvoices_view.jsp");
 	downloadURL.setParameter("CMD", "downloadFile");
 	downloadURL.setParameter("templateName","testinvoice.rptdesign");
 	downloadURL.setParameter("testInvoice","true");
