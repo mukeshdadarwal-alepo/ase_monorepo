@@ -123,7 +123,7 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
                     || columnName.equalsIgnoreCase("BLOGS.CF12") || columnName.equalsIgnoreCase("BLOGS.CF13")
                     || columnName.equalsIgnoreCase("BLOGS.CF14") || columnName.equalsIgnoreCase("BLOGS.CF15"))
             {
-                EncoderAlgo algo = EncoderFactory.createAlgoFactory("com.alepo.product.ase.model.impl.SubscriberAccountImpl");
+                EncoderAlgo algo = EncoderFactory.createAlgoFactory("com.alepo.se.crm.subscriber.model.impl.SubscriberAccountImpl");
                 return algo.decrypt(stringValue);
             }
         }
@@ -138,7 +138,7 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
     {
         try
         {
-            EncoderAlgo algo = EncoderFactory.createAlgoFactory("com.alepo.product.ase.model.impl.SubscriberAccountImpl");
+            EncoderAlgo algo = EncoderFactory.createAlgoFactory("com.alepo.se.crm.subscriber.model.impl.SubscriberAccountImpl");
             return algo.encrypt(columnValue);
         }
         catch (Exception e)
