@@ -86,9 +86,9 @@ public class SystemUserImportHelper
                         else
                         {
                             logger.debug("In ELSE");
-                            User u = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
+                            User u = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
                             LogWriterVO logWriterVO = UserImportUtil.getInstance().importUser(columnsNamesArray, data, u.getUserId(),
-                                    PortalUtil.getDefaultCompanyId());
+                                    CompanyThreadLocal.getCompanyId());
                             listLogWriterVO.add(logWriterVO);
                             if (logWriterVO.getErrorCode().equals("0"))
                             {
