@@ -35,7 +35,7 @@ import javax.portlet.RenderResponse;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ServiceParameterAction processes the service parameter action request and
  * returns the service parameter list.
