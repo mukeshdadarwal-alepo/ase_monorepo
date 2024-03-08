@@ -24,7 +24,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class PlanProcessor instantiate a new plan processor and adds/updates the plans,
  * tags and tokens.

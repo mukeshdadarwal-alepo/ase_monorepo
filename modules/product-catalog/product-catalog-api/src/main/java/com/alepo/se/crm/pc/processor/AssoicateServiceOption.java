@@ -13,7 +13,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class AssociateServiceOption extends a generic entity processor class to associate
  * service options with the plan.

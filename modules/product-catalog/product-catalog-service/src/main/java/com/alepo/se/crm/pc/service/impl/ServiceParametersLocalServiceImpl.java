@@ -31,11 +31,10 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -46,6 +45,9 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.osgi.service.component.annotations.Component;
+
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
@@ -542,18 +544,9 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
     public String fetchValueByProvisioningTargetAndTargetParam(int serviceIndex, String targetParamName, int taregetIndex)
             throws SystemException, PortalException, AlepoRollBackException
     {
-        Method getProvisioningTargetParameters = null;
-        Method getTargetParameterName = null;
-        try
-        {
-            getProvisioningTargetParameters = Class.forName("com.alepo.product.ase.service.ProvisioningTargetParametersLocalServiceUtil")
-                    .getMethod("getProvisioningTargetParameters", long.class);
-            getTargetParameterName = Class.forName("com.alepo.product.ase.model.ProvisioningTargetParameters").getMethod("getTargetParameterName");
-        }
-        catch (Exception e)
-        {
-            throw new AlepoRollBackException(BasicErrorCodes.KEY_RECORD_NOT_FOUND);
-        }
+        Method getProvisioningTargetParameters = getMethod("com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil",
+                "getProvisioningTargetParameters");
+        Method getTargetParameterName = getMethod("com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters", "getTargetParameterName");
         List<ServiceParameters> paramsList = ServiceParametersLocalServiceUtil.getServiceParamters(serviceIndex);
         for (ServiceParameters param : paramsList)
         {
@@ -564,22 +557,43 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
             if (parameterMappingList.size() != 0)
             {
                 ParameterMapping parameterMapping = parameterMappingList.get(0);
-                try
-                {
-                    Object targetParameterObj = getProvisioningTargetParameters.invoke(null, parameterMapping.getTargetParameterIndex());
-                    String targetParameterName = String.valueOf(getTargetParameterName.invoke(targetParameterObj));
-                    logger.debug("mapped to : " + targetParameterName);
-                    if (targetParameterName.equals(targetParamName))
-                    {
-                        return param.getDefaultValue();
-                    }
-                }
-                catch (Exception e)
-                {
-                    logger.debug(e.getMessage());
-                }
+                return getDefaultvalue(getProvisioningTargetParameters, getTargetParameterName, param, parameterMapping, targetParamName);
             }
         }
         throw new AlepoRollBackException(BasicErrorCodes.KEY_RECORD_NOT_FOUND);
+    }
+
+
+    private String getDefaultvalue(Method getProvisioningTargetParameters, Method getTargetParameterName, ServiceParameters param,
+            ParameterMapping parameterMapping, String targetParamName)
+    {
+        try
+        {
+            Object targetParameterObj = getProvisioningTargetParameters.invoke(null, parameterMapping.getTargetParameterIndex());
+            String targetParameterName = String.valueOf(getTargetParameterName.invoke(targetParameterObj));
+            logger.debug("mapped to : " + targetParameterName);
+            if (targetParameterName.equals(targetParamName))
+            {
+                return param.getDefaultValue();
+            }
+        }
+        catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException e)
+        {
+            logger.debug("Error occurred while processing :" + e.getMessage());
+        }
+        return null;
+    }
+
+
+    private Method getMethod(String className, String methodName) throws AlepoRollBackException
+    {
+        try
+        {
+            return Class.forName(className).getMethod(methodName, long.class);
+        }
+        catch (NoSuchMethodException | SecurityException | ClassNotFoundException e)
+        {
+            throw new AlepoRollBackException("getMethod", BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION);
+        }
     }
 }
