@@ -361,7 +361,9 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 <div class="card">
   <form id="alepo-affiliates-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
     <div class="alepo-card-body border-bottom card-border-color">
-        <input type="hidden" name="<portlet:namespace/>userIndex" value="<%=affiliates.getUserIndex() %>"/>
+    	<% if(recordId != 0L){%>
+        	<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=affiliates.getUserIndex() %>"/>
+        <%}%>
         <alepo-core:div class="taglib-search-iterator row px-4">
             <alepo-core:div class="col-md-6 pb-2">
                 <alepo-core:div class="row">
