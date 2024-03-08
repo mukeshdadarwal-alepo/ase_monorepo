@@ -20,7 +20,7 @@
 	}
 	
 	PortletURL transferURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    transferURL.setParameter("mvcPath","/inventoryrepository/inventoryrepository_form.jsp");
+    transferURL.setParameter("mvcPath","/inventoryrepository/inventorytransfer_form.jsp");
     transferURL.setParameter("CMD","transfer");
     transferURL.setWindowState(LiferayWindowState.POP_UP);
 	transferURL.setParameter("origAffiliateName",origAffiliateName);	
@@ -235,7 +235,7 @@ var  autoAcceptSet = new Set();
 		   success: function(data){			   		   
 			   $("#quantityBasedInventoryTransferView").css("display","none");
 			   $("#InventoryTransferView").html(data);			   
-				$("#alepo-inventorytransfer-fm #cancel-button").after('<input id="back-button" type="button" class="return-button" value="Back" />');
+				$("#alepo-inventorytransfer-fm #cancel-button").after('<input id="back-button" type="button" class="return-button btn btn-primary" value="Back" />');
 				$("#alepo-inventorytransfer-fm #cancel-button").css("display","none");				
 				$("#alepo-inventorytransfer-fm #back-button").click(function(){
 					$("#quantityBasedInventoryTransferView").css("display","block");
@@ -250,7 +250,7 @@ var  autoAcceptSet = new Set();
 		   timeout: 3000
 		});
 	}
-	
+
 </script>	
 	<div id="quantityBasedInventoryTransferView">
 		<div class="card">
@@ -304,8 +304,8 @@ var  autoAcceptSet = new Set();
 								   <span>
 									  <liferay-ui:message key="Available Quantity" />
 								   </span>
-							
-								   <span id="AvailableQuantity_identifier">0</span> 
+							        <br/>
+								   <div class="mt-2" id="AvailableQuantity_identifier">0</div>
 								</div>
 								
 								<div class="col-md-2  ">
@@ -317,8 +317,8 @@ var  autoAcceptSet = new Set();
 								</div>
 							
 								<div class="col-md-1 " >
-									<i class="fa-solid fa-circle-plus " id='buttonAddNewRow_identifier' value="identifier" onclick='addNewRow(this)' ></i>
-									<i class="fa-solid fa-circle-minus " id='buttonRemoveOption_identifier' onclick='removeNewRow(this)'  value="identifier"  ></i>
+									<i class="fa-solid fa-circle-plus mt-4 pt-2" id='buttonAddNewRow_identifier' value="identifier" onclick='addNewRow(this)' ></i>
+									<i class="fa-solid fa-circle-minus mt-4 pt-2 " id='buttonRemoveOption_identifier' onclick='removeNewRow(this)'  value="identifier"  ></i>
 								</div>
 								
 							 </div>
@@ -332,7 +332,7 @@ var  autoAcceptSet = new Set();
 				
 			  </div>
 			  <div class="actions alepo-card-footer p-3 mx-2">
-				<input id="QuantityBased-transfer-button" type="submit" value="Proceed" />	
+				<input id="QuantityBased-transfer-button" class="btn btn-outline-primary" type="submit" value="Proceed" />
 			  </div>
 		   </form>
 		</div>

@@ -23,7 +23,7 @@
                 }
 			}
 	
-			String className = "com.alepo.product.ase.processor.AffiliateHierarchyCollaborator";
+			String className = "com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator";
 			if (allowoutsideHierarchy && !allowTransfersUpwardsInHierarchy)
             {                
                 appFilter.add("table.affiliates.affiliateIndex:" + className + "@fetchChildAndSiblings@"+affiliateIndex+"&false:customFilter$in");        
@@ -39,40 +39,44 @@
             }			
 		}			
 			
-			String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE" ;	
+			String affiliateQuery = "select SELECT_CLAUSE from affiliates where  WHERE_CLAUSE";	
 			String pushVariables ="appFilter="+appFilter;			
 %>
 <script type="text/javascript">
+
 var eleSelector= ""	;
 function returnJavascript(affiliateName)
 {	
-    $(eleSelector).val(affiliateName);
+    parent.window[0].jQuery("#affiliateIndex").val(affiliateName);
 	$('#transferTo-cancel-button').click();
 }
-	
-	jQuery(document).ready(function() {         
-		eleSelector="<%=eleSelector%>";					
-	});	
+
+
+jQuery(document).ready(function() {
+	eleSelector="<%=eleSelector%>";
+});
 
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableTransferToAffiliate"
 	datatableColumns="	   
-	   table.affiliates.affiliateName@Name,
-	   table.affiliates.partnerType@Type"
+	   table.affiliates.affiliateName,
+	   table.affiliates.partnerType"
 	searchColumns="
-		table.affiliates.affiliateName@Name"
-	queryId="<%=affiliateQuery%>" 	
+		table.affiliates.affiliateName"
+	queryId="affiliates.list" 	
 	languageKeyPrefix="TransferToAffiliate"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath="" 
 	pushVariables="<%=pushVariables%>"
-	 addVisible="false" >
+	 addVisible="false"
+    aaSorting="[[ 1, 'desc' ]]" >
 	<fnrender columnIndex="0"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateName'] + "\');\">" + row['affiliateName'] + "</a>";
+    	return "<a href=\"javascript:;\" onclick=\"returnJavascript('" + row['affiliateName'] + "');\">" + row['affiliateName'] + "</a>";
 	</fnrender>
+
 	
 	<fnrender columnIndex="1">
 		if(row['partnerType']==1){
@@ -83,5 +87,5 @@ function returnJavascript(affiliateName)
 	</fnrender>
 </alepo-datatable:datatable>
 	<div class="actions">			
-		<input id="transferTo-cancel-button" type="hidden" value="Close" 	onClick="Liferay.Popup.close(this);"></input>
+		<input id="transferTo-cancel-button" type="hidden" value="Close" 	onClick="closePopup('affiliateListPopup');"></input>
 	</div>

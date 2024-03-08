@@ -13,8 +13,6 @@
 		pushVariables += "appFilter=table.dispatchorder.affiliateIndex:" + loggedInAffiliateIndex;
 	}
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	String strutsPath="/ase/dispatchorder_action";
-	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadRefundFile");
 	
     renderURL.setParameter("mvcPath", "/inventorysale/inventory_return.jsp");
@@ -50,7 +48,8 @@ function downloadReciept(returnIndex){
 		table.user_.screenname,
 	    [d]table.salesreturn.dateOfReturn"
 		queryId="SALESORDERRETURN.LIST"
-		aaSorting="[[ 0, 'desc' ]]" 
+		aaSorting="[[ 0, 'desc' ]]"
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		languageKeyPrefix="INVENTORYSALESRETURN"
 		pushVariables="<%=pushVariables%>"
 		entityClass="" 

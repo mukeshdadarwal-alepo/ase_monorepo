@@ -4,21 +4,17 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.crm.inventory.model.DispatchOrder;
-import com.alepo.se.crm.inventory.model.InventoryType;
-import com.alepo.se.crm.inventory.model.SalesOrder;
-import com.alepo.se.crm.inventory.model.SalesOrderDetail;
-import com.alepo.se.crm.inventory.model.SalesReturn;
-import com.alepo.se.crm.inventory.service.DispatchOrderLocalServiceUtil;
-import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
-import com.alepo.se.crm.inventory.service.SalesOrderDetailLocalServiceUtil;
-import com.alepo.se.crm.inventory.service.SalesOrderLocalServiceUtil;
-import com.alepo.se.crm.inventory.service.SalesReturnLocalServiceUtil;
+import com.alepo.se.crm.inventory.model.*;
+import com.alepo.se.crm.inventory.service.*;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 
@@ -26,20 +22,14 @@ import java.io.File;
 import java.io.IOException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletException;
-import javax.portlet.PortletURL;
-import javax.portlet.ResourceRequest;
-import javax.portlet.ResourceResponse;
+import javax.portlet.*;
 
 
 public class DispatchInvoiceAction extends GenericPortlet
 {
-
+    private static final Log log = LogFactoryUtil.getLog(DispatchInvoiceAction.class);
     /*
      * (non-Javadoc)
      * 
@@ -130,6 +120,19 @@ public class DispatchInvoiceAction extends GenericPortlet
         return super.processSpecific(actionRequest, url, entity);
     }
 
+    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws PortletException, IOException
+    {
+        log.trace("Opration name :" + renderRequest.getParameter(StringPoolExt.CMD));
+        String cmd = renderRequest.getParameter(StringPoolExt.CMD);
+        if ("return".equals(cmd))
+        {
+            getReturnOrderDetails(renderRequest);
+            renderRequest.setAttribute("mvcPath", "/returninventory/return.jsp");
+        }else {
+            renderRequest.setAttribute("mvcPath", "/returninventory/returninventory_list.jsp");
+        }
+        super.renderSpecific(renderRequest, renderResponse);
+    }
 
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
@@ -199,7 +202,7 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         logger.info("Fetching record from Inventory Type entity");
         InventoryType inventoryTypeObj = null;
-        String[] salesOrderDetailArray = String.valueOf(req.getParameter("salesOrderDetailIndexArray")).split(",");
+        String[] salesOrderDetailArray = String.valueOf(req.getParameter("salesOrderDetailIndexArray[]")).split(",");
         for (String salesOrderDetailIndex : salesOrderDetailArray)
         {
             SalesOrderDetail salesOrderDetail = SalesOrderDetailLocalServiceUtil.getSalesOrderDetail(GetterUtil.getLong(salesOrderDetailIndex, 0));
@@ -225,7 +228,7 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         logger.info("Fetching record from Affiliate Id");
         InventoryType inventoryTypeObj = null;
-        String salesOrderDetailIndex = String.valueOf(req.getParameter("salesOrderDetailIndexArray")).split(",")[0];
+        String salesOrderDetailIndex = String.valueOf(req.getParameter("salesOrderDetailIndexArray[]")).split(",")[0];
         SalesOrderDetail salesOrderDetail = SalesOrderDetailLocalServiceUtil.getSalesOrderDetail(GetterUtil.getLong(salesOrderDetailIndex, 0));
         SalesOrder sales = SalesOrderLocalServiceUtil.getSalesOrder(salesOrderDetail.getSalesOrderIndex());
         return AffiliatesLocalServiceUtil.getAffiliates(sales.getAffiliateIndex()).getAffiliateName();
@@ -245,5 +248,45 @@ public class DispatchInvoiceAction extends GenericPortlet
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
         String date = df.format(dispatchDate);
         return "salereturn_" + date + "_" + dispatchIndex + ".pdf";
+    }
+
+    public void getReturnOrderDetails(RenderRequest renderRequest)
+    {
+        try
+        {
+            List<ReturnDetail> returnDetailList = new ArrayList<ReturnDetail>();
+            List<DispatchOrderDetail> dispatchList = new ArrayList<DispatchOrderDetail>();
+            String[] dispatchOrderItems = renderRequest.getParameter("dispatchOrderItems").split(",");
+            for (String dispatchOrderItem : dispatchOrderItems)
+            {
+                log.info("dispatchOrderItem " + dispatchOrderItem);
+                dispatchList.add(DispatchOrderDetailLocalServiceUtil.getDispatchOrderDetail(Long.parseLong(dispatchOrderItem)));
+            }
+            double total = 0;
+            for (DispatchOrderDetail dispatchDetail : dispatchList)
+            {
+                total = total + dispatchDetail.getCost();
+                ReturnDetail returnDetail = new ReturnDetail(dispatchDetail,
+                        InventoryTypeLocalServiceUtil.getInventoryType(dispatchDetail.getInventoryTypeIndex()),
+                        SalesReturnDetailLocalServiceUtil.getByDispatchOrderItemIndex(dispatchDetail.getDispatchOrderDetailIndex()));
+                returnDetailList.add(returnDetail);
+            }
+            renderRequest.setAttribute("screenName", "");
+            renderRequest.setAttribute("total", total);
+            renderRequest.setAttribute("returnDetailList", returnDetailList);
+        }
+        catch (PortalException e)
+        {
+            log.error(e);
+        }
+        catch (SystemException e)
+        {
+            log.error(e);
+        }
+        catch (Throwable e)
+        {
+            log.debug("error in fetch::" + e.getMessage());
+            log.error(e);
+        }
     }
 }

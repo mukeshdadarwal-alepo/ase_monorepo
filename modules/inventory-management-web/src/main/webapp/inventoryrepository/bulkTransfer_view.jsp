@@ -3,14 +3,17 @@
 <%@ include file="../init.jsp"%>
 <%
 long timeStamp=new Date().getTime();
+	String inventoryRepositoryTableIdentifier = request.getParameter("inventoryTableIdentifier");
 	PortletURL tab1Url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	tab1Url.setParameter("CMD","quantityBased");
 	tab1Url.setParameter("mvcPath","/inventoryrepository/quantityBasedTransfer.jsp");
+	tab1Url.setParameter("inventoryTableIdentifier",inventoryRepositoryTableIdentifier);
 	tab1Url.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL tab2Url = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	tab2Url.setParameter("CMD","fileBased");
 	tab2Url.setParameter("mvcPath","/inventoryrepository/inventorybulktransfer_form.jsp");
+	tab2Url.setParameter("inventoryTableIdentifier",inventoryRepositoryTableIdentifier);
 	tab2Url.setWindowState(LiferayWindowState.POP_UP); 
 %>
 
@@ -18,7 +21,8 @@ long timeStamp=new Date().getTime();
 </script>
 <script type="text/javascript">
 	jQuery(document).ready(function(){
-		loadTabs("alepo-liferay-tabs");
+		loadTabs("alepo-tabs");
+
 
 	});
 </script>
@@ -37,17 +41,3 @@ long timeStamp=new Date().getTime();
 			</liferay-ui:section>
 		</liferay-ui:tabs>
 	</alepo-core:div>
-
-
-<%-- <div class="alepo-tabs">
-	<div id="bulkTransfertabs">
-		<ul>			
-              <li><a id='tab-1'  href="<%=tab1Url%>"><liferay-ui:message key="SHOW_ADVANCED_TRANFER_OPTIONS"/></a>			  
-			  </li>
-			        
-			<li><a id='tab-2'  href="<%=tab2Url%>"><liferay-ui:message key="File_Based_Transfer"/></a>				
-			</li>
-			     
-		</ul>	
-	</div>
-</div> --%>

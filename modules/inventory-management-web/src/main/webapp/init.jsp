@@ -19,6 +19,7 @@
 <!-- Liferay Dependancies -->
 <%@page import="com.liferay.portal.kernel.log.*"%>
 <%@page import="com.liferay.portal.kernel.util.*"%>
+<%@page import="com.liferay.portal.kernel.model.*"%>
 <%@page import="com.liferay.portal.kernel.dao.orm.*"%>
 <%@page import="com.liferay.portal.kernel.portlet.*"%>
 <%@page import="com.liferay.portal.kernel.service.*"%>
@@ -43,7 +44,11 @@
 <%@page import="com.alepo.se.crm.reseller.service.*"%>
 <%@page import="com.alepo.se.crm.reseller.model.*"%>
 <%@page import="com.alepo.se.administrator.service.*"%>
-<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
+<%@page import="com.alepo.se.extension.constants.*"%>
+<%@page import="com.alepo.se.crm.pc.model.*"%>
+<%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.subscriber.service.*"%>
+<%@page import="com.alepo.se.crm.subscriber.model.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 
 <%

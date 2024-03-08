@@ -15,9 +15,11 @@
 
 <%
 	Log logger=LogFactoryUtil.getLog("inventorybulktransfer_form.jsp");
-	
-	PortletURL templateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	templateURL.setWindowState(LiferayWindowState.POP_UP);
+	String inventoryRepositoryTableIdentifier = request.getParameter("inventoryTableIdentifier");
+	String pName = "importutility_WAR_importexport";
+    long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	PortletURL templateURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
+    templateURL.setWindowState(LiferayWindowState.POP_UP);
 	templateURL.setParameter("mvcPath","/importutility/importutility_template.jsp");
 	templateURL.setParameter("CMD","viewtemplate");
 	
@@ -61,7 +63,7 @@
 		$('#alepo-bulkinventorytransfer-fm').ajaxForm({
 			dataType: 'json',
 			beforeSubmit: function(){
-				$('.response').remove();
+				parent.window.jQuery(".response").remove();
 				$(".downloadlink").remove();
 				if($('#alepo-bulkinventorytransfer-fm').valid()){
 					$('#processing').addClass('processing');
@@ -93,10 +95,10 @@
 	    			}
 	    			msgString+='</span>';
 	    			
-	                $("#alepo-list").before(msgString);
-					oTable.draw(true);
+	                parent.window.jQuery(".alepo-list-header").before(msgString);
+					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
-					$('.response').fadeOut(10000);
+					parent.window.jQuery(".response").fadeOut(10000);
 				}else{
 					$('#processing').removeClass('processing');
 	    			var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
@@ -104,10 +106,10 @@
 	    				msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.pdfFile+'\')">Download Stock Transfer Note</a>)';
 	    			}
 	    			msgString+='</span>';
-	                $("#alepo-list").before(msgString);
-					oTable.draw(true);
+	                parent.window.jQuery(".alepo-list-header").before(msgString);
+					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
-					$('.response').fadeOut(10000);
+					parent.window.jQuery(".response").fadeOut(10000);
 				}
 		    	
 			},
@@ -115,10 +117,10 @@
 			{
 				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
 				msgString+='</span>';
-				$("#alepo-list").before(msgString);
-				oTable.draw(true);
+				parent.window.jQuery(".alepo-list-header").before(msgString);
+				parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 				$('.cancel').click();
-				$('.response').fadeOut(10000);
+				parent.window.jQuery(".response").fadeOut(10000);
 				
 			}
 		});
@@ -140,7 +142,7 @@
 	
 	
 		   function showTemplate(){
-					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=templateURL%>&templateName=bulkInventoryTransfer');
+					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=templateURL%>&templateName=bulkInventoryTransfer','700','500','batchImportTemplatePopup');
 					return false;
 			}
 	
@@ -182,7 +184,7 @@
                 <div class="taglib-search-iterator row px-4">
                   
                     <alepo-core:div class="d-flex justify-content-center col-md-12 py-4">
-                            <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label> <input type="file" accept="txt" id="myFile" name="<portlet:namespace/>dataFile" class="documentFile pl-4 required"/>
+                            <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label> <input type="file" accept="text/plain" id="myFile" name="<portlet:namespace/>dataFile" class="documentFile pl-4 required"/>
                             <a href="#" id="viewTemplate" onclick="return showTemplate();">View Template</a>
                        
 
@@ -197,34 +199,34 @@
                         </alepo-core:div>
                     </alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2"></alepo-core:div>
-                    <alepo-core:div class="col-md-6 py-4" dependson="transferoption">
-                        <alepo-core:div class="row">
+                    <alepo-core:div class="col-md-12 py-4" dependson="transferoption">
+                        <alepo-core:div class="row pb-2">
                             <label><alepo-core:message key="TRANSFER_OPTION"/></label>
                         </alepo-core:div>
+                        <alepo-core:div class="row pb-2 px-4 justify-content-around">
+                        										<alepo-core:div class="row">
+                        											<input type="radio" name="<portlet:namespace/>modeType" id="twaive" checked="checked" dependson="hierarchy" value="waivecharge" onchange="javascript:modifyParent();"/>
+                        											<label class="align-top"><alepo-core:message key="TRANSFER_WAIVE" dependson="transferwaive"/></label>
+                        										</alepo-core:div>
+
+                        										<alepo-core:div class="row">
+                        											<input type="radio" name="<portlet:namespace/>modeType" id="tnooverride" dependson="hierarchy" value="nooverride" onchange="javascript:modifyParent();"/>
+                        											<label class="align-top"><alepo-core:message key="TRANSFER_NOOVERRIDE" dependson="transfernooverride"/></label>
+                        										</alepo-core:div>
+
+                        										<alepo-core:div class="row">
+                        											<input type="radio" name="<portlet:namespace/>modeType" id="toverride" dependson="transferoverride" value="override" onchange="javascript:modifyParent();"/>
+                        											<label class="align-top"><alepo-core:message key="TRANSFER_OVERRIDE" dependson="transferoverride"/></label>
+                        										</alepo-core:div>
+                        									</alepo-core:div>
                     </alepo-core:div>
 
-					 <alepo-core:div class="col-md-6 pb-2"></alepo-core:div>
-					 <alepo-core:div class="col-md-6 pb-2"></alepo-core:div>
 
-                    <alepo-core:div class="col-md-6 py-4" dependson="transferoption">
+
+                    <alepo-core:div class="col-md-12 py-4" dependson="transferoption">
                         
 								<div class="taglib-search-iterator row px-4">
-									<alepo-core:div class="col-md-12 pb-2 d-flex justify-content-between">
-										<alepo-core:div class="row">
-											<input type="radio" name="<portlet:namespace/>modeType" id="twaive" checked="checked" dependson="hierarchy" value="waivecharge" onchange="javascript:modifyParent();"/>
-											<label class="align-top"><alepo-core:message key="TRANSFER_WAIVE" dependson="transferwaive"/></label>
-										</alepo-core:div>
-									
-										<alepo-core:div class="row">
-											<input type="radio" name="<portlet:namespace/>modeType" id="tnooverride" dependson="hierarchy" value="nooverride" onchange="javascript:modifyParent();"/>
-											<label class="align-top"><alepo-core:message key="TRANSFER_NOOVERRIDE" dependson="transfernooverride"/></label>
-										</alepo-core:div>
-									
-										<alepo-core:div class="row">
-											<input type="radio" name="<portlet:namespace/>modeType" id="toverride" dependson="transferoverride" value="override" onchange="javascript:modifyParent();"/>
-											<label class="align-top"><alepo-core:message key="TRANSFER_OVERRIDE" dependson="transferoverride"/></label>
-										</alepo-core:div>
-									</alepo-core:div>
+
 
 									<alepo-core:div class="col-md-12">
 
@@ -249,7 +251,7 @@
               
                 <br/>
                 <div class="actions alepo-card-footer p-3 mx-2">
-                    <input id="bulk-transfer-submit" type="submit" value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />">
+                    <input id="bulk-transfer-submit" class="btn btn-outline-primary" type="submit" value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />">
                     <input id="cancel-button" type="button" class="cancel" value="<liferay-ui:message key="CANCEL"/>" />
                 </div>
             </div>

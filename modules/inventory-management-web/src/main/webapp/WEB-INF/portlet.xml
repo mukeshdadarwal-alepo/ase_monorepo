@@ -275,7 +275,7 @@
     <portlet>
         <portlet-name>returninventory</portlet-name>
         <display-name>Return Inventory</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.inventory.web.DispatchInvoiceAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>

@@ -11,7 +11,7 @@
 	request.setAttribute("discountPoliciesList",discountPoliciesList);
 
 	long recordId = GetterUtil.getLong(request.getParameter("recId"),0L);
-	InventoryTypeConfig inventoryTypeConfig = InventoryTypeConfigLocalServiceUtil.createInventoryTypeConfig(/* TODO: FIX PRIMARY KEY*/);
+	InventoryTypeConfig inventoryTypeConfig = InventoryTypeConfigLocalServiceUtil.createInventoryTypeConfig(0L);
 	inventoryTypeConfig.setInventoryTypeIndex(0L);
 	boolean taxTypesListFlag = false;
 	String statetaxPolicies = "";
@@ -29,7 +29,7 @@
 	    {
 			actionURL.setParameter("CMD", "updateInventoryPolicy");
 			actionURL.setParameter("recId", String.valueOf(recordId));
-	    	inventoryTypeConfig = InventoryTypeConfigServiceUtil.getInventoryTypeConfig(recordId);
+	    	inventoryTypeConfig = InventoryTypeConfigLocalServiceUtil.getInventoryTypeConfig(recordId);
 			statetaxPolicies = inventoryTypeConfig.getStateTaxPolicyIndex();
 			globaltaxPolicies = inventoryTypeConfig.getGlobalTaxPolicyIndex();
 	    }
@@ -69,10 +69,10 @@
 	}
 
 	List<Region> regions = RegionServiceUtil.getRegions();
-%>	
-
-
-
+	
+	PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath", "/inventorytypetaxdiscount/inventorytypetaxdiscount_list.jsp");
+%>
 
 
 
@@ -90,25 +90,8 @@
 		makeAjaxSubmit('alepo-inventoryTypeConfig-fm', false, false);
 		<%	} else { %>
 		makeAjaxSubmit('alepo-inventoryTypeConfig-fm', true, false);
-		<%	}	%> 
-		
-		jQuery("#accordion").accordion( {
-			header : 'h5',
-			autoHeight : false
-		});
-		
-		$(".selector").accordion( {
-			icons : {
-				'header' : 'ui-icon-plus',
-				'headerSelected' : 'ui-icon-minus'
-			}
-		});
-		$('.portlet-msg-accordian .head').click(function() {
-			$(this).next().toggle('slow');
-			return false;
-		}).next().hide();
+		<%	}	%>
 		var taxTypesListFlag = '<%=taxTypesListFlag%>';
-		
 		if(taxTypesListFlag == 'true')
 		{
 	
@@ -141,36 +124,26 @@
 		}
 	});
 	
-	function populateTaxPolicyDetails(children){
-		var taxPolicyIndex = document.getElementById("taxPolicy-"+children).value;
-		var taxes = taxTypesMap.get(taxPolicyIndex)
-		if(taxes != null){
-			taxes = taxes.split("||");
-			document.getElementById("taxOneRate-"+children).innerHTML = taxes[0];
-			document.getElementById("taxTwoRate-"+children).innerHTML = taxes[1];
-			document.getElementById("taxThreeRate-"+children).innerHTML = taxes[2];
-		}
-	}	
 	function populateTaxPolicy(children,taxTypeIndex)
 	{
-		
+
 		document.getElementById("taxOneRate-"+children).innerHTML = "";
 		document.getElementById("taxTwoRate-"+children).innerHTML = "";
 		document.getElementById("taxThreeRate-"+children).innerHTML = "";
 		var elementId = "#taxPolicy-" + children;
 		var region = document.getElementById("location-"+children).value;
-		
+
 		$(elementId).empty();
 		if(region == 0){
 			$(elementId).append($("<option></option>").attr("value", "0"));
 		}
 		<% for(TaxTypes obj : taxTypesList) { %>
 			var tempTaxTypeIndex = '<%=obj.getTaxTypeIndex()%>';
-			var tempRegion = '<%=obj.getState()%>';
+			var tempRegion = '<%= obj.getState().replaceAll("'", "\\\\'") %>';
 			<%boolean stateSpecific =  obj.getTaxOneApplyState() || obj.getTaxTwoApplyState() || obj.getTaxThreeApplyState();%>
 			var stateSpecific = <%=stateSpecific%>;
 
-				
+
 			if(region==tempRegion && stateSpecific){
 				
 				if(taxTypeIndex == tempTaxTypeIndex){	
@@ -196,174 +169,218 @@
 			populateTaxPolicyDetails(children);
 		}
 	}
-	function addNewTaxPolicy(taxTypeIndex,regionId)
-	{
-		var children = parseInt($("#taxPolicyConfiguration").children().length) + 1;
-		
-		$("#taxPolicyConfiguration").
-		append("<tr  id='taxPolicyTR-" + children + "' class='taxPolicyLocation'>" +
-				"	<td  >" +
-				"		<select id='location-" + children + "' class='location noRepeatLocation' style='width: 200px;' onChange='populateTaxPolicy("+children+","+taxTypeIndex+");'>" +
-				"		</select>" +
-				"	</td>" +				
-				"	<td  >" +
-				"		<select id='taxPolicy-" + children + "' class='taxPolicy' style='width: 200px;' onChange='populateTaxPolicyDetails("+children+");'>" +
-				"		</select>" +
-				"	</td>" +
-				"	<td>" +
-				"		<label id='taxOneRate-" + children + "' style='width: 100px; display:block; text-align:left;' /> </label>" + 
-				"	</td>" +
-				"	<td>" +
-				"		<label id='taxTwoRate-" + children + "'  style='width: 100px; display:block; text-align:left;' /> </label>" + 		
-				"	</td>" +
-				"	<td>" +
-				"		<label id='taxThreeRate-" + children + "'  style='width: 100px;display:block; text-align:left;' /> </label>" + 
-				"	</td>" +
-				"	<td >" +
-				"		<img src='/wintersky-theme/images/portlet/maximize.png' id='buttonAddtaxPolicy-" + children + "' name='addNewRow' onclick='addNewTaxPolicy(0,0)'>" +
-				"	</td>" +
-				"	<td >" +
-				"		<img src='/wintersky-theme/images/portlet/minimize.png' id='buttonRemovetaxPolicy-" + children + "' name='removerow' onclick='removeNewTaxPolicyRow(this)'>" +
-				"	</td>" +
-				"</tr>");
-		
-		var elementId = "#location-" + children;
-		if(regionId === 0)
-			$(elementId).append($("<option selected='selected'>Default</option>").attr("value", "0"));
-		else
-			$(elementId).append($("<option >Default</option>").attr("value", "0"));
-		
-		<% for(Region obj : regions) { %>
-				var tempRegionId = '<%=obj.getRegionId()%>';
-				if(regionId === tempRegionId)
-					$(elementId).append($("<option selected='selected'></option>").attr("value", '<%=obj.getRegionId()%>').text("<%=obj.getName()%>"));
-				else
-					$(elementId).append($("<option></option>").attr("value", '<%=obj.getRegionId()%>').text("<%=obj.getName()%>"));
-		<% } %>
-		populateTaxPolicy(children,taxTypeIndex);
-		var hidePreviousContractRemoveId = "buttonRemoveContract-" + (children - 1);
-		$("#"+hidePreviousContractRemoveId).hide();
-	}
-	function removeNewTaxPolicyRow(element)
-	{
-		var taxPolicyChild = parseInt($("#taxPolicyConfiguration").children().length);
-		var elementId = $(element).attr('id');
-		var tableNo = elementId.split('-');
-		var taxPolicyTable = tableNo[1];
-		var taxPolicyTRId = "taxPolicyTR-" + taxPolicyTable;
-		var showPreviousTaxPolicyRemoveId = "buttonRemovetaxPolicy-" + (taxPolicyTable - 1);
-		$("#"+showPreviousTaxPolicyRemoveId).show();
-		$("#"+taxPolicyTRId).remove();
-
-		if(taxPolicyChild == 1) 
-		{
-			addNewTaxPolicy(0,0);
-		}
-		
-	
-	}
-	
-	function validateUniqueLocation()
-	{
-		var flag = true;
-		var selector = document.getElementsByClassName("noRepeatLocation");
-		var selectorTaxPolicy = document.getElementsByClassName("taxPolicy");
-		var currentVal = [];
-
-		var result = [];
-
-		for(var j = 0; j < selector.length; j++)
-		{
-			var locationName = $(selector[j]).find(":selected").text();
-	
-			currentVal.push($(selector[j]).val());
-			
-
-			var taxPolicyId=$(selectorTaxPolicy[j]).find(":selected").text();
-			if(locationName  !== "" && typeof locationName !== 'undefined' && taxPolicyId == "" && locationName  !== "Default"){
-				alert("Please select Tax Policy or Remove Tax Policy for '"+locationName +"'");
-				return false;
-			}
-			
-		}
-		
-		$.each(currentVal, function(i, e) {
-			if ($.inArray(e, result) == -1  && e != -1) result.push(e);
-		});
-		
-		if(result.length != currentVal.length)
-		{
-			alert("Duplicate entry for Location.");
-			flag = false;
-		}
-		
-		else{
-			var items = document.getElementsByClassName("taxPolicyLocation");
-
-			var stateTaxPolicyDataArray = [];
-			var globalTaxPolicyData = 0;
-			for (var i = 0; i < items.length; i++)
-			{
-				var item = items[i];
-				var locationDropDownVal = $(item).find(".location").val();
-				var taxPolicyDropDownVal = $(item).find(".taxPolicy").val();
-
-				if(locationDropDownVal  !== "" && typeof locationDropDownVal !== 'undefined')
-				{
-					
-					if(locationDropDownVal==0){
-						globalTaxPolicyData = taxPolicyDropDownVal;
-					}
-					else{
-						stateTaxPolicyDataArray.push(taxPolicyDropDownVal);
-					}
-				}
-			}
-			if(stateTaxPolicyDataArray.length!=0){
-			 stateTaxPolicyDataArray=stateTaxPolicyDataArray.sort(function(a, b){return a - b});
-			}
-			$("#stateTaxPolicyIndex").val(stateTaxPolicyDataArray.join(","));
-			$("#globalTaxPolicyIndex").val(globalTaxPolicyData);
-			flag = true;
-		
-		}
-		
-		return flag;
-	}
-	function goInventoryConfigListPage()
-	{
-		location.href='inventory-sales-config';
-	}
 </script>
 
-<div id="accordion">
-
-         <div class="card">
+    <div class="card">
     <form id="alepo-inventoryTypeConfig-fm" name="alepo-inventoryTypeConfig-fm" action="<%=actionURL%>" method="POST">
         <h4 class="alepo-card-header generic-text-color">
             <alepo-core:message key="INVENTORY_TYPE_CONFIG" />
         </h4>
         <div class="alepo-card-body">
-            <c:set var="inventoryTypeIndex" scope="request" value="${inventoryTypeConfig.inventoryTypeIndex }"/>
-            <c:set var="discountPolicyIndex" scope="request" value="${inventoryTypeConfig.discountPolicyIndex }"/>	
-            <input type="hidden" name="globalTaxPolicyIndex" id="globalTaxPolicyIndex" value=""  />
-            <input type="hidden" name="stateTaxPolicyIndex" id="stateTaxPolicyIndex" value="" />		
-            <h5 class="portlet-msg-accordian" ><a href="#"><liferay-ui:message key="GENERAL"/>	</a></h5>
-            <div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="inventorytypetaxdiscount_general.jsp" /></div>
-            <% if(isShowable("TAXPOLICY")){ %>						
-            <h5 class="portlet-msg-accordian" ><a href="#"><liferay-ui:message key="TAX_POLICY"/></a></h5>
-            <div class="ui-accordion ui-accordion-content ui-widget-content" ><jsp:include page="inventorytypetaxdiscount_taxpolicy.jsp" /></div>
-            <% } %>
-            <!--<c:set var="stateTaxPolicyIndex" scope="request" value="${inventoryTypeConfig.stateTaxPolicyIndex }"/>-->
-            <input type="hidden" name="configIndex" value="${inventoryTypeConfig.configIndex}"/>
-            <input type="hidden" name="uniqueCheckColumns" value="inventoryTypeIndex"/>
+            <div class="accordion" id="alepo-users-accordion">
+                <c:set var="inventoryTypeIndex" scope="request" value="${inventoryTypeConfig.inventoryTypeIndex }"/>
+                <c:set var="discountPolicyIndex" scope="request" value="${inventoryTypeConfig.discountPolicyIndex }"/>
+                <input type="hidden" name="globalTaxPolicyIndex" id="globalTaxPolicyIndex" value=""  />
+                <input type="hidden" name="stateTaxPolicyIndex" id="stateTaxPolicyIndex" value="" />
+                <div class="card">
+                	<div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="general">
+                        <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true">
+                            <liferay-ui:message key="GENERAL"/>
+                        </a>
+                    </div>
+                    <div id="collapseOne" class="collapse show" data-parent="#alepo-users-accordion">
+                        <div class="card-body">
+                            <jsp:include page="inventorytypetaxdiscount_general.jsp" />
+                           </div>
+                        </div>
+                    </div>
+                </div>
+                <% if(isShowable("TAXPOLICY")){ %>
+                <div class="card">
+                    <div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" id="taxpolicy" aria-expanded="false">
+                        <a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false">
+                            <liferay-ui:message key="TAX_POLICY"/>
+                        </a>
+                    </div>
+                    <div id="collapseTwo" class="collapse" data-parent="#alepo-users-accordion">
+                        <div class="card-body">
+                            <jsp:include page="inventorytypetaxdiscount_taxpolicy.jsp" />
+                        </div>
+                    </div>
+                </div>
+                <% } %>
+                <!--<c:set var="stateTaxPolicyIndex" scope="request" value="${inventoryTypeConfig.stateTaxPolicyIndex }"/>-->
+                <input type="hidden" name="configIndex" value="${inventoryTypeConfig.configIndex}"/>
+                <input type="hidden" name="uniqueCheckColumns" value="inventoryTypeIndex"/>
+            </div>
+            <alepo-core:div class="actions alepo-card-footer p-3 mx-2"><%if(recordId == 0L){ %>
+                <alepo-core:submit id="save-button" languageKey="Save" dependson="invSalesConfigSaveButton" onclick="return validateUniqueLocation()"/>
+                <input name="reset-button" id="reset-button" type="reset" /><%}else{ %>
+                <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="invSalesConfigUpdateButton" onclick="return validateUniqueLocation()"/><%} %>
+                <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" onclick="goInventoryConfigListPage()" />
+            </alepo-core:div>
         </div>
-        <alepo-core:div class="actions alepo-card-footer p-3 mx-2"><%if(recordId == 0L){ %>
-            <alepo-core:submit id="save-button" languageKey="Save" dependson="invSalesConfigSaveButton" onclick="return validateUniqueLocation()"/>
-            <input name="reset-button" id="reset-button" type="reset" /><%}else{ %>
-            <alepo-core:submit id="save-button" languageKey="UPDATE" dependson="invSalesConfigUpdateButton" onclick="return validateUniqueLocation()"/><%} %>
-            <alepo-core:button id="cancel-button" languageKey="CANCEL" dependson="cancel" onclick="goInventoryConfigListPage()" />
-        </alepo-core:div>
     </form>
+
 </div>
-</div>
+
+<script type="text/javascript">
+$(document).ready(function() {
+           <% 	if(recordId != 0L) {	%>
+           		makeAjaxSubmit('alepo-inventoryTypeConfig-fm', false, false);
+           		<%	} else { %>
+           		makeAjaxSubmit('alepo-inventoryTypeConfig-fm', true, false);
+           <%	}	%>
+        });
+        function goInventoryConfigListPage()
+        {
+        	location.href = '<%=backURL.toString()%>'
+        }
+    	function populateTaxPolicyDetails(children){
+    	console.log("populateTaxPolicyDetails children :",children);
+    		var taxPolicyIndex = document.getElementById("taxPolicy-"+children).value;
+            console.log("taxPolicyIndex :",taxPolicyIndex);
+    		var taxes = taxTypesMap.get(taxPolicyIndex)
+    		console.log("taxes :",taxes);
+    		if(taxes != null){
+    			taxes = taxes.split("||");
+    			document.getElementById("taxOneRate-"+children).innerHTML = taxes[0];
+    			document.getElementById("taxTwoRate-"+children).innerHTML = taxes[1];
+    			document.getElementById("taxThreeRate-"+children).innerHTML = taxes[2];
+    		}
+    	}
+    	function addNewTaxPolicy(taxTypeIndex,regionId)
+    	{
+    		var children = parseInt($("#taxPolicyConfiguration").children().length) + 1;
+    		
+    		$("#taxPolicyConfiguration").
+    		append("<tr  id='taxPolicyTR-" + children + "' class='taxPolicyLocation'>" +
+    				"	<td  >" +
+    				"		<select id='location-" + children + "' class='location form-control noRepeatLocation' style='width: 200px;' onChange='populateTaxPolicy("+children+","+taxTypeIndex+");'>" +
+    				"		</select>" +
+    				"	</td>" +				
+    				"	<td  >" +
+    				"		<select id='taxPolicy-" + children + "' class='taxPolicy form-control' style='width: 200px;' onChange='populateTaxPolicyDetails("+children+");'>" +
+    				"		</select>" +
+    				"	</td>" +
+    				"	<td>" +
+    				"		<label id='taxOneRate-" + children + "' style='width: 100px; display:block; text-align:left;' /> </label>" + 
+    				"	</td>" +
+    				"	<td>" +
+    				"		<label id='taxTwoRate-" + children + "'  style='width: 100px; display:block; text-align:left;' /> </label>" + 		
+    				"	</td>" +
+    				"	<td>" +
+    				"		<label id='taxThreeRate-" + children + "'  style='width: 100px;display:block; text-align:left;' /> </label>" + 
+    				"	</td>" +
+    				"	<td >" +
+    				"		<i id='buttonAddtaxPolicy-" + children + "' class='fa-solid fa-circle-plus' name='addNewRow' onclick='addNewTaxPolicy(0,0)'></i>" +
+    				"	</td>" +
+    				"	<td >" +
+    				"		<i id='buttonRemovetaxPolicy-" + children + "' class='fa-solid fa-circle-minus' name='removerow' onclick='removeNewTaxPolicyRow(this)'></i>" +
+    				"	</td>" +
+    				"</tr>");
+    		
+    		var elementId = "#location-" + children;
+    		if(regionId === 0)
+    			$(elementId).append($("<option selected='selected'>Default</option>").attr("value", "0"));
+    		else
+    			$(elementId).append($("<option >Default</option>").attr("value", "0"));
+    		
+    		<% for(Region obj : regions) { %>
+    				var tempRegionId = '<%=obj.getRegionId()%>';
+    				if(regionId === tempRegionId)
+    					$(elementId).append($("<option selected='selected'></option>").attr("value", '<%=obj.getRegionId()%>').text("<%=obj.getName()%>"));
+    				else
+    					$(elementId).append($("<option></option>").attr("value", '<%=obj.getRegionId()%>').text("<%=obj.getName()%>"));
+    		<% } %>
+    		populateTaxPolicy(children,taxTypeIndex);
+    		var hidePreviousContractRemoveId = "buttonRemoveContract-" + (children - 1);
+    		$("#"+hidePreviousContractRemoveId).hide();
+    	}
+    	function removeNewTaxPolicyRow(element)
+    	{
+    		var taxPolicyChild = parseInt($("#taxPolicyConfiguration").children().length);
+    		var elementId = $(element).attr('id');
+    		var tableNo = elementId.split('-');
+    		var taxPolicyTable = tableNo[1];
+    		var taxPolicyTRId = "taxPolicyTR-" + taxPolicyTable;
+    		var showPreviousTaxPolicyRemoveId = "buttonRemovetaxPolicy-" + (taxPolicyTable - 1);
+    		$("#"+showPreviousTaxPolicyRemoveId).show();
+    		$("#"+taxPolicyTRId).remove();
+
+    		if(taxPolicyChild == 1) 
+    		{
+    			addNewTaxPolicy(0,0);
+    		}
+    		
+    	
+    	}
+    	
+    	function validateUniqueLocation()
+    	{
+    		var flag = true;
+    		var selector = document.getElementsByClassName("noRepeatLocation");
+    		var selectorTaxPolicy = document.getElementsByClassName("taxPolicy");
+    		var currentVal = [];
+
+    		var result = [];
+
+    		for(var j = 0; j < selector.length; j++)
+    		{
+    			var locationName = $(selector[j]).find(":selected").text();
+    	
+    			currentVal.push($(selector[j]).val());
+    			
+
+    			var taxPolicyId=$(selectorTaxPolicy[j]).find(":selected").text();
+    			if(locationName  !== "" && typeof locationName !== 'undefined' && taxPolicyId == "" && locationName  !== "Default"){
+    				alert("Please select Tax Policy or Remove Tax Policy for '"+locationName +"'");
+    				return false;
+    			}
+    			
+    		}
+    		
+    		$.each(currentVal, function(i, e) {
+    			if ($.inArray(e, result) == -1  && e != -1) result.push(e);
+    		});
+    		
+    		if(result.length != currentVal.length)
+    		{
+    			alert("Duplicate entry for Location.");
+    			flag = false;
+    		}
+    		
+    		else{
+    			var items = document.getElementsByClassName("taxPolicyLocation");
+
+    			var stateTaxPolicyDataArray = [];
+    			var globalTaxPolicyData = 0;
+    			for (var i = 0; i < items.length; i++)
+    			{
+    				var item = items[i];
+    				var locationDropDownVal = $(item).find(".location").val();
+    				var taxPolicyDropDownVal = $(item).find(".taxPolicy").val();
+
+    				if(locationDropDownVal  !== "" && typeof locationDropDownVal !== 'undefined')
+    				{
+    					
+    					if(locationDropDownVal==0){
+    						globalTaxPolicyData = taxPolicyDropDownVal;
+    					}
+    					else{
+    						stateTaxPolicyDataArray.push(taxPolicyDropDownVal);
+    					}
+    				}
+    			}
+    			if(stateTaxPolicyDataArray.length!=0){
+    			 stateTaxPolicyDataArray=stateTaxPolicyDataArray.sort(function(a, b){return a - b});
+    			}
+    			$("#stateTaxPolicyIndex").val(stateTaxPolicyDataArray.join(","));
+    			$("#globalTaxPolicyIndex").val(globalTaxPolicyData);
+    			flag = true;
+    		
+    		}
+    		
+    		return flag;
+    	}
+</script>

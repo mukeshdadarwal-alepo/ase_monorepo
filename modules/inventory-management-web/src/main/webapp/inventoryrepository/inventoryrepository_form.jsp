@@ -5,6 +5,7 @@
 </script>
 
 <%
+    Log logger=LogFactoryUtil.getLog("inventoryrepository_form.jsp");
     actionURL.setParameter("CMD", "addInventoryItem");
     actionURL.setParameter("ENTITY", InventoryRepository.class.getName());
     
@@ -588,12 +589,11 @@
   }
 
   function onSuccessExecute() {
-    oTableInventory.draw(true);
     resetInventoryForm();
   }
 
   function resetInventoryForm() {
     resetForm('alepo-inventory-fm');
-    $("[name=_inventoryrepository_WAR_inventorymanagement5231_location]").val('<%=PropsUtil.get("ServiceProviderName")%>');
+    $("[name=_inventoryrepository_WAR_inventorymanagement_location]").val('<%=PropsUtil.get("ServiceProviderName")%>');
   }
 </script>

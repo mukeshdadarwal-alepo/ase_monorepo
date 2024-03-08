@@ -2,11 +2,14 @@
 
 
 
+<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
+<%@page import="com.alepo.se.crm.inventory.service.DispatchOrderDetailLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.inventory.model.DispatchOrderDetail"%>
 <% 
 
-String[] returnItems=request.getParameterValues("returnItems");
-String[] returnReasons=request.getParameterValues("returnReasons");
-String[] returnRemarks=request.getParameterValues("returnRemarks");
+String[] returnItems=request.getParameterValues("returnItems[]");
+String[] returnReasons=request.getParameterValues("returnReasons[]");
+String[] returnRemarks=request.getParameterValues("returnRemarks[]");
 %>
 
 	<div class="panel cart">
@@ -14,15 +17,14 @@ String[] returnRemarks=request.getParameterValues("returnRemarks");
 			Cart
 		</div>
 		<div class="panel-body ">
-				<div class="row topdetail">
-					&nbsp; 
-				</div>	
 				<div class="row">
 					<div class="col-lg-4 col-md-4 col-xs-4 nowrap "><label>Serial No.</label></div>
 					<div class="col-lg-5 col-md-5 col-xs-5 nowrap "><label>Details</label></div>
 					<div class="col-lg-2 col-md-2 col-xs-2 nowrap "><label>Price</label></div>
 				</div>
-					
+				<div class="row topdetail">
+					&nbsp; 
+				</div>		
 				<%
 				double totalRefund=0;
 				for(int i=0;i<returnItems.length;i++){
@@ -30,12 +32,9 @@ String[] returnRemarks=request.getParameterValues("returnRemarks");
 				    String returnReason=GetterUtil.getString(returnReasons[i]);
 				    String returnRemark=GetterUtil.getString(returnRemarks[i]);
 				%>
-					<div id="item_201" class="row">
-						<div class="row topdetail">
-							<input type="hidden" value="201" name="salesOrderDetailIndex"> 
-						</div>
-					  	<div id="201" class="row detail">
-							<div class="col-lg-4 col-md-4 col-xs-4 nowrap ">
+					<div id="item_<%=i%>" class="row">
+					 		<div class="col-lg-4 col-md-4 col-xs-4 nowrap">
+									<input type="hidden" value="201" name="salesOrderDetailIndex"> 
 									<label class="serialNumberLabel"><%=dispatchOrderDetail.getSerialNumber()%></label>
 									<input type="hidden" name="dispatchItemIndex" value="<%=dispatchOrderDetail.getDispatchOrderDetailIndex()%>"/>	
 									<input type="hidden" name="returnReason" value="<%=returnReason%>"/>
@@ -44,17 +43,12 @@ String[] returnRemarks=request.getParameterValues("returnRemarks");
 							<div class="col-lg-5 col-md-5 col-xs-5 nowrap "><%=dispatchOrderDetail.getInventoryTypeName()%></div>
 							<div class="col-lg-2 col-md-2 col-xs-2 nowrap price"><alepo-core:span currencyFormat="true" ><%=dispatchOrderDetail.getCost()%> </alepo-core:span></div>
 							<div class="col-lg-1 col-md-1 col-xs-1 nowrap">&nbsp;</div>
-						</div>
-						<div class="row detail">
 							<div class="col-lg-4 col-md-4 col-xs-4 nowrap "></div>
 							<div class="col-lg-5 col-md-5 col-xs-5 nowrap "><%=dispatchOrderDetail.getDiscountPercent() %> % Discount</div>
 							<div class="col-lg-2 col-md-2 col-xs-2 nowrap price"><alepo-core:span currencyFormat="true" ><%=dispatchOrderDetail.getDiscountTotal()%></alepo-core:span></div>
-						</div>
-						<div class="row detail">
 							<div class="col-lg-4 col-md-4 col-xs-4 nowrap "></div>
 							<div class="col-lg-5 col-md-5 col-xs-5 nowrap "><%=dispatchOrderDetail.getTaxPercent()%> % Tax</div>
 							<div class="col-lg-2 col-md-2 col-xs-2 nowrap price"><alepo-core:span currencyFormat="true" ><%=dispatchOrderDetail.getTaxTotal()%></alepo-core:span></div>
-						</div>
 				    </div>
 				    
 				<%
@@ -68,7 +62,7 @@ String[] returnRemarks=request.getParameterValues("returnRemarks");
 						<label class="selectpaymentdiv" style="margin-top: 6px;">Total :<alepo-core:span id="carttotal" currencyFormat="true" ><%=totalRefund %></alepo-core:span> </label>
 					</div>
 					<div class="col-lg-8 col-md-8 col-xs-8 nowrap">
-						<button onclick="return processRefund(this);" id="selectpaymentbtn" class="placeorderbtn selectpaymentdiv"><span>Refund</span></button>
+						<button onclick="return processRefund(this);" id="selectpaymentbtn" class="btn btn-primary float-right selectpaymentdiv"><span>Refund</span></button>
 					</div>
 					
 				</div>    

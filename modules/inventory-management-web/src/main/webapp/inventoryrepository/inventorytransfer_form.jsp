@@ -9,6 +9,8 @@
 
 <%
 	Log logger=LogFactoryUtil.getLog("inventorytransfer_form.jsp");
+	String inventoryRepositoryTableIdentifier = request.getParameter("inventoryTableIdentifier");
+	logger.info("inventoryRepositoryTableIdentifier : "+inventoryRepositoryTableIdentifier);
 	Map<String, String[]> result = new HashMap<String, String[]>();
 	int resultCount = 0;
 	String[] deleteItem =null;
@@ -73,7 +75,7 @@
 	request.setAttribute("deleteItem",deleteItem);
 	  
 	PortletURL affListURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	affListURL.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
+	affListURL.setParameter("mvcPath", "/inventoryrepository/transferTo_popup.jsp");
 	affListURL.setParameter("CMD", "transferToList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
 	affListURL.setParameter("affiliateELE", "#alepo-inventorytransfer-fm #affiliateIndex");
@@ -84,10 +86,12 @@
 %>
 <script type="text/javascript">
 	jQuery(document).ready(function() {
+
 		$('#alepo-inventorytransfer-fm').ajaxForm({
 			dataType: 'json',
 			beforeSubmit: function(){
-				$('.response').remove();
+
+				parent.window.jQuery(".response").remove();
 				$(".downloadlink").remove();
 				if($('#alepo-inventorytransfer-fm').valid()){
 					$('#processing').addClass('processing');
@@ -96,101 +100,107 @@
 					}else{
 						$('#processing').removeClass('processing');
 						return false;
-					} 
+					}
 				}
 				return false;
 			},
-		    success:    function(data) {
-		    	if(data.statusCode == 0)
-		    	{
-	    			$('#processing').removeClass('processing');
-	    			var msgString='<span class="response portlet-msg-success"> ';
-	    			console.log('data.additional',data.additional);
-	    			if(data.additional){
-	    				if(data.additional.failedCount){
-	    					var failedCount=parseInt(data.additional.failedCount);
-	    					var successCount=parseInt(data.additional.successCount);
-	    					if(failedCount>0){
-	    						msgString+=successCount+" items transfered successfully , "+failedCount +' items failed to transfer.';
-	    					}else{
-	    						msgString+=data.statusText;
-	    					}
-	    					if(data.additional.logFilePath){
-	    						msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.logFilePath+'\')"> Click here</a>) to see log file';
-	    					}
-	    				}
-	    			}
-	    			if(data.additional && data.additional.pdfFile){
-	    				msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.pdfFile+'\')">Download Stock Transfer Note</a>)';
-	    			}
-	    			msgString+='</span>';
-	    			
-	                $("#alepo-list").before(msgString);
-					oTable.draw(true);
+			success:    function(data) {
+
+				data.statusCode=0;
+				if(data.statusCode == 0)
+				{
+
+					$('#processing').removeClass('processing');
+					var msgString='';
+					console.log('data.additional',data);
+					if(data.additional){
+
+						if(data.additional.failedCount){
+
+							var failedCount=parseInt(data.additional.failedCount);
+							var successCount=parseInt(data.additional.successCount);
+							if(failedCount>0){
+
+								msgString+=successCount+" items transfered successfully , "+failedCount +' items failed to transfer.';
+							}else{
+								msgString+=data.statusText;
+							}
+							if(data.additional.logFilePath){
+								msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.logFilePath+'\')"> Click here</a>) to see log file';
+							}
+						}
+						if(data.additional.pdfFile){
+							msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.pdfFile+'\')">Download Stock Transfer Note</a>)';
+						}
+					}else{
+						msgString+=data.statusText;
+					}
+					parent.showSuccessAlert('#oTableInventory-list', msgString);
+					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
-					$('.response').fadeOut(10000);
+					parent.window.jQuery(".response").fadeOut(10000);
 				}else{
 					$('#processing').removeClass('processing');
-	    			var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
-	    			if(data.additional && data.additional.pdfFile){
-	    				msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.pdfFile+'\')">Download Stock Transfer Note</a>)';
-	    			}
-	    			msgString+='</span>';
-	                $("#alepo-list").before(msgString);
-					oTable.draw(true);
+					var msgString=''+ data.statusText;
+
+					if(data.additional && data.additional.pdfFile){
+						msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.pdfFile+'\')">Download Stock Transfer Note</a>)';
+					}
+					parent.showErrorAlert('#oTableInventory-list', msgString);
+					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
-					$('.response').fadeOut(10000);
+					parent.window.jQuery(".response").fadeOut(10000);
 				}
-		    	$('[name='+'<%=plns%>'+'check]').removeAttr('checked');
-		    	$('#transfer-button').css('display', 'none');
+				$('[name='+'<%=plns%>'+'check]').removeAttr('checked');
+				parent.window.jQuery('#transfer-button').css('display', 'none');
+				parent.window.jQuery('#delete-button').css('display', 'none');
 			},
 			error: function(data)
 			{
-				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
-				msgString+='</span>';
-				$("#alepo-list").before(msgString);
-				oTable.draw(true);
+				parent.showErrorAlert('#oTableInventory-list', data.statusText);
+				parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 				$('.cancel').click();
-				$('.response').fadeOut(10000);
-				$('[name='+'<%=plns%>'+'check]').removeAttr('checked');
+				parent.window.jQuery(".response").fadeOut(10000);
+				parent.window.jQuery('[name='+'check]').removeAttr('checked');
+
 			}
 		});
 		$('.cancel').click(function(){
-		  Liferay.Popup.close(this);
-	  });
-	  $('#affiliateIndex').change(function(){
-		var sourceName='<%=transferFrom%>';
-		var destName=$('#affiliateIndex').val();		
-                if(sourceName==destName){
-			alert("Stock Transfer is not allowed to same affiliate. Please select appropriate affiliate for stock transfer.");
-			$('#affiliateIndex').val('');
-			return false;
-		}		 
-		 validateIsAutoAccept(destName);
-	  });
-	  $('#alepo-inventorytransfer-fm').validate({
-		rules:
-			{
-				noteNo:{digits: true}
-			}
+			Liferay.Popup.close(this);
 		});
-			$('.transfer').css('display','none');
-			$('.transfer').attr("disabled", "disabled");
-	});	
+		$('#affiliateIndex').change(function(){
+			var sourceName='<%=transferFrom%>';
+			var destName=$('#affiliateIndex').val();
+			if(sourceName==destName){
+				alert("Stock Transfer is not allowed to same affiliate. Please select appropriate affiliate for stock transfer.");
+				$('#affiliateIndex').val('');
+				return false;
+			}
+			validateIsAutoAccept(destName);
+		});
+		$('#alepo-inventorytransfer-fm').validate({
+			rules:
+					{
+						noteNo:{digits: true}
+					}
+		});
+		$('.transfer').css('display','none');
+		$('.transfer').prop("disabled", "disabled");
+	});
 	function modifyParent()
 	{
 		if($('#toverride').is(":checked"))
 		{
 			$('.transfer').css('display','block');
-			$('.transfer').attr("disabled", "");
+			$('.transfer').prop("disabled", "");
 		}
 		else
 		{
 			$('.transfer').css('display','none');
-			$('.transfer').attr("disabled", "disabled");
+			$('.transfer').prop("disabled", "disabled");
 		}
 	}
-	
+
 	function validateIsAutoAccept(transferTo)
 	{		
 		var serviceProviderName = '<%=operatorAdmin%>';	
@@ -204,45 +214,40 @@
 		
 </script>
 <style>
-.floatRight{
-	float:right;
-}
 .align-top{
 	vertical-align:top;
 }
 </style>
- 
+
 
 <div class="card">
-<form id="alepo-inventorytransfer-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-	<liferay-ui:error exception="<%= AlepoRollBackException.class %>" message="policynotdefined" />
-	<h4 class="alepo-card-header generic-text-color">
-	<div class="alepo-card-body">
-		<div class="taglib-search-iterator row px-4">
-			<alepo-core:div dependson="tranferInventoryItem" class="col-md-6 pb-2">
-				<alepo-core:div  colspan="2" class="row">
-					<label class="floatRight"><alepo-core:message key="TRANSFER_TO"></alepo-core:message><font color="red">*</font></label></label>
+	<form id="alepo-inventorytransfer-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+		<liferay-ui:error exception="<%= AlepoRollBackException.class %>" message="policynotdefined" />
+
+		<div class="alepo-card-body">
+			<div class="taglib-search-iterator row px-4">
+				<alepo-core:div dependson="tranferInventoryItem" class="col-md-6 pb-2">
+					<alepo-core:div class="row">
+						<label class="float-right"><alepo-core:message key="TRANSFER_TO"></alepo-core:message><font color="red">*</font></label></label>
+					</alepo-core:div>
+					<alepo-core:div colspan="2" class="row">
+						<alepo-core:input name="transferTo" readonly="readonly" class="required width80"  id="affiliateIndex"></alepo-core:input>
+						<button id="affiliate-assign-search" class=" btn btn-outline-primary mt-1"  value="&nbsp;" type="button" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700,600,'affiliateListPopup');"><i class="fa-solid fa-magnifying-glass" ></i></button>
+					</alepo-core:div>
 				</alepo-core:div>
-				<alepo-core:div colspan="2" class="row">
-					<alepo-core:input name="transferTo" readonly="readonly" class="required" id="affiliateIndex">						
-					</alepo-core:input>
-					<input id="affiliate-assign-search" class="search-button" type="button" value="&nbsp;"
-					onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>');">
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div  class="row">
+						<label class="float-right"><alepo-core:message key="TRANSFER_TYPE"/><font color="red">*</font></label>
+					</alepo-core:div>
+					<alepo-core:div  class="row">
+						<alepo-core:select name="transferType" id="transferType">
+							<option value="">--None--</option>
+							<c:forEach items="${StockTransferType}" var="transferType">
+								<option value="${transferType.key}" >${transferType.value}</option>
+							</c:forEach>
+						</alepo-core:select>
+					</alepo-core:div>
 				</alepo-core:div>
-			</alepo-core:div>
-			<alepo-core:div class="col-md-6 pb-2">
-				<alepo-core:div colspan="2" class="row">
-					<label class="floatRight"><alepo-core:message key="TRANSFER_TYPE"/><font color="red">*</font></label>
-				</alepo-core:div>
-				<alepo-core:div colspan="2" class="row">
-					<alepo-core:select name="transferType" id="transferType">
-						<option value="">--None--</option>
-						<c:forEach items="${StockTransferType}" var="transferType">
-						<option value="${transferType.key}" >${transferType.value}</option>
-						</c:forEach>
-					</alepo-core:select>
-				</alepo-core:div>
-			</alepo-core:div>			
 				<alepo-core:div style="display:none;" class="col-md-6 pb-2">
 					<alepo-core:div class="row">
 						<label><alepo-core:message key="ISSUED_BY"/></label>
@@ -251,74 +256,66 @@
 						<input id="issuedBy" type="text" name="<portlet:namespace/>issuedBy" value='${issuedBy}'/>
 					</alepo-core:div>
 				</alepo-core:div>
-				
-				<alepo-core:div class="col-md-6 pb-2">
-					<div colspan="6"><hr/></div>
+
+
+				<alepo-core:div dependson="transferoption" class="col-md-12 px-0 pb-2">
+				    <fieldset>
+				        <legend><label><alepo-core:message key="TRANSFER_OPTION"/></label></legend>
+					<alepo-core:div  class="row">
+						<div class="taglib-search-iterator row px-4 pb-2 justify-content-around">
+
+							<alepo-core:div class="row">
+								<%if(isShowable("WaiveAllCharges")){%>
+								<input type="radio" name="<portlet:namespace/>modeType" id="twaive"  class="required" checked="checked"  value="waivecharge" onchange="javascript:modifyParent();"/>
+								<label class="align-top px-2"><alepo-core:message key="TRANSFER_WAIVE"  /></label>
+								<%}%>
+							</alepo-core:div>
+
+
+
+							<alepo-core:div class="row">
+								<%if(isShowable("NoOverrideCharges")){%>
+								<input type="radio" name="<portlet:namespace/>modeType" id="tnooverride"  class="required" value="nooverride" onchange="javascript:modifyParent();" />
+								<label class="align-top px-2"><alepo-core:message key="TRANSFER_NOOVERRIDE"  /></label>
+								<%}%>
+							</alepo-core:div>
+
+
+
+							<alepo-core:div class="row">
+								<%if(isShowable("OverrideCharges")){%>
+								<input type="radio" name="<portlet:namespace/>modeType" id="toverride"  class="required" value="override" onchange="javascript:modifyParent();"/>
+								<label class="align-top px-2" ><alepo-core:message key="TRANSFER_OVERRIDE"  /></label>
+								<%}%>
+							</alepo-core:div>
+
+
+						</div>
+					</alepo-core:div>
+                 </fieldset>
 				</alepo-core:div>
-				
-				
-		<alepo-core:div dependson="transferoption" class="col-md-6 pb-2">
-				<alepo-core:div class="row">
-					<label><alepo-core:message key="TRANSFER_OPTION"/></label>
-				</alepo-core:div>
-				<alepo-core:div colspan="2" class="row">
-				<div class="taglib-search-iterator row px-4">
-					<alepo-core:div class="col-md-6 pb-2">
-					<alepo-core:div class="row">
-					<%if(isShowable("WaiveAllCharges")){%>
-					<input type="radio" name="<portlet:namespace/>modeType" id="twaive"  class="required" checked="checked"  value="waivecharge" onchange="javascript:modifyParent();"/>
-					<label class="align-top"><alepo-core:message key="TRANSFER_WAIVE"  /></label>
-					<%}%>
+
+				<alepo-core:div dependson="comment" class="col-md-12 pb-2">
+					<alepo-core:div  class="row">
+						<label class="float-right" ><alepo-core:message key="COMMENT" dependson="comment"/></label>
 					</alepo-core:div>
-					
-					<alepo-core:div class="row">	</alepo-core:div>
-					
-					<alepo-core:div class="row">
-						<%if(isShowable("NoOverrideCharges")){%>
-						<input type="radio" name="<portlet:namespace/>modeType" id="tnooverride"  class="required" value="nooverride" onchange="javascript:modifyParent();" />
-						<label class="align-top"><alepo-core:message key="TRANSFER_NOOVERRIDE"  /></label>
-						<%}%>
-					</alepo-core:div>
-					
-					<alepo-core:div class="row"></alepo-core:div>
-					
-					<alepo-core:div class="row">
-						<%if(isShowable("OverrideCharges")){%>
-						<input type="radio" name="<portlet:namespace/>modeType" id="toverride"  class="required" value="override" onchange="javascript:modifyParent();"/>
-						<label class="align-top" ><alepo-core:message key="TRANSFER_OVERRIDE"  /></label>
-						<%}%>
-					</alepo-core:div>
-					
-					</alepo-core:div>
-					</div>
-				  </alepo-core:div>	
-				  
-			</alepo-core:div>
-				
-				<alepo-core:div dependson="comment" class="col-md-6 pb-2">
-					<alepo-core:div colspan="2" class="row">
-						<label class="floatRight" ><alepo-core:message key="COMMENT" dependson="comment"/></label>
-					</alepo-core:div>
-					<alepo-core:div colspan="2" class="row">	
+					<alepo-core:div  class="row">
 						<textarea id="comment" name="<portlet:namespace/>comment" class="required" maxchars="1024" size="300"/></textarea>
 					</alepo-core:div>
 				</alepo-core:div>
-		</div>
-		
-		 <%@ include file="inventoryTypeWiseCost.jsp"%>
+			</div>
+
+			<%@ include file="inventoryTypeWiseCost.jsp"%>
 			<span id="processing">&nbsp;</span>
-			<hr/>
-			<br/>
 			<div class="actions alepo-card-footer p-3 mx-2">
 				<input id="save-button" type="submit" value="<liferay-ui:message key="SAVE" />">
-				<input id="cancel-button" type="button" class="cancel"value="<liferay-ui:message key="CANCEL" />" />
+				<input id="cancel-button" type="button" class="cancel" value="<liferay-ui:message key="CANCEL" />" />
 			</div>
-	</div>
-	</h4>
-	
-	<input type="hidden" value ="${transferFrom}" name="transferFrom" />
-	<c:forEach items="${deleteItem}" var="item">
-		<input type="hidden" value ="${item}" name="inventoryIndex" />
-	</c:forEach>
-</form>
+		</div>
+
+		<input type="hidden" value ="${transferFrom}" name="transferFrom" />
+		<c:forEach items="${deleteItem}" var="item">
+			<input type="hidden" value ="${item}" name="inventoryIndex" />
+		</c:forEach>
+	</form>
 </div>
