@@ -97,7 +97,7 @@
 		var num=parseFloat(row['UnpaidAmount']).toFixed(4);
 		return '<%=systemCurrencySymbol%>'+num;
 	</fnrender>
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 		var textboxHtml = '<input type="text" size="10" name="allocatedAmount" style="background:#DEDEDE;" class="allocatedAmount" readonly="readonly">';
         return '<%=systemCurrencySymbol%>'+textboxHtml;
 	</fnrender>	
