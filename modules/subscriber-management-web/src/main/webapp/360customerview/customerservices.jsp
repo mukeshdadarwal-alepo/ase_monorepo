@@ -168,7 +168,6 @@
 		$.ajax({
 		   url: '<%=serviceListURL%>&subscriptionType='+encodeURIComponent(subscriptionType),
 		   success: function(data){
-				console.log("data",data);
 			   $('#subscriberdservice').html(data);
 		   },
 		   error: function(data){
@@ -185,7 +184,6 @@
 		$.ajax({
 		   url: '<%=serviceListURL%>&identifierIndex='+encodeURIComponent(identifierIndex)+'&subscriptionType='+encodeURIComponent(subscriptionType),
 		   success: function(data){
-				console.log("data",data);
 			   $('#subscriberdservice').html(data);
 		   },
 		   error: function(data){
@@ -202,7 +200,6 @@
 		$.ajax({
 			   url: '<%=serviceListURL%>',
 			   success: function(data){
-					console.log("data",data);
 				   $('#subscriberdservice').html(data);
 			   },
 			   error: function(data){
@@ -289,8 +286,7 @@
 		$('.toggle-text').html('Show Tabular View');
 	});
 
-	jQuery(document).ready(function() { 
-		console.log('identifierMap',"<%=identifierMap%>");		
+	jQuery(document).ready(function() {	
 		jQuery("#accordion").accordion( {
 		header : 'h5',
 		autoHeight : false

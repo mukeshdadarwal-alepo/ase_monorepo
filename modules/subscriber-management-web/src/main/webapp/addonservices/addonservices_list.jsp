@@ -40,8 +40,7 @@
 	{
 		var url='<%=purchaseURL.toString()%>';
 		url = url.replace("_SERVICENAME_",encodeURIComponent(serviceName));
-		url = url.replace("_SERVICEOPTIONNAME_",encodeURIComponent(serviceOptionName));		
-		console.log('url:',url);
+		url = url.replace("_SERVICEOPTIONNAME_",encodeURIComponent(serviceOptionName));
 		modalPopup('<liferay-ui:message key="Purchase Services" />',url,"","");
 		return url;
 	}

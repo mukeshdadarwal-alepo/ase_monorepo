@@ -137,7 +137,6 @@
 		url=url.replace("serviceName",encodeURIComponent(serviceName));
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		console.log("addParamToUpdateLink : ",url);
 		modalPopup('Update Services',url,"500","400");
 		return url;
 	}
@@ -148,7 +147,6 @@
 		url=url.replace("serviceName",encodeURIComponent(serviceName));
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		console.log("addParamToCancelLinkurl : ",url);
 		modalPopup('Cancel Services',url,"500","400");
 		return url;
 	}
@@ -156,7 +154,6 @@
 	function blockUnblockService(id,cmd,serviceName,serviceOptionName,serviceOptionIndex)
 	{
 		var url='<%=blockServiceURL%>';
-		console.log("blockUnblockServiceurl : ",url);
 		url=url.replace("SERVICETRANSACTION_INDEX",id);
 		url=url.replace("serviceName",encodeURIComponent(serviceName));
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
