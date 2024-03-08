@@ -23,7 +23,7 @@ import javax.portlet.ActionRequest;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class RateReferenceTableImportHelper is used to import the rate reference table
  * into the database.

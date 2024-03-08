@@ -40,7 +40,7 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class RateReferenceTableAction is used to process the action request on rate
  * reference table and display the response accordingly.

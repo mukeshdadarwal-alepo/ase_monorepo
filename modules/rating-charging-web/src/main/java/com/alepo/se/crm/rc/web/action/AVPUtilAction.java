@@ -35,7 +35,7 @@ import javax.portlet.PortletException;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class AVPUtilAction is used to manage the key value pair of PCRF.
  */
