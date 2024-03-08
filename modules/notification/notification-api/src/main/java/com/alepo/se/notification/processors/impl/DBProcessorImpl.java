@@ -227,7 +227,7 @@ public final class DBProcessorImpl implements DBProcessor
         if (StringUtils.isNotBlank(userIndex))
         {
             Object objectByColumnFilter = DynamicQueryHelper.getObjectByColumnFilter("userIndex", GetterUtil.getLong(userIndex),
-                    Class.forName("com.alepo.product.ase.model.SubscriberDetail"));
+                    Class.forName("com.alepo.se.crm.subscriber.model.SubscriberDetail"));
             Object value = UIHelper.getValue(objectByColumnFilter, "language");
             if (value != null)
             {
