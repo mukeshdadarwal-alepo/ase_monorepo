@@ -24,7 +24,7 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class AddUpdateServiceBanksAndTags allows to create, add and/or update the service
  * banks and tags.

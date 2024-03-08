@@ -14,7 +14,7 @@ import java.util.Calendar;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class PlanWeekDayFilterProcessor extends a request processor to filter the plans
  * based on weekdays.
