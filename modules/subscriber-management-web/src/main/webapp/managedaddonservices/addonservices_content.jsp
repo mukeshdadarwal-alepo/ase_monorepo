@@ -189,7 +189,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 120px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %>' >
 													</td>
 													<td> 
-													<button type="button" class="btn btn-outline-primary"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass"></i></button>
+													<button type="button" class="btn btn-outline-primary"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass"></i></button>
 													</td></tr></table>
 												<%}else{%>								
 													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 230px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" class='<%=keyValueMap.get("validation").replaceAll(","," ") %> my-2' optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'> 
@@ -259,7 +259,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 			
 			String pCUGName = "cug_WAR_ratingcharging";			
 			long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,pCUGName);
-			PortletURL cugListURL = PortletURLFactoryUtil.create(request, pCUGName, plidValCug , PortletRequest.RENDER_PHASE);
+			PortletURL cugListURL = PortletURLFactoryUtil.create(request, pCUGName, plidCUGVal , PortletRequest.RENDER_PHASE);
 			cugListURL.setWindowState(LiferayWindowState.POP_UP);
 			cugListURL.setParameter("mvcPath", "/cug/cug_list.jsp");
 			cugListURL.setParameter("showAddButton","false");

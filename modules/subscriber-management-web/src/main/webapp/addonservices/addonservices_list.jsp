@@ -9,17 +9,17 @@
     {
          userId=SubscriberLocalServiceUtil.getSubscriber( Long.valueOf(subscriberIndex)).getSubscriberId();
          logger.info("UserId : "+ userId);
-    }
-    String strutsPath = "/ase/addonservices_action";
-
-    
+    }    
     actionURL.setParameter("CMD", "delete");
     actionURL.setParameter("ENTITY",Services.class.getName());
 
-    PortletURL purchaseURL=PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    purchaseURL.setParameter("mvcPath", strutsPath);
+	String inv="customerview_WAR_subscribermanagement";
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, inv);
+	PortletURL purchaseURL = PortletURLFactoryUtil.create(request, inv, plidVal, PortletRequest.RENDER_PHASE); 
+    purchaseURL.setParameter("mvcPath", "/addonservices/addonservices_form.jsp");
     purchaseURL.setParameter("CMD", "purchaseService");
     purchaseURL.setParameter("subscriberIndex",subscriberIndex);
+	purchaseURL.setWindowState(LiferayWindowState.POP_UP);
     purchaseURL.setParameter("subscriberId",userId);
     purchaseURL.setParameter("serviceName","_SERVICENAME_");
     purchaseURL.setParameter("serviceOptionName","_SERVICEOPTIONNAME_");
@@ -38,10 +38,10 @@
 
 	function addParamToURL(serviceName,serviceOptionName)
 	{
-		var url='<%=purchaseURL%>';
+		var url='<%=purchaseURL.toString()%>';
 		url = url.replace("_SERVICENAME_",encodeURIComponent(serviceName));
-		url = url.replace("_SERVICEOPTIONNAME_",encodeURIComponent(serviceOptionName));		
-		modalPopup('Purchase Services',url,"","");
+		url = url.replace("_SERVICEOPTIONNAME_",encodeURIComponent(serviceOptionName));
+		modalPopup('<liferay-ui:message key="Purchase Services" />',url,"","");
 		return url;
 	}
 </script>
@@ -67,16 +67,17 @@
 	pushVariables="<%=pushVariables%>"
 	entityClass="<%=Services.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>" 
 	addMvcPath=""
 	updateMvcPath="" 
 	hidddenColumnsIndex="0,2,4,6,8" addVisible="false" deleteVisible="false">
 	<fnrender columnIndex="8">
-		return  ((row['ServiceOptionDisplayName']==1) ? "Yes" :"No");
+		return  ((row['purchaseCount']==1) ? "Yes" :"No"); 
 	</fnrender>
 	<fnrender columnIndex="9"> 
 		var actionString = "";       	
 		<%if(currentState != SubscriberState.FINALIZED){%>
-			actionString = "<a href='#' onclick=\"addParamToURL('"+row['ServiceName']+"','"+row['ServiceOptionName']+"');\">Purchase</a>";
+			actionString = "<a onclick=\"addParamToURL('"+row['ServiceName']+"','"+row['ServiceOptionName']+"');\"><liferay-ui:message key="PURCHASE" /></a>";
 		<%}%>
 		return actionString;
     </fnrender>	
