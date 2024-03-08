@@ -111,7 +111,6 @@ public class XOR_Algo extends EncoderAlgo
         }
         catch (UnsupportedEncodingException e)
         {
-            // TODO Auto-generated catch block
             return null;
         }
     }

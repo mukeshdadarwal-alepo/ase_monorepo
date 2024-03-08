@@ -455,12 +455,10 @@ public abstract class AjaxProcessor
         }
         catch (IllegalAccessException e)
         {
-            // TODO Auto-generated catch block
             logger.debug(e);
         }
         catch (InvocationTargetException e)
         {
-            // TODO Auto-generated catch block
             logger.debug(e);
         }
         return null;

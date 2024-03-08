@@ -91,7 +91,7 @@ public class DelegateProcessorClassFinder
                     }
                     catch (ClassNotFoundException e)
                     {
-                        e.printStackTrace();
+                        _logger.error("Error occurred: "+e.getMessage());
                     }
                 }
                 //
