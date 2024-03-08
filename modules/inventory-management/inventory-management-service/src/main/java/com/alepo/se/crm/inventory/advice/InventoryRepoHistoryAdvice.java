@@ -328,8 +328,7 @@ public class InventoryRepoHistoryAdvice
         }
         catch (Exception e)
         {
-            e.printStackTrace();
-            logger.error("Exception e" + e);
+            logger.error("Error in writing inventory repo history: " + e);
         }
     }
 

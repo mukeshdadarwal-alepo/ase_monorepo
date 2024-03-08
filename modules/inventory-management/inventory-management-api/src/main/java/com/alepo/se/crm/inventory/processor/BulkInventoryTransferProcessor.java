@@ -259,13 +259,11 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         catch (AlepoCustomException ex)
         {
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
             response.setStatus(ex);
         }
         catch (SystemException e)
         {
             logger_.error(e.getMessage());
-            logger_.debug(e);
             response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_FAILED_TO_TRANSFER_INVENTORY, "ALL");
         }
         catch (PortalException e)
@@ -274,8 +272,7 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         }
         catch (Exception e)
         {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
+            logger_.warn("Error occurred in transferring inventory in bulk: "+e.getMessage());
         }
         return response;
     }
