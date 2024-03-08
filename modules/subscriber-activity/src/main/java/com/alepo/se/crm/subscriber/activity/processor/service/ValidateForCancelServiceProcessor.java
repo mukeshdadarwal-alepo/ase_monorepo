@@ -16,7 +16,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ValidateForCancelServiceProcessor is used to validate and cancel the existing service option under the same service for a subscriber.
  */

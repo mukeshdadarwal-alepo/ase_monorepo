@@ -29,7 +29,7 @@ import java.util.concurrent.ThreadFactory;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ReauthorizeOnlineSession is used to reauthorize subscribers online sessions.
  */

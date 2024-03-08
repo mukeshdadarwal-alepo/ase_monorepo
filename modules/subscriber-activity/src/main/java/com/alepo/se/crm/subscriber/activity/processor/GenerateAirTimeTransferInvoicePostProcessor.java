@@ -14,7 +14,7 @@ import com.liferay.portal.kernel.json.JSONObject;
 import java.io.File;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class GenerateAirTimeTransferInvoicePostProcessor is used to generate the airtime
  * transfer invoice when an wallet is transferred from one place to another.

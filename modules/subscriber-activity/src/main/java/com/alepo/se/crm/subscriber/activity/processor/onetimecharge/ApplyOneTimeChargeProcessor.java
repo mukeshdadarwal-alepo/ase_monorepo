@@ -24,7 +24,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class OneTimeChargeProcessor apply the One time charge on the subscriber
  */

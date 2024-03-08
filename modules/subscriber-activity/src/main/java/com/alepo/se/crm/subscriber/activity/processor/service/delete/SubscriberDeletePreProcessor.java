@@ -18,7 +18,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class SubscriberDeletePreProcessor extends an request processor class to validate and cancel the services of a subscriber.
  */

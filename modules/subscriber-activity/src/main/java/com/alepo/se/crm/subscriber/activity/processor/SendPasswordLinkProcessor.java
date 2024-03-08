@@ -15,7 +15,7 @@ import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ApproveSubscriberProcessor is used to approve a new subscriber.
  */

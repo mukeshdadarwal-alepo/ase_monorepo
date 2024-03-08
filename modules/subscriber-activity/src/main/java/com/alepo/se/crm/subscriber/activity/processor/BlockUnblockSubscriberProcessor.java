@@ -19,7 +19,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class BlockUnblockSubscriberProcessor is used to block and/or unblock the
  * subscriber's account.

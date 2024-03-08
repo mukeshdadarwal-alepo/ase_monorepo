@@ -7,7 +7,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class RefillAccountByVoucherProcessor is used to refill the subscriber's account by using vouchers.
  */

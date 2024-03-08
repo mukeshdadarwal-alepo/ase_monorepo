@@ -1,7 +1,11 @@
 package com.alepo.se.crm.subscriber.activity.processor.dunning;
 
 import com.alepo.se.crm.subscriber.model.Subscriber;
+
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.pojo.Subsystem;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -13,6 +17,8 @@ import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 
+import org.apache.log4j.MDC;
+
 
 public class ChildDunningThread extends Thread
 {
@@ -21,18 +27,28 @@ public class ChildDunningThread extends Thread
     DelegateContext ctx;
     Subscriber parentSubscriber;
     String transactionId;
+    //
+    private UserThreadObject userThreadObject;
 
-    public ChildDunningThread(Subscriber parentSubscriber, DelegateContext ctx, String transactionId)
+
+    public ChildDunningThread(Subscriber parentSubscriber, DelegateContext ctx, String transactionId, UserThreadObject userThreadObject)
     {
         this.ctx = ctx;
         this.parentSubscriber = parentSubscriber;
         this.transactionId = transactionId;
+        this.userThreadObject = userThreadObject;
     }
 
 
     @Override
     public void run()
     {
+        MDC.put("subscriberIndex", parentSubscriber.getSubscriberIndex());
+        MDC.put("subscriberId", parentSubscriber.getSubscriberId());
+        MDC.put("RequestId", transactionId);
+        MDC.put("instanceId", Subsystem.INSTANCE_ID);
+        UserObjectThreadLocal.setObject(this.userThreadObject);
+        //
         String operationType = String.valueOf(ctx.getStringValue("operationType"));
         String operationName = String.valueOf(ctx.getStringValue("operationType"));
         String action = String.valueOf(ctx.getStringValue("action"));
@@ -61,7 +77,8 @@ public class ChildDunningThread extends Thread
                 }
                 logger.debug("2 maxCount " + maxCount + " endIndex :" + endIndex);
                 subSetOfChilds = this.getSubSetOfChilds(fetchChlidSubscribersList, i, endIndex);
-                executor.execute(new ChildDunningBatchThread(subSetOfChilds, operationName, operationType, action, this.transactionId));
+                executor.execute(
+                        new ChildDunningBatchThread(subSetOfChilds, operationName, operationType, action, this.transactionId, this.userThreadObject));
             }
             catch (RuntimeException e)
             {
@@ -81,6 +98,7 @@ public class ChildDunningThread extends Thread
     {
 
         private final AtomicInteger integer = new AtomicInteger(1);
+
 
         public ChildDunningThreadFactory()
         {

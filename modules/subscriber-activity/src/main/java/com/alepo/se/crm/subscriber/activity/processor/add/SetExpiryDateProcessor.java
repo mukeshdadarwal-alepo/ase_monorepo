@@ -21,7 +21,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.Date;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * Processor perform add subscriber and subscriber details.
  * 

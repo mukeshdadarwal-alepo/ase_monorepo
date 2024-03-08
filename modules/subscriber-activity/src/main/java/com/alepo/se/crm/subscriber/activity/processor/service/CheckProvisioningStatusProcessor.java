@@ -19,7 +19,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class CheckProvisioningStatusProcessor allows to check the provisioning status for a subscriber.
  */

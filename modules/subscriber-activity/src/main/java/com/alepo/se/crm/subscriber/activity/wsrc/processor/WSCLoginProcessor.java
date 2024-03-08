@@ -10,7 +10,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class WSCLoginProcessor extends a request processor class to perform the WSC login operation. 
  */

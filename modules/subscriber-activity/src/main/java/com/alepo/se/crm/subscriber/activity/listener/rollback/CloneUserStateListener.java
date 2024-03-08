@@ -19,7 +19,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class CloneUserStateListener receives clone user state events. The class that is
  * interested in processing a clone user state event implements this interface and the

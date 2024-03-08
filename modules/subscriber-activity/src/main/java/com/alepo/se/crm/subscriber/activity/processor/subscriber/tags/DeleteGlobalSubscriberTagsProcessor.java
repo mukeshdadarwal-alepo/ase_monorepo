@@ -20,7 +20,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class DeleteGlobalSubscriberTagsProcessor is used to delete global subscriber tags
  * and update the subscriber tag information.

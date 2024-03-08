@@ -9,7 +9,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.Set;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ConfigurationLoader is used to initialize and load the state machine configurations.
  */

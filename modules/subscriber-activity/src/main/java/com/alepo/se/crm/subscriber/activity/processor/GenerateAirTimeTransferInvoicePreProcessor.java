@@ -20,7 +20,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.io.File;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class GenerateAirTimeTransferInvoicePreProcessor reads data from the request
  * processor and generates airtime transfer invoice.

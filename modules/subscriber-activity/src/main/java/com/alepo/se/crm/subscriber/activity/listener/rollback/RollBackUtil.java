@@ -43,7 +43,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class RollBackUtil rolls back the service transaction, bank, inventory, and
  * subscriber bank log operations.

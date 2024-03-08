@@ -22,7 +22,7 @@ import java.util.stream.Stream;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class UpdateSubscriberProcessor is used to update the subscriber information.
  */

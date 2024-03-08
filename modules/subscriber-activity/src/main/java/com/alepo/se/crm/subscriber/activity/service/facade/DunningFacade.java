@@ -86,16 +86,18 @@ public class DunningFacade
                         GetterUtil.getString(String.valueOf(ctx.getValue("action"))));
                 if (type.equalsIgnoreCase("RemoveDunning"))
                 {
-                	// SER-4867:On performing post amount credit operation of the
+                    // SER-4867:On performing post amount credit operation of the
                     // entire due amount on a customer, the customer is moved out of
                     // Dunning but account status remains 'DUNNING' on customer 360
-                    // page 
-                	// so don't activate subscriber when revokeSuspention pipeline operation
-                	// and for other operation like revokeAllSuspention and removeDunning activate subscriber 
+                    // page
+                    // so don't activate subscriber when revokeSuspention pipeline
+                    // operation
+                    // and for other operation like revokeAllSuspention and removeDunning
+                    // activate subscriber
                     if (!ctx.getOperationCode().equalsIgnoreCase("revokeSuspention"))
                     {
-                    	subscriber.unsuspendSubscriber();
-                    }        
+                        subscriber.unsuspendSubscriber();
+                    }
                 }
                 if (ctx.getOperationCode().equalsIgnoreCase("removeDunning"))
                 {
@@ -112,14 +114,14 @@ public class DunningFacade
             }
             else if (type.equalsIgnoreCase("serviceDeactivation"))
             {
-            	StringJoiner serviceName = new StringJoiner(",");
+                StringJoiner serviceName = new StringJoiner(",");
                 StringJoiner serviceOptionName = new StringJoiner(",");
-                long serviceTransactionIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("serviceTransactionIndex")),0);
-            	if(serviceTransactionIndex != 0) 
-            	{
-        			ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
-            		String dunningAction= GetterUtil.getString(String.valueOf(ctx.getValue("action")));
-        			if (dunningAction.equalsIgnoreCase("Incoming Barred"))
+                long serviceTransactionIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("serviceTransactionIndex")), 0);
+                if (serviceTransactionIndex != 0)
+                {
+                    ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+                    String dunningAction = GetterUtil.getString(String.valueOf(ctx.getValue("action")));
+                    if (dunningAction.equalsIgnoreCase("Incoming Barred"))
                     {
                         serviceTransaction.setInputData20("IncomingBarred");
                         logger.debug("serviceTransactionIndex: " + serviceTransaction.getServiceTransactionIndex());
@@ -135,26 +137,26 @@ public class DunningFacade
                     }
                     else
                     {
-                    	ServicesTransactionsLocalServiceUtil.suspendService(serviceTransaction, ctx.getDateStamp());
+                        ServicesTransactionsLocalServiceUtil.suspendService(serviceTransaction, ctx.getDateStamp());
                     }
-        			long ServiceIndex = serviceTransaction.getServiceIndex();
-                    Services services = null; // TODO : Create method " Services.getServices(ServiceIndex);
+                    long ServiceIndex = serviceTransaction.getServiceIndex();
+                    Services services = ServicesLocalServiceUtil.getServices(ServiceIndex);
                     serviceName.add(String.valueOf(services.getServiceName()));
                     long ServiceOptionIndex = serviceTransaction.getServiceOptionIndex();
                     ServiceOptions ServiceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(ServiceOptionIndex);
                     serviceOptionName.add(String.valueOf(ServiceOptions.getServiceOptionName()));
-            	}
-            	else 
-            	{
-            		ServicesTransactionsLocalServiceUtil.suspendSubscriberActionServices(subscriber,
-                            GetterUtil.getString(String.valueOf(ctx.getValue("action"))), ctx.getDateStamp(),serviceName,serviceOptionName);
-            	}
-            	ctx.setValue("serviceName", String.valueOf(serviceName));
+                }
+                else
+                {
+                    ServicesTransactionsLocalServiceUtil.suspendSubscriberActionServices(subscriber,
+                            GetterUtil.getString(String.valueOf(ctx.getValue("action"))), ctx.getDateStamp(), serviceName, serviceOptionName);
+                }
+                ctx.setValue("serviceName", String.valueOf(serviceName));
                 ctx.setValue("serviceOptionName", String.valueOf(serviceOptionName));
             }
             else
             {
-                dunningActions(subscriber, null, type, null, ctx.getDateStamp(),0,ctx);
+                dunningActions(subscriber, null, type, null, ctx.getDateStamp(), 0, ctx);
             }
         }
         else
@@ -166,7 +168,7 @@ public class DunningFacade
                 {
                     String action = GetterUtil.getString(String.valueOf(ctx.getValue("action")));
                     String subscriptionTag = GetterUtil.getString(String.valueOf(ctx.getValue("subscriptionTag")));
-                    dunningActions(subscriber, subscriptionTag, type, action, ctx.getDateStamp(),0,ctx);
+                    dunningActions(subscriber, subscriptionTag, type, action, ctx.getDateStamp(), 0, ctx);
                 }
                 else
                 {
@@ -179,8 +181,8 @@ public class DunningFacade
                 {
                     String action = GetterUtil.getString(String.valueOf(ctx.getValue("action")));
                     String subscriptionTag = GetterUtil.getString(String.valueOf(ctx.getValue("subscriptionTag")));
-                    long serviceTransactionIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("serviceTransactionIndex")),0);
-                    dunningActions(subscriber, subscriptionTag, type, action, ctx.getDateStamp(),serviceTransactionIndex,ctx);
+                    long serviceTransactionIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("serviceTransactionIndex")), 0);
+                    dunningActions(subscriber, subscriptionTag, type, action, ctx.getDateStamp(), serviceTransactionIndex, ctx);
                 }
                 else
                 {
@@ -198,8 +200,8 @@ public class DunningFacade
      * @throws SystemException
      * @throws PortalException
      */
-    public void dunningActions(Subscriber subscriber, String SubscriptionType, String type, String dunningAction, Date currentDate,long serviceTransactionIndex,DelegateContext ctx)
-            throws SystemException, PortalException, AlepoRollBackException
+    public void dunningActions(Subscriber subscriber, String SubscriptionType, String type, String dunningAction, Date currentDate,
+            long serviceTransactionIndex, DelegateContext ctx) throws SystemException, PortalException, AlepoRollBackException
     {
         if (type.equalsIgnoreCase("dunning") && subscriber.getAccountStatus() != SubscriberState.BLOCKED.getIntValue()
                 && subscriber.getAccountStatus() != SubscriberState.FREEZE.getIntValue())
@@ -209,13 +211,13 @@ public class DunningFacade
         }
         else
         {
-        	StringJoiner serviceName = new StringJoiner(",");
+            StringJoiner serviceName = new StringJoiner(",");
             StringJoiner serviceOptionName = new StringJoiner(",");
-        	if(serviceTransactionIndex != 0) 
-        	{
-        		if (type.equalsIgnoreCase("serviceDeactivation"))
+            if (serviceTransactionIndex != 0)
+            {
+                if (type.equalsIgnoreCase("serviceDeactivation"))
                 {
-        			ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
+                    ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
                     if (serviceTransaction.getState() != ServiceState.SUSPENDED.getIntValue())
                     {
                         if (dunningAction.equalsIgnoreCase("Incoming Barred"))
@@ -248,10 +250,10 @@ public class DunningFacade
                         logger.debug("service is already suspended :" + serviceTransaction.getServiceTransactionIndex());
                     }
                 }
-        	}
-        	else 
-        	{
-        		List<ServicesTransactions> serviceTransactions = ServicesTransactionsLocalServiceUtil
+            }
+            else
+            {
+                List<ServicesTransactions> serviceTransactions = ServicesTransactionsLocalServiceUtil
                         .getSubscriberNonCancelServices(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
                 for (ServicesTransactions serviceTransaction : serviceTransactions)
                 {
@@ -279,7 +281,7 @@ public class DunningFacade
                             else if (dunningAction.equalsIgnoreCase("Service Suspension"))
                             {
                                 serviceTransaction.setInputData20("");
-                                serviceTransaction.setInputData21("");                            
+                                serviceTransaction.setInputData21("");
                                 ServicesTransactionsLocalServiceUtil.unSuspendService(serviceTransaction);
                             }
                         }
@@ -319,9 +321,9 @@ public class DunningFacade
                         }
                     }
                 }
-        	}
-             ctx.setValue("serviceName", String.valueOf(serviceName));
-             ctx.setValue("serviceOptionName", String.valueOf(serviceOptionName));
+            }
+            ctx.setValue("serviceName", String.valueOf(serviceName));
+            ctx.setValue("serviceOptionName", String.valueOf(serviceOptionName));
         }
     }
 }

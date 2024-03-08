@@ -15,7 +15,7 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class FetchSubscriberProcessor extends a request processor class to fetch the
  * subscriber details.

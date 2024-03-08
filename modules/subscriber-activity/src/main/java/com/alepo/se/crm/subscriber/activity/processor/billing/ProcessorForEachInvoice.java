@@ -24,7 +24,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ProcessorForEachInvoice allows the request processor object to perform invoice operations.
  */

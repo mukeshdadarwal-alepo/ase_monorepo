@@ -39,7 +39,7 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONObject;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ListOfferFacade lists the offers and allows to process the offers for a
  * subscriber.

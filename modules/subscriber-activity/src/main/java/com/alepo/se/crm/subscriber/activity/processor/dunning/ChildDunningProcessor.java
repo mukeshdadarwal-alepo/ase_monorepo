@@ -2,6 +2,8 @@ package com.alepo.se.crm.subscriber.activity.processor.dunning;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
@@ -55,7 +57,7 @@ public class ChildDunningProcessor extends RequestProcessorAbstract
         {
             if (subscriber.isParentSubscriber())
             {
-                Thread thread = new ChildDunningThread(subscriber, ctx, transactionId);
+                Thread thread = new ChildDunningThread(subscriber, ctx, transactionId, UserObjectThreadLocal.getObject());
                 thread.start();
                 logger.info("Child dunning processing started!");
             }

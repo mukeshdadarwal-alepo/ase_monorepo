@@ -18,7 +18,7 @@ import org.osgi.service.component.annotations.Component;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class BalanceAdjustmentProcessor maintains the credit and debit balance of users.
  */

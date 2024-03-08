@@ -22,7 +22,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class CancelSubscriptionProcessor is used to cancel the services associated with a
  * subscription of the subscriber. If the Subscription Type is not configured in the

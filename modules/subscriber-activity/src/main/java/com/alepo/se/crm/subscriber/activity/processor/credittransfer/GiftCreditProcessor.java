@@ -11,7 +11,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class RefillAccountByOfferProcessor is used to refill the subscriber's account by
  * using offers.

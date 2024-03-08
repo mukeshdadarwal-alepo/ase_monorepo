@@ -19,7 +19,7 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ListPCOfferProcessor lists the PC offers of a subscriber.
  */
