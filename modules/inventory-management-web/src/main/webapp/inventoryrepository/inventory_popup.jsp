@@ -78,6 +78,8 @@
   	getInputParam.append("appFilter=inventoryRepositoryIndex:");
 	
 	InventoryType typedata = InventoryTypeLocalServiceUtil.getInventoryType(GetterUtil.getLong(inventoryTypeIndex));
+	
+	boolean fromServParam = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromServParam")),false);
 %>
 <script type="text/javascript">
 	
@@ -111,15 +113,11 @@
 	
 	function setInventory(inventoryRespositoryIndex)
 	{
-	   <%if(fromAddSubscriber){%>
-        parent.jQuery('#alepo-serviceparameters-fm #defaultValue').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-        parent.jQuery('#service-renderer #outputDataId<%=counter%>' ).val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-        parent.jQuery('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
-       <%}else{%>
 		var obj;
 		var columns = '<%=columns%>'.split('%2C');
 		var inventoryParamURL = '<%=inventoryParamURL%>';
 		inventoryParamURL = inventoryParamURL.replace("invRepoIndex",inventoryRespositoryIndex);
+		<%if(!fromServParam){%>
 		$.ajax({
 			  url: inventoryParamURL,
 			  type: 'GET',
@@ -143,21 +141,26 @@
 						id = "<%=keyValueMap.get(key)%>";
 						if(columnValue != undefined && columnValue != '' && columnValue != null && columnValue.length>0)
 						{
-							parent.setDefaultValue(columnValue, "outputDataId<%=serviceOptionElementName%>_" +id);
-							parent.setDefaultValue(columnValue, id+"_"+<%=serviceOptionIndex%>);
+							parent.window.$("#outputDataId<%=serviceOptionElementName%>_" +id).val(columnValue);
+							parent.window[0].$('#'+id+"_"+<%=serviceOptionIndex%>).val(columnValue);
 						}
 					}
 					<%  } %>
 				}
+				closePopup('listsPopup');
 			  },
 			  error: function(xhr, status, error) {
 			    console.error("Error: " + error);
+			    closePopup('listsPopup');
 			  }
 		});
-		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(),'defaultValue');
-		parent.setDefaultValue($("#"+inventoryRespositoryIndex+"-inventoryItem").html(), 'outputDataId<%=counter%>');
 		<%}%>
-        closePopup('listsPopup');
+		parent.window.$('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+		parent.window[0].$('#outputDataId<%=counter%>').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+		parent.window[0].$('#defaultValue').val($("#"+inventoryRespositoryIndex+"-inventoryItem").html());
+		<%if(fromServParam){%>
+			closePopup('listsPopup');
+		<%}%>
 	}
 	
 	function getTableData()
