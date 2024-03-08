@@ -15,7 +15,7 @@ import java.util.Locale;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class InvoicePathUtil provides information such as the invoice number, invoice path
  * and invoice create date for an user.
