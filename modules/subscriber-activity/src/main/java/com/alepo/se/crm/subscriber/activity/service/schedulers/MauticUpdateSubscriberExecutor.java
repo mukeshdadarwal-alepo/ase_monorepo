@@ -169,8 +169,12 @@ public class MauticUpdateSubscriberExecutor implements Runnable {
 				Class c;
 				if ("Class".equals(className.toString())) {
 					c = Class.forName(this.getClass().getName());
-				} else {
-					c = Class.forName("com.alepo.product.ase.model.impl." + className.toString());
+				} 
+				else if("PaymentsImpl".equals(className.toString())) {
+				    c = Class.forName("com.alepo.se.crm.billing.model.impl." + className.toString());
+				}
+				else {
+					c = Class.forName("com.alepo.se.crm.subscriber.model.impl." + className.toString());
 				}
 
 				JSONArray arrayJO = (JSONArray) inputJO.get(className);
