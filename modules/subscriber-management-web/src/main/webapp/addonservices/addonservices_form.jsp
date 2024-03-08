@@ -1,4 +1,6 @@
         <%@ include file="../init.jsp"%>
+        <%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState" %>
+        <%@page import="com.alepo.se.crm.subscriber.action.utils.AvailableServiceUtil" %>
 <%
     Log logger = null;
     try {
@@ -18,7 +20,7 @@
         Map<String, Object> responseMap = new HashMap<String, Object>();
         Set<String> serviceSet = new HashSet<String>();
         int tempCount = 1;
-        Map<String, String>[] rowMap = (Map<String, String>[]) request.getAttribute("availableServiceRowMap");
+        Map<String, String>[] rowMap = AvailableServiceUtil.getAvailableServiceRowMap(subscriberId, serviceName,serviceOptionName);
 
         String inv = "inventoryrepository_WAR_inventorymanagement";
         long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, inv);
@@ -31,6 +33,7 @@
         int counter = 0;
 
         Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex);
+        SubscriberState currentState = subscriber.getState();
         boolean callingJSPFlag = true;
 
         Date currentTime = new Date();

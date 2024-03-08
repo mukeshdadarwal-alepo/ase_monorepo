@@ -168,6 +168,7 @@
 		$.ajax({
 		   url: '<%=serviceListURL%>&subscriptionType='+encodeURIComponent(subscriptionType),
 		   success: function(data){
+				console.log("data",data);
 			   $('#subscriberdservice').html(data);
 		   },
 		   error: function(data){
@@ -184,6 +185,7 @@
 		$.ajax({
 		   url: '<%=serviceListURL%>&identifierIndex='+encodeURIComponent(identifierIndex)+'&subscriptionType='+encodeURIComponent(subscriptionType),
 		   success: function(data){
+				console.log("data",data);
 			   $('#subscriberdservice').html(data);
 		   },
 		   error: function(data){
@@ -200,8 +202,8 @@
 		$.ajax({
 			   url: '<%=serviceListURL%>',
 			   success: function(data){
+					console.log("data",data);
 				   $('#subscriberdservice').html(data);
-				   $('#search-list-panel').find("legend").remove();
 			   },
 			   error: function(data){
 				   $('#subscriberdservice').html('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
@@ -218,7 +220,6 @@
 			   url: '<%=treepaneURL%>',
 			   success: function(data){
 				   $('#scroll-pane').html(data);
-				   $('#search-list-panel').find("legend").remove();
 			   },
 			   error: function(data){
 				   $('#scroll-pane').html('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
@@ -245,7 +246,6 @@
 			   url: allowanceURL,
 			   success: function(data){
 				   $('#subscriberallowances').html(data);
-				   $('#search-list-panel').find("legend").remove();
 			   },
 			   error: function(data){
 				   $('#subscriberallowances').html('<span class="response portlet-msg-error"> Something went wrong please contact Administrator ! </span>'); 
@@ -287,7 +287,6 @@
 			}
 		});
 		$('.toggle-text').html('Show Tabular View');
-		$('#search-list-panel').find("legend").remove();
 	});
 
 	jQuery(document).ready(function() { 

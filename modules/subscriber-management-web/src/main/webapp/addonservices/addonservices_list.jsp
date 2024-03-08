@@ -13,7 +13,7 @@
     actionURL.setParameter("CMD", "delete");
     actionURL.setParameter("ENTITY",Services.class.getName());
 
-	String inv="addonservices_WAR_subscribermanagement";
+	String inv="customerview_WAR_subscribermanagement";
 	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, inv);
 	PortletURL purchaseURL = PortletURLFactoryUtil.create(request, inv, plidVal, PortletRequest.RENDER_PHASE); 
     purchaseURL.setParameter("mvcPath", "/addonservices/addonservices_form.jsp");
@@ -41,6 +41,7 @@
 		var url='<%=purchaseURL.toString()%>';
 		url = url.replace("_SERVICENAME_",encodeURIComponent(serviceName));
 		url = url.replace("_SERVICEOPTIONNAME_",encodeURIComponent(serviceOptionName));		
+		console.log('url:',url);
 		modalPopup('<liferay-ui:message key="Purchase Services" />',url,"","");
 		return url;
 	}
@@ -67,11 +68,12 @@
 	pushVariables="<%=pushVariables%>"
 	entityClass="<%=Services.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>" 
 	addMvcPath=""
 	updateMvcPath="" 
 	hidddenColumnsIndex="0,2,4,6,8" addVisible="false" deleteVisible="false">
 	<fnrender columnIndex="8">
-		return  ((row['ServiceOptionDisplayName']==1) ? "Yes" :"No");
+		return  ((row['purchaseCount']==1) ? "Yes" :"No"); 
 	</fnrender>
 	<fnrender columnIndex="9"> 
 		var actionString = "";       	
