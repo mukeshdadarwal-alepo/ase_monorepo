@@ -30,7 +30,7 @@ import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class EmailRuleAction is used to process the email rule as well as perform the
  * email rule operation.
