@@ -1,7 +1,6 @@
 <%@ include file="../init.jsp"%>
 <%@page import="java.text.*" %>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
-<%@page import="com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil" %>
 <script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=new Date()%>"></script>
 
 <%

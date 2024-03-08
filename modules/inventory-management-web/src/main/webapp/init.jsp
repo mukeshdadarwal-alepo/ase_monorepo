@@ -47,6 +47,8 @@
 <%@page import="com.alepo.se.extension.constants.*"%>
 <%@page import="com.alepo.se.crm.pc.model.*"%>
 <%@page import="com.alepo.se.crm.pc.service.*"%>
+<%@page import="com.alepo.se.crm.subscriber.service.*"%>
+<%@page import="com.alepo.se.crm.subscriber.model.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 
 <%
