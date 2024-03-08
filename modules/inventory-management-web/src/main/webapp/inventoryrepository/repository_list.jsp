@@ -346,7 +346,7 @@ $(document).ready(function() {
 		Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/360view");
 		PortletURL pUsersURL =  PortletURLFactoryUtil.create(request, "customerview_WAR_subscribermanagement", layout1.getPlid(), PortletRequest.RENDER_PHASE);
 		pUsersURL.setWindowState(LiferayWindowState.NORMAL);
-		pUsersURL.setParameter("mvcPath", "/360customerview/view.jsp");
+		pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 		pUsersURL.setParameter("CMD", "view");
 		String currentTime = String.valueOf(System.currentTimeMillis());
 		%>
