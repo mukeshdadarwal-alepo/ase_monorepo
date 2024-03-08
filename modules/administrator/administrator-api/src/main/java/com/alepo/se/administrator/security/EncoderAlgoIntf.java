@@ -3,7 +3,7 @@
  */
 package com.alepo.se.administrator.security;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * This is the interface for EncoderAlgoIntf.
  */

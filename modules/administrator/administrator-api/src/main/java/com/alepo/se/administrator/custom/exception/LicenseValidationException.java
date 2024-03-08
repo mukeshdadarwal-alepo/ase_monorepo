@@ -6,7 +6,7 @@ package com.alepo.se.administrator.custom.exception;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class LicenseValidationException indicates license validation and throws license
  * validation exception messages.

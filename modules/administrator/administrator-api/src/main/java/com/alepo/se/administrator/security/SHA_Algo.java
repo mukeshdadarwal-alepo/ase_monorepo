@@ -10,7 +10,7 @@ import java.security.MessageDigest;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class SHA_Algo is used for the purpose of encrypting and decrypting the password.
  */

@@ -6,7 +6,7 @@ package com.alepo.se.administrator.custom.exception;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class MandatoryParameterMissingException instantiate a new mandatory parameter
  * missing exception.

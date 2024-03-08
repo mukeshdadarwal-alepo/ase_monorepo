@@ -30,7 +30,7 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class AjaxProcessor is used to perform the search and filter operations for listing
  * the final result.

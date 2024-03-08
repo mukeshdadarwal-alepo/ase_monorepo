@@ -3,7 +3,7 @@
  */
 package com.alepo.se.administrator.security;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class PlainAlgo is used to instantiate, encrypt and decrypt the plain algo object.
  */

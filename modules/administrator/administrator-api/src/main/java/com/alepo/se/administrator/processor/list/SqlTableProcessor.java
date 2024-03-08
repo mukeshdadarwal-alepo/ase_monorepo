@@ -24,7 +24,6 @@ import com.alepo.se.workflow.utils.context.QueryContextImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
-import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
@@ -48,7 +47,7 @@ import org.springframework.util.LinkedCaseInsensitiveMap;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class SqlTableProcessor processes and executes the Sql table queries from either
  * system or database.
@@ -176,9 +175,10 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * 
      * @param inputMap the input map
      * @return the string
+     * @throws AlepoCustomException
      * @throws Exception the exception
      */
-    protected String processQuery(Map<String, String> inputMap) throws Exception
+    protected String processQuery(Map<String, String> inputMap) throws AlepoCustomException
     {
         String resultQuery = SqlQueriesUtil.getInstance().getQuery(_query);
         logger_.debug("============ QID : " + _query + " Query : " + resultQuery);
@@ -278,9 +278,10 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
      * 
      * @param inputMapTemp the input map temp
      * @return the delegate response
+     * @throws QueryNotFoundException
      */
     @SuppressWarnings({"unchecked", "rawtypes"})
-    public DelegateResponse process(Map<String, Object> inputMapTemp)
+    public DelegateResponse process(Map<String, Object> inputMapTemp) throws QueryNotFoundException
     {
         DelegateResponse delegateResponse = new DelegateResponse();
         try
@@ -338,12 +339,6 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             logger_.trace("{ responseMap: " + responseMap + " }");
             delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         }
-        catch (JSONException jSONException)
-        {
-            logger_.error(jSONException.getMessage());
-            logger_.debug(jSONException);
-            delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_UNABLE_TO_EXECUTE_QUERY);
-        }
         catch (NoRecordFoundException noRecordFoundException)
         {
             logger_.error("No records found " + noRecordFoundException.getMessage());
@@ -355,13 +350,9 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             logger_.debug(alepoCustomException.getCause());
             delegateResponse.setStatus(alepoCustomException);
         }
-        catch (Throwable th)
+        catch (RuntimeException th)
         {
-            logger_.error(th);
-            if (logger_.isDebugEnabled())
-            {
-                th.printStackTrace();
-            }
+            logger_.error(" Error occurred while processing the request:" + th.getMessage());
             delegateResponse.setStatusKey(operation, BasicErrorCodes.KEY_UNABLE_TO_EXECUTE_QUERY, th.getMessage());
         }
         return delegateResponse;
@@ -767,10 +758,10 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
         }
         // Extract actual dates from inputMap using column names
-        String startDateString = inputMap.get(startDateColumn);
-        String endDateString = inputMap.get(endDateColumn);
+        String startDateString = GetterUtil.getString(inputMap.get(startDateColumn), StringPool.SPACE);
+        String endDateString = GetterUtil.getString(inputMap.get(endDateColumn), StringPool.SPACE);
         //
-        if (datePresent && (StringUtils.isEmpty(startDateString) || StringUtils.isEmpty(endDateString)))
+        if (datePresent && (StringUtils.isBlank(startDateString) || StringUtils.isBlank(endDateString)))
         {
             throw new AlepoCustomException(operation, BasicErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION_ONE_OF_THE_DATE_IS_NOT_PROVIDED,
                     startDateColumn, startDateString, endDateColumn, endDateString);

@@ -14,7 +14,7 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class SystemConfigurationProcessor helps to instantiate and view the system
  * configuration parameters.

@@ -30,7 +30,7 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class WebServiceProcessor processes the web service request and calls the web
  * server to get the final parameter.

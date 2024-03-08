@@ -10,7 +10,7 @@ import java.nio.charset.Charset;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class Alepo_Algo is used for the purpose of encryption.
  * 

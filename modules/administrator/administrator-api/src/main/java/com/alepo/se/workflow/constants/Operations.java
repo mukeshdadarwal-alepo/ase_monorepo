@@ -3,7 +3,7 @@
  */
 package com.alepo.se.workflow.constants;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class Operations is used instantiate a new operation.
  */

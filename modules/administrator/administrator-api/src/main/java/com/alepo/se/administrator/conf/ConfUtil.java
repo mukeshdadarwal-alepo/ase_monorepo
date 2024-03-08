@@ -14,7 +14,7 @@ import java.util.Map.Entry;
 import java.util.stream.Collectors;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ConfUtil reads the configuration from system configuration.
  *
