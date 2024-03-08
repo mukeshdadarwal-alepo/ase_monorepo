@@ -12,7 +12,7 @@ import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ProvisioningLogAction allows to view all the logs for any action
  * performed and the response message received for the action.
