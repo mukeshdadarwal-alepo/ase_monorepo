@@ -150,7 +150,7 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred in formatting date: "+e.getMessage());
         }
         return "";
     }

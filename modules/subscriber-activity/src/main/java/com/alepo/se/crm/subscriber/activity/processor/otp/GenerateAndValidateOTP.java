@@ -182,7 +182,7 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
                 catch (NumberFormatException | AlepoRollBackException e)
                 {
                     logger_.error("unable to update push notification on subscriber table");
-                    e.printStackTrace();
+                    logger_.error("Error occurred: "+e.getMessage());
                 }
             }
             ctx.setOperationCode("fetchSubscriber");
@@ -192,7 +192,7 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
         {
             logger_.info("Unable fetch Subscriber Details for given subscriberId");
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND, "Subscriber Not Found");
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         return response;
     }
@@ -236,7 +236,7 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
         return response;
     }

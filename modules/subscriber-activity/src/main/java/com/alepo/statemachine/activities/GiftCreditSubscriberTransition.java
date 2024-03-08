@@ -138,7 +138,7 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
                 catch (AlepoRollBackException e)
                 {
                     logger_.debug("Fail to fatch bank Insatance :" + e.getErrorMessage());
-                    e.printStackTrace();
+                    logger_.error("Error occurred: "+e.getMessage());
                 }
             }
         }

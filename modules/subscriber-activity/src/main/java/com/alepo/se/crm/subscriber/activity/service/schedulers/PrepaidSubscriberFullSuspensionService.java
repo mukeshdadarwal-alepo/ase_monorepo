@@ -108,7 +108,6 @@ public class PrepaidSubscriberFullSuspensionService
         catch (Exception ex)
         {
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
         }
         return prepaidSubscriberServicesList;
     }

@@ -95,7 +95,7 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
         }
         catch (PortalException | SystemException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred: "+e.getMessage());
         }
     }
 

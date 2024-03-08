@@ -159,7 +159,7 @@ public class ResetPasswordProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            e.printStackTrace();
+            logger_.error("Error occurred in validating token: "+e.getMessage());
         }
         return 0L;
     }
@@ -174,7 +174,7 @@ public class ResetPasswordProcessor extends RequestProcessorAbstract
 			if (!matcher.matches())
 				return true;
 		} catch (Exception e) {
-			e.printStackTrace();
+            logger_.error("Error occurred in validating password regex: "+e.getMessage());
 		}
 		return false;
 

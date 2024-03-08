@@ -267,7 +267,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
         }
         catch (SystemException | AlepoRollBackException | PortalException | AlepoCustomException e)
         {
-            e.printStackTrace();
+            logger.error("Error occurred in fetching credit line: "+e.getMessage());
         } 
         return creditLineStatement;
     }

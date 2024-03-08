@@ -91,7 +91,7 @@ public class AutoTopUpProcessor
         catch (Exception e)
         {
             logger_.info("Error : " + e.getStackTrace());
-            e.printStackTrace();
+            logger_.error("Error occurred: "+e.getMessage());
         }
     }
 

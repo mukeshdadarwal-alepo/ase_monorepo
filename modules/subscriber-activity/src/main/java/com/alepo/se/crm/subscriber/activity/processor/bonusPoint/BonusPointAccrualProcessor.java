@@ -101,7 +101,7 @@ public class BonusPointAccrualProcessor extends RequestProcessorAbstract
     					}
 
     				} catch (PortalException | SystemException e) {
-    					e.printStackTrace();
+                        logger_.error("Error in getting service option indexes having reward points: "+e.getMessage());
     				}
     			}
     		}
@@ -122,7 +122,7 @@ public class BonusPointAccrualProcessor extends RequestProcessorAbstract
     						if (serviceOptions.getRewardPoint() > 0) 
     							serviceOptionsidex.add(serviceOptions.getServiceOptionIndex());
     					} catch (PortalException | SystemException e) {
-    						e.printStackTrace();
+                            logger_.error("Error in getting service option indexes having reward points: "+e.getMessage());
     					}
     				}
     			}

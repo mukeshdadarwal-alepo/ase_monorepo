@@ -152,22 +152,19 @@ public class BillingExecuteProcessor extends RequestProcessorAbstract
         }
         catch (NoSuchSubscriberException e)
         {
-            e.printStackTrace();
-            logger.error(e.getMessage());
+            logger.warn("No such subscriber exist with given info: "+e.getMessage());
             response.setValue(BasicErrorCodes.FAILURE_REASON_KEY, e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_FAILED, e.getMessage());
         }
         catch (SystemException e)
         {
-            e.printStackTrace();
-            logger.error(e.getMessage());
+            logger.error("Error occurred: "+e.getMessage());
             response.setValue(BasicErrorCodes.FAILURE_REASON_KEY, e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_FAILED, e.getMessage());
         }
         catch (Exception e)
         {
-            e.printStackTrace();
-            logger.error(e.getMessage());
+            logger.error("Error occurred: "+e.getMessage());
             response.setValue(BasicErrorCodes.FAILURE_REASON_KEY, e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_FAILED, e.getMessage());
         }

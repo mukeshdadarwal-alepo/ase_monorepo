@@ -136,7 +136,7 @@ public class PINHistoryValidateUtil {
 			}
 		} catch (NoSuchSubscriberException | SystemException e) {
 			log.info("Unable fetch Subscriber Details for given subscriberId");
-			e.printStackTrace();
+			log.error("Error occurred: "+e.getMessage());
 		}
 		return subscriber;
 	}
@@ -146,7 +146,7 @@ public class PINHistoryValidateUtil {
 		try {
 			return algo.encrypt(pin);
 		} catch (Exception e) {
-			e.printStackTrace();
+			log.error("Error occurred: "+e.getMessage());
 		}
 		return null;
 	}

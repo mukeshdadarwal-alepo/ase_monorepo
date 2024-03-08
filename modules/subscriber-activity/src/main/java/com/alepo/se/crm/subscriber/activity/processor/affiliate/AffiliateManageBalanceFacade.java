@@ -115,13 +115,11 @@ public final class AffiliateManageBalanceFacade
         catch (AlepoCustomException ex)
         {
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
             response.setStatus(ex);
         }
         catch (Exception ex)
         {
             logger_.error(ex.getMessage());
-            logger_.debug(ex);
             response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_FAILED_TO_CREATE_TRANSFER_NOTE);
         }
         return response;

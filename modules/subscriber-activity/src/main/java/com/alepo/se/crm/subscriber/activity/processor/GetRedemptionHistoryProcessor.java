@@ -99,7 +99,6 @@ public class GetRedemptionHistoryProcessor extends RequestProcessorAbstract
         catch (SystemException | PortalException e)
         {
             logger_.error("Error while sending the response" + e.getMessage());
-            e.printStackTrace();
         }
         return response;
     }

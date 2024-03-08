@@ -366,7 +366,6 @@ public final class BillingExecutionFactory {
                     logger.trace("Unable to fetch the bill details for the bill index " + invoiceNumber);
                     logger.error(
                             "Error fetching bill details for invoice number " + invoiceNumber + " : " + e.getMessage());
-                    e.printStackTrace();
                 }
             }
         } else if (amount == 0) {
@@ -398,7 +397,6 @@ public final class BillingExecutionFactory {
         } catch (JSONException e) {
             logger.trace("Unable to parse the billing response as json " + statusMessage);
             logger.error("Error while parsing the billing response as json " + statusMessage + " : " + e.getMessage());
-            e.printStackTrace();
         }
         return billingResponseJson;
     }
