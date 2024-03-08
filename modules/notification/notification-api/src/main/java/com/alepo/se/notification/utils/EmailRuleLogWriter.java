@@ -14,7 +14,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.Calendar;
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class EmailRuleLogWriter is used for writing the email rule logs.
  * 
