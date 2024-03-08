@@ -58,6 +58,7 @@
 	inventoryListURL.setParameter("mvcPath","/inventoryrepository/inventory_popup.jsp");
 	inventoryListURL.setParameter("CMD","popup");
 	inventoryListURL.setParameter("serviceOptionIndex","0");
+	inventoryListURL.setParameter("fromServParam","true");
 	
 	long plidCUGVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"cug_WAR_ratingcharging");
 	PortletURL cugListURL = PortletURLFactoryUtil.create(request,"cug_WAR_ratingcharging", plidCUGVal, PortletRequest.RENDER_PHASE);
