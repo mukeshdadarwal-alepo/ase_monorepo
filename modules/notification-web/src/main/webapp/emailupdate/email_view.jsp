@@ -3,7 +3,7 @@
 <%
 	//added ajax specific code
 	String strutsActionPath = "/notify/email_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+//	actionURL.setParameter("struts_action", strutsActionPath);
 	//actionURL.setParameter("CMD", "process");
 	actionURL.setParameter("ENTITY", EventType.class.getName());	
 	actionURL.setParameter("CMD", "updateEmail");
@@ -24,7 +24,7 @@
 					<label><liferay-ui:message key="incoming-pop-server" /></label>
 				</div>
 				<div class="row">
-					<alepo-core:input class="lfr-input-text noSpecialChar" name="<portlet:namespace />pop3Host" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_HOST) %>"></alepo-core:input>
+					<input class="lfr-input-text noSpecialChar" name="<portlet:namespace/>pop3Host" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_HOST) %>"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -32,7 +32,7 @@
 					<label><liferay-ui:message key="incoming-port" /></label>
 				</div>
 				<div class="row">
-					<alepo-core:input class="lfr-input-text noSpecialChar" name="<portlet:namespace />pop3Port" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_PORT) %>"></alepo-core:input>
+					<input class="lfr-input-text noSpecialChar" name="<portlet:namespace/>pop3Port" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_PORT) %>"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -40,7 +40,7 @@
 					<label><liferay-ui:message key="user-name" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text" name="<portlet:namespace />pop3User" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_USER) %>" />
+					<input class="lfr-input-text" name="<portlet:namespace/>pop3User" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_USER) %>" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -48,7 +48,7 @@
 					<label><liferay-ui:message key="password" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text" name="<portlet:namespace />pop3Password" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PASSWORD) %>" />
+					<input class="lfr-input-text" name="<portlet:namespace/>pop3Password" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PASSWORD) %>" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -64,7 +64,7 @@
 					<label><liferay-ui:message key="outgoing-smtp-server" /><font color="red"> *</font></label>
 				</div>
 				<div class="row">
-					<alepo-core:input class="lfr-input-text noSpecialChar required" name="<portlet:namespace />smtpHost" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_HOST) %>"></alepo-core:input>
+					<input class="lfr-input-text noSpecialChar required" name="<portlet:namespace/>smtpHost" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_HOST) %>"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -72,7 +72,7 @@
 					<label><liferay-ui:message key="outgoing-port" /><font color="red"> *</font></label>
 				</div>
 				<div class="row">
-					<alepo-core:input class="lfr-input-text noSpecialChar required" name="<portlet:namespace />smtpPort" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PORT) %>"></alepo-core:input>
+					<input class="lfr-input-text noSpecialChar required" name="<portlet:namespace/>smtpPort" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PORT) %>"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -80,7 +80,7 @@
 					<label><liferay-ui:message key="user-name" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text" name="<portlet:namespace />smtpUser" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_USER) %>" />
+					<input class="lfr-input-text" name="<portlet:namespace/>smtpUser" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_USER) %>" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -88,7 +88,7 @@
 					<label><liferay-ui:message key="password" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text" name="<portlet:namespace />smtpPassword" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PASSWORD) %>" />
+					<input class="lfr-input-text" name="<portlet:namespace/>smtpPassword" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PASSWORD) %>" />
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -107,7 +107,7 @@
 					<label><liferay-ui:message key="advanced-properties" /></label>
 				</div>
 				<div class="row">
-					<textarea class="txtarea_fullpage" name="<portlet:namespace />advancedProperties"><%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_ADVANCED_PROPERTIES, StringPool.BLANK) %></textarea>
+					<textarea class="txtarea_fullpage" name="<portlet:namespace/>advancedProperties"><%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_ADVANCED_PROPERTIES, StringPool.BLANK) %></textarea>
 				</div>
 			</div>
 		</div>
