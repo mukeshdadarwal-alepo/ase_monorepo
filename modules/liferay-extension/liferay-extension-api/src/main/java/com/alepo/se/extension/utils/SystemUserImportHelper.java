@@ -33,11 +33,11 @@ public class SystemUserImportHelper
             // code added to fetch compulsory services
             logger.debug("File Location defined in catalina.base : " + fileLocation);
             File f = new File(fileLocation);
-            File importedDir = new File(f.getParentFile() + File.separator + "imported" + f.getName());
-            boolean isCreated = importedDir.mkdirs();
+            File importedFile = new File(f.getParentFile() + File.separator + "imported" + File.separator + f.getName());
+            boolean isCreated = importedFile.getParentFile().mkdirs();
             if (!isCreated)
             {
-                logger.warn("Imported directory is not present , it will create" + importedDir.getAbsolutePath());
+                logger.warn("Imported directory is not present , it will create" + importedFile.getParentFile().getAbsolutePath());
             }
             if (f.exists())
             {
@@ -103,7 +103,7 @@ public class SystemUserImportHelper
                             }
                         }
                     }
-                    if (FileUtil.move(f, importedDir))
+                    if (FileUtil.move(f, importedFile))
                     {
                         logger.debug("File moved successfully");
                     }
