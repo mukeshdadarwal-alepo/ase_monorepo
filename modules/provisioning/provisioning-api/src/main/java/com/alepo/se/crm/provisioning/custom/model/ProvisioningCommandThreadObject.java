@@ -11,7 +11,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.Date;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class ProvisioningThreadObject allows to add and configure multiple external
  * systems for provisioning service.

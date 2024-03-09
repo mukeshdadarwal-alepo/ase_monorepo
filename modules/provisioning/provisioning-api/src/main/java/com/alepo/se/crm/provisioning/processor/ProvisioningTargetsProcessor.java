@@ -26,12 +26,9 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
- * The class ProvisioningTargetsProcessor provides information on provisioning target
- * processors, evaluates response and populates the information into output parameters.
- *
- * 
+ * The class ProvisioningTargetsProcessor provides information on provisioning target processors, evaluates response and populates the information
+ * into output parameters.
  */
 public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 {
@@ -50,7 +47,7 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#process(com.alepo.
      * delegate.handler.DelegateContext)
      */
@@ -69,6 +66,10 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
             }
             else
             {
+                if ("add".equalsIgnoreCase(operationCommand) && StringUtils.isEmpty(ctx.getStringValue("provisioningTargetLabel")))
+                {
+                    ctx.setValue("provisioningTargetLabel", ctx.getValue("provisioningTargetName"));
+                }
                 response = super.processRequest(ctx);
             }
         }
@@ -93,8 +94,8 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
         try
         {
             long targetParameterIndex = GetterUtil.getLong(ctx.getValue("targetParameterIndex").toString(), 0);
-            ProvisioningTargetParameters provisioningTargetParameter = ProvisioningTargetParametersLocalServiceUtil
-                    .getProvisioningTargetParameters(targetParameterIndex);
+            ProvisioningTargetParameters provisioningTargetParameter = ProvisioningTargetParametersLocalServiceUtil.getProvisioningTargetParameters(
+                    targetParameterIndex);
             ProvisioningTargetParametersLocalServiceUtil.deleteProvisioningTargetParameters(provisioningTargetParameter);
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
         }
@@ -120,7 +121,7 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
     /**
      * Adds a new provisioning target and its target parameters.
      *
-     * @param ctx the ctx
+     * @param ctx    the ctx
      * @param entity the entity
      * @return the delegate response
      * @throws AlepoCustomException the alepo custom exception
@@ -168,7 +169,7 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
     /**
      * Updates the provisioning target and its target parameters.
      *
-     * @param ctx the ctx
+     * @param ctx    the ctx
      * @param entity the entity
      * @return the delegate response
      * @throws AlepoCustomException the alepo custom exception
@@ -212,9 +213,8 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
 
 
     /**
-     * Determines add/update operation and depending on that allows to perform operation
-     * on the target parameters.
-     * 
+     * Determines add/update operation and depending on that allows to perform operation on the target parameters.
+     *
      * @param ctx the ctx
      * @return the delegate response
      * @throws AlepoCustomException the alepo custom exception
@@ -224,8 +224,8 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
         DelegateResponse response = getNewResponseObject();
         try
         {
-            ProvisioningTargets provisioningTargetsObj = ProvisioningTargetsLocalServiceUtil
-                    .getProvisioningTargets(ctx.getValue("provisioningTargetName").toString());
+            ProvisioningTargets provisioningTargetsObj = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(
+                    ctx.getValue("provisioningTargetName").toString());
             String operation = getOperationCommand();
             logger_.debug("Operation command : " + operation);
             if (ctx.containsKey("targetparameterindex") != false && ctx.getValue("targetparameterindex") != null)
@@ -253,8 +253,8 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
                             {
                                 try
                                 {
-                                    ProvisioningTargetParameters provisioningTargetParameters = ProvisioningTargetParametersLocalServiceUtil
-                                            .getProvisioningTargetParameters(targetParameterIndex);
+                                    ProvisioningTargetParameters provisioningTargetParameters = ProvisioningTargetParametersLocalServiceUtil.getProvisioningTargetParameters(
+                                            targetParameterIndex);
                                     updateProvisioningTargetParameter(provisioningTargetParameters, targetParameterName,
                                             provisioningTargetsObj.getProvisioningTargetIndex(), parameterDescription);
                                 }
@@ -290,9 +290,9 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
      * Updates the provisioning target parameters.
      *
      * @param provisioningTargetParameters the provisioning target parameters
-     * @param targetParameterName the target parameter name
-     * @param provisioningTargetIndex the provisioning target index
-     * @param parameterDescription the parameter description
+     * @param targetParameterName          the target parameter name
+     * @param provisioningTargetIndex      the provisioning target index
+     * @param parameterDescription         the parameter description
      * @return the provisioning target parameters
      * @throws AlepoCustomException the alepo custom exception
      */
@@ -319,9 +319,9 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
     /**
      * Adds the provisioning target parameters.
      *
-     * @param targetParameterName the target parameter name
+     * @param targetParameterName     the target parameter name
      * @param provisioningTargetIndex the provisioning target index
-     * @param parameterDescription the parameter description
+     * @param parameterDescription    the parameter description
      * @return the provisioning target parameters
      * @throws AlepoCustomException the alepo custom exception
      */
@@ -341,8 +341,8 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
             }
             long counterIndex = maxIndex + 1;
             logger_.info("Add paramter for provisioningTargetIndex : " + provisioningTargetIndex + " and paramter name : " + targetParameterName);
-            ProvisioningTargetParameters provisioningTargetParameters = ProvisioningTargetParametersLocalServiceUtil
-                    .createProvisioningTargetParameters(counterIndex);
+            ProvisioningTargetParameters provisioningTargetParameters = ProvisioningTargetParametersLocalServiceUtil.createProvisioningTargetParameters(
+                    counterIndex);
             provisioningTargetParameters.setTargetParameterName(targetParameterName);
             provisioningTargetParameters.setParameterDescription(parameterDescription);
             provisioningTargetParameters.setProvisioningTargetIndex(provisioningTargetIndex);
