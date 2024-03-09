@@ -25,7 +25,7 @@
 				}
 				else
 				{
-					$("#alepo-unpaidinvoice-list").hide();
+					$("#oTablePaymetAllocation-list").hide();
 					$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 					{
 						var invoiceAmount = parseFloat('0');
@@ -52,11 +52,11 @@
 			oTablePaymetAllocation.draw(true);
 			if(unPaidInvoiceRowCount > 0)
 			{
-				$("#alepo-unpaidinvoice-list").show();
+				$("#oTablePaymetAllocation-list").show();
 			}
 			else
 			{
-				$("#alepo-unpaidinvoice-list").hide();
+				$("#oTablePaymetAllocation-list").hide();
 			}
 		}
 		

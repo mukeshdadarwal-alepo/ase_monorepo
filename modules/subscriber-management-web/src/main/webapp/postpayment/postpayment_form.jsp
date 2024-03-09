@@ -289,7 +289,7 @@
 		}
 		else
 		{
-			$("#alepo-unpaidinvoice-list").hide();
+			$("#oTablePaymetAllocation-list").hide();
 			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 			{
 				var invoiceAmount = parseFloat('0');
@@ -594,7 +594,7 @@
 	
 	function allocateAmount()
 	{
-		$("#alepo-unpaidinvoice-list").show();
+		$("#oTablePaymetAllocation-list").show();
 		var totalOutstanding = 0.0;
 			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() {
 				var unpaidAmount = parseFloat($(this).find("td:nth-child(3)").html().replace('<%=defaultCurrencySymbol%>','').trim());
