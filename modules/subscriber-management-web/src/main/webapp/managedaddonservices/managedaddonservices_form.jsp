@@ -1,5 +1,6 @@
 
 <%@ include file="../init.jsp" %>
+<%@page import="com.alepo.product.ase.util.Operations"%>
 <%
     Log logger = LogFactoryUtil.getLog("managedaddonservices_form_jsp");
     PortletURL updateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
