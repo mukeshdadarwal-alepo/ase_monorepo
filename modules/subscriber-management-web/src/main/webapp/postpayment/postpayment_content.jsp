@@ -59,6 +59,10 @@
 				$("#alepo-unpaidinvoice-list").hide();
 			}
 		}
+		
+		function pushFunctionInvoices(formId, data){
+				data['appFilter']= "table.b.userIndex:<%=userIndex%>";
+		}
 
 </script>	
 
@@ -79,8 +83,8 @@
 	sortedColumnIndex="0"
 	aaSorting="[[ 0, 'asc' ]]" 
 	addVisible="false"
+	beforecallbackfunction="pushFunctionInvoices"
 	deleteVisible="false">
-	
 	<fnrender columnIndex="0">
     	unPaidInvoiceRowCount +=parseInt(unPaidInvoiceRowCount + 1);
 		var textboxHtml = '<input type="hidden" name="billIndex" value="'+row['BillIndex']+'">'+row['BillIndex']+'';
