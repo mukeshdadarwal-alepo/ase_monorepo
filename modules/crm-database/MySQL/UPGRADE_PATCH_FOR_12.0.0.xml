@@ -692,4 +692,38 @@
 	<changeSet author='ruhi.sharma' id='09March2024_5:00:00_tag'>
         <tagDatabase tag='12.0.0_09March2024_5:00:00' />
     </changeSet>    
+    <changeSet author='kapish.tikkiwal' id='11March2024_18:00:00'>
+        <comment>CRMUP-1129 : SystemConfiguration - Issues in ADD new system parameter Page</comment>
+        <sql>
+            <![CDATA[
+                UPDATE subsystems  SET SUBSYSTEMID = 'Admin' WHERE SUBSYSTEMINDEX = 1;
+
+                INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID, SUBSYSTEMTYPE) VALUES (2, 'WSRC', null);
+
+                INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID, SUBSYSTEMTYPE) VALUES (3, 'Dunning', null);
+
+                INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID, SUBSYSTEMTYPE) VALUES (4, 'Billing', null);
+
+                INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID, SUBSYSTEMTYPE) VALUES (5, 'Mpos', null);
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE subsystems SET SUBSYSTEMID = 'admin' WHERE SUBSYSTEMINDEX = 1;
+
+                    DELETE FROM subsystems WHERE SUBSYSTEMINDEX = 5;
+
+                    DELETE FROM subsystems WHERE SUBSYSTEMINDEX = 3;
+
+                    DELETE FROM subsystems WHERE SUBSYSTEMINDEX = 4;
+
+                    DELETE FROM subsystems WHERE SUBSYSTEMINDEX = 2;
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='kapish.tikkiwal' id='11March2024_18:00:00_tag'>
+        <tagDatabase tag='12.0.0_11March2024_18:00:00' />
+    </changeSet>    
 </databaseChangeLog>
