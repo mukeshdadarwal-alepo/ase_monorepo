@@ -4,40 +4,33 @@ import com.alepo.se.workflow.helper.MDCHelper;
 import com.liferay.portal.configuration.metatype.bnd.util.ConfigurableUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
 
+import javax.servlet.*;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletRequestWrapper;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import javax.servlet.Filter;
-import javax.servlet.FilterChain;
-import javax.servlet.FilterConfig;
-import javax.servlet.ServletException;
-import javax.servlet.ServletRequest;
-import javax.servlet.ServletResponse;
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpServletRequestWrapper;
-
-import org.apache.commons.lang.StringUtils;
-import org.osgi.service.component.annotations.Activate;
-import org.osgi.service.component.annotations.Component;
+import java.util.stream.Collectors;
 
 
 /**
- *
  * @author Jitendra Jaware
  */
 @Component(
         immediate = true, property = {//
-                "before-filter=Content Security Filter", //
-                "dispatcher=REQUEST",//
-                "dispatcher=FORWARD", //
-                "servlet-context-name=",//
-                "servlet-filter-name=Host Header Filter",//
-                "url-pattern=/*", //
-        }, service = Filter.class)
+        "before-filter=Content Security Filter", //
+        "dispatcher=REQUEST",//
+        "dispatcher=FORWARD", //
+        "servlet-context-name=",//
+        "servlet-filter-name=Host Header Filter",//
+        "url-pattern=/*", //
+}, service = Filter.class)
 public class HostHeaderFilter implements Filter
 {
 
@@ -62,7 +55,7 @@ public class HostHeaderFilter implements Filter
     public void doFilter(ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain) throws IOException, ServletException
     {
         String allowedHosts = filterConfiguration.allowedHosts();
-        MDCHelper.putMDCValuesInContext(new HashMap<String, Object>());
+        MDCHelper.putMDCValuesInContext(getRequestContextMap(servletRequest));
         if (StringUtils.isNotBlank(allowedHosts))
         {
             HostHeaderRequestWrapper requestWrapper = new HostHeaderRequestWrapper((HttpServletRequest) servletRequest);
@@ -92,6 +85,20 @@ public class HostHeaderFilter implements Filter
             _logger.trace("Skip check Host Header Filter as allowedHosts value is blank ");
         }
         filterChain.doFilter(servletRequest, servletResponse);
+    }
+
+
+    private Map<String, Object> getRequestContextMap(ServletRequest servletRequest)
+    {
+        try
+        {
+            return servletRequest.getParameterMap().entrySet().stream()
+                    .collect(Collectors.toMap(Map.Entry::getKey, entry -> String.join(", ", entry.getValue())));
+        }
+        catch (RuntimeException e)
+        {
+            return new HashMap<String, Object>();
+        }
     }
 
 
