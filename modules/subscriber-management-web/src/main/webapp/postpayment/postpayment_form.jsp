@@ -289,7 +289,7 @@
 		}
 		else
 		{
-			$("#alepo-unpaidinvoice-list").hide();
+			$("#oTablePaymetAllocation-list").hide();
 			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 			{
 				var invoiceAmount = parseFloat('0');
@@ -594,7 +594,7 @@
 	
 	function allocateAmount()
 	{
-		$("#alepo-unpaidinvoice-list").show();
+		$("#oTablePaymetAllocation-list").show();
 		var totalOutstanding = 0.0;
 			$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() {
 				var unpaidAmount = parseFloat($(this).find("td:nth-child(3)").html().replace('<%=defaultCurrencySymbol%>','').trim());
@@ -681,7 +681,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-sm-6 pb-2 px-4">
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="TRANSACTION_TYPE" /><font color="red">*</font></label>
             </alepo-core:div>
@@ -696,7 +696,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-sm-6 pb-2 px-4">
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="AMOUNT" /></label>
             </alepo-core:div>
@@ -705,7 +705,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-sm-6 pb-2 px-4">
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="PREFERRED_CURRENCY" /></label>
             </alepo-core:div>
@@ -740,7 +740,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-sm-6 pb-2 px-4">
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
             <alepo-core:div class="row">
             	<label> <liferay-ui:message key="PAYMENT_MODE" /></label>
             </alepo-core:div>
@@ -757,7 +757,7 @@
 			   </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-sm-6 pb-2 px-4">
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
             <alepo-core:div class="row">
             	<label> <liferay-ui:message key="RECEIVER" /></label>
             </alepo-core:div>
@@ -766,7 +766,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-sm-6 pb-2 px-4">
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
             <alepo-core:div class="row">
             	<label> <liferay-ui:message key="DESCRIPTION"/><font color="red">*</font></label>
             </alepo-core:div>
@@ -776,7 +776,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-sm-6 pb-2 px-4">
+         <alepo-core:div class="col-sm-3 pb-2 px-4">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
             </alepo-core:div>
@@ -785,7 +785,7 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div class="col-sm-6 pb-2 px-4" id="exchangeRateDiv" style="display:none;">
+         <alepo-core:div class="col-sm-3 pb-2 px-4" id="exchangeRateDiv" style="display:none;">
             <alepo-core:div class="row">
             	<label><liferay-ui:message key="DEFAULT_CURRENCY_NAME" /></label>
 				<label for="defaultCurrencyName"></label>
@@ -803,7 +803,7 @@
          <alepo-core:div id="chequeDetails"style="display: none;">
          <fieldset><legend><label><alepo-core:message key="CHEQUE_DETAILS"/></label></legend>
             <alepo-core:div class="taglib-search-iterator row px-4">
-				 <alepo-core:div class="col-sm-6 pb-2 px-4">
+				 <alepo-core:div class="col-sm-3 pb-2 px-4">
 				 	<alepo-core:div class="row">
 				 		 <label><liferay-ui:message key="REAL_BANK_NAME" /><font color="red">*</font></label>
 				 	</alepo-core:div>
@@ -812,7 +812,7 @@
 				 	</alepo-core:div>
 				 </alepo-core:div>
 				 
-				 <alepo-core:div class="col-sm-6 pb-2 px-4">
+				 <alepo-core:div class="col-sm-3 pb-2 px-4">
 				 	<alepo-core:div class="row">
 				 		 <label><liferay-ui:message key="CHEQUE_NUMBER" /><font color="red">*</font></label>
 				 	</alepo-core:div>
@@ -821,7 +821,7 @@
 				 	</alepo-core:div>
 				 </alepo-core:div>
 				 
-				 <alepo-core:div class="col-sm-6 pb-2 px-4">
+				 <alepo-core:div class="col-sm-3 pb-2 px-4">
 				 	<alepo-core:div class="row">
 				 		 <label><liferay-ui:message key="CHEQUE_DATE" /><font color="red">*</font></label>
 				 	</alepo-core:div>

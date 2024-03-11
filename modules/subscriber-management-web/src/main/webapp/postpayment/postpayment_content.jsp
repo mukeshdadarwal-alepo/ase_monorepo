@@ -25,7 +25,7 @@
 				}
 				else
 				{
-					$("#alepo-unpaidinvoice-list").hide();
+					$("#oTablePaymetAllocation-list").hide();
 					$("#oTablePaymetAllocation-table").find('tbody').children("tr").each(function() 
 					{
 						var invoiceAmount = parseFloat('0');
@@ -52,12 +52,16 @@
 			oTablePaymetAllocation.draw(true);
 			if(unPaidInvoiceRowCount > 0)
 			{
-				$("#alepo-unpaidinvoice-list").show();
+				$("#oTablePaymetAllocation-list").show();
 			}
 			else
 			{
-				$("#alepo-unpaidinvoice-list").hide();
+				$("#oTablePaymetAllocation-list").hide();
 			}
+		}
+		
+		function pushFunctionInvoices(formId, data){
+				data['appFilter']= "table.b.userIndex:<%=userIndex%>";
 		}
 
 </script>	
@@ -79,8 +83,8 @@
 	sortedColumnIndex="0"
 	aaSorting="[[ 0, 'asc' ]]" 
 	addVisible="false"
+	beforecallbackfunction="pushFunctionInvoices"
 	deleteVisible="false">
-	
 	<fnrender columnIndex="0">
     	unPaidInvoiceRowCount +=parseInt(unPaidInvoiceRowCount + 1);
 		var textboxHtml = '<input type="hidden" name="billIndex" value="'+row['BillIndex']+'">'+row['BillIndex']+'';

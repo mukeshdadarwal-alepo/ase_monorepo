@@ -52,6 +52,7 @@
 <script src="<%=ctxPath%>/js/jsonLimitDataParsing.js?date=<%=new Date() %>"></script>
 <script src="<%=ctxPath%>/js/jsonSharedDataParsing.js?date=<%=new Date() %>"></script>	
 <script src="<%=ctxPath%>/js/jsonDatapassDataParsing.js?date=<%=new Date() %>"></script>
+<link href="<%=ctxPath %>/360customerview/css/toggle-switch.css?t=<%=System.currentTimeMillis() %>" rel="stylesheet">
 
 <script type="text/javascript">
 	function createDataAdjustLink(accumulatorName,dataPassId,passName,remainder)
@@ -345,7 +346,7 @@
 		var  FUPCapGB = document.getElementById('DataType').checked?"":"none";
               var  FUPCapMB = document.getElementById('DataType').checked?"none":""; 	
 		if (img.indexOf('plus.png')!=-1) {
-            		imgObject.src  = '/wintersky-theme/images/ase/minus.png';
+            		imgObject.src  = '/o/wintersky-theme/images/ase/minus.png';
 			var innerRows=""
 			for(var i = 0; i < jsonArray.length; i++) {
     			    var obj = jsonArray[i];
@@ -375,7 +376,7 @@
 			$('<tr><td class="details" colspan="10">'+innerTable+'</td></tr>').insertAfter(parentNode);
 			
         	}else {
-           		imgObject.src = '/wintersky-theme/images/ase/plus.png';
+           		imgObject.src = '/o/wintersky-theme/images/ase/plus.png';
 			$(parentNode).next().remove();        	
 		}
 	}
@@ -434,7 +435,7 @@
 			var link = createAdjustLink(passIdMap,label,isActive,availableByteMap[i],title);
 			var cycleUsages = cyclicFairUsage[label];
 			if(cycleUsages && cycleUsages!='' && divtype!='InActivepassSVGTableDiv'){
-				var extenableLink = '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="details(this,this.parentNode.parentNode,\''+ label+'\');">';
+				var extenableLink = '<img class="expand" src="/o/wintersky-theme/images/ase/plus.png" onclick="details(this,this.parentNode.parentNode,\''+ label+'\');">';
 				$( "<tr class='" + trClass + "'><td class='button'>"+extenableLink +"</td><td>" + title + "</td><td>"+ label+ "</td><td>"+ toDateTimeFormat(activitedOnMap[label])+ "</td><td class=\"DataGB\" style=\"display:"+usedGB+"\" >" + UsedInGB + "</td><td class=\"DataMB\" style=\"display:"+usedMB+"\">"  + usedInMB + "</td><td class=\"DataGB\" style=\"display:"+RemainingGB+"\">" +  tableMap[label]["Remaining"] + "</td><td class=\"DataMB\" style=\"display:"+RemainingMB+"\">" +  getByteToMB(availableByteMap[i]) + "</td><td>" + toDateTimeFormat(expiryMap[i]) + "</td><td>"+link+"</td></tr>" )
 					.appendTo( "#"+divtype+" tbody" );
 
@@ -661,43 +662,54 @@
 <fieldset>
     <!-- Monthly Accumulator -->
     <input type="hidden" value="<%=dataByteConversion%>" id="dataByteConversionMultiplier"/>
-    <div id="accordion" style="border: 1px solid #B3C6C4;">
-			<h4 >
-				<liferay-ui:message key="ACTIVE_AVAILABLE_DATAPASS"/>
-			</h4>
-		</div>
-			<%-- <div id="shoHideTable" class="shoHideGraphTable">
+    <alepo-core:div class="accordion" id="alepo-search-accordion">
+		<alepo-core:div class="card">
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse"  aria-expanded="true">
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" href="#collapseOne">
+						<liferay-ui:message key="ACTIVE_AVAILABLE_DATAPASS"/>
+					</a>
+			</alepo-core:div>	
+			<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-search-accordion">
+					<alepo-core:div class="card-body">
+									<%-- <div id="shoHideTable" class="shoHideGraphTable">
 					<liferay-ui:message key="Tabular View"/>
 			</div> --%>
-					<p style="font-weight: bold;"><!--<input type="checkbox" id="DataMB" name="DataMB"  > Used (MB)
+					<!--<input type="checkbox" id="DataMB" name="DataMB"  > Used (MB)
 						<input type="checkbox"  id="DataMB" name="DataMB" > Remaining (MB) 
 						<input type="checkbox"  id="DataGB" name="DataGB" checked="checked" > Used (GB)
 						<input type="checkbox" id="DataGB" name="DataGB" checked="checked" > Remaining (GB)-->
-						MB<label class="switch">
-						<input type="checkbox" id="DataType" name="DataType">
-							<span class="slider round"></span>
-						</label>GB
-						</p>
-
-					<div id="ActivepassSVGTableDiv">
-						<table class="display" id="activemonthlyTable">
-							<thead>
-								<tr class="portlet-section-header results-header">
-									<th></th>
-									<th >Type</th>
-									<th >Pass Name</th>
-									<th >Purchase On</th>
-									<th class="DataGB">Used (GB)</th>
-									<th class="DataMB">Used (MB)</th>
-									<th class="DataGB">Remaining (GB)</th>
-									<th class="DataMB">Remaining (MB)</th>
-									<th >Valid Till</th>
-									<th></th>
-								</tr>
-							</thead>
-							<tbody></tbody>
-						</table>
-					</div>
+					
+					<div>MB<label class="switch">
+						<input type="checkbox" name="DataType" id="DataType">
+						<div class="slider round"></div>
+					</label>GB</div>
+				
+						<div class="alepo-card-body card-body card-border-color">
+				            <div id="activemonthlyTable_wrapper" class="dataTables_wrapper no-footer">
+				                <div class="alptablewrapper" id="ActivepassSVGTableDiv">
+				                    <table id="activemonthlyTable" class="display dataTable no-footer" aria-describedby="activemonthlyTable_info">
+				                        <thead>
+				                            <tr class="portlet-section-header results-header">
+				                               <th></th>
+												<th >Type</th>
+												<th >Pass Name</th>
+												<th >Purchase On</th>
+												<th class="DataGB">Used (GB)</th>
+												<th class="DataMB">Used (MB)</th>
+												<th class="DataGB">Remaining (GB)</th>
+												<th class="DataMB">Remaining (MB)</th>
+												<th >Valid Till</th>
+												<th></th>                
+				                            </tr>
+				                        </thead>
+				                        <tbody></tbody>
+				                    </table>
+				                </div>
+				            </div>
+				         </div>
+		
+					
+					
 					<hr>
 				<!-- <div id="shoHideGraph" class="shoHideGraphTable ActiveTableView"><liferay-ui:message key="Graphical View"/></div>
 				<div class="ActiveMain">
@@ -752,33 +764,52 @@
 							</div>
 					</div>
 				</div> -->
-	<div id="accordion" style="border: 1px solid #B3C6C4;">
-        <h4>
-            <liferay-ui:message key="INACTIVE_EXPIRED_DATAPASSES"/>
-        </h4>
-		<div>
-		</div>
-		<%-- <div id="shoHideTable" class="shoHideGraphTable">
-				<liferay-ui:message key="Tabular View"/></div> --%>
-		<div id="InActivepassSVGTableDiv">
-					<table class="display" id="expiremonthlyTable">
-						<thead>
-							<tr class="portlet-section-header results-header">
-									<th></th>
-									<th >Type</th>
-									<th >Pass Name</th>
-									<th >Purchase On</th>	
-									<th class="DataGB">Used (GB)</th>
-									<th class="DataMB">Used (MB)</th>
-									<th class="DataGB">Remaining (GB)</th>
-									<th class="DataMB">Remaining (MB)</th>
-									<th >Valid Till</th>
-							</tr>
-						</thead>
-						<tbody></tbody>
-					</table>
-        </div>
-		<hr>
+					</alepo-core:div>
+				</alepo-core:div>		
+		</alepo-core:div>	
+	</alepo-core:div>
+
+
+
+   <alepo-core:div class="accordion" id="alepo-search-accordion">
+		<alepo-core:div class="card">
+			<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse"  aria-expanded="true">
+					<a class="accordion-toggle generic-text-color" data-toggle="collapse" href="#collapseTwo">
+						<liferay-ui:message key="INACTIVE_EXPIRED_DATAPASSES"/>
+					</a>
+			</alepo-core:div>	
+			<alepo-core:div id="collapseTwo" class="collapse show" data-parent="#alepo-search-accordion">
+					<alepo-core:div class="card-body">
+						<div class="alepo-card-body card-body card-border-color">
+							<%-- <div id="shoHideTable" class="shoHideGraphTable">
+							<liferay-ui:message key="Tabular View"/></div> --%>
+				            <div id="activemonthlyTable_wrapper" class="dataTables_wrapper no-footer">
+				                <div class="alptablewrapper" id="InActivepassSVGTableDiv">
+				                    <table id="expiremonthlyTable" class="display dataTable no-footer" aria-describedby="activemonthlyTable_info">
+				                        <thead>
+				                            <tr class="portlet-section-header results-header">
+				                               <th></th>
+												<th >Type</th>
+												<th >Pass Name</th>
+												<th >Purchase On</th>	
+												<th class="DataGB">Used (GB)</th>
+												<th class="DataMB">Used (MB)</th>
+												<th class="DataGB">Remaining (GB)</th>
+												<th class="DataMB">Remaining (MB)</th>
+												<th >Valid Till</th>            
+				                            </tr>
+				                        </thead>
+				                        <tbody></tbody>
+				                    </table>
+				                </div>
+				            </div>
+				         </div>
+					
+					</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+	</alepo-core:div>
+
 		<!--<div id="shoHideGraph" class="shoHideGraphTable InActiveTableView"><liferay-ui:message key="Graphical View"/></div>-->
 		<!-- <div class="InActiveMain">
 			<div  id="deactivepassSVGDataDiv" class="graph">
