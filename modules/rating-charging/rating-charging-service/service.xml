@@ -205,43 +205,6 @@
 		<column name="destinationRealm" type="String" />
 		<column name="chargeLabel" type="String" />
 		<column name="acculumulatedBanks" type="String" />		
-		<column name="timeRatePeriodIndex" type="int" db-name="TimeRatePeriodIndex" />
-		<column name="parentSessionId" type="String" db-name="ParentSessionId" />
-		<column name="bankDeducted" type="String" db-name="BankDeducted" />
-		<column name="sharedbankDeducted" type="String" db-name="SharedbankDeducted" />
-		<column name="serviceIdentifier" type="int" db-name="serviceIdentifier" />
-		<column name="ratingGroupIdentifier" type="int" db-name="RatingGroupIdentifier" />
-		<column name="lastQuotaAllocated" type="long" db-name="lastQuotaAllocated" />
-		<column name="quotaAllocated" type="long" db-name="QuotaAllocated" />
-		<column name="sessionStatus" type="int" db-name="SessionStatus" />
-		<column name="applicationId" type="int" db-name="ApplicationId" />
-		<column name="lastQuotaAllocatedFromBanks" type="String" db-name="LastQuotaAllocatedFromBanks" />
-		<column name="connectFee" type="int" db-name="ConnectFee" />
-		<column name="ECI" type="String" db-name="ECI" />
-		<column name="usagemonitorKey" type="String" db-name="UsagemonitorKey" />
-		<column name="acctInputOctets" type="long" db-name="AcctInputOctets" />
-		<column name="acctOutputOctets" type="long" db-name="AcctOutputOctets" />
-		<column name="acctTotalOctets" type="long" db-name="AcctTotalOctets" />
-		<column name="requestNumber" type="int" db-name="RequestNumber" />
-		<column name="msisdn" type="String" db-name="MSISDN" />
-		<column name="imsi" type="String" db-name="IMSI" />
-		<column name="sip_uri" type="String" db-name="sip_uri" />
-		<column name="user_nai" type="String" db-name="user_nai" />
-		<column name="subscriberId" type="String" db-name="SubscriberId" />
-		<column name="duration" type="int" db-name="Duration" />
-		<column name="usageAccumulator" type="String" db-name="UsageAccumulator" />
-		<column name="customField1" type="String" db-name="CustomField1" />
-		<column name="customField2" type="String" db-name="CustomField2" />
-		<column name="customField3" type="String" db-name="CustomField3" />
-		<column name="customField4" type="String"	db-name="CustomField4" />
-		<column name="customField5" type="String" db-name="CustomField5" />
-		<column name="originatingPartyAddress" type="String" db-name="OriginatingPartyAddress" />
-		<column name="destinationPartyAddress" type="String" db-name="DestinationPartyAddress" />
-		<column name="reservationAmount" type="long" db-name="ReservationAmount" />
-		<column name="sessionExpiryTime" type="Date" db-name="SessionExpiryTime" />
-		<column name="eventsCharged" type="String" db-name="EventsCharged" />
-		<column name="cugId" type="String" db-name="CugId" />
-		<column name="bankInitialBalance" type="String" db-name="BankInitialBalance" />
 	</entity>
 
 	<entity name="RatePlan" table="rateplan" local-service="true"
