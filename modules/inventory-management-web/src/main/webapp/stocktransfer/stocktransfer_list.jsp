@@ -180,21 +180,21 @@ var transferTypeMap = new Map();
 	  <%}%>
     }
 	
-    return '<input ' + disabled + ' type="checkbox" onclick="checkAllRev(); checkDeleteAll(\'deleteItem\', \'InvStatus\');" value="' + row['NOTEINDEX'] + '" name="deleteItem" title="Only In-Transit transfer can be accepted!" >';
+    return '<input ' + disabled + ' type="checkbox" onclick="checkAllRev(\'deleteItem\',\'check\',\'oTableStockTransferNotes_delete-button\',\'oTableStockTransferNotes-table\');" value="' + row['NOTEINDEX'] + '" name="deleteItem" title="Only In-Transit transfer can be accepted!" >';
   </fnrender>
   <actionHTML>
-      <alepo-core:button id="accept-button" class="delete-button apply-button" style="display:none;" languageKey="ACCEPT" onClick="return acceptTransfer(this);"/>
+      <alepo-core:button id="accept-button" class="delete-button apply-button oTableStockTransferNotes_delete-button" style="display:none;" languageKey="ACCEPT" onClick="return acceptTransfer(this);"/>
       <%if(isAffiliate) {%>
-      <alepo-core:button id="reject-button" class="delete-button reject-button" style="display:none;" languageKey="REJECT" onClick="return rejectTransfer(this);"/>
+      <alepo-core:button id="reject-button" class="delete-button reject-button oTableStockTransferNotes_delete-button" style="display:none;" languageKey="REJECT" onClick="return rejectTransfer(this);"/>
       <%} %>
       <%if(!isAffiliate) {%>
-		      <select id="destInventoryStatus" class="InvStatus w-25" style="display:none;">
+		      <select id="destInventoryStatus" class="InvStatus w-25 oTableStockTransferNotes_delete-button" style="display:none;">
 		      <option value="">None</option>
 			  <%for(Map.Entry<String, String> entrySet : statusList.entrySet()){%>
 		          	<option value="<%=entrySet.getKey()%>"><%=entrySet.getValue()%></option>
 			  <%}%>
     		  </select>
-    		<label class="InvStatus p-2" style="display:none;"><liferay-ui:message key="INV_STATUS"  /></label>
+    		<label class="InvStatus p-2 oTableStockTransferNotes_delete-button" style="display:none;"><liferay-ui:message key="INV_STATUS"  /></label>
     	<%} %>
     </actionHTML> 
 </alepo-datatable:datatable>
