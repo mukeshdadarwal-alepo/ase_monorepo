@@ -214,13 +214,13 @@
 		  });
 		$('.billingInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
-		    if($(this).parent().attr('class').indexOf('postPayment')>-1){
+		    if($(this).parent().attr('class').indexOf('postPaymentURL')>-1){
 		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','${openPageUrl}&mvcPath=/postpayment/postpayment_form.jsp',1100,850);
-		    }else if($(this).parent().attr('class').indexOf('viewInvoices')>-1){
+		    }else if($(this).parent().attr('class').indexOf('viewInvoice')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','${viewInvoiceURL}',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransferredInvoices')>-1){
 		    	modalPopup('<liferay-ui:message key="CUSTOMER_VIEWTRANSFERREDINVOICES" />','<%=viewTransferredInvoicesURL%>',1100,900);
-		    }else if($(this).parent().attr('class').indexOf('viewPayments')>-1){
+		    }else if($(this).parent().attr('class').indexOf('viewPayment')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />','${viewPaymentURL}',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransactions')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />','${viewTransactionsURL}',1100,800);
@@ -945,19 +945,19 @@
 					<c:choose>
 					  		<c:when test="${cusPojo.subscriberDetail.mbrUserIndex eq 0 && cusPojo.subscriber.accountStatus ne 6 || cusPojo.subscriberDetail.paymentResponsible eq 'true'}">
 					    		<%if(isShowable("postPaymentURL")) {%>
-					    			<liferay-ui:icon  message="POSTPAYMENTS" target="_blank" id="postPaymentURL" cssClass="postPayment" url="#"/>
+					    			<liferay-ui:icon  message="POSTPAYMENTS" target="_blank" id="postPaymentURL" cssClass="postPaymentURL" url="#"/>
 					    		<%} %>
 					  		</c:when>
 					</c:choose>
 					<%if(isShowable("viewInvoice")) {%>
-						<liferay-ui:icon  message="CUSTOMER_VIEWINVOICES" target="_blank" id="viewInvoiceURL" cssClass="viewInvoices" url="#"/>
+						<liferay-ui:icon  message="CUSTOMER_VIEWINVOICES" target="_blank" id="viewInvoiceURL" cssClass="viewInvoice" url="#"/>
 					<%} %>
 					<%if(viewTransferredInvoices) {%>
 						<%if(isShowable("viewTransferredInvoices")) {%>
 									<liferay-ui:icon  message="CUSTOMER_VIEWTRANSFERREDINVOICES" target="_blank" id="viewTransferredInvoicesURL" cssClass="viewTransferredInvoices" url="#"/>
 					<%}}%>
 					<%if(isShowable("viewPayment")) {%>
-						<liferay-ui:icon  message="CUSTOMER_VIEWPAYMENTS" target="_blank" id="viewPayments" cssClass="viewPayments" url="#"/>
+						<liferay-ui:icon  message="CUSTOMER_VIEWPAYMENTS" target="_blank" id="viewPayments" cssClass="viewPayment" url="#"/>
 					<%} %>
 					<%if(isShowable("viewTransactions")) {%>
 						<liferay-ui:icon  message="CUSTOMER_TOTALTRANSACTION" target="_blank" id="viewTransactionsURL" cssClass="viewTransactions" url="#"/>
