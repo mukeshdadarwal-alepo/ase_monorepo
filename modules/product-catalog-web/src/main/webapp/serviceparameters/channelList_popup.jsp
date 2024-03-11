@@ -1,4 +1,5 @@
 <%@ include file="../init.jsp" %>
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.channel.ListChannelFacade"%>
 
 <%
 	final Log logger = LogFactoryUtil.getLog("channelList_popup_jsp");

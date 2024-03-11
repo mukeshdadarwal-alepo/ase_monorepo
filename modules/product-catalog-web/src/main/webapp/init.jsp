@@ -58,8 +58,6 @@
 <%@ include file="js/banktypes.js.jsp"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 <%@page import="com.alepo.se.administrator.service.*"%>
-<%@page import="com.alepo.se.crm.subscriber.activity.processor.channel.*"%>
-
 
 <%
 	String ctxPath = request.getContextPath();
