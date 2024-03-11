@@ -150,7 +150,6 @@ var titleLength = '';
 				var temp = json.aaData[0][2];
 				if (/\,(?=\s*?[\}\]])/.test(temp)) {
 					// Remove trailing comma
-					console.log("Removing trailing comma found in json");
 					temp = temp.replace(/\,(?=\s*?[\}\]])/, '');
 				}
 				temp = temp.replace(/'/g, '"');
