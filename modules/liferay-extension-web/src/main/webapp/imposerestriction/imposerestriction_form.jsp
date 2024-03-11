@@ -3,7 +3,6 @@
 <jsp:directive.include file="../init.jsp"/>
 
 <%
-	actionURL.setParameter("struts_action", "/ase/imposerestriction_view");
 	
 	String roleRequestName = GetterUtil.getString(request.getParameter("roleName"));
 	Map<Long, String> applicationRoleMap = RoleBasedAccessUtility.getInstance().getRoleMap();
@@ -21,8 +20,9 @@
 	}
 	
 	request.setAttribute("event", event);
-	
-	PortletURL renderManageRBA2 = PortalUtil.getControlPanelPortletURL(request, "rolelimits_WAR_liferayextension", PortletRequest.RENDER_PHASE);
+	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rolelimits_WAR_liferayextension");
+	PortletURL renderManageRBA2 =PortletURLFactoryUtil.create(request, "rolelimits_WAR_liferayextension",plidVal, PortletRequest.RENDER_PHASE);
+	renderManageRBA2.setParameter("mvcPath", "/imposerestriction/imposerestriction_rolelimit.jsp");
 	renderManageRBA2.setWindowState(LiferayWindowState.EXCLUSIVE);
 	renderManageRBA2.setParameter("recId",String.valueOf(recId));
 %>
