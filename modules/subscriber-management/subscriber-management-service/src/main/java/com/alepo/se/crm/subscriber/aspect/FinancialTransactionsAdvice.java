@@ -34,12 +34,18 @@ import java.util.Date;
 
 import org.apache.commons.lang.StringUtils;
 import org.aspectj.lang.JoinPoint;
+import org.aspectj.lang.annotation.AfterReturning;
+import org.aspectj.lang.annotation.Aspect;
+import org.aspectj.lang.annotation.Before;
+import org.aspectj.lang.annotation.SuppressAjWarnings;
 
 
 /**
  * The class FinancialTransactionsAdvice maintains the cross cutting concerns for adding
  * entry in Financial Transaction. For UPB and Main Wallet Bank.
  */
+@Aspect
+@SuppressAjWarnings("adviceDidNotMatch")
 public class FinancialTransactionsAdvice
 {
 
@@ -53,6 +59,9 @@ public class FinancialTransactionsAdvice
      * @param jp the jp
      *
      */
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.crm.subscriber.service.impl.*) && execution(* com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl.updateSubscriberPaymentBalance(..))"
+    )
     public void addFinancialTransactions(JoinPoint jp) throws AlepoRollBackException
     {
         if (jp.getArgs()[0] instanceof Subscriber)
@@ -88,6 +97,9 @@ public class FinancialTransactionsAdvice
      * @param jp the jp
      *
      */
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.crm.subscriber.service.impl.*) && (execution(* com.alepo.se.crm.subscriber.service.impl.BankInstancesLocalServiceImpl.debitWalletBalance(..)) || execution(* com.alepo.se.crm.subscriber.service.impl.UserBankLogLocalServiceImpl.addUserBankLog(..))) "
+    )
     public void addFinancialTransactionsForMainWallet(JoinPoint jp) throws AlepoRollBackException
     {
         double amount = 0d;
@@ -142,6 +154,7 @@ public class FinancialTransactionsAdvice
      * @param jp the jp
      *
      */
+    @Before("execution(* com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl.debitAccount(..))")
     public void addFinancialTransactionsForWithOnlyDebitCall(JoinPoint jp) throws AlepoRollBackException
     {
         // Debit Account from userPaymentBalance
