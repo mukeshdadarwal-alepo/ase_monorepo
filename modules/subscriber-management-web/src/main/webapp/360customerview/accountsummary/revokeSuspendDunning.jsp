@@ -19,16 +19,24 @@ jQuery(document).ready(function() {
 		
 		$( "#suspendDate" ).datepicker({
 			showButtonPanel: true,
-			showOn: "both",
 			changeMonth: true,
 			changeYear: true,
-	        buttonImage: "/wintersky-theme/images/ase/calendar.png",
+			yearRange: "1900:2100",
 	        dateFormat: "MM dd, yy",
 	        buttonImageOnly: true,
 	        onSelect: function(selectedDate) {	
 	        	 if(selectedDate != '') {
-	            	$(this).val(displayDateFormat.format(new Date(selectedDate + " 00:00:00")));
-	            	$("#"+$(this).attr("id")+"_Field").val(searchDateFormat.format(new Date(selectedDate + " 00:00:00")));
+	        		 $(this).val(getDisplayDateFormat().format(new Date(selectedDate + " 00:00:00")));
+	            	$("#"+$(this).attr("id")+"_Field").val(getSearchDateFormat().format(new Date(selectedDate)));
+					if("toDate" == $(this).attr("id"))
+					{
+						var today = new Date();
+						hour = today.getHours();
+						minuts = today.getMinutes();
+						second = today.getSeconds();
+						var currentTime = hour + ":" + minuts + ":" + second;
+						$("#"+$(this).attr("id")+"_Field").val(getDisplayDateFormat().format(new Date(selectedDate)) + " " + currentTime);
+					}
 	        	 }
 	        	 else
 	        	 {
@@ -86,7 +94,6 @@ jQuery(document).ready(function() {
  
 
 <alepo-core:div class="container-fluid">
-<h4 class="alepo-card-header generic-text-color">Dunning</h4>
 <form id="alepo-revokeSuspendDunning-fm" name="fm" action="<%=actionURL%>" method="POST">
 	<label id="displayError" generated="true" class="error manualCheck" />
 	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
@@ -116,8 +123,8 @@ jQuery(document).ready(function() {
 							<label><liferay-ui:message key="SUSPEND_TILL"/></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:input name="suspendTillDate" id="suspendDate"
-								readonly="readonly" class="search sqlDate datePicker notPastDate" />
+							<alepo-core:input name="suspendTillDate" id="suspendDate" class="datePicker"/>
+								<input type="hidden" name="<portlet:namespace/>suspendTill" id="suspendDate" readonly="readonly" class="datePicker form-control dateTime suspendDate hasDatepicker datetimepicker valid" />							
 						</alepo-core:div>
 					</alepo-core:div>
 									

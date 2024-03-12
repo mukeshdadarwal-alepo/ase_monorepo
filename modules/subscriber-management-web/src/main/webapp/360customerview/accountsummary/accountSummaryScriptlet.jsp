@@ -631,17 +631,17 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	function revokeSuspendDunningPopup()
 	{
 		var revokeSuspendDunningURL = "${revokeSuspendDunningURL}";
-		modalPopup('<liferay-ui:message key="REVOKE_SUSPEND_DUNNING" />', revokeSuspendDunningURL);
+		modalPopup('<liferay-ui:message key="REVOKE_SUSPEND_DUNNING" />', revokeSuspendDunningURL,500,450);
 	}
 	function resumeDunningPopup()
 	{
 		var resumeDunningURL = "${resumeDunningURL}";
-		modalPopup('<liferay-ui:message key="RESUME_DUNNING" />', resumeDunningURL);
+		modalPopup('<liferay-ui:message key="RESUME_DUNNING" />', resumeDunningURL,500,320);
 	}
 	function removeDunningPopup()
 	{
 		var removeDunningURL = "${removeDunningURL}";
-		modalPopup('<liferay-ui:message key="REMOVE_DUNNING" />', removeDunningURL);
+		modalPopup('<liferay-ui:message key="REMOVE_DUNNING" />', removeDunningURL,500,320);
 	}
 	
 	function getURL(userId, userIndex){
