@@ -81,7 +81,7 @@
 		<column name="responseCode" type="int" />
 		<column name="responseString" type="String" />
 		<column name="currentRetryCount" type="int" />
-		<column name="lastprocessDate" type="Date" db-name="LastprocessDate" />
+		<column name="contents" type="String" db-name="Contents" />
 		<column name="eventName" type="String" db-name="EventName" />
 		<column name="eventTypeIndex" type="long" db-name="EventTypeIndex" />
 		<column name="timeToLive" type="long" db-name="TimeToLive" />
