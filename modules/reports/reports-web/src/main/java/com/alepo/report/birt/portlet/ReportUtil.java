@@ -10,6 +10,7 @@ import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.util.PropsUtil;
 
 import java.io.File;
@@ -135,7 +136,14 @@ public final class ReportUtil
             // Iterate through the map and set parameter values
             for (Map.Entry<String, String> entry : params.entrySet())
             {
-                task.setParameterValue(entry.getKey(), entry.getValue());
+                if (entry.getKey().equalsIgnoreCase("paymentnumber"))
+                {
+                    task.setParameterValue(entry.getKey(), GetterUtil.getInteger(entry.getValue()));
+                }
+                else
+                {
+                    task.setParameterValue(entry.getKey(), entry.getValue());
+                }
             }
             PDFRenderOption pdfOptions = new PDFRenderOption();
             pdfOptions.setOutputFormat(invoiceType);
