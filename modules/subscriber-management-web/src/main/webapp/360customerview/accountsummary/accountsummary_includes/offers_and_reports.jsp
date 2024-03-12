@@ -1,85 +1,108 @@
 
 
-<link rel="stylesheet" type="text/css" href="/wintersky-theme/css/ase/onclick_div.css">
 
 
+<style type="text/css">
+.alepo-block{
+padding-bottom:15px;
+width:100%
+}
+.alepo-block h4{
+	font-size:20px;
+	font-weight:normal;
+	color:#565656;
+}
+
+.alepo-block label{
+font-weight: normal;
+}
 
 
+.alepo-block tr td:last-child {
+	padding-left:4px;
+}
+#block2{
+	margin-top:30px;
+}
 
+.header-style h4{	
+	background-color: #efefef;
+    color: #565656;
+    font-size: 20px;
+    font-weight: normal;
+}
 
+.header-style {	
+	background-color: #efefef;   
+}
+</style>
+<% long currentTime = System.currentTimeMillis(); %>
 
-
-
-
-
-<%final Log log = LogFactoryUtil.getLog("offers_and_reports.jsp"); %>
-
-
-
-<div class="alepo-block header-style" id="block6" >
-	<table width="100%" class="header-style">
-		<tr>
-			<td align="left">
-				<h4>&nbsp;<liferay-ui:message key="CUSTOMER_INSIGHT"/></h4>
-			</td>
-		</tr>
-	</table>
+<!-- <alepo-core:div id="block6"  class="card customer360card offerreports">
+	
+	<div class="alepo-card-header generic-text-color">
+		<h4>&nbsp;<liferay-ui:message key="CUSTOMER_INSIGHT"/></h4>
+	</div>
+	<div class="alepo-card-body">
 		<div id="report_holder" style="width:100%;">	
 		</div>
-</div>
+	</div>
+</alepo-core:div> -->
 
-<div id="block7" class=" alepo-block">
-	<table width="100%" class="header-style">
-		<tr>
-			<td align="left">
-				<h4>&nbsp;<liferay-ui:message key="PROVISIONING_STATUS"/></h4>
-			</td>
-			<td>
-				<a href="javascript: void(0);" onClick="document.getElementById('tab-9').click()">Details</a>
-			</td>
-		</tr>
-	</table>
+<link href="<%=ctxPath %>/360customerview/css/custom.css?t=<%=currentTime %>" rel="stylesheet">
+<alepo-core:div id="block7" dependson="provisioningStatus"  class="card customer360card offerreports">
+	
+	<div class="alepo-card-header generic-text-color">
+		<h4>&nbsp;<liferay-ui:message key="PROVISIONING_STATUS"/></h4>
+		<div id="" class="onclick-Menu" >
+			<a href="javascript:;;" onClick="document.getElementById('tab-9').click()">Details</a>
+		</div>	
+	</div>
+	<div class="alepo-card-body">
 
-	<table width="100%" class="OperationTable">
-		<tr>		
-			<th style="text-align:-webkit-center;" width="60%"><hr><h5><b><liferay-ui:message key="OPERATION_NAME" /></b></h5></th>
-			<th style="text-align:-webkit-center;" width="40%"><hr><h5><b><liferay-ui:message key="STATUS" /></b></h5></th>
-		</tr>
-		<tr>		
-			<th width="60%"><hr></th>
-			<th width="40%"><hr></th>
-		</tr>
-		<%
-		String query = "select errorCode, operationName from provisioninglogs where userIndex= "+recId+" order by dateOfProvisioning desc " ;
-		List list = CustomQueryLocalServiceUtil.queryResultSet(query, 5);
-		for(Object obj: list){
-		    if(list.size()>0){
-			Object[] objArray = (Object[])obj;
-			Integer errorCode = (Integer)objArray[0];
-			String operationName = (String)objArray[1];
-			%>
-			<tr>
-				<td ><%=operationName %></td>
-				<%if(errorCode==0 ){%>
-					<td class="tooltip"><img src="/wintersky-theme/images/messages/success.png"><span class="tooltiptext">Success</span></td>
-				<%}else if(errorCode == -1){%>	
-					<td class="tooltip"><img src="/wintersky-theme/images/messages/alert.png"><span class="tooltiptext">In Progress</span></td>
-				<%}else{%>
-					<td class="tooltip"><img src="/wintersky-theme/images/messages/error.png"><span class="tooltiptext">Failed</span></td>
-				<%} %>
-			</tr>		    	
-			<%
-			}
-		  }
-		%>
-	</table>
-</div>
+		<alepo-core:div dependson="provisioningStatus">
+			<alepo-core:div class="row nowrap" id="provisioningStatus_table" dependson="PreferredCurrency">
+				<div class="col-lg-6 col-md-6 col-xs-6">
+					<label><h6><liferay-ui:message key="OPERATION_NAME" /></h6></label>
+				</div>
+				<div class="col-lg-6 col-md-6 col-xs-6">
+					<label><h6><liferay-ui:message key="STATUS" /></h6></label>		
+				</div>
+			</alepo-core:div>
+			<alepo-core:div class="row nowrap" id="provisioningStatus_body	" dependson="PreferredCurrency">
+				<%
+				String query = "select errorCode, operationName from provisioninglogs where userIndex= "+recId+" order by dateOfProvisioning desc " ;
+				List list = CustomQueryLocalServiceUtil.queryResultSet(query, 5);
+				for(Object obj: list){
+					if(list.size()>0){
+					Object[] objArray = (Object[])obj;
+					Integer errorCode = (Integer)objArray[0];
+					String operationName = (String)objArray[1];
+					%>
+					<div class="col-lg-6 col-md-6 col-xs-6"><%=operationName %></div>
+						
+						<%if(errorCode==0 ){%>
+							<div class="tooltip"><img src="/o/wintersky-theme/images/messages/success.png"><span class="tooltiptext"><liferay-ui:message key="SUCCESS-PROVISIONING"/></span></div>
+						<%}else if(errorCode == -1){%>	
+							<div class="tooltip"><img src="/o/wintersky-theme/images/messages/alert.png"><span class="tooltiptext"><liferay-ui:message key="IN_PROGRESS"/></span></div>
+						<%}else{%>
+							<div class="tooltip"><img src="/o/wintersky-theme/images/messages/error.png"><span class="tooltiptext"><liferay-ui:message key="FAILED-PROVISIONING"/></span></div>
+						<%} %>	    	
+					<%
+					}
+				}
+				%>
+			</alepo-core:div>
+		</alepo-core:div>
+	</div>
+</alepo-core:div>
+
 <script>
 
-jQuery.get('${tableauURL}',function(data){
-	if(data.includes("TabLeau authentication failed")){
-		$('#block6z').css('display','none');
-	}
-	$("#report_holder").html(data);
-});
+	jQuery.get('${tableauURL}',function(data){
+		if(data.includes("TabLeau authentication failed")){
+			$('#block6z').css('display','none');
+		}
+		$("#report_holder").html(data);
+	});
 </script>
