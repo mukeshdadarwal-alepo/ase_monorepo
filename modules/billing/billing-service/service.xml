@@ -37,7 +37,7 @@
 		<column name="actionDate" type="Date" db-name="ActionDate" />
 		<column name="startTime" type="Date" db-name="StartTime" />
 		<column name="endTime" type="Date" db-name="EndTime" />
-		<column name="status" type="String" db-name="Status" />
+		<column name="maxBillingErrorAllowed" type="int" db-name="MaxBillingErrorAllowed" />
 	</entity>
 
 
@@ -115,6 +115,13 @@
 		<column name="customField4" type="String" db-name="CustomField4" />
 		<column name="customField5" type="String" db-name="CustomField5" />
 		<column name="lastUpdateDate" type="Date" db-name="LastUpdateDate" />
+		<column name="externalRefNo" type="String" db-name="ExternalRefNo" />
+		<column name="usagePeriodStartDate" type="Date" db-name="UsagePeriodStartDate" />
+		<column name="usagePeriodEndDate" type="Date" db-name="UsagePeriodEndDate" />
+		<column name="srcAcctIndex" type="int" db-name="SrcAcctIndex" />
+		<column name="descAcctIndex" type="int" db-name="descAcctIndex" />
+		<column name="billingFunctionalCode" type="int" db-name="BillingFunctionalCode" />
+		<column name="billTestTargetIndex" type="int" db-name="BillTestTargetIndex" />
 		<order>
 			<order-column name="createDate" order-by="asc" />
 		</order>
@@ -151,6 +158,9 @@
 		<column name="customField4" type="String" db-name="CustomField4" />
 		<column name="customField5" type="String" db-name="CustomField5" />
 		<column name="serviceTransactionIndex" type="Long" db-name="ServiceTransactionIndex" />
+		<column name="serviceOptionIndex" type="int" db-name="ServiceOptionIndex" />
+		<column name="productIndex" type="int" db-name="ProductIndex" />
+		<column name="serviceIdentifier" type="String" db-name="serviceIdentifier" />
 	</entity>
 	<entity name="ManualBilling" table="manualbilling"
 		local-service="true" cache-enabled="false">
@@ -233,6 +243,8 @@
 		<column name="billDate" type="Date" db-name="BillDate" />
 		<column name="productIndex" type="Long" db-name="ProductIndex" />
 		<column name="chargeType" type="int" db-name="ChargeType" />
+		<column name="instalmentNumber" type="int" db-name="instalmentNumber" />
+		<column name="billIndex" type="long" db-name="billIndex" />
 		<finder return-type="Collection" name="BalanceSetupFee">
 			<finder-column name="userIndex" />
 			<finder-column name="productIndex" />
