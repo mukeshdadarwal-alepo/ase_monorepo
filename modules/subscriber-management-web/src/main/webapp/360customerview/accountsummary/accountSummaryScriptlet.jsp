@@ -293,7 +293,7 @@
 </liferay-portlet:renderURL >
 
 <liferay-portlet:renderURL windowState="pop_up" varImpl="revokeFinalizeUrl">
-	<portlet:param name="struts_action" value="/360customerview/accountsummary/revokeFinalisation.jsp" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/revokeFinalisation.jsp" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
 </liferay-portlet:renderURL>
