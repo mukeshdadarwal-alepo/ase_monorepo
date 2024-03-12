@@ -66,7 +66,10 @@
 
 </script>	
 
-
+<div class="manual-allocation" style="display:none;">
+		<input type="checkBox" id="enableManualAllocation"/>
+		<liferay-ui:message key="OVERRIDE_AUTOMATIC_ALLOCATION"/>
+</div>
 <alepo-datatable:datatable tableIdentifier="oTablePaymetAllocation" 
 	datatableColumns="
 		table.a.BillIndex,

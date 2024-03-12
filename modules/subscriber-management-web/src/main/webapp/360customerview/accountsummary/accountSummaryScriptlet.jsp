@@ -293,7 +293,7 @@
 </liferay-portlet:renderURL >
 
 <liferay-portlet:renderURL windowState="pop_up" varImpl="revokeFinalizeUrl">
-	<portlet:param name="struts_action" value="/360customerview/accountsummary/revokeFinalisation.jsp" />
+	<portlet:param name="mvcPath" value="/360customerview/accountsummary/revokeFinalisation.jsp" />
 	<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 	<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
 </liferay-portlet:renderURL>
@@ -631,17 +631,17 @@ portletName="changeproductnow_WAR_subscribermanagement" varImpl="changePlanURL">
 	function revokeSuspendDunningPopup()
 	{
 		var revokeSuspendDunningURL = "${revokeSuspendDunningURL}";
-		modalPopup('<liferay-ui:message key="REVOKE_SUSPEND_DUNNING" />', revokeSuspendDunningURL);
+		modalPopup('<liferay-ui:message key="REVOKE_SUSPEND_DUNNING" />', revokeSuspendDunningURL,500,450);
 	}
 	function resumeDunningPopup()
 	{
 		var resumeDunningURL = "${resumeDunningURL}";
-		modalPopup('<liferay-ui:message key="RESUME_DUNNING" />', resumeDunningURL);
+		modalPopup('<liferay-ui:message key="RESUME_DUNNING" />', resumeDunningURL,500,320);
 	}
 	function removeDunningPopup()
 	{
 		var removeDunningURL = "${removeDunningURL}";
-		modalPopup('<liferay-ui:message key="REMOVE_DUNNING" />', removeDunningURL);
+		modalPopup('<liferay-ui:message key="REMOVE_DUNNING" />', removeDunningURL,500,320);
 	}
 	
 	function getURL(userId, userIndex){

@@ -305,7 +305,7 @@
 		var inputInvoiceNumber = $.trim($("#invoiceNumber").val());
 		if((inputAmount > 0) && (inputInvoiceNumber !== ""))
 		{
-			alert("Please enter either 'Valid Amount'");
+			alert("Please enter 'Valid Amount'");
 			return false;
 		}
 		var paymentCurrency = $("#paymentCurrency option:selected").val();
@@ -354,7 +354,7 @@
 		}
 		else if(validate)
 		{
-			alert("Please enter either 'Valid Amount'.");
+			alert("Please enter 'Valid Amount'.");
 			return false;
 		}
 		return true;
@@ -645,7 +645,6 @@
 				$('#amount').val(0);
 				$(".allocatedAmount").val(0);
 				$('#paymentAmtSpan').remove();
-				$('#amount').after('<br><span id="paymentAmtSpan" style="color:red">Only digits allowed !<span>');
 			}
 		
 	}
