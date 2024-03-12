@@ -54,6 +54,8 @@
 		<column name="command" type="String" db-name="command" />
 		<column name="dateOfProvisioning" type="Date" db-name="dateOfProvisioning" />
 		<column name="retriedByUser" type="long" db-name="retriedByUser" />
+		<column name="errorMessage" type="String" db-name="ErrorMessage" />
+		<column name="errorCode" type="String" db-name="ErrorCode" />
 	</entity>
 	
 	<entity name="ExternalTransactionLog" table="externaltransactionlog" local-service="true" cache-enabled="false">
