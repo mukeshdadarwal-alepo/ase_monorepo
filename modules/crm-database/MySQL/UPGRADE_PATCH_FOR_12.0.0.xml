@@ -697,28 +697,12 @@
         <sql>
             <![CDATA[
                 UPDATE subsystems  SET SUBSYSTEMID = 'Admin' WHERE SUBSYSTEMINDEX = 1;
-
-                INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID, SUBSYSTEMTYPE) VALUES (2, 'WSRC', null);
-
-                INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID, SUBSYSTEMTYPE) VALUES (3, 'Dunning', null);
-
-                INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID, SUBSYSTEMTYPE) VALUES (4, 'Billing', null);
-
-                INSERT INTO subsystems (SUBSYSTEMINDEX, SUBSYSTEMID, SUBSYSTEMTYPE) VALUES (5, 'Mpos', null);
 			]]>
         </sql>
         <rollback>
             <sql>
                 <![CDATA[
                     UPDATE subsystems SET SUBSYSTEMID = 'admin' WHERE SUBSYSTEMINDEX = 1;
-
-                    DELETE FROM subsystems WHERE SUBSYSTEMINDEX = 5;
-
-                    DELETE FROM subsystems WHERE SUBSYSTEMINDEX = 3;
-
-                    DELETE FROM subsystems WHERE SUBSYSTEMINDEX = 4;
-
-                    DELETE FROM subsystems WHERE SUBSYSTEMINDEX = 2;
 				]]>
             </sql>
         </rollback>
