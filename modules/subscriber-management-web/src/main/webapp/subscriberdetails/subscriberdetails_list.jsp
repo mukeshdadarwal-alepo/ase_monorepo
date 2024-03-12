@@ -104,6 +104,11 @@
 
 <script type="text/javascript" src="<%=ctxPath %>/js/ckeditor/ckeditor.js?t=122"></script>
 <script type="text/javascript">
+$(document).ready(function() {
+	sessionStorage.clear();
+});
+</script>
+<script type="text/javascript">
 	function getTable(row){
 	  var str ="";
 	  str = str+"<table id='alepo-customerdetails-table-"+row['userIndex']+"' class='display' >";
