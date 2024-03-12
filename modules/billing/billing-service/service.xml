@@ -37,6 +37,7 @@
 		<column name="actionDate" type="Date" db-name="ActionDate" />
 		<column name="startTime" type="Date" db-name="StartTime" />
 		<column name="endTime" type="Date" db-name="EndTime" />
+		<column name="status" type="String" db-name="Status" />
 		<column name="maxBillingErrorAllowed" type="int" db-name="MaxBillingErrorAllowed" />
 	</entity>
 
