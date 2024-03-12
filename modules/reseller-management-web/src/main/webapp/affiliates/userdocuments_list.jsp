@@ -15,7 +15,7 @@
 	
 	String userIndex = request.getParameter("recId");
 	
-	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RESOURCE_PHASE);
 	downloadURL.setParameter("CMD", "downloadFile");
 	
 	renderURL.setParameter("mvcPath", "/affiliates/userdocuments_edit.jsp");
