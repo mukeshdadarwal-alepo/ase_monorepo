@@ -148,8 +148,12 @@ var titleLength = '';
 				obj = jQuery.parseJSON(json.aaData[0][2]);
 			}catch(e){
 				var temp = json.aaData[0][2];
-				temp = temp.replaceAll("\'","\"");
-				obj = jQuery.parseJSON(temp);
+				if (/\,(?=\s*?[\}\]])/.test(temp)) {
+					// Remove trailing comma
+					temp = temp.replace(/\,(?=\s*?[\}\]])/, '');
+				}
+				temp = temp.replace(/'/g, '"');
+				obj = JSON.parse(temp);
 			}
 			jQuery(".fromLable").html(obj.from.label);
 			jQuery(".subjectLable").html(obj.subject.label);
