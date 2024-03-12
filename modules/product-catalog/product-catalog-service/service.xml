@@ -102,6 +102,7 @@
 		<column name="customDate4" type="Date" db-name="customDate4" />
 		<column name="customDate5" type="Date" db-name="customDate5" />
 		<column name="freezeAccountPolicyIndex" type="long" db-name="FreezeAccountPolicyIndex"/>
+		<column name="refundRecurringFee" type="int" db-name="RefundRecurringFee"/>
 		<finder name="taxTypeIndex" return-type="Collection">
 			<finder-column name="taxPolicyIndex" />
 		</finder>
@@ -149,6 +150,17 @@
 			db-name="ResetCycleCountonSwitch" />
 		<column name="noRefundOnSwitch" type="boolean" db-name="NoRefundOnSwitch" />
 		<column name="carryOverBank" type="boolean" db-name="carryOverBank" />
+		<column name="accountResetRemainBank" type="int" db-name="AccountResetRemainBank" />
+		<column name="customField1" type="String" db-name="CustomField1" />
+		<column name="customField2" type="String" db-name="customField2" />
+		<column name="customField3" type="String" db-name="CustomField3" />
+		<column name="customField4" type="String" db-name="CustomField4" />
+		<column name="customField5" type="String" db-name="CustomField5" />
+		<column name="customNumField1" type="int" db-name="CustomNumField1" />
+		<column name="customNumField2" type="int" db-name="CustomNumField2" />
+		<column name="customNumField3" type="int" db-name="CustomNumField3" />
+		<column name="customNumField4" type="int" db-name="CustomNumField4" />
+		<column name="customNumField5" type="int" db-name="CustomNumField5" />
 	</entity>
 	<entity name="PromotionalPolicy" table="promotionalpolicy"
 		local-service="true" cache-enabled="true">
@@ -346,6 +358,7 @@
 		<column name="isPlanLevelTaxApplied" type="boolean" db-name="ISPLANLEVELTAXAPPLIED"></column>
 		<column name="isPlanLevelDiscountApplied" type="boolean" db-name="ISPLANLEVELDISCOUNTAPPLIED"></column>
 		<column name="discountPolicyIndexes" type="String" db-name="DISCOUNTPOLICYINDEXES"></column>
+		<column name="commitmentPeriod" type="int" db-name="CommitmentPeriod"></column>
 		<finder return-type="ServiceOptions" name="ServiceIndexAndServiceOptionName">
 			<finder-column name="serviceIndex" />
 			<finder-column name="serviceOptionName" />
