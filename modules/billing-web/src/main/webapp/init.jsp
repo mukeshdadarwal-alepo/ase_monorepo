@@ -78,4 +78,7 @@
 	if (renderRequest != null) {
 		plns = renderResponse.getNamespace();
 	}
+	
+	request.getSession().setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX, LiferayExtensionHelper.getLoggedInAffiliateIndex());
+	request.getSession().setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, LiferayExtensionHelper.getLoggedInUserScreenName());
 %>

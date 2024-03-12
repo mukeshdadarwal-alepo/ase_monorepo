@@ -37,7 +37,7 @@
 		makeAjaxSubmit('cashRegister-asignee-fm', false, true);
 	});
 	function onSuccessExecute(data){
-		oTableCashRegister.draw(true);
+		parent.oTableCashRegister.draw(true);
 	}
 </script>
 <alepo-core:div class="container-fluid">
@@ -45,13 +45,9 @@
 			<alepo-core:div class="taglib-search-iterator row px-4">	
 				<alepo-core:div dependson="cashRegisterId" class="col-md-6 pb-2">
 					<alepo-core:div class="row">
-						<alepo-core:span class="cashRegisterId">
-							<label><alepo-core:message key="CD_cashRegisterId" dependson="cashRegisterId"/></label>
-						</alepo-core:span>
-					</alepo-core:div>
-					<alepo-core:div class="row">
-							<alepo-core:span>${cashRegister.cashRegisterId}</alepo-core:span>
-							<input type="hidden" name="cashRegisterIndex"  value="${cashRegister.cashRegisterIndex}"/>
+						<label class="mr-3"><alepo-core:message key="CD_cashRegisterId" dependson="cashRegisterId"/></label>
+						<alepo-core:span>${cashRegister.cashRegisterId}</alepo-core:span>
+						<input type="hidden" name="cashRegisterIndex"  value="${cashRegister.cashRegisterIndex}"/>
 					</alepo-core:div>
 				</alepo-core:div>
 				<alepo-core:div dependson="assignedTo" class="col-md-6 pb-2">
