@@ -91,7 +91,7 @@ public class ReportBirtEngine
                     if (log.isTraceEnabled())
                         level = Level.ALL;
                     config.setLogConfig(CATALINA_HOME + "/logs/", level);
-                    config.setEngineHome("");
+                    config.setLogFile("reports.log");
                     config.setEngineHome(CATALINA_HOME + "/webapps/ROOT/platform");
                     HTMLRenderOption emitterConfig = new HTMLRenderOption();
                     emitterConfig.setActionHandler(new HTMLActionHandler());
