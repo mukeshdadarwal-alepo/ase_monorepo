@@ -39,7 +39,6 @@
 	var paymentMethodMap = new Map();
     
 	 function sendEmail(pKey, ele) {
-		var downlading;
 			$.ajax({
 				type: 'POST',
 				url: '<%=ctxPath%>/paymentlogs/payments_popup.jsp',

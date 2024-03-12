@@ -1,16 +1,5 @@
 <jsp:directive.include file="../init.jsp" />
 
-
-
-
-
-
-
-
-
-
-
-
 <%
 	String paymentIndex = (String) request.getParameter("paymentIndex");
 %>
