@@ -15,6 +15,7 @@ import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Map.Entry;
 import java.util.Random;
 import java.util.TreeMap;
@@ -23,7 +24,6 @@ import java.util.regex.Pattern;
 import java.util.regex.PatternSyntaxException;
 
 import org.apache.commons.lang.StringUtils;
-
 
 
 /**
@@ -547,5 +547,11 @@ public final class CommonUtils
             return ipaddress | Integer.parseInt(splitContent[splitContent.length - 1]);
         }
         return -11;
+    }
+
+
+    public static String getRPTFileExtension()
+    {
+        return Objects.requireNonNullElse(ConfUtil.getInstance().getKeyValue("BirtReport", "InvoiceType", ""), "pdf");
     }
 }
