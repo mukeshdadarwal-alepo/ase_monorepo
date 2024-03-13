@@ -35,7 +35,6 @@ import org.osgi.service.component.annotations.Component;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class InventoryTransferProcessor manages inventory transfer movement from one
  * location to another.
@@ -171,7 +170,7 @@ public class AcceptInventoryTransferProcessor extends RequestProcessor
     {
         StringBuilder filePath = new StringBuilder(
                 SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "GlobalFileBasePath"));
-        String fileName = "stocktransfernotes_" + stockTransferNotes.getNoteIndex() + ".pdf";
+        String fileName = "stocktransfernotes_" + stockTransferNotes.getNoteIndex() + "." + CommonUtils.getRPTFileExtension();
         filePath.append(File.separator);
         filePath.append("stock_transfer_notes");
         filePath.append(File.separator);

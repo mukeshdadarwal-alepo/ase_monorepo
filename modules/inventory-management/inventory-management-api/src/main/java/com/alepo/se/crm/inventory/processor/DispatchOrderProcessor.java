@@ -5,6 +5,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.exception.NoSuchInventoryRepositoryException;
 import com.alepo.se.crm.inventory.exception.NoSuchSalesOrderException;
@@ -167,7 +168,7 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
         String date = df.format(dispatchDate);
-        return "dispatchorder_" + date + "_" + dispatchIndex + ".pdf";
+        return "dispatchorder_" + date + "_" + dispatchIndex + "." + CommonUtils.getRPTFileExtension();
     }
 
 
