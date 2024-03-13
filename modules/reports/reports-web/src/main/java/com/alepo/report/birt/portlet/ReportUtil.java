@@ -39,7 +39,6 @@ public final class ReportUtil
 
     /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(ReportUtil.class);
-    private static String invoiceType = Objects.requireNonNullElse(ConfUtil.getInstance().getKeyValue("BirtReport", "InvoiceType", ""), "pdf");
 
 
     /**
@@ -58,6 +57,7 @@ public final class ReportUtil
      */
     public void generateReport(DelegateContext ctx) throws AlepoCustomException
     {
+        String invoiceType = Objects.requireNonNullElse(ConfUtil.getInstance().getKeyValue("BirtReport", "InvoiceType", ""), "pdf");
         logger.trace("jdbc.default.driverClassName" + PropsUtil.get("jdbc.default.driverClassName"));
         if (!ctx.containsKey("design-file"))
         {
@@ -149,7 +149,6 @@ public final class ReportUtil
             pdfOptions.setOutputFormat(invoiceType);
             String reportPath = ctx.getValue("outputfileName").toString();
             String sOutputFileName = ctx.getValue("outputfilePath").toString() + reportPath;
-            sOutputFileName = verifyFileExtension(sOutputFileName);
             String sRelativePath = ctx.getValue("outputfilePath").toString() + reportPath;
             ctx.setValue("pdfFile", sOutputFileName);
             logger.trace("PDF file loc : " + sOutputFileName + " PDF relative loc : " + sRelativePath);
@@ -171,17 +170,6 @@ public final class ReportUtil
         {
             throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_PRINTMESSAGE, e.getMessage());
         }
-    }
-
-
-    private String verifyFileExtension(String filename)
-    {
-        if (filename == null || filename.endsWith(invoiceType))
-        {
-            return filename; // Return the original filename if it's null or doesn't end
-                             // with .pdf
-        }
-        return filename.substring(0, filename.lastIndexOf(".pdf")) + "." + invoiceType;
     }
 
 
