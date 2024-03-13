@@ -4,6 +4,7 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.AirtimeTransferHistory;
@@ -12,13 +13,13 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
 
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -90,7 +91,7 @@ public class GenerateAirTimeTransferInvoicePreProcessor extends RequestProcessor
             StringBuilder outputfilePath = new StringBuilder(
                     SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "GlobalFileBasePath"));
             String templateFileName = outputfilePath + File.separator + "airtimeinvoice.rptdesign";
-            String outputfileName = "airtimetransferinvoice_" + historyIndex + ".pdf";
+            String outputfileName = "airtimetransferinvoice_" + historyIndex + "." + CommonUtils.getRPTFileExtension();
             outputfilePath.append(File.separator);
             outputfilePath.append("airtime_transfer_invoice");
             outputfilePath.append(File.separator);

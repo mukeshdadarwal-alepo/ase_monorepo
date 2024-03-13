@@ -4,6 +4,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.inventory.model.DispatchOrder;
 import com.alepo.se.crm.inventory.model.DispatchOrderDetail;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
@@ -228,7 +229,7 @@ public class DispatchOrderFacade
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
         String date = df.format(dispatchDate);
-        return "dispatchorder_" + date + "_" + dispatchIndex + ".pdf";
+        return "dispatchorder_" + date + "_" + dispatchIndex + "." + CommonUtils.getRPTFileExtension();
     }
 
 
