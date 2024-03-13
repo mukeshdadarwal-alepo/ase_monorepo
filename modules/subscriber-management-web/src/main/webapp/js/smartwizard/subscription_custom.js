@@ -104,9 +104,6 @@ $(document).ready(function () {
     // Leave step event is used for validating the forms
     $("#smartwizard").on("leaveStep", function (e, anchorObject, currentStepIdx, nextStepIdx, stepDirection) {
 		// Validate only on forward movement
-         console.log(" leaveStep stepDirection : ",stepDirection);
-         console.log(" currentStepIdx : ",currentStepIdx);
-         console.log(" nextStepIdx : ",nextStepIdx);
         if (stepDirection == 'forward') {
             //	
             let form = document.getElementById('releaseId');
@@ -118,7 +115,6 @@ $(document).ready(function () {
                     var count = 0;
 
                     var serviceSelected = $('#form-2').find('input[type=checkbox]:visible:checked').length > 0;
-                    console.log(" serviceSelected : ",serviceSelected);
                     if ($('#form-2').find('input[type=checkbox]:visible').length > 0 && !serviceSelected) {
                         isValid = false;
                     }
@@ -141,8 +137,6 @@ $(document).ready(function () {
     $("#smartwizard").on("showStep", function (e, anchorObject, stepIndex, stepDirection, stepPosition) {
 		$("#prev-btn").removeClass('disabled').prop('disabled', false);
         $("#next-btn").removeClass('disabled').prop('disabled', false);
-        console.log("stepPosition : ",stepPosition);
-        console.log("stepDirection : ",stepDirection);
         if (stepPosition === 'first') {
             $("#prev-btn").addClass('disabled').prop('disabled', true);
         } else if (stepPosition === 'last') {
@@ -156,8 +150,6 @@ $(document).ready(function () {
         let stepInfo = $('#smartwizard').smartWizard("getStepInfo");
         $("#sw-current-step").text(stepInfo.currentStep + 1);
         $("#sw-total-step").text(stepInfo.totalSteps);
-        console.log("stepInfo : ",stepInfo);
-        console.log("stepIndex : ",stepIndex);
         if (stepIndex >= 0) {
             showConfirm();
             $("#btnFinish").removeClass('disabled').prop('disabled', false);
