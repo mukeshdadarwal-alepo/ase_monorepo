@@ -4,6 +4,7 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.model.AirtimeReversals;
 import com.alepo.se.crm.inventory.service.AirtimeReversalsLocalServiceUtil;
@@ -89,7 +90,7 @@ public class GenerateAirTimeReverseInvoicePreProcessor extends RequestProcessorA
             StringBuilder outputfilePath = new StringBuilder(
                     SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "GlobalFileBasePath"));
             String templateFileName = outputfilePath + File.separator + "airtimereversalinvoice.rptdesign";
-            String outputfileName = "airtimereversalinvoice_" + airtimeReversalIndex + ".pdf";
+            String outputfileName = "airtimereversalinvoice_" + airtimeReversalIndex + "." + CommonUtils.getRPTFileExtension();
             outputfilePath.append(File.separator);
             outputfilePath.append("airtimereversalinvoice");
             outputfilePath.append(File.separator);
