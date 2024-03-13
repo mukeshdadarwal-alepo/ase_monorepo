@@ -51,16 +51,14 @@
 	padding-top:10px;
 }
 </style>	
-<fieldset>
+
 	
          
-        <div class="card">
+        <div class="container-fluid">
         <form id="event-whatsapp-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 
-		<div class="alepo-card-body">
+		<div class="alepo-card-body p-0">
             <div class="row px-4 taglib-search-iterator">
-		
-		        <div class="col-md-6 pb-2"><div class="row"><br/></div></div>
 		        <div class="col-md-6 pb-2">
 			        <div class="row"><label><liferay-ui:message
 					        key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></div>
@@ -71,21 +69,15 @@
 			        </div>
 		        </div>	 
 	        </div>
-	        <br/>
-	        <hr/>
-	        <br/>
 		</div>
-
+        <%if(mobileNOExist){%>
 		<div class="actions alepo-card-footer p-3 mx-2">
-			 <%if(mobileNOExist){%>	
-			 <input type="SUBMIT" class="sms-button" value="<liferay-ui:message key="SEND"/>" /> 
-			 <%}else{%>
-			   <span class="response portlet-msg-error"><liferay-ui:message key="WHATSAPP_NO_NOT_FOUND" /></span>
-			 <%}%>
+			 <input type="SUBMIT" class="sms-button" value="<liferay-ui:message key="SEND"/>" />
 		</div>
+		<%}else{%>
+        	   <span class="response portlet-msg-error"><liferay-ui:message key="WHATSAPP_NO_NOT_FOUND" /></span>
+        <%}%>
 			 
 		<input type="hidden" name="RECEPIENTS" value="<%=mobileNoString%>" /> 
 	</form>
     </div>
-	
-</fieldset>
