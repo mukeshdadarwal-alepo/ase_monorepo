@@ -2,6 +2,7 @@ package com.alepo.se.crm.inventory.processor;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.model.DispatchOrderDetail;
 import com.alepo.se.crm.inventory.model.SalesReturn;
@@ -138,6 +139,6 @@ public class ReturnInventoryProcessor extends RequestProcessorAbstract
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
         String date = df.format(returnDate);
-        return "salereturn_" + date + "_" + returnIndex + ".pdf";
+        return "salereturn_" + date + "_" + returnIndex + "." + CommonUtils.getRPTFileExtension();
     }
 }

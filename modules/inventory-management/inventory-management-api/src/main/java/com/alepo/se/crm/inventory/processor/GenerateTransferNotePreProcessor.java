@@ -8,6 +8,7 @@ import static com.alepo.se.crm.inventory.constants.InventoryErrorKeys.KEY_TRANSF
 import static com.alepo.se.crm.inventory.constants.InventoryErrorKeys.KEY_TRANSFER_NOTE_NOT_FOUND;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.inventory.constants.InventoryErrorKeys;
 import com.alepo.se.crm.inventory.model.StockTransferNotes;
 import com.alepo.se.crm.inventory.service.StockTransferNotesLocalServiceUtil;
@@ -23,8 +24,8 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.io.File;
-import org.osgi.service.component.annotations.Component;
 
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -96,7 +97,7 @@ public class GenerateTransferNotePreProcessor extends RequestProcessor
             StringBuilder outputfilePath = new StringBuilder(
                     SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "GlobalFileBasePath"));
             String templateFileName = outputfilePath + File.separator + "stocktransfernote.rptdesign";
-            String outputfileName = "stocktransfernotes_" + noteIndex + ".pdf";
+            String outputfileName = "stocktransfernotes_" + noteIndex + "." + CommonUtils.getRPTFileExtension();
             outputfilePath.append(File.separator);
             outputfilePath.append("stock_transfer_notes");
             outputfilePath.append(File.separator);
