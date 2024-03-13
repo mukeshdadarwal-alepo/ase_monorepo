@@ -13,7 +13,6 @@
 <%
 	boolean isAffiliate = GetterUtil.getBoolean(ParamUtil.get(request, "isAffiliate", "false"), false);
 	boolean associateAffiliateWithPlan = GetterUtil.getBoolean(ParamUtil.get(request, "associateAffiliateWithPlan", "false"), false);
-
 	String userIndex =(String) request.getParameter("recId");
 	Subscriber users = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIndex));
 	SubscriberDetail userDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(userIndex));
@@ -517,7 +516,7 @@
 	
 	function getPaymentReciept(pKey,ele)
 	{
-		var fileName = "paymentReceipt"+pKey+".pdf"
+		var fileName = "paymentReceipt"+pKey+"."+"<%=CommonUtils.getRPTFileExtension()%>";
 		window.open('<%=downloadResource%>&fileName='+fileName+'&paymentnumber='+pKey);
 	}
 	
