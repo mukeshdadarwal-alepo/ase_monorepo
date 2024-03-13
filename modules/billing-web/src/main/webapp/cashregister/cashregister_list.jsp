@@ -32,7 +32,7 @@
 			}
 			if(rbaUtility.hasRole("POS Admin", user.getUserId())){
 			    addVisible="true";
-			}
+			}		
 %>
 
 <script type="text/javascript">
@@ -66,9 +66,6 @@
 		}%>		
 	});
 	
-	function getAffiliateIndex(formId, data){
-		data['appFilter']="<%=pushVariables%>";
-	}
 </script>
 
 <%if(rbaUtility.hasRole("POS Agent", user.getUserId())){%>
@@ -102,7 +99,7 @@
 	showUpdateLink="true" 
 	addUpdateWithPopup="false" deleteCMD="deleteCashRegister"
 	deleteKeyColumnIndex="1"
-	beforecallbackfunction="getAffiliateIndex">
+	pushVariables="<%=pushVariables%>">
 	<fnrender columnIndex="3"> 
 		return withDrawMoney(row['CASHREGISTERINDEX'],row['CURRENTBALANCE']); 
 	</fnrender>

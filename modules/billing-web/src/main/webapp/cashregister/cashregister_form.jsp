@@ -194,17 +194,16 @@
 							</alepo-core:div>
 						</alepo-core:div>	
 					<%if(!isInsert){ %>
-						<alepo-core:div class="col-md-6 pb-2 px-0">
+						<alepo-core:div class="col-md-6 pb-2 pt-4">
 						<alepo-core:div class="row">
-								<alepo-core:div dependson="currentBalance" class="col-md-4 pb-2">
+								<alepo-core:div dependson="currentBalance" class="col-md-3 pb-2">
 									<alepo-core:span class="currentBalance">
 										<label><alepo-core:message key="CD_currentBalance"/></label>
 									</alepo-core:span>
 								</alepo-core:div>
-								<alepo-core:div dependson="currentBalance" class="col-md-2 pb-2">
+								<alepo-core:div dependson="currentBalance" class="col-md-9 pb-2">
 									<alepo-core:span class="currentBalance">${cashRegister.currentBalance}</alepo-core:span>
-								</alepo-core:div>
-								<alepo-core:div class="col-md-3 pb-2">
+									&nbsp;
 									<a href="#" onclick="withDrawMoneyPopup(${cashRegister.cashRegisterIndex})">Add/Withdraw Money</a>
 								</alepo-core:div>	
 							</alepo-core:div>
@@ -223,12 +222,12 @@
 						cols="50" rows="5" class="required">${cashRegister.description}</textarea>
 					</alepo-core:div>
 				</alepo-core:div>	
-				<alepo-core:div class="col-md-6 pb-2 px-0">
+				<alepo-core:div class="col-md-6 pb-2 pt-4">
 					<alepo-core:div class="row">
-						<alepo-core:div dependson="status" class="status col-md-4 pb-2">
+						<alepo-core:div dependson="status" class="status col-md-3 pb-2">
 							<label><alepo-core:message key="CD_status"/></label>
 						</alepo-core:div>
-						<alepo-core:div dependson="status" class="status statusvalue col-md-2 pb-2">
+						<alepo-core:div dependson="status" class="status statusvalue col-md-9 pb-2">
 						
 							<div class="toggle-btn">
 							  <input type="checkbox" class="cb-value" />
