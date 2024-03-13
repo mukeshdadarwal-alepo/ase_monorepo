@@ -36,7 +36,7 @@
     <div class="row">
         <div class="col-md-6">
 
-                <h2><alepo-core:message key="CUSTOMER_INFORMATION" /></h2>
+                <h4 class="text-light bg-dark p-2 rounded"><alepo-core:message key="CUSTOMER_INFORMATION" /></h4>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="row">
@@ -60,14 +60,6 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 pb-2">
-                                <label><liferay-ui:message key="Date of birth"/></label>
-                            </div>
-                            <div class="col-md-6 pb-2">
-                                <div class="row dateOfBirth"></div>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 pb-2">
                                 <label for="phoneHome">
                                 <liferay-ui:message key="HOME_PSTN" /></label>
                             </div>
@@ -77,29 +69,10 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 pb-2">
-                                <label for="userIdentificationNo">
-                                <liferay-ui:message key="NATIONALID_PASSPORT" /></label>
-                            </div>
-                            <div class="col-md-6 pb-2">
-                                <span class="userIdentificationNo"></span>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 pb-2">
                                 <label><liferay-ui:message key="Email"/></label>
                             </div>
                             <div class="col-md-6 pb-2">
                                 <span class="email"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-md-6 pb-2">
-                                <label><liferay-ui:message key="COMPANY_NAME"/></label>
-                            </div>
-                            <div class="col-md-6 pb-2">
-                                <span class="company"></span>
                             </div>
                         </div>
                         <div class="row">
@@ -115,6 +88,52 @@
                         <div class="row">
                             <div class="col-md-6 pb-2">
                                 <label>
+                                <liferay-ui:message key="City & Zip" /></label>
+                            </div>
+                            <div class="col-md-6 pb-2">
+                                <span class="cityzip"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 pb-2"><label>
+                                <liferay-ui:message key="COUNTRY" /></label></div>
+                            <div class="col-md-6 pb-2">
+                                <span class="countryName"></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row mt-4">
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 pb-2">
+                                <label><liferay-ui:message key="Date of birth"/></label>
+                            </div>
+                            <div class="col-md-6 pb-2">
+                                <div class="row dateOfBirth"></div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 pb-2">
+                                <label for="userIdentificationNo">
+                                <liferay-ui:message key="NATIONALID_PASSPORT" /></label>
+                            </div>
+                            <div class="col-md-6 pb-2">
+                                <span class="userIdentificationNo"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 pb-2">
+                                <label><liferay-ui:message key="COMPANY_NAME"/></label>
+                            </div>
+                            <div class="col-md-6 pb-2">
+                                <span class="company"></span>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 pb-2">
+                                <label>
                                 <liferay-ui:message key="CUSTOMER_TYPE" /></label>
                             </div>
                             <div class="col-md-6 pb-2">
@@ -124,26 +143,10 @@
                         <div class="row">
                             <div class="col-md-6 pb-2">
                                 <label>
-                                <liferay-ui:message key="City & Zip" /></label>
-                            </div>
-                            <div class="col-md-6 pb-2">
-                                <span class="cityzip"></span>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 pb-2">
-                                <label>
                                 <liferay-ui:message key="LANGUAGE" /></label>
                             </div>
                             <div class="col-md-6 pb-2">
                                 <span class="language"></span>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 pb-2"><label>
-                                <liferay-ui:message key="COUNTRY" /></label></div>
-                            <div class="col-md-6 pb-2">
-                                <span class="countryName"></span>
                             </div>
                         </div>
                         <div class="row">
@@ -159,7 +162,7 @@
                 </div>
 
 
-                <h2><alepo-core:message key="ACCOUNT_INFORMATION" /></h2>
+                <h4 class="text-light bg-dark p-2 rounded"><alepo-core:message key="ACCOUNT_INFORMATION" /></h4>
                 <div class="row">
                     <div class="col-md-6">
                         <div class="row">
@@ -172,29 +175,10 @@
                         </div>
                         <div class="row">
                             <div class="col-md-6 pb-2">
-                                <label><liferay-ui:message key="PREFERRED_CURRENCY"/>
-                            </div>
-                            <div class="col-md-6 pb-2">
-                                <span class="preferredCurrency"></span>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-6 pb-2">
                                 <label><liferay-ui:message key="PAYMENT_METHOD" /></label>
                             </div>
                             <div class="col-md-6 pb-2">
                                 <span class="paymentMethod"></span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="row">
-                            <div class="col-md-6 pb-2">
-                                <label for="enableSelfCare"><liferay-ui:message key="ENABLE_SELF_CARE" />
-                                </label>
-                            </div>
-                            <div class="col-md-6 pb-2">
-                                <span class="enableSelfCare"></span>
                             </div>
                         </div>
                         <div class="row">
@@ -203,6 +187,25 @@
                             </div>
                             <div class="col-md-6 pb-2">
                                 <span class="userAccountType" ></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="row">
+                            <div class="col-md-6 pb-2">
+                                <label><liferay-ui:message key="PREFERRED_CURRENCY"/>
+                            </div>
+                            <div class="col-md-6 pb-2">
+                                <span class="preferredCurrency"></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 pb-2">
+                                <label for="enableSelfCare"><liferay-ui:message key="ENABLE_SELF_CARE" />
+                                </label>
+                            </div>
+                            <div class="col-md-6 pb-2">
+                                <span class="enableSelfCare"></span>
                             </div>
                         </div>
                         <div class="row mbrUserIndexlabel">
@@ -218,70 +221,53 @@
 
         </div>
        <div class="col-md-6">
-
-                       <h2><alepo-core:message key="SUBSCRIPTION_INFORMATION" /></h2>
-                   <div class="row">
-                       <div class="col-md-6">
-                           <label><liferay-ui:message key="PLAN" /></label>
-                       </div>
-                       <div class="col-md-6">
-                           <span class="productName"></span>
-                       </div>
-                   </div>
-                   <%
-                   List<ServicesTransactions> list=ServicesTransactionsLocalServiceUtil.getServiceTransactionsBySubscriberIndex((Long)request.getAttribute("subscriberIndex"));
-                   for(ServicesTransactions servicesTransaction : list){
-                       ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions((long)servicesTransaction.getServiceOptionIndex());
-                       %>
-                       <div class="row">
-                           <div class="col-md-4">
-                               <div class="col-md-6">
-                                   <label>Service</label>
-                               </div>
-                               <div class="col-md-6">
-                                   <%=serviceOptions.getServiceName() %>
-                               </div>
-                           </div>
-                           <div class="col-md-4">
-                               <div class="col-md-6">
-                                   <label>Option</label>
-                               </div>
-                               <div class="col-md-6">
-                                   <%=serviceOptions.getServiceOptionName() %>
-                               </div>
-                           </div>
-                           <div class="col-md-4">
-                               <div class="col-md-6">
-                                   <label>Service State</label>
-                               </div>
-                               <div class="col-md-6 <%=servicesTransaction.fetchServiceTransactionState() %>">
-                                   <%=servicesTransaction.fetchServiceTransactionState() %>
-                               </div>
-                           </div>
-                       </div>
-                       <%
-                       List<ServiceParameters> paramaeterList = ServiceParametersLocalServiceUtil.getServiceParamters(servicesTransaction.getServiceIndex());
-                       for(ServiceParameters serviceParameter : paramaeterList){
-                           if(StringUtils.isNotEmpty(UIHelper.invokeMethod(servicesTransaction, serviceParameter.getServiceTransactionColumn()))){
-                           %>
-                           <div class="row">
-                               <div class="col-md-6">
-                                   <%=serviceParameter.getParameterName() %>
-                               </div>
-                               <div class="col-md-6">
-                                   <%=UIHelper.invokeMethod(servicesTransaction, serviceParameter.getServiceTransactionColumn()) %>
-                               </div>
-                           </div>
-                           <%
-                           }
-                       }%>
-                       <div class="row">
-                           <hr>
-                       </div>
-                       <%
-                   }
-                   %>
-               </div>
+                    <h4 class="text-light bg-dark p-2 rounded"><alepo-core:message key="SUBSCRIPTION_INFORMATION" /></h4>
+                   <table class="taglib-search-iterator" width="100%" style="white-space: nowrap;">
+                        <alepo-core:tr>
+                            <alepo-core:td>&nbsp;</alepo-core:td>
+                            <alepo-core:td colspan="2" style="padding-left: 8px;" width="25%"><label><liferay-ui:message key="PLAN" /></label></alepo-core:td>
+                            <alepo-core:td colspan="2" ><span class="productName"></span></alepo-core:td>
+                            <alepo-core:td >&nbsp;</alepo-core:td>
+                        </alepo-core:tr>
+                        <alepo-core:tr>
+                            <alepo-core:td colspan="6"><hr></alepo-core:td>
+                        </alepo-core:tr>
+                        <%
+                            List<ServicesTransactions> list=ServicesTransactionsLocalServiceUtil.getServiceTransactionsBySubscriberIndex((Long)request.getAttribute("subscriberIndex"));
+                            for(ServicesTransactions servicesTransaction:list){
+                                ServiceOptions serviceOptions=ServiceOptionsLocalServiceUtil.getServiceOptions((long)servicesTransaction.getServiceOptionIndex());
+                                %>
+                                <alepo-core:tr style="border-bottom: 1px solid #aaa;">
+                                    <alepo-core:td><label>Service</label></alepo-core:td>
+                                    <alepo-core:td><%=serviceOptions.getServiceName() %></alepo-core:td>
+                                    <alepo-core:td><label>Option</label></alepo-core:td>
+                                    <alepo-core:td><%=serviceOptions.getServiceOptionName() %></alepo-core:td>
+                                    <alepo-core:td><label>Service State</label></alepo-core:td>
+                                    <alepo-core:td class="<%=servicesTransaction.fetchServiceTransactionState() %>"><%=servicesTransaction.fetchServiceTransactionState() %></alepo-core:td>
+                                </alepo-core:tr>
+                        <%
+                            List<ServiceParameters> paramaeterList =  ServiceParametersLocalServiceUtil.getServiceParamters(servicesTransaction.getServiceIndex());
+                            for(ServiceParameters serviceParameter: paramaeterList){
+                                if(StringUtils.isNotEmpty(UIHelper.invokeMethod(servicesTransaction, serviceParameter.getServiceTransactionColumn()))){
+                                %>
+                                <alepo-core:tr>
+                                    <alepo-core:td>&nbsp;</alepo-core:td>
+                                    <alepo-core:td>&nbsp;</alepo-core:td>
+                                    <alepo-core:td style="text-align:right;"><%=serviceParameter.getParameterName() %></alepo-core:td>
+                                    <alepo-core:td><%=UIHelper.invokeMethod(servicesTransaction, serviceParameter.getServiceTransactionColumn()) %></alepo-core:td>
+                                    <alepo-core:td>&nbsp;</alepo-core:td>
+                                    <alepo-core:td>&nbsp;</alepo-core:td>
+                                </alepo-core:tr>
+                                <%
+                                }
+                            }%>
+                            <alepo-core:tr>
+                                <alepo-core:td colspan="6"><hr></alepo-core:td>
+                            </alepo-core:tr>
+                            <%
+                        }
+                        %>
+                   </table>
 
     </div>
 </div>
