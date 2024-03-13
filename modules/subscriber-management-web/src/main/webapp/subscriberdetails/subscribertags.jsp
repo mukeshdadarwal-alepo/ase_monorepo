@@ -12,10 +12,9 @@
 	String importStatusName = "importutility_WAR_importexport";
 	long importStatusPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"importutility_WAR_importexport");
   
-  
-	PortletURL importStatusURL = new PortletURLImpl(request, importStatusName, importStatusPlidVal, PortletRequest.RENDER_PHASE);
+    PortletURL importStatusURL = PortletURLFactoryUtil.create(request, importStatusName,importStatusPlidVal, PortletRequest.RENDER_PHASE);
 	importStatusURL.setParameter("CMD", "edit");
-	importStatusURL.setParameter("p_p_state","normal");
+	importStatusURL.setWindowState(WindowState.NORMAL);
 	
 	importStatusURL.setParameter("fromDeleteSubscriber", String.valueOf(true));
 	importStatusURL.setParameter("fromimport", String.valueOf(true));
@@ -26,7 +25,12 @@
 
 <link href="<%=ctxPath %>/js/tagsinput/tagsinput.css?t=<%=new Date()%>" rel="stylesheet">
 <script type="text/javascript" src="<%=ctxPath %>/js/tagsinput/tagsinput.js?t=<%=new Date()%>"></script>
-<script>
+<script type="text/javascript">
+  document.addEventListener('DOMContentLoaded', function() {
+    const tags = new Tags('#myTags',[],availableGlobalTagsArray,'tags');
+  });
+</script>
+<script type="text/javascript">
 	var availableGlobalTagsArray = [];
 	<%
 	 for(String availableSubscriberTag: availableGlobalTags.split(",")){
@@ -37,7 +41,6 @@
 		 }
 	 }
 	%>
-	const tags = new Tags('#myTags',[],availableGlobalTagsArray,'tags');
 
 	function submitForm(){
 			var postData = {operationIdentifer:'processMultiple',processParamName:'deleteItem','deleteItem' : []};
@@ -116,11 +119,9 @@
 
 
 
-<div class="card">
+<div class="container-fluid">
 <form id="deleteusers-customer-fm" action="<%= actionURL %>" method="POST">
-	<h4 class="alepo-card-header generic-text-color">
-	    <legend>
-		<div class="alepo-card-body">
+		<div class="alepo-card-body p-0">
 		<div class="row px-4">
 			<alepo-core:div dependson="tags" class="col-md-6 pb-2">
 				<alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
@@ -153,14 +154,10 @@
 			   </alepo-core:div>
 		  </alepo-core:div>
 		</div>
-		<br>
-		<hr/>
-		<br>
 		<div class="actions alepo-card-footer p-3 mx-2">
 			<alepo-core:button id="delete-button"  class="delete-button" languageKey="UPDATE"  onClick="javascript:submitForm();" />
 			<alepo-core:button class="cancel-button" languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
 		</div>
 	</div>
-</h4>
 </form>
 </div>	

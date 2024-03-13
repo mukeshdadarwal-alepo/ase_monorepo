@@ -687,7 +687,7 @@
 							${cusPojo.subscriber.expiryDateString}
 							<%--<%=subscriber.getExpiryDate() %>--%>
 						</alepo-core:td>
-						<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '${revokeFinalizeUrl}&CMD=revokeFinalisation&endPeriod=true', 400, 400);">
+						<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '${revokeFinalizeUrl}&CMD=revokeFinalisation&endPeriod=true', 400, 350);">
 							Revoke
 						</a> 
 					</alepo-core:tr>

@@ -104,6 +104,11 @@
 
 <script type="text/javascript" src="<%=ctxPath %>/js/ckeditor/ckeditor.js?t=122"></script>
 <script type="text/javascript">
+$(document).ready(function() {
+	sessionStorage.clear();
+});
+</script>
+<script type="text/javascript">
 	function getTable(row){
 	  var str ="";
 	  str = str+"<table id='alepo-customerdetails-table-"+row['userIndex']+"' class='display' >";
@@ -436,7 +441,7 @@
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= smsUrl %>' + '&' + '<%=plns%>' + 'userIndex=' + userIndex + '&' + 'isFromCustomerList=true'+ '&' + 'isMultipleSelected='+ isMultipleSelected;
 		    //var w = window.open(url, '','height=250,width=300,toolbar=0,resizable=0,scrollbars=1'); 
-		    modalPopup('Send SMS', url, 320, 300);
+		    modalPopup('Send SMS', url, 400, 465);
 		    //w.focus();
 		}		
 	}
@@ -505,7 +510,7 @@
 			}
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= whatsappUrl %>' + '&' + 'userIndexes=' + userIndex + '&' + 'isFromCustomerList=true';		    
-			modalPopup('Send WhatsApp', url);
+			modalPopup('Send WhatsApp', url,'450','330');
 		    
 	}
 	
@@ -597,7 +602,7 @@
 				}
 		     }
 		}
-			modalPopup('Delete Users', popupurl);
+			modalPopup('Delete Users', popupurl,'450','310');
 			
 	}
 	function addSubscription(){
@@ -643,7 +648,7 @@
 			}
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= subscribertagsURL %>' + '&' + 'userIndexes=' + userIndex + '&' + 'isFromCustomerList=true';		    
-			modalPopup('Update Subscriber Tags', url);
+			modalPopup('Update Subscriber Tags', url,'450','455');
 		    
 	}
 

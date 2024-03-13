@@ -35,34 +35,24 @@
 		return (val === undefined || val == null || val.length <= 0) ? true : false;
 	}
 </script>
-<fieldset>
-         <div class="card">
+         <alepo-core:div class="container-fluid">
             <form id="alepo-suspendandunsuspend-fm" name="<portlet:namespace/>fm"
                 action="<%=actionURL%>" method="POST">
                 <label id="displayError" generated="true" class="error manualCheck" />
                 <input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-                <div class="row px-4">
-                    <div class="col-md-6 pb-2">
-                        <div class="row">
-                            <div class="row px-4">			
-                                <div class="col-md-6 pb-2">
-                                    <div class="row">
+                	<alepo-core:div class="row px-4">
+                                <alepo-core:div class="col-md-6 pb-2">
+                                    <alepo-core:div class="row">
                                         <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
-                                    </div>
-                                    <div class="row">
+                                    </alepo-core:div>
+                                    <alepo-core:div class="row">
                                         <textarea name="operationComment" id="comment" maxchars="750"></textarea>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="alepo-card-body">
-                    <div class="actions alepo-card-footer p-3 mx-2"> 
+                                    </alepo-core:div>
+                                </alepo-core:div>
+                	</alepo-core:div>
+                    <alepo-core:div class="actions alepo-card-footer p-3 mx-2"> 
                         <input id="update-button" type="submit" value="<liferay-ui:message key="SUBMIT"/>" onclick="return validateForm()">		
                         <input type="button" class="cancel-button" onclick="Liferay.Popup.close(this);" value="<liferay-ui:message key="CANCEL"/>" />
-                    </div>
-                </div>
+                    </alepo-core:div>
             </form>
-        </div>
-</fieldset>
+        </alepo-core:div>

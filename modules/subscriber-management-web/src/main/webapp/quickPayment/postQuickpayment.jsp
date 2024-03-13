@@ -4,7 +4,6 @@
 	
 	actionURL.setParameter("CMD","postAmount");	
 	actionURL.setParameter("paymentMethod","0");
-	
 	PortletURL currencyExchangeRateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     currencyExchangeRateURL.setParameter("mvcPath", "/quickPayment/view.jsp");
     currencyExchangeRateURL.setParameter("CMD", "convertCurrency");
@@ -114,7 +113,7 @@
 	}
 
 	function openInvoicePopUp(pKey, ele){
-		var fileName = "paymentReceipt"+pKey+".pdf"
+		var fileName = "paymentReceipt"+pKey+"."+"<%=CommonUtils.getRPTFileExtension()%>";
 		window.open('<%=downloadResource%>&fileName='+fileName+'&paymentnumber='+pKey);
 	}
 </script>
