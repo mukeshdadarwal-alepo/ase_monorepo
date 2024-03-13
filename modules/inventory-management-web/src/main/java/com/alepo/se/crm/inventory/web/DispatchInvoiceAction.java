@@ -4,6 +4,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.inventory.model.*;
 import com.alepo.se.crm.inventory.service.*;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
@@ -239,7 +240,7 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
         String date = df.format(dispatchDate);
-        return "dispatchorder_" + date + "_" + dispatchIndex + ".pdf";
+        return "dispatchorder_" + date + "_" + dispatchIndex + "." + CommonUtils.getRPTFileExtension();
     }
 
 
@@ -247,7 +248,7 @@ public class DispatchInvoiceAction extends GenericPortlet
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
         String date = df.format(dispatchDate);
-        return "salereturn_" + date + "_" + dispatchIndex + ".pdf";
+        return "salereturn_" + date + "_" + dispatchIndex + "." + CommonUtils.getRPTFileExtension();
     }
 
     public void getReturnOrderDetails(RenderRequest renderRequest)
