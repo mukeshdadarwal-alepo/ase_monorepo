@@ -3749,7 +3749,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                             <property name="canShrink">false</property>
                             <property name="overflow">hidden</property>
                             <method name="onCreate"><![CDATA[this.text = reportContext.getMessage("lblCurrency", lc);]]></method>
-                            <text-property name="text">Curreny</text-property>
+                            <text-property name="text">Currency</text-property>
                         </label>
                     </cell>
                     <cell id="3253">
