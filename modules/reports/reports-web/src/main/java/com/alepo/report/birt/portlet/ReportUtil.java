@@ -5,6 +5,7 @@ package com.alepo.report.birt.portlet;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -18,7 +19,6 @@ import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 
@@ -57,7 +57,7 @@ public final class ReportUtil
      */
     public void generateReport(DelegateContext ctx) throws AlepoCustomException
     {
-        String invoiceType = Objects.requireNonNullElse(ConfUtil.getInstance().getKeyValue("BirtReport", "InvoiceType", ""), "pdf");
+        String invoiceType = CommonUtils.getRPTFileExtension();
         logger.trace("jdbc.default.driverClassName" + PropsUtil.get("jdbc.default.driverClassName"));
         if (!ctx.containsKey("design-file"))
         {
