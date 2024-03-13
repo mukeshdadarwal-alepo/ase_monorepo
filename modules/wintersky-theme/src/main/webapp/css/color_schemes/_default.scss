@@ -763,7 +763,7 @@ select.valid:focus, input.valid:focus, textarea.valid:focus, input[type="file"].
     box-shadow: none;
 }
 
-select.form-control {
+select.form-control:not([multiple]) {
     background-image: url("/o/alepo-theme/images/ase/chevron-down-outline.svg") !important;
     background-size: 0.8em 0.8em !important;
 }
