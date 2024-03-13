@@ -2,11 +2,11 @@
 
 <%
     Map<String, String> glcodeMap = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");
-	String pName = "customerview_WAR_subscribermanagement";
-	Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/360view");
-	PortletURL pUsersURL = PortletURLFactoryUtil.create(request, "customerview_WAR_subscribermanagement", layout1.getPlid(), PortletRequest.RENDER_PHASE);
+	String pName = "customerview_WAR_subscribermanagement"; 
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
     pUsersURL.setWindowState(WindowState.NORMAL);
-    pUsersURL.setParameter("mvcPath", "/bankcrdbview/bankcrdbview_view.jsp");
+    pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
     pUsersURL.setParameter("CMD", "view");
     String currentTime = String.valueOf(System.currentTimeMillis());
 %>
