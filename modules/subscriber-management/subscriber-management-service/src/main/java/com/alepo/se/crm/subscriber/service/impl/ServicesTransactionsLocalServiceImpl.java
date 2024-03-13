@@ -3043,7 +3043,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             throws PortalException, SystemException, AlepoRollBackException
     {
         ServicesTransactions oldServiceTransaction = (ServicesTransactions) serviceTransaction.clone();
-        serviceTransaction = ServicesTransactionsUpdateHistoryLocalServiceUtil.createServicesTransactionsUpdateHistory(oldServiceTransaction);
+        ServicesTransactionsUpdateHistoryLocalServiceUtil.createServicesTransactionsUpdateHistory(oldServiceTransaction);
         serviceTransaction.setState(ServiceState.ACTIVE.getIntValue());
         logger.info("service state changed to active");
         serviceTransaction.setServiceActivationDate(ContextHelperUtil.getContextDate());
