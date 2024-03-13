@@ -4,6 +4,7 @@
 package com.alepo.se.crm.billing.invoice;
 
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.utils.io.FileUtils;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -44,7 +45,7 @@ public final class InvoicePathUtil
         {
             Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
             String webInvoicePath = configMap.get("GlobalFileBasePath");
-            String fileName = (cal.get(Calendar.MONTH) + 1) + "-" + cal.get(Calendar.DAY_OF_MONTH) + "-" + "invoice-" + invoiceNumber + ".pdf";
+            String fileName = (cal.get(Calendar.MONTH) + 1) + "-" + cal.get(Calendar.DAY_OF_MONTH) + "-" + "invoice-" + invoiceNumber + "."+CommonUtils.getRPTFileExtension();
             invoicePath = webInvoicePath;
             String lastChar = invoicePath.substring(invoicePath.length() - 1);
             if (lastChar.equals(File.separator))
