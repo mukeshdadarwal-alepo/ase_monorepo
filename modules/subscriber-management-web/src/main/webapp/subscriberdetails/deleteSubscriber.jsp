@@ -92,11 +92,9 @@
 
 
 
-<div class="card">
+<div class="container-fluid">
 <form id="deleteusers-customer-fm" action="<%= actionURL %>" method="POST">
-	<h4 class="alepo-card-header generic-text-color">
-	</h4>
-	<div class="alepo-card-body">
+	<div class="alepo-card-body p-0">
 		<div class="row px-4">
 			<%	
 				String mbrString = request.getParameter("MBRUSER");
@@ -109,7 +107,6 @@
 				</alepo-core:div>
 			</alepo-core:div>
 			<%} %>
-			<alepo-core:div class="col-md-6 pb-2"><alepo-core:div class="row"> &nbsp; </alepo-core:div><br></alepo-core:div>
 			<alepo-core:div class="col-md-6 pb-2">
 				<alepo-core:div class="row">
 					<label>
@@ -121,9 +118,6 @@
 				</alepo-core:div>
 			</alepo-core:div>
 		</div>
-		<br>
-		<hr/>
-		<br>
 		<div class="actions alepo-card-footer p-3 mx-2">
 			<alepo-core:button id="delete-button"  class="delete-button" languageKey="CUSTOMER_DETAILS_DELETECUSTOMER"  onClick="javascript:submitForm();" />
 			<alepo-core:button class="cancel-button" id="cancel-button" languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
