@@ -33,7 +33,9 @@
 <script>
     function enabledServiceOption(isMandatory,serviceIndex){
         if(isMandatory=='true'){
-            //User cant uncheck it as it mandatory service option 
+            //User cant uncheck it as it mandatory service option
+            $('.tab-content').removeAttr('style');
+            $('.tab-content').attr('style', 'height: auto');
             return false;
         }else{
             if(!$(this).is(":checked")){
@@ -54,6 +56,8 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
             $('[optionval=' + serviceIndex + ']').not(ele).prop('checked', false);
 
             displayServiceParametersPage(serviceOptionElementName, serviceIndex, serviceOptionIndex);
+            $('.tab-content').removeAttr('style');
+            $('.tab-content').attr('style', 'height: auto');
             return true;
         } else {
             console.log('Selection will not be changed');
