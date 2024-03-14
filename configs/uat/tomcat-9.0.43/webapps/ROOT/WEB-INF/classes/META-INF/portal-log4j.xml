@@ -62,6 +62,17 @@
 		<Async name="WEBSERVICE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
 		  <AppenderRef ref="WEBSERVICE_FILE_APPENDER"/>
 		</Async>
+		
+		<RollingFile name="PROVISIONING_FILE_APPENDER" fileName="${sys:catalina.base}/logs/provisioning.log" filePattern="${sys:catalina.base}/logs/provisioning-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+            <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
+            <Policies>
+                <SizeBasedTriggeringPolicy size="100MB"/>
+            </Policies>
+            <DefaultRolloverStrategy max="50"/>
+        </RollingFile>
+		<Async name="PROVISIONING_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		  <AppenderRef ref="PROVISIONING_FILE_APPENDER"/>
+		</Async>
 
 	</Appenders>
 
@@ -620,6 +631,10 @@
 		
 		<logger name="com.alepo.product.ase.service.impl.FunctionalDomainServiceImpl" level="INFO" additivity="false">
 			<AppenderRef ref="WEBSERVICE_ASYNC_APPENDER" />
+		</logger>
+		
+		<logger name="com.alepo.se.crm.provisioning" level="INFO" additivity="false">
+			<AppenderRef ref="PROVISIONING_ASYNC_APPENDER" />
 		</logger>
 		
 		<logger name="OUT.LOG" level="INFO" additivity="false">
