@@ -2,6 +2,7 @@ package com.alepo.report.birt.portlet;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -42,10 +43,20 @@ public class ReportGenerateProcessor extends RequestProcessorAbstract
         response.setStatusKey(operation, AdminErrorCodes.KEY_SUCCESS);
         try
         {
-            if (ctx.containsKey("design-file") && ctx.getStringValue("design-file").equalsIgnoreCase("fetchFromSubscriberBillingPolicy")
-                    && ctx.containsKey("billSubscriberIndex"))
+            String operationName = ctx.getOperationCode();
+            if ((operationName.equalsIgnoreCase("downloadPayment"))
+                    || (ctx.containsKey("design-file") && ctx.getStringValue("design-file").equalsIgnoreCase("fetchFromSubscriberBillingPolicy")
+                            && ctx.containsKey("billSubscriberIndex")))
             {
-                getDesignFile(GetterUtil.getLong(ctx.getValue("billSubscriberIndex")), ctx);
+                String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
+                if (operationName.equalsIgnoreCase("downloadPayment"))
+                {
+                    getPaymentDesignFile(outputfilePath, ctx);
+                }
+                else
+                {
+                    getDesignFile(outputfilePath, GetterUtil.getLong(ctx.getValue("billSubscriberIndex")), ctx);
+                }
             }
             ReportUtil rptAction = ReportUtil.getInstance();
             if (ctx.containsKey("outputfilePath") && ctx.containsKey("outputfileName"))
@@ -75,9 +86,8 @@ public class ReportGenerateProcessor extends RequestProcessorAbstract
     }
 
 
-    private void getDesignFile(long billIndex, DelegateContext ctx) throws PortalException, SystemException
+    private void getDesignFile(String outputfilePath, long billIndex, DelegateContext ctx) throws PortalException, SystemException
     {
-        String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath", "Message.properties");
         Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(billIndex);
         String designFile = "invoice.rptdesign";
         if (StringUtils.isNotEmpty(subscriber.fetchBillingPolicy().getInvoiceTemplate())
@@ -87,5 +97,18 @@ public class ReportGenerateProcessor extends RequestProcessorAbstract
         }
         String templateFileName = outputfilePath + File.separator + designFile;
         ctx.setValue("design-file", templateFileName);
+    }
+
+
+    private void getPaymentDesignFile(String outputfilePath, DelegateContext ctx)
+    {
+        String paymentnumber = String.valueOf(ctx.getValue("paymentnumber"));
+        String designFile = "paymentreceipt.rptdesign";
+        String templateFileName = outputfilePath + File.separator + designFile;
+        String outputfileName = "paymentReceipt" + paymentnumber + "." + CommonUtils.getRPTFileExtension();
+        String filePath = outputfilePath + File.separator + "payment_receipt" + File.separator;
+        ctx.setValue("design-file", templateFileName);
+        ctx.setValue("outputfilePath", filePath);
+        ctx.setValue("outputfileName", outputfileName);
     }
 }
