@@ -11,6 +11,7 @@
 <%@page import="com.alepo.se.crm.billing.model.Payments"%>
 <%@page	import="com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil"%>
 <%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils" %>
 <%
 		Log logger = LogFactoryUtil.getLog("view payment jsp");
 		logger.info("................................."+request.getParameter("paymentIndex"));
