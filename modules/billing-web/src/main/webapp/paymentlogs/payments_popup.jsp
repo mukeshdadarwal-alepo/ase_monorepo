@@ -20,7 +20,7 @@
         "Message.properties");
 		logger.info("outputfilePath................................."+outputfilePath);
         String templateFile=outputfilePath+File.separator+"paymentreceipt.rptdesign";
-        String outputfileName = "paymentReceipt"+paymentIndex+".pdf";
+        String outputfileName = "paymentReceipt"+paymentIndex+"."+CommonUtils.getRPTFileExtension();
         outputfilePath = outputfilePath +File.separator+"payment_receipt"+File.separator;
         String downloadFilePath = outputfilePath + outputfileName;
         File file=new File(downloadFilePath);

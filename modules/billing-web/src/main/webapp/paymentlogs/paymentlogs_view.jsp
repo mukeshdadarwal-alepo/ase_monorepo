@@ -115,7 +115,7 @@
 
 	function getEditUrl(pKey,language,ele)
 	{
-		var fileName = "paymentReceipt"+pKey+".pdf"
+		var fileName = "paymentReceipt"+pKey+"."+"<%=CommonUtils.getRPTFileExtension()%>";
 		if(language!=null && language!=""){
 			window.open('<%=downloadResource%>&fileName='+fileName+'&language='+language+'&paymentnumber='+pKey);
 		}
