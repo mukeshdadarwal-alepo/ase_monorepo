@@ -71,7 +71,7 @@ jQuery(document).ready(function()
 	</tr>
 </table> --%>			
 
-<form id="advancedSearchOptions">
+<form id="oTableCustomerDetails-search" class="searchCustomerDetails">
 <div class="accordion" id="alepo-search-accordion-oTableCustomerDetails-Acc-searchtab">
 	<div class="card">
 		<div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color collapsed" data-toggle="collapse" data-target="#collapse-oTableCustomerDetails-Acc-searchtab" aria-expanded="false">
@@ -85,8 +85,8 @@ jQuery(document).ready(function()
 					<jsp:include page="advanceSearch.jsp"></jsp:include>					
 				</alepo-core:div>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
-					<input id="search-button" class="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="callSearch(); toggleSearch('#advancedSearchOptions','#oTableCustomerDetails-list'); return false;"/>
-					<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('advancedSearchOptions');oTableCustomerDetails.draw(true);"/>
+					<input id="search-button" class="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="callSearch(); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"/>
+					<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('oTableCustomerDetails-search');oTableCustomerDetails.draw(true);"/>
 				</alepo-core:div>
 				</div>
 			</div>	
