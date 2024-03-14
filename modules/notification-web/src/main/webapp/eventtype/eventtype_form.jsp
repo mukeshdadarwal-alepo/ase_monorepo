@@ -32,10 +32,11 @@
 		    	$('[type=submit]').removeAttr("disabled");
 		    	if(isSucceeded(data.statusCode)){
 		    		resetTemplateForm();
-					$("#variables-fm").before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+					showSuccessAlert('#variables-fm',data.statusText);
 		    	}
 		    	else{
-		    		$('#variables-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+		    	    var convertedResponse =getResponseMessageWithCovertedCode(data);
+                    showErrorAlert($('#variables-fm'), convertedResponse);
 		    	}
 		    	$('.response').fadeOut(10000);
 		    	oTableEventType.draw(true);
@@ -43,7 +44,7 @@
 			error: function(data)
 			{
 				$('[type=submit]').removeAttr("disabled");
-				$('#variables-fm').before('<span class="response portlet-msg-error"> Failed to Process Request </span>');
+				showErrorAlert($('#variables-fm'), " Failed to Process Request ");
 			}
 		});		
 	});
