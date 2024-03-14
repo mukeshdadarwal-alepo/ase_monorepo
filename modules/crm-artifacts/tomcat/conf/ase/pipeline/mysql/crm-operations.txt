@@ -2710,23 +2710,9 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.RequiredParameter
 JavaProcessor@|@com.alepo.report.birt.portlet.ReportGenerateProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@pdfFile
 
-[downloadPayment][This Operation is used to transfer Airtime wallet using Affiliate MSISDN number.]
+[downloadPayment][This Operation is used to download the payment recipt]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@paymentnumber
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
-BeanShell@|@BeanShellProcessor
-<beanshell>
-import com.alepo.se.administrator.conf.ConfUtil;
-
-String paymentnumber = String.valueOf(ctx.getValue("paymentnumber"));
-String outputfilePath = ConfUtil.getInstance().getKeyValue("Misc", "GlobalFileBasePath","Message.properties");
-String templateFile=outputfilePath+File.separator+"paymentreceipt.rptdesign";
-String outputfileName = "paymentReceipt"+paymentnumber+".pdf";
-outputfilePath = outputfilePath +File.separator+"payment_receipt"+File.separator;
-logger.info("paymentnumber:"+Integer.parseInt(paymentnumber));
-ctx.setValue("design-file",templateFile);
-ctx.setValue("outputfilePath", outputfilePath);
-ctx.setValue("outputfileName", outputfileName);
-</beanshell>
 JavaProcessor@|@com.alepo.report.birt.portlet.ReportGenerateProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@pdfFile
 
