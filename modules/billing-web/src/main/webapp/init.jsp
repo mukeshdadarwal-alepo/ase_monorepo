@@ -37,7 +37,7 @@
 <%@page import="com.alepo.se.administrator.processor.list.*"%>
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
 <%@page import="com.alepo.se.administrator.service.*"%>
-<%@page import="com.alepo.se.administrator.utils.*" %>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils" %>
 <%@page import="com.alepo.se.taglib.util.*"%>
 <%@page import="com.alepo.se.taglib.datatable.*"%>
 <%@page import="com.alepo.se.administrator.model.*"%>
