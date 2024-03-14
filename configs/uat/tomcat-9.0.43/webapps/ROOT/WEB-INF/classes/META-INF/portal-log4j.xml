@@ -6,7 +6,7 @@
 		<Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
 		</Appender>
 
-		<RollingFile name="OUT_FILE_APPENDER" fileName="${sys:catalina.base}/logs/ase.log" filePattern="${sys:catalina.base}/logs/ase-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+		<RollingFile name="OUT_FILE_APPENDER" fileName="${sys:catalina.base}/logs/out.log" filePattern="${sys:catalina.base}/logs/out-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
 			<Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
             <Policies>
                 <SizeBasedTriggeringPolicy size="100MB"/>
@@ -17,8 +17,8 @@
 		  <AppenderRef ref="OUT_FILE_APPENDER"/>
 		</Async>
 		
-		<RollingFile name="ASE_FILE_APPENDER" fileName="${sys:catalina.base}/logs/out.log" 
-                     filePattern="${sys:catalina.base}/logs/out-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
+		<RollingFile name="ASE_FILE_APPENDER" fileName="${sys:catalina.base}/logs/ase.log" 
+                     filePattern="${sys:catalina.base}/logs/ase-%d{yyyy-MM-dd-HH-mm-ss}-%i.log.gz">
             <Layout type="PatternLayout" pattern="%d{yyyy-MM-dd HH:mm:ss.SSS} %-5p [%t - $${env:INSTANCE_ID} - %X{RequestId} - %X{subscriberId} - %X{subscriberIndex}][%c{1}:%L] %m%n"/>
             <Policies>
                 <SizeBasedTriggeringPolicy size="100MB"/>
