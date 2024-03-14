@@ -1,6 +1,17 @@
-
-<jsp:directive.include file="../init.jsp" />
-
+<%@page import="java.io.File"%>
+<%@page import="com.alepo.se.workflow.handler.*"%>
+<%@page import="com.alepo.stateful.context.StateFullContext"%>
+<%@page import="com.liferay.portal.kernel.json.JSONFactoryUtil"%>
+<%@page import="com.liferay.portal.kernel.json.JSONObject"%>
+<%@page import="com.liferay.portal.kernel.log.Log"%>
+<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
+<%@page import="com.alepo.se.administrator.conf.ConfUtil"%>
+<%@page import="com.alepo.se.crm.subscriber.model.SubscriberDetail"%>
+<%@page import="com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil" %>
+<%@page import="com.alepo.se.crm.billing.model.Payments"%>
+<%@page	import="com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil"%>
+<%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils" %>
 <%
 		Log logger = LogFactoryUtil.getLog("view payment jsp");
 		logger.info("................................."+request.getParameter("paymentIndex"));
