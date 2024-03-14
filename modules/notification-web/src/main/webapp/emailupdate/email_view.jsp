@@ -24,7 +24,7 @@
 					<label><liferay-ui:message key="incoming-pop-server" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text noSpecialChar" name="<portlet:namespace/>pop3Host" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_HOST) %>"/>
+					<input class="lfr-input-text" name="<portlet:namespace/>pop3Host" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_HOST) %>"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -32,7 +32,7 @@
 					<label><liferay-ui:message key="incoming-port" /></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text noSpecialChar" name="<portlet:namespace/>pop3Port" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_PORT) %>"/>
+					<input class="lfr-input-text" name="<portlet:namespace/>pop3Port" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_POP3_PORT) %>"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -64,7 +64,7 @@
 					<label><liferay-ui:message key="outgoing-smtp-server" /><font color="red"> *</font></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text noSpecialChar required" name="<portlet:namespace/>smtpHost" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_HOST) %>"/>
+					<input class="lfr-input-text required" name="<portlet:namespace/>smtpHost" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_HOST) %>"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -72,7 +72,7 @@
 					<label><liferay-ui:message key="outgoing-port" /><font color="red"> *</font></label>
 				</div>
 				<div class="row">
-					<input class="lfr-input-text noSpecialChar required" name="<portlet:namespace/>smtpPort" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PORT) %>"/>
+					<input class="lfr-input-text required" name="<portlet:namespace/>smtpPort" type="text" value="<%= PrefsPropsUtil.getString(PropsKeys.MAIL_SESSION_MAIL_SMTP_PORT) %>"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
