@@ -71,7 +71,7 @@ jQuery(document).ready(function()
 	</tr>
 </table> --%>			
 
-<form id="oTableCustomerDetails-search">
+<form id="oTableCustomerDetails-search" class="searchCustomerDetails">
 <div class="accordion" id="alepo-search-accordion-oTableCustomerDetails-Acc-searchtab">
 	<div class="card">
 		<div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color collapsed" data-toggle="collapse" data-target="#collapse-oTableCustomerDetails-Acc-searchtab" aria-expanded="false">

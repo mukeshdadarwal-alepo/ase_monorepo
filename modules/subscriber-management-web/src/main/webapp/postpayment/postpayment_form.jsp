@@ -798,10 +798,10 @@
             </alepo-core:div>
          </alepo-core:div>
          
-         <alepo-core:div id="chequeDetails"style="display: none;">
+         <alepo-core:div class="col-sm-12 pb-2" id="chequeDetails"style="display: none;">
          <fieldset><legend><label><alepo-core:message key="CHEQUE_DETAILS"/></label></legend>
             <alepo-core:div class="taglib-search-iterator row px-4">
-				 <alepo-core:div class="col-sm-3 pb-2 px-4">
+				 <alepo-core:div class="col-sm-4 pb-2 px-4">
 				 	<alepo-core:div class="row">
 				 		 <label><liferay-ui:message key="REAL_BANK_NAME" /><font color="red">*</font></label>
 				 	</alepo-core:div>
@@ -810,7 +810,7 @@
 				 	</alepo-core:div>
 				 </alepo-core:div>
 				 
-				 <alepo-core:div class="col-sm-3 pb-2 px-4">
+				 <alepo-core:div class="col-sm-4 pb-2 px-4">
 				 	<alepo-core:div class="row">
 				 		 <label><liferay-ui:message key="CHEQUE_NUMBER" /><font color="red">*</font></label>
 				 	</alepo-core:div>
@@ -819,7 +819,7 @@
 				 	</alepo-core:div>
 				 </alepo-core:div>
 				 
-				 <alepo-core:div class="col-sm-3 pb-2 px-4">
+				 <alepo-core:div class="col-sm-4 pb-2 px-4">
 				 	<alepo-core:div class="row">
 				 		 <label><liferay-ui:message key="CHEQUE_DATE" /><font color="red">*</font></label>
 				 	</alepo-core:div>
