@@ -731,6 +731,12 @@ public class SystemUserHelper
             user = actualUser;
             List<Address> addresses = updateAddresses(dataMap, user);
             List<Phone> phones = getPhones(dataMap);
+            for (Phone phone : phones) {
+                String number = phone.getNumber();
+                if (!isValidPhoneNumber(number)) {
+                	throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_VALIDATE_PHONE_NUMBER, "Please enter a valid phone number.");
+                }
+            }
             SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
             long[] roleIds = getAlepoRolesLongArray(dataMap, "rolename");
             SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(dataMap,
