@@ -56,7 +56,7 @@ function showConfirm() {
             //console.log('Selected Service Option ',$(this).attr('optionname'));
             var serviceName=$(this).attr('optionname').split('@')[0];
             var optionName=$(this).attr('optionname').split('@')[1];
-            serviceHtml+='<tr><td colspan="4"><hr></td></tr><tr style="border-bottom: 1px solid #aaa;">'+
+            serviceHtml+='<tr><td colspan="4"></td></tr><tr class="border_top_btm">'+
                             '<td><label>Service</label></td>'+
                             '<td>'+serviceName+'</td>'+
                             '<td><label>Option</label></td>'+
@@ -76,7 +76,7 @@ function showConfirm() {
             });
         }
     });
-    serviceHtml +="<tr><td colspan='4'><hr></td></tr></table>";
+    serviceHtml +="<tr><td colspan='4'></td></tr></table>";
     $("#serviceview").html(serviceHtml);
     setTimeout(function () {
         $('#smartwizard').smartWizard("fixHeight");
@@ -150,7 +150,7 @@ $(document).ready(function () {
         let stepInfo = $('#smartwizard').smartWizard("getStepInfo");
         $("#sw-current-step").text(stepInfo.currentStep + 1);
         $("#sw-total-step").text(stepInfo.totalSteps);
-        if (stepIndex >= 0) {
+        if (stepIndex > 1) {
             showConfirm();
             $("#btnFinish").removeClass('disabled').prop('disabled', false);
         } else {

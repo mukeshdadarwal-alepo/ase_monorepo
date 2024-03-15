@@ -30,7 +30,12 @@
 		$("#dateOfBirth").valid();
 	});
 </script>
-
+<style>
+.border_top_btm{
+    border-top: 1px solid #aaa;
+    border-bottom: 1px solid #aaa;
+}
+</style>
 <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 <div class="container-fluid">
     <div class="row">
@@ -230,14 +235,14 @@
                             <alepo-core:td >&nbsp;</alepo-core:td>
                         </alepo-core:tr>
                         <alepo-core:tr>
-                            <alepo-core:td colspan="6"><hr></alepo-core:td>
+                            <alepo-core:td colspan="6"></alepo-core:td>
                         </alepo-core:tr>
                         <%
                             List<ServicesTransactions> list=ServicesTransactionsLocalServiceUtil.getServiceTransactionsBySubscriberIndex((Long)request.getAttribute("subscriberIndex"));
                             for(ServicesTransactions servicesTransaction:list){
                                 ServiceOptions serviceOptions=ServiceOptionsLocalServiceUtil.getServiceOptions((long)servicesTransaction.getServiceOptionIndex());
                                 %>
-                                <alepo-core:tr style="border-bottom: 1px solid #aaa;">
+                                <alepo-core:tr class="border_top_btm">
                                     <alepo-core:td><label>Service</label></alepo-core:td>
                                     <alepo-core:td><%=serviceOptions.getServiceName() %></alepo-core:td>
                                     <alepo-core:td><label>Option</label></alepo-core:td>
@@ -262,7 +267,7 @@
                                 }
                             }%>
                             <alepo-core:tr>
-                                <alepo-core:td colspan="6"><hr></alepo-core:td>
+                                <alepo-core:td colspan="6"></alepo-core:td>
                             </alepo-core:tr>
                             <%
                         }
