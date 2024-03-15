@@ -123,6 +123,7 @@
 			  type: 'GET',
 			  dataType: 'json',
 			  success: function(data) {
+                if(data.aaData && data.aaData.length > 0) {
 				obj = data.aaData[0];
 				for(var i = 0; i<columns.length; i++)
 				{
@@ -141,13 +142,21 @@
 						id = "<%=keyValueMap.get(key)%>";
 						if(columnValue != undefined && columnValue != '' && columnValue != null && columnValue.length>0)
 						{
+                        try {
 							parent.window.$("#outputDataId<%=serviceOptionElementName%>_" +id).val(columnValue);
 							parent.window[0].$('#'+id+"_"+<%=serviceOptionIndex%>).val(columnValue);
+                            } catch (error)
+							{
+                                console.error("An error occurred while setting inventory values:", error);
+                            }
 						}
 					}
 					<%  } %>
 				}
 				closePopup('listsPopup');
+                  } else {
+                      closePopup('listsPopup');
+                  }
 			  },
 			  error: function(xhr, status, error) {
 			    console.error("Error: " + error);
