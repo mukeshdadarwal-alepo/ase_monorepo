@@ -6,16 +6,15 @@
     editURL.setParameter("mvcPath", "/usergroup/usergroup_form.jsp"); 
     editURL.setParameter("CMD", "form"); 
     editURL.setParameter("recId", "recId_value");
-    
-	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	resourceURL.setParameter("BLOCK_MODE", "true");
+
+	cleanResourceURL.setParameter("BLOCK_MODE", "true");
 	
 	if(!RoleBasedAccessUtility.getInstance().hasRole("Administrator", user.getUserId())){
-	    resourceURL.setParameter("appFilter",user.getUserId() + "," + "table.usergroup.companyid:" + user.getCompanyId());
-	    resourceURL.setParameter("queryId", "usergroup.list");
+	    cleanResourceURL.setParameter("appFilter",user.getUserId() + "," + "table.usergroup.companyid:" + user.getCompanyId());
+	    cleanResourceURL.setParameter("queryId", "usergroup.list");
 	}else{
-	    resourceURL.setParameter("appFilter", "table.usergroup.companyid:" + user.getCompanyId());
-	    resourceURL.setParameter("queryId", "usergroup.list");
+	    cleanResourceURL.setParameter("appFilter", "table.usergroup.companyid:" + user.getCompanyId());
+	    cleanResourceURL.setParameter("queryId", "usergroup.list");
 	}
 %>
 <script type="text/javascript">
@@ -36,7 +35,7 @@ function getEditUrl(pKey)
 	searchColumns="
 		table.usergroup.name"
 	queryId="usergroup.list" 	
-	sAjaxSource="<%=resourceURL.toString() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	languageKeyPrefix= "USERGROUPLIST"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=UserGroup.class.getName()%>"
