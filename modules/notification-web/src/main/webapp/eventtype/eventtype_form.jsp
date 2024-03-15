@@ -35,8 +35,7 @@
 					showSuccessAlert('#variables-fm',data.statusText);
 		    	}
 		    	else{
-		    	    var convertedResponse =getResponseMessageWithCovertedCode(data);
-                    showErrorAlert($('#variables-fm'), convertedResponse);
+                    showErrorAlert($('#variables-fm'), data.statusText);
 		    	}
 		    	$('.response').fadeOut(10000);
 		    	oTableEventType.draw(true);
