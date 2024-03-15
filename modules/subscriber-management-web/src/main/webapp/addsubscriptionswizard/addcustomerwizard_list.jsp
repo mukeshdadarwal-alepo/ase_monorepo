@@ -49,14 +49,7 @@
 
 <script type="text/javascript">
 	function onCancel() {
-	    var stepInfo = $('#smartwizard').smartWizard("getStepInfo");
-	    if(stepInfo.currentStep != 0){
-	    $('#smartwizard').smartWizard("reset");
-	    document.getElementById("releaseId").reset();
-	    $('#smartwizard').smartWizard("goToStep", 0);
-	    }else{
 	    	window.location=renderURL();
-	    }
 	}
     jQuery(document).ready(function() {
     	onRefresh();
@@ -202,10 +195,7 @@ function onSuccessExecute(data) {
 		$(".portlet-msg-success").html(successText); 
 		$(".processingdiv", $('#releaseId').find('.actionBar')).remove();
 		$("a", $('#releaseId').find('.actionBar')).show();
-		$(".buttonCancel").click();
-		var url = getUser360User(data.additional.subscriberIndex,data.additional.subscriberId);
-		url = url +"&userId="+data.additional.subscriberId+"&userIndex="+data.additional.subscriberIndex;
-		window.location =url;
+		onCancel();
 	} catch (err) {
 		$(".processingdiv", $('#releaseId').find('.actionBar')).remove();
 		$("a", $('#releaseId').find('.actionBar')).show();
