@@ -158,7 +158,7 @@ jQuery(document).ready(function() {
 		}
 		else
 		{
-			document.getElementsByName("table.b.UserId")[0].setAttribute('readonly', false);
+			document.getElementsByName("table.b.UserId")[0].removeAttribute('readonly');
 		}
 	}
 	
@@ -315,7 +315,8 @@ $(document).ready(function() {
 	        'processing': true,
 	        'serverSide': true,
 	        'colReorder': true,
-	        'pagingType': 'full_numbers',
+	        'paging': false,
+	        'info': false,
 	        'dom': '<"alptabletopa">r<"alptablewrappers"t>ip<"alptablebottoms">',
 	        'autoWidth': false,
 	        'aaSorting': [[0, "asc"]],
