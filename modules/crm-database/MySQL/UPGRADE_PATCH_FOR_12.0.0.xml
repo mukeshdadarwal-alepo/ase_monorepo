@@ -691,5 +691,23 @@
     </changeSet>
 	<changeSet author='kapish.tikkiwal' id='11March2024_18:00:00_tag'>
         <tagDatabase tag='12.0.0_11March2024_18:00:00' />
+    </changeSet> 
+    <changeSet author='ruhi.sharma' id='15March2024_9:30:00'>
+        <comment>CRMUP-1214 : Updated PortletID and CMD in customerViewTabs for Tab Customer Insight </comment>
+        <sql>
+            <![CDATA[
+                UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/customerinsights.jsp&CMD=customerinsights' WHERE (TABNAME = 'CUSTOMER_INSIGHT');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'customerinsights' WHERE (TABNAME = 'CUSTOMER_INSIGHT');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='15March2024_9:30:00_tag'>
+        <tagDatabase tag='12.0.0_15March2024_9:30:00' />
     </changeSet>    
 </databaseChangeLog>
