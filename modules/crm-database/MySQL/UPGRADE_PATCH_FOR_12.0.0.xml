@@ -398,24 +398,6 @@
     <changeSet author='shubham.mahajan' id='19February2024_10:10:00_tag'>
         <tagDatabase tag='12.0.0_19February2024_10:10:00' />
     </changeSet>
-	<changeSet author='ratnesh.sachan' id='19February2024_11:10:00'>
-        <comment>CRMUP-1062 : Dual provisioning happening and operation history logged twice</comment>
-        <sql>
-            <![CDATA[
-				INSERT INTO SYSTEMCONFIGURATIONS (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate, tags) VALUES ('ParseCommandBeforeQueue', 'true', 'text', 1, 'Provision', NULL, NULL, 0, 0, NULL);
-			]]>
-        </sql>
-        <rollback>
-            <sql>
-                <![CDATA[
-					DELETE from SYSTEMCONFIGURATIONS where CONFIGKEY='ParseCommandBeforeQueue';
-				]]>
-            </sql>
-        </rollback>
-    </changeSet>
-    <changeSet author='ratnesh.sachan' id='19February2024_11:10:00_tag'>
-        <tagDatabase tag='12.0.0_19February2024_11:10:00' />
-    </changeSet>
 	<changeSet author='sparsh.gupta' id='23February2024_10:10:00'>
         <comment>CRMUP-28 : Updated PortletID and CMD in Operations History for Tab Account</comment>
         <sql>
