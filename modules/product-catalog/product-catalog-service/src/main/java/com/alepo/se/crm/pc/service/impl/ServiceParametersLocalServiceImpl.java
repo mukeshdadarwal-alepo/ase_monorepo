@@ -31,6 +31,8 @@ import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -41,13 +43,11 @@ import java.util.HashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.osgi.service.component.annotations.Component;
-
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
@@ -557,7 +557,12 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
             if (parameterMappingList.size() != 0)
             {
                 ParameterMapping parameterMapping = parameterMappingList.get(0);
-                return getDefaultvalue(getProvisioningTargetParameters, getTargetParameterName, param, parameterMapping, targetParamName);
+                String defaultValue = getDefaultvalue(getProvisioningTargetParameters, getTargetParameterName, param, parameterMapping,
+                        targetParamName);
+                if (!Objects.isNull(defaultValue))
+                {
+                    return defaultValue;
+                }
             }
         }
         throw new AlepoRollBackException(BasicErrorCodes.KEY_RECORD_NOT_FOUND);
@@ -589,7 +594,14 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
     {
         try
         {
-            return Class.forName(className).getMethod(methodName, long.class);
+            if (methodName.equalsIgnoreCase("getProvisioningTargetParameters"))
+            {
+                return Class.forName(className).getMethod(methodName, long.class);
+            }
+            else
+            {
+                return Class.forName(className).getMethod(methodName);
+            }
         }
         catch (NoSuchMethodException | SecurityException | ClassNotFoundException e)
         {
