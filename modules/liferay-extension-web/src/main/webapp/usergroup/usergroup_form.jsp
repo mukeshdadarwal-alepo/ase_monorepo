@@ -9,7 +9,8 @@
 
 			PortletURL cancelURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
 					themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-			//cancelURL.setParameter("mvcPath", "/usergroup/usergroup_list.jsp");
+			cancelURL.setParameter("mvcPath", "/usergroup/usergroup_list.jsp");
+			cancelURL.setWindowState(LiferayWindowState.NORMAL);
 			cancelURL.setParameter("CMD", "view");
 
 			PortletURL editURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(),
@@ -120,7 +121,7 @@
 	<input type="submit" id="save-button"
 		value="<liferay-ui:message key="SAVE"/>" /> <input type="button"
 		class="cancel-button "
-		onClick="location.href='<%=renderURL.toString()%>'"
+		onClick="location.href='<%=cancelURL.toString()%>'"
 		value="<liferay-ui:message key="CANCEL"/>" />
 	<%
 		if (recId != 0)
