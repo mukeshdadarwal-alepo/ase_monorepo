@@ -1,10 +1,12 @@
 package com.alepo.se.crm.provisioning.custom.model;
 
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
 import java.util.LinkedList;
 import java.util.ListIterator;
 import java.util.Map;
+import java.util.Set;
 
 
 public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
@@ -60,13 +62,24 @@ public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
             // Create filtered versions of the maps for comparison
             Map<String, String> filteredBaseMap = new HashMap<>(baseParameterMap);
             Map<String, String> filteredSuperMap = new HashMap<>(mapInSuper);
-            // Remove serviceState and oldServiceTransactionIndex from comparison
-            filteredBaseMap.keySet().removeIf(key -> key.equalsIgnoreCase("serviceState") || key.equalsIgnoreCase("oldServiceTransactionIndex"));
-            filteredSuperMap.keySet().removeIf(key -> key.equalsIgnoreCase("serviceState") || key.equalsIgnoreCase("oldServiceTransactionIndex"));
+            Set<String> keysToRemove = new HashSet<>();
+            // Remove keys "serviceState", "oldServiceTransactionIndex" and any
+            // key with value "TO_BE_REPLACED" from the maps
+            filteredBaseMap.keySet().forEach(key -> {
+                if (key.equalsIgnoreCase("serviceState") || key.equalsIgnoreCase("oldServiceTransactionIndex")
+                        || filteredBaseMap.get(key).contains("TO_BE_REPLACED"))
+                {
+                    keysToRemove.add(key);
+                }
+            });
+            // Removing the unwanted keys from both the base map and the super
+            // map
+            filteredBaseMap.keySet().removeAll(keysToRemove);
+            filteredSuperMap.keySet().removeAll(keysToRemove);
             if (filteredBaseMap.equals(filteredSuperMap))
             {
-                // if duplicate request found then overriding list with new provisioning
-                // list object
+                // If a duplicate request is found, then overwrite the
+                // provisioning list object with the new one
                 itemInSuper.setProvisioningParameterMap(provisioningItem.getProvisioningParameterMap());
                 return false;
             }
