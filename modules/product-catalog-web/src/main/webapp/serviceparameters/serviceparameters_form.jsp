@@ -318,9 +318,9 @@ function setDefaultValue(defaultValue,eleID){
          </alepo-core:div>
          <alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-serviceparameters-accordion">
             <alepo-core:div class="card-body">
-               <input type="hidden" name="<portlet:namespace/>serviceIndex" value="${serviceIndex}" />
+               <input type="hidden" name="serviceIndex" value="${serviceIndex}" />
                <input type="hidden" name="<portlet:namespace/>serviceParameterIndex" value="${serviceParametersEntity.serviceParameterIndex}" />
-               <input type="hidden" name="<portlet:namespace/>serviceOptionIndex"	value="${serviceParametersEntity.serviceOptionIndex}" />
+               <input type="hidden" name="serviceOptionIndex"	value="${serviceParametersEntity.serviceOptionIndex}" />
                <div class="taglib-search-iterator row px-4">
                   <alepo-core:div dependson="parameterName" class="col-md-6 pb-2">
                      <alepo-core:div class="row">
