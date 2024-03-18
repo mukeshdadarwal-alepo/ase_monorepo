@@ -7,7 +7,6 @@
 		<portlet id="managerba" />
 		<portlet id="managepipelinepermission" />
 		<portlet id="imposerestriction" />
-		<portlet id="rolelimits" />
 		<portlet id="usergroup" />
 		<portlet id="applicationrole" />
 	</category>

@@ -231,19 +231,19 @@
 				<label  for="limitForCustomer"><alepo-core:message key="CUSTOMER"/></label>
 			</div>
 			<div class="row">
-				<input type="radio" id="notAllowed" value="0" onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
+				<input type="radio" id="notAllowed" class="mr-2" value="0" onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
 					<label style="display:inline;vertical-align: top;">
 						<alepo-core:message key="IS_NOT_PERMITTED_TO_PERFORM_THIS_OPERATION"/>
 					</label>
 			</div>
 			<div class="row">
-				<input type="radio" id="alwaysAllow" value="1" onclick="chkLimits(this)" name="<portlet:namespace/>limitType"> 
+				<input type="radio" id="alwaysAllow" class="mr-2" value="1" onclick="chkLimits(this)" name="<portlet:namespace/>limitType"> 
 					<label style="display:inline;vertical-align: top;margin-right:50px;">
 						<alepo-core:message key="CAN_PERFORM_THIS_OPERATION_ANY_NUMBER_OF_TIMES"/>
 					</label>
 			</div>
 			<div class="row">
-				<input type="radio" id="limitBased" checked="checked" value="2"  onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
+				<input type="radio" id="limitBased" class="mr-2" checked="checked" value="2"  onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
 					<label style="display:inline;vertical-align: top;">
 						<alepo-core:message key="CAN_PERFORM_THIS_OPERATIONS_WITH_LIMITS"/>
 					</label>

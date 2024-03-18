@@ -262,110 +262,105 @@
 	}
 	
 </script>
-<fieldset>
-	<form id="alepo-operationLimit-fm" name="fm" action="${actionURL}" method="POST">
+
+<div class="container-fluid">
+<form id="alepo-operationLimit-fm" name="fm" action="${actionURL}" method="POST">
 		<input type="hidden" id="operationLimitIndex" value="${operationLimitIndex}" name="<portlet:namespace/>operationLimitIndex" />
 		<input type="hidden" id="operationEventIndex" value="${operationsEventIndex}" name="<portlet:namespace/>operationsEventIndex" />
 		<input type="hidden" id="applyLimitFor" value="${applyLimitFor}" name="<portlet:namespace/>applyLimitFor" />
 		<input type="hidden" id="roleId" value="${roleId}" name="<portlet:namespace/>roleId" />
 		<input type="hidden" id="limitConfiguration" value="" name="<portlet:namespace/>limitConfiguration" />
-		
-		<table class="taglib-search-iterator">
-			<alepo-core:tr>
-				<alepo-core:td>
-					<label style="margin-left:50px;"><alepo-core:message key="APPLY_LIMIT_FOR"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
+	<div class="row px-4">
+		<alepo-core:div class="col-sm-6 pb-2">
+			<alepo-core:div class="row">
+				<alepo-core:div class="col-4 pl-0">
+					<label><alepo-core:message key="APPLY_LIMIT_FOR" /></label>
+				</alepo-core:div>
+				<alepo-core:div class="col-8">
 					<label style="text-align:left;"><alepo-core:message key="${applyLimitForLabel}"/></label>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr class="systemUserRoleTR">
-				<alepo-core:td>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-sm-6 pb-2 systemUserRoleTR">
+			<alepo-core:div class="row">
+				<alepo-core:div class="col-4 pl-0">
 					<label><alepo-core:message key="SYSTEM_USER_ROLE"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
+				</alepo-core:div>
+				<alepo-core:div class="col-8">
 					<label style="text-align:left;">${roleName}</label>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td colspan="2"> 
-					<br/>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td rowspan="3" style="vertical-align: top;">
-					<label style="vertical-align: top;" for="limitForRole"><alepo-core:message key="ROLE"/></label>
-					<label style="vertical-align: top;" for="limitForCustomer"><alepo-core:message key="CUSTOMER"/></label>
-				</alepo-core:td>
-				<alepo-core:td>
-					<input type="radio" id="notAllowed" value="0" onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-sm-6 pb-2" >
+			<alepo-core:div class="row">
+				<label  for="limitForRole"><alepo-core:message key="ROLE"/></label>
+				<label  for="limitForCustomer"><alepo-core:message key="CUSTOMER"/></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<input type="radio" id="notAllowed" class="mr-2" value="0" onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
 					<label style="display:inline;vertical-align: top;">
 						<alepo-core:message key="IS_NOT_PERMITTED_TO_PERFORM_THIS_OPERATION"/>
 					</label>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td>
-					<input type="radio" id="alwaysAllow" value="1" onclick="chkLimits(this)" name="<portlet:namespace/>limitType"> 
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<input type="radio" id="alwaysAllow" class="mr-2" value="1" onclick="chkLimits(this)" name="<portlet:namespace/>limitType"> 
 					<label style="display:inline;vertical-align: top;margin-right:50px;">
 						<alepo-core:message key="CAN_PERFORM_THIS_OPERATION_ANY_NUMBER_OF_TIMES"/>
 					</label>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td>
-					<input type="radio" id="limitBased" value="2"  onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<input type="radio" id="limitBased" class="mr-2" value="2"  onclick="chkLimits(this)" name="<portlet:namespace/>limitType">
 					<label style="display:inline;vertical-align: top;">
 						<alepo-core:message key="CAN_PERFORM_THIS_OPERATIONS_WITH_LIMITS"/>
 					</label>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr>
-				<alepo-core:td colspan="2"> 
-					<br/>
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr class="limitTable">
-				<alepo-core:td><label><alepo-core:message key="LIMIT_PER_DAY"/></label></alepo-core:td>
-				<alepo-core:td> 
-					<alepo-core:input type="text" id="dailyLimitVal" class="digits" name="dailyLimitVal"/> 
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr class="limitTable">
-				<alepo-core:td><label><alepo-core:message key="LIMIT_PER_WEEK"/></label></alepo-core:td>
-				<alepo-core:td> 
-					<alepo-core:input type="text" id="weeklyLimitVal" class="digits" name="weeklyLimitVal"/> 
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr class="limitTable">
-				<alepo-core:td><label><alepo-core:message key="LIMIT_PER_MONTH"/></label></alepo-core:td>
-				<alepo-core:td> 
-					<alepo-core:input type="text" id="monthlyLimitVal" class="digits" name="monthlyLimitVal"/> 
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr class="limitTable yearLimitTR">
-				<alepo-core:td><label><alepo-core:message key="LIMIT_PER_YEAR"/></label></alepo-core:td>
-				<alepo-core:td> 
-					<alepo-core:input type="text" id="yearlyLimitVal" class="digits" name="yearlyLimitVal"/> 
-				</alepo-core:td>
-			</alepo-core:tr>
-			<alepo-core:tr dependson="description">
-				<alepo-core:td style="vertical-align: top;">
-					<label><alepo-core:message key="DESCRIPTION" dependson="description"/></label>
-				</alepo-core:td>
-				<alepo-core:td colspan="2" style="display: inline-block; margin-right: 4em;">
-					<alepo-core:textarea name="description" class="description" maxlength="510" dependson="description" cols="10" rows="1">
-					</alepo-core:textarea>
-				</alepo-core:td>
-			</alepo-core:tr>
-		</table>
-		<br/>
-		<hr/>
-		<br/>
-		<div class="actions">
-			<input class="update-button updateOperationLimit" type="submit" onclick=" return chkLimitconfigEdit()" value="<alepo-core:message key="Update" />" /> 
-			<input class="roleConfigReset reset-button" type="reset" value="<alepo-core:message key="Reset" />" />
-			<input type="button"  class="cancel-button" value="<alepo-core:message key="CANCEL" />" onclick="closePopup();">
-		</div>
-	</form>
-</fieldset>
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-sm-6 pb-2 limitTable">
+			<alepo-core:div class="row">
+				<label><alepo-core:message key="LIMIT_PER_DAY"/></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<alepo-core:input type="text" id="dailyLimitVal" class="digits" name="dailyLimitVal"/> 
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-sm-6 pb-2 limitTable">
+			<alepo-core:div class="row">
+				<label><alepo-core:message key="LIMIT_PER_WEEK"/></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<alepo-core:input type="text" id="weeklyLimitVal" class="digits" name="weeklyLimitVal"/> 
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-sm-6 pb-2 limitTable">
+			<alepo-core:div class="row">
+				<label><alepo-core:message key="LIMIT_PER_MONTH"/></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<alepo-core:input type="text" id="monthlyLimitVal" class="digits" name="monthlyLimitVal"/> 
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-sm-6 pb-2 limitTable  yearLimitTR" >
+			<alepo-core:div class="row">
+				<label><alepo-core:message key="LIMIT_PER_YEAR"/></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<alepo-core:input type="text" id="yearlyLimitVal" class="digits" name="yearlyLimitVal"/> 
+			</alepo-core:div>
+		</alepo-core:div>
+		<alepo-core:div class="col-sm-6 pb-2" dependson="description" >
+			<alepo-core:div class="row">
+				<label><alepo-core:message key="DESCRIPTION" dependson="description"/></label>
+			</alepo-core:div>
+			<alepo-core:div class="row">
+				<alepo-core:textarea name="description" class="description" maxlength="510" dependson="description" cols="10" rows="1">
+				</alepo-core:textarea>
+			</alepo-core:div>
+		</alepo-core:div>
+	</div>
+	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+		<input type="submit" class="update-button updateOperationLimit" onclick=" return chkLimitconfigEdit()" value="<alepo-core:message key="Update" />" /> 
+		<input class="roleConfigReset reset-button" type="Reset" value="<alepo-core:message key="Reset" />" />
+		<input type="button" class="cancel-button" value="<alepo-core:message key="CANCEL" />" onclick="closePopup();">
+	</div>
+</form>
+</div>

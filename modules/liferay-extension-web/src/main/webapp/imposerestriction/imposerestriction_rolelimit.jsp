@@ -89,6 +89,7 @@
 	deleteVisible="true"
 	deleteCMD="deleteRoleLimit"
 	deleteKeyColumnIndex="1"
+	pushVariables="<%=pushVariables%>"
 	showUpdateLink="true" addUpdateWithPopup="true">
 	<fnrender columnIndex="4">
 		return createCustomerUpdateLink(row['operationLimitIndex'], row['applyLimitFor@UserType']);

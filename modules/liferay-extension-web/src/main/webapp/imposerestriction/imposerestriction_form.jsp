@@ -20,17 +20,11 @@
 	}
 	
 	request.setAttribute("event", event);
-	long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"rolelimits_WAR_liferayextension");
-	PortletURL renderManageRBA2 =PortletURLFactoryUtil.create(request, "rolelimits_WAR_liferayextension",plidVal, PortletRequest.RENDER_PHASE);
-	renderManageRBA2.setParameter("mvcPath", "/imposerestriction/imposerestriction_rolelimit.jsp");
-	renderManageRBA2.setWindowState(LiferayWindowState.POP_UP);
-	renderManageRBA2.setParameter("recId",String.valueOf(recId));
 %>
  
 <script type="text/javascript">
 	jQuery(document).ready(function() {	
 		makeAjaxSubmit('roleconfig', <%= (recId == 0) %>, true);	
-		displayPage('<%=renderManageRBA2%>','role-limits-panel');
 	});
 </script>
 
@@ -103,6 +97,5 @@
 	</div>
 </form>
 </div>
-</div>
 
-<div id="role-limits-panel"></div>
+<jsp:include page="imposerestriction_rolelimit.jsp"></jsp:include>
