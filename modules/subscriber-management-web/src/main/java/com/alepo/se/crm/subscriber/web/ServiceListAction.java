@@ -30,7 +30,7 @@ import javax.portlet.RenderResponse;
  * The class ServiceListAction extends an action to get the list of service options and
  * render it on JSPs.
  */
-public class ServiceListAction extends GenericPortlet
+public class ServiceListAction extends CustomerViewAction
 {
 
     /*
@@ -78,7 +78,7 @@ public class ServiceListAction extends GenericPortlet
             Map<String, String>[] availableServiceRowMap = AvailableServiceUtil.getAvailableServiceRowMap(subscriberId, serviceName,
                     serviceOptionName);
             renderRequest.setAttribute("availableServiceRowMap", availableServiceRowMap);
-            // return mapping.findForward("ase." + portletName + StringPool.PERIOD + cmd);
+            super.renderSpecific(renderRequest, renderResponse);
         }
         else
         {
