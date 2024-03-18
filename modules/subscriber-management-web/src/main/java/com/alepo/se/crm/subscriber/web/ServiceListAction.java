@@ -78,7 +78,7 @@ public class ServiceListAction extends GenericPortlet
             Map<String, String>[] availableServiceRowMap = AvailableServiceUtil.getAvailableServiceRowMap(subscriberId, serviceName,
                     serviceOptionName);
             renderRequest.setAttribute("availableServiceRowMap", availableServiceRowMap);
-            // return mapping.findForward("ase." + portletName + StringPool.PERIOD + cmd);
+            super.renderSpecific(renderRequest, renderResponse);
         }
         else
         {
