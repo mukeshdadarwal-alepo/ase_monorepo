@@ -1,12 +1,8 @@
 <%@ include file="../init.jsp" %>
 
 <%
-	//Log logger = LogFactoryUtil.getLog(SystemConfigurations.class);
 	SystemConfigurations systemConfigurations=null;
-//	String struts_path = "/ase/systemconfiguration_action";
-//	actionURL.setParameter("mvcPath", "/systemconfiguration/view.jsp");
 	String mode = request.getParameter("CMD");
-	//logger.info("mode=========="+mode);
 	long subSystemIndex=0;
 	String configGroup="";
 	String configKey="";
@@ -35,7 +31,6 @@
     {
 	    readonly="readonly=\"readonly\"";
 	    String recId = (String) request.getParameter("recId");
-	    //logger.info("recId=========="+recId);
 	    String[] pks=  recId.split(",",-1);
 	    subSystemIndex=Long.parseLong(pks[0]);
 	    configGroup=pks[1];
