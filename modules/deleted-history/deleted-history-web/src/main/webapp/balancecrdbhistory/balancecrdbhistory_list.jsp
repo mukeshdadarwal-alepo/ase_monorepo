@@ -50,27 +50,27 @@ input[name=table.b.userid]{
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-        return toDateTimeFormat(row[0]);
+        return toDateTimeFormat(row['historydate']);
     </fnrender>	
 		
 	<fnrender columnIndex="2"> 
-        return toDateTimeFormat(row[2]);				
+        return toDateTimeFormat(row['createDate']);				
     </fnrender>	
 		
 	<fnrender columnIndex="4"> 
-        if(parseInt(row[4])==1)
+        if(parseInt(row['TRANSACTION_TYPE'])==1)
 		{
 			return "Credit";
 		}
 			return "Debit";
     </fnrender>	
 	
-	 <fnrender columnIndex=5">
-	    return GLCodeName(row[5]);
+	 <fnrender columnIndex="5">
+	    return GLCodeName(row['SCREENNAME']);
     </fnrender>
 	
 	<fnrender columnIndex="7"> 
-       if(parseInt(row[7])==0)
+       if(parseInt(row['FIRSTNAME'])==0)
 	   {
 			return "Sysop";
 		}
