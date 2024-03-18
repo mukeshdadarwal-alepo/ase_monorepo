@@ -8,6 +8,6 @@ try {
         logger.info(downloadFilePath + ", email:" + resultMap.get("email"));
     }
 } catch (Exception e) {
-    logger.info(e.getMessage());
+    logger.error(e.getMessage());
     resultMap.put("returnCode", "100");
 }
