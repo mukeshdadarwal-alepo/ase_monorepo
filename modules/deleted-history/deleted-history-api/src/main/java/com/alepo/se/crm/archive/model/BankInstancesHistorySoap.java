@@ -35,18 +35,25 @@ public class BankInstancesHistorySoap implements Serializable {
 
 		BankInstancesHistorySoap soapModel = new BankInstancesHistorySoap();
 
-		soapModel.setHistoryDate(model.getHistoryDate());
 		soapModel.setBankInstanceIndex(model.getBankInstanceIndex());
 		soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
 		soapModel.setBankTypeIndex(model.getBankTypeIndex());
 		soapModel.setCrmSystemId(model.getCrmSystemId());
 		soapModel.setBalance(model.getBalance());
-		soapModel.setReservedUnits(model.getReservedUnits());
+		soapModel.setStartDate(model.getStartDate());
 		soapModel.setValidityDate(model.getValidityDate());
-		soapModel.setAssociatedServices(model.getAssociatedServices());
 		soapModel.setAccumulatedUsage(model.getAccumulatedUsage());
 		soapModel.setCreditLimit(model.getCreditLimit());
+		soapModel.setCreditLine(model.getCreditLine());
+		soapModel.setAssociatedServices(model.getAssociatedServices());
 		soapModel.setIsUnlimitedBank(model.getIsUnlimitedBank());
+		soapModel.setReservedUnits(model.getReservedUnits());
+		soapModel.setSubscriptionIdentifierIndex(
+			model.getSubscriptionIdentifierIndex());
+		soapModel.setFeatures(model.getFeatures());
+		soapModel.setPreviousBalance(model.getPreviousBalance());
+		soapModel.setRecurringBalance(model.getRecurringBalance());
+		soapModel.setHistoryDate(model.getHistoryDate());
 
 		return soapModel;
 	}
@@ -109,14 +116,6 @@ public class BankInstancesHistorySoap implements Serializable {
 		setBankInstanceIndex(pk);
 	}
 
-	public Date getHistoryDate() {
-		return _historyDate;
-	}
-
-	public void setHistoryDate(Date historyDate) {
-		_historyDate = historyDate;
-	}
-
 	public long getBankInstanceIndex() {
 		return _bankInstanceIndex;
 	}
@@ -157,12 +156,12 @@ public class BankInstancesHistorySoap implements Serializable {
 		_balance = balance;
 	}
 
-	public Double getReservedUnits() {
-		return _reservedUnits;
+	public Date getStartDate() {
+		return _startDate;
 	}
 
-	public void setReservedUnits(Double reservedUnits) {
-		_reservedUnits = reservedUnits;
+	public void setStartDate(Date startDate) {
+		_startDate = startDate;
 	}
 
 	public Date getValidityDate() {
@@ -171,14 +170,6 @@ public class BankInstancesHistorySoap implements Serializable {
 
 	public void setValidityDate(Date validityDate) {
 		_validityDate = validityDate;
-	}
-
-	public String getAssociatedServices() {
-		return _associatedServices;
-	}
-
-	public void setAssociatedServices(String associatedServices) {
-		_associatedServices = associatedServices;
 	}
 
 	public Double getAccumulatedUsage() {
@@ -197,6 +188,22 @@ public class BankInstancesHistorySoap implements Serializable {
 		_creditLimit = creditLimit;
 	}
 
+	public Double getCreditLine() {
+		return _creditLine;
+	}
+
+	public void setCreditLine(Double creditLine) {
+		_creditLine = creditLine;
+	}
+
+	public String getAssociatedServices() {
+		return _associatedServices;
+	}
+
+	public void setAssociatedServices(String associatedServices) {
+		_associatedServices = associatedServices;
+	}
+
 	public int getIsUnlimitedBank() {
 		return _isUnlimitedBank;
 	}
@@ -205,17 +212,73 @@ public class BankInstancesHistorySoap implements Serializable {
 		_isUnlimitedBank = isUnlimitedBank;
 	}
 
-	private Date _historyDate;
+	public Double getReservedUnits() {
+		return _reservedUnits;
+	}
+
+	public void setReservedUnits(Double reservedUnits) {
+		_reservedUnits = reservedUnits;
+	}
+
+	public long getSubscriptionIdentifierIndex() {
+		return _subscriptionIdentifierIndex;
+	}
+
+	public void setSubscriptionIdentifierIndex(
+		long subscriptionIdentifierIndex) {
+
+		_subscriptionIdentifierIndex = subscriptionIdentifierIndex;
+	}
+
+	public String getFeatures() {
+		return _features;
+	}
+
+	public void setFeatures(String features) {
+		_features = features;
+	}
+
+	public float getPreviousBalance() {
+		return _previousBalance;
+	}
+
+	public void setPreviousBalance(float previousBalance) {
+		_previousBalance = previousBalance;
+	}
+
+	public float getRecurringBalance() {
+		return _recurringBalance;
+	}
+
+	public void setRecurringBalance(float recurringBalance) {
+		_recurringBalance = recurringBalance;
+	}
+
+	public Date getHistoryDate() {
+		return _historyDate;
+	}
+
+	public void setHistoryDate(Date historyDate) {
+		_historyDate = historyDate;
+	}
+
 	private long _bankInstanceIndex;
 	private long _subscriptionIndex;
 	private long _bankTypeIndex;
 	private String _crmSystemId;
 	private Double _balance;
-	private Double _reservedUnits;
+	private Date _startDate;
 	private Date _validityDate;
-	private String _associatedServices;
 	private Double _accumulatedUsage;
 	private Double _creditLimit;
+	private Double _creditLine;
+	private String _associatedServices;
 	private int _isUnlimitedBank;
+	private Double _reservedUnits;
+	private long _subscriptionIdentifierIndex;
+	private String _features;
+	private float _previousBalance;
+	private float _recurringBalance;
+	private Date _historyDate;
 
 }

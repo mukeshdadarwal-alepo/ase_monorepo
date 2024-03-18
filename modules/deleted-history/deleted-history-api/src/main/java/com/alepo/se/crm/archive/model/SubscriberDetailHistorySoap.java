@@ -58,6 +58,7 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		soapModel.setTaxType(model.getTaxType());
 		soapModel.setCreditCardType(model.getCreditCardType());
 		soapModel.setCreditCardNumber(model.getCreditCardNumber());
+		soapModel.setCreditCardMethod(model.getCreditCardMethod());
 		soapModel.setCreditExpiration(model.getCreditExpiration());
 		soapModel.setCreditHolderName(model.getCreditHolderName());
 		soapModel.setCreditHolderAddress(model.getCreditHolderAddress());
@@ -112,6 +113,7 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		soapModel.setLanguage(model.getLanguage());
 		soapModel.setPreferredCurrency(model.getPreferredCurrency());
 		soapModel.setUserCategory(model.getUserCategory());
+		soapModel.setUserSubCategory(model.getUserSubCategory());
 		soapModel.setUserIdentificationNo(model.getUserIdentificationNo());
 		soapModel.setMobile(model.getMobile());
 		soapModel.setSecurityQuestion(model.getSecurityQuestion());
@@ -122,11 +124,13 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		soapModel.setUserFieldsUpdateFor(model.getUserFieldsUpdateFor());
 		soapModel.setLastselfcarelogin(model.getLastselfcarelogin());
 		soapModel.setPaymentResponsible(model.getPaymentResponsible());
+		soapModel.setLastRenewalDate(model.getLastRenewalDate());
 		soapModel.setCustomDate1(model.getCustomDate1());
 		soapModel.setCustomDate2(model.getCustomDate2());
 		soapModel.setCustomDate3(model.getCustomDate3());
 		soapModel.setCustomDate4(model.getCustomDate4());
 		soapModel.setCustomDate5(model.getCustomDate5());
+		soapModel.setInvoicePreference(model.getInvoicePreference());
 		soapModel.setShippingaddress1(model.getShippingaddress1());
 		soapModel.setShippingaddress2(model.getShippingaddress2());
 		soapModel.setShippingcity(model.getShippingcity());
@@ -134,7 +138,6 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		soapModel.setShippingcountry(model.getShippingcountry());
 		soapModel.setShippingzip(model.getShippingzip());
 		soapModel.setTags(model.getTags());
-		soapModel.setUserSubCategory(model.getUserSubCategory());
 
 		return soapModel;
 	}
@@ -372,6 +375,14 @@ public class SubscriberDetailHistorySoap implements Serializable {
 
 	public void setCreditCardNumber(String creditCardNumber) {
 		_creditCardNumber = creditCardNumber;
+	}
+
+	public String getCreditCardMethod() {
+		return _creditCardMethod;
+	}
+
+	public void setCreditCardMethod(String creditCardMethod) {
+		_creditCardMethod = creditCardMethod;
 	}
 
 	public int getCreditExpiration() {
@@ -810,6 +821,14 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_userCategory = userCategory;
 	}
 
+	public String getUserSubCategory() {
+		return _userSubCategory;
+	}
+
+	public void setUserSubCategory(String userSubCategory) {
+		_userSubCategory = userSubCategory;
+	}
+
 	public String getUserIdentificationNo() {
 		return _userIdentificationNo;
 	}
@@ -890,6 +909,14 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_paymentResponsible = paymentResponsible;
 	}
 
+	public Date getLastRenewalDate() {
+		return _lastRenewalDate;
+	}
+
+	public void setLastRenewalDate(Date lastRenewalDate) {
+		_lastRenewalDate = lastRenewalDate;
+	}
+
 	public Date getCustomDate1() {
 		return _customDate1;
 	}
@@ -928,6 +955,14 @@ public class SubscriberDetailHistorySoap implements Serializable {
 
 	public void setCustomDate5(Date customDate5) {
 		_customDate5 = customDate5;
+	}
+
+	public int getInvoicePreference() {
+		return _invoicePreference;
+	}
+
+	public void setInvoicePreference(int invoicePreference) {
+		_invoicePreference = invoicePreference;
 	}
 
 	public String getShippingaddress1() {
@@ -986,14 +1021,6 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_tags = tags;
 	}
 
-	public String getUserSubCategory() {
-		return _userSubCategory;
-	}
-
-	public void setUserSubCategory(String userSubCategory) {
-		_userSubCategory = userSubCategory;
-	}
-
 	private Date _historyDate;
 	private long _userIndex;
 	private String _firstName;
@@ -1016,6 +1043,7 @@ public class SubscriberDetailHistorySoap implements Serializable {
 	private int _taxType;
 	private int _creditCardType;
 	private String _creditCardNumber;
+	private String _creditCardMethod;
 	private int _creditExpiration;
 	private String _creditHolderName;
 	private String _creditHolderAddress;
@@ -1070,6 +1098,7 @@ public class SubscriberDetailHistorySoap implements Serializable {
 	private String _language;
 	private String _preferredCurrency;
 	private String _userCategory;
+	private String _userSubCategory;
 	private String _userIdentificationNo;
 	private String _mobile;
 	private String _securityQuestion;
@@ -1080,11 +1109,13 @@ public class SubscriberDetailHistorySoap implements Serializable {
 	private String _userFieldsUpdateFor;
 	private Date _lastselfcarelogin;
 	private int _paymentResponsible;
+	private Date _lastRenewalDate;
 	private Date _customDate1;
 	private Date _customDate2;
 	private Date _customDate3;
 	private Date _customDate4;
 	private Date _customDate5;
+	private int _invoicePreference;
 	private String _shippingaddress1;
 	private String _shippingaddress2;
 	private String _shippingcity;
@@ -1092,6 +1123,5 @@ public class SubscriberDetailHistorySoap implements Serializable {
 	private String _shippingcountry;
 	private String _shippingzip;
 	private String _tags;
-	private String _userSubCategory;
 
 }

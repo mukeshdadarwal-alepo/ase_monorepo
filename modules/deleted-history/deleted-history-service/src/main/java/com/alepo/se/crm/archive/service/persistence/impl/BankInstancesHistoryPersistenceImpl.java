@@ -96,10 +96,25 @@ public class BankInstancesHistoryPersistenceImpl
 	public BankInstancesHistoryPersistenceImpl() {
 		Map<String, String> dbColumnNames = new HashMap<String, String>();
 
-		dbColumnNames.put("historyDate", "HistoryDate");
+		dbColumnNames.put("bankInstanceIndex", "BankInstanceIndex");
+		dbColumnNames.put("subscriptionIndex", "SubscriptionIndex");
 		dbColumnNames.put("bankTypeIndex", "BankTypeIndex");
-		dbColumnNames.put("associatedServices", "AssociatedServices");
+		dbColumnNames.put("crmSystemId", "CrmSystemId");
+		dbColumnNames.put("balance", "Balance");
+		dbColumnNames.put("startDate", "StartDate");
+		dbColumnNames.put("validityDate", "ValidityDate");
+		dbColumnNames.put("accumulatedUsage", "AccumulatedUsage");
 		dbColumnNames.put("creditLimit", "CreditLimit");
+		dbColumnNames.put("creditLine", "CreditLine");
+		dbColumnNames.put("associatedServices", "AssociatedServices");
+		dbColumnNames.put("isUnlimitedBank", "IsUnlimitedBank");
+		dbColumnNames.put("reservedUnits", "ReservedUnits");
+		dbColumnNames.put(
+			"subscriptionIdentifierIndex", "SubscriptionIdentifierIndex");
+		dbColumnNames.put("features", "Features");
+		dbColumnNames.put("previousBalance", "PreviousBalance");
+		dbColumnNames.put("recurringBalance", "RecurringBalance");
+		dbColumnNames.put("historyDate", "HistoryDate");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -578,7 +593,7 @@ public class BankInstancesHistoryPersistenceImpl
 
 	@Override
 	protected String getPKDBName() {
-		return "bankInstanceIndex";
+		return "BankInstanceIndex";
 	}
 
 	@Override
@@ -668,7 +683,12 @@ public class BankInstancesHistoryPersistenceImpl
 
 	private static final Set<String> _badColumnNames = SetUtil.fromArray(
 		new String[] {
-			"historyDate", "bankTypeIndex", "associatedServices", "creditLimit"
+			"bankInstanceIndex", "subscriptionIndex", "bankTypeIndex",
+			"crmSystemId", "balance", "startDate", "validityDate",
+			"accumulatedUsage", "creditLimit", "creditLine",
+			"associatedServices", "isUnlimitedBank", "reservedUnits",
+			"subscriptionIdentifierIndex", "features", "previousBalance",
+			"recurringBalance", "historyDate"
 		});
 
 	@Override

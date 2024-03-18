@@ -128,6 +128,20 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	public void setStartDate(Date startDate);
 
 	/**
+	 * Returns the expiry date of this subscriber history.
+	 *
+	 * @return the expiry date of this subscriber history
+	 */
+	public Date getExpiryDate();
+
+	/**
+	 * Sets the expiry date of this subscriber history.
+	 *
+	 * @param expiryDate the expiry date of this subscriber history
+	 */
+	public void setExpiryDate(Date expiryDate);
+
+	/**
 	 * Returns the suspend date of this subscriber history.
 	 *
 	 * @return the suspend date of this subscriber history
@@ -161,6 +175,20 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	 * @param userActive the user active of this subscriber history
 	 */
 	public void setUserActive(boolean userActive);
+
+	/**
+	 * Returns the referral discount processed of this subscriber history.
+	 *
+	 * @return the referral discount processed of this subscriber history
+	 */
+	public int getReferralDiscountProcessed();
+
+	/**
+	 * Sets the referral discount processed of this subscriber history.
+	 *
+	 * @param referralDiscountProcessed the referral discount processed of this subscriber history
+	 */
+	public void setReferralDiscountProcessed(int referralDiscountProcessed);
 
 	/**
 	 * Returns the billing policy index of this subscriber history.
@@ -423,27 +451,6 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	public void setForceChangePassword(boolean forceChangePassword);
 
 	/**
-	 * Returns the itemized bill of this subscriber history.
-	 *
-	 * @return the itemized bill of this subscriber history
-	 */
-	public boolean getItemizedBill();
-
-	/**
-	 * Returns <code>true</code> if this subscriber history is itemized bill.
-	 *
-	 * @return <code>true</code> if this subscriber history is itemized bill; <code>false</code> otherwise
-	 */
-	public boolean isItemizedBill();
-
-	/**
-	 * Sets whether this subscriber history is itemized bill.
-	 *
-	 * @param itemizedBill the itemized bill of this subscriber history
-	 */
-	public void setItemizedBill(boolean itemizedBill);
-
-	/**
 	 * Returns the suspension end date of this subscriber history.
 	 *
 	 * @return the suspension end date of this subscriber history
@@ -577,81 +584,6 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	public void setCustomField5(String customField5);
 
 	/**
-	 * Returns the custom field6 of this subscriber history.
-	 *
-	 * @return the custom field6 of this subscriber history
-	 */
-	@AutoEscape
-	public String getCustomField6();
-
-	/**
-	 * Sets the custom field6 of this subscriber history.
-	 *
-	 * @param customField6 the custom field6 of this subscriber history
-	 */
-	public void setCustomField6(String customField6);
-
-	/**
-	 * Returns the custom field7 of this subscriber history.
-	 *
-	 * @return the custom field7 of this subscriber history
-	 */
-	@AutoEscape
-	public String getCustomField7();
-
-	/**
-	 * Sets the custom field7 of this subscriber history.
-	 *
-	 * @param customField7 the custom field7 of this subscriber history
-	 */
-	public void setCustomField7(String customField7);
-
-	/**
-	 * Returns the custom field8 of this subscriber history.
-	 *
-	 * @return the custom field8 of this subscriber history
-	 */
-	@AutoEscape
-	public String getCustomField8();
-
-	/**
-	 * Sets the custom field8 of this subscriber history.
-	 *
-	 * @param customField8 the custom field8 of this subscriber history
-	 */
-	public void setCustomField8(String customField8);
-
-	/**
-	 * Returns the custom field9 of this subscriber history.
-	 *
-	 * @return the custom field9 of this subscriber history
-	 */
-	@AutoEscape
-	public String getCustomField9();
-
-	/**
-	 * Sets the custom field9 of this subscriber history.
-	 *
-	 * @param customField9 the custom field9 of this subscriber history
-	 */
-	public void setCustomField9(String customField9);
-
-	/**
-	 * Returns the custom field10 of this subscriber history.
-	 *
-	 * @return the custom field10 of this subscriber history
-	 */
-	@AutoEscape
-	public String getCustomField10();
-
-	/**
-	 * Sets the custom field10 of this subscriber history.
-	 *
-	 * @param customField10 the custom field10 of this subscriber history
-	 */
-	public void setCustomField10(String customField10);
-
-	/**
 	 * Returns the custom num field1 of this subscriber history.
 	 *
 	 * @return the custom num field1 of this subscriber history
@@ -762,6 +694,81 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	 * @param firstLogon the first logon of this subscriber history
 	 */
 	public void setFirstLogon(Date firstLogon);
+
+	/**
+	 * Returns the custom field6 of this subscriber history.
+	 *
+	 * @return the custom field6 of this subscriber history
+	 */
+	@AutoEscape
+	public String getCustomField6();
+
+	/**
+	 * Sets the custom field6 of this subscriber history.
+	 *
+	 * @param customField6 the custom field6 of this subscriber history
+	 */
+	public void setCustomField6(String customField6);
+
+	/**
+	 * Returns the custom field7 of this subscriber history.
+	 *
+	 * @return the custom field7 of this subscriber history
+	 */
+	@AutoEscape
+	public String getCustomField7();
+
+	/**
+	 * Sets the custom field7 of this subscriber history.
+	 *
+	 * @param customField7 the custom field7 of this subscriber history
+	 */
+	public void setCustomField7(String customField7);
+
+	/**
+	 * Returns the custom field8 of this subscriber history.
+	 *
+	 * @return the custom field8 of this subscriber history
+	 */
+	@AutoEscape
+	public String getCustomField8();
+
+	/**
+	 * Sets the custom field8 of this subscriber history.
+	 *
+	 * @param customField8 the custom field8 of this subscriber history
+	 */
+	public void setCustomField8(String customField8);
+
+	/**
+	 * Returns the custom field9 of this subscriber history.
+	 *
+	 * @return the custom field9 of this subscriber history
+	 */
+	@AutoEscape
+	public String getCustomField9();
+
+	/**
+	 * Sets the custom field9 of this subscriber history.
+	 *
+	 * @param customField9 the custom field9 of this subscriber history
+	 */
+	public void setCustomField9(String customField9);
+
+	/**
+	 * Returns the custom field10 of this subscriber history.
+	 *
+	 * @return the custom field10 of this subscriber history
+	 */
+	@AutoEscape
+	public String getCustomField10();
+
+	/**
+	 * Sets the custom field10 of this subscriber history.
+	 *
+	 * @param customField10 the custom field10 of this subscriber history
+	 */
+	public void setCustomField10(String customField10);
 
 	/**
 	 * Returns the custom date1 of this subscriber history.
@@ -893,20 +900,6 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	public void setProrateCoefficient(Double prorateCoefficient);
 
 	/**
-	 * Returns the max debt of this subscriber history.
-	 *
-	 * @return the max debt of this subscriber history
-	 */
-	public long getMaxDebt();
-
-	/**
-	 * Sets the max debt of this subscriber history.
-	 *
-	 * @param maxDebt the max debt of this subscriber history
-	 */
-	public void setMaxDebt(long maxDebt);
-
-	/**
 	 * Returns the payment type of this subscriber history.
 	 *
 	 * @return the payment type of this subscriber history
@@ -919,6 +912,20 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	 * @param paymentType the payment type of this subscriber history
 	 */
 	public void setPaymentType(int paymentType);
+
+	/**
+	 * Returns the max debt of this subscriber history.
+	 *
+	 * @return the max debt of this subscriber history
+	 */
+	public long getMaxDebt();
+
+	/**
+	 * Sets the max debt of this subscriber history.
+	 *
+	 * @param maxDebt the max debt of this subscriber history
+	 */
+	public void setMaxDebt(long maxDebt);
 
 	/**
 	 * Returns the lock out reason of this subscriber history.
@@ -962,6 +969,20 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	 * @param purchaseContractDate the purchase contract date of this subscriber history
 	 */
 	public void setPurchaseContractDate(Date purchaseContractDate);
+
+	/**
+	 * Returns the dunning action status of this subscriber history.
+	 *
+	 * @return the dunning action status of this subscriber history
+	 */
+	public long getDunningActionStatus();
+
+	/**
+	 * Sets the dunning action status of this subscriber history.
+	 *
+	 * @param dunningActionStatus the dunning action status of this subscriber history
+	 */
+	public void setDunningActionStatus(long dunningActionStatus);
 
 	/**
 	 * Returns the pin of this subscriber history.
@@ -1009,18 +1030,39 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	public void setPushNotificationToken(String pushNotificationToken);
 
 	/**
+	 * Returns the itemized bill of this subscriber history.
+	 *
+	 * @return the itemized bill of this subscriber history
+	 */
+	public boolean getItemizedBill();
+
+	/**
+	 * Returns <code>true</code> if this subscriber history is itemized bill.
+	 *
+	 * @return <code>true</code> if this subscriber history is itemized bill; <code>false</code> otherwise
+	 */
+	public boolean isItemizedBill();
+
+	/**
+	 * Sets whether this subscriber history is itemized bill.
+	 *
+	 * @param itemizedBill the itemized bill of this subscriber history
+	 */
+	public void setItemizedBill(boolean itemizedBill);
+
+	/**
 	 * Returns the mautic ID of this subscriber history.
 	 *
 	 * @return the mautic ID of this subscriber history
 	 */
-	public Long getMauticId();
+	public long getMauticId();
 
 	/**
 	 * Sets the mautic ID of this subscriber history.
 	 *
 	 * @param mauticId the mautic ID of this subscriber history
 	 */
-	public void setMauticId(Long mauticId);
+	public void setMauticId(long mauticId);
 
 	/**
 	 * Returns the referral bonus notification of this subscriber history.
@@ -1037,20 +1079,6 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	public void setReferralBonusNotification(int referralBonusNotification);
 
 	/**
-	 * Returns the auto topup of this subscriber history.
-	 *
-	 * @return the auto topup of this subscriber history
-	 */
-	public int getAutoTopup();
-
-	/**
-	 * Sets the auto topup of this subscriber history.
-	 *
-	 * @param AutoTopup the auto topup of this subscriber history
-	 */
-	public void setAutoTopup(int AutoTopup);
-
-	/**
 	 * Returns the auto top associated service option of this subscriber history.
 	 *
 	 * @return the auto top associated service option of this subscriber history
@@ -1065,6 +1093,20 @@ public interface SubscriberHistoryModel extends BaseModel<SubscriberHistory> {
 	 */
 	public void setAutoTopAssociatedServiceOption(
 		String AutoTopAssociatedServiceOption);
+
+	/**
+	 * Returns the auto topup of this subscriber history.
+	 *
+	 * @return the auto topup of this subscriber history
+	 */
+	public int getAutoTopup();
+
+	/**
+	 * Sets the auto topup of this subscriber history.
+	 *
+	 * @param AutoTopup the auto topup of this subscriber history
+	 */
+	public void setAutoTopup(int AutoTopup);
 
 	/**
 	 * Returns the frequency period of this subscriber history.

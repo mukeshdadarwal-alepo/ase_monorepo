@@ -63,7 +63,7 @@ public class SubscriberDetailHistoryCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(199);
+		StringBundler sb = new StringBundler(205);
 
 		sb.append("{historyDate=");
 		sb.append(historyDate);
@@ -109,6 +109,8 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(creditCardType);
 		sb.append(", creditCardNumber=");
 		sb.append(creditCardNumber);
+		sb.append(", creditCardMethod=");
+		sb.append(creditCardMethod);
 		sb.append(", creditExpiration=");
 		sb.append(creditExpiration);
 		sb.append(", creditHolderName=");
@@ -217,6 +219,8 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(preferredCurrency);
 		sb.append(", userCategory=");
 		sb.append(userCategory);
+		sb.append(", userSubCategory=");
+		sb.append(userSubCategory);
 		sb.append(", userIdentificationNo=");
 		sb.append(userIdentificationNo);
 		sb.append(", mobile=");
@@ -237,6 +241,8 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(lastselfcarelogin);
 		sb.append(", paymentResponsible=");
 		sb.append(paymentResponsible);
+		sb.append(", lastRenewalDate=");
+		sb.append(lastRenewalDate);
 		sb.append(", customDate1=");
 		sb.append(customDate1);
 		sb.append(", customDate2=");
@@ -247,6 +253,8 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(customDate4);
 		sb.append(", customDate5=");
 		sb.append(customDate5);
+		sb.append(", invoicePreference=");
+		sb.append(invoicePreference);
 		sb.append(", shippingaddress1=");
 		sb.append(shippingaddress1);
 		sb.append(", shippingaddress2=");
@@ -261,8 +269,6 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(shippingzip);
 		sb.append(", tags=");
 		sb.append(tags);
-		sb.append(", userSubCategory=");
-		sb.append(userSubCategory);
 		sb.append("}");
 
 		return sb.toString();
@@ -403,6 +409,13 @@ public class SubscriberDetailHistoryCacheModel
 		}
 		else {
 			subscriberDetailHistoryImpl.setCreditCardNumber(creditCardNumber);
+		}
+
+		if (creditCardMethod == null) {
+			subscriberDetailHistoryImpl.setCreditCardMethod("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setCreditCardMethod(creditCardMethod);
 		}
 
 		subscriberDetailHistoryImpl.setCreditExpiration(creditExpiration);
@@ -742,6 +755,13 @@ public class SubscriberDetailHistoryCacheModel
 			subscriberDetailHistoryImpl.setUserCategory(userCategory);
 		}
 
+		if (userSubCategory == null) {
+			subscriberDetailHistoryImpl.setUserSubCategory("");
+		}
+		else {
+			subscriberDetailHistoryImpl.setUserSubCategory(userSubCategory);
+		}
+
 		if (userIdentificationNo == null) {
 			subscriberDetailHistoryImpl.setUserIdentificationNo("");
 		}
@@ -810,6 +830,14 @@ public class SubscriberDetailHistoryCacheModel
 
 		subscriberDetailHistoryImpl.setPaymentResponsible(paymentResponsible);
 
+		if (lastRenewalDate == Long.MIN_VALUE) {
+			subscriberDetailHistoryImpl.setLastRenewalDate(null);
+		}
+		else {
+			subscriberDetailHistoryImpl.setLastRenewalDate(
+				new Date(lastRenewalDate));
+		}
+
 		if (customDate1 == Long.MIN_VALUE) {
 			subscriberDetailHistoryImpl.setCustomDate1(null);
 		}
@@ -844,6 +872,8 @@ public class SubscriberDetailHistoryCacheModel
 		else {
 			subscriberDetailHistoryImpl.setCustomDate5(new Date(customDate5));
 		}
+
+		subscriberDetailHistoryImpl.setInvoicePreference(invoicePreference);
 
 		if (shippingaddress1 == null) {
 			subscriberDetailHistoryImpl.setShippingaddress1("");
@@ -894,13 +924,6 @@ public class SubscriberDetailHistoryCacheModel
 			subscriberDetailHistoryImpl.setTags(tags);
 		}
 
-		if (userSubCategory == null) {
-			subscriberDetailHistoryImpl.setUserSubCategory("");
-		}
-		else {
-			subscriberDetailHistoryImpl.setUserSubCategory(userSubCategory);
-		}
-
 		subscriberDetailHistoryImpl.resetOriginalValues();
 
 		return subscriberDetailHistoryImpl;
@@ -934,6 +957,7 @@ public class SubscriberDetailHistoryCacheModel
 
 		creditCardType = objectInput.readInt();
 		creditCardNumber = objectInput.readUTF();
+		creditCardMethod = objectInput.readUTF();
 
 		creditExpiration = objectInput.readInt();
 		creditHolderName = objectInput.readUTF();
@@ -996,6 +1020,7 @@ public class SubscriberDetailHistoryCacheModel
 		language = objectInput.readUTF();
 		preferredCurrency = objectInput.readUTF();
 		userCategory = objectInput.readUTF();
+		userSubCategory = objectInput.readUTF();
 		userIdentificationNo = objectInput.readUTF();
 		mobile = objectInput.readUTF();
 		securityQuestion = objectInput.readUTF();
@@ -1007,11 +1032,14 @@ public class SubscriberDetailHistoryCacheModel
 		lastselfcarelogin = objectInput.readLong();
 
 		paymentResponsible = objectInput.readInt();
+		lastRenewalDate = objectInput.readLong();
 		customDate1 = objectInput.readLong();
 		customDate2 = objectInput.readLong();
 		customDate3 = objectInput.readLong();
 		customDate4 = objectInput.readLong();
 		customDate5 = objectInput.readLong();
+
+		invoicePreference = objectInput.readInt();
 		shippingaddress1 = objectInput.readUTF();
 		shippingaddress2 = objectInput.readUTF();
 		shippingcity = objectInput.readUTF();
@@ -1019,7 +1047,6 @@ public class SubscriberDetailHistoryCacheModel
 		shippingcountry = objectInput.readUTF();
 		shippingzip = objectInput.readUTF();
 		tags = objectInput.readUTF();
-		userSubCategory = objectInput.readUTF();
 	}
 
 	@Override
@@ -1140,6 +1167,13 @@ public class SubscriberDetailHistoryCacheModel
 		}
 		else {
 			objectOutput.writeUTF(creditCardNumber);
+		}
+
+		if (creditCardMethod == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(creditCardMethod);
 		}
 
 		objectOutput.writeInt(creditExpiration);
@@ -1480,6 +1514,13 @@ public class SubscriberDetailHistoryCacheModel
 			objectOutput.writeUTF(userCategory);
 		}
 
+		if (userSubCategory == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(userSubCategory);
+		}
+
 		if (userIdentificationNo == null) {
 			objectOutput.writeUTF("");
 		}
@@ -1534,11 +1575,14 @@ public class SubscriberDetailHistoryCacheModel
 		objectOutput.writeLong(lastselfcarelogin);
 
 		objectOutput.writeInt(paymentResponsible);
+		objectOutput.writeLong(lastRenewalDate);
 		objectOutput.writeLong(customDate1);
 		objectOutput.writeLong(customDate2);
 		objectOutput.writeLong(customDate3);
 		objectOutput.writeLong(customDate4);
 		objectOutput.writeLong(customDate5);
+
+		objectOutput.writeInt(invoicePreference);
 
 		if (shippingaddress1 == null) {
 			objectOutput.writeUTF("");
@@ -1588,13 +1632,6 @@ public class SubscriberDetailHistoryCacheModel
 		else {
 			objectOutput.writeUTF(tags);
 		}
-
-		if (userSubCategory == null) {
-			objectOutput.writeUTF("");
-		}
-		else {
-			objectOutput.writeUTF(userSubCategory);
-		}
 	}
 
 	public long historyDate;
@@ -1619,6 +1656,7 @@ public class SubscriberDetailHistoryCacheModel
 	public int taxType;
 	public int creditCardType;
 	public String creditCardNumber;
+	public String creditCardMethod;
 	public int creditExpiration;
 	public String creditHolderName;
 	public String creditHolderAddress;
@@ -1673,6 +1711,7 @@ public class SubscriberDetailHistoryCacheModel
 	public String language;
 	public String preferredCurrency;
 	public String userCategory;
+	public String userSubCategory;
 	public String userIdentificationNo;
 	public String mobile;
 	public String securityQuestion;
@@ -1683,11 +1722,13 @@ public class SubscriberDetailHistoryCacheModel
 	public String userFieldsUpdateFor;
 	public long lastselfcarelogin;
 	public int paymentResponsible;
+	public long lastRenewalDate;
 	public long customDate1;
 	public long customDate2;
 	public long customDate3;
 	public long customDate4;
 	public long customDate5;
+	public int invoicePreference;
 	public String shippingaddress1;
 	public String shippingaddress2;
 	public String shippingcity;
@@ -1695,6 +1736,5 @@ public class SubscriberDetailHistoryCacheModel
 	public String shippingcountry;
 	public String shippingzip;
 	public String tags;
-	public String userSubCategory;
 
 }

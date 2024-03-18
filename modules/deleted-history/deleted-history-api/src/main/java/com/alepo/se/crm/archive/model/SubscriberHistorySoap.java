@@ -38,8 +38,11 @@ public class SubscriberHistorySoap implements Serializable {
 		soapModel.setUserId(model.getUserId());
 		soapModel.setPassword(model.getPassword());
 		soapModel.setStartDate(model.getStartDate());
+		soapModel.setExpiryDate(model.getExpiryDate());
 		soapModel.setSuspendDate(model.getSuspendDate());
 		soapModel.setUserActive(model.isUserActive());
+		soapModel.setReferralDiscountProcessed(
+			model.getReferralDiscountProcessed());
 		soapModel.setBillingPolicyIndex(model.getBillingPolicyIndex());
 		soapModel.setUserPaymentBalance(model.getUserPaymentBalance());
 		soapModel.setLockout(model.isLockout());
@@ -58,7 +61,6 @@ public class SubscriberHistorySoap implements Serializable {
 		soapModel.setUsertokens(model.getUsertokens());
 		soapModel.setEnableSelfCare(model.isEnableSelfCare());
 		soapModel.setForceChangePassword(model.isForceChangePassword());
-		soapModel.setItemizedBill(model.isItemizedBill());
 		soapModel.setSuspensionEndDate(model.getSuspensionEndDate());
 		soapModel.setHotLineStatus(model.getHotLineStatus());
 		soapModel.setBarringStatus(model.getBarringStatus());
@@ -69,11 +71,6 @@ public class SubscriberHistorySoap implements Serializable {
 		soapModel.setCustomField3(model.getCustomField3());
 		soapModel.setCustomField4(model.getCustomField4());
 		soapModel.setCustomField5(model.getCustomField5());
-		soapModel.setCustomField6(model.getCustomField6());
-		soapModel.setCustomField7(model.getCustomField7());
-		soapModel.setCustomField8(model.getCustomField8());
-		soapModel.setCustomField9(model.getCustomField9());
-		soapModel.setCustomField10(model.getCustomField10());
 		soapModel.setCustomNumField1(model.getCustomNumField1());
 		soapModel.setCustomNumField2(model.getCustomNumField2());
 		soapModel.setCustomNumField3(model.getCustomNumField3());
@@ -82,6 +79,11 @@ public class SubscriberHistorySoap implements Serializable {
 		soapModel.setLastModify(model.getLastModify());
 		soapModel.setLastLoginTime(model.getLastLoginTime());
 		soapModel.setFirstLogon(model.getFirstLogon());
+		soapModel.setCustomField6(model.getCustomField6());
+		soapModel.setCustomField7(model.getCustomField7());
+		soapModel.setCustomField8(model.getCustomField8());
+		soapModel.setCustomField9(model.getCustomField9());
+		soapModel.setCustomField10(model.getCustomField10());
 		soapModel.setCustomDate1(model.getCustomDate1());
 		soapModel.setCustomDate2(model.getCustomDate2());
 		soapModel.setRatingTokens(model.getRatingTokens());
@@ -91,20 +93,22 @@ public class SubscriberHistorySoap implements Serializable {
 		soapModel.setFirstActivationDate(model.getFirstActivationDate());
 		soapModel.setLocation(model.getLocation());
 		soapModel.setProrateCoefficient(model.getProrateCoefficient());
-		soapModel.setMaxDebt(model.getMaxDebt());
 		soapModel.setPaymentType(model.getPaymentType());
+		soapModel.setMaxDebt(model.getMaxDebt());
 		soapModel.setLockOutReason(model.getLockOutReason());
 		soapModel.setContractIndex(model.getContractIndex());
 		soapModel.setPurchaseContractDate(model.getPurchaseContractDate());
+		soapModel.setDunningActionStatus(model.getDunningActionStatus());
 		soapModel.setPin(model.getPin());
 		soapModel.setDeviceToken(model.getDeviceToken());
 		soapModel.setPushNotificationToken(model.getPushNotificationToken());
+		soapModel.setItemizedBill(model.isItemizedBill());
 		soapModel.setMauticId(model.getMauticId());
 		soapModel.setReferralBonusNotification(
 			model.getReferralBonusNotification());
-		soapModel.setAutoTopup(model.getAutoTopup());
 		soapModel.setAutoTopAssociatedServiceOption(
 			model.getAutoTopAssociatedServiceOption());
+		soapModel.setAutoTopup(model.getAutoTopup());
 		soapModel.setFrequencyPeriod(model.getFrequencyPeriod());
 		soapModel.setFrequency(model.getFrequency());
 		soapModel.setNextUpcomingTopupDate(model.getNextUpcomingTopupDate());
@@ -210,6 +214,14 @@ public class SubscriberHistorySoap implements Serializable {
 		_startDate = startDate;
 	}
 
+	public Date getExpiryDate() {
+		return _expiryDate;
+	}
+
+	public void setExpiryDate(Date expiryDate) {
+		_expiryDate = expiryDate;
+	}
+
 	public Date getSuspendDate() {
 		return _suspendDate;
 	}
@@ -228,6 +240,14 @@ public class SubscriberHistorySoap implements Serializable {
 
 	public void setUserActive(boolean userActive) {
 		_userActive = userActive;
+	}
+
+	public int getReferralDiscountProcessed() {
+		return _referralDiscountProcessed;
+	}
+
+	public void setReferralDiscountProcessed(int referralDiscountProcessed) {
+		_referralDiscountProcessed = referralDiscountProcessed;
 	}
 
 	public int getBillingPolicyIndex() {
@@ -378,18 +398,6 @@ public class SubscriberHistorySoap implements Serializable {
 		_forceChangePassword = forceChangePassword;
 	}
 
-	public boolean getItemizedBill() {
-		return _itemizedBill;
-	}
-
-	public boolean isItemizedBill() {
-		return _itemizedBill;
-	}
-
-	public void setItemizedBill(boolean itemizedBill) {
-		_itemizedBill = itemizedBill;
-	}
-
 	public Date getSuspensionEndDate() {
 		return _suspensionEndDate;
 	}
@@ -464,46 +472,6 @@ public class SubscriberHistorySoap implements Serializable {
 		_customField5 = customField5;
 	}
 
-	public String getCustomField6() {
-		return _customField6;
-	}
-
-	public void setCustomField6(String customField6) {
-		_customField6 = customField6;
-	}
-
-	public String getCustomField7() {
-		return _customField7;
-	}
-
-	public void setCustomField7(String customField7) {
-		_customField7 = customField7;
-	}
-
-	public String getCustomField8() {
-		return _customField8;
-	}
-
-	public void setCustomField8(String customField8) {
-		_customField8 = customField8;
-	}
-
-	public String getCustomField9() {
-		return _customField9;
-	}
-
-	public void setCustomField9(String customField9) {
-		_customField9 = customField9;
-	}
-
-	public String getCustomField10() {
-		return _customField10;
-	}
-
-	public void setCustomField10(String customField10) {
-		_customField10 = customField10;
-	}
-
 	public int getCustomNumField1() {
 		return _customNumField1;
 	}
@@ -566,6 +534,46 @@ public class SubscriberHistorySoap implements Serializable {
 
 	public void setFirstLogon(Date firstLogon) {
 		_firstLogon = firstLogon;
+	}
+
+	public String getCustomField6() {
+		return _customField6;
+	}
+
+	public void setCustomField6(String customField6) {
+		_customField6 = customField6;
+	}
+
+	public String getCustomField7() {
+		return _customField7;
+	}
+
+	public void setCustomField7(String customField7) {
+		_customField7 = customField7;
+	}
+
+	public String getCustomField8() {
+		return _customField8;
+	}
+
+	public void setCustomField8(String customField8) {
+		_customField8 = customField8;
+	}
+
+	public String getCustomField9() {
+		return _customField9;
+	}
+
+	public void setCustomField9(String customField9) {
+		_customField9 = customField9;
+	}
+
+	public String getCustomField10() {
+		return _customField10;
+	}
+
+	public void setCustomField10(String customField10) {
+		_customField10 = customField10;
 	}
 
 	public Date getCustomDate1() {
@@ -640,20 +648,20 @@ public class SubscriberHistorySoap implements Serializable {
 		_prorateCoefficient = prorateCoefficient;
 	}
 
-	public long getMaxDebt() {
-		return _maxDebt;
-	}
-
-	public void setMaxDebt(long maxDebt) {
-		_maxDebt = maxDebt;
-	}
-
 	public int getPaymentType() {
 		return _paymentType;
 	}
 
 	public void setPaymentType(int paymentType) {
 		_paymentType = paymentType;
+	}
+
+	public long getMaxDebt() {
+		return _maxDebt;
+	}
+
+	public void setMaxDebt(long maxDebt) {
+		_maxDebt = maxDebt;
 	}
 
 	public String getLockOutReason() {
@@ -680,6 +688,14 @@ public class SubscriberHistorySoap implements Serializable {
 		_purchaseContractDate = purchaseContractDate;
 	}
 
+	public long getDunningActionStatus() {
+		return _dunningActionStatus;
+	}
+
+	public void setDunningActionStatus(long dunningActionStatus) {
+		_dunningActionStatus = dunningActionStatus;
+	}
+
 	public String getPin() {
 		return _pin;
 	}
@@ -704,11 +720,23 @@ public class SubscriberHistorySoap implements Serializable {
 		_pushNotificationToken = pushNotificationToken;
 	}
 
-	public Long getMauticId() {
+	public boolean getItemizedBill() {
+		return _itemizedBill;
+	}
+
+	public boolean isItemizedBill() {
+		return _itemizedBill;
+	}
+
+	public void setItemizedBill(boolean itemizedBill) {
+		_itemizedBill = itemizedBill;
+	}
+
+	public long getMauticId() {
 		return _mauticId;
 	}
 
-	public void setMauticId(Long mauticId) {
+	public void setMauticId(long mauticId) {
 		_mauticId = mauticId;
 	}
 
@@ -720,14 +748,6 @@ public class SubscriberHistorySoap implements Serializable {
 		_referralBonusNotification = referralBonusNotification;
 	}
 
-	public int getAutoTopup() {
-		return _AutoTopup;
-	}
-
-	public void setAutoTopup(int AutoTopup) {
-		_AutoTopup = AutoTopup;
-	}
-
 	public String getAutoTopAssociatedServiceOption() {
 		return _AutoTopAssociatedServiceOption;
 	}
@@ -736,6 +756,14 @@ public class SubscriberHistorySoap implements Serializable {
 		String AutoTopAssociatedServiceOption) {
 
 		_AutoTopAssociatedServiceOption = AutoTopAssociatedServiceOption;
+	}
+
+	public int getAutoTopup() {
+		return _AutoTopup;
+	}
+
+	public void setAutoTopup(int AutoTopup) {
+		_AutoTopup = AutoTopup;
 	}
 
 	public int getFrequencyPeriod() {
@@ -779,8 +807,10 @@ public class SubscriberHistorySoap implements Serializable {
 	private String _userId;
 	private String _password;
 	private Date _startDate;
+	private Date _expiryDate;
 	private Date _suspendDate;
 	private boolean _userActive;
+	private int _referralDiscountProcessed;
 	private int _billingPolicyIndex;
 	private float _userPaymentBalance;
 	private boolean _lockout;
@@ -798,7 +828,6 @@ public class SubscriberHistorySoap implements Serializable {
 	private String _usertokens;
 	private boolean _enableSelfCare;
 	private boolean _forceChangePassword;
-	private boolean _itemizedBill;
 	private Date _suspensionEndDate;
 	private int _hotLineStatus;
 	private int _barringStatus;
@@ -808,11 +837,6 @@ public class SubscriberHistorySoap implements Serializable {
 	private String _customField3;
 	private String _customField4;
 	private String _customField5;
-	private String _customField6;
-	private String _customField7;
-	private String _customField8;
-	private String _customField9;
-	private String _customField10;
 	private int _customNumField1;
 	private int _customNumField2;
 	private int _customNumField3;
@@ -821,6 +845,11 @@ public class SubscriberHistorySoap implements Serializable {
 	private Date _lastModify;
 	private Date _lastLoginTime;
 	private Date _firstLogon;
+	private String _customField6;
+	private String _customField7;
+	private String _customField8;
+	private String _customField9;
+	private String _customField10;
 	private Date _customDate1;
 	private Date _customDate2;
 	private String _ratingTokens;
@@ -830,18 +859,20 @@ public class SubscriberHistorySoap implements Serializable {
 	private Date _firstActivationDate;
 	private String _location;
 	private Double _prorateCoefficient;
-	private long _maxDebt;
 	private int _paymentType;
+	private long _maxDebt;
 	private String _lockOutReason;
 	private long _contractIndex;
 	private Date _purchaseContractDate;
+	private long _dunningActionStatus;
 	private String _pin;
 	private String _deviceToken;
 	private String _pushNotificationToken;
-	private Long _mauticId;
+	private boolean _itemizedBill;
+	private long _mauticId;
 	private int _referralBonusNotification;
-	private int _AutoTopup;
 	private String _AutoTopAssociatedServiceOption;
+	private int _AutoTopup;
 	private int _frequencyPeriod;
 	private int _frequency;
 	private Date _nextUpcomingTopupDate;

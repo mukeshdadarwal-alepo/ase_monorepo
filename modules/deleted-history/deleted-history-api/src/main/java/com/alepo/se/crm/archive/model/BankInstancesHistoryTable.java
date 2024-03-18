@@ -34,45 +34,64 @@ public class BankInstancesHistoryTable
 	public static final BankInstancesHistoryTable INSTANCE =
 		new BankInstancesHistoryTable();
 
-	public final Column<BankInstancesHistoryTable, Date> historyDate =
-		createColumn(
-			"HistoryDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 	public final Column<BankInstancesHistoryTable, Long> bankInstanceIndex =
 		createColumn(
-			"bankInstanceIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
+			"BankInstanceIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
 	public final Column<BankInstancesHistoryTable, Long> subscriptionIndex =
 		createColumn(
-			"subscriptionIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
+			"SubscriptionIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
 	public final Column<BankInstancesHistoryTable, Long> bankTypeIndex =
 		createColumn(
 			"BankTypeIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
 	public final Column<BankInstancesHistoryTable, String> crmSystemId =
 		createColumn(
-			"crmSystemId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+			"CrmSystemId", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<BankInstancesHistoryTable, Double> balance =
 		createColumn(
-			"balance", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
-	public final Column<BankInstancesHistoryTable, Double> reservedUnits =
+			"Balance", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesHistoryTable, Date> startDate =
 		createColumn(
-			"reservedUnits", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
+			"StartDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 	public final Column<BankInstancesHistoryTable, Date> validityDate =
 		createColumn(
-			"validityDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
-	public final Column<BankInstancesHistoryTable, String> associatedServices =
-		createColumn(
-			"AssociatedServices", String.class, Types.VARCHAR,
-			Column.FLAG_DEFAULT);
+			"ValidityDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 	public final Column<BankInstancesHistoryTable, Double> accumulatedUsage =
 		createColumn(
-			"accumulatedUsage", Double.class, Types.DOUBLE,
+			"AccumulatedUsage", Double.class, Types.DOUBLE,
 			Column.FLAG_DEFAULT);
 	public final Column<BankInstancesHistoryTable, Double> creditLimit =
 		createColumn(
 			"CreditLimit", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesHistoryTable, Double> creditLine =
+		createColumn(
+			"CreditLine", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesHistoryTable, String> associatedServices =
+		createColumn(
+			"AssociatedServices", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<BankInstancesHistoryTable, Integer> isUnlimitedBank =
 		createColumn(
-			"isUnlimitedBank", Integer.class, Types.INTEGER,
+			"IsUnlimitedBank", Integer.class, Types.INTEGER,
 			Column.FLAG_DEFAULT);
+	public final Column<BankInstancesHistoryTable, Double> reservedUnits =
+		createColumn(
+			"ReservedUnits", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesHistoryTable, Long>
+		subscriptionIdentifierIndex = createColumn(
+			"SubscriptionIdentifierIndex", Long.class, Types.BIGINT,
+			Column.FLAG_DEFAULT);
+	public final Column<BankInstancesHistoryTable, String> features =
+		createColumn(
+			"Features", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesHistoryTable, Float> previousBalance =
+		createColumn(
+			"PreviousBalance", Float.class, Types.FLOAT, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesHistoryTable, Float> recurringBalance =
+		createColumn(
+			"RecurringBalance", Float.class, Types.FLOAT, Column.FLAG_DEFAULT);
+	public final Column<BankInstancesHistoryTable, Date> historyDate =
+		createColumn(
+			"HistoryDate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 
 	private BankInstancesHistoryTable() {
 		super("bankinstanceshistory", BankInstancesHistoryTable::new);

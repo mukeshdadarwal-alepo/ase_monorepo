@@ -380,6 +380,21 @@ public interface SubscriberDetailHistoryModel
 	public void setCreditCardNumber(String creditCardNumber);
 
 	/**
+	 * Returns the credit card method of this subscriber detail history.
+	 *
+	 * @return the credit card method of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getCreditCardMethod();
+
+	/**
+	 * Sets the credit card method of this subscriber detail history.
+	 *
+	 * @param creditCardMethod the credit card method of this subscriber detail history
+	 */
+	public void setCreditCardMethod(String creditCardMethod);
+
+	/**
 	 * Returns the credit expiration of this subscriber detail history.
 	 *
 	 * @return the credit expiration of this subscriber detail history
@@ -1189,6 +1204,21 @@ public interface SubscriberDetailHistoryModel
 	public void setUserCategory(String userCategory);
 
 	/**
+	 * Returns the user sub category of this subscriber detail history.
+	 *
+	 * @return the user sub category of this subscriber detail history
+	 */
+	@AutoEscape
+	public String getUserSubCategory();
+
+	/**
+	 * Sets the user sub category of this subscriber detail history.
+	 *
+	 * @param userSubCategory the user sub category of this subscriber detail history
+	 */
+	public void setUserSubCategory(String userSubCategory);
+
+	/**
 	 * Returns the user identification no of this subscriber detail history.
 	 *
 	 * @return the user identification no of this subscriber detail history
@@ -1336,6 +1366,20 @@ public interface SubscriberDetailHistoryModel
 	public void setPaymentResponsible(int paymentResponsible);
 
 	/**
+	 * Returns the last renewal date of this subscriber detail history.
+	 *
+	 * @return the last renewal date of this subscriber detail history
+	 */
+	public Date getLastRenewalDate();
+
+	/**
+	 * Sets the last renewal date of this subscriber detail history.
+	 *
+	 * @param lastRenewalDate the last renewal date of this subscriber detail history
+	 */
+	public void setLastRenewalDate(Date lastRenewalDate);
+
+	/**
 	 * Returns the custom date1 of this subscriber detail history.
 	 *
 	 * @return the custom date1 of this subscriber detail history
@@ -1404,6 +1448,20 @@ public interface SubscriberDetailHistoryModel
 	 * @param customDate5 the custom date5 of this subscriber detail history
 	 */
 	public void setCustomDate5(Date customDate5);
+
+	/**
+	 * Returns the invoice preference of this subscriber detail history.
+	 *
+	 * @return the invoice preference of this subscriber detail history
+	 */
+	public int getInvoicePreference();
+
+	/**
+	 * Sets the invoice preference of this subscriber detail history.
+	 *
+	 * @param invoicePreference the invoice preference of this subscriber detail history
+	 */
+	public void setInvoicePreference(int invoicePreference);
 
 	/**
 	 * Returns the shippingaddress1 of this subscriber detail history.
@@ -1509,20 +1567,5 @@ public interface SubscriberDetailHistoryModel
 	 * @param tags the tags of this subscriber detail history
 	 */
 	public void setTags(String tags);
-
-	/**
-	 * Returns the user sub category of this subscriber detail history.
-	 *
-	 * @return the user sub category of this subscriber detail history
-	 */
-	@AutoEscape
-	public String getUserSubCategory();
-
-	/**
-	 * Sets the user sub category of this subscriber detail history.
-	 *
-	 * @param userSubCategory the user sub category of this subscriber detail history
-	 */
-	public void setUserSubCategory(String userSubCategory);
 
 }

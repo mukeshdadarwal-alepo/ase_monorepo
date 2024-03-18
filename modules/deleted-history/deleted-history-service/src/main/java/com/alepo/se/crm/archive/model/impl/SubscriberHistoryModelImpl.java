@@ -71,8 +71,10 @@ public class SubscriberHistoryModelImpl
 	public static final Object[][] TABLE_COLUMNS = {
 		{"HistoryDate", Types.TIMESTAMP}, {"UserIndex", Types.BIGINT},
 		{"UserId", Types.VARCHAR}, {"Password", Types.VARCHAR},
-		{"StartDate", Types.TIMESTAMP}, {"SuspendDate", Types.TIMESTAMP},
-		{"UserActive", Types.BOOLEAN}, {"BillingPolicyIndex", Types.INTEGER},
+		{"StartDate", Types.TIMESTAMP}, {"ExpiryDate", Types.TIMESTAMP},
+		{"SuspendDate", Types.TIMESTAMP}, {"UserActive", Types.BOOLEAN},
+		{"ReferralDiscountProcessed", Types.INTEGER},
+		{"BillingPolicyIndex", Types.INTEGER},
 		{"UserPaymentBalance", Types.FLOAT}, {"Lockout", Types.BOOLEAN},
 		{"LockoutTime", Types.TIMESTAMP}, {"LockoutCount", Types.INTEGER},
 		{"GracePeriodExpiration", Types.TIMESTAMP},
@@ -82,34 +84,36 @@ public class SubscriberHistoryModelImpl
 		{"OldPlanIndex", Types.INTEGER},
 		{"PasswordEncryptionMethod", Types.INTEGER},
 		{"Usertokens", Types.VARCHAR}, {"enableSelfCare", Types.BOOLEAN},
-		{"forceChangePassword", Types.BOOLEAN}, {"itemizedBill", Types.BOOLEAN},
+		{"forceChangePassword", Types.BOOLEAN},
 		{"SuspensionEndDate", Types.TIMESTAMP},
 		{"HotLineStatus", Types.INTEGER}, {"BarringStatus", Types.INTEGER},
 		{"BalanceTriggerThresholdsDn", Types.VARCHAR},
 		{"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR},
 		{"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
-		{"CustomField5", Types.VARCHAR}, {"CustomField6", Types.VARCHAR},
+		{"CustomField5", Types.VARCHAR}, {"CustomNumField1", Types.INTEGER},
+		{"CustomNumField2", Types.INTEGER}, {"CustomNumField3", Types.INTEGER},
+		{"CustomNumField4", Types.INTEGER}, {"CustomNumField5", Types.INTEGER},
+		{"LastModify", Types.TIMESTAMP}, {"LastLoginTime", Types.TIMESTAMP},
+		{"FirstLogon", Types.TIMESTAMP}, {"CustomField6", Types.VARCHAR},
 		{"CustomField7", Types.VARCHAR}, {"CustomField8", Types.VARCHAR},
 		{"CustomField9", Types.VARCHAR}, {"CustomField10", Types.VARCHAR},
-		{"CustomNumField1", Types.INTEGER}, {"CustomNumField2", Types.INTEGER},
-		{"CustomNumField3", Types.INTEGER}, {"CustomNumField4", Types.INTEGER},
-		{"CustomNumField5", Types.INTEGER}, {"LastModify", Types.TIMESTAMP},
-		{"LastLoginTime", Types.TIMESTAMP}, {"FirstLogon", Types.TIMESTAMP},
 		{"CustomDate1", Types.TIMESTAMP}, {"CustomDate2", Types.TIMESTAMP},
 		{"RatingTokens", Types.VARCHAR}, {"DiscountPolicyIndex", Types.VARCHAR},
 		{"AccountStatus", Types.INTEGER},
 		{"AccountStatusDate", Types.TIMESTAMP},
 		{"FirstActivationDate", Types.TIMESTAMP}, {"Location", Types.VARCHAR},
-		{"ProrateCoefficient", Types.DOUBLE}, {"MaxDebt", Types.BIGINT},
-		{"PaymentType", Types.INTEGER}, {"LockOutReason", Types.VARCHAR},
+		{"ProrateCoefficient", Types.DOUBLE}, {"PaymentType", Types.INTEGER},
+		{"MaxDebt", Types.BIGINT}, {"LockOutReason", Types.VARCHAR},
 		{"ContractIndex", Types.BIGINT},
-		{"PurchaseContractDate", Types.TIMESTAMP}, {"pin", Types.VARCHAR},
+		{"PurchaseContractDate", Types.TIMESTAMP},
+		{"DunningActionStatus", Types.BIGINT}, {"pin", Types.VARCHAR},
 		{"deviceToken", Types.VARCHAR},
-		{"PushNotificationToken", Types.VARCHAR}, {"MauticId", Types.BIGINT},
+		{"PushNotificationToken", Types.VARCHAR},
+		{"itemizedBill", Types.BOOLEAN}, {"MauticId", Types.BIGINT},
 		{"ReferralBonusNotification", Types.INTEGER},
-		{"AutoTopup", Types.INTEGER},
 		{"AutoTopAssociatedServiceOption", Types.VARCHAR},
-		{"FrequencyPeriod", Types.INTEGER}, {"Frequency", Types.INTEGER},
+		{"AutoTopup", Types.INTEGER}, {"FrequencyPeriod", Types.INTEGER},
+		{"Frequency", Types.INTEGER},
 		{"NextUpcomingTopupDate", Types.TIMESTAMP},
 		{"isAffiliate", Types.BOOLEAN}
 	};
@@ -123,8 +127,10 @@ public class SubscriberHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("UserId", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("Password", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("StartDate", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("ExpiryDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("SuspendDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("UserActive", Types.BOOLEAN);
+		TABLE_COLUMNS_MAP.put("ReferralDiscountProcessed", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("BillingPolicyIndex", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("UserPaymentBalance", Types.FLOAT);
 		TABLE_COLUMNS_MAP.put("Lockout", Types.BOOLEAN);
@@ -142,7 +148,6 @@ public class SubscriberHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("Usertokens", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("enableSelfCare", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("forceChangePassword", Types.BOOLEAN);
-		TABLE_COLUMNS_MAP.put("itemizedBill", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("SuspensionEndDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("HotLineStatus", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("BarringStatus", Types.INTEGER);
@@ -152,11 +157,6 @@ public class SubscriberHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("CustomField3", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CustomField4", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CustomField5", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("CustomField6", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("CustomField7", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("CustomField8", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("CustomField9", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("CustomField10", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CustomNumField1", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("CustomNumField2", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("CustomNumField3", Types.INTEGER);
@@ -165,6 +165,11 @@ public class SubscriberHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("LastModify", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("LastLoginTime", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("FirstLogon", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("CustomField6", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField7", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField8", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField9", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CustomField10", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CustomDate1", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("CustomDate2", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("RatingTokens", Types.VARCHAR);
@@ -174,18 +179,20 @@ public class SubscriberHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("FirstActivationDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("Location", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("ProrateCoefficient", Types.DOUBLE);
-		TABLE_COLUMNS_MAP.put("MaxDebt", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("PaymentType", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("MaxDebt", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("LockOutReason", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("ContractIndex", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("PurchaseContractDate", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("DunningActionStatus", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("pin", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("deviceToken", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("PushNotificationToken", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("itemizedBill", Types.BOOLEAN);
 		TABLE_COLUMNS_MAP.put("MauticId", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("ReferralBonusNotification", Types.INTEGER);
-		TABLE_COLUMNS_MAP.put("AutoTopup", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("AutoTopAssociatedServiceOption", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("AutoTopup", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("FrequencyPeriod", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("Frequency", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("NextUpcomingTopupDate", Types.TIMESTAMP);
@@ -193,7 +200,7 @@ public class SubscriberHistoryModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table usershistory (HistoryDate DATE null,UserIndex LONG not null primary key,UserId VARCHAR(75) null,Password VARCHAR(75) null,StartDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,BillingPolicyIndex INTEGER,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex INTEGER,DepositPaid INTEGER,OldPlanIndex INTEGER,PasswordEncryptionMethod INTEGER,Usertokens VARCHAR(75) null,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,itemizedBill BOOLEAN,SuspensionEndDate DATE null,HotLineStatus INTEGER,BarringStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,LastModify DATE null,LastLoginTime DATE null,FirstLogon DATE null,CustomDate1 DATE null,CustomDate2 DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,Location VARCHAR(75) null,ProrateCoefficient DOUBLE,MaxDebt LONG,PaymentType INTEGER,LockOutReason VARCHAR(75) null,ContractIndex LONG,PurchaseContractDate DATE null,pin VARCHAR(75) null,deviceToken VARCHAR(75) null,PushNotificationToken VARCHAR(75) null,MauticId LONG,ReferralBonusNotification INTEGER,AutoTopup INTEGER,AutoTopAssociatedServiceOption VARCHAR(75) null,FrequencyPeriod INTEGER,Frequency INTEGER,NextUpcomingTopupDate DATE null,isAffiliate BOOLEAN)";
+		"create table usershistory (HistoryDate DATE null,UserIndex LONG not null primary key,UserId VARCHAR(75) null,Password VARCHAR(75) null,StartDate DATE null,ExpiryDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,ReferralDiscountProcessed INTEGER,BillingPolicyIndex INTEGER,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex INTEGER,DepositPaid INTEGER,OldPlanIndex INTEGER,PasswordEncryptionMethod INTEGER,Usertokens VARCHAR(75) null,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,SuspensionEndDate DATE null,HotLineStatus INTEGER,BarringStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 INTEGER,CustomNumField2 INTEGER,CustomNumField3 INTEGER,CustomNumField4 INTEGER,CustomNumField5 INTEGER,LastModify DATE null,LastLoginTime DATE null,FirstLogon DATE null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomDate1 DATE null,CustomDate2 DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,Location VARCHAR(75) null,ProrateCoefficient DOUBLE,PaymentType INTEGER,MaxDebt LONG,LockOutReason VARCHAR(75) null,ContractIndex LONG,PurchaseContractDate DATE null,DunningActionStatus LONG,pin VARCHAR(75) null,deviceToken VARCHAR(75) null,PushNotificationToken VARCHAR(75) null,itemizedBill BOOLEAN,MauticId LONG,ReferralBonusNotification INTEGER,AutoTopAssociatedServiceOption VARCHAR(75) null,AutoTopup INTEGER,FrequencyPeriod INTEGER,Frequency INTEGER,NextUpcomingTopupDate DATE null,isAffiliate BOOLEAN)";
 
 	public static final String TABLE_SQL_DROP = "drop table usershistory";
 
@@ -243,8 +250,11 @@ public class SubscriberHistoryModelImpl
 		model.setUserId(soapModel.getUserId());
 		model.setPassword(soapModel.getPassword());
 		model.setStartDate(soapModel.getStartDate());
+		model.setExpiryDate(soapModel.getExpiryDate());
 		model.setSuspendDate(soapModel.getSuspendDate());
 		model.setUserActive(soapModel.isUserActive());
+		model.setReferralDiscountProcessed(
+			soapModel.getReferralDiscountProcessed());
 		model.setBillingPolicyIndex(soapModel.getBillingPolicyIndex());
 		model.setUserPaymentBalance(soapModel.getUserPaymentBalance());
 		model.setLockout(soapModel.isLockout());
@@ -263,7 +273,6 @@ public class SubscriberHistoryModelImpl
 		model.setUsertokens(soapModel.getUsertokens());
 		model.setEnableSelfCare(soapModel.isEnableSelfCare());
 		model.setForceChangePassword(soapModel.isForceChangePassword());
-		model.setItemizedBill(soapModel.isItemizedBill());
 		model.setSuspensionEndDate(soapModel.getSuspensionEndDate());
 		model.setHotLineStatus(soapModel.getHotLineStatus());
 		model.setBarringStatus(soapModel.getBarringStatus());
@@ -274,11 +283,6 @@ public class SubscriberHistoryModelImpl
 		model.setCustomField3(soapModel.getCustomField3());
 		model.setCustomField4(soapModel.getCustomField4());
 		model.setCustomField5(soapModel.getCustomField5());
-		model.setCustomField6(soapModel.getCustomField6());
-		model.setCustomField7(soapModel.getCustomField7());
-		model.setCustomField8(soapModel.getCustomField8());
-		model.setCustomField9(soapModel.getCustomField9());
-		model.setCustomField10(soapModel.getCustomField10());
 		model.setCustomNumField1(soapModel.getCustomNumField1());
 		model.setCustomNumField2(soapModel.getCustomNumField2());
 		model.setCustomNumField3(soapModel.getCustomNumField3());
@@ -287,6 +291,11 @@ public class SubscriberHistoryModelImpl
 		model.setLastModify(soapModel.getLastModify());
 		model.setLastLoginTime(soapModel.getLastLoginTime());
 		model.setFirstLogon(soapModel.getFirstLogon());
+		model.setCustomField6(soapModel.getCustomField6());
+		model.setCustomField7(soapModel.getCustomField7());
+		model.setCustomField8(soapModel.getCustomField8());
+		model.setCustomField9(soapModel.getCustomField9());
+		model.setCustomField10(soapModel.getCustomField10());
 		model.setCustomDate1(soapModel.getCustomDate1());
 		model.setCustomDate2(soapModel.getCustomDate2());
 		model.setRatingTokens(soapModel.getRatingTokens());
@@ -296,20 +305,22 @@ public class SubscriberHistoryModelImpl
 		model.setFirstActivationDate(soapModel.getFirstActivationDate());
 		model.setLocation(soapModel.getLocation());
 		model.setProrateCoefficient(soapModel.getProrateCoefficient());
-		model.setMaxDebt(soapModel.getMaxDebt());
 		model.setPaymentType(soapModel.getPaymentType());
+		model.setMaxDebt(soapModel.getMaxDebt());
 		model.setLockOutReason(soapModel.getLockOutReason());
 		model.setContractIndex(soapModel.getContractIndex());
 		model.setPurchaseContractDate(soapModel.getPurchaseContractDate());
+		model.setDunningActionStatus(soapModel.getDunningActionStatus());
 		model.setPin(soapModel.getPin());
 		model.setDeviceToken(soapModel.getDeviceToken());
 		model.setPushNotificationToken(soapModel.getPushNotificationToken());
+		model.setItemizedBill(soapModel.isItemizedBill());
 		model.setMauticId(soapModel.getMauticId());
 		model.setReferralBonusNotification(
 			soapModel.getReferralBonusNotification());
-		model.setAutoTopup(soapModel.getAutoTopup());
 		model.setAutoTopAssociatedServiceOption(
 			soapModel.getAutoTopAssociatedServiceOption());
+		model.setAutoTopup(soapModel.getAutoTopup());
 		model.setFrequencyPeriod(soapModel.getFrequencyPeriod());
 		model.setFrequency(soapModel.getFrequency());
 		model.setNextUpcomingTopupDate(soapModel.getNextUpcomingTopupDate());
@@ -500,6 +511,12 @@ public class SubscriberHistoryModelImpl
 			(BiConsumer<SubscriberHistory, Date>)
 				SubscriberHistory::setStartDate);
 		attributeGetterFunctions.put(
+			"expiryDate", SubscriberHistory::getExpiryDate);
+		attributeSetterBiConsumers.put(
+			"expiryDate",
+			(BiConsumer<SubscriberHistory, Date>)
+				SubscriberHistory::setExpiryDate);
+		attributeGetterFunctions.put(
 			"suspendDate", SubscriberHistory::getSuspendDate);
 		attributeSetterBiConsumers.put(
 			"suspendDate",
@@ -511,6 +528,13 @@ public class SubscriberHistoryModelImpl
 			"userActive",
 			(BiConsumer<SubscriberHistory, Boolean>)
 				SubscriberHistory::setUserActive);
+		attributeGetterFunctions.put(
+			"referralDiscountProcessed",
+			SubscriberHistory::getReferralDiscountProcessed);
+		attributeSetterBiConsumers.put(
+			"referralDiscountProcessed",
+			(BiConsumer<SubscriberHistory, Integer>)
+				SubscriberHistory::setReferralDiscountProcessed);
 		attributeGetterFunctions.put(
 			"billingPolicyIndex", SubscriberHistory::getBillingPolicyIndex);
 		attributeSetterBiConsumers.put(
@@ -615,12 +639,6 @@ public class SubscriberHistoryModelImpl
 			(BiConsumer<SubscriberHistory, Boolean>)
 				SubscriberHistory::setForceChangePassword);
 		attributeGetterFunctions.put(
-			"itemizedBill", SubscriberHistory::getItemizedBill);
-		attributeSetterBiConsumers.put(
-			"itemizedBill",
-			(BiConsumer<SubscriberHistory, Boolean>)
-				SubscriberHistory::setItemizedBill);
-		attributeGetterFunctions.put(
 			"suspensionEndDate", SubscriberHistory::getSuspensionEndDate);
 		attributeSetterBiConsumers.put(
 			"suspensionEndDate",
@@ -676,36 +694,6 @@ public class SubscriberHistoryModelImpl
 			(BiConsumer<SubscriberHistory, String>)
 				SubscriberHistory::setCustomField5);
 		attributeGetterFunctions.put(
-			"customField6", SubscriberHistory::getCustomField6);
-		attributeSetterBiConsumers.put(
-			"customField6",
-			(BiConsumer<SubscriberHistory, String>)
-				SubscriberHistory::setCustomField6);
-		attributeGetterFunctions.put(
-			"customField7", SubscriberHistory::getCustomField7);
-		attributeSetterBiConsumers.put(
-			"customField7",
-			(BiConsumer<SubscriberHistory, String>)
-				SubscriberHistory::setCustomField7);
-		attributeGetterFunctions.put(
-			"customField8", SubscriberHistory::getCustomField8);
-		attributeSetterBiConsumers.put(
-			"customField8",
-			(BiConsumer<SubscriberHistory, String>)
-				SubscriberHistory::setCustomField8);
-		attributeGetterFunctions.put(
-			"customField9", SubscriberHistory::getCustomField9);
-		attributeSetterBiConsumers.put(
-			"customField9",
-			(BiConsumer<SubscriberHistory, String>)
-				SubscriberHistory::setCustomField9);
-		attributeGetterFunctions.put(
-			"customField10", SubscriberHistory::getCustomField10);
-		attributeSetterBiConsumers.put(
-			"customField10",
-			(BiConsumer<SubscriberHistory, String>)
-				SubscriberHistory::setCustomField10);
-		attributeGetterFunctions.put(
 			"customNumField1", SubscriberHistory::getCustomNumField1);
 		attributeSetterBiConsumers.put(
 			"customNumField1",
@@ -753,6 +741,36 @@ public class SubscriberHistoryModelImpl
 			"firstLogon",
 			(BiConsumer<SubscriberHistory, Date>)
 				SubscriberHistory::setFirstLogon);
+		attributeGetterFunctions.put(
+			"customField6", SubscriberHistory::getCustomField6);
+		attributeSetterBiConsumers.put(
+			"customField6",
+			(BiConsumer<SubscriberHistory, String>)
+				SubscriberHistory::setCustomField6);
+		attributeGetterFunctions.put(
+			"customField7", SubscriberHistory::getCustomField7);
+		attributeSetterBiConsumers.put(
+			"customField7",
+			(BiConsumer<SubscriberHistory, String>)
+				SubscriberHistory::setCustomField7);
+		attributeGetterFunctions.put(
+			"customField8", SubscriberHistory::getCustomField8);
+		attributeSetterBiConsumers.put(
+			"customField8",
+			(BiConsumer<SubscriberHistory, String>)
+				SubscriberHistory::setCustomField8);
+		attributeGetterFunctions.put(
+			"customField9", SubscriberHistory::getCustomField9);
+		attributeSetterBiConsumers.put(
+			"customField9",
+			(BiConsumer<SubscriberHistory, String>)
+				SubscriberHistory::setCustomField9);
+		attributeGetterFunctions.put(
+			"customField10", SubscriberHistory::getCustomField10);
+		attributeSetterBiConsumers.put(
+			"customField10",
+			(BiConsumer<SubscriberHistory, String>)
+				SubscriberHistory::setCustomField10);
 		attributeGetterFunctions.put(
 			"customDate1", SubscriberHistory::getCustomDate1);
 		attributeSetterBiConsumers.put(
@@ -807,16 +825,16 @@ public class SubscriberHistoryModelImpl
 			"prorateCoefficient",
 			(BiConsumer<SubscriberHistory, Double>)
 				SubscriberHistory::setProrateCoefficient);
-		attributeGetterFunctions.put("maxDebt", SubscriberHistory::getMaxDebt);
-		attributeSetterBiConsumers.put(
-			"maxDebt",
-			(BiConsumer<SubscriberHistory, Long>)SubscriberHistory::setMaxDebt);
 		attributeGetterFunctions.put(
 			"paymentType", SubscriberHistory::getPaymentType);
 		attributeSetterBiConsumers.put(
 			"paymentType",
 			(BiConsumer<SubscriberHistory, Integer>)
 				SubscriberHistory::setPaymentType);
+		attributeGetterFunctions.put("maxDebt", SubscriberHistory::getMaxDebt);
+		attributeSetterBiConsumers.put(
+			"maxDebt",
+			(BiConsumer<SubscriberHistory, Long>)SubscriberHistory::setMaxDebt);
 		attributeGetterFunctions.put(
 			"lockOutReason", SubscriberHistory::getLockOutReason);
 		attributeSetterBiConsumers.put(
@@ -835,6 +853,12 @@ public class SubscriberHistoryModelImpl
 			"purchaseContractDate",
 			(BiConsumer<SubscriberHistory, Date>)
 				SubscriberHistory::setPurchaseContractDate);
+		attributeGetterFunctions.put(
+			"dunningActionStatus", SubscriberHistory::getDunningActionStatus);
+		attributeSetterBiConsumers.put(
+			"dunningActionStatus",
+			(BiConsumer<SubscriberHistory, Long>)
+				SubscriberHistory::setDunningActionStatus);
 		attributeGetterFunctions.put("pin", SubscriberHistory::getPin);
 		attributeSetterBiConsumers.put(
 			"pin",
@@ -853,6 +877,12 @@ public class SubscriberHistoryModelImpl
 			(BiConsumer<SubscriberHistory, String>)
 				SubscriberHistory::setPushNotificationToken);
 		attributeGetterFunctions.put(
+			"itemizedBill", SubscriberHistory::getItemizedBill);
+		attributeSetterBiConsumers.put(
+			"itemizedBill",
+			(BiConsumer<SubscriberHistory, Boolean>)
+				SubscriberHistory::setItemizedBill);
+		attributeGetterFunctions.put(
 			"mauticId", SubscriberHistory::getMauticId);
 		attributeSetterBiConsumers.put(
 			"mauticId",
@@ -866,18 +896,18 @@ public class SubscriberHistoryModelImpl
 			(BiConsumer<SubscriberHistory, Integer>)
 				SubscriberHistory::setReferralBonusNotification);
 		attributeGetterFunctions.put(
-			"AutoTopup", SubscriberHistory::getAutoTopup);
-		attributeSetterBiConsumers.put(
-			"AutoTopup",
-			(BiConsumer<SubscriberHistory, Integer>)
-				SubscriberHistory::setAutoTopup);
-		attributeGetterFunctions.put(
 			"AutoTopAssociatedServiceOption",
 			SubscriberHistory::getAutoTopAssociatedServiceOption);
 		attributeSetterBiConsumers.put(
 			"AutoTopAssociatedServiceOption",
 			(BiConsumer<SubscriberHistory, String>)
 				SubscriberHistory::setAutoTopAssociatedServiceOption);
+		attributeGetterFunctions.put(
+			"AutoTopup", SubscriberHistory::getAutoTopup);
+		attributeSetterBiConsumers.put(
+			"AutoTopup",
+			(BiConsumer<SubscriberHistory, Integer>)
+				SubscriberHistory::setAutoTopup);
 		attributeGetterFunctions.put(
 			"frequencyPeriod", SubscriberHistory::getFrequencyPeriod);
 		attributeSetterBiConsumers.put(
@@ -997,6 +1027,21 @@ public class SubscriberHistoryModelImpl
 
 	@JSON
 	@Override
+	public Date getExpiryDate() {
+		return _expiryDate;
+	}
+
+	@Override
+	public void setExpiryDate(Date expiryDate) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_expiryDate = expiryDate;
+	}
+
+	@JSON
+	@Override
 	public Date getSuspendDate() {
 		return _suspendDate;
 	}
@@ -1029,6 +1074,21 @@ public class SubscriberHistoryModelImpl
 		}
 
 		_userActive = userActive;
+	}
+
+	@JSON
+	@Override
+	public int getReferralDiscountProcessed() {
+		return _referralDiscountProcessed;
+	}
+
+	@Override
+	public void setReferralDiscountProcessed(int referralDiscountProcessed) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_referralDiscountProcessed = referralDiscountProcessed;
 	}
 
 	@JSON
@@ -1311,27 +1371,6 @@ public class SubscriberHistoryModelImpl
 
 	@JSON
 	@Override
-	public boolean getItemizedBill() {
-		return _itemizedBill;
-	}
-
-	@JSON
-	@Override
-	public boolean isItemizedBill() {
-		return _itemizedBill;
-	}
-
-	@Override
-	public void setItemizedBill(boolean itemizedBill) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_itemizedBill = itemizedBill;
-	}
-
-	@JSON
-	@Override
 	public Date getSuspensionEndDate() {
 		return _suspensionEndDate;
 	}
@@ -1499,106 +1538,6 @@ public class SubscriberHistoryModelImpl
 
 	@JSON
 	@Override
-	public String getCustomField6() {
-		if (_customField6 == null) {
-			return "";
-		}
-		else {
-			return _customField6;
-		}
-	}
-
-	@Override
-	public void setCustomField6(String customField6) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_customField6 = customField6;
-	}
-
-	@JSON
-	@Override
-	public String getCustomField7() {
-		if (_customField7 == null) {
-			return "";
-		}
-		else {
-			return _customField7;
-		}
-	}
-
-	@Override
-	public void setCustomField7(String customField7) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_customField7 = customField7;
-	}
-
-	@JSON
-	@Override
-	public String getCustomField8() {
-		if (_customField8 == null) {
-			return "";
-		}
-		else {
-			return _customField8;
-		}
-	}
-
-	@Override
-	public void setCustomField8(String customField8) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_customField8 = customField8;
-	}
-
-	@JSON
-	@Override
-	public String getCustomField9() {
-		if (_customField9 == null) {
-			return "";
-		}
-		else {
-			return _customField9;
-		}
-	}
-
-	@Override
-	public void setCustomField9(String customField9) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_customField9 = customField9;
-	}
-
-	@JSON
-	@Override
-	public String getCustomField10() {
-		if (_customField10 == null) {
-			return "";
-		}
-		else {
-			return _customField10;
-		}
-	}
-
-	@Override
-	public void setCustomField10(String customField10) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_customField10 = customField10;
-	}
-
-	@JSON
-	@Override
 	public int getCustomNumField1() {
 		return _customNumField1;
 	}
@@ -1715,6 +1654,106 @@ public class SubscriberHistoryModelImpl
 		}
 
 		_firstLogon = firstLogon;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField6() {
+		if (_customField6 == null) {
+			return "";
+		}
+		else {
+			return _customField6;
+		}
+	}
+
+	@Override
+	public void setCustomField6(String customField6) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField6 = customField6;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField7() {
+		if (_customField7 == null) {
+			return "";
+		}
+		else {
+			return _customField7;
+		}
+	}
+
+	@Override
+	public void setCustomField7(String customField7) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField7 = customField7;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField8() {
+		if (_customField8 == null) {
+			return "";
+		}
+		else {
+			return _customField8;
+		}
+	}
+
+	@Override
+	public void setCustomField8(String customField8) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField8 = customField8;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField9() {
+		if (_customField9 == null) {
+			return "";
+		}
+		else {
+			return _customField9;
+		}
+	}
+
+	@Override
+	public void setCustomField9(String customField9) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField9 = customField9;
+	}
+
+	@JSON
+	@Override
+	public String getCustomField10() {
+		if (_customField10 == null) {
+			return "";
+		}
+		else {
+			return _customField10;
+		}
+	}
+
+	@Override
+	public void setCustomField10(String customField10) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_customField10 = customField10;
 	}
 
 	@JSON
@@ -1864,21 +1903,6 @@ public class SubscriberHistoryModelImpl
 
 	@JSON
 	@Override
-	public long getMaxDebt() {
-		return _maxDebt;
-	}
-
-	@Override
-	public void setMaxDebt(long maxDebt) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_maxDebt = maxDebt;
-	}
-
-	@JSON
-	@Override
 	public int getPaymentType() {
 		return _paymentType;
 	}
@@ -1890,6 +1914,21 @@ public class SubscriberHistoryModelImpl
 		}
 
 		_paymentType = paymentType;
+	}
+
+	@JSON
+	@Override
+	public long getMaxDebt() {
+		return _maxDebt;
+	}
+
+	@Override
+	public void setMaxDebt(long maxDebt) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_maxDebt = maxDebt;
 	}
 
 	@JSON
@@ -1940,6 +1979,21 @@ public class SubscriberHistoryModelImpl
 		}
 
 		_purchaseContractDate = purchaseContractDate;
+	}
+
+	@JSON
+	@Override
+	public long getDunningActionStatus() {
+		return _dunningActionStatus;
+	}
+
+	@Override
+	public void setDunningActionStatus(long dunningActionStatus) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_dunningActionStatus = dunningActionStatus;
 	}
 
 	@JSON
@@ -2004,12 +2058,33 @@ public class SubscriberHistoryModelImpl
 
 	@JSON
 	@Override
-	public Long getMauticId() {
+	public boolean getItemizedBill() {
+		return _itemizedBill;
+	}
+
+	@JSON
+	@Override
+	public boolean isItemizedBill() {
+		return _itemizedBill;
+	}
+
+	@Override
+	public void setItemizedBill(boolean itemizedBill) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_itemizedBill = itemizedBill;
+	}
+
+	@JSON
+	@Override
+	public long getMauticId() {
 		return _mauticId;
 	}
 
 	@Override
-	public void setMauticId(Long mauticId) {
+	public void setMauticId(long mauticId) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
@@ -2034,21 +2109,6 @@ public class SubscriberHistoryModelImpl
 
 	@JSON
 	@Override
-	public int getAutoTopup() {
-		return _AutoTopup;
-	}
-
-	@Override
-	public void setAutoTopup(int AutoTopup) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_AutoTopup = AutoTopup;
-	}
-
-	@JSON
-	@Override
 	public String getAutoTopAssociatedServiceOption() {
 		if (_AutoTopAssociatedServiceOption == null) {
 			return "";
@@ -2067,6 +2127,21 @@ public class SubscriberHistoryModelImpl
 		}
 
 		_AutoTopAssociatedServiceOption = AutoTopAssociatedServiceOption;
+	}
+
+	@JSON
+	@Override
+	public int getAutoTopup() {
+		return _AutoTopup;
+	}
+
+	@Override
+	public void setAutoTopup(int AutoTopup) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_AutoTopup = AutoTopup;
 	}
 
 	@JSON
@@ -2173,8 +2248,11 @@ public class SubscriberHistoryModelImpl
 		subscriberHistoryImpl.setUserId(getUserId());
 		subscriberHistoryImpl.setPassword(getPassword());
 		subscriberHistoryImpl.setStartDate(getStartDate());
+		subscriberHistoryImpl.setExpiryDate(getExpiryDate());
 		subscriberHistoryImpl.setSuspendDate(getSuspendDate());
 		subscriberHistoryImpl.setUserActive(isUserActive());
+		subscriberHistoryImpl.setReferralDiscountProcessed(
+			getReferralDiscountProcessed());
 		subscriberHistoryImpl.setBillingPolicyIndex(getBillingPolicyIndex());
 		subscriberHistoryImpl.setUserPaymentBalance(getUserPaymentBalance());
 		subscriberHistoryImpl.setLockout(isLockout());
@@ -2194,7 +2272,6 @@ public class SubscriberHistoryModelImpl
 		subscriberHistoryImpl.setUsertokens(getUsertokens());
 		subscriberHistoryImpl.setEnableSelfCare(isEnableSelfCare());
 		subscriberHistoryImpl.setForceChangePassword(isForceChangePassword());
-		subscriberHistoryImpl.setItemizedBill(isItemizedBill());
 		subscriberHistoryImpl.setSuspensionEndDate(getSuspensionEndDate());
 		subscriberHistoryImpl.setHotLineStatus(getHotLineStatus());
 		subscriberHistoryImpl.setBarringStatus(getBarringStatus());
@@ -2205,11 +2282,6 @@ public class SubscriberHistoryModelImpl
 		subscriberHistoryImpl.setCustomField3(getCustomField3());
 		subscriberHistoryImpl.setCustomField4(getCustomField4());
 		subscriberHistoryImpl.setCustomField5(getCustomField5());
-		subscriberHistoryImpl.setCustomField6(getCustomField6());
-		subscriberHistoryImpl.setCustomField7(getCustomField7());
-		subscriberHistoryImpl.setCustomField8(getCustomField8());
-		subscriberHistoryImpl.setCustomField9(getCustomField9());
-		subscriberHistoryImpl.setCustomField10(getCustomField10());
 		subscriberHistoryImpl.setCustomNumField1(getCustomNumField1());
 		subscriberHistoryImpl.setCustomNumField2(getCustomNumField2());
 		subscriberHistoryImpl.setCustomNumField3(getCustomNumField3());
@@ -2218,6 +2290,11 @@ public class SubscriberHistoryModelImpl
 		subscriberHistoryImpl.setLastModify(getLastModify());
 		subscriberHistoryImpl.setLastLoginTime(getLastLoginTime());
 		subscriberHistoryImpl.setFirstLogon(getFirstLogon());
+		subscriberHistoryImpl.setCustomField6(getCustomField6());
+		subscriberHistoryImpl.setCustomField7(getCustomField7());
+		subscriberHistoryImpl.setCustomField8(getCustomField8());
+		subscriberHistoryImpl.setCustomField9(getCustomField9());
+		subscriberHistoryImpl.setCustomField10(getCustomField10());
 		subscriberHistoryImpl.setCustomDate1(getCustomDate1());
 		subscriberHistoryImpl.setCustomDate2(getCustomDate2());
 		subscriberHistoryImpl.setRatingTokens(getRatingTokens());
@@ -2227,22 +2304,24 @@ public class SubscriberHistoryModelImpl
 		subscriberHistoryImpl.setFirstActivationDate(getFirstActivationDate());
 		subscriberHistoryImpl.setLocation(getLocation());
 		subscriberHistoryImpl.setProrateCoefficient(getProrateCoefficient());
-		subscriberHistoryImpl.setMaxDebt(getMaxDebt());
 		subscriberHistoryImpl.setPaymentType(getPaymentType());
+		subscriberHistoryImpl.setMaxDebt(getMaxDebt());
 		subscriberHistoryImpl.setLockOutReason(getLockOutReason());
 		subscriberHistoryImpl.setContractIndex(getContractIndex());
 		subscriberHistoryImpl.setPurchaseContractDate(
 			getPurchaseContractDate());
+		subscriberHistoryImpl.setDunningActionStatus(getDunningActionStatus());
 		subscriberHistoryImpl.setPin(getPin());
 		subscriberHistoryImpl.setDeviceToken(getDeviceToken());
 		subscriberHistoryImpl.setPushNotificationToken(
 			getPushNotificationToken());
+		subscriberHistoryImpl.setItemizedBill(isItemizedBill());
 		subscriberHistoryImpl.setMauticId(getMauticId());
 		subscriberHistoryImpl.setReferralBonusNotification(
 			getReferralBonusNotification());
-		subscriberHistoryImpl.setAutoTopup(getAutoTopup());
 		subscriberHistoryImpl.setAutoTopAssociatedServiceOption(
 			getAutoTopAssociatedServiceOption());
+		subscriberHistoryImpl.setAutoTopup(getAutoTopup());
 		subscriberHistoryImpl.setFrequencyPeriod(getFrequencyPeriod());
 		subscriberHistoryImpl.setFrequency(getFrequency());
 		subscriberHistoryImpl.setNextUpcomingTopupDate(
@@ -2360,6 +2439,15 @@ public class SubscriberHistoryModelImpl
 			subscriberHistoryCacheModel.startDate = Long.MIN_VALUE;
 		}
 
+		Date expiryDate = getExpiryDate();
+
+		if (expiryDate != null) {
+			subscriberHistoryCacheModel.expiryDate = expiryDate.getTime();
+		}
+		else {
+			subscriberHistoryCacheModel.expiryDate = Long.MIN_VALUE;
+		}
+
 		Date suspendDate = getSuspendDate();
 
 		if (suspendDate != null) {
@@ -2370,6 +2458,9 @@ public class SubscriberHistoryModelImpl
 		}
 
 		subscriberHistoryCacheModel.userActive = isUserActive();
+
+		subscriberHistoryCacheModel.referralDiscountProcessed =
+			getReferralDiscountProcessed();
 
 		subscriberHistoryCacheModel.billingPolicyIndex =
 			getBillingPolicyIndex();
@@ -2439,8 +2530,6 @@ public class SubscriberHistoryModelImpl
 		subscriberHistoryCacheModel.forceChangePassword =
 			isForceChangePassword();
 
-		subscriberHistoryCacheModel.itemizedBill = isItemizedBill();
-
 		Date suspensionEndDate = getSuspensionEndDate();
 
 		if (suspensionEndDate != null) {
@@ -2507,6 +2596,43 @@ public class SubscriberHistoryModelImpl
 			subscriberHistoryCacheModel.customField5 = null;
 		}
 
+		subscriberHistoryCacheModel.customNumField1 = getCustomNumField1();
+
+		subscriberHistoryCacheModel.customNumField2 = getCustomNumField2();
+
+		subscriberHistoryCacheModel.customNumField3 = getCustomNumField3();
+
+		subscriberHistoryCacheModel.customNumField4 = getCustomNumField4();
+
+		subscriberHistoryCacheModel.customNumField5 = getCustomNumField5();
+
+		Date lastModify = getLastModify();
+
+		if (lastModify != null) {
+			subscriberHistoryCacheModel.lastModify = lastModify.getTime();
+		}
+		else {
+			subscriberHistoryCacheModel.lastModify = Long.MIN_VALUE;
+		}
+
+		Date lastLoginTime = getLastLoginTime();
+
+		if (lastLoginTime != null) {
+			subscriberHistoryCacheModel.lastLoginTime = lastLoginTime.getTime();
+		}
+		else {
+			subscriberHistoryCacheModel.lastLoginTime = Long.MIN_VALUE;
+		}
+
+		Date firstLogon = getFirstLogon();
+
+		if (firstLogon != null) {
+			subscriberHistoryCacheModel.firstLogon = firstLogon.getTime();
+		}
+		else {
+			subscriberHistoryCacheModel.firstLogon = Long.MIN_VALUE;
+		}
+
 		subscriberHistoryCacheModel.customField6 = getCustomField6();
 
 		String customField6 = subscriberHistoryCacheModel.customField6;
@@ -2545,43 +2671,6 @@ public class SubscriberHistoryModelImpl
 
 		if ((customField10 != null) && (customField10.length() == 0)) {
 			subscriberHistoryCacheModel.customField10 = null;
-		}
-
-		subscriberHistoryCacheModel.customNumField1 = getCustomNumField1();
-
-		subscriberHistoryCacheModel.customNumField2 = getCustomNumField2();
-
-		subscriberHistoryCacheModel.customNumField3 = getCustomNumField3();
-
-		subscriberHistoryCacheModel.customNumField4 = getCustomNumField4();
-
-		subscriberHistoryCacheModel.customNumField5 = getCustomNumField5();
-
-		Date lastModify = getLastModify();
-
-		if (lastModify != null) {
-			subscriberHistoryCacheModel.lastModify = lastModify.getTime();
-		}
-		else {
-			subscriberHistoryCacheModel.lastModify = Long.MIN_VALUE;
-		}
-
-		Date lastLoginTime = getLastLoginTime();
-
-		if (lastLoginTime != null) {
-			subscriberHistoryCacheModel.lastLoginTime = lastLoginTime.getTime();
-		}
-		else {
-			subscriberHistoryCacheModel.lastLoginTime = Long.MIN_VALUE;
-		}
-
-		Date firstLogon = getFirstLogon();
-
-		if (firstLogon != null) {
-			subscriberHistoryCacheModel.firstLogon = firstLogon.getTime();
-		}
-		else {
-			subscriberHistoryCacheModel.firstLogon = Long.MIN_VALUE;
 		}
 
 		Date customDate1 = getCustomDate1();
@@ -2658,9 +2747,9 @@ public class SubscriberHistoryModelImpl
 			subscriberHistoryCacheModel.prorateCoefficient = prorateCoefficient;
 		}
 
-		subscriberHistoryCacheModel.maxDebt = getMaxDebt();
-
 		subscriberHistoryCacheModel.paymentType = getPaymentType();
+
+		subscriberHistoryCacheModel.maxDebt = getMaxDebt();
 
 		subscriberHistoryCacheModel.lockOutReason = getLockOutReason();
 
@@ -2681,6 +2770,9 @@ public class SubscriberHistoryModelImpl
 		else {
 			subscriberHistoryCacheModel.purchaseContractDate = Long.MIN_VALUE;
 		}
+
+		subscriberHistoryCacheModel.dunningActionStatus =
+			getDunningActionStatus();
 
 		subscriberHistoryCacheModel.pin = getPin();
 
@@ -2710,16 +2802,12 @@ public class SubscriberHistoryModelImpl
 			subscriberHistoryCacheModel.pushNotificationToken = null;
 		}
 
-		Long mauticId = getMauticId();
+		subscriberHistoryCacheModel.itemizedBill = isItemizedBill();
 
-		if (mauticId != null) {
-			subscriberHistoryCacheModel.mauticId = mauticId;
-		}
+		subscriberHistoryCacheModel.mauticId = getMauticId();
 
 		subscriberHistoryCacheModel.referralBonusNotification =
 			getReferralBonusNotification();
-
-		subscriberHistoryCacheModel.AutoTopup = getAutoTopup();
 
 		subscriberHistoryCacheModel.AutoTopAssociatedServiceOption =
 			getAutoTopAssociatedServiceOption();
@@ -2732,6 +2820,8 @@ public class SubscriberHistoryModelImpl
 
 			subscriberHistoryCacheModel.AutoTopAssociatedServiceOption = null;
 		}
+
+		subscriberHistoryCacheModel.AutoTopup = getAutoTopup();
 
 		subscriberHistoryCacheModel.frequencyPeriod = getFrequencyPeriod();
 
@@ -2827,8 +2917,10 @@ public class SubscriberHistoryModelImpl
 	private String _userId;
 	private String _password;
 	private Date _startDate;
+	private Date _expiryDate;
 	private Date _suspendDate;
 	private boolean _userActive;
+	private int _referralDiscountProcessed;
 	private int _billingPolicyIndex;
 	private float _userPaymentBalance;
 	private boolean _lockout;
@@ -2846,7 +2938,6 @@ public class SubscriberHistoryModelImpl
 	private String _usertokens;
 	private boolean _enableSelfCare;
 	private boolean _forceChangePassword;
-	private boolean _itemizedBill;
 	private Date _suspensionEndDate;
 	private int _hotLineStatus;
 	private int _barringStatus;
@@ -2856,11 +2947,6 @@ public class SubscriberHistoryModelImpl
 	private String _customField3;
 	private String _customField4;
 	private String _customField5;
-	private String _customField6;
-	private String _customField7;
-	private String _customField8;
-	private String _customField9;
-	private String _customField10;
 	private int _customNumField1;
 	private int _customNumField2;
 	private int _customNumField3;
@@ -2869,6 +2955,11 @@ public class SubscriberHistoryModelImpl
 	private Date _lastModify;
 	private Date _lastLoginTime;
 	private Date _firstLogon;
+	private String _customField6;
+	private String _customField7;
+	private String _customField8;
+	private String _customField9;
+	private String _customField10;
 	private Date _customDate1;
 	private Date _customDate2;
 	private String _ratingTokens;
@@ -2878,18 +2969,20 @@ public class SubscriberHistoryModelImpl
 	private Date _firstActivationDate;
 	private String _location;
 	private Double _prorateCoefficient;
-	private long _maxDebt;
 	private int _paymentType;
+	private long _maxDebt;
 	private String _lockOutReason;
 	private long _contractIndex;
 	private Date _purchaseContractDate;
+	private long _dunningActionStatus;
 	private String _pin;
 	private String _deviceToken;
 	private String _pushNotificationToken;
-	private Long _mauticId;
+	private boolean _itemizedBill;
+	private long _mauticId;
 	private int _referralBonusNotification;
-	private int _AutoTopup;
 	private String _AutoTopAssociatedServiceOption;
+	private int _AutoTopup;
 	private int _frequencyPeriod;
 	private int _frequency;
 	private Date _nextUpcomingTopupDate;
@@ -2929,8 +3022,11 @@ public class SubscriberHistoryModelImpl
 		_columnOriginalValues.put("UserId", _userId);
 		_columnOriginalValues.put("Password", _password);
 		_columnOriginalValues.put("StartDate", _startDate);
+		_columnOriginalValues.put("ExpiryDate", _expiryDate);
 		_columnOriginalValues.put("SuspendDate", _suspendDate);
 		_columnOriginalValues.put("UserActive", _userActive);
+		_columnOriginalValues.put(
+			"ReferralDiscountProcessed", _referralDiscountProcessed);
 		_columnOriginalValues.put("BillingPolicyIndex", _billingPolicyIndex);
 		_columnOriginalValues.put("UserPaymentBalance", _userPaymentBalance);
 		_columnOriginalValues.put("Lockout", _lockout);
@@ -2950,7 +3046,6 @@ public class SubscriberHistoryModelImpl
 		_columnOriginalValues.put("Usertokens", _usertokens);
 		_columnOriginalValues.put("enableSelfCare", _enableSelfCare);
 		_columnOriginalValues.put("forceChangePassword", _forceChangePassword);
-		_columnOriginalValues.put("itemizedBill", _itemizedBill);
 		_columnOriginalValues.put("SuspensionEndDate", _suspensionEndDate);
 		_columnOriginalValues.put("HotLineStatus", _hotLineStatus);
 		_columnOriginalValues.put("BarringStatus", _barringStatus);
@@ -2961,11 +3056,6 @@ public class SubscriberHistoryModelImpl
 		_columnOriginalValues.put("CustomField3", _customField3);
 		_columnOriginalValues.put("CustomField4", _customField4);
 		_columnOriginalValues.put("CustomField5", _customField5);
-		_columnOriginalValues.put("CustomField6", _customField6);
-		_columnOriginalValues.put("CustomField7", _customField7);
-		_columnOriginalValues.put("CustomField8", _customField8);
-		_columnOriginalValues.put("CustomField9", _customField9);
-		_columnOriginalValues.put("CustomField10", _customField10);
 		_columnOriginalValues.put("CustomNumField1", _customNumField1);
 		_columnOriginalValues.put("CustomNumField2", _customNumField2);
 		_columnOriginalValues.put("CustomNumField3", _customNumField3);
@@ -2974,6 +3064,11 @@ public class SubscriberHistoryModelImpl
 		_columnOriginalValues.put("LastModify", _lastModify);
 		_columnOriginalValues.put("LastLoginTime", _lastLoginTime);
 		_columnOriginalValues.put("FirstLogon", _firstLogon);
+		_columnOriginalValues.put("CustomField6", _customField6);
+		_columnOriginalValues.put("CustomField7", _customField7);
+		_columnOriginalValues.put("CustomField8", _customField8);
+		_columnOriginalValues.put("CustomField9", _customField9);
+		_columnOriginalValues.put("CustomField10", _customField10);
 		_columnOriginalValues.put("CustomDate1", _customDate1);
 		_columnOriginalValues.put("CustomDate2", _customDate2);
 		_columnOriginalValues.put("RatingTokens", _ratingTokens);
@@ -2983,22 +3078,24 @@ public class SubscriberHistoryModelImpl
 		_columnOriginalValues.put("FirstActivationDate", _firstActivationDate);
 		_columnOriginalValues.put("Location", _location);
 		_columnOriginalValues.put("ProrateCoefficient", _prorateCoefficient);
-		_columnOriginalValues.put("MaxDebt", _maxDebt);
 		_columnOriginalValues.put("PaymentType", _paymentType);
+		_columnOriginalValues.put("MaxDebt", _maxDebt);
 		_columnOriginalValues.put("LockOutReason", _lockOutReason);
 		_columnOriginalValues.put("ContractIndex", _contractIndex);
 		_columnOriginalValues.put(
 			"PurchaseContractDate", _purchaseContractDate);
+		_columnOriginalValues.put("DunningActionStatus", _dunningActionStatus);
 		_columnOriginalValues.put("pin", _pin);
 		_columnOriginalValues.put("deviceToken", _deviceToken);
 		_columnOriginalValues.put(
 			"PushNotificationToken", _pushNotificationToken);
+		_columnOriginalValues.put("itemizedBill", _itemizedBill);
 		_columnOriginalValues.put("MauticId", _mauticId);
 		_columnOriginalValues.put(
 			"ReferralBonusNotification", _referralBonusNotification);
-		_columnOriginalValues.put("AutoTopup", _AutoTopup);
 		_columnOriginalValues.put(
 			"AutoTopAssociatedServiceOption", _AutoTopAssociatedServiceOption);
+		_columnOriginalValues.put("AutoTopup", _AutoTopup);
 		_columnOriginalValues.put("FrequencyPeriod", _frequencyPeriod);
 		_columnOriginalValues.put("Frequency", _frequency);
 		_columnOriginalValues.put(
@@ -3016,8 +3113,11 @@ public class SubscriberHistoryModelImpl
 		attributeNames.put("UserId", "userId");
 		attributeNames.put("Password", "password");
 		attributeNames.put("StartDate", "startDate");
+		attributeNames.put("ExpiryDate", "expiryDate");
 		attributeNames.put("SuspendDate", "suspendDate");
 		attributeNames.put("UserActive", "userActive");
+		attributeNames.put(
+			"ReferralDiscountProcessed", "referralDiscountProcessed");
 		attributeNames.put("BillingPolicyIndex", "billingPolicyIndex");
 		attributeNames.put("UserPaymentBalance", "userPaymentBalance");
 		attributeNames.put("Lockout", "lockout");
@@ -3044,11 +3144,6 @@ public class SubscriberHistoryModelImpl
 		attributeNames.put("CustomField3", "customField3");
 		attributeNames.put("CustomField4", "customField4");
 		attributeNames.put("CustomField5", "customField5");
-		attributeNames.put("CustomField6", "customField6");
-		attributeNames.put("CustomField7", "customField7");
-		attributeNames.put("CustomField8", "customField8");
-		attributeNames.put("CustomField9", "customField9");
-		attributeNames.put("CustomField10", "customField10");
 		attributeNames.put("CustomNumField1", "customNumField1");
 		attributeNames.put("CustomNumField2", "customNumField2");
 		attributeNames.put("CustomNumField3", "customNumField3");
@@ -3057,6 +3152,11 @@ public class SubscriberHistoryModelImpl
 		attributeNames.put("LastModify", "lastModify");
 		attributeNames.put("LastLoginTime", "lastLoginTime");
 		attributeNames.put("FirstLogon", "firstLogon");
+		attributeNames.put("CustomField6", "customField6");
+		attributeNames.put("CustomField7", "customField7");
+		attributeNames.put("CustomField8", "customField8");
+		attributeNames.put("CustomField9", "customField9");
+		attributeNames.put("CustomField10", "customField10");
 		attributeNames.put("CustomDate1", "customDate1");
 		attributeNames.put("CustomDate2", "customDate2");
 		attributeNames.put("RatingTokens", "ratingTokens");
@@ -3066,11 +3166,12 @@ public class SubscriberHistoryModelImpl
 		attributeNames.put("FirstActivationDate", "firstActivationDate");
 		attributeNames.put("Location", "location");
 		attributeNames.put("ProrateCoefficient", "prorateCoefficient");
-		attributeNames.put("MaxDebt", "maxDebt");
 		attributeNames.put("PaymentType", "paymentType");
+		attributeNames.put("MaxDebt", "maxDebt");
 		attributeNames.put("LockOutReason", "lockOutReason");
 		attributeNames.put("ContractIndex", "contractIndex");
 		attributeNames.put("PurchaseContractDate", "purchaseContractDate");
+		attributeNames.put("DunningActionStatus", "dunningActionStatus");
 		attributeNames.put("PushNotificationToken", "pushNotificationToken");
 		attributeNames.put("MauticId", "mauticId");
 		attributeNames.put(

@@ -119,6 +119,7 @@ public class SubscriberDetailHistoryPersistenceImpl
 		dbColumnNames.put("taxType", "TaxType");
 		dbColumnNames.put("creditCardType", "CreditCardType");
 		dbColumnNames.put("creditCardNumber", "CreditCardNumber");
+		dbColumnNames.put("creditCardMethod", "CreditCardMethod");
 		dbColumnNames.put("creditExpiration", "CreditExpiration");
 		dbColumnNames.put("creditHolderName", "CreditHolderName");
 		dbColumnNames.put("creditHolderAddress", "CreditHolderAddress");
@@ -173,6 +174,7 @@ public class SubscriberDetailHistoryPersistenceImpl
 		dbColumnNames.put("language", "Language");
 		dbColumnNames.put("preferredCurrency", "PreferredCurrency");
 		dbColumnNames.put("userCategory", "UserCategory");
+		dbColumnNames.put("userSubCategory", "UserSubCategory");
 		dbColumnNames.put("userIdentificationNo", "UserIdentificationNo");
 		dbColumnNames.put("mobile", "Mobile");
 		dbColumnNames.put("securityQuestion", "SecurityQuestion");
@@ -181,13 +183,13 @@ public class SubscriberDetailHistoryPersistenceImpl
 		dbColumnNames.put("salutation", "Salutation");
 		dbColumnNames.put("dateOfBirth", "DateOfBirth");
 		dbColumnNames.put("userFieldsUpdateFor", "UserFieldsUpdateFor");
+		dbColumnNames.put("lastRenewalDate", "LastRenewalDate");
 		dbColumnNames.put("shippingaddress1", "ShippingAddress1");
 		dbColumnNames.put("shippingaddress2", "ShippingAddress2");
 		dbColumnNames.put("shippingcity", "ShippingCity");
 		dbColumnNames.put("shippingstate", "ShippingState");
 		dbColumnNames.put("shippingcountry", "ShippingCountry");
 		dbColumnNames.put("shippingzip", "ShippingZip");
-		dbColumnNames.put("userSubCategory", "UserSubCategory");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -768,25 +770,26 @@ public class SubscriberDetailHistoryPersistenceImpl
 			"company", "address1", "address2", "city", "state", "country",
 			"zip", "phoneHome", "phoneWork", "phoneFax", "email", "createDate",
 			"lastModify", "newUser", "taxType", "creditCardType",
-			"creditCardNumber", "creditExpiration", "creditHolderName",
-			"creditHolderAddress", "creditHolderCity", "creditHolderState",
-			"creditHolderCountry", "creditHolderCityZip", "customInfo1",
-			"customInfo2", "customInfo3", "customInfo4", "customInfo5",
-			"customInfo6", "customInfo7", "customInfo8", "customInfo9",
-			"customInfo10", "customInfo11", "customInfo12", "customInfo13",
-			"customInfo14", "customInfo15", "customInfo16", "customInfo17",
-			"customInfo18", "customInfo19", "customInfo20", "customInfo21",
-			"customInfo22", "customInfo23", "customInfo24", "customInfo25",
-			"customInfo26", "customInfo27", "customInfo28", "customInfo29",
-			"customInfo30", "comments", "onExpireAction", "newUserBill",
-			"mbrUserIndex", "isMbr", "affiliateIndex", "paymentMethod", "token",
-			"bankName", "bankAddress", "bankAccountName", "bankAccountNumber",
-			"transferCurrencyType", "newPlanIndex", "language",
-			"preferredCurrency", "userCategory", "userIdentificationNo",
-			"mobile", "securityQuestion", "securityAnswer", "faxHome",
-			"salutation", "dateOfBirth", "userFieldsUpdateFor",
+			"creditCardNumber", "creditCardMethod", "creditExpiration",
+			"creditHolderName", "creditHolderAddress", "creditHolderCity",
+			"creditHolderState", "creditHolderCountry", "creditHolderCityZip",
+			"customInfo1", "customInfo2", "customInfo3", "customInfo4",
+			"customInfo5", "customInfo6", "customInfo7", "customInfo8",
+			"customInfo9", "customInfo10", "customInfo11", "customInfo12",
+			"customInfo13", "customInfo14", "customInfo15", "customInfo16",
+			"customInfo17", "customInfo18", "customInfo19", "customInfo20",
+			"customInfo21", "customInfo22", "customInfo23", "customInfo24",
+			"customInfo25", "customInfo26", "customInfo27", "customInfo28",
+			"customInfo29", "customInfo30", "comments", "onExpireAction",
+			"newUserBill", "mbrUserIndex", "isMbr", "affiliateIndex",
+			"paymentMethod", "token", "bankName", "bankAddress",
+			"bankAccountName", "bankAccountNumber", "transferCurrencyType",
+			"newPlanIndex", "language", "preferredCurrency", "userCategory",
+			"userSubCategory", "userIdentificationNo", "mobile",
+			"securityQuestion", "securityAnswer", "faxHome", "salutation",
+			"dateOfBirth", "userFieldsUpdateFor", "lastRenewalDate",
 			"shippingaddress1", "shippingaddress2", "shippingcity",
-			"shippingstate", "shippingcountry", "shippingzip", "userSubCategory"
+			"shippingstate", "shippingcountry", "shippingzip"
 		});
 
 	@Override

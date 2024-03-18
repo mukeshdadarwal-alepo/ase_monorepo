@@ -65,11 +65,9 @@ public class BankInstancesHistoryCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(25);
+		StringBundler sb = new StringBundler(37);
 
-		sb.append("{historyDate=");
-		sb.append(historyDate);
-		sb.append(", bankInstanceIndex=");
+		sb.append("{bankInstanceIndex=");
 		sb.append(bankInstanceIndex);
 		sb.append(", subscriptionIndex=");
 		sb.append(subscriptionIndex);
@@ -79,18 +77,32 @@ public class BankInstancesHistoryCacheModel
 		sb.append(crmSystemId);
 		sb.append(", balance=");
 		sb.append(balance);
-		sb.append(", reservedUnits=");
-		sb.append(reservedUnits);
+		sb.append(", startDate=");
+		sb.append(startDate);
 		sb.append(", validityDate=");
 		sb.append(validityDate);
-		sb.append(", associatedServices=");
-		sb.append(associatedServices);
 		sb.append(", accumulatedUsage=");
 		sb.append(accumulatedUsage);
 		sb.append(", creditLimit=");
 		sb.append(creditLimit);
+		sb.append(", creditLine=");
+		sb.append(creditLine);
+		sb.append(", associatedServices=");
+		sb.append(associatedServices);
 		sb.append(", isUnlimitedBank=");
 		sb.append(isUnlimitedBank);
+		sb.append(", reservedUnits=");
+		sb.append(reservedUnits);
+		sb.append(", subscriptionIdentifierIndex=");
+		sb.append(subscriptionIdentifierIndex);
+		sb.append(", features=");
+		sb.append(features);
+		sb.append(", previousBalance=");
+		sb.append(previousBalance);
+		sb.append(", recurringBalance=");
+		sb.append(recurringBalance);
+		sb.append(", historyDate=");
+		sb.append(historyDate);
 		sb.append("}");
 
 		return sb.toString();
@@ -100,13 +112,6 @@ public class BankInstancesHistoryCacheModel
 	public BankInstancesHistory toEntityModel() {
 		BankInstancesHistoryImpl bankInstancesHistoryImpl =
 			new BankInstancesHistoryImpl();
-
-		if (historyDate == Long.MIN_VALUE) {
-			bankInstancesHistoryImpl.setHistoryDate(null);
-		}
-		else {
-			bankInstancesHistoryImpl.setHistoryDate(new Date(historyDate));
-		}
 
 		bankInstancesHistoryImpl.setBankInstanceIndex(bankInstanceIndex);
 		bankInstancesHistoryImpl.setSubscriptionIndex(subscriptionIndex);
@@ -120,7 +125,13 @@ public class BankInstancesHistoryCacheModel
 		}
 
 		bankInstancesHistoryImpl.setBalance(balance);
-		bankInstancesHistoryImpl.setReservedUnits(reservedUnits);
+
+		if (startDate == Long.MIN_VALUE) {
+			bankInstancesHistoryImpl.setStartDate(null);
+		}
+		else {
+			bankInstancesHistoryImpl.setStartDate(new Date(startDate));
+		}
 
 		if (validityDate == Long.MIN_VALUE) {
 			bankInstancesHistoryImpl.setValidityDate(null);
@@ -129,6 +140,10 @@ public class BankInstancesHistoryCacheModel
 			bankInstancesHistoryImpl.setValidityDate(new Date(validityDate));
 		}
 
+		bankInstancesHistoryImpl.setAccumulatedUsage(accumulatedUsage);
+		bankInstancesHistoryImpl.setCreditLimit(creditLimit);
+		bankInstancesHistoryImpl.setCreditLine(creditLine);
+
 		if (associatedServices == null) {
 			bankInstancesHistoryImpl.setAssociatedServices("");
 		}
@@ -136,9 +151,27 @@ public class BankInstancesHistoryCacheModel
 			bankInstancesHistoryImpl.setAssociatedServices(associatedServices);
 		}
 
-		bankInstancesHistoryImpl.setAccumulatedUsage(accumulatedUsage);
-		bankInstancesHistoryImpl.setCreditLimit(creditLimit);
 		bankInstancesHistoryImpl.setIsUnlimitedBank(isUnlimitedBank);
+		bankInstancesHistoryImpl.setReservedUnits(reservedUnits);
+		bankInstancesHistoryImpl.setSubscriptionIdentifierIndex(
+			subscriptionIdentifierIndex);
+
+		if (features == null) {
+			bankInstancesHistoryImpl.setFeatures("");
+		}
+		else {
+			bankInstancesHistoryImpl.setFeatures(features);
+		}
+
+		bankInstancesHistoryImpl.setPreviousBalance(previousBalance);
+		bankInstancesHistoryImpl.setRecurringBalance(recurringBalance);
+
+		if (historyDate == Long.MIN_VALUE) {
+			bankInstancesHistoryImpl.setHistoryDate(null);
+		}
+		else {
+			bankInstancesHistoryImpl.setHistoryDate(new Date(historyDate));
+		}
 
 		bankInstancesHistoryImpl.resetOriginalValues();
 
@@ -147,8 +180,6 @@ public class BankInstancesHistoryCacheModel
 
 	@Override
 	public void readExternal(ObjectInput objectInput) throws IOException {
-		historyDate = objectInput.readLong();
-
 		bankInstanceIndex = objectInput.readLong();
 
 		subscriptionIndex = objectInput.readLong();
@@ -157,22 +188,31 @@ public class BankInstancesHistoryCacheModel
 		crmSystemId = objectInput.readUTF();
 
 		balance = objectInput.readDouble();
-
-		reservedUnits = objectInput.readDouble();
+		startDate = objectInput.readLong();
 		validityDate = objectInput.readLong();
-		associatedServices = objectInput.readUTF();
 
 		accumulatedUsage = objectInput.readDouble();
 
 		creditLimit = objectInput.readDouble();
 
+		creditLine = objectInput.readDouble();
+		associatedServices = objectInput.readUTF();
+
 		isUnlimitedBank = objectInput.readInt();
+
+		reservedUnits = objectInput.readDouble();
+
+		subscriptionIdentifierIndex = objectInput.readLong();
+		features = objectInput.readUTF();
+
+		previousBalance = objectInput.readFloat();
+
+		recurringBalance = objectInput.readFloat();
+		historyDate = objectInput.readLong();
 	}
 
 	@Override
 	public void writeExternal(ObjectOutput objectOutput) throws IOException {
-		objectOutput.writeLong(historyDate);
-
 		objectOutput.writeLong(bankInstanceIndex);
 
 		objectOutput.writeLong(subscriptionIndex);
@@ -187,9 +227,14 @@ public class BankInstancesHistoryCacheModel
 		}
 
 		objectOutput.writeDouble(balance);
-
-		objectOutput.writeDouble(reservedUnits);
+		objectOutput.writeLong(startDate);
 		objectOutput.writeLong(validityDate);
+
+		objectOutput.writeDouble(accumulatedUsage);
+
+		objectOutput.writeDouble(creditLimit);
+
+		objectOutput.writeDouble(creditLine);
 
 		if (associatedServices == null) {
 			objectOutput.writeUTF("");
@@ -198,24 +243,42 @@ public class BankInstancesHistoryCacheModel
 			objectOutput.writeUTF(associatedServices);
 		}
 
-		objectOutput.writeDouble(accumulatedUsage);
-
-		objectOutput.writeDouble(creditLimit);
-
 		objectOutput.writeInt(isUnlimitedBank);
+
+		objectOutput.writeDouble(reservedUnits);
+
+		objectOutput.writeLong(subscriptionIdentifierIndex);
+
+		if (features == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(features);
+		}
+
+		objectOutput.writeFloat(previousBalance);
+
+		objectOutput.writeFloat(recurringBalance);
+		objectOutput.writeLong(historyDate);
 	}
 
-	public long historyDate;
 	public long bankInstanceIndex;
 	public long subscriptionIndex;
 	public long bankTypeIndex;
 	public String crmSystemId;
 	public double balance;
-	public double reservedUnits;
+	public long startDate;
 	public long validityDate;
-	public String associatedServices;
 	public double accumulatedUsage;
 	public double creditLimit;
+	public double creditLine;
+	public String associatedServices;
 	public int isUnlimitedBank;
+	public double reservedUnits;
+	public long subscriptionIdentifierIndex;
+	public String features;
+	public float previousBalance;
+	public float recurringBalance;
+	public long historyDate;
 
 }

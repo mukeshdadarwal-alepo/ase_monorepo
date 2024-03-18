@@ -66,6 +66,7 @@ public class SubscriberDetailHistoryWrapper
 		attributes.put("taxType", getTaxType());
 		attributes.put("creditCardType", getCreditCardType());
 		attributes.put("creditCardNumber", getCreditCardNumber());
+		attributes.put("creditCardMethod", getCreditCardMethod());
 		attributes.put("creditExpiration", getCreditExpiration());
 		attributes.put("creditHolderName", getCreditHolderName());
 		attributes.put("creditHolderAddress", getCreditHolderAddress());
@@ -120,6 +121,7 @@ public class SubscriberDetailHistoryWrapper
 		attributes.put("language", getLanguage());
 		attributes.put("preferredCurrency", getPreferredCurrency());
 		attributes.put("userCategory", getUserCategory());
+		attributes.put("userSubCategory", getUserSubCategory());
 		attributes.put("userIdentificationNo", getUserIdentificationNo());
 		attributes.put("mobile", getMobile());
 		attributes.put("securityQuestion", getSecurityQuestion());
@@ -130,11 +132,13 @@ public class SubscriberDetailHistoryWrapper
 		attributes.put("userFieldsUpdateFor", getUserFieldsUpdateFor());
 		attributes.put("lastselfcarelogin", getLastselfcarelogin());
 		attributes.put("paymentResponsible", getPaymentResponsible());
+		attributes.put("lastRenewalDate", getLastRenewalDate());
 		attributes.put("customDate1", getCustomDate1());
 		attributes.put("customDate2", getCustomDate2());
 		attributes.put("customDate3", getCustomDate3());
 		attributes.put("customDate4", getCustomDate4());
 		attributes.put("customDate5", getCustomDate5());
+		attributes.put("invoicePreference", getInvoicePreference());
 		attributes.put("shippingaddress1", getShippingaddress1());
 		attributes.put("shippingaddress2", getShippingaddress2());
 		attributes.put("shippingcity", getShippingcity());
@@ -142,7 +146,6 @@ public class SubscriberDetailHistoryWrapper
 		attributes.put("shippingcountry", getShippingcountry());
 		attributes.put("shippingzip", getShippingzip());
 		attributes.put("tags", getTags());
-		attributes.put("userSubCategory", getUserSubCategory());
 
 		return attributes;
 	}
@@ -279,6 +282,12 @@ public class SubscriberDetailHistoryWrapper
 
 		if (creditCardNumber != null) {
 			setCreditCardNumber(creditCardNumber);
+		}
+
+		String creditCardMethod = (String)attributes.get("creditCardMethod");
+
+		if (creditCardMethod != null) {
+			setCreditCardMethod(creditCardMethod);
 		}
 
 		Integer creditExpiration = (Integer)attributes.get("creditExpiration");
@@ -609,6 +618,12 @@ public class SubscriberDetailHistoryWrapper
 			setUserCategory(userCategory);
 		}
 
+		String userSubCategory = (String)attributes.get("userSubCategory");
+
+		if (userSubCategory != null) {
+			setUserSubCategory(userSubCategory);
+		}
+
 		String userIdentificationNo = (String)attributes.get(
 			"userIdentificationNo");
 
@@ -672,6 +687,12 @@ public class SubscriberDetailHistoryWrapper
 			setPaymentResponsible(paymentResponsible);
 		}
 
+		Date lastRenewalDate = (Date)attributes.get("lastRenewalDate");
+
+		if (lastRenewalDate != null) {
+			setLastRenewalDate(lastRenewalDate);
+		}
+
 		Date customDate1 = (Date)attributes.get("customDate1");
 
 		if (customDate1 != null) {
@@ -700,6 +721,13 @@ public class SubscriberDetailHistoryWrapper
 
 		if (customDate5 != null) {
 			setCustomDate5(customDate5);
+		}
+
+		Integer invoicePreference = (Integer)attributes.get(
+			"invoicePreference");
+
+		if (invoicePreference != null) {
+			setInvoicePreference(invoicePreference);
 		}
 
 		String shippingaddress1 = (String)attributes.get("shippingaddress1");
@@ -742,12 +770,6 @@ public class SubscriberDetailHistoryWrapper
 
 		if (tags != null) {
 			setTags(tags);
-		}
-
-		String userSubCategory = (String)attributes.get("userSubCategory");
-
-		if (userSubCategory != null) {
-			setUserSubCategory(userSubCategory);
 		}
 	}
 
@@ -869,6 +891,16 @@ public class SubscriberDetailHistoryWrapper
 	@Override
 	public Date getCreateDate() {
 		return model.getCreateDate();
+	}
+
+	/**
+	 * Returns the credit card method of this subscriber detail history.
+	 *
+	 * @return the credit card method of this subscriber detail history
+	 */
+	@Override
+	public String getCreditCardMethod() {
+		return model.getCreditCardMethod();
 	}
 
 	/**
@@ -1362,6 +1394,16 @@ public class SubscriberDetailHistoryWrapper
 	}
 
 	/**
+	 * Returns the invoice preference of this subscriber detail history.
+	 *
+	 * @return the invoice preference of this subscriber detail history
+	 */
+	@Override
+	public int getInvoicePreference() {
+		return model.getInvoicePreference();
+	}
+
+	/**
 	 * Returns the is mbr of this subscriber detail history.
 	 *
 	 * @return the is mbr of this subscriber detail history
@@ -1399,6 +1441,16 @@ public class SubscriberDetailHistoryWrapper
 	@Override
 	public String getLastName() {
 		return model.getLastName();
+	}
+
+	/**
+	 * Returns the last renewal date of this subscriber detail history.
+	 *
+	 * @return the last renewal date of this subscriber detail history
+	 */
+	@Override
+	public Date getLastRenewalDate() {
+		return model.getLastRenewalDate();
 	}
 
 	/**
@@ -1884,6 +1936,16 @@ public class SubscriberDetailHistoryWrapper
 	@Override
 	public void setCreateDate(Date createDate) {
 		model.setCreateDate(createDate);
+	}
+
+	/**
+	 * Sets the credit card method of this subscriber detail history.
+	 *
+	 * @param creditCardMethod the credit card method of this subscriber detail history
+	 */
+	@Override
+	public void setCreditCardMethod(String creditCardMethod) {
+		model.setCreditCardMethod(creditCardMethod);
 	}
 
 	/**
@@ -2377,6 +2439,16 @@ public class SubscriberDetailHistoryWrapper
 	}
 
 	/**
+	 * Sets the invoice preference of this subscriber detail history.
+	 *
+	 * @param invoicePreference the invoice preference of this subscriber detail history
+	 */
+	@Override
+	public void setInvoicePreference(int invoicePreference) {
+		model.setInvoicePreference(invoicePreference);
+	}
+
+	/**
 	 * Sets whether this subscriber detail history is is mbr.
 	 *
 	 * @param isMbr the is mbr of this subscriber detail history
@@ -2414,6 +2486,16 @@ public class SubscriberDetailHistoryWrapper
 	@Override
 	public void setLastName(String lastName) {
 		model.setLastName(lastName);
+	}
+
+	/**
+	 * Sets the last renewal date of this subscriber detail history.
+	 *
+	 * @param lastRenewalDate the last renewal date of this subscriber detail history
+	 */
+	@Override
+	public void setLastRenewalDate(Date lastRenewalDate) {
+		model.setLastRenewalDate(lastRenewalDate);
 	}
 
 	/**

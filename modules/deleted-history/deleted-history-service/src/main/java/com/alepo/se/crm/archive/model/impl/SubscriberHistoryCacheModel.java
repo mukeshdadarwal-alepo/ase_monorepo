@@ -63,7 +63,7 @@ public class SubscriberHistoryCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(145);
+		StringBundler sb = new StringBundler(151);
 
 		sb.append("{historyDate=");
 		sb.append(historyDate);
@@ -75,10 +75,14 @@ public class SubscriberHistoryCacheModel
 		sb.append(password);
 		sb.append(", startDate=");
 		sb.append(startDate);
+		sb.append(", expiryDate=");
+		sb.append(expiryDate);
 		sb.append(", suspendDate=");
 		sb.append(suspendDate);
 		sb.append(", userActive=");
 		sb.append(userActive);
+		sb.append(", referralDiscountProcessed=");
+		sb.append(referralDiscountProcessed);
 		sb.append(", billingPolicyIndex=");
 		sb.append(billingPolicyIndex);
 		sb.append(", userPaymentBalance=");
@@ -113,8 +117,6 @@ public class SubscriberHistoryCacheModel
 		sb.append(enableSelfCare);
 		sb.append(", forceChangePassword=");
 		sb.append(forceChangePassword);
-		sb.append(", itemizedBill=");
-		sb.append(itemizedBill);
 		sb.append(", suspensionEndDate=");
 		sb.append(suspensionEndDate);
 		sb.append(", hotLineStatus=");
@@ -133,16 +135,6 @@ public class SubscriberHistoryCacheModel
 		sb.append(customField4);
 		sb.append(", customField5=");
 		sb.append(customField5);
-		sb.append(", customField6=");
-		sb.append(customField6);
-		sb.append(", customField7=");
-		sb.append(customField7);
-		sb.append(", customField8=");
-		sb.append(customField8);
-		sb.append(", customField9=");
-		sb.append(customField9);
-		sb.append(", customField10=");
-		sb.append(customField10);
 		sb.append(", customNumField1=");
 		sb.append(customNumField1);
 		sb.append(", customNumField2=");
@@ -159,6 +151,16 @@ public class SubscriberHistoryCacheModel
 		sb.append(lastLoginTime);
 		sb.append(", firstLogon=");
 		sb.append(firstLogon);
+		sb.append(", customField6=");
+		sb.append(customField6);
+		sb.append(", customField7=");
+		sb.append(customField7);
+		sb.append(", customField8=");
+		sb.append(customField8);
+		sb.append(", customField9=");
+		sb.append(customField9);
+		sb.append(", customField10=");
+		sb.append(customField10);
 		sb.append(", customDate1=");
 		sb.append(customDate1);
 		sb.append(", customDate2=");
@@ -177,30 +179,34 @@ public class SubscriberHistoryCacheModel
 		sb.append(location);
 		sb.append(", prorateCoefficient=");
 		sb.append(prorateCoefficient);
-		sb.append(", maxDebt=");
-		sb.append(maxDebt);
 		sb.append(", paymentType=");
 		sb.append(paymentType);
+		sb.append(", maxDebt=");
+		sb.append(maxDebt);
 		sb.append(", lockOutReason=");
 		sb.append(lockOutReason);
 		sb.append(", contractIndex=");
 		sb.append(contractIndex);
 		sb.append(", purchaseContractDate=");
 		sb.append(purchaseContractDate);
+		sb.append(", dunningActionStatus=");
+		sb.append(dunningActionStatus);
 		sb.append(", pin=");
 		sb.append(pin);
 		sb.append(", deviceToken=");
 		sb.append(deviceToken);
 		sb.append(", pushNotificationToken=");
 		sb.append(pushNotificationToken);
+		sb.append(", itemizedBill=");
+		sb.append(itemizedBill);
 		sb.append(", mauticId=");
 		sb.append(mauticId);
 		sb.append(", referralBonusNotification=");
 		sb.append(referralBonusNotification);
-		sb.append(", AutoTopup=");
-		sb.append(AutoTopup);
 		sb.append(", AutoTopAssociatedServiceOption=");
 		sb.append(AutoTopAssociatedServiceOption);
+		sb.append(", AutoTopup=");
+		sb.append(AutoTopup);
 		sb.append(", frequencyPeriod=");
 		sb.append(frequencyPeriod);
 		sb.append(", frequency=");
@@ -249,6 +255,13 @@ public class SubscriberHistoryCacheModel
 			subscriberHistoryImpl.setStartDate(new Date(startDate));
 		}
 
+		if (expiryDate == Long.MIN_VALUE) {
+			subscriberHistoryImpl.setExpiryDate(null);
+		}
+		else {
+			subscriberHistoryImpl.setExpiryDate(new Date(expiryDate));
+		}
+
 		if (suspendDate == Long.MIN_VALUE) {
 			subscriberHistoryImpl.setSuspendDate(null);
 		}
@@ -257,6 +270,8 @@ public class SubscriberHistoryCacheModel
 		}
 
 		subscriberHistoryImpl.setUserActive(userActive);
+		subscriberHistoryImpl.setReferralDiscountProcessed(
+			referralDiscountProcessed);
 		subscriberHistoryImpl.setBillingPolicyIndex(billingPolicyIndex);
 		subscriberHistoryImpl.setUserPaymentBalance(userPaymentBalance);
 		subscriberHistoryImpl.setLockout(lockout);
@@ -297,7 +312,6 @@ public class SubscriberHistoryCacheModel
 
 		subscriberHistoryImpl.setEnableSelfCare(enableSelfCare);
 		subscriberHistoryImpl.setForceChangePassword(forceChangePassword);
-		subscriberHistoryImpl.setItemizedBill(itemizedBill);
 
 		if (suspensionEndDate == Long.MIN_VALUE) {
 			subscriberHistoryImpl.setSuspensionEndDate(null);
@@ -353,6 +367,33 @@ public class SubscriberHistoryCacheModel
 			subscriberHistoryImpl.setCustomField5(customField5);
 		}
 
+		subscriberHistoryImpl.setCustomNumField1(customNumField1);
+		subscriberHistoryImpl.setCustomNumField2(customNumField2);
+		subscriberHistoryImpl.setCustomNumField3(customNumField3);
+		subscriberHistoryImpl.setCustomNumField4(customNumField4);
+		subscriberHistoryImpl.setCustomNumField5(customNumField5);
+
+		if (lastModify == Long.MIN_VALUE) {
+			subscriberHistoryImpl.setLastModify(null);
+		}
+		else {
+			subscriberHistoryImpl.setLastModify(new Date(lastModify));
+		}
+
+		if (lastLoginTime == Long.MIN_VALUE) {
+			subscriberHistoryImpl.setLastLoginTime(null);
+		}
+		else {
+			subscriberHistoryImpl.setLastLoginTime(new Date(lastLoginTime));
+		}
+
+		if (firstLogon == Long.MIN_VALUE) {
+			subscriberHistoryImpl.setFirstLogon(null);
+		}
+		else {
+			subscriberHistoryImpl.setFirstLogon(new Date(firstLogon));
+		}
+
 		if (customField6 == null) {
 			subscriberHistoryImpl.setCustomField6("");
 		}
@@ -386,33 +427,6 @@ public class SubscriberHistoryCacheModel
 		}
 		else {
 			subscriberHistoryImpl.setCustomField10(customField10);
-		}
-
-		subscriberHistoryImpl.setCustomNumField1(customNumField1);
-		subscriberHistoryImpl.setCustomNumField2(customNumField2);
-		subscriberHistoryImpl.setCustomNumField3(customNumField3);
-		subscriberHistoryImpl.setCustomNumField4(customNumField4);
-		subscriberHistoryImpl.setCustomNumField5(customNumField5);
-
-		if (lastModify == Long.MIN_VALUE) {
-			subscriberHistoryImpl.setLastModify(null);
-		}
-		else {
-			subscriberHistoryImpl.setLastModify(new Date(lastModify));
-		}
-
-		if (lastLoginTime == Long.MIN_VALUE) {
-			subscriberHistoryImpl.setLastLoginTime(null);
-		}
-		else {
-			subscriberHistoryImpl.setLastLoginTime(new Date(lastLoginTime));
-		}
-
-		if (firstLogon == Long.MIN_VALUE) {
-			subscriberHistoryImpl.setFirstLogon(null);
-		}
-		else {
-			subscriberHistoryImpl.setFirstLogon(new Date(firstLogon));
 		}
 
 		if (customDate1 == Long.MIN_VALUE) {
@@ -463,8 +477,8 @@ public class SubscriberHistoryCacheModel
 		}
 
 		subscriberHistoryImpl.setProrateCoefficient(prorateCoefficient);
-		subscriberHistoryImpl.setMaxDebt(maxDebt);
 		subscriberHistoryImpl.setPaymentType(paymentType);
+		subscriberHistoryImpl.setMaxDebt(maxDebt);
 
 		if (lockOutReason == null) {
 			subscriberHistoryImpl.setLockOutReason("");
@@ -482,6 +496,8 @@ public class SubscriberHistoryCacheModel
 			subscriberHistoryImpl.setPurchaseContractDate(
 				new Date(purchaseContractDate));
 		}
+
+		subscriberHistoryImpl.setDunningActionStatus(dunningActionStatus);
 
 		if (pin == null) {
 			subscriberHistoryImpl.setPin("");
@@ -505,10 +521,10 @@ public class SubscriberHistoryCacheModel
 				pushNotificationToken);
 		}
 
+		subscriberHistoryImpl.setItemizedBill(itemizedBill);
 		subscriberHistoryImpl.setMauticId(mauticId);
 		subscriberHistoryImpl.setReferralBonusNotification(
 			referralBonusNotification);
-		subscriberHistoryImpl.setAutoTopup(AutoTopup);
 
 		if (AutoTopAssociatedServiceOption == null) {
 			subscriberHistoryImpl.setAutoTopAssociatedServiceOption("");
@@ -518,6 +534,7 @@ public class SubscriberHistoryCacheModel
 				AutoTopAssociatedServiceOption);
 		}
 
+		subscriberHistoryImpl.setAutoTopup(AutoTopup);
 		subscriberHistoryImpl.setFrequencyPeriod(frequencyPeriod);
 		subscriberHistoryImpl.setFrequency(frequency);
 
@@ -544,9 +561,12 @@ public class SubscriberHistoryCacheModel
 		userId = objectInput.readUTF();
 		password = objectInput.readUTF();
 		startDate = objectInput.readLong();
+		expiryDate = objectInput.readLong();
 		suspendDate = objectInput.readLong();
 
 		userActive = objectInput.readBoolean();
+
+		referralDiscountProcessed = objectInput.readInt();
 
 		billingPolicyIndex = objectInput.readInt();
 
@@ -578,8 +598,6 @@ public class SubscriberHistoryCacheModel
 		enableSelfCare = objectInput.readBoolean();
 
 		forceChangePassword = objectInput.readBoolean();
-
-		itemizedBill = objectInput.readBoolean();
 		suspensionEndDate = objectInput.readLong();
 
 		hotLineStatus = objectInput.readInt();
@@ -591,11 +609,6 @@ public class SubscriberHistoryCacheModel
 		customField3 = objectInput.readUTF();
 		customField4 = objectInput.readUTF();
 		customField5 = objectInput.readUTF();
-		customField6 = objectInput.readUTF();
-		customField7 = objectInput.readUTF();
-		customField8 = objectInput.readUTF();
-		customField9 = objectInput.readUTF();
-		customField10 = objectInput.readUTF();
 
 		customNumField1 = objectInput.readInt();
 
@@ -609,6 +622,11 @@ public class SubscriberHistoryCacheModel
 		lastModify = objectInput.readLong();
 		lastLoginTime = objectInput.readLong();
 		firstLogon = objectInput.readLong();
+		customField6 = objectInput.readUTF();
+		customField7 = objectInput.readUTF();
+		customField8 = objectInput.readUTF();
+		customField9 = objectInput.readUTF();
+		customField10 = objectInput.readUTF();
 		customDate1 = objectInput.readLong();
 		customDate2 = objectInput.readLong();
 		ratingTokens = objectInput.readUTF();
@@ -621,23 +639,27 @@ public class SubscriberHistoryCacheModel
 
 		prorateCoefficient = objectInput.readDouble();
 
-		maxDebt = objectInput.readLong();
-
 		paymentType = objectInput.readInt();
+
+		maxDebt = objectInput.readLong();
 		lockOutReason = objectInput.readUTF();
 
 		contractIndex = objectInput.readLong();
 		purchaseContractDate = objectInput.readLong();
+
+		dunningActionStatus = objectInput.readLong();
 		pin = objectInput.readUTF();
 		deviceToken = objectInput.readUTF();
 		pushNotificationToken = objectInput.readUTF();
 
+		itemizedBill = objectInput.readBoolean();
+
 		mauticId = objectInput.readLong();
 
 		referralBonusNotification = objectInput.readInt();
+		AutoTopAssociatedServiceOption = objectInput.readUTF();
 
 		AutoTopup = objectInput.readInt();
-		AutoTopAssociatedServiceOption = objectInput.readUTF();
 
 		frequencyPeriod = objectInput.readInt();
 
@@ -668,9 +690,12 @@ public class SubscriberHistoryCacheModel
 		}
 
 		objectOutput.writeLong(startDate);
+		objectOutput.writeLong(expiryDate);
 		objectOutput.writeLong(suspendDate);
 
 		objectOutput.writeBoolean(userActive);
+
+		objectOutput.writeInt(referralDiscountProcessed);
 
 		objectOutput.writeInt(billingPolicyIndex);
 
@@ -708,8 +733,6 @@ public class SubscriberHistoryCacheModel
 		objectOutput.writeBoolean(enableSelfCare);
 
 		objectOutput.writeBoolean(forceChangePassword);
-
-		objectOutput.writeBoolean(itemizedBill);
 		objectOutput.writeLong(suspensionEndDate);
 
 		objectOutput.writeInt(hotLineStatus);
@@ -758,6 +781,19 @@ public class SubscriberHistoryCacheModel
 			objectOutput.writeUTF(customField5);
 		}
 
+		objectOutput.writeInt(customNumField1);
+
+		objectOutput.writeInt(customNumField2);
+
+		objectOutput.writeInt(customNumField3);
+
+		objectOutput.writeInt(customNumField4);
+
+		objectOutput.writeInt(customNumField5);
+		objectOutput.writeLong(lastModify);
+		objectOutput.writeLong(lastLoginTime);
+		objectOutput.writeLong(firstLogon);
+
 		if (customField6 == null) {
 			objectOutput.writeUTF("");
 		}
@@ -793,18 +829,6 @@ public class SubscriberHistoryCacheModel
 			objectOutput.writeUTF(customField10);
 		}
 
-		objectOutput.writeInt(customNumField1);
-
-		objectOutput.writeInt(customNumField2);
-
-		objectOutput.writeInt(customNumField3);
-
-		objectOutput.writeInt(customNumField4);
-
-		objectOutput.writeInt(customNumField5);
-		objectOutput.writeLong(lastModify);
-		objectOutput.writeLong(lastLoginTime);
-		objectOutput.writeLong(firstLogon);
 		objectOutput.writeLong(customDate1);
 		objectOutput.writeLong(customDate2);
 
@@ -835,9 +859,9 @@ public class SubscriberHistoryCacheModel
 
 		objectOutput.writeDouble(prorateCoefficient);
 
-		objectOutput.writeLong(maxDebt);
-
 		objectOutput.writeInt(paymentType);
+
+		objectOutput.writeLong(maxDebt);
 
 		if (lockOutReason == null) {
 			objectOutput.writeUTF("");
@@ -848,6 +872,8 @@ public class SubscriberHistoryCacheModel
 
 		objectOutput.writeLong(contractIndex);
 		objectOutput.writeLong(purchaseContractDate);
+
+		objectOutput.writeLong(dunningActionStatus);
 
 		if (pin == null) {
 			objectOutput.writeUTF("");
@@ -870,11 +896,11 @@ public class SubscriberHistoryCacheModel
 			objectOutput.writeUTF(pushNotificationToken);
 		}
 
+		objectOutput.writeBoolean(itemizedBill);
+
 		objectOutput.writeLong(mauticId);
 
 		objectOutput.writeInt(referralBonusNotification);
-
-		objectOutput.writeInt(AutoTopup);
 
 		if (AutoTopAssociatedServiceOption == null) {
 			objectOutput.writeUTF("");
@@ -882,6 +908,8 @@ public class SubscriberHistoryCacheModel
 		else {
 			objectOutput.writeUTF(AutoTopAssociatedServiceOption);
 		}
+
+		objectOutput.writeInt(AutoTopup);
 
 		objectOutput.writeInt(frequencyPeriod);
 
@@ -896,8 +924,10 @@ public class SubscriberHistoryCacheModel
 	public String userId;
 	public String password;
 	public long startDate;
+	public long expiryDate;
 	public long suspendDate;
 	public boolean userActive;
+	public int referralDiscountProcessed;
 	public int billingPolicyIndex;
 	public float userPaymentBalance;
 	public boolean lockout;
@@ -915,7 +945,6 @@ public class SubscriberHistoryCacheModel
 	public String usertokens;
 	public boolean enableSelfCare;
 	public boolean forceChangePassword;
-	public boolean itemizedBill;
 	public long suspensionEndDate;
 	public int hotLineStatus;
 	public int barringStatus;
@@ -925,11 +954,6 @@ public class SubscriberHistoryCacheModel
 	public String customField3;
 	public String customField4;
 	public String customField5;
-	public String customField6;
-	public String customField7;
-	public String customField8;
-	public String customField9;
-	public String customField10;
 	public int customNumField1;
 	public int customNumField2;
 	public int customNumField3;
@@ -938,6 +962,11 @@ public class SubscriberHistoryCacheModel
 	public long lastModify;
 	public long lastLoginTime;
 	public long firstLogon;
+	public String customField6;
+	public String customField7;
+	public String customField8;
+	public String customField9;
+	public String customField10;
 	public long customDate1;
 	public long customDate2;
 	public String ratingTokens;
@@ -947,18 +976,20 @@ public class SubscriberHistoryCacheModel
 	public long firstActivationDate;
 	public String location;
 	public double prorateCoefficient;
-	public long maxDebt;
 	public int paymentType;
+	public long maxDebt;
 	public String lockOutReason;
 	public long contractIndex;
 	public long purchaseContractDate;
+	public long dunningActionStatus;
 	public String pin;
 	public String deviceToken;
 	public String pushNotificationToken;
+	public boolean itemizedBill;
 	public long mauticId;
 	public int referralBonusNotification;
-	public int AutoTopup;
 	public String AutoTopAssociatedServiceOption;
+	public int AutoTopup;
 	public int frequencyPeriod;
 	public int frequency;
 	public long nextUpcomingTopupDate;
