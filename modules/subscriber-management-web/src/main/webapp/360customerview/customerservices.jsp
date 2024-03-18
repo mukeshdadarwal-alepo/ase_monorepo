@@ -51,10 +51,10 @@
 	
 	Map<String, List<SubscriptionIdentifier>> identifierMap = SubscriptionIdentifierLocalServiceUtil.getOrderedSubscriptionTypeIdentifierMap(subscriberIndex);
 %>
-<table class="taglib-search-iterator" style="width:100%">
-	<tr id="customerservices">
+<div class="container-fluid">
+	<div id="customerservices" class="row px-0">
 		<%if(identifierMap.size()>0){ %>	
-		<td width="15%" style="border-right:2px solid #eeee;vertical-align: top;" >
+		<div class="col-md-3 px-0">
 			<div id="scroll-pane">
 			<div id="sidetreecontrol"></div>
 				<ul class="filetree" id="tree">
@@ -84,13 +84,13 @@
 					</li>	
 				</ul>
 				</div>
-		</td>
+		</div>
 		<%} %>
 		
-		<td width="85%" style="vertical-align: top;" >
+		<div class="col-md-9" >
 			<alepo-core:div class="container-fluid">
 				<alepo-core:div class="accordion" id="alepo-users-accordion">
-					<alepo-core:div class="card" style="width:62%">
+					<alepo-core:div class="card">
 						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
 								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
 									<liferay-ui:message key="SUBSCRIBER_SERVICE"/>
@@ -105,7 +105,7 @@
 							</alepo-core:div>
 						</alepo-core:div>
 					</alepo-core:div>			
-					<alepo-core:div class="card" style="width:62%">
+					<alepo-core:div class="card" >
 						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
 								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
 									<liferay-ui:message key="AVAILABLE_SERVICES"/>
@@ -121,7 +121,7 @@
 							</alepo-core:div>
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="card" style="width:62%">
+					<alepo-core:div class="card" >
 						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="EXPIRED_SERVICES">     
 								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
 									<liferay-ui:message key="EXPIRED_SERVICES"/>
@@ -137,7 +137,7 @@
 							</alepo-core:div>
 						</alepo-core:div>
 					</alepo-core:div>
-					<alepo-core:div class="card" style="width:62%">
+					<alepo-core:div class="card" >
 						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" id="SUBSCRIBER_CANCELED_SERVICES">     
 								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
 									<liferay-ui:message key="SUBSCRIBER_CANCELED_SERVICES" />
@@ -155,9 +155,9 @@
 					</alepo-core:div>
 				</alepo-core:div>
 			</alepo-core:div> 
-		</td> 
-	</tr>
-</table>
+		</div>
+	</div>
+</div>
 <div style="display:none" id="loadingDiv">
 	<div style="padding-top:150px;text-align:center;color:#666"><img src="<%=ctxPath %>/images/loading.gif" /> <br /><br /><br />Loading Contents, Please Wait....</div>
 </div>
