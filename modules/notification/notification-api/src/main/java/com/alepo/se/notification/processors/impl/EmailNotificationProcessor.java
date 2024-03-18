@@ -8,6 +8,7 @@ import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.notification.exception.custom.TriggerProcessException;
 import com.alepo.se.workflow.helper.DynamicQueryHelper;
+import com.liferay.mail.kernel.model.FileAttachment;
 import com.liferay.mail.kernel.model.MailMessage;
 import com.liferay.petra.mail.MailEngine;
 import com.liferay.petra.mail.MailEngineException;
@@ -25,7 +26,6 @@ import javax.mail.internet.InternetAddress;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
-
 
 
 /**
@@ -244,7 +244,7 @@ public class EmailNotificationProcessor extends Notification
         buff.append("{Email CC: ").append(Arrays.toString(mailMessage.getCC())).append(endLine);
         buff.append("{Email Bcc: ").append(Arrays.toString(mailMessage.getBCC())).append(endLine);
         buff.append("{EMail Subject: ").append(mailMessage.getSubject()).append(endLine);
-        buff.append("{Attachment: ").append(Arrays.toString(mailMessage.getFileAttachments().toArray())).append(endLine);
+        buff.append("{Attachment: ").append(getAttachedFilePaths(mailMessage)).append(endLine);
         buff.append("{EMail body: ").append(mailMessage.getBody()).append(endLine);
         buff.append(separator);
         logger.info(buff.toString());
@@ -261,6 +261,18 @@ public class EmailNotificationProcessor extends Notification
         response.setStatusCode(102);
         response.setStatusMessage("Email Request processed successfully Emails:" + Arrays.toString(mailMessage.getTo()));
         return response;
+    }
+
+
+    private String getAttachedFilePaths(MailMessage mailMessage)
+    {
+        List<FileAttachment> fileAttachments = mailMessage.getFileAttachments();
+        List<String> attachedFilePaths = new ArrayList<String>();
+        for (FileAttachment fileAttachment : fileAttachments)
+        {
+            attachedFilePaths.add(fileAttachment.getFile().toString());
+        }
+        return Arrays.toString(attachedFilePaths.toArray());
     }
 
 
