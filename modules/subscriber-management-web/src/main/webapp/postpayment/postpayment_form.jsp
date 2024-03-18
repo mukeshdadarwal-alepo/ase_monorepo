@@ -250,7 +250,7 @@
 						}
 						else
 						{
-							parent.showSuccessAlert("#alepo-postpayments-fm",data.additional.valueString + '&nbsp;<liferay-ui:message key="REWARDPOINT_SUCCESSFULLY_CREDITED" />');
+							showSuccessAlert("#alepo-postpayments-fm",data.additional.valueString + '&nbsp;<liferay-ui:message key="REWARDPOINT_SUCCESSFULLY_CREDITED" />');
 						}	
 					}
 				<%	if((isBackDatedUserExpiry) && (isPrepaid == false)) { %>
@@ -562,7 +562,7 @@
 			error: function(data)
 			{
 				$(".autoRenewClose").trigger("click");
-				showErrorAlert('alepo-postpayments-fm',json.statusText);
+				showErrorAlert('alepo-postpayments-fm',data.statusText);
 				setTimeout(function() {
 					$('#reload-account-summary').click();
 				}, 1000);
