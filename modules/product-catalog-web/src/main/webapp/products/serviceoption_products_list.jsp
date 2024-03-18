@@ -215,13 +215,3 @@ function getAccountName(accountIndex)
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 <input id="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" class="backButton" onclick="backButton();"/>
 </alepo-core:div>
-<style>
-.crudform label{
-	color: #272833 !important; 
-    font-size: 0.875rem !important;
-    margin-bottom: 0.25rem !important;
-    max-width: 100% !important;
-    word-wrap: break-word !important;
-	display: inline-block !important;
-}
-</style>
