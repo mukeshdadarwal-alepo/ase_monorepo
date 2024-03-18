@@ -217,61 +217,65 @@
 		});
 	});
 </script>
-<form id="alepo-accountingSummarylog-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
-	<div class="actions">
-		<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchsessionCalls','#alepo-accountingSummarylog-list');" />
-	</div>
-	<br/>
-	<table id="alepo-accountingSummarylog-table" class="display">
-		<thead>
-			<tr class="portlet-section-header results-header">
-				<TH></TH>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_USER_ID" /></th>
-				<th><liferay-ui:message key="SUBSCRIPTION_TYPE" /></th>
-				<th><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_LOGIN_TIME"/></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_ACCT_DATE"/></th>
-				<th><liferay-ui:message key="sessionCalls_eventType"/></th>
-		    	<th><liferay-ui:message key="ACCOUNTING_LOG_CALLED_STATION_ID"/></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_ACCT_SESSION_TIME"/></th>
-		    	<th><liferay-ui:message key="a_accttotaloctets" /></th>
-		    	<th><liferay-ui:message key="Total_Call_Duration"/></th>
-		    	<th><liferay-ui:message key="BANKDEDUCTED" /></th>
-		    	<th><liferay-ui:message key="ACCOUNTING_LOG_CHARGE"/></th>
-				<th><liferay-ui:message key="CHARGE_LABEL" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO1" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO2" /></th>				
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO3" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO4" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO5" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO6" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO7" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO8" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO9" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO10" /></th>
-				<th><liferay-ui:message key="Custom NumField1" /></th>
-				<th><liferay-ui:message key="Custom NumField2" /></th>				
-				<th><liferay-ui:message key="Custom NumField3" /></th>
-				<th><liferay-ui:message key="Custom NumField4" /></th>
-				<th><liferay-ui:message key="Custom NumField5" /></th>
-				<th><liferay-ui:message key="Custom NumField6" /></th>
-				<th><liferay-ui:message key="Custom NumField7" /></th>
-				<th><liferay-ui:message key="Custom NumField8" /></th>
-				<th><liferay-ui:message key="Custom NumField9" /></th>
-				<th><liferay-ui:message key="Custom NumField10" /></th>
-				<th><liferay-ui:message key="Custom Date1" /></th>
-				<th><liferay-ui:message key="Custom Date2" /></th>
-				<th><liferay-ui:message key="Custom Date3" /></th>
-				<th><liferay-ui:message key="Custom Date4" /></th>
-				<th><liferay-ui:message key="Custom Date5" /></th>
-		    	<th><liferay-ui:message key="ACCOUNTING_LOG_ALEPOEDRID" /></th>
-				<th><liferay-ui:message key="ACCOUNTING_LOG_CALLER_ID"/></th>
-	    	</tr>
-		</thead>
-		<tbody>
-			<tr class="odd">
-				<td colspan="30" class="dataTables_empty">Loading data from server</td>
-			</tr>
-		</tbody>
-	</table>
-</form>
+<div class="card">
+	<form id="alepo-accountingSummarylog-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
+		<div class="alepo-card-body">
+			<div class="actions alepo-card-footer p-3 mx-2">
+				<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchsessionCalls','#alepo-accountingSummarylog-list');" />
+			</div>
+			<br/>
+			<div id="alepo-accountingSummarylog-table" class="display row px-4">
+				<div>
+					<div class="col-md-6 pb-2">
+						<div class="row"></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_USER_ID" /></div>
+						<div class="row"><liferay-ui:message key="SUBSCRIPTION_TYPE" /></div>
+						<div class="row"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_LOGIN_TIME"/></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_ACCT_DATE"/></div>
+						<div class="row"><liferay-ui:message key="sessionCalls_eventType"/></div>
+				    	<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CALLED_STATION_ID"/></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_ACCT_SESSION_TIME"/></div>
+				    	<div class="row"><liferay-ui:message key="a_accttotaloctets" /></div>
+				    	<div class="row"><liferay-ui:message key="Total_Call_Duration"/></div>
+				    	<div class="row"><liferay-ui:message key="BANKDEDUCTED" /></div>
+				    	<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CHARGE"/></div>
+						<div class="row"><liferay-ui:message key="CHARGE_LABEL" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO1" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO2" /></div>				
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO3" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO4" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO5" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO6" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO7" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO8" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO9" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO10" /></div>
+						<div class="row"><liferay-ui:message key="Custom NumField1" /></div>
+						<div class="row"><liferay-ui:message key="Custom NumField2" /></div>				
+						<div class="row"><liferay-ui:message key="Custom NumField3" /></div>
+						<div class="row"><liferay-ui:message key="Custom NumField4" /></div>
+						<div class="row"><liferay-ui:message key="Custom NumField5" /></div>
+						<div class="row"><liferay-ui:message key="Custom NumField6" /></div>
+						<div class="row"><liferay-ui:message key="Custom NumField7" /></div>
+						<div class="row"><liferay-ui:message key="Custom NumField8" /></div>
+						<div class="row"><liferay-ui:message key="Custom NumField9" /></div>
+						<div class="row"><liferay-ui:message key="Custom NumField10" /></div>
+						<div class="row"><liferay-ui:message key="Custom Date1" /></div>
+						<div class="row"><liferay-ui:message key="Custom Date2" /></div>
+						<div class="row"><liferay-ui:message key="Custom Date3" /></div>
+						<div class="row"><liferay-ui:message key="Custom Date4" /></div>
+						<div class="row"><liferay-ui:message key="Custom Date5" /></div>
+				    	<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_ALEPOEDRID" /></div>
+						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CALLER_ID"/></div>
+			    	</div>
+				</div>
+				<div>
+					<div class="col-md-6 pb-2">
+						<div class="row" colspan="30" class="dataTables_empty">Loading data from server</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>

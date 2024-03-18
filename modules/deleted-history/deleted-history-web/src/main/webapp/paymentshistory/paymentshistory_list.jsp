@@ -59,28 +59,32 @@
 	});
 	
 </script>
-<form id="alepo-paymentshistory-list" name="<portlet:namespace/>fm" action="" method="post">
-	<div class="actions">
-		<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchpaymentsHistory','#alepo-paymentshistory-list');" />
-	</div>
-	<table id="alepo-paymentshistory-table" class="display">
-	<thead>
-		<tr class="portlet-section-header results-header">
-			<th><liferay-ui:message key="PAYMENT_NUMBER" /></th>
-			<th><liferay-ui:message key="HISTORY_DATE" /></th> 
-			<th><liferay-ui:message key="USER_ID" /></th> 
-			<th><liferay-ui:message key="PAYMENTS_DATE" /></th> 
-			<th><liferay-ui:message key="CUSTOMER_NAME" /></th>
-			<th><liferay-ui:message key="LAST_NAME" /></th>
-			<th><liferay-ui:message key="INVOIVE_AMOUNT" /></th>
-			<th><liferay-ui:message key="CUSTOMER_TYPE" /></th>	
-			<th><liferay-ui:message key="USER_INDEX" /></th>		
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td colspan="4" class="dataTables_empty">Loading data from server</td>
-		</tr>
-	</tbody>
-	</table>
-</form>
+<div class="card">
+	<form id="alepo-paymentshistory-list" name="<portlet:namespace/>fm" action="" method="post">
+		<div class="alepo-card-body">
+			<div class="actions alepo-card-footer p-3 mx-2">
+				<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchpaymentsHistory','#alepo-paymentshistory-list');" />
+			</div>
+			<div id="alepo-paymentshistory-table" class="display row px-4">
+				<div>
+					<div class="col-md-6 pb-2 portlet-section-header results-header">
+						<div class="row"><liferay-ui:message key="PAYMENT_NUMBER" /></div>
+						<div class="row"><liferay-ui:message key="HISTORY_DATE" /></div> 
+						<div class="row"><liferay-ui:message key="USER_ID" /></div> 
+						<div class="row"><liferay-ui:message key="PAYMENTS_DATE" /></div> 
+						<div class="row"><liferay-ui:message key="CUSTOMER_NAME" /></div>
+						<div class="row"><liferay-ui:message key="LAST_NAME" /></div>
+						<div class="row"><liferay-ui:message key="INVOIVE_AMOUNT" /></div>
+						<div class="row"><liferay-ui:message key="CUSTOMER_TYPE" /></div>	
+						<div class="row"><liferay-ui:message key="USER_INDEX" /></div>		
+					</div>
+				</div>
+				<div>
+					<div class="col-md-6 pb-2">
+						<div class="row" colspan="4" class="dataTables_empty">Loading data from server</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+</div>

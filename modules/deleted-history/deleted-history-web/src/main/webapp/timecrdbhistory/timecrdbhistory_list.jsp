@@ -79,29 +79,31 @@
 		});
 	});
 </script>
-<form id="alepo-timecrdbhistory-list" name="<portlet:namespace/>fm" action="" method="post">
-	<div class="actions">
-		<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchtimecrdbHistory','#alepo-timecrdbhistory-list');" />
+<div class="card">
+	<div class="alepo-card-body">
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchtimecrdbHistory','#alepo-timecrdbhistory-list');" />
+		</div>
+		<div id="alepo-timecrdbhistory-table" class="display row px-4">
+		<div>
+			<div class="col-md-6 pb-2 portlet-section-header results-header">
+				<%if(isShowable("historydate")){%><div class="row"><liferay-ui:message key="HISTORY_DATE" /></div><% } %>
+				<%if(isShowable("userid")){%><div class="row"><liferay-ui:message key="USER_ID" /></div><% } %>
+				<%if(isShowable("createdate")){%><div class="row"><liferay-ui:message key="ADJUSTMENT_DATE" /></div> <% } %>
+				<%if(isShowable("type")){%><div class="row"><liferay-ui:message key="TRANSACTION_TYPE" /></div> <% } %> 
+				<%if(isShowable("days")){%><div class="row"><liferay-ui:message key="DAYS" /></div> <% } %>
+				<%if(isShowable("months")){%><div class="row"><liferay-ui:message key="MONTHS" /></div> <% } %> 
+				<%if(isShowable("minutes")){%><div class="row"><liferay-ui:message key="MINUTES" /></div> <% } %>
+				<%if(isShowable("userCategory")){%><div class="row"><liferay-ui:message key="CUSTOMER_TYPE" /></div> <% } %>
+				<%if(isShowable("userIndex")){%><div class="row"><liferay-ui:message key="USER_INDEX" /></div> <% } %>
+				<%if(isShowable("adminUser")){%><div class="row"><liferay-ui:message key="CREATOR" /></div> <% } %>
+			</div>
+		</div>
+		<div>
+			<div class="col-md-6 pb-2">
+				<div colspan="4" class="dataTables_empty row">Loading data from server</div>
+			</div>
+		</div>
+		</div>
 	</div>
-	<table id="alepo-timecrdbhistory-table" class="display">
-	<thead>
-		<tr class="portlet-section-header results-header">
-			<%if(isShowable("historydate")){%><th><liferay-ui:message key="HISTORY_DATE" /></th><% } %>
-			<%if(isShowable("userid")){%><th><liferay-ui:message key="USER_ID" /></th><% } %>
-			<%if(isShowable("createdate")){%><th><liferay-ui:message key="ADJUSTMENT_DATE" /></th> <% } %>
-			<%if(isShowable("type")){%><th><liferay-ui:message key="TRANSACTION_TYPE" /></th> <% } %> 
-			<%if(isShowable("days")){%><th><liferay-ui:message key="DAYS" /></th> <% } %>
-			<%if(isShowable("months")){%><th><liferay-ui:message key="MONTHS" /></th> <% } %> 
-			<%if(isShowable("minutes")){%><th><liferay-ui:message key="MINUTES" /></th> <% } %>
-			<%if(isShowable("userCategory")){%><th><liferay-ui:message key="CUSTOMER_TYPE" /></th> <% } %>
-			<%if(isShowable("userIndex")){%><th><liferay-ui:message key="USER_INDEX" /></th> <% } %>
-			<%if(isShowable("adminUser")){%><th><liferay-ui:message key="CREATOR" /></th> <% } %>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td colspan="4" class="dataTables_empty">Loading data from server</td>
-		</tr>
-	</tbody>
-	</table>
-</form>
+</div>

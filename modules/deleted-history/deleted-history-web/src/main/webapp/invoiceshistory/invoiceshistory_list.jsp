@@ -167,29 +167,31 @@
 		});
 	});
 </script>
-<form id="alepo-billshistory-list" name="<portlet:namespace/>fm" action="" method="post">
-	<div class="actions">
-		<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchInvoicesHistory','#alepo-billshistory-list');" />
+<div class="card">
+	<div class="alepo-card-body">
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchInvoicesHistory','#alepo-billshistory-list');" />
+		</div>
+		<div id="alepo-billshistory-table" class="display row px-4">
+			<div>
+				<div class="col-md-6 pb-2 portlet-section-header results-header">
+					<div class="row"><liferay-ui:message key="HISTORY_DATE" /></div>
+					<div class="row"><liferay-ui:message key="USER_ID" /></div> 
+					<div class="row"><liferay-ui:message key="INVOICE_CREATED_DATE" /></div>		
+					<div class="row"><liferay-ui:message key="INVOICE_NUMBER" /></div>
+					<div class="row"><liferay-ui:message key="START_DATE" /></div>
+					<div class="row"><liferay-ui:message key="END_DATE" /></div>
+					<div class="row"><liferay-ui:message key="E_MAILED" /></div>
+					<div class="row"><liferay-ui:message key="TOTAL" /></div>
+					<div class="row"><liferay-ui:message key="USER_INDEX" /></div>
+					<div class="row"><liferay-ui:message key="INVOICE" /></div>
+				</div>
+			</div>
+			<div>
+				<div class="col-md-6 pb-2">
+					<div colspan="4" class="dataTables_empty row">Loading data from server</div>
+				</div>
+			</div>
+		</div>
 	</div>
-	<table id="alepo-billshistory-table" class="display">
-	<thead>
-		<tr class="portlet-section-header results-header">
-			<th><liferay-ui:message key="HISTORY_DATE" /></th>
-			<th><liferay-ui:message key="USER_ID" /></th> 
-			<th><liferay-ui:message key="INVOICE_CREATED_DATE" /></th>		
-			<th><liferay-ui:message key="INVOICE_NUMBER" /></th>
-			<th><liferay-ui:message key="START_DATE" /></th>
-			<th><liferay-ui:message key="END_DATE" /></th>
-			<th><liferay-ui:message key="E_MAILED" /></th>
-			<th><liferay-ui:message key="TOTAL" /></th>
-			<th><liferay-ui:message key="USER_INDEX" /></th>
-			<th><liferay-ui:message key="INVOICE" /></th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td colspan="4" class="dataTables_empty">Loading data from server</td>
-		</tr>
-	</tbody>
-	</table>
-</form>
+</div>
