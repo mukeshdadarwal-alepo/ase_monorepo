@@ -264,6 +264,12 @@ public class EmailNotificationProcessor extends Notification
     }
 
 
+    /**
+     * Retrieves and returns the file paths of attachments from a MailMessage.
+     *
+     * @param mailMessage The MailMessage object containing the attachments.
+     * @return A string representing the file paths of attachments.
+     */
     private String getAttachedFilePaths(MailMessage mailMessage)
     {
         List<FileAttachment> fileAttachments = mailMessage.getFileAttachments();
