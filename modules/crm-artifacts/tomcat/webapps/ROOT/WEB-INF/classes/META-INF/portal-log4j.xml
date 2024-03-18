@@ -14,7 +14,7 @@
 			<DirectWriteRolloverStrategy />
 
 		</Appender>		
-		<Async name="OUT_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		<Async name="OUT_ASYNC_APPENDER" includeLocation="true" bufferSize="4096">
 		  <AppenderRef ref="OUT_FILE_APPENDER"/>
 		</Async>
 		
@@ -26,7 +26,7 @@
 			<DirectWriteRolloverStrategy />
 
 		</Appender>		
-		<Async name="ASE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		<Async name="ASE_ASYNC_APPENDER" includeLocation="true" bufferSize="4096">
 		  <AppenderRef ref="ASE_FILE_APPENDER"/>
 		</Async>
 		
@@ -37,7 +37,7 @@
 
 			<DirectWriteRolloverStrategy />
 		</Appender>	
-		<Async name="NOTIFICATION_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		<Async name="NOTIFICATION_ASYNC_APPENDER" includeLocation="true" bufferSize="4096">
 		  <AppenderRef ref="NOTIFICATION_FILE_APPENDER"/>
 		</Async>
 		
@@ -48,7 +48,7 @@
 
 			<DirectWriteRolloverStrategy />
 		</Appender>
-		<Async name="PERFORMANCE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		<Async name="PERFORMANCE_ASYNC_APPENDER" includeLocation="true" bufferSize="4096">
 		  <AppenderRef ref="PERFORMANCE_FILE_APPENDER"/>
 		</Async>
 		
@@ -59,7 +59,7 @@
 
 			<DirectWriteRolloverStrategy />
 		</Appender>
-		<Async name="WEBSERVICE_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		<Async name="WEBSERVICE_ASYNC_APPENDER" includeLocation="true" bufferSize="4096">
 		  <AppenderRef ref="WEBSERVICE_FILE_APPENDER"/>
 		</Async>
 		<Appender name="PROVISIONING_FILE_APPENDER" filePattern="$${sys:catalina.base}/logs/provisioning.%d{yyyy-MM-dd}.log" ignoreExceptions="false" type="RollingFile">
@@ -69,7 +69,7 @@
 
 			<DirectWriteRolloverStrategy />
 		</Appender>
-		<Async name="PROVISIONING_ASYNC_APPENDER" includeLocation="true" bufferSize="4098">
+		<Async name="PROVISIONING_ASYNC_APPENDER" includeLocation="true" bufferSize="4096">
 		  <AppenderRef ref="PROVISIONING_FILE_APPENDER"/>
 		</Async>
 	</Appenders>
