@@ -1,11 +1,8 @@
 <%@ include file="../init.jsp" %>
+
 <%
-	//Log logger = LogFactoryUtil.getLog(SystemConfigurations.class);
 	SystemConfigurations systemConfigurations=null;
-	String struts_path = "/ase/systemconfiguration_action";
-	actionURL.setParameter("mvcPath", "/systemconfiguration/view.jsp");
 	String mode = request.getParameter("CMD");
-	//logger.info("mode=========="+mode);
 	long subSystemIndex=0;
 	String configGroup="";
 	String configKey="";
@@ -14,7 +11,18 @@
 	String listValue="";
 	String description="";
 	String readonly="";
+	String tags="";
 	boolean disabled=false;
+	List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());StringBuilder sb = new StringBuilder();
+	for (SubSystems subSystem : subSystemsList) {
+		sb.append(subSystem.getSubSystemId()).append(",");
+	}
+	// Remove the trailing comma if there is at least one subSystemId
+	if (sb.length() > 0) {
+		sb.deleteCharAt(sb.length() - 1);
+	}
+	String availableGlobalTags= sb.toString();
+	String availableSelectedTags="";
 	if (mode.equals("form"))
     {
 		actionURL.setParameter("CMD","addSystemConfiguration");
@@ -23,12 +31,11 @@
     {
 	    readonly="readonly=\"readonly\"";
 	    String recId = (String) request.getParameter("recId");
-	    //logger.info("recId=========="+recId);
 	    String[] pks=  recId.split(",",-1);
 	    subSystemIndex=Long.parseLong(pks[0]);
 	    configGroup=pks[1];
 	    configKey = pks[2];
-	    
+
 	    SystemConfigurationsPK systemConfigurationsPK=new SystemConfigurationsPK(subSystemIndex, configGroup, configKey);
 	    systemConfigurations=SystemConfigurationsLocalServiceUtil.getSystemConfigurations(systemConfigurationsPK);
 	    configValue=systemConfigurations.getConfigValue();
@@ -36,6 +43,7 @@
 		 listValue=systemConfigurations.getListValue();
 		 description=systemConfigurations.getDescription();
 		 disabled=systemConfigurations.getDisabled();
+		 tags=systemConfigurations.getTags();
 		 if (mode.equals("clone")){
 		 	actionURL.setParameter("CMD","addSystemConfiguration");
 		 }else{
@@ -50,7 +58,11 @@
  	renderEdit.setParameter("mvcPath", "/systemconfiguration/view.jsp");
  	renderEdit.setParameter("CMD", "view");
  	renderEdit.setWindowState(LiferayWindowState.NORMAL);
+	Date currentTime=new Date();
 %>
+<script type="text/javascript" src="<%=ctxPath%>/js/tagsinput/tagsinput.js?t=<%=currentTime%>"></script>
+<link rel="stylesheet" type="text/css"  href="<%=ctxPath%>/js/tagsinput/tagsinput.css?t=<%=currentTime%>"/>
+
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
@@ -70,7 +82,7 @@
 			</div>
 			<div class="row">
 				<%
-					List<SubSystems> subSystemsList = SubSystemsLocalServiceUtil.getSubSystemses(0,SubSystemsLocalServiceUtil.getSubSystemsesCount());
+
 					if (mode.equals("form") || mode.equals("clone")){
 							
 				%>
@@ -108,22 +120,12 @@
 			<div class="row">
 				<input type="text" name="<portlet:namespace/>configKey" value="<%=configKey %>" <%=readonly%> class="required" maxchars="75"/>
 			</div>
-		</div>
-		<div class="col-sm-6 pb-2">
-			<div class="row">
-				<label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>
-			</div>
-			<div class="row">
-				<textarea name="<portlet:namespace/>configValue"><%=configValue %></textarea>
-			</div>
-		</div>
-		<div class="col-sm-6 pb-2">
 			<div class="row">
 				<label>	<liferay-ui:message key="CONGURATION_VALUE_TYPE"/></label>
 			</div>
 			<div class="row">
 				<select name="<portlet:namespace/>valueType">
-					<option value="text" <%=("text".equalsIgnoreCase(valueType))?"selected" :"" %>>Text</option>	
+					<option value="text" <%=("text".equalsIgnoreCase(valueType))?"selected" :"" %>>Text</option>
 					<option value="list" <%=("list".equalsIgnoreCase(valueType))?"selected" :"" %>>Select Option</option>
 					<option value="textarea" <%=("textarea".equalsIgnoreCase(valueType))?"selected" :"" %>>Large Text</option>
 				</select>
@@ -131,10 +133,10 @@
 		</div>
 		<div class="col-sm-6 pb-2">
 			<div class="row">
-				<label>	<liferay-ui:message key="CONGURATION_LIST_VALUE"/></label>
+				<label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>
 			</div>
 			<div class="row">
-				<input type="text" name="<portlet:namespace/>listValue" value="<%=listValue %>" maxchars="1024"/>
+				<textarea name="<portlet:namespace/>configValue"><%=configValue %></textarea>
 			</div>
 		</div>
 		<div class="col-sm-6 pb-2">
@@ -151,9 +153,30 @@
 		</div>
 		<div class="col-sm-6 pb-2">
 			<div class="row">
-				<label>	<liferay-ui:message key="CONGURATION_DESCRIPTION"/></label>
+				<label>	<liferay-ui:message key="CONGURATION_LIST_VALUE"/></label>
 			</div>
 			<div class="row">
+				<input type="text" name="<portlet:namespace/>listValue" value="<%=listValue %>" maxchars="1024"/>
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2">
+			<div class="row" dependson="tags">
+				<label><liferay-ui:message key="CONGURATION_TAGS"/></label>
+			</div>
+			<div class="row" dependson="tags">
+				<div class="scrollContainer">
+					<div class="tagContainer">
+						<div id="myTags" class="simple-tags autocomplete"><%=tags%></div>
+					</div>
+				</div>
+				<input type="hidden" id="tags" name="<portlet:namespace/>tags" value=""/>
+			</div>
+		</div>
+		<div class="col-sm-12 pb-2">
+			<div class="row">
+				<label>	<liferay-ui:message key="CONGURATION_DESCRIPTION"/></label>
+			</div>
+			<div class="row" >
 				<textarea class="mulsel-ht" name="<portlet:namespace/>description"><%=description %> </textarea>
 			</div>
 		</div>
@@ -180,3 +203,25 @@
 	</div>
 </form>
 </div>
+<script type="text/javascript">
+	var availableGlobalTagsArray = [];
+	var alreadySelectedTagsArray = [];
+	<%
+     for(String availableTag: availableGlobalTags.split(",")){
+         if(!availableTag.equalsIgnoreCase("")){
+             %>
+	availableGlobalTagsArray.push('<%=availableTag.trim()%>');
+	<%
+}
+}
+
+for(String selectedTag: availableSelectedTags.split(",")){
+if(!selectedTag.equalsIgnoreCase("")){
+   %>
+	alreadySelectedTagsArray.push('<%=selectedTag.trim()%>');
+	<%
+}
+}
+%>
+	new Tags('#myTags', alreadySelectedTagsArray, availableGlobalTagsArray,'tags');
+</script>
