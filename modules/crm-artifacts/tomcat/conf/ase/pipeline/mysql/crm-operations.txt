@@ -151,7 +151,6 @@ JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@
 
 [authenticateOTP][This operation is used Authenticate PIN linked to deviceToken]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@otp,token
-JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.otp.ValidateOTPProcessor@|@
 BeanShell@|@BeanShellProcessor
 <beanshell>
@@ -180,6 +179,7 @@ if (ctx.containsKey("subscriberIndex")){
 	}
 }
 </beanshell>
+JavaProcessor@|@com.alepo.se.workflow.processor.base.TransactionCommitProcessor@|@
 BeanShell@|@BeanShellProcessor
 <beanshell>
 if (ctx.containsKey("InvalidAttemptUpdated")) 
@@ -187,6 +187,7 @@ if (ctx.containsKey("InvalidAttemptUpdated"))
 response.setStatusKey("authenticateOTP", ctx.getStringValue("originalResponseKey")); 
 }
 </beanshell>
+JavaProcessor@|@com.alepo.se.crm.subscriber.wsrc.processor.GetSubscriberInfoProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@emailOrMobile
 
 
