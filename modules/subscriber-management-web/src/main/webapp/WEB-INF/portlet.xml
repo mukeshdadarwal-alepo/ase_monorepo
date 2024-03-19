@@ -119,7 +119,7 @@
     <portlet>
         <portlet-name>customerview</portlet-name>
         <display-name>customerview</display-name>
-        <portlet-class>com.alepo.se.crm.subscriber.web.CustomerViewAction</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.ServiceListAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
