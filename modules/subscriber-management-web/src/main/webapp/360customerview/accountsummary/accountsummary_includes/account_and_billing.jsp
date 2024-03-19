@@ -215,7 +215,7 @@
 		$('.billingInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('postPaymentURL')>-1){
-		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','${openPageUrl}&mvcPath=/postpayment/postpayment_form.jsp',1100,850);
+		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','${postPaymentURL}',1100,850);
 		    }else if($(this).parent().attr('class').indexOf('viewInvoice')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','${viewInvoiceURL}',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransferredInvoices')>-1){
