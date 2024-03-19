@@ -4,13 +4,12 @@
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/formatting.js?212211222"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/clike.js?212211222"></script>
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/xml.js?2122s11222"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/payment_form.js?111"></script>
 <link rel="stylesheet" href="<%=ctxPath%>/css/jquery.autocomplete.css" type="text/css" />
 <script src="<%=ctxPath%>/js/jquery.autocomplete.js" type="text/javascript" charset="utf-8"></script>
 <div id="content-panel">
 <alepo-datatable:datatable tableIdentifier="obatchpaymentgateway"
 	datatableColumns="
-		checkbox,
+		checkBox,
 		table.PaymentGatewayConfig.gatewayIndex,
 		table.PaymentGatewayConfig.gatewayName,
 		table.PaymentGatewayConfig.isEnabled,
@@ -25,12 +24,18 @@
 	languageKeyPrefix="PAYMENT_GATEWAY"
 	addUpdateWithPopup="false"
 	aaSorting="[[ 1, 'desc' ]]"	
-	hidddenColumnsIndex="0"
+	hidddenColumnsIndex="1"
 	deleteCMD = "deletedependentcheck"
 	entityClass="<%=PaymentGatewayConfig.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	queryId="paymentgatewayconfig.list"
 	addVisible="true"
+	updateMvcPath="/gatewayconfig/gatewayconfig_form.jsp"
 	addMvcPath="/gatewayconfig/gatewayconfig_form.jsp"
+	linkColumnIndex="2"
+	deleteKeyColumnIndex="1"
+	deleteVisible="true"
 	showUpdateLink = "true">
 	<searchColumnValues columnName="table.PaymentGatewayConfig.isEnabled">
 		=All,1=Yes,0=No
@@ -59,11 +64,3 @@
 	</deleteParameters>
 </alepo-datatable:datatable>
 </div>
-<style>
-#obatchpaymentgateway-search select{
-	width: 100px;
-}
-#obatchpaymentgateway-search input[type=text]{
-	width: 170px;
-}
-</style>
