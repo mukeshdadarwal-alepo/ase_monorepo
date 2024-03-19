@@ -69,6 +69,7 @@
 							parent.callSearch();	
 			            }
 						$('.actions').html(actionHTML);
+						parent.$('input[name="check"]').prop('checked', false);
 						$('#cancel-button').click();										
 					}
 					else
