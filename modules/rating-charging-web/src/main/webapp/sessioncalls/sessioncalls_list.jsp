@@ -9,33 +9,23 @@
 	if( request.getParameter("userId")!=null &&  !request.getParameter("userId").equals("")){
 		userId = request.getParameter("userId");		
 	}
-
-	if(!isFromCust360){
-		searchColumns = "table.a.subscriberId,table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime";
-	}else{
-		searchColumns = "table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime";
-	}
     
     String sessionListDays="10";
     if(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "")!=null && !StringUtils.isEmpty(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", ""))){
         sessionListDays=ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "");
     }
+	String dateRestrictionString = "table.a.StartTime:"+sessionListDays;
 %>
 <script type="text/javascript">
 
 $(document).ready(function() {
-
-	if(document.getElementsByName("table.a.subscriberId")[0] != undefined){
+	if(document.getElementsByName("table.a.subscriberId")[0] !== undefined){
 		if(<%=isFromCust360%>)
 		{
-			document.getElementsByName("table.a.subscriberId")[0].setAttribute('readonly', true);
-		}
-		else
-		{
-			document.getElementsByName("table.a.subscriberId")[0].setAttribute('readonly', false);
+			document.getElementsByName("table.a.subscriberId")[0].setAttribute('value', '<%=userId%>');
 		}
 	}
-	if(document.getElementsByName("table.users.userId")[0] != undefined){
+	if(document.getElementsByName("table.users.userId")[0] !== undefined){
 		if(<%=isFromCust360%>)
 		{
 			document.getElementsByName("table.users.userId")[0].setAttribute('readonly', true);
@@ -59,7 +49,6 @@ $(document).ready(function() {
 			tr.addClass('shown');
 		}
 	});
-	
 });
 
 	function fnFormatSessionDetails(row)
@@ -205,13 +194,13 @@ $(document).ready(function() {
 		table.a.ALEPOEDRID,
 		table.a.PARENTSESSIONID,
 		null"
-	searchColumns="<%=searchColumns %>"
+	searchColumns="table.a.subscriberId,table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	queryId="EDR.DETAILSLIST"
 	usePostMethod="true"	
 	languageKeyPrefix="SESSIONCALLS"
 	defaultDate="0"
-	dateRangeRestriction="table.a.StartTime:<%=sessionListDays%>"
+	dateRangeRestriction="<%=dateRestrictionString%>"
 	addVisible="false"
 	hidddenColumnsIndex="7,8,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"
 	sortedColumnIndex="4,5,8,10,"
