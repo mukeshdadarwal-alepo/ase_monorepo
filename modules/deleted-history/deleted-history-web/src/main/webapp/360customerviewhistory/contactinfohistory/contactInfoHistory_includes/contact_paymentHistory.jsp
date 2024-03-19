@@ -23,103 +23,97 @@
 <div id="paymentdetails<%=updatePage%>">
 <fieldset>
 	<legend><liferay-ui:message key="PAYMENT_DETAILS"/></legend>
-	<form id="paymentdetails-fm<%=updatePage%>" name="<portlet:namespace/>fm" method="POST">
-		<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=usersHistoryObject.getUserIndex()%>" />
-		<table class="taglib-search-iterator" width="100%">
-			<tr>
-				<td width="50%">
-					<table id="bankInfoContainer">
-						<tr>
-							<td><liferay-ui:message key="BANK_NAME"/></td>
-							<td><input type="text" name="<portlet:namespace/>bankName" value="<%= userDetailsHistoryObject.getBankName() %>"    /></td>
-						</tr>
-						
-						<tr>
-							<td><liferay-ui:message key="BANK_ACCOUNT_NAME"/></td>
-							<td><input type="text" name="<portlet:namespace/>bankAccountName" value="<%= userDetailsHistoryObject.getBankAccountName()%>"    /></td>
-						</tr>
-						<tr>
-							<td><liferay-ui:message key="BANK_ADDRESS"/></td>
-							<td><textarea style="width: 30px; height: 30px;" name="<portlet:namespace/>bankAddress" ><%= userDetailsHistoryObject.getBankAddress()%></textarea></td>
-						</tr>					
-						<tr>
-							<td><liferay-ui:message key="CREDIT_CARD_NUMBER"/> </td>
-							<td><input type="text" name="<portlet:namespace/>creditCardNumber" id="creditcardnumber" size="30" maxlength="16" class="number" onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_CREDITCARD_NUMBER"/></font>')"/></td>
-						</tr>
-							<tr>
-							<%  
-								String expiryDate="";
+	<div class="card">
+    <form id="paymentdetails-fm<%=updatePage%>" name="<portlet:namespace/>fm" method="POST">
+        <input type="hidden" name="<portlet:namespace/>userIndex" value="<%=usersHistoryObject.getUserIndex()%>" />
+        <div class="row px-4 taglib-search-iterator">
+            <div class="col-md-6 pb-2">
+                <div class="row">
+                    <div class="row px-4" id="bankInfoContainer">
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="BANK_NAME"/></div>
+                            <div class="row"><input type="text" name="<portlet:namespace/>bankName" value="<%= userDetailsHistoryObject.getBankName() %>" /></div>
+                        </div>
+                        
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="BANK_ACCOUNT_NAME"/></div>
+                            <div class="row"><input type="text" name="<portlet:namespace/>bankAccountName" value="<%= userDetailsHistoryObject.getBankAccountName()%>" /></div>
+                        </div>
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="BANK_ADDRESS"/></div>
+                            <div class="row"><textarea name="<portlet:namespace/>bankAddress" ><%= userDetailsHistoryObject.getBankAddress()%></textarea></div>
+                        </div>                    
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="CREDIT_CARD_NUMBER"/> </div>
+                            <div class="row"><input type="text" name="<portlet:namespace/>creditCardNumber" id="creditcardnumber" maxlength="16" class="number" onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TT_CREDITCARD_NUMBER"/></font>')"/></div>
+                        </div>
+                        <div class="col-md-6 pb-2">    
+                        	<%
+                        		String expiryDate="";
 								Integer creditExpiration = userDetailsHistoryObject.getCreditExpiration();
 							
-								if(creditExpiration!=null && creditExpiration!=0){
+								if(creditExpiration!=null && creditExpiration!=0)
+								{
 									String ccExpire=String.valueOf(userDetailsHistoryObject.getCreditExpiration());
 									String month=ccExpire.substring(4);
 									String year=ccExpire.substring(0,4);
 									expiryDate=month+"/"+year;
 								}
-								
-							%>				
-							<td><liferay-ui:message key="CREDIT_EXPIRATION"/> </td>
-							<td>
-								<input <%=readOnlyAttr%> type="text" name="creditExpiration_ui"    id="creditExpiration_ui" value="<%= expiryDate %>" class="number" maxlength = "7"   onblur="setCreditExpiration();"/><br/><label> (Format : MM/YYYY)</label>
-								<input type="hidden" name="<portlet:namespace/>creditExpiration"  id="creditExpiration" value="<%= userDetailsHistoryObject.getCreditExpiration() %>"/>
-							</td>	
-						</tr>
-							<tr>
-							<td><liferay-ui:message key="CREDIT_HOLDER_NAME"/></td>
-							<td><input <%=readOnlyAttr%> type="text" name="<portlet:namespace/>creditHolderName" value="<%= userDetailsHistoryObject.getCreditHolderName()%>" size="30" maxlength="75"  /></td>
-						</tr>
-							<tr>
-							<td><liferay-ui:message key="CREDIT_HOLDER_COUNTRY" /></td>
-							<td><input <%=readOnlyAttr%> type="text"  
-								value="<%=userDetailsHistoryObject.getCreditHolderCountry()%>" />
-							</td>
-					</table>
-				</td>
-				<td width="50%">
-					<table id="bankInfoContainer1">
-						
-						<tr>
-							<td><liferay-ui:message key="BANK_ACCOUNT_NUMBER"/></td>
-							<td><input type="text" name="<portlet:namespace/>bankAccountNumber"   value="<%=userDetailsHistoryObject.getBankAccountNumber() %>"   class="number"  /></td>
-						</tr>
-						<tr><td><liferay-ui:message key="TRANSFER_CURRENCY_TYPE"/></td>
-							<td><input type="text" name="<portlet:namespace/>transferCurrencyType" value="<%= userDetailsHistoryObject.getTransferCurrencyType() %>"    /></td>
-						</tr>
-						<tr>
-							<td><liferay-ui:message key="COMMENTS"/></td>
-							<td><textarea style="width: 30px; height: 30px;" name="<portlet:namespace/>comments"  ><%= userDetailsHistoryObject.getComments() %></textarea></td>
-						</tr>
-						
-						
-					</table>
-					<table id="CCInfoContainer1">
-						<tr>
-							<td><liferay-ui:message key="CREDIT_HOLDER_CITY"/></td>
-							<td><input <%=readOnlyAttr%> type="text" name="<portlet:namespace/>creditHolderCity" value="<%= userDetailsHistoryObject.getCreditHolderCity() %>" size="30" maxlength="75"  /></td>
-						</tr>
-						<tr>
-							<td><liferay-ui:message key="CREDIT_HOLDER_CITY_ZIP"/> </td>
-							<td><input <%=readOnlyAttr%> type="text" name="<portlet:namespace/>creditHolderCityZip" value="<%= userDetailsHistoryObject.getCreditHolderCityZip()%>" size="30" maxlength="75"  /></td>
-						</tr>
-						<tr>
-							<td><liferay-ui:message key="CREDIT_HOLDER_ADDRESS"/></td>
-							<td><textarea <%=readOnlyAttr%> style="width: 30px; height: 30px;" name="<portlet:namespace/>creditHolderAddress" maxlength="75" > <%= userDetailsHistoryObject.getCreditHolderAddress()%></textarea></td>
-						</tr>
-							</tr>
-							<tr>
-							<td><liferay-ui:message key="CREDIT_HOLDER_STATE" /></td>
-							<td>
-								<input <%=readOnlyAttr%> type="text"  
-								value="<%=userDetailsHistoryObject.getCreditHolderState()%>" />
-							</td>
-						</tr>		
-					</table>
-				</td>
-				
-				</tr>
-	</table>
-	</form>
+							%>          
+                            <div class="row"><liferay-ui:message key="CREDIT_EXPIRATION"/> </div>
+                            <div class="row">
+                                <input <%=readOnlyAttr%> type="text" name="creditExpiration_ui" id="creditExpiration_ui" value="<%= expiryDate %>" class="number" maxlength = "7" onblur="setCreditExpiration();"/><br/><label> (Format : MM/YYYY)</label>
+                                <input type="hidden" name="<portlet:namespace/>creditExpiration" id="creditExpiration" value="<%= userDetailsHistoryObject.getCreditExpiration() %>"/>
+                            </div>  
+                        </div>
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="CREDIT_HOLDER_NAME"/></div>
+                            <div class="row"><input <%=readOnlyAttr%> type="text" name="<portlet:namespace/>creditHolderName" value="<%= userDetailsHistoryObject.getCreditHolderName()%>" size="30" maxlength="75" /></div>
+                        </div>
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="CREDIT_HOLDER_COUNTRY" /></div>
+                            <div class="row"><input <%=readOnlyAttr%> type="text" value="<%=userDetailsHistoryObject.getCreditHolderCountry()%>" /></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="row px-4" id="bankInfoContainer1">
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="BANK_ACCOUNT_NUMBER"/></div>
+                            <div class="row"><input type="text" name="<portlet:namespace/>bankAccountNumber" value="<%=userDetailsHistoryObject.getBankAccountNumber() %>" class="number" /></div>
+                        </div>
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="TRANSFER_CURRENCY_TYPE"/></div>
+                            <div class="row"><input type="text" name="<portlet:namespace/>transferCurrencyType" value="<%= userDetailsHistoryObject.getTransferCurrencyType() %>" /></div>
+                        </div>
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="COMMENTS"/></div>
+                            <div class="row"><textarea name="<portlet:namespace/>comments" ><%= userDetailsHistoryObject.getComments() %></textarea></div>
+                        </div>
+                    </div>
+                    <div class="row px-4" id="CCInfoContainer1">
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="CREDIT_HOLDER_CITY"/></div>
+                            <div class="row"><input <%=readOnlyAttr%> type="text" name="<portlet:namespace/>creditHolderCity" value="<%= userDetailsHistoryObject.getCreditHolderCity() %>" size="30" maxlength="75" /></div>
+                        </div>
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="CREDIT_HOLDER_CITY_ZIP"/> </div>
+                            <div class="row"><input <%=readOnlyAttr%> type="text" name="<portlet:namespace/>creditHolderCityZip" value="<%= userDetailsHistoryObject.getCreditHolderCityZip()%>" size="30" maxlength="75" /></div>
+                        </div>
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="CREDIT_HOLDER_ADDRESS"/></div>
+                            <div class="row"><textarea <%=readOnlyAttr%> name="<portlet:namespace/>creditHolderAddress" maxlength="75" ><%= userDetailsHistoryObject.getCreditHolderAddress()%></textarea></div>
+                        </div>
+                        <div class="col-md-6 pb-2">
+                            <div class="row"><liferay-ui:message key="CREDIT_HOLDER_STATE" /></div>
+                            <div class="row"><input <%=readOnlyAttr%> type="text" value="<%=userDetailsHistoryObject.getCreditHolderState()%>" /></div>
+                        </div>      
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
 </fieldset>
 </div>
 

@@ -2,9 +2,12 @@
 <!DOCTYPE service-builder PUBLIC "-//Liferay//DTD Service Builder 7.4.0//EN" "http://www.liferay.com/dtd/liferay-service-builder_7_4_0.dtd">
 
 <service-builder dependency-injector="ds" package-path="com.alepo.se.crm.archive">
+	<!-- Namespace Configuration -->
 	<namespace>deletedhistory</namespace>
+
+	<!-- SubscriberDetailHistory -->
 	<entity name="SubscriberDetailHistory" table="userdetailshistory" local-service="true" cache-enabled="false">
-		<column name="historyDate" type="Date" db-name="HistoryDate"/>
+		<column name="historyDate" type="Date" db-name="HistoryDate" />
 		<column name="userIndex" type="long" db-name="UserIndex" primary="true" />
 		<column name="firstName" type="String" db-name="Firstname" />
 		<column name="middleName" type="String" db-name="MiddleName" />
@@ -26,6 +29,7 @@
 		<column name="taxType" type="int" db-name="TaxType" />
 		<column name="creditCardType" type="int" db-name="CreditCardType" />
 		<column name="creditCardNumber" type="String" db-name="CreditCardNumber" />
+		<column name="ccEncryptionMethod" type="String" db-name="CCEncryptionMethod" />
 		<column name="creditExpiration" type="int" db-name="CreditExpiration" />
 		<column name="creditHolderName" type="String" db-name="CreditHolderName" />
 		<column name="creditHolderAddress" type="String" db-name="CreditHolderAddress" />
@@ -78,8 +82,9 @@
 		<column name="transferCurrencyType" type="String" db-name="TransferCurrencyType" />
 		<column name="newPlanIndex" type="int" db-name="NewPlanIndex" />
 		<column name="language" type="String" db-name="Language" />
-		<column name="preferredCurrency" type="String" db-name="PreferredCurrency" />
+		<column name="preferredCurrency" type="String" db-name="PreferredCurrency" />		
 		<column name="userCategory" type="String" db-name="UserCategory" />
+		<column name="userSubCategory" type="String" db-name="UserSubCategory" />
 		<column name="userIdentificationNo" type="String" db-name="UserIdentificationNo" />
 		<column name="mobile" type="String" db-name="Mobile" />
 		<column name="securityQuestion" type="String" db-name="SecurityQuestion" />
@@ -90,11 +95,13 @@
 		<column name="userFieldsUpdateFor" type="String" db-name="UserFieldsUpdateFor" />
 		<column name="lastselfcarelogin" type="Date" db-name="lastselfcarelogin" />
 		<column name="paymentResponsible" type="int" db-name="paymentResponsible" />
+		<column name="lastRenewalDate" type="Date" db-name="LastRenewalDate" />
 		<column name="customDate1" type="Date" db-name="customDate1" />
 		<column name="customDate2" type="Date" db-name="customDate2" />
 		<column name="customDate3" type="Date" db-name="customDate3" />
 		<column name="customDate4" type="Date" db-name="customDate4" />
 		<column name="customDate5" type="Date" db-name="customDate5" />
+		<column name="invoicePreference" type="int" db-name="invoicePreference" />
 		<column name="shippingaddress1" type="String" db-name="ShippingAddress1" />
 		<column name="shippingaddress2" type="String" db-name="ShippingAddress2" />
 		<column name="shippingcity" type="String" db-name="ShippingCity" />
@@ -102,19 +109,19 @@
 		<column name="shippingcountry" type="String" db-name="ShippingCountry" />
 		<column name="shippingzip" type="String" db-name="ShippingZip" />
 		<column name="tags" type="String" db-name="tags" />
-		<column name="userSubCategory" type="String" db-name="UserSubCategory"></column>
-		<column name="lastRenewalDate" type="Date" db-name="LastRenewalDate" />
-		<column name="invoicePreference" type="int" db-name="invoicePreference" />
 	</entity>
 
+	<!-- SubscriberHistory -->
 	<entity name="SubscriberHistory" table="usershistory" local-service="true" cache-enabled="false">
 		<column name="historyDate" type="Date" db-name="HistoryDate" />
 		<column name="userIndex" type="long" db-name="UserIndex" primary="true" />
 		<column name="userId" type="String" db-name="UserId" />
 		<column name="password" type="String" db-name="Password" />
 		<column name="startDate" type="Date" db-name="StartDate" />
+		<column name="expiryDate" type="Date" db-name="ExpiryDate" />
 		<column name="suspendDate" type="Date" db-name="SuspendDate" />
 		<column name="userActive" type="boolean" db-name="UserActive" />
+		<column name="referralDiscountProcessed" type="int" db-name="ReferralDiscountProcessed" />
 		<column name="billingPolicyIndex" type="int" db-name="BillingPolicyIndex" />
 		<column name="userPaymentBalance" type="float" db-name="UserPaymentBalance" />
 		<column name="lockout" type="boolean" db-name="Lockout" />
@@ -123,17 +130,16 @@
 		<column name="gracePeriodExpiration" type="Date" db-name="GracePeriodExpiration" />
 		<column name="gracePeriodDays" type="int" db-name="GracePeriodDays" />
 		<column name="referralCount" type="Integer" db-name="ReferralCount" />
-		<column name="referredByUserIndex" type="Integer" db-name="ReferredByUserIndex" />
+		<column name="referredByUserIndex" type="Integer" db-name="ReferredByUserIndex" />		
 		<column name="billingCycle" type="int" db-name="BillingCycle" />
-		<column name="planIndex" type="int" db-name="PlanIndex" />
+		<column name="planIndex" type="int" db-name="PlanIndex" />	
 		<column name="depositPaid" type="int" db-name="DepositPaid" />
 		<column name="oldPlanIndex" type="int" db-name="OldPlanIndex" />
 		<column name="passwordEncryptionMethod" type="int" db-name="PasswordEncryptionMethod" />
 		<column name="usertokens" type="String" db-name="Usertokens" />
 		<column name="enableSelfCare" type="boolean" db-name="enableSelfCare" />
 		<column name="forceChangePassword" type="boolean" db-name="forceChangePassword" />
-		<column name="itemizedBill" type="boolean" db-name="itemizedBill" />
-		<column name="suspensionEndDate" type="Date" db-name="SuspensionEndDate" />
+		<column name="suspensionEndDate" type="Date" db-name="SuspensionEndDate" />	
 		<column name="hotLineStatus" type="int" db-name="HotLineStatus" />
 		<column name="barringStatus" type="int" db-name="BarringStatus" />
 		<column name="balanceTriggerThresholdsDn" type="String"	db-name="BalanceTriggerThresholdsDn" />
@@ -142,11 +148,6 @@
 		<column name="customField3" type="String" db-name="CustomField3" />
 		<column name="customField4" type="String" db-name="CustomField4" />
 		<column name="customField5" type="String" db-name="CustomField5" />
-		<column name="customField6" type="String" db-name="CustomField6" />
-		<column name="customField7" type="String" db-name="CustomField7" />
-		<column name="customField8" type="String" db-name="CustomField8" />
-		<column name="customField9" type="String" db-name="CustomField9" />
-		<column name="customField10" type="String" db-name="CustomField10" />
 		<column name="customNumField1" type="int" db-name="CustomNumField1" />
 		<column name="customNumField2" type="int" db-name="CustomNumField2" />
 		<column name="customNumField3" type="int" db-name="CustomNumField3" />
@@ -155,6 +156,11 @@
 		<column name="lastModify" type="Date" db-name="LastModify" />
 		<column name="lastLoginTime" type="Date" db-name="LastLoginTime" />
 		<column name="firstLogon" type="Date" db-name="FirstLogon" />
+		<column name="customField6" type="String" db-name="CustomField6" />
+		<column name="customField7" type="String" db-name="CustomField7" />
+		<column name="customField8" type="String" db-name="CustomField8" />
+		<column name="customField9" type="String" db-name="CustomField9" />
+		<column name="customField10" type="String" db-name="CustomField10" />
 		<column name="customDate1" type="Date" db-name="CustomDate1" />
 		<column name="customDate2" type="Date" db-name="CustomDate2" />
 		<column name="ratingTokens" type="String" db-name="RatingTokens" />
@@ -164,47 +170,46 @@
 		<column name="firstActivationDate" type="Date" db-name="FirstActivationDate" />	
 		<column name="location" type="String" db-name="Location" />
 		<column name="prorateCoefficient" type="Double" db-name="ProrateCoefficient" />
-		<column name="maxDebt" type="long" db-name="MaxDebt"/>
 		<column name="paymentType" type="int" db-name="PaymentType" />
+		<column name="maxDebt" type="long" db-name="MaxDebt"/>
 		<column name="lockOutReason" type="String" db-name="LockOutReason" />
 		<column name="contractIndex" type="long" db-name="ContractIndex" />
 		<column name="purchaseContractDate" type="Date" db-name="PurchaseContractDate" />
+		<column name="dunningActionStatus" type="long" db-name="DunningActionStatus" />
 		<column name="pin" type="String" db-name="pin" />
 		<column name="deviceToken" type="String" db-name="deviceToken" />
 		<column name="pushNotificationToken" type="String" db-name="PushNotificationToken" />
-		<column name="mauticId" type="Long" db-name="MauticId" />
+		<column name="itemizedBill" type="boolean" db-name="itemizedBill" />
+		<column name="mauticId" type="long" db-name="MauticId" />
 		<column name="referralBonusNotification" type="int" db-name="ReferralBonusNotification" />
-		<column name="AutoTopup" type="int" db-name="AutoTopup" />
 		<column name="AutoTopAssociatedServiceOption" type="String" db-name="AutoTopAssociatedServiceOption" />
+		<column name="AutoTopup" type="int" db-name="AutoTopup" />
 		<column name="frequencyPeriod" type="int" db-name="FrequencyPeriod" />
 		<column name="frequency" type="int" db-name="Frequency" />
 		<column name="nextUpcomingTopupDate" type="Date" db-name="NextUpcomingTopupDate" />
-		<column name="isAffiliate" type="boolean" db-name="isAffiliate"></column>
-		<column name="expiryDate" type="Date" db-name="ExpiryDate" />
-		<column name="referralDiscountProcessed" type="int" db-name="ReferralDiscountProcessed" />
-		<column name="customDate1" type="Date" db-name="CustomDate1" />
-		<column name="customDate2" type="Date" db-name="CustomDate2" />
+		<column name="isAffiliate" type="boolean" db-name="isAffiliate" />
 	</entity>
 	
-	<entity name="BankInstancesHistory" table="bankinstanceshistory"
-		local-service="true" cache-enabled="false">
-		<column name="historyDate" type="Date" db-name="HistoryDate" />
-		<column name="bankInstanceIndex" type="long" primary="true" />
-		<column name="subscriptionIndex" type="long" />
+	<!-- BankInstancesHistory -->
+	<entity name="BankInstancesHistory" table="bankinstanceshistory" local-service="true" cache-enabled="false">
+		<column name="bankInstanceIndex" type="long" db-name="BankInstanceIndex" primary="true" />
+		<column name="subscriptionIndex" type="long" db-name="SubscriptionIndex" />
 		<column name="bankTypeIndex" type="long" db-name="BankTypeIndex" />
-		<column name="crmSystemId" type="String" />
-		<column name="balance" type="Double" />
-		<column name="reservedUnits" type="Double" />
-		<column name="validityDate" type="Date" />
-		<column name="associatedServices" type="String" db-name="AssociatedServices" />
-		<column name="accumulatedUsage" type="Double" />
-		<column name="creditLimit" type="Double" db-name="CreditLimit" />
-		<column name="isUnlimitedBank" type="int" />
+		<column name="crmSystemId" type="String" db-name="CrmSystemId" />
+		<column name="balance" type="Double" db-name="Balance" />
 		<column name="startDate" type="Date" db-name="StartDate" />
+		<column name="validityDate" type="Date" db-name="ValidityDate" />
+		<column name="accumulatedUsage" type="Double" db-name="AccumulatedUsage" />
+		<column name="creditLimit" type="Double" db-name="CreditLimit" />
 		<column name="creditLine" type="Double" db-name="CreditLine" />
+		<column name="associatedServices" type="String" db-name="AssociatedServices" />
+		<column name="isUnlimitedBank" type="int" db-name="IsUnlimitedBank" />
+		<column name="reservedUnits" type="Double" db-name="ReservedUnits" />
 		<column name="subscriptionIdentifierIndex" type="long" db-name="SubscriptionIdentifierIndex"/>
-		<column name="features" type="String" db-name="features" />
+		<column name="features" type="String" db-name="Features" />
 		<column name="previousBalance" type="float" db-name="PreviousBalance" />
 		<column name="recurringBalance" type="float" db-name="RecurringBalance" />
+		<column name="historyDate" type="Date" db-name="HistoryDate" />
 	</entity>
+
 </service-builder>

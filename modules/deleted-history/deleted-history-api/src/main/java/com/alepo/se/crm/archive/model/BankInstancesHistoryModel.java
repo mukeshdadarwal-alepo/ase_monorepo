@@ -57,20 +57,6 @@ public interface BankInstancesHistoryModel
 	public void setPrimaryKey(long primaryKey);
 
 	/**
-	 * Returns the history date of this bank instances history.
-	 *
-	 * @return the history date of this bank instances history
-	 */
-	public Date getHistoryDate();
-
-	/**
-	 * Sets the history date of this bank instances history.
-	 *
-	 * @param historyDate the history date of this bank instances history
-	 */
-	public void setHistoryDate(Date historyDate);
-
-	/**
 	 * Returns the bank instance index of this bank instances history.
 	 *
 	 * @return the bank instance index of this bank instances history
@@ -142,18 +128,18 @@ public interface BankInstancesHistoryModel
 	public void setBalance(Double balance);
 
 	/**
-	 * Returns the reserved units of this bank instances history.
+	 * Returns the start date of this bank instances history.
 	 *
-	 * @return the reserved units of this bank instances history
+	 * @return the start date of this bank instances history
 	 */
-	public Double getReservedUnits();
+	public Date getStartDate();
 
 	/**
-	 * Sets the reserved units of this bank instances history.
+	 * Sets the start date of this bank instances history.
 	 *
-	 * @param reservedUnits the reserved units of this bank instances history
+	 * @param startDate the start date of this bank instances history
 	 */
-	public void setReservedUnits(Double reservedUnits);
+	public void setStartDate(Date startDate);
 
 	/**
 	 * Returns the validity date of this bank instances history.
@@ -168,21 +154,6 @@ public interface BankInstancesHistoryModel
 	 * @param validityDate the validity date of this bank instances history
 	 */
 	public void setValidityDate(Date validityDate);
-
-	/**
-	 * Returns the associated services of this bank instances history.
-	 *
-	 * @return the associated services of this bank instances history
-	 */
-	@AutoEscape
-	public String getAssociatedServices();
-
-	/**
-	 * Sets the associated services of this bank instances history.
-	 *
-	 * @param associatedServices the associated services of this bank instances history
-	 */
-	public void setAssociatedServices(String associatedServices);
 
 	/**
 	 * Returns the accumulated usage of this bank instances history.
@@ -213,6 +184,35 @@ public interface BankInstancesHistoryModel
 	public void setCreditLimit(Double creditLimit);
 
 	/**
+	 * Returns the credit line of this bank instances history.
+	 *
+	 * @return the credit line of this bank instances history
+	 */
+	public Double getCreditLine();
+
+	/**
+	 * Sets the credit line of this bank instances history.
+	 *
+	 * @param creditLine the credit line of this bank instances history
+	 */
+	public void setCreditLine(Double creditLine);
+
+	/**
+	 * Returns the associated services of this bank instances history.
+	 *
+	 * @return the associated services of this bank instances history
+	 */
+	@AutoEscape
+	public String getAssociatedServices();
+
+	/**
+	 * Sets the associated services of this bank instances history.
+	 *
+	 * @param associatedServices the associated services of this bank instances history
+	 */
+	public void setAssociatedServices(String associatedServices);
+
+	/**
 	 * Returns the is unlimited bank of this bank instances history.
 	 *
 	 * @return the is unlimited bank of this bank instances history
@@ -225,5 +225,91 @@ public interface BankInstancesHistoryModel
 	 * @param isUnlimitedBank the is unlimited bank of this bank instances history
 	 */
 	public void setIsUnlimitedBank(int isUnlimitedBank);
+
+	/**
+	 * Returns the reserved units of this bank instances history.
+	 *
+	 * @return the reserved units of this bank instances history
+	 */
+	public Double getReservedUnits();
+
+	/**
+	 * Sets the reserved units of this bank instances history.
+	 *
+	 * @param reservedUnits the reserved units of this bank instances history
+	 */
+	public void setReservedUnits(Double reservedUnits);
+
+	/**
+	 * Returns the subscription identifier index of this bank instances history.
+	 *
+	 * @return the subscription identifier index of this bank instances history
+	 */
+	public long getSubscriptionIdentifierIndex();
+
+	/**
+	 * Sets the subscription identifier index of this bank instances history.
+	 *
+	 * @param subscriptionIdentifierIndex the subscription identifier index of this bank instances history
+	 */
+	public void setSubscriptionIdentifierIndex(
+		long subscriptionIdentifierIndex);
+
+	/**
+	 * Returns the features of this bank instances history.
+	 *
+	 * @return the features of this bank instances history
+	 */
+	@AutoEscape
+	public String getFeatures();
+
+	/**
+	 * Sets the features of this bank instances history.
+	 *
+	 * @param features the features of this bank instances history
+	 */
+	public void setFeatures(String features);
+
+	/**
+	 * Returns the previous balance of this bank instances history.
+	 *
+	 * @return the previous balance of this bank instances history
+	 */
+	public float getPreviousBalance();
+
+	/**
+	 * Sets the previous balance of this bank instances history.
+	 *
+	 * @param previousBalance the previous balance of this bank instances history
+	 */
+	public void setPreviousBalance(float previousBalance);
+
+	/**
+	 * Returns the recurring balance of this bank instances history.
+	 *
+	 * @return the recurring balance of this bank instances history
+	 */
+	public float getRecurringBalance();
+
+	/**
+	 * Sets the recurring balance of this bank instances history.
+	 *
+	 * @param recurringBalance the recurring balance of this bank instances history
+	 */
+	public void setRecurringBalance(float recurringBalance);
+
+	/**
+	 * Returns the history date of this bank instances history.
+	 *
+	 * @return the history date of this bank instances history
+	 */
+	public Date getHistoryDate();
+
+	/**
+	 * Sets the history date of this bank instances history.
+	 *
+	 * @param historyDate the history date of this bank instances history
+	 */
+	public void setHistoryDate(Date historyDate);
 
 }

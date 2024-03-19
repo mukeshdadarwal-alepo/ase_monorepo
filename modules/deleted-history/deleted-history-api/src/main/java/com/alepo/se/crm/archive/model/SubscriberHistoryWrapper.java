@@ -47,8 +47,11 @@ public class SubscriberHistoryWrapper
 		attributes.put("userId", getUserId());
 		attributes.put("password", getPassword());
 		attributes.put("startDate", getStartDate());
+		attributes.put("expiryDate", getExpiryDate());
 		attributes.put("suspendDate", getSuspendDate());
 		attributes.put("userActive", isUserActive());
+		attributes.put(
+			"referralDiscountProcessed", getReferralDiscountProcessed());
 		attributes.put("billingPolicyIndex", getBillingPolicyIndex());
 		attributes.put("userPaymentBalance", getUserPaymentBalance());
 		attributes.put("lockout", isLockout());
@@ -67,7 +70,6 @@ public class SubscriberHistoryWrapper
 		attributes.put("usertokens", getUsertokens());
 		attributes.put("enableSelfCare", isEnableSelfCare());
 		attributes.put("forceChangePassword", isForceChangePassword());
-		attributes.put("itemizedBill", isItemizedBill());
 		attributes.put("suspensionEndDate", getSuspensionEndDate());
 		attributes.put("hotLineStatus", getHotLineStatus());
 		attributes.put("barringStatus", getBarringStatus());
@@ -78,11 +80,6 @@ public class SubscriberHistoryWrapper
 		attributes.put("customField3", getCustomField3());
 		attributes.put("customField4", getCustomField4());
 		attributes.put("customField5", getCustomField5());
-		attributes.put("customField6", getCustomField6());
-		attributes.put("customField7", getCustomField7());
-		attributes.put("customField8", getCustomField8());
-		attributes.put("customField9", getCustomField9());
-		attributes.put("customField10", getCustomField10());
 		attributes.put("customNumField1", getCustomNumField1());
 		attributes.put("customNumField2", getCustomNumField2());
 		attributes.put("customNumField3", getCustomNumField3());
@@ -91,6 +88,11 @@ public class SubscriberHistoryWrapper
 		attributes.put("lastModify", getLastModify());
 		attributes.put("lastLoginTime", getLastLoginTime());
 		attributes.put("firstLogon", getFirstLogon());
+		attributes.put("customField6", getCustomField6());
+		attributes.put("customField7", getCustomField7());
+		attributes.put("customField8", getCustomField8());
+		attributes.put("customField9", getCustomField9());
+		attributes.put("customField10", getCustomField10());
 		attributes.put("customDate1", getCustomDate1());
 		attributes.put("customDate2", getCustomDate2());
 		attributes.put("ratingTokens", getRatingTokens());
@@ -100,21 +102,23 @@ public class SubscriberHistoryWrapper
 		attributes.put("firstActivationDate", getFirstActivationDate());
 		attributes.put("location", getLocation());
 		attributes.put("prorateCoefficient", getProrateCoefficient());
-		attributes.put("maxDebt", getMaxDebt());
 		attributes.put("paymentType", getPaymentType());
+		attributes.put("maxDebt", getMaxDebt());
 		attributes.put("lockOutReason", getLockOutReason());
 		attributes.put("contractIndex", getContractIndex());
 		attributes.put("purchaseContractDate", getPurchaseContractDate());
+		attributes.put("dunningActionStatus", getDunningActionStatus());
 		attributes.put("pin", getPin());
 		attributes.put("deviceToken", getDeviceToken());
 		attributes.put("pushNotificationToken", getPushNotificationToken());
+		attributes.put("itemizedBill", isItemizedBill());
 		attributes.put("mauticId", getMauticId());
 		attributes.put(
 			"referralBonusNotification", getReferralBonusNotification());
-		attributes.put("AutoTopup", getAutoTopup());
 		attributes.put(
 			"AutoTopAssociatedServiceOption",
 			getAutoTopAssociatedServiceOption());
+		attributes.put("AutoTopup", getAutoTopup());
 		attributes.put("frequencyPeriod", getFrequencyPeriod());
 		attributes.put("frequency", getFrequency());
 		attributes.put("nextUpcomingTopupDate", getNextUpcomingTopupDate());
@@ -155,6 +159,12 @@ public class SubscriberHistoryWrapper
 			setStartDate(startDate);
 		}
 
+		Date expiryDate = (Date)attributes.get("expiryDate");
+
+		if (expiryDate != null) {
+			setExpiryDate(expiryDate);
+		}
+
 		Date suspendDate = (Date)attributes.get("suspendDate");
 
 		if (suspendDate != null) {
@@ -165,6 +175,13 @@ public class SubscriberHistoryWrapper
 
 		if (userActive != null) {
 			setUserActive(userActive);
+		}
+
+		Integer referralDiscountProcessed = (Integer)attributes.get(
+			"referralDiscountProcessed");
+
+		if (referralDiscountProcessed != null) {
+			setReferralDiscountProcessed(referralDiscountProcessed);
 		}
 
 		Integer billingPolicyIndex = (Integer)attributes.get(
@@ -274,12 +291,6 @@ public class SubscriberHistoryWrapper
 			setForceChangePassword(forceChangePassword);
 		}
 
-		Boolean itemizedBill = (Boolean)attributes.get("itemizedBill");
-
-		if (itemizedBill != null) {
-			setItemizedBill(itemizedBill);
-		}
-
 		Date suspensionEndDate = (Date)attributes.get("suspensionEndDate");
 
 		if (suspensionEndDate != null) {
@@ -335,36 +346,6 @@ public class SubscriberHistoryWrapper
 			setCustomField5(customField5);
 		}
 
-		String customField6 = (String)attributes.get("customField6");
-
-		if (customField6 != null) {
-			setCustomField6(customField6);
-		}
-
-		String customField7 = (String)attributes.get("customField7");
-
-		if (customField7 != null) {
-			setCustomField7(customField7);
-		}
-
-		String customField8 = (String)attributes.get("customField8");
-
-		if (customField8 != null) {
-			setCustomField8(customField8);
-		}
-
-		String customField9 = (String)attributes.get("customField9");
-
-		if (customField9 != null) {
-			setCustomField9(customField9);
-		}
-
-		String customField10 = (String)attributes.get("customField10");
-
-		if (customField10 != null) {
-			setCustomField10(customField10);
-		}
-
 		Integer customNumField1 = (Integer)attributes.get("customNumField1");
 
 		if (customNumField1 != null) {
@@ -411,6 +392,36 @@ public class SubscriberHistoryWrapper
 
 		if (firstLogon != null) {
 			setFirstLogon(firstLogon);
+		}
+
+		String customField6 = (String)attributes.get("customField6");
+
+		if (customField6 != null) {
+			setCustomField6(customField6);
+		}
+
+		String customField7 = (String)attributes.get("customField7");
+
+		if (customField7 != null) {
+			setCustomField7(customField7);
+		}
+
+		String customField8 = (String)attributes.get("customField8");
+
+		if (customField8 != null) {
+			setCustomField8(customField8);
+		}
+
+		String customField9 = (String)attributes.get("customField9");
+
+		if (customField9 != null) {
+			setCustomField9(customField9);
+		}
+
+		String customField10 = (String)attributes.get("customField10");
+
+		if (customField10 != null) {
+			setCustomField10(customField10);
 		}
 
 		Date customDate1 = (Date)attributes.get("customDate1");
@@ -469,16 +480,16 @@ public class SubscriberHistoryWrapper
 			setProrateCoefficient(prorateCoefficient);
 		}
 
-		Long maxDebt = (Long)attributes.get("maxDebt");
-
-		if (maxDebt != null) {
-			setMaxDebt(maxDebt);
-		}
-
 		Integer paymentType = (Integer)attributes.get("paymentType");
 
 		if (paymentType != null) {
 			setPaymentType(paymentType);
+		}
+
+		Long maxDebt = (Long)attributes.get("maxDebt");
+
+		if (maxDebt != null) {
+			setMaxDebt(maxDebt);
 		}
 
 		String lockOutReason = (String)attributes.get("lockOutReason");
@@ -500,6 +511,12 @@ public class SubscriberHistoryWrapper
 			setPurchaseContractDate(purchaseContractDate);
 		}
 
+		Long dunningActionStatus = (Long)attributes.get("dunningActionStatus");
+
+		if (dunningActionStatus != null) {
+			setDunningActionStatus(dunningActionStatus);
+		}
+
 		String pin = (String)attributes.get("pin");
 
 		if (pin != null) {
@@ -519,6 +536,12 @@ public class SubscriberHistoryWrapper
 			setPushNotificationToken(pushNotificationToken);
 		}
 
+		Boolean itemizedBill = (Boolean)attributes.get("itemizedBill");
+
+		if (itemizedBill != null) {
+			setItemizedBill(itemizedBill);
+		}
+
 		Long mauticId = (Long)attributes.get("mauticId");
 
 		if (mauticId != null) {
@@ -532,17 +555,17 @@ public class SubscriberHistoryWrapper
 			setReferralBonusNotification(referralBonusNotification);
 		}
 
-		Integer AutoTopup = (Integer)attributes.get("AutoTopup");
-
-		if (AutoTopup != null) {
-			setAutoTopup(AutoTopup);
-		}
-
 		String AutoTopAssociatedServiceOption = (String)attributes.get(
 			"AutoTopAssociatedServiceOption");
 
 		if (AutoTopAssociatedServiceOption != null) {
 			setAutoTopAssociatedServiceOption(AutoTopAssociatedServiceOption);
+		}
+
+		Integer AutoTopup = (Integer)attributes.get("AutoTopup");
+
+		if (AutoTopup != null) {
+			setAutoTopup(AutoTopup);
 		}
 
 		Integer frequencyPeriod = (Integer)attributes.get("frequencyPeriod");
@@ -862,6 +885,16 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Returns the dunning action status of this subscriber history.
+	 *
+	 * @return the dunning action status of this subscriber history
+	 */
+	@Override
+	public long getDunningActionStatus() {
+		return model.getDunningActionStatus();
+	}
+
+	/**
 	 * Returns the enable self care of this subscriber history.
 	 *
 	 * @return the enable self care of this subscriber history
@@ -869,6 +902,16 @@ public class SubscriberHistoryWrapper
 	@Override
 	public boolean getEnableSelfCare() {
 		return model.getEnableSelfCare();
+	}
+
+	/**
+	 * Returns the expiry date of this subscriber history.
+	 *
+	 * @return the expiry date of this subscriber history
+	 */
+	@Override
+	public Date getExpiryDate() {
+		return model.getExpiryDate();
 	}
 
 	/**
@@ -1057,7 +1100,7 @@ public class SubscriberHistoryWrapper
 	 * @return the mautic ID of this subscriber history
 	 */
 	@Override
-	public Long getMauticId() {
+	public long getMauticId() {
 		return model.getMauticId();
 	}
 
@@ -1209,6 +1252,16 @@ public class SubscriberHistoryWrapper
 	@Override
 	public Integer getReferralCount() {
 		return model.getReferralCount();
+	}
+
+	/**
+	 * Returns the referral discount processed of this subscriber history.
+	 *
+	 * @return the referral discount processed of this subscriber history
+	 */
+	@Override
+	public int getReferralDiscountProcessed() {
+		return model.getReferralDiscountProcessed();
 	}
 
 	/**
@@ -1661,6 +1714,16 @@ public class SubscriberHistoryWrapper
 	}
 
 	/**
+	 * Sets the dunning action status of this subscriber history.
+	 *
+	 * @param dunningActionStatus the dunning action status of this subscriber history
+	 */
+	@Override
+	public void setDunningActionStatus(long dunningActionStatus) {
+		model.setDunningActionStatus(dunningActionStatus);
+	}
+
+	/**
 	 * Sets whether this subscriber history is enable self care.
 	 *
 	 * @param enableSelfCare the enable self care of this subscriber history
@@ -1668,6 +1731,16 @@ public class SubscriberHistoryWrapper
 	@Override
 	public void setEnableSelfCare(boolean enableSelfCare) {
 		model.setEnableSelfCare(enableSelfCare);
+	}
+
+	/**
+	 * Sets the expiry date of this subscriber history.
+	 *
+	 * @param expiryDate the expiry date of this subscriber history
+	 */
+	@Override
+	public void setExpiryDate(Date expiryDate) {
+		model.setExpiryDate(expiryDate);
 	}
 
 	/**
@@ -1856,7 +1929,7 @@ public class SubscriberHistoryWrapper
 	 * @param mauticId the mautic ID of this subscriber history
 	 */
 	@Override
-	public void setMauticId(Long mauticId) {
+	public void setMauticId(long mauticId) {
 		model.setMauticId(mauticId);
 	}
 
@@ -2008,6 +2081,16 @@ public class SubscriberHistoryWrapper
 	@Override
 	public void setReferralCount(Integer referralCount) {
 		model.setReferralCount(referralCount);
+	}
+
+	/**
+	 * Sets the referral discount processed of this subscriber history.
+	 *
+	 * @param referralDiscountProcessed the referral discount processed of this subscriber history
+	 */
+	@Override
+	public void setReferralDiscountProcessed(int referralDiscountProcessed) {
+		model.setReferralDiscountProcessed(referralDiscountProcessed);
 	}
 
 	/**

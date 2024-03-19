@@ -123,29 +123,32 @@
 		});
 	});
 </script>
-<form id="alepo-transactionhistory-list" name="<portlet:namespace/>fm" action="" method="post">
-	<div class="actions">
-		<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchTransactionsHistory','#alepo-transactionhistory-list');" />
+<div class="card">
+	<h4 class="alepo-card-header generic-text-color"><legend></legend></h4>
+	<div class="alepo-card-body">
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchTransactionsHistory','#alepo-transactionhistory-list');" />
+		</div>
+		<div id="alepo-transactionhistory-table" class="display row px-4">
+		<thead>
+			<div class="portlet-section-header results-header col-md-6 pb-2">
+				<div><liferay-ui:message key="HISTORY_DATE" /></div> 
+				<div><liferay-ui:message key="TRANSACTION_TYPE" /></div>
+				<div><liferay-ui:message key="USER_ID" /></div>
+				<div><liferay-ui:message key="ADJUSTMENT_DATE" /></div>
+				<div><liferay-ui:message key="REFERENCE" /></div>
+				<div><liferay-ui:message key="AMOUNT" /></div>
+				<div><liferay-ui:message key="BALANCE" /></div>
+				<div><liferay-ui:message key="USER_INDEX" /></div>
+				<div><liferay-ui:message key="CUSTOMER_TYPE" /></div>
+				<div><liferay-ui:message key="TRANSACTION_TYPE" /></div>
+			</div>
+		</thead>
+		<tbody>
+			<div class="col-md-6 pb-2">
+				<div colspan="8" class="dataTables_empty row">Loading data from server</div>
+			</div>
+		</tbody>
+		</div>
 	</div>
-	<table id="alepo-transactionhistory-table" class="display">
-	<thead>
-		<tr class="portlet-section-header results-header">
-			<th><liferay-ui:message key="HISTORY_DATE" /></th> 
-			<th><liferay-ui:message key="TRANSACTION_TYPE" /></th>
-			<th><liferay-ui:message key="USER_ID" /></th>
-			<th><liferay-ui:message key="ADJUSTMENT_DATE" /></th>
-			<th><liferay-ui:message key="REFERENCE" /></th>
-			<th><liferay-ui:message key="AMOUNT" /></th>
-			<th><liferay-ui:message key="BALANCE" /></th>
-			<th><liferay-ui:message key="USER_INDEX" /></th>
-			<th><liferay-ui:message key="CUSTOMER_TYPE" /></th>
-			<th><liferay-ui:message key="TRANSACTION_TYPE" /></th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td colspan="8" class="dataTables_empty">Loading data from server</td>
-		</tr>
-	</tbody>
-	</table>
-</form>
+</div>

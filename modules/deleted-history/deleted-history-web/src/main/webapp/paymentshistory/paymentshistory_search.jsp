@@ -20,12 +20,13 @@
    
    
 </script>
-<form id="searchpaymentsHistory">
-   <table class="taglib-search-iterator">
-      <tr width="90%">
-         <td width="36%">
-            <table class="taglib-search-iterator">
-               <tr>
+<div class="card">
+   <h4 class="alepo-card-header generic-text-color">USER_ID</h4>
+   <div class="alepo-card-body">
+      <div class="row px-4 taglib-search-iterator">
+         <div class="col-md-6 pb-2">
+            <div class="row taglib-search-iterator">
+               <div class="col-md-6 pb-2">
                   <label>
                      <liferay-ui:message key="USER_ID" />
                   </label>
@@ -37,10 +38,10 @@
                      <option value="like">Contains</option>
                   </select>
                   <input id="userIdValue" class="search" type="text" size="20" name="table.b.UserId" searchCondition="userIdCheck">
-               </tr>
+               </div>
                <br/>
                <br/>
-               <tr>
+               <div class="col-md-6 pb-2">
                   <label>
                      <liferay-ui:message key="PAYMENT_NUMBER" />
                   </label>
@@ -52,18 +53,18 @@
                      <option value="like">Contains</option>
                   </select>
                   <input type="text" class="search" name="table.a.paymentNumber" searchCondition="paymentNumber" size="20">
-               </tr>
-            </table>
-         </td>
-         <td width="30%">
-            <table class="taglib-search-iterator">
-               <tr>
+               </div>
+            </div>
+         </div>
+         <div class="col-md-6 pb-2">
+            <div class="row taglib-search-iterator">
+               <div class="col-md-6 pb-2">
                   <label>
                      <liferay-ui:message key="CUSTOMER_TYPE"  />
                   </label>
                   <br/>
-                  <input type="hidden" id="userCategory" style="width: 200px;" value="eq"/>
-                  <select class="search" name="table.ud.userCategory" style="width: 200px;" searchCondition="userCategory">
+                  <input type="hidden" id="userCategory" value="eq"/>
+                  <select class="search" name="table.ud.userCategory">
                      <option value="" selected="selected">All</option>
                      <%
                         Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin","", "UserCategory");
@@ -77,17 +78,17 @@
                         }
                         %>
                   </select>
-               </tr>
+               </div>
                <br/>
                <br/>
                <br/>
                <br/>
-            </table>
-         </td>
-         <td width="36%" valign="top" align="left">
-            <table class="taglib-search-iterator">
-               <alepo-core:tr>
-                 <alepo-core:td>
+            </div>
+         </div>
+         <div class="col-md-6 pb-2">
+            <div class="row taglib-search-iterator">
+               <alepo-core:div class="col-md-6 pb-2">
+                 <alepo-core:div class="row">
                      <label>
                         <alepo-core:message key="PAYMENTS_HISTORY" />
                      </label>
@@ -103,10 +104,10 @@
                         <option value="le" selected="selected">Less Than Equals</option>
                      </alepo-core:select>
                      <input type="text" class="toDate search sqlDate" readonly="readonly" name="table.a.historydate" searchCondition="fromDateCheck">	
-                  </alepo-core:td>
-               </alepo-core:tr>
-               <alepo-core:tr dependson="PaymentsDate">
-                  <alepo-core:td>
+                  </alepo-core:div>
+               </alepo-core:div>
+               <alepo-core:div class="col-md-6 pb-2" dependson="PaymentsDate">
+                  <alepo-core:div class="row">
                      <label>
                         <alepo-core:message key="PAYMENTS_DATE" />
                      </label>
@@ -122,16 +123,18 @@
                         <option value="le" selected="selected">Less Than Equals</option>
                      </alepo-core:select>
                      <input type="text" class="toDate search sqlDate" readonly="readonly" name="table.a.createDate" searchCondition="fromDateCheck">	
-                  </alepo-core:td>
-               </alepo-core:tr>
-            </table>
-         </td>
-      </tr>
-   </table>
-   <br/>
-   <hr>
-   <br/>
-   <input id="search-button" TYPE="button"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="doSearch(oTablePaymentsHistory, 'searchpaymentsHistory');"/>
-   <input id="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTablePaymentsHistory, 'searchpaymentsHistory'); doSearch(oTablePaymentsHistory, 'searchpaymentsHistory');"/>				
-   <input class="hide-search" type="button" onclick="hideSearch('#searchpaymentsHistory','#alepo-paymentshistory-list');" value="<liferay-ui:message key="HIDE_SEARCH"/>">
-</form>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </div>
+         </div>
+      </div>
+      <br/>
+      <hr>
+      <br/>
+      <div class="actions alepo-card-footer p-3 mx-2">
+         <input id="search-button" TYPE="button"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="doSearch(oTablePaymentsHistory, 'searchpaymentsHistory');"/>
+         <input id="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTablePaymentsHistory, 'searchpaymentsHistory'); doSearch(oTablePaymentsHistory, 'searchpaymentsHistory');"/>				
+         <input class="hide-search" type="button" onclick="hideSearch('#searchpaymentsHistory','#alepo-paymentshistory-list');" value="<liferay-ui:message key="HIDE_SEARCH"/>">
+      </div>
+   </div>
+</div>

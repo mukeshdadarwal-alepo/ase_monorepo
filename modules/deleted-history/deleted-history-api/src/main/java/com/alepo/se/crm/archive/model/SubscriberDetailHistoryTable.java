@@ -98,6 +98,10 @@ public class SubscriberDetailHistoryTable
 		createColumn(
 			"CreditCardNumber", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String>
+		ccEncryptionMethod = createColumn(
+			"CCEncryptionMethod", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, Integer>
 		creditExpiration = createColumn(
 			"CreditExpiration", Integer.class, Types.INTEGER,
@@ -272,6 +276,10 @@ public class SubscriberDetailHistoryTable
 	public final Column<SubscriberDetailHistoryTable, String> userCategory =
 		createColumn(
 			"UserCategory", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, String> userSubCategory =
+		createColumn(
+			"UserSubCategory", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String>
 		userIdentificationNo = createColumn(
 			"UserIdentificationNo", String.class, Types.VARCHAR,
@@ -307,6 +315,10 @@ public class SubscriberDetailHistoryTable
 		paymentResponsible = createColumn(
 			"paymentResponsible", Integer.class, Types.INTEGER,
 			Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, Date> lastRenewalDate =
+		createColumn(
+			"LastRenewalDate", Date.class, Types.TIMESTAMP,
+			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, Date> customDate1 =
 		createColumn(
 			"customDate1", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
@@ -322,6 +334,10 @@ public class SubscriberDetailHistoryTable
 	public final Column<SubscriberDetailHistoryTable, Date> customDate5 =
 		createColumn(
 			"customDate5", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, Integer>
+		invoicePreference = createColumn(
+			"invoicePreference", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String> shippingaddress1 =
 		createColumn(
 			"ShippingAddress1", String.class, Types.VARCHAR,
@@ -345,10 +361,6 @@ public class SubscriberDetailHistoryTable
 			"ShippingZip", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String> tags =
 		createColumn("tags", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String> userSubCategory =
-		createColumn(
-			"UserSubCategory", String.class, Types.VARCHAR,
-			Column.FLAG_DEFAULT);
 
 	private SubscriberDetailHistoryTable() {
 		super("userdetailshistory", SubscriberDetailHistoryTable::new);

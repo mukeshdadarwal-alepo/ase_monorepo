@@ -113,7 +113,7 @@
 	
 	<fnrender columnIndex="9"> 
 		var checkboxHtml ='No';
-			if(row[9]=="1"){
+			if(row['SUBSCRIPTIONACTIVE']=="1"){
 				checkboxHtml = 'Yes';
 			}
 			return checkboxHtml;

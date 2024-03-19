@@ -44,30 +44,31 @@ public class BankInstancesHistoryWrapper
 	public Map<String, Object> getModelAttributes() {
 		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("historyDate", getHistoryDate());
 		attributes.put("bankInstanceIndex", getBankInstanceIndex());
 		attributes.put("subscriptionIndex", getSubscriptionIndex());
 		attributes.put("bankTypeIndex", getBankTypeIndex());
 		attributes.put("crmSystemId", getCrmSystemId());
 		attributes.put("balance", getBalance());
-		attributes.put("reservedUnits", getReservedUnits());
+		attributes.put("startDate", getStartDate());
 		attributes.put("validityDate", getValidityDate());
-		attributes.put("associatedServices", getAssociatedServices());
 		attributes.put("accumulatedUsage", getAccumulatedUsage());
 		attributes.put("creditLimit", getCreditLimit());
+		attributes.put("creditLine", getCreditLine());
+		attributes.put("associatedServices", getAssociatedServices());
 		attributes.put("isUnlimitedBank", getIsUnlimitedBank());
+		attributes.put("reservedUnits", getReservedUnits());
+		attributes.put(
+			"subscriptionIdentifierIndex", getSubscriptionIdentifierIndex());
+		attributes.put("features", getFeatures());
+		attributes.put("previousBalance", getPreviousBalance());
+		attributes.put("recurringBalance", getRecurringBalance());
+		attributes.put("historyDate", getHistoryDate());
 
 		return attributes;
 	}
 
 	@Override
 	public void setModelAttributes(Map<String, Object> attributes) {
-		Date historyDate = (Date)attributes.get("historyDate");
-
-		if (historyDate != null) {
-			setHistoryDate(historyDate);
-		}
-
 		Long bankInstanceIndex = (Long)attributes.get("bankInstanceIndex");
 
 		if (bankInstanceIndex != null) {
@@ -98,23 +99,16 @@ public class BankInstancesHistoryWrapper
 			setBalance(balance);
 		}
 
-		Double reservedUnits = (Double)attributes.get("reservedUnits");
+		Date startDate = (Date)attributes.get("startDate");
 
-		if (reservedUnits != null) {
-			setReservedUnits(reservedUnits);
+		if (startDate != null) {
+			setStartDate(startDate);
 		}
 
 		Date validityDate = (Date)attributes.get("validityDate");
 
 		if (validityDate != null) {
 			setValidityDate(validityDate);
-		}
-
-		String associatedServices = (String)attributes.get(
-			"associatedServices");
-
-		if (associatedServices != null) {
-			setAssociatedServices(associatedServices);
 		}
 
 		Double accumulatedUsage = (Double)attributes.get("accumulatedUsage");
@@ -129,10 +123,60 @@ public class BankInstancesHistoryWrapper
 			setCreditLimit(creditLimit);
 		}
 
+		Double creditLine = (Double)attributes.get("creditLine");
+
+		if (creditLine != null) {
+			setCreditLine(creditLine);
+		}
+
+		String associatedServices = (String)attributes.get(
+			"associatedServices");
+
+		if (associatedServices != null) {
+			setAssociatedServices(associatedServices);
+		}
+
 		Integer isUnlimitedBank = (Integer)attributes.get("isUnlimitedBank");
 
 		if (isUnlimitedBank != null) {
 			setIsUnlimitedBank(isUnlimitedBank);
+		}
+
+		Double reservedUnits = (Double)attributes.get("reservedUnits");
+
+		if (reservedUnits != null) {
+			setReservedUnits(reservedUnits);
+		}
+
+		Long subscriptionIdentifierIndex = (Long)attributes.get(
+			"subscriptionIdentifierIndex");
+
+		if (subscriptionIdentifierIndex != null) {
+			setSubscriptionIdentifierIndex(subscriptionIdentifierIndex);
+		}
+
+		String features = (String)attributes.get("features");
+
+		if (features != null) {
+			setFeatures(features);
+		}
+
+		Float previousBalance = (Float)attributes.get("previousBalance");
+
+		if (previousBalance != null) {
+			setPreviousBalance(previousBalance);
+		}
+
+		Float recurringBalance = (Float)attributes.get("recurringBalance");
+
+		if (recurringBalance != null) {
+			setRecurringBalance(recurringBalance);
+		}
+
+		Date historyDate = (Date)attributes.get("historyDate");
+
+		if (historyDate != null) {
+			setHistoryDate(historyDate);
 		}
 	}
 
@@ -197,6 +241,16 @@ public class BankInstancesHistoryWrapper
 	}
 
 	/**
+	 * Returns the credit line of this bank instances history.
+	 *
+	 * @return the credit line of this bank instances history
+	 */
+	@Override
+	public Double getCreditLine() {
+		return model.getCreditLine();
+	}
+
+	/**
 	 * Returns the crm system ID of this bank instances history.
 	 *
 	 * @return the crm system ID of this bank instances history
@@ -204,6 +258,16 @@ public class BankInstancesHistoryWrapper
 	@Override
 	public String getCrmSystemId() {
 		return model.getCrmSystemId();
+	}
+
+	/**
+	 * Returns the features of this bank instances history.
+	 *
+	 * @return the features of this bank instances history
+	 */
+	@Override
+	public String getFeatures() {
+		return model.getFeatures();
 	}
 
 	/**
@@ -227,6 +291,16 @@ public class BankInstancesHistoryWrapper
 	}
 
 	/**
+	 * Returns the previous balance of this bank instances history.
+	 *
+	 * @return the previous balance of this bank instances history
+	 */
+	@Override
+	public float getPreviousBalance() {
+		return model.getPreviousBalance();
+	}
+
+	/**
 	 * Returns the primary key of this bank instances history.
 	 *
 	 * @return the primary key of this bank instances history
@@ -237,6 +311,16 @@ public class BankInstancesHistoryWrapper
 	}
 
 	/**
+	 * Returns the recurring balance of this bank instances history.
+	 *
+	 * @return the recurring balance of this bank instances history
+	 */
+	@Override
+	public float getRecurringBalance() {
+		return model.getRecurringBalance();
+	}
+
+	/**
 	 * Returns the reserved units of this bank instances history.
 	 *
 	 * @return the reserved units of this bank instances history
@@ -244,6 +328,26 @@ public class BankInstancesHistoryWrapper
 	@Override
 	public Double getReservedUnits() {
 		return model.getReservedUnits();
+	}
+
+	/**
+	 * Returns the start date of this bank instances history.
+	 *
+	 * @return the start date of this bank instances history
+	 */
+	@Override
+	public Date getStartDate() {
+		return model.getStartDate();
+	}
+
+	/**
+	 * Returns the subscription identifier index of this bank instances history.
+	 *
+	 * @return the subscription identifier index of this bank instances history
+	 */
+	@Override
+	public long getSubscriptionIdentifierIndex() {
+		return model.getSubscriptionIdentifierIndex();
 	}
 
 	/**
@@ -332,6 +436,16 @@ public class BankInstancesHistoryWrapper
 	}
 
 	/**
+	 * Sets the credit line of this bank instances history.
+	 *
+	 * @param creditLine the credit line of this bank instances history
+	 */
+	@Override
+	public void setCreditLine(Double creditLine) {
+		model.setCreditLine(creditLine);
+	}
+
+	/**
 	 * Sets the crm system ID of this bank instances history.
 	 *
 	 * @param crmSystemId the crm system ID of this bank instances history
@@ -339,6 +453,16 @@ public class BankInstancesHistoryWrapper
 	@Override
 	public void setCrmSystemId(String crmSystemId) {
 		model.setCrmSystemId(crmSystemId);
+	}
+
+	/**
+	 * Sets the features of this bank instances history.
+	 *
+	 * @param features the features of this bank instances history
+	 */
+	@Override
+	public void setFeatures(String features) {
+		model.setFeatures(features);
 	}
 
 	/**
@@ -362,6 +486,16 @@ public class BankInstancesHistoryWrapper
 	}
 
 	/**
+	 * Sets the previous balance of this bank instances history.
+	 *
+	 * @param previousBalance the previous balance of this bank instances history
+	 */
+	@Override
+	public void setPreviousBalance(float previousBalance) {
+		model.setPreviousBalance(previousBalance);
+	}
+
+	/**
 	 * Sets the primary key of this bank instances history.
 	 *
 	 * @param primaryKey the primary key of this bank instances history
@@ -372,6 +506,16 @@ public class BankInstancesHistoryWrapper
 	}
 
 	/**
+	 * Sets the recurring balance of this bank instances history.
+	 *
+	 * @param recurringBalance the recurring balance of this bank instances history
+	 */
+	@Override
+	public void setRecurringBalance(float recurringBalance) {
+		model.setRecurringBalance(recurringBalance);
+	}
+
+	/**
 	 * Sets the reserved units of this bank instances history.
 	 *
 	 * @param reservedUnits the reserved units of this bank instances history
@@ -379,6 +523,28 @@ public class BankInstancesHistoryWrapper
 	@Override
 	public void setReservedUnits(Double reservedUnits) {
 		model.setReservedUnits(reservedUnits);
+	}
+
+	/**
+	 * Sets the start date of this bank instances history.
+	 *
+	 * @param startDate the start date of this bank instances history
+	 */
+	@Override
+	public void setStartDate(Date startDate) {
+		model.setStartDate(startDate);
+	}
+
+	/**
+	 * Sets the subscription identifier index of this bank instances history.
+	 *
+	 * @param subscriptionIdentifierIndex the subscription identifier index of this bank instances history
+	 */
+	@Override
+	public void setSubscriptionIdentifierIndex(
+		long subscriptionIdentifierIndex) {
+
+		model.setSubscriptionIdentifierIndex(subscriptionIdentifierIndex);
 	}
 
 	/**

@@ -84,24 +84,24 @@ select[name="table.BANKCATEGORY.CONFIGVALUE"]{
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-        return toDateTimeFormat(row[0]);
+        return toDateTimeFormat(row['historydate']);
     </fnrender>	
 
 	<fnrender columnIndex="5"> 
-        if((row[5] != null) || (row[5] != "")) 
+        if((row['transactionValue'] != null) || (row['transactionValue'] != "")) 
 		{
 			var transactionValue = 0;
-			if(parseFloat(row[5]) < 0) 
+			if(parseFloat(row['transactionValue']) < 0) 
 			{
-				transactionValue = parseFloat(row[5]) * (-1);
+				transactionValue = parseFloat(row['transactionValue']) * (-1);
 			} 
 			else 
 			{				
-				transactionValue = parseFloat(row[5]);
+				transactionValue = parseFloat(row['transactionValue']);
 			}
 			
-			var convertedValue = convertSmallUnitToBigUnit(row[3], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(row[3])[0];
+			var convertedValue = convertSmallUnitToBigUnit(row['CONFIGVALUE'], transactionValue);
+			var unitValue = getBankTypeUnitAndValue(row['CONFIGVALUE'])[0];
 
 			return convertedValue + " " +unitValue;
 		} 
@@ -112,7 +112,7 @@ select[name="table.BANKCATEGORY.CONFIGVALUE"]{
 									
     </fnrender>	
 	<fnrender columnIndex="6"> 
-        if(parseFloat(row[5])>= 0) 
+        if(parseFloat(row['transactionValue'])>= 0) 
 	    {
 			return "Debit";
 		}

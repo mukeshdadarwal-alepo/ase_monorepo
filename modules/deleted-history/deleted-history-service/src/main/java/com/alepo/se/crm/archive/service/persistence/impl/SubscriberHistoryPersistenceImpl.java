@@ -102,8 +102,11 @@ public class SubscriberHistoryPersistenceImpl
 		dbColumnNames.put("userId", "UserId");
 		dbColumnNames.put("password", "Password");
 		dbColumnNames.put("startDate", "StartDate");
+		dbColumnNames.put("expiryDate", "ExpiryDate");
 		dbColumnNames.put("suspendDate", "SuspendDate");
 		dbColumnNames.put("userActive", "UserActive");
+		dbColumnNames.put(
+			"referralDiscountProcessed", "ReferralDiscountProcessed");
 		dbColumnNames.put("billingPolicyIndex", "BillingPolicyIndex");
 		dbColumnNames.put("userPaymentBalance", "UserPaymentBalance");
 		dbColumnNames.put("lockout", "Lockout");
@@ -130,11 +133,6 @@ public class SubscriberHistoryPersistenceImpl
 		dbColumnNames.put("customField3", "CustomField3");
 		dbColumnNames.put("customField4", "CustomField4");
 		dbColumnNames.put("customField5", "CustomField5");
-		dbColumnNames.put("customField6", "CustomField6");
-		dbColumnNames.put("customField7", "CustomField7");
-		dbColumnNames.put("customField8", "CustomField8");
-		dbColumnNames.put("customField9", "CustomField9");
-		dbColumnNames.put("customField10", "CustomField10");
 		dbColumnNames.put("customNumField1", "CustomNumField1");
 		dbColumnNames.put("customNumField2", "CustomNumField2");
 		dbColumnNames.put("customNumField3", "CustomNumField3");
@@ -143,6 +141,11 @@ public class SubscriberHistoryPersistenceImpl
 		dbColumnNames.put("lastModify", "LastModify");
 		dbColumnNames.put("lastLoginTime", "LastLoginTime");
 		dbColumnNames.put("firstLogon", "FirstLogon");
+		dbColumnNames.put("customField6", "CustomField6");
+		dbColumnNames.put("customField7", "CustomField7");
+		dbColumnNames.put("customField8", "CustomField8");
+		dbColumnNames.put("customField9", "CustomField9");
+		dbColumnNames.put("customField10", "CustomField10");
 		dbColumnNames.put("customDate1", "CustomDate1");
 		dbColumnNames.put("customDate2", "CustomDate2");
 		dbColumnNames.put("ratingTokens", "RatingTokens");
@@ -152,11 +155,12 @@ public class SubscriberHistoryPersistenceImpl
 		dbColumnNames.put("firstActivationDate", "FirstActivationDate");
 		dbColumnNames.put("location", "Location");
 		dbColumnNames.put("prorateCoefficient", "ProrateCoefficient");
-		dbColumnNames.put("maxDebt", "MaxDebt");
 		dbColumnNames.put("paymentType", "PaymentType");
+		dbColumnNames.put("maxDebt", "MaxDebt");
 		dbColumnNames.put("lockOutReason", "LockOutReason");
 		dbColumnNames.put("contractIndex", "ContractIndex");
 		dbColumnNames.put("purchaseContractDate", "PurchaseContractDate");
+		dbColumnNames.put("dunningActionStatus", "DunningActionStatus");
 		dbColumnNames.put("pushNotificationToken", "PushNotificationToken");
 		dbColumnNames.put("mauticId", "MauticId");
 		dbColumnNames.put(
@@ -723,24 +727,25 @@ public class SubscriberHistoryPersistenceImpl
 	private static final Set<String> _badColumnNames = SetUtil.fromArray(
 		new String[] {
 			"historyDate", "userIndex", "userId", "password", "startDate",
-			"suspendDate", "userActive", "billingPolicyIndex",
+			"expiryDate", "suspendDate", "userActive",
+			"referralDiscountProcessed", "billingPolicyIndex",
 			"userPaymentBalance", "lockout", "lockoutTime", "lockoutCount",
 			"gracePeriodExpiration", "gracePeriodDays", "referralCount",
 			"referredByUserIndex", "billingCycle", "planIndex", "depositPaid",
 			"oldPlanIndex", "passwordEncryptionMethod", "usertokens",
 			"suspensionEndDate", "hotLineStatus", "barringStatus",
 			"balanceTriggerThresholdsDn", "customField1", "customField2",
-			"customField3", "customField4", "customField5", "customField6",
-			"customField7", "customField8", "customField9", "customField10",
-			"customNumField1", "customNumField2", "customNumField3",
-			"customNumField4", "customNumField5", "lastModify", "lastLoginTime",
-			"firstLogon", "customDate1", "customDate2", "ratingTokens",
+			"customField3", "customField4", "customField5", "customNumField1",
+			"customNumField2", "customNumField3", "customNumField4",
+			"customNumField5", "lastModify", "lastLoginTime", "firstLogon",
+			"customField6", "customField7", "customField8", "customField9",
+			"customField10", "customDate1", "customDate2", "ratingTokens",
 			"discountPolicyIndex", "accountStatus", "accountStatusDate",
-			"firstActivationDate", "location", "prorateCoefficient", "maxDebt",
-			"paymentType", "lockOutReason", "contractIndex",
-			"purchaseContractDate", "pushNotificationToken", "mauticId",
-			"referralBonusNotification", "frequencyPeriod", "frequency",
-			"nextUpcomingTopupDate"
+			"firstActivationDate", "location", "prorateCoefficient",
+			"paymentType", "maxDebt", "lockOutReason", "contractIndex",
+			"purchaseContractDate", "dunningActionStatus",
+			"pushNotificationToken", "mauticId", "referralBonusNotification",
+			"frequencyPeriod", "frequency", "nextUpcomingTopupDate"
 		});
 
 	@Override

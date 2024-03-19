@@ -117,32 +117,32 @@
 
 <fieldset>
 	<legend>Field Permissions</legend>
+	<div class="card">
 	<form id="fieldPermission-fm" action="<%= actionURL %>" method="post">
-		<div>
-			Copy permissions from 
-			<select name="<portlet:namespace/>source" id="source" >
-				<option value="">--Select--</option>
-			<%	for(Map.Entry<Long,String> entry1 : roleMap.entrySet()){ %>
-			    	<option value="<%=entry1.getValue() %>"><%=entry1.getValue() %></option>
-			<%	} %>
-			</select>
-			to
-			<select name="<portlet:namespace/>destination" id="destination" >
-				<option value="">--Select--</option>
-			<%	for(Map.Entry<Long,String> entry1 : roleMap.entrySet()){ %>
-				    <option value="<%=entry1.getValue() %>"><%=entry1.getValue() %></option>
-			<%	} %>
-			</select>
-			role.
-			<input type="checkbox" name="<portlet:namespace/>checkAll" id="checkAll" ></input> Across all the pages.
-		</div>
-		<div class="actions">
-			<input type="submit" value="<liferay-ui:message key="UPDATE" />" onclick="return checkmandatoryfields();">
-		</div>
-		<br/>
-		<hr/>
-		<br/>
-		<% 	List<PortletFieldsTable> listPortletFields = new ArrayList<PortletFieldsTable>();
+		<h4 class="alepo-card-header generic-text-color">Permissions</h4>
+		<div class="alepo-card-body">
+			<div>
+				Copy permissions from 
+				<select name="<portlet:namespace/>source" id="source" >
+					<option value="">--Select--</option>
+				<%	for(Map.Entry<Long,String> entry1 : roleMap.entrySet()){ %>
+						<option value="<%=entry1.getValue() %>"><%=entry1.getValue() %></option>
+				<%	} %>
+				</select>
+				to
+				<select name="<portlet:namespace/>destination" id="destination" >
+					<option value="">--Select--</option>
+				<%	for(Map.Entry<Long,String> entry1 : roleMap.entrySet()){ %>
+						<option value="<%=entry1.getValue() %>"><%=entry1.getValue() %></option>
+				<%	} %>
+				</select>
+				role.
+				<input type="checkbox" name="<portlet:namespace/>checkAll" id="checkAll" ></input> Across all the pages.
+			</div>
+			<br/>
+			<hr/>
+			<br/>
+			<% 	List<PortletFieldsTable> listPortletFields = new ArrayList<PortletFieldsTable>();
 			Map<Long, String> fieldTypeMap = new HashMap<Long, String>();
 			TreeMap<Long, String> fieldMap = new TreeMap<Long, String>();
 			DynamicQuery queryPortletFieldsTable = PortletFieldsTableLocalServiceUtil.dynamicQuery()
@@ -184,41 +184,41 @@
 		 		session.removeAttribute("divDisplayAttr");
 		 	}
 		%>
-		<table id="field-permission-table" class="display">
-			<thead>
-				<tr class="portlet-section-header results-header">
-					<th><liferay-ui:message key="ROLES"/></th>
-				    	<input type="hidden" name="portletName" value="<%=portletNameVar %>"/>
-				    <%	for(Map.Entry<Long,String> entry1 : roleMap.entrySet()){ %>
-				    		<input type="hidden" name="roleIds" value="<%=entry1.getKey() %>"/>
-							<th><%=entry1.getValue() %></th>
-					<%	} %>
-				</tr>
-			</thead>
-			<tbody>
-			<%	Iterator<PortletFieldsTable> pdlitr=listPortletFields.iterator();
+			<div id="field-permission-table" class="display">
+				<div>
+					<div class="col-md-6 pb-2 portlet-section-header results-header">
+						<div class="row"><liferay-ui:message key="ROLES"/></div>
+					    	<input type="hidden" name="portletName" value="<%=portletNameVar %>"/>
+					    <%	for(Map.Entry<Long,String> entry1 : roleMap.entrySet()){ %>
+					    		<input type="hidden" name="roleIds" value="<%=entry1.getKey() %>"/>
+								<div class="row"><%=entry1.getValue() %></div>
+						<%	} %>
+					</div>
+				</div>
+				<div>
+				<%	Iterator<PortletFieldsTable> pdlitr=listPortletFields.iterator();
 				while(pdlitr.hasNext()) {
 					PortletFieldsTable pdf = pdlitr.next();
 					long id = pdf.getId();
 					boolean mandatory = (pdf.getMandatory())? pdf.getMandatory() : false;
 					boolean systemmandatory = (pdf.getSystemMandatory())? pdf.isSystemMandatory() : false;
 			%>
-				<tr>
-		   			<td>
-					   <input type="hidden" name="fieldIds" value="<%=id %>"/>
-		   				<input type="hidden" name="fieldNames" value="<%=pdf.getControllName() %>"/>
-		   				<table>
-		   					<tr>
-		   						<td>
-		   						<% if(systemmandatory) { %>
-		   							<input type="checkbox" name="mandatory" style="display:none;" id="mandatory:<%=id %>" value="<%=id %>" checked />
-		   							<input type="checkbox" checked disabled="disabled"/>
-		   						<% } else { %>
-		   							<input type="checkbox" name="mandatory" id="mandatory:<%=id %>" value="<%=id %>" <%= (mandatory)? "checked" : "" %> />
-		    					<% } %>
-		   						</td>
-		  						<td>
-		   						<%	if(pdf.getControllType().equals("button")) { %>
+					<div>
+			   			<div class="row">
+						   <input type="hidden" name="fieldIds" value="<%=id %>"/>
+			   				<input type="hidden" name="fieldNames" value="<%=pdf.getControllName() %>"/>
+			   				<div>
+			   					<div class="col-md-6 pb-2">
+			   						<div class="row">
+			   						<% if(systemmandatory) { %>
+			   							<input type="checkbox" name="mandatory" style="display:none;" id="mandatory:<%=id %>" value="<%=id %>" checked />
+			   							<input type="checkbox" checked disabled="disabled"/>
+			   						<% } else { %>
+			   							<input type="checkbox" name="mandatory" id="mandatory:<%=id %>" value="<%=id %>" <%= (mandatory)? "checked" : "" %> />
+			    					<% } %>
+			   						</div>
+			  						<div class="row">
+			   						<%	if(pdf.getControllType().equals("button")) { %>
 									<img alt="DATE" src="/wintersky-theme/images/ase/Form Input (Button OK)/Form Input (Button OK)_24x24.png">
 								<%	} else if(pdf.getControllType().equals("checkbox")) { %>
 									<img alt="DATE" src="/wintersky-theme/images/ase/Form Input (Checkbox)/Form Input (Checkbox)_24x24.png">
@@ -235,36 +235,40 @@
 								<%	} else if(pdf.getControllType().equals("popup")) { %>
 									<img alt="DATE" src="/wintersky-theme/images/ase/View Source/View Source_24x24.png">
 								<%	} %>
-								</td>
-								<td nowrap="nowrap">
-		   							<liferay-ui:message key="<%=pdf.getControllKey() %>"/>
-		   						</td>
-		   					</tr>
-		   				</table>
-					</td>
-					<%	for(Map.Entry<Long,String> entry3 : roleMap.entrySet()) {
+									</div>
+									<div class="row" nowrap="nowrap">
+			   							<liferay-ui:message key="<%=pdf.getControllKey() %>"/>
+			   						</div>
+			   					</div>
+			   				</div>
+						</div>
+						<%	for(Map.Entry<Long,String> entry3 : roleMap.entrySet()) {
 							String permissionValue = fieldPermissionMap.get(id + ":" + entry3.getValue());
 							if(permissionValue == null)
 								permissionValue = "E";
 					%>
-		 					<input type="hidden" name="allaccess" value="<%=id + ":" + entry3.getKey() %>"/>
-							<td>
-								<div id="text:<%=id + ":" + entry3.getKey() %>" style="display:block;">
-									<a href="javascript:;;" onclick="show('<%=id + ":" + entry3.getKey() %>')" >
-									<%=(permissionValue.equals("E")) ? "Update" : (permissionValue.equals("R")) ? "Read Only" : "Hide" %>
-									</a>
+								<div class="row">
+									<div id="text:<%=id + ":" + entry3.getKey() %>" style="display:block;">
+										<a href="javascript:;;" onclick="show('<%=id + ":" + entry3.getKey() %>')" >
+										<%=(permissionValue.equals("E")) ? "Update" : (permissionValue.equals("R")) ? "Read Only" : "Hide" %>
+										</a>
+									</div>
+									<div id="select:<%=id + ":" + entry3.getKey() %>" style="display:none;">
+										<select id="permission:<%=id + ":" + entry3.getKey() %>" name="permission:<%=id + ":" + entry3.getKey() %>" >
+											<option value="E" <%= (permissionValue.equals("E"))?"selected" : "" %>>Update</option>
+											<option value="R" <%= (permissionValue.equals("R"))?"selected" : "" %>>Read Only</option>
+											<option value="H" <%= (permissionValue.equals("H"))?"selected" : "" %>>Hide</option>
+										</select>
+									</div>
 								</div>
-								<div id="select:<%=id + ":" + entry3.getKey() %>" style="display:none;">
-									<select id="permission:<%=id + ":" + entry3.getKey() %>" name="permission:<%=id + ":" + entry3.getKey() %>" >
-										<option value="E" <%= (permissionValue.equals("E"))?"selected" : "" %>>Update</option>
-										<option value="R" <%= (permissionValue.equals("R"))?"selected" : "" %>>Read Only</option>
-										<option value="H" <%= (permissionValue.equals("H"))?"selected" : "" %>>Hide</option>
-									</select>
-								</div>
-							</td>
-					<%	} %>
-				</tr>
-			<%	} %>
-		</table> 
+						<%	} %>
+					</div>
+				<%	} %>
+			</div> 
+		</div>
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<input type="submit" value="<liferay-ui:message key="UPDATE" />" onclick="return checkmandatoryfields();">
+		</div>
 	</form>
+</div>
  </fieldset>

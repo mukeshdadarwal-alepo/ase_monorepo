@@ -186,12 +186,12 @@ function pcrfHistoryDetails(id)
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false"
 	dataColumnToAddDefaultDateSerach="table.pcrfHistory.acctDate">
 	<fnrender columnIndex="0">
-        var temp = row[0]; return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="pcrfHistoryDetails(this)">'
+        var temp = row['details']; return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="pcrfHistoryDetails(this)">'
     </fnrender>
 	<fnrender columnIndex="4"> 
-		return toDateTimeFormat( row[4] );
+		return toDateTimeFormat( row['acctDate'] );
 	</fnrender>
 	<fnrender columnIndex="6"> 
-		return secondsToTime(row[6]);
+		return secondsToTime(row['acctSessionTime']);
 	</fnrender>		
 </alepo-datatable:datatable>

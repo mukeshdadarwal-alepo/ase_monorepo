@@ -41,7 +41,7 @@
     </searchColumnValues>
     
     <fnrender columnIndex="4">
-     	if(row[4] == 1){
+     	if(row['TransType'] == 1){
      		return "Debit";
      	}else{
      		return "Credit";

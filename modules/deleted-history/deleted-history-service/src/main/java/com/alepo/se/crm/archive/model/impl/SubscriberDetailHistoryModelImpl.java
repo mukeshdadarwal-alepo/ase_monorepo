@@ -81,6 +81,7 @@ public class SubscriberDetailHistoryModelImpl
 		{"CreateDate", Types.TIMESTAMP}, {"LastModify", Types.TIMESTAMP},
 		{"NewUser", Types.INTEGER}, {"TaxType", Types.INTEGER},
 		{"CreditCardType", Types.INTEGER}, {"CreditCardNumber", Types.VARCHAR},
+		{"CCEncryptionMethod", Types.VARCHAR},
 		{"CreditExpiration", Types.INTEGER},
 		{"CreditHolderName", Types.VARCHAR},
 		{"CreditHolderAddress", Types.VARCHAR},
@@ -112,20 +113,22 @@ public class SubscriberDetailHistoryModelImpl
 		{"TransferCurrencyType", Types.VARCHAR},
 		{"NewPlanIndex", Types.INTEGER}, {"Language", Types.VARCHAR},
 		{"PreferredCurrency", Types.VARCHAR}, {"UserCategory", Types.VARCHAR},
+		{"UserSubCategory", Types.VARCHAR},
 		{"UserIdentificationNo", Types.VARCHAR}, {"Mobile", Types.VARCHAR},
 		{"SecurityQuestion", Types.VARCHAR}, {"SecurityAnswer", Types.VARCHAR},
 		{"FaxHome", Types.VARCHAR}, {"Salutation", Types.VARCHAR},
 		{"DateOfBirth", Types.TIMESTAMP},
 		{"UserFieldsUpdateFor", Types.VARCHAR},
 		{"lastselfcarelogin", Types.TIMESTAMP},
-		{"paymentResponsible", Types.INTEGER}, {"customDate1", Types.TIMESTAMP},
+		{"paymentResponsible", Types.INTEGER},
+		{"LastRenewalDate", Types.TIMESTAMP}, {"customDate1", Types.TIMESTAMP},
 		{"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP},
 		{"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP},
+		{"invoicePreference", Types.INTEGER},
 		{"ShippingAddress1", Types.VARCHAR},
 		{"ShippingAddress2", Types.VARCHAR}, {"ShippingCity", Types.VARCHAR},
 		{"ShippingState", Types.VARCHAR}, {"ShippingCountry", Types.VARCHAR},
-		{"ShippingZip", Types.VARCHAR}, {"tags", Types.VARCHAR},
-		{"UserSubCategory", Types.VARCHAR}
+		{"ShippingZip", Types.VARCHAR}, {"tags", Types.VARCHAR}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -154,6 +157,7 @@ public class SubscriberDetailHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("TaxType", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("CreditCardType", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("CreditCardNumber", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CCEncryptionMethod", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CreditExpiration", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("CreditHolderName", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CreditHolderAddress", Types.VARCHAR);
@@ -208,6 +212,7 @@ public class SubscriberDetailHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("Language", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("PreferredCurrency", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("UserCategory", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("UserSubCategory", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("UserIdentificationNo", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("Mobile", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("SecurityQuestion", Types.VARCHAR);
@@ -218,11 +223,13 @@ public class SubscriberDetailHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("UserFieldsUpdateFor", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("lastselfcarelogin", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("paymentResponsible", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("LastRenewalDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("customDate1", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("customDate2", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("customDate3", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("customDate4", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("customDate5", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("invoicePreference", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("ShippingAddress1", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("ShippingAddress2", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("ShippingCity", Types.VARCHAR);
@@ -230,11 +237,10 @@ public class SubscriberDetailHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("ShippingCountry", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("ShippingZip", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("tags", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("UserSubCategory", Types.VARCHAR);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table userdetailshistory (HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,tags VARCHAR(75) null,UserSubCategory VARCHAR(75) null)";
+		"create table userdetailshistory (HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserSubCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,LastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,invoicePreference INTEGER,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,tags VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table userdetailshistory";
 
@@ -303,6 +309,7 @@ public class SubscriberDetailHistoryModelImpl
 		model.setTaxType(soapModel.getTaxType());
 		model.setCreditCardType(soapModel.getCreditCardType());
 		model.setCreditCardNumber(soapModel.getCreditCardNumber());
+		model.setCcEncryptionMethod(soapModel.getCcEncryptionMethod());
 		model.setCreditExpiration(soapModel.getCreditExpiration());
 		model.setCreditHolderName(soapModel.getCreditHolderName());
 		model.setCreditHolderAddress(soapModel.getCreditHolderAddress());
@@ -357,6 +364,7 @@ public class SubscriberDetailHistoryModelImpl
 		model.setLanguage(soapModel.getLanguage());
 		model.setPreferredCurrency(soapModel.getPreferredCurrency());
 		model.setUserCategory(soapModel.getUserCategory());
+		model.setUserSubCategory(soapModel.getUserSubCategory());
 		model.setUserIdentificationNo(soapModel.getUserIdentificationNo());
 		model.setMobile(soapModel.getMobile());
 		model.setSecurityQuestion(soapModel.getSecurityQuestion());
@@ -367,11 +375,13 @@ public class SubscriberDetailHistoryModelImpl
 		model.setUserFieldsUpdateFor(soapModel.getUserFieldsUpdateFor());
 		model.setLastselfcarelogin(soapModel.getLastselfcarelogin());
 		model.setPaymentResponsible(soapModel.getPaymentResponsible());
+		model.setLastRenewalDate(soapModel.getLastRenewalDate());
 		model.setCustomDate1(soapModel.getCustomDate1());
 		model.setCustomDate2(soapModel.getCustomDate2());
 		model.setCustomDate3(soapModel.getCustomDate3());
 		model.setCustomDate4(soapModel.getCustomDate4());
 		model.setCustomDate5(soapModel.getCustomDate5());
+		model.setInvoicePreference(soapModel.getInvoicePreference());
 		model.setShippingaddress1(soapModel.getShippingaddress1());
 		model.setShippingaddress2(soapModel.getShippingaddress2());
 		model.setShippingcity(soapModel.getShippingcity());
@@ -379,7 +389,6 @@ public class SubscriberDetailHistoryModelImpl
 		model.setShippingcountry(soapModel.getShippingcountry());
 		model.setShippingzip(soapModel.getShippingzip());
 		model.setTags(soapModel.getTags());
-		model.setUserSubCategory(soapModel.getUserSubCategory());
 
 		return model;
 	}
@@ -669,6 +678,13 @@ public class SubscriberDetailHistoryModelImpl
 			"creditCardNumber",
 			(BiConsumer<SubscriberDetailHistory, String>)
 				SubscriberDetailHistory::setCreditCardNumber);
+		attributeGetterFunctions.put(
+			"ccEncryptionMethod",
+			SubscriberDetailHistory::getCcEncryptionMethod);
+		attributeSetterBiConsumers.put(
+			"ccEncryptionMethod",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setCcEncryptionMethod);
 		attributeGetterFunctions.put(
 			"creditExpiration", SubscriberDetailHistory::getCreditExpiration);
 		attributeSetterBiConsumers.put(
@@ -998,6 +1014,12 @@ public class SubscriberDetailHistoryModelImpl
 			(BiConsumer<SubscriberDetailHistory, String>)
 				SubscriberDetailHistory::setUserCategory);
 		attributeGetterFunctions.put(
+			"userSubCategory", SubscriberDetailHistory::getUserSubCategory);
+		attributeSetterBiConsumers.put(
+			"userSubCategory",
+			(BiConsumer<SubscriberDetailHistory, String>)
+				SubscriberDetailHistory::setUserSubCategory);
+		attributeGetterFunctions.put(
 			"userIdentificationNo",
 			SubscriberDetailHistory::getUserIdentificationNo);
 		attributeSetterBiConsumers.put(
@@ -1061,6 +1083,12 @@ public class SubscriberDetailHistoryModelImpl
 			(BiConsumer<SubscriberDetailHistory, Integer>)
 				SubscriberDetailHistory::setPaymentResponsible);
 		attributeGetterFunctions.put(
+			"lastRenewalDate", SubscriberDetailHistory::getLastRenewalDate);
+		attributeSetterBiConsumers.put(
+			"lastRenewalDate",
+			(BiConsumer<SubscriberDetailHistory, Date>)
+				SubscriberDetailHistory::setLastRenewalDate);
+		attributeGetterFunctions.put(
 			"customDate1", SubscriberDetailHistory::getCustomDate1);
 		attributeSetterBiConsumers.put(
 			"customDate1",
@@ -1090,6 +1118,12 @@ public class SubscriberDetailHistoryModelImpl
 			"customDate5",
 			(BiConsumer<SubscriberDetailHistory, Date>)
 				SubscriberDetailHistory::setCustomDate5);
+		attributeGetterFunctions.put(
+			"invoicePreference", SubscriberDetailHistory::getInvoicePreference);
+		attributeSetterBiConsumers.put(
+			"invoicePreference",
+			(BiConsumer<SubscriberDetailHistory, Integer>)
+				SubscriberDetailHistory::setInvoicePreference);
 		attributeGetterFunctions.put(
 			"shippingaddress1", SubscriberDetailHistory::getShippingaddress1);
 		attributeSetterBiConsumers.put(
@@ -1131,12 +1165,6 @@ public class SubscriberDetailHistoryModelImpl
 			"tags",
 			(BiConsumer<SubscriberDetailHistory, String>)
 				SubscriberDetailHistory::setTags);
-		attributeGetterFunctions.put(
-			"userSubCategory", SubscriberDetailHistory::getUserSubCategory);
-		attributeSetterBiConsumers.put(
-			"userSubCategory",
-			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setUserSubCategory);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -1547,6 +1575,26 @@ public class SubscriberDetailHistoryModelImpl
 		}
 
 		_creditCardNumber = creditCardNumber;
+	}
+
+	@JSON
+	@Override
+	public String getCcEncryptionMethod() {
+		if (_ccEncryptionMethod == null) {
+			return "";
+		}
+		else {
+			return _ccEncryptionMethod;
+		}
+	}
+
+	@Override
+	public void setCcEncryptionMethod(String ccEncryptionMethod) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_ccEncryptionMethod = ccEncryptionMethod;
 	}
 
 	@JSON
@@ -2597,6 +2645,26 @@ public class SubscriberDetailHistoryModelImpl
 
 	@JSON
 	@Override
+	public String getUserSubCategory() {
+		if (_userSubCategory == null) {
+			return "";
+		}
+		else {
+			return _userSubCategory;
+		}
+	}
+
+	@Override
+	public void setUserSubCategory(String userSubCategory) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_userSubCategory = userSubCategory;
+	}
+
+	@JSON
+	@Override
 	public String getUserIdentificationNo() {
 		if (_userIdentificationNo == null) {
 			return "";
@@ -2782,6 +2850,21 @@ public class SubscriberDetailHistoryModelImpl
 
 	@JSON
 	@Override
+	public Date getLastRenewalDate() {
+		return _lastRenewalDate;
+	}
+
+	@Override
+	public void setLastRenewalDate(Date lastRenewalDate) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_lastRenewalDate = lastRenewalDate;
+	}
+
+	@JSON
+	@Override
 	public Date getCustomDate1() {
 		return _customDate1;
 	}
@@ -2853,6 +2936,21 @@ public class SubscriberDetailHistoryModelImpl
 		}
 
 		_customDate5 = customDate5;
+	}
+
+	@JSON
+	@Override
+	public int getInvoicePreference() {
+		return _invoicePreference;
+	}
+
+	@Override
+	public void setInvoicePreference(int invoicePreference) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_invoicePreference = invoicePreference;
 	}
 
 	@JSON
@@ -2995,26 +3093,6 @@ public class SubscriberDetailHistoryModelImpl
 		_tags = tags;
 	}
 
-	@JSON
-	@Override
-	public String getUserSubCategory() {
-		if (_userSubCategory == null) {
-			return "";
-		}
-		else {
-			return _userSubCategory;
-		}
-	}
-
-	@Override
-	public void setUserSubCategory(String userSubCategory) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_userSubCategory = userSubCategory;
-	}
-
 	@Override
 	public ExpandoBridge getExpandoBridge() {
 		return ExpandoBridgeFactoryUtil.getExpandoBridge(
@@ -3070,6 +3148,8 @@ public class SubscriberDetailHistoryModelImpl
 		subscriberDetailHistoryImpl.setTaxType(getTaxType());
 		subscriberDetailHistoryImpl.setCreditCardType(getCreditCardType());
 		subscriberDetailHistoryImpl.setCreditCardNumber(getCreditCardNumber());
+		subscriberDetailHistoryImpl.setCcEncryptionMethod(
+			getCcEncryptionMethod());
 		subscriberDetailHistoryImpl.setCreditExpiration(getCreditExpiration());
 		subscriberDetailHistoryImpl.setCreditHolderName(getCreditHolderName());
 		subscriberDetailHistoryImpl.setCreditHolderAddress(
@@ -3131,6 +3211,7 @@ public class SubscriberDetailHistoryModelImpl
 		subscriberDetailHistoryImpl.setPreferredCurrency(
 			getPreferredCurrency());
 		subscriberDetailHistoryImpl.setUserCategory(getUserCategory());
+		subscriberDetailHistoryImpl.setUserSubCategory(getUserSubCategory());
 		subscriberDetailHistoryImpl.setUserIdentificationNo(
 			getUserIdentificationNo());
 		subscriberDetailHistoryImpl.setMobile(getMobile());
@@ -3145,11 +3226,14 @@ public class SubscriberDetailHistoryModelImpl
 			getLastselfcarelogin());
 		subscriberDetailHistoryImpl.setPaymentResponsible(
 			getPaymentResponsible());
+		subscriberDetailHistoryImpl.setLastRenewalDate(getLastRenewalDate());
 		subscriberDetailHistoryImpl.setCustomDate1(getCustomDate1());
 		subscriberDetailHistoryImpl.setCustomDate2(getCustomDate2());
 		subscriberDetailHistoryImpl.setCustomDate3(getCustomDate3());
 		subscriberDetailHistoryImpl.setCustomDate4(getCustomDate4());
 		subscriberDetailHistoryImpl.setCustomDate5(getCustomDate5());
+		subscriberDetailHistoryImpl.setInvoicePreference(
+			getInvoicePreference());
 		subscriberDetailHistoryImpl.setShippingaddress1(getShippingaddress1());
 		subscriberDetailHistoryImpl.setShippingaddress2(getShippingaddress2());
 		subscriberDetailHistoryImpl.setShippingcity(getShippingcity());
@@ -3157,7 +3241,6 @@ public class SubscriberDetailHistoryModelImpl
 		subscriberDetailHistoryImpl.setShippingcountry(getShippingcountry());
 		subscriberDetailHistoryImpl.setShippingzip(getShippingzip());
 		subscriberDetailHistoryImpl.setTags(getTags());
-		subscriberDetailHistoryImpl.setUserSubCategory(getUserSubCategory());
 
 		subscriberDetailHistoryImpl.resetOriginalValues();
 
@@ -3391,6 +3474,18 @@ public class SubscriberDetailHistoryModelImpl
 
 		if ((creditCardNumber != null) && (creditCardNumber.length() == 0)) {
 			subscriberDetailHistoryCacheModel.creditCardNumber = null;
+		}
+
+		subscriberDetailHistoryCacheModel.ccEncryptionMethod =
+			getCcEncryptionMethod();
+
+		String ccEncryptionMethod =
+			subscriberDetailHistoryCacheModel.ccEncryptionMethod;
+
+		if ((ccEncryptionMethod != null) &&
+			(ccEncryptionMethod.length() == 0)) {
+
+			subscriberDetailHistoryCacheModel.ccEncryptionMethod = null;
 		}
 
 		subscriberDetailHistoryCacheModel.creditExpiration =
@@ -3810,6 +3905,16 @@ public class SubscriberDetailHistoryModelImpl
 			subscriberDetailHistoryCacheModel.userCategory = null;
 		}
 
+		subscriberDetailHistoryCacheModel.userSubCategory =
+			getUserSubCategory();
+
+		String userSubCategory =
+			subscriberDetailHistoryCacheModel.userSubCategory;
+
+		if ((userSubCategory != null) && (userSubCategory.length() == 0)) {
+			subscriberDetailHistoryCacheModel.userSubCategory = null;
+		}
+
 		subscriberDetailHistoryCacheModel.userIdentificationNo =
 			getUserIdentificationNo();
 
@@ -3901,6 +4006,16 @@ public class SubscriberDetailHistoryModelImpl
 		subscriberDetailHistoryCacheModel.paymentResponsible =
 			getPaymentResponsible();
 
+		Date lastRenewalDate = getLastRenewalDate();
+
+		if (lastRenewalDate != null) {
+			subscriberDetailHistoryCacheModel.lastRenewalDate =
+				lastRenewalDate.getTime();
+		}
+		else {
+			subscriberDetailHistoryCacheModel.lastRenewalDate = Long.MIN_VALUE;
+		}
+
 		Date customDate1 = getCustomDate1();
 
 		if (customDate1 != null) {
@@ -3950,6 +4065,9 @@ public class SubscriberDetailHistoryModelImpl
 		else {
 			subscriberDetailHistoryCacheModel.customDate5 = Long.MIN_VALUE;
 		}
+
+		subscriberDetailHistoryCacheModel.invoicePreference =
+			getInvoicePreference();
 
 		subscriberDetailHistoryCacheModel.shippingaddress1 =
 			getShippingaddress1();
@@ -4011,16 +4129,6 @@ public class SubscriberDetailHistoryModelImpl
 
 		if ((tags != null) && (tags.length() == 0)) {
 			subscriberDetailHistoryCacheModel.tags = null;
-		}
-
-		subscriberDetailHistoryCacheModel.userSubCategory =
-			getUserSubCategory();
-
-		String userSubCategory =
-			subscriberDetailHistoryCacheModel.userSubCategory;
-
-		if ((userSubCategory != null) && (userSubCategory.length() == 0)) {
-			subscriberDetailHistoryCacheModel.userSubCategory = null;
 		}
 
 		return subscriberDetailHistoryCacheModel;
@@ -4122,6 +4230,7 @@ public class SubscriberDetailHistoryModelImpl
 	private int _taxType;
 	private int _creditCardType;
 	private String _creditCardNumber;
+	private String _ccEncryptionMethod;
 	private int _creditExpiration;
 	private String _creditHolderName;
 	private String _creditHolderAddress;
@@ -4176,6 +4285,7 @@ public class SubscriberDetailHistoryModelImpl
 	private String _language;
 	private String _preferredCurrency;
 	private String _userCategory;
+	private String _userSubCategory;
 	private String _userIdentificationNo;
 	private String _mobile;
 	private String _securityQuestion;
@@ -4186,11 +4296,13 @@ public class SubscriberDetailHistoryModelImpl
 	private String _userFieldsUpdateFor;
 	private Date _lastselfcarelogin;
 	private int _paymentResponsible;
+	private Date _lastRenewalDate;
 	private Date _customDate1;
 	private Date _customDate2;
 	private Date _customDate3;
 	private Date _customDate4;
 	private Date _customDate5;
+	private int _invoicePreference;
 	private String _shippingaddress1;
 	private String _shippingaddress2;
 	private String _shippingcity;
@@ -4198,7 +4310,6 @@ public class SubscriberDetailHistoryModelImpl
 	private String _shippingcountry;
 	private String _shippingzip;
 	private String _tags;
-	private String _userSubCategory;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -4251,6 +4362,7 @@ public class SubscriberDetailHistoryModelImpl
 		_columnOriginalValues.put("TaxType", _taxType);
 		_columnOriginalValues.put("CreditCardType", _creditCardType);
 		_columnOriginalValues.put("CreditCardNumber", _creditCardNumber);
+		_columnOriginalValues.put("CCEncryptionMethod", _ccEncryptionMethod);
 		_columnOriginalValues.put("CreditExpiration", _creditExpiration);
 		_columnOriginalValues.put("CreditHolderName", _creditHolderName);
 		_columnOriginalValues.put("CreditHolderAddress", _creditHolderAddress);
@@ -4306,6 +4418,7 @@ public class SubscriberDetailHistoryModelImpl
 		_columnOriginalValues.put("Language", _language);
 		_columnOriginalValues.put("PreferredCurrency", _preferredCurrency);
 		_columnOriginalValues.put("UserCategory", _userCategory);
+		_columnOriginalValues.put("UserSubCategory", _userSubCategory);
 		_columnOriginalValues.put(
 			"UserIdentificationNo", _userIdentificationNo);
 		_columnOriginalValues.put("Mobile", _mobile);
@@ -4317,11 +4430,13 @@ public class SubscriberDetailHistoryModelImpl
 		_columnOriginalValues.put("UserFieldsUpdateFor", _userFieldsUpdateFor);
 		_columnOriginalValues.put("lastselfcarelogin", _lastselfcarelogin);
 		_columnOriginalValues.put("paymentResponsible", _paymentResponsible);
+		_columnOriginalValues.put("LastRenewalDate", _lastRenewalDate);
 		_columnOriginalValues.put("customDate1", _customDate1);
 		_columnOriginalValues.put("customDate2", _customDate2);
 		_columnOriginalValues.put("customDate3", _customDate3);
 		_columnOriginalValues.put("customDate4", _customDate4);
 		_columnOriginalValues.put("customDate5", _customDate5);
+		_columnOriginalValues.put("invoicePreference", _invoicePreference);
 		_columnOriginalValues.put("ShippingAddress1", _shippingaddress1);
 		_columnOriginalValues.put("ShippingAddress2", _shippingaddress2);
 		_columnOriginalValues.put("ShippingCity", _shippingcity);
@@ -4329,7 +4444,6 @@ public class SubscriberDetailHistoryModelImpl
 		_columnOriginalValues.put("ShippingCountry", _shippingcountry);
 		_columnOriginalValues.put("ShippingZip", _shippingzip);
 		_columnOriginalValues.put("tags", _tags);
-		_columnOriginalValues.put("UserSubCategory", _userSubCategory);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -4359,6 +4473,7 @@ public class SubscriberDetailHistoryModelImpl
 		attributeNames.put("TaxType", "taxType");
 		attributeNames.put("CreditCardType", "creditCardType");
 		attributeNames.put("CreditCardNumber", "creditCardNumber");
+		attributeNames.put("CCEncryptionMethod", "ccEncryptionMethod");
 		attributeNames.put("CreditExpiration", "creditExpiration");
 		attributeNames.put("CreditHolderName", "creditHolderName");
 		attributeNames.put("CreditHolderAddress", "creditHolderAddress");
@@ -4413,6 +4528,7 @@ public class SubscriberDetailHistoryModelImpl
 		attributeNames.put("Language", "language");
 		attributeNames.put("PreferredCurrency", "preferredCurrency");
 		attributeNames.put("UserCategory", "userCategory");
+		attributeNames.put("UserSubCategory", "userSubCategory");
 		attributeNames.put("UserIdentificationNo", "userIdentificationNo");
 		attributeNames.put("Mobile", "mobile");
 		attributeNames.put("SecurityQuestion", "securityQuestion");
@@ -4421,13 +4537,13 @@ public class SubscriberDetailHistoryModelImpl
 		attributeNames.put("Salutation", "salutation");
 		attributeNames.put("DateOfBirth", "dateOfBirth");
 		attributeNames.put("UserFieldsUpdateFor", "userFieldsUpdateFor");
+		attributeNames.put("LastRenewalDate", "lastRenewalDate");
 		attributeNames.put("ShippingAddress1", "shippingaddress1");
 		attributeNames.put("ShippingAddress2", "shippingaddress2");
 		attributeNames.put("ShippingCity", "shippingcity");
 		attributeNames.put("ShippingState", "shippingstate");
 		attributeNames.put("ShippingCountry", "shippingcountry");
 		attributeNames.put("ShippingZip", "shippingzip");
-		attributeNames.put("UserSubCategory", "userSubCategory");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}

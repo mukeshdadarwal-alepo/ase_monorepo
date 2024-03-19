@@ -70,35 +70,44 @@ public class BankInstancesHistoryModelImpl
 	public static final String TABLE_NAME = "bankinstanceshistory";
 
 	public static final Object[][] TABLE_COLUMNS = {
-		{"HistoryDate", Types.TIMESTAMP}, {"bankInstanceIndex", Types.BIGINT},
-		{"subscriptionIndex", Types.BIGINT}, {"BankTypeIndex", Types.BIGINT},
-		{"crmSystemId", Types.VARCHAR}, {"balance", Types.DOUBLE},
-		{"reservedUnits", Types.DOUBLE}, {"validityDate", Types.TIMESTAMP},
-		{"AssociatedServices", Types.VARCHAR},
-		{"accumulatedUsage", Types.DOUBLE}, {"CreditLimit", Types.DOUBLE},
-		{"isUnlimitedBank", Types.INTEGER}
+		{"BankInstanceIndex", Types.BIGINT},
+		{"SubscriptionIndex", Types.BIGINT}, {"BankTypeIndex", Types.BIGINT},
+		{"CrmSystemId", Types.VARCHAR}, {"Balance", Types.DOUBLE},
+		{"StartDate", Types.TIMESTAMP}, {"ValidityDate", Types.TIMESTAMP},
+		{"AccumulatedUsage", Types.DOUBLE}, {"CreditLimit", Types.DOUBLE},
+		{"CreditLine", Types.DOUBLE}, {"AssociatedServices", Types.VARCHAR},
+		{"IsUnlimitedBank", Types.INTEGER}, {"ReservedUnits", Types.DOUBLE},
+		{"SubscriptionIdentifierIndex", Types.BIGINT},
+		{"Features", Types.VARCHAR}, {"PreviousBalance", Types.FLOAT},
+		{"RecurringBalance", Types.FLOAT}, {"HistoryDate", Types.TIMESTAMP}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
 		new HashMap<String, Integer>();
 
 	static {
-		TABLE_COLUMNS_MAP.put("HistoryDate", Types.TIMESTAMP);
-		TABLE_COLUMNS_MAP.put("bankInstanceIndex", Types.BIGINT);
-		TABLE_COLUMNS_MAP.put("subscriptionIndex", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("BankInstanceIndex", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("SubscriptionIndex", Types.BIGINT);
 		TABLE_COLUMNS_MAP.put("BankTypeIndex", Types.BIGINT);
-		TABLE_COLUMNS_MAP.put("crmSystemId", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("balance", Types.DOUBLE);
-		TABLE_COLUMNS_MAP.put("reservedUnits", Types.DOUBLE);
-		TABLE_COLUMNS_MAP.put("validityDate", Types.TIMESTAMP);
-		TABLE_COLUMNS_MAP.put("AssociatedServices", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("accumulatedUsage", Types.DOUBLE);
+		TABLE_COLUMNS_MAP.put("CrmSystemId", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("Balance", Types.DOUBLE);
+		TABLE_COLUMNS_MAP.put("StartDate", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("ValidityDate", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("AccumulatedUsage", Types.DOUBLE);
 		TABLE_COLUMNS_MAP.put("CreditLimit", Types.DOUBLE);
-		TABLE_COLUMNS_MAP.put("isUnlimitedBank", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("CreditLine", Types.DOUBLE);
+		TABLE_COLUMNS_MAP.put("AssociatedServices", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("IsUnlimitedBank", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("ReservedUnits", Types.DOUBLE);
+		TABLE_COLUMNS_MAP.put("SubscriptionIdentifierIndex", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("Features", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("PreviousBalance", Types.FLOAT);
+		TABLE_COLUMNS_MAP.put("RecurringBalance", Types.FLOAT);
+		TABLE_COLUMNS_MAP.put("HistoryDate", Types.TIMESTAMP);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table bankinstanceshistory (HistoryDate DATE null,bankInstanceIndex LONG not null primary key,subscriptionIndex LONG,BankTypeIndex LONG,crmSystemId VARCHAR(75) null,balance DOUBLE,reservedUnits DOUBLE,validityDate DATE null,AssociatedServices VARCHAR(75) null,accumulatedUsage DOUBLE,CreditLimit DOUBLE,isUnlimitedBank INTEGER)";
+		"create table bankinstanceshistory (BankInstanceIndex LONG not null primary key,SubscriptionIndex LONG,BankTypeIndex LONG,CrmSystemId VARCHAR(75) null,Balance DOUBLE,StartDate DATE null,ValidityDate DATE null,AccumulatedUsage DOUBLE,CreditLimit DOUBLE,CreditLine DOUBLE,AssociatedServices VARCHAR(75) null,IsUnlimitedBank INTEGER,ReservedUnits DOUBLE,SubscriptionIdentifierIndex LONG,Features VARCHAR(75) null,PreviousBalance DOUBLE,RecurringBalance DOUBLE,HistoryDate DATE null)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table bankinstanceshistory";
@@ -107,7 +116,7 @@ public class BankInstancesHistoryModelImpl
 		" ORDER BY bankInstancesHistory.bankInstanceIndex ASC";
 
 	public static final String ORDER_BY_SQL =
-		" ORDER BY bankinstanceshistory.bankInstanceIndex ASC";
+		" ORDER BY bankinstanceshistory.BankInstanceIndex ASC";
 
 	public static final String DATA_SOURCE = "liferayDataSource";
 
@@ -153,18 +162,25 @@ public class BankInstancesHistoryModelImpl
 
 		BankInstancesHistory model = new BankInstancesHistoryImpl();
 
-		model.setHistoryDate(soapModel.getHistoryDate());
 		model.setBankInstanceIndex(soapModel.getBankInstanceIndex());
 		model.setSubscriptionIndex(soapModel.getSubscriptionIndex());
 		model.setBankTypeIndex(soapModel.getBankTypeIndex());
 		model.setCrmSystemId(soapModel.getCrmSystemId());
 		model.setBalance(soapModel.getBalance());
-		model.setReservedUnits(soapModel.getReservedUnits());
+		model.setStartDate(soapModel.getStartDate());
 		model.setValidityDate(soapModel.getValidityDate());
-		model.setAssociatedServices(soapModel.getAssociatedServices());
 		model.setAccumulatedUsage(soapModel.getAccumulatedUsage());
 		model.setCreditLimit(soapModel.getCreditLimit());
+		model.setCreditLine(soapModel.getCreditLine());
+		model.setAssociatedServices(soapModel.getAssociatedServices());
 		model.setIsUnlimitedBank(soapModel.getIsUnlimitedBank());
+		model.setReservedUnits(soapModel.getReservedUnits());
+		model.setSubscriptionIdentifierIndex(
+			soapModel.getSubscriptionIdentifierIndex());
+		model.setFeatures(soapModel.getFeatures());
+		model.setPreviousBalance(soapModel.getPreviousBalance());
+		model.setRecurringBalance(soapModel.getRecurringBalance());
+		model.setHistoryDate(soapModel.getHistoryDate());
 
 		return model;
 	}
@@ -323,12 +339,6 @@ public class BankInstancesHistoryModelImpl
 					<String, BiConsumer<BankInstancesHistory, ?>>();
 
 		attributeGetterFunctions.put(
-			"historyDate", BankInstancesHistory::getHistoryDate);
-		attributeSetterBiConsumers.put(
-			"historyDate",
-			(BiConsumer<BankInstancesHistory, Date>)
-				BankInstancesHistory::setHistoryDate);
-		attributeGetterFunctions.put(
 			"bankInstanceIndex", BankInstancesHistory::getBankInstanceIndex);
 		attributeSetterBiConsumers.put(
 			"bankInstanceIndex",
@@ -359,23 +369,17 @@ public class BankInstancesHistoryModelImpl
 			(BiConsumer<BankInstancesHistory, Double>)
 				BankInstancesHistory::setBalance);
 		attributeGetterFunctions.put(
-			"reservedUnits", BankInstancesHistory::getReservedUnits);
+			"startDate", BankInstancesHistory::getStartDate);
 		attributeSetterBiConsumers.put(
-			"reservedUnits",
-			(BiConsumer<BankInstancesHistory, Double>)
-				BankInstancesHistory::setReservedUnits);
+			"startDate",
+			(BiConsumer<BankInstancesHistory, Date>)
+				BankInstancesHistory::setStartDate);
 		attributeGetterFunctions.put(
 			"validityDate", BankInstancesHistory::getValidityDate);
 		attributeSetterBiConsumers.put(
 			"validityDate",
 			(BiConsumer<BankInstancesHistory, Date>)
 				BankInstancesHistory::setValidityDate);
-		attributeGetterFunctions.put(
-			"associatedServices", BankInstancesHistory::getAssociatedServices);
-		attributeSetterBiConsumers.put(
-			"associatedServices",
-			(BiConsumer<BankInstancesHistory, String>)
-				BankInstancesHistory::setAssociatedServices);
 		attributeGetterFunctions.put(
 			"accumulatedUsage", BankInstancesHistory::getAccumulatedUsage);
 		attributeSetterBiConsumers.put(
@@ -389,31 +393,65 @@ public class BankInstancesHistoryModelImpl
 			(BiConsumer<BankInstancesHistory, Double>)
 				BankInstancesHistory::setCreditLimit);
 		attributeGetterFunctions.put(
+			"creditLine", BankInstancesHistory::getCreditLine);
+		attributeSetterBiConsumers.put(
+			"creditLine",
+			(BiConsumer<BankInstancesHistory, Double>)
+				BankInstancesHistory::setCreditLine);
+		attributeGetterFunctions.put(
+			"associatedServices", BankInstancesHistory::getAssociatedServices);
+		attributeSetterBiConsumers.put(
+			"associatedServices",
+			(BiConsumer<BankInstancesHistory, String>)
+				BankInstancesHistory::setAssociatedServices);
+		attributeGetterFunctions.put(
 			"isUnlimitedBank", BankInstancesHistory::getIsUnlimitedBank);
 		attributeSetterBiConsumers.put(
 			"isUnlimitedBank",
 			(BiConsumer<BankInstancesHistory, Integer>)
 				BankInstancesHistory::setIsUnlimitedBank);
+		attributeGetterFunctions.put(
+			"reservedUnits", BankInstancesHistory::getReservedUnits);
+		attributeSetterBiConsumers.put(
+			"reservedUnits",
+			(BiConsumer<BankInstancesHistory, Double>)
+				BankInstancesHistory::setReservedUnits);
+		attributeGetterFunctions.put(
+			"subscriptionIdentifierIndex",
+			BankInstancesHistory::getSubscriptionIdentifierIndex);
+		attributeSetterBiConsumers.put(
+			"subscriptionIdentifierIndex",
+			(BiConsumer<BankInstancesHistory, Long>)
+				BankInstancesHistory::setSubscriptionIdentifierIndex);
+		attributeGetterFunctions.put(
+			"features", BankInstancesHistory::getFeatures);
+		attributeSetterBiConsumers.put(
+			"features",
+			(BiConsumer<BankInstancesHistory, String>)
+				BankInstancesHistory::setFeatures);
+		attributeGetterFunctions.put(
+			"previousBalance", BankInstancesHistory::getPreviousBalance);
+		attributeSetterBiConsumers.put(
+			"previousBalance",
+			(BiConsumer<BankInstancesHistory, Float>)
+				BankInstancesHistory::setPreviousBalance);
+		attributeGetterFunctions.put(
+			"recurringBalance", BankInstancesHistory::getRecurringBalance);
+		attributeSetterBiConsumers.put(
+			"recurringBalance",
+			(BiConsumer<BankInstancesHistory, Float>)
+				BankInstancesHistory::setRecurringBalance);
+		attributeGetterFunctions.put(
+			"historyDate", BankInstancesHistory::getHistoryDate);
+		attributeSetterBiConsumers.put(
+			"historyDate",
+			(BiConsumer<BankInstancesHistory, Date>)
+				BankInstancesHistory::setHistoryDate);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
 		_attributeSetterBiConsumers = Collections.unmodifiableMap(
 			(Map)attributeSetterBiConsumers);
-	}
-
-	@JSON
-	@Override
-	public Date getHistoryDate() {
-		return _historyDate;
-	}
-
-	@Override
-	public void setHistoryDate(Date historyDate) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_historyDate = historyDate;
 	}
 
 	@JSON
@@ -498,17 +536,17 @@ public class BankInstancesHistoryModelImpl
 
 	@JSON
 	@Override
-	public Double getReservedUnits() {
-		return _reservedUnits;
+	public Date getStartDate() {
+		return _startDate;
 	}
 
 	@Override
-	public void setReservedUnits(Double reservedUnits) {
+	public void setStartDate(Date startDate) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_reservedUnits = reservedUnits;
+		_startDate = startDate;
 	}
 
 	@JSON
@@ -524,26 +562,6 @@ public class BankInstancesHistoryModelImpl
 		}
 
 		_validityDate = validityDate;
-	}
-
-	@JSON
-	@Override
-	public String getAssociatedServices() {
-		if (_associatedServices == null) {
-			return "";
-		}
-		else {
-			return _associatedServices;
-		}
-	}
-
-	@Override
-	public void setAssociatedServices(String associatedServices) {
-		if (_columnOriginalValues == Collections.EMPTY_MAP) {
-			_setColumnOriginalValues();
-		}
-
-		_associatedServices = associatedServices;
 	}
 
 	@JSON
@@ -578,6 +596,41 @@ public class BankInstancesHistoryModelImpl
 
 	@JSON
 	@Override
+	public Double getCreditLine() {
+		return _creditLine;
+	}
+
+	@Override
+	public void setCreditLine(Double creditLine) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_creditLine = creditLine;
+	}
+
+	@JSON
+	@Override
+	public String getAssociatedServices() {
+		if (_associatedServices == null) {
+			return "";
+		}
+		else {
+			return _associatedServices;
+		}
+	}
+
+	@Override
+	public void setAssociatedServices(String associatedServices) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_associatedServices = associatedServices;
+	}
+
+	@JSON
+	@Override
 	public int getIsUnlimitedBank() {
 		return _isUnlimitedBank;
 	}
@@ -589,6 +642,103 @@ public class BankInstancesHistoryModelImpl
 		}
 
 		_isUnlimitedBank = isUnlimitedBank;
+	}
+
+	@JSON
+	@Override
+	public Double getReservedUnits() {
+		return _reservedUnits;
+	}
+
+	@Override
+	public void setReservedUnits(Double reservedUnits) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_reservedUnits = reservedUnits;
+	}
+
+	@JSON
+	@Override
+	public long getSubscriptionIdentifierIndex() {
+		return _subscriptionIdentifierIndex;
+	}
+
+	@Override
+	public void setSubscriptionIdentifierIndex(
+		long subscriptionIdentifierIndex) {
+
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_subscriptionIdentifierIndex = subscriptionIdentifierIndex;
+	}
+
+	@JSON
+	@Override
+	public String getFeatures() {
+		if (_features == null) {
+			return "";
+		}
+		else {
+			return _features;
+		}
+	}
+
+	@Override
+	public void setFeatures(String features) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_features = features;
+	}
+
+	@JSON
+	@Override
+	public float getPreviousBalance() {
+		return _previousBalance;
+	}
+
+	@Override
+	public void setPreviousBalance(float previousBalance) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_previousBalance = previousBalance;
+	}
+
+	@JSON
+	@Override
+	public float getRecurringBalance() {
+		return _recurringBalance;
+	}
+
+	@Override
+	public void setRecurringBalance(float recurringBalance) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_recurringBalance = recurringBalance;
+	}
+
+	@JSON
+	@Override
+	public Date getHistoryDate() {
+		return _historyDate;
+	}
+
+	@Override
+	public void setHistoryDate(Date historyDate) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_historyDate = historyDate;
 	}
 
 	public long getColumnBitmask() {
@@ -646,18 +796,25 @@ public class BankInstancesHistoryModelImpl
 		BankInstancesHistoryImpl bankInstancesHistoryImpl =
 			new BankInstancesHistoryImpl();
 
-		bankInstancesHistoryImpl.setHistoryDate(getHistoryDate());
 		bankInstancesHistoryImpl.setBankInstanceIndex(getBankInstanceIndex());
 		bankInstancesHistoryImpl.setSubscriptionIndex(getSubscriptionIndex());
 		bankInstancesHistoryImpl.setBankTypeIndex(getBankTypeIndex());
 		bankInstancesHistoryImpl.setCrmSystemId(getCrmSystemId());
 		bankInstancesHistoryImpl.setBalance(getBalance());
-		bankInstancesHistoryImpl.setReservedUnits(getReservedUnits());
+		bankInstancesHistoryImpl.setStartDate(getStartDate());
 		bankInstancesHistoryImpl.setValidityDate(getValidityDate());
-		bankInstancesHistoryImpl.setAssociatedServices(getAssociatedServices());
 		bankInstancesHistoryImpl.setAccumulatedUsage(getAccumulatedUsage());
 		bankInstancesHistoryImpl.setCreditLimit(getCreditLimit());
+		bankInstancesHistoryImpl.setCreditLine(getCreditLine());
+		bankInstancesHistoryImpl.setAssociatedServices(getAssociatedServices());
 		bankInstancesHistoryImpl.setIsUnlimitedBank(getIsUnlimitedBank());
+		bankInstancesHistoryImpl.setReservedUnits(getReservedUnits());
+		bankInstancesHistoryImpl.setSubscriptionIdentifierIndex(
+			getSubscriptionIdentifierIndex());
+		bankInstancesHistoryImpl.setFeatures(getFeatures());
+		bankInstancesHistoryImpl.setPreviousBalance(getPreviousBalance());
+		bankInstancesHistoryImpl.setRecurringBalance(getRecurringBalance());
+		bankInstancesHistoryImpl.setHistoryDate(getHistoryDate());
 
 		bankInstancesHistoryImpl.resetOriginalValues();
 
@@ -737,15 +894,6 @@ public class BankInstancesHistoryModelImpl
 		BankInstancesHistoryCacheModel bankInstancesHistoryCacheModel =
 			new BankInstancesHistoryCacheModel();
 
-		Date historyDate = getHistoryDate();
-
-		if (historyDate != null) {
-			bankInstancesHistoryCacheModel.historyDate = historyDate.getTime();
-		}
-		else {
-			bankInstancesHistoryCacheModel.historyDate = Long.MIN_VALUE;
-		}
-
 		bankInstancesHistoryCacheModel.bankInstanceIndex =
 			getBankInstanceIndex();
 
@@ -768,10 +916,13 @@ public class BankInstancesHistoryModelImpl
 			bankInstancesHistoryCacheModel.balance = balance;
 		}
 
-		Double reservedUnits = getReservedUnits();
+		Date startDate = getStartDate();
 
-		if (reservedUnits != null) {
-			bankInstancesHistoryCacheModel.reservedUnits = reservedUnits;
+		if (startDate != null) {
+			bankInstancesHistoryCacheModel.startDate = startDate.getTime();
+		}
+		else {
+			bankInstancesHistoryCacheModel.startDate = Long.MIN_VALUE;
 		}
 
 		Date validityDate = getValidityDate();
@@ -782,18 +933,6 @@ public class BankInstancesHistoryModelImpl
 		}
 		else {
 			bankInstancesHistoryCacheModel.validityDate = Long.MIN_VALUE;
-		}
-
-		bankInstancesHistoryCacheModel.associatedServices =
-			getAssociatedServices();
-
-		String associatedServices =
-			bankInstancesHistoryCacheModel.associatedServices;
-
-		if ((associatedServices != null) &&
-			(associatedServices.length() == 0)) {
-
-			bankInstancesHistoryCacheModel.associatedServices = null;
 		}
 
 		Double accumulatedUsage = getAccumulatedUsage();
@@ -808,7 +947,55 @@ public class BankInstancesHistoryModelImpl
 			bankInstancesHistoryCacheModel.creditLimit = creditLimit;
 		}
 
+		Double creditLine = getCreditLine();
+
+		if (creditLine != null) {
+			bankInstancesHistoryCacheModel.creditLine = creditLine;
+		}
+
+		bankInstancesHistoryCacheModel.associatedServices =
+			getAssociatedServices();
+
+		String associatedServices =
+			bankInstancesHistoryCacheModel.associatedServices;
+
+		if ((associatedServices != null) &&
+			(associatedServices.length() == 0)) {
+
+			bankInstancesHistoryCacheModel.associatedServices = null;
+		}
+
 		bankInstancesHistoryCacheModel.isUnlimitedBank = getIsUnlimitedBank();
+
+		Double reservedUnits = getReservedUnits();
+
+		if (reservedUnits != null) {
+			bankInstancesHistoryCacheModel.reservedUnits = reservedUnits;
+		}
+
+		bankInstancesHistoryCacheModel.subscriptionIdentifierIndex =
+			getSubscriptionIdentifierIndex();
+
+		bankInstancesHistoryCacheModel.features = getFeatures();
+
+		String features = bankInstancesHistoryCacheModel.features;
+
+		if ((features != null) && (features.length() == 0)) {
+			bankInstancesHistoryCacheModel.features = null;
+		}
+
+		bankInstancesHistoryCacheModel.previousBalance = getPreviousBalance();
+
+		bankInstancesHistoryCacheModel.recurringBalance = getRecurringBalance();
+
+		Date historyDate = getHistoryDate();
+
+		if (historyDate != null) {
+			bankInstancesHistoryCacheModel.historyDate = historyDate.getTime();
+		}
+		else {
+			bankInstancesHistoryCacheModel.historyDate = Long.MIN_VALUE;
+		}
 
 		return bankInstancesHistoryCacheModel;
 	}
@@ -885,18 +1072,24 @@ public class BankInstancesHistoryModelImpl
 
 	}
 
-	private Date _historyDate;
 	private long _bankInstanceIndex;
 	private long _subscriptionIndex;
 	private long _bankTypeIndex;
 	private String _crmSystemId;
 	private Double _balance;
-	private Double _reservedUnits;
+	private Date _startDate;
 	private Date _validityDate;
-	private String _associatedServices;
 	private Double _accumulatedUsage;
 	private Double _creditLimit;
+	private Double _creditLine;
+	private String _associatedServices;
 	private int _isUnlimitedBank;
+	private Double _reservedUnits;
+	private long _subscriptionIdentifierIndex;
+	private String _features;
+	private float _previousBalance;
+	private float _recurringBalance;
+	private Date _historyDate;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -927,18 +1120,25 @@ public class BankInstancesHistoryModelImpl
 	private void _setColumnOriginalValues() {
 		_columnOriginalValues = new HashMap<String, Object>();
 
-		_columnOriginalValues.put("HistoryDate", _historyDate);
-		_columnOriginalValues.put("bankInstanceIndex", _bankInstanceIndex);
-		_columnOriginalValues.put("subscriptionIndex", _subscriptionIndex);
+		_columnOriginalValues.put("BankInstanceIndex", _bankInstanceIndex);
+		_columnOriginalValues.put("SubscriptionIndex", _subscriptionIndex);
 		_columnOriginalValues.put("BankTypeIndex", _bankTypeIndex);
-		_columnOriginalValues.put("crmSystemId", _crmSystemId);
-		_columnOriginalValues.put("balance", _balance);
-		_columnOriginalValues.put("reservedUnits", _reservedUnits);
-		_columnOriginalValues.put("validityDate", _validityDate);
-		_columnOriginalValues.put("AssociatedServices", _associatedServices);
-		_columnOriginalValues.put("accumulatedUsage", _accumulatedUsage);
+		_columnOriginalValues.put("CrmSystemId", _crmSystemId);
+		_columnOriginalValues.put("Balance", _balance);
+		_columnOriginalValues.put("StartDate", _startDate);
+		_columnOriginalValues.put("ValidityDate", _validityDate);
+		_columnOriginalValues.put("AccumulatedUsage", _accumulatedUsage);
 		_columnOriginalValues.put("CreditLimit", _creditLimit);
-		_columnOriginalValues.put("isUnlimitedBank", _isUnlimitedBank);
+		_columnOriginalValues.put("CreditLine", _creditLine);
+		_columnOriginalValues.put("AssociatedServices", _associatedServices);
+		_columnOriginalValues.put("IsUnlimitedBank", _isUnlimitedBank);
+		_columnOriginalValues.put("ReservedUnits", _reservedUnits);
+		_columnOriginalValues.put(
+			"SubscriptionIdentifierIndex", _subscriptionIdentifierIndex);
+		_columnOriginalValues.put("Features", _features);
+		_columnOriginalValues.put("PreviousBalance", _previousBalance);
+		_columnOriginalValues.put("RecurringBalance", _recurringBalance);
+		_columnOriginalValues.put("HistoryDate", _historyDate);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -946,10 +1146,25 @@ public class BankInstancesHistoryModelImpl
 	static {
 		Map<String, String> attributeNames = new HashMap<>();
 
-		attributeNames.put("HistoryDate", "historyDate");
+		attributeNames.put("BankInstanceIndex", "bankInstanceIndex");
+		attributeNames.put("SubscriptionIndex", "subscriptionIndex");
 		attributeNames.put("BankTypeIndex", "bankTypeIndex");
-		attributeNames.put("AssociatedServices", "associatedServices");
+		attributeNames.put("CrmSystemId", "crmSystemId");
+		attributeNames.put("Balance", "balance");
+		attributeNames.put("StartDate", "startDate");
+		attributeNames.put("ValidityDate", "validityDate");
+		attributeNames.put("AccumulatedUsage", "accumulatedUsage");
 		attributeNames.put("CreditLimit", "creditLimit");
+		attributeNames.put("CreditLine", "creditLine");
+		attributeNames.put("AssociatedServices", "associatedServices");
+		attributeNames.put("IsUnlimitedBank", "isUnlimitedBank");
+		attributeNames.put("ReservedUnits", "reservedUnits");
+		attributeNames.put(
+			"SubscriptionIdentifierIndex", "subscriptionIdentifierIndex");
+		attributeNames.put("Features", "features");
+		attributeNames.put("PreviousBalance", "previousBalance");
+		attributeNames.put("RecurringBalance", "recurringBalance");
+		attributeNames.put("HistoryDate", "historyDate");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
@@ -965,29 +1180,41 @@ public class BankInstancesHistoryModelImpl
 	static {
 		Map<String, Long> columnBitmasks = new HashMap<>();
 
-		columnBitmasks.put("HistoryDate", 1L);
+		columnBitmasks.put("BankInstanceIndex", 1L);
 
-		columnBitmasks.put("bankInstanceIndex", 2L);
+		columnBitmasks.put("SubscriptionIndex", 2L);
 
-		columnBitmasks.put("subscriptionIndex", 4L);
+		columnBitmasks.put("BankTypeIndex", 4L);
 
-		columnBitmasks.put("BankTypeIndex", 8L);
+		columnBitmasks.put("CrmSystemId", 8L);
 
-		columnBitmasks.put("crmSystemId", 16L);
+		columnBitmasks.put("Balance", 16L);
 
-		columnBitmasks.put("balance", 32L);
+		columnBitmasks.put("StartDate", 32L);
 
-		columnBitmasks.put("reservedUnits", 64L);
+		columnBitmasks.put("ValidityDate", 64L);
 
-		columnBitmasks.put("validityDate", 128L);
+		columnBitmasks.put("AccumulatedUsage", 128L);
 
-		columnBitmasks.put("AssociatedServices", 256L);
+		columnBitmasks.put("CreditLimit", 256L);
 
-		columnBitmasks.put("accumulatedUsage", 512L);
+		columnBitmasks.put("CreditLine", 512L);
 
-		columnBitmasks.put("CreditLimit", 1024L);
+		columnBitmasks.put("AssociatedServices", 1024L);
 
-		columnBitmasks.put("isUnlimitedBank", 2048L);
+		columnBitmasks.put("IsUnlimitedBank", 2048L);
+
+		columnBitmasks.put("ReservedUnits", 4096L);
+
+		columnBitmasks.put("SubscriptionIdentifierIndex", 8192L);
+
+		columnBitmasks.put("Features", 16384L);
+
+		columnBitmasks.put("PreviousBalance", 32768L);
+
+		columnBitmasks.put("RecurringBalance", 65536L);
+
+		columnBitmasks.put("HistoryDate", 131072L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

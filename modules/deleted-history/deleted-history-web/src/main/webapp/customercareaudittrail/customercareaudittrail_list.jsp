@@ -118,55 +118,55 @@ resourceURL.setParameter("queryId", "accounthistory_deleted.list");
 		});
 	});
 </script>
-<form class="alepo-accounthistory-list">
-<fieldset>
-<legend> <liferay-ui:message key="DELETED_ACCOUNT_HISTORY_LIST"/> </legend>
-<div class="actions">
-	<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchAccountHistory','.alepo-accounthistory-list');" />
+<div class="card">
+    <h4 class="alepo-card-header generic-text-color"> <liferay-ui:message key="DELETED_ACCOUNT_HISTORY_LIST"/> </h4>
+    <div class="alepo-card-body">
+        <div class="actions alepo-card-footer p-3 mx-2">
+            <input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchAccountHistory','.alepo-accounthistory-list');" />
+        </div>
+        <br/>
+        <div id="alepo-usershistory-deleted-users-table" class="display row px-4">
+            <div class="col-md-6 pb-2">
+                <div class="portlet-section-header results-header row">
+                    <div class="row"></div>
+                    <div class="row">
+                        <liferay-ui:message key="ACC_HISTORY_USERID" />  
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="ACC_HISTORY_TIMESTAMP" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="ACC_HISTORY_TEXT" />
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="ACC_HISTORY_EVENT" />  
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="Command" />  
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="ACC_HISTORY_SOURCE" />  
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="ACC_HISTORY_WHO" />  
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="COMMENTS" />  
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="id" />  
+                    </div>
+                    <div class="row">
+                        <liferay-ui:message key="LAST_NAME" />  
+                    </div>
+                    <div class="row"><liferay-ui:message key="IP_ADDRESS" /></div>
+                </div>
+            </div>
+            <div class="col-md-6 pb-2">
+                <div class="row">
+                    <div colspan="11" class="dataTables_empty row">Loading data from server</div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
-<br/>
-<table id="alepo-usershistory-deleted-users-table" class="display">
-	<thead>
-		<tr class="portlet-section-header results-header">
-			<th></th>
-			<th >
-				<liferay-ui:message key="ACC_HISTORY_USERID" />  
-			</th>
-			<th>
-				<liferay-ui:message key="ACC_HISTORY_TIMESTAMP" />
-			</th>
-			<th>
-				<liferay-ui:message key="ACC_HISTORY_TEXT" />
-			</th>
-			<th >
-				<liferay-ui:message key="ACC_HISTORY_EVENT" />  
-			</th>
-			<th >
-				<liferay-ui:message key="Command" />  
-			</th>
-			<th >
-				<liferay-ui:message key="ACC_HISTORY_SOURCE" />  
-			</th>
-			<th >
-				<liferay-ui:message key="ACC_HISTORY_WHO" />  
-			</th>
-			<th >
-				<liferay-ui:message key="COMMENTS" />  
-			</th>
-			<th >
-				<liferay-ui:message key="id" />  
-			</th>
-			<th >
-				<liferay-ui:message key="LAST_NAME" />  
-			</th>
-			<th ><liferay-ui:message key="IP_ADDRESS" /></th>
-		</tr>
-	</thead>
-	<tbody>
-		<tr>
-			<td colspan="11" class="dataTables_empty">Loading data from server</td>
-		</tr>
-	</tbody>
-</table>
-</fieldset>
-</form>

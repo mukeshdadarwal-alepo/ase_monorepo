@@ -2,18 +2,24 @@
 
 <model-hints>
 	<model name="com.alepo.se.crm.archive.model.BankInstancesHistory">
-		<field name="historyDate" type="Date" />
 		<field name="bankInstanceIndex" type="long" />
 		<field name="subscriptionIndex" type="long" />
 		<field name="bankTypeIndex" type="long" />
 		<field name="crmSystemId" type="String" />
 		<field name="balance" type="Double" />
-		<field name="reservedUnits" type="Double" />
+		<field name="startDate" type="Date" />
 		<field name="validityDate" type="Date" />
-		<field name="associatedServices" type="String" />
 		<field name="accumulatedUsage" type="Double" />
 		<field name="creditLimit" type="Double" />
+		<field name="creditLine" type="Double" />
+		<field name="associatedServices" type="String" />
 		<field name="isUnlimitedBank" type="int" />
+		<field name="reservedUnits" type="Double" />
+		<field name="subscriptionIdentifierIndex" type="long" />
+		<field name="features" type="String" />
+		<field name="previousBalance" type="float" />
+		<field name="recurringBalance" type="float" />
+		<field name="historyDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.archive.model.SubscriberDetailHistory">
 		<field name="historyDate" type="Date" />
@@ -38,6 +44,7 @@
 		<field name="taxType" type="int" />
 		<field name="creditCardType" type="int" />
 		<field name="creditCardNumber" type="String" />
+		<field name="ccEncryptionMethod" type="String" />
 		<field name="creditExpiration" type="int" />
 		<field name="creditHolderName" type="String" />
 		<field name="creditHolderAddress" type="String" />
@@ -92,6 +99,7 @@
 		<field name="language" type="String" />
 		<field name="preferredCurrency" type="String" />
 		<field name="userCategory" type="String" />
+		<field name="userSubCategory" type="String" />
 		<field name="userIdentificationNo" type="String" />
 		<field name="mobile" type="String" />
 		<field name="securityQuestion" type="String" />
@@ -102,11 +110,13 @@
 		<field name="userFieldsUpdateFor" type="String" />
 		<field name="lastselfcarelogin" type="Date" />
 		<field name="paymentResponsible" type="int" />
+		<field name="lastRenewalDate" type="Date" />
 		<field name="customDate1" type="Date" />
 		<field name="customDate2" type="Date" />
 		<field name="customDate3" type="Date" />
 		<field name="customDate4" type="Date" />
 		<field name="customDate5" type="Date" />
+		<field name="invoicePreference" type="int" />
 		<field name="shippingaddress1" type="String" />
 		<field name="shippingaddress2" type="String" />
 		<field name="shippingcity" type="String" />
@@ -114,7 +124,6 @@
 		<field name="shippingcountry" type="String" />
 		<field name="shippingzip" type="String" />
 		<field name="tags" type="String" />
-		<field name="userSubCategory" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.archive.model.SubscriberHistory">
 		<field name="historyDate" type="Date" />
@@ -122,8 +131,10 @@
 		<field name="userId" type="String" />
 		<field name="password" type="String" />
 		<field name="startDate" type="Date" />
+		<field name="expiryDate" type="Date" />
 		<field name="suspendDate" type="Date" />
 		<field name="userActive" type="boolean" />
+		<field name="referralDiscountProcessed" type="int" />
 		<field name="billingPolicyIndex" type="int" />
 		<field name="userPaymentBalance" type="float" />
 		<field name="lockout" type="boolean" />
@@ -141,7 +152,6 @@
 		<field name="usertokens" type="String" />
 		<field name="enableSelfCare" type="boolean" />
 		<field name="forceChangePassword" type="boolean" />
-		<field name="itemizedBill" type="boolean" />
 		<field name="suspensionEndDate" type="Date" />
 		<field name="hotLineStatus" type="int" />
 		<field name="barringStatus" type="int" />
@@ -151,11 +161,6 @@
 		<field name="customField3" type="String" />
 		<field name="customField4" type="String" />
 		<field name="customField5" type="String" />
-		<field name="customField6" type="String" />
-		<field name="customField7" type="String" />
-		<field name="customField8" type="String" />
-		<field name="customField9" type="String" />
-		<field name="customField10" type="String" />
 		<field name="customNumField1" type="int" />
 		<field name="customNumField2" type="int" />
 		<field name="customNumField3" type="int" />
@@ -164,6 +169,11 @@
 		<field name="lastModify" type="Date" />
 		<field name="lastLoginTime" type="Date" />
 		<field name="firstLogon" type="Date" />
+		<field name="customField6" type="String" />
+		<field name="customField7" type="String" />
+		<field name="customField8" type="String" />
+		<field name="customField9" type="String" />
+		<field name="customField10" type="String" />
 		<field name="customDate1" type="Date" />
 		<field name="customDate2" type="Date" />
 		<field name="ratingTokens" type="String" />
@@ -173,18 +183,20 @@
 		<field name="firstActivationDate" type="Date" />
 		<field name="location" type="String" />
 		<field name="prorateCoefficient" type="Double" />
-		<field name="maxDebt" type="long" />
 		<field name="paymentType" type="int" />
+		<field name="maxDebt" type="long" />
 		<field name="lockOutReason" type="String" />
 		<field name="contractIndex" type="long" />
 		<field name="purchaseContractDate" type="Date" />
+		<field name="dunningActionStatus" type="long" />
 		<field name="pin" type="String" />
 		<field name="deviceToken" type="String" />
 		<field name="pushNotificationToken" type="String" />
-		<field name="mauticId" type="Long" />
+		<field name="itemizedBill" type="boolean" />
+		<field name="mauticId" type="long" />
 		<field name="referralBonusNotification" type="int" />
-		<field name="AutoTopup" type="int" />
 		<field name="AutoTopAssociatedServiceOption" type="String" />
+		<field name="AutoTopup" type="int" />
 		<field name="frequencyPeriod" type="int" />
 		<field name="frequency" type="int" />
 		<field name="nextUpcomingTopupDate" type="Date" />
