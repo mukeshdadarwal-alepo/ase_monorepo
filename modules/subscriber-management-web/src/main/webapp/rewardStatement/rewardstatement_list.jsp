@@ -19,6 +19,7 @@ if(request.getParameter("userId")!=null)
 	}
 </script>
 
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableRwardStatement"	
 	datatableColumns="
 	table.USERS.userId, 
@@ -36,10 +37,7 @@ if(request.getParameter("userId")!=null)
 	entityClass="<%=RewardPointsStatement.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-    hidddenColumnsIndex=""
     beforecallbackfunction="pushfunction"
-	defaultDate="1" 
-	dataColumnToAddDefaultDateSerach="table.REWARDPOINTSSTATEMENT.TRANSACTIONDATE"
 	aaSorting="[[ 2, 'desc' ]]">
-	
  </alepo-datatable:datatable>
+ </div>
