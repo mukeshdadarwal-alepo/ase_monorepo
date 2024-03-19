@@ -1,124 +1,73 @@
+<%@include file="../init.jsp"%>
+<%@include file="banktypes.js.jsp"%>
 
-<%@ include file="../init.jsp" %>
-<%@include file="banktypes.js.jsp" %>
+<%
+	List<BankTypes> banktypesList = BankTypesLocalServiceUtil.getBankTypeses(0, BankTypesLocalServiceUtil.getBankTypesesCount());
+	Map<String, String> bankNamesMap = banktypesList.stream().collect(Collectors.toMap(BankTypes::getBankName, BankTypes::getBankName));
+	
+	Map<String, String> bankCategoryKeyValues = ConfUtil.getInstance().getKeyValues("[BANKCATEGORY]","admin.conf");
+	Map<String, String> bankCategoriesMap = bankCategoryKeyValues.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getValue));
+%>
 
-<style>
-select[name="table.BANKCATEGORY.CONFIGVALUE"]{
-	max-width:245px;
-	min-width:245px;
-	width:245px;
-}
-</style>
 <alepo-datatable:datatable tableIdentifier="oTableBankCrDbHistoryDetails"
     datatableColumns="
-	    [d]table.ublh.historydate,
-		table.b.userid,
-		table.banktypes.bankName,
-		table.BANKCATEGORY.CONFIGVALUE,
-		[d]table.ublh.createdate,
-		table.ublh.transactionValue,
-		TRANSACTION_TYPE,
-		table.USER_.SCREENNAME,
-		table.ublh.remark"
-     searchColumns="
-		table.b.userid=userId,
-		table.banktypes.bankName,
-		table.BANKCATEGORY.CONFIGVALUE,
-		[d]table.ublh.createdate"
+    	[d]table.UserBankLogHistory.HistoryDate,
+    	table.UsersHistory.UserId,
+    	table.BankTypes.BankName,
+    	table.BankCategory.ConfigValue,
+    	[d]table.UserBankLogHistory.CreateDate,
+    	table.UserBankLogHistory.TransactionValue,
+    	Transaction_Type,
+    	table.User_.ScreenName,
+    	table.UserBankLogHistory.Remark"
+    searchColumns="
+    	table.UsersHistory.UserId,
+    	table.BankTypes.BankName,
+    	table.BankCategory.ConfigValue,
+    	[d]table.UserBankLogHistory.CreateDate"
     queryId="deletedhistory_bankcrdb_user"
-	deleteVisible="false"
+    deleteVisible="false"
     languageKeyPrefix="BankCrDbHistory"
-    entityClass="<%=Subscriber.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
+    entityClass="<%=SubscriberHistory.class.getName()%>"
+    processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
     hidddenColumnsIndex="6,7,8"
-	addVisible="false">
-		
-	<searchColumnCriterias columnName="table.BANKCATEGORY.CONFIGVALUE">
-           
-	</searchColumnCriterias>
+    addVisible="false">	
 	
-	<searchColumnValues columnName="table.BANKCATEGORY.CONFIGVALUE">
-          =All,
-	<%	Map<String,String> bankCategoryValues = ConfUtil.getInstance().getKeyValues("[BANKCATEGORY]","admin.conf");
-		Set<String> keySet = bankCategoryValues.keySet();
-		int count=0;
-		for(Iterator<String> iterator=keySet.iterator();iterator.hasNext();)
-		{
-			String key = iterator.next();
-			String value = bankCategoryValues.get(key);
-		 	count++;
-	%>
-			<%=value%>=<%=value%>
-	<%		if(count!=keySet.size()) {%>,<%}%>
-	<%	} %> 
+	<searchColumnCriterias columnName="table.BankTypes.BankName">      
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.BankTypes.BankName">
+		<%=SearchCriteriasHelper.getCriteriaByMap(bankNamesMap, true)%>
+	</searchColumnValues>
+	<searchColumnCriterias columnName="table.BankCategory.ConfigValue">         
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.BankCategory.ConfigValue">
+		<%=SearchCriteriasHelper.getCriteriaByMap(bankCategoriesMap, true)%>
 	</searchColumnValues>
 	
-	<searchColumnCriterias columnName="table.banktypes.bankName">
-          
+	<searchColumnCriterias columnName="table.UserBankLogHistory.TransactionValue">
+		eq=Is,ge=Greater Than Equals,le=Less Than Equals
+	</searchColumnCriterias>
+	<searchColumnCriterias columnName="table.User_.ScreenName">
+		eq=Is
 	</searchColumnCriterias>
 	
-	<searchColumnValues columnName="table.banktypes.bankName">
-	=All,
-	<%	List<BankTypes> banktypeList = BankTypesLocalServiceUtil.getBankTypeses(0, BankTypesLocalServiceUtil.getBankTypesesCount());
-		int count2=0;
-		for (Object obj : banktypeList) 
-		{
-			BankTypes banktypeObj = (BankTypes) obj;
-			String key = banktypeObj.getBankTypeIndex().toString();
-			String value = banktypeObj.getBankName();
-		 	count2++;
-	%>
-			<%=value%>=<%=value%>
-	<%		if(count2!=banktypeList.size()) {%>,<%}%>
-	<%	}	%> 
-	</searchColumnValues>
-	
-	<searchColumnCriterias columnName="table.USER_.SCREENNAME">
-            eq=Is
-	</searchColumnCriterias>
-	
-	<searchColumnCriterias columnName="table.ublh.transactionValue">
-            eq=Is,ge=Greater Than Equals,le=Less Than Equals
-	</searchColumnCriterias>
-	
-	<fnrender columnIndex="0"> 
-        return toDateTimeFormat(row['historydate']);
-    </fnrender>	
-
+	<fnrender columnIndex="0">
+		return toDateTimeFormat(row['HistoryDate']);
+	</fnrender>	
 	<fnrender columnIndex="5"> 
-        if((row['transactionValue'] != null) || (row['transactionValue'] != "")) 
-		{
-			var transactionValue = 0;
-			if(parseFloat(row['transactionValue']) < 0) 
-			{
-				transactionValue = parseFloat(row['transactionValue']) * (-1);
-			} 
-			else 
-			{				
-				transactionValue = parseFloat(row['transactionValue']);
-			}
-			
-			var convertedValue = convertSmallUnitToBigUnit(row['CONFIGVALUE'], transactionValue);
-			var unitValue = getBankTypeUnitAndValue(row['CONFIGVALUE'])[0];
-
-			return convertedValue + " " +unitValue;
-		} 
-		else 
-		{
-			return "0";
-		}
-									
-    </fnrender>	
-	<fnrender columnIndex="6"> 
-        if(parseFloat(row['transactionValue'])>= 0) 
-	    {
-			return "Debit";
-		}
-		else 
-	    {
-    		return "Credit";
-		}
-    </fnrender>
+	if((row['TransactionValue'] != null) || (row['TransactionValue'] != ""))
+	{
+		var transactionValue = Math.abs(parseFloat(row['TransactionValue']));
+		var convertedValue = convertSmallUnitToBigUnit(row['ConfigValue'], transactionValue);
+		var unitValue = getBankTypeUnitAndValue(row['ConfigValue'])[0];
+		return convertedValue + " " + unitValue;
+	}
+	else
+	{
+		return "0";
+	}
+	</fnrender>
+	<fnrender columnIndex="6">
+		return parseFloat(row['TransactionValue']) >= 0 ? "Debit" : "Credit";
+	</fnrender>
 </alepo-datatable:datatable>
