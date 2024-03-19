@@ -6,21 +6,21 @@
 		$('.subscriptionCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('changeProduct')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','${changePlanURL}',600,600);
+		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','<%=changePlanURL%>',600,600);
 		    }else if($(this).parent().attr('class').indexOf('changePlanEOP')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','${ changeEOP_URL}', 600, 600);
+		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','<%=changeEOP_URL%>', 600, 600);
 		    }else if($(this).parent().attr('class').indexOf('manualRenewal')>-1){
 		    	modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/manualRenew.jsp&CMD=manualrenew&autoRenew=1', 500, 450);
 		    }else if($(this).parent().attr('class').indexOf('manageServices')>-1){
 		    	return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);
 		    }else if($(this).parent().attr('class').indexOf('purchaseContract')>-1){
-		    	modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />','${ purchaseContractURL}', 600, 600);
+		    	modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />','<%=purchaseContractURL%>', 600, 600);
 		    }
 		 });
 		$('.contractCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('terminateContract')>-1){
-		    	modalPopup('<liferay-ui:message key="TERMINATE_CONTRACT" />','${terminateContractURL}',800,800);
+		    	modalPopup('<liferay-ui:message key="TERMINATE_CONTRACT" />','<%=terminateContractURL%>',800,800);
 		    }else if($(this).parent().attr('class').indexOf('updateContract')>-1){
 		    	modalPopup('<liferay-ui:message key="UPDATE_CONTRACT" />',' ', 600, 600);
 		    }
@@ -28,23 +28,23 @@
 		$('.usagebalanceCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('refillByPhysicalVoucher')>-1){
-		    	modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','${refillByPhysicalVoucherURL}', 800,650);
+		    	modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','<%=refillByPhysicalVoucherURL%>', 800,650);
 		    }else if($(this).parent().attr('class').indexOf('vocuherRefillByOfferURL')>-1){
-		    	modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />','${vocuherRefillByOfferURL}', 800, 800);
+		    	modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />','<%=vocuherRefillByOfferURL%>', 800, 800);
 // 		    }else if($(this).parent().attr('class').indexOf('refillByDynamicBalanceURL')>-1){
 // 		    	modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />','${refillByDynamicBalanceURL}', 600, 600);
 		    }else if($(this).parent().attr('class').indexOf('expiredBanks')>-1){
-		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','${showxpiredBanks}', 900, 500);
+		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','<%=showxpiredBanks%>', 900, 500);
 	 		}else if($(this).parent().attr('class').indexOf('createStatementLink')>-1){
 	 			createStatementLink();
 	 		}else if($(this).parent().attr('class').indexOf('createValidityStatementLink')>-1){
 	 			createValidityStatementLink('');
 	 		}else if($(this).parent().attr('class').indexOf('SOSCreditURL')>-1){
-		    	modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />','${SOSCreditURL}', 900, 600);
+		    	modalPopup('<liferay-ui:message key="CREDIT_LINE_STATEMENT" />','<%=SOSCreditURL%>', 900, 600);
 	 		}else if($(this).parent().attr('class').indexOf('manageSharing')>-1){
-		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','${manageSharingURL}', 900, 600);
+		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','<%=manageSharingURL%>', 900, 600);
 	 		}else if($(this).parent().attr('class').indexOf('recurringGiftDetails')>-1){
-		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','${recurringGift}', 900, 500);
+		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','<%=recurringGift%>', 900, 500);
 	 		}
 		 });
 		$(".bank-block").hide();
@@ -259,7 +259,7 @@
 					<label class="pull-text-right"><liferay-ui:message key="NEW_PLAN_NAME" /></label>
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6  NewPlan">  
-					<%=plandetail.getPlanName() %> &nbsp; <a href="javascript: void(0);" style="color:#0080C0" id="revokeChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '${revokechangePlanEOP_URL}', 430, 350);"><liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" /></a>
+					<%=plandetail.getPlanName() %> &nbsp; <a href="javascript: void(0);" style="color:#0080C0" id="revokeChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" />', '<%=revokechangePlanEOP_URL%>', 430, 350);"><liferay-ui:message key="REVOKE_CHANGE_PLAN_EOP" /></a>
 				</div>
 			</alepo-core:div>
 			<alepo-core:div class="row nowrap" dependson="eopPlanDescription" id="block3_eopPlanDescription">
@@ -271,80 +271,6 @@
 				</div>
 			</alepo-core:div>
 			<% }%>
-			<!--
-			<div class="row"><hr></div>
-			<div class="row">
-				<div class="col-lg-12 col-md-12 col-xs-12 "><label><b style=" font-size: 15px;"><liferay-ui:message key="SUBSCRIBED_OFFERS" /></b> </label>
-				</div>
-			</div>
-			<c:forEach items="${sInfo.blocks}" var="block" > 	
-				<div id="subscribedServicesBlock"  class="${block.indentifier} service-block">
-					<c:forEach items="${block.option.serviceDetails}" var="sd" varStatus="status">
-						<alepo-core:div expand-handler="${sd.sOption.serviceOptionIndex}" class="to-expand doExpand row nowrap">
-							<div class="col-lg-6 col-md-6 col-xs-6 pull-text-right"><label><b>${sd.serviceName}</b> </label></div>
-							<div class="col-lg-6 col-md-6 col-xs-6 " ></div>
-						</alepo-core:div>
-						<alepo-core:div expand-handler="${sd.sOption.serviceOptionIndex}" class="to-expand doExpand row nowrap">
-							<div class="col-lg-6 col-md-6 col-xs-6 pull-text-right">${sd.sOption.serviceOptionName}</div>
-							<div class="col-lg-4 col-md-4 col-xs-4">
-								${sd.serviceValidity} 
-								<c:if test="${not empty sd.parameters}" >
-									<alepo-core:span dependson="updateService">
-									<a href="javascript: void(0);" style="color:#0080C0" onclick='modalPopup("Update Service","<liferay-portlet:renderURL  windowState='exclusive' >
-										<liferay-portlet:param name='mvcPath' value='/ase/managedaddonservices_action' />
-										<liferay-portlet:param name='userId' value="${cusPojo.subscriber.subscriberId}"/>
-										<liferay-portlet:param name='from360' value='from360'/>
-										<liferay-portlet:param name='OptionName' value='${sd.sOption.serviceOptionName }'/>
-										<liferay-portlet:param name='Name' value='${sd.sOption.serviceName }'/>
-										<liferay-portlet:param name='serviceTransactionIndex' value='${sd.serviceTransactionIndex}'/>
-										<liferay-portlet:param name='subscriberId' value='${cusPojo.subscriber.subscriberId}'/>
-										<liferay-portlet:param name='userIndex' value='${cusPojo.subscriber.subscriberIndex}'/>
-										<liferay-portlet:param name='CMD' value='form'/>
-										</liferay-portlet:renderURL >");'><div id="updateService" class="edit-icon"></div>
-									</a>
-									</alepo-core:span>
-								</c:if>
-								&nbsp;
-								<c:if test="${sd.sOption.purchaseOption ne 0}" >
-									<a href="javascript: void(0);" style="color:#0080C0" style="padding-left: 10px;" onclick='modalPopup("CancelService","<liferay-portlet:renderURL  windowState='exclusive'  >
-										<liferay-portlet:param name='mvcPath' value='/ase/managedaddonservices_action' />
-										<liferay-portlet:param name='userId' value="${cusPojo.subscriber.subscriberId}"/>
-										<liferay-portlet:param name='from360' value='from360'/>
-										<liferay-portlet:param name='OptionName' value='${sd.sOption.serviceOptionName }'/>
-										<liferay-portlet:param name='Name' value='${sd.sOption.serviceName }'/>
-										<liferay-portlet:param name='serviceTransactionIndex' value='${sd.serviceTransactionIndex}'/>
-										<liferay-portlet:param name='subscriberId' value='${cusPojo.subscriber.subscriberId}'/>
-										<liferay-portlet:param name='userIndex' value='${cusPojo.subscriber.subscriberIndex}'/>
-										<liferay-portlet:param name='Operation' value='Cancel'/>
-										<liferay-portlet:param name='CMD' value='cancelservice'/>
-										</liferay-portlet:renderURL >");'><img src='/wintersky-theme/images/ase/redicon.png'/>
-									</a> 
-								</c:if>
-							</div>
-							<div class="col-lg-2 col-md-2 col-xs-2 bHolder pull-text-right">
-								<a href="javascript: void(0);" style="color:#0080C0" ><div class="collapsable-expand"></div></a>
-							</div>
-						</alepo-core:div>
-						<c:forEach var="keyValue" items="${sd.parameters}">
-							<alepo-core:div class="row ${sd.sOption.serviceOptionIndex} notDisplay nowrap">
-								<div class="col-lg-6 col-md-6 col-xs-6 "><label class="pull-text-right">${keyValue.key }</label></div>
-								<div class="col-lg-6 col-md-6 col-xs-6  planDescription">  
-									${keyValue.value}
-								</div>
-							</alepo-core:div>
-						</c:forEach>
-					</c:forEach>
-					<c:if test="${not empty block.option.serviceDetails}" > 	
-					<alepo-core:div class="row collapsable expand nowrap" >
-						<div class="col-lg-10 col-md-10 col-xs-10 "></div>						
-						<div class="col-lg-1 col-md-1 col-xs-1 ">
-						<a href="javascript: void(0);" id="gotoServices" style="color:#0080C0" ><div class="collapsable-expand" ></div></a>
-						</div>
-					</alepo-core:div>
-					</c:if> 
-				</div>
-			</c:forEach>						
-			-->
 		</alepo-core:div>
 	</div>
 </alepo-core:div>
@@ -393,10 +319,10 @@
 	<div class="alepo-card-body"> 
 		<alepo-core:div dependson="subscriptionBanks">
 			<c:if test="${bankChartEnabled}">
-				<!--TODO: Include JSP : subscriptionBanksChart.jsp -->
+				<%@ include file="subscriptionBanksChart.jsp"%>
 			</c:if>
 			<c:if test="${!bankChartEnabled}">
-				<!--TODO: Include JSP : subscriptionBanksTabular.jsp -->
+				<%@ include file="subscriptionBanksTabular.jsp"%>
 			</c:if>
 		</alepo-core:div>
 	</div>	
