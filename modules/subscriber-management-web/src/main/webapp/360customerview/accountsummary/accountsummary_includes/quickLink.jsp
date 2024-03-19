@@ -246,7 +246,7 @@ hr{
 		<c:if test="${cusPojo.isRewardPointPolicyDefine }" >
 			<alepo-core:div class="row" dependson="rewardPointRedem">
 				<div class="col-lg-12">
-				<a href="javascript:;;" class="quickLinkRewardPointRedem" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM" />', '${rewardPointRedeemURL}',750,700);  return false;	">
+				<a href="javascript:;;" class="quickLinkRewardPointRedem" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM" />', '${rewardPointRedeemURL}',790,700);  return false;	">
 						<liferay-ui:message key="REWARD_POINT_REDEEM"/>
 					</a>
 				</div>
@@ -278,7 +278,7 @@ hr{
 	
 	<alepo-core:div class="row"  dependson="rewardPointStatement">
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '${rewardPointStatementURL}',750,500);  return false;	">
+			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '${rewardPointStatementURL}',1000,500);  return false;	">
 				<liferay-ui:message key="REWARD_POINT_STATEMENT"/>
 			</a>
 		</div>
