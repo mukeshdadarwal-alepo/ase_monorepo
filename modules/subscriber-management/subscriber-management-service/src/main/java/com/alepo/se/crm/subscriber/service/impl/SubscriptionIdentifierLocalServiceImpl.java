@@ -275,6 +275,10 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
                     .add(PropertyFactoryUtil.forName("subscriptionType").eq(subscriptionType))
                     .addOrder(OrderFactoryUtil.desc("subscriptionIdentifierIndex"));
             list = (List) SubscriptionIdentifierLocalServiceUtil.dynamicQuery(dynamicQuery);
+            if (list.isEmpty())
+            {
+                list = SubscriptionIdentifierLocalServiceUtil.getBySubscriberTypeAndIdentifier(subscriberIndex, identifierKey, subscriptionType);
+            }
         }
         catch (SystemException e)
         {
