@@ -2,7 +2,7 @@
     <portlet>
         <portlet-name>paymentgateways</portlet-name>
         <display-name>Payment Gateway</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.pg.web.portlet.PaymentGatewayAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
