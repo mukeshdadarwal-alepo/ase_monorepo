@@ -710,4 +710,28 @@
 	<changeSet author='ruhi.sharma' id='15March2024_09:30:00_tag'>
         <tagDatabase tag='12.0.0_15March2024_09:30:00' />
     </changeSet>    
+    <changeSet author='lovish.kalra' id='19March2024_16:15:00'>
+		<comment>CRMUP-99 : Bank Statements - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE From UserBankLogHistory UserBankLogHistory Left Join UsersHistory UsersHistory On UserBankLogHistory.UserIndex = UsersHistory.UserIndex LEFT JOIN USER_ ON USER_.USERID = UserBankLogHistory.CREATOR Left Join BankTypes BankTypes On UserBankLogHistory.bankTypeIndex = BankTypes.bankTypeIndex JOIN SYSTEMCONFIGURATIONS BANKCATEGORY ON BANKCATEGORY.CONFIGGROUP = ''BANKCATEGORY'' AND BankTypes.BANKCATEGORY = BANKCATEGORY.CONFIGKEY Where WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the history of bank statement transactions for subscribers'
+				WHERE QueryId = 'DELETEDHISTORY_BANKCRDB_USER';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From UserBankLogHistory ublh Left Join UsersHistory b On ublh.UserIndex = b.UserIndex LEFT JOIN USER_ ON USER_.USERID=ublh.CREATOR Left Join BankTypes banktypes On ublh.bankTypeIndex=banktypes.bankTypeIndex JOIN SYSTEMCONFIGURATIONS BANKCATEGORY ON BANKCATEGORY.CONFIGGROUP=''BANKCATEGORY'' AND banktypes.BANKCATEGORY=BANKCATEGORY.CONFIGKEY Where WHERE_CLAUSE',
+					DESCRIPTION = 'TestDescription'
+					WHERE QueryId = 'DELETEDHISTORY_BANKCRDB_USER';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='19March2024_16:15:00_tag'>
+		<tagDatabase tag='12.0.0_19March2024_16:15:00' />
+	</changeSet>  
 </databaseChangeLog>
