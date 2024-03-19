@@ -12,7 +12,7 @@
         </rollback>
     </changeSet>
     <changeSet author='Adarsh.Kotian' id='26December2023_16:51:47_tag'>
-        <tagDatabase tag='v12.0.0_26December2023_16:51:47' />
+        <tagDatabase tag='12.0.0_26December2023_16:51:47' />
     </changeSet>
     <changeSet author='Adarsh Kotian' id='26December2023_17:45:44'>
         <comment>CRMUP-709 : No audit trail logged for for any operation</comment>
@@ -28,7 +28,7 @@
     <changeSet author='Adarsh Kotian' id='26December2023_17:45:44_tag'>
         <tagDatabase tag='12.0.0_26December2023_17:45:44' />
     </changeSet>
-    <changeSet author='Adarsh.Kotian' id='5January2024_16:31:59'>
+    <changeSet author='Adarsh.Kotian' id='05January2024_16:31:59'>
         <comment>CRMUP-732 : Customer View</comment>
         <sql>
             <![CDATA[UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE   FROM USERBANKLOG JOIN BANKTYPES ON USERBANKLOG.BANKTYPEINDEX=BANKTYPES.BANKTYPEINDEX JOIN OPERATIONSEVENT ON OPERATIONSEVENT.OPERATIONSEVENTINDEX = USERBANKLOG.OPERATIONSEVENTINDEX JOIN USER_ ON USER_.USERID=USERBANKLOG.CREATOR JOIN USERS ON USERBANKLOG.USERINDEX=USERS.USERINDEX JOIN SYSTEMCONFIGURATIONS BANKCATEGORY ON BANKCATEGORY.CONFIGGROUP=\'BANKCATEGORY\' AND BANKTYPES.BANKCATEGORY=BANKCATEGORY.CONFIGKEY WHERE WHERE_CLAUSE AND USERS.USERINDEX IS NOT NULL' WHERE (QUERYID = 'USERBANKLOG');]]>
@@ -39,8 +39,8 @@
             </sql>
         </rollback>
     </changeSet>
-        <changeSet author='Adarsh.Kotian' id='5January2024_16:31:59_tag'>
-        <tagDatabase tag='v12.0_5January2024_16:31:59' />
+        <changeSet author='Adarsh.Kotian' id='05January2024_16:31:59_tag'>
+        <tagDatabase tag='12.0.0_05January2024_16:31:59' />
     </changeSet>
     <changeSet author='Ruhi Sharma' id='08January2024_16:30:00'>
         <comment>CRMUP-709 : No audit trail logged for for any operation</comment>
@@ -416,7 +416,7 @@
         </rollback>
     </changeSet>
 	<changeSet author='sparsh.gupta' id='23February2024_10:10:00_tag'>
-        <tagDatabase tag='12.0.23February2024_10:10:00' />
+        <tagDatabase tag='12.0.0_23February2024_10:10:00' />
     </changeSet>
 	<changeSet author='sparsh.gupta' id='23February2024_14:10:00'>
         <comment>CRMUP-1044 : Delete query failure TROUBLETICKETSHISTORY while deleting user</comment>
@@ -434,7 +434,7 @@
         </rollback>
     </changeSet>
 	<changeSet author='sparsh.gupta' id='23February2024_14:10:00_tag'>
-        <tagDatabase tag='12.0.23February2024_14:10:00' />
+        <tagDatabase tag='12.0.0_23February2024_14:10:00' />
     </changeSet>
 	<changeSet author='ratnesh.sachan' id='26February2024_14:10:00'>
         <comment>CRMUP-805: resetting events beforehook and after hooks</comment>
@@ -452,7 +452,7 @@
         </rollback>
     </changeSet>
 	<changeSet author='ratnesh.sachan' id='26February2024_14:10:00_tag'>
-        <tagDatabase tag='12.0.26February2024_14:10:00' />
+        <tagDatabase tag='12.0.0_26February2024_14:10:00' />
     </changeSet>
 	<changeSet author='Ruhi Sharma' id='27February2024_12:00:00'>
         <comment>CRMUP-970 : regionName has been replaced with regionId</comment>
@@ -484,7 +484,7 @@
         </rollback>
     </changeSet>
 	<changeSet author='sparsh.gupta' id='28February2024_10:10:00_tag'>
-        <tagDatabase tag='12.0.28February2024_10:10:00' />
+        <tagDatabase tag='12.0.0_28February2024_10:10:00' />
     </changeSet>
 	<changeSet author='jitendra.jaware' id='28February2024_14:10:00'>
         <comment>CRMUP-1106 : Backward compatibility flag added so that userid/userIndex is also accepted as input in place of subscriberId/userId</comment>
@@ -502,7 +502,7 @@
         </rollback>
     </changeSet>
 	<changeSet author='jitendra.jaware' id='28February2024_14:10:00_tag'>
-        <tagDatabase tag='12.0.28February2024_14:10:00' />
+        <tagDatabase tag='12.0.0_28February2024_14:10:00' />
     </changeSet>
 	<changeSet author='sparsh.gupta' id='28February2024_15:10:00'>
         <comment>CRMUP-33 : View EDR and CMD in for customer 360 Account</comment>
@@ -520,7 +520,7 @@
         </rollback>
     </changeSet>
 	<changeSet author='sparsh.gupta' id='28February2024_15:10:00_tag'>
-        <tagDatabase tag='12.0.28February2024_15:10:00' />
+        <tagDatabase tag='12.0.0_28February2024_15:10:00' />
     </changeSet>
 	<changeSet author='sparsh.gupta' id='29February2024_18:10:00'>
         <comment>CRMUP-33 : Scheduled Freeze and CMD in for customer 360 Account</comment>
@@ -538,7 +538,7 @@
         </rollback>
     </changeSet>
 	<changeSet author='sparsh.gupta' id='29February2024_18:10:00_tag'>
-        <tagDatabase tag='12.0.29February2024_18:10:00' />
+        <tagDatabase tag='12.0.0_29February2024_18:10:00' />
     </changeSet>
 	<changeSet author='kapish.tikkiwal' id='01March2024_12:00:00'>
         <comment>CRMUP-858 : Removed escape character causing error in sql </comment>
@@ -556,7 +556,7 @@
         </rollback>
     </changeSet>
 	<changeSet author='kapish.tikkiwal' id='01March2024_12:00:00_tag'>
-        <tagDatabase tag='12.0.01March2024_12:00:00'/>
+        <tagDatabase tag='12.0.0_01March2024_12:00:00'/>
     </changeSet>
 	<changeSet author='shubham.mahajan' id='03March2024_10:10:00'>
         <comment>CRMUP-575 : Added Query for EventTypes List</comment>
@@ -600,7 +600,7 @@
     <changeSet author='shubham.mahajan' id='04March2024_10:10:00_tag'>
         <tagDatabase tag='12.0.0_04March2024_10:10:00' />
     </changeSet>
-	<changeSet author='sparsh.gupta' id='03March2024_13:10:00'>
+	<changeSet author='sparsh.gupta' id='04March2024_13:10:00'>
         <comment>CRMUP-1126 : view User Hierarchy and CMD in for customer 360 Account</comment>
         <sql>
             <![CDATA[
@@ -615,8 +615,8 @@
             </sql>
         </rollback>
     </changeSet>
-	<changeSet author='sparsh.gupta' id='03March2024_13:10:00_tag'>
-        <tagDatabase tag='12.0.03March2024_13:10:00' />
+	<changeSet author='sparsh.gupta' id='04March2024_13:10:00_tag'>
+        <tagDatabase tag='12.0.0_04March2024_13:10:00' />
     </changeSet>
 	<changeSet author='ruhi.sharma' id='06March2024_12:00:00'>
         <comment>CRMUP-1138 : Inventory Repository API unit testing</comment>
@@ -656,7 +656,7 @@
 	<changeSet author='sparsh.gupta' id='08March2024_12:00:00_tag'>
         <tagDatabase tag='12.0.0_08March2024_12:00:00' />
     </changeSet>
-	<changeSet author='ruhi.sharma' id='09March2024_5:00:00'>
+	<changeSet author='ruhi.sharma' id='09March2024_05:00:00'>
         <comment>CRMUP-29 : Updated PortletID and CMD in customerViewTabs for Tab Usage </comment>
         <sql>
             <![CDATA[
@@ -671,8 +671,8 @@
             </sql>
         </rollback>
     </changeSet>
-	<changeSet author='ruhi.sharma' id='09March2024_5:00:00_tag'>
-        <tagDatabase tag='12.0.0_09March2024_5:00:00' />
+	<changeSet author='ruhi.sharma' id='09March2024_05:00:00_tag'>
+        <tagDatabase tag='12.0.0_09March2024_05:00:00' />
     </changeSet>    
     <changeSet author='kapish.tikkiwal' id='11March2024_18:00:00'>
         <comment>CRMUP-1129 : SystemConfiguration - Issues in ADD new system parameter Page</comment>
@@ -707,7 +707,7 @@
             </sql>
         </rollback>
     </changeSet>
-	<changeSet author='ruhi.sharma' id='15March2024_9:30:00_tag'>
-        <tagDatabase tag='12.0.0_15March2024_9:30:00' />
+	<changeSet author='ruhi.sharma' id='15March2024_09:30:00_tag'>
+        <tagDatabase tag='12.0.0_15March2024_09:30:00' />
     </changeSet>    
 </databaseChangeLog>
