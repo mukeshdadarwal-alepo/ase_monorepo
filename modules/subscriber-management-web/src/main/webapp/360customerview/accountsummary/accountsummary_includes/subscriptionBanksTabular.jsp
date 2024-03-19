@@ -21,7 +21,7 @@
 	<% } %>
 	<%if(isShowable("validityadjust")) { %>
 	adjustmentValidityURL+='<a href="javascript: void(0);" class="bank_validity_adjust" '
-	+' onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +bankName+ '&bankInstanceIndex='+bankInstanceIndex + '", 450, 490);\'>Validity</a> '
+	+' onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "<%=bankValidityAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +bankName+ '&bankInstanceIndex='+bankInstanceIndex + '", 450, 490);\'>Validity</a> '
 	<% } %>
 	return adjustmentValidityURL;	 
  }

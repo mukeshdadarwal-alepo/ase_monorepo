@@ -215,23 +215,23 @@
 		$('.billingInformationCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('postPaymentURL')>-1){
-		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','${postPaymentURL}',1100,850);
+		    	modalPopup('<liferay-ui:message key="POST_PAYMENT" />','<%=postPaymentURL%>',1100,850);
 		    }else if($(this).parent().attr('class').indexOf('viewInvoice')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','${viewInvoiceURL}',1100,800);
+		    	modalPopup('<liferay-ui:message key="VIEW_INVOICES" />','<%=viewInvoiceURL%>',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransferredInvoices')>-1){
 		    	modalPopup('<liferay-ui:message key="CUSTOMER_VIEWTRANSFERREDINVOICES" />','<%=viewTransferredInvoicesURL%>',1100,900);
 		    }else if($(this).parent().attr('class').indexOf('viewPayment')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />','${viewPaymentURL}',1100,800);
+		    	modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />','<%=viewPaymentURL%>',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransactions')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />','${viewTransactionsURL}',1100,800);
+		    	modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />','<%=viewTransactionsURL%>',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('balanceAdjustment')>-1){
-		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','${balanceAdjustment}',600,550);
+		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','<%=balanceAdjustment%>',600,550);
 		    }else if($(this).parent().attr('class').indexOf('raiseOTCCharges')>-1){
-		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','${applyOTCChargeView}',550,500);
+		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',550,500);
 		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){
-		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','${listOTCCharges}',1000,800);
+		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','<%=listOTCCharges%>',1000,800);
 		    }else if($(this).parent().attr('class').indexOf('generatePerformaInvoice')>-1){
-		    	modalPopup('<liferay-ui:message key="PROFORMA_INVOICE" />','${generateProformaInvoiceUrl}',450,300);
+		    	modalPopup('<liferay-ui:message key="PROFORMA_INVOICE" />','<%=generateProformaInvoiceUrl%>',450,300);
 		    }   
 		});
 		if('<%=subscriberObj.getPaymentType()%>' == 0)
@@ -687,7 +687,7 @@
 							${cusPojo.subscriber.expiryDateString}
 							<%--<%=subscriber.getExpiryDate() %>--%>
 						</alepo-core:td>
-						<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '${revokeFinalizeUrl}&CMD=revokeFinalisation&endPeriod=true', 400, 350);">
+						<a href="javascript: void(0);" style="color:#0080C0"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '<%=revokeFinalizeUrl%>&CMD=revokeFinalisation&endPeriod=true', 400, 350);">
 							Revoke
 						</a> 
 					</alepo-core:tr>

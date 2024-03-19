@@ -96,13 +96,3 @@ font-weight: normal;
 		</alepo-core:div>
 	</div>
 </alepo-core:div>
-
-<script>
-
-	jQuery.get('${tableauURL}',function(data){
-		if(data.includes("TabLeau authentication failed")){
-			$('#block6z').css('display','none');
-		}
-		$("#report_holder").html(data);
-	});
-</script>

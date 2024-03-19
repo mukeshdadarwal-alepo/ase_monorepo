@@ -24,7 +24,7 @@
 		</alepo-core:div>
 		<c:if test="${not quickLinksEnabled}">
 			<alepo-core:div class="col-lg-4  col-md-4">
-			<!--TODO: Include JSP : accountsummary_includes/offers_and_reports.jsp -->
+			<%@ include file="accountsummary_includes/offers_and_reports.jsp"%>
 			</alepo-core:div>
 		</c:if>	
 	</alepo-core:div>	 

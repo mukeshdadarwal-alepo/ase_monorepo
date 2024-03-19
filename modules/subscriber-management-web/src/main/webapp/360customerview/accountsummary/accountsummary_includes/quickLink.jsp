@@ -138,7 +138,7 @@ hr{
 		<alepo-core:div class="row" dependson="postPayment">
 			<div class="col-lg-12">
 	    		<alepo-core:div  class="menu-link postPaymentURL" dependson="postPaymentURL">
-	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT" />', '${postPaymentURL}',900,700);  return false;	">
+	    			<a href="javascript:;;" class="quickLinkPostPayment" onClick="modalPopup('<liferay-ui:message key="POST_PAYMENT" />', '<%=postPaymentURL%>',900,700);  return false;	">
 						<liferay-ui:message key="POSTPAYMENTS"/>
 					</a> 
 				</alepo-core:div>
@@ -153,7 +153,7 @@ hr{
 	
 	<alepo-core:div class="row" dependson="viewInvoice">
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkViewInvoices" onClick="modalPopup('<liferay-ui:message key="VIEW_INVOICES" />', '${viewInvoiceURL}',1000,700);  return false;	">
+			<a href="javascript:;;" class="quickLinkViewInvoices" onClick="modalPopup('<liferay-ui:message key="VIEW_INVOICES" />', '<%=viewInvoiceURL%>',1000,700);  return false;	">
 			<liferay-ui:message key="CUSTOMER_VIEWINVOICES" /></a>
 		</div>
 	</alepo-core:div>
@@ -165,7 +165,7 @@ hr{
 	
 	<alepo-core:div class="row" dependson="viewPayment">
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkViewPayments" onClick="modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />', '${viewPaymentURL}',1000,700);  return false;	">
+			<a href="javascript:;;" class="quickLinkViewPayments" onClick="modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />', '<%=viewPaymentURL%>',1000,700);  return false;	">
 				<liferay-ui:message key="CUSTOMER_VIEWPAYMENTS" />
 			</a> 
 		</div>
@@ -178,7 +178,7 @@ hr{
 	
 	<alepo-core:div class="row" dependson="viewTransactions">
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkViewTransactions" onClick="modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />', '${viewTransactionsURL}',1000,700);  return false;	">
+			<a href="javascript:;;" class="quickLinkViewTransactions" onClick="modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />', '<%=viewTransactionsURL%>',1000,700);  return false;	">
 				<liferay-ui:message key="CUSTOMER_TOTALTRANSACTION" />
 			</a> 
 		</div>
@@ -192,7 +192,7 @@ hr{
 	<c:if test="${ cusPojo.subscriber.state ne 'BLOCKED' && cusPojo.subscriber.state ne 'UNAPPROVED' }">
 		<alepo-core:div class="row" dependson="manualBillingInfo">
 			<div class="col-lg-12">
-				<a href="javascript:;;" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />', '${balanceAdjustment}',750,550);  return false;	">
+				<a href="javascript:;;" class="quickLinkBalanceAdjustment" onClick="modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />', '<%=balanceAdjustment%>',750,550);  return false;	">
 					<liferay-ui:message key="MANUAL_BILLING_INFORMATION"/>
 				</a>
 			</div>
@@ -205,7 +205,7 @@ hr{
 	</c:if>
 	<alepo-core:div class="row" dependson="changeProduct" >
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '${changePlanURL}',750,600);  return false;	">
+			<a href="javascript:;;" class="quickLinkChangeProduct" onClick="modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />', '<%=changePlanURL%>',750,600);  return false;	">
 			<liferay-ui:message key="NOW" /> 
 			</a>
 		</div>
@@ -218,7 +218,7 @@ hr{
 	
 	<alepo-core:div class="row" dependson="changePlanEOP" >
 		<div class="col-lg-12">
-			<a href="javascript:;;"id="quickLinkChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />', '${changeEOP_URL}',750,500);  return false;	">
+			<a href="javascript:;;"id="quickLinkChangePlanEOP" onClick="modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />', '<%=changeEOP_URL%>',750,500);  return false;	">
 				<liferay-ui:message key="END_OF_PERIOD" />
 			</a>
 		</div>
@@ -246,7 +246,7 @@ hr{
 		<c:if test="${cusPojo.isRewardPointPolicyDefine }" >
 			<alepo-core:div class="row" dependson="rewardPointRedem">
 				<div class="col-lg-12">
-				<a href="javascript:;;" class="quickLinkRewardPointRedem" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM" />', '${rewardPointRedeemURL}',790,700);  return false;	">
+				<a href="javascript:;;" class="quickLinkRewardPointRedem" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_REDEEM" />', '<%=rewardPointRedeemURL%>',750,700);  return false;	">
 						<liferay-ui:message key="REWARD_POINT_REDEEM"/>
 					</a>
 				</div>
@@ -263,7 +263,7 @@ hr{
 		<c:if test="${not cusPojo.subscriber.isPrepaid && isMBR && cusPojo.subscriber.state eq 'ACTIVE'}">
 			<alepo-core:div class="row" dependson="manageSharing">
 				<div class="col-lg-12">
-					<a href="javascript:;;" id="manageSharing" onClick="modalPopup('<liferay-ui:message key="MANAGE_SHARING" />', '${manageSharingURL}',750,700);  return false;	">
+					<a href="javascript:;;" id="manageSharing" onClick="modalPopup('<liferay-ui:message key="MANAGE_SHARING" />', '<%=manageSharingURL%>',750,700);  return false;	">
 						<liferay-ui:message key="MANAGE_SHARING" />
 					</a>
 				</div>
@@ -278,7 +278,7 @@ hr{
 	
 	<alepo-core:div class="row"  dependson="rewardPointStatement">
 		<div class="col-lg-12">
-			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '${rewardPointStatementURL}',1000,500);  return false;	">
+			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '<%=rewardPointStatementURL%>',750,500);  return false;	">
 				<liferay-ui:message key="REWARD_POINT_STATEMENT"/>
 			</a>
 		</div>
