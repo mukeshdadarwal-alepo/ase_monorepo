@@ -380,19 +380,19 @@ public interface SubscriberDetailHistoryModel
 	public void setCreditCardNumber(String creditCardNumber);
 
 	/**
-	 * Returns the credit card method of this subscriber detail history.
+	 * Returns the cc encryption method of this subscriber detail history.
 	 *
-	 * @return the credit card method of this subscriber detail history
+	 * @return the cc encryption method of this subscriber detail history
 	 */
 	@AutoEscape
-	public String getCreditCardMethod();
+	public String getCcEncryptionMethod();
 
 	/**
-	 * Sets the credit card method of this subscriber detail history.
+	 * Sets the cc encryption method of this subscriber detail history.
 	 *
-	 * @param creditCardMethod the credit card method of this subscriber detail history
+	 * @param ccEncryptionMethod the cc encryption method of this subscriber detail history
 	 */
-	public void setCreditCardMethod(String creditCardMethod);
+	public void setCcEncryptionMethod(String ccEncryptionMethod);
 
 	/**
 	 * Returns the credit expiration of this subscriber detail history.

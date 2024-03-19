@@ -58,7 +58,7 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		soapModel.setTaxType(model.getTaxType());
 		soapModel.setCreditCardType(model.getCreditCardType());
 		soapModel.setCreditCardNumber(model.getCreditCardNumber());
-		soapModel.setCreditCardMethod(model.getCreditCardMethod());
+		soapModel.setCcEncryptionMethod(model.getCcEncryptionMethod());
 		soapModel.setCreditExpiration(model.getCreditExpiration());
 		soapModel.setCreditHolderName(model.getCreditHolderName());
 		soapModel.setCreditHolderAddress(model.getCreditHolderAddress());
@@ -377,12 +377,12 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_creditCardNumber = creditCardNumber;
 	}
 
-	public String getCreditCardMethod() {
-		return _creditCardMethod;
+	public String getCcEncryptionMethod() {
+		return _ccEncryptionMethod;
 	}
 
-	public void setCreditCardMethod(String creditCardMethod) {
-		_creditCardMethod = creditCardMethod;
+	public void setCcEncryptionMethod(String ccEncryptionMethod) {
+		_ccEncryptionMethod = ccEncryptionMethod;
 	}
 
 	public int getCreditExpiration() {
@@ -1043,7 +1043,7 @@ public class SubscriberDetailHistorySoap implements Serializable {
 	private int _taxType;
 	private int _creditCardType;
 	private String _creditCardNumber;
-	private String _creditCardMethod;
+	private String _ccEncryptionMethod;
 	private int _creditExpiration;
 	private String _creditHolderName;
 	private String _creditHolderAddress;

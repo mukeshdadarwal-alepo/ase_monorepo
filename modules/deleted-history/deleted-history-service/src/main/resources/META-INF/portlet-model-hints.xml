@@ -44,7 +44,7 @@
 		<field name="taxType" type="int" />
 		<field name="creditCardType" type="int" />
 		<field name="creditCardNumber" type="String" />
-		<field name="creditCardMethod" type="String" />
+		<field name="ccEncryptionMethod" type="String" />
 		<field name="creditExpiration" type="int" />
 		<field name="creditHolderName" type="String" />
 		<field name="creditHolderAddress" type="String" />

@@ -119,7 +119,7 @@ public class SubscriberDetailHistoryPersistenceImpl
 		dbColumnNames.put("taxType", "TaxType");
 		dbColumnNames.put("creditCardType", "CreditCardType");
 		dbColumnNames.put("creditCardNumber", "CreditCardNumber");
-		dbColumnNames.put("creditCardMethod", "CreditCardMethod");
+		dbColumnNames.put("ccEncryptionMethod", "CCEncryptionMethod");
 		dbColumnNames.put("creditExpiration", "CreditExpiration");
 		dbColumnNames.put("creditHolderName", "CreditHolderName");
 		dbColumnNames.put("creditHolderAddress", "CreditHolderAddress");
@@ -770,7 +770,7 @@ public class SubscriberDetailHistoryPersistenceImpl
 			"company", "address1", "address2", "city", "state", "country",
 			"zip", "phoneHome", "phoneWork", "phoneFax", "email", "createDate",
 			"lastModify", "newUser", "taxType", "creditCardType",
-			"creditCardNumber", "creditCardMethod", "creditExpiration",
+			"creditCardNumber", "ccEncryptionMethod", "creditExpiration",
 			"creditHolderName", "creditHolderAddress", "creditHolderCity",
 			"creditHolderState", "creditHolderCountry", "creditHolderCityZip",
 			"customInfo1", "customInfo2", "customInfo3", "customInfo4",

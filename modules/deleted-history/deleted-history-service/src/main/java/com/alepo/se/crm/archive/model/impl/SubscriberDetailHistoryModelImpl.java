@@ -81,7 +81,7 @@ public class SubscriberDetailHistoryModelImpl
 		{"CreateDate", Types.TIMESTAMP}, {"LastModify", Types.TIMESTAMP},
 		{"NewUser", Types.INTEGER}, {"TaxType", Types.INTEGER},
 		{"CreditCardType", Types.INTEGER}, {"CreditCardNumber", Types.VARCHAR},
-		{"CreditCardMethod", Types.VARCHAR},
+		{"CCEncryptionMethod", Types.VARCHAR},
 		{"CreditExpiration", Types.INTEGER},
 		{"CreditHolderName", Types.VARCHAR},
 		{"CreditHolderAddress", Types.VARCHAR},
@@ -157,7 +157,7 @@ public class SubscriberDetailHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("TaxType", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("CreditCardType", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("CreditCardNumber", Types.VARCHAR);
-		TABLE_COLUMNS_MAP.put("CreditCardMethod", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("CCEncryptionMethod", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CreditExpiration", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("CreditHolderName", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("CreditHolderAddress", Types.VARCHAR);
@@ -240,7 +240,7 @@ public class SubscriberDetailHistoryModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table userdetailshistory (HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CreditCardMethod VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserSubCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,LastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,invoicePreference INTEGER,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,tags VARCHAR(75) null)";
+		"create table userdetailshistory (HistoryDate DATE null,UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Zip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod VARCHAR(75) null,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,Token VARCHAR(75) null,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserSubCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,UserFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible INTEGER,LastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,invoicePreference INTEGER,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,tags VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table userdetailshistory";
 
@@ -309,7 +309,7 @@ public class SubscriberDetailHistoryModelImpl
 		model.setTaxType(soapModel.getTaxType());
 		model.setCreditCardType(soapModel.getCreditCardType());
 		model.setCreditCardNumber(soapModel.getCreditCardNumber());
-		model.setCreditCardMethod(soapModel.getCreditCardMethod());
+		model.setCcEncryptionMethod(soapModel.getCcEncryptionMethod());
 		model.setCreditExpiration(soapModel.getCreditExpiration());
 		model.setCreditHolderName(soapModel.getCreditHolderName());
 		model.setCreditHolderAddress(soapModel.getCreditHolderAddress());
@@ -679,11 +679,12 @@ public class SubscriberDetailHistoryModelImpl
 			(BiConsumer<SubscriberDetailHistory, String>)
 				SubscriberDetailHistory::setCreditCardNumber);
 		attributeGetterFunctions.put(
-			"creditCardMethod", SubscriberDetailHistory::getCreditCardMethod);
+			"ccEncryptionMethod",
+			SubscriberDetailHistory::getCcEncryptionMethod);
 		attributeSetterBiConsumers.put(
-			"creditCardMethod",
+			"ccEncryptionMethod",
 			(BiConsumer<SubscriberDetailHistory, String>)
-				SubscriberDetailHistory::setCreditCardMethod);
+				SubscriberDetailHistory::setCcEncryptionMethod);
 		attributeGetterFunctions.put(
 			"creditExpiration", SubscriberDetailHistory::getCreditExpiration);
 		attributeSetterBiConsumers.put(
@@ -1578,22 +1579,22 @@ public class SubscriberDetailHistoryModelImpl
 
 	@JSON
 	@Override
-	public String getCreditCardMethod() {
-		if (_creditCardMethod == null) {
+	public String getCcEncryptionMethod() {
+		if (_ccEncryptionMethod == null) {
 			return "";
 		}
 		else {
-			return _creditCardMethod;
+			return _ccEncryptionMethod;
 		}
 	}
 
 	@Override
-	public void setCreditCardMethod(String creditCardMethod) {
+	public void setCcEncryptionMethod(String ccEncryptionMethod) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
 
-		_creditCardMethod = creditCardMethod;
+		_ccEncryptionMethod = ccEncryptionMethod;
 	}
 
 	@JSON
@@ -3147,7 +3148,8 @@ public class SubscriberDetailHistoryModelImpl
 		subscriberDetailHistoryImpl.setTaxType(getTaxType());
 		subscriberDetailHistoryImpl.setCreditCardType(getCreditCardType());
 		subscriberDetailHistoryImpl.setCreditCardNumber(getCreditCardNumber());
-		subscriberDetailHistoryImpl.setCreditCardMethod(getCreditCardMethod());
+		subscriberDetailHistoryImpl.setCcEncryptionMethod(
+			getCcEncryptionMethod());
 		subscriberDetailHistoryImpl.setCreditExpiration(getCreditExpiration());
 		subscriberDetailHistoryImpl.setCreditHolderName(getCreditHolderName());
 		subscriberDetailHistoryImpl.setCreditHolderAddress(
@@ -3474,14 +3476,16 @@ public class SubscriberDetailHistoryModelImpl
 			subscriberDetailHistoryCacheModel.creditCardNumber = null;
 		}
 
-		subscriberDetailHistoryCacheModel.creditCardMethod =
-			getCreditCardMethod();
+		subscriberDetailHistoryCacheModel.ccEncryptionMethod =
+			getCcEncryptionMethod();
 
-		String creditCardMethod =
-			subscriberDetailHistoryCacheModel.creditCardMethod;
+		String ccEncryptionMethod =
+			subscriberDetailHistoryCacheModel.ccEncryptionMethod;
 
-		if ((creditCardMethod != null) && (creditCardMethod.length() == 0)) {
-			subscriberDetailHistoryCacheModel.creditCardMethod = null;
+		if ((ccEncryptionMethod != null) &&
+			(ccEncryptionMethod.length() == 0)) {
+
+			subscriberDetailHistoryCacheModel.ccEncryptionMethod = null;
 		}
 
 		subscriberDetailHistoryCacheModel.creditExpiration =
@@ -4226,7 +4230,7 @@ public class SubscriberDetailHistoryModelImpl
 	private int _taxType;
 	private int _creditCardType;
 	private String _creditCardNumber;
-	private String _creditCardMethod;
+	private String _ccEncryptionMethod;
 	private int _creditExpiration;
 	private String _creditHolderName;
 	private String _creditHolderAddress;
@@ -4358,7 +4362,7 @@ public class SubscriberDetailHistoryModelImpl
 		_columnOriginalValues.put("TaxType", _taxType);
 		_columnOriginalValues.put("CreditCardType", _creditCardType);
 		_columnOriginalValues.put("CreditCardNumber", _creditCardNumber);
-		_columnOriginalValues.put("CreditCardMethod", _creditCardMethod);
+		_columnOriginalValues.put("CCEncryptionMethod", _ccEncryptionMethod);
 		_columnOriginalValues.put("CreditExpiration", _creditExpiration);
 		_columnOriginalValues.put("CreditHolderName", _creditHolderName);
 		_columnOriginalValues.put("CreditHolderAddress", _creditHolderAddress);
@@ -4469,7 +4473,7 @@ public class SubscriberDetailHistoryModelImpl
 		attributeNames.put("TaxType", "taxType");
 		attributeNames.put("CreditCardType", "creditCardType");
 		attributeNames.put("CreditCardNumber", "creditCardNumber");
-		attributeNames.put("CreditCardMethod", "creditCardMethod");
+		attributeNames.put("CCEncryptionMethod", "ccEncryptionMethod");
 		attributeNames.put("CreditExpiration", "creditExpiration");
 		attributeNames.put("CreditHolderName", "creditHolderName");
 		attributeNames.put("CreditHolderAddress", "creditHolderAddress");

@@ -351,7 +351,7 @@ create table userdetailshistory (
 	TaxType INTEGER,
 	CreditCardType INTEGER,
 	CreditCardNumber VARCHAR(75) null,
-	CreditCardMethod VARCHAR(75) null,
+	CCEncryptionMethod VARCHAR(75) null,
 	CreditExpiration INTEGER,
 	CreditHolderName VARCHAR(75) null,
 	CreditHolderAddress VARCHAR(75) null,

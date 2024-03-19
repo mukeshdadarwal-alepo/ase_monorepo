@@ -66,7 +66,7 @@ public class SubscriberDetailHistoryWrapper
 		attributes.put("taxType", getTaxType());
 		attributes.put("creditCardType", getCreditCardType());
 		attributes.put("creditCardNumber", getCreditCardNumber());
-		attributes.put("creditCardMethod", getCreditCardMethod());
+		attributes.put("ccEncryptionMethod", getCcEncryptionMethod());
 		attributes.put("creditExpiration", getCreditExpiration());
 		attributes.put("creditHolderName", getCreditHolderName());
 		attributes.put("creditHolderAddress", getCreditHolderAddress());
@@ -284,10 +284,11 @@ public class SubscriberDetailHistoryWrapper
 			setCreditCardNumber(creditCardNumber);
 		}
 
-		String creditCardMethod = (String)attributes.get("creditCardMethod");
+		String ccEncryptionMethod = (String)attributes.get(
+			"ccEncryptionMethod");
 
-		if (creditCardMethod != null) {
-			setCreditCardMethod(creditCardMethod);
+		if (ccEncryptionMethod != null) {
+			setCcEncryptionMethod(ccEncryptionMethod);
 		}
 
 		Integer creditExpiration = (Integer)attributes.get("creditExpiration");
@@ -844,6 +845,16 @@ public class SubscriberDetailHistoryWrapper
 	}
 
 	/**
+	 * Returns the cc encryption method of this subscriber detail history.
+	 *
+	 * @return the cc encryption method of this subscriber detail history
+	 */
+	@Override
+	public String getCcEncryptionMethod() {
+		return model.getCcEncryptionMethod();
+	}
+
+	/**
 	 * Returns the city of this subscriber detail history.
 	 *
 	 * @return the city of this subscriber detail history
@@ -891,16 +902,6 @@ public class SubscriberDetailHistoryWrapper
 	@Override
 	public Date getCreateDate() {
 		return model.getCreateDate();
-	}
-
-	/**
-	 * Returns the credit card method of this subscriber detail history.
-	 *
-	 * @return the credit card method of this subscriber detail history
-	 */
-	@Override
-	public String getCreditCardMethod() {
-		return model.getCreditCardMethod();
 	}
 
 	/**
@@ -1889,6 +1890,16 @@ public class SubscriberDetailHistoryWrapper
 	}
 
 	/**
+	 * Sets the cc encryption method of this subscriber detail history.
+	 *
+	 * @param ccEncryptionMethod the cc encryption method of this subscriber detail history
+	 */
+	@Override
+	public void setCcEncryptionMethod(String ccEncryptionMethod) {
+		model.setCcEncryptionMethod(ccEncryptionMethod);
+	}
+
+	/**
 	 * Sets the city of this subscriber detail history.
 	 *
 	 * @param city the city of this subscriber detail history
@@ -1936,16 +1947,6 @@ public class SubscriberDetailHistoryWrapper
 	@Override
 	public void setCreateDate(Date createDate) {
 		model.setCreateDate(createDate);
-	}
-
-	/**
-	 * Sets the credit card method of this subscriber detail history.
-	 *
-	 * @param creditCardMethod the credit card method of this subscriber detail history
-	 */
-	@Override
-	public void setCreditCardMethod(String creditCardMethod) {
-		model.setCreditCardMethod(creditCardMethod);
 	}
 
 	/**

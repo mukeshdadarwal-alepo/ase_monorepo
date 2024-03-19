@@ -109,8 +109,8 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(creditCardType);
 		sb.append(", creditCardNumber=");
 		sb.append(creditCardNumber);
-		sb.append(", creditCardMethod=");
-		sb.append(creditCardMethod);
+		sb.append(", ccEncryptionMethod=");
+		sb.append(ccEncryptionMethod);
 		sb.append(", creditExpiration=");
 		sb.append(creditExpiration);
 		sb.append(", creditHolderName=");
@@ -411,11 +411,12 @@ public class SubscriberDetailHistoryCacheModel
 			subscriberDetailHistoryImpl.setCreditCardNumber(creditCardNumber);
 		}
 
-		if (creditCardMethod == null) {
-			subscriberDetailHistoryImpl.setCreditCardMethod("");
+		if (ccEncryptionMethod == null) {
+			subscriberDetailHistoryImpl.setCcEncryptionMethod("");
 		}
 		else {
-			subscriberDetailHistoryImpl.setCreditCardMethod(creditCardMethod);
+			subscriberDetailHistoryImpl.setCcEncryptionMethod(
+				ccEncryptionMethod);
 		}
 
 		subscriberDetailHistoryImpl.setCreditExpiration(creditExpiration);
@@ -957,7 +958,7 @@ public class SubscriberDetailHistoryCacheModel
 
 		creditCardType = objectInput.readInt();
 		creditCardNumber = objectInput.readUTF();
-		creditCardMethod = objectInput.readUTF();
+		ccEncryptionMethod = objectInput.readUTF();
 
 		creditExpiration = objectInput.readInt();
 		creditHolderName = objectInput.readUTF();
@@ -1169,11 +1170,11 @@ public class SubscriberDetailHistoryCacheModel
 			objectOutput.writeUTF(creditCardNumber);
 		}
 
-		if (creditCardMethod == null) {
+		if (ccEncryptionMethod == null) {
 			objectOutput.writeUTF("");
 		}
 		else {
-			objectOutput.writeUTF(creditCardMethod);
+			objectOutput.writeUTF(ccEncryptionMethod);
 		}
 
 		objectOutput.writeInt(creditExpiration);
@@ -1656,7 +1657,7 @@ public class SubscriberDetailHistoryCacheModel
 	public int taxType;
 	public int creditCardType;
 	public String creditCardNumber;
-	public String creditCardMethod;
+	public String ccEncryptionMethod;
 	public int creditExpiration;
 	public String creditHolderName;
 	public String creditHolderAddress;

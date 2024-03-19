@@ -29,7 +29,7 @@
 		<column name="taxType" type="int" db-name="TaxType" />
 		<column name="creditCardType" type="int" db-name="CreditCardType" />
 		<column name="creditCardNumber" type="String" db-name="CreditCardNumber" />
-		<column name="creditCardMethod" type="String" db-name="CreditCardMethod" />
+		<column name="ccEncryptionMethod" type="String" db-name="CCEncryptionMethod" />
 		<column name="creditExpiration" type="int" db-name="CreditExpiration" />
 		<column name="creditHolderName" type="String" db-name="CreditHolderName" />
 		<column name="creditHolderAddress" type="String" db-name="CreditHolderAddress" />

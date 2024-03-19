@@ -98,9 +98,9 @@ public class SubscriberDetailHistoryTable
 		createColumn(
 			"CreditCardNumber", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
-	public final Column<SubscriberDetailHistoryTable, String> creditCardMethod =
-		createColumn(
-			"CreditCardMethod", String.class, Types.VARCHAR,
+	public final Column<SubscriberDetailHistoryTable, String>
+		ccEncryptionMethod = createColumn(
+			"CCEncryptionMethod", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, Integer>
 		creditExpiration = createColumn(
