@@ -20,7 +20,7 @@ import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 public class UpdatePostpaidServiceProcessor extends RequestProcessorAbstract
 {
 
-    public UpdatePostpaidServiceProcessor(String configurationParam, boolean checkProperty) throws AlepoCustomException
+    public UpdatePostpaidServiceProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
