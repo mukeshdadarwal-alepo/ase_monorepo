@@ -58,17 +58,7 @@
     Collections.addAll(gatewayFailedNotifications, StringUtils.split(pgconfig.getPaymentFailedNotifications(), ","));
     Collections.addAll(gatewaySuccessNotifications, StringUtils.split(pgconfig.getPaymentSuccessNotifications(), ","));
     renderURL.setParameter("CMD", "popupInfo");
-    renderURL.setParameter("mvcPath", "/gatewayconfig/gatewayconfig_help.jsp");
     renderURL.setWindowState(LiferayWindowState.POP_UP);
-    
-    long plidCronBuilder=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"CronBuilder_WAR_notification");
-    PortletURL cronBuildRenderURL = PortletURLFactoryUtil.create(request, portletId, plidCronBuilder, PortletRequest.RENDER_PHASE);
-    cronBuildRenderURL.setWindowState(LiferayWindowState.POP_UP);
-    cronBuildRenderURL.setParameter("mvcPath","/cronbuilder/cronbuilder_view.jsp");
-    cronBuildRenderURL.setParameter("popupMode","true");
-    cronBuildRenderURL.setParameter("assignField","[name=_paymentgateways_WAR_paymentgateway_cronText]");
-    cronBuildRenderURL.setParameter("assignCronDescriptionField","[name=_paymentgateways_WAR_paymentgateway_cronTextDescription]");	
-
     %>
 
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/payment_form.js?111></script>
@@ -218,7 +208,7 @@
 												{ 
 													for(int i = 1; i <= pgParams.size(); i++) {
 											%>
-														<tr>
+														<tr class="dynamicRuleRow">
 															<td valign="top">
 																<input type="text" maxlength="255" class="required" value="<%=GetterUtil.getString(pgParams.get(i-1).getParameterName()) %>" name="<portlet:namespace/>parameterName_<%=i %>" />
 															</td>
@@ -228,11 +218,11 @@
 															<td align="center" valign="top">
 																<input type="checkbox" class="parameterValues" name="<portlet:namespace/>requestParam_<%=i %>" value="true" <%=pgParams.get(i-1).isRequestParam()?"checked=checked":"" %> />
 															</td>
-															<td valign="top">
-																<img class="row-cloner" src="<%=ctxPath%>/images/clone.png" alt="Clone Row" />
-															</td>
-															<td valign="top">
-																<img class="row-remover" src="<%=ctxPath%>/images/remove.png" alt="Remove Row" />
+														</tr>
+														<tr>	
+															<td  colspan="6" style="text-align: right;">
+																<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
+																<i class="fa-solid fa-circle-minus" onclick="can_not_deleteNewRow(this);"></i>
 															</td>
 														</tr>
 											<% 		}
@@ -249,13 +239,13 @@
 														<td align="center" valign="top">
 															<input type="checkbox" maxlength="255" class="parameterValues" value="true" <%=createMode?"checked=checked":"" %> name="<portlet:namespace/>requestParam_<%=parameterCounter %>" />
 														</td>
-														<td valign="top">
-															<img class="row-cloner" src="<%=ctxPath%>/images/clone.png" alt="Clone Row" />
+													</tr>
+													<tr>	
+														<td  colspan="6" style="text-align: right;">
+															<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
+															<i class="fa-solid fa-circle-minus" onclick="can_not_deleteNewRow(this);"></i>
 														</td>
-														<td valign="top">
-															<img class="row-remover" src="<%=ctxPath%>/images/remove.png" alt="Remove Row" />
-														</td>
-													</tr>	
+													</tr>
 											<% 	} %>
 	                                        </table>
 	                                        <input type="hidden" name="<portlet:namespace/>parameterCounter" value="<%=parameterCounter %>" />
@@ -834,7 +824,12 @@
                                                             </alepo-core:div>
                                                             <alepo-core:div class="row">
                                                                 <input type="text" readonly="readonly" name="<portlet:namespace/>cronTextDescription" value="<%=GetterUtil.getString(pgconfig.getCronTextDescription()) %>" size="20"/>
-                                                                <input type="button" class="btn btn-primary" value="Build" onclick="return viewBuildPopup('<%=cronBuildRenderURL%>')" />
+                                                                <input type="button" class="btn btn-primary" value="Build" onclick="return viewBuildPopup('<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal %>" portletName="CronBuilder_WAR_notification">
+                                                                <liferay-portlet:param name="mvcPath" value="/cronbuilder/cronbuilder_view.jsp" />
+                                                                <liferay-portlet:param name="popupMode" value="true"/>
+                                                                <liferay-portlet:param name="assignField" value="[name=_paymentgateways_WAR_paymentgatewayweb_cronText]"/>
+                                                                <liferay-portlet:param name="assignCronDescriptionField" value="[name=_paymentgateways_WAR_paymentgatewayweb_cronTextDescription]"/>
+                                                                </liferay-portlet:renderURL >')" />
                                                                 <input type="hidden" class="required" name="<portlet:namespace/>cronText" value="<%=GetterUtil.getString(pgconfig.getCronText()) %>"/>
                                                             </alepo-core:div>
                                                         </alepo-core:div>
@@ -1095,7 +1090,59 @@
     function showHelp(category, type)
     {
     	var data = {"category":category, "helptype":type};
-    	popupWithData('<liferay-ui:message key="PaymentGatewayConfig_HelpHeading"/>', '<%=renderURL.toString()%>','500','500','',data);
+    	popupWithData('<liferay-ui:message key="PaymentGatewayConfig_HelpHeading"/>', '<%=renderURL.toString()%>', data);
     	return false;
-    }     
+    } 
+    
+	function addNewRow(){
+		if(<%=pgParams.size()%> > 0) {
+			console.log(<%=pgParams.size()%>);
+			<%for(int i = 1; i <= pgParams.size(); i++) {%>
+				var parameterName="<%=GetterUtil.getString(pgParams.get(i-1).getParameterName()) %>";
+				var parameterValue="<%=GetterUtil.getString(pgParams.get(i-1).getParameterValue()) %>";
+				var checkedVariable="<%=pgParams.get(i-1).isRequestParam()?"checked=checked":"" %>";
+				var currentRow=$("#dynamicRuleTable tr.dynamicRuleRow").length;
+				var nameSpaceVariable = "<portlet:namespace/>parameterName_"+ currentRow;
+				currentRow=currentRow+1;		
+				var rowTemplate = "<tr class='dynamicRuleRow'>"
+									+"<td valign='top'><input type='text' maxlength='255' class='required' value="++" name="+nameSpaceVariable+" /></td>"
+									+"<td valign='top'><input type='text' maxlength='255' class='parameterValues' name="+nameSpaceVariable+" value="+parameterValue+"  /></td>"
+									+"<td align='center' valign='top'><input type='checkbox' class='parameterValues' name="+nameSpaceVariable+" value='true' "+checkedVariable+" /></td>"
+									+"<tr><td colspan='6' style='text-align: right;'><i class='fa-solid fa-circle-plus' onclick='addNewRow()'>"
+									+"</i>&nbsp<i class='fa-solid fa-circle-minus' onclick='deleteNewRow(this);'></i></td></tr>";
+									+"</tr>";
+									
+				$('#dynamicRuleTable').append(rowTemplate);		
+				currentRow++;	
+			<%}%>	
+		}else{
+			var currentRow=$("#dynamicRuleTable tr.dynamicRuleRow").length;
+			var createModeVar="<%=createMode?"checked=checked":"" %>";
+			currentRow=currentRow+1;		
+			var nameSpaceVariable = "<portlet:namespace/>parameterName_"+ currentRow;
+			var rowTemplate = "<tr class='dynamicRuleRow'>"
+								+"<td valign='top'><input type='text' maxlength='255' class='required' name="+nameSpaceVariable+" /></td>"
+								+"<td valign='top'><input type='text' maxlength='255' class='parameterValues'  name="+nameSpaceVariable+" /></td>"
+								+"<td align='center' valign='top'><input type='checkbox' class='parameterValues' name="+nameSpaceVariable+" value='true' "+createModeVar+" /></td>"
+								+"<tr><td colspan='6' style='text-align: right;'><i class='fa-solid fa-circle-plus' onclick='addNewRow()'>"
+								+"</i>&nbsp<i class='fa-solid fa-circle-minus' onclick='deleteNewRow(this);'></i></td></tr>";
+								+"</tr>";
+
+			$('#dynamicRuleTable').append(rowTemplate);		
+			currentRow++
+		}
+	}	
+		function deleteNewRow(row){
+			var currentRows=$("#dynamicRuleTable tr.dynamicRuleRow").length;			
+			var d = row.parentNode.parentNode.rowIndex;
+			document.getElementById('dynamicRuleTable').deleteRow(d);
+			document.getElementById('dynamicRuleTable').deleteRow(d-1);
+
+		}
+		
+	function can_not_deleteNewRow(){
+		alert("You cannot remove this, because this is default setting");
+				
+		}
+    
 </script>
