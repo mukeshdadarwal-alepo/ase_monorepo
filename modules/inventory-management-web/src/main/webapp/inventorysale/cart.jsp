@@ -13,6 +13,10 @@
 <%@page import="com.alepo.se.crm.inventory.exception.NoSuchSalesOrderException"%>
 <%@page import="java.text.NumberFormat"%>
 <%@page import="com.alepo.se.taglib.util.LiferayExtensionHelper"%>
+<%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
+<%@page import="java.util.Locale"%>
+<%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
+
 
             <%
 
@@ -39,6 +43,8 @@
 	double taxTotal=0;
 	double orderTotal=0;
 	double taxExclusiveAmount = 0;
+	
+	Locale locale_ = CommonUtils.getUserLocale();
 %>
                 <script>
 
@@ -183,13 +189,13 @@
                 <div style="margin: 1px;">
                     <div class="panel cart">
                         <div  class="panel-title">
-                            <liferay-ui:message key="CART" />
+                            <%=LanguageUtil.get(locale_, "CART") %>
                         </div>
                         <div  class="panel-body " >
                             <%if(orderIndex!=0){%>
                                 <div class='row'  >
                                     <div class="col-lg-5 col-md-5 col-xs-5 nowrap">
-                                        <label><liferay-ui:message key="ORDER_NO" /> :</label>
+                                        <label><%=LanguageUtil.get(locale_, "ORDER_NO") %>:</label>
                                     </div>
                                     <div class="col-lg-5 col-md-5 col-xs-5 nowrap">
                                         &nbsp;<span><%=orderIndex %></span>
@@ -204,9 +210,9 @@
                                 <%} %>
                                     <%if(orderDetailList.size()>0){%>
                                         <div class='row' >
-                                            <div class='col-lg-4 col-md-4 col-xs-4 nowrap '><label><liferay-ui:message key="SERIAL_NO" /></label></div>
-                                            <div class='col-lg-4 col-md-4 col-xs-4 nowrap '><label><liferay-ui:message key="DETAILS" /></label></div>
-                                            <div class='col-lg-3 col-md-3 col-xs-3 nowrap '><label><liferay-ui:message key="PRICE" /></label></div>
+                                            <div class='col-lg-4 col-md-4 col-xs-4 nowrap '><label><%=LanguageUtil.get(locale_, "SERIAL_NO") %></label></div>
+                                            <div class='col-lg-4 col-md-4 col-xs-4 nowrap '><label><%=LanguageUtil.get(locale_, "DETAILS") %></label></div>
+                                            <div class='col-lg-3 col-md-3 col-xs-3 nowrap '><label><%=LanguageUtil.get(locale_, "PRICE") %></label></div>
                                         </div>
                                         <%}else{%>
                                             <div class='row' >
@@ -251,7 +257,7 @@
                                                         </div>
                                                         <%if(salesOrderDetail.getTaxExclusiveAmount() != itemTotal){%>
                                                             <div class='row detail'>
-                                                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="TAX_EXCLUSIVE_AMOUNT" /></div>
+                                                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><%=LanguageUtil.get(locale_, "TAX_EXCLUSIVE_AMOUNT") %></div>
                                                                 <div class='col-lg-3 col-md-3 col-xs-3 nowrap'>
                                                                     <%=currencyName%>
                                                                         <%=nFormat.format(salesOrderDetail.getTaxExclusiveAmount()) %>
@@ -260,14 +266,14 @@
                                                             <%}%>
                                                             <%if(inventoryType.getSubcategory() == 5){%>
                                                             	 <div class='row detail'>
-                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="QUANTITY" /> : </div>
+                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><%=LanguageUtil.get(locale_, "QUANTITY") %> : </div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap'>
                                                                         <%=salesOrderDetail.getQuantity()%>
                                                                     </div>
                                                                 </div>
                                                             <%}%>
                                                                 <div class='row detail'>
-                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="DISCOUNT" />
+                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><%=LanguageUtil.get(locale_, "DISCOUNT") %>
                                                                         <%=salesOrderDetail.getDiscountPercent() %>%</div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap'>
                                                                         <%=currencyName%>
@@ -275,14 +281,14 @@
                                                                     </div>
                                                                 </div>
                                                                 <div class='row detail'>
-                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="DISCOUNT_FLAT" /></div>
+                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><%=LanguageUtil.get(locale_, "DISCOUNT_FLAT") %></div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap  '>
                                                                         <%=currencyName%>
                                                                             <%=nFormat.format(salesOrderDetail.getDiscountFlat()) %>
                                                                     </div>
                                                                 </div>
                                                                 <div class='row detail'>
-                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><liferay-ui:message key="DISCOUNT_TOTAL" /></div>
+                                                                    <div class='col-lg-6 col-md-6 col-xs-6 nowrap  '><%=LanguageUtil.get(locale_, "DISCOUNT_TOTAL") %></div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap  '>
                                                                         <%=currencyName%>
                                                                             <%=nFormat.format(discountItemTotal) %>
@@ -290,7 +296,7 @@
                                                                 </div>
                                                                 <div class='row detail'>
                                                                     <div class='col-lg-6 col-md-6 col-xs-6 nowrap '>
-                                                                        <%=salesOrderDetail.getTaxPercent() %><liferay-ui:message key="PERCENT_TAX" /></label>
+                                                                        <%=salesOrderDetail.getTaxPercent() %><%=LanguageUtil.get(locale_, "PERCENT_TAX") %></label>
                                                                     </div>
                                                                     <div class='col-lg-3 col-md-3 col-xs-3 nowrap'>
                                                                         <%=currencyName%>
@@ -310,10 +316,10 @@
                                 <%}else{%>
                                     <div class="row nowrap ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <label style="margin-top: 6px;" class="selectpaymentdiv"><liferay-ui:message key="TOTAL" /> :<span id="carttotal"><%=currencyName%><%=nFormat.format(orderTotal) %></span></label>
+                                            <label style="margin-top: 6px;" class="selectpaymentdiv"><%=LanguageUtil.get(locale_, "TOTAL") %> :<span id="carttotal"><%=currencyName%><%=nFormat.format(orderTotal) %></span></label>
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <button class="btn btn-outline-primary selectpaymentdiv" id="selectpaymentbtn" onclick="return goToPayment();"><span class="mx-5"><liferay-ui:message key="CONTINUE" /></span></button>
+                                            <button class="btn btn-outline-primary selectpaymentdiv" id="selectpaymentbtn" onclick="return goToPayment();"><span class="mx-5"><%=LanguageUtil.get(locale_, "CONTINUE") %></span></button>
                                         </div>
 
                                     </div>
@@ -324,12 +330,12 @@
 
                     <div class="panel makePayment">
                         <div class="panel-title">
-                            <liferay-ui:message key="MAKE_PAYMENT" />
+                            <%=LanguageUtil.get(locale_, "MAKE_PAYMENT") %>
                         </div>
                         <div class="panel-body">
                             <div class="row nowrap">
                                 <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                    <label><liferay-ui:message key="TOTAL" /></label>
+                                    <label><%=LanguageUtil.get(locale_, "TOTAL") %></label>
                                 </div>
                                 <div class="col-lg-3 col-md-3 col-xs-3 nowrap">
                                     <span><%=currencyName%><%=nFormat.format(orderTotal) %></span>
@@ -337,7 +343,7 @@
                             </div>
                             <div class="row nowrap">
                                 <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                    <label><liferay-ui:message key="REMAINING_AMOUNT" /></label>
+                                    <label><%=LanguageUtil.get(locale_, "REMAINING_AMOUNT") %></label>
                                 </div>
                                 <div class="col-lg-3 col-md-3 col-xs-3 nowrap">
                                     <div>
@@ -347,14 +353,14 @@
 
 
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 py-2 nowrap'><h5><liferay-ui:message key="PAYMENT_OPTIONS" /></h5> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 py-2 nowrap'><h5><%=LanguageUtil.get(locale_, "PAYMENT_OPTIONS") %></h5> </div>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 py-2 nowrap'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCash" name="paymentMethodCash" value="0" checked> <liferay-ui:message key="CASH" /></span> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 py-2 nowrap'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCash" name="paymentMethodCash" value="0" checked> <%=LanguageUtil.get(locale_, "CASH") %></span> </div>
                                 <div id='PaymentsCash'>
                                     <div class="row ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 pl-5 nowrap">
-                                            <liferay-ui:message key="AMOUNT_PAID" />
+                                            <%=LanguageUtil.get(locale_, "AMOUNT_PAID") %>
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <span><%=currencyName%></span>><input class="textbox form-control disp-inline number width-80" type="text" name="CashGiven" id="CashGiven" value="<%=nFormat.format(orderTotal) %>">
@@ -365,7 +371,7 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-6 col-md-6 col-xs-6 pl-5 nowrap">
-                                            <liferay-ui:message key="CHANGE_RETURN" />:
+                                            <%=LanguageUtil.get(locale_, "CHANGE_RETURN") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <div id="return">
@@ -379,11 +385,11 @@
                             <div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCheque" name="paymentMethodCheque" value="4"> <liferay-ui:message key="CHEQUE" /> </span> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCheque" name="paymentMethodCheque" value="4"> <%=LanguageUtil.get(locale_, "CHEQUE") %></span> </div>
                                 <div id='PaymentsCheque'>
                                     <div class="row ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            <liferay-ui:message key="AMOUNT_PAID" />:
+                                            <%=LanguageUtil.get(locale_, "AMOUNT_PAID") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <span><%=currencyName%></span><input class="textbox form-control disp-inline width-80 number" type="text" name="ChequeAmount" id="ChequeAmount" value="0">
@@ -391,10 +397,10 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            <liferay-ui:message key="CHEQUE_NUMBER" />:
+                                            <%=LanguageUtil.get(locale_, "CHEQUE_NUMBER") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <div id="ChequeNumberDiv"><input class="textbox form-control disp-inline width-80 number" type="text" name="ChequeNumber" id="ChequeNumber"></div>
+                                            <div id="ChequeNumberDiv"><input class="textbox form-control disp-inline width-80 number" style="margin-left: 14px;" type="text" name="ChequeNumber" id="ChequeNumber"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -403,11 +409,11 @@
                             <div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCredit" name="paymentMethodCredit" value="1"> <liferay-ui:message key="CREDIT_CARD" /> </span> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCredit" name="paymentMethodCredit" value="1"> <%=LanguageUtil.get(locale_, "CREDIT_CARD") %> </span> </div>
                                 <div id='PaymentsCredit'>
                                     <div class="row ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            <liferay-ui:message key="AMOUNT_PAID" />:
+                                            <%=LanguageUtil.get(locale_, "AMOUNT_PAID") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <span><%=currencyName%></span><input class="textbox form-control disp-inline  width-80 number" type="text" name="CreditAmount" id="CreditAmount" value="0">
@@ -415,10 +421,10 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            <liferay-ui:message key="CARD_NUMBER_LAST_4_DIGITS" />:
+                                            <%=LanguageUtil.get(locale_, "CARD_NUMBER_LAST_4_DIGITS") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <div id="CreditNumberDiv"><input class="textbox form-control width-80 number" type="text" name="CreditNumber" id="CreditNumber"></div>
+                                            <div id="CreditNumberDiv"><input class="textbox form-control width-80 number" style="margin-left: 14px;" type="text" name="CreditNumber" id="CreditNumber"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -427,11 +433,11 @@
 							<div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodDebit" name="paymentMethodDebit" value="2"> <liferay-ui:message key="DEBIT_CARD" /> </span> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodDebit" name="paymentMethodDebit" value="2"> <%=LanguageUtil.get(locale_, "DEBIT_CARD") %> </span> </div>
                                 <div id='PaymentsDebit'>
                                     <div class="row ">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            <liferay-ui:message key="AMOUNT_PAID" />
+                                            <%=LanguageUtil.get(locale_, "AMOUNT_PAID") %>
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <span><%=currencyName%></span><input class="textbox form-control disp-inline width-80 number" type="text" name="DebitAmount" id="DebitAmount" value="0">
@@ -439,10 +445,10 @@
                                     </div>
                                     <div class="row">
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
-                                            <liferay-ui:message key="CARD_NUMBER_LAST_4_DIGITS" />:
+                                            <%=LanguageUtil.get(locale_, "CARD_NUMBER_LAST_4_DIGITS") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <div id="DebitNumberDiv"><input class="textbox form-control width-80 number" type="text" name="DebitNumber" id="DebitNumber"></div>
+                                            <div id="DebitNumberDiv"><input class="textbox form-control width-80 number" style="margin-left: 14px;" type="text" name="DebitNumber" id="DebitNumber"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -450,19 +456,19 @@
 							<div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap'><h5><liferay-ui:message key="CUSTOMER_DETAIL" /></h5> </div>
+                                <div class='col-lg-12 col-md-12 col-xs-12 nowrap'><h5><%=LanguageUtil.get(locale_, "CUSTOMER_DETAIL") %></h5> </div>
                             </div>
                             <div class='row topdetail'>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><liferay-ui:message key="CUSTOMER_NAME" /></div>
+                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><%=LanguageUtil.get(locale_, "CUSTOMER_NAME") %></div>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap'><input class="textbox form-control" type="text" name="customerName" id="customerName"> </div>
                             </div>
                             <div class='row'>
                                 <div class='col-lg-12 col-md-12 col-xs-12 nowrap'></div>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><liferay-ui:message key="MOBILE_NUMBER_MSISDN" /></div>
+                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><%=LanguageUtil.get(locale_, "MOBILE_NUMBER_MSISDN") %></div>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap'>
                                     <%
 						for (SalesOrderDetail salesOrderDetail : orderDetailList) {
@@ -476,7 +482,7 @@
                                         <input class="textbox form-control <%= isMandatory ? " required " : " " %>" type="text" name="mobileNo" id="mobileNo"></div>
                             </div>
                             <div class='row'>
-                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><liferay-ui:message key="REMARK" /></div>
+                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><%=LanguageUtil.get(locale_, "REMARK") %></div>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap'><textarea name="remark" id="remark"></textarea></div>
                             </div>
                             <div class='row'>
@@ -485,8 +491,8 @@
                         </div>
                         <div class="panel-footer">
                             <div class="row flex flex-row-reverse">
-                                	<button class="btn btn-outline-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class=""><liferay-ui:message key="MAKE_PAYMENT" /></span></button>
-                                    <button class="btn btn-outline-primary" onclick="return goBackToCart();"><span class=""><liferay-ui:message key="ARROW_BACK" /></span></button>
+                                	<button class="btn btn-outline-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class=""><%=LanguageUtil.get(locale_, "MAKE_PAYMENT") %></span></button>
+                                    <button class="btn btn-outline-primary" onclick="return goBackToCart();"><span class=""><%=LanguageUtil.get(locale_, "ARROW_BACK") %></span></button>
                             </div>
                         </div>
                     </div>
