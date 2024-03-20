@@ -113,7 +113,7 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
         List<Object> list = UserDocumentsLocalServiceUtil.dynamicQuery(dynamicQuery);
         if (list != null && list.size() != 0)
         {
-            Integer count = (Integer) list.get(0);
+            Long count = (Long) list.get(0);
             if (count != null && count >= 1)
             {
                 return true;
