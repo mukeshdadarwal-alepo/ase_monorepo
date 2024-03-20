@@ -277,6 +277,9 @@
 				}
 			}
 		});
+		$("#postPaymentResetBTN").click(function(){
+			resetForm('oTablePaymetAllocation-list');
+		});
 	});
 	
 	function checkTransactionType()
