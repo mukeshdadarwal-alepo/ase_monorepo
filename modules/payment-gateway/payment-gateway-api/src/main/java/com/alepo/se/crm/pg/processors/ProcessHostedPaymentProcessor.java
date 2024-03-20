@@ -25,7 +25,7 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.processor.base.RequestProcessor;
+import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -37,8 +37,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
 
+import org.osgi.service.component.annotations.Component;
 
-public class ProcessHostedPaymentProcessor extends RequestProcessor
+@Component(service = RequestProcessorAbstract.class)
+public class ProcessHostedPaymentProcessor extends RequestProcessorAbstract
 {
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
