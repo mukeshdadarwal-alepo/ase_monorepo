@@ -10,3 +10,4 @@ Import-Package:\
 	!org.aspectj.runtime.internal,\
 	!com.bea.jvm,\
 	*
+DynamicImport-Package: *
