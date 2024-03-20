@@ -100,32 +100,30 @@ function verifyAndSearch(oTable,formId){
 function popup(title, url){
 	modalPopup(title, url);
 }	
-function popupWithData(title, url,urlData){
-	var currectDate1 = new Date();
-	var currentTime1 = currectDate1.getTime();
-	var popup = new Liferay.Popup( 
-	{ 
-		stack: true,
-		draggable: true,
-		title: title, 
-		position:[300,300],
-		modal: true, 
-		width: 'auto',
-		height: 'auto',
-		resizable: false,
-		url: url,
-		urlData: urlData,
-		open: function(event, ui) {			
-			$(document).ajaxStop(
-				function(){
-					setTimeout(function(){
-						$(".ui-dialog-content").append('<script type="text/javascript" 	src="/o/alepo-theme/js/ase/onload.js?t=' + currentTime1 + '"></script>');
-					},100);				
-					$(document).unbind('ajaxStop');
-				}
-			);			
-		}
-	});
+function popupWithData(title, url, _height, _width, dialogId, urlData) {
+    if (!dialogId) {
+        dialogId = 'dialog-' + Liferay.ThemeDisplay.getPlid();
+    }
+    checkUserLoggedStatus();
+    Liferay.Util.openWindow({
+        dialog: {
+            cssClass: 'container-fluid-max-sm',
+            destroyOnHide: true,
+            centered: true,
+            //toolbars : false,
+            resizable: false,
+            modal: true,
+            url: url + (urlData ? '?' + urlData : ''), // Append urlData if provided
+            height: _height,
+            width: _width
+        },
+        dialogIframe: {
+            bodyCssClass: 'custom-css-class'
+        },
+        id: dialogId,
+        title: Liferay.Language.get("" + title),
+        uri: url
+    });
 }
 function validateAndPopup(formId,title, url, _width=450, _height=630, dialogId){
 	if($('#'+formId).valid()){
