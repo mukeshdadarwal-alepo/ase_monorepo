@@ -103,63 +103,36 @@
 	jQuery(document).ready(function()
 	{
 		var currentTime = '<%=request.getSession().getCreationTime()%>';
-		$('#lfr-tools-name').append(" "+$(".stateOfUser").text());		
+		$('#lfr-tools-name').append(" "+$(".stateOfUser").text());
+		$('#reload-account-summary').click(function(){
+            checkUserLoggedStatus(); //checking login status before proceeding
+            refresh360();
+        });
 	});
     
-	//Method to refresh the current tab on 360 and 360 head
-	function reloadAccountSummary()
-	{
-		var refreshURL = '';	
-	  	let tabId = document.getElementsByClassName("current")[0].firstElementChild.getAttribute("id").substring(4);
-	         
-	  	switch(portletIdMap.get(tabId)) 
-	  	{
-	  		case 'customerview_WAR_subscribermanagement':
-	  			refreshURL = '<%=customerview_refreshURL%>';
-	  			break;
-	  		case 'accounthistory_WAR_administrator':
-		  		refreshURL = '<%=accounthistory_refreshURL%>';
-		  		break;
-		  	case 'troubleticket_WAR_troubleticket':
-	  			refreshURL = '<%=troubleticket_refreshURL%>';
-	  			break;	  
-	  		case 'pcrfaccumulatedusage_WAR_subscribermanagement':
-		  		refreshURL = '<%=pcrfaccumulatedusage_refreshURL%>';
-		  		break;	  
-	  		case 'userdocuments_WAR_subscribermanagement':
-		  	  	refreshURL = '<%=userdocuments_refreshURL%>';
-		  	  	break;	  	    
-	  		case 'provisioninglogs_WAR_provisioning':
-		  	   	refreshURL = '<%=provisioninglogs_refreshURL%>';
-		  	   	break;	   	  	    
-	  		case 'sessioncalls_WAR_ratingcharging':
-		  	   	refreshURL = '<%=sessioncalls_refreshURL%>';
-		  	   	break;
-	  		default:
-		  		refreshURL = '<%=customerview_refreshURL%>';
-	  	}
-	  	
-	  	refreshURL = refreshURL.replace('_CMD_', cmdMap.get(tabId));
-	  	console.log("URL to be refreshed " + refreshURL);
-	  
-	  	var currentTime = '<%=request.getSession().getCreationTime()%>';
-	  	$('#actions-alepo-acountSummary-fm').html('<span class="processing">&nbsp;</span>');
-	  	    
-	  	jQuery.get(refreshURL,function(data)
-	  	{
-	  		$($('#tab-'+tabId).attr('href')).html(data + '<script type="text/javascript" src="/wintersky-theme/javascript/ase/onload.js?t=' + currentTime + '">');
-			
-	  		var userId = $('#block1 .userId').text();
-	  		jQuery.get('<%=refreshURL_360head%>',function(headData)
-	  		{
-	  			$(".360head").html($(headData).find(".360head").html());
-	  			$('#lfr-tools-name').html(userId + ' (' + $(".360head .boldName").text() + ') ');
-	  			$('#lfr-tools-name').append(" "+$(".stateOfUser").text());
-	  		});
-	  	});  			
-	}
+    function refresh360() {
+        var tabs = $("#alepo-tabs").tabs();
+        var currentTabIndex = tabs.tabs("option", "active");
+        var $currentTabAnchor = tabs.find(".ui-tabs-nav li:eq(" + currentTabIndex + ") a");
+        var currentTabURL = $currentTabAnchor.attr("href"); // Assuming the href contains the URL or selector
+        if (!currentTabURL.startsWith("#")) {
+            var $currentTabPanel = $(tabs.find(".ui-tabs-panel").get(currentTabIndex));
+            $currentTabPanel.html('<span class="processing">&nbsp;</span>');
+            $.ajax({
+                url: currentTabURL,
+                success: function(data) {
+                    $currentTabPanel.html(data);
+                },
+                error: function() {
+                    console.error("Failed to load the content for the tab.");
+                    $currentTabPanel.html('<span class="error">Error loading content.</span>');
+                }
+            });
+        } else {
+            console.log("The selected tab's content does not require reloading.");
+        }
+    }
 
-	
 	function openTab(index){
 		$( "#alepo-tabs" ).tabs();
 		$( "#alepo-tabs" ).tabs( "option", "active", index );
@@ -219,12 +192,12 @@
 		String emailName = "subscriberdetails_WAR_subscribermanagement";
 		long emailPlidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement");
 		PortletURL emailUrl = PortletURLFactoryUtil.create(request, emailName, emailPlidVal, PortletRequest.RENDER_PHASE);
-		emailUrl.setParameter("mvcPath", "/subscriberdetails/sendSmsToSubscribers.jsp"); 
+		emailUrl.setParameter("mvcPath", "/subscriberdetails/sendEmailToSubscribers.jsp");
 		emailUrl.setParameter("CMD", "sendemail");
 		emailUrl.setWindowState(LiferayWindowState.POP_UP);
 		%>
 		var url = '<%= emailUrl %>' + '&_' + '<%=emailName%>' + '_userIndex=' + '<%=recId%>' + '&' + 'isFromCustomerList=true';
-		modalPopup('<liferay-ui:message key="SEND_EMAIL"/>', url); 
+		modalPopup('<liferay-ui:message key="SEND_EMAIL"/>', url ,'800','800');
 	}
 	
 	function sendSms() {
@@ -237,6 +210,6 @@
 		smsUrl.setWindowState(LiferayWindowState.POP_UP);
 		%>
 		var url = '<%=smsUrl %>' + '&_' + '<%=smsName%>' + '_userIndex=' + '<%=recId%>' + '&' + 'isFromCustomerList=true';
-		modalPopup('<liferay-ui:message key="SEND_SMS" />', url);
+		modalPopup('<liferay-ui:message key="SEND_SMS" />', url,'450','465');
 	}
 </script>
