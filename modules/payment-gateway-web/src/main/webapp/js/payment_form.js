@@ -331,7 +331,7 @@ function generateIdentifier(str) {
 }
 
 function viewBuildPopup(url) {
-    popup('Build Cron Expression', url);
+	modalPopup('Build Cron Expression', url,800,700);
     return false;
 }
 
@@ -472,23 +472,27 @@ function removeRequiredFromPanel(panelName) {
 }
 
 function addAutoComplete(sysconfigURL, parenetElement) {
-    $(".parameterValues", $(parenetElement)).autocomplete(sysconfigURL, {
-        multiple: true,
-        mustMatch: false,
-        autoFill: true,
-        searchValues: 'PaymentGatewayPlaceHolders,',
-        multipleSeparator: '] ',
+    $.ajax({
+        url: sysconfigURL,
         dataType: 'json',
-        parse: function (data) {
-            var parsed = [];
-            for (var i = 0; i < data.aaData.length; i++) {
-                parsed[parsed.length] = {
-                    data: data.aaData[i],
-                    value: "[" + data.aaData[i][0],
-                    result: "[" + data.aaData[i][0]
-                };
-            }
-            return parsed;
+        success: function(data) {
+            $(".parameterValues", $(parenetElement)).autocomplete({
+                source: function(request, response) {
+                    var results = $.ui.autocomplete.filter(data.aaData, request.term);
+                    response(results.map(function(item) {
+                        return {
+                            label: "[" + item[0],
+                            value: "[" + item[0],
+                            data: item
+                        };
+                    }));
+                },
+                multiple: true,
+                mustMatch: false,
+                autoFill: true,
+                searchValues: 'PaymentGatewayPlaceHolders,',
+                multipleSeparator: '] ',
+            });
         }
     });
 }
