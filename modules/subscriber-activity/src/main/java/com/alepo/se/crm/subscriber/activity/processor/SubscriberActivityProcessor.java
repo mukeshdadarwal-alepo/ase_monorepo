@@ -97,6 +97,9 @@ public class SubscriberActivityProcessor extends RequestProcessorAbstract
             }
             catch (RuntimeException ex)
             {
+                if (ex instanceof AlepoRollBackException){
+                    throw ex;
+                }
                 throw ex.getCause();
             }
             if (!operation.equalsIgnoreCase("adjustBank"))
