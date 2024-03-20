@@ -191,32 +191,32 @@
 		
 		var affName = document.getElementById('affiliateName').value;
 		if(affName == "" ){
-			$('#affiliateName').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;"><br>Field is required</label>');
+			$('#affiliateName').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
 			ret = false;		
 		}
 		if (!/^\S*$/.test(affName)) 
 		{
-			$('#affiliateName').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;"><br>No Spaces Allowed</label>');	
+			$('#affiliateName').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">No Spaces Allowed</label>');	
 			ret = false;
 		}
 		if($('#partnerType').val() == "" ){
-			$('#partnerType').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;"><br>Field is required</label>');
+			$('#partnerType').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
 			ret = false;		
 		}
 		if($('#phone').val() == "" ){			
-			$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;"><br>Field is required</label>');
+			$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
 			ret = false;		
 		}
 		if($('#country').val() == 0  ){
-			$('#country').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;"><br>Field is required</label>');
+			$('#country').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
 			ret = false;		
 		}		
 		if($('#state').val() == 0){
-			$('#state').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;"><br>Field is required</label>');
+			$('#state').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
 			ret = false;
 		}
 		if($('#email').val() == ""){
-			$('#email').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;"><br>Field is required</label>');
+			$('#email').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">Field is required</label>');
 			ret = false;
 		}
   		return ret;
@@ -238,14 +238,14 @@
 					var c = phonenumber.charAt(i);
 					if (validCharacters.indexOf(c) < 0){
 					var errorMsg = "Only Numbers, +, - allowed in " + element;
-					$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;"><br>'+errorMsg+'</label>');	
+					$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">'+errorMsg+'</label>');	
 					return false;
 					}
 			 }
 			  return true;
 			 }else{
 					var errorMsg = "Invalid Length for "+element +" (Must be between 6 and 16 Digits)";
-					$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;"><br>'+errorMsg+'</label>');	
+					$('#phone').after('<label generated="true" class="error manualCheck errorFields" style="display: inline;">'+errorMsg+'</label>');	
 					return false;
 				}				
 		 

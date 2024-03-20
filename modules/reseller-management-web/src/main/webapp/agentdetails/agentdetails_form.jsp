@@ -427,7 +427,7 @@
                     </label>
 				</div>
 				<div class="row">
-					<input type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="16" class="" />
+					<input type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="16" class="phoneNumbers" />
                     <input type="hidden" name="phoneNumber1"  value="<%=selecteUserHome.getNumber() %>"  maxlength="16"/>
                     <input type="hidden" name="_<%= pName %>_phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
                     <input type="hidden" name="_<%= pName %>_phoneId1"  value="<%=selecteUserHome.getPhoneId() %>" />
