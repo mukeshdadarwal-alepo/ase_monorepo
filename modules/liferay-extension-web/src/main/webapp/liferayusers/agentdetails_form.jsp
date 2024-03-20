@@ -93,9 +93,9 @@
 	User selectedUser = null;
 	SystemUserExtended extendedUser = null;
 	Address selecteUserAddress = null;
-	Phone selecteUserMobile = null;
-	Phone selecteUserHome = null;
-	Phone selecteUserBusiness = null;
+	Phone selectedUserMobile = null;
+	Phone selectedUserHome = null;
+	Phone selectedUserBusiness = null;
 	boolean createUser = true;
 	if(selectedUserIndex != 0){
 		selectedUser = PortalUtil.getSelectedUser(renderRequest,false);
@@ -147,34 +147,34 @@
 				for(Phone phone : phones){					
 					ListType phoneListType = ListTypeServiceUtil.getListType(phone.getTypeId());
 					if(phoneListType.getName().equalsIgnoreCase("mobile-phone")){
-						selecteUserMobile = phone;
+						selectedUserMobile = phone;
 					}
 					if(phoneListType.getName().equalsIgnoreCase("business")){
-						selecteUserBusiness = phone;					
+						selectedUserBusiness = phone;					
 					}
 					if(phoneListType.getName().equalsIgnoreCase("personal")){
-						selecteUserHome = phone;
+						selectedUserHome = phone;
 					}
 				}
 			}
 			
 		}catch(Exception ex){
-			selecteUserMobile = selecteUserHome = selecteUserBusiness = PhoneLocalServiceUtil.createPhone(0);	
+			selectedUserMobile = selectedUserHome = selectedUserBusiness = PhoneLocalServiceUtil.createPhone(0);	
 		}
-		if(selecteUserMobile == null){
-			selecteUserMobile = PhoneLocalServiceUtil.createPhone(0);
+		if(selectedUserMobile == null){
+			selectedUserMobile = PhoneLocalServiceUtil.createPhone(0);
 		}
-		if(selecteUserHome == null){
-			selecteUserHome = PhoneLocalServiceUtil.createPhone(0);
+		if(selectedUserHome == null){
+			selectedUserHome = PhoneLocalServiceUtil.createPhone(0);
 		}
-		if(selecteUserBusiness == null){
-			selecteUserBusiness = PhoneLocalServiceUtil.createPhone(0);
+		if(selectedUserBusiness == null){
+			selectedUserBusiness = PhoneLocalServiceUtil.createPhone(0);
 		}
 	}else{
 		selectedUser = UserLocalServiceUtil.createUser(0);
 		extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(selectedUser.getUserId());
 		selecteUserAddress = AddressLocalServiceUtil.createAddress(0);
-		selecteUserMobile =selecteUserHome =selecteUserBusiness= PhoneLocalServiceUtil.createPhone(0);		
+		selectedUserMobile =selectedUserHome =selectedUserBusiness= PhoneLocalServiceUtil.createPhone(0);		
 	}
 	if(createUser){
 		actionURL.setParameter("CMD", "processCreate");
@@ -400,12 +400,12 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selecteUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
-					<%if(!createUser &&  selecteUserMobile.getNumber().isEmpty()){%>
+					<alepo-core:input type="text" name="phoneNumber3"  value="<%=selectedUserMobile.getNumber() %>"  maxlength="16" id="mobile" class="phoneNumbers required"/>
+					<%if(!createUser &&  selectedUserMobile.getNumber().isEmpty()){%>
                        	<liferay-ui:icon-help message="phoneNumber3-help" />
                     <%}%>
                     <input type="hidden" name="<portlet:namespace/>phoneTypeId3"  value="<%=phoneTypeMap.get("mobile-phone") %>" />
-                	<input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selecteUserMobile.getPhoneId() %>" />
+                	<input type="hidden" name="<portlet:namespace/>phoneId3"  value="<%=selectedUserMobile.getPhoneId() %>" />
                     <input type="hidden" name="<portlet:namespace/>phoneExtension3"  value="0" />
 				</div>
 			</div>
@@ -416,10 +416,10 @@
                     </label>
 				</div>
 				<div class="row">
-					<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selecteUserHome.getNumber() %>"  maxlength="16" class="" />
-                    <input type="hidden" name="phoneNumber1"  value="<%=selecteUserHome.getNumber() %>"  maxlength="16"/>
+					<alepo-core:input  type="text" id="homePhoneNumber" name="homePhoneNumber" value="<%=selectedUserHome.getNumber() %>"  maxlength="16" class="phoneNumbers" />
+                    <input type="hidden" name="phoneNumber1"  value="<%=selectedUserHome.getNumber() %>"  maxlength="16"/>
                     <input type="hidden" name="<portlet:namespace/>phoneTypeId1"  value="<%=phoneTypeMap.get("personal") %>" />
-                    <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selecteUserHome.getPhoneId() %>" />
+                    <input type="hidden" name="<portlet:namespace/>phoneId1"  value="<%=selectedUserHome.getPhoneId() %>" />
                     <input type="hidden" name="<portlet:namespace/>phoneExtension1"  value="0" />
 				</div>
 			</div>
@@ -430,10 +430,10 @@
                     </label>
 				</div>
 				<div class="row">
-					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
-                        <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selecteUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
+					<input  type="text" id="businessPhoneNumber" name="businessPhoneNumber" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" class="phoneNumbers" />
+                        <input type="hidden" name="<portlet:namespace/>phoneNumber2" id="systemUserPhoneNumber2" value="<%=selectedUserBusiness.getNumber() %>" maxlength="16" id="phonework" class="phoneNumbers"/>
                         <input type="hidden" name="<portlet:namespace/>phoneTypeId2"  value="<%=phoneTypeMap.get("business") %>" />
-                        <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selecteUserBusiness.getPhoneId() %>" />
+                        <input type="hidden" name="<portlet:namespace/>phoneId2"  value="<%=selectedUserBusiness.getPhoneId() %>" />
                         <input type="hidden" name="<portlet:namespace/>phoneExtension2"  value="0" />
 				</div>
 			</div>
@@ -814,19 +814,19 @@ function resetFormLater(){
 	});
 	function updatePhoneNumbers()
 	{
-		if('<%=selecteUserHome.getNumber() %>' == "0")
+		if('<%=selectedUserHome.getNumber() %>' == "0")
 			{
 				$("#homePhoneNumber").val("");
 			}
 		else{
-				$("#homePhoneNumber").val('<%=selecteUserHome.getNumber() %>');
+				$("#homePhoneNumber").val('<%=selectedUserHome.getNumber() %>');
 			}
-		if('<%=selecteUserBusiness.getNumber() %>' == "0")
+		if('<%=selectedUserBusiness.getNumber() %>' == "0")
 			{
 				$("#businessPhoneNumber").val("");
 			}
 		else{
-				$("#businessPhoneNumber").val('<%=selecteUserBusiness.getNumber() %>');
+				$("#businessPhoneNumber").val('<%=selectedUserBusiness.getNumber() %>');
 			}
 	}
 	function enableDisableOTP(val){
