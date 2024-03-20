@@ -716,7 +716,7 @@
 			<![CDATA[
 				UPDATE sqlquery
 				SET SQLQUERY = 'SELECT SELECT_CLAUSE From UserBankLogHistory UserBankLogHistory Left Join UsersHistory UsersHistory On UserBankLogHistory.UserIndex = UsersHistory.UserIndex LEFT JOIN USER_ ON USER_.USERID = UserBankLogHistory.CREATOR Left Join BankTypes BankTypes On UserBankLogHistory.bankTypeIndex = BankTypes.bankTypeIndex JOIN SYSTEMCONFIGURATIONS BANKCATEGORY ON BANKCATEGORY.CONFIGGROUP = ''BANKCATEGORY'' AND BankTypes.BANKCATEGORY = BANKCATEGORY.CONFIGKEY Where WHERE_CLAUSE',
-				DESCRIPTION = 'query to retrieve the history of bank statement transactions for subscribers'
+				DESCRIPTION = 'query to retrieve the bank statements history for deleted subscribers'
 				WHERE QueryId = 'DELETEDHISTORY_BANKCRDB_USER';
 			]]>
 		</sql>
@@ -733,5 +733,29 @@
 	</changeSet>
 	<changeSet author='lovish.kalra' id='19March2024_16:15:00_tag'>
 		<tagDatabase tag='12.0.0_19March2024_16:15:00' />
+	</changeSet> 
+    <changeSet author='lovish.kalra' id='20March2024_12:15:00'>
+		<comment>CRMUP-96 : Payments History - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE From PaymentsHistory PaymentsHistory Left Join UsersHistory UsersHistory On PaymentsHistory.UserIndex = UsersHistory.UserIndex Join UserDetailsHistory UserDetailsHistory On UserDetailsHistory.UserIndex = UsersHistory.UserIndex Left Join SystemConfigurations UserCategory ON UserCategory.ConfigGroup = ''UserCategory'' AND UserDetailsHistory.UserCategory = UserCategory.CONFIGKEY Where WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the payments history for deleted subscribers'
+				WHERE QueryId = 'deletedhistory.paymentshistory.user';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From PaymentsHistory a Left Join UsersHistory b On a.UserIndex = b.UserIndex Join UserDetailsHistory ud On ud.UserIndex = b.UserIndex Left Join SystemConfigurations s On (s.configGroup=''UserCategory'' and s.configkey = ud.UserCategory) Where WHERE_CLAUSE',
+					DESCRIPTION = 'This query is used for all the  deleted users payments history  in the system.Referred On UI: Utilities >> View Archived Records >> Payments'
+					WHERE QueryId = 'deletedhistory.paymentshistory.user';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='20March2024_12:15:00_tag'>
+		<tagDatabase tag='12.0.0_20March2024_12:15:00' />
 	</changeSet>  
 </databaseChangeLog>
