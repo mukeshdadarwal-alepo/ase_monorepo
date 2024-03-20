@@ -1,8 +1,0 @@
-<%@ include file="../init.jsp" %>
-<fieldset><legend>Search</legend>	
-		<jsp:include page="paymentshistory_search.jsp" />
-</fieldset>
-<fieldset><legend>User Delete History</legend>	
-		<jsp:include page="paymentshistory_list.jsp" />
-</fieldset>
-
