@@ -739,18 +739,18 @@
 		<sql>
 			<![CDATA[
 				UPDATE sqlquery
-                SET SQLQUERY = 'SELECT SELECT_CLAUSE From PaymentsHistory PaymentsHistory Left Join UsersHistory UsersHistory On PaymentsHistory.UserIndex = UsersHistory.UserIndex Join UserDetailsHistory UserDetailsHistory On UserDetailsHistory.UserIndex = UsersHistory.UserIndex Left Join SystemConfigurations UserCategory ON UserCategory.ConfigGroup = ''UserCategory'' AND UserDetailsHistory.UserCategory = UserCategory.CONFIGKEY Where WHERE_CLAUSE',
-                DESCRIPTION = 'query to retrieve the payments history for deleted subscribers'
-                WHERE QueryId = 'deletedhistory.paymentshistory.user';
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE From PaymentsHistory PaymentsHistory Left Join UsersHistory UsersHistory On PaymentsHistory.UserIndex = UsersHistory.UserIndex Join UserDetailsHistory UserDetailsHistory On UserDetailsHistory.UserIndex = UsersHistory.UserIndex Left Join SystemConfigurations UserCategory ON UserCategory.ConfigGroup = ''UserCategory'' AND UserDetailsHistory.UserCategory = UserCategory.CONFIGKEY Where WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the payments history for deleted subscribers'
+				WHERE QueryId = 'deletedhistory.paymentshistory.user';
 			]]>
 		</sql>
 		<rollback>
 			<sql>
 				<![CDATA[
 					UPDATE sqlquery
-                    SET SQLQUERY = 'SELECT SELECT_CLAUSE From PaymentsHistory a Left Join UsersHistory b On a.UserIndex = b.UserIndex Join UserDetailsHistory ud On ud.UserIndex = b.UserIndex Left Join SystemConfigurations s On (s.configGroup=''UserCategory'' and s.configkey = ud.UserCategory) Where WHERE_CLAUSE',
-                    DESCRIPTION = 'This query is used for all the  deleted users payments history  in the system.Referred On UI: Utilities >> View Archived Records >> Payments'
-                    WHERE QueryId = 'deletedhistory.paymentshistory.user';
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From PaymentsHistory a Left Join UsersHistory b On a.UserIndex = b.UserIndex Join UserDetailsHistory ud On ud.UserIndex = b.UserIndex Left Join SystemConfigurations s On (s.configGroup=''UserCategory'' and s.configkey = ud.UserCategory) Where WHERE_CLAUSE',
+					DESCRIPTION = 'This query is used for all the  deleted users payments history  in the system.Referred On UI: Utilities >> View Archived Records >> Payments'
+					WHERE QueryId = 'deletedhistory.paymentshistory.user';
 				]]>
 			</sql>
 		</rollback>
