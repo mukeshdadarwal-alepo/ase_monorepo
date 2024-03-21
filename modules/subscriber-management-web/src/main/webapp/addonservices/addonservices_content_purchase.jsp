@@ -31,12 +31,11 @@
 				.getServiceOptions(Long.parseLong(serviceOptionIndex));
 		return serviceOptionObj.getCurrency();
 	}%>
-<input type="hidden" name="subscriberId" value="<%=subscriberId%>" />
-<br />
-<br />
-<table id="Wrappertable-ServiceViewer">
-	<tr>
-		<td colspan='5'>
+
+<div class="container-fluid">
+    <div class="">
+        <input type="hidden" name="subscriberId" value="<%=subscriberId%>" />
+<div id="Wrappertable-ServiceViewer">
 			<div id="ServiceViewer">
 				<div id="service-renderer">
 					<table class="taglib-search-iterator">
@@ -144,19 +143,21 @@
 					</table>
 				</div>
 			</div>
-		</td>
-	</tr>
-	<tr>
-		<td class="comments"><label><liferay-ui:message
-					key="Comments" /><font color="red">*</font></label></td>
-		<td class="comments"><textarea
+</div>
+    </div>
+    <div class="row">
+        <div class="col-md-12 p-3">
+            <div class="row">
+                <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
+            </div>
+            <div class="row comments">
+                <textarea
 				name="<portlet:namespace/>operationComment" class="required"
-				maxchars="750"></textarea></td>
-	</tr>
-</table>
-<br />
-<hr />
-<br />
+				maxchars="750"></textarea>
+            </div>
+        </div>
+    </div>
+</div>
 <%
 	String pName = "services_WAR_ocsbusinessconfig";
 	//long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"services_WAR_ocsbusinessconfig");

@@ -52,33 +52,22 @@ function onSuccessExecute(data){
 }
 </script>
 <alepo-core:div class="container-fluid">
-<legend><label>
-	<liferay-ui:message key="Purchase Services" /></label>
-</legend>
-
-
-<div class="card">
 <form id="alepo-addonservices-fm" name="<portlet:namespace/>fm" action="<%=purchaseServiceURL%>" method="POST">
-<div class="alepo-card-body">
 	<div>
-	<%if (subscriber.getState().equals(SubscriberState.UNAPPROVED)) {%>
-        <liferay-ui:message key="USER_NOT_APPROVED_MESSAGE" />
-        <%} else if (subscriber.getState().equals(SubscriberState.EXPIRED)) {%>
-        <liferay-ui:message key="USER_ACCOUNT_IS_EXPIRED_MESSAGE" />
-        <% } else if (subscriber.getState().equals(SubscriberState.FINALIZED)) { %>
-        <liferay-ui:message key="USER_ACCOUNT_IS_FINALIZED_MESSAGE" />
-        <%}%>
+	    <%if(subscriber.getState().equals(SubscriberState.EXPIRED)) {%>
+    			<liferay-ui:message key="USER_ACCOUNT_IS_EXPIRED_MESSAGE" />
+    	<% }else if(subscriber.getState().equals(SubscriberState.FINALIZED)){ %>
+    			<liferay-ui:message key="USER_ACCOUNT_IS_FINALIZED_MESSAGE" />
+    	<%}%>
 	</div>
 	<%@ include file="addonservices_content_purchase.jsp"%>
-</div>	
 	<div class="actions alepo-card-footer pt-3 mr-0 pr-0 p-3 mx-2">
-		<% if (subscriber.getState().equals(SubscriberState.ACTIVE)) { %>
+		<% if (subscriber.getState().equals(SubscriberState.ACTIVE) || subscriber.getState().equals(SubscriberState.UNAPPROVED)) { %>
 		<input class="update-button" type="submit" value="<liferay-ui:message key="PURCHASE" />">
 		<% } %>
 		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this)" />
 	</div>
 </form>
-</div>
 </alepo-core:div>
         <%} catch (Exception e) {
             logger.error("Error occurred: " + e.getMessage());
