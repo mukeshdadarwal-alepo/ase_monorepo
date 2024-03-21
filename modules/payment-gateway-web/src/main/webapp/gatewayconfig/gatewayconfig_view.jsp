@@ -1,11 +1,4 @@
 <%@ include file="../init.jsp"%>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/jquery.dynotable.js"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/codemirror.js?212211222"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/formatting.js?212211222"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/clike.js?212211222"></script>
-<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/xml.js?2122s11222"></script>
-<link rel="stylesheet" href="<%=ctxPath%>/css/jquery.autocomplete.css" type="text/css" />
-<script src="<%=ctxPath%>/js/jquery.autocomplete.js" type="text/javascript" charset="utf-8"></script>
 <div id="content-panel">
 <alepo-datatable:datatable tableIdentifier="obatchpaymentgateway"
 	datatableColumns="
