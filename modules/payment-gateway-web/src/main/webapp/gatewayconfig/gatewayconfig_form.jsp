@@ -1109,7 +1109,7 @@
 				var nameSpaceVariable = "<portlet:namespace/>parameterName_"+ currentRow;
 				currentRow=currentRow+1;		
 				var rowTemplate = "<tr class='dynamicRuleRow'>"
-									+"<td valign='top'><input type='text' maxlength='255' class='required' value="++" name="+nameSpaceVariable+" /></td>"
+									+"<td valign='top'><input type='text' maxlength='255' class='required' value="+parameterName+" name="+nameSpaceVariable+" /></td>"
 									+"<td valign='top'><input type='text' maxlength='255' class='parameterValues' name="+nameSpaceVariable+" value="+parameterValue+"  /></td>"
 									+"<td align='center' valign='top'><input type='checkbox' class='parameterValues' name="+nameSpaceVariable+" value='true' "+checkedVariable+" /></td>"
 									+"<tr><td colspan='6' style='text-align: right;'><i class='fa-solid fa-circle-plus' onclick='addNewRow()'>"
