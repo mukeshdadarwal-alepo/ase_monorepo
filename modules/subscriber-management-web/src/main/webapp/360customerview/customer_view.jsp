@@ -15,6 +15,7 @@
 		
 		PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 		backURL.setParameter("mvcPath", "/subscriberdetails/view.jsp");
+		long plidsubscriberDetails=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"subscriberdetails_WAR_subscribermanagement");
 %>
 
 <%!
@@ -51,7 +52,15 @@
 	}
 
 %>
-			
+<liferay-portlet:renderURL plid="<%=plidsubscriberDetails%>"
+				portletName="subscriberdetails_WAR_subscribermanagement" windowState="pop_up" varImpl="sendMailUrl">
+				<portlet:param name="mvcPath" value="/subscriberdetails/sendEmailToSubscribers.jsp" />
+				<portlet:param name="userIndex" value="${cusPojo.subscriber.subscriberIndex}" />
+				<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
+			</liferay-portlet:renderURL>
+ <div class="360-holder">
+        	<%@ include file="360head.jsp"%>
+ </div>
 <alepo-core:div class="card customtabs">
 		<alepo-core:div class="user-card-body">
 			<alepo-core:div id="alepo-tabs">

@@ -14,7 +14,7 @@
 <script>
 
 	function submitForm(){
-		var postData = {operationIdentifer:'processMultiple',processParamName:'deleteItem'};
+		var postData = {operationIdentifer:'processMultiple',processParamName:'deleteItem',overridePrimaryKeyWith:'subscriberIndex'};
 		var url = '<%=actionURL%>' + '&' + '<portlet:namespace/>operationComment=' + $('[name=<portlet:namespace/>operationComment]').val()+ '&' + '<portlet:namespace/>deleteItem=' + '<%=recId%>';	
 		var actionHTML ="";
 			$.ajax({

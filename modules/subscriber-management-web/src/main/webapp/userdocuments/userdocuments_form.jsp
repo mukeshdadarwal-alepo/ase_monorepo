@@ -6,9 +6,12 @@
 
 <%
 	
-	actionURL.setParameter("CMD","process");	
+	String pName = "userdocuments_WAR_subscribermanagement";
+	long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	actionURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);
+	actionURL.setParameter("CMD","process");
 	actionURL.setParameter("ENTITY", UserDocuments.class.getName());
-	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));	
+	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));
 	
 	
 	Map<String,String> userDocumentsConfig = ConfUtil.getConfiguration("admin","","UserDocuments");
@@ -89,10 +92,10 @@
  function populateDocument(field){
 	var val = $(field).val();
 	var attrVal = $("option[value="+val+"]",$(field)).attr("systemKey");
-	$("[name=<portlet:namespace/>document] option",$("#alepo-userdocuments-fm")).each(function() {
+	$("[name=document] option",$("#alepo-userdocuments-fm")).each(function() {
 	    $(this).remove();
 	});
-	$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-fm")).append('<option value=""><liferay-ui:message key="SELECT"/></option>');
+	$("[name=document]",$("#alepo-userdocuments-fm")).append('<option value=""><liferay-ui:message key="SELECT"/></option>');
 	if(val!=""){
 		<%
 		if(userDocumentsDocNames!=null){
@@ -104,7 +107,7 @@
 					for(String value :values){
 						%>	
 						if(attrVal == '<%=key%>'){
-							$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-fm")).append('<option value="<%=value%>"><%=value%></option>');
+							$("[name=document]",$("#alepo-userdocuments-fm")).append('<option value="<%=value%>"><%=value%></option>');
 						}
 						<%
 					}
@@ -116,10 +119,8 @@
 	}
  }
 </script>
-<fieldset> 
-<legend><liferay-ui:message key="USERDOCUMENTS_UPLOAD"/></legend>
-
-        <div class="card"><form id="alepo-userdocuments-fm" class="crudform" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
+<div class="card">
+    <form id="alepo-userdocuments-fm" class="crudform" name="_<%= pName %>_fm" action="<%= actionURL %>" method="POST">
 		<div class='alepo-card-body'>
 			<div class="taglib-search-iterator row px-4">
 				<alepo-core:div class="col-md-6 pb-2">
@@ -131,11 +132,11 @@
 									</alepo-core:div>
 									<alepo-core:div class="row">
 									<%if(uploadPhoto != null ){%>
-										<alepo-core:select class="alepo-customtag-element" name="documentType"  id="documentType" onchange="populateDocument(this)">
+										<select class="alepo-customtag-element" name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocument(this)">
 											<option value="Identity Proof">Identity Proof</option>											
-										</alepo-core:select>
+										</select>
 									<%}else{ %>
-										<alepo-core:select class="alepo-customtag-element" name="documentType"  id="documentType" onchange="populateDocument(this)">
+										<select class="alepo-customtag-element" name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocument(this)">
 											<option value=""><liferay-ui:message key="SELECT"/></option>
 											<%
 											if(userDocumentsDocTypes!=null){
@@ -147,7 +148,7 @@
 											<%	}
 											}
 											%>
-										</alepo-core:select>
+										</select>
 									<%} %>
 									</alepo-core:div>
 							</alepo-core:div>						
@@ -157,13 +158,13 @@
 									</alepo-core:div>
 									<alepo-core:div class="row">
 										<%if(uploadPhoto != null){%>
-											<alepo-core:select class="alepo-customtag-element" name="document"  id="document" onchange="populateDocument(this)">
+											<select class="alepo-customtag-element" name="_<%= pName %>_document"  id="document" onchange="populateDocument(this)">
 												<option value="Subscriber photograph">Subscriber photograph</option>											
-											</alepo-core:select>
+											</select>
 										<%}else{ %>
-											<alepo-core:select class="alepo-customtag-element" name="document"  id="document">
+											<select class="alepo-customtag-element" name="_<%= pName %>_document"  id="document">
 												<option value=""><liferay-ui:message key="SELECT"/></option>
-											</alepo-core:select>
+											</select>
 										<%} %>										
 									</alepo-core:div>
 							</alepo-core:div>
@@ -173,7 +174,7 @@
 									</alepo-core:div>
 									<alepo-core:div class="row">
 									  <%if(!isUser360){%>
-										<alepo-core:select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">										
+										<select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">
 											<option value="<%=mainUser.getSubscriberIndex()%>"><%=mainUser.getSubscriberId()%></option>
 											<%
 											if(mbrUserMap!=null){
@@ -185,7 +186,7 @@
 											<%	}
 											}
 											%>
-										</alepo-core:select>
+										</select>
 									  <%}else{%>
 										  <label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
 										 <%}%>	
@@ -196,7 +197,7 @@
 									<label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="dataFile"/> <font color="red">*</font></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">
-									 <input type="file" name="<portlet:namespace/>dataFile" class="documentFile required"/>	
+									 <input type="file" name="_<%= pName %>_dataFile" class="documentFile required"/>
 								</alepo-core:div>				
 							</alepo-core:div> 
 							<alepo-core:div class="col-md-6 pb-2">			
@@ -220,7 +221,7 @@
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFICATIONSTATUS" dependson="verificationStatus"/></label>
 									</alepo-core:div>
 									<alepo-core:div class="row">
-										<alepo-core:select class="alepo-customtag-element" name="verificationStatus"  id="verificationStatus">										
+										<select class="alepo-customtag-element" name="_<%= pName %>_verificationStatus"  id="verificationStatus">
 											<%
 											if(userDocumentsVerificationStatus!=null){
 												Iterator<String> iter = userDocumentsVerificationStatus.keySet().iterator();
@@ -232,7 +233,7 @@
 											<%	} }
 											}
 											%>
-										</alepo-core:select>
+										</select>
 									</alepo-core:div>
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2" dependson="description">
@@ -240,7 +241,7 @@
 									<label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION" dependson="description"/></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">	
-									<alepo-core:textarea name="description" id="description" maxchars="250"	class=""></alepo-core:textarea>	
+									<textarea name="_<%= pName %>_description" id="description" maxchars="250"	class=""></textarea>
 								</alepo-core:div>
 							</alepo-core:div>
 						</div>					
@@ -249,14 +250,9 @@
 			</div>
 		</div>
 		<div class='actions alepo-card-footer p-3 mx-2'>
-			<hr/>
-			<br/>
-			
 			<input class="save-button" type="submit"  value="<liferay-ui:message key="SAVE" />" />		
 			<input class="reset-button" type="reset" onclick="removeLabels()" value="<liferay-ui:message key="RESET" />">			
 			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
-			
 		</div>
-	</form></div>
-
-</fieldset>
+	</form>
+</div>
