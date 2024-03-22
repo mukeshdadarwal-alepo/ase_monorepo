@@ -8,16 +8,20 @@
 <alepo-core:div class="container fluid">
 <form id="fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<alepo-core:div class=" pt-3 taglib-search-iterator">
-		        <alepo-core:div class="row px-4 pb-2">
-		            <label id="userID"><alepo-core:message key="USER_ID"/></label>	        
-			        <alepo-core:div class="ml-10">
+		        <alepo-core:div class="row pb-2">
+		            <alepo-core:div class="col-6">
+		                <label id="userID"><alepo-core:message key="USER_ID"/></label>
+		            </alepo-core:div>
+			        <alepo-core:div class="text-break col-6">
 			            <%=recordU.getSubscriberId()%>
 			        </alepo-core:div>
 		        </alepo-core:div>			
 		   	
-		        <alepo-core:div class="row px-4 pb-4">
-		            <label id="password"><alepo-core:message key="PASSWORD"/></label>
-			        <alepo-core:div class="ml-9">
+		        <alepo-core:div class="row pb-4">
+		            <alepo-core:div class="col-6">
+		                <label id="password"><alepo-core:message key="PASSWORD"/></label>
+		            </alepo-core:div>
+			        <alepo-core:div class="col-6 text-break w-50">
 			            <%=recordU.getPassword()%>
 			        </alepo-core:div>
 		        </alepo-core:div>
