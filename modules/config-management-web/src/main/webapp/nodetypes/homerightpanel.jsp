@@ -67,11 +67,11 @@
 									getStatus(<%=node.getRecId()%>);												
 									});
 								</script>
-								<% } }else{ %>
-								<label><liferay-ui:message key="NODETYPES_NO_NODE" /></label>
-								<% } %>
-								<div style="clear:both"></div>
 							</div>
+							<% } }else{ %>
+								<label><liferay-ui:message key="NODETYPES_NO_NODE" /></label>
+							<% } %>
+							<div style="clear:both"></div>
 						</div>
 					</div>
 				</div>
