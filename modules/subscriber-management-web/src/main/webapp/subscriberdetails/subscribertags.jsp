@@ -94,7 +94,7 @@
 					}
 					else
 					{
-						showErrorAlert($('#' + formId), getResponseMessageWithCovertedCode(data));
+						showErrorAlert($('#deleteusers-customer-fm'), getResponseMessageWithCovertedCode(data));
 						$('#deleteusers-customer-fm').find('.actions').html(actionHTML);
 						parent.oTableCustomerDetails.draw(true);
 					}
