@@ -26,4 +26,7 @@
         <portlet id="changeproductnow"/>
         <portlet id="addonservices"/>
     </category>
+    <category name="TABLEAU">
+		<portlet id="tableauportlet" />
+	</category>
 </display>
