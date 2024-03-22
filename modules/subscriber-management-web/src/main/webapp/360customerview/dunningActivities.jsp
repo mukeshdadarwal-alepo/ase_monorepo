@@ -5,11 +5,14 @@
 <%
 	String recId1 = (String) request.getParameter("recId");
 	Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId1));
-	String pushVariables = "appFilter=table.activities.subscriberId:"+subscriber.getSubscriberId();
 %>
-
-
-         <alepo-datatable:datatable tableIdentifier="oTableActivities"
+<script>
+	function getAppFilter(formId, data)
+	{	data['appFilter']="table.activities.subscriberId:"+ "<%=subscriber.getSubscriberId()%>";
+		
+	}
+</script>
+<alepo-datatable:datatable tableIdentifier="oTableActivities"
 	datatableColumns="
 		table.activities.activityName,
 		table.activities.policyName,
@@ -19,8 +22,9 @@
 		languageKeyPrefix="ACTIVITIES"
 		aaSorting="[[ 2, 'desc' ]]"
 	queryId="DUNNINGUSER.ACTIVITIES" 
-	pushVariables="<%=pushVariables%>"
-	entityClass="" 
+	entityClass="<%=Subscriber.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	 addVisible="false" >
 </alepo-datatable:datatable>
 
