@@ -25,7 +25,8 @@
 	entityClass="<%=Subscriber.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	 addVisible="false" >
+	 addVisible="false"
+	 beforecallbackfunction="getAppFilter" >
 </alepo-datatable:datatable>
 
 
