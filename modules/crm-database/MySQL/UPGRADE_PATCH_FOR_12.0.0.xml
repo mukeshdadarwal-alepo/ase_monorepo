@@ -758,4 +758,22 @@
 	<changeSet author='lovish.kalra' id='20March2024_12:15:00_tag'>
 		<tagDatabase tag='12.0.0_20March2024_12:15:00' />
 	</changeSet>  
+	<changeSet author='ruhi.sharma' id='22March2024_3:40:00'>
+        <comment>CRMUP-1214 : Updated PortletID and CMD in customerViewTabs for Tab Customer Insight </comment>
+        <sql>
+            <![CDATA[
+                UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement', CMD = '/360customerview/dunningActivities.jsp&CMD=dunningactivities' WHERE (TABNAME = 'DUNNING_ACTIVITIES');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                    UPDATE customerviewtabs SET PORTLETID = 'customerview_WAR_subscribermanagement5231', CMD = 'dunningactivities' WHERE (TABNAME = 'DUNNING_ACTIVITIES');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+	<changeSet author='ruhi.sharma' id='22March2024_3:40:00_tag'>
+        <tagDatabase tag='12.0.0_22March2024_3:40:00' />
+    </changeSet> 
 </databaseChangeLog>
