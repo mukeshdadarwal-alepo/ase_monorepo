@@ -194,8 +194,8 @@ function updateIfServiceIdentifier(){
 }
 function disableChange(){
 	$('.alertMessage').remove();
-	if(isSubscriptionIdentifierExist=='true'){
-		$('#serviceIdentifierCheckBox').after('<b htmlfor="serviceIdentifierCheckBox" class="alertMessage error" style="display: inline;"><br>Subscription Identifier Already Exist In This Service.</b>');
+	if(isSubscriptionIdentifierExist==='true'){
+       $('#serviceIdentifierDiv').append('<label htmlfor="serviceIdentifierCheckBox" class="alertMessage error" style="display: inline;"><br>Subscription Identifier Already Exist In This Service.</label>');
 		return false;
 	}else{
 		return true;
@@ -492,7 +492,7 @@ function setDefaultValue(defaultValue,eleID){
                      </alepo-core:div>
                   </alepo-core:div>
                   <alepo-core:div dependson="defaultValue" class="col-md-6 pb-2">
-   					<div class="row pt-4">
+   					<div class="row pt-4" id="serviceIdentifierDiv">
       					<input type="checkbox" id="serviceIdentifierCheckBox" <%=serviceParametersEntity.isServiceIdentifier()?"checked":"" %> onclick="return disableChange();" />
       					<input type="hidden" id="serviceIdentifier" name="serviceIdentifier" value="<%=serviceParametersEntity.isServiceIdentifier()%>" />
       					<label><alepo-core:message key="serviceparameters_serviceIdentifier" /></label>
