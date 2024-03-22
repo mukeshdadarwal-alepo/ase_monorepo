@@ -10,10 +10,6 @@
 
 <script type="text/javascript">
 	
-	$(document).ready(function(){
-		displayAffiliateHierarchy();
-	});
-	
 	function displayAffiliateHierarchy()
 	{
 		displayPage('<%=viewAffiliateHierarchyURL%>');
@@ -26,11 +22,11 @@
 				<div class="row">
 				   <div class="col-md-2 pb-2">
 						<input class="reset-button" type="button" value="Refresh" onclick="displayAffiliateHierarchy();" style="width:94%">
-						<div class="card">
-							<div class="alepo-card-body card-border-color card-body">
-								<div id="content-panel"></div>
-							</div>
-						</div>
+						<div class="colapse-section">
+						<div id="hiearchyPage">
+						 <jsp:include page="affiliate_hierarchy.jsp"></jsp:include>
+					  	</div>
+					  </div>
 					</div>
 				   <div class="col-md-10 pb-2">
 					  <div class="colapse-section">
