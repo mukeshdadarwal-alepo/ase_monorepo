@@ -115,10 +115,11 @@
                                     <alepo-core:div class="row">
                                         <label>
                                             <liferay-ui:message key="PaymentGatewayConfig_gatewayURL"/>
+                                            <font color="red">*</font>
                                         </label>
                                     </alepo-core:div>
                                     <alepo-core:div class="row">
-                                        <input type="text" size="30" maxlength="255" name="<portlet:namespace/>gatewayURL" value="<%=GetterUtil.getString(pgconfig.getGatewayURL()) %>" />
+                                        <input type="text" size="30" maxlength="255" class="required" name="<portlet:namespace/>gatewayURL" value="<%=GetterUtil.getString(pgconfig.getGatewayURL()) %>" />
                                     </alepo-core:div>
                                 </alepo-core:div>
                                 
