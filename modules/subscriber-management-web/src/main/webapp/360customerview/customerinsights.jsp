@@ -12,7 +12,7 @@
 
 <%if(subscriber.isPrepaid()){%>
 	<script type="text/javascript">
-		jQuery.get('/group/admin/noncycliccustomerinsight',function(data){
+		jQuery.get('/group/admin/noncycliccustomerinsight?p_p_state=pop_up',function(data){
 			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar{display:none}</style>";
 			var doc = document.getElementById('tablue-iframe').contentWindow.document;
 			doc.open();
@@ -22,7 +22,7 @@
 	</script>
 <%}else{%>
 	<script type="text/javascript">	
-		jQuery.get('/group/admin/cycliccustomerinsight',function(data){
+		jQuery.get('/group/admin/cycliccustomerinsight?p_p_state=pop_up',function(data){
 			var mystyle="<style>#banner,#navbar,#lfr-tools,#footer,.portlet-borderless-bar{display:none}</style>";
 			var doc = document.getElementById('tablue-iframe').contentWindow.document;
 			doc.open();
