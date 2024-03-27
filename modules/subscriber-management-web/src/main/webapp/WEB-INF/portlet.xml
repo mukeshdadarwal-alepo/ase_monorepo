@@ -633,7 +633,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/billtesttarget/billtesttarget_view.jsp</value>
+            <value>/billtesttarget/billtesttarget_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -672,7 +672,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/testbillrun/testbillrun_view.jsp</value>
+            <value>/testbillrun/testbillrun_form.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -704,14 +704,14 @@
     <portlet>
         <portlet-name>viewtestinvoices</portlet-name>
         <display-name>viewtestinvoices</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.invoice.ViewInvoiceAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/viewtestinvoices/viewtestinvoices_view.jsp</value>
+            <value>/viewtestinvoices/viewtestinvoices_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -974,7 +974,7 @@
             <role-name>user</role-name>
         </security-role-ref>
     </portlet>
-    	<portlet>
+    <portlet>
 		<portlet-name>tableauportlet</portlet-name>
 		<display-name>tableauportlet</display-name>
 		<portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
