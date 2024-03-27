@@ -43,10 +43,10 @@
 	%>
 
 	function submitForm(){
-			var postData = {operationIdentifer:'processMultiple',processParamName:'deleteItem','deleteItem' : []};
+			var postData = {operationIdentifer:'processMultiple',processParamName:'deleteItem','deleteItem' : [],overridePrimaryKeyWith:'subscriberIndex'};
 			var userIndexes=new Array();
 			var index=0;
-			var items = document.getElementsByName("<portlet:namespace/>deleteItem");
+			var items =parent.document.getElementsByName("<portlet:namespace/>deleteItem");
 			for (i=0; i< items.length;i++)
 			{
 			    if(items[i].checked)
@@ -83,26 +83,26 @@
 			            var bulkOperationThreshold = <%=GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("BulkOperation", "BulkOperationThreshold", ""), 50)%>;
 			            if(index >= bulkOperationThreshold){
 			              var importStatusURL = '<%=importStatusURL%>';
-			              $('#alepo-customerdetails-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' <a href='+importStatusURL + '&recId=' + data.additional.BatchLogIndex+'>See Status</a> </span>');
+			              parent.showSuccessAlert($('#alepo-customerdetails-list'), data.statusText +' <a href='+importStatusURL + '&recId=' + data.additional.BatchLogIndex+'>See Status</a>');
 			            }
 			            else{
-			              $('#alepo-customerdetails-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+			              parent.showSuccessAlert($('#alepo-customerdetails-list'), data.statusText);
 			            }
 						$('#deleteusers-customer-fm').find('.actions').html(actionHTML);
 						$('.cancel-button').click();
-						oTableCustomerDetails.draw(true);
+						parent.oTableCustomerDetails.draw(true);
 					}
 					else
 					{
-						$('#deleteusers-customer-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
+						showErrorAlert($('#deleteusers-customer-fm'), getResponseMessageWithCovertedCode(data));
 						$('#deleteusers-customer-fm').find('.actions').html(actionHTML);
-						oTableCustomerDetails.draw(true);
+						parent.oTableCustomerDetails.draw(true);
 					}
 					
 				},
 				error: function(data)
 				{
-					$('#deleteusers-customer-fm').before('<span class="response portlet-msg-error"> Unkown Error </span>');
+					showErrorAlert($('#deleteusers-customer-fm')," Unkown Error ");
 					$('#deleteusers-customer-fm').find('.actions').html(actionHTML);
 				}
 				
