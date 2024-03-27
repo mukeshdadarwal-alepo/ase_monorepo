@@ -1,8 +1,5 @@
 <%@ include file="../init.jsp"%>
 
-
-
-
 <%
     Log logger = LogFactoryUtil.getLog("testbillrun_form_jsp");
 	actionURL.setParameter("CMD", "executeTestBill");
@@ -10,19 +7,19 @@
 <script type="text/javascript">
 jQuery(document).ready(function() {
      	makeAjaxSubmit('testbillrun-form', true, true);
-		
-		$( ".datePicker" ).datepicker({
+     	
+     	//datepickerDestroyandRecreate();
+     	$( ".datePicker" ).datepicker({
 			showButtonPanel: true,
-			showOn: "both",
 			changeMonth: true,
 			changeYear: true,
-	        buttonImage: "/wintersky-theme/images/ase/calendar.png",
 	        dateFormat: "MM dd, yy",
-	        buttonImageOnly: true,
+	        buttonImageOnly: false,
+	        yearRange: "1900:2100",
 	        onSelect: function(selectedDate) {	
 	        	 if(selectedDate != '') {
-	            	$(this).val(displayDateFormat.format(new Date(selectedDate + " 00:00:00")));
-	            	$("#"+$(this).attr("id")+"_Field").val(searchDateFormat.format(new Date(selectedDate + " 00:00:00")));
+	            	$(this).val(getDisplayDateFormat().format(new Date(selectedDate + " 00:00:00")));
+	            	$("#"+$(this).attr("id")+"_Field").val(getSearchDateFormat().format(new Date(selectedDate + " 00:00:00")));
 	        	 }
 	        	 else
 	        	 {
@@ -31,7 +28,8 @@ jQuery(document).ready(function() {
 	         }
 		});
     });
-	<%
+
+<%
 	List<BillTestTarget> billTestTargetList = null;
 	
 	try {
@@ -41,10 +39,8 @@ jQuery(document).ready(function() {
 
 	}
 %>
-function onSuccessExecute(data){
-}
+
 function onFocus(){
-	//alert("OnFocus");
 	$( "#effectivestartdate" ).addClass( "focus" );
 }
 </script>
@@ -55,7 +51,7 @@ function onFocus(){
         <form id="testbillrun-form" class="crudform searchForm" action="<%=actionURL %>" method="POST">
 
                 <div class="alepo-card-body">
-                    <div class="row px-4 taglib-search-iterator">
+                    <div class="row px-4">
                         <alepo-core:div class="col-md-6 pb-2">
                             <alepo-core:div class="row">
                                 <label><alepo-core:message key="SELECT_TEST_TARGET" /></label>
@@ -70,40 +66,23 @@ function onFocus(){
                                 </select>
                             </alepo-core:div>
                         </alepo-core:div>
-						<%--<alepo-core:tr>
-					<alepo-core:td>
-						<label><alepo-core:message key="RUN_TEST_BILL_ON" /></label>
-
-					</alepo-core:td>
-					 <alepo-core:td>
-						<select name="testTargetList">
-
-
-							<option value="Now">Now</option>
-							<option value="Later">Scheduled</option>
-						</select>
-
-
-
-					</alepo-core:td> 
-				</alepo-core:tr>--%>
-                        <alepo-core:div class="col-md-6 pb-2">
+                        <alepo-core:div class="col-md-12 pb-2">
                             <alepo-core:div class="row">
                                 <label><alepo-core:message key="EFFECTIVE_DATES" /><font color="red">*</font></label>
                             </alepo-core:div>
                             <alepo-core:div class="row">
-                                <alepo-core:input name="effectivestartdate" id="effectivestartdate" readonly="readonly" class="datePicker notPastDate required" />
-                            </alepo-core:div>
-                            <alepo-core:div class="row">
-                                <b>To</b>
-                            </alepo-core:div>
-                            <alepo-core:div class="row">
-                                <alepo-core:input name="effectiveenddate" id="effectiveenddate" readonly="readonly" class="datePicker notPastDate required" />
+                            	<alepo-core:div class="col-3 px-0">
+                            		<alepo-core:input name="effectivestartdate" id="effectivestartdate" readonly="readonly" class="datePicker required" />
+                            	</alepo-core:div>
+                            	<alepo-core:div class="pr-4 pt-2">To</alepo-core:div>
+                            	<alepo-core:div class="col-3 px-0">
+                            		<alepo-core:input name="effectiveenddate" id="effectiveenddate" readonly="readonly" class="datePicker required" />
+                            	</alepo-core:div>
                             </alepo-core:div>
                         </alepo-core:div>
                     </div>
                     <div class="actions alepo-card-footer p-3 mx-2">
-                        <alepo-core:submit id="run-button" languageKey="RUN_TEST_BILL" />
+                        <alepo-core:submit class="btn btn-primary" id="run-button" languageKey="RUN_TEST_BILL" />
                     </div>
                 </div>
         </form>

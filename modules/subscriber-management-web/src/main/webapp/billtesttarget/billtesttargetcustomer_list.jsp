@@ -1,19 +1,7 @@
+<jsp:directive.include file="../init.jsp" />
 
-<jsp:directive.page
-	import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
-<jsp:directive.page
-	import="com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor" />
-<%@ include file="../init.jsp"%>
-
-<jsp:directive.page
-	import="com.alepo.se.crm.subscriber.service.BillTestTargetLocalServiceUtil" />
-
-
-
-
-
-
-<%String pushVariables = "ADD_NO_SELECT=ADD_NO_SELECT";
+<%
+	String pushVariables = "ADD_NO_SELECT=ADD_NO_SELECT";
 	List<Plan> allPlans=PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
 	List<Plan> plans = new ArrayList<Plan>();
 	BillingPolicy billingPolicy;
@@ -24,15 +12,14 @@
 		}
 	}
 %>
-<liferay-portlet:renderURL windowState="exclusive"
-	varImpl="importTargetListURL">
-	<portlet:param name="mvcPath" value="/ase/billtesttarget_import" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="importTargetListURL">
+	<portlet:param name="mvcPath" value="/billtesttarget/importtargetlist_form.jsp" />
 	<portlet:param name="CMD" value="importtargetlist" />
 </liferay-portlet:renderURL>
 
-<liferay-portlet:renderURL windowState="exclusive"
+<liferay-portlet:renderURL windowState="pop_up"
 	varImpl="addCustomersToTargetListURL">
-	<portlet:param name="mvcPath" value="/ase/billtesttarget_view" />
+	<portlet:param name="mvcPath" value="/billtesttarget/addcustomerstotargetlist_form.jsp" />
 	<portlet:param name="deleteItem" value="replaceDeleteItem" />
 	<portlet:param name="CMD" value="addcustomers" />
 
@@ -45,12 +32,10 @@ $(document).ready(function(){
 
 function importCustomersToTargetList(){
 	var importTargetListURL="${importTargetListURL}";
-	
-	modalPopup("Import", importTargetListURL);
+	modalPopup("Import", importTargetListURL, '530', '450');
 }
 function addCustomers(){
-	var form = document.getElementById("oTableBillTestCustomer-list");
-	var items = form.elements.namedItem("deleteItem");
+	var items = document.getElementsByName("deleteItem");
 	
 	var deleteItem = "";
 	if(typeof items.length === 'undefined'){
@@ -72,55 +57,51 @@ function addCustomers(){
 		}
 	deleteItem = deleteItem.substring(0, deleteItem.length-1);
 	}
-	
-	
-	//alert(deleteItem);
 	var addCustomersToTargetListURL = "${addCustomersToTargetListURL}";
 	addCustomersToTargetListURL = addCustomersToTargetListURL.replace('replaceDeleteItem',deleteItem);
-	modalPopup("Add Subscribers To Target List", addCustomersToTargetListURL);
+	modalPopup('<liferay-ui:message key="ADD_TO_TARGET_LIST"/>', addCustomersToTargetListURL, '430', '400');
 }
 
+function getBackUrl()
+{
+	location.href='<%=renderURL.toString()%>';
+}
 </script>
 
-<ul class="tabs ui-tabs">
-
-	<li class="current first"
-		id="_subscriberdetails_WAR_subscribermanagement_tabs1ListTabsId">
-		<span> List </span>
-	</li>
-	<li class="toggle last"><a href="/group/admin/test-bill-view"
-		id="tabs1TabsBack">� Back</a></li>
-</ul>
+<div class="row">
+	<div class="col-12 ">
+		<a href="javascript: ;;" id="backUrl" style="float:right" onclick="getBackUrl();"><liferay-ui:message key="BACK" /></a>
+	</div>
+</div>
 
 <alepo-datatable:datatable tableIdentifier="oTableBillTestCustomer"
 	datatableColumns="
-				checkbox,
-				table.users.userid,
-				table.userdetails.firstname,
-				"
+		checkbox,
+		table.users.userid,
+		table.UserDetails.firstName"
 	searchColumns="
-				table.users.userid,
-				[d]table.bills.billstartdate,
-				[d]table.userdetails.createdate,
-				table.plans.planname"
+		table.users.userid,
+		[d]table.bills.billstartdate,
+		[d]table.userdetails.createdate,
+		table.plans.planname"
 	queryId="billtestcustomer.list" languageKeyPrefix="BILLTESTCUSTOMERS"
 	entityClass="<%=BillTestTarget.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" addVisible="false"
-	deleteVisible="false" pushVariables="<%=pushVariables%>"
-	searchColumnCount="2">
+	addVisible="false"
+	deleteVisible="false" 
+	pushVariables="<%=pushVariables%>"
+	searchColumnCount="2"
+	deleteKeyColumnIndex="1">
 	
 	<searchColumnCriterias columnName="table.plans.planname">            
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.plans.planname">
         <%= SearchCriteriasHelper.getCriteriaByList(plans, "planName", "planName")%>
 	 </searchColumnValues>
-	<actionHTML> <alepo-core:button
-		id="add-customer-to-list-button" class="add-button"
-		languageKey="ADD_TO_TEST_TARGET" onClick="javascript:addCustomers();" />
-	<alepo-core:button id="import-customer-to-list-button"
-		class="import-button add-button" languageKey="IMPORT_TO_TEST_TARGET"
-		onClick="javascript:importCustomersToTargetList();" /> </actionHTML>
+	 
+	<actionHTML> 
+		<alepo-core:button id="import-customer-to-list-button" class="add-button oTableBillTestCustomer_delete-button" languageKey="IMPORT_TO_TEST_TARGET" onClick="javascript:importCustomersToTargetList();" />
+		<alepo-core:button id="add-customer-to-list-button" class="add-button" languageKey="ADD_TO_TEST_TARGET" onClick="javascript:addCustomers();" />
+	</actionHTML>
 
 </alepo-datatable:datatable>
