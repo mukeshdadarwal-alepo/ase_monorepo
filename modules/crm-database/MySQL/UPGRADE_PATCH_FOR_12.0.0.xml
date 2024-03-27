@@ -775,5 +775,23 @@
     </changeSet>
 	<changeSet author='ruhi.sharma' id='22March2024_3:40:00_tag'>
         <tagDatabase tag='12.0.0_22March2024_3:40:00' />
-    </changeSet> 
+    </changeSet>
+	<changeSet author='shubham.mahajan' id='27March2024_15:30:00'>
+        <comment>CRMUP-1102 : Used [SELECT_CLAUSE] placeholder in place of select clause added in viewtestinvoices.list</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'Select [SELECT_CLAUSE] from TestBills bills , users users, userdetails userdetails, billtesttarget billtesttarget where  bills.UserIndex=users.UserIndex and users.userindex=userdetails.userindex and bills.billtesttargetindex=billtesttarget.billtesttargetindex and WHERE_CLAUSE' WHERE (QUERYID = 'viewtestinvoices.list');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'Select bills.BillIndex, bills.UserIndex, users.UserId, bills.BillStartDate,bills.BillEndDate, bills.PreferredCurrency, bills.total,bills.CreateDate,userdetails.userCategory,billtesttarget.billtesttargetname from TestBills bills , users users, userdetails userdetails, billtesttarget billtesttarget where  bills.UserIndex=users.UserIndex and users.userindex=userdetails.userindex and bills.billtesttargetindex=billtesttarget.billtesttargetindex and WHERE_CLAUSE' WHERE (QUERYID = 'viewtestinvoices.list');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='27March2024_15:30:00_tag'>
+        <tagDatabase tag='12.0.0_27March2024_15:30:00' />
+    </changeSet>
 </databaseChangeLog>
