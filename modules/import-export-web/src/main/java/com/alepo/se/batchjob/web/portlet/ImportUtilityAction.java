@@ -95,7 +95,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             }
             catch (Exception e)
             {
-                logger.error("Error occurred in downloading import file: "+e.getMessage());
+                logger.error("Error occurred in downloading import file: " + e.getMessage());
             }
             if (file != null && file.exists())
             {
@@ -105,7 +105,7 @@ public class ImportUtilityAction extends GenericCRUDPortlet
                 }
                 catch (Exception e)
                 {
-                    logger.error("Error occurred: "+e.getMessage());
+                    logger.error("Error occurred: " + e.getMessage());
                 }
             }
         }
@@ -262,10 +262,13 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             count++;
             stringBuilder.append("," + string);
         }
-        DelegateContext ctx = createContext(req);
         req.removeAttribute("dataFile");
+        DelegateContext ctx = new DelegateContext();
         ctx.setValue("deleteItem", stringBuilder.toString());
         ctx.setValue("append", req.getParameter("append"));
+        ctx.setValue("testTargetName", req.getParameter("testTargetName"));
+        ctx.setValue("description", req.getParameter("description"));
+        ctx.setValue("CMD", req.getParameter("CMD"));
         ctx.setOperationCode("addCustomersToTargetList");
         logger.info("ActionResponseClass " + req.getParameter("append"));
         return processOperation(ctx);
