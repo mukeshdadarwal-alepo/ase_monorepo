@@ -68,7 +68,9 @@
     cronBuildRenderURL.setParameter("popupMode","true");
     cronBuildRenderURL.setParameter("assignField","[name=_paymentgateways_WAR_paymentgateway_cronText]");
     cronBuildRenderURL.setParameter("assignCronDescriptionField","[name=_paymentgateways_WAR_paymentgateway_cronTextDescription]");	
-
+    PortletURL backURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	backURL.setParameter("mvcPath", "/gatewayconfig/gatewayconfig_view.jsp");
+	backURL.setWindowState(LiferayWindowState.NORMAL);
     %>
 
 <script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/payment_form.js?111></script>
@@ -113,10 +115,11 @@
                                     <alepo-core:div class="row">
                                         <label>
                                             <liferay-ui:message key="PaymentGatewayConfig_gatewayURL"/>
+                                            <font color="red">*</font>
                                         </label>
                                     </alepo-core:div>
                                     <alepo-core:div class="row">
-                                        <input type="text" size="30" maxlength="255" name="<portlet:namespace/>gatewayURL" value="<%=GetterUtil.getString(pgconfig.getGatewayURL()) %>" />
+                                        <input type="text" size="30" maxlength="255" class="required" name="<portlet:namespace/>gatewayURL" value="<%=GetterUtil.getString(pgconfig.getGatewayURL()) %>" />
                                     </alepo-core:div>
                                 </alepo-core:div>
                                 
@@ -218,7 +221,7 @@
 												{ 
 													for(int i = 1; i <= pgParams.size(); i++) {
 											%>
-														<tr>
+														<tr class='dynamicRuleRow'>
 															<td valign="top">
 																<input type="text" maxlength="255" class="required" value="<%=GetterUtil.getString(pgParams.get(i-1).getParameterName()) %>" name="<portlet:namespace/>parameterName_<%=i %>" />
 															</td>
@@ -228,18 +231,18 @@
 															<td align="center" valign="top">
 																<input type="checkbox" class="parameterValues" name="<portlet:namespace/>requestParam_<%=i %>" value="true" <%=pgParams.get(i-1).isRequestParam()?"checked=checked":"" %> />
 															</td>
-															<td valign="top">
-																<img id="add-row" class="row-cloner" src="<%=ctxPath%>/images/clone.png" alt="Clone Row" />
+															<td valign='top'>
+																<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
 															</td>
-															<td valign="top">
-																<img id="add-row" class="row-remover" src="<%=ctxPath%>/images/remove.png" alt="Remove Row" />
+															<td valign='top'>
+																<i class="fa-solid fa-circle-minus" onclick="can_not_deleteNewRow(this);"></i>
 															</td>
 														</tr>
 											<% 		}
 	                                                parameterCounter = pgParams.size();
 												} else {
 											%>
-													<tr>
+													<tr class='dynamicRuleRow'>
 														<td valign="top">
 															<input type="text" maxlength="255" class="required" name="<portlet:namespace/>parameterName_<%=parameterCounter %>" />
 														</td>
@@ -249,11 +252,11 @@
 														<td align="center" valign="top">
 															<input type="checkbox" maxlength="255" class="parameterValues" value="true" <%=createMode?"checked=checked":"" %> name="<portlet:namespace/>requestParam_<%=parameterCounter %>" />
 														</td>
-														<td valign="top">
-															<img class="row-cloner" src="<%=ctxPath%>/images/clone.png" alt="Clone Row" />
-														</td>
-														<td valign="top">
-															<img class="row-remover" src="<%=ctxPath%>/images/remove.png" alt="Remove Row" />
+														<td valign='top'>
+															<i class="fa-solid fa-circle-plus" onclick="addNewRow()"></i>
+														</td> 
+														<td valign='top'>
+															<i class="fa-solid fa-circle-minus" onclick="can_not_deleteNewRow(this);"></i>
 														</td>
 													</tr>	
 											<% 	} %>
@@ -1058,7 +1061,7 @@
                 <input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="gatewayName" /> 
                 <div class="actions alepo-card-footer p-3 mx-2">
                     <input type="submit" class="save-button"  value="<liferay-ui:message key="SAVE"/>"  onclick="commitData()"/>    
-                    <input id="cancel-button" type="button" class="cancel" onclick="obatchpaymentgateway_cancelPage()" value="<liferay-ui:message key="BACK" />" /> 
+                    <input id="cancel-button" type="button" class="cancel" onclick="back()" value="<liferay-ui:message key="BACK" />" /> 
                 </div>
             </div>
     </form>
@@ -1100,52 +1103,67 @@
     }    
 	function addNewRow(){
 		if(<%=pgParams.size()%> > 0) {
-			console.log(<%=pgParams.size()%>);
 			<%for(int i = 1; i <= pgParams.size(); i++) {%>
-				var parameterName="<%=GetterUtil.getString(pgParams.get(i-1).getParameterName()) %>";
-				var parameterValue="<%=GetterUtil.getString(pgParams.get(i-1).getParameterValue()) %>";
 				var checkedVariable="<%=pgParams.get(i-1).isRequestParam()?"checked=checked":"" %>";
+			<%}%>	
 				var currentRow=$("#dynamicRuleTable tr.dynamicRuleRow").length;
+				currentRow=currentRow+1;	
 				var nameSpaceVariable = "<portlet:namespace/>parameterName_"+ currentRow;
-				currentRow=currentRow+1;		
+				var nameSpaceVariableValue = "<portlet:namespace/>parameterValue_"+ currentRow;
+				var nameSpaceVariableReqParam = "<portlet:namespace/>requestParam_"+ currentRow;
 				var rowTemplate = "<tr class='dynamicRuleRow'>"
-									+"<td valign='top'><input type='text' maxlength='255' class='required' value="+parameterName+" name="+nameSpaceVariable+" /></td>"
-									+"<td valign='top'><input type='text' maxlength='255' class='parameterValues' name="+nameSpaceVariable+" value="+parameterValue+"  /></td>"
-									+"<td align='center' valign='top'><input type='checkbox' class='parameterValues' name="+nameSpaceVariable+" value='true' "+checkedVariable+" /></td>"
-									+"<tr><td colspan='6' style='text-align: right;'><i class='fa-solid fa-circle-plus' onclick='addNewRow()'>"
-									+"</i>&nbsp<i class='fa-solid fa-circle-minus' onclick='deleteNewRow(this);'></i></td></tr>";
+									+"<td valign='top'><input type='text' maxlength='255' class='required form-control' name="+nameSpaceVariable+" /></td>"
+									+"<td valign='top'><input type='text' maxlength='255' class='parameterValues form-control' name="+nameSpaceVariableValue+" /></td>"
+									+"<td align='center' valign='top'><input type='checkbox' class='parameterValues' name="+nameSpaceVariableReqParam+" value='true' "+checkedVariable+" /></td>"
+									+"<td valign='top'><i class='fa-solid fa-circle-plus' onclick='addNewRow()'></i></td>"
+									+"<td valign='top'><i class='fa-solid fa-circle-minus' onclick='deleteNewRow(this);'></i></td>";
 									+"</tr>";
 									
 				$('#dynamicRuleTable').append(rowTemplate);		
 				currentRow++;	
-			<%} parameterCounter = pgParams.size();%>	
+				var hiddenField = $("input[name='<portlet:namespace/>parameterCounter']");
+		        var currentValue = parseInt(hiddenField.val());
+		        hiddenField.val(currentValue + 1);
+				
 		}else{
 			var currentRow=$("#dynamicRuleTable tr.dynamicRuleRow").length;
 			var createModeVar="<%=createMode?"checked=checked":"" %>";
-			currentRow=currentRow+1;		
+			currentRow=currentRow+1;	
 			var nameSpaceVariable = "<portlet:namespace/>parameterName_"+ currentRow;
+			var nameSpaceVariableValue = "<portlet:namespace/>parameterValue_"+ currentRow;
+			var nameSpaceVariableReqParam = "<portlet:namespace/>requestParam_"+ currentRow;
 			var rowTemplate = "<tr class='dynamicRuleRow'>"
-								+"<td valign='top'><input type='text' maxlength='255' class='required' name="+nameSpaceVariable+" /></td>"
-								+"<td valign='top'><input type='text' maxlength='255' class='parameterValues'  name="+nameSpaceVariable+" /></td>"
-								+"<td align='center' valign='top'><input type='checkbox' class='parameterValues' name="+nameSpaceVariable+" value='true' "+createModeVar+" /></td>"
-								+"<tr><td colspan='6' style='text-align: right;'><i class='fa-solid fa-circle-plus' onclick='addNewRow()'>"
-								+"</i>&nbsp<i class='fa-solid fa-circle-minus' onclick='deleteNewRow(this);'></i></td></tr>";
+								+"<td valign='top'><input type='text' maxlength='255' class='required form-control' name="+nameSpaceVariable+" /></td>"
+								+"<td valign='top'><input type='text' maxlength='255' class='parameterValues form-control'  name="+nameSpaceVariableValue+" /></td>"
+								+"<td align='center' valign='top'><input type='checkbox' class='parameterValues' name="+nameSpaceVariableReqParam+" value='true' "+createModeVar+" /></td>"
+								+"<td valign='top'><i class='fa-solid fa-circle-plus' onclick='addNewRow()'></i></td>"
+								+"<td valign='top'><i class='fa-solid fa-circle-minus' onclick='deleteNewRow(this);'></i></td>";
 								+"</tr>";
 
 			$('#dynamicRuleTable').append(rowTemplate);		
-			currentRow++
+			currentRow++;
+			var hiddenField = $("input[name='<portlet:namespace/>parameterCounter']");
+	        var currentValue = parseInt(hiddenField.val());
+	        hiddenField.val(currentValue + 1);
 		}
 	}	
 	function deleteNewRow(row){
 			var currentRows=$("#dynamicRuleTable tr.dynamicRuleRow").length;			
 			var d = row.parentNode.parentNode.rowIndex;
 			document.getElementById('dynamicRuleTable').deleteRow(d);
-			document.getElementById('dynamicRuleTable').deleteRow(d-1);
+			var hiddenField = $("input[name='<portlet:namespace/>parameterCounter']");
+	        var currentValue = parseInt(hiddenField.val());
+	        if (currentValue > 0) {
+	            hiddenField.val(currentValue - 1);
+	        }
 
 	}
 		
 	function can_not_deleteNewRow(){
 		alert("You cannot remove this, because this is default setting");
 				
-		}
+	}
+	function back(){
+		location.href='<%=backURL.toString()%>';
+	}
 </script>
