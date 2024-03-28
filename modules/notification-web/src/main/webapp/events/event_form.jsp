@@ -98,7 +98,7 @@
 	    	}
 	    	else{
 	    		//$('#event-fm').before('<span class="response portlet-msg-error"> '+ getResponseMessageWithCovertedCode(data) +' </span>');
-	    		showErrorAlert($('#event-fm'), getResponseMessageWithCovertedCode(data));
+	    		showErrorAlert($('#event-fm'), data.statusText);
 	    	}
 	    	//$('.response').fadeOut(10000);
 		},

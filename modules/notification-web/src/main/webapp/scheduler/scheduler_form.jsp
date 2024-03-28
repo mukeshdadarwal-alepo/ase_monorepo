@@ -47,10 +47,9 @@
 	
 	function validateDate(formId){
 		if($('#' + formId).valid()){
-			var currentDate=new Date();
-			var currentTime = Math.floor(currentDate.getTime()/1000);
-			var startDateVal = Math.floor(Date.parse($('[name=<portlet:namespace/>startDate]', '#'+formId).val()).getTime()/1000);
-			var endDateVal = Math.floor(Date.parse($('[name=<portlet:namespace/>endDate]', '#'+formId).val()).getTime()/1000);
+			
+			var startDateVal = Math.floor(new Date($('[name="<portlet:namespace/>startDate"]', '#'+formId).val()).getTime()/1000);
+			var endDateVal = Math.floor(new Date($('[name="<portlet:namespace/>endDate"]', '#'+formId).val()).getTime()/1000);
 			if(endDateVal <= startDateVal)
 			{
 				alert("Expiration Date should be greater than Start Date");
@@ -131,7 +130,7 @@
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input type="submit" class="save-button" value="Save"/>
+		<input type="submit" class="save-button" value="Save" onclick="return validateDate('scheduler-fm');"/>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>jobName" value="" />
 		<input id="reset-button" type="reset" value="Reset">
 	</div>
