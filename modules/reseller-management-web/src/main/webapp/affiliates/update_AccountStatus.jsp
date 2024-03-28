@@ -28,7 +28,6 @@
     });
 	function onSuccessExecute(data){
 		Liferay.Popup.close(this);
-		window.parent.location.reload();
 	}
 	
 </script>
