@@ -1,1 +1,0 @@
-<jsp:include page="paymentshistory_list.jsp"/>
