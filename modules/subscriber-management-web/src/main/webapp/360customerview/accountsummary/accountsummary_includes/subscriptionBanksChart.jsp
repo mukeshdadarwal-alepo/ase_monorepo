@@ -69,7 +69,7 @@
 											html += '<td>Adjust ';
 											<%if(isShowable("bankadjust")) { %>
 												html += '<a href="javascript: void(0);"    class="bank_adjust" '
-												 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '", 450, 490);\'>Allowance</a> ';
+												 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "<%=bankAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '", 450, 490);\'>Allowance</a> ';
 												<% } %>
 												//SER-8470 Validity adjustment link is not visible in CRM 360 view for any bank
 											<%if(isShowable("bankadjust") && isShowable("validityadjust")) { %>
@@ -86,7 +86,7 @@
 										<%if(isShowable("bankadjust")) { %>
 										html += '<td> Adjust '
 											 + '<a href="javascript: void(0);"    class="bank_adjust" '
-											 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '", 450, 490);\'>Allowance</a> '
+											 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "<%=bankAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '", 450, 490);\'>Allowance</a> '
 											 + '</td>';
 										<%}%>
 									}

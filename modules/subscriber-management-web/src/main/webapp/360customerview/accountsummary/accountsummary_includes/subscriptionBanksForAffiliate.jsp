@@ -174,7 +174,7 @@
 		var identifierValue = '<%=identifierVal%>';
 	<%if(isShowable("bankadjust") ) { %>
 		adjustmentValidityURL +='<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_adjust" '
-		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL }&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+bankInstanceIndex + '" );\'>Allowance</a>';
+		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "<%=bankAdjustURL%>&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+bankInstanceIndex + '" );\'>Allowance</a>';
 	<% } %>
 	<% if(isShowable("bankadjust") && isShowable("validityadjust")) { %>
 		adjustmentValidityURL+=' | ';
