@@ -34,7 +34,6 @@
     
 	
 	ResourceURL sendEmailURL = PortletURLFactoryUtil.create(portletRequest, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
-	sendEmailURL.setParameter("mvcPath", "viewinvoice/viewinvoice_list.jsp");
 	sendEmailURL.setParameter("CMD", "sendInvoice");
 	sendEmailURL.setParameter("templateName","invoice.rptdesign");
 	String currencyPattern = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
@@ -175,7 +174,7 @@ function sendEmail(billIndex, ele) {
 			$('.response').remove();
 			return true;
 		},
-		success:    function(data) {
+		success: function(data) {
 			if(data.code === "100"){
 				alert('\nEmail address not found. Please update subscriber\'s email address\n');
 			}else if(data.downloadFilePath!=null || data.downloadFilePath!='undefined'){
