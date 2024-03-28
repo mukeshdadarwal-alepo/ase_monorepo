@@ -7,6 +7,7 @@ import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -17,7 +18,6 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 
 import org.json.JSONException;
-import org.json.JSONObject;
 import org.springframework.util.CollectionUtils;
 
 
@@ -170,7 +170,7 @@ public final class PostSwitchPlanRequests
             @Override
             public void run()
             {
-                JSONObject jsonObject = new JSONObject();
+                com.liferay.portal.kernel.json.JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
                 try
                 {
                     jsonObject.put("subscriberIndex", customObject[0]);
@@ -179,7 +179,7 @@ public final class PostSwitchPlanRequests
                     jsonObject.put("subscriberId", customObject[3]);
                     jsonObject.put("transactionId", UUID.randomUUID().toString());
                     jsonObject.put("definition", ffmJobName);
-                    RestResponse restResponse = alepoRest.postFFM(provisioningTarget.getWebServiceEndPoint(), (com.liferay.portal.kernel.json.JSONObject) jsonObject);
+                    RestResponse restResponse = alepoRest.postFFM(provisioningTarget.getWebServiceEndPoint(),  jsonObject);
                     logger.debug("restResponse::" + restResponse.toString() + customObject[3]);
                 }
                 catch (JSONException e)
