@@ -25,6 +25,7 @@ import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -35,7 +36,6 @@ import java.util.List;
 import java.util.StringJoiner;
 
 import org.json.JSONException;
-import org.json.JSONObject;
 import org.json.simple.JSONArray;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
@@ -211,7 +211,7 @@ public class MauticUpdateSubscriberExecutor implements Runnable {
 
 			try {
 				RestResponse restResponse = ffmClient.postFFM(provisioningTarget.getWebServiceEndPoint(),
-						(com.liferay.portal.kernel.json.JSONObject) new JSONObject(outputJO.toString()));
+				        JSONFactoryUtil.createJSONObject(outputJO.toString()));
 				String statusMessage = GetterUtil.getString(restResponse.getStatusMessage(), StringPool.BLANK);
 				logger.info("Status Message :" + statusMessage);
 			} catch (JSONException e) {
