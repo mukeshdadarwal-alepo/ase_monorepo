@@ -31,6 +31,7 @@ PortletURL renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPo
 
    <form id="<%=mode%>_alepo-servernodes-fm" name="<portlet:namespace/>fm" action="<%=createURL%>"	method="POST">
        <div class="card">
+           <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="SERVERNODES_INFORMATION"/></h4>
            <alepo-core:div class="alepo-card-body">
                <div class="row px-4">
                    <div class="col-md-6 pb-2">
