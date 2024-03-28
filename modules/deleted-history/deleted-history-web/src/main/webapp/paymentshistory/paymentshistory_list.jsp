@@ -4,7 +4,7 @@
 	Map<String, String> userCategoryMap = ConfUtil.getInstance().getConfiguration("admin","", "UserCategory");
 %>
 
-<alepo-datatable:datatable tableIdentifier="oTableBankCrDbHistoryDetails"
+<alepo-datatable:datatable tableIdentifier="oTablePaymentsHistoryDetails"
     datatableColumns="
     	table.PaymentsHistory.PaymentNumber,
     	[d]table.PaymentsHistory.HistoryDate,
