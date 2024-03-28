@@ -10,15 +10,14 @@
 		}
 		
 		Subscriber subscriber  = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recId));
-		SubscriberDetail subscriberDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.parseLong(recId));
 	
 		String endPeriod = request.getParameter("endPeriod");
-		long plidValInv=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"viewinvoice_WAR_billing");
-		String pName = "viewinvoice_WAR_billing";
 		
 		actionURL.setParameter("CMD", "revokeFinalizeEOP");
 		actionURL.setParameter("subscriberId", subscriber.getSubscriberId());
 		
+		String pName = "viewinvoice_WAR_billing";
+		long plidValInv=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,pName);
 		PortletURL viewInvoiceURL = PortletURLFactoryUtil.create(request, pName, plidValInv, PortletRequest.RENDER_PHASE);
 		viewInvoiceURL.setWindowState(LiferayWindowState.POP_UP);
 		viewInvoiceURL.setParameter("mvcPath", "/viewinvoice/view.jsp");
@@ -26,23 +25,24 @@
 		viewInvoiceURL.setParameter("userType", "1");
 		viewInvoiceURL.setParameter("from360", "from360");
 		viewInvoiceURL.setParameter("userIndex", recId);
+		
+		OperationsEvent operationEvent = OperationsEventLocalServiceUtil.getOperationsEvent("setForfinalizeSubscriberEOP");
+		String eventIndex = String.valueOf(operationEvent.getOperationsEventIndex());
+	    OperationsHistory operationhistory = OperationsHistoryLocalServiceUtil.getByUserAndEventIndex(Long.parseLong(recId), Long.parseLong(eventIndex));
+	    String operationDate = operationhistory.getEventDate()!=null?DateUtil.getDate((Date) operationhistory.getEventDate(),AjaxHelper.getAlepoDateTimeFormat(),Locale.getDefault()):" ";
 	%>
 
 	<script type="text/javascript">
 		 jQuery(document).ready(function() 
 		 {
-			makeAjaxSubmit('alepo-revokeFinalisation-fm', true, true);
-			
-			<%	if(endPeriod != null && endPeriod.equalsIgnoreCase("true")) {	%>
-					$("#alepo-revokeFinalisation-fm").attr("action",'<%=actionURL%>');
-			<%	} %>
+			makeAjaxSubmit('alepo-revokeFinalisation-fm', true, true, false, false, true);
 		});
 		
 		function onSuccessExecute(data)
 		{
 		
 		<%	if(endPeriod != null && endPeriod.equalsIgnoreCase("true")) { %>
-				$('.response').html("The finalization request is revoked successfully.");
+				showSuccessAlert('', '<liferay-ui:message key="REVOKE_FINALIZE_SUCCESS"/>');
 		<%	} 
 			else
 			{	
@@ -68,10 +68,8 @@
       <alepo-core:div class="row px-4" id="nonembruser">
          <alepo-core:div class="col-md-6 pb-2" >
             <alepo-core:div class="row">
-               <label><liferay-ui:message key="FINAL_REQUEST"/></label>
-            </alepo-core:div>
-            <alepo-core:div class="row">
-               <%=(request.getAttribute("operationDate")!=null)?DateUtil.getDate((Date)request.getAttribute("operationDate"),AjaxHelper.getAlepoDateTimeFormat(),Locale.getDefault()):""%>
+               <label class="mr-3"><liferay-ui:message key="FINAL_REQUEST"/></label>
+               <%=operationDate%>
             </alepo-core:div>
          </alepo-core:div>
          <alepo-core:div class="col-md-6 pb-2" >
