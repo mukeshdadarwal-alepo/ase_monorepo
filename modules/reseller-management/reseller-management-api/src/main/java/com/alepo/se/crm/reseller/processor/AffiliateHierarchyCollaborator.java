@@ -268,7 +268,8 @@ public class AffiliateHierarchyCollaborator
                     continue;
                 }
                 StringBuffer childAffiliateSet = new StringBuffer();
-                String childHierarchy = childs.getString(i);
+                childs.get(0);
+                JSONObject childHierarchy = childs.getJSONObject(i);
                 CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {
                     return getChildsFromHierarchyTask(childHierarchy, childAffiliateSet);
                 }, executor);
@@ -319,18 +320,17 @@ public class AffiliateHierarchyCollaborator
      * @param childAffiliateIndexSet
      * @return
      */
-    public static String getChildsFromHierarchyTask(String childHierarchyData, StringBuffer childAffiliateIndexSet)
+    public static String getChildsFromHierarchyTask(JSONObject childHierarchyData, StringBuffer childAffiliateIndexSet)
     {
         try
         {
-            JSONObject hierarchy = new JSONObject(childHierarchyData);
-            childAffiliateIndexSet.append(hierarchy.getLong("id"));
+            childAffiliateIndexSet.append(childHierarchyData.getLong("id"));
             childAffiliateIndexSet.append(",");
-            JSONArray childs = hierarchy.getJSONArray("children");
+            JSONArray childs = childHierarchyData.getJSONArray("children");
             for (int i = 0; i < childs.length(); i++)
             {
                 if (!childs.isNull(i))
-                    getChildsFromHierarchyTask(childs.getString(i), childAffiliateIndexSet);
+                    getChildsFromHierarchyTask(childs.getJSONObject(i), childAffiliateIndexSet);
             }
         }
         catch (JSONException e)
