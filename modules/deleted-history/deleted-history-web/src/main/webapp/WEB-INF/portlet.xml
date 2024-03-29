@@ -282,7 +282,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/bankcrdbhistory/bankcrdbhistory_view.jsp</value>
+            <value>/bankcrdbhistory/bankcrdbhistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
