@@ -71,10 +71,8 @@ public class DelegateContext implements StateFullContext
     {
         source_ = source;
         keyparamMap = new ConcurrentSkipListMap<String, Object>(String.CASE_INSENSITIVE_ORDER);
-        // TODO:CRM - This is to be resolved for CRM - This backward compatibility
-        // functionality is moved DelegateHandler.processBackwardCompatibility
-        // BACKWORD_COMPATIBILITY_KEYMAPPING.put("userIndex", "subscriberIndex");
-        // BACKWORD_COMPATIBILITY_KEYMAPPING.put("userId", "subscriberId");
+        // backward compatibility functionality is moved in
+        // DelegateHandler.processBackwardCompatibility
     }
 
 

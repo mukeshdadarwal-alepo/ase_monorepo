@@ -417,7 +417,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
         String whereClause = "";
         removeGenericNotRequiredColumn(inputMap);
         validateDateRangeRestriction(operation, _requestMap, inputMap);
-        for (Entry<String, String> inputEntry : inputMap.entrySet())
+        for (Entry<String, TableData> inputEntry : _requestMap.entrySet())
         {
             if (strictInputOperationList.contains(operation) && !_requestMap.containsKey(inputEntry.getKey()))
             {
@@ -427,12 +427,14 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
             else
             {
-                TableData columnData = _requestMap.get(inputEntry.getKey());
+              if (inputMap.containsKey(inputEntry.getKey()))
+              {
+                TableData columnData = inputEntry.getValue();
                 if (columnData == null)
                 {
                     continue;
                 }
-                String actualValue = inputEntry.getValue();
+                String actualValue = inputMap.get(inputEntry.getKey());
                 if (columnData.getCondition().equals("like"))
                 {
                     whereClause = whereClause + " AND " + columnData.getColumnName() + " like '%" + actualValue + "%' ";
@@ -495,6 +497,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
                     }
                 }
             }
+          }    
         }
         logger_.trace("{where clause appended: " + whereClause + "}");
         // if no fields found to filter , throw

@@ -497,7 +497,7 @@ public final class OperationsHistoryHelper
             List list = OperationsHistoryLocalServiceUtil.dynamicQuery(dynamicQuery);
             Object object = list.get(0);
             logger.info("Count of operations in given date range: " + object);
-            return ((Integer) object);
+            return ((Long) object).intValue();
         }
         catch (Exception e)
         {

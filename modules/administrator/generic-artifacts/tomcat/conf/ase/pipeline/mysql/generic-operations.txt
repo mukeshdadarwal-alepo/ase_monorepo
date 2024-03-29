@@ -30,7 +30,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.generic.SystemConfiguration
 
 [InsertSQLQuery][This operation is used to De-Activate BankTypes]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.administrator.model.SqlQuery","generatePrimaryKey":"false","command":"ADD"}
-
+Operation@|@clearQueries
 
 [deleteNotificationLogs][This operation is used to update rate plan period of rate plan.]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.notification.model.NotificationObj","command":"delete"}
@@ -68,8 +68,8 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 [getLicenseInfo]
 JavaProcessor@|@com.alepo.se.administrator.processor.generic.LicenseInfoProcessor@|@
 
-[fetchSystemUserByAttribute][This will fetch the System User by Attrubutes]
-JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"deviceToken:systemuserextended.deviceToken:eq;email:user_.emailAddress:eq;systemUserId:user_.screenName:eq;","response":"user_.userId:userId;user_.createDate:createDate;user_.screenName:screenName;user_.screenName:username;user_.emailAddress:email;systemuserextended.pin:pin;user_.firstName:firstName;user_.middleName:middleName;user_.lastName:lastName;user_.active_:active_;systemuserextended.AFFILIATEINDEX:AFFILIATEINDEX;user_.languageId:languageId;user_.languageId:defaultLocale;systemuserextended.deviceToken:deviceToken;user_.lastLoginDate:lastLogin;user_.lastLoginIP:lastLoginIP;user_.loginDate:loginDate;user_.loginIP:loginIP;","query":"select [SELECT_CLAUSE] from systemuserextended systemuserextended JOIN user_ user_ ON (systemuserextended.USERID=user_.userId) JOIN affiliates affiliates ON (systemuserextended.AFFILIATEINDEX=affiliates.AFFILIATEINDEX) where 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
+[fetchSystemUserByAttribute][This will fetch the System User by Attributes]
+JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcessor@|@{"withoutWhereClause":"false","request":"deviceToken:systemuserextended.deviceToken:eq;email:user_.emailAddress:eq;systemUserId:user_.screenName:eq;","response":"user_.userId:userId;user_.createDate:createDate;user_.screenName:screenName;user_.screenName:username;user_.emailAddress:email;systemuserextended.pin:pin;user_.firstName:firstName;user_.middleName:middleName;user_.lastName:lastName;user_.status:active_;systemuserextended.AFFILIATEINDEX:AFFILIATEINDEX;user_.languageId:languageId;user_.languageId:defaultLocale;systemuserextended.deviceToken:deviceToken;user_.lastLoginDate:lastLogin;user_.lastLoginIP:lastLoginIP;user_.loginDate:loginDate;user_.loginIP:loginIP;systemuserextended.mobile:mobileNumber;affiliates.affiliateName:affiliateId;affiliates.phone:affiliateMobileNumber;","query":"select [SELECT_CLAUSE] from systemuserextended systemuserextended JOIN user_ user_ ON (systemuserextended.USERID=user_.userId) JOIN affiliates affiliates ON (systemuserextended.AFFILIATEINDEX=affiliates.AFFILIATEINDEX) where 1=1 [WHERE_CLAUSE]","maxresultset":"","orderby":"ASC"}
 
 
 [addRoleLimit][This operation is used to Add Role limit]
