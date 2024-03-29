@@ -794,4 +794,28 @@
     <changeSet author='shubham.mahajan' id='27March2024_15:30:00_tag'>
         <tagDatabase tag='12.0.0_27March2024_15:30:00' />
     </changeSet>
+	<changeSet author='lovish.kalra' id='29March2024_10:50:00'>
+		<comment>CRMUP-100 : Balance Adjustment - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE From ManualBillingHistory ManualBillingHistory Left Join UsersHistory UsersHistory On ManualBillingHistory.UserIndex = UsersHistory.UserIndex Left Join UserDetailsHistory UserDetailsHistory On UserDetailsHistory.UserIndex = UsersHistory.UserIndex LEFT JOIN USER_ USER_ ON USER_.USERID = ManualBillingHistory.CREATOR Where WHERE_CLAUSE', 
+				DESCRIPTION = 'query to retrieve the balance adjustment history for deleted subscribers' 
+				WHERE QueryId = 'DELETEDHISTORY_BALANCECDR_USER';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From ManualBillingHistory a Left Join UsersHistory b On a.UserIndex = b.UserIndex Left Join UserDetailsHistory ud On ud.UserIndex = b.UserIndex LEFT JOIN USER_ ON USER_.USERID=a.CREATOR where WHERE_CLAUSE', 
+					DESCRIPTION = 'TestDiscription' 
+					WHERE QueryId = 'DELETEDHISTORY_BALANCECDR_USER';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='29March2024_10:50:00_tag'>
+		<tagDatabase tag='12.0.0_29March2024_10:50:00' />
+	</changeSet> 
 </databaseChangeLog>
