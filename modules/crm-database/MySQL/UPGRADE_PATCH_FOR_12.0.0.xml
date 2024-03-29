@@ -842,4 +842,28 @@
 	<changeSet author='lovish.kalra' id='29March2024_18:20:00_tag'>
 		<tagDatabase tag='12.0.0_29March2024_18:20:00' />
 	</changeSet>
+	<changeSet author="Adarsh,Kotian" id="29March2024_19:28:31">
+		<comment>CRMUP-57 : User Documents User360 GUI visibility changes</comment>
+		<sql>
+			<![CDATA[
+				UPDATE customerviewtabs 
+				SET PORTLETID = 'userdocuments_WAR_subscribermanagement', 
+					CMD = '/userdocuments/userdocuments_view.jsp&CMD=view' 
+				WHERE (TABNAME = 'CUSTOMER_DETAILS_UPLOAD_DOCUMENT');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE customerviewtabs 
+					SET PORTLETID = 'userdocuments_WAR_subscribermanagement5231', 
+						CMD = 'view' 
+					WHERE (TABNAME = 'CUSTOMER_DETAILS_UPLOAD_DOCUMENT');
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Adarsh,Kotian" id="29March2024_19:28:31_tag">
+		<tagDatabase tag="12.0.0_29March2024_19:28:31" />
+	</changeSet>
 </databaseChangeLog>
