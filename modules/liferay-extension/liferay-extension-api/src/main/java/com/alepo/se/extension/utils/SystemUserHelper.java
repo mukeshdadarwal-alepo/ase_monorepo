@@ -56,6 +56,7 @@ import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 
+import com.liferay.portal.kernel.exception.PhoneNumberException;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
@@ -640,6 +641,12 @@ public class SystemUserHelper
         List<Address> addresses = getAddresses(dataMap);
         List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
         List<Phone> phones = getPhones(dataMap);
+        for (Phone phone : phones) {
+            String number = phone.getNumber();
+            if (!isValidPhoneNumber(number)) {
+            	throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_VALIDATE_PHONE_NUMBER, "Please enter a valid phone number.");
+            }
+        }
         List<Website> websites = new ArrayList<Website>();
         List<AnnouncementsDelivery> announcementsDeliveries = new ArrayList<AnnouncementsDelivery>();
         ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
@@ -724,6 +731,12 @@ public class SystemUserHelper
             user = actualUser;
             List<Address> addresses = updateAddresses(dataMap, user);
             List<Phone> phones = getPhones(dataMap);
+            for (Phone phone : phones) {
+                String number = phone.getNumber();
+                if (!isValidPhoneNumber(number)) {
+                	throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_VALIDATE_PHONE_NUMBER, "Please enter a valid phone number.");
+                }
+            }
             SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
             long[] roleIds = getAlepoRolesLongArray(dataMap, "rolename");
             SystemUserExtended extendedUser = (SystemUserExtended) UIHelper.getObjectByType(dataMap,
@@ -753,5 +766,10 @@ public class SystemUserHelper
         {
             throw new AlepoCustomException("updateSystemUser", LiferayExtensionErrorKeys.KEY_FAILED, "Invalid entity");
         }
+    }
+    
+    public static boolean isValidPhoneNumber(String number) {
+        String regex = "[0-9]+";
+        return number.matches(regex);
     }
 }
