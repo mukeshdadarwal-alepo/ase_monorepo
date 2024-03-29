@@ -68,6 +68,6 @@
 	}
 	</fnrender>
 	<fnrender columnIndex="6">
-		return parseFloat(row['TransactionValue']) >= 0 ? "Debit" : "Credit";
+		return parseFloat(row['TransactionValue']) >= 0 ? "Credit" : "Debit";
 	</fnrender>
 </alepo-datatable:datatable>
