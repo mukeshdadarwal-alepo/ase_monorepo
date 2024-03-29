@@ -49,7 +49,7 @@
 	    }
 	}
 	boolean isUser360 = false;
-	String user360=request.getParameter("from360");
+	String user360=request.getParameter("isFromCust360");
 	if(StringUtils.isNotEmpty(user360)){
 		isUser360 = true;
 		actionURL.setParameter("subscriberIndex", mainUser.getSubscriberIndex()+"");	
@@ -69,7 +69,7 @@
 		documentFile: true
 	});
 	
-	$("#document").change(function(){
+	$("#user_document").change(function(){
 		//alert("called");
 			if($(this).val()=="Subscriber photograph"){
 				$(".imagefiles").show();
@@ -91,11 +91,11 @@
  
  function populateDocument(field){
 	var val = $(field).val();
-	var attrVal = $("option[value="+val+"]",$(field)).attr("systemKey");
-	$("[name=document] option",$("#alepo-userdocuments-fm")).each(function() {
+	var attrVal = $("option[value='"+val+"']",$(field)).attr("systemKey");
+	$("#user_document option").each(function() {
 	    $(this).remove();
 	});
-	$("[name=document]",$("#alepo-userdocuments-fm")).append('<option value=""><liferay-ui:message key="SELECT"/></option>');
+	$("#user_document").append('<option value=""><liferay-ui:message key="SELECT"/></option>');
 	if(val!=""){
 		<%
 		if(userDocumentsDocNames!=null){
@@ -103,11 +103,11 @@
 			while(iter.hasNext()){
 			    String key = iter.next();
 			      if(userDocumentsDocNames.containsKey(key)){
-			  		String values[] =userDocumentsDocNames.get(key).split(","); 
+			  		String values[] =userDocumentsDocNames.get(key).split(",");
 					for(String value :values){
-						%>	
+						%>
 						if(attrVal == '<%=key%>'){
-							$("[name=document]",$("#alepo-userdocuments-fm")).append('<option value="<%=value%>"><%=value%></option>');
+							$("#user_document").append('<option value="<%=value%>"><%=value%></option>');
 						}
 						<%
 					}
@@ -123,10 +123,10 @@
     <form id="alepo-userdocuments-fm" class="crudform" name="_<%= pName %>_fm" action="<%= actionURL %>" method="POST">
 		<div class='alepo-card-body'>
 			<div class="taglib-search-iterator row px-4">
-				<alepo-core:div class="col-md-6 pb-2">
+				<alepo-core:div class="col pb-2">
 					<alepo-core:div class="row">
 						<div class="taglib-search-iterator row px-4">
-							<alepo-core:div class="col-md-6 pb-2" dependson="documentType">			
+							<alepo-core:div class="col-md-6 pb-2" dependson="documentType">
 									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_DOCUMENTTYPE" dependson="documentType"/></label>
 									</alepo-core:div>
@@ -158,11 +158,11 @@
 									</alepo-core:div>
 									<alepo-core:div class="row">
 										<%if(uploadPhoto != null){%>
-											<select class="alepo-customtag-element" name="_<%= pName %>_document"  id="document" onchange="populateDocument(this)">
+											<select class="alepo-customtag-element" name="_<%= pName %>_document"  id="user_document" onchange="populateDocument(this)">
 												<option value="Subscriber photograph">Subscriber photograph</option>											
 											</select>
 										<%}else{ %>
-											<select class="alepo-customtag-element" name="_<%= pName %>_document"  id="document">
+											<select class="alepo-customtag-element" name="_<%= pName %>_document"  id="user_document">
 												<option value=""><liferay-ui:message key="SELECT"/></option>
 											</select>
 										<%} %>										
