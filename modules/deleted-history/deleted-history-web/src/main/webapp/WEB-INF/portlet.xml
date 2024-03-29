@@ -321,7 +321,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/timecrdbhistory/timecrdbhistory_view.jsp</value>
+            <value>/timecrdbhistory/timecrdbhistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
