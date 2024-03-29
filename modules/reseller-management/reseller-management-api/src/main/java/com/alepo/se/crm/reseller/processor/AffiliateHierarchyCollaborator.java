@@ -268,7 +268,6 @@ public class AffiliateHierarchyCollaborator
                     continue;
                 }
                 StringBuffer childAffiliateSet = new StringBuffer();
-                childs.get(0);
                 JSONObject childHierarchy = childs.getJSONObject(i);
                 CompletableFuture<String> future = CompletableFuture.supplyAsync(() -> {
                     return getChildsFromHierarchyTask(childHierarchy, childAffiliateSet);
