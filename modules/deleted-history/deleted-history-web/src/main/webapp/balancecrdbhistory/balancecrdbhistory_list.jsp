@@ -64,7 +64,7 @@
 	<fnrender columnIndex="4"> 	
 		return parseInt(row['Type'])==1 ? "Credit" : "Debit";
     </fnrender>	
-	<fnrender columnIndex="5">
-	    return getGLCodeName(row['ScreenName']);
+	<fnrender columnIndex="6">
+	    return getGLCodeName(row['ChargeGLCode']);
     </fnrender>
 </alepo-datatable:datatable>
