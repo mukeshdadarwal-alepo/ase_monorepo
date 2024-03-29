@@ -1,81 +1,70 @@
+<%@include file="../init.jsp"%>
 
-<%@ include file="../init.jsp" %>
-<style>
-#B_USERID,#A_CHARGE,#USER__SCREENNAME{
-	width: 50px;
-}
-input[name=table.b.userid]{
-	width: 120px;
-}
-</style>
+<%
+    Map<String, String> glcodeMap = ConfUtil.getInstance().getKeyValues("[GLCode]", "Message.properties");
+%>
+
+<script type="text/javascript">
+    var glCodeMap = 
+    {
+        <% for (Map.Entry<String, String> entry : glcodeMap.entrySet()) { %>
+            '<%= entry.getKey() %>': '<%= StringEscapeUtils.escapeJavaScript(entry.getValue()) %>',
+        <% } %>
+    };
+
+    function getGLCodeName(index)
+    {
+        return glCodeMap[index];
+    }
+</script>
+
 <alepo-datatable:datatable tableIdentifier="oTableBalanceCrDbHistoryDetails"
     datatableColumns="
-			  [d]table.a.historydate,
-		      table.b.userid,
-			  [d]table.a.createDate,
-			  table.a.charge,
-			  TRANSACTION_TYPE,
-			  table.USER_.SCREENNAME,
-			  table.a.CHARGEGLCODE,
-			  table.ud.FIRSTNAME,
-			  table.ud.LASTNAME,
-			  table.a.remark,
-			  table.b.userIndex"			  
+			  [d]table.ManualBillingHistory.HistoryDate,
+		      table.UsersHistory.UserId,
+			  [d]table.ManualBillingHistory.CreateDate,
+			  table.ManualBillingHistory.Charge,
+			  table.ManualBillingHistory.Type,
+			  table.User_.ScreenName,
+			  table.ManualBillingHistory.ChargeGLCode,
+			  table.UserDetailsHistory.FirstName,
+			  table.UserDetailsHistory.LastName,
+			  table.ManualBillingHistory.Remark,
+			  table.UsersHistory.UserIndex"			  
 	searchColumns="
-	        table.b.userid,
-	        table.USER_.SCREENNAME,
-	        table.a.charge,
-			[d]table.a.createDate"
+	        table.UsersHistory.UserId,
+	        table.User_.ScreenName,
+	        table.ManualBillingHistory.Charge,
+			[d]table.ManualBillingHistory.CreateDate"
     queryId="deletedhistory_balancecdr_user"
 	deleteVisible="false"
     languageKeyPrefix="BalanceCrDbHistory"
-    entityClass="<%=Subscriber.class.getName() %>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
+    entityClass="<%=Subscriber.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
     hidddenColumnsIndex="6,7,8,9,10"
 	sortedColumnIndex="0,1,2,3,4,10"
 	addVisible="false">
 	
-	<searchColumnCriterias columnName="table.a.charge">
+	<searchColumnCriterias columnName="table.ManualBillingHistory.Charge">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
-	
-	<searchColumnCriterias columnName="table.b.userIndex">
+	<searchColumnCriterias columnName="table.UsersHistory.UserIndex">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
 	</searchColumnCriterias>
-	
-	<searchColumnCriterias columnName="table.USER_.SCREENNAME">
+	<searchColumnCriterias columnName="table.User_.ScreenName">
             eq=Is
 	</searchColumnCriterias>
 	
 	<fnrender columnIndex="0"> 
-        return toDateTimeFormat(row['historydate']);
+        return toDateTimeFormat(row['HistoryDate']);
     </fnrender>	
-		
 	<fnrender columnIndex="2"> 
-        return toDateTimeFormat(row['createDate']);				
+        return toDateTimeFormat(row['CreateDate']);				
     </fnrender>	
-		
-	<fnrender columnIndex="4"> 
-        if(parseInt(row['TRANSACTION_TYPE'])==1)
-		{
-			return "Credit";
-		}
-			return "Debit";
+	<fnrender columnIndex="4"> 	
+		return parseInt(row['Type'])==1 ? "Credit" : "Debit";
     </fnrender>	
-	
-	 <fnrender columnIndex="5">
-	    return GLCodeName(row['SCREENNAME']);
+	<fnrender columnIndex="5">
+	    return getGLCodeName(row['ScreenName']);
     </fnrender>
-	
-	<fnrender columnIndex="7"> 
-       if(parseInt(row['FIRSTNAME'])==0)
-	   {
-			return "Sysop";
-		}
-			return "unknown";
-									
-    </fnrender>	
-	
 </alepo-datatable:datatable>

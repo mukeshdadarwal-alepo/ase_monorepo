@@ -243,7 +243,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/balancecrdbhistory/balancecrdbhistory_view.jsp</value>
+            <value>/balancecrdbhistory/balancecrdbhistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
