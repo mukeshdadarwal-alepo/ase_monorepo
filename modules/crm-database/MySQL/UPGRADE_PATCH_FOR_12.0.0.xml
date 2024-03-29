@@ -818,4 +818,28 @@
 	<changeSet author='lovish.kalra' id='29March2024_10:50:00_tag'>
 		<tagDatabase tag='12.0.0_29March2024_10:50:00' />
 	</changeSet> 
+	<changeSet author='lovish.kalra' id='29March2024_18:20:00'>
+		<comment>CRMUP-101 : Validity Adjustment - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE From UserAccumulateDaysHistory UserAccumulateDaysHistory Left Join UsersHistory UsersHistory On UserAccumulateDaysHistory.UserIndex = UsersHistory.UserIndex Join UserDetailsHistory UserDetailsHistory On UserDetailsHistory.UserIndex = UsersHistory.UserIndex Left Join SystemConfigurations UserCategory On (UserCategory.ConfigGroup = ''UserCategory'' and UserCategory.ConfigKey = UserDetailsHistory.UserCategory) Where WHERE_CLAUSE', 
+				DESCRIPTION = 'query to retrieve the validity adjustment history for deleted subscribers' 
+				WHERE QueryId = 'deletedhistory.timecdr';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From UserAccumulateDaysHistory a Left Join UsersHistory b On a.UserIndex = b.UserIndex Join UserDetailsHistory ud On ud.UserIndex = b.UserIndex Left Join SystemConfigurations s On (s.configGroup=''UserCategory'' and s.configkey = ud.UserCategory) Where WHERE_CLAUSE', 
+					DESCRIPTION = 'This query is used for fetching all the validity adjustment performed in the system.Referred On UI: Utilities >> View Archived Records >> Validity Adjustments' 
+					WHERE QueryId = 'deletedhistory.timecdr';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='29March2024_18:20:00_tag'>
+		<tagDatabase tag='12.0.0_29March2024_18:20:00' />
+	</changeSet>
 </databaseChangeLog>
