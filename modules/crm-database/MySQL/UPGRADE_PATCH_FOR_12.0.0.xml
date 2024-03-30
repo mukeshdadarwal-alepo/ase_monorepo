@@ -847,7 +847,6 @@
         <sql>
             <![CDATA[
 				UPDATE systemconfigurations SET CONFIGVALUE = '75% Quota Notification' WHERE (CONFIGKEY = '1') and (CONFIGGROUP = 'DunnedStatus') and (SUBSYSTEMINDEX = '1');
-
 			]]>
         </sql>
         <rollback>
