@@ -860,7 +860,7 @@
     <changeSet author='shubham.mahajan' id='30March2024_13:30:00_tag'>
         <tagDatabase tag='12.0.0_30March2024_13:30:00' />
     </changeSet>
-	<changeSet author="Adarsh,Kotian" id="29March2024_19:28:31">
+	<changeSet author="Adarsh.Kotian" id="29March2024_19:28:31">
 		<comment>CRMUP-57 : User Documents User360 GUI visibility changes</comment>
 		<sql>
 			<![CDATA[
@@ -881,7 +881,7 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author="Adarsh,Kotian" id="29March2024_19:28:31_tag">
+	<changeSet author="Adarsh.Kotian" id="29March2024_19:28:31_tag">
 		<tagDatabase tag="12.0.0_29March2024_19:28:31" />
 	</changeSet>
 </databaseChangeLog>
