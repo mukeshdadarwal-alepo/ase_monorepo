@@ -85,7 +85,7 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
      * @return
      */
     private boolean isGiftDataPass(Map<String, List<String>> changeBankInstancesMap, String tagName)
-    {       
+    {
         for (Entry<String, List<String>> entry : changeBankInstancesMap.entrySet())
         {
             if (entry.getValue().size() >= 2 && entry.getKey().equals(pcrfDataBank))
