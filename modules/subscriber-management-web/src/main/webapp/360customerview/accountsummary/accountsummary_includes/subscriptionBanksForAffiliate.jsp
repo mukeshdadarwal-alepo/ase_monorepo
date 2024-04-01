@@ -5,7 +5,6 @@
 <%@page import="com.alepo.se.crm.billing.model.UserAccumulateDays"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
 
-
 <%
 	String identifierName=(String)request.getParameter("identifierName");
 	String identifierVal=(String)request.getParameter("identifierVal");
@@ -35,15 +34,15 @@
 	request.setAttribute("subscriber",subscriber);
 %>
 
-<liferay-portlet:renderURL windowState="exclusive" varImpl="bankAdjustURL">
-	<portlet:param name="mvcPath" value="/ase/bankcrdb_action" />
+<liferay-portlet:renderURL windowState="pop_up" varImpl="bankAdjustURL">
+	<portlet:param name="mvcPath" value="/bankcrdb/bankcrdb_form.jsp" />
 	<portlet:param name="CMD" value="form" />
 	<portlet:param name="from360" value="from360" />
 	<portlet:param name="userIndex" value="${subscriber.subscriberIndex}" />
 </liferay-portlet:renderURL>
 <liferay-portlet:renderURL var="bankValidityAdjustURL" windowState="pop_up" plid='<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"useraccumulatedays_WAR_billing")%>'  
 	portletName="useraccumulatedays_WAR_billing">
-	<liferay-portlet:param name="mvcPath" value="/ase/useraccumulatedays_action" />
+	<liferay-portlet:param name="mvcPath" value="/useraccumulatedays/useraccumulatedays_form.jsp" />
 	<liferay-portlet:param name="userId" value="${subscriber.subscriberId}"/>
 	<liferay-portlet:param name="ENTITY" value="<%=UserAccumulateDays.class.getName()%>"/>
 	<liferay-portlet:param name="from360" value="from360"/>
@@ -173,14 +172,14 @@
 		var identifierName = '<%=identifierName%>';
 		var identifierValue = '<%=identifierVal%>';
 	<%if(isShowable("bankadjust") ) { %>
-		adjustmentValidityURL +='<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_adjust" '
-		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "<%=bankAdjustURL%>&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+bankInstanceIndex + '" );\'>Allowance</a>';
+		adjustmentValidityURL +='<a href="javascript: void(0);" class="bank_adjust" '
+		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL}&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+bankInstanceIndex + '", "450", "490");\'>Allowance</a>';
 	<% } %>
 	<% if(isShowable("bankadjust") && isShowable("validityadjust")) { %>
 		adjustmentValidityURL+=' | ';
 	<% } %>
 	<%if(isShowable("validityadjust")) { %>
-		adjustmentValidityURL+='<a href="javascript: void(0);"  style="color:#0080C0"  class="bank_validity_adjust" '+'onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +bankName+ '&bankInstanceIndex='+bankInstanceIndex + '" );\'>Validity</a> ';
+		adjustmentValidityURL+='<a href="javascript: void(0);" class="bank_validity_adjust" '+'onclick=\'modalPopup("<liferay-ui:message key="ADJUST_VALIDITY" />", "${bankValidityAdjustURL }&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankName=' +bankName+ '&bankInstanceIndex='+bankInstanceIndex + '", "450", "490");\'>Validity</a> ';
 	<% } %>
 	}
 	else
@@ -196,7 +195,7 @@
 	{
 		<%if(isShowable("bankadjust") ) { %>
 		adjustmentForAffiliateURL +='<a href="javascript: void(0);" class="bank_adjust_for_affiliate" '
-		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '", 500, 500);\'>Allowance</a>';
+		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '", "450", "490");\'>Allowance</a>';
 		<% } %>
 	}
 	else
@@ -205,10 +204,4 @@
 	}
 	return adjustmentForAffiliateURL;	 
  }
- 
- jQuery(document).ready(function(){
- 	$('#block4 legend').remove();
- 	$('#block4 #oTableServices-table_length').remove();
- 	$('#block4 .ColVis').remove();
- });
  </script>
