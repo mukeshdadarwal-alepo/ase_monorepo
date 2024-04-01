@@ -96,12 +96,12 @@ public class AffiliateStatusHelper
                     {
                         for (SystemUserExtended sysUser : listOfSystemUser)
                         {
-                            int userActiveFlag = WorkflowConstants.STATUS_INACTIVE;
+                            int userActiveStatus = WorkflowConstants.STATUS_INACTIVE;
                             if(GetterUtil.getInteger(accountStatus) == AffiliateState.Active.getIntValue())
                             {
-                                userActiveFlag = WorkflowConstants.STATUS_APPROVED;
+                                userActiveStatus = WorkflowConstants.STATUS_APPROVED;
                             }
-                            UserLocalServiceUtil.updateStatus(sysUser.getUserId(), userActiveFlag, new ServiceContext());
+                            UserLocalServiceUtil.updateStatus(sysUser.getUserId(), userActiveStatus, new ServiceContext());
                         }
                     }   
                 }
