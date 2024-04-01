@@ -42,7 +42,6 @@ public class RevokeEOPAction extends GenericPortlet
 
     public RevokeEOPAction()
     {
-        // TODO Auto-generated constructor stub
     }
 
 

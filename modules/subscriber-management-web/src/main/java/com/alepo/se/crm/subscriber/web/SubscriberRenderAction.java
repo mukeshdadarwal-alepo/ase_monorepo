@@ -83,7 +83,6 @@ public class SubscriberRenderAction extends SubscriberAction
 
     private void renderServiceParameterPage(RenderRequest renderRequest, RenderResponse renderResponse)
     {
-        // TODO Auto-generated method stub
         int serviceIndex = ParamUtil.getInteger(renderRequest, "serviceIndex");
         int serviceOptionIndex = ParamUtil.getInteger(renderRequest, "serviceOptionIndex");
         String serviceOptionElementName = ParamUtil.getString(renderRequest, "serviceOptionElementName", "");
