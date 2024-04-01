@@ -7,7 +7,6 @@ import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.liferay.portal.kernel.model.BaseModel;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The Interface SubscriberExtendedStateDefiner.
  */

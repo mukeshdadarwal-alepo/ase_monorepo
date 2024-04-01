@@ -8,7 +8,6 @@ import com.liferay.portal.kernel.log.Log;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The Class ServiceRequest.
  */

@@ -13,7 +13,6 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.Map;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class AvailableServiceUtil provides information on the available services of a
  * subscriber.

@@ -119,8 +119,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      * @throws SystemException
      */
     public SubscriberDetail rollBackSubscriberDetail(SubscriberDetail subscriberDetail) throws SystemException
-    {
-        // TODO Auto-generated method stub
+    {        
         return super.updateSubscriberDetail(subscriberDetail);
     }
 
