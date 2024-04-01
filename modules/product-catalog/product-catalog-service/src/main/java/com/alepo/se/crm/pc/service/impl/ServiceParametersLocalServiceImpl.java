@@ -357,7 +357,6 @@ public class ServiceParametersLocalServiceImpl extends ServiceParametersLocalSer
     @Override
     public ServiceParameters updateServiceParameters(ServiceParameters serviceParameters) throws SystemException, AlepoRollBackException
     {
-        // TODO Auto-generated method stub
         validateServiceParameters(serviceParameters, "Update");
         setPreRequisite(serviceParameters);
         clearCache();
