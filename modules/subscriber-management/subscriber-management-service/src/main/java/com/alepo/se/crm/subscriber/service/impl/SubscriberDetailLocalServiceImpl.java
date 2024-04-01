@@ -119,7 +119,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      * @throws SystemException
      */
     public SubscriberDetail rollBackSubscriberDetail(SubscriberDetail subscriberDetail) throws SystemException
-    {        
+    {
         return super.updateSubscriberDetail(subscriberDetail);
     }
 
