@@ -6,17 +6,20 @@ import com.alepo.test.event.Model1Event;
 import com.alepo.test.model.Model1;
 import com.alepo.test.state.Model1State;
 
-public class Model1FailureGuard1 implements Guard<Model1, Model1State, Model1Event> {
 
-  @Override
-  public String getDescription() {    
-    return "Model1 Failure guard";
-  }
+public class Model1FailureGuard1 implements Guard<Model1, Model1State, Model1Event>
+{
 
-  @Override
-  public boolean isStatisfied(Model1 entity, Model1State sourceState, Model1State targetState,
-      Model1Event event, StateFullContext context) {
-    return false;
-  }
+    @Override
+    public String getDescription()
+    {
+        return "Model1 Failure guard";
+    }
 
+
+    @Override
+    public boolean isStatisfied(Model1 entity, Model1State sourceState, Model1State targetState, Model1Event event, StateFullContext context)
+    {
+        return false;
+    }
 }

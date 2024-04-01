@@ -6,18 +6,21 @@ import com.alepo.test.event.DoorEvent;
 import com.alepo.test.model.Door;
 import com.alepo.test.state.DoorState;
 
-public class SuccessGuard implements Guard<Door, DoorState, DoorEvent> {
 
-  @Override
-  public String getDescription() {    
-    return null;
-  }
+public class SuccessGuard implements Guard<Door, DoorState, DoorEvent>
+{
 
-  @Override
-  public boolean isStatisfied(Door door, DoorState sourceState, DoorState targetState,
-      DoorEvent event, StateFullContext context) {
-    door.appendWrittenOnDoor(this.getClass().getCanonicalName());
-    return true;
-  }
+    @Override
+    public String getDescription()
+    {
+        return null;
+    }
 
+
+    @Override
+    public boolean isStatisfied(Door door, DoorState sourceState, DoorState targetState, DoorEvent event, StateFullContext context)
+    {
+        door.appendWrittenOnDoor(this.getClass().getCanonicalName());
+        return true;
+    }
 }
