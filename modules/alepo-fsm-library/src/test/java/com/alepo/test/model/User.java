@@ -36,8 +36,7 @@ public class User extends StateFul<User, UserState, UserEvent> {
   }
 
 @Override
-public User getEntity() {
-	// TODO Auto-generated method stub
+public User getEntity() {	
 	return null;
 }
   

@@ -40,8 +40,7 @@ public class Door extends StateFul<Door, DoorState, DoorEvent> {
   }
 
 @Override
-public Door getEntity() {
-	// TODO Auto-generated method stub
+public Door getEntity() {	
 	return null;
 }
 

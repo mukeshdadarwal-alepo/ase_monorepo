@@ -9,8 +9,7 @@ import com.alepo.test.state.DoorState;
 public class SuccessGuard implements Guard<Door, DoorState, DoorEvent> {
 
   @Override
-  public String getDescription() {
-    // TODO Auto-generated method stub
+  public String getDescription() {    
     return null;
   }
 

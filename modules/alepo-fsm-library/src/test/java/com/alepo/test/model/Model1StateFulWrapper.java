@@ -26,8 +26,7 @@ public class Model1StateFulWrapper extends StateFul<Model1, Model1State, Model1E
 
 
 @Override
-public Model1 getEntity() {
-	// TODO Auto-generated method stub
+public Model1 getEntity() {	
 	return _model;
 }
 

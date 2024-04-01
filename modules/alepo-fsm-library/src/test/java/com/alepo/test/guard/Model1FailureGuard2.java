@@ -9,8 +9,7 @@ import com.alepo.test.state.Model1State;
 public class Model1FailureGuard2 implements Guard<Model1, Model1State, Model1Event> {
 
   @Override
-  public String getDescription() {
-    // TODO Auto-generated method stub
+  public String getDescription() {    
     return "Just another failure guard";
   }
 
