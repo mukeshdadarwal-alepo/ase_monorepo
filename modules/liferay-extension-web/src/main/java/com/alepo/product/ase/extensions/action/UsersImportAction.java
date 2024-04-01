@@ -33,7 +33,6 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class UsersImportAction is used to perform a user import data operation.
  */
