@@ -113,7 +113,6 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
      */
     private boolean isUnLimittedPlan(Map<String, List<String>> changeBankInstancesMap, String tagName, Long subscriberIndex) throws SystemException
     {
-        
         for (Entry<String, List<String>> entry : changeBankInstancesMap.entrySet())
         {
             // This check is added for Unlimited dataPass
