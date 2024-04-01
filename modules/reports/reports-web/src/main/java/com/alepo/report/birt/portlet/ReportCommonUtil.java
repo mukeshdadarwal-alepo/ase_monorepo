@@ -15,7 +15,6 @@ import org.eclipse.birt.report.engine.api.IRunAndRenderTask;
 import org.eclipse.birt.report.engine.api.IScalarParameterDefn;
 
 
-
 /**
  * The class ReportCommonUtil contains the utility methods to set and manage the report
  * parameters.
