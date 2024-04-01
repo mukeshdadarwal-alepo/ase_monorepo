@@ -281,7 +281,7 @@ public class ProvisioningCommandVO implements Cloneable
 
 
     private boolean isParameterMapEqualOrSubset(Map<String, String> secondParameterMap)
-    {     
+    {
         // return provisioningParameterMap.equals(obj.getProvisioningParameterMap());
         return provisioningParameterMap.entrySet().stream().allMatch(e -> e.getValue().equals(secondParameterMap.get(e.getKey())));
     }
