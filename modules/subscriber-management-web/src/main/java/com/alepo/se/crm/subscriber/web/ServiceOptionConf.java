@@ -99,7 +99,7 @@ public class ServiceOptionConf implements Serializable
 
     @Override
     public String toString()
-    {        
+    {
         return super.toString();
     }
 
