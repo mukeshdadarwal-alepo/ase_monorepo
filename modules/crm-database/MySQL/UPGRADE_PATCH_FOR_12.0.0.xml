@@ -842,6 +842,24 @@
 	<changeSet author='lovish.kalra' id='29March2024_18:20:00_tag'>
 		<tagDatabase tag='12.0.0_29March2024_18:20:00' />
 	</changeSet>
+    <changeSet author='shubham.mahajan' id='30March2024_13:30:00'>
+        <comment>CRMUP-1299 : Corrected spelling of DunnedStatus systemConfiguration</comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = '75% Quota Notification' WHERE (CONFIGKEY = '1') and (CONFIGGROUP = 'DunnedStatus') and (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = '75% Quato Notification' WHERE (CONFIGKEY = '1') and (CONFIGGROUP = 'DunnedStatus') and (SUBSYSTEMINDEX = '1');	
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='30March2024_13:30:00_tag'>
+        <tagDatabase tag='12.0.0_30March2024_13:30:00' />
+    </changeSet>
 	<changeSet author="Adarsh,Kotian" id="29March2024_19:28:31">
 		<comment>CRMUP-57 : User Documents User360 GUI visibility changes</comment>
 		<sql>
