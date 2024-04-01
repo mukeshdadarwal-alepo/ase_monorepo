@@ -15,7 +15,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
  * The class ApproveSubscriberProcessor is used to approve a new subscriber.
  */
@@ -36,7 +35,7 @@ public class StartOnFirstConnectProcessor extends RequestProcessorAbstract
 
     /*
      * (non-Javadoc)
-     * 
+     *
      * @see
      * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
      * .delegate.handler.DelegateContext)
@@ -52,12 +51,7 @@ public class StartOnFirstConnectProcessor extends RequestProcessorAbstract
             facade.startOnFirstConnect(subscriber);
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
-        catch (PortalException e)
-        {
-            logger_.error(e);
-            response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_APPROVE_SUBSCRIBER, e.getMessage());
-        }
-        catch (SystemException e)
+        catch (PortalException | SystemException e)
         {
             logger_.error(e);
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_FAILED_APPROVE_SUBSCRIBER, e.getMessage());
