@@ -73,18 +73,22 @@ public class AlepoRESTClient
         try
         {
             keyParamsMap = new HashMap<String, String>();
-            client = HttpClient.newBuilder()/* .sslContext(sslContext) */.version(HttpClient.Version.HTTP_1_1)
-                    .connectTimeout(Duration.ofMillis(timeout)).build();
+            client = HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1).connectTimeout(Duration.ofMillis(timeout)).build();
             if ("Basic".equalsIgnoreCase(authType))
             {
-                String auth = userId + ":" + password;
-                String encodedAuth = Base64.getEncoder().encodeToString((auth).getBytes(StandardCharsets.UTF_8));
-                authorizationHeader = "Basic " + new String(encodedAuth);
+                authorizationHeader = getBasicAuthorizationHeader(userId, password);
             }
             else
             {
                 TokenThreadObject tokenThreadObject = TokenObjectThreadLocal.getObject();
-                authorizationHeader = "Bearer " + tokenThreadObject.getAccessTokenResponse().getToken();
+                if (tokenThreadObject != null)
+                {
+                    authorizationHeader = "Bearer " + tokenThreadObject.getAccessTokenResponse().getToken();
+                }
+                else
+                {
+                    authorizationHeader = getBasicAuthorizationHeader(userId, password);
+                }
             }
         }
         catch (IllegalArgumentException e)
@@ -95,6 +99,14 @@ public class AlepoRESTClient
         {
             logger.error("Error constructing : " + e);
         }
+    }
+
+
+    private String getBasicAuthorizationHeader(String userId, String password)
+    {
+        String auth = userId + ":" + password;
+        String encodedAuth = Base64.getEncoder().encodeToString((auth).getBytes(StandardCharsets.UTF_8));
+        return "Basic " + new String(encodedAuth);
     }
 
 
@@ -193,7 +205,7 @@ public class AlepoRESTClient
         catch (Exception e)
         {
             logger.error(" RESTClient.put()");
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
             return new RestResponse(9999, e.getMessage());
         }
     }
