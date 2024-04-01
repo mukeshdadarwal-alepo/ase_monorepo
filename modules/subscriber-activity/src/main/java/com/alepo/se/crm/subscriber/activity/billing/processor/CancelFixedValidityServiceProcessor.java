@@ -32,7 +32,6 @@ public class CancelFixedValidityServiceProcessor extends RequestProcessorAbstrac
     public CancelFixedValidityServiceProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

@@ -37,7 +37,6 @@ public class RenewSubscriberProcessor extends RequestProcessorAbstract
     public RenewSubscriberProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

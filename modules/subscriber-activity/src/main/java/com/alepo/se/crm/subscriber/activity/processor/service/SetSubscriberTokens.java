@@ -33,7 +33,6 @@ public class SetSubscriberTokens extends RequestProcessorAbstract
     public SetSubscriberTokens() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

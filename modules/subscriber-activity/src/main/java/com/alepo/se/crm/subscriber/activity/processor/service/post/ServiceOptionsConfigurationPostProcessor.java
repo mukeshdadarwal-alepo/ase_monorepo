@@ -41,7 +41,6 @@ public class ServiceOptionsConfigurationPostProcessor extends RequestProcessorAb
      */
 	public ServiceOptionsConfigurationPostProcessor() throws Exception {
 		super(null, false);
-		// TODO Auto-generated constructor stub
 	}
 
 	@SuppressWarnings("unchecked")

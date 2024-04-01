@@ -85,8 +85,7 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
      * @return
      */
     private boolean isGiftDataPass(Map<String, List<String>> changeBankInstancesMap, String tagName)
-    {
-        // TODO Auto-generated method stub
+    {       
         for (Entry<String, List<String>> entry : changeBankInstancesMap.entrySet())
         {
             if (entry.getValue().size() >= 2 && entry.getKey().equals(pcrfDataBank))
@@ -114,7 +113,7 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
      */
     private boolean isUnLimittedPlan(Map<String, List<String>> changeBankInstancesMap, String tagName, Long subscriberIndex) throws SystemException
     {
-        // TODO Auto-generated method stub
+        
         for (Entry<String, List<String>> entry : changeBankInstancesMap.entrySet())
         {
             // This check is added for Unlimited dataPass

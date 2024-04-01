@@ -36,7 +36,6 @@ public class ActivateServiceProcessor extends RequestProcessorAbstract
     public ActivateServiceProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

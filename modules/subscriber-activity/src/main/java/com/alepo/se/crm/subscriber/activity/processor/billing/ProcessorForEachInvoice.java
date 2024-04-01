@@ -40,7 +40,6 @@ public class ProcessorForEachInvoice extends RequestProcessorAbstract
     public ProcessorForEachInvoice() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 
