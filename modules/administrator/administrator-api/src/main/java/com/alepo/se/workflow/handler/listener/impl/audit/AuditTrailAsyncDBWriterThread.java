@@ -154,7 +154,7 @@ public class AuditTrailAsyncDBWriterThread implements Runnable
         {
             String jsonObjtoString = entityObject.toString();
             String jsonSubString = jsonObjtoString.substring(1, jsonObjtoString.length() - 1);
-            String[] keyValuePairs = jsonSubString.split(",");
+            String[] keyValuePairs = jsonSubString.split(",(?=[^,]+=)");
             JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
             for (String pair : keyValuePairs)
             {
