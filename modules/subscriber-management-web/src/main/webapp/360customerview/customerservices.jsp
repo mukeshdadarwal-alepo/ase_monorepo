@@ -86,25 +86,12 @@
 				</div>
 		</div>
 		<%} %>
-		
-		<div class="col-md-9" >
+
+		<div class="col" >
 			<alepo-core:div class="container-fluid">
+			    <alepo-core:div id="subscriberdservice" class="col-md-12 pb-2" >
+                </alepo-core:div>
 				<alepo-core:div class="accordion" id="alepo-users-accordion">
-					<alepo-core:div class="card">
-						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
-								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
-									<liferay-ui:message key="SUBSCRIBER_SERVICE"/>
-								</a>
-						</alepo-core:div>
-						<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-users-accordion">
-							<alepo-core:div class="card-body">
-								<alepo-core:div class="row">
-									<alepo-core:div id="subscriberdservice" class="col-md-12 pb-2" >
-									</alepo-core:div>
-								</alepo-core:div>
-							</alepo-core:div>
-						</alepo-core:div>
-					</alepo-core:div>			
 					<alepo-core:div class="card" >
 						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
 								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
