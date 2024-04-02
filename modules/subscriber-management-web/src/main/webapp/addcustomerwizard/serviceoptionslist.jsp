@@ -147,10 +147,10 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
     margin: -5px 0px 0px 0px;
 }
 </style>
-<div class="portal-add-content" id="service-renderer">
+<div class="portal-add-content alptablewrapper" id="service-renderer">
 <liferay-ui:panel-container id="panel-manage-container">
 <table class="table table-bordered">
-        <thead class="thead-dark">
+        <thead class="">
             <tr>
                 <th scope="col" width="5%"></th>
                 <th scope="col" width="47%"><liferay-ui:message key="SERVICES"/></th>

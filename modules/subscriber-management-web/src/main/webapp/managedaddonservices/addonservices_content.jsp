@@ -22,7 +22,7 @@ long subscriberIndex = GetterUtil.getLong(userIndex, 0);
 %>
 <input type="hidden"  name="<portlet:namespace/>subscriberId" value="<%=userIdd%>"/>
 <input type="hidden"  name="<portlet:namespace/>serviceTransactionIndex" value="<%=serviceTransactionIndex%>"> 
-	<div id="service-renderer">
+	<div id="service-renderer" class="alptablewrapper">
 		<table class="taglib-search-iterator">
 			<tr>
 				<td width="40%"><label><liferay-ui:message key="SERVICE_NAME" /></label></td>
