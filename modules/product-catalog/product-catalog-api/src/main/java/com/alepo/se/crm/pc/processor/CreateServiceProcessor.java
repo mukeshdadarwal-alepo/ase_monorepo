@@ -54,7 +54,6 @@ public class CreateServiceProcessor extends GenericEntityProcessor
     @Override
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entityClass_) throws AlepoCustomException
     {
-        // TODO Auto-generated method stub
         if (ctx.containsKey("serviceDisplayName") && StringUtils.isEmpty(ctx.getStringValue("serviceDisplayName")))
         {
             ctx.setValue("serviceDisplayName", ctx.getStringValue("serviceName"));

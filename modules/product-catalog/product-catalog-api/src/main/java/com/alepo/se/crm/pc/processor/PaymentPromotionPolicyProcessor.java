@@ -21,7 +21,6 @@ public class PaymentPromotionPolicyProcessor extends GenericEntityProcessor
     public PaymentPromotionPolicyProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam);
-        // TODO Auto-generated constructor stub
     }
 
 
