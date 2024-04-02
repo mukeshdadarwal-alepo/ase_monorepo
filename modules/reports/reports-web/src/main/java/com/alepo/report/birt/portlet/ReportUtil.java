@@ -29,7 +29,6 @@ import org.eclipse.birt.report.engine.api.IRunAndRenderTask;
 import org.eclipse.birt.report.engine.api.PDFRenderOption;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ReportUtil contains the utility methods to manage the report parameters and
  * generate reports.

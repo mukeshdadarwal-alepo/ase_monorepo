@@ -23,7 +23,6 @@ import org.eclipse.birt.report.engine.api.IReportEngine;
 import org.eclipse.birt.report.engine.api.IReportEngineFactory;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ReportBirtEngine initializes the birt engine to create reports.
  */
