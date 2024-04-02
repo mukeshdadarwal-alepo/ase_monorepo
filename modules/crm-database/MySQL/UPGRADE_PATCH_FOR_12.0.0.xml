@@ -884,4 +884,25 @@
 	<changeSet author="Adarsh.Kotian" id="29March2024_19:28:31_tag">
 		<tagDatabase tag="12.0.0_29March2024_19:28:31" />
 	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="2April2024_16:11:3">
+		<comment>CRMUP-1199 : Removal of Provisioning and Service orders tab</comment>
+		<sql>
+			<![CDATA[
+				DELETE FROM customerviewtabs WHERE TABNAME="SERVICE_ORDER";
+				DELETE FROM customerviewtabs WHERE TABNAME="PROVISIONING";
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					INSERT INTO customerviewtabs (TABINDEX, TABNAME, PORTLETID, CMD) VALUES
+					(9, 'PROVISIONING', 'provisioninglogs_WAR_provisioning', '/provisioninglogs/provisioninglogs_view.jsp'),
+					(14, 'SERVICE_ORDER', 'customerview_WAR_subscribermanagement5231', 'serviceorders');
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="2April2024_16:11:3_tag">
+		<tagDatabase tag="12.0.0_2April2024_16:11:3" />
+	</changeSet>
 </databaseChangeLog>
