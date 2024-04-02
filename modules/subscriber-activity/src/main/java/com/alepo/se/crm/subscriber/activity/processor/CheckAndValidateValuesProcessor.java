@@ -72,12 +72,12 @@ public class CheckAndValidateValuesProcessor extends RequestProcessorAbstract
                     String key = ctx.getStringValue(entry.getKey()).replaceAll(",", "");
                     if (chkMap.get(param).equalsIgnoreCase("int") && StringUtils.isNotBlank(key) && !NumberUtils.isDigits(key))
                     {
-                        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_PARAMETER_VALUE, entry.getKey(), entry.getKey());
+                        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_PARAMETER_VALUE, key, entry.getKey());
                         return response;
                     }
                     else if (chkMap.get(param).equalsIgnoreCase("long") && StringUtils.isNotBlank(key) && !isDouble(key))
                     {
-                        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_PARAMETER_VALUE, entry.getKey(), entry.getKey());
+                        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_INVALID_PARAMETER_VALUE, key, entry.getKey());
                         return response;
                     }
                 }
