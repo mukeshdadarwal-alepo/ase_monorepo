@@ -14,8 +14,10 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.workflow.WorkflowConstants;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -94,13 +96,12 @@ public class AffiliateStatusHelper
                     {
                         for (SystemUserExtended sysUser : listOfSystemUser)
                         {
-                            boolean userActiveFlag = false;
+                            int userActiveStatus = WorkflowConstants.STATUS_INACTIVE;
                             if(GetterUtil.getInteger(accountStatus) == AffiliateState.Active.getIntValue())
                             {
-                                userActiveFlag = true;
+                                userActiveStatus = WorkflowConstants.STATUS_APPROVED;
                             }
-                            //TODO: resolve after liferay module migration
-                            //User updateActive = UserLocalServiceUtil.updateActive(sysUser.getUserId(), userActiveFlag);
+                            UserLocalServiceUtil.updateStatus(sysUser.getUserId(), userActiveStatus, new ServiceContext());
                         }
                     }   
                 }
