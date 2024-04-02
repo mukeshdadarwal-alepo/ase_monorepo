@@ -1,8 +1,8 @@
 <%@ include file="../init.jsp"%>
 
 <script type="text/javascript">
-	function convertBytesToGBMBKB(value) {
-		console.log("value : ",value);
+	function convertBytesToGBMBKB(value) 
+	{
 	    var bytes = parseInt(value);
 	    var gigabytes = Math.floor(bytes / 1073741824);
 	    var remainingBytesAfterGB = bytes - (gigabytes * 1073741824);
