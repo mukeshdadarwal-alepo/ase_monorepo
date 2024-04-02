@@ -110,7 +110,7 @@
 					</alepo-core:div>
 
 					<alepo-core:div class="card" >
-                        <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="AVAILABLE_SERVICES">
+                        <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="SERVICE_ORDER">
                                 <a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
                                     <liferay-ui:message key="SERVICE_ORDER"/>
                                 </a>
