@@ -9,8 +9,8 @@
 	boolean isInsert = false;
 	RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
 	boolean isVisible=false;
-	String affiliateIndex=String.valueOf(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
-	String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
+	String affiliateIndex=String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+	String loggedUser = (String) sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
 	if (cashRegisterIndex == 0L)
 	{
 	    isInsert = true;

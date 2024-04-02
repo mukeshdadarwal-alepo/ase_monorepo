@@ -8,7 +8,7 @@
     CashRegister cashRegister = CashRegisterLocalServiceUtil.getCashRegister(cashRegisterIndex);
     request.setAttribute("actionURL", actionURL);
     request.setAttribute("cashRegister", cashRegister);
-    String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
+    String loggedUser = (String) sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
     RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
     String affiliateIndex=String.valueOf(LiferayExtensionHelper.getLoggedInAffiliateIndex());
     String queryString = "";
