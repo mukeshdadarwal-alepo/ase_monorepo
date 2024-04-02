@@ -3,6 +3,8 @@
  */
 package com.alepo.se.hooks.login;
 
+import com.alepo.se.administrator.utils.CustomSession;
+import com.alepo.se.administrator.utils.SessionManager;
 import com.alepo.se.extension.constants.RoleBasedAccessConstants;
 import com.alepo.se.extension.model.LoginTracker;
 import com.alepo.se.extension.model.SystemUserExtended;
@@ -29,7 +31,6 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Map.Entry;
 import java.util.Set;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
@@ -80,8 +81,8 @@ public class LoginEventTracker implements LifecycleAction
                 _log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
             if (user != null)
             {
-                LoginTracker loginTracker = LoginTrackerLocalServiceUtil
-                        .createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
+                LoginTracker loginTracker = LoginTrackerLocalServiceUtil.createLoginTracker(
+                        CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
                 loginTracker.setHost(request.getRemoteAddr());
                 loginTracker.setUserId(user.getScreenName());
                 loginTracker.setEventDate(new Date());
@@ -106,11 +107,15 @@ public class LoginEventTracker implements LifecycleAction
             }
             if (user != null)
             {
+                CustomSession sessionInstance = SessionManager.getInstance().createSession(user.getScreenName());
                 session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERID, String.valueOf(user.getUserId()));
+                sessionInstance.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERID, String.valueOf(user.getUserId()));
                 if (RoleBasedAccessUtility.getInstance().hasRole("Administrator", user.getUserId()))
                 {
                     session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, "admin");
                     session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX, 0);
+                    sessionInstance.setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, "admin");
+                    sessionInstance.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX, 0);
                 }
                 else
                 {
@@ -128,9 +133,13 @@ public class LoginEventTracker implements LifecycleAction
                         {
                             session.setAttribute(RoleBasedAccessConstants.AFFILIATEUSERID, sysUserExtended.getUserId());
                             session.setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX, sysUserExtended.getAffiliateIndex());
+                            sessionInstance.setAttribute(RoleBasedAccessConstants.AFFILIATEUSERID, sysUserExtended.getUserId());
+                            sessionInstance.setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX, sysUserExtended.getAffiliateIndex());
                         }
                         session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, user.getScreenName());
                         session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX, user.getUserId());
+                        sessionInstance.setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, user.getScreenName());
+                        sessionInstance.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX, user.getUserId());
                     }
                 }
             }
@@ -155,6 +164,7 @@ public class LoginEventTracker implements LifecycleAction
         }
     }
 
-    /** */
+
+    /**  */
     private static final Log _log = LogFactoryUtil.getLog(LoginEventTracker.class);
 }

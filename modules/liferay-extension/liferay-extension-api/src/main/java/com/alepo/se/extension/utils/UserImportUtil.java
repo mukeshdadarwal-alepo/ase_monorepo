@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.util.LocaleUtil;
 import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.OrderByComparatorFactoryUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
+import com.liferay.portal.kernel.workflow.WorkflowConstants;
 
 import java.util.Arrays;
 import java.util.Date;
@@ -221,7 +222,7 @@ public class UserImportUtil
                         // Lock the user
                         String comments = "Deactivate Reason: User is in-active for more than " + noOfDays + " days";
                         user.setComments(user.getComments() + comments);
-                        UserLocalServiceUtil.updateStatus(user.getUserId(), 5, new ServiceContext());
+                        UserLocalServiceUtil.updateStatus(user.getUserId(), WorkflowConstants.STATUS_INACTIVE, new ServiceContext());
                         UserLocalServiceUtil.updateUser(user);
                         logger.info("User " + user.getScreenName() + " has been de-activated ." + comments);
                     }

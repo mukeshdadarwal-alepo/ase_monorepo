@@ -3,6 +3,8 @@
  */
 package com.alepo.se.hooks.logout;
 
+import com.alepo.se.administrator.utils.CustomSession;
+import com.alepo.se.administrator.utils.SessionManager;
 import com.alepo.se.extension.model.LoginTracker;
 import com.alepo.se.extension.service.LoginTrackerLocalServiceUtil;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
@@ -18,7 +20,6 @@ import java.util.Date;
 import java.util.Enumeration;
 import java.util.LinkedHashMap;
 import java.util.Map;
-
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
@@ -62,8 +63,8 @@ public class LogoutEventTracker implements LifecycleAction
             User user = PortalUtil.getUser(request);
             if (user != null)
             {
-                LoginTracker loginTracker = LoginTrackerLocalServiceUtil
-                        .createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
+                LoginTracker loginTracker = LoginTrackerLocalServiceUtil.createLoginTracker(
+                        CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
                 loginTracker.setHost(request.getRemoteAddr());
                 loginTracker.setUserId(user.getScreenName());
                 loginTracker.setEventDate(new Date());
@@ -78,6 +79,7 @@ public class LogoutEventTracker implements LifecycleAction
                 loginTracker.setComments(headerMap.toString());
                 _log.debug("User Info to log in LoginEventTracker:" + loginTracker);
                 LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
+                SessionManager.getInstance().clear();
             }
             else
             {
@@ -98,6 +100,7 @@ public class LogoutEventTracker implements LifecycleAction
          * _log.trace(t); }
          */
     }
+
 
     private static final Log _log = LogFactoryUtil.getLog(LogoutEventTracker.class);
 }
