@@ -8,8 +8,8 @@
 
 <%
 	int affIndex = 0;
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
-		affIndex = (Integer) session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+		affIndex = (Integer) sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
 %>
 
 <script type="text/javascript">
