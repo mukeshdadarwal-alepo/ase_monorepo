@@ -1,10 +1,6 @@
 <%@page import="java.io.File"%>
 <%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState"%>
 
-
-
-
-
 <%
 String dir="documents"+File.separator;
 request.setAttribute("dir", dir);
@@ -12,22 +8,30 @@ request.setAttribute("dir", dir);
 	String recordId = (String) request.getParameter("recId");
 	Subscriber subscriberObj = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(recordId));
 	SubscriberState subCurrentState = subscriberObj.getState();
+	
+	PortletRequest downloadPhotoReq=  (PortletRequest) request.getAttribute("javax.portlet.request");
+	PortletURL downloadPhotoURL = PortletURLFactoryUtil.create(downloadPhotoReq, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
+	downloadPhotoURL.setParameter("dir", dir+subscriberObj.getSubscriberId());
+	downloadPhotoURL.setParameter("downloadRequest", "downloadRequest");
 %>
 
+<style>
+.profile-pic{
+	width:65px;
+	height:65px; 
+	border-radius: 100px;
+	background-size: cover;
+}
+</style>
 <liferay-portlet:renderURL windowState="pop_up" varImpl="uploadPhoto">
 				<portlet:param name="mvcPath" value="/userdocuments/userdocuments_form.jsp" />
 				<portlet:param name="recId" value="${cusPojo.subscriber.subscriberIndex}" />
 				<portlet:param name="from360" value="true" />
 				<portlet:param name="uploadPhoto" value="uploadPhoto" />
 				<portlet:param name="userId" value="${cusPojo.subscriber.subscriberId}" />
-			</liferay-portlet:renderURL>
-			
-<liferay-portlet:resourceURL  varImpl="downloadPhoto">
-                <portlet:param name="mvcPath" value="/userdocuments/userdocuments_form.jsp" />
-				<portlet:param name="dir" value="${dir}${cusPojo.subscriber.subscriberId}" />
-				<portlet:param name="downloadRequest" value="downloadRequest" />
-				<portlet:param name="fileName" value="${cusPojo.profilePicDocument.filePathForBrowserDisplay}" />
-</liferay-portlet:resourceURL>
+</liferay-portlet:renderURL>
+
 
 <div class="container-fluid px-0">
     <div class="card p-4">
@@ -36,7 +40,7 @@ request.setAttribute("dir", dir);
                 <div class="row">
                     <div class="col-md-2">
                         <c:if test="${not empty cusPojo.profilePicDocument}">
-                            <img onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');" src="${downloadPhoto}" class="profile-pic"  />
+                            <img onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');" src="<%= downloadPhotoURL%>&fileName=${cusPojo.profilePicDocument.filePathForBrowserDisplay}" class="profile-pic"/>
                         </c:if>
                         <c:if test="${empty cusPojo.profilePicDocument}">
                         <a href="javascript: void(0);">	<i class="fa-regular fa-circle-user profile-pic p-2" onClick="modalPopup('<liferay-ui:message key="UPLOAD_PIC" />', '${uploadPhoto}&CMD=uploadPhoto');"></i></a>
