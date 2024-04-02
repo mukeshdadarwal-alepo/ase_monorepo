@@ -56,7 +56,7 @@
 		if (row['TransactionValue'] != null && row['TransactionValue'] !== "") 
 		{
     		var transactionValue = Math.abs(parseFloat(row['TransactionValue']));
-			return convertByteToGbMbKb(transactionValue);
+			return convertBytesToGBMBKB(transactionValue);
 		} 
 		else 
 		{
