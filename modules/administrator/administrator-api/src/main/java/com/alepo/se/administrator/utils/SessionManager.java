@@ -28,9 +28,8 @@ public class SessionManager
     }
 
 
-    public CustomSession createSession()
+    public CustomSession createSession(String sessionId)
     {
-        String sessionId = generateUniqueSessionId();
         CustomSession session = new CustomSession();
         session.setSessionId(sessionId);
         sessions.put(sessionId, session);
@@ -61,5 +60,3 @@ public class SessionManager
         this.sessions.remove(generateUniqueSessionId());
     }
 }
-
-
