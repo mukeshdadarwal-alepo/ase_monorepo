@@ -37,6 +37,7 @@
 <%@page import="com.alepo.se.taglib.datatable.*"%>
 <%@page import="com.alepo.se.extension.service.*"%>
 <%@page import="com.alepo.se.extension.model.*"%>
+<%@page import="com.alepo.se.administrator.utils.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 <%
 	String ctxPath = request.getContextPath();
@@ -60,4 +61,6 @@
 	if (renderRequest != null) {
 		plns = renderResponse.getNamespace();
 	}
+	
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
 %>
