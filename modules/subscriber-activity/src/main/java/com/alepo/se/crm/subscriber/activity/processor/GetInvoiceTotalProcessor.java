@@ -24,7 +24,6 @@ public class GetInvoiceTotalProcessor extends RequestProcessorAbstract
     public GetInvoiceTotalProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

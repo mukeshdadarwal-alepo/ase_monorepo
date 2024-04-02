@@ -27,7 +27,6 @@ public class PostAmountValidator extends RequestProcessorAbstract
     public PostAmountValidator() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

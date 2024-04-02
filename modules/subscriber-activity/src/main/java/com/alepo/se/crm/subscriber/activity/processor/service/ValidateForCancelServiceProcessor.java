@@ -32,7 +32,6 @@ public class ValidateForCancelServiceProcessor extends RequestProcessorAbstract
     public ValidateForCancelServiceProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

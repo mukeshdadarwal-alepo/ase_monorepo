@@ -33,7 +33,6 @@ public class BlockServiceProcessor extends RequestProcessorAbstract
     public BlockServiceProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

@@ -33,7 +33,6 @@ public class AllocateServiceInventoryProcessor extends RequestProcessorAbstract
     public AllocateServiceInventoryProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

@@ -27,7 +27,6 @@ public class BillTestTargetProcessor extends RequestProcessorAbstract
     public BillTestTargetProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

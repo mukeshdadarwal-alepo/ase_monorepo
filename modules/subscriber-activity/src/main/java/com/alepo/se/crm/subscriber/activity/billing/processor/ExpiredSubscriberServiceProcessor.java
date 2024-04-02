@@ -32,7 +32,6 @@ public class ExpiredSubscriberServiceProcessor extends RequestProcessorAbstract
     public ExpiredSubscriberServiceProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 

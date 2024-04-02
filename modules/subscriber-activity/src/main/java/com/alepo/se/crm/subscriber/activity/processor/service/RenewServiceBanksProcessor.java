@@ -36,7 +36,6 @@ public class RenewServiceBanksProcessor extends RequestProcessorAbstract
     public RenewServiceBanksProcessor() throws AlepoCustomException
     {
         super(null, false);
-        // TODO Auto-generated constructor stub
     }
 
 
