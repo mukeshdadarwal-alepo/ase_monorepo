@@ -29,7 +29,7 @@
 <alepo-core:div class="container-fluid">
 <form id="alepo-suspendandunsuspend-fm" name="<portlet:namespace/>fm"
 	action="<%=actionURL%>" method="POST">
-	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
 	<alepo-core:div class="taglib-search-iterator row px-4">
 					<alepo-core:div class="col-md-12 pb-2" id="comment">
 						

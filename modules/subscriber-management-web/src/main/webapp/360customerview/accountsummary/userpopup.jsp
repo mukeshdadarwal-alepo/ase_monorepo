@@ -11,9 +11,9 @@
 	String affiliateName = "";
 	Long affiliateIndex = 0L;
 	boolean isViewEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null && !isViewEnabled)
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null && !isViewEnabled)
 	{
-		affiliateIndex = (Long) session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+		affiliateIndex = (Long) sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
 		affiliateName = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex).getAffiliateName();
 	    logger.info("affiliate index and affiliate name is == " + affiliateIndex + "--"+ affiliateName );
 	}

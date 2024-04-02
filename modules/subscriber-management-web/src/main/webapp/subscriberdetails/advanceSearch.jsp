@@ -26,12 +26,12 @@
 		boolean enableAffiliateSearch = false;
 		boolean isExternalAffiliate = false;
 		int loggedInAffiliateIndex = 0;
-		if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)==null)
+		if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)==null)
 		{
 			enableAffiliateSearch = true;
 		}else if(isViewEnabled)
 		{			
-			loggedInAffiliateIndex = Integer.parseInt((session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) + ""));
+			loggedInAffiliateIndex = Integer.parseInt((sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) + ""));
 			isExternalAffiliate =AffiliatesLocalServiceUtil.getAffiliates((long) loggedInAffiliateIndex).getPartnerType() == 3 ? true:false;
 			if(!isExternalAffiliate)
 			{

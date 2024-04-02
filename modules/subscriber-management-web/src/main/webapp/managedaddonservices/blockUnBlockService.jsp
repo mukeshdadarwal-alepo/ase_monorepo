@@ -44,7 +44,7 @@
          
 <div class="card">
 <form id="alepo-suspendandunsuspend-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+	<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
 	<input type="hidden"  name="serviceName" value="<%=serviceName%>"> 
 	<div class="taglib-search-iterator row px-4">
 			<div class="col-md-6 pb-2">

@@ -129,8 +129,8 @@
 			<input type="hidden" class="subscriberId" name="subscriberId" value=""/>
 			<input type="hidden" name="identifier" class="serviceIdentifier" />
 			<input type="hidden" name="mobile" class="mobile" /> 
-			<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
-				<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
+			<%	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
+				<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 			<%	} %>			
 			<alepo-core:div class="col-md-6 pb-2">
 				<alepo-core:div class="row"><label><alepo-core:message key="NAME"/></label></alepo-core:div>

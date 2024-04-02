@@ -48,9 +48,9 @@
 	int affIndex = 0;
 	 boolean isViewEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
 	 
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
 	{
-		affIndex = Integer.parseInt((session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) + ""));
+		affIndex = Integer.parseInt((sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) + ""));
 		if(AffiliatesLocalServiceUtil.getAffiliates((long) affIndex).getPartnerType() != 3 && isViewEnabled)
 		{    
 		    affIndex=0;

@@ -663,8 +663,8 @@
 
 <alepo-core:div class="container-fluid">
    <form id="alepo-postpayments-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-   <%if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
-		<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
+   <%if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
+		<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 	<%}%>
       <alepo-core:div class="row px-2 taglib-search-iterator">
       
@@ -690,7 +690,7 @@
             	<select id="transactionType" name="<portlet:namespace/>transactionType" onchange="checkTransactionType(); transactionTypeChange();" class="required">
 					<option value="">---Select---</option>
 					<option value="Credit">Credit</option>
-					<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)  { %>
+					<%	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)  { %>
 					<option value="Debit">Debit</option>
 					<%}%>
 				</select>

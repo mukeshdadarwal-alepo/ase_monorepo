@@ -252,7 +252,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                 <td width="15%">
                                 </td>
                                 <td width="15%">
-                                <%if((session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") || isSupervisorRoleAssigned) { 
+                                <%if((sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") || isSupervisorRoleAssigned) { 
                                     if(serviceOptionConf.getSetupFees()>0 && "1".equals(serviceOptionConf.getSetupFeeInstalmentPeriod())){ %>
                                         <input type="text" placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionConf.getServiceOptionName()%>_SetupFeeWaiverAmount" 
                                             name="<%=serviceOptionConf.getServiceOptionName()%>_SetupFeeWaiverAmount" class="SetupFeeWaiverAmount number form-control" style="width: 80px;" />
@@ -260,7 +260,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                 }%>
                                 </td>
                                 <td width="10%">
-                                    <%if((session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") || isSupervisorRoleAssigned) { 
+                                    <%if((sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") || isSupervisorRoleAssigned) { 
                                     if(serviceOptionConf.getServiceOptionDeposit()>0){ %>
                                     <input type="text" placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" 
                                             id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount" style="width: 80px"

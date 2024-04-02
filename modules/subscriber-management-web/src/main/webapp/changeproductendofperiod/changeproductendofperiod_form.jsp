@@ -1,13 +1,14 @@
 <%@ include file="../init.jsp" %>
 <%@page import="com.alepo.se.crm.billing.service.InstalmentChargeLocalServiceUtil"%>
+<%@page import="com.liferay.portal.kernel.util.DateUtil"%>
 
 <%
 	int SETUP_FEE_CHARGE_TYPE = 11;
 	final Log logger = LogFactoryUtil.getLog("changeproductendofperiod_form.jsp");
 
 	String affIndex = null;
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { 
-		affIndex = String.valueOf(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { 
+		affIndex = String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
 	} 
 
 	String userIndex=request.getParameter("userIndex").toString();

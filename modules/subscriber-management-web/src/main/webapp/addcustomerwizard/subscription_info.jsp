@@ -112,8 +112,8 @@ $("input[name=searchCouponCodes]").show();
 		<alepo-core:div class="col-md-12 pb-2">
 			<alepo-core:div class="row">
 				<div class="row px-4">
-					<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
-  							<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
+					<%	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { %>
+  							<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 					<%	} %>
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row">

@@ -26,8 +26,8 @@
 	context.setValue("switchType","now" );
 	context.setValue("isAdmin","1" );
 	String affIndex = null;
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { 
-	    affIndex = String.valueOf(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) { 
+	    affIndex = String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
 	    context.setValue("affiliateIndex",affIndex+",0" );
 	} 
 	DelegateResponse delegateResponse = DelegateHandler.getInstance()
@@ -132,7 +132,7 @@ session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
 			</alepo-core:div>
 			<alepo-core:div class="row">
 				<input type="hidden" name="subscriberIndex" value="<%=subscriberIndex %>"/>
-				<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+				<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
 			</alepo-core:div>
 		</alepo-core:div>
 		

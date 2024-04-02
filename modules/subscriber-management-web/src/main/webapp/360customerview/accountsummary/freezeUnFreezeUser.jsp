@@ -20,7 +20,7 @@
 	FreezeRequests freezeRequests = null;
     FreezeAccountPolicy freezeAccountPolicy = null;
     Subscriber subscriber = null;
-    String loggedInUserId = (String) session.getAttribute("loggedInUser");
+    String loggedInUserId = (String) sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
 	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("Constants","admin.conf");
 
     subscriber = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(subscriberIndex));

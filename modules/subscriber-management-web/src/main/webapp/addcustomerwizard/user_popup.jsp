@@ -18,8 +18,8 @@
 	Long affIndex = 0L;
 	boolean isExternalAffiliate = false;
 	boolean isViewEnabled = GetterUtil.getBoolean(ConfUtil.getInstance().getKeyValue("ViewAllSubscriber", "ViewAllSubscriber", "Message.properties"));
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null){
-		affIndex = (Long) session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null){
+		affIndex = (Long) sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
 	    isExternalAffiliate =AffiliatesLocalServiceUtil.getAffiliates((long) affIndex).getPartnerType() == 3 ? true:false;
 	    if(isViewEnabled && !isExternalAffiliate) {
     	    affIndex = 0L;

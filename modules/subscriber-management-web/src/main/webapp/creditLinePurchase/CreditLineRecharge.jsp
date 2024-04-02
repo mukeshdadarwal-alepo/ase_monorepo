@@ -58,7 +58,7 @@
 <div class="card">
 <form id="alepo-physicalvoucherrefill-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
 	<c:if test="${noOfOffers > 0}">
-		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
 		<input type="hidden" id="identifier" name="" value=""/>
 		<div class="taglib-search-iterator row px-4">
 			<alepo-core:div valign="top" class="col-md-6 pb-2">
