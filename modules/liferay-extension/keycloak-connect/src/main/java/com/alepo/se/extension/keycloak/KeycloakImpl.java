@@ -263,8 +263,9 @@ public class KeycloakImpl implements KeycloakService
                     keycloakUserResource.update(user);
                     //
                     updateKeycloakUserRole(userObj, keycloakUserResource);
-                    if(userObj.getPasswordUnencrypted()!=null) {
-                    	changePassword(userObj, userObj.getPasswordUnencrypted(), false);
+                    if (userObj.getPasswordUnencrypted() != null)
+                    {
+                        changePassword(userObj, userObj.getPasswordUnencrypted(), false);
                     }
                 }
                 else
@@ -364,11 +365,11 @@ public class KeycloakImpl implements KeycloakService
                 user.setFirstName(userObj.getFirstName());
                 user.setLastName(userObj.getLastName());
                 user.setEmail(userObj.getEmailAddress());
-                Map<String, Object> attributes = new HashMap<String, Object>();
-                // TODO: CRM Implementation
-                // attributes.put("affiliateId",
-                // asList(getAffiliateName(extendedUser.getAffiliateIndex())));
-                // user.setAttributes(attributes);
+                Map<String, List<String>> attributes = new HashMap<String, List<String>>();
+                attributes.put("affiliateId",
+                        extendedUser != null ? Arrays.asList(getAffiliateName(extendedUser.getAffiliateIndex())) : Arrays.asList("0"));
+                attributes.put("liferayUserId", Arrays.asList(String.valueOf(userObj.getUserId())));
+                user.setAttributes(attributes);
                 user.setEnabled(true);
                 Response result = getKeycloak().realm(getClientRealm()).users().create(user);
                 if (result.getStatus() != 201)
@@ -521,10 +522,8 @@ public class KeycloakImpl implements KeycloakService
     @Override
     public String getUserName(String tokenString) throws VerificationException
     {
-        // AccessToken tokenParsed = RSATokenVerifier.verifyToken(tokenString,
-        // deployment.getRealmKey(), deployment.getRealmInfoUrl(), false, false);
-        // return tokenParsed.getPreferredUsername();
-        return null;
+        AccessToken tokenParsed = RSATokenVerifier.verifyToken(tokenString, realmPublicKey, realmUrl, false, false);
+        return tokenParsed.getPreferredUsername();
     }
 
 
@@ -571,7 +570,6 @@ public class KeycloakImpl implements KeycloakService
             String post_body = "grant_type=password&client_id=" + clientId + "&client_secret=" + clientSecret + "&username=" + username + "&password="
                     + password;
             java.net.http.HttpClient client = java.net.http.HttpClient.newBuilder().version(java.net.http.HttpClient.Version.HTTP_1_1).build();
-            //
             HttpRequest request1 = HttpRequest.newBuilder(new URI(tokenURL)).version(java.net.http.HttpClient.Version.HTTP_1_1)
                     .header("Content-Type", "application/x-www-form-urlencoded").POST(HttpRequest.BodyPublishers.ofString(post_body)).build();
             java.net.http.HttpResponse<String> response = client.send(request1, BodyHandlers.ofString());
@@ -643,7 +641,7 @@ public class KeycloakImpl implements KeycloakService
         }
         catch (Exception e)
         {
-            _log.error("Error occurred: "+e.getMessage());
+            _log.error("Error occurred: " + e.getMessage());
         }
         return null;
     }
