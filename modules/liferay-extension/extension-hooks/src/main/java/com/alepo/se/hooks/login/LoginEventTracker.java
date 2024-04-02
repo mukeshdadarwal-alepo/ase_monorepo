@@ -107,10 +107,8 @@ public class LoginEventTracker implements LifecycleAction
             }
             if (user != null)
             {
-                CustomSession sessionInstance = SessionManager.getInstance().createSession();
+                CustomSession sessionInstance = SessionManager.getInstance().createSession(user.getScreenName());
                 session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERID, String.valueOf(user.getUserId()));
-                session.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERID, String.valueOf(user.getUserId()));
-                sessionInstance.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERID, String.valueOf(user.getUserId()));
                 sessionInstance.setAttribute(RoleBasedAccessConstants.LOGGEDINUSERID, String.valueOf(user.getUserId()));
                 if (RoleBasedAccessUtility.getInstance().hasRole("Administrator", user.getUserId()))
                 {

@@ -79,7 +79,7 @@ public class LogoutEventTracker implements LifecycleAction
                 loginTracker.setComments(headerMap.toString());
                 _log.debug("User Info to log in LoginEventTracker:" + loginTracker);
                 LoginTrackerLocalServiceUtil.addLoginTracker(loginTracker);
-                SessionManager.getInstance().getSession().clear();
+                SessionManager.getInstance().clear();
             }
             else
             {
