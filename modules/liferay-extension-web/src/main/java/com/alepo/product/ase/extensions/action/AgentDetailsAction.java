@@ -58,6 +58,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import com.liferay.portal.kernel.util.StringUtil;
 import com.liferay.portal.kernel.util.Validator;
 import com.liferay.portal.kernel.util.WebKeys;
+import com.liferay.portal.kernel.workflow.WorkflowConstants;
 import com.liferay.portlet.admin.util.AdminUtil;
 import com.liferay.users.admin.kernel.util.UsersAdminUtil;
 
@@ -79,7 +80,7 @@ import javax.servlet.http.HttpSession;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
+
 /**
  * The class AgentDetailsAction allows the system administrators and agents to perform
  * action (add, update, delete) on system users.
@@ -633,7 +634,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
         {
             userLockoutFlag = ParamUtil.getBoolean(actionRequest, "userLockout");
         }
-        int status = userActiveFlag ? 0 : 5;
+        int status = userActiveFlag ? WorkflowConstants.STATUS_APPROVED : WorkflowConstants.STATUS_INACTIVE;
         user.setStatus(status);
         UserLocalServiceUtil.updateStatus(user.getUserId(), status, serviceContext);
         UserLocalServiceUtil.updateLockout(user, userLockoutFlag);
