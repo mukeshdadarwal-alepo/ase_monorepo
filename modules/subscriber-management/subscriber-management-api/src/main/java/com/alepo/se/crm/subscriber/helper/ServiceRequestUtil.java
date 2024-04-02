@@ -54,7 +54,6 @@ import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class ServiceRequestUtil provides methods for parsing service response from the
  * server.

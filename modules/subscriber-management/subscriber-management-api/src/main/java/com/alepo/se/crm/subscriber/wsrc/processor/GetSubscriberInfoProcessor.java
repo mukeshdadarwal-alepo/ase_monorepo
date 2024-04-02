@@ -49,7 +49,6 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-// TODO: Auto-generated Javadoc
 /**
  * The class GetSubscriberInfoProcessor extends a request processor class which fetches
  * the subscriber information.
