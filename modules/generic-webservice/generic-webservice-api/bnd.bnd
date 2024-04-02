@@ -11,4 +11,5 @@ Export-Package:\
 	com.alepo.product.ase.generic,\
 	com.alepo.product.ase.util
 -check: EXPORTS
+DynamicImport-Package: *
 -includeresource: META-INF/service.xml=../generic-webservice-service/service.xml
