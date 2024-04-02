@@ -9,9 +9,9 @@
 	availableInventoriesUrl.setParameter("mvcPath", "/inventoryrepository/inventoryrepository_form.jsp");
 	availableInventoriesUrl.setParameter("CMD", "getInventoryByQuantity");
 	String origAffiliateName = "";
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
     {
-    	Long affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+    	Long affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
         origAffiliateName = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex).getAffiliateName();
     }
 	else

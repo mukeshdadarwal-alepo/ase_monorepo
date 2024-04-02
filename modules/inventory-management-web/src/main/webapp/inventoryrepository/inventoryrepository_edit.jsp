@@ -1,5 +1,6 @@
 <%@ include file="../init.jsp"%>
 <%@page import="java.text.*" %>
+<%@page import="com.liferay.portal.kernel.util.DateUtil"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil" %>
 <script type="text/javascript" src="<%=ctxPath%>/js/inventoryrepository.js?t=<%=new Date()%>"></script>
 

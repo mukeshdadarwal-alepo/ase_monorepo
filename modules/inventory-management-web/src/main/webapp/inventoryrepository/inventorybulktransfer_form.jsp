@@ -29,7 +29,7 @@
 		
 	String  serviceProviderName=PropsUtil.get("ServiceProviderName");
 	if(RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){
-	    serviceProviderName=String.valueOf(session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER));
+	    serviceProviderName=String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER));
 	}
 	
 	request.setAttribute("issuedBy",serviceProviderName);
@@ -40,11 +40,11 @@
 	List<TaxTypes> taxTypesList = TaxTypesLocalServiceUtil.getTaxTypeses(0,TaxTypesLocalServiceUtil.getTaxTypesesCount());
 	
 	try{
-	    if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null) {
+	    if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null) {
 			affiliateIndex = AffiliatesLocalServiceUtil.getAffiliates(serviceProviderName).getAffiliateIndex();
 		}
 		else{
-		    affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);						
+		    affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);						
 		}
 		
 		stockTransferPolicy = StockTransferPolicyLocalServiceUtil.getStockTransferPolicyWithAffiliateIndex(affiliateIndex);

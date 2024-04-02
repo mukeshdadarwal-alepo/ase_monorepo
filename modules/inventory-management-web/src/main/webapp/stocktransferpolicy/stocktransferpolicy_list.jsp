@@ -3,7 +3,7 @@
 <%
 	StringBuilder pushVariables = new StringBuilder("appFilter=");
 
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null)
     {
 	    pushVariables.append(",table.STOCKTRANSFERPOLICY.AFFILIATEINDEX:0,table.STOCKTRANSFERPOLICY.AFFILIATEINDEX:-1:or");
 	}

@@ -44,15 +44,15 @@
 	boolean allowoutsideHierarchy=true;
     try{
 	
-	    if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null) {			
+	    if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) == null) {			
 	        affiliateIndex = AffiliatesLocalServiceUtil.getAffiliates(serviceProviderName).getAffiliateIndex();
 	        stockTransferPolicy = StockTransferPolicyLocalServiceUtil.getStockTransferPolicyWithAffiliateIndex(affiliateIndex);
 	        inventoryTypeWiseCostMap =StockTransferPolicyDetailLocalServiceUtil.getInventoryTypeWiseCostForAffiliate(affiliateIndex,stockTransferPolicy.getPolicyIndex(),deleteItem);
 		}else{
-		    affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);			
+		    affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);			
 		    stockTransferPolicy = StockTransferPolicyLocalServiceUtil.getStockTransferPolicyWithAffiliateIndex(affiliateIndex);
-			allowExternalToInternalTransfers = StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers((Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
-			allowTransfersUpwardsInHierarchy = StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy((Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+			allowExternalToInternalTransfers = StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers((Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+			allowTransfersUpwardsInHierarchy = StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy((Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
 			affIndex = affiliateIndex; 
 			allowoutsideHierarchy = stockTransferPolicy.isAllowOutsideHierarchy();			
 			inventoryTypeWiseCostMap =StockTransferPolicyDetailLocalServiceUtil.getInventoryTypeWiseCostForAffiliate(affiliateIndex,stockTransferPolicy.getPolicyIndex(),deleteItem);
@@ -64,7 +64,7 @@
     }    
 	
 	if(RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){
-	    serviceProviderName=String.valueOf(session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER));
+	    serviceProviderName=String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER));
 	}
 	request.setAttribute("partnerTypeSet", partnerTypeSet);
 	request.setAttribute("affiliateMap",affiliateMap);

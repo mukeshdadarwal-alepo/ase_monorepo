@@ -49,6 +49,7 @@
 <%@page import="com.alepo.se.crm.pc.service.*"%>
 <%@page import="com.alepo.se.crm.subscriber.service.*"%>
 <%@page import="com.alepo.se.crm.subscriber.model.*"%>
+<%@page import="com.alepo.se.administrator.utils.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 
 <%
@@ -77,4 +78,6 @@
 	if (renderRequest != null) {
 		plns = renderResponse.getNamespace();
 	}
+	
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
 %>
