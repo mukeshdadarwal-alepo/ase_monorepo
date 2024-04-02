@@ -223,10 +223,10 @@ $(document).ready(function() {
 	<searchColumnValues columnName="table.a.EventType">
 			<%=SearchCriteriasHelper.getCriteriaByMap(eventTypes, true) %>
 	</searchColumnValues>
-	<fnrender columnIndex="3">
+	<fnrender columnIndex="4">
 		return toDateTimeFormat(row['StartTime']);
 	</fnrender>
-	<fnrender columnIndex="4">
+	<fnrender columnIndex="5">
 		return toDateTimeFormat(row['EndTime']);
 	</fnrender>
 
