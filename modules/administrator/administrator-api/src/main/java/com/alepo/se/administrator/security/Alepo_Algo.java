@@ -127,7 +127,6 @@ public class Alepo_Algo extends EncoderAlgo
      */
     public String getEncryptionType()
     {
-        // TODO Auto-generated method stub
         return null;
     }
 }

@@ -116,7 +116,6 @@ public class SHA_Algo extends EncoderAlgo
      */
     public String encrypt(String plainText) throws Exception
     {
-        // TODO Auto-generated method stub
         return null;
     }
 
@@ -129,7 +128,6 @@ public class SHA_Algo extends EncoderAlgo
     @Override
     public boolean matches(String enteredPassword, String encryptedPassword) throws Exception
     {
-        // TODO Auto-generated method stub
         return false;
     }
 }
