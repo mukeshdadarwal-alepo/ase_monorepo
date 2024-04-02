@@ -45,7 +45,6 @@ public class ExternalRestCallProcessor extends RequestProcessorAbstract
     {
         super(configurationParam, false);
         setProcessorInstanceValues(configurationParam);
-        // TODO Auto-generated constructor stub
     }
 
 
