@@ -14,21 +14,17 @@ import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.language.LanguageUtil;
 import com.liferay.portal.kernel.upload.UploadPortletRequest;
 import com.liferay.portal.kernel.util.FileUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
-import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.File;
 import java.io.IOException;
-import java.lang.reflect.Method;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -37,8 +33,6 @@ import javax.portlet.PortletException;
 import javax.portlet.ResourceRequest;
 import javax.portlet.ResourceResponse;
 import javax.xml.bind.DatatypeConverter;
-
-import org.apache.commons.lang.StringUtils;
 
 
 public class UserDocumentsAction extends GenericCRUDPortlet
@@ -55,80 +49,39 @@ public class UserDocumentsAction extends GenericCRUDPortlet
             {
                 return new ActionResponseClass(9999, "Missing Parameter [subscriberIndex]", null);
             }
-            UserDocuments entityImplObj;
-            processUniqueCheck(req, entity);
-            try 
-            {	
-            	entityImplObj = (UserDocuments) UIHelper.getObject(req, UIHelper.returnEntityIMPL(entity));               
-                ctx.setOperationCode("documentUpload");
-                ctx.getKeyparamMap().putAll(CommonUtils.convertStringArrayTOString(req.getParameterMap()));
-                UploadPortletRequest uploadRequest = PortalUtil.getUploadPortletRequest(req);
-                File source = uploadRequest.getFile("dataFile");
-                if (source != null)
-                {
-                	if (entityImplObj.getDescription().split(",").length > 0 && entityImplObj.getDocument().split(",").length > 0 && entityImplObj.getDocumentType().split(",").length > 0 && entityImplObj.getVerificationStatus().split(",").length > 0)
-                    {
-                    	String desc = entityImplObj.getDescription().toString();
-    	                String[] descList = desc.split(",");
-    	                String descriptionName = descList[0];
-    	                
-    	                String document = entityImplObj.getDocument().toString();
-    	                String[] documentList = document.split(",");
-    	                String documentName = documentList[0];
-    	                
-    	                String documentType = entityImplObj.getDocumentType().toString();
-    					String[] documentTypeList = documentType.split(",");
-    	                String documentTypeName = documentTypeList[0];
-    	                
-    	                String verificationStatus = entityImplObj.getVerificationStatus().toString();
-    					String[] verificationStatusList = verificationStatus.split(",");
-    	                String verificationStatusName = verificationStatusList[0];
-                    
-	                    long allowedFileContentLength = GetterUtil.getLong(userDocumentsConfig.get("allowedFileContentLength"), 0);
-	                    long contentLength = source.length();
-	                    if (allowedFileContentLength != -1 && allowedFileContentLength < contentLength)
-	                    {
-	                        DelegateResponse fileResponse = new DelegateResponse();
-	                        fileResponse.setStatusKey("documentUpload", SubscriberManagementErrorKeys.KEY_FILE_SIZE_BIGGER_THAN_ALLOWED,
-	                                String.valueOf(allowedFileContentLength), String.valueOf(contentLength));
-	                        return new ActionResponseClass(fileResponse.getStatusCode(), fileResponse.getStatusMessage(), ctx.getValue("newObject"));
-	                    }
-	                    String subscriberId = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex).getSubscriberId();
-	                    String filePath = userDocumentsConfig.get("fileUploadPath").toString() + File.separator + subscriberId;
-	                    String fileName = uploadRequest.getFileName("dataFile");
-	                    String contentType = uploadRequest.getContentType("dataFile");
-	                    filePath += File.separator + fileName;
-	                    FileUtil.copyFile(source.getAbsolutePath(), filePath);
-	                    ctx.setValue("filePath", filePath);
-	                    ctx.setValue("Filename", fileName);
-	                    ctx.setValue("ContentType", contentType);
-	                    ctx.setValue("ContentLength", source.length()); 
-	                    ctx.setValue("description", descriptionName);
-	                    ctx.setValue("document", documentName);
-	                    ctx.setValue("documentType", documentTypeName);
-	                    ctx.setValue("verificationStatus", verificationStatusName);
-    	                
-                    }
-                    if (ParamUtil.get(req, "generatePrimaryKey", false))
-                    {
-                        logger.debug("generatePrimaryKey is set to true using counterLocalService");
-                        Map<String, Method> methods = AjaxHelper.getSetterMethods(entity);
-                        Method pkMethod = methods.get(StringPoolExt.PRIMARYKEY);
-                        pkMethod.invoke(entityImplObj, CounterLocalServiceUtil.increment(entity.getName()));
-                    }                            
-                } 
-            }
-            catch (Exception exception)
+            ctx.setOperationCode("documentUpload");
+            ctx.getKeyparamMap().putAll(CommonUtils.convertStringArrayTOString(req.getParameterMap()));
+            UploadPortletRequest uploadRequest = PortalUtil.getUploadPortletRequest(req);
+            File source = uploadRequest.getFile("dataFile");
+            if (source != null)
             {
-                throw new AlepoCustomException("CREATE_" + entity.getSimpleName(), AdminErrorCodes.KEY_UNKNOWN_ERROR, exception);
-            }           
+                long allowedFileContentLength = GetterUtil.getLong(userDocumentsConfig.get("allowedFileContentLength"), 0);
+                long contentLength = source.length();
+                if (allowedFileContentLength != -1 && allowedFileContentLength < contentLength)
+                {
+                    DelegateResponse fileResponse = new DelegateResponse();
+                    fileResponse.setStatusKey("documentUpload", SubscriberManagementErrorKeys.KEY_FILE_SIZE_BIGGER_THAN_ALLOWED,
+                            String.valueOf(allowedFileContentLength), String.valueOf(contentLength));
+                    return new ActionResponseClass(fileResponse.getStatusCode(), fileResponse.getStatusMessage(), ctx.getValue("newObject"));
+                }
+                String subscriberId = SubscriberLocalServiceUtil.getSubscriber(subscriberIndex).getSubscriberId();
+                String filePath = userDocumentsConfig.get("fileUploadPath").toString() + File.separator + subscriberId;
+                String fileName = uploadRequest.getFileName("dataFile");
+                String contentType = uploadRequest.getContentType("dataFile");
+                filePath += File.separator + fileName;
+                FileUtil.copyFile(source.getAbsolutePath(), filePath);
+                ctx.setValue("filePath", filePath);
+                ctx.setValue("Filename", fileName);
+                ctx.setValue("ContentType", contentType);
+                ctx.setValue("ContentLength", source.length());
+            }
+            DelegateResponse response = DelegateHandler.getInstance().process(ctx, "documentUpload");
+            return new ActionResponseClass(response.getStatusCode(), response.getStatusMessage(), ctx.getValue("newObject"));
         }
         catch (Exception ex)
         {
             throw new AlepoCustomException(SubscriberManagementErrorKeys.KEY_FAILED);
         }
-        DelegateResponse response = DelegateHandler.getInstance().process(ctx, "documentUpload");
-        return new ActionResponseClass(response.getStatusCode(), response.getStatusMessage(), ctx.getValue("newObject"));     
     }
 
 

@@ -197,7 +197,7 @@
     <portlet>
         <portlet-name>userdocuments</portlet-name>
         <display-name>User Documents</display-name>
-        <portlet-class>com.alepo.se.crm.subscriber.web.UserDocumentsAction</portlet-class>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
