@@ -26,7 +26,6 @@ public class ImportEntityProcessor extends GenericEntityRequest {
 
 	public ImportEntityProcessor(String configurationParam) throws AlepoCustomException {
 		super(configurationParam);
-		// TODO Auto-generated constructor stub
 	}
 
 	@Override
@@ -71,10 +70,8 @@ public class ImportEntityProcessor extends GenericEntityRequest {
 					delegateResponse = importData(object, new ArrayList<ManyToMany>(), indexMapperFactory);
 				}
 			} catch (AlepoCustomException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			} catch (ClassNotFoundException e) {
-				// TODO Auto-generated catch block
 				e.printStackTrace();
 			}
 			return delegateResponse;

@@ -262,7 +262,6 @@ public class ExportEntityProcessor extends GenericEntityRequest
         String indexToMap = fkMapping.getString(MAPS_TO.toString());
         String type = fkMapping.getString(NUMTYPE.toString());
         String keyType = fkMapping.getString(PRIMARY_KEY_TYPE.toString());
-        // TODO Auto-generated method stub
         if (!StringUtils.isEmpty(keyIndex) && !StringUtils.isEmpty(value) && !StringUtils.isEmpty(indexToMap))
         {
             List<Object> list = new ArrayList<Object>();
@@ -542,27 +541,22 @@ public class ExportEntityProcessor extends GenericEntityRequest
         }
         catch (NoSuchMethodException e)
         {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         catch (SecurityException e)
         {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         catch (IllegalAccessException e)
         {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         catch (IllegalArgumentException e)
         {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         catch (InvocationTargetException e)
         {
-            // TODO Auto-generated catch block
             e.printStackTrace();
         }
         if (entity.equals("ServiceOptions"))
