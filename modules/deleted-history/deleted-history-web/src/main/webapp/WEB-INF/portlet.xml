@@ -48,7 +48,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/pcrfUserBankLogHistory/pcrfUserBankLogHistory_view.jsp</value>
+            <value>/pcrfUserBankLogHistory/pcrfUserBankLogHistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
