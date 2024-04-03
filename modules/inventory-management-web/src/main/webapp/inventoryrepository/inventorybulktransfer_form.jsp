@@ -95,7 +95,7 @@
 	    			}
 	    			msgString+='</span>';
 	    			
-	                parent.window.jQuery(".alepo-list-header").before(msgString);
+	                parent.showSuccessAlert('#oTableInventory-list', msgString);
 					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
 					parent.window.jQuery(".response").fadeOut(10000);
@@ -106,7 +106,7 @@
 	    				msgString+='&nbsp;&nbsp(<a href="#" onclick="return openTransferNotePopUp(\''+data.additional.pdfFile+'\')">Download Stock Transfer Note</a>)';
 	    			}
 	    			msgString+='</span>';
-	                parent.window.jQuery(".alepo-list-header").before(msgString);
+	                parent.showSuccessAlert('#oTableInventory-list', msgString);
 					parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 					$('.cancel').click();
 					parent.window.jQuery(".response").fadeOut(10000);
@@ -117,7 +117,7 @@
 			{
 				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
 				msgString+='</span>';
-				parent.window.jQuery(".alepo-list-header").before(msgString);
+				parent.showErrorAlert(('#oTableInventory-list', msgString);
 				parent.window['<%=inventoryRepositoryTableIdentifier%>'].draw(true);
 				$('.cancel').click();
 				parent.window.jQuery(".response").fadeOut(10000);
