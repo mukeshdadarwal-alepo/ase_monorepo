@@ -51,18 +51,18 @@
 		if(UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "Ticket Owner", user.getUserId(), true)) {
 	    	resourceURL.setParameter("appFilter", "table.ASSIGNEDUSER.SCREENNAME:" + user.getScreenName());
 		}	
-		else if(!(session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) + "").equals("admin") && !UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "Ticket Admin", user.getUserId(), true)){
+		else if(!(sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) + "").equals("admin") && !UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "Ticket Admin", user.getUserId(), true)){
 			long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
 			String values="";
 			if(loggedInAffiliateIndex > 0) {
-		   		values = "table.TROUBLETICKETS.CREATEDBY:" + session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) + ",table.TROUBLETICKETS.ASSIGNEDAFFILIATEINDEX:"+loggedInAffiliateIndex +":or";
+		   		values = "table.TROUBLETICKETS.CREATEDBY:" + sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) + ",table.TROUBLETICKETS.ASSIGNEDAFFILIATEINDEX:"+loggedInAffiliateIndex +":or";
 			}
 			else {
-				values = "table.TROUBLETICKETS.ticketowner:" + session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX)  +"," + "table.TROUBLETICKETS.CREATEDBY:" + session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) +":or";
+				values = "table.TROUBLETICKETS.ticketowner:" + sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX)  +"," + "table.TROUBLETICKETS.CREATEDBY:" + sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) +":or";
 			}  
 			resourceURL.setParameter("appFilter", values);
 		}
-		else if((session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") && request.getParameter("fromAffiliate360")!=null && Boolean.parseBoolean(request.getParameter("fromAffiliate360"))) {
+		else if((sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") && request.getParameter("fromAffiliate360")!=null && Boolean.parseBoolean(request.getParameter("fromAffiliate360"))) {
 			String values = "table.AFFILIATES.AFFILIATENAME:" +request.getParameter("affiliateName") +"," + "table.ASSGINEDAFFILIATES.AFFILIATENAME:" + request.getParameter("affiliateName")  +":or";
 			resourceURL.setParameter("appFilter", values);
 		}

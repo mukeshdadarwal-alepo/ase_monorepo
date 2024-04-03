@@ -7,9 +7,9 @@
 	Long affiliateIndex = 0L;
 	int partnerType =1; // by deafult partnerType is
 	String queryId="customerTroubleTicket.query";
-	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
 	{
-		affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+		affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
 		Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);
 		affiliateName = affiliate.getAffiliateName();
 		partnerType = affiliate.getPartnerType();
