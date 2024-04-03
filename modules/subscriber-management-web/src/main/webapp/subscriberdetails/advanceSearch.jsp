@@ -45,8 +45,8 @@
 	affListURL.setParameter("mvcPath", "/subscriberdetails/affiliates_popup.jsp");
 	affListURL.setParameter("CMD", "affiliateList");	
 	affListURL.setWindowState(LiferayWindowState.POP_UP);
-	affListURL.setParameter("affiliateELE", "#searchCustomerDetails #checkAffiliateIndexValue");
-	affListURL.setParameter("affiliateELEdisplay", "#searchCustomerDetails #checkAffiliateIndexName");
+	affListURL.setParameter("affiliateELE", "#checkAffiliateIndexValue");
+	affListURL.setParameter("affiliateELEdisplay", "#checkAffiliateIndexName");
 %>
 
 <script type="text/javascript">
@@ -390,7 +390,7 @@
 											<input id="checkAffiliateIndexValue" class="search" type="hidden"  name="table.userDetails.affiliateIndex" searchCondition="checkAffiliateIndex"/>
 											<input id="checkAffiliateIndexName" class="search" type="text" style="width: 110px;" />
 											<button  id="affiliate-assign-search" type="button" name="search" class="btn btn-outline-primary"
-                  onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=affListURL%>',800,600,'listsPopup');"><i class="fa-solid fa-magnifying-glass"></i></button>
+                  onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=affListURL%>',800,600,'affiliatesPopup');"><i class="fa-solid fa-magnifying-glass"></i></button>
 											
 										</alepo-core:div>
 									</alepo-core:div>
