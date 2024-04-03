@@ -24,16 +24,16 @@
     
     String serviceOptionElementName = request.getParameter("serviceOptionElementName");
     
-    logger.debug("loginuserid : "+session.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
+    logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
     
     String parameter=request.getParameter("parameter");   
     logger.debug("parameter : "+parameter); 
     
     String serviceOptionIndex = request.getParameter("serviceOptionIndex"); 
     String affiliateName = "";
-    if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+    if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
     {
-    	Long affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+    	Long affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
         affiliateName = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex).getAffiliateName();
         logger.info("affiliateName : "+affiliateName);
     }

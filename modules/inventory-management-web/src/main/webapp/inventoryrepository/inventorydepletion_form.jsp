@@ -24,9 +24,9 @@
 	    }
 	}
 	Long affiliateIndex = 0l;
-	 if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+	 if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
     {
-    	affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+    	affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
     }
 	int index = 0;
 	request.setAttribute("inventoryDepletionThreshold", inventoryDepletionThreshold);

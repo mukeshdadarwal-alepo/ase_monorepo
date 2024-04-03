@@ -90,14 +90,14 @@ long timeStamp=new Date().getTime();
 	}
 	
     String affiliateName = "";
-    if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
+    if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null)
     {
-    	Long affiliateIndex = (Long)session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
+    	Long affiliateIndex = (Long)sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX);
         affiliateName = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex).getAffiliateName();
     }
     Map<String,String> states =  ConfUtil.getConfiguration("admin", "", "InventoryStatus");
     boolean showHistoryLink=false;
-	if ((session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") || UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "Co-Admin", user.getUserId(), true) || isShowable("showHistoryLink"))  
+	if ((sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") || UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "Co-Admin", user.getUserId(), true) || isShowable("showHistoryLink"))  
     {
         showHistoryLink=true;
     }
@@ -415,7 +415,7 @@ $(document).ready(function() {
 			queryID = "inventoryrepository.list";
 		}
 		data['queryId']=queryID;
-		<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) {	%>
+		<%	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) {	%>
 			data['appFilter']="table.inventoryrepository.location:"+ "<%=affiliateName%>";
 	<%	}	%>
 	}
@@ -586,7 +586,7 @@ $(document).ready(function() {
 		style="display: none;"
 		onClick="javascript:transferInventory('<%= editURL %>','<%=plns%>');" />
 			
-			<%if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null && RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
+			<%if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null && RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
 			<input id="Inventory_depletion" type="Button" class="btn btn-primary float-right" value="<liferay-ui:message key="Inventory_depletion"/>" onClick="modalPopup('<liferay-ui:message key="Inventory_depletion" />','<%=depletion%>','800','400');"/>
 	
 			<%}%>
