@@ -9,9 +9,9 @@
     cashRegister = CashRegisterLocalServiceUtil.getCashRegister(cashRegisterIndex);
     request.setAttribute("actionURL", actionURL);
     request.setAttribute("cashRegister", cashRegister);
-    String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
+    String loggedUser = (String) sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
     RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
-    String affiliateIndex=String.valueOf(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+    String affiliateIndex=String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
     Map<String, String> adjustmentType = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "adjustmentType");  	
     
 %>

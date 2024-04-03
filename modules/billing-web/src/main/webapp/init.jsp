@@ -51,6 +51,7 @@
 <%@page import="com.alepo.se.extension.model.*"%>
 <%@page import="com.liferay.portal.kernel.json.*"%>
 <%@page import="com.alepo.se.crm.subscriber.model.*"%>
+<%@page import="com.alepo.se.administrator.utils.*" %>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 
 <%
@@ -80,6 +81,5 @@
 		plns = renderResponse.getNamespace();
 	}
 	
-	request.getSession().setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX, LiferayExtensionHelper.getLoggedInAffiliateIndex());
-	request.getSession().setAttribute(RoleBasedAccessConstants.LOGGEDINUSER, LiferayExtensionHelper.getLoggedInUserScreenName());
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
 %>

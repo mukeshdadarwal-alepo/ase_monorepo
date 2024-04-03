@@ -22,7 +22,7 @@
 			request.setAttribute("withdrawURL", withdrawURL);
 			String addVisible="false";
 			RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
-			String affiliateIndex= String.valueOf(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
+			String affiliateIndex= String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX));
 			String pushVariables = "";
 			if (GetterUtil.getLong(affiliateIndex) > 0) {
 				pushVariables += "appFilter=table.CD.affiliateIndex:" + affiliateIndex;
