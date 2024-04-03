@@ -262,9 +262,9 @@
 
 <div id="accordion">
 	<form id="alepo-customerdetails-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
-	<%	if(session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) {	%>
-			<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=session.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
+		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
+	<%	if(sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX) != null) {	%>
+			<input type="hidden" id="affiliateIndex" name="affiliateIndex" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEINDEX)%>"/>
 	<%	} %>
 	<!--[if IE]>
 	<span ><a href="#" style="float:right"  onclick="window.history.back()"/><b>Back</b></a></span>

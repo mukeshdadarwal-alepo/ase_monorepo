@@ -54,6 +54,7 @@
 <%@page import="com.alepo.se.workflow.handler.*"%>
 <%@page import="com.alepo.se.crm.subscriber.activity.processor.voucher.*"%>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
+<%@page import="com.alepo.se.administrator.utils.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 <%@ include file="/js/portlet_js.jsp" %>
 
@@ -84,9 +85,5 @@
 		plns = renderResponse.getNamespace();
 	}
 	
-	if(LiferayExtensionHelper.getLoggedInAffiliateIndex() > 0)
-	{
-	    request.getSession().setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX, LiferayExtensionHelper.getLoggedInAffiliateIndex());
-	}
-	
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
 %>

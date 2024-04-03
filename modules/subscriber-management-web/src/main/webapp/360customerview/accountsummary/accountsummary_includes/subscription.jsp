@@ -1,5 +1,6 @@
 <%@include file="banktypes.js.jsp" %>
 <%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.liferay.portal.kernel.util.DateUtil"%>
 
 <script type="text/javascript">
 	jQuery(document).ready(function(){

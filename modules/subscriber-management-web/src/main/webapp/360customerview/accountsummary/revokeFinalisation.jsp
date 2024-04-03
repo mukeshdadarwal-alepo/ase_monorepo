@@ -1,4 +1,5 @@
 <%@include file="../../init.jsp"%>
+<%@page import="com.liferay.portal.kernel.util.DateUtil"%>
 	
 	<%
 		final Log logger = LogFactoryUtil.getLog("revokeFinalisation.jsp");

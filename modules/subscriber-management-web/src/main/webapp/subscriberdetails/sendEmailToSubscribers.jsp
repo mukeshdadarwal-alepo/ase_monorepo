@@ -49,9 +49,9 @@
 	}
 	
 	long loggedInUserIndex = 0;
-	if (null != session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX))
+	if (null != sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX))
     {
-	    loggedInUserIndex = GetterUtil.getLong(session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX)+"");
+	    loggedInUserIndex = GetterUtil.getLong(sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX)+"");
     }
 	
     String emailId = GetterUtil.getString(confMap.get("OtherSource"),"");

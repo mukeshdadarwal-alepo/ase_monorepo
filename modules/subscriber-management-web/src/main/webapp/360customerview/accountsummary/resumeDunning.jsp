@@ -39,7 +39,7 @@
             <form id="alepo-suspendandunsuspend-fm" name="<portlet:namespace/>fm"
                 action="<%=actionURL%>" method="POST">
                 <label id="displayError" generated="true" class="error manualCheck" />
-                <input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+                <input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
                 	<alepo-core:div class="row px-4">
                                 <alepo-core:div class="col-md-6 pb-2">
                                     <alepo-core:div class="row">

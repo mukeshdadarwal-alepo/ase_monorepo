@@ -20,7 +20,7 @@
 
 <div class="container-fluid">
    <form id="alepo-approveAccount-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-      <input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=session.getAttribute("loggedInUser")%>"/>
+      <input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
          <div class="row px-4">
             <div class="col-md-6 pb-2" id="comment">
                <div class="row"><liferay-ui:message key="CUSTOMER_ACCOUNT_APPROVE"/></div>
