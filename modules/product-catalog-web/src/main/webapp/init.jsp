@@ -85,4 +85,6 @@
 	if (renderRequest != null) {
 		plns = renderResponse.getNamespace();
 	}
+	
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
 %>
