@@ -85,8 +85,5 @@
 		plns = renderResponse.getNamespace();
 	}
 	
-	if(LiferayExtensionHelper.getLoggedInAffiliateIndex() > 0)
-	{
-	    request.getSession().setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX, LiferayExtensionHelper.getLoggedInAffiliateIndex());
-	}
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
 %>
