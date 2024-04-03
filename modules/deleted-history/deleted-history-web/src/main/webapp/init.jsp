@@ -38,6 +38,7 @@
 <%@page import="com.alepo.se.administrator.datatable.list.*"%>
 <%@page import="com.alepo.se.taglib.util.*"%>
 <%@page import="com.alepo.se.administrator.model.*"%>
+<%@page import="com.alepo.se.administrator.utils.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
 
 <%
@@ -66,4 +67,6 @@
 	if (renderRequest != null) {
 		plns = renderResponse.getNamespace();
 	}
+	
+	CustomSession sessionInstance = SessionManager.getInstance().getSession();
 %>
