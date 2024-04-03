@@ -54,7 +54,7 @@
 <div class="container-fluid">
 	<div id="customerservices" class="row px-0">
 		<%if(identifierMap.size()>0){ %>	
-		<div class="col-md-3 px-0">
+		<div class="col-md-2 px-0">
 			<div id="scroll-pane">
 			<div id="sidetreecontrol"></div>
 				<ul class="filetree" id="tree">
@@ -86,25 +86,12 @@
 				</div>
 		</div>
 		<%} %>
-		
-		<div class="col-md-9" >
+
+		<div class="col-md-10" >
 			<alepo-core:div class="container-fluid">
+			    <alepo-core:div id="subscriberdservice" class="col-md-12 pb-2" >
+                </alepo-core:div>
 				<alepo-core:div class="accordion" id="alepo-users-accordion">
-					<alepo-core:div class="card">
-						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
-								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
-									<liferay-ui:message key="SUBSCRIBER_SERVICE"/>
-								</a>
-						</alepo-core:div>
-						<alepo-core:div id="collapseOne" class="collapse show" data-parent="#alepo-users-accordion">
-							<alepo-core:div class="card-body">
-								<alepo-core:div class="row">
-									<alepo-core:div id="subscriberdservice" class="col-md-12 pb-2" >
-									</alepo-core:div>
-								</alepo-core:div>
-							</alepo-core:div>
-						</alepo-core:div>
-					</alepo-core:div>			
 					<alepo-core:div class="card" >
 						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" id="AVAILABLE_SERVICES">     
 								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseOne">
@@ -121,13 +108,31 @@
 							</alepo-core:div>
 						</alepo-core:div>
 					</alepo-core:div>
+
 					<alepo-core:div class="card" >
-						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="EXPIRED_SERVICES">     
-								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
+                        <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="SERVICE_ORDER">
+                                <a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
+                                    <liferay-ui:message key="SERVICE_ORDER"/>
+                                </a>
+                        </alepo-core:div>
+                        <alepo-core:div id="collapseTwo" class="collapse" data-parent="#alepo-users-accordion">
+                            <alepo-core:div class="card-body">
+                                <alepo-core:div class="row">
+                                    <alepo-core:div class="col-md-12 pb-2" >
+                                        <jsp:include page="/360customerview/serviceorders.jsp"></jsp:include>
+                                    </alepo-core:div>
+                                </alepo-core:div>
+                            </alepo-core:div>
+                        </alepo-core:div>
+                    </alepo-core:div>
+
+					<alepo-core:div class="card" >
+						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" id="EXPIRED_SERVICES">
+								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
 									<liferay-ui:message key="EXPIRED_SERVICES"/>
 								</a>
 						</alepo-core:div>
-						<alepo-core:div id="collapseTwo" class="collapse show" data-parent="#alepo-users-accordion">
+						<alepo-core:div id="collapseThree" class="collapse" data-parent="#alepo-users-accordion">
 							<alepo-core:div class="card-body">
 								<alepo-core:div class="row">
 									<alepo-core:div class="col-md-12 pb-2">
@@ -138,12 +143,12 @@
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="card" >
-						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" id="SUBSCRIBER_CANCELED_SERVICES">     
-								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
+						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseFour" aria-expanded="true" id="SUBSCRIBER_CANCELED_SERVICES">
+								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseFour">
 									<liferay-ui:message key="SUBSCRIBER_CANCELED_SERVICES" />
 								</a>
 						</alepo-core:div>
-						<alepo-core:div id="collapseThree" class="collapse show" data-parent="#alepo-users-accordion">
+						<alepo-core:div id="collapseFour" class="collapse" data-parent="#alepo-users-accordion">
 							<alepo-core:div class="card-body">
 								<alepo-core:div class="row">
 									<alepo-core:div class="col-md-12 pb-2">

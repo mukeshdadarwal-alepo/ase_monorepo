@@ -37,7 +37,7 @@
         <input type="hidden" name="subscriberId" value="<%=subscriberId%>" />
 <div id="Wrappertable-ServiceViewer">
 			<div id="ServiceViewer">
-				<div id="service-renderer">
+				<div id="service-renderer alptablewrapper">
 					<table class="taglib-search-iterator">
 						<tr class='header'>
 							<th></th>

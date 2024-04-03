@@ -36,7 +36,24 @@ font-weight: normal;
 	background-color: #efefef;   
 }
 </style>
-<% long currentTime = System.currentTimeMillis(); %>
+
+<%
+    long currentTime = System.currentTimeMillis();
+
+    String provisioninglogspName = "provisioninglogs_WAR_provisioning";
+    long provisioninglogsplidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, provisioninglogspName);
+    PortletURL provisioninglogsURL = PortletURLFactoryUtil.create(request, provisioninglogspName, provisioninglogsplidVal, PortletRequest.RENDER_PHASE);
+    provisioninglogsURL.setParameter("displayActive", "true");
+    provisioninglogsURL.setParameter("displayDeleted", "false");
+    provisioninglogsURL.setParameter("isFromCust360", "true");
+    provisioninglogsURL.setParameter("mvcPath", "/provisioninglogs/provisioninglogs_view.jsp");
+    provisioninglogsURL.setParameter("CMD", "view");
+    provisioninglogsURL.setParameter("recId", recId);
+    provisioninglogsURL.setParameter("userIndex", recId);
+    provisioninglogsURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
+    provisioninglogsURL.setParameter("userId", subscriber.getSubscriberId());
+
+ %>
 
 <!-- <alepo-core:div id="block6"  class="card customer360card offerreports">
 	
@@ -55,7 +72,7 @@ font-weight: normal;
 	<div class="alepo-card-header generic-text-color">
 		<h4>&nbsp;<liferay-ui:message key="PROVISIONING_STATUS"/></h4>
 		<div id="" class="onclick-Menu" >
-			<a href="javascript:;;" onClick="document.getElementById('tab-9').click()">Details</a>
+			<a href="<%=provisioninglogsURL%>" target="_blank">Details</a>
 		</div>	
 	</div>
 	<div class="alepo-card-body">
@@ -82,11 +99,11 @@ font-weight: normal;
 					<div class="col-lg-6 col-md-6 col-xs-6"><%=operationName %></div>
 						
 						<%if(errorCode==0 ){%>
-							<div class="tooltip"><img src="/o/wintersky-theme/images/messages/success.png"><span class="tooltiptext"><liferay-ui:message key="SUCCESS-PROVISIONING"/></span></div>
+							<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/success.png"><span class="tooltiptext"><liferay-ui:message key="SUCCESS-PROVISIONING"/></span></div>
 						<%}else if(errorCode == -1){%>	
-							<div class="tooltip"><img src="/o/wintersky-theme/images/messages/alert.png"><span class="tooltiptext"><liferay-ui:message key="IN_PROGRESS"/></span></div>
+							<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/alert.png"><span class="tooltiptext"><liferay-ui:message key="IN_PROGRESS"/></span></div>
 						<%}else{%>
-							<div class="tooltip"><img src="/o/wintersky-theme/images/messages/error.png"><span class="tooltiptext"><liferay-ui:message key="FAILED-PROVISIONING"/></span></div>
+							<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/error.png"><span class="tooltiptext"><liferay-ui:message key="FAILED-PROVISIONING"/></span></div>
 						<%} %>	    	
 					<%
 					}
