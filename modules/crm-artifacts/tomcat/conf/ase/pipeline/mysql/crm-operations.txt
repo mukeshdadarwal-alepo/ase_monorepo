@@ -962,7 +962,7 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.voucher.RefillHis
 
 
 [addTaxTypes][This operation is used to add TaxTypes]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"taxOneGlCode":"522","taxTwoGlCode":"523","taxThreeGlCode":"254","state":"8001"}
+JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"taxOneGlCode":"522","taxTwoGlCode":"523","taxThreeGlCode":"254"}
 JavaProcessor@|@com.alepo.se.crm.pc.processor.TaxTypeValidationProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.pc.model.TaxTypes","generatePrimaryKey":"true","command":"add","uniqueCheckColumns":"name"}
 JavaProcessor@|@com.alepo.se.crm.pc.processor.TaxTypesExtendedProcessor@|@
