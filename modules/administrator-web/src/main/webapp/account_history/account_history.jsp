@@ -38,11 +38,11 @@ function onSuccessExecute(data){
 		<input type="hidden" name="<portlet:namespace/>eventDate" value="<%=df.format(new Date()) %>" /><br/>
 		<% String userIndex= request.getParameter("userIndex");
 		if(userIndex==null)
-		userIndex=String.valueOf(session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX));
+		userIndex=String.valueOf(sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSERINDEX));
 		System.out.println("User Index in account history ="+userIndex);
 		%>
 		<input type="hidden" name="<portlet:namespace/>userIndex" value="<%=userIndex %>" /><br/>
-		<input type="hidden" name="<portlet:namespace/>operatorID" value="<%=session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) %>" /><br/>
+		<input type="hidden" name="<portlet:namespace/>operatorID" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER) %>" /><br/>
 		
 		<tr align="left">
 			<td valign="top">
