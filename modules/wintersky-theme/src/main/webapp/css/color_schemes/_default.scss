@@ -451,7 +451,7 @@ body {
 }
 
 #alepo-tabs .ui-tabs-nav .ui-tabs-tab .ui-tabs-anchor {
-    padding: 10px 20px !important;
+    padding: 10px 10px !important;
 }
 
 // Tabs related code ends here //
@@ -1291,7 +1291,7 @@ input.dateTime  {
 	outline: 0;
 }
 
-.alptablewrapper table tr th {
+.alptablewrapper table tr th , .alptablewrapper table tr th label {
     background-color: var(--alepo-btn-primary-background-color) !important;
     overflow-x: auto;
     color: var(--alepo-btn-primary-color) !important;
