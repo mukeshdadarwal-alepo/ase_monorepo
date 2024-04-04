@@ -176,12 +176,12 @@ function userFilter(formId, data)
 	</searchColumnValues>
 	
 	<fnrender columnIndex="<%=fnRender1Index%>">
-		return returnRenderURL(row['EventLogIndex'],row['UpdateSummary']) ;
+		return returnRenderURL(row['EVENTLOGINDEX'],row['UPDATESUMMARY']) ;
 	</fnrender>
 	<fnrender columnIndex="<%=fnRender2Index%>">
-		return '<div style="max-width:100px; word-wrap: break-word;">' + row['Comments'] + '</div>';
+		return '<div style="max-width:100px; word-wrap: break-word;">' + row['COMMENTS'] + '</div>';
 	</fnrender>
 	<fnrender columnIndex="<%=fnRender3Index%>">
-		return row['DisplayEventName'] + " [" + row['CommandName'] + "]";
+		return row['displayeventname'] + " [" + row['commandname'] + "]";
 	</fnrender>
 </alepo-datatable:datatable>
