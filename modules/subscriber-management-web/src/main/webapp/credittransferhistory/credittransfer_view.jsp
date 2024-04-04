@@ -2,7 +2,7 @@
 
 
 <%@ include file="../init.jsp"%>
-
+<%String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");%>
      <alepo-datatable:datatable tableIdentifier="oTableCreditTransferHistory"	
 	datatableColumns="
 		table.CreditTransferHistory.historyIndex,
