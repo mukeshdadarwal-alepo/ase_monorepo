@@ -8,7 +8,7 @@
 
 	String itemOffersTags = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PCTAGS", "itemOffers");
 
-    logger.debug("loginuserid : "+session.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
+    logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
     
 %>
 <script type="text/javascript">

@@ -35,7 +35,7 @@
 	String previousChannels=request.getParameter("previousChannel");
 	String serviceOptionIndex=request.getParameter("serviceOptionIndex");
 	String tableName = (String)request.getAttribute("referenceTableName");
-    logger.debug("loginuserid : "+session.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
+    logger.debug("loginuserid : "+sessionInstance.getAttribute(RoleBasedAccessConstants.AFFILIATEUSERID));
 	List<String[]> feesColumnsInfo  = (List<String[]>)request.getAttribute("feesColumnsInfo");
 	List<String> additionalFeesHeaderColumns  = (List<String>)request.getAttribute("additionalFeesHeaderColumns");
 	List<String> additionalColumns  = (List<String>)request.getAttribute("additionalColumns");
