@@ -11,6 +11,7 @@ Export-Package: \
 	com.alepo.se.extension.service.persistence,\
 	com.alepo.se.taglib.util,\
 	com.alepo.se.extension.utils,\
-	com.alepo.se.extension.constants
+	com.alepo.se.extension.constants,\
+    com.alepo.se.extension.processor
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../liferay-extension-service/service.xml
