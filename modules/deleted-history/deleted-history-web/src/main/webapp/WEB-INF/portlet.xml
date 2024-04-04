@@ -555,7 +555,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/customercareaudittrail/customercareaudittrail_view.jsp</value>
+            <value>/customercareaudittrail/customercareaudittrail_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
