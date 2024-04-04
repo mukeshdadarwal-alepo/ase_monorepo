@@ -197,6 +197,11 @@
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>
 		<attribute>
+			<name>dateRangeRestriction</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+		<attribute>
 			<name>linkColumnIndex</name>
 			<required>false</required>
 			<rtexprvalue>true</rtexprvalue>

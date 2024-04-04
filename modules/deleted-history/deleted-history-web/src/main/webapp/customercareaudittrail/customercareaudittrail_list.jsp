@@ -1,172 +1,112 @@
-<%@ include file="../init.jsp" %>
+<%@ include file="../init.jsp"%>
 
 <%
-ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-resourceURL.setParameter("BLOCK_MODE", "true");
-resourceURL.setParameter("queryId", "accounthistory_deleted.list");
+Map<String, String> configurationMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
+String operationsListString = configurationMap.get("HideOperationEvents");
+Set<String> operationsEventsSet = (operationsListString != null) ? new HashSet<>(Arrays.asList(operationsListString.split(","))) : Collections.emptySet();
 
+Map<String, String> operationEventMap = new TreeMap<>();
+List<OperationsEvent> operationEventList = OperationsEventLocalServiceUtil.getOperationsEvents(0, OperationsEventLocalServiceUtil.getOperationsEventsCount());
+
+for (OperationsEvent operationEvent : operationEventList) 
+{
+    if (!operationEvent.getIsCommentable() && operationsEventsSet.contains(operationEvent.getCommandName())) 
+	{
+        operationEventMap.put(String.valueOf(operationEvent.getOperationsEventIndex()), operationEvent.getDisplayEventName() + " [" + operationEvent.getCommandName() + "]");
+    }
+}
 %>
-<script>	
 
-	function fnFormatOperationHistoryDeletedDetails (aData )
-	{
-		var sOut = '';
-		sOut += '<table class="taglib-search-iterator" width="90%">';
-		sOut += '<tr>';			
-		sOut += '<td width="5%"><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + $(aData[3]).html(); + '</td>';
-		sOut += '</tr>';
-		sOut += '<tr>';
-		sOut += '<td width="5%"><label><liferay-ui:message key="ACC_HISTORY_EVENT" /></label></td><td >' + aData[4] + '</td>';
-		sOut += '</tr>';	
-		sOut += '<tr>';
-		sOut += '<td width="5%"><label><liferay-ui:message key="Command" /></label></td><td >' + aData[5] + '</td>';
-		sOut += '</tr>';				
-		sOut += '<tr>';
-		sOut += '<td width="5%"><label><liferay-ui:message key="COMMENTS" /></label></td><td >' + $(aData[8]).html(); + '</td>';
-		sOut += '</tr>';				
-		sOut += '</table>';
-		return sOut;
-	}
-	
-	
-	var oTablehistoryDeletedLog;
-	
-	function operationHistoryDeletedDetails(id) 
-	{
-	var nTr = id.parentNode.parentNode;
-	if ( id.src.match('minus') )
-	{
-	    /* This row is already open - close it */
-	    id.src = "/wintersky-theme/images/ase/plus.png";
-	    oTablehistoryDeletedLog.fnClose( nTr );
-	}
-	else
-	{
-	   /* Open this row */
-	   id.src = "/wintersky-theme/images/ase/minus.png";
-	   var aData = oTablehistoryDeletedLog.fnGetData( nTr );
-	   oTablehistoryDeletedLog.fnOpen( nTr, fnFormatOperationHistoryDeletedDetails(aData), 'details');
-	}
-	}
+<script type="text/javascript">
+function fnFormatOperationHistoryDeletedUserDetails(aData)
+{
+	var sOut = '';
+	sOut += '<table class="taglib-search-iterator" width="100%">';
+	sOut += '<tr>';			
+	sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_EVENT" /></label></td><td >' + aData['DisplayEventName'] + '</td>';
+	sOut += '</tr>';	
+	sOut += '<tr>';
+	sOut += '<td width="5%" ><label><liferay-ui:message key="Command" /></label></td><td >' + aData['CommandName'] + '</td>';
+	sOut += '</tr>';		
+	sOut += '<tr>';
+	sOut += '<td width="5%"><label><liferay-ui:message key="COMMENTS" /></label></td><td >' + aData['Comments'] + '</td>';
+	sOut += '</tr>';
+	sOut += '<tr>';
+	sOut += '<td width="5%" ><label><liferay-ui:message key="ACC_HISTORY_TEXT" /></label></td><td >' + aData['UpdateSummary']; + '</td>';
+	sOut += '</tr>';
+	sOut += '</table>';
+	return sOut;
+}
 
-
-	var oTablehistoryDeletedLog;
-	jQuery(document).ready(function() {
-		TableToolsInit.sSwfPath = '/wintersky-theme/javascript/ase/media/swf/ZeroClipboard.swf';
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		oTablehistoryDeletedLog = jQuery('#alepo-usershistory-deleted-users-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"sAjaxSource": '<%=resourceURL%>',
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				var search = getSearchCriteria('searchAccountHistory');
-				aoData.push( 
-						{ "name": "searchColumns", 		"value": search['SEARCH_COLUMNS']},
-						{ "name": "searchValues", 		"value": search['SEARCH_VALUES']},
-						{ "name": "searchConditions", 	"value": search['SEARCH_CONDITIONS']}
-						);
-				jQuery.getJSON( sSource, aoData, function (json) { 
-					fnCallback(json)
-				} );
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 2, "desc" ]],
-			"aoColumnDefs": [
-								{"sName" : "details",
-									"fnRender": function ( oObj ) {
-										return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="operationHistoryDeletedDetails(this)">';
-									}, "sClass": "table_colapse","bSortable": false, "aTargets": [0]
-								},
-								{"sName" : "table.users.userId" , "bVisible": true, "bSortable": true,  "aTargets": [1]},
-								{"sName" : "[d]table.operationshistory.eventdate", "bVisible": true, "bSortable": true,  "aTargets": [2],
-									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(row[2]);
-									}
-								
-								},
-								{"sName" : "table.operationshistory.UPDATESUMMARY" ,"bVisible": false, "bSortable": false,  "aTargets": [3],
-										"fnRender": function ( oObj ) {
-											return '<div style="width:100px; word-wrap: break-word;">' + 
-														row[3].replace(".0","") +
-													'</div>';
-										}
-									},
-								{"sName" : "table.OPERATIONSEVENT.displayeventname", "bVisible": true, "bSortable": false,  "aTargets": [4],
-									"fnRender": function ( oObj ) {
-										return row[4]+' ['+row[5]+']';
-									}
-								
-								},
-								{"sName" : "table.OPERATIONSEVENT.commandname", "bVisible": false, "bSortable": false,  "aTargets": [5]},
-								{"sName" : "table.operationshistory.SOURCE", "bVisible": true, "bSortable": false,  "aTargets": [6]},
-								{"sName" : "table.operationshistory.OPERATORID" , "bVisible": true, "bSortable": false,  "aTargets": [7]},
-								{"sName" : "table.operationshistory.COMMENTS" , "bVisible": false, "bSortable": false, "aTargets": [8],
-									"fnRender": function ( oObj ) {
-										return '<div style="max-width:100px; word-wrap: break-word;">' + 
-											row[8].replace(".0","") +
-											'</div>';
-									}
-								},
-								{"sName" : "table.operationshistory.EVENTLOGINDEX" ,  "bSortable": true,  "aTargets": [9], "bVisible": false},
-								{"sName" : "table.USERDETAILS.lastname" ,  "bSortable": true,  "aTargets": [10], "bVisible": false},
-								{"sName" : "[ip]table.operationshistory.sourceIp" ,  "aTargets": [11], "bVisible": true, "bSortable": false}
-				     	]
-		});
+$(document).ready(function() 
+{
+	// event listener for opening and closing details
+	$('#oTableCustomerCareAuditTrail-table tbody').on('click', 'td.dt-control', function() 
+	{
+		var tr = $(this).closest('tr');
+		var row = oTableCustomerCareAuditTrail.row(tr);
+		if (row.child.isShown()) 
+		{
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} else 
+		{
+			// This row is not yet open - Open this row
+			row.child(fnFormatOperationHistoryDeletedUserDetails(row.data())).show();
+			tr.addClass('shown');
+		}
 	});
+});
 </script>
-<div class="card">
-    <h4 class="alepo-card-header generic-text-color"> <liferay-ui:message key="DELETED_ACCOUNT_HISTORY_LIST"/> </h4>
-    <div class="alepo-card-body">
-        <div class="actions alepo-card-footer p-3 mx-2">
-            <input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchAccountHistory','.alepo-accounthistory-list');" />
-        </div>
-        <br/>
-        <div id="alepo-usershistory-deleted-users-table" class="display row px-4">
-            <div class="col-md-6 pb-2">
-                <div class="portlet-section-header results-header row">
-                    <div class="row"></div>
-                    <div class="row">
-                        <liferay-ui:message key="ACC_HISTORY_USERID" />  
-                    </div>
-                    <div class="row">
-                        <liferay-ui:message key="ACC_HISTORY_TIMESTAMP" />
-                    </div>
-                    <div class="row">
-                        <liferay-ui:message key="ACC_HISTORY_TEXT" />
-                    </div>
-                    <div class="row">
-                        <liferay-ui:message key="ACC_HISTORY_EVENT" />  
-                    </div>
-                    <div class="row">
-                        <liferay-ui:message key="Command" />  
-                    </div>
-                    <div class="row">
-                        <liferay-ui:message key="ACC_HISTORY_SOURCE" />  
-                    </div>
-                    <div class="row">
-                        <liferay-ui:message key="ACC_HISTORY_WHO" />  
-                    </div>
-                    <div class="row">
-                        <liferay-ui:message key="COMMENTS" />  
-                    </div>
-                    <div class="row">
-                        <liferay-ui:message key="id" />  
-                    </div>
-                    <div class="row">
-                        <liferay-ui:message key="LAST_NAME" />  
-                    </div>
-                    <div class="row"><liferay-ui:message key="IP_ADDRESS" /></div>
-                </div>
-            </div>
-            <div class="col-md-6 pb-2">
-                <div class="row">
-                    <div colspan="11" class="dataTables_empty row">Loading data from server</div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
+
+<alepo-datatable:datatable tableIdentifier="oTableCustomerCareAuditTrail"	
+	datatableColumns="
+    	table.UsersHistory.UserId,
+    	[d]table.OperationsHistory.EventDate,
+    	table.OperationsHistory.UpdateSummary,
+    	table.OperationsEvent.DisplayEventName,
+    	table.OperationsEvent.CommandName,
+    	table.OperationsHistory.Source,
+    	table.OperationsHistory.OperatorId,
+    	table.OperationsHistory.Comments,
+    	table.OperationsHistory.EventLogIndex,
+    	[ip]table.OperationsHistory.SourceIp,
+    	table.OperationsHistory.TransactionId,
+    	table.OperationsHistory.InstanceId,
+    	null"
+	searchColumns="
+	    table.OperationsHistory.OperatorId,
+		table.OperationsHistory.OperationsEventIndex,
+	    table.UsersHistory.UserId,
+	    [d]table.OperationsHistory.EventDate"
+	queryId="accounthistory_deleted.list" 	
+	languageKeyPrefix="DELETEDUSERCUSTOMERCAREAUDITTRAIL"
+	hidddenColumnsIndex="2,4,7,8,10,11"
+	entityClass="<%=OperationsHistory.class.getName()%>"
+	addVisible="false"
+	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+	usePostMethod="true"
+	sortedColumnIndex="0,1"
+	aaSorting="[[ 1, 'desc' ]]"
+	deleteVisible="false" 
+	showUpdateLink="false" 
+	addUpdateWithPopup="false"
+	dateRangeRestriction="table.OperationsHistory.EventDate:10">
+	
+	<searchColumnCriterias columnName="table.OperationsHistory.OperationsEventIndex">      
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.OperationsHistory.OperationsEventIndex">
+        <%=SearchCriteriasHelper.getCriteriaByMap(operationEventMap, true)%>
+	</searchColumnValues>
+	
+	<fnrender columnIndex="2">
+		return '<div style="max-width:100%; word-wrap: break-word;">' + row['UpdateSummary'] +'</div>';
+	</fnrender>
+	<fnrender columnIndex="3">
+		return row['DisplayEventName'] + " [" + row['CommandName'] + "]";
+	</fnrender>
+	<fnrender columnIndex="7">
+		return '<div style="max-width:100%; word-wrap: break-word;">' + row['Comments'] +'</div>';
+	</fnrender>
+</alepo-datatable:datatable>
