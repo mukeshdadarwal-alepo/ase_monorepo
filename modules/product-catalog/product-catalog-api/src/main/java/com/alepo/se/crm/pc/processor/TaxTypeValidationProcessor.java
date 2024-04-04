@@ -12,6 +12,8 @@ import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.dao.orm.ORMException;
+import com.liferay.portal.kernel.model.Region;
+import com.liferay.portal.kernel.service.RegionServiceUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.Arrays;
@@ -81,6 +83,22 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
                 if (result1 || result2 || result3)
                 {
                     response.setStatusKey(operation, ProductCatalogErrorKeys.KEY_TAX_DESCRIPTION_NOT_UNIQUE);
+                }
+                //Added below condition if state is not set with default value.
+                if (!ctx.containsKey("state"))
+                {
+                	String state="Agrigento";
+                	
+                    List<Region> regions = RegionServiceUtil.getRegions(true);
+                    for (Region region : regions)
+                    {
+                        if (region.getName().equalsIgnoreCase(state))
+                        {
+                            logger_.info("regionId:" + region.getRegionId());
+                            ctx.setValue("state", region.getRegionId());
+                            break;
+                        }
+                    }
                 }
             }
         }
