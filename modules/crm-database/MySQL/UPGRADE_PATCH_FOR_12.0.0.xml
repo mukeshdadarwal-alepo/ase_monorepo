@@ -953,4 +953,22 @@
 	<changeSet author='lovish.kalra' id='04April2024_15:30:00_tag'>
 		<tagDatabase tag='12.0.0_04April2024_15:30:00' />
 	</changeSet>
+	<changeSet author='shubham.mahajan' id='05April2024_13:30:00'>
+        <comment>CRMUP-1248 : Removed png format from system configuration allowedImageExtensions as it is not supported</comment>
+        <sql>
+            <![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'jpg,jpeg' WHERE (CONFIGKEY = 'allowedImageExtensions') and (CONFIGGROUP = 'UserDocuments') and (SUBSYSTEMINDEX = '1');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE systemconfigurations SET CONFIGVALUE = 'png,jpg,jpeg' WHERE (CONFIGKEY = 'allowedImageExtensions') and (CONFIGGROUP = 'UserDocuments') and (SUBSYSTEMINDEX = '1');	
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='05April2024_13:30:00_tag'>
+        <tagDatabase tag='12.0.0_05April2024_13:30:00' />
+    </changeSet>
 </databaseChangeLog>
