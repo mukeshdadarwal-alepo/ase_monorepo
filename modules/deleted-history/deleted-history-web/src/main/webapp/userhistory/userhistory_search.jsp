@@ -1,267 +1,265 @@
+<%@ include file="../init.jsp"%>
 
-<%@ include file="../init.jsp" %>
+<%
+	List<Plan> planList = PlanLocalServiceUtil.getPlans(0, PlanLocalServiceUtil.getPlansCount());
+	List<Plan> sortedPlanList = ListUtil.sort(planList, new Comparator<Plan>() 
+	{
+	    public int compare(Plan plan1, Plan plan2) 
+	    {
+	        return plan1.getPlanName().compareTo(plan2.getPlanName());
+	    }
+	});
 
+	List<BillingPolicy> billingPolicyList = BillingPolicyLocalServiceUtil.getBillingPolicies(0, BillingPolicyLocalServiceUtil.getBillingPoliciesCount());
+	List<BillingPolicy> sortedBillingPolicyList = ListUtil.sort(billingPolicyList, new Comparator<BillingPolicy>()
+	{
+		public int compare(BillingPolicy policy1, BillingPolicy policy2) 
+		{
+			return policy1.getBillingPolicyName().compareTo(policy2.getBillingPolicyName());
+		}
+	});
 
+	List<Affiliates> affiliatesList = AffiliatesLocalServiceUtil.getAffiliateses(0, AffiliatesLocalServiceUtil.getAffiliatesesCount());
+	List<Affiliates> sortedAffiliatesList = ListUtil.sort(affiliatesList, new Comparator<Affiliates>()
+	{
+		public int compare(Affiliates affiliate1, Affiliates affiliate2) 
+		{
+			return affiliate1.getAffiliateName().compareTo(affiliate2.getAffiliateName());
+		}
+	});
+%>
 
-<div class="card">
-	<div class="alepo-card-header generic-text-color"><h4>Search Customer Details</h4></div>
-	<div class="alepo-card-body">
-		<div class="row px-4 taglib-search-iterator">
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<div class="row px-4 taglib-search-iterator">
-						<div class="col-md-6 pb-2" align="left">
-							<div class="row">
-								<label><liferay-ui:message key="ADVANCESEARCH_USER_ID" /></label><br/>
-								<select id="userIdCheck" >
-									<option value="eq">Is</option>
-									<option value="sw">StartsWith</option>
-									<option value="ew">EndsWith</option>
-									<option value="like">Contains</option>
-								</select>
-								<input class="search" type="text" maxlength="253" name="table.Users.UserID" searchCondition="userIdCheck">
-							</div>
-							<div class="row">
-								<label><liferay-ui:message key="ADVANCESEARCH_FIRST_NAME" /></label><br/>
-								<select id="firstNameCheck" >
-									<option value="eq">Is</option>
-									<option value="sw">StartsWith</option>
-									<option value="ew">EndsWith</option>
-									<option value="like">Contains</option>
-								</select>
-								<input class="search" type="text" maxlength="384" name="table.UserDetails.firstName" searchCondition="firstNameCheck">
-							</div>
-							<div class="row">
-								<label><liferay-ui:message key="ADVANCESEARCH_LAST_NAME" /></label><br/>
-								<select id="lastNameCheck" >
-									<option value="eq">Is</option>
-									<option value="sw">StartsWith</option>
-									<option value="ew">EndsWith</option>
-									<option value="like">Contains</option>
-								</select>
-								<input class="search" type="text" maxlength="120" name="table.UserDetails.lastName" searchCondition="lastNameCheck">
-							</div>
-						</div>
-						<div class="col-md-6 pb-2" align="left">
-							<div class="row">
-								<label><liferay-ui:message key="EMAIL_ADDRESS" /></label><br/>
-								<select id="emailCheck" >
-									<option value="eq">Is</option>
-									<option value="sw">StartsWith</option>
-									<option value="ew">EndsWith</option>
-									<option value="like">Contains</option>
-								</select>
-								<input class="search" type="text" maxlength="300" name="table.UserDetails.Email" searchCondition="emailCheck">
-							</div>
-							<div class="row">
-								<label><liferay-ui:message key="MOBILE" /></label><br/>
-								<select id="mobileCheck" >
-									<option value="eq">Is</option>
-									<option value="sw">StartsWith</option>
-									<option value="ew">EndsWith</option>
-									<option value="like">Contains</option>
-								</select>
-								<input class="search" type="text" name="table.UserDetails.mobile" searchCondition="mobileCheck">
-							</div>						
-							<div class="row">
-								<label><liferay-ui:message key="CUSTOMER_TYPE"  /></label><br/>
-								<input type="hidden" id="userCategory" value="eq" maxlength="50" />
-								<select class="search" name="table.userDetails.userCategory" searchCondition="userCategory">
-									<option value="" selected="selected">All</option>
-									<%
-									    Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin","", "UserCategory");
-										Iterator<Map.Entry<String, String>> itr = paramOption1.entrySet().iterator();
-									        while (itr.hasNext())
-									        {
-									            Map.Entry<String, String> e = itr.next();
-									%>
-									<option value="<%=e.getKey()%>"><%=e.getValue()%></option>
-									<%
-									    }
-									%>
-								</select>
-							</div>
-						</div>
-						<div class="col-md-6 pb-2" align="left" style="display:none;">
-							<div class="row">
-								<label><liferay-ui:message key="Password Source" /></label><br/>
-								<select id="passwordSourceCheck" >
-									<option value="eq">Equals</option>
-									<option value="ne">Not Equals</option>
-								</select>
-								<select class="search" name="table.Users.passwordSource" searchCondition="passwordSourceCheck">
-									<option value="">All</option>
-									<option>Group</option>
-									<option>RBS</option>
-									<option>OS</option>
-									<option>LDAP</option>
-								</select>
-							</div>
-							<div class="row">
+<script type="text/javascript">
+jQuery(document).ready(function()
+{
+    $("#advancedSearchOptionsLink").click(function () 
+	{       
+        var newText = $("#showAdvancedSearch").is(":visible") ? 'Show Advanced Options' : 'Hide Advanced Options'; 
+        $("#showAdvancedSearch").slideToggle("fast", function() 
+		{
+            $("#advancedSearchOptionsLink h4").text(newText);
+        });
+    });
+});
+</script>
+
+<form id="oTableCustomerDetails-search" class="searchForm">
+	<div class="accordion" id="alepo-search-accordion-oTableCustomerDetails-Acc-searchtab">
+		<div class="card">
+			<div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color collapsed" data-toggle="collapse" data-target="#collapse-oTableCustomerDetails-Acc-searchtab" aria-expanded="false">
+				<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse-oTableCustomerDetails-Acc-searchtab" aria-expanded="false">
+					<liferay-ui:message key="Search"/>
+				</a>
+			</div>				
+			<div id="collapse-oTableCustomerDetails-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-oTableCustomerDetails-Acc-searchtab">						
+				<div class="card-body">
+					<alepo-core:div class="taglib-search-iterator">
+						<alepo-core:div class="row px-4">
+    			        	<alepo-core:div class="col-md-4 pb-2">
+            					<label>
+									<liferay-ui:message key="ADVANCESEARCH_USER_ID"/>
+								</label>
+            					<br/>
+            					<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+	                				<div class="input-group-prepend">
+                    					<select id="userIdCheck" class="form-control">
+                        					<option value="eq">Is</option>
+                        					<option value="sw">StartsWith</option>
+                        					<option value="ew">EndsWith</option>
+                        					<option value="like">Contains</option>
+	                    				</select>
+                					</div>
+                					<input id="userIdValue" class="search form-control" type="text" maxlength="253" name="table.UsersHistory.UserId" searchCondition="userIdCheck">
+            					</div>
+        					</alepo-core:div>
+        					<alepo-core:div class="col-md-4 pb-2">
+            					<label>
+									<liferay-ui:message key="ADVANCESEARCH_FIRST_NAME"/>
+								</label>
+            					<br/>
+            					<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+	                				<div class="input-group-prepend">
+                    					<select id="firstNameCheck" class="form-control">
+	                        				<option value="eq">Is</option>
+                        					<option value="sw">StartsWith</option>
+                        					<option value="ew">EndsWith</option>
+                        					<option value="like">Contains</option>
+                    					</select>
+                					</div>
+                					<input id="firstNameValue" class="search form-control" type="text" maxlength="384" name="table.UserDetailsHistory.FirstName" searchCondition="firstNameCheck">
+            					</div>
+        					</alepo-core:div>
+        					<alepo-core:div class="col-md-4 pb-2">
+	            				<label>
+									<liferay-ui:message key="ADVANCESEARCH_LAST_NAME"/>
+								</label>
+            					<br/>
+            					<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+	                				<div class="input-group-prepend">
+                    					<select id="lastNameCheck" class="form-control">
+	                        				<option value="eq">Is</option>
+    	                    				<option value="sw">StartsWith</option>
+                        					<option value="ew">EndsWith</option>
+                        					<option value="like">Contains</option>
+                    					</select>
+                					</div>
+                					<input id="lastNameValue" class="search form-control" type="text" maxlength="120" name="table.UserDetailsHistory.LastName" searchCondition="lastNameCheck">
+            					</div>
+        					</alepo-core:div>
+    					</alepo-core:div>
+						<alepo-core:div class="row px-4">
+							<alepo-core:div class="col-md-4 pb-2">
 								<label>
-									<liferay-ui:message key="Remote IP" />
+									<liferay-ui:message key="EMAIL_ADDRESS"/>
 								</label>
 								<br/>
-								<select id="userIpCheck" >
-									<option value="like" >Contains</option>
-									<option value="eq" >Equals</option>
-								</select>
-								<input class="search" type="text" name="table.Users.passwordSource.userIp" searchCondition="userIpCheck">
-							</div>
-							<div class="row">
+								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+									<div class="input-group-prepend">
+										<select id="emailCheck" class="form-control">
+											<option value="eq">Is</option>
+											<option value="sw">StartsWith</option>
+											<option value="ew">EndsWith</option>
+											<option value="like">Contains</option>
+										</select>
+									</div>
+									<input id="emailValue" class="search form-control" type="text" maxlength="300" name="table.UserDetailsHistory.Email" searchCondition="emailCheck">
+								</div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-4 pb-2">
 								<label>
-									<liferay-ui:message key="Extended RADIUS Attributes" />
+									<liferay-ui:message key="MOBILE"/>
 								</label>
 								<br/>
-								<select id="lastNameCheck" >
-									<option value="eq" >Equals</option>
-									<option value="like" >Contains</option>
-								</select>
-								<input class="search" type="text" name="table.UserDetails.lastName" searchCondition="lastNameCheck">
-							</div>
-						</div>				
-					</div>
-				</div>
-				<div class="row"></div>
-				<div class="row">
-					<div class="row px-4 taglib-search-iterator" style="display: none">
-						<div class="col-md-6 pb-2" align="left">
-							<div class="row">
-								<label><liferay-ui:message key="ADVANCESEARCH_USER_ACTIVE" /></label><br/>
-								<input type="hidden" id="activeCheck" value="eq">
-								<select id="userActive" class="search"  name="table.Users.userActive" searchCondition="activeCheck" >
-									<option value=""></option>
-									<option value="true" >Active</option>
-									<option value="false" >Inactive</option>
-								</select>
-							</div>
-						</div>
-						<div class="col-md-6 pb-2" align="left">
-							<div class="row">
-								<label><liferay-ui:message key="ADVANCESEARCH_USER_LOCKOUT" /></label><br/>
-								<input type="hidden" id="lockoutCheck" value="eq">
-								<select id="lockout" class="search"  name="table.Users.lockout" searchCondition="lockoutCheck" >
-									<option value=""></option>
-									<option value="true" >True</option>
-									<option value="false" >False</option>
-								</select>
-							</div>
-						</div>
-						<div class="col-md-6 pb-2" align="left">
-							<div class="row">
-								<label><liferay-ui:message key="ADVANCESEARCH_USER_IS_MBR" /></label><br/>
-								<input type="hidden" id="isMBRCheck" value="eq">
-								<select id="isMbr" class="search"  name="table.UserDetails.isMbr" searchCondition="isMBRCheck" >
-									<option value=""></option>
-									<option value="true" >True</option>
-									<option value="false" >False</option>
-								</select>
-							</div>
-						</div>
-					</div>
-					<div class="row px-4 taglib-search-iterator">
-						<div class="col-md-6 pb-2">
-							<div class="row">
-								<label><liferay-ui:message key="ADVANCESEARCH_PRODUCT" /></label><br/>
-								<input type="hidden" id="checkProduct" value="eq" />
-								<select  class="search" name="table.Users.productIndex">
-									<option value="">All</option>
-									<%						
-										List<Plan> listPlan = PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
-										List<Plan> sortedPlanList = ListUtil.sort(listPlan, new Comparator<Plan>(){
-
-												public int compare(Plan plan1, Plan plan2) {
-													return plan1.getPlanName().compareTo(plan2.getPlanName());
-												};
-												
-											});
-										for(Plan plans :sortedPlanList){
-									%>
-									<option value="<%=plans.getPlanIndex()%>"><%=plans.getPlanName()%></option>
-									<%
-											
+								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+									<div class="input-group-prepend">
+										<select id="mobileCheck" class="form-control">
+											<option value="eq">Is</option>
+											<option value="sw">StartsWith</option>
+											<option value="ew">EndsWith</option>
+											<option value="like">Contains</option>
+										</select>
+									</div>
+									<input id="mobileValue" class="search form-control" type="text" name="table.UserDetailsHistory.Mobile" searchCondition="mobileCheck">
+								</div>	
+							</alepo-core:div>
+							<alepo-core:div class="col-md-4 pb-2">
+								<label>
+									<liferay-ui:message key="CUSTOMER_TYPE"/>
+								</label>
+								<br/>
+								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+									<div class="input-group-prepend">
+										<select  style="width: 125px;display: none;" id="userCategoryCheck">
+											<option value="in">Is</option>
+										</select>
+									</div>
+									<select id="userCategorySelect" class="search form-control" name="table.UserDetailsHistory.UserCategory" searchCondition="userCategoryCheck">
+										<option value="" selected="selected">All</option>
+										<% 
+										Map<String, String> userCategories = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
+										for (Map.Entry<String, String> category : userCategories.entrySet()) 
+										{
+											String categoryId = category.getKey();
+											String categoryName = category.getValue();
+										%>
+											<option value="<%=categoryId%>"><%=categoryName%></option>
+										<% 
+										} 
+										%>
+									</select>
+								</div>
+							</alepo-core:div>						
+						</alepo-core:div>
+						<alepo-core:div class="row px-4">					
+							<alepo-core:div class="col-md-4 pb-2">
+								<label>
+									<liferay-ui:message key="ADVANCESEARCH_PRODUCT"/>
+								</label>
+								<br/>
+								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+									<div class="input-group-prepend">
+										<select  style="width: 125px;display: none;" id="planIndexCheck">
+											<option value="in">Is</option>
+										</select>
+									</div>
+									<select id="planIndexSelect" class="search form-control" name="table.UsersHistory.PlanIndex" searchCondition="planIndexCheck">
+										<option value="" selected="selected">All</option>
+										<%						
+										for(Plan plan : sortedPlanList)
+										{
+										%>
+											<option value="<%=plan.getPlanIndex()%>"><%=plan.getPlanName()%></option>
+										<%									
+										}	
+										%>
+									</select>
+								</div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-4 pb-2">
+								<label>
+									<liferay-ui:message key="ADVANCESEARCH_ACCOUNT_TYPE"/>
+								</label>
+								<br/>
+								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+									<div class="input-group-prepend">
+										<select  style="width: 125px;display: none;" id="billingPolicyIndexCheck">
+											<option value="in">Is</option>
+										</select>
+									</div>
+									<select id="billingPolicyIndexSelect" class="search form-control" name="table.UsersHistory.BillingPolicyIndex" searchCondition="billingPolicyIndexCheck">
+										<option value="" selected="selected">All</option>
+										<%
+										for (BillingPolicy billingPolicy : sortedBillingPolicyList)
+										{ 
+										%>
+											<option value="<%=billingPolicy.getBillingPolicyIndex()%>"><%=billingPolicy.getBillingPolicyName()%></option>
+										<%
 										}
-									%>
-								</select>
-							</div>
-						</div>
-						<div class="col-md-6 pb-2">
-							<div class="row">
-								<label><liferay-ui:message key="ADVANCESEARCH_ACCOUNT_TYPE" /></label><br/>
-								<input type="hidden" id="checkAccountIndex" value="eq" />
-								<select class="search" name="table.Users.accountIndex">
-									<option value="">All</option>
-									<%
-									
-										List<BillingPolicy> listBillingPolicy = BillingPolicyLocalServiceUtil.getBillingPolicies(0,BillingPolicyLocalServiceUtil.getBillingPoliciesCount());
-										List<Plan> sortedBillingPolicyList = ListUtil.sort(listBillingPolicy, new Comparator<BillingPolicy>(){
-
-												public int compare(BillingPolicy policy1, BillingPolicy policy2) {
-													return policy1.getBillingPolicyName().compareTo(policy2.getBillingPolicyName());
-												};
-											});
-										for(BillingPolicy billingPolicy :listBillingPolicy){
-									%>
-									<option value="<%=billingPolicy.getBillingPolicyIndex()%>"><%=billingPolicy.getBillingPolicyName()%></option>
-									<%
-											
-										}
-									%>
-								</select>
-							</div>
-						</div>
-						<div class="col-md-6 pb-2">
-							<div class="row">
-								<label><liferay-ui:message key="ADVANCESEARCH_AFFILIATE" /></label><br/>
-								<input type="hidden" id="checkAffiliateIndex" value="eq" />
-								<select class="search" name="table.UserDetails.affiliateIndex">
-									<option value="">All</option>
-									<%
-									
-										List<Affiliates> listAffiliates = AffiliatesLocalServiceUtil.getAffiliateses(0,AffiliatesLocalServiceUtil.getAffiliatesesCount());
-										for(Affiliates affiliates :listAffiliates){
-									%>
-									<option value="<%=affiliates.getAffiliateIndex()%>"><%=affiliates.getAffiliateName()%></option>
-									<%
-											
-										}
-									%>
-								</select>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-			<div class="col-md-6 pb-2">
-				<div class="row"></div>
-			</div>
-			<div class="col-md-6 pb-2">
-				<div class="row"></div>
-			</div>
-		</div>
-		<div class="row px-4" id="advancedSearchOptionsLink">
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<a href="#" onclick="jQuery('#advancedSearchOptionsLink').css('display', 'none');jQuery('#advancedSearchOptions').css('display', '');return false;"><liferay-ui:message key="SHOW_ADVANCED_OPTIONS"/></a>
-				</div>
-			</div>
-		</div>
-		<div class="row px-4" id="advancedSearchOptions" style="display: none;">
-			<div class="col-md-6 pb-2">
-				<div class="row">
+										%>
+									</select>
+								</div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-4 pb-2">
+								<label>
+									<liferay-ui:message key="ADVANCESEARCH_AFFILIATE"/>
+								</label>
+								<br/>
+								<div class="form-group search-field-group input-group" style="padding-bottom: 0.5em;">
+									<div class="input-group-prepend">
+										<select  style="width: 125px;display: none;" id="affiliateCheck">
+											<option value="in">Is</option>
+										</select>
+									</div>
+									<select id="checkAffiliateSelect" class="search form-control" name="table.UserDetailsHistory.AffiliateIndex" searchCondition="affiliateCheck">
+										<option value="" selected="selected">All</option>
+										<%
+										for (Affiliates affiliate : sortedAffiliatesList)
+										{ 
+										%>
+											<option value="<%=affiliate.getAffiliateIndex()%>"><%=affiliate.getAffiliateName()%></option>
+										<%
+										}	
+										%>
+									</select>
+								</div>
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
 					<br/>
-					<hr><a class="seperator" href="#" onclick="jQuery('#advancedSearchOptionsLink').css('display', '');jQuery('#advancedSearchOptions').css('display', 'none');return false;"><liferay-ui:message key="HIDE_ADVANCED_OPTIONS"/></a>
-					<jsp:include page="advanceSearch.jsp"></jsp:include>
-				</div>
+					<a id="advancedSearchOptionsLink" class="col-md-12 pb-2 alepo-theme-color" href="#">
+    					<h4>Show Advanced Options</h4>
+					</a>
+					<br/>
+					<div id="showAdvancedSearch" style="display: none;">
+    					<jsp:include page="advanceSearch.jsp"></jsp:include>
+					</div>			
+					<alepo-core:div class="alepo-card-footer">
+						<br/>
+						<input id="search-button" class="search-button btn btn-primary" type="submit" value="Search" onclick="oTableCustomerDetails.draw(true);return false;"/>
+						<input class="reset-button btn btn-outline-secondary" type="button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('oTableCustomerDetails-search');oTableCustomerDetails.draw(true);"/>
+					</alepo-core:div>
+				</div>	
 			</div>
-		</div>
-		<br/>
-		<hr>
-		<br/>
-		<div class="actions alepo-card-footer p-3 mx-2">
-			<input id="search-button" type="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="doSearch(oTableCustomerDetails, 'searchCustomerDetails');"/>
-			<input id="reset-button" type="button" value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableCustomerDetails, 'searchCustomerDetails'),doSearch(oTableCustomerDetails, 'searchCustomerDetails');;"/>
-			<input class="hide-search" type="button" value="<liferay-ui:message key="HIDE_SEARCH"/>" onclick="hideSearch('#searchCustomerDetails','#alepo-usershistory-list');">
 		</div>
 	</div>
-</div>
+</form>
