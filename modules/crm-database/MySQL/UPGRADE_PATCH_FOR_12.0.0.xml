@@ -977,4 +977,28 @@
 	<changeSet author='lovish.kalra' id='05April2024_13:10:00_tag'>
 		<tagDatabase tag='12.0.0_05April2024_13:10:00' />
 	</changeSet>
+	<changeSet author='lovish.kalra' id='05April2024_20:10:00'>
+		<comment>CRMUP-1313 : Financial Transactions - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM FINANCIALTRANSACTIONSHISTORY FINANCIALTRANSACTIONSHISTORY LEFT JOIN USERSHISTORY USERSHISTORY ON FINANCIALTRANSACTIONSHISTORY.USERINDEX = USERSHISTORY.USERINDEX LEFT JOIN OPERATIONSEVENT OPERATIONSEVENT ON FINANCIALTRANSACTIONSHISTORY.OPERATIONEVENTINDEX = OPERATIONSEVENT.OPERATIONSEVENTINDEX WHERE WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the financial transactions history list for deleted subscribers'
+				WHERE QueryId = 'ASE.FINANCIALTRANSACTIONS.HISTORY.LIST';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM FINANCIALTRANSACTIONSHISTORY financialtransactions  LEFT JOIN usershistory ON financialtransactions.USERINDEX=usershistory.USERINDEX LEFT JOIN operationsevent ON financialtransactions.OPERATIONEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX WHERE WHERE_CLAUSE', 
+					DESCRIPTION = 'This query is used to list the FINANCIAL TRANSACTION HISTORY' 
+					WHERE QueryId = 'ASE.FINANCIALTRANSACTIONS.HISTORY.LIST';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='05April2024_20:10:00_tag'>
+		<tagDatabase tag='12.0.0_05April2024_20:10:00' />
+	</changeSet>
 </databaseChangeLog>
