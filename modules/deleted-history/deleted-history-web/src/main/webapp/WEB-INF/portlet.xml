@@ -360,7 +360,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/transactionshistory/transactionshistory_view.jsp</value>
+            <value>/transactionshistory/transactionshistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
