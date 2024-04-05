@@ -314,6 +314,34 @@ public final class CommonUtils
     }
 
 
+    /**
+     * Converts the string array to string with only array's first element.
+     * 
+     * @param inputMap the input map
+     * @return the map
+     */
+    public static Map<String, String> convertMapForFileUpload(Map<String, String[]> inputMap)
+    {
+        if (inputMap == null)
+        {
+            return new HashMap<String, String>();
+        }
+        Map<String, String> map = new HashMap<String, String>();
+        for (Entry<String, String[]> entry : inputMap.entrySet())
+        {
+            if (entry.getValue()[0] == null)
+            {
+                map.put(entry.getKey(), StringPool.BLANK);
+            }
+            else
+            {
+                map.put(entry.getKey(), entry.getValue()[0]);
+            }
+        }
+        return map;
+    }
+
+
     public String convertBytesToGB_MB_KB(double total)
     {
         StringBuffer strBuffer = new StringBuffer();
