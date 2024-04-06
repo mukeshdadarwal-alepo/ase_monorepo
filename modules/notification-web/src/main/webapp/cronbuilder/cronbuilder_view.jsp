@@ -488,7 +488,7 @@
 <%	} %>
 <script type="text/javascript">
 	$(document).ready(function(){
-		makeAjaxSubmit('cron-fm',true,true);
+		makeAjaxSubmit('cron-fm',true,true,false, false, true);
 		var $tabs = $( "#alepo-tabs" ).tabs(
 				{
 					select: function( index ) {
