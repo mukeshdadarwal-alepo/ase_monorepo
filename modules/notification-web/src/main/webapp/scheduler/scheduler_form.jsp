@@ -116,7 +116,7 @@
 					<label><liferay-ui:message key="START_DATE"/><font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a>
+					<input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)">Clear</></a>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -124,7 +124,7 @@
 					<label><liferay-ui:message key="END_DATE"/><font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a href="#" onclick="resetPrevField(this)">Clear</></a>
+					<input type="text" class="pt-2" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)">Clear</></a>
 				</div>
 			</div>
 		</div>
