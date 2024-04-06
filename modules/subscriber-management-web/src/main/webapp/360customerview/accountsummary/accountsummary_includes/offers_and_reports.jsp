@@ -43,15 +43,13 @@ font-weight: normal;
     String provisioninglogspName = "provisioninglogs_WAR_provisioning";
     long provisioninglogsplidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, provisioninglogspName);
     PortletURL provisioninglogsURL = PortletURLFactoryUtil.create(request, provisioninglogspName, provisioninglogsplidVal, PortletRequest.RENDER_PHASE);
-    provisioninglogsURL.setParameter("displayActive", "true");
-    provisioninglogsURL.setParameter("displayDeleted", "false");
     provisioninglogsURL.setParameter("isFromCust360", "true");
     provisioninglogsURL.setParameter("mvcPath", "/provisioninglogs/provisioninglogs_view.jsp");
     provisioninglogsURL.setParameter("CMD", "view");
     provisioninglogsURL.setParameter("recId", recId);
     provisioninglogsURL.setParameter("userIndex", recId);
-    provisioninglogsURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
     provisioninglogsURL.setParameter("userId", subscriber.getSubscriberId());
+    provisioninglogsURL.setWindowState(LiferayWindowState.POP_UP);
 
  %>
 
@@ -72,7 +70,7 @@ font-weight: normal;
 	<div class="alepo-card-header generic-text-color">
 		<h4>&nbsp;<liferay-ui:message key="PROVISIONING_STATUS"/></h4>
 		<div id="" class="onclick-Menu" >
-			<a href="<%=provisioninglogsURL%>" target="_blank">Details</a>
+			<a href="javascript: modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',850,580);" >Details</a>
 		</div>	
 	</div>
 	<div class="alepo-card-body">

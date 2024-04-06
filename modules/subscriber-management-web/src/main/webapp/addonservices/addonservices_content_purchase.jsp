@@ -123,7 +123,7 @@
 								placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>"
 								id="<%=serviceOptionName%>_SetupFeeWaiverAmount"
 								name="<%=serviceOptionName%>_SetupFeeWaiverAmount"
-								class="SetupFeeWaiverAmount number" style="width: 80px;" /> <%
+								class="SetupFeeWaiverAmount number" /> <%
 								}%>
 								<%
 									if (setupFeeInEachInstalmet != 0) {

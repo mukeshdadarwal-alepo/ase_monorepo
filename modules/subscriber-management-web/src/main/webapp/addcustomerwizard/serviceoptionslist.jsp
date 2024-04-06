@@ -170,7 +170,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                 title=StringUtils.isEmpty(title)?"ACCOUNT LEVEL":title;
                 %>
                   <liferay-ui:panel id='<%=title %>' title='<%=title %>'>
-                    <table width='100%' class='table table-bordered serviceTable'>
+                    <table width='100%' class='table serviceTable'>
                     <%
                     String oldServiceName="";
                     List<ServiceOptionConf> serviceOptionList = (List<ServiceOptionConf>)  entry.getValue();
