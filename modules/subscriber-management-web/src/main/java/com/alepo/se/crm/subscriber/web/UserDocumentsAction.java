@@ -50,7 +50,7 @@ public class UserDocumentsAction extends GenericCRUDPortlet
                 return new ActionResponseClass(9999, "Missing Parameter [subscriberIndex]", null);
             }
             ctx.setOperationCode("documentUpload");
-            ctx.getKeyparamMap().putAll(CommonUtils.convertStringArrayTOString(req.getParameterMap()));
+            ctx.getKeyparamMap().putAll(CommonUtils.convertMapForFileUpload(req.getParameterMap()));
             UploadPortletRequest uploadRequest = PortalUtil.getUploadPortletRequest(req);
             File source = uploadRequest.getFile("dataFile");
             if (source != null)
