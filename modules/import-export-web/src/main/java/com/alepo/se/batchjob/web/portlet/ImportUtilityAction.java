@@ -6,6 +6,7 @@ package com.alepo.se.batchjob.web.portlet;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.batchjob.importutil.helper.BatchImportHelper;
 import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.batchjob.model.BatchImportLogs;
@@ -262,13 +263,11 @@ public class ImportUtilityAction extends GenericCRUDPortlet
             count++;
             stringBuilder.append("," + string);
         }
-        req.removeAttribute("dataFile");
         DelegateContext ctx = new DelegateContext();
+        ctx.getKeyparamMap().putAll(CommonUtils.convertMapForFileUpload(req.getParameterMap()));
+        req.removeAttribute("dataFile");
         ctx.setValue("deleteItem", stringBuilder.toString());
         ctx.setValue("append", req.getParameter("append"));
-        ctx.setValue("testTargetName", req.getParameter("testTargetName"));
-        ctx.setValue("description", req.getParameter("description"));
-        ctx.setValue("CMD", req.getParameter("CMD"));
         ctx.setOperationCode("addCustomersToTargetList");
         logger.info("ActionResponseClass " + req.getParameter("append"));
         return processOperation(ctx);
