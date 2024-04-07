@@ -74,6 +74,7 @@ jQuery(document).ready(function() {
 	    width:600,
 	    model:true   
 	});
+	$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 });	
 function viewContents(nfId){
 var contentUrl ='<%=templatePath%>';
