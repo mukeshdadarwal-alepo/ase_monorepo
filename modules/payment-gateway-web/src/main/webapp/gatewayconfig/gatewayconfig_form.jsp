@@ -1069,6 +1069,20 @@
 </alepo-core:div>
 </div>
 <style type="text/css">
+	.CodeMirror {
+	    border: 1px solid #eee;
+	    height: 400px;
+		width:100%;
+		background:#FFF;
+	}
+	.CodeMirror-scroll {
+	  overflow-y: hidden;
+	  overflow-x: auto;
+	}
+	.CodeMirror-lines pre:first-child{
+		color:red !important;
+		font-weight:bold;	
+	}
     .content-tab{
 	    padding-bottom:10px;
 	    min-height:80px;
