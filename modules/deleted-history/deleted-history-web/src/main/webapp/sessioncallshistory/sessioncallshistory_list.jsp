@@ -1,281 +1,208 @@
-<%@ include file="../init.jsp"%>
+<%@include file="../init.jsp"%>
 
+<% 
+	Map<String, String> subscriptionTypesMap = ConfUtil.getInstance().getConfiguration("admin","", "SubscriptionTypes");
+	Map<String, String> eventTypesMap = ConfUtil.getInstance().getConfiguration("admin","", "EventTypes");
+%>
    
 <script type="text/javascript">
-	function fnFormatSessionDetails (aData)
-	{
-		var sOut = '';
-		sOut += "<table class='taglib-search-iterator' width='90%'>";
-		sOut += "<tr>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_USER_ID' /></label></td><td>" + aData[1] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='SUBSCRIPTION_TYPE' /></label></td><td>" + aData[2] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='SUBSCRIPTION_IDENTIFIER' /></label></td><td>" + aData[3] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_LOGIN_TIME' /></label></td><td>" + aData[4] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_ACCT_DATE' /></label></td><td>" + aData[5] + "</td>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='sessionCalls_eventType' /></label></td><td>" + aData[6] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CALLED_STATION_ID' /></label></td><td>" + aData[7] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_ACCT_SESSION_TIME' /></label></td><td>" + aData[8] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='a_accttotaloctets' /></label></td><td>" + aData[9] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='Total_Call_Duration' /></label></td><td>" + aData[10] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='BANKDEDUCTED' /></label></td><td>" + aData[11] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CHARGE' /></label></td><td>" + aData[12] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='CHARGE_LABEL' /></label></td><td>" + aData[13] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO1' /></label></td><td>" + aData[14] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO2' /></label></td><td>" + aData[15] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO3' /></label></td><td>" + aData[16] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO4' /></label></td><td>" + aData[17] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO5' /></label></td><td>" + aData[18] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO6' /></label></td><td>" + aData[19] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO7' /></label></td><td>" + aData[20] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO8' /></label></td><td>" + aData[21] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO9' /></label></td><td>" + aData[22] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO10' /></label></td><td>" + aData[23] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField1' /></label></td><td>" + aData[24] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField2' /></label></td><td>" + aData[25] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField3' /></label></td><td>" + aData[26] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField4' /></label></td><td>" + aData[27] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField5' /></label></td><td>" + aData[28] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField6' /></label></td><td>" + aData[29] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField7' /></label></td><td>" + aData[30] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField8' /></label></td><td>" + aData[31] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField9' /></label></td><td>" + aData[32] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField10' /></label></td><td>" + aData[33] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date1' /></label></td><td>" + aData[34] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date2' /></label></td><td>" + aData[35] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date3' /></label></td><td>" + aData[36] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date4' /></label></td><td>" + aData[37] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date5' /></label></td><td>" + aData[38] + "</td>";
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_ALEPOEDRID' /></label></td><td>" + aData[39] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CALLER_ID' /></label></td><td>" + aData[40] + "</td>";
-		sOut += "</tr>";
-		sOut += "<tr>";	
-		sOut += "</table>";
-		return sOut;
-	}
+function fnFormatSessionCallsHistory (aData) 
+{
+    var sOut = '';
+    sOut += "<table class='taglib-search-iterator' width='90%'>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_USER_ID'/></label></td><td>" + aData['UserId'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='SUBSCRIPTION_TYPE'/></label></td><td>" + aData['SubscriptionType'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='SUBSCRIPTION_IDENTIFIER'/></label></td><td>" + aData['SubscriptionIdentifier'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_LOGIN_TIME'/></label></td><td>" + aData['StartTime'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_ACCT_DATE'/></label></td><td>" + aData['EndTime'] + "</td>";    
+    sOut += "<td width='5%'><label><liferay-ui:message key='sessionCalls_eventType'/></label></td><td>" + aData['EventType'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CALLED_STATION_ID'/></label></td><td>" + aData['CalledStationId'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_ACCT_SESSION_TIME'/></label></td><td>" + aData['SessionDuration'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='a_accttotaloctets'/></label></td><td>" + aData['TotalUsage'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Total_Call_Duration'/></label></td><td>" + aData['CallDuration'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='BANKDEDUCTED'/></label></td><td>" + aData['BankDeducted'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CHARGE'/></label></td><td>" + aData['UnitCharges'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='CHARGE_LABEL'/></label></td><td>" + aData['ChargeLabel'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO1'/></label></td><td>" + aData['CustomField1'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO2'/></label></td><td>" + aData['CustomField2'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO3'/></label></td><td>" + aData['CustomField3'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO4'/></label></td><td>" + aData['CustomField4'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO5'/></label></td><td>" + aData['CustomField5'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO6'/></label></td><td>" + aData['CustomField6'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO7'/></label></td><td>" + aData['CustomField7'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO8'/></label></td><td>" + aData['CustomField8'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO9'/></label></td><td>" + aData['CustomField9'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CUSTOMINFO10'/></label></td><td>" + aData['CustomField10'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField1'/></label></td><td>" + aData['CustomNumField1'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField2'/></label></td><td>" + aData['CustomNumField2'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField3'/></label></td><td>" + aData['CustomNumField3'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField4'/></label></td><td>" + aData['CustomNumField4'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField5'/></label></td><td>" + aData['CustomNumField5'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField6'/></label></td><td>" + aData['CustomNumField6'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField7'/></label></td><td>" + aData['CustomNumField7'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField8'/></label></td><td>" + aData['CustomNumField8'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField9'/></label></td><td>" + aData['CustomNumField9'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom NumField10'/></label></td><td>" + aData['CustomNumField10'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date1'/></label></td><td>" + aData['CustomDate1'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date2'/></label></td><td>" + aData['CustomDate2'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date3'/></label></td><td>" + aData['CustomDate3'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date4'/></label></td><td>" + aData['CustomDate4'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='Custom Date5'/></label></td><td>" + aData['CustomDate5'] + "</td>";
+    sOut += "</tr>";
+    sOut += "<tr>";    
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_ALEPOEDRID'/></label></td><td>" + aData['AlepoEDRId'] + "</td>";
+    sOut += "<td width='5%'><label><liferay-ui:message key='ACCOUNTING_LOG_CALLER_ID'/></label></td><td>" + aData['ParentSessionId'] + "</td>";
+    sOut += "</tr>";
+    sOut += "</table>";
+    return sOut;
+}
 
-	var oTableAccountingSummaryLog;
-	function sessionCallsDetails(id) 
+$(document).ready(function() 
+{
+	// event listener for opening and closing details
+	$('#oTableSessionCallsHistory-table tbody').on('click', 'td.dt-control', function() 
 	{
-		var nTr = id.parentNode.parentNode;
-		if ( id.src.match('minus') )
+		var tr = $(this).closest('tr');
+		var row = oTableSessionCallsHistory.row(tr);
+		if (row.child.isShown()) 
 		{
-		    /* This row is already open - close it */
-		    id.src = "/wintersky-theme/images/ase/plus.png";
-		    oTableAccountingSummaryLog.fnClose( nTr );
-		}
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} 
 		else
 		{
-           /* Open this row */
-           id.src = "/wintersky-theme/images/ase/minus.png";
-           var aData = oTableAccountingSummaryLog.fnGetData( nTr );
-           oTableAccountingSummaryLog.fnOpen( nTr, fnFormatSessionDetails(aData), 'details');
+			// This row is not yet open - Open this row
+			row.child(fnFormatSessionCallsHistory(row.data())).show();
+			tr.addClass('shown');
 		}
-	}
-	
-	$(document).ready(function() {
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bCsv = true;
-		TableToolsInit.oFeatures.bXls = false;
-		var DISPLAY_ALL_SESSIONS=false;
-		oTableAccountingSummaryLog = jQuery('#alepo-accountingSummarylog-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"bFilter": false,
-			"sAjaxSource": serverProcessingPath,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				var search = getSearchCriteria('searchsessionCalls');
-				aoData.push(
-					{ "name": "processorType",		"value": '<%=SQLTableAjaxProcessor.class.getName()%>'},
-					{ "name": "queryId",			"value": "deletedhistory.sessioncallshistory"},
-					{ "name": "searchColumns", 		"value": search['SEARCH_COLUMNS']},
-					{ "name": "searchValues", 		"value": search['SEARCH_VALUES']},
-					{ "name": "searchConditions", 	"value": search['SEARCH_CONDITIONS']},
-					{ "name": "append_IsNull_ne", 	"value": true},
-					{ "name": "DISPLAY_ALL", 		"value":  DISPLAY_ALL_SESSIONS}
-				);
-				$.ajax( {
-					"dataType": 'json',
-					"type": "POST",
-					"url": sSource,
-					"data": aoData,
-					"success": function (json) {
-						DISPLAY_ALL_SESSIONS = true;    						
-						if (json.iTotalDisplayRecords != 0){
-       						hideSearch('#searchsessionCalls','#alepo-accountingSummarylog-list');
-   						}
-						else{
-							showSearch('#searchsessionCalls','#alepo-accountingSummarylog-list');
-						}
-   						fnCallback(json);
-					}
-				});
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 2, "desc" ]],
-			"aoColumnDefs": [
-				{"sName" : "details",
-					"fnRender": function ( oObj ) {
-						return '<img class="expand" src="/wintersky-theme/images/ase/plus.png" onclick="sessionCallsDetails(this)">';
-					}, "sClass": "table_colapse","bSortable": false, "aTargets": [0]
-				},
-				{"sName" : "table.a.subscriberId buid", "bVisible": true, "bSortable": true,"aTargets": [1]},
-				{"sName" : "table.a.SubscriptionType", "bVisible": true,"bSortable": false, "aTargets": [2]},
-				{"sName" : "table.a.SubscriptionIdentifier", "bVisible": true,"bSortable": false, "aTargets": [3]},
-			
-				{"sName" : "[d]table.a.StartTime" , "bVisible": true  ,"bSortable": true,"aTargets": [4], 
-					"fnRender": function ( oObj ) {
-							return toDateTimeFormat(row[4]);
-					} 
-				},
-				{"sName" : "table.a.EndTime" ,"bVisible": true ,"bSortable": true, "aTargets": [5] , 
-					"fnRender": function ( oObj ){
-							return toDateTimeFormat(row[5]);
-					} 
-				},
-				{"sName" : "table.a.EventType" , "bVisible": true ,"bSortable": false,  "aTargets": [6]},
-				{"sName" : "table.a.CalledStationId" , "bVisible": false ,"bSortable": false,  "aTargets": [7]},
-				{"sName" : "table.a.SessionDuration" , "bVisible": false ,"bSortable": true,  "aTargets": [8]},
-				{"sName" : "table.a.TotalUsage" , "bVisible": true ,"bSortable": true,  "aTargets": [9]},
-				{"sName" : "table.a.CallDuration" , "bVisible": true ,"bSortable": false ,  "aTargets": [10]},
-				{"sName" : "table.a.BankDeducted" , "bVisible": false ,"bSortable": false,  "aTargets": [11]},
-				{"sName" : "table.a.UnitCharges" , "bVisible": true ,"bSortable": false,  "aTargets": [12]},
-				{"sName" : "table.a.ChargeLabel" , "bVisible": false ,"bSortable": false,  "aTargets": [13]},
-				{"sName" : "table.a.CustomField1" , "bVisible": false ,"bSortable": false,  "aTargets": [14]},
-				{"sName" : "table.a.CustomField2" , "bVisible": false ,"bSortable": false,  "aTargets": [15]},
-				{"sName" : "table.a.CustomField3" , "bVisible": false ,"bSortable": false,  "aTargets": [16]},
-				{"sName" : "table.a.CustomField4" , "bVisible": false ,"bSortable": false,  "aTargets": [17]},
-				{"sName" : "table.a.CustomField5" , "bVisible": false ,"bSortable": false,  "aTargets": [18]},
-				{"sName" : "table.a.CustomField6" , "bVisible": false ,"bSortable": false,  "aTargets": [19]},
-				{"sName" : "table.a.CustomField7" , "bVisible": false ,"bSortable": false,  "aTargets": [20]},
-				{"sName" : "table.a.CustomField8" , "bVisible": false ,"bSortable": false,  "aTargets": [21]},
-				{"sName" : "table.a.CustomField9" , "bVisible": false ,"bSortable": false,  "aTargets": [22]},
-				{"sName" : "table.a.CustomField10" , "bVisible": false ,"bSortable": false,  "aTargets": [23]},
-				{"sName" : "table.a.CustomNumField1" , "bVisible": false ,"bSortable": false,  "aTargets": [24]},
-				{"sName" : "table.a.CustomNumField2" , "bVisible": false ,"bSortable": false,  "aTargets": [25]},
-				{"sName" : "table.a.CustomNumField3" , "bVisible": false ,"bSortable": false,  "aTargets": [26]},
-				{"sName" : "table.a.CustomNumField4" , "bVisible": false ,"bSortable": false,  "aTargets": [27]},
-				{"sName" : "table.a.CustomNumField5" , "bVisible": false ,"bSortable": false,  "aTargets": [28]},
-				{"sName" : "table.a.CustomNumField6" , "bVisible": false ,"bSortable": false,  "aTargets": [29]},
-				{"sName" : "table.a.CustomNumField7" , "bVisible": false ,"bSortable": false,  "aTargets": [30]},
-				{"sName" : "table.a.CustomNumField8" , "bVisible": false ,"bSortable": false,  "aTargets": [31]},
-				{"sName" : "table.a.CustomNumField9" , "bVisible": false ,"bSortable": false,  "aTargets": [32]},
-				{"sName" : "table.a.CustomNumField10" , "bVisible": false ,"bSortable": false,  "aTargets": [33]},
-				{"sName" : "table.a.CustomDate1" , "bVisible": false ,"bSortable": false,  "aTargets": [34]},
-				{"sName" : "table.a.CustomDate2" , "bVisible": false ,"bSortable": false,  "aTargets": [35]},
-				{"sName" : "table.a.CustomDate3" , "bVisible": false ,"bSortable": false,  "aTargets": [36]},
-				{"sName" : "table.a.CustomDate4" , "bVisible": false ,"bSortable": false,  "aTargets": [37]},
-				{"sName" : "table.a.CustomDate5" , "bVisible": false ,"bSortable": false,  "aTargets": [38]},
-				{"sName" : "table.a.ALEPOEDRID" , "bVisible": false , "bSortable": false, "aTargets": [39]},
-				{"sName" : "table.a.PARENTSESSIONID" , "bVisible": false , "bSortable": false, "aTargets": [40]}
-     		]
-		});
 	});
+});
 </script>
-<div class="card">
-	<form id="alepo-accountingSummarylog-list" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="post">
-		<div class="alepo-card-body">
-			<div class="actions alepo-card-footer p-3 mx-2">
-				<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="toggleSearch('#searchsessionCalls','#alepo-accountingSummarylog-list');" />
-			</div>
-			<br/>
-			<div id="alepo-accountingSummarylog-table" class="display row px-4">
-				<div>
-					<div class="col-md-6 pb-2">
-						<div class="row"></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_USER_ID" /></div>
-						<div class="row"><liferay-ui:message key="SUBSCRIPTION_TYPE" /></div>
-						<div class="row"><liferay-ui:message key="SUBSCRIPTION_IDENTIFIER" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_LOGIN_TIME"/></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_ACCT_DATE"/></div>
-						<div class="row"><liferay-ui:message key="sessionCalls_eventType"/></div>
-				    	<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CALLED_STATION_ID"/></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_ACCT_SESSION_TIME"/></div>
-				    	<div class="row"><liferay-ui:message key="a_accttotaloctets" /></div>
-				    	<div class="row"><liferay-ui:message key="Total_Call_Duration"/></div>
-				    	<div class="row"><liferay-ui:message key="BANKDEDUCTED" /></div>
-				    	<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CHARGE"/></div>
-						<div class="row"><liferay-ui:message key="CHARGE_LABEL" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO1" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO2" /></div>				
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO3" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO4" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO5" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO6" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO7" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO8" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO9" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CUSTOMINFO10" /></div>
-						<div class="row"><liferay-ui:message key="Custom NumField1" /></div>
-						<div class="row"><liferay-ui:message key="Custom NumField2" /></div>				
-						<div class="row"><liferay-ui:message key="Custom NumField3" /></div>
-						<div class="row"><liferay-ui:message key="Custom NumField4" /></div>
-						<div class="row"><liferay-ui:message key="Custom NumField5" /></div>
-						<div class="row"><liferay-ui:message key="Custom NumField6" /></div>
-						<div class="row"><liferay-ui:message key="Custom NumField7" /></div>
-						<div class="row"><liferay-ui:message key="Custom NumField8" /></div>
-						<div class="row"><liferay-ui:message key="Custom NumField9" /></div>
-						<div class="row"><liferay-ui:message key="Custom NumField10" /></div>
-						<div class="row"><liferay-ui:message key="Custom Date1" /></div>
-						<div class="row"><liferay-ui:message key="Custom Date2" /></div>
-						<div class="row"><liferay-ui:message key="Custom Date3" /></div>
-						<div class="row"><liferay-ui:message key="Custom Date4" /></div>
-						<div class="row"><liferay-ui:message key="Custom Date5" /></div>
-				    	<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_ALEPOEDRID" /></div>
-						<div class="row"><liferay-ui:message key="ACCOUNTING_LOG_CALLER_ID"/></div>
-			    	</div>
-				</div>
-				<div>
-					<div class="col-md-6 pb-2">
-						<div class="row" colspan="30" class="dataTables_empty">Loading data from server</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</form>
-</div>
+	
+<alepo-datatable:datatable tableIdentifier="oTableSessionCallsHistory"	
+	datatableColumns="
+    	table.UsersHistory.UserId,
+    	table.MediationEDRHistory.SubscriptionType,
+    	table.MediationEDRHistory.SubscriptionIdentifier,
+    	[d]table.MediationEDRHistory.StartTime,
+    	[d]table.MediationEDRHistory.EndTime,
+    	table.MediationEDRHistory.EventType,
+    	table.MediationEDRHistory.CalledStationId,
+    	table.MediationEDRHistory.SessionDuration,
+    	table.MediationEDRHistory.TotalUsage,
+    	table.MediationEDRHistory.CallDuration,
+    	table.MediationEDRHistory.BankDeducted,
+    	table.MediationEDRHistory.UnitCharges,
+    	table.MediationEDRHistory.ChargeLabel,
+    	table.MediationEDRHistory.CustomField1,
+    	table.MediationEDRHistory.CustomField2,
+    	table.MediationEDRHistory.CustomField3,
+    	table.MediationEDRHistory.CustomField4,
+    	table.MediationEDRHistory.CustomField5,
+    	table.MediationEDRHistory.CustomField6,
+    	table.MediationEDRHistory.CustomField7,
+    	table.MediationEDRHistory.CustomField8,
+    	table.MediationEDRHistory.CustomField9,
+    	table.MediationEDRHistory.CustomField10,
+    	table.MediationEDRHistory.CustomNumField1,
+    	table.MediationEDRHistory.CustomNumField2,
+    	table.MediationEDRHistory.CustomNumField3,
+    	table.MediationEDRHistory.CustomNumField4,
+    	table.MediationEDRHistory.CustomNumField5,
+    	table.MediationEDRHistory.CustomNumField6,
+    	table.MediationEDRHistory.CustomNumField7,
+    	table.MediationEDRHistory.CustomNumField8,
+    	table.MediationEDRHistory.CustomNumField9,
+    	table.MediationEDRHistory.CustomNumField10,
+    	[d]table.MediationEDRHistory.CustomDate1,
+    	[d]table.MediationEDRHistory.CustomDate2,
+    	[d]table.MediationEDRHistory.CustomDate3,
+    	[d]table.MediationEDRHistory.CustomDate4,
+    	[d]table.MediationEDRHistory.CustomDate5,
+    	table.MediationEDRHistory.AlepoEDRId,
+    	table.MediationEDRHistory.ParentSessionId,
+    	null"
+    searchColumns="
+    	table.UsersHistory.UserId,
+    	table.MediationEDRHistory.SubscriptionIdentifier,
+    	table.MediationEDRHistory.SubscriptionType,		
+    	table.MediationEDRHistory.EventType,
+    	[d]table.MediationEDRHistory.StartTime,
+    	[d]table.MediationEDRHistory.EndTime" 	
+    queryId="deletedhistory.sessioncallshistory"
+	languageKeyPrefix="DELETEDUSERSESSIONCALLSHISTORY"
+	entityClass="<%=SubscriberHistory.class.getName()%>"	
+	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
+	hidddenColumnsIndex="6,7,10,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39"
+	aaSorting="[[ 0, 'asc']]"
+	sortedColumnIndex="0,3,4,7,8"
+	addVisible="false"
+	deleteVisible="false"
+	showUpdateLink="false"
+	addUpdateWithPopup="false"
+	sPaginationType="full_numbers"
+	usePostMethod="true"
+	bAutoWidth="false">
+	
+	<searchColumnCriterias columnName="table.UsersHistory.UserId">
+		eq=Is,sw=StartsWith,ew=EndsWith,like=Contains
+    </searchColumnCriterias>
+    <searchColumnCriterias columnName="table.MediationEDRHistory.SubscriptionIdentifier">
+		eq=Is,sw=StartsWith,ew=EndsWith,like=Contains
+    </searchColumnCriterias>
+    <searchColumnCriterias columnName="table.MediationEDRHistory.SubscriptionType">
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.MediationEDRHistory.SubscriptionType">
+    	<%=SearchCriteriasHelper.getCriteriaByMap(subscriptionTypesMap, true)%>
+    </searchColumnValues>
+    <searchColumnCriterias columnName="table.MediationEDRHistory.EventType">
+	</searchColumnCriterias>
+	<searchColumnValues columnName="table.MediationEDRHistory.EventType">
+    	<%=SearchCriteriasHelper.getCriteriaByMap(eventTypesMap, true)%>
+    </searchColumnValues>
+	
+	<fnrender columnIndex="3">
+    	return toDateTimeFormat(row['StartTime']);
+    </fnrender>
+    <fnrender columnIndex="4">
+    	return toDateTimeFormat(row['EndTime']);
+    </fnrender>	
+</alepo-datatable:datatable>
