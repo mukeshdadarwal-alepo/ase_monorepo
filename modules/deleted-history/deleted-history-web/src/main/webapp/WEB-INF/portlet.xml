@@ -126,7 +126,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/sessioncallshistory/sessioncallshistory_view.jsp</value>
+            <value>/sessioncallshistory/sessioncallshistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
