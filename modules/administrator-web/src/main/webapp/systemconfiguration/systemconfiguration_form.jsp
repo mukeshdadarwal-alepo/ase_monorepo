@@ -69,7 +69,8 @@
 		
 	});
 	function onSuccessExecute(data){
-		console.log('onSuccessExecute form:',onSuccessExecute);
+		parent.oTableSystemConfiguration.draw(true);
+		closePopup('systemConfigPopup');
 	}
 </script>
 
