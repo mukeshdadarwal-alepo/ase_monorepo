@@ -1021,7 +1021,7 @@
 		<rollback>
 			<sql>
 				<![CDATA[
-					DROP TRIGGER IF EXISTS TRIGGER_SYSTEMUSEREXTENDED$$
+					DROP TRIGGER IF EXISTS TRIGGER_SYSTEMUSEREXTENDED;
 				]]>
 			</sql>
 		</rollback>
