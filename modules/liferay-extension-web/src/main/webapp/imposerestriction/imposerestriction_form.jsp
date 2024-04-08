@@ -93,7 +93,7 @@
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
 		<input type="submit" class="save-button" value="<alepo-core:message key="UPDATE" />" /> 		
-		<input type="button" class="cancel-button"  value="<alepo-core:message key="CANCEL" />" onclick="oTableOperationEvents_cancelPage()">
+		<input type="button" class="cancel-button"  value="<alepo-core:message key="CANCEL" />" onclick="closeForm('<%=renderURL.toString()%>')">
 	</div>
 </form>
 </div>
