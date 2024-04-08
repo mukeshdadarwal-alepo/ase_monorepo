@@ -127,7 +127,7 @@
 <script type="text/javascript">
 	jQuery(document).ready(function(){
 		jQuery( "#alepo-tabs" ).tabs({
-			
+			active: 0
 		});
 		
 	   $("#tab-5").click(function(){
