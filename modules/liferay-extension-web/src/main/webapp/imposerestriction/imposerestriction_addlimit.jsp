@@ -167,8 +167,8 @@
 		var limitValForType = $("input[name='limit']:checked").val();
 		if(applyLimit == 1)
 		{
-			$(".systemUserRoleTR").hide();
-			$(".yearLimitTR").hide();
+			$("#systemUserRoleTRId").hide();
+			$("#yearLimitTRId").hide();
 			$('label[for="limitForCustomer"]').show();
 			$('label[for="limitForRole"]').hide();
 			$("#compositeUniqueCheckColumns").val(forCustomer);
@@ -176,14 +176,14 @@
 		}
 		else
 		{
-			$(".systemUserRoleTR").show();
+			$("#systemUserRoleTRId").show();
 			$('label[for="limitForRole"]').show();
 			$('label[for="limitForCustomer"]').hide();
 			$("#compositeUniqueCheckColumns").val(forSystemUser);
 			$("#roleId").val($("#systemRole").val());
 			if(limitValForType == 2)
 			{
-				$(".yearLimitTR").show();
+				$("#yearLimitTRId").show();
 			}
 		}
 	}
@@ -208,7 +208,7 @@
 				</alepo-core:select>
 			</div>
 		</div>
-		<div class="col-sm-6 pb-2" class="systemUserRoleTR" >
+		<div class="col-sm-6 pb-2" class="systemUserRoleTR" id="systemUserRoleTRId" >
 			<div class="row">
 				<label><alepo-core:message key="SYSTEM_USER_ROLE"/></label>
 			</div>
@@ -273,7 +273,7 @@
 				<alepo-core:input type="text" id="monthlyLimitVal" class="digits" name="monthlyLimitVal"/> 
 			</div>
 		</div>
-		<div class="col-sm-6 pb-2" class="limitTable  yearLimitTR" >
+		<div class="col-sm-6 pb-2" class="limitTable  yearLimitTR" id="yearLimitTRId" >
 			<div class="row">
 				<label><alepo-core:message key="LIMIT_PER_YEAR"/></label>
 			</div>
