@@ -30,13 +30,7 @@ import java.security.NoSuchAlgorithmException;
 import java.security.PublicKey;
 import java.security.spec.InvalidKeySpecException;
 import java.security.spec.X509EncodedKeySpec;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Base64;
-import java.util.Collection;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 import java.util.stream.Collectors;
 
 import javax.ws.rs.core.Response;
@@ -169,12 +163,7 @@ public class KeycloakImpl implements KeycloakService
                 _log.info("Keycloak client configuration read successfully!");
             }
         }
-        catch (ProviderException e)
-        {
-            _log.error("Keycloak configuration could not be read !");
-            _log.trace(e);
-        }
-        catch (JSONException e)
+        catch (ProviderException | JSONException e)
         {
             _log.error("Keycloak configuration could not be read !");
             _log.trace(e);
@@ -365,20 +354,23 @@ public class KeycloakImpl implements KeycloakService
                 user.setFirstName(userObj.getFirstName());
                 user.setLastName(userObj.getLastName());
                 user.setEmail(userObj.getEmailAddress());
-                Map<String, List<String>> attributes = new HashMap<String, List<String>>();
-                attributes.put("affiliateId",
-                        extendedUser != null ? Arrays.asList(getAffiliateName(extendedUser.getAffiliateIndex())) : Arrays.asList("0"));
+                Map<String, List<String>> attributes = new HashMap<>();
+                attributes.put("affiliateId", Collections.singletonList(getAffiliateName(extendedUser.getAffiliateIndex())));
                 attributes.put("liferayUserId", Arrays.asList(String.valueOf(userObj.getUserId())));
                 user.setAttributes(attributes);
                 user.setEnabled(true);
-                Response result = getKeycloak().realm(getClientRealm()).users().create(user);
-                if (result.getStatus() != 201)
+                String locationHeader;
+                try (Response result = getKeycloak().realm(getClientRealm()).users().create(user))
                 {
-                    _log.error("Couldn't create user. " + result.getStatusInfo());
-                    return;
+                    if (result.getStatus() != 201)
+                    {
+                        _log.error("Couldn't create user. " + result.getStatusInfo());
+                        return;
+                    }
+                    locationHeader = result.getHeaderString("Location");
                 }
-                String locationHeader = result.getHeaderString("Location");
                 String userId = locationHeader.replaceAll(".*/(.*)$", "$1");
+                _log.debug("User added in Keycloak with userId: " + userId);
                 UserResource userResource = getKeycloak().realm(getClientRealm()).users().get(userId);
                 userResource.resetPassword(credential);
                 RealmResource realmResource = getKeycloak().realm(clientRealm);
