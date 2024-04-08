@@ -2,6 +2,7 @@ package com.alepo.se.extension;
 
 import com.alepo.se.extension.keycloak.KeycloakUtil;
 import com.alepo.se.extension.model.SystemUserExtended;
+import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailAsyncDBWriterThread;
 import com.alepo.se.workflow.handler.listener.impl.audit.AuditTrailThreadLocal;
@@ -68,8 +69,10 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             User user = super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress, locale,
                     firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, jobTitle, groupIds,
                     organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
-            //TODO: getting extendedUser is required for AffiliateIndex : at CRM implementation
-            SystemUserExtended extendedUser = null;
+            //
+            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
+            SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
+            //
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
@@ -102,8 +105,10 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             User user = super.addUser(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName, emailAddress,
                     facebookId, openId, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
                     jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
-            //TODO: getting extendedUser is required for AffiliateIndex : at CRM implementation
-            SystemUserExtended extendedUser = null;
+            //
+            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
+            SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
+            //
             KeycloakUtil.getInstance().addKeycloakUser(user, password1, extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
@@ -129,8 +134,10 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
         {
             _logger.trace("UserServiceWrapper.addUser() 3");
             user = super.addUser(user);
-            //TODO: getting extendedUser is required for AffiliateIndex : at CRM implementation
-            SystemUserExtended extendedUser = null;
+            //
+            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
+            SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
+            //
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
@@ -162,8 +169,10 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             User user = super.addUserWithWorkflow(creatorUserId, companyId, autoPassword, password1, password2, autoScreenName, screenName,
                     emailAddress, locale, firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
                     jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, serviceContext);
-            //TODO: getting extendedUser is required for AffiliateIndex : at CRM implementation
-            SystemUserExtended extendedUser = null;
+            //
+            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.createSystemUserExtended(user.getUserId());
+            SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
+            //
             KeycloakUtil.getInstance().addKeycloakUser(user, user.getPassword(), extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
@@ -197,7 +206,9 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
                     screenName, emailAddress, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName, middleName, lastName,
                     prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn, twitterSn, jobTitle,
                     groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
-            KeycloakUtil.getInstance().updateKeycloakUser(user, null);
+            //
+            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
+            KeycloakUtil.getInstance().updateKeycloakUser(user, extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
             threadObect.add(Map.of(2, user));
@@ -232,7 +243,9 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
                     screenName, emailAddress, facebookId, openId, hasPortrait, portraitBytes, languageId, timeZoneId, greeting, comments, firstName,
                     middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear, smsSn, facebookSn, jabberSn, skypeSn,
                     twitterSn, jobTitle, groupIds, organizationIds, roleIds, userGroupRoles, userGroupIds, serviceContext);
-            KeycloakUtil.getInstance().updateKeycloakUser(user, null);
+            //
+            SystemUserExtended extendedUser = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
+            KeycloakUtil.getInstance().updateKeycloakUser(user, extendedUser);
             //
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
             threadObect.add(Map.of(2, user));

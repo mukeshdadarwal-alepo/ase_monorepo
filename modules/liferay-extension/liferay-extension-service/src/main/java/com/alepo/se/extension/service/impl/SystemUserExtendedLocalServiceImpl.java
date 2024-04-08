@@ -152,7 +152,7 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
             {
                 GroupLocalServiceUtil.addUserGroups(user.getUserId(), groupIds);
             }
-            addSystemUserExtended(systemUserExtended);
+            addOrUpdateSystemUserExtended(systemUserExtended);
             return user;
         }
         catch (Exception ex)
@@ -168,6 +168,19 @@ public class SystemUserExtendedLocalServiceImpl extends SystemUserExtendedLocalS
             {
             }
             throw new SystemException(ex);
+        }
+    }
+
+
+    private void addOrUpdateSystemUserExtended(SystemUserExtended systemUserExtended)
+    {
+        try
+        {
+            updateSystemUserExtended(systemUserExtended);
+        }
+        catch (SystemException e)
+        {
+            addSystemUserExtended(systemUserExtended);
         }
     }
 
