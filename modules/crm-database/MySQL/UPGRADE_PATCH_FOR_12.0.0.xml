@@ -1070,5 +1070,23 @@
 	</changeSet>
 	<changeSet author='lovish.kalra' id='08April2024_12:10:00_tag'>
 		<tagDatabase tag='12.0.0_08April2024_12:10:00' />
+	</changeSet>
+	<changeSet author='lovish.kalra' id='08April2024_17:00:00'>
+		<comment>CRMUP-102 : Customer (Subscription History) - Added the list query</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery (QUERYID, SQLQUERY, DATABASETYPE, DESCRIPTION) VALUES ('SUBSCRIPTIONSHISTORY.LIST', 'SELECT SELECT_CLAUSE FROM SubscriptionsHistory SubscriptionsHistory LEFT JOIN UsersHistory UsersHistory ON SubscriptionsHistory.SubscriberId = UsersHistory.UserIndex WHERE WHERE_CLAUSE', 'ALL', 'query to retrieve the subscriptions history list for deleted subscribers');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[	
+					DELETE FROM sqlquery WHERE queryid="SUBSCRIPTIONSHISTORY.LIST";
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='08April2024_17:00:00_tag'>
+		<tagDatabase tag='12.0.0_08April2024_17:00:00' />
 	</changeSet>	
 </databaseChangeLog>
