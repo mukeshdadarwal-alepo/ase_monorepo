@@ -1047,4 +1047,28 @@
     <changeSet author='shubham.mahajan' id='07April2024_13:30:00_tag'>
         <tagDatabase tag='12.0.0_07April2024_13:30:00' />
     </changeSet>
+	<changeSet author='lovish.kalra' id='08April2024_12:10:00'>
+		<comment>CRMUP-98 : Session Calls - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM MediationEDRHistory MediationEDRHistory LEFT JOIN UsersHistory UsersHistory ON MediationEDRHistory.SubscriberId = UsersHistory.UserId LEFT JOIN UserDetailsHistory UserDetailsHistory ON UsersHistory.UserIndex = UserDetailsHistory.UserIndex LEFT JOIN SubscriptionsHistory SubscriptionsHistory ON SubscriptionsHistory.SubscriberId = UsersHistory.UserIndex WHERE WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve the session calls history list for deleted subscribers'
+				WHERE QueryId = 'DELETEDHISTORY.SESSIONCALLSHISTORY';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[	
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From mediationedrhistory a Left Join UsersHistory b On a.subscriberId=b.UserIndex Left Join UserDetailsHistory c On b.UserIndex = c.UserIndex Left Join subscriptionshistory s On s.subscriberId = b.UserIndex Where WHERE_CLAUSE', 
+					DESCRIPTION = 'TestDiscription' 
+					WHERE QueryId = 'DELETEDHISTORY.SESSIONCALLSHISTORY';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='08April2024_12:10:00_tag'>
+		<tagDatabase tag='12.0.0_08April2024_12:10:00' />
+	</changeSet>	
 </databaseChangeLog>
