@@ -329,11 +329,7 @@ public final class CommonUtils
         Map<String, String> map = new HashMap<String, String>();
         for (Entry<String, String[]> entry : inputMap.entrySet())
         {
-            if (entry.getValue()[0] == null)
-            {
-                map.put(entry.getKey(), StringPool.BLANK);
-            }
-            else
+            if (entry.getValue()[0] != null)
             {
                 map.put(entry.getKey(), entry.getValue()[0]);
             }
