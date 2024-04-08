@@ -54,7 +54,7 @@
 		var renderURL = '<%=editURL.toString()%>';
 		renderURL.replace("recId_value", dataValue);
 		var popup_url=renderURL.replace("recId_value", dataValue);
-		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\',650,550)"';
+		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\',650,550,\'systemConfigPopup\')"';
 		return "<a href='javascript:;;' "+return_url +">"+ displayValue + "</a>";
 	}
 	function returnCloneURL(dataValue, displayValue)
