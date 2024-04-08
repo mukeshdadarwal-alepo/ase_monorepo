@@ -516,7 +516,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/deletedSubscribers/view.jsp</value>
+            <value>/deletedSubscribers/deletedSubscriptions_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
