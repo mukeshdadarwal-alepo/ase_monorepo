@@ -2,6 +2,7 @@
 
 
 <%@ include file="../init.jsp"%>
+<%@include file="banktypes.js.jsp" %>
 <%String pcrfDataBank = ConfUtil.getInstance().getKeyValue("Misc", "PCRFDataBank", "Message.properties");%>
      <alepo-datatable:datatable tableIdentifier="oTableCreditTransferHistory"	
 	datatableColumns="
@@ -22,8 +23,6 @@
 	languageKeyPrefix="CREDITTRANSFERHISTORY"
 	entityClass="<%=CreditTransferHistory.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
 	hidddenColumnsIndex="0" 
 	addVisible="false" 
 	sortedColumnIndex="7"
@@ -42,7 +41,7 @@
 		}
 		return bankname;
 	</fnrender>
-	   <fnrender columnIndex="5">
+	<fnrender columnIndex="5">
 		var transactionValue = 0;
 			var getCategory = "3";
 			if(parseFloat(row['dataAllowance']) < 0) 
