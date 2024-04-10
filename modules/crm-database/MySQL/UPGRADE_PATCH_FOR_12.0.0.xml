@@ -1111,4 +1111,28 @@
 	<changeSet author="Adarsh.Kotian" id="10April2024_16:53:54_tag">
 		<tagDatabase tag="12.0.0_10April2024_16:53:54" />
 	</changeSet>	
+	<changeSet author='lovish.kalra' id='10April2024_18:30:00'>
+		<comment>CRMUP-1341 : Failed Operation History - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM OperationsErrorHistory OperationsErrorHistory JOIN OperationsEvent OperationsEvent ON OperationsEvent.OperationsEventIndex = OperationsErrorHistory.OperationsEventIndex WHERE WHERE_CLAUSE',
+				DESCRIPTION = 'query to retrieve all the failed operations history'
+				WHERE QueryId = 'FAILURE_OPERATIONS_HISOTRY.LIST';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[	
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE   FROM operationserrorhistory operationserrorhistory   JOIN OPERATIONSEVENT OPERATIONSEVENT ON OPERATIONSEVENT.OPERATIONSEVENTINDEX=operationserrorhistory.OPERATIONSEVENTINDEX    WHERE (WHERE_CLAUSE)', 
+					DESCRIPTION = 'This query is used to fetch all the failed operations perfomed by system user / End subsicber / any external system who is accessing alepo system. Referred On UI : Utilities >> View Logs >> Audit Trail >> Failed Operations' 
+					WHERE QueryId = 'FAILURE_OPERATIONS_HISOTRY.LIST';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='10April2024_18:30:00_tag'>
+		<tagDatabase tag='12.0.0_10April2024_18:30:00' />
+	</changeSet>
 </databaseChangeLog>
