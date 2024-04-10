@@ -43,9 +43,29 @@ public class ViewInvoicePortlet extends GenericPortlet
         {
             HttpServletResponse response = PortalUtil.getHttpServletResponse(actionResponse);
             String cmd = GetterUtil.getString(actionRequest.getParameter("CMD"));
+            JSONObject json = JSONFactoryUtil.createJSONObject();
+            if (cmd.equals("downloadHistoryInvoice"))
+            {
+                SimpleDateFormat dateTimeFormat = new SimpleDateFormat("MMMM dd, yyyy HH:mm:ss");
+                String invoiceNumber = GetterUtil.getString(actionRequest.getParameter("invoiceNumber"));
+                Date createDate = ParamUtil.getDate(actionRequest, "createDate", dateTimeFormat, new Date());
+                String invoicePath = InvoicePathUtil.getInvoicePath(createDate, invoiceNumber);
+                File file = new File(invoicePath);
+                if (file.exists())
+                {
+                    json.put("downloadFilePath", file.getAbsolutePath());
+                    logger.info("Successfully located the invoice file. Path: " + file.getAbsolutePath());
+                }
+                else
+                {
+                    json.put("downloadFilePath", " ");
+                    logger.debug("Failed to locate the invoice file for Invoice Number " + invoiceNumber + ", Creation Date " + createDate);
+                }
+                response.getWriter().print(json.toString());
+                return;
+            }
             if (cmd.equals("sendInvoice") || cmd.equals("downloadFile"))
             {
-                JSONObject json = JSONFactoryUtil.createJSONObject();
                 long billIndex = ParamUtil.getLong(actionRequest, "billIndex");
                 String designFile = "invoice.rptdesign";
                 logger.info("designFile " + designFile);
@@ -65,7 +85,7 @@ public class ViewInvoicePortlet extends GenericPortlet
                 else
                 {
                     Bills bill = BillsLocalServiceUtil.getBills(billIndex);
-                    userIndex = (long) bill.getUserIndex();
+                    userIndex = bill.getUserIndex();
                     createDate = bill.getCreateDate();
                     invoicePath = bill.getInvoicePath();
                 }
