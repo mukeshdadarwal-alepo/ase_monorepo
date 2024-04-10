@@ -10,6 +10,8 @@ import com.liferay.portal.kernel.util.LocaleUtil;
 import java.util.Locale;
 import java.util.MissingResourceException;
 import java.util.NoSuchElementException;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Activate;
@@ -274,17 +276,16 @@ public class StatusCodeUtil implements StatusCodeService
      * @param argIndex the arg index
      * @return the string
      */
-    public String replaceArgeument(String messageToReplace, String arg, int argIndex)
-    {
-        if (StringUtils.isEmpty(arg))
-        {
+    public String replaceArgeument(String messageToReplace, String arg, int argIndex) {
+        if (StringUtils.isEmpty(arg)) {
             return messageToReplace.replaceAll("\\[\\{\\d\\}\\]", "");
-        }
-        else
-        {
-            return messageToReplace.replaceAll("\\{[\\s]*" + argIndex + "[\\s]*\\}", arg);
-        }
+        } else {
+            String escapedArg = Pattern.quote(arg);
+            escapedArg = escapedArg.replaceAll("^\\\\Q|\\\\E$", "");
+            return messageToReplace.replaceAll("\\{" + argIndex + "\\}", Matcher.quoteReplacement(escapedArg));
+         }
     }
+
 
 
     public StatusCodeResourceBundleService getResourceBundle()
