@@ -2,7 +2,7 @@
 
 <%
 Map<String, String> configurationMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
-String operationsListString = configurationMap.get("HideOperationEvents");
+String operationsListString = configurationMap.get("HideOpearionEvents");
 Set<String> operationsEventsSet = (operationsListString != null) ? new HashSet<>(Arrays.asList(operationsListString.split(","))) : Collections.emptySet();
 
 Map<String, String> operationEventMap = new TreeMap<>();
@@ -97,9 +97,9 @@ $(document).ready(function()
 	usePostMethod="true"
 	bAutoWidth="false">
 	
-	<searchColumnCriterias columnName="table.OperationsHistory.OperationsEventIndex">      
+	<searchColumnCriterias columnName="table.OperationsErrorHistory.OperationsEventIndex">      
 	</searchColumnCriterias>
-	<searchColumnValues columnName="table.OperationsHistory.OperationsEventIndex">
+	<searchColumnValues columnName="table.OperationsErrorHistory.OperationsEventIndex">
         <%=SearchCriteriasHelper.getCriteriaByMap(operationEventMap, true)%>
 	</searchColumnValues>
 	
