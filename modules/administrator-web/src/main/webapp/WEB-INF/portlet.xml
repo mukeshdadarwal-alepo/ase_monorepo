@@ -92,7 +92,7 @@
 		</init-param>
 		<init-param>
 			<name>view-template</name>
-			<value>/failureaccount_history/failureaccount_history_view.jsp</value>
+			<value>/failureaccount_history/failureaccount_history_list.jsp</value>
 		</init-param>
 		<init-param>
 			<name>config-template</name>
