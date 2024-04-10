@@ -1088,5 +1088,27 @@
 	</changeSet>
 	<changeSet author='lovish.kalra' id='08April2024_17:00:00_tag'>
 		<tagDatabase tag='12.0.0_08April2024_17:00:00' />
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="10April2024_16:53:54">
+		<comment>CRMUP-65 :  Fixed an issue where response params were shown in list instead of request params</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'select SELECT_CLAUSE from webpaymentrequestparams a where WHERE_CLAUSE' 
+				WHERE QUERYID="REQUESTPARAMETERS.LIST";
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'select SELECT_CLAUSE from WebPaymentResponseParams a where WHERE_CLAUSE' 
+					WHERE QUERYID="REQUESTPARAMETERS.LIST";
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author="Adarsh.Kotian" id="10April2024_16:53:54_tag">
+		<tagDatabase tag="12.0.0_10April2024_16:53:54" />
 	</changeSet>	
 </databaseChangeLog>
