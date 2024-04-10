@@ -9,9 +9,9 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
 if (request.getParameter("bankName") != null && !request.getParameter("bankName").equals("")){
     bankName = request.getParameter("bankName");}
 
+long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"customerview_WAR_subscribermanagement");
 String pName = "customerview_WAR_subscribermanagement";
-Layout layout1=LayoutLocalServiceUtil.getFriendlyURLLayout(themeDisplay.getScopeGroupId(), true, "/360view");
-PortletURL pUsersURL = PortletURLFactoryUtil.create(request, "customerview_WAR_subscribermanagement", layout1.getPlid(), PortletRequest.RENDER_PHASE);
+PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 pUsersURL.setWindowState(WindowState.NORMAL);
 pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 pUsersURL.setParameter("CMD", "view");
@@ -21,9 +21,13 @@ String currentTime = String.valueOf(System.currentTimeMillis());
 <script type="text/javascript">
 	function renderURL(userId, userIndex) 
 	{ 
-		var url = '<%=pUsersURL.toString()%>' + '&userIndex=' + userIndex + '&_' + '<%=pName%>' + '_recId=' + userIndex + '&userId=' + userId + '&refreshTime=<%=currentTime%>';
-	    var onClickFunction = "Liferay.Util.getOpener().Liferay.fire('closeWindow'); Liferay.Util.getOpener().location.reload();";
-	    return '<a href="#" onclick="' + onClickFunction + '">' + userId + '</a>';
+		var url = '<%=pUsersURL%>' +
+					'&userIndex=' +  userIndex +
+					'&_' + '<%=pName%>' +
+					'_recId=' + userIndex +
+					'&userId=' + userId +
+					'&refreshTime=<%=currentTime%>';
+		return '<a href="' + url + '">' + userId + '</a>'
 	}
 	
 	function renderType(type) {
