@@ -165,7 +165,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/invoiceshistory/invoiceshistory_view.jsp</value>
+            <value>/invoiceshistory/invoiceshistory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
