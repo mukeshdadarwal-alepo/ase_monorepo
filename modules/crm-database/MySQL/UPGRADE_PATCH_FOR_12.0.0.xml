@@ -1140,7 +1140,7 @@
 		<sql>
 			<![CDATA[
 				UPDATE sqlquery 
-				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM BillsHistory BillsHistory JOIN UsersHistory UsersHistory ON UsersHistory.UserIndex = BillsHistory.UserIndex JOIN (SELECT BillIndex, HistoryDate, SUM(charge) AS SumCharge FROM BillsSectionsHistory GROUP BY BillIndex, HistoryDate) AS TotalCharge ON BillsHistory.BillIndex =  TotalCharge.BillIndex AND BillsHistory.HistoryDate = TotalCharge.HistoryDate JOIN BillsSectionsHistory BillsSectionsHistory ON BillsHistory.BillIndex = BillsSectionsHistory.BillIndex WHERE WHERE_CLAUSE GROUP BY BillsHistory.BillIndex', 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM BillsHistory BillsHistory JOIN UsersHistory UsersHistory ON UsersHistory.UserIndex = BillsHistory.UserIndex JOIN (SELECT BillIndex, HistoryDate, SUM(charge) AS SumCharge FROM BillsSectionsHistory GROUP BY BillIndex, HistoryDate) AS TotalCharge ON BillsHistory.BillIndex = TotalCharge.BillIndex AND BillsHistory.HistoryDate = TotalCharge.HistoryDate JOIN BillsSectionsHistory BillsSectionsHistory ON BillsHistory.BillIndex = BillsSectionsHistory.BillIndex WHERE WHERE_CLAUSE GROUP BY BillsHistory.BillIndex', 
 				DESCRIPTION = 'query to retrieve the invoices history for deleted subscribers' 
 				WHERE QueryId = 'deletedhistory.invoicehistory.user';
 			]]>
