@@ -1,4 +1,6 @@
 <%@ include file="../init.jsp" %>
+<script type="text/javascript" language="javascript" src="<%=ctxPath%>/js/codemirror.js"></script>
+<link href="<%=ctxPath%>/css/codemirror.css?12212111211112" rel="stylesheet">
 
 <%
     String portletId = "CronBuilder_WAR_notification";
@@ -1069,24 +1071,7 @@
 </alepo-core:div>
 </div>
 <style type="text/css">
-	.CodeMirror {
-	    border: 1px solid #eee;
-	    height: 400px;
-		width:100%;
-		background:#FFF;
-	}
-	.CodeMirror-scroll {
-	  overflow-y: hidden;
-	  overflow-x: auto;
-	}
-	.CodeMirror-lines pre:first-child{
-		color:red !important;
-		font-weight:bold;	
-	}
-    .content-tab{
-	    padding-bottom:10px;
-	    min-height:80px;
-    }
+	
     #dynamicRuleTable th{
     	padding:0 4px;
     }
