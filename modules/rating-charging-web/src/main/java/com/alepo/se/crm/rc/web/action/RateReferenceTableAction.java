@@ -40,7 +40,6 @@ import javax.servlet.http.HttpServletResponse;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class RateReferenceTableAction is used to process the action request on rate
  * reference table and display the response accordingly.
@@ -72,29 +71,13 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
             }
             else
             {
-                RateReferenceTables entityImplObj;
-            	processUniqueCheck(req, entity);
-            	try
+                RateReferenceTables entityImplObj = (RateReferenceTables) UIHelper.getObject(req, UIHelper.returnEntityIMPL(entity));
+                entityImplObj.setReferenceTableName(req.getParameter("referenceTableName"));
+                entityImplObj.setDescription(req.getParameter("description"));
+                processUniqueCheck(req, entity, entityImplObj);
+                try
                 {
-                    entityImplObj = (RateReferenceTables) UIHelper.getObject(req, UIHelper.returnEntityIMPL(entity));
                     Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entity);
-                    if (entityImplObj.getDescription().split(",").length > 0 && entityImplObj.getReferenceTableName().split(",").length > 0 )
-    	            {
-    	                String desc = entityImplObj.getDescription().toString();
-    	                String[] descList = desc.split(",");
-    	                String name1 = descList[0];
-    	                entityImplObj.setDescription(name1);
-    	                
-    	                String name = entityImplObj.getReferenceTableName().toString();
-    	                String[] namesList = name.split(",");
-    	                String name2 = namesList[0];
-    	                entityImplObj.setReferenceTableName(name2);
-    	                req.setAttribute("description", entityImplObj.getDescription());
-    	                logger.info("Desc:"+entityImplObj.getDescription());
-    	                req.setAttribute("referenceTableName", entityImplObj.getReferenceTableName());
-    	                logger.info("referenceTableName"+entityImplObj.getReferenceTableName());
-    	            }                    
-                   
                     if (ParamUtil.get(req, "generatePrimaryKey", false))
                     {
                         logger.debug("generatePrimaryKey is set to true using counterLocalService");
@@ -106,7 +89,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                     logger.debug("Adding New Entry: " + entityImplObj);
                     method.invoke(null, entityImplObj);
                     AlepoCustomException ae = new AlepoCustomException("CREATE_" + entity.getSimpleName(), AdminErrorCodes.KEY_SUCCESS);
-                    ActionResponseClass processCreateResponse= new ActionResponseClass(ae.getErrorCode(), ae.getErrorMessage(), entityImplObj);
+                    ActionResponseClass processCreateResponse = new ActionResponseClass(ae.getErrorCode(), ae.getErrorMessage(), entityImplObj);
                     if (processCreateResponse.getStatusCode() == 0)
                     {
                         logger.info("Table name added in ratereferencetables");
@@ -119,7 +102,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                     }
                     else
                     {
-                    	actionResponseClass=processCreateResponse;
+                        actionResponseClass = processCreateResponse;
                     }
                 }
                 catch (AlepoCustomException exception)
@@ -130,7 +113,6 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                 {
                     throw new AlepoCustomException("CREATE_" + entity.getSimpleName(), AdminErrorCodes.KEY_UNKNOWN_ERROR, exception);
                 }
-            	
             }
         }
         catch (SystemException e)
@@ -186,9 +168,10 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
      * (non-Javadoc)
      * 
      * @see
-     * com.alepo.se.administrator.portlet.GenericPortlet#serveResource(org.apache.struts.action.ActionMapping
-     * , org.apache.struts.action.ActionForm, javax.portlet.PortletConfig,
-     * javax.portlet.ResourceRequest, javax.portlet.ResourceResponse)
+     * com.alepo.se.administrator.portlet.GenericPortlet#serveResource(org.apache.struts.
+     * action.ActionMapping , org.apache.struts.action.ActionForm,
+     * javax.portlet.PortletConfig, javax.portlet.ResourceRequest,
+     * javax.portlet.ResourceResponse)
      */
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
@@ -215,24 +198,33 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                 out.print(new GenericAjaxProcessor(request, Class.forName(request.getParameter("modelClass"))).processRequest());
             }
         }
-        //TODO:CRM Exception check
+        // TODO:CRM Exception check
         catch (IOException e)
         {
-            //throw new AlepoCustomException("listContetRate", RatingErrorKeys.KEY_FAILED, e);
+            // throw new AlepoCustomException("listContetRate",
+            // RatingErrorKeys.KEY_FAILED, e);
             throw new PortletException(RatingErrorKeys.KEY_FAILED, e);
         }
         catch (Exception e)
         {
-            //throw new AlepoCustomException("listContetRate", RatingErrorKeys.KEY_FAILED, e);
+            // throw new AlepoCustomException("listContetRate",
+            // RatingErrorKeys.KEY_FAILED, e);
             throw new PortletException(RatingErrorKeys.KEY_FAILED, e);
         }
     }
-    
-    public void processUniqueCheck(ActionRequest req, Class<?> entity) throws AlepoCustomException
+
+
+    /**
+     * Processes the unique check request.
+     *
+     * @param req the req
+     * @param entity the entity
+     * @throws AlepoCustomException the alepo custom exception
+     */
+    public void processUniqueCheck(ActionRequest req, Class<?> entity, Object entityImplObj) throws AlepoCustomException
     {
         try
         {
-            Object entityImplObj = UIHelper.getObject(req, UIHelper.returnEntityIMPL(entity));
             String uniqueCheckColumns = req.getParameter("uniqueCheckColumns");
             logger.debug("uniqueCheckColumns : " + uniqueCheckColumns);
             String primaryCheckColumns = req.getParameter("primaryCheckColumns");
@@ -251,7 +243,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
             {
                 uniqueCheckRequest.setOperationCommand(StringPoolExt.UPDATE);
             }
-            UniqueCheck(uniqueCheckRequest);
+            uniqueCheck(uniqueCheckRequest);
         }
         catch (AlepoCustomException exception)
         {
@@ -262,31 +254,27 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
             throw new AlepoCustomException("ProcessUniqueCheck", AdminErrorCodes.KEY_FAILED_TO_PROCESS_OPERATION, exception, exception.getMessage());
         }
     }
-    
-    
-    
+
+
     /**
      * Processes the unique check.
      *
      * @param operationVO the operation vo
      * @throws Exception the exception
      */
-    public void UniqueCheck(CRUDOperationVO operationVO) throws Exception
+    public void uniqueCheck(CRUDOperationVO operationVO) throws Exception
     {
-    	RateReferenceTables entityImplObj = (RateReferenceTables) operationVO.getEntityImplObject();
-        String name = entityImplObj.getReferenceTableName().toString();
-        String[] namesList = name.split(",");
-        String name2 = namesList[0];
-        entityImplObj.setReferenceTableName(name2);
-        Class<?> entityUtilClass = UIHelper.returnEntityUTIL(operationVO.getEntity());
-        Map<String, Method> methods = AjaxHelper.getGetterMethods(operationVO.getEntity());
+        RateReferenceTables entityImplObj = (RateReferenceTables) operationVO.getEntityImplObject();
+        Class<?> entityClass = operationVO.getEntity();
+        Class<?> entityUtilClass = UIHelper.returnEntityUTIL(entityClass);
+        Map<String, Method> methods = AjaxHelper.getGetterMethods(entityClass);
         String columnNameDisplay = "";
         String columnPKeys = operationVO.getPrimaryCheckColumns();
         logger.debug("columnPKeys : " + columnPKeys);
         String operationCommand = operationVO.getOperationCommand();
         if (StringUtils.isNotBlank(columnPKeys))
         {
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity(), getClass().getClassLoader());
+            DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, entityClass.getClassLoader());
             String[] columns = columnPKeys.split(",");
             // List<String> pKey = new ArrayList<String>();
             Object columnValue = null;
@@ -339,7 +327,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                 String columnName = column.trim();
                 columnNameDisplay = LanguageUtil.get(operationVO.getUser().getLocale(), columnName);
                 Object columnValue = methods.get(columnName).invoke(entityImplObj);
-                DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity(), getClass().getClassLoader())
+                DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, entityClass.getClassLoader())
                         .add(PropertyFactoryUtil.forName(columnName).eq(columnValue));
                 Method queryMethod = entityUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
                 Object list = queryMethod.invoke(null, query);
@@ -353,13 +341,13 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                         String primaryKey = methods.get(StringPoolExt.PRIMARYKEY).invoke(entityImplObj).toString();
                         if (!objVal.equals(primaryKey))
                         {
-                        	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                            throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
                                     GetterUtil.getString(columnValue, StringPoolExt.NULL));
                         }
                     }
                     else if (listObj.size() > 1)
                     {
-                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
                                 GetterUtil.getString(columnValue, StringPoolExt.NULL));
                     }
                 }
@@ -367,7 +355,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                 {
                     if (!listObj.isEmpty())
                     {
-                    	throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
+                        throw new AlepoCustomException(operationVO.getOperationCode(), AdminErrorCodes.KEY_ALREADY_EXISTS, columnNameDisplay,
                                 GetterUtil.getString(columnValue, StringPoolExt.NULL));
                     }
                 }
@@ -378,7 +366,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
         if (StringUtils.isNotBlank(compositeUniqueCheckColumns))
         {
             String[] columns = compositeUniqueCheckColumns.split(",");
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(operationVO.getEntity(), getClass().getClassLoader());
+            DynamicQuery query = DynamicQueryFactoryUtil.forClass(entityClass, entityClass.getClassLoader());
             for (String column : columns)
             {
                 String columnName = column.trim();

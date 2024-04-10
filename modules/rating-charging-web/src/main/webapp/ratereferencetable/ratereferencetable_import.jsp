@@ -70,14 +70,14 @@ jQuery(document).ready(function()
 	
 	function chkFile1()
 	{
-		$('#importExistingTable').removeAttr('disabled');
-		$('#importNewTable').attr("disabled","disabled");
+		$('.importExistingTable').prop('disabled', false);
+		$('.importNewTable').prop('disabled', true);
 	}
 
 	function chkFile2()
 	{
-		$('#importNewTable').removeAttr('disabled');
-		$('#importExistingTable').attr("disabled","disabled");
+		$('.importNewTable').prop('disabled', false);
+		$('.importExistingTable').prop('disabled', true);
 	}	
 </script>
 <alepo-core:div class="card">
@@ -95,7 +95,7 @@ jQuery(document).ready(function()
 					<label for="newcategory"><alepo-core:message key="RATE_REFERENCE_TABLE_SERVICETYPE" /></label>		
 				</alepo-core:div>
 				<alepo-core:div class="col-md-3">
-					<input type="text" name="<portlet:namespace/>category" class="newcategory"  size="30" maxlength="30" />
+					<input type="text" name="<portlet:namespace/>category" class="newcategory importNewTable"  size="30" maxlength="30" />
 					<input type="hidden" name="<portlet:namespace/>referenceTableName" class="newreferenceTableName"/>					
 				</alepo-core:div>
 			</alepo-core:div>
@@ -105,7 +105,7 @@ jQuery(document).ready(function()
 					<label><alepo-core:message key="RATE_REFERENCE_IMPORT_DESCRIPTION" /></label>		
 				</alepo-core:div>
 				<alepo-core:div class="col-md-3">
-					<textarea name="<portlet:namespace/>description" class="" ></textarea>
+					<textarea name="<portlet:namespace/>description" class="importNewTable" ></textarea>
 				</alepo-core:div>
 			</alepo-core:div>
 			
@@ -114,7 +114,7 @@ jQuery(document).ready(function()
 					<label><alepo-core:message key="DATA_FILE" /> (Only *.txt file)</label>		
 				</alepo-core:div>
 				<alepo-core:div class="col-md-3">
-					<input type="file" id="dataFile" name="<portlet:namespace/>existingDataFile" onclick="chkFile2()" size="50" class="newFile" />
+					<input type="file" id="dataFile" name="<portlet:namespace/>existingDataFile" onclick="chkFile2()" size="50" class="newFile importNewTable" />
 					  <a href="#" onclick="return showTemplate();" class="importOperations" >View Template</a>
 				</alepo-core:div>
 			</alepo-core:div>
@@ -129,7 +129,7 @@ jQuery(document).ready(function()
 						<label for="oldcategory"><alepo-core:message key="RATE_REFERENCE_TABLE_SERVICETYPE" /></label>		
 					</alepo-core:div>
 					<alepo-core:div class="col-md-3"> 
-						<select name="<portlet:namespace/>existingReferenceTableName" class="oldcategory">
+						<select name="<portlet:namespace/>existingReferenceTableName" class="oldcategory importExistingTable">
 							<option value="">None </option>
 							<%List<RateReferenceTables> rateRefereencetableList =  RateReferenceTablesLocalServiceUtil.getRateReferenceTableses(0, RateReferenceTablesLocalServiceUtil.getRateReferenceTablesesCount()); 
 								for(RateReferenceTables obj : rateRefereencetableList){
@@ -144,7 +144,7 @@ jQuery(document).ready(function()
 					<label><alepo-core:message key="DATA_FILE"/> (Only *.txt file)</label>
 				</alepo-core:div>
 				<alepo-core:div class="col-md-3">
-					<input type="file" name="<portlet:namespace/>existingDataFile" onclick="chkFile1()" class="existingFile" />
+					<input type="file" name="<portlet:namespace/>existingDataFile" onclick="chkFile1()" class="existingFile importExistingTable" />
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
