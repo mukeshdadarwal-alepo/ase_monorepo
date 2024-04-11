@@ -69,8 +69,14 @@
 		
 	});
 	function onSuccessExecute(data){
-		parent.oTableSystemConfiguration.draw(true);
-		closePopup('systemConfigPopup');
+		if(data.statusCode == 0){
+			parent.oTableSystemConfiguration.draw(true);
+			parent.showSuccessAlert('', data.statusText);
+			closePopup('systemConfigPopup');
+		}
+		else{
+			showErrorAlert('', data.statusText);
+		}
 	}
 </script>
 
