@@ -109,13 +109,13 @@ public abstract class SalesOrderDetailLocalServiceBaseImpl
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
-	public SalesOrderDetail addSalesOrderDetail(
-		SalesOrderDetail salesOrderDetail) {
-
-		salesOrderDetail.setNew(true);
-		salesOrderDetail.setDeviceType(Optional.ofNullable(salesOrderDetail.getDeviceType()).filter(deviceType -> !deviceType.isBlank()).orElse(StringPool.SPACE));
-		return salesOrderDetailPersistence.update(salesOrderDetail);
-	}
+    public SalesOrderDetail addSalesOrderDetail(SalesOrderDetail salesOrderDetail)
+    {
+        salesOrderDetail.setNew(true);
+        salesOrderDetail.setDeviceType(
+                Optional.ofNullable(salesOrderDetail.getDeviceType()).filter(deviceType -> !deviceType.isBlank()).orElse(StringPool.SPACE));
+        return salesOrderDetailPersistence.update(salesOrderDetail);
+    }
 
 	/**
 	 * Creates a new sales order detail with the primary key. Does not add the sales order detail to the database.
