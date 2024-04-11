@@ -80,7 +80,7 @@
     <portlet>
         <portlet-name>directdebitlogs</portlet-name>
         <display-name>Direct Debit Logs</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.administrator.portlet.GenericCRUDPortlet</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
