@@ -198,17 +198,12 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                 out.print(new GenericAjaxProcessor(request, Class.forName(request.getParameter("modelClass"))).processRequest());
             }
         }
-        // TODO:CRM Exception check
         catch (IOException e)
         {
-            // throw new AlepoCustomException("listContetRate",
-            // RatingErrorKeys.KEY_FAILED, e);
             throw new PortletException(RatingErrorKeys.KEY_FAILED, e);
         }
         catch (Exception e)
         {
-            // throw new AlepoCustomException("listContetRate",
-            // RatingErrorKeys.KEY_FAILED, e);
             throw new PortletException(RatingErrorKeys.KEY_FAILED, e);
         }
     }
