@@ -37,7 +37,7 @@ jQuery(document).ready(function() {
 					$(".reset-button").show();
 					$('.processing').removeClass('processing');
 					var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
-					$('#quickUserSearch').find('.actions').html(msgString);		            
+					showErrorAlert('quickUserSearch',data.statusText);
 				}
 			}
 		});	
@@ -107,47 +107,38 @@ function onfailureExecute(){
 	$(".search-button").show();		
 }
 </script>
-<fieldset>
-
-
 
 <div class="card">
-    <form id="quickUserSearch" name="<portlet:namespace/>fm" action="<%=actionURL %>" method="POST">
+    <form id="quickUserSearch" name="<portlet:namespace/>fm" class="crudform" action="<%=actionURL %>" method="POST">
+	   	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="SEARCH"/></h4>
 	    <div class="alepo-card-body">
-		<div class="actions alepo-card-footer p-3 mx-2">
-		</div>
-		<div class="row px-4">	
-			<div class="col-md-6 pb-2">
-				<div class="row" style="background:#efefef;">
 				<div class="row px-4 taglib-search-iterator">
-				<alepo-core:div class="col-md-6 pb-2">
+				<alepo-core:div class="col-md-4 pb-2">
 					<alepo-core:div class="row"><label><alepo-core:message key="USERID" /></label></alepo-core:div>
 					<alepo-core:div class="row"><input type="text" class="subscriberId" name="subscriberId" value=""/></alepo-core:div>		
 				</alepo-core:div>			
-				<alepo-core:div class="col-md-6 pb-2">		
+				<alepo-core:div class="col-md-4 pb-2">		
 					<alepo-core:div class="row"><label><alepo-core:message key="MSISDN" /></label></alepo-core:div>
 					<alepo-core:div class="row"><input type="text" name="identifier" class="serviceIdentifier" /></alepo-core:div>
 				</alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">		
+				<alepo-core:div class="col-md-4 pb-2">		
 					<alepo-core:div class="row"><label><alepo-core:message key="ALTERNATE_MOBILE_NUMBER" /></label></alepo-core:div>
 					<alepo-core:div class="row"><input type="text" name="mobile" class="mobile" /> 
 					</alepo-core:div>
 				</alepo-core:div>
 				</div>
-				<br/><hr/><br>
-				<div>
-					<input type="submit" value="Search" class="search-button" onClick="$('.search-button').hide();"/>
-					<input type="reset" class="reset-button" onclick="onfailureExecute();$('.response').remove();" value="<alepo-core:message key="RESET"/>" />
-				</div>
-				</div>			
-			</div>	
 		</div>	
-        </div>
+		<div class="alepo-card-footer p-3 mx-2">
+			<input type="submit" value="<alepo-core:message key="SEARCH"/>" class="search-button" onClick="$('.search-button').hide();"/>
+			<input type="reset" class="reset-button" onclick="onfailureExecute();$('.response').remove();" value="<alepo-core:message key="RESET"/>" />
+		</div>
+       
     </form>
+    
 </div>	
 
+<jsp:include page="postQuickpayment.jsp"></jsp:include>
 
-	<jsp:include page="postQuickpayment.jsp"></jsp:include>
-</fieldset>
+
 
 	
