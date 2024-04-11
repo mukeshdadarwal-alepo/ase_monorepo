@@ -38,6 +38,7 @@ import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyDetailP
 import com.alepo.se.crm.inventory.service.persistence.StockTransferPolicyPersistence;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
@@ -67,6 +68,7 @@ import java.io.Serializable;
 import java.lang.reflect.Field;
 
 import java.util.List;
+import java.util.Optional;
 
 import javax.sql.DataSource;
 
@@ -111,7 +113,7 @@ public abstract class SalesOrderDetailLocalServiceBaseImpl
 		SalesOrderDetail salesOrderDetail) {
 
 		salesOrderDetail.setNew(true);
-
+		salesOrderDetail.setDeviceType(Optional.ofNullable(salesOrderDetail.getDeviceType()).filter(deviceType -> !deviceType.isBlank()).orElse(StringPool.SPACE));
 		return salesOrderDetailPersistence.update(salesOrderDetail);
 	}
 
