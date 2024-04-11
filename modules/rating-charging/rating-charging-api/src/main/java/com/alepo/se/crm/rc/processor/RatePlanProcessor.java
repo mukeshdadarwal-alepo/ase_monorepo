@@ -66,7 +66,10 @@ public class RatePlanProcessor extends GenericEntityProcessor
         {
             Object entityImplObj = UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
             RatePlan rateplanPeriodEntity = (RatePlan) entityImplObj;
-            rateplanPeriodEntity.setPrimaryKey(CounterLocalServiceUtil.increment(entity.getName()));
+            if (isGeneratePrimaryKey())
+            {
+                rateplanPeriodEntity.setPrimaryKey(CounterLocalServiceUtil.increment(entity.getName()));
+            }
             RatePlanLocalServiceUtil.addRatePlan(rateplanPeriodEntity);
             RatePlan ratePlanObj = RatePlanLocalServiceUtil.getRatePlan(ctx.getValue("name").toString());
             int ratingMethodIndex = ratePlanObj.getRatingMethod();
