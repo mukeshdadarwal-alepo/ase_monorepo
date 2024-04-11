@@ -115,7 +115,7 @@ public class RateReferenceTableAction extends GenericCRUDPortlet
                 }
             }
         }
-        catch (SystemException e)
+        catch (SystemException | ClassNotFoundException e)
         {
             throw new AlepoCustomException("ImportContentRate", RatingErrorKeys.KEY_FAILED_TO_IMPORT_CONTENT_RATE, e);
         }
