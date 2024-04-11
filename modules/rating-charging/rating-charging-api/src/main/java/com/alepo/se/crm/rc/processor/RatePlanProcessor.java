@@ -20,6 +20,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.GenericEntityProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
+import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -27,7 +28,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
-
 
 
 /**
@@ -66,6 +66,10 @@ public class RatePlanProcessor extends GenericEntityProcessor
         {
             Object entityImplObj = UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
             RatePlan rateplanPeriodEntity = (RatePlan) entityImplObj;
+            if (isGeneratePrimaryKey())
+            {
+                rateplanPeriodEntity.setPrimaryKey(CounterLocalServiceUtil.increment(entity.getName()));
+            }
             RatePlanLocalServiceUtil.addRatePlan(rateplanPeriodEntity);
             RatePlan ratePlanObj = RatePlanLocalServiceUtil.getRatePlan(ctx.getValue("name").toString());
             int ratingMethodIndex = ratePlanObj.getRatingMethod();
