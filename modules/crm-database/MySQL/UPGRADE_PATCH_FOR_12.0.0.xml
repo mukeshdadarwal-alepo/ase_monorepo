@@ -1135,4 +1135,28 @@
 	<changeSet author='lovish.kalra' id='10April2024_18:30:00_tag'>
 		<tagDatabase tag='12.0.0_10April2024_18:30:00' />
 	</changeSet>
+	<changeSet author='lovish.kalra' id='11April2024_09:30:00'>
+		<comment>CRMUP-95 : BIlls History - Updated the list query</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery 
+				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM BillsHistory BillsHistory JOIN UsersHistory UsersHistory ON UsersHistory.UserIndex = BillsHistory.UserIndex JOIN (SELECT BillIndex, HistoryDate, SUM(charge) AS SumCharge FROM BillsSectionsHistory GROUP BY BillIndex, HistoryDate) AS TotalCharge ON BillsHistory.BillIndex = TotalCharge.BillIndex AND BillsHistory.HistoryDate = TotalCharge.HistoryDate JOIN BillsSectionsHistory BillsSectionsHistory ON BillsHistory.BillIndex = BillsSectionsHistory.BillIndex WHERE WHERE_CLAUSE GROUP BY BillsHistory.BillIndex', 
+				DESCRIPTION = 'query to retrieve the invoices history for deleted subscribers' 
+				WHERE QueryId = 'deletedhistory.invoicehistory.user';
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					UPDATE sqlquery 
+					SET SQLQUERY = 'SELECT SELECT_CLAUSE From BillsHistory a join BillsSectionsHistory c ON a.BillIndex = c.BillIndex join UsersHistory b ON b.UserIndex = a.UserIndex where WHERE_CLAUSE group by a.Billindex', 
+					DESCRIPTION = 'This query is used for fetching all the deleted invoices  for a user in the system system.Referred On UI: Utilities >> View Archived Records >> Invoices' 
+					WHERE QueryId = 'deletedhistory.invoicehistory.user';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='11April2024_09:30:00_tag'>
+		<tagDatabase tag='12.0.0_11April2024_09:30:00' />
+	</changeSet>  
 </databaseChangeLog>
