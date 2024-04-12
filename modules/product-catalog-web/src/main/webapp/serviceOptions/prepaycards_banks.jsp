@@ -89,7 +89,6 @@
 
 <script type="text/javascript">
 
-	const bankTypeForCategory = [];
 	
 	function onChangeBankType(selectedClass, creditBank, creditLimitBank, bankValidity, rollOverRule, rolloverPolicy) 
 	{
