@@ -130,6 +130,10 @@
 			}
 		}
 	}
+	
+	jQuery.validator.addMethod("notZero", function(value, element) {
+	    return value !== "0";
+	}, '<liferay-ui:message key="ENTER_NON_ZERO_VALUE"/>');
 </script>
 
 <div class="container-fluid">
@@ -180,9 +184,9 @@
                         </div>
                         <div class="row">
                             <%if(bankTypessRecord.getBankCategory()==1){%>
-                                <input type="text" name="<portlet:namespace/>btest" class="required RegularExpression" expression="^[0-9\\.]*$"  id="bankBalance" />
+                                <input type="text" name="<portlet:namespace/>btest" class="required RegularExpression notZero" expression="^[0-9\\.]*$"  id="bankBalance" />
                             <%}else{%>
-                                <input type="text" name="<portlet:namespace/>btest" class="required RegularExpression" expression="^[0-9\\.:]*$" id="bankBalance" />
+                                <input type="text" name="<portlet:namespace/>btest" class="required RegularExpression notZero" expression="^[0-9\\.:]*$" id="bankBalance" />
                             <%}%>
                             <input type="hidden" name="<portlet:namespace/>balance" id="balance" class="" />
                             <input type="hidden" name="<portlet:namespace/>transactionValue" id="transactionValue" class="" />
