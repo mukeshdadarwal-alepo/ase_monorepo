@@ -269,7 +269,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                     LanguageUtil.get(LocaleUtil.getDefault(), SubscriberActivityErrorKeys.KEY_PAYMENT_RESPONSIBLE_NOT_PERMITTED_MESSAGE));
             throw new AlepoRollBackException(response);
         }
-        if (ctx.containsKey("invoiceNumber") && StringUtils.isNotBlank("invoiceNumber"))
+        if (ctx.containsKey("invoiceNumber") && StringUtils.isNotBlank(ctx.getStringValue("invoiceNumber")))
         {
             Bills bills = BillsLocalServiceUtil.getBills(Long.parseLong(ctx.getStringValue("invoiceNumber")));
             boolean isActive = bills.getIsActive();
