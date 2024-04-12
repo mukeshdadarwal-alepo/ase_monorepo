@@ -13,6 +13,8 @@ import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
 import com.alepo.se.crm.pc.service.PlanLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
+import com.alepo.se.crm.subscriber.model.Subscriber;
+import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.taglib.util.RoleBasedAccessUtility;
 import com.alepo.se.utils.PipelineOperationsConstants;
@@ -34,6 +36,8 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Iterator;
@@ -47,9 +51,6 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
-
-import com.alepo.se.crm.subscriber.model.Subscriber;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 
 
 /**
@@ -96,8 +97,26 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             MDC.put("subscriberId", subscriberId);
             MDC.put("RequestId", requestId);
             MDC.put("instanceId", Subsystem.INSTANCE_ID);
+            validateIpAddress();
             UserObjectThreadLocal.setObject(this.userThreadObject);
             SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
+        }
+    }
+
+
+    private void validateIpAddress()
+    {
+        String ip = this.userThreadObject.getRemoteIp().toLowerCase();
+        if ("127.0.0.1".equals(ip) || "0.0.0.0".equals(ip))
+        {
+            try
+            {
+                this.userThreadObject.setRemoteIp(InetAddress.getLocalHost().getHostAddress());
+            }
+            catch (UnknownHostException e)
+            {
+                logger_.error(e.getMessage());
+            }
         }
     }
 
