@@ -6,6 +6,7 @@ package com.alepo.notification.processors.vo;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.model.OperationsHistory;
 import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.notification.exception.custom.TriggerProcessException;
 import com.alepo.se.notification.hooks.beanshell.GroovyShellExecutor;
 import com.alepo.se.notification.hooks.beanshell.ScriptingExecutor;
@@ -29,6 +30,8 @@ import com.liferay.portal.kernel.util.PropsUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
+import java.net.InetAddress;
+import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -106,10 +109,11 @@ public abstract class Notification
      * @throws IllegalAccessException the illegal access exception
      * @throws InvocationTargetException the invocation target exception
      * @throws NoSuchMethodException the no such method exception
+     * @throws UnknownHostException 
      * @throws IllegalArgumentException the illegal argument exception
      */
     protected void writeNotificationOperationHistory(long eventIndex, String emailDesc, String sendStatus)
-            throws SystemException, PortalException, ClassNotFoundException, IllegalAccessException, InvocationTargetException, NoSuchMethodException
+            throws SystemException, PortalException, ClassNotFoundException, IllegalAccessException, InvocationTargetException, NoSuchMethodException, UnknownHostException
     {
         String caller = "admin";
         if (resultMap.containsKey("INITIATOR"))
@@ -155,6 +159,7 @@ public abstract class Notification
         operationsHistory.setSource("Notification F/W");
         operationsHistory.setOperatorID(caller);
         operationsHistory.setChannelId(caller);
+        operationsHistory.setSourceIp(CommonUtils.getInstance().convertStringIntoInt(InetAddress.getLocalHost().getHostAddress()));
         operationsHistory.setInstanceId(MDCHelper.getInstanceId());
         logger.debug("operationsHistory:" + operationsHistory);
         OperationsHistoryLocalServiceUtil.addOperationsHistory(operationsHistory);
