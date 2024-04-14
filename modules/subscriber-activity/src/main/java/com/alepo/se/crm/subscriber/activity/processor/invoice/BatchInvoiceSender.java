@@ -4,7 +4,7 @@ import com.alepo.notification.processors.vo.DataItem;
 import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.billing.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.billing.model.Bills;
 import com.alepo.se.crm.billing.service.BillsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -12,6 +12,7 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.notification.service.NotificationServiceUtil;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -53,14 +54,16 @@ public final class BatchInvoiceSender
         try
         {
             String key = "invoice.getinvoicelist.query";
-            //billList = CustomQueryLocalServiceUtil.queryResultSet(ConfUtil.getInstance().getKeyValue("PipelineConfig", key, StringPool.BLANK), 1);
-            //logger.info("Number of count: " + billList);
+            // billList =
+            // CustomQueryLocalServiceUtil.queryResultSet(ConfUtil.getInstance().getKeyValue("PipelineConfig",
+            // key, StringPool.BLANK), 1);
+            // logger.info("Number of count: " + billList);
             key = "invoice.thread.query";
             String queryStr = ConfUtil.getInstance().getKeyValue("PipelineConfig", key, StringPool.BLANK);
             Map classMap = new HashMap();
-            classMap.put("Bills", Bills.class);
+            classMap.put("Bills", UIHelper.returnEntityIMPL(Bills.class));
             String[] billsFilter = {};
-            billList = CustomQueryLocalServiceUtil.queryResultSet(queryStr, billsFilter, classMap, null);
+            billList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, billsFilter, classMap, null, 0, 9999);
             long count = 0;
             String invoicePath = StringPool.BLANK;
             for (Iterator iterator = billList.iterator(); iterator.hasNext();)
@@ -123,9 +126,8 @@ public final class BatchInvoiceSender
         boolean smsSent = false;
         Object eventName = emailEvent_;
         try
-        {         	
-        	final SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
-        	
+        {
+            final SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
             TriggerResponse[] respArray = new TriggerResponse[1];
             TriggerRequest[] request = new TriggerRequest[1];
             TriggerRequest notif = new TriggerRequest();
@@ -138,7 +140,7 @@ public final class BatchInvoiceSender
             DataItem dataItem1 = new DataItem("BILLINDEX", String.valueOf(count));
             DataItem dataItem2 = new DataItem("smsTO", smsTO);
             DataItem dataItem5 = new DataItem("BILLSAMOUNT", String.valueOf(bills.getTotal()));
-            DataItem dataItem6 = new DataItem("BILLSDUEDATE", bills.getDueDate() != null ? String.valueOf(formatter.format(bills.getDueDate())) : ""); 
+            DataItem dataItem6 = new DataItem("BILLSDUEDATE", bills.getDueDate() != null ? String.valueOf(formatter.format(bills.getDueDate())) : "");
             DataItem dataItem7 = new DataItem("BILLSCREATEDATE", String.valueOf(formatter.format(bills.getCreateDate())));
             DataItem[] dataItems = new DataItem[]{dataItem, dataItem2, dataItem1, dataItem5, dataItem6, dataItem7, dataItem3};
             notif.setDataItems(dataItems);
@@ -235,7 +237,7 @@ public final class BatchInvoiceSender
                     DataItem dataItem3 = new DataItem("BILLINDEX", String.valueOf(bills.getBillIndex()));
                     DataItem dataItem4 = new DataItem("subscriberIndex", String.valueOf(subscriber.getSubscriberIndex()));
                     DataItem dataItem5 = new DataItem("BILLSAMOUNT", String.valueOf(bills.getTotal()));
-                    DataItem dataItem6 = new DataItem("BILLSDUEDATE", bills.getDueDate() != null ? String.valueOf(bills.getDueDate()):"");
+                    DataItem dataItem6 = new DataItem("BILLSDUEDATE", bills.getDueDate() != null ? String.valueOf(bills.getDueDate()) : "");
                     DataItem dataItem7 = new DataItem("BILLSCREATEDATE", String.valueOf(bills.getCreateDate()));
                     DataItem[] dataItems = new DataItem[]{dataItem, dataItem1, dataItem2, dataItem3, dataItem4, dataItem5, dataItem6, dataItem7};
                     notif.setDataItems(dataItems);
