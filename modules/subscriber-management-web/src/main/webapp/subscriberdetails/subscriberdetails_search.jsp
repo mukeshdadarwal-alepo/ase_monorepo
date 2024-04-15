@@ -76,7 +76,7 @@ jQuery(document).ready(function()
 	<div class="card">
 		<div class="alepo-card-header card-header card-header-padding bg-white border-bottom card-border-color collapsed" data-toggle="collapse" data-target="#collapse-oTableCustomerDetails-Acc-searchtab" aria-expanded="false">
 			<a class="accordion-toggle generic-text-color collapsed" data-toggle="collapse" data-parent="#accordion" href="#collapse-oTableCustomerDetails-Acc-searchtab" aria-expanded="false">
-			<liferay-ui:message key="CUSTOMER_DETAILS_SEARCH"/>
+			<liferay-ui:message key="SEARCH"/>
 			</a>
 		</div>
 		<div id="collapse-oTableCustomerDetails-Acc-searchtab" class="collapse" data-parent="#alepo-search-accordion-oTableCustomerDetails-Acc-searchtab" style="">

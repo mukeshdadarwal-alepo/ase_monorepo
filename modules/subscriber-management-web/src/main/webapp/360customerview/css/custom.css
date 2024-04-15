@@ -420,25 +420,25 @@ font-weight: normal;
 	text-align: right;
 	height: 25px;    
     border-style: solid;
-    border-color: #ebebe0;
-    color:#000;
+    border-color: var(--color-500);
+    color: var(--alepo-text-white);
 	font-weight: bold;
-	background-color: #1f77b4;
+	background-color: var(--color-600);
 	padding-right: 20px;
 	line-height: 18px;
 }
 
-#block4 .progressbarsone2{
-	position: relative;  
-	text-align: right;
-	height: 25px;    
+#block4 .progressbarsone2 {
+    position: relative;
+    text-align: right;
+    height: 25px;
     border-style: solid;
-    border-color: #ebebe0;
-    color:#000;
-	font-weight: bold;
-	background-color: #aec7e8;
-	padding-right: 20px;
-	line-height: 18px;
+    border-color: var(--color-200);
+    color: var(--alepo-text-white);
+    font-weight: bold;
+    background-color: var(--color-300);
+    padding-right: 20px;
+    line-height: 18px;
 }
 
 #block4 .mybar{
@@ -455,11 +455,11 @@ font-weight: normal;
     width: 100%;
     padding-top: 3px;
     padding-bottom: 3px;
-    color: #ffffff;
+    color: var(--alepo-text-white);
     border-radius: 20px;
     -moz-border-radius: 9px;
     border: 2px solid;
-	background-color: #616378;
+	background-color: var(--color-400);
 }
 
 #block4 .bank-block{

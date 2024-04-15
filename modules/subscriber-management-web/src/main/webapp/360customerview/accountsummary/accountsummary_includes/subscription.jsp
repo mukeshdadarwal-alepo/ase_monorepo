@@ -115,7 +115,7 @@
 <c:if test="${cusPojo.subscriber.contractIndex ne 0}">
 
 <alepo-core:div class="card customer360card contractCard" id="block5">
-		<div class="alepo-card-header">
+		<div class="alepo-card-header rose-gradient-background ">
 				<h4 ><liferay-ui:message key="CONTRACT"/> </h4>	
 				<div id="contractmenu" class="onclick-Menu" >
 				<liferay-ui:icon-menu id="contractmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
@@ -174,7 +174,7 @@
 </c:if>
 
 <alepo-core:div class="card customer360card subscriptionCard" id="block3">
-	<div class="alepo-card-header">
+	<div class="alepo-card-header rose-gradient-background ">
 			<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
 			<div id="subscriptionmenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu id="subscriptionmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
@@ -277,7 +277,7 @@
 </alepo-core:div>
 
 <alepo-core:div class="card customer360card usagebalanceCard" id="block4">
-	<div class="alepo-card-header">
+	<div class="alepo-card-header rose-gradient-background ">
 			<h4 ><liferay-ui:message key="USAGAE_BALANCE_SECTION"/> </h4>	
 			<div id="usagebalancemenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu id="usagebalancemenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
