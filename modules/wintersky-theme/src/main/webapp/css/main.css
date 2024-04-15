@@ -4133,8 +4133,8 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 .navbar-classic .nav-link {
   color: #6b6c7e;
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 .info-panel .sidebar > .sidenav-close {
