@@ -288,7 +288,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
                 readOnly = "readonly='readonly'";
             }
             returnElement += "<input type='text' maxchars='" + fieldLenth + "' " + readOnly + " size='30' name='" + entity.getFieldName()
-                    + "' class='" + " " + fieldClasses + "' " + " value=\"" + recordValue + "\"" + expressionString + "/>";
+                    + "' class='" + " " + fieldClasses + "' " + " value=\"" + recordValue.replace("`", "&#96;").replace("\"", "&quot;") + "\"" + expressionString + "/>";
         }
         else if (entity.getFieldtype().equalsIgnoreCase("textarea"))
         {
@@ -338,7 +338,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
             }
             int fieldLenth = entity.getFieldLength() == 0 ? 250 : entity.getFieldLength();
             returnElement += "<input type='text'  maxchars='" + fieldLenth + "' size='30' name='" + entity.getFieldName() + "' class='" + " "
-                    + fieldClasses + "' " + " value=\"" + recordValue + "\"" + expressionString + "/>";
+                    + fieldClasses + "' " + " value=\"" + recordValue.replace("`", "&#96;").replace("\"", "&quot;") + "\"" + expressionString + "/>";
         }
         String returnString = "<div class=\"row\"><label>" + LanguageUtil.get(request.getLocale(), entity.getFieldlabel()) + requiredFont
                 + " </label></div> ";
