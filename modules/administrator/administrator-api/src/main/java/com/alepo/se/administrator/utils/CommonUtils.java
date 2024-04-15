@@ -400,14 +400,13 @@ public final class CommonUtils
      */
     public static Locale getUserLocale()
     {
-        long userId = ServiceContextThreadLocal.getServiceContext().getUserId();
         try
         {
-            // TODO : Handle default user
+            long userId = ServiceContextThreadLocal.getServiceContext().getUserId();
             User user = UserLocalServiceUtil.getUser(userId);
             return user.getLocale();
         }
-        catch (PortalException e)
+        catch (NullPointerException | PortalException e)
         {
             // e.printStackTrace();
         }
