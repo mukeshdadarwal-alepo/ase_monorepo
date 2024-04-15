@@ -421,7 +421,7 @@
 
 <alepo-core:div id="block1" dependson="accountInformation"  class="card customer360card accountInformationCard">
 	
-	<div class="alepo-card-header generic-text-color">
+	<div class="alepo-card-header rose-gradient-background  generic-text-color">
 			<h4 ><liferay-ui:message key="ACCOUNT_INFORMATION"/> </h4>	
 			<div id="accountInformationmenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu id="accountInformationmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
@@ -937,7 +937,7 @@
 </alepo-core:div>
 
 <alepo-core:div id="block2" dependson="billingInformation"  class="card customer360card billingInformationCard">
-	<div class="alepo-card-header generic-text-color">
+	<div class="alepo-card-header rose-gradient-background  generic-text-color">
 			<h4 ><liferay-ui:message key="BILLING_INFORMATION"/> </h4>	
 			<div id="billingmenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu id="billingmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">

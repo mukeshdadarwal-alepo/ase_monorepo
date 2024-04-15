@@ -164,9 +164,6 @@
   }
 </style>
 
-<div class="card">
-<h4 class="alepo-card-header generic-text-color">Search Criteria</h4>
-
 	<div class="card-body">
 		<alepo-core:div class="taglib-search-iterator">
 			<alepo-core:div class="row px-4 ">
@@ -449,7 +446,6 @@
 				</alepo-core:div>
 			</alepo-core:div>				
 		</alepo-core:div>
-	</div>			
 </div>
 <alepo-core:div class="taglib-search-iterator">
 	<alepo-core:div class="row px-2">
