@@ -22,7 +22,7 @@
   
 <style type="text/css">
 	#sortable { list-style-type: none; margin: 0; padding: 0; width: 60%; }
-  	#sortable li { margin: 0 3px 3px 3px; padding: 0.4em;  font-size: 1em; height: 40px; width: 530px; }
+  	#sortable li { margin: 0 3px 3px 3px; padding: 0.4em;  font-size: 1em; height: 40px; width: 570px; }
   	#sortable li span { position: absolute; margin-left: -1.3em; }
 
 	li.mytdclass {
@@ -65,11 +65,10 @@
 		$("#changePriority").submit();
 	}
 </script>
-<fieldset style="margin-left: 0px !important;">
 <div class="container-fluid">
 <form id="changePriority" name="<portlet:namespace/>changePriority" action="<%= actionURL1 %>" method="POST">
 		<alepo-core:div class="row">	
-		<div class="col-md-12"style="height: 465px;">
+		<div class="col-md-12"style="height: 450px;">
 			<alepo-core:div class="taglib-search-iterator" style="text-align: center; width: 100%;" >
 						<ul id="sortable">
 							<%
@@ -95,4 +94,3 @@
 									
 </form>
 </div>
-</fieldset>
