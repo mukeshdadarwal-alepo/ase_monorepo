@@ -683,7 +683,7 @@ public class SystemUserHelper
                     Locale.getDefault(), firstName, middleName, lastName, prefixId, suffixId, male, birthdayMonth, birthdayDay, birthdayYear,
                     jobTitle, groupIds, organizationIds, roleIds, userGroupIds, sendEmail, null);
             extendedUser.setUserId(user.getUserId());
-            SystemUserExtendedLocalServiceUtil.addSystemUserExtended(extendedUser);
+            SystemUserExtendedLocalServiceUtil.updateSystemUserExtended(extendedUser);
         }
         int status = userActiveFlag ? 0 : 5;
         user.setStatus(status);
