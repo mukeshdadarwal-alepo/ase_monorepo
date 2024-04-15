@@ -349,7 +349,8 @@ public class DataTableAjaxProcessor
                             keyVal[2] = filterString.substring(filterString.lastIndexOf(":") + 1);
                             keyVal[2] = (keyVal[2].equalsIgnoreCase("eq")) ? " = " : keyVal[2];
                         }
-                        else if (keyVal.length > 2) {
+                        // AAA-1482: This code snippet handles userId as MACID which contains multiple ':'
+                        else if (keyVal.length > 3) {
                             StringJoiner joiner = new StringJoiner(":");
                             Arrays.stream(keyVal, 1, keyVal.length).forEach(
                                 joiner::add);
