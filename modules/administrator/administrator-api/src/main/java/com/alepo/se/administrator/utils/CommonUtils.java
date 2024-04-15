@@ -407,7 +407,7 @@ public final class CommonUtils
             User user = UserLocalServiceUtil.getUser(userId);
             return user.getLocale();
         }
-        catch (PortalException e)
+        catch (NullPointerException | PortalException e)
         {
             // e.printStackTrace();
         }
