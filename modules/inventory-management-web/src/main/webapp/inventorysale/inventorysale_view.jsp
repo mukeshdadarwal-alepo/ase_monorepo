@@ -26,7 +26,6 @@ request.setAttribute("createDispatchOrderURL",createDispatchOrderURL.toString())
 long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"dispatchorder_WAR_inventorymanagement");
 String pNameADD = "dispatchorder_WAR_inventorymanagement";
 ResourceURL downloadURL = PortletURLFactoryUtil.create(request, pNameADD, plidValADD, PortletRequest.RESOURCE_PHASE);
-downloadURL.setParameter("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
 downloadURL.setParameter("CMD", "downloadFile");
 
 
