@@ -293,14 +293,13 @@ body {
     border: none;
     border-bottom: 2px solid #f3f3f3;
     min-height: 60px;
-    margin-left: 20px;
-    margin-right: 20px;
     background: var(--alepo-background-white);
 }
 
 
 #alepo-tabs .ui-state-default a,#alepo-tabs .ui-state-default a:link,#alepo-tabs .ui-state-default a:visited,#alepo-tabs a.ui-button,#alepo-tabs a:link.ui-button,#alepo-tabs a:visited.ui-button,#alepo-tabs .ui-button {
     color: #848484 !important;
+    border-radius: 8px 8px 0 0;
 }
 
 
@@ -325,21 +324,25 @@ body {
 }
 
 #alepo-tabs .ui-state-default,#alepo-tabs .ui-widget-content .ui-state-default,#alepo-tabs .ui-widget-header .ui-state-default,#alepo-tabs .ui-button,#alepo-tabs html .ui-button.ui-state-disabled:hover,#alepo-tabs html .ui-button.ui-state-disabled:active {
-    border: none;
-    background: var(--alepo-background-white) !important;
+    border: none !important;
+    background: var(--color-100) !important;
+    border-radius: 8px 8px 0 0;
+}
+
+#alepo-tabs .ui-tabs .ui-tabs-nav {
+    padding: .1em 0em 0 !important;
 }
 
 #alepo-tabs .ui-state-default,#alepo-tabs .ui-widget-content .ui-state-default,#alepo-tabs .ui-widget-header .ui-state-default,#alepo-tabs .ui-button, html .ui-button.ui-state-disabled:hover,#alepo-tabs html .ui-button.ui-state-disabled:active {
     border: none !important;
-    background: var(--alepo-background-white) !important;
+    background: var(--color-50) !important;
 }
 
-#alepo-tabs .ui-tabs-active.ui-state-active{
-	border-bottom: 4px solid var(--alepo-btn-primary-background-color) !important;
-}
 
 #alepo-tabs .ui-state-active a,#alepo-tabs .ui-state-active a:link,#alepo-tabs .ui-state-active a:visited {
-    color: var(--alepo-btn-primary-background-color) !important;
+    color: var(--alepo-text-white) !important;
+    background-color: var(--color-400) !important;
+    border-radius: 8px 8px 0 0;
 }
 
 #alepo-left-tabs .ui-widget-header {
@@ -443,7 +446,7 @@ body {
 }
 
 .ui-widget input{
-    font-size: 1rem !important;
+    font-size: 0.85rem !important;
 }
 
 .ui-tabs .ui-tabs-nav .ui-tabs-anchor {
@@ -500,17 +503,17 @@ body {
 }
 
 .card-header-padding{
-	padding: 20px 20px 20px 20px;
+	padding: 15px 15px 15px 20px;
 	font-weight: 500;
-    font-size: large;
+    font-size: medium;
     max-height: 65px;
     cursor: pointer;
 }
 
 .list-header-padding{
-	padding: 10px 20px 10px 20px;
+	padding: 10px 15px 10px 20px;
 	font-weight: 500;
-    font-size: large;
+    font-size: medium;
     cursor: pointer;
 }
 
@@ -787,17 +790,17 @@ select.form-control {
     border-bottom-right-radius: 8px !important;
 }
 
-.aleposewrapper .btn , .notificationwrapper .btn{
-	height: 36px !important;
-    padding: 0px 14px 0px 14px !important;
+.aleposewrapper .btn, .notificationwrapper .btn {
+    height: 32px !important;
+    padding: 0px 10px 0px 10px !important;
 }
 
 .paging_full_numbers > .btn.btn-outline-primary.btn-sm , .paging_full_numbers .btn.btn-sm.btn-primary , .paging_full_numbers .btn.btn-outline-primary.btn-sm{
-	padding-bottom: 0.4375rem !important;
+    padding-bottom: 0.4rem !important;
     padding-left: 0.75rem !important;
     padding-right: 0.75rem !important;
-    padding-top: 0.4375rem !important;
-    height: 33px !important;
+    padding-top: 0.4rem !important;
+    height: 30px !important;
 }
 
 select.error:focus, input.error:focus, textarea.error:focus, input[type="file"].error:focus {
@@ -1441,4 +1444,68 @@ input.dateTime  {
 .textIocnLinkContainer{
     display: flex;
     gap: 10px;
+}
+
+label {
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+}
+
+.form-control {
+    height: 2.2rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 400 !important;
+    padding-bottom: 0.41rem !important;
+    padding-left: 0.7rem !important;
+    padding-right: 0.7rem !important;
+    padding-top: 0.41em !important;
+}
+
+.dataTables_length label{
+    font-weight: 450 !important;
+}
+
+table.dataTable tbody th, table.dataTable tbody td {
+    padding: 6px 10px !important;
+}
+
+.odd td ,.even td{
+    font-weight: 400 !important;
+}
+
+
+.btn {
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+}
+
+.rose-gradient-background {
+    background: linear-gradient(to right, var(--color-500), var(--color-200));
+
+    h4 {
+        color: var(--alepo-text-white) !important;
+    }
+
+}
+
+.panel-color{
+    background-color: var(--color-50) !important;
+}
+
+table.dataTable thead th, table.dataTable thead td {
+    padding: 8px 12px !important;
+}
+
+.navbar-nav .nav-link {
+    padding-left: 0.3rem !important;
+    padding-right: 0.3rem !important;
+}
+
+.dropdown-item {
+    font-size: 0.75rem !important;
+}
+
+.navbar-classic .nav-link {
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
 }
