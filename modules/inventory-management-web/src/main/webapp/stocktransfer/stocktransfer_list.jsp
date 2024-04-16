@@ -110,10 +110,7 @@ var transferTypeMap = new Map();
 			<select id="transferFromAffiliateCheck"  style="display:none;">
 						<option value="in">In</option>
 			</select>
-			<input class="search width80 inp-bdr-0" readonly="readonly" id="transferFromAffiliates" type="text" value="" name="table.StockTransferNotes.TRANSFERFROM"   searchcondition="transferFromAffiliateCheck" />
-			<button id="affiliate-TRANSFERFROM-search" type="button" value="&nbsp;" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL%>',700, 600);" class="btn btn-outline-primary mt-1">
-				<i class="fa-solid fa-magnifying-glass"></i>
-			</button>
+			<alepo-core:buttonsearch id="transferFromAffiliates" buttonId="affiliate-TRANSFERFROM-search" readOnly="readonly" name="table.StockTransferNotes.TRANSFERFROM" searchcondition="transferFromAffiliateCheck" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
 		</div>									
 	 </searchFieldHTML>
   
@@ -138,10 +135,7 @@ var transferTypeMap = new Map();
 			<select id="transferToAffiliate"  style="display:none;">
 				<option value="in">In</option>
 			</select>
-			<input class="search width80 inp-bdr-0" readonly="readonly" id="transferTo" type="text" value="" searchcondition="transferToAffiliate" name="table.StockTransferNotes.TRANSFERTO"/>		
-			<button id="affiliate-TRANSFERTO-search" type="button" value="&nbsp;" onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>','<%=affListURL2%>',700, 600);" class="btn btn-outline-primary mt-1">
-				<i class="fa-solid fa-magnifying-glass"></i>
-			</button>
+			<alepo-core:buttonsearch id="transferTo" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonClass="mt-1" name="table.StockTransferNotes.TRANSFERTO" searchcondition="transferToAffiliate" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL2.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
 		</div>	
 	  </searchFieldHTML>
 
