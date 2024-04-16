@@ -88,8 +88,8 @@
                     </alepo-core:div>
                     <alepo-core:div class="row"  dependson="parentAffiliateIndex">
                         
-                        <input type="text"  name="parentAffiliateName" class="width80 mr-3" id="parentAffiliateName" <%if(parentAffiliateHierarchy!=null){%> value="<%=parentAffiliateHierarchy.getAffiliateName()%>" <%}%>>
-	                    <button type="button" id="parent-affiliate-assign" class="btn btn-outline-primary" value="&nbsp;"
+                        <input type="text"  name="parentAffiliateName" class="mr-3" id="parentAffiliateName" <%if(parentAffiliateHierarchy!=null){%> value="<%=parentAffiliateHierarchy.getAffiliateName()%>" <%}%>>
+	                    <button type="button" id="parent-affiliate-assign" class="btn btn-outline-primary input-search-icon mt-4 mr-4" value="&nbsp;"
 	                    onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_NEW_PARENT"/>','<%=parentAffiliateRenderURL%>',700,800);">
 						<i class="fa-solid fa-magnifying-glass"></i>
 						</button>
