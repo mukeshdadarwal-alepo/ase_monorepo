@@ -99,7 +99,7 @@
 			</div>
 		</div>
 		<div class="row px-4">
-			<div class="col-md-12 pb-2" >
+			<div class="col-md-12 pb-2 px-0" >
 				<label><liferay-ui:message key="manually-specify-additional-javamail-properties-to-override-the-above-configuration" /></label>
 			</div>
 			<div class="col-md-12 pb-2" >
