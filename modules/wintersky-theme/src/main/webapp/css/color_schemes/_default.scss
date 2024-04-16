@@ -1509,3 +1509,32 @@ table.dataTable thead th, table.dataTable thead td {
   font-size: 0.75rem !important;
   font-weight: 500 !important;
 }
+
+
+button.input-search-icon{
+    position: absolute !important;
+    right: 0.7em !important;
+    top: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+input.search.input-icon{
+    width: 50% !important;
+    border-top-right-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+}
+
+.btn:active:focus, .btn.active:focus {
+    box-shadow: none !important;
+}
+
+.btn:focus, .btn.focus {
+    box-shadow: none !important;
+}
+
+.aleposewrapper .btn, .notificationwrapper .btn {
+    height: 32px !important;
+    padding: 0px 10px 0px 10px !important;
+}
