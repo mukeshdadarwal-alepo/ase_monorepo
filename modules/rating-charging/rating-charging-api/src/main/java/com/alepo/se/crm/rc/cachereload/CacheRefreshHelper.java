@@ -2,23 +2,17 @@ package com.alepo.se.crm.rc.cachereload;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
-import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.BaseModel;
 import com.liferay.portal.kernel.util.GetterUtil;
-import org.apache.commons.lang.StringUtils;
-import org.osgi.service.component.annotations.Component;
 
-import java.lang.reflect.Method;
-import java.util.*;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.atomic.AtomicInteger;
+
+import org.osgi.service.component.annotations.Component;
 
 
 @Component(service = CacheRefreshHelper.class)
@@ -40,7 +34,7 @@ public class CacheRefreshHelper
      * Sends the delayed request.
      *
      * @param command the command
-     * @param params  the params
+     * @param params the params
      */
     public void sendDelayedRequest(String command, String params)
     {
@@ -112,23 +106,13 @@ public class CacheRefreshHelper
     /**
      * Returns the parameter.
      *
-     * @param model       the model
+     * @param model the model
      * @param columnNames the column names
      * @return the params
      */
-    public String getParams(BaseModel<?> model, String columnNames)
+    public String getColumnValue(BaseModel<?> model, String columnName)
     {
-        List<String> values = new ArrayList<>();
-        String[] columns = columnNames.split(StringPoolExt.COMMA);
-        Map<String, Object> map = model.getModelAttributes();
-        for (Map.Entry<String, Object> entry : map.entrySet())
-        {
-            if (Arrays.stream(columns).anyMatch(column -> column.trim().equalsIgnoreCase(entry.getKey())))
-            {
-                values.add(String.valueOf(entry.getValue()));
-            }
-        }
-        return StringUtils.join(values, StringPoolExt.COLON);
+        return model.getModelAttributes().get(columnName).toString();
     }
 
 
@@ -136,7 +120,7 @@ public class CacheRefreshHelper
     {
         // get ColumnNames
         String className = model.getModelClass().getSimpleName();
-        String columnNames = configurationObj.getConfig(className + StringPoolExt.PERIOD + "UpdateColumns");
+        String columnName = configurationObj.getConfig(className + StringPoolExt.PERIOD + "UpdateColumns");
         // get Command
         logger.debug("Entity :" + className);
         String command = configurationObj.getConfig(className + StringPoolExt.PERIOD + "UpdateCommand");
@@ -144,11 +128,11 @@ public class CacheRefreshHelper
         {
             command = "Update" + className;
         }
-        if (columnNames.equals(StringPoolExt.BLANK))
+        if (columnName.equals(StringPoolExt.BLANK))
         {
-            columnNames = "primaryKey";
+            columnName = "primaryKey";
         }
-        String params = getParams(model, columnNames);
+        String params = getColumnValue(model, columnName);
         logger.debug("Send Params :" + params);
         sendDelayedRequest(command, params);
     }
@@ -158,7 +142,7 @@ public class CacheRefreshHelper
     {
         String className = model.getModelClass().getSimpleName();
         // get ColumnNames
-        String columnNames = configurationObj.getConfig(className + StringPoolExt.PERIOD + "DeleteColumns");
+        String columnName = configurationObj.getConfig(className + StringPoolExt.PERIOD + "DeleteColumns");
         // get Command
         logger.debug("Entity :" + className);
         String command = configurationObj.getConfig(className + StringPoolExt.PERIOD + "DeleteCommand");
@@ -166,11 +150,11 @@ public class CacheRefreshHelper
         {
             command = "Delete" + className;
         }
-        if (columnNames.equals(StringPoolExt.BLANK))
+        if (columnName.equals(StringPoolExt.BLANK))
         {
-            columnNames = "primaryKey";
+            columnName = "primaryKey";
         }
-        String params = getParams(model, columnNames);
+        String params = getColumnValue(model, columnName);
         logger.debug("Send Params :" + params);
         sendDelayedRequest(command, params);
     }
@@ -178,71 +162,23 @@ public class CacheRefreshHelper
 
     public void onAfterCreate(BaseModel<?> model)
     {
-        BaseModel<?> objModel = model;
-        //
         String className = model.getModelClass().getSimpleName();
         // get Command
         String command = configurationObj.getConfig(className + StringPoolExt.PERIOD + "AddCommand");
-        //
-        String columnNames = configurationObj.getConfig(className + StringPoolExt.PERIOD + "AddColumns");
+        // get ColumnName
+        String columnName = configurationObj.getConfig(className + StringPoolExt.PERIOD + "AddColumns");
         if (command.equals(StringPoolExt.BLANK))
         {
             command = "Add" + className;
         }
-        if (columnNames.equals(StringPoolExt.BLANK))
+        if (columnName.equals(StringPoolExt.BLANK))
         {
-            columnNames = "primaryKey";
+            columnName = "primaryKey";
         }
-        try
-        {
-            DynamicQuery query = DynamicQueryFactoryUtil.forClass(model.getClass(), this.getClass().getClassLoader());
-            Map<String, Object> modelAttributes = model.getModelAttributes();
-            modelAttributes.forEach((field, value) -> {
-                if (value == null || "null".equalsIgnoreCase(String.valueOf(value)))
-                {
-                    query.add(RestrictionsFactoryUtil.isNull(field));
-                }
-                else
-                {
-                    query.add(RestrictionsFactoryUtil.eq(field, value));
-                }
-            });
-            Class<?> entityUtilClass = UIHelper.returnEntityUTIL(model.getModelClass());
-            Method queryMethod = entityUtilClass.getMethod("dynamicQuery", DynamicQuery.class);
-            List<?> listObj = (List<?>) queryMethod.invoke(null, query);
-            BaseModel<?> tmpObject = null;
-            for (Object tobj : listObj)
-            {
-                Object tpkValue = ((BaseModel<?>) tobj).getPrimaryKeyObj();
-                double objectValue = Double.parseDouble(String.valueOf(tpkValue));
-                if (tmpObject == null)
-                {
-                    tmpObject = (BaseModel<?>) tobj;
-                }
-                else
-                {
-                    Object toldpkValue = ((BaseModel<?>) tmpObject).getPrimaryKeyObj();
-                    double toldObjValueP = Double.parseDouble(String.valueOf(toldpkValue));
-                    if (toldObjValueP < objectValue)
-                    {
-                        tmpObject = (BaseModel<?>) tobj;
-                    }
-                }
-            }
-            if (tmpObject != null)
-            {
-                objModel = tmpObject;
-            }
-        }
-        catch (Exception ex)
-        {
-            logger.error(ex.getMessage());
-        }
-        String params = getParams(objModel, columnNames);
+        String params = getColumnValue(model, columnName);
         logger.debug("Send Params :" + params);
         sendDelayedRequest(command, params);
     }
-
 
     public static class CacheRefreshThreadFactory implements ThreadFactory
     {
