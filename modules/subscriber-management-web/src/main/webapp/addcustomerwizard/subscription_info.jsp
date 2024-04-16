@@ -174,12 +174,11 @@ $("input[name=searchCouponCodes]").show();
 					<alepo-core:div id="offerDet" class="col-md-6 pb-2">
 						<alepo-core:div class="row"><label> <alepo-core:message key="PROMOTIONAL_COUPON_CODE" /></label></alepo-core:div>
 								<alepo-core:div class="row">
-								<alepo-core:input type="text" readonly="readonly" id="promotionalCode"  value="" name="promotionalCode" class="width80" />
 									<portlet:renderURL var="couponCodeByUrl" windowState="pop_up">
 											<portlet:param name="mvcPath" value="/addcustomerwizard/couponCode_popup.jsp" />
 											<portlet:param name="CMD" value="couponCode_popup" />
 									</portlet:renderURL>
-									<button type="button" name="searchCouponCodes" onclick="var acWindow = modalPopup('<liferay-ui:message key="APPLY_COUPON_CODE"/>','<%=couponCodeByUrl%>',700, 600); acWindow.focus();" class="hight22px btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+									<alepo-core:buttonsearch id="promotionalCode" class="required" inputValue="" readOnly="readonly" buttonName="searchCouponCodes" buttonClass="mt-4 mr-4" iconClass="pr-2 pt-1" name="promotionalCode" popuptitle="APPLY_COUPON_CODE" modalurl='<%=couponCodeByUrl%>' popupwidth="700" popupheight="600" popupId="" />
 									<a href="javascript: void(0);" id="remove" onClick="removeOfferDetails()">&nbsp;Remove&nbsp;</a>	
 							</alepo-core:div>							
 							</alepo-core:div>
@@ -203,12 +202,12 @@ $("input[name=searchCouponCodes]").show();
 					<alepo-core:div class="col-md-6 pb-2 pt-4" id="mbrUserContainer">
 							<alepo-core:div id="parentBlock" class="row">
 								<input type="hidden" name="mbrUserIndex" id="mbrUserIndex" value="">
-								<input type="text"  name="mbrUserName" id="mbrUserName" readonly="readonly" class="width80" value="">
+								<input type="text"  name="mbrUserName" id="mbrUserName" readonly="readonly" class="" value="">
 								<portlet:renderURL var="mbrSearchUrl" windowState="<%= LiferayWindowState.POP_UP.toString() %>">
 									<portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
 									<portlet:param name="CMD" value="parent_popup" />
 								</portlet:renderURL>
-								<button type="button" name="search" class="btn btn-outline-primary" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();"><i class="fa-solid fa-magnifying-glass"></i></button>
+								<button type="button" name="search" class="btn btn-outline-primary input-search-icon mt-4" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();"><i class="fa-solid fa-magnifying-glass"></i></button>
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div id="paymentResponsibleContainer" class="col-md-6 pb-2 pt-4 px-0">

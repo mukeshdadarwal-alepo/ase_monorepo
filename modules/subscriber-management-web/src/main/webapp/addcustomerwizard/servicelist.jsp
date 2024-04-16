@@ -661,11 +661,9 @@
 														<td width="50%">
 															<input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' type='text' 
 															name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" <%=keyValueMap.get("displayType").equals("3")?"readonly":"" %> class="<%=keyValueMap.get("validation")%>" />
-														</td>
-														<td>
 															<button <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> id="inventoryid<%=serviceOptionIndex%>" name="search" type="button" 
 															onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>' 
-															class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button> 
+															class="btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
 														</td>
 													</tr>
 											<%	} 
@@ -1149,11 +1147,9 @@
 														</td>
 														<td width="50%">
 																<input size="25" maxlength="<%= Integer.parseInt(keyValueMap.get("maxLength"))%>" id='outputDataId<%=appendCounterId%>' <%=keyValueMap.get("displayType").equals("3")?"readonly":"" %> type='text' name="parameterValue_<%=serviceOptionIndex%><%=keyValueMap.get("parameterName")%>" value="<%=keyValueMap.get("defaultValue")%>" class="<%=keyValueMap.get("validation")%>" />
-														</td>
-														<td>
 															<button <%=(!StringUtils.isBlank(defaultValue)?"style='display:none'":"" ) %> id="inventoryid<%=serviceOptionIndex%>" name="search" type="button" 
 															onClick="renderURLInv('<%=parameter %>', '<%=serviceOptionIndex %>', '<%=appendCounterId%>', '<%=keyValueMap.get("inventoryType")%>')" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>' 
-															class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+															class="btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
 														</td>
 													</tr>
 										<%		} 
