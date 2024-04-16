@@ -7,8 +7,8 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.liferay.portal.kernel.model.CompanyConstants;
 import com.liferay.portal.kernel.model.User;
+import com.liferay.portal.kernel.security.auth.CompanyThreadLocal;
 import com.liferay.portal.kernel.service.UserLocalServiceUtil;
-import com.liferay.portal.kernel.util.PortalUtil;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
@@ -31,8 +31,7 @@ public class UpdateSystemUserPasswordProcessor extends RequestProcessorAbstract
         DelegateResponse response = new DelegateResponse();
         try
         {
-            user = UserLocalServiceUtil.getDefaultUser(PortalUtil.getDefaultCompanyId());
-            user = UserLocalServiceUtil.getUserByScreenName(PortalUtil.getDefaultCompanyId(), ctx.getStringValue("screenName"));
+            user = UserLocalServiceUtil.getUserByScreenName(CompanyThreadLocal.getCompanyId(), ctx.getStringValue("screenName"));
             logger_.info("user:" + user);
             processChangePassword(ctx, user, response);
         }
@@ -53,7 +52,7 @@ public class UpdateSystemUserPasswordProcessor extends RequestProcessorAbstract
         String oldPassword = ctx.getValue("oldPassword", "").toString();
         if (!StringUtils.isEmpty(oldPassword))
         {
-            authticatedUserId = UserLocalServiceUtil.authenticateForBasic(PortalUtil.getDefaultCompanyId(), CompanyConstants.AUTH_TYPE_SN,
+            authticatedUserId = UserLocalServiceUtil.authenticateForBasic(CompanyThreadLocal.getCompanyId(), CompanyConstants.AUTH_TYPE_SN,
                     user.getScreenName(), oldPassword);
             logger_.info("authticatedUserId:" + authticatedUserId);
             if (authticatedUserId == 0)
@@ -62,8 +61,6 @@ public class UpdateSystemUserPasswordProcessor extends RequestProcessorAbstract
                 return response;
             }
         }
-        // TODO: The code removed from here is the password update is handled in the
-        // UserServiceWrapper.
         UserLocalServiceUtil.updatePassword(authticatedUserId, password, confirmPassword, passwordReset);
         response.setStatusKey("agentChangePassword", LiferayExtensionErrorKeys.KEY_SUCCESS);
         return response;
