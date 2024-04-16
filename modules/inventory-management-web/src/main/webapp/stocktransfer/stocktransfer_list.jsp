@@ -110,7 +110,7 @@ var transferTypeMap = new Map();
 			<select id="transferFromAffiliateCheck"  style="display:none;">
 						<option value="in">In</option>
 			</select>
-			<alepo-core:buttonsearch id="transferFromAffiliates" buttonId="affiliate-TRANSFERFROM-search" readOnly="readonly" name="table.StockTransferNotes.TRANSFERFROM" searchcondition="transferFromAffiliateCheck" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
+			<alepo-core:buttonsearch id="transferFromAffiliates" buttonId="affiliate-TRANSFERFROM-search"  buttonClass="mt-1" readOnly="readonly" name="table.StockTransferNotes.TRANSFERFROM" searchcondition="transferFromAffiliateCheck" popuptitle="SELECT_AFFILIATE" modalurl="<%=affListURL.toString()%>" popupwidth="700" popupheight="600" popupId="affiliatesPopup" />
 		</div>									
 	 </searchFieldHTML>
   
