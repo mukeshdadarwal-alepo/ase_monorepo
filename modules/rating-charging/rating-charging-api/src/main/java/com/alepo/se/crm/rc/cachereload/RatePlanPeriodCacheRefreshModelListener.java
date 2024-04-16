@@ -24,7 +24,7 @@ import org.osgi.service.component.annotations.Reference;
  * @see RatePlanPeriodCacheRefreshModelListener
  */
 @Component(immediate = true, service = ModelListener.class)
-public class RatePlanPeriodCacheRefreshModelListener extends BaseModelListener<RatePlanPeriod>
+public class RatePlanPeriodCacheRefreshModelListener extends BaseModelListener<RatePlanPeriod> implements CacheRefreshHelperInterface
 {
 
     /** The logger. */
@@ -38,7 +38,7 @@ public class RatePlanPeriodCacheRefreshModelListener extends BaseModelListener<R
     public void onAfterCreate(RatePlanPeriod model) throws ModelListenerException
     {
         super.onAfterCreate(model);
-        helper.onAfterCreate(model);
+        helper.sendDelayedRequest(getCommand(model, ADD), getPrimaryKey(model, ADD));
     }
 
 
@@ -46,7 +46,7 @@ public class RatePlanPeriodCacheRefreshModelListener extends BaseModelListener<R
     public void onAfterUpdate(RatePlanPeriod model) throws ModelListenerException
     {
         super.onAfterUpdate(model);
-        helper.onAfterUpdate(model);
+        helper.sendDelayedRequest(getCommand(model, UPDATE), getPrimaryKey(model, UPDATE));
     }
 
 
@@ -54,6 +54,6 @@ public class RatePlanPeriodCacheRefreshModelListener extends BaseModelListener<R
     public void onAfterRemove(RatePlanPeriod model) throws ModelListenerException
     {
         super.onAfterRemove(model);
-        helper.onAfterRemove(model);
+        helper.sendDelayedRequest(getCommand(model, DELETE), getPrimaryKey(model, DELETE));
     }
 }

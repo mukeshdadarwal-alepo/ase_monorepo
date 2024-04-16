@@ -1,10 +1,8 @@
 package com.alepo.se.crm.rc.cachereload;
 
 import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.liferay.portal.kernel.model.BaseModel;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.concurrent.ExecutorService;
@@ -21,13 +19,6 @@ public class CacheRefreshHelper
 
     /** The logger. */
     private static final Log logger = LogFactoryUtil.getLog(CacheRefreshHelper.class);
-    private final CacheObjectProperties configurationObj;
-
-
-    public CacheRefreshHelper()
-    {
-        configurationObj = CacheObjectProperties.getInstance();
-    }
 
 
     /**
@@ -100,84 +91,6 @@ public class CacheRefreshHelper
         int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Misc", "CacheRefreshThreads", "admin.conf"), 10);
         ExecutorService executor = Executors.newFixedThreadPool(threadCount, new CacheRefreshHelper.CacheRefreshThreadFactory(threadCount));
         executor.execute(runnableObj);
-    }
-
-
-    /**
-     * Returns the parameter.
-     *
-     * @param model the model
-     * @param columnNames the column names
-     * @return the params
-     */
-    public String getColumnValue(BaseModel<?> model, String columnName)
-    {
-        return model.getModelAttributes().get(columnName).toString();
-    }
-
-
-    public void onAfterUpdate(BaseModel<?> model)
-    {
-        // get ColumnNames
-        String className = model.getModelClass().getSimpleName();
-        String columnName = configurationObj.getConfig(className + StringPoolExt.PERIOD + "UpdateColumns");
-        // get Command
-        logger.debug("Entity :" + className);
-        String command = configurationObj.getConfig(className + StringPoolExt.PERIOD + "UpdateCommand");
-        if (command.equals(StringPoolExt.BLANK))
-        {
-            command = "Update" + className;
-        }
-        if (columnName.equals(StringPoolExt.BLANK))
-        {
-            columnName = "primaryKey";
-        }
-        String params = getColumnValue(model, columnName);
-        logger.debug("Send Params :" + params);
-        sendDelayedRequest(command, params);
-    }
-
-
-    public void onAfterRemove(BaseModel<?> model)
-    {
-        String className = model.getModelClass().getSimpleName();
-        // get ColumnNames
-        String columnName = configurationObj.getConfig(className + StringPoolExt.PERIOD + "DeleteColumns");
-        // get Command
-        logger.debug("Entity :" + className);
-        String command = configurationObj.getConfig(className + StringPoolExt.PERIOD + "DeleteCommand");
-        if (command.equals(StringPoolExt.BLANK))
-        {
-            command = "Delete" + className;
-        }
-        if (columnName.equals(StringPoolExt.BLANK))
-        {
-            columnName = "primaryKey";
-        }
-        String params = getColumnValue(model, columnName);
-        logger.debug("Send Params :" + params);
-        sendDelayedRequest(command, params);
-    }
-
-
-    public void onAfterCreate(BaseModel<?> model)
-    {
-        String className = model.getModelClass().getSimpleName();
-        // get Command
-        String command = configurationObj.getConfig(className + StringPoolExt.PERIOD + "AddCommand");
-        // get ColumnName
-        String columnName = configurationObj.getConfig(className + StringPoolExt.PERIOD + "AddColumns");
-        if (command.equals(StringPoolExt.BLANK))
-        {
-            command = "Add" + className;
-        }
-        if (columnName.equals(StringPoolExt.BLANK))
-        {
-            columnName = "primaryKey";
-        }
-        String params = getColumnValue(model, columnName);
-        logger.debug("Send Params :" + params);
-        sendDelayedRequest(command, params);
     }
 
     public static class CacheRefreshThreadFactory implements ThreadFactory

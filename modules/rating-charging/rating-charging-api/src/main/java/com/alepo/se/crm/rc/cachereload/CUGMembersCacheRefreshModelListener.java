@@ -24,7 +24,7 @@ import org.osgi.service.component.annotations.Reference;
  * @see CUGMembersCacheRefreshModelListener
  */
 @Component(immediate = true, service = ModelListener.class)
-public class CUGMembersCacheRefreshModelListener extends BaseModelListener<CUGMembers>
+public class CUGMembersCacheRefreshModelListener extends BaseModelListener<CUGMembers> implements CacheRefreshHelperInterface
 {
 
     /** The logger. */
@@ -38,7 +38,7 @@ public class CUGMembersCacheRefreshModelListener extends BaseModelListener<CUGMe
     public void onAfterCreate(CUGMembers model) throws ModelListenerException
     {
         super.onAfterCreate(model);
-        helper.onAfterCreate(model);
+        helper.sendDelayedRequest(getCommand(model, ADD), getPrimaryKey(model, ADD));
     }
 
 
@@ -46,7 +46,7 @@ public class CUGMembersCacheRefreshModelListener extends BaseModelListener<CUGMe
     public void onAfterUpdate(CUGMembers model) throws ModelListenerException
     {
         super.onAfterUpdate(model);
-        helper.onAfterUpdate(model);
+        helper.sendDelayedRequest(getCommand(model, UPDATE), getPrimaryKey(model, UPDATE));
     }
 
 
@@ -54,6 +54,6 @@ public class CUGMembersCacheRefreshModelListener extends BaseModelListener<CUGMe
     public void onAfterRemove(CUGMembers model) throws ModelListenerException
     {
         super.onAfterRemove(model);
-        helper.onAfterRemove(model);
+        helper.sendDelayedRequest(getCommand(model, DELETE), getPrimaryKey(model, DELETE));
     }
 }

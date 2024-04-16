@@ -10,6 +10,7 @@ import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.ModelListenerException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.model.BaseModel;
 import com.liferay.portal.kernel.model.BaseModelListener;
 import com.liferay.portal.kernel.model.ModelListener;
 
@@ -29,7 +30,7 @@ import org.osgi.service.component.annotations.Reference;
  * @see RatePlanCacheRefreshModelListener
  */
 @Component(immediate = true, service = ModelListener.class)
-public class RatePlanCacheRefreshModelListener extends BaseModelListener<RatePlan>
+public class RatePlanCacheRefreshModelListener extends BaseModelListener<RatePlan> implements CacheRefreshHelperInterface
 {
 
     /** The logger. */
@@ -43,7 +44,7 @@ public class RatePlanCacheRefreshModelListener extends BaseModelListener<RatePla
     public void onAfterCreate(RatePlan model) throws ModelListenerException
     {
         super.onAfterCreate(model);
-        sendDelayedRequest(model);
+        helper.sendDelayedRequest(getCommand(model, ADD), getPrimaryKey(model, ADD));
     }
 
 
@@ -51,7 +52,7 @@ public class RatePlanCacheRefreshModelListener extends BaseModelListener<RatePla
     public void onAfterUpdate(RatePlan model) throws ModelListenerException
     {
         super.onAfterUpdate(model);
-        helper.onAfterUpdate(model);
+        helper.sendDelayedRequest(getCommand(model, UPDATE), CacheRefreshHelperInterface.super.getPrimaryKey(model, UPDATE));
     }
 
 
@@ -59,20 +60,20 @@ public class RatePlanCacheRefreshModelListener extends BaseModelListener<RatePla
     public void onAfterRemove(RatePlan model) throws ModelListenerException
     {
         super.onAfterRemove(model);
-        helper.onAfterRemove(model);
+        helper.sendDelayedRequest(getCommand(model, DELETE), CacheRefreshHelperInterface.super.getPrimaryKey(model, DELETE));
     }
 
 
-    private void sendDelayedRequest(RatePlan model)
+    @Override
+    public String getPrimaryKey(BaseModel<?> model, String crudOperation)
     {
-        CacheObjectProperties configurationObj = CacheObjectProperties.getInstance();
-        String className = model.getModelClass().getSimpleName();
-        String command = configurationObj.getConfig(className + StringPoolExt.PERIOD + "AddCommand");
+        String columnName = "name";
         List<RatePlan> ratePlanList = RatePlanLocalServiceUtil.dynamicQuery(
-                RatePlanLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("name").eq(model.getModelAttributes().get("name"))));
+                RatePlanLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName(columnName).eq(model.getModelAttributes().get(columnName))));
         if (ratePlanList.size() != 0)
         {
-            helper.sendDelayedRequest(command, String.valueOf(ratePlanList.get(0).getRatePlanIndex()));;
+            return String.valueOf(ratePlanList.get(0).getRatePlanIndex());
         }
+        return StringPoolExt.BLANK;
     }
 }
