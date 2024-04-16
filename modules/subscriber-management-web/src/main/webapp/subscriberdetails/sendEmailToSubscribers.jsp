@@ -231,15 +231,11 @@
 		$("input[name=searchConditions]").val(output['SEARCH_CONDITIONS']);
 	}
 </script>
-
 <alepo-core:div class="card">
-	<fieldset>
-		<legend>
-			<liferay-ui:message key="CUSTOMER_DETAILS_EMAIL_COMPOSER" />
-		</legend>
+	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="CUSTOMER_DETAILS_EMAIL_COMPOSER"/></h4>
 	<form id="send-email-fm<%=formAppend%>" name="fm" enctype="multipart/form-data"
 		action="<%=emailActionUrl%>" method="POST">
-		<alepo-core:div class="taglib-search-iterator">
+		<alepo-core:div class=" pt-2 taglib-search-iterator">
 			<%
 			    if (!isIndividualEmail) {
 			%>
@@ -371,7 +367,6 @@
 		<input type="hidden" name="userIndexes" value="<%=userIndexes%>" /> 
 		<input type="hidden" name="confirmed" value="false" />
 	</form>
-	</fieldset>	
 </alepo-core:div>
 <script type="text/javascript">
 	var name = 'editor<%=formAppend%>';
