@@ -41,8 +41,7 @@
 	<h4 class="alepo-card-header generic-text-color"><alepo-core:message key="ACCOUNTS_SWITCH_FEES_INFORMATION" /> </h4>
 	<div class="alepo-card-body border-bottom card-border-color">
 	<div class="colapse-section">
-		<alepo-core:div class="taglib-search-iterator">
-			<alepo-core:div class="row px-4 taglib-search-iterator">
+			<alepo-core:div class="row px-2 ml-1 taglib-search-iterator">
 						<alepo-core:div class="col-md-6 pb-2" dependson="origAccountIndex">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="ORIG_ACCOUNT_INDEX" dependson="origAccountIndex"/></label>
@@ -58,7 +57,7 @@
 								</alepo-core:select>
 							</alepo-core:div>
 						</alepo-core:div>
-						<alepo-core:div class="col-md-6 pb-2" dependson="destAccountIndex">
+						<alepo-core:div class="col-md-6 pb-2 px-0" dependson="destAccountIndex">
 							<alepo-core:div class="row">
 								<label><alepo-core:message key="DEST_ACCOUNT_INDEX" dependson="destAccountIndex"/></label>
 							</alepo-core:div>
@@ -74,17 +73,15 @@
 							</alepo-core:div>
 						</alepo-core:div>
 			</alepo-core:div>
-		</alepo-core:div>
-		<fieldset style="width:96%">
+		<fieldset class="px-1 ml-2" style="width:96%">
 			<legend><label><alepo-core:message key="ACCOUNTSSWITCHFEES_CHARGE_SECTION" /></label></legend>
-			<alepo-core:div class="taglib-search-iterator">
-				<alepo-core:div class="row px-4 taglib-search-iterator">
+				<alepo-core:div class="row px-1 ml-1 taglib-search-iterator">
 							<alepo-core:div class="col-md-6 pb-2" dependson="charge">
 								<alepo-core:div class="row">
 									<label><alepo-core:message key="SWITCH_CHARGE" dependson="charge"/></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">
-									<alepo-core:input type="text" class="number" maxlength="9"  name="charge" value="${accountSwitchfees.charge}"/><b><%=currencySymbol%>&nbsp;</b>
+									<alepo-core:input type="text" class="number" maxlength="9"  name="charge" value="${accountSwitchfees.charge}"/><b class="pt-2"><%=currencySymbol%>&nbsp;</b>
 								</alepo-core:div>
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2" dependson="switchGlCode">
@@ -125,12 +122,11 @@
 								</alepo-core:div>
 							</alepo-core:div>
 				</alepo-core:div>
-			</alepo-core:div>
 		</fieldset>	
 
-		<fieldset style="width:96%" >
+		<fieldset class="px-1 ml-2" style="width:96%" >
 		<legend><label><alepo-core:message key="ACCOUNTSSWITCHFEES_APPLICABLE_FOR_SECTION" /></label> </legend>
-			<alepo-core:div class="row px-4 taglib-search-iterator">
+			<alepo-core:div class="row px-1 ml-1 taglib-search-iterator">
 				 <alepo-core:div class="col-md-6 pb-2">
 			            <alepo-core:div class="row">
 			                <label><alepo-core:message key="IMMEDIATE"/></label>
