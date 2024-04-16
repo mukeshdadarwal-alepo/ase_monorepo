@@ -251,7 +251,7 @@
 </script>
 <form id="banksfrm"  name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
 	<div > 
-	<a href="javascript:void(0)"> <div class="accordian1" id="accor1" onClick="getBanksByCategory('Wallet');" style="background-color:#616378"> <b><liferay-ui:message key="WALLET_BANK_ACCORDIAN"/> </b> </div> </a>		
+	<a href="javascript:void(0)"> <div class="accordian1" id="accor1" onClick="getBanksByCategory('Wallet');"> <b><liferay-ui:message key="WALLET_BANK_ACCORDIAN"/> </b> </div> </a>
 		<table class="alepo-block1" id="walletbankssection" width="100%"></table> 
 	<a href="javascript:void(0)"> <div class="accordian1" id="accor2" onClick="getBanksByCategory('Time');" > <b> <liferay-ui:message key="TIME_BANK_ACCORDIAN"/>	</b></div> </a>	
 		<table class="alepo-block1" id="timebankssection" width="100%"> </table>

@@ -16,11 +16,11 @@ hr{
 }
 </style>
 <alepo-core:div class="card">
-<div class="panel panel-primary">
+<div class="panel panel-primary panel-color">
   <div class="panel-heading">
   
   	<alepo-core:div class="row" dependson="changePassword" >
-		<div class="col-lg-12">
+		<div class="col-lg-12 pt-2">
 			<a href="javascript:;;" class="quickLinkChangePassword" id="quickLinkChangePasswordURL" 
 			onClick="modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',500,550); return false;">
 			<liferay-ui:message key="CHANGE_PASSWORD" />
@@ -277,7 +277,7 @@ hr{
 	</c:if>
 	
 	<alepo-core:div class="row"  dependson="rewardPointStatement">
-		<div class="col-lg-12">
+		<div class="col-lg-12 pb-2">
 			<a href="javascript:;;" class="quickLinkRewardPointStatement" onClick="modalPopup('<liferay-ui:message key="REWARD_POINT_STATEMENT" />', '<%=rewardPointStatementURL%>',750,500);  return false;	">
 				<liferay-ui:message key="REWARD_POINT_STATEMENT"/>
 			</a>
