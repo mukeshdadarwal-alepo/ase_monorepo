@@ -100,8 +100,8 @@
 			<div class="col-md-6 pb-2 pt-4" >
 				<div class="row">
 					<label><liferay-ui:message key="ISHTML"/></label>
-					<input type="radio" name="<portlet:namespace/>htmlcontents" value="1" checked="checked"/> Yes 
-					<input type="radio" name="<portlet:namespace/>htmlcontents" value="0" /> No
+					<input type="radio" name="<portlet:namespace/>htmlcontents" value="1" checked="checked" class="ml-3"/> Yes 
+					<input type="radio" name="<portlet:namespace/>htmlcontents" value="0" class="ml-3"/> No
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
