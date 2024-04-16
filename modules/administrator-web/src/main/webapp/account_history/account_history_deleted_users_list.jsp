@@ -5,7 +5,7 @@ boolean isFromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getPa
 String recId = GetterUtil.getString(request.getParameter("recId"));
 
 Map<String, String> configurationMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
-String operationsListString = configurationMap.get("HideOperationEvents");
+String operationsListString = configurationMap.get("HideOpearionEvents");
 Set<String> operationsEventsSet = (operationsListString != null) ? new HashSet<>(Arrays.asList(operationsListString.split(","))) : Collections.emptySet();
 
 Map<String, String> operationEventMap = new TreeMap<>();
