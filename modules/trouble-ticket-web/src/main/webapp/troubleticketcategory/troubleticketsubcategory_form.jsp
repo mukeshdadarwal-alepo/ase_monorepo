@@ -2,22 +2,13 @@
 <%! 
 	String strutsActionPath = "/ase/troubleticketsubcategory_action";
 %>
-<style type="text/css">
-	input[type="text"] {
-		width: 145px;
-	}	
-	select {
-	 width: 155px;
-	}
-	.multiSelectOptions LABEL {
-    text-align: left;
-</style>
+
 <%
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketSubcategory.class.getName());	
 	actionURL.setParameter("generatePrimaryKey", "true");
 	actionURL.setParameter("CMD", "createSubcategory");
-PortletURL getAffiliateList = renderResponse.createActionURL();
+PortletURL getAffiliateList = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     Map<Integer,String> applicableForRoleMap = new HashMap<Integer,String>();
     Set<String> userRoleSet = new HashSet<String>();
     List<String> allowedRoles = Arrays.asList(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "misc", "TroubleTicketCategoryApplicableFor").split(","));

@@ -1,30 +1,30 @@
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
-<%@page import="com.alepo.product.ase.model.InventoryType"%>
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
+
+
+
+
+
+
+
 <%@ include	file="../init.jsp"%>
 <%
     String strutsPath = "/ase/troubleticket_action";
-    actionURL.setParameter("struts_action", strutsPath);
+    actionURL.setParameter("mvcPath", strutsPath);
     actionURL.setParameter("CMD", "deleteAttachment");
 	actionURL.setParameter("ENTITY", TicketAttachments.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
 	String ticketIndex = request.getParameter("recId");
 	
-	ResourceURL downloadURL = renderResponse.createResourceURL();
-	downloadURL.setParameter("struts_action", strutsPath);
+	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadFile");
 	
-	ResourceURL queryURL = renderResponse.createResourceURL();
-	queryURL.setParameter("struts_action", strutsPath);
+	ResourceURL queryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	queryURL.setParameter("mvcPath", strutsPath);
 	queryURL.setParameter("queryId", "ticket.attachments");
 	queryURL.setParameter("appFilter", "table.ticketattachments.ticketIndex:" + ParamUtil.getString(request, "recId"));
 	queryURL.setParameter("BLOCK_MODE", "true");
 	
-	renderURL.setParameter("struts_action", strutsPath);
+	renderURL.setParameter("mvcPath", strutsPath);
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("ENTITY", UserDocuments.class.getName());
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
@@ -34,7 +34,7 @@
 	
 %>
 
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%><script type="text/javascript">
+<script type="text/javascript">
 	var oTableAttachments;
 	function viewAttachments(){
 		TableToolsInit.sSwfPath = swfPath;
@@ -68,25 +68,25 @@
 								{"sName" : "table.ticketattachments.attachmentIndex","bVisible": false, "bSortable": false, "aTargets": [1]},
 								{"sName" : "[d]table.ticketattachments.createdDate","bVisible": true,"aTargets": [2],
 									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[2]);
+										return toDateTimeFormat(row[2]);
 									}
 								},
 								{"sName" : "table.ticketattachments.description","bVisible": false,"aTargets": [3]},	
 								{"sName" : "table.ticketattachments.filename","bVisible": true,"aTargets": [4]},
 								{"sName" : "table.ticketattachments.contentLength","bVisible": true,"aTargets": [5],
 									  "fnRender": function ( oObj ) {
-  						 				return  (oObj.aData[5]/1024).toFixed(2);
+  						 				return  (row[5]/1024).toFixed(2);
  									}  
  								},
 								{"sName" : "table.ticketattachments.createdby","bVisible": true,"aTargets": [6]},
 								{"sName" : "action","bVisible": true,"aTargets": [7], "bSortable": false,
 									  "fnRender": function ( oObj ) {
-	          						 		return  '<a href="#" onclick="return downloadFile(\''+oObj.aData[1]+'\')"><liferay-ui:message key="DOWNLOAD" /></a>';
+	          						 		return  '<a href="#" onclick="return downloadFile(\''+row[1]+'\')"><liferay-ui:message key="DOWNLOAD" /></a>';
 	         							}  
 								 },
 								 {"sName" : "checkBox","bVisible": true , "bSortable": false, "aTargets": [8],
 									 "fnRender": function ( oObj ) {
-          						 		return '<input type="checkbox" name="deleteItem"' +  ' value="'+ oObj.aData[1] + '"' + ' onClick="checkAllRev();" />';
+          						 		return '<input type="checkbox" name="deleteItem"' +  ' value="'+ row[1] + '"' + ' onClick="checkAllRev();" />';
          							}
 				                }	
 				     		]

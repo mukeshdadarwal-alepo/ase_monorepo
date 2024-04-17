@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp"%>
 <%
 	String strutsActionPath = "/ase/troubleticketcategory_action";
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketCategory.class.getName());	
 	long categoryIndex =0;	 
 	boolean isNew;
@@ -28,8 +28,8 @@
 	    actionURL.setParameter("CMD", "process");
 	    isNew = true;
 	}
-	PortletURL deleteURL = renderResponse.createActionURL();
-	deleteURL.setParameter("struts_action", strutsActionPath);
+	PortletURL deleteURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	deleteURL.setParameter("mvcPath", strutsActionPath);
 	deleteURL.setParameter("ENTITY", TroubleTicketCategory.class.getName());	
 	deleteURL.setParameter("CMD", "delete");
 	deleteURL.setParameter("deleteCategory", categoryIndex+"");

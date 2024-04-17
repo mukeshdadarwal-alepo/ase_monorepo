@@ -1,34 +1,34 @@
-<%@page import="org.apache.commons.lang.StringUtils"%>
+
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/portlet_js.jsp" %>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.alepo.product.ase.model.impl.TroubleTicketsImpl"%>
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portal.service.persistence.RoleUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.alepo.product.ase.model.TTStandardReply"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketSubcategory"%>
-<%@page import="com.alepo.product.ase.model.TroubleTicketCategory"%>
-<%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="org.hibernate.criterion.Order"%>
-<%@page import="javax.portlet.PortletURL"%>
-<%@page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil"%>
-<%@page import="com.alepo.utils.SqlQueriesUtil"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 <%
     Long recId = ParamUtil.getLong(request, "recId");
     int userIndex = ParamUtil.getInteger(request, "userIndex");
     long affiliateIndex = ParamUtil.getInteger(request, "affiliateIndex");
     String affiliateName=ParamUtil.getString(request, "affiliateName");
-    TroubleTickets ticketObj = new TroubleTicketsImpl();
+    TroubleTickets ticketObj = TroubleTicketsLocalServiceUtil.createTroubleTickets(0L);
     ticketObj.setSubscriberIndex(userIndex);
     ticketObj.setAffiliateIndex(affiliateIndex);
     ticketObj.setCreatedBy(user.getScreenName());
@@ -65,13 +65,13 @@
 	    log("", e);
         actionURL.setParameter("CMD", "addTroubleTicket");
 	}
-    actionURL.setParameter("struts_action", "/ase/troubleticket_action");
+    actionURL.setParameter("mvcPath", "/ase/troubleticket_action");
     actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
     //
     TTStandardReply troubleTicketReplyList = null;
     List<Object> ttObj = null;
 	com.liferay.portal.kernel.dao.orm.Order defaultOrderCategory = OrderFactoryUtil.asc("ttCategoryIndex");
-	DynamicQuery queryCategory = DynamicQueryFactoryUtil.forClass(TroubleTicketCategory.class).addOrder(defaultOrderCategory);
+	DynamicQuery queryCategory = TroubleTicketCategoryLocalServiceUtil.dynamicQuery().addOrder(defaultOrderCategory);
 	List<Object> categoryList = TroubleTicketCategoryLocalServiceUtil.dynamicQuery(queryCategory);
     long plidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
     long customerDetailsPlidVal = plidVal;
@@ -83,29 +83,29 @@
     }
 	
 	    
-    PortletURL ticketHierarchyURL = renderResponse.createRenderURL();
-    ticketHierarchyURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-    ticketHierarchyURL.setParameter("struts_action","/ase/troubleticket_action");
+    PortletURL ticketHierarchyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    ticketHierarchyURL.setWindowState(LiferayWindowState.POP_UP);
+    ticketHierarchyURL.setParameter("mvcPath","/ase/troubleticket_action");
  	ticketHierarchyURL.setParameter("CMD","ticketHierarchy");
 	ticketHierarchyURL.setParameter("troubleTicketIndex","ticketIndex");
     
 	
-    PortletURL lockDetailsURL = renderResponse.createActionURL();
-    lockDetailsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-    lockDetailsURL.setParameter("struts_action","/ase/troubleticket_action");
+    PortletURL lockDetailsURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    lockDetailsURL.setWindowState(LiferayWindowState.POP_UP);
+    lockDetailsURL.setParameter("mvcPath","/ase/troubleticket_action");
  	lockDetailsURL.setParameter("CMD","getLockDetails");
 	lockDetailsURL.setParameter("troubleTicketIndex",recId+"");
 	lockDetailsURL.setParameter("entity",TroubleTickets.class.getName());
 	
-	renderURL.setParameter("struts_action","/ase/troubleticket_action"); 
+	renderURL.setParameter("mvcPath","/ase/troubleticket_action"); 
 	renderURL.setParameter("CMD","user");
 	renderURL.setParameter("ENABLE_MBQ_QUERY","false");
-	renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderURL.setWindowState(LiferayWindowState.POP_UP);
 	
-	PortletURL renderAffiliateURL = renderResponse.createRenderURL();
-	renderAffiliateURL.setParameter("struts_action","/ase/troubleticket_action"); 
+	PortletURL renderAffiliateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	renderAffiliateURL.setParameter("mvcPath","/ase/troubleticket_action"); 
 	renderAffiliateURL.setParameter("CMD","affiliates");
-	renderAffiliateURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	renderAffiliateURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	String userIdFrom=request.getParameter("userID");
 	SubscriberDetail subscriberDetail=null;
@@ -123,8 +123,8 @@
 		 values[4]=subscriberDetail.getEmail()!=null?subscriberDetail.getEmail():"";
 		
 	}
-	PortletURL createURL = renderResponse.createRenderURL();
-	createURL.setParameter("struts_action","/ase/troubleticket_action");
+	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	createURL.setParameter("mvcPath","/ase/troubleticket_action");
 	createURL.setWindowState(WindowState.NORMAL);
 	createURL.setParameter("CMD","view");
     String from360 = "";
@@ -341,7 +341,7 @@
 				long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
 		        PortletURL pUsersURL = new PortletURLImpl(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
 		        pUsersURL.setWindowState(WindowState.NORMAL);
-		        pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+		        pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
 		        pUsersURL.setParameter("CMD", "view");
 		        String currentTime = String.valueOf(System.currentTimeMillis()); %>
 		        url = '<%=pUsersURL%>' +
@@ -361,7 +361,7 @@
 			long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
 	        PortletURL afPUsersURL = new PortletURLImpl(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
 	        afPUsersURL.setWindowState(WindowState.NORMAL);
-	        afPUsersURL.setParameter("struts_action", "/ase/affiliates_view");
+	        afPUsersURL.setParameter("mvcPath", "/ase/affiliates_view");
 	        afPUsersURL.setParameter("CMD", "form");
 	        
 	        %>
@@ -618,9 +618,9 @@ function clearcheckbox(){
 		var curStatus = $('[name=<portlet:namespace/>status]').val(); 
 		var tCount = <%=tCount%>;
 		if(orgStatus != -1 && orgStatus != curStatus && tCount > 0) {
-		popup('Update Ticket Status','<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=troubleTicketPlidVal%>" 
+		modalPopup('<liferay-ui:message key="UPDATE_TICKET_STATUS"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=troubleTicketPlidVal%>" 
 				portletName="troubleticket_WAR_troubleticket">
-				<liferay-portlet:param name="struts_action" value="/ase/troubleticket_action" />
+				<liferay-portlet:param name="mvcPath" value="/ase/troubleticket_action" />
 				<liferay-portlet:param name="CMD" value="confirmationpopup" />
 				<liferay-portlet:param name="popupMode" value="true"/>
 				<liferay-portlet:param name="mbrTickets" value="<%=recId.toString()%>"/>
@@ -868,8 +868,8 @@ function clearcheckbox(){
 									class="<%=getRequiredClass("masterTicketId")%>"
 									<%=getDisabled("masterTicketId")%>>
 								<input id="search-button" type="button" value="&nbsp;"
-									onclick="clearcheckbox(); modalPopup('Open Tickets','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-									<portlet:param name="struts_action" value="/ase/troubleticket_action" />
+									onclick="clearcheckbox(); modalPopup('<liferay-ui:message key="OPEN_TICKETS"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+									<portlet:param name="mvcPath" value="/ase/troubleticket_action" />
 									<portlet:param name="CMD" value="masterTicket" />
 									<portlet:param name="TroubleTicketIndex" value= "<%=String.valueOf(ticketObj.getTroubleTicketIndex())%>" />
 									</portlet:renderURL>');">
@@ -1180,8 +1180,8 @@ function clearcheckbox(){
 								<td width="37%">
 								   <input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="">						
 								   <input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;" <%=getDisabled("affiliates")%>
-									onclick="modalPopup('Select Affiliate','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-									<portlet:param name="struts_action" value="/ase/troubleticket_action" />
+									onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+									<portlet:param name="mvcPath" value="/ase/troubleticket_action" />
 									<portlet:param name="CMD" value="affiliates" />
 									<portlet:param name="openfrom" value= "assginedTo" />
 									</portlet:renderURL>');">
@@ -1211,8 +1211,8 @@ function clearcheckbox(){
 					             <td width="37%">
 								   <input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="<%= ticketObj.getAssignedAffiliateIndex() !=0 ? AffiliatesLocalServiceUtil.getAffiliates(ticketObj.getAssignedAffiliateIndex()).getAffiliateName():""%>">						
 								   <input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;" <%=getDisabled("affiliates")%>
-									onclick="modalPopup('Select Affiliate','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-									<portlet:param name="struts_action" value="/ase/troubleticket_action" />
+									onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+									<portlet:param name="mvcPath" value="/ase/troubleticket_action" />
 									<portlet:param name="CMD" value="affiliates" />
 									<portlet:param name="openfrom" value= "assginedTo" />
 									</portlet:renderURL>');">
@@ -1367,7 +1367,7 @@ function clearcheckbox(){
 		    <% }%>
 			<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
 			<%
-			    renderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+			    renderURL.setWindowState(LiferayWindowState.POP_UP);
 		 		if( userIdFrom !=null && !userIdFrom.equals("")){
 			      renderURL.setParameter("recId", userIdFrom); 
 			     }
@@ -1386,11 +1386,11 @@ function clearcheckbox(){
 %>
 <h5 class="portlet-msg-accordian" id="ticket-attachment" onclick="viewAttachments();"><a href="#"><liferay-ui:message key="UPLOAD_ATTACHMENT"/></a></h5>
 <div class="attachments">
-	<jsp:include page="/html/troubleticket/troubleticket_attachment_list.jsp"></jsp:include>
+	<jsp:include page="/troubleticket/troubleticket_attachment_list.jsp"></jsp:include>
 </div>
 <h5 class="portlet-msg-accordian" onclick="viewHistory()"><a href="#" id="ticket-history-list"><liferay-ui:message key="TROUBLE_TICKETS_HISTORY_LIST" /></a></h5>
 <div>
-	<jsp:include page="/html/troubleticket/troubletickethistory_list.jsp"></jsp:include>
+	<jsp:include page="/troubleticket/troubletickethistory_list.jsp"></jsp:include>
 </div>
 <%
 }

@@ -1,11 +1,11 @@
-<%@page import="com.alepo.product.ase.service.persistence.TroubleTicketCategoryUtil"%>
+
 <%@ include file="../init.jsp"%>
-<jsp:directive.page isELIgnored="false"/>
 
-<jsp:directive.page import="com.liferay.portal.kernel.portlet.LiferayWindowState" />
 
-<jsp:directive.page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor" />
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
+
+
+
+
 
 <%
 	List<TroubleTicketCategory> ttCategoryList = TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategories(0, TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategoriesCount());
@@ -29,26 +29,29 @@
 	queryId="troubleTicketEscalationRule.list" 	
 	languageKeyPrefix="TroubleTicketEscalationRule"
 	entityClass="<%=TroubleTicketEscalationRule.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	hidddenColumnsIndex="0,6,7"
 	deleteCMD="deleteTroubleTicketEscalationRule"
 	addVisible="true" 
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	
 	<fnrender columnIndex="2">
-		if(oObj.aData[2] === '')
+		if(row[2] === '')
 		{
 			return 'Any';
 		} 
 		else 
 		{
-			return oObj.aData[2];
+			return row[2];
 		}
 	</fnrender>
 	<fnrender columnIndex="5">
-		return oObj.aData[3]=="Affiliate"?'NA':oObj.aData[5];
+		return row[3]=="Affiliate"?'NA':row[5];
 	</fnrender>
 	<fnrender columnIndex="7">
-		if(oObj.aData[7] == '1') 
+		if(row[7] == '1') 
 		{
 			return 'Yes';
 		} 
@@ -58,9 +61,9 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="8">
-		if(oObj.aData[8] !== "")
+		if(row[8] !== "")
 		{
-			var array = oObj.aData[8].split(',');
+			var array = row[8].split(',');
 			array = $.grep(array, function(value) {
 				return $.trim(value) !== "User";
 			});
@@ -68,11 +71,11 @@
 		}
 		else 
 		{
-			return oObj.aData[3]=="Affiliate"?'NA':"";
+			return row[3]=="Affiliate"?'NA':"";
 		}
 	</fnrender>
 	<fnrender columnIndex="3">
-			return oObj.aData[3]=="1"?"Affiliate":"Department";
+			return row[3]=="1"?"Affiliate":"Department";
 	</fnrender>
 	<searchColumnValues columnName="table.escalationRule.categoryIndex">
          	<%=SearchCriteriasHelper.getCriteriaByList(ttCategoryList, "ttCategoryIndex", "ttCategoryName") %>

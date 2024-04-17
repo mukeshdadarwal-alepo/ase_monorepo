@@ -1,5 +1,5 @@
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+
+
 <%@ include file="../init.jsp" %>
 <% 
 String recId = request.getParameter("recId");
@@ -7,12 +7,12 @@ Map<String, String> statusMap = null;
 statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.properties");
 %>
 
-<%@page import="com.alepo.util.tools.ajax.SQLTableAjaxProcessor"%>
+
 <script type="text/javascript">
 
 <%
 
-	ResourceURL resourceURL = renderResponse.createResourceURL();
+	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
 %>
 
@@ -110,7 +110,7 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 								},
 								{"sName" : "[d]table.TROUBLETICKETS.historyDate", "bVisible": true , "bSortable": false , "aTargets": [1],
 									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[1]);
+										return toDateTimeFormat(row[1]);
 									}
 								},
 								{"sName" : "table.TROUBLETICKETS.operator" , "bVisible": true , "bSortable": false , "aTargets":[2]},
@@ -119,27 +119,27 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 								{"sName" : "table.TROUBLETICKETS.severity" , "bVisible": true , "bSortable": false , "aTargets": [5]},
 								{"sName" : "table.TROUBLETICKETS.status" ,"bVisible":true,"aTargets": [6],
 									"fnRender": function ( oObj ) {
-										return getStatusName(oObj.aData[6]);
+										return getStatusName(row[6]);
 									}
     								},
 								{"sName" : "[d]table.TROUBLETICKETS.lastStatusUpdateTime", "aTargets": [7],
 									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[7]);
+										return toDateTimeFormat(row[7]);
 									}
 								},
 								{"sName" : "[d]table.TROUBLETICKETS.createDate" , "aTargets": [8],
 									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(oObj.aData[8]);
+										return toDateTimeFormat(row[8]);
 									}
 								},
 								{"sName" : "table.TROUBLETICKETS.createdBy" , "bVisible": false , "bSortable": false , "aTargets": [9]},
 								{"sName" : "table.CATEGORY.TTCATEGORYNAME", "bVisible": false ,"aTargets": [10]},
 								{"sName" : "table.ASSIGNEDUSER.SCREENNAME" , "bVisible": true ,"aTargets": [11],
 									"fnRender": function ( oObj ) {
-										if(oObj.aData[11]=="") {
+										if(row[11]=="") {
 											return "Unassigned";
 										}else{
-											return oObj.aData[11];
+											return row[11];
 										}
 									}
 								},
@@ -151,7 +151,7 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 								{"sName" : "table.DEPARTMENT.name", "bVisible": false , "bSortable": false , "aTargets": [17]},
 								{"sName" : "table.TROUBLETICKETS.lastUpdatedFromIP", "bVisible": false , "bSortable": false , "aTargets": [18],
 										"fnRender": function( oObj ) {
-										return (oObj.aData[18]);
+										return (row[18]);
 									}
 								},
 								{"sName" : "table.TROUBLETICKETS.customField1", "bVisible": false , "bSortable": false , "aTargets": [19]},

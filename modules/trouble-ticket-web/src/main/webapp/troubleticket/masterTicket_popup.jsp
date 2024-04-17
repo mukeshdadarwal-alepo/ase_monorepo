@@ -1,15 +1,15 @@
 <%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"%>
-<%@page import="java.util.Map.Entry"%>
-<%@page import="com.alepo.ase.util.datatable.SearchCriteriasHelper"%>
+
+
+
+
+
+
+
+
 
 <%
-    ResourceURL resourceURL = renderResponse.createResourceURL();
+    ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
  
     Map<String, String> statusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTStatus");
@@ -25,16 +25,7 @@
         }
     }
 %>
-<style type="text/css">
-input[type="text"] 
-{
-	width: 141px;
-}	
-select 
-{
-	width: 60px;
-}
-</style>
+
 
 <script type="text/javascript">
 
@@ -77,6 +68,9 @@ select
 	languageKeyPrefix="TROUBLETICKET"
 	aaSorting="[[ 0, 'desc' ]]"
 	entityClass="<%=TroubleTickets.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	queryId="TROUBLETICKETS_MASTERPOPUPLIST"
 	addVisible="false"
 	sAjaxSource="<%=resourceURL.toString() %>"
@@ -116,7 +110,7 @@ select
 
  
 	<fnrender columnIndex="0"> 
-		return "<a href=\"#\" onclick=\"setMasterTicket(\'"+ oObj.aData[0] +"\');\">" + oObj.aData[0] + "</a>";
+		return "<a href=\"#\" onclick=\"setMasterTicket(\'"+ row[0] +"\');\">" + row[0] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>
 <input class="cancel-button" TYPE="button"	value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this)"/>
@@ -125,7 +119,7 @@ select
 <script type="text/javascript">
 	$( document ).ready(function() {
 		$("[name=table.TROUBLETICKETS.troubleTicketIndex]").val($('[name=<portlet:namespace/>troubleTicketIndex]').val());
-		oTroubleTicketMasterPopup.fnDraw(true);
+		oTroubleTicketMasterPopup.draw(true);
 	// Handler for .ready() called.
 	});
 </script>

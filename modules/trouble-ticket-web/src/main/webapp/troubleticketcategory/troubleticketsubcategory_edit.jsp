@@ -4,18 +4,9 @@
 		Map<String,String> subcategoryDeptMap = new HashMap<String,String>();
 		Map<String,String> availableForSavedMap = new HashMap<String,String>();
 	%>
-<style type="text/css">
-	input[type="text"] {
-		width: 145px;
-	}	
-	select {
-	 width: 155px;
-	}
-	.multiSelectOptions LABEL {
-    text-align: left;	
-</style>
+
 <%
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketSubcategory.class.getName());	
 	actionURL.setParameter("uniqueCheckColumns", "");
 	actionURL.setParameter("primaryCheckColumns", "");

@@ -1,43 +1,24 @@
-<%@page import="com.alepo.product.ase.common.utils.LiferayExtensionHelper"%>
-<%@ include file="../init.jsp"%>
-<%@page import="com.liferay.portal.kernel.util.HttpUtil"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.service.UserLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="com.liferay.portal.service.LayoutLocalServiceUtil"%>
-<%@page import="com.liferay.portlet.PortletURLImpl"%>
-<%@page import="org.apache.axis.utils.StringUtils"%>
-<%@page import="com.alepo.constants.SubscriberState"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="java.util.Map.Entry"%>
-<jsp:directive.page import="com.alepo.product.ase.service.SystemConfigurationsLocalServiceUtil"/>
-<jsp:directive.page import="com.alepo.ase.util.datatable.SearchCriteriasHelper" />
-<jsp:directive.page import="com.alepo.product.ase.service.CustomQueryLocalServiceUtil" />
-<jsp:directive.page import="com.alepo.utils.SqlQueriesUtil" />
-<style type="text/css">
-	input[type="text"] {
-		width: 141px;
-	}	
-	
-	input[name="table.DEPARTMENT.NAME"]{
-		width: 78px;
-	}
 
-	select {
-	 width: 60px;
-	}
-	
-#departmentToshow{
-	text-align:center;
-	font-weight: bold; 
-	color: red; 
-	width: 90px;
-	}
-</style>
+<%@ include file="../init.jsp"%>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 <%
-    ResourceURL resourceURL = renderResponse.createResourceURL();
+    ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	String _from360 = null;
 	String _fromAffiliate360 = null;
 	if(request.getParameter("from360")!=null && Boolean.parseBoolean(request.getParameter("from360"))){
@@ -73,7 +54,7 @@
 	
 	PortletURL bulkmodifyURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	bulkmodifyURL.setWindowState(WindowState.NORMAL);
-	bulkmodifyURL.setParameter("struts_action", "/ase/troubleticket_action");
+	bulkmodifyURL.setParameter("mvcPath", "/ase/troubleticket_action");
 	bulkmodifyURL.setParameter("CMD", "bulkmodify");
 	
 	
@@ -398,6 +379,9 @@
 	languageKeyPrefix="TROUBLETICKET"
 	aaSorting="[[ 9, 'desc' ]]"
 	entityClass="<%=TroubleTickets.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	queryId="TROUBLETICKETS_LIST"
 	addVisible="false"
 	sAjaxSource="<%=resourceURL.toString() %>"
@@ -442,8 +426,8 @@
     <searchFieldHTML columnName="table.ASSIGNEDUSER.SCREENNAME">
 		<input class="search "  name="table.ASSIGNEDUSER.SCREENNAME" searchcondition="assigneduser"  type="text"  readOnly="true" />						
 		<input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;"
-				 onclick="modalPopup('Select AssignTo','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-				 <portlet:param name="struts_action" value="/ase/troubleticket_action" />
+				 onclick="modalPopup('<liferay-ui:message key="SELECT_ASSIGNTO"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+				 <portlet:param name="mvcPath" value="/ase/troubleticket_action" />
 				 <portlet:param name="CMD" value="systemusers" />
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">
@@ -452,8 +436,8 @@
     <searchFieldHTML columnName="table.ASSGINEDAFFILIATES.AFFILIATENAME">
         <input class="search "  name="table.ASSGINEDAFFILIATES.AFFILIATENAME" type="text"  readOnly="true" searchcondition="assignedaffiliateindex">						
 			<input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;"
-				 onclick="modalPopup('Select Affiliate','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-				 <portlet:param name="struts_action" value="/ase/troubleticket_action" />
+				 onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+				 <portlet:param name="mvcPath" value="/ase/troubleticket_action" />
 				 <portlet:param name="CMD" value="affiliates" />
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">	
@@ -475,8 +459,8 @@
 		<input type="text"	class="search " name="table.CUSTOMERS.USERID" searchcondition="userId" style="display:none">
 		<input type="text"	class="search " name="table.AFFILIATES.AFFILIATENAME" searchcondition="affiliateName" style="display:none">						
 		<input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;"
-				 onclick="modalPopup('Select Raised For','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-				 <portlet:param name="struts_action" value="/ase/troubleticket_action" />
+				 onclick="modalPopup('<liferay-ui:message key="SELECT_RAISED_FOR"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+				 <portlet:param name="mvcPath" value="/ase/troubleticket_action" />
 				 <portlet:param name="CMD" value="raisedfor" />
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">
@@ -502,11 +486,11 @@
 	</searchColumnValues>
 	<%if(currentState != SubscriberState.FINALIZED){%>
 	<fnrender columnIndex="2"> 
-		return returnRenderURL(oObj.aData[0]);
+		return returnRenderURL(row[0]);
 	</fnrender>
 	<%} %>
 	<fnrender columnIndex="22"> 
-		if(oObj.aData[22] == 5) 
+		if(row[22] == 5) 
 		{
 			return "Yes";
 		}else{
@@ -514,17 +498,17 @@
 		}			
 	</fnrender>
 	<fnrender columnIndex="6"> 		
-		return ttStatus[oObj.aData[6]];
+		return ttStatus[row[6]];
 	</fnrender>
 	<fnrender columnIndex="9"> 
-		if(oObj.aData[9]=="") {
+		if(row[9]=="") {
 			return "Unassigned";
 		}else{
-			return oObj.aData[9];
+			return row[9];
 		}
 	</fnrender>
 	<fnrender columnIndex="1"> 		
-	return findMasterOrChild(oObj.aData[0]);
+	return findMasterOrChild(row[0]);
 	</fnrender>
 	<actionHTML> 
 	<%if(currentState != SubscriberState.FINALIZED){ %>

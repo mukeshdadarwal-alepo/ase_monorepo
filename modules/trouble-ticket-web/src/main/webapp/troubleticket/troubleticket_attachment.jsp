@@ -1,6 +1,6 @@
 <%@ include file="../init.jsp" %>
 <%
-	actionURL.setParameter("struts_action", "/ase/troubleticket_action");
+	actionURL.setParameter("mvcPath", "/ase/troubleticket_action");
 	actionURL.setParameter("CMD","fileUpload");	
 	actionURL.setParameter("ENTITY", TicketAttachments.class.getName());
 	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));	
@@ -25,7 +25,7 @@
  function attachmentUploaded(data){
 	$('#alepo-ticketattachments-fm > .actions > .save-button').remove();
 	$('#alepo-ticketattachments-fm > .actions > .reset-button').remove();
-	oTableAttachments.fnDraw(true);
+	oTableAttachments.draw(true);
  } 
 </script>
 <fieldset>

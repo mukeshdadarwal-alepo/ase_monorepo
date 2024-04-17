@@ -1,7 +1,7 @@
 <%@ include file="../init.jsp"%>
 <%
     String strutsActionPath = "/ase/ttstandardreply_action";
-    actionURL.setParameter("struts_action", strutsActionPath);
+    actionURL.setParameter("mvcPath", strutsActionPath);
     actionURL.setParameter("generatePrimaryKey", "true");
     actionURL.setParameter("ENTITY", TTStandardReply.class.getName());
     actionURL.setParameter("subEntity", TTReplyDept.class.getName());
@@ -11,19 +11,9 @@
     com.liferay.portal.kernel.dao.orm.Order defaultOrder = OrderFactoryUtil.asc("userGroupId");
     DynamicQuery query = UserGroupLocalServiceUtil.dynamicQuery().addOrder(defaultOrder);
     List<Object> groupList = UserGroupLocalServiceUtil.dynamicQuery(query);
-    PortletURL addURL = renderResponse.createRenderURL();
+    PortletURL addURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 %>
-<style type="text/css">
-	input[type="text"] {
-		width: 145px;
-	}	
-	select {
-	 width: 155px;
-	}
-	.multiSelectOptions LABEL {
-    text-align: left;
-}
-</style>
+
 <script>
 	jQuery(document).ready(function() {
 		makeAjaxSubmit('alepo-standardreply-fm', true, true);

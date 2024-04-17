@@ -1,4 +1,4 @@
-<jsp:directive.include file="../init.jsp" />
+<%@ include file="../init.jsp"%>
 <script type="text/javascript">
 	function returnRenderURL(dataValue)
 	{
@@ -8,7 +8,7 @@
 		url.setPortletId('troubleticket_WAR_troubleticket');
 		url.setParameter("CMD","edit");
 		url.setPortletMode("view");
-		//url.setParameter("struts_action","/ase/troubleticket_action");
+		//url.setParameter("mvcPath","/ase/troubleticket_action");
 		url.setParameter("recId",dataValue);		
 		url.setParameter("from360","");
 		var edit= "edit";
@@ -24,13 +24,16 @@
 				table.tth.operator,
 				[d]table.tth.historydate"
 		queryId="releasetroubletickets.list" 
-		entityClass="<%=TroubleTickets.class.getName()%>" 
+		entityClass="<%=TroubleTickets.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 		deleteVisible="true" 
 		addVisible="true"
 		languageKeyPrefix="RELEASEDTROUBLETICKET"
 		showUpdateLink="false" 
 		addUpdateWithPopup="false">  
 		<fnrender columnIndex="0"> 
-			return returnRenderURL(oObj.aData[0]);
+			return returnRenderURL(row[0]);
 		</fnrender>
 </alepo-datatable:datatable> 

@@ -2,7 +2,7 @@
 <%@ include file="../js/portlet_js.jsp" %>
 <%
 	actionURL.setParameter("CMD", "bulkModifyTickets");
-	actionURL.setParameter("struts_action", "/ase/troubleticket_action");
+	actionURL.setParameter("mvcPath", "/ase/troubleticket_action");
     actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
 	String mbrTickets = ParamUtil.getString(request, "mbrTickets", StringPool.BLANK);
 	String updateChild = ParamUtil.getString(request, "updateChild", StringPool.BLANK);

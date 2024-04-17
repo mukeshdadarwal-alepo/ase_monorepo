@@ -1,23 +1,23 @@
-<%@page import="java.util.Date"%>
-<%@page import="com.alepo.product.ase.common.utils.ConfUtil"%>
-<%@page import="com.liferay.portal.kernel.log.Log"%>
-<%@page import="com.liferay.portal.kernel.log.LogFactoryUtil"%>
-<%@page import="com.liferay.portal.model.User"%>
-<%@page import="com.liferay.portal.model.UserGroup"%>
-<%@page import="com.liferay.portal.service.UserGroupLocalServiceUtil"%>
-<%@page import="com.alepo.utils.AjaxHelper"%>
-<%@page import="java.text.DateFormat"%>
-<jsp:directive.include file="../init.jsp" />
-<jsp:directive.page isELIgnored="false"/>
 
-<jsp:directive.page import= "com.liferay.portal.kernel.util.GetterUtil"/>
+
+
+
+
+
+
+
+
+<%@ include file="../init.jsp"%>
+
+
+
 
 <%! Log logger = LogFactoryUtil.getLog("troubleticketescalationrule_form_jsp"); %>
 
 <%
 	String strutsActionPath = "/ase/troubleticketescalationrule_action";
 	
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketEscalationRule.class.getName());
 	
 	TroubleTicketEscalationRule troubleTicketEscalationRule = null;
@@ -40,12 +40,12 @@
 	    troubleTicketEscalationRule = TroubleTicketEscalationRuleLocalServiceUtil.getTroubleTicketEscalationRule(recordId);
 	}
 	
-	PortletURL getSubCagegoryURL = renderResponse.createActionURL();
-	getSubCagegoryURL.setParameter("struts_action", strutsActionPath);
+	PortletURL getSubCagegoryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	getSubCagegoryURL.setParameter("mvcPath", strutsActionPath);
 	getSubCagegoryURL.setParameter("CMD", "GetTroubleTicketSubCategory");
 	
-	PortletURL getSubCagegoryDetailURL = renderResponse.createActionURL();
-	getSubCagegoryDetailURL.setParameter("struts_action", strutsActionPath);
+	PortletURL getSubCagegoryDetailURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	getSubCagegoryDetailURL.setParameter("mvcPath", strutsActionPath);
 	getSubCagegoryDetailURL.setParameter("CMD", "GetTroubleTicketSubCategoryDetail");
 	
 	request.setAttribute("recordId", recordId);

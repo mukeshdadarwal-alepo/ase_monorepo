@@ -1,16 +1,16 @@
 <%
-ResourceURL standardReplyURL = renderResponse.createResourceURL();
+ResourceURL standardReplyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 standardReplyURL.setParameter("BLOCK_MODE", "true");
 long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket");
 PortletURL addReplay = new PortletURLImpl(request, "ttstandardreply_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
 String strutsPath = "/ase/ttstandardreply_action";
-addReplay.setParameter("struts_action", strutsPath);
+addReplay.setParameter("mvcPath", strutsPath);
 addReplay.setParameter("CMD", "form");
 addReplay.setWindowState(LiferayWindowState.POP_UP);
 %>	
 <script>
 		function onSuccessExecute(data){
-			oTableKB.fnDraw(false);
+			oTableKB.draw(false);
 		}
 		function returnRenderURL(dataValue, displayVal)
 		{
@@ -41,36 +41,39 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 		table.STANDARDREPLY.visibility"
 	languageKeyPrefix="TROUBLETICKET_STANDARDREPLY"
 	entityClass="<%=TTStandardReply.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	sAjaxSource="<%=standardReplyURL.toString() %>"
 	deleteCMD="deleteReply"
 	addVisible="false" 
 	hidddenColumnsIndex="0">
  	<fnrender columnIndex="1"> 
-		return returnRenderURL(oObj.aData[0], oObj.aData[1]);
+		return returnRenderURL(row[0], row[1]);
 	</fnrender>
 	<fnrender columnIndex="2"> 
-		if(oObj.aData[2] ==1){
+		if(row[2] ==1){
 			return "Active";
 		}else{
 			return "Inactive";
 		}
 	</fnrender>
 	<fnrender columnIndex="3"> 
-		if(oObj.aData[3] ==1){
+		if(row[3] ==1){
 			return "Internal comments";
-		}else if(oObj.aData[3] ==2){
+		}else if(row[3] ==2){
 			return "External comments";
 		}else {
 		return "Both";
 		}
 	</fnrender>
 	<fnrender columnIndex="4"> 
-	   return '<div style="word-wrap: break-word; width: 200px" >'+oObj.aData[4]+'</div>';
+	   return '<div style="word-wrap: break-word; width: 200px" >'+row[4]+'</div>';
 	</fnrender>
 	<fnrender columnIndex="5">
-		if((oObj.aData[5] != null) && (oObj.aData[5] != ""))
+		if((row[5] != null) && (row[5] != ""))
 		{
-			return oObj.aData[5];
+			return row[5];
 		}
 		else
 		{
@@ -79,11 +82,11 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 		</fnrender>
 		
 		 <fnrender columnIndex="6"> 
-			if(oObj.aData[6] ==1)
+			if(row[6] ==1)
 			{
 				return "Yes";
 			}
-			else if(oObj.aData[6] ==0)
+			else if(row[6] ==0)
 			{
 				return "No";
 			}
@@ -104,6 +107,6 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 	<searchColumnCriterias columnName="table.STANDARDREPLY.FORAFFILIATES">
 	</searchColumnCriterias>
 	<actionHTML> 
-		<input id="add-button"  class="add-button" type="Button" value="<liferay-ui:message key="ADD"/>" onClick="popup('Add Reply','<%=addReplay.toString()%>');" />
+		<input id="add-button"  class="add-button" type="Button" value="<liferay-ui:message key="ADD"/>" onClick="modalPopup('<liferay-ui:message key="ADD_REPLY"/>', '<%=addReplay.toString()%>');" />
 	</actionHTML>
 </alepo-datatable:datatable>

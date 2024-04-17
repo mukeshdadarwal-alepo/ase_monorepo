@@ -3,18 +3,9 @@
 		String strutsActionPath = "/ase/ttstandardreply_action";
 		Map<String,String> replyDeptMap = new HashMap<String,String>();
 	%> 
-<style type="text/css">
-	input[type="text"] {
-		width: 145px;
-	}	
-	select {
-	 width: 155px;
-	}
-	.multiSelectOptions LABEL {
-    text-align: left;
-</style>
+
 <%
-	actionURL.setParameter("struts_action", strutsActionPath);
+	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", TTStandardReply.class.getName());	
 	long recId = GetterUtil.getLong(request.getParameter("recId"));
 	actionURL.setParameter("CMD", "updateReply");
