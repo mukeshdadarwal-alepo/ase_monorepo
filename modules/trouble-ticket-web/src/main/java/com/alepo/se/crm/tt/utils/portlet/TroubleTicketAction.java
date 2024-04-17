@@ -42,10 +42,10 @@ import javax.xml.bind.DatatypeConverter;
 import org.apache.commons.io.FileUtils;
 
 
-public class TroubleTicektAction extends TroubleTicketUtilsAction
+public class TroubleTicketAction extends TroubleTicketUtilsAction
 {
 
-    protected static final Log logger = LogFactoryUtil.getLog(TroubleTicektAction.class);
+    protected static final Log logger = LogFactoryUtil.getLog(TroubleTicketAction.class);
 
 
     public ActionResponseClass fileUpload(ActionRequest req)
