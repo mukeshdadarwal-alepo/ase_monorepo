@@ -170,59 +170,63 @@
 <div id="show" class="actions">
 	<input class="search-button" type="button" value="<liferay-ui:message key="SHOW_FILTERS"/>" onClick="showSearch();" />
 </div>
-<form id="searchTicketSummary">
-	<legend><liferay-ui:message key="Filters" /></legend>
-	<table class="taglib-search-iterator" id="alepo-searchTroubleTicket">
-		<tr>
-			<alepo-core:td>
-					<tr>
-						<alepo-core:td dependson="assignedTo" id="assignee">
-							<label><liferay-ui:message key="Assigned To"  /></label>
-
-							<select class="search" name="table.TROUBLETICKETS.ASSIGNEDAFFILIATEINDEX" id="assignedTo"style="width:110px" searchCondition="assignedaffiliateindex">
-								<% if(affiliateName != null && !StringUtils.isEmpty(affiliateName)) { %>
-									<option value="" selected="selected"><%=affiliateName%></option>
-								<%}else{%>
-									<option value="" selected="selected">Both</option>
-									<option value="0" >Department</option>
-									<option value="1" >Affiliate</option>
-								<%}%>
-							</select>							
-						</alepo-core:td>
-
-						<alepo-core:td dependson="TICKETTYPE">
-							<label><liferay-ui:message key="TROUBLE_TICKET_TYPE"></liferay-ui:message></label>
-							<select class="search" name="table.TROUBLETICKETS.TROUBLETICKETTYPE" id="ticketType" style="width: 110px;" searchCondition="troubletickettype">
-								<option value="0"selected="selected">Both</option>
-								<%
-									Iterator<Map.Entry<String, String>> itr = ticketTypeMap.entrySet().iterator(); 
-									while (itr.hasNext())
-									{
-										Map.Entry<String, String> e = itr.next();
-										%>
-								<option value="<%=e.getKey()%>"><%=e.getValue()%></option>
-								<%
-									}
-								%>
-							</select>
-						</alepo-core:td>
-					</tr>
-					<tr id="ticketDetails">
-						<td colspan="3">
-							<br/>
+<div class="card">
+	<form id="searchTicketSummary">
+		<h4 class="alepo-card-header generic-text-color"><liferay-ui:message key="Filters" /></h4>
+		<div class="alepo-card-body">
+			<div class="row px-4 taglib-search-iterator" id="alepo-searchTroubleTicket">
+				<div class="col-md-6 pb-2">
+					<alepo-core:div class="row">
+						<div class="col-md-6 pb-2">
+							<alepo-core:div dependson="assignedTo" id="assignee" class="row">
+								<label><liferay-ui:message key="Assigned To"  /></label>
+								<select class="search" name="table.TROUBLETICKETS.ASSIGNEDAFFILIATEINDEX" id="assignedTo" searchCondition="assignedaffiliateindex">
+									<% if(affiliateName != null && !StringUtils.isEmpty(affiliateName)) { %>
+										<option value="" selected="selected"><%=affiliateName%></option>
+									<%}else{%>
+										<option value="" selected="selected">Both</option>
+										<option value="0" >Department</option>
+										<option value="1" >Affiliate</option>
+									<%}%>
+								</select>							
+							</alepo-core:div>
+							<alepo-core:div dependson="TICKETTYPE" class="row">
+								<label><liferay-ui:message key="TROUBLE_TICKET_TYPE"></liferay-ui:message></label>
+								<select class="search" name="table.TROUBLETICKETS.TROUBLETICKETTYPE" id="ticketType" searchCondition="troubletickettype">
+									<option value="0"selected="selected">Both</option>
+									<%
+										Iterator<Map.Entry<String, String>> itr = ticketTypeMap.entrySet().iterator(); 
+										while (itr.hasNext())
+										{
+											Map.Entry<String, String> e = itr.next();
+											%>
+									<option value="<%=e.getKey()%>"><%=e.getValue()%></option>
+									<%
+										}
+									%>
+								</select>
+							</alepo-core:div>
+						</div>
+						<div class="col-md-6 pb-2" id="ticketDetails">
+							<div class="row" colspan="3">
 								<br/>
-								<hr>
-								<br/>
-								<input id="search-button" class="search-button" TYPE="submit" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="doSearch(oTableTickets,'searchTicketSummary');  return false;"/>
-								<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableTickets,'searchTicketSummary');oTableTickets.draw(true);"/>
-								<input class="hide-search" type="button" onclick="hideSearch();" value="<liferay-ui:message key="HIDE_SEARCH"/>">
-							<br>
-						</td>
-					</tr>
-			</alepo-core:td>
-		</tr>
-	</table>
-</form>
+									<br/>
+									<hr>
+									<br/>
+									<input id="search-button" class="search-button" TYPE="submit" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="doSearch(oTableTickets,'searchTicketSummary');  return false;"/>
+									<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableTickets,'searchTicketSummary');oTableTickets.draw(true);"/>
+									<input class="hide-search" type="button" onclick="hideSearch();" value="<liferay-ui:message key="HIDE_SEARCH"/>">
+								<br>
+							</div>
+						</div>
+					</alepo-core:div>
+				</div>
+			</div>
+		</div>
+		<div class="actions alepo-card-footer p-3 mx-2">
+		</div>
+	</form>
+</div>
 
 <fieldset>
 	<legend><liferay-ui:message key="TROUBLE_TICKET_SUMMARY" /></legend>
