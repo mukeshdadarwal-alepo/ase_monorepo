@@ -20,6 +20,7 @@
 
 <alepo-datatable:datatable tableIdentifier="otablenotificationlogs"
 	datatableColumns="
+		checkbox,
 		table.notifications.notificationId,
 		table.notifications.eventName,
 		[d]table.notifications.createdDate,	
@@ -27,8 +28,7 @@
 		table.notifications.responseCode,	
 		table.notifications.responseString,	
 		table.notifications.retryCount,	
-		viewcontents,			
-		checkbox"	
+		viewcontents"	
 	searchColumns="
 		table.notifications.notificationId,
 		table.notifications.eventName,
@@ -37,17 +37,18 @@
 		table.notifications.responseCode"		
 	languageKeyPrefix="SCHEDULER"
 	addUpdateWithPopup="false"
-	sortedColumnIndex="2"
-	aaSorting="[[ 2, 'desc' ]]"	
+	sortedColumnIndex="3"
+	aaSorting="[[ 3, 'desc' ]]"	
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=NotificationObj.class.getName() %>"
 	queryId="notification.logs_list"
-	hidddenColumnsIndex="3,6"
+	hidddenColumnsIndex="4,7"
 	addVisible="false"
-	deleteVisible="false"
+	deleteVisible="true"
+	deleteKeyColumnIndex="1"
 	deleteCMD="deleteNotificationLogs"
 	dataColumnToAddDefaultDateSerach="table.notifications.createdDate">
-	<fnrender columnIndex="4">
+	<fnrender columnIndex="5">
 		if(data == 102){
 			return "Success";
 		}else if(data == 100){
@@ -56,11 +57,11 @@
 			return "Pending";
 		}
 	</fnrender>
-	<fnrender columnIndex="7">
+	<fnrender columnIndex="8">
 		var link =  '<input type="button" value="View Contents" class="btn btn-outline-secondary" onclick="return viewContents(\''+row['notificationId']+'\')"/>';
   	  return link;
     </fnrender>
-    <fnrender columnIndex="1">
+    <fnrender columnIndex="2">
 		return data;
     </fnrender>
 	<searchColumnValues columnName="table.notifications.eventTypeIndex">
