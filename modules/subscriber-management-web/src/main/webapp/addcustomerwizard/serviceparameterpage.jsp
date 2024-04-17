@@ -271,11 +271,9 @@
 												name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>" 
 												id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 												class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
-									</td>
-									<td> 
 										<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button" 
 										onClick="renderURLInv('<%=bundledInventoryParameter %>', '<%=serviceOptionIndex %>', '<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>', '<%=serviceParameter.getInventoryTypeIndex() %>','<%=serviceOptionElementName%>')" 
-										class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+										class="btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
 									</td>
 								</tr>
 							</table>
@@ -296,11 +294,9 @@
 								 			name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 								 			id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 								 			class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'>
-								</td>
-								<td>
 									<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
                                     onclick="openExternalPopup('<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>');"
-                                    class="search-button btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    class="search-button btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
 								</td>
 							</tr></table>
 					<%
@@ -315,11 +311,9 @@
 							 				name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 							 				class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'
 							 				id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"/>
-							 	</td>
-							 	<td>
 									<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
                                     onClick="openCUGLISTPopup('<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>');"
-                                    class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    class="btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
 								</td>
 							</tr>
 						</table>
@@ -343,7 +337,7 @@
 								<td>
 									<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
                                     onClick="showChannels('<%=packageName%>','<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>','<%=result%>');"
-                                    class="btn btn-outline-primary"><i class="fa-solid fa-magnifying-glass"></i></button>
+                                    class="btn btn-outline-primary input-search-icon mt-4"><i class="fa-solid fa-magnifying-glass "></i></button>
 								</td>
 								<% } %>
 							</tr>

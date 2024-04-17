@@ -190,8 +190,7 @@ function activateSubmitButton(){
          <alepo-core:div class="col-md-12 pb-4" id="mbrUserContainer">
             <div class="row" id="parentBlock">
                <b class="pt-2" for="mbrUserIndex"><liferay-ui:message key="PARENT_ACCOUNT" /></b>
-               <input type="hidden" name="mbrUserIndex" id="index" value="<%=""%>">					
-               <input type="text" name="mbrUserName" readonly="readonly" id="name" style="width:60%;margin-left: 15px;" value="<%=""%>">
+               <input type="hidden" name="mbrUserIndex" id="index" value="<%=""%>">
                <%
                   if (request.getAttribute("mbrParentIndex") == null)
                   {
@@ -201,8 +200,7 @@ function activateSubmitButton(){
                   <portlet:param name="mvcPath" value="/360customerview/accountsummary/userpopup.jsp" />
                   <portlet:param name="CMD" value="user_popup" />
                </portlet:renderURL>
-               <button  type="button" name="search" class="btn btn-outline-primary"
-                  onclick="activateSubmitButton(); modalPopup('<liferay-ui:message key="PARENT_USER" />','<%=mbrSearchUrl%>',700,600,'listsPopup');"><i class="fa-solid fa-magnifying-glass"></i></button>
+               <alepo-core:buttonsearch id="name" readOnly="readonly" preJs="activateSubmitButton();" buttonName="search" buttonClass="mt-4 mr-4" iconClass="pt-3 pr-3" name="mbrUserName" popuptitle="PARENT_USER" modalurl="<%=mbrSearchUrl.toString()%>" popupwidth="700" popupheight="600" popupId="listsPopup" />
             </div>
             <div class="row" id="paymentResponsibleBlock" style="display:none">
                <input type="checkbox" id="payRes"/>&nbsp;

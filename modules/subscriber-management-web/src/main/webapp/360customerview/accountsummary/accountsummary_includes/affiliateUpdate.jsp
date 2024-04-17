@@ -34,14 +34,12 @@ function onSuccessExecute(data){
          <alepo-core:div class="col-md-6 pb-2" >
             <alepo-core:div class="row">
             	<label class="pt-2"><liferay-ui:message key="AFFILIATE_ID" /><font color="red">*</font></label>
-				<alepo-core:input type="text" readonly="readonly" id="affiliateName"  name="affiliateName" class="required" style="width:55%;margin-left:10px;" value="<%=affiliateName%>" />
 				<portlet:renderURL var="affiliateByUrl" windowState="pop_up">
 		        <portlet:param name="mvcPath" value="/addcustomerwizard/affiliate_popup.jsp" />
 				<portlet:param name="CMD" value="affiliateIdUpdate_popup" />
 				<portlet:param name="isFromCust360" value="true" />
 				</portlet:renderURL>
-				<button type="button" name="searchActiveAffiliates" class="btn btn-outline-primary"  onclick="javascript:modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>', '${affiliateByUrl}', 700, 600, 'affiliateListPopup');">
-					<i class="fa-solid fa-magnifying-glass"></i></button>
+				<alepo-core:buttonsearch id="affiliateName" class="required" inputValue="<%=affiliateName%>" readOnly="readonly" buttonName="searchActiveAffiliates" buttonClass="mt-4" iconClass="pt-3 pr-3" name="affiliateName" popuptitle="AFFILIATE_ACTIVE_USERS" modalurl='${affiliateByUrl}' popupwidth="700" popupheight="600" popupId="affiliateListPopup" />
             </alepo-core:div>
          </alepo-core:div>
          <alepo-core:div class="col-md-6 pb-2" >
