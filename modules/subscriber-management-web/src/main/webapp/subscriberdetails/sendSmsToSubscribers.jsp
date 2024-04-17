@@ -171,108 +171,110 @@ function populateSearch(){
 }
 
 </script>
-
-<form id="sms_fm<%=formAppend%>" enctype="multipart/form-data"
-	name="sms_fm<%=formAppend%>"
-	action="<%=smsActionUrl%>" method="POST">
-	<alepo-core:div class="taglib-search-iterator">
-		<%
-		    if (!isIndividualSMS)
-		    {
-		%>
-
-		<alepo-core:div class="col-md-12 pb-2">
-			<alepo-core:div class="row px-4"><label><liferay-ui:message key="SEND_TYPE" /> <font
-				color="red">*</font></label></alepo-core:div>
-			<alepo-core:div class="row px-4">
-				<select name="sendtype" style="max-width: 100%;">
-					
-					<option value="mobile">Enter Manually</option>
-					
-					
-					<option value="user">Search Results</option>
-					
-					
-					<option value="file">From CSV File - Mobile No.</option>
-				
-				
-					<option value="csv-sms-userindices">From CSV File - UserIndex</option>
-					
-					
-			</select></alepo-core:div>
-		</alepo-core:div>
-
-
-		<alepo-core:div class="col-md-12 pb-2 filefield" >
-			<alepo-core:div class="row px-4"><label><liferay-ui:message key="UPLOAD" /> <font color="red">*</font></label>
-			</alepo-core:div>
-			<alepo-core:div class="row px-4"><input id="fileupload" type="file"
-				name="smsfile" size="65" maxlength="75" />
-			</alepo-core:div>
-		</alepo-core:div>
-		
-		<alepo-core:div class="col-md-12 pb-2 tofield" >
-			<alepo-core:div class="row px-4"><label><liferay-ui:message key="CUSTOMER_DETAILS_SMS_TO" />
-				<font color="red">*</font></label></alepo-core:div>
-		</alepo-core:div>
-		
-<%-- 		<alepo-core:div class="col-md-12 pb-2 tofield" style="display: <%= isFromCust360 ?'none':'' %>" > --%>
-		<alepo-core:div class="col-md-12 pb-2 tofield">
-			<alepo-core:div class="row px-4"><input type="text" id="tomobile"
-				name="toMobile" size="65" maxlength="10000" />
-			</alepo-core:div>
-		</alepo-core:div>
+<alepo-core:div class="card">
+	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="SMS"/></h4>
+	<form id="sms_fm<%=formAppend%>" enctype="multipart/form-data"
+		name="sms_fm<%=formAppend%>"
+		action="<%=smsActionUrl%>" method="POST">	
+		<alepo-core:div class=" pt-2 taglib-search-iterator">
+			<%
+			    if (!isIndividualSMS)
+			    {
+			%>
 	
-		<%
-		    }
-		    else
-		    {
-		%>
-		<alepo-core:div class="col-md-12 pb-2">
-			<alepo-core:div class="row px-4"><label><liferay-ui:message
-					key="CUSTOMER_DETAILS_SMS_TO_USER" /> <font color="red">*</font></label></alepo-core:div>
-		</alepo-core:div>
-		<alepo-core:div class="col-md-12 pb-2">
-
-			<alepo-core:div class="row px-4"><textarea readOnly="readOnly"
-					rows="2" cols="100"><%=selectUserIds%></textarea> <input
-				type="hidden" value="individualsms"
-				name="sendtype" /></alepo-core:div>
-		</alepo-core:div>
-		<%
-		    }
-		%>
-		<alepo-core:div class="col-md-12 pb-2">
-			<alepo-core:div class="row px-4"><label><liferay-ui:message
-					key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></alepo-core:div>
-		</alepo-core:div>
-		<alepo-core:div class="col-md-12 pb-2">
-			<alepo-core:div class="row px-4"><textarea rows="20" cols="100"
-					name="body" class="required"></textarea>
+			<alepo-core:div class="col-md-12 pb-2">
+				<alepo-core:div class="row px-4"><label><liferay-ui:message key="SEND_TYPE" /> <font
+					color="red">*</font></label></alepo-core:div>
+				<alepo-core:div class="row px-4">
+					<select name="sendtype" style="max-width: 100%;">
+						
+						<option value="mobile">Enter Manually</option>
+						
+						
+						<option value="user">Search Results</option>
+						
+						
+						<option value="file">From CSV File - Mobile No.</option>
+					
+					
+						<option value="csv-sms-userindices">From CSV File - UserIndex</option>
+						
+						
+				</select></alepo-core:div>
+			</alepo-core:div>
+	
+	
+			<alepo-core:div class="col-md-12 pb-2 filefield" >
+				<alepo-core:div class="row px-4"><label><liferay-ui:message key="UPLOAD" /> <font color="red">*</font></label>
+				</alepo-core:div>
+				<alepo-core:div class="row px-4"><input id="fileupload" type="file"
+					name="smsfile" size="65" maxlength="75" />
+				</alepo-core:div>
+			</alepo-core:div>
+			
+			<alepo-core:div class="col-md-12 pb-2 tofield" >
+				<alepo-core:div class="row px-4"><label><liferay-ui:message key="CUSTOMER_DETAILS_SMS_TO" />
+					<font color="red">*</font></label></alepo-core:div>
+			</alepo-core:div>
+			
+	<%-- 		<alepo-core:div class="col-md-12 pb-2 tofield" style="display: <%= isFromCust360 ?'none':'' %>" > --%>
+			<alepo-core:div class="col-md-12 pb-2 tofield">
+				<alepo-core:div class="row px-4"><input type="text" id="tomobile"
+					name="toMobile" size="65" maxlength="10000" />
+				</alepo-core:div>
+			</alepo-core:div>
+		
+			<%
+			    }
+			    else
+			    {
+			%>
+			<alepo-core:div class="col-md-12 pb-2">
+				<alepo-core:div class="row px-4"><label><liferay-ui:message
+						key="CUSTOMER_DETAILS_SMS_TO_USER" /> <font color="red">*</font></label></alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="col-md-12 pb-2">
+	
+				<alepo-core:div class="row px-4"><textarea readOnly="readOnly"
+						rows="2" cols="100"><%=selectUserIds%></textarea> <input
+					type="hidden" value="individualsms"
+					name="sendtype" /></alepo-core:div>
+			</alepo-core:div>
+			<%
+			    }
+			%>
+			<alepo-core:div class="col-md-12 pb-2">
+				<alepo-core:div class="row px-4"><label><liferay-ui:message
+						key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></alepo-core:div>
+			</alepo-core:div>
+			<alepo-core:div class="col-md-12 pb-2">
+				<alepo-core:div class="row px-4"><textarea rows="20" cols="100"
+						name="body" class="required"></textarea>
+				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
-	</alepo-core:div>
-	
-	<div class="actions alepo-card-footer p-3 mx-2">
-		<%
-   		 if (!isIndividualSMS)
-	    {
-		%> 
-		<input type="SUBMIT" class="sms-button save-button" value="<liferay-ui:message key="SEND"/>" onclick="populateSearch('searchCustomerDetails')" />
-		<input id="reset-button" type="reset"  value="<liferay-ui:message key="RESET"/>" onclick="resetForm('sms_fm<%=formAppend%>');"> <%
-     	}else{	%>
-		 <input type="SUBMIT" class="sms-button save-button" value="<liferay-ui:message key="SEND"/>" /> 
 		
-		 <%
-     	}
- 		%>
-	 </div>
-	<input type="hidden" name="searchColumns" value="" />
-	<input type="hidden" name="searchValues" value="" />
-	<input type="hidden" name="searchConditions"value="" />
-	<input type="hidden" name="sColumns" value="table.UserDetails.userIndex,table.UserDetails.mobile" /> 
-	<input	type="hidden" name="queryId" value="customer.query" /> 
-	<input type="hidden" name="sleepTime" value="4000" /> 
-	<input	type="hidden" name="userIndexes" value="<%=userIndexes%>" />
-	<input	type="hidden" name="confirmed" value="false" />
-</form>
+		<div class="actions alepo-card-footer p-3 mx-2">
+			<%
+	   		 if (!isIndividualSMS)
+		    {
+			%> 
+			<input type="SUBMIT" class="sms-button save-button" value="<liferay-ui:message key="SEND"/>" onclick="populateSearch('searchCustomerDetails')" />
+			<input id="reset-button" type="reset"  value="<liferay-ui:message key="RESET"/>" onclick="resetForm('sms_fm<%=formAppend%>');"> <%
+	     	}else{	%>
+			 <input type="SUBMIT" class="sms-button save-button" value="<liferay-ui:message key="SEND"/>" /> 
+			
+			 <%
+	     	}
+	 		%>
+		 </div>
+		<input type="hidden" name="searchColumns" value="" />
+		<input type="hidden" name="searchValues" value="" />
+		<input type="hidden" name="searchConditions"value="" />
+		<input type="hidden" name="sColumns" value="table.UserDetails.userIndex,table.UserDetails.mobile" /> 
+		<input	type="hidden" name="queryId" value="customer.query" /> 
+		<input type="hidden" name="sleepTime" value="4000" /> 
+		<input	type="hidden" name="userIndexes" value="<%=userIndexes%>" />
+		<input	type="hidden" name="confirmed" value="false" />
+	</form>
+</alepo-core:div>
