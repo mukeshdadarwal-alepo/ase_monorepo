@@ -72,7 +72,7 @@
 		table.billingPolicies.cycleDate,
 		table.billingPolicies.isBillInAdvance,
 		table.billingPolicies.isPrepaid,
-		clone"
+		Action"
 	searchColumns="
 		table.billingPolicies.billingPolicyName,
 		table.billingPolicies.isBillInAdvance,
@@ -151,6 +151,6 @@
 		}
 	</fnrender>
 	<fnrender columnIndex="9">
-	  return '<a  href="javascript: ;;" onclick=cloneRecord("'+row['billingPolicyIndex']+'") >Clone</a>';
+	  return '<a href="javascript:;" onclick=\'cloneRecord("' + row['billingPolicyIndex'] + '")\'><i class="fa-regular fa-clone"></i></a>';
 	</fnrender>
 </alepo-datatable:datatable>
