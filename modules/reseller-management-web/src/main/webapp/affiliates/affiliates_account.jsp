@@ -390,13 +390,13 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                 </alepo-core:div>
                 <alepo-core:div class="row">
                     <%if(affiliateH == null){%>
-                        <input type="text"  name="parentAffiliateName"  id="parentAffiliateName" class="width80 mr-3" >                        
+                        <input type="text"  name="parentAffiliateName"  id="parentAffiliateName" class="mr-3" >
                     <%}else{ %>
                     <input type="text"  name="parentAffiliateName" id="parentAffiliateName" value="<%=affiliateH.getAffiliateName()%>" >                        
                     <%}%>
-                    <button id="parent-affiliate-assign" type="button" class="btn btn-outline-primary" value="&nbsp;"
+                    <button id="parent-affiliate-assign" type="button" class="btn btn-outline-primary input-search-icon mt-3 mx-4" value="&nbsp;"
                     onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_PARENT_AFFILIATE"/>','<%=parentAffiliateRenderURL%>',700,800);">
-					<i class="fa-solid fa-magnifying-glass"></i></button>
+					<i class="fa-solid fa-magnifying-glass pt-3 pr-3"></i></button>
                 </alepo-core:div>
             </alepo-core:div>
 			<%}else{%>
