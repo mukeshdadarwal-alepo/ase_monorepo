@@ -25,7 +25,8 @@
 	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableCategory"
-	datatableColumns="table.A.TTSUBCATEGORYINDEX,
+	datatableColumns="CHECKBOX,
+		table.A.TTSUBCATEGORYINDEX,
 		table.A.TTSUBCATEGORYNAME,
 		table.B.TTCATEGORYNAME,
 		table.B.TTCATEGORYINDEX,
@@ -33,8 +34,7 @@
 		table.A.TTSUBCATEGORYSEVERITY,
 		table.A.ESTIMATEDHOURSTOCLOSE,
 		table.B.TTCATEGORYDESCRIPTION,
-		table.B.TTType,
-		CHECKBOX"
+		table.B.TTType"
 	queryId="troubleticket.categoryquery"
 	searchColumns="
 		table.B.TTCATEGORYNAME,
@@ -47,21 +47,21 @@
 	addMvcPath=""
 	updateMvcPath=""
 	sAjaxSource="<%=ttCategoryURL.toString() %>"
-	hidddenColumnsIndex="0,3,5,7,8">
+	hidddenColumnsIndex="1,4,6,8,9">
 	<searchColumnCriterias columnName="table.B.TTType">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.B.TTType">
 			  <%=SearchCriteriasHelper.getCriteriaByMap(ticketTypeMap, true) %>			
 	</searchColumnValues>
-	<fnrender columnIndex="1"> 
-		return '<a href="javascript:;;" onclick="updateQueryType('+row[0]+');">'+row[1]+'</a>';
+	<fnrender columnIndex="2"> 
+		return '<a href="javascript:;;" onclick="updateQueryType('+row['TTSUBCATEGORYINDEX']+')">'+row['TTSUBCATEGORYNAME']+'</a>';
 	</fnrender>
-	<fnrender columnIndex="7">
-	  return '<div style= "word-wrap: break-word; width: 100px">'+row[7]+'</div>';
+	<fnrender columnIndex="8">
+	  return '<div style= "word-wrap: break-word; width: 100px">'+row['TTCATEGORYDESCRIPTION']+'</div>';
 	</fnrender>
 	<rowGroupingJS>
 			rowGrouping({
-			iGroupingColumnIndex: 2,
+			iGroupingColumnIndex: 3,
 			bExpandableGrouping:true,
 			sEmptyGroupLabel:'N/A',
 			sGroupLabelPrefix:'<a href="javascript:;;" style="float:right;" onclick="updateCategory(this)" /><liferay-ui:message key="UPDATE" /></a>'+'<a name="delete" href="javascript:;;" style="float:right;width:80px" onclick="deleteCategory(this)" /><liferay-ui:message key="DELETE" /></a>'

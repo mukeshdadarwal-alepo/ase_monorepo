@@ -110,7 +110,7 @@
 
  
 	<fnrender columnIndex="0"> 
-		return "<a href=\"#\" onclick=\"setMasterTicket(\'"+ row[0] +"\');\">" + row[0] + "</a>";
+		return "<a href=\"#\" onclick=\"setMasterTicket(\'"+ row['TROUBLETICKETINDEX'] +"\');\">" + row['TROUBLETICKETINDEX'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>
 <input class="cancel-button" TYPE="button"	value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this)"/>

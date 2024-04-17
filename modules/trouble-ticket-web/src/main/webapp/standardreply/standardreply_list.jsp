@@ -24,14 +24,14 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 		}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableKB"
-	datatableColumns="table.STANDARDREPLY.ttStandardReplyIndex,
+	datatableColumns="checkbox,
+		table.STANDARDREPLY.ttStandardReplyIndex,
 		table.STANDARDREPLY.title,
 		table.STANDARDREPLY.status,
 		table.STANDARDREPLY.visibility,
 		table.STANDARDREPLY.REPLYTEXT,
 		table.DEPARTMENT.NAME,
-		table.STANDARDREPLY.FORAFFILIATES,
-		checkbox"
+		table.STANDARDREPLY.FORAFFILIATES"
 	queryId="TTSTANDARDREPLY.REPLYLISTQUERY"	
 	searchColumns="table.STANDARDREPLY.REPLYTEXT,
 		table.STANDARDREPLY.status,
@@ -47,33 +47,33 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 	sAjaxSource="<%=standardReplyURL.toString() %>"
 	deleteCMD="deleteReply"
 	addVisible="false" 
-	hidddenColumnsIndex="0">
- 	<fnrender columnIndex="1"> 
-		return returnRenderURL(row[0], row[1]);
+	hidddenColumnsIndex="1">
+ 	<fnrender columnIndex="2"> 
+		return returnRenderURL(row['ttStandardReplyIndex'], row['title']);
 	</fnrender>
-	<fnrender columnIndex="2"> 
-		if(row[2] ==1){
+	<fnrender columnIndex="3"> 
+		if(row['status'] ==1){
 			return "Active";
 		}else{
 			return "Inactive";
 		}
 	</fnrender>
-	<fnrender columnIndex="3"> 
-		if(row[3] ==1){
+	<fnrender columnIndex="4"> 
+		if(row['visibility'] ==1){
 			return "Internal comments";
-		}else if(row[3] ==2){
+		}else if(row['visibility'] ==2){
 			return "External comments";
 		}else {
 		return "Both";
 		}
 	</fnrender>
-	<fnrender columnIndex="4"> 
-	   return '<div style="word-wrap: break-word; width: 200px" >'+row[4]+'</div>';
+	<fnrender columnIndex="5"> 
+	   return '<div style="word-wrap: break-word; width: 200px" >'+row['REPLYTEXT']+'</div>';
 	</fnrender>
-	<fnrender columnIndex="5">
-		if((row[5] != null) && (row[5] != ""))
+	<fnrender columnIndex="6">
+		if((row['NAME'] != null) && (row['NAME'] != ""))
 		{
-			return row[5];
+			return row['NAME'];
 		}
 		else
 		{
@@ -81,12 +81,12 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 		}
 		</fnrender>
 		
-		 <fnrender columnIndex="6"> 
-			if(row[6] ==1)
+		 <fnrender columnIndex="7"> 
+			if(row['FORAFFILIATES'] ==1)
 			{
 				return "Yes";
 			}
-			else if(row[6] ==0)
+			else if(row['FORAFFILIATES'] ==0)
 			{
 				return "No";
 			}

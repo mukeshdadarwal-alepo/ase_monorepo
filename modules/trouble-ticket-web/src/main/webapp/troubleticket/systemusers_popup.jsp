@@ -41,6 +41,6 @@ jQuery(document).ready(function() {
 	updateMvcPath="" 
 	hidddenColumnsIndex="0,2" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['USERID'] + "\',\'" + row['SCREENNAME'] +"\');\">" + row['SCREENNAME'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>

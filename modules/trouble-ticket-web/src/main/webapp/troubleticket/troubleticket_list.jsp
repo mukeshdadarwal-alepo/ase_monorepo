@@ -329,8 +329,9 @@
 
 </script>
 
-<alepo-datatable:datatable tableIdentifier="oTroubleTicket"
+        <alepo-datatable:datatable tableIdentifier="oTroubleTicket"
 	datatableColumns="
+		checkbox,
 		table.TROUBLETICKETS.TROUBLETICKETINDEX@orig,
 		,
 		table.TROUBLETICKETS.TROUBLETICKETINDEX,
@@ -353,8 +354,7 @@
 		table.ASSINGEDDEPARTMENT,
 		table.TROUBLETICKETS.CREATEDBY,
 		table.Priority,
-		table.Overdue,
-		checkbox"
+		table.Overdue"
 	searchColumns="table.TROUBLETICKETS.TROUBLETICKETINDEX,
 		table.STATUS.CONFIGKEY=status,   
 		table.PRIORITY.CONFIGKEY,
@@ -377,7 +377,7 @@
 		[hidden]table.TROUBLETICKETS.USERINDEX,
 		table.TROUBLETICKETS.hierarchyType"
 	languageKeyPrefix="TROUBLETICKET"
-	aaSorting="[[ 9, 'desc' ]]"
+	aaSorting="[[ 10, 'desc' ]]"
 	entityClass="<%=TroubleTickets.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
@@ -385,13 +385,13 @@
 	queryId="TROUBLETICKETS_LIST"
 	addVisible="false"
 	sAjaxSource="<%=resourceURL.toString() %>"
-	hidddenColumnsIndex="0,9,10,12,13,14,15,16,17,20" 
+	hidddenColumnsIndex="1,10,11,13,14,15,16,17,18,21" 
 	pushVariables="ADD_NO_SELECT=ADD_NO_SELECT" 
 	dataColumnToAddDefaultDateSerach="table.TROUBLETICKETS.LASTMODIFY"
 	addUpdateWithPopup="false">
  
  
-   <searchFieldHTML columnName="advanceSearch">
+	<searchFieldHTML columnName="advanceSearch">
    		<tr id="showAdvancedSearchOptionsLink" >
    			<td colspan="3">
    				<a href="#" onclick="jQuery('#showAdvancedSearchOptionsLink').css('display', 'none');jQuery('#hideAdvancedSearchOptionsLink').css('display', '');showAdvanceSearch();return false;"><liferay-ui:message key="SHOW_ADVANCED_SEARCH" /></a>

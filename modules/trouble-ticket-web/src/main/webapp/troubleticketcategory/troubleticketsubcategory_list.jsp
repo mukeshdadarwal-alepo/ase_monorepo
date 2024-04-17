@@ -15,12 +15,12 @@
 		}
 	</script>
 <alepo-datatable:datatable tableIdentifier="oTableSubcategory"
-	datatableColumns="table.a.ttsubcategoryIndex,
+	datatableColumns="checkbox,
+					 table.a.ttsubcategoryIndex,
 					 table.a.ttsubcategoryName,
 					 table.a.ttsubcategoryPriority,
 					 table.b.ttcategoryName,
-					 table.a.estimatedHoursToClose,
-					 checkbox"
+					 table.a.estimatedHoursToClose"
 	queryId="troubleticket.subcategoryquery"	
 	searchColumns="
 					table.ttsubcategoryName,
@@ -32,7 +32,7 @@
 	updateMvcPath=""
 	sAjaxSource="<%=ttsubcategoryURL.toString() %>"
 	deleteCMD="deleteSubCategory"
-	hidddenColumnsIndex="0">
+	hidddenColumnsIndex="1">
 	<searchColumnValues columnName="table.ttsubcategoryPriority">
 			 =All,Normal=Normal,Low=Low,High=High,Emergency=Emergency
 	</searchColumnValues>

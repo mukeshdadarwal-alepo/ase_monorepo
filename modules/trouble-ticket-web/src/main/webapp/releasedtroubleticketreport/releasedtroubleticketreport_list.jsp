@@ -24,15 +24,15 @@
 				[d]table.tth.historydate"
 		queryId="releasetroubletickets.list" 
 		entityClass="<%=TroubleTickets.class.getName()%>"
-	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
+		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+		addMvcPath=""
+		updateMvcPath="" 
 		deleteVisible="true" 
 		addVisible="true"
 		languageKeyPrefix="RELEASEDTROUBLETICKET"
 		showUpdateLink="false" 
 		addUpdateWithPopup="false">  
 		<fnrender columnIndex="0"> 
-			return returnRenderURL(row[0]);
+			return returnRenderURL(row['troubleticketindex']);
 		</fnrender>
-</alepo-datatable:datatable> 
+</alepo-datatable:datatable>

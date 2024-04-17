@@ -48,9 +48,9 @@
 	updateMvcPath="" 
 	hidddenColumnsIndex="0,2,3,4" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row[0] + "\',\'" + row[1] +"\');\">" + row[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + row['userId'] + "</a>";
 	</fnrender>
 	<fnrender columnIndex="5">
-	  return  row[2] + " " + row[3];
+	  return  row['firstName'] + " " + row['lastName'];
 	</fnrender>
 </alepo-datatable:datatable>
