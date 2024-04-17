@@ -304,10 +304,10 @@
 					<div class="col-md-4 pt-1 px-0">
 						<label><liferay-ui:message key="BEAN_SHELL_SCRIPT"/></label>
 					</div>
-					<div class="col-md-6 px-0">
+					<div class="col-md-3 pt-1">
 						<input type="hidden" name="<portlet:namespace/>beforesc" />	
 						<div style="display:none;width: 700px; padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>beforescdiv"></div>				
-						<input type="button" class="edit-button" id="<portlet:namespace/>beforesclnk" value="Edit"/>
+						<i class="fa-solid fa-pen-to-square float-right mr-6 mt-1" id="<portlet:namespace/>beforesclnk"></i>
 					</div>
 				</div>
 			</div>
@@ -316,10 +316,10 @@
 					<div class="col-md-4 pt-1 px-0">
 						<label><liferay-ui:message key="AUDIT_SHELL_SCRIPT"/></label>
 					</div>
-					<div class="col-md-6 px-0">
+					<div class="col-md-3 pt-1">
 						<input type="hidden" name="<portlet:namespace/>aftersc" />							
 						<div style="display:none;width: 700px;padding:5px; height: 150px;border:#333 1px solid;margin:5px 0; overflow: auto;" id="<portlet:namespace/>afterscdiv"></div>		
-						<input type="button" class="edit-button" id="<portlet:namespace/>aftersclnk" value="Edit"/>
+						<i class="fa-solid fa-pen-to-square float-right mr-6 mt-1" id="<portlet:namespace/>aftersclnk"></i>
 					</div>
 				</div>
 			</div>
