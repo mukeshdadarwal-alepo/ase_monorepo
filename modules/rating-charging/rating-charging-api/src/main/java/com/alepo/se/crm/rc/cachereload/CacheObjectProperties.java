@@ -3,6 +3,9 @@
  */
 package com.alepo.se.crm.rc.cachereload;
 
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
+
 import java.util.ResourceBundle;
 
 
@@ -11,6 +14,7 @@ public final class CacheObjectProperties
 
     private static ResourceBundle config;
     private static CacheObjectProperties instance;
+    private static final Log logger = LogFactoryUtil.getLog(CacheObjectProperties.class);
 
 
     private CacheObjectProperties()
@@ -22,7 +26,7 @@ public final class CacheObjectProperties
         }
         catch (Exception cex)
         {
-            System.out.println("Failed to load configuration file." + cex);
+            logger.error("Failed to load configuration file." + cex);
         }
     }
 
