@@ -1,7 +1,6 @@
 <%@ include file="../init.jsp"%>
 <%
     String strutsActionPath = "/ase/ttstandardreply_action";
-    actionURL.setParameter("mvcPath", strutsActionPath);
     actionURL.setParameter("generatePrimaryKey", "true");
     actionURL.setParameter("ENTITY", TTStandardReply.class.getName());
     actionURL.setParameter("subEntity", TTReplyDept.class.getName());

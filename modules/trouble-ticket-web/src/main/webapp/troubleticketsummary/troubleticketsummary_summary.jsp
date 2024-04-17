@@ -25,7 +25,7 @@
 
 	String strutsPath = "/ase/troubleticket_action";
 	PortletURL searchURL = new PortletURLImpl(request, "troubleticket_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
-	searchURL.setParameter("mvcPath", strutsPath);
+	searchURL.setParameter("mvcPath", "/troubleticket/view.jsp");
 	searchURL.setParameter("CMD", "view");
 	
 	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);

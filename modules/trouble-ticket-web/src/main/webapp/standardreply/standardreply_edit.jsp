@@ -5,7 +5,6 @@
 	%> 
 
 <%
-	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", TTStandardReply.class.getName());	
 	long recId = GetterUtil.getLong(request.getParameter("recId"));
 	actionURL.setParameter("CMD", "updateReply");

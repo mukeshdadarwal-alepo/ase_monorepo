@@ -8,7 +8,6 @@
 		url.setPortletId('troubleticket_WAR_troubleticket');
 		url.setParameter("CMD","edit");
 		url.setPortletMode("view");
-		//url.setParameter("mvcPath","/ase/troubleticket_action");
 		url.setParameter("recId",dataValue);		
 		url.setParameter("from360","");
 		var edit= "edit";

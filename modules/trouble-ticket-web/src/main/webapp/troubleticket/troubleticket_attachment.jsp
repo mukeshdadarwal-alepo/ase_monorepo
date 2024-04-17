@@ -1,6 +1,5 @@
 <%@ include file="../init.jsp" %>
 <%
-	actionURL.setParameter("mvcPath", "/ase/troubleticket_action");
 	actionURL.setParameter("CMD","fileUpload");	
 	actionURL.setParameter("ENTITY", TicketAttachments.class.getName());
 	actionURL.setParameter("generatePrimaryKey", String.valueOf(true));	

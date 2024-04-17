@@ -17,7 +17,6 @@
 <%
 	String strutsActionPath = "/ase/troubleticketescalationrule_action";
 	
-	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketEscalationRule.class.getName());
 	
 	TroubleTicketEscalationRule troubleTicketEscalationRule = null;
@@ -41,11 +40,9 @@
 	}
 	
 	PortletURL getSubCagegoryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	getSubCagegoryURL.setParameter("mvcPath", strutsActionPath);
 	getSubCagegoryURL.setParameter("CMD", "GetTroubleTicketSubCategory");
 	
 	PortletURL getSubCagegoryDetailURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	getSubCagegoryDetailURL.setParameter("mvcPath", strutsActionPath);
 	getSubCagegoryDetailURL.setParameter("CMD", "GetTroubleTicketSubCategoryDetail");
 	
 	request.setAttribute("recordId", recordId);

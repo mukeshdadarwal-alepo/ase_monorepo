@@ -2,7 +2,7 @@
 	long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticketsubcategory_WAR_troubleticket"); 
 	PortletURL addURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
 	String strutsPath = "/ase/troubleticketsubcategory_action";
-	addURL.setParameter("mvcPath", strutsPath);
+	addURL.setParameter("mvcPath", "/troubleticketcategory/troubleticketsubcategory_form.jsp");
 	addURL.setParameter("CMD", "form");
 	addURL.setParameter("category", GetterUtil.getString(request.getParameter("recId")));
 	addURL.setWindowState(LiferayWindowState.POP_UP);

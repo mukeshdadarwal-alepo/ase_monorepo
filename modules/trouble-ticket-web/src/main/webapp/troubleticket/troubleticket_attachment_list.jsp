@@ -8,23 +8,20 @@
 <%@ include	file="../init.jsp"%>
 <%
     String strutsPath = "/ase/troubleticket_action";
-    actionURL.setParameter("mvcPath", strutsPath);
     actionURL.setParameter("CMD", "deleteAttachment");
 	actionURL.setParameter("ENTITY", TicketAttachments.class.getName());
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
 	String ticketIndex = request.getParameter("recId");
 	
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	downloadURL.setParameter("mvcPath", strutsPath);
 	downloadURL.setParameter("CMD", "downloadFile");
 	
 	ResourceURL queryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	queryURL.setParameter("mvcPath", strutsPath);
 	queryURL.setParameter("queryId", "ticket.attachments");
 	queryURL.setParameter("appFilter", "table.ticketattachments.ticketIndex:" + ParamUtil.getString(request, "recId"));
 	queryURL.setParameter("BLOCK_MODE", "true");
 	
-	renderURL.setParameter("mvcPath", strutsPath);
+	renderURL.setParameter("mvcPath", "/troubleticket/troubleticket_form.jsp");
 	renderURL.setParameter("CMD", "edit");
 	renderURL.setParameter("ENTITY", UserDocuments.class.getName());
 	renderURL.setWindowState(LiferayWindowState.POP_UP);

@@ -6,7 +6,6 @@
 	%>
 
 <%
-	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketSubcategory.class.getName());	
 	actionURL.setParameter("uniqueCheckColumns", "");
 	actionURL.setParameter("primaryCheckColumns", "");

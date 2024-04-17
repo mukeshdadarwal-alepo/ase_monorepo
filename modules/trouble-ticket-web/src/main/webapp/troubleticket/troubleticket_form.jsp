@@ -65,7 +65,6 @@
 	    log("", e);
         actionURL.setParameter("CMD", "addTroubleTicket");
 	}
-    actionURL.setParameter("mvcPath", "/ase/troubleticket_action");
     actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
     //
     TTStandardReply troubleTicketReplyList = null;
@@ -85,25 +84,24 @@
 	    
     PortletURL ticketHierarchyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     ticketHierarchyURL.setWindowState(LiferayWindowState.POP_UP);
-    ticketHierarchyURL.setParameter("mvcPath","/ase/troubleticket_action");
+    ticketHierarchyURL.setParameter("mvcPath","/troubleticket/ticketHierarchy.jsp");
  	ticketHierarchyURL.setParameter("CMD","ticketHierarchy");
 	ticketHierarchyURL.setParameter("troubleTicketIndex","ticketIndex");
     
 	
     PortletURL lockDetailsURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
     lockDetailsURL.setWindowState(LiferayWindowState.POP_UP);
-    lockDetailsURL.setParameter("mvcPath","/ase/troubleticket_action");
  	lockDetailsURL.setParameter("CMD","getLockDetails");
 	lockDetailsURL.setParameter("troubleTicketIndex",recId+"");
 	lockDetailsURL.setParameter("entity",TroubleTickets.class.getName());
 	
-	renderURL.setParameter("mvcPath","/ase/troubleticket_action"); 
+	renderURL.setParameter("mvcPath","/troubleticket/user_popup.jsp"); 
 	renderURL.setParameter("CMD","user");
 	renderURL.setParameter("ENABLE_MBQ_QUERY","false");
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
 	
 	PortletURL renderAffiliateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	renderAffiliateURL.setParameter("mvcPath","/ase/troubleticket_action"); 
+	renderAffiliateURL.setParameter("mvcPath","/troubleticket/affiliates_popup.jsp"); 
 	renderAffiliateURL.setParameter("CMD","affiliates");
 	renderAffiliateURL.setWindowState(LiferayWindowState.POP_UP);
 	
@@ -124,7 +122,7 @@
 		
 	}
 	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	createURL.setParameter("mvcPath","/ase/troubleticket_action");
+	createURL.setParameter("mvcPath","/troubleticket/view.jsp");
 	createURL.setWindowState(WindowState.NORMAL);
 	createURL.setParameter("CMD","view");
     String from360 = "";
@@ -361,7 +359,7 @@
 			long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
 	        PortletURL afPUsersURL = new PortletURLImpl(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
 	        afPUsersURL.setWindowState(WindowState.NORMAL);
-	        afPUsersURL.setParameter("mvcPath", "/ase/affiliates_view");
+	        afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	        afPUsersURL.setParameter("CMD", "form");
 	        
 	        %>
@@ -620,7 +618,7 @@ function clearcheckbox(){
 		if(orgStatus != -1 && orgStatus != curStatus && tCount > 0) {
 		modalPopup('<liferay-ui:message key="UPDATE_TICKET_STATUS"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=troubleTicketPlidVal%>" 
 				portletName="troubleticket_WAR_troubleticket">
-				<liferay-portlet:param name="mvcPath" value="/ase/troubleticket_action" />
+				<liferay-portlet:param name="mvcPath" value="/troubleticket/confirm_child_statusUpdate_popup.jsp" />
 				<liferay-portlet:param name="CMD" value="confirmationpopup" />
 				<liferay-portlet:param name="popupMode" value="true"/>
 				<liferay-portlet:param name="mbrTickets" value="<%=recId.toString()%>"/>
@@ -869,7 +867,7 @@ function clearcheckbox(){
 									<%=getDisabled("masterTicketId")%>>
 								<input id="search-button" type="button" value="&nbsp;"
 									onclick="clearcheckbox(); modalPopup('<liferay-ui:message key="OPEN_TICKETS"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-									<portlet:param name="mvcPath" value="/ase/troubleticket_action" />
+									<portlet:param name="mvcPath" value="/troubleticket/masterTicket_popup.jsp" />
 									<portlet:param name="CMD" value="masterTicket" />
 									<portlet:param name="TroubleTicketIndex" value= "<%=String.valueOf(ticketObj.getTroubleTicketIndex())%>" />
 									</portlet:renderURL>');">
@@ -1181,7 +1179,7 @@ function clearcheckbox(){
 								   <input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="">						
 								   <input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;" <%=getDisabled("affiliates")%>
 									onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-									<portlet:param name="mvcPath" value="/ase/troubleticket_action" />
+									<portlet:param name="mvcPath" value="/troubleticket/affiliates_popup.jsp" />
 									<portlet:param name="CMD" value="affiliates" />
 									<portlet:param name="openfrom" value= "assginedTo" />
 									</portlet:renderURL>');">
@@ -1212,7 +1210,7 @@ function clearcheckbox(){
 								   <input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="<%= ticketObj.getAssignedAffiliateIndex() !=0 ? AffiliatesLocalServiceUtil.getAffiliates(ticketObj.getAssignedAffiliateIndex()).getAffiliateName():""%>">						
 								   <input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;" <%=getDisabled("affiliates")%>
 									onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-									<portlet:param name="mvcPath" value="/ase/troubleticket_action" />
+									<portlet:param name="mvcPath" value="/troubleticket/affiliates_popup.jsp" />
 									<portlet:param name="CMD" value="affiliates" />
 									<portlet:param name="openfrom" value= "assginedTo" />
 									</portlet:renderURL>');">

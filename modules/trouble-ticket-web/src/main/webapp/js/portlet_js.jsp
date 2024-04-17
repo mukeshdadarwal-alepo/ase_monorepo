@@ -9,7 +9,6 @@
 	 	url.setWindowState('exclusive');
 	 	url.setPlid(plid);
 	 	url.setPortletId('troubleticket_WAR_troubleticket');
-	 	url.setParameter("mvcPath","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getGroupMembers");
 	 	url.setParameter("recId", troubleTicketIndex);
 	 	url.setParameter("assignedTo",$('input[name=<portlet:namespace/>assignedTo]:checked').val());
@@ -223,7 +222,6 @@
 	 	url.setPlid(plid);
 	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("recId", troubleTicketIndex);
-	 	url.setParameter("mvcPath","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getSubcategory");
 	 	if(categoryIndex){
 	 		url.setParameter("category",categoryIndex);
@@ -286,7 +284,6 @@
 	 	url.setPlid(plid);
 	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("recId", troubleTicketIndex);
-	 	url.setParameter("mvcPath","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getTTCategoryList");
 	 	url.setParameter("TTType",ttType);
 	 	$.ajax({
@@ -319,7 +316,6 @@
 	 	url.setPlid(plid);
 	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("recId", troubleTicketIndex);
-	 	url.setParameter("mvcPath","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getTTCategoryListForBothCustomerAndAffiliate");
 	 	url.setParameter("TTType",ttType);
 	 	$.ajax({
@@ -347,7 +343,6 @@
 	 	url.setPlid(plid);
 	 	url.setPortletId('troubleticket_WAR_troubleticket');
 	 	url.setParameter("recId", troubleTicketIndex);
-	 	url.setParameter("mvcPath","/ase/troubleticket_action");
 	 	url.setParameter("CMD","getSubcategory");
 	 	url.setParameter("category",$('[name=<portlet:namespace/>ttCategoryIndex]').val());
 	    $.ajax({
@@ -381,7 +376,6 @@
 	 	userDetailsURL.setWindowState('exclusive');
 	 	userDetailsURL.setPlid(plid);
 	 	userDetailsURL.setPortletId('troubleticket_WAR_troubleticket');
-	 	userDetailsURL.setParameter("mvcPath","/ase/troubleticket_action");
 	 	userDetailsURL.setParameter("CMD","getUserTemplate");
 	 	if (userIndex != '0'){
 	 		userDetailsURL.setParameter("userIndex",userIndex);

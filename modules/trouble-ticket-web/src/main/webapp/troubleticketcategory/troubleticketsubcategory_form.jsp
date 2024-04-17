@@ -4,7 +4,6 @@
 %>
 
 <%
-	actionURL.setParameter("mvcPath", strutsActionPath);
 	actionURL.setParameter("ENTITY", TroubleTicketSubcategory.class.getName());	
 	actionURL.setParameter("generatePrimaryKey", "true");
 	actionURL.setParameter("CMD", "createSubcategory");

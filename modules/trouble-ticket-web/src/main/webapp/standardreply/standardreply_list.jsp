@@ -4,7 +4,7 @@ standardReplyURL.setParameter("BLOCK_MODE", "true");
 long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket");
 PortletURL addReplay = new PortletURLImpl(request, "ttstandardreply_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
 String strutsPath = "/ase/ttstandardreply_action";
-addReplay.setParameter("mvcPath", strutsPath);
+addReplay.setParameter("mvcPath", "/standardreply/standardreply_form.jsp");
 addReplay.setParameter("CMD", "form");
 addReplay.setWindowState(LiferayWindowState.POP_UP);
 %>	

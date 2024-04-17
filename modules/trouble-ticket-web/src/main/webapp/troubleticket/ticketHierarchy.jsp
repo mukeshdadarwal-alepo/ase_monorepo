@@ -6,18 +6,16 @@
   String strutsPath = "/ase/troubleticket_action";
  	PortletURL viewUserURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	viewUserURL.setWindowState(LiferayWindowState.NORMAL);
-	viewUserURL.setParameter("mvcPath", strutsPath);
+	viewUserURL.setParameter("mvcPath", "/troubleticket/troubleticket_form.jsp");
 	viewUserURL.setParameter("CMD", "edit");
 	PortletURL getTicketHierarchy = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	getTicketHierarchy.setWindowState(LiferayWindowState.POP_UP);
-	getTicketHierarchy.setParameter("mvcPath", strutsPath);
 	getTicketHierarchy.setParameter("CMD", "getTicketHierarchy");
 	String ticketIndex = request.getParameter("troubleTicketIndex");
 	TicketHierarchy ticketHierarchy = TicketHierarchyLocalServiceUtil.getTicketHierarchy(Long.valueOf(ticketIndex));
 	int level = ticketHierarchy.getLevel();
 	PortletURL loadChildTickets = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	loadChildTickets.setWindowState(LiferayWindowState.POP_UP);
-	loadChildTickets.setParameter("mvcPath", strutsPath);
 	loadChildTickets.setParameter("CMD", "loadChildTickets");
 %>
 <head>

@@ -54,7 +54,7 @@
 	
 	PortletURL bulkmodifyURL = new PortletURLImpl(request, pNameADD, plidValADD, PortletRequest.RENDER_PHASE);
 	bulkmodifyURL.setWindowState(WindowState.NORMAL);
-	bulkmodifyURL.setParameter("mvcPath", "/ase/troubleticket_action");
+	bulkmodifyURL.setParameter("mvcPath", "/troubleticket/bulkmodifyticket.jsp");
 	bulkmodifyURL.setParameter("CMD", "bulkmodify");
 	
 	
@@ -427,7 +427,7 @@
 		<input class="search "  name="table.ASSIGNEDUSER.SCREENNAME" searchcondition="assigneduser"  type="text"  readOnly="true" />						
 		<input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;"
 				 onclick="modalPopup('<liferay-ui:message key="SELECT_ASSIGNTO"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-				 <portlet:param name="mvcPath" value="/ase/troubleticket_action" />
+				 <portlet:param name="mvcPath" value="/troubleticket/systemusers_popup.jsp" />
 				 <portlet:param name="CMD" value="systemusers" />
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">
@@ -437,7 +437,7 @@
         <input class="search "  name="table.ASSGINEDAFFILIATES.AFFILIATENAME" type="text"  readOnly="true" searchcondition="assignedaffiliateindex">						
 			<input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;"
 				 onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-				 <portlet:param name="mvcPath" value="/ase/troubleticket_action" />
+				 <portlet:param name="mvcPath" value="/troubleticket/affiliates_popup.jsp" />
 				 <portlet:param name="CMD" value="affiliates" />
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">	
@@ -460,7 +460,7 @@
 		<input type="text"	class="search " name="table.AFFILIATES.AFFILIATENAME" searchcondition="affiliateName" style="display:none">						
 		<input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;"
 				 onclick="modalPopup('<liferay-ui:message key="SELECT_RAISED_FOR"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-				 <portlet:param name="mvcPath" value="/ase/troubleticket_action" />
+				 <portlet:param name="mvcPath" value="/troubleticket/raisedfor_popup.jsp" />
 				 <portlet:param name="CMD" value="raisedfor" />
 				 <portlet:param name="openfrom" value= "serachFilter" />
 				</portlet:renderURL>');">
