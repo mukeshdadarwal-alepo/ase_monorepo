@@ -125,15 +125,11 @@ function onSuccessExecute(data)	{
 
 <a href="javascript: ;;" style="float:right;" onclick=getBackUrl(); ><liferay-ui:message key="BACK" /></a>
 
-<script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 <script>
     jQuery(document).ready(function(){
-  		$('#tab-1').attr( "href", "<%=serviceOptionFormURL%>" );
- 		$('#tab-3').attr( "href", "<%=overrideviewURL%>" );
- 		$('#tab-2').attr( "href","<%=planIncludeFormURL%>" );
- 		$('#tab-4').attr( "href", "<%=feeAndChargesURL%>"  );
-		$('#tab-5').attr("href", "<%=contractSpecificChargesURL%>");
- 		loadTabs("alepo-tabs");
+		jQuery( "#alepo-tabs" ).tabs({
+			
+		});
 	});
 </script>
 
@@ -141,11 +137,11 @@ function onSuccessExecute(data)	{
 <div class="customtabs">
 	<div id="alepo-tabs">
 		<ul>
-			<li><a id='tab-1' ><alepo-core:message key='GENERAL'/></a></li>
-			<li><a id='tab-4'  ><alepo-core:message key='FEES_AND_CHARGES'/></a></li>
-			<li><a id='tab-5'><alepo-core:message key='CONTRACT_SPECIFIC_CHARGES'/></a></li>
-			<li ><a id='tab-3'  ><alepo-core:message key='OPTION_PARAMETERS'/></a></li>
-			<li ><a id='tab-2'  ><alepo-core:message key='AVAILABLE_WITH_PLAN'/></a></li>
+			<li><a id='tab-1' href="<%=serviceOptionFormURL%>" ><alepo-core:message key='GENERAL'/></a></li>
+			<li><a id='tab-4' href="<%=feeAndChargesURL%>" ><alepo-core:message key='FEES_AND_CHARGES'/></a></li>
+			<li><a id='tab-5' href="<%=contractSpecificChargesURL%>"><alepo-core:message key='CONTRACT_SPECIFIC_CHARGES'/></a></li>
+			<li ><a id='tab-3' href="<%=overrideviewURL%>" ><alepo-core:message key='OPTION_PARAMETERS'/></a></li>
+			<li ><a id='tab-2' href="<%=planIncludeFormURL%>" ><alepo-core:message key='AVAILABLE_WITH_PLAN'/></a></li>
 		</ul>
 	</div>
 </div>
