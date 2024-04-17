@@ -333,7 +333,7 @@ public class SwitchProductFacade
         SubscriberLocalServiceUtil.updateSubscriber(subscriber);
         // Setting new plan index for reading in billing
         SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-        subscriberDetail.setNewPlanIndex((int)destPlan.getPlanIndex());
+        subscriberDetail.setNewPlanIndex((int) destPlan.getPlanIndex());
         logger_.debug("subscriberDetail updated " + subscriberDetail);
         SubscriberDetailLocalServiceUtil.updateSubscriberDetail(subscriberDetail);
     }
@@ -390,6 +390,10 @@ public class SwitchProductFacade
                     ServicesTransactionsLocalServiceUtil.updateServicesTransactions(servicesTransactions);
                     // Re-allocating banks with
                     ServiceBankFacade.getInstance().allocatedServiceBank(servicesTransactions, serviceOptions);
+                }
+                else if (servicesTransactions.fetchServiceOption().isPerpetual())
+                {
+                    ServicesTransactionsLocalServiceUtil.updateServicesTransactions(servicesTransactions);
                 }
                 logger_.debug("ServicesTransactions updated after carried forward : " + servicesTransactions);
             }
