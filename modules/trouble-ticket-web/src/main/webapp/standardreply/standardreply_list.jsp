@@ -47,7 +47,8 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 	sAjaxSource="<%=standardReplyURL.toString() %>"
 	deleteCMD="deleteReply"
 	addVisible="false" 
-	hidddenColumnsIndex="1">
+	hidddenColumnsIndex="1"
+	deleteKeyColumnIndex="1">
  	<fnrender columnIndex="2"> 
 		return returnRenderURL(row['ttStandardReplyIndex'], row['title']);
 	</fnrender>

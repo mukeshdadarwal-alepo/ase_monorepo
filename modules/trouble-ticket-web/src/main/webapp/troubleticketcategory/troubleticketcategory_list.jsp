@@ -47,7 +47,8 @@
 	addMvcPath=""
 	updateMvcPath=""
 	sAjaxSource="<%=ttCategoryURL.toString() %>"
-	hidddenColumnsIndex="1,4,6,8,9">
+	hidddenColumnsIndex="1,4,6,8,9"
+	deleteKeyColumnIndex="1">
 	<searchColumnCriterias columnName="table.B.TTType">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.B.TTType">

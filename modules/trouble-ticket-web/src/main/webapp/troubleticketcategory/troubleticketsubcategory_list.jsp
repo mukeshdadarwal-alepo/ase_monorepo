@@ -32,7 +32,8 @@
 	updateMvcPath=""
 	sAjaxSource="<%=ttsubcategoryURL.toString() %>"
 	deleteCMD="deleteSubCategory"
-	hidddenColumnsIndex="1">
+	hidddenColumnsIndex="1"
+	deleteKeyColumnIndex="1">
 	<searchColumnValues columnName="table.ttsubcategoryPriority">
 			 =All,Normal=Normal,Low=Low,High=High,Emergency=Emergency
 	</searchColumnValues>

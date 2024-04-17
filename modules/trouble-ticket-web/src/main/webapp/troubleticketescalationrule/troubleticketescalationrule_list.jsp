@@ -35,7 +35,10 @@ updateMvcPath=""
 hidddenColumnsIndex="1,7,8"
 deleteCMD="deleteTroubleTicketEscalationRule"
 addVisible="true" 
-deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
+deleteVisible="true"
+showUpdateLink="true"
+addUpdateWithPopup="false"
+deleteKeyColumnIndex="1">
 
 <fnrender columnIndex="3">
 	if(row['ttCategoryName'] === '')

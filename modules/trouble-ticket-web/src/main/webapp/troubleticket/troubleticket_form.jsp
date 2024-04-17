@@ -794,7 +794,6 @@ function clearcheckbox(){
         </div>
     </form>
 </div>
-``````html
 <div class="card">
 	<div class="alepo-card-body">
 		<input type=checkbox id="showHierarchy" value=1/>
