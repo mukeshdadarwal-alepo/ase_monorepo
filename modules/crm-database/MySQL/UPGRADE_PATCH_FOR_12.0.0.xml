@@ -1163,53 +1163,23 @@
 		<comment>CRMUP-1245 : Deleted Subscriber's 360 Tabs - Updated the bank instances history list query</comment>
 		<sql>
 			<![CDATA[
-				UPDATE sqlquery 
-				SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM BankInstancesHistory BankInstancesHistory LEFT JOIN BankTypes BankTypes ON BankInstancesHistory.BankTypeIndex = BankTypes.BankTypeIndex WHERE WHERE_CLAUSE', 
-				DESCRIPTION = 'query to retrieve the bank allowance history for a deleted subscriber' 
-				WHERE QueryId = 'bankinstanceshistory.list';
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM BankInstancesHistory BankInstancesHistory LEFT JOIN BankTypes BankTypes ON BankInstancesHistory.BankTypeIndex = BankTypes.BankTypeIndex WHERE WHERE_CLAUSE', DESCRIPTION = 'query to retrieve the bank allowance history for a deleted subscriber' WHERE QueryId = 'bankinstanceshistory.list';
 				
-				UPDATE customerviewhistorytabs 
-				SET PORTLETID = 'customerviewhistory_WAR_deletedhistory', 
-    			CMD = '/360customerviewhistory/accountsummaryhistory/accountsummaryhistory.jsp&CMD=accountsummary' 
-				WHERE (TABNAME = 'ACCOUNT');
-				UPDATE customerviewhistorytabs 
-				SET PORTLETID = 'customerviewhistory_WAR_deletedhistory', 
-    			CMD = '/360customerviewhistory/contactinfohistory/contactinfohistory.jsp&CMD=edit' 
-				WHERE (TABNAME = 'CONTACTINFO');
-				UPDATE customerviewhistorytabs 
-				SET PORTLETID = 'customerviewhistory_WAR_deletedhistory', 
-    			CMD = '/360customerviewhistory/customFieldsHistory.jsp&CMD=customfields' 
-				WHERE (TABNAME = 'CUSTOMFIELDS');
-				UPDATE customerviewhistorytabs 
-				SET PORTLETID = 'accounthistory_WAR_administrator', 
-    			CMD = '/account_history/account_history_view.jsp&CMD=view' 
-				WHERE (TABNAME = 'HISTORY');
+				UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory', CMD = '/360customerviewhistory/accountsummaryhistory/accountsummaryhistory.jsp&CMD=accountsummary' WHERE (TABNAME = 'ACCOUNT');
+				UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory', CMD = '/360customerviewhistory/contactinfohistory/contactinfohistory.jsp&CMD=edit' WHERE (TABNAME = 'CONTACTINFO');
+				UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory', CMD = '/360customerviewhistory/customFieldsHistory.jsp&CMD=customfields' WHERE (TABNAME = 'CUSTOMFIELDS');
+				UPDATE customerviewhistorytabs SET PORTLETID = 'accounthistory_WAR_administrator', CMD = '/account_history/account_history_view.jsp&CMD=view' WHERE (TABNAME = 'HISTORY');
 			]]>
 		</sql>
 		<rollback>
 			<sql>
 				<![CDATA[
-					UPDATE sqlquery 
-					SET SQLQUERY = 'SELECT SELECT_CLAUSE from bankinstanceshistory bi,banktypes bt where bi.banktypeindex = bt.banktypeindex and WHERE_CLAUSE', 
-					DESCRIPTION = 'This query is used to fetch all the bank instances for a deleted user on customer 360 page.Referred On UI :Utilities >> View Archived Records >>Deleted Users >> select any User >> Bank And Balance' 
-					WHERE QueryId = 'bankinstanceshistory.list';
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from bankinstanceshistory bi,banktypes bt where bi.banktypeindex = bt.banktypeindex and WHERE_CLAUSE', DESCRIPTION = 'This query is used to fetch all the bank instances for a deleted user on customer 360 page.Referred On UI :Utilities >> View Archived Records >>Deleted Users >> select any User >> Bank And Balance' WHERE QueryId = 'bankinstanceshistory.list';
 					
-					UPDATE customerviewhistorytabs 
-					SET PORTLETID = 'customerviewhistory_WAR_deletedhistory5231', 
-					CMD = 'accountsummary' 
-					WHERE (TABNAME = 'ACCOUNT');
-					UPDATE customerviewhistorytabs 
-					SET PORTLETID = 'customerviewhistory_WAR_deletedhistory5231', 
-					CMD = 'edit' 
-					WHERE (TABNAME = 'CONTACTINFO');
-					UPDATE customerviewhistorytabs 
-					SET PORTLETID = 'customerviewhistory_WAR_deletedhistory5231', 
-					CMD = 'customfields' 
-					WHERE (TABNAME = 'CUSTOMFIELDS');
-					UPDATE customerviewhistorytabs 
-					SET PORTLETID = 'accounthistory_WAR_administrator5231', 
-					CMD = 'view' 
-					WHERE (TABNAME = 'HISTORY');
+					UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory5231', CMD = 'accountsummary' WHERE (TABNAME = 'ACCOUNT');
+					UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory5231', CMD = 'edit' WHERE (TABNAME = 'CONTACTINFO');
+					UPDATE customerviewhistorytabs SET PORTLETID = 'customerviewhistory_WAR_deletedhistory5231', CMD = 'customfields' WHERE (TABNAME = 'CUSTOMFIELDS');
+					UPDATE customerviewhistorytabs SET PORTLETID = 'accounthistory_WAR_administrator5231', CMD = 'view' WHERE (TABNAME = 'HISTORY');
 				]]>
 			</sql>
 		</rollback>
