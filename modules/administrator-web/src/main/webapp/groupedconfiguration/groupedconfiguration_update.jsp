@@ -13,6 +13,7 @@
 <script>
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
+	$('.lexicon-icon-question-circle-full').addClass('mt-2 ml-1');
 });
 function onSuccessExecute(data){
 	parent.oTableSystemConfiguration.draw(false);
@@ -62,7 +63,7 @@ function onSuccessExecute(data){
 						<%} else{ %>
 						<input type="text" name="configValue" value="<%=systemConfiguration.getConfigValue() %>" style="width:90%;float: left">
 						<%} if(!StringUtils.isEmpty(systemConfiguration.getDescription())){%>
-						<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription()) %>" />
+							<liferay-ui:icon-help message="<%=StringEscapeUtils.escapeJavaScript(systemConfiguration.getDescription()) %>" />
 						<%} %>
 			</div>
 		</div>
