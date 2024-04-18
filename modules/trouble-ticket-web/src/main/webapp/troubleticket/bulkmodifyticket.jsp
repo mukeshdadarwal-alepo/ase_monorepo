@@ -35,16 +35,13 @@
 	List<String> disallowedStatusArray = Arrays.asList(disallowedStatus.split(","));
 	long troubleTicketPlidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
 	actionURL.setParameter("CMD", "bulkModifyTickets");
-	actionURL.setParameter("struts_action", "/ase/troubleticket_action");
     actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
-	PortletURL lockDetailsURL = renderResponse.createActionURL();
-    lockDetailsURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-    lockDetailsURL.setParameter("struts_action","/ase/troubleticket_action");
+	PortletURL lockDetailsURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+    lockDetailsURL.setWindowState(LiferayWindowState.POP_UP);
  	lockDetailsURL.setParameter("CMD","getLockDetails");
 	lockDetailsURL.setParameter("troubleTicketIndex",1+"");
 	lockDetailsURL.setParameter("entity",TroubleTickets.class.getName());
-	PortletURL createURL = renderResponse.createRenderURL();
-	createURL.setParameter("struts_action","/ase/troubleticket_action");
+	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	createURL.setWindowState(WindowState.NORMAL);
 	createURL.setParameter("CMD","view");
 	String selectedTab = "EXTERNAL_NOTES";
@@ -214,7 +211,7 @@
 				long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
 		        PortletURL pUsersURL = new PortletURLImpl(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
 		        pUsersURL.setWindowState(WindowState.NORMAL);
-		        pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+		        pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
 		        pUsersURL.setParameter("CMD", "view");
 		        String currentTime = String.valueOf(System.currentTimeMillis()); %>
 		        url = '<%=pUsersURL%>' +
@@ -234,7 +231,7 @@
 			long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
 	        PortletURL afPUsersURL = new PortletURLImpl(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
 	        afPUsersURL.setWindowState(WindowState.NORMAL);
-	        afPUsersURL.setParameter("struts_action", "/ase/affiliates_view");
+	        afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	        afPUsersURL.setParameter("CMD", "form");
 	        %>
 	        url = "<%=afPUsersURL%>&recId="+affiliateIndex+"&affiliateName="+affiliateName;
@@ -250,9 +247,9 @@
 		var curStatus = $('[name=<portlet:namespace/>status]').val(); 
 		<%if(!StringUtils.isEmpty(mbrTickets.toString())) {%>
 			if(curStatus != '') {
-				popup('Update Ticket Status','<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=troubleTicketPlidVal%>" 
+				modalPopup('<liferay-ui:message key="UPDATE_TICKET_STATUS"/>', '<liferay-portlet:renderURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=troubleTicketPlidVal%>" 
 						portletName="troubleticket_WAR_troubleticket">
-						<liferay-portlet:param name="struts_action" value="/ase/troubleticket_action" />
+						<liferay-portlet:param name="mvcPath" value="/troubleticket/confirm_child_statusUpdate_popup.jsp" />
 						<liferay-portlet:param name="CMD" value="confirmationpopup" />
 						<liferay-portlet:param name="popupMode" value="true"/>
 						<liferay-portlet:param name="mbrTickets" value="<%=mbrTickets.toString()%>"/>
@@ -366,8 +363,8 @@
 											value="" class="<%=getRequiredClass("masterTicketId")%>"
 											<%=getDisabled("masterTicketId")%>>
 											<input id="search-button" type="button" value="&nbsp;"
-											onclick="modalPopup('Open Tickets','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-											<portlet:param name="struts_action" value="/ase/troubleticket_action" />
+											onclick="modalPopup('<liferay-ui:message key="OPEN_TICKETS"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+											<portlet:param name="mvcPath" value="/troubleticket/masterTicket_popup.jsp" />
 											<portlet:param name="CMD" value="masterTicket" />
 											</portlet:renderURL>');">
 										</td>										
@@ -469,8 +466,8 @@
 										<td width="37%">
 											<input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="">						
 											<input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;" <%=getDisabled("affiliates")%>
-											onclick="modalPopup('Select Affiliate','<portlet:renderURL	windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>">
-											<portlet:param name="struts_action" value="/ase/troubleticket_action" />
+											onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
+											<portlet:param name="mvcPath" value="/troubleticket/affiliates_popup.jsp" />
 											<portlet:param name="CMD" value="affiliates" />
 											<portlet:param name="openfrom" value= "assginedTo" />
 											</portlet:renderURL>');">

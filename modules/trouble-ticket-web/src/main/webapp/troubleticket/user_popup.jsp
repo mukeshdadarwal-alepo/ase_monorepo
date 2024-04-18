@@ -42,12 +42,15 @@
 	queryId="<%=queryId%>"
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="USERS"
-	entityClass="<%=Affiliates.class.getName()%>" 
+	entityClass="<%=Affiliates.class.getName()%>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath="" 
 	hidddenColumnsIndex="0,2,3,4" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ oObj.aData[0] + "\',\'" + oObj.aData[1] +"\');\">" + oObj.aData[1] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + row['userId'] + "</a>";
 	</fnrender>
 	<fnrender columnIndex="5">
-	  return  oObj.aData[2] + " " + oObj.aData[3];
+	  return  row['firstName'] + " " + row['lastName'];
 	</fnrender>
 </alepo-datatable:datatable>

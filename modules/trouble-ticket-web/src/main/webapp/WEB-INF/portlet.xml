@@ -2,7 +2,7 @@
     <portlet>
         <portlet-name>troubleticket</portlet-name>
         <display-name>Trouble Ticket</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.tt.utils.portlet.TroubleTicketAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -41,7 +41,7 @@
     <portlet>
         <portlet-name>ttstandardreply</portlet-name>
         <display-name>Trouble Ticket Standard reply</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.tt.utils.portlet.StandardReplyAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -119,7 +119,7 @@
     <portlet>
         <portlet-name>troubleticketcategory</portlet-name>
         <display-name>Trouble Ticket Category</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.tt.utils.portlet.TicketCategoryAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
@@ -158,7 +158,7 @@
     <portlet>
         <portlet-name>troubleticketsubcategory</portlet-name>
         <display-name>Trouble Ticket Subcategory</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.tt.utils.portlet.TicketSubcategoryAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>

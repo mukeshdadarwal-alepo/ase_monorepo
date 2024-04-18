@@ -4,28 +4,29 @@
 	PortletURL addQyeryTypeURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
 	PortletURL editQyeryTypeURL = new PortletURLImpl(request, "troubleticketsubcategory_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
 	String strutsPath = "/ase/troubleticketsubcategory_action";
-	addQyeryTypeURL.setParameter("struts_action", strutsPath);
+	addQyeryTypeURL.setParameter("mvcPath", "/troubleticketcategory/troubleticketsubcategory_form.jsp");
 	addQyeryTypeURL.setParameter("CMD", "form");
 	addQyeryTypeURL.setWindowState(LiferayWindowState.POP_UP);
-	editQyeryTypeURL.setParameter("struts_action", strutsPath);
+	editQyeryTypeURL.setParameter("mvcPath", "/troubleticketcategory/troubleticketsubcategory_edit.jsp");
 	editQyeryTypeURL.setParameter("CMD", "edit");
 	editQyeryTypeURL.setWindowState(LiferayWindowState.POP_UP);
 	String strutsActionPath1 = "/ase/troubleticketcategory_action";
-	renderURL.setParameter("struts_action", strutsActionPath1);
+	renderURL.setParameter("mvcPath", "/troubleticketcategory/troubleticketcategory_form.jsp");
 	renderURL.setParameter("ENTITY", TroubleTicketCategory.class.getName());	
 	renderURL.setParameter("CMD", "form");
 	renderURL.setWindowState(LiferayWindowState.POP_UP);
-	ResourceURL ttCategoryURL = renderResponse.createResourceURL();
+	ResourceURL ttCategoryURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
     ttCategoryURL.setParameter("BLOCK_MODE", "true");
     Map<String, String> ticketTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTType");
 %>
 <script type="text/javascript">
 	function onSuccessExecute(data){
-		oTableCategory.fnDraw(false);
+		oTableCategory.draw(false);
 	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableCategory"
-	datatableColumns="table.A.TTSUBCATEGORYINDEX,
+	datatableColumns="CHECKBOX,
+		table.A.TTSUBCATEGORYINDEX,
 		table.A.TTSUBCATEGORYNAME,
 		table.B.TTCATEGORYNAME,
 		table.B.TTCATEGORYINDEX,
@@ -33,8 +34,7 @@
 		table.A.TTSUBCATEGORYSEVERITY,
 		table.A.ESTIMATEDHOURSTOCLOSE,
 		table.B.TTCATEGORYDESCRIPTION,
-		table.B.TTType,
-		CHECKBOX"
+		table.B.TTType"
 	queryId="troubleticket.categoryquery"
 	searchColumns="
 		table.B.TTCATEGORYNAME,
@@ -43,43 +43,47 @@
 		table.B.TTType"
 	languageKeyPrefix="TROUBLETICKETSCATEGORY"
 	entityClass="<%=TroubleTicketSubcategory.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	addMvcPath=""
+	updateMvcPath=""
 	sAjaxSource="<%=ttCategoryURL.toString() %>"
-	hidddenColumnsIndex="0,3,5,7,8">
+	hidddenColumnsIndex="1,4,6,8,9"
+	deleteKeyColumnIndex="1">
 	<searchColumnCriterias columnName="table.B.TTType">
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.B.TTType">
 			  <%=SearchCriteriasHelper.getCriteriaByMap(ticketTypeMap, true) %>			
 	</searchColumnValues>
-	<fnrender columnIndex="1"> 
-		return '<a href="javascript:;;" onclick="updateQueryType('+oObj.aData[0]+');">'+oObj.aData[1]+'</a>';
+	<fnrender columnIndex="2"> 
+		return '<a href="javascript:;;" onclick="updateQueryType('+row['TTSUBCATEGORYINDEX']+')">'+row['TTSUBCATEGORYNAME']+'</a>';
 	</fnrender>
-	<fnrender columnIndex="7">
-	  return '<div style= "word-wrap: break-word; width: 100px">'+oObj.aData[7]+'</div>';
+	<fnrender columnIndex="8">
+	  return '<div style= "word-wrap: break-word; width: 100px">'+row['TTCATEGORYDESCRIPTION']+'</div>';
 	</fnrender>
 	<rowGroupingJS>
 			rowGrouping({
-			iGroupingColumnIndex: 2,
+			iGroupingColumnIndex: 3,
 			bExpandableGrouping:true,
 			sEmptyGroupLabel:'N/A',
 			sGroupLabelPrefix:'<a href="javascript:;;" style="float:right;" onclick="updateCategory(this)" /><liferay-ui:message key="UPDATE" /></a>'+'<a name="delete" href="javascript:;;" style="float:right;width:80px" onclick="deleteCategory(this)" /><liferay-ui:message key="DELETE" /></a>'
 		});
 	</rowGroupingJS>
 	<actionHTML> 
-		<input id="add-querytype-button"  class="add-button" type="Button" value="<liferay-ui:message key="ADD_SUBCATEGORY"/>" onClick="popup('Add Subcategory','<%=addQyeryTypeURL.toString()%>');" />
+		<input id="add-querytype-button"  class="add-button" type="Button" value="<liferay-ui:message key="ADD_SUBCATEGORY"/>" onClick="modalPopup('<liferay-ui:message key="ADD_SUBCATEGORY"/>', '<%=addQyeryTypeURL.toString()%>');" />
 	</actionHTML>
 </alepo-datatable:datatable>
 <script language="javaScript">
 	function updateCategory(elem)
 	{
 		var categoryName = $(elem).parent().text().replace('<liferay-ui:message key="UPDATE" /><liferay-ui:message key="DELETE" />',"");
-		popup('Edit category','<%=renderURL.toString()%>&ttCategoryName='+categoryName);
-		oTableCategory.fnDraw();
+		modalPopup('Edit category','<%=renderURL.toString()%>&ttCategoryName='+categoryName);
+		oTableCategory.draw();
 		return false;
 	}
 	function updateQueryType(id)
 	{
-		popup('Edit Sub Category','<%=editQyeryTypeURL%>&recId='+id);
-		oTableCategory.fnDraw();
+		modalPopup('Edit Sub Category','<%=editQyeryTypeURL%>&recId='+id);
+		oTableCategory.draw();
 		return false;
 	}
 	function deleteCategory(elem)
@@ -88,7 +92,7 @@
 			return false;
 		}else{
 			var categoryName = $(elem).parent().text().replace('<liferay-ui:message key="UPDATE" /><liferay-ui:message key="DELETE" />',"");
-			var previousrequest=$.post('<liferay-portlet:actionURL  windowState="<%= LiferayWindowState.EXCLUSIVE.toString() %>" plid="<%=plidVal2 %>" 	portletName="troubleticketcategory_WAR_troubleticket"><liferay-portlet:param name="struts_action" value="/ase/troubleticketcategory_action" /><liferay-portlet:param name="CMD" value="delete"/>
+			var previousrequest=$.post('<liferay-portlet:actionURL  windowState="<%= LiferayWindowState.POP_UP.toString() %>" plid="<%=plidVal2 %>" 	portletName="troubleticketcategory_WAR_troubleticket"><liferay-portlet:param /><liferay-portlet:param name="CMD" value="delete"/>
 					</liferay-portlet:actionURL >&deleteCategory='+categoryName+'',function(data){
 						var json = JSON.parse(data);
 						JSON.stringify(json);
@@ -110,9 +114,9 @@
 						}
 			});
 		}
-		oTableCategory.fnDraw();
+		oTableCategory.draw();
 	}
 	$().ready(function(){
-		oTableCategory.fnDraw();
+		oTableCategory.draw();
 	});
 </script>
