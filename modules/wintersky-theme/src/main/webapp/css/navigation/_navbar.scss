@@ -27,7 +27,7 @@
 /**  Css for Navbar  */
 #navbar-wrapper .navbar-dark .navbar-nav .nav-link {
     color: var(--nav-text-color) !important;
-    margin: 10px 16px 10px 16px !important;
+    margin: 8px 10px 8px 10px !important;
 }
 
 #navbar-wrapper .dropdown > .dropdown-menu {
@@ -41,8 +41,8 @@
 	background-color: var(--nav-selected-bgcolor) !important;
 }
 #navbar-wrapper .nav-item .dropdown-item{
-    padding-top: 15px !important;
-    padding-bottom: 15px !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
 }
 
 #navbar-wrapper .navbar-nav > li.nav-item:hover {
