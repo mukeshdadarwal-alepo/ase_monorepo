@@ -22,7 +22,7 @@
 	    
 	}
 %>
-<div class="container-fluid">
+<div class="container-fluid px-0">
 	<div class="px-0" id="treecontents">
 		<div class="addButton col-md-12">	
 			<div style="display:none">							
