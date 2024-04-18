@@ -43,6 +43,7 @@ public class InputButtonSearchHandler extends AlepoBodyTagSupport implements Dyn
     private String popupId;
     private String readOnly;
     private String inputValue;
+    private String name;
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
     /** The _logger. */
@@ -81,6 +82,10 @@ public class InputButtonSearchHandler extends AlepoBodyTagSupport implements Dyn
             String popupTitleValue = LanguageUtil.get(request.getLocale(), popuptitle);
             JspWriter out = pageContext.getOut();
             StringBuilder attributes = new StringBuilder();
+            if (name == null)
+            {
+                name = "";
+            }
             if (inputValue == null)
             {
                 inputValue = "";
@@ -132,7 +137,11 @@ public class InputButtonSearchHandler extends AlepoBodyTagSupport implements Dyn
             String fixedAttr = rolebasedAccess.getDisplay(dependson) + " " + rolebasedAccess.getDisabled(dependson);
             for (Entry<String, Object> tagAttribute : tagAttributes.entrySet())
             {
-                if (tagAttribute.getKey().equals("id"))
+                if (tagAttribute.getKey().equals("name"))
+                {
+                    setName((String) tagAttribute.getValue());
+                }
+                else if (tagAttribute.getKey().equals("id"))
                 {
                     setId((String) tagAttribute.getValue());
                 }
@@ -143,19 +152,21 @@ public class InputButtonSearchHandler extends AlepoBodyTagSupport implements Dyn
             }
             if (isReadOnly)
             {
-                out.println("<input id=" + getElementIdentifier() + " type='text' class='form-control' readonly='readonly' name='" + dependson + "'"
-                        + attributes.toString() + " " + fixedAttr + " value='" + inputValue + "'/><button id='" + buttonId + "' name='" + buttonName
-                        + "' type='button' onclick=\"javascript:" + preJs + " modalPopup('" + popupTitleValue + "','" + modalurl + "','" + popupwidth
-                        + "','" + popupheight + "', '" + popupId + "');" + postJs + "\" class='btn btn-outline-primary input-search-icon "
-                        + buttonClass + "'><i class='fa-solid fa-magnifying-glass " + iconClass + "'></i></button>");
+                out.println("<input id=" + getElementIdentifier() + " type='text' class='form-control' readonly='readonly' name='"
+                        + getNameSpace(pageContext.getRequest()) + name + "'" + dependson + attributes.toString() + " " + fixedAttr + " value='"
+                        + inputValue + "'/><button id='" + buttonId + "' name='" + buttonName + "' type='button' onclick=\"javascript:" + preJs
+                        + " modalPopup('" + popupTitleValue + "','" + modalurl + "','" + popupwidth + "','" + popupheight + "', '" + popupId + "');"
+                        + postJs + "\" class='btn btn-outline-primary input-search-icon " + buttonClass + "'><i class='fa-solid fa-magnifying-glass "
+                        + iconClass + "'></i></button>");
             }
             else
             {
-                out.println("<input id=" + getElementIdentifier() + " type='text' class='form-control' name='" + dependson + "'"
-                        + attributes.toString() + " " + fixedAttr + " value='" + inputValue + "'/><button id='" + buttonId + "' name='" + buttonName
-                        + "' type='button' onclick=\"javascript:" + preJs + " modalPopup('" + popupTitleValue + "','" + modalurl + "','" + popupwidth
-                        + "','" + popupheight + "', '" + popupId + "');" + postJs + "\" class='btn btn-outline-primary input-search-icon "
-                        + buttonClass + "'><i class='fa-solid fa-magnifying-glass " + iconClass + "'></i></button>");
+                out.println("<input id=" + getElementIdentifier() + " type='text' class='form-control' name='"
+                        + getNameSpace(pageContext.getRequest()) + name + "'" + dependson + attributes.toString() + " " + fixedAttr + " value='"
+                        + inputValue + "'/><button id='" + buttonId + "' name='" + buttonName + "' type='button' onclick=\"javascript:" + preJs
+                        + " modalPopup('" + popupTitleValue + "','" + modalurl + "','" + popupwidth + "','" + popupheight + "', '" + popupId + "');"
+                        + postJs + "\" class='btn btn-outline-primary input-search-icon " + buttonClass + "'><i class='fa-solid fa-magnifying-glass "
+                        + iconClass + "'></i></button>");
             }
         }
         catch (Exception e)
@@ -362,6 +373,18 @@ public class InputButtonSearchHandler extends AlepoBodyTagSupport implements Dyn
     public void setButtonClass(String buttonClass)
     {
         this.buttonClass = buttonClass;
+    }
+
+
+    public String getName()
+    {
+        return name;
+    }
+
+
+    public void setName(String name)
+    {
+        this.name = name;
     }
 
 
