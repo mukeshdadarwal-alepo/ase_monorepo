@@ -147,7 +147,7 @@
 		        $('input.datepicker').datepicker('destroy').datepicker();
                 $('#ui-datepicker-div').remove();
                 $('.datepicker').datepicker(event,ui);
-                $('.lexicon-icon-shortcut').addClass('float-right mt-1');
+                $('.lexicon-icon-shortcut').hide();               
 			}
 		});
 		var tabs = $("#alepo-tabs").tabs(); 
