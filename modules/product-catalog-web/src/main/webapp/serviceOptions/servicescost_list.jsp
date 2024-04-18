@@ -324,7 +324,7 @@
     </fnrender>	
 	
 	<fnrender columnIndex="20"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['serviceOptionIndex']+'") >Clone</a>';
+   	  return '<a href="javascript:;" onclick=\'returnCloneURL("' + row['serviceOptionIndex'] + '")\'><i class="fa-regular fa-clone"></i></a>';
     </fnrender>	
 	
 </alepo-datatable:datatable>		
