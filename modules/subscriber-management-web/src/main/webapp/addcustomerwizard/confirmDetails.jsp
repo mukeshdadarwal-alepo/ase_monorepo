@@ -9,8 +9,8 @@
             <alepo-core:div class="container-fluid">
                 <alepo-core:div class="row">
                     <alepo-core:div class="col-md-6 content-tab">
-                        <alepo-core:div  class="card addcustomercard">
-                            <div class="alepo-card-header generic-text-color">
+                        <alepo-core:div  class="card  addcustomercard">
+                            <div class="alepo-card-header rose-gradient-background generic-text-color">
                                 <label><alepo-core:message key="CUSTOMER_INFORMATION" /></label>
                             </div>
                             <div class="alepo-card-body">
@@ -141,7 +141,7 @@
                             </div>
                         </alepo-core:div>
                         <alepo-core:div  class="card addcustomercard">
-                            <div class="alepo-card-header generic-text-color">
+                            <div class="alepo-card-header rose-gradient-background generic-text-color">
                                 <label><alepo-core:message key="ACCOUNT_INFORMATION" /></label>
                             </div>
                             <div class="alepo-card-body">
@@ -238,7 +238,7 @@
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 content-tab">
                         <alepo-core:div  class="card addcustomercard">
-                            <div class="alepo-card-header generic-text-color">
+                            <div class="alepo-card-header rose-gradient-background generic-text-color">
                                 <label><alepo-core:message key="SUBSCRIPTION_INFORMATION" /></label>
                             </div>
                             <div class="alepo-card-body">

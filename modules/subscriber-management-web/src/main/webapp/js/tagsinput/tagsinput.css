@@ -48,6 +48,7 @@
 	box-sizing: border-box;
 	display: -webkit-box;
 	display: flex;
+	width: 92%;
 	flex-wrap: wrap;
 	font-size: inherit;
 	border-radius: 5px
@@ -66,14 +67,14 @@
 	margin: .5em .2em;
 	padding: .5em;
 	color: #fff;
-	background-color: #1e87f0;
+	background-color: var(--color-400);
 	border-radius: 5px
 }
 
 .simple-tags ul li a {
 	margin: .5em .2em;
 	text-decoration: none;
-	color: inherit;
+	color: var(--color-900) !important;
 	cursor: pointer;
 }
 

@@ -49,7 +49,7 @@ function showConfirm() {
     $('.option').html($('[name=' + nameSpaceExtract + 'option]').val());
     $('.Parameter').html($('[name=' + nameSpaceExtract + 'Parameter]').val());
 
-    if ($('[name=' + nameSpaceExtract + 'enableSelfCare]').val() == 'true') {
+    if ($('[name=enableSelfCare]').val() == 'true') {
         $('.enableSelfCare').html('<i class="fa-regular fa-circle-check"></i>');
     } else {
         $('.enableSelfCare').html('<i class="fa-regular fa-circle-xmark"></i>');
@@ -103,7 +103,7 @@ function showConfirm() {
     var productName = productNameElement.value;
     $('.productName').html(productName);
 
-    var customFieldsHtml = '<alepo-core:div class="col-md-6 content-tab"><alepo-core:div  class="card addcustomercard"><div class="alepo-card-header generic-text-color card-header card-header-padding bg-white border-bottom card-border-color"><label>Additional Details</label></div><div class="alepo-card-body card-body card-border-color">';
+    var customFieldsHtml = '<alepo-core:div class="col-md-6 content-tab"><alepo-core:div  class="card addcustomercard"><div class="alepo-card-header rose-gradient-background generic-text-color card-header card-header-padding bg-white border-bottom card-border-color"><label>Additional Details</label></div><div class="alepo-card-body card-body card-border-color">';
     $("[name^='CUSTOMINFO']","#step-4").each(function () {
         if ($.trim($(this).val()) != "") {
             console.log("$(this).val() : " + $(this).val());
@@ -120,10 +120,10 @@ function showConfirm() {
    	var totalDepositFees = 0.0;
    	var decimalPlaces = document.getElementById("decimalPlaces").value;
     var serviceHtml='<style>.subscriptioninfo td {border: 1px solid #CCC;} .note ul li, .note ol ul li {list-style: disc;}</style>'+
-    							'<br><div class="alptablewrapper"><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
+    							'<div class=""><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
     							'<caption><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
-                                '<tr><th><label style="text-align: center;">Sr.No</label></th><th><label style="text-align: center;">Service</label></th><th><label style="text-align: center;">Service Option</label></th><th style="width:12%;"><label style="text-align: center;">Period<br>Fees ('+currency+')</label></th><th style="width:12%;"><label style="text-align: center;">Setup<br>Fees ('+currency+')'+
-                                '</label></th><th style="width:12%;"><label style="text-align: center;">Deposit<br>Fees ('+currency+')</label></th></tr>';
+                                '<tr class="bg-400"><th><label style="text-align: center;" class="color-white">Sr.No</label></th><th><label style="text-align: center;" class="color-white">Service</label></th><th><label style="text-align: center;" class="color-white" >Service Option</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Period<br>Fees ('+currency+')</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Setup<br>Fees ('+currency+')'+
+                                '</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Deposit<br>Fees ('+currency+')</label></th></tr>';
 
                 var counter = 1;
                 $('#service-renderer [type=radio]').each(function(){
@@ -158,27 +158,17 @@ function showConfirm() {
     			totalDepositFees = currencyFormater(totalDepositFees,decimalPlaces);
     			serviceHtml+='<tr><td></td><td style="text-align: center"><label style="text-align:center;">Total</label></td><td></td><td style="text-align: center" id="totalPeriodFee">'+totalPeriodFees+'</td>'+
     			'<td style="text-align: center" id="totalSetupFee">'+totalSetupFees+'</td><td style="text-align: center" id="totalDepositFee">'+totalDepositFees+'</td></tr></table></div>';
-    			serviceHtml += '<br><div class="row">';
-                serviceHtml += '<div class="col-md-12 note mt-1" style=" background:#dddddd;">';
-                serviceHtml += '<label style="text-align: left">Note :</label>';
-                serviceHtml += '<ul>';
-                serviceHtml += '<li>Displayed payable amount is exclusive of discounts, taxes and proration.</li>';
-                serviceHtml += '<li>One time charges will be invoiced only for the first period.</li>';
-                serviceHtml += '</ul>';
-                serviceHtml += '</div>';
-
-                serviceHtml += '<div class="col-md-12 mt-1" style=" background:#dddddd;">';
-                serviceHtml += '<div style="width:75%;text-align:right;"><label>Monthly Recurring charges (' + currency + ') :</label></div>';
-                serviceHtml += '<div style="text-align:center;" id="monthlyRecurringCharges">' + totalPeriodFees + '</div>';
-                serviceHtml += '<div style="width:75%;text-align:right;"><label>One Time Charges (' + currency + ') :</label></div>';
-                serviceHtml += '<div style="text-align:center;" id="totalOneTimeCharges">' + currencyFormater(parseFloat(totalSetupFees) + parseFloat(totalDepositFees), decimalPlaces) + '</div>';
-                serviceHtml += '<hr>';
-                serviceHtml += '<div style="width:75%;text-align:right;"><label>Total Payable (' + currency + ') :</label></div>';
-                serviceHtml += '<div style="text-align:center;" id="totalPayableCharges">' + currencyFormater(parseFloat(totalPeriodFees) + parseFloat(totalSetupFees) + parseFloat(totalDepositFees), decimalPlaces) + '</div>';
-                serviceHtml += '</div>';
-
-                serviceHtml += '</div><br>';
-
+    			serviceHtml+='<br><div class="my-1 py-1">'+
+                             '<br><label style="text-align: left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Note :</label>'+
+                             '<ul><li>Displayed payable amount is exclusive of discounts, taxes and proration.</li>'+
+                             '<li>One time charges will be invoiced only for first period.</li></ul> </div>'+
+                             '<div class="col my-2">'+
+                             '<br><table style="width:100%;"><tr><td style="width:75%;text-align:right;">Monthly Recurring charges ('+currency+') :</td><td style="text-align:center;" id="monthlyRecurringCharges">'+totalPeriodFees+'</td></tr>'+
+                             '<tr><td style="text-align:right;">One Time Charges ('+currency+') :</td><td style="text-align:center;" id="totalOneTimeCharges">'+currencyFormater(parseFloat(totalSetupFees)+parseFloat(totalDepositFees),decimalPlaces)+'</td></tr>'+
+                             '<tr><td colspan="2"><hr></td></tr>'+
+                             '<tr><td style="text-align:right;"><label>Total Payable ('+currency+') :</label></td><td style="text-align:center;" id="totalPayableCharges"><label>'+currencyFormater(parseFloat(totalPeriodFees)+parseFloat(totalSetupFees)+parseFloat(totalDepositFees),decimalPlaces)+'</label></td></tr>'+
+                             '</table>'+
+                             '</div>';
     			$("#serviceview").html(serviceHtml);
     setTimeout(function () {
         $('#smartwizard').smartWizard("fixHeight");

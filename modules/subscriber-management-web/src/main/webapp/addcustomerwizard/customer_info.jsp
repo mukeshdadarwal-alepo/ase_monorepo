@@ -169,7 +169,7 @@
 </alepo-core:div>
 	  <div class="taglib-search-iterator row px-4 pb-2" >
 	<alepo-core:div class="col-md-6 pb-2">
-		<fieldset><legend><h2><alepo-core:message key="CONTACT_INFORMATION" /></h2></legend>
+		<fieldset><legend><h4><alepo-core:message key="CONTACT_INFORMATION" /></h4></legend>
 				<div class="taglib-search-iterator row px-4">
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row" >
@@ -266,7 +266,7 @@
 		</fieldset>
 </alepo-core:div>
 <alepo-core:div class="col-md-6 pb-2">						
-		<fieldset><legend><h2><alepo-core:message key="PERSONAL_INFORMATION"/></h2></legend>
+		<fieldset><legend><h4><alepo-core:message key="PERSONAL_INFORMATION"/></h4></legend>
 						<div class="taglib-search-iterator row px-4">
 							<alepo-core:div class="col-md-6 pb-2">
 								<alepo-core:div class="row">
@@ -288,7 +288,7 @@
 							</alepo-core:div>
 						</div>	
 					</fieldset>	
-					<fieldset><legend><h2><alepo-core:message key="OTHER_INFORMATION" /></h2></legend>	
+					<fieldset><legend><h4><alepo-core:message key="OTHER_INFORMATION" /></h4></legend>
 						<div class="taglib-search-iterator row px-4" style="display: flex; padding-left: 58px;">
 							<alepo-core:div class="col-md-6 pb-2">
 								<alepo-core:div class="row"><label for="language"><liferay-ui:message key="LANGUAGE" /></label></alepo-core:div>

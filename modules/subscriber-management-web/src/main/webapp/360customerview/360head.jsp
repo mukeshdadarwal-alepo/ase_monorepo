@@ -37,7 +37,7 @@ request.setAttribute("dir", dir);
 
 
 <div class="container-fluid px-0">
-    <div class="card p-4">
+    <div class="card p-2">
         <div class="row">
             <div class="col-6" id="header_profile_pic" dependson="profile_pic">
                 <div class="row">

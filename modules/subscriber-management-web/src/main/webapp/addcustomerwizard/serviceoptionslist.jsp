@@ -140,14 +140,12 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
 <style>
 .mandatory{
     font-weight:bold;
-    background:#bcd1f4;
-    border:#999 1px solid; 
 }
 .serviceTable{
     margin: -5px 0px 0px 0px;
 }
 </style>
-<div class="portal-add-content alptablewrapper" id="service-renderer">
+<div class="portal-add-content alpservicetablewrapper" id="service-renderer">
 <liferay-ui:panel-container id="panel-manage-container">
 <table class="table table-bordered">
         <thead class="">
@@ -235,14 +233,6 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
 					 			<input type="hidden" id="Actual_SetupFee_<%=serviceOptionConf.getServiceOptionIndex()%>" value="<%=serviceOptionConf.getSetupFees()%>">
                                 <td width='10%'><%=serviceOptionConf.getServiceOptionCurrency()%>   <alepo-core:span currencyFormat="true" id='<%="DepositFee_"+serviceOptionConf.getServiceOptionIndex()%>' ><%=serviceOptionConf.getServiceOptionDeposit()%></alepo-core:span></td>
 								<input type="hidden" id="Actual_DepositFee_<%=serviceOptionConf.getServiceOptionIndex()%>" value="<%=serviceOptionConf.getServiceOptionDeposit()%>">
-                                <td width="5%">
-                                    <%if(serviceOptionConf.getAvailableCount() >1){%>
-                                        <!-- 
-                                        <input  type='button' name='<%=serviceOptionElementName%>' value="Add"  class="add-button"
-                                                onclick="return addOptionInstance('<%=serviceOptionElementName%>','<%=serviceOptionConf.getServiceOptionIndex()%>','<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getAvailableCount() %>');"  style='display:none'/>
-                                                 -->
-                                    <%} %>
-                                </td>
                             </tr>
                             <tr >
                                 <td width="5%">&nbsp;</td>
@@ -255,21 +245,20 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                 <%if((sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") || isSupervisorRoleAssigned) { 
                                     if(serviceOptionConf.getSetupFees()>0 && "1".equals(serviceOptionConf.getSetupFeeInstalmentPeriod())){ %>
                                         <input type="text" placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionConf.getServiceOptionName()%>_SetupFeeWaiverAmount" 
-                                            name="<%=serviceOptionConf.getServiceOptionName()%>_SetupFeeWaiverAmount" class="SetupFeeWaiverAmount number form-control" style="width: 80px;" />
+                                            name="<%=serviceOptionConf.getServiceOptionName()%>_SetupFeeWaiverAmount" class="SetupFeeWaiverAmount number form-control" />
                                     <%}
                                 }%>
                                 </td>
-                                <td width="10%">
+                                <td width="15%">
                                     <%if((sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") || isSupervisorRoleAssigned) { 
                                     if(serviceOptionConf.getServiceOptionDeposit()>0){ %>
                                     <input type="text" placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" 
-                                            id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount" style="width: 80px"
+                                            id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount"
                                             name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount" class="waiverDepositAmount number form-control" size="12px" />
                                     <input type="hidden" class="actualDepositAmount" value="<%=serviceOptionConf.getServiceOptionDeposit()%>">
                                         <%}
                                     }%>
                                 </td>   
-                                <td width="5%">&nbsp;</td>
                             </tr>
                         </tbody>    
                                           
