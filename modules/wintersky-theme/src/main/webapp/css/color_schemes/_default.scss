@@ -454,7 +454,7 @@ body {
 }
 
 #alepo-tabs .ui-tabs-nav .ui-tabs-tab .ui-tabs-anchor {
-    padding: 10px 10px !important;
+    padding: 10px 20px !important;
 }
 
 // Tabs related code ends here //
@@ -717,15 +717,9 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
     width: 92%;
 }
 
-.aleposewrapper .crudform textarea {
-	padding-top: 5px;
-    padding-bottom: 5px;
-    height: 65px;
-}
- 
-.aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="number"], .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select ,
-.notificationwrapper .crudform input[type="text"] ,  .notificationwrapper .crudform input[type="number"], .notificationwrapper .crudform input[type="password"] , .notificationwrapper .crudform select{
-    height: 34px;
+.aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select ,
+.notificationwrapper .crudform input[type="text"] , .notificationwrapper .crudform input[type="password"] , .notificationwrapper .crudform select{
+	height: 34px;
     min-height: 34px;
 }
 
@@ -1247,7 +1241,7 @@ input.dateTime  {
     cursor: pointer;
   }
 
-.layout-content{ 
+.layout-content{
 	background-color: var(--alepo-background) !important;
 }
 
@@ -1265,7 +1259,7 @@ input.dateTime  {
 .customer360card > .alepo-card-header {
     display: flex !important;
     justify-content: space-between !important;
-    padding: 10px 20px 10px 20px !important; 
+    padding: 10px 20px 10px 20px !important;
 }
 .customer360card .alepo-card-body .row{
     padding: 5px 0px !important;
@@ -1294,7 +1288,7 @@ input.dateTime  {
 	outline: 0;
 }
 
-.alptablewrapper table tr th , .alptablewrapper table tr th label {
+.alptablewrapper table tr th {
     background-color: var(--alepo-btn-primary-background-color) !important;
     overflow-x: auto;
     color: var(--alepo-btn-primary-color) !important;
@@ -1363,6 +1357,7 @@ input.dateTime  {
 
 .aleposewrapper #alepo-liferay-tabs{
     border-width: 1px !important;
+    border-style:none ;
     background-color: var(--alepo-background-white)  !important;
 }
 
@@ -1423,7 +1418,7 @@ input.dateTime  {
 .aleposewrapper .customer-search-select{
     min-width: 9em !important;
 }
-.aleposewrapper .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item), 
+.aleposewrapper .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item),
 .notificationwrapper .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item)
     {
     color: var(--alepo-btn-primary-color) !important;
@@ -1461,7 +1456,7 @@ input.dateTime  {
 }
 .dropdown-menu{
     max-height: 1000px;
-
+}
 label {
     font-size: 0.8rem !important;
     font-weight: 500 !important;
@@ -1498,7 +1493,7 @@ table.dataTable tbody th, table.dataTable tbody td {
 .rose-gradient-background {
     background: linear-gradient(to right, var(--color-500), var(--color-200));
 
-    h4 {
+    h4 ,label {
         color: var(--alepo-text-white) !important;
     }
 
@@ -1553,4 +1548,57 @@ input.search.input-icon{
 .aleposewrapper .btn, .notificationwrapper .btn {
     height: 32px !important;
     padding: 0px 10px 0px 10px !important;
+}
+.panel.panel-secondary.lfr-panel{
+    background-color: var(--color-100);
+}
+
+.panel-heading.toggler-header.toggler-header-expanded, .panel-heading.toggler-header.toggler-header-collapsed{
+    padding: 0.5rem 1.5rem 0.5rem 1.5rem;
+}
+
+.bg-50{
+background: var(--color-50);
+}
+.bg-100{
+background: var(--color-100);
+}
+.bg-200{
+background: var(--color-200);
+}
+.bg-300{
+background: var(--color-300);
+}
+.bg-400{
+background: var(--color-400);
+}
+.bg-500{
+background: var(--color-500);
+}
+.bg-600{
+background: var(--color-600);
+}
+.bg-700{
+background: var(--color-700);
+}
+.bg-800{
+background: var(--color-800);
+}
+.bg-900{
+background: var(--color-900);
+}
+
+label.color-white{
+    color: var(--alepo-text-white);
+}
+
+.alpservicetablewrapper table tr th {
+    background-color: var(--color-400) !important;
+    overflow-x: auto;
+    color: var(--alepo-btn-primary-color) !important;
+}
+
+.panel-toggle .title-text{
+    color: var(--generic-text-color) !important;
+    font-weight : 600;
 }
