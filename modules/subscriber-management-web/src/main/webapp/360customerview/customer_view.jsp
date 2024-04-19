@@ -66,7 +66,7 @@
 			<alepo-core:div id="alepo-tabs">
 				<ul>	
 					<%
-					List<CustomerViewTab> tabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabs(0, CustomerViewTabLocalServiceUtil.getCustomerViewTabsCount());
+					List<CustomerViewTab> tabs = CustomerViewTabLocalServiceUtil.getCustomerViewTabs(0, 20);
 					Map<String,Integer> tabsMap = new HashMap<String,Integer>();
 					int tabindex=0;
 					for(CustomerViewTab tab :tabs){

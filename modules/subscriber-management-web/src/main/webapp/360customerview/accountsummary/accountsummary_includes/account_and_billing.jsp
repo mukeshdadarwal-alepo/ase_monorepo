@@ -5,7 +5,9 @@
 <%@page import="java.text.DateFormat"%>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState"%>
-<%@page import="com.liferay.petra.string.StringPool"%>	
+<%@page import="com.liferay.petra.string.StringPool"%>
+<%@page import="com.alepo.se.crm.billing.model.Payments"%>
+<%@page import="com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil"%>	
 <%
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
@@ -167,7 +169,7 @@
     viewTransferredInvoicesURL.setParameter("userIndex", recId);
 
 	Map<String,String> currenciesMap = ConfUtil.getInstance().getKeyValues("[PreferredCurrency]", "admin.conf");
-    
+	Payments payment = PaymentsLocalServiceUtil.getLastPayment(subscriberObj.getSubscriberIndex());
 %>
 <link href="<%=ctxPath %>/360customerview/css/toggle-switch.css?t=<%=timeStamp %>" rel="stylesheet">
 <script type="text/javascript">
@@ -402,7 +404,7 @@
 			CurrrMap.set("<%=entry.getKey()%>","<%=entry.getValue()%>");
 		<%}
 	%>
-	var currSymbol = CurrrMap.get('${billingInfo.lastPayment.paymentCurrency}');
+	var currSymbol = CurrrMap.get(<%= payment.getPaymentCurrency()%>);
 	if(typeof currSymbol !== 'undefined'){
 		document.getElementById('currencySymbolCls').innerHTML=currSymbol;
 	}
@@ -1259,7 +1261,7 @@
 					<label class="pull-text-right"><liferay-ui:message key="LAST_PAYMENT_DATE"/></label>
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6">
-					<label for="allowedOutstanding">${billingInfo.lastPayment.createDateString}</label>
+					<label for="allowedOutstanding"><%=payment.getCreateDateString() %></label>
 				</div>
 			</alepo-core:div>
 		
@@ -1326,7 +1328,9 @@
 					<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6">
-					<label for="allowedOutstanding"><span id="currencySymbolCls"></span> ${billingInfo.lastPayment.amount}</label>
+					<label for="allowedOutstanding"><span id="currencySymbolCls"></span> <%= payment.getAmount()%> </label>
+					<label for="allowedOutstanding"><span id="currencySymbolCls"></span> <%= payment.getAmount()%></label>
+
 				</div>
 			</alepo-core:div>
 		
