@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Administrator DB API
 Bundle-SymbolicName: com.alepo.se.administrator.api
-Bundle-Version: 12.2.4
+Bundle-Version: 12.2.3
 Revision: HEAD
 Branch: main
 Export-Package: \
