@@ -499,4 +499,43 @@
 			<role-name>user</role-name>
 		</security-role-ref>
 	</portlet>
+	<portlet>
+		<portlet-name>systeminformation</portlet-name>
+		<display-name>System Information</display-name>
+		<portlet-class>com.alepo.se.administrator.portlet.GenericCRUDPortlet</portlet-class>
+		<init-param>
+			<name>template-path</name>
+			<value>/</value>
+		</init-param>
+		<init-param>
+			<name>view-template</name>
+			<value>/systeminformation/systeminformation_view.jsp</value>
+		</init-param>
+		<init-param>
+			<name>config-template</name>
+			<value>/fieldpermission/fieldpermission_list.jsp</value>
+		</init-param>
+		<expiration-cache>0</expiration-cache>
+		<supports>
+			<mime-type>text/html</mime-type>
+		</supports>
+		<resource-bundle>content.Language</resource-bundle>
+		<portlet-info>
+            <title>System Information</title>
+            <short-title>System Information</short-title>
+            <keywords>System Information</keywords>
+        </portlet-info>
+		<security-role-ref>
+			<role-name>administrator</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>guest</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>power-user</role-name>
+		</security-role-ref>
+		<security-role-ref>
+			<role-name>user</role-name>
+		</security-role-ref>
+	</portlet>
 </portlet-app>

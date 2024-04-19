@@ -110,6 +110,15 @@
 		<header-portlet-css>/css/main.css</header-portlet-css>
 		<css-class-wrapper>standardportlet aleposewrapper</css-class-wrapper>
 	</portlet>
+	    <portlet>
+        <portlet-name>systeminformation</portlet-name>
+        <instanceable>false</instanceable>
+		<requires-namespaced-parameters>false</requires-namespaced-parameters>
+		<configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction
+		</configuration-action-class>
+		<header-portlet-css>/css/main.css</header-portlet-css>
+		<css-class-wrapper>systeminformation aleposewrapper</css-class-wrapper>
+    </portlet>
 	<role-mapper>
 		<role-name>administrator</role-name>
 		<role-link>Administrator</role-link>
