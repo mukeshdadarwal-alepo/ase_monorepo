@@ -178,7 +178,7 @@ $("input[name=searchCouponCodes]").show();
 											<portlet:param name="mvcPath" value="/addcustomerwizard/couponCode_popup.jsp" />
 											<portlet:param name="CMD" value="couponCode_popup" />
 									</portlet:renderURL>
-									<alepo-core:buttonsearch id="promotionalCode" class="required" inputValue="" readOnly="readonly" buttonName="searchCouponCodes" buttonClass="mt-4 mr-4" iconClass="pr-2 pt-1" name="promotionalCode" popuptitle="APPLY_COUPON_CODE" modalurl='<%=couponCodeByUrl%>' popupwidth="700" popupheight="600" popupId="" />
+									<alepo-core:buttonsearch id="promotionalCode" inputValue="" readOnly="readonly" buttonName="searchCouponCodes" buttonClass="mt-4 mr-4" iconClass="pr-2 pt-1" name="promotionalCode" popuptitle="APPLY_COUPON_CODE" modalurl='<%=couponCodeByUrl%>' popupwidth="700" popupheight="600" popupId="" />
 									<a href="javascript: void(0);" id="remove" onClick="removeOfferDetails()">&nbsp;Remove&nbsp;</a>	
 							</alepo-core:div>							
 							</alepo-core:div>
@@ -241,7 +241,7 @@ $("input[name=searchCouponCodes]").show();
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row"><label><alepo-core:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label></alepo-core:div>
-						<alepo-core:div class="row"><alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" /><b> days</b> </alepo-core:div>
+						<alepo-core:div class="row"><alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" /><b class="pt-2"> days</b> </alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2" dependson="invoicePreference" >
 						<alepo-core:div class="row">
