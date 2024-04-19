@@ -156,6 +156,7 @@
 		  		$('#toUserTimeBank').val("");
 			}
 		});
+	    $("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 	});
 </script>
 <style>
