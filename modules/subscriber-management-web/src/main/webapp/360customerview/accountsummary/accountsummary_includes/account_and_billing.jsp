@@ -586,8 +586,7 @@
 								
 								<%if(isParentChildType) {%>
 									</br>
-									
-									<a href="javascript:;;" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("VIEW_USER_HIERARCHY") %>);"><liferay-ui:message key="VIEW_HIERARCHY" /></a>
+									<a href="javascript:;;" id="gotoViewUserHierarchy" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("VIEW_USER_HIERARCHY") %>);"><liferay-ui:message key="VIEW_HIERARCHY" /></a>
 								<%}%>
 																
 							</alepo-core:span>
