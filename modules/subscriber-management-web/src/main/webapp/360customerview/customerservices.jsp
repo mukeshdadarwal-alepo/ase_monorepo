@@ -50,6 +50,8 @@
 	allowanceChartURL.setParameter("CMD", "subscriberallowanceschart");
 	
 	Map<String, List<SubscriptionIdentifier>> identifierMap = SubscriptionIdentifierLocalServiceUtil.getOrderedSubscriptionTypeIdentifierMap(subscriberIndex);
+    String IsServiceOrderShowableworkflow = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems","IsServiceOrderShowable");
+    Boolean IsServiceOrderShowable = GetterUtil.getBoolean(IsServiceOrderShowableworkflow, true);
 %>
 <div class="container-fluid">
 	<div id="customerservices" class="row px-0">
@@ -108,7 +110,7 @@
 							</alepo-core:div>
 						</alepo-core:div>
 					</alepo-core:div>
-
+                    <%if(IsServiceOrderShowable){%>
 					<alepo-core:div class="card" >
                         <alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true" id="SERVICE_ORDER">
                                 <a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseTwo">
@@ -125,7 +127,7 @@
                             </alepo-core:div>
                         </alepo-core:div>
                     </alepo-core:div>
-
+                      <%}%>
 					<alepo-core:div class="card" >
 						<alepo-core:div class="alepo-accordion-header card-header" data-toggle="collapse" data-target="#collapseThree" aria-expanded="true" id="EXPIRED_SERVICES">
 								<a class="accordion-toggle generic-text-color" data-toggle="collapse" data-parent="#accordion" href="#collapseThree">
