@@ -210,14 +210,14 @@
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row">
-							<label>	<alepo-core:message key="Address1" /></label>
+							<label>	<alepo-core:message key="ADDRESS1" /></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
 							<alepo-core:input type="text" name="address1"  maxchars="255" class="" />
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
-						<div class="row"><label> <alepo-core:message key="Address2" /></label></div>
+						<div class="row"><label> <alepo-core:message key="ADDRESS2" /></label></div>
 						<alepo-core:div class="row">
 							<alepo-core:input type="text" name="address2"  maxchars="255" class="" />
 					</alepo-core:div>
