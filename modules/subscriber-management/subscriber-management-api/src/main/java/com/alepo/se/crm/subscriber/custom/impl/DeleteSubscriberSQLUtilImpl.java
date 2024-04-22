@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.custom.impl;
 
-import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.subscriber.custom.DeleteSubscriberSQLUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -19,7 +18,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -126,8 +124,6 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
             "DELETE FROM UserNotificationPreferences WHERE USERINDEX = '[USERINDEX]'",
             // Delete from recurringgifttransfer
             "DELETE FROM recurringgifttransfer WHERE gifterSubscriberIndex = '[USERINDEX]' or gifteeSubscriberIndex = '[USERINDEX]'"));
-    /** The Constant PCRF_SQL_QUERIES. */
-    private static final List<String> PCRF_SQL_QUERIES = Collections.unmodifiableList(Arrays.asList());
     /** The Constant SQL_QUERIES_WITH_USERID. */
     private static final List<String> SQL_QUERIES_WITH_USERID = Collections.unmodifiableList(Arrays.asList(
             // Insert into MEDIATIONEDRHISTORY
@@ -157,24 +153,6 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
             {
                 query = query.replace("[USERID]", userID);
                 execute(query);
-            }
-            List<Object> pcrfLogs = CustomQueryLocalServiceUtil
-                    .queryResultSet("SELECT count(alepoedrid) FROM PCRFACCOUNTINGLOGS WHERE SUBSCRIBERID=\'" + userID + "\'", 1);
-            if (pcrfLogs != null && !(pcrfLogs.get(0).toString()).equals("0"))
-            {
-                Map<String, String> alepoDeployedSystemsMap = ConfUtil.getInstance().getKeyValues("[AlepoDeployedSystems]", "admin.conf");
-                if (alepoDeployedSystemsMap != null && alepoDeployedSystemsMap.containsKey("PCRF"))
-                {
-                    String isPCRF = alepoDeployedSystemsMap.get("PCRF");
-                    if (isPCRF.equalsIgnoreCase("true"))
-                    {
-                        for (String query : PCRF_SQL_QUERIES)
-                        {
-                            query = query.replace("[USERID]", userID);
-                            execute(query);
-                        }
-                    }
-                }
             }
         }
         catch (PortalException e)
