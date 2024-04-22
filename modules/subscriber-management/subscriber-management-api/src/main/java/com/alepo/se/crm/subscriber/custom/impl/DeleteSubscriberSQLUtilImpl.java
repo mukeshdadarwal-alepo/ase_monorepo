@@ -126,6 +126,8 @@ public class DeleteSubscriberSQLUtilImpl implements DeleteSubscriberSQLUtil
             "DELETE FROM UserNotificationPreferences WHERE USERINDEX = '[USERINDEX]'",
             // Delete from recurringgifttransfer
             "DELETE FROM recurringgifttransfer WHERE gifterSubscriberIndex = '[USERINDEX]' or gifteeSubscriberIndex = '[USERINDEX]'"));
+    /** The Constant PCRF_SQL_QUERIES. */
+    private static final List<String> PCRF_SQL_QUERIES = Collections.unmodifiableList(Arrays.asList());
     /** The Constant SQL_QUERIES_WITH_USERID. */
     private static final List<String> SQL_QUERIES_WITH_USERID = Collections.unmodifiableList(Arrays.asList(
             // Insert into MEDIATIONEDRHISTORY
