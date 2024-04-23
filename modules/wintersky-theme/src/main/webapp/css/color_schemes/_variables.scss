@@ -1,56 +1,60 @@
 :root {
-    --alepo-btn-primary-background-color: #ff3d57 !important;
-    --alepo-btn-primary-border-color: #ff3d57 !important;
-    --alepo-btn-primary-color: #ffffff !important; 
-    --alepo-btn-primary-hover-background-color: #e23c52 !important;
-    --alepo-btn-primary-hover-border-color: #e23c52 !important;
-    --alepo-btn-primary-hover-color: #ffffff !important;
-  }
-  
-  :root {
-    --alepo-btn-outline-primary-border-color: #ff3d57 !important;
-    --alepo-btn-outline-primary-color: #ff3d57 !important;
-    --alepo-btn-outline-primary-hover-background-color: #f0f5ff !important;
-    --alepo-btn-outline-primary-hover-border-color: #ff3d57 !important;
-    --alepo-btn-outline-primary-hover-color: #ff3d57 !important;
-  }
-  
-  :root {
-    --alepo-btn-secondary-background-color: #ffffff !important;
-    --alepo-btn-secondary-border-color: #ff3d57 !important;
-    --alepo-btn-secondary-color: #ff3d57 !important;
-    --alepo-btn-secondary-hover-background-color: #f6f6f6 !important;
-    --alepo-btn-secondary-hover-border-color: #ff3d57 !important;
-    --alepo-btn-secondary-hover-color: #ff3d57 !important;
-  }
-  
-  :root {
-    --alepo-btn-outline-secondary-border-color: #ff6d81 !important;
-    --alepo-btn-outline-secondary-color: #ff3d57 !important;
-    --alepo-btn-outline-secondary-hover-background-color: #f6f6f6!important;
-    --alepo-btn-outline-secondary-hover-border-color: #fd6b7f !important;
-    --alepo-btn-outline-secondary-hover-color: #ff6d81 !important;
-  }
-  
-  :root {
-    --btn-link-color: #0b5fff;
-    --btn-link-hover-color: #004ad7;
-    --generic-text-color : #424242;
-    --link-hover : #e2364d;
-    --datatable-pagination : #838383;
-    --alepo-background-white : #ffffff;
-    --alepo-generic-text-color : #272833;
-    --nav-text-color : #efefef;
-    --nav-bg-color : #212f3c;
-    --nav-dropdown-bgcolor : #304051;
-    --alepo-background : #f2f4f5;
-    --alepo-footer-text-color : #272833;
-    --alepo-footer-background : #ffffff ;
-    --alepo-table-odd-color : #f3f3f3;
-    --alepo-table-even-color : #ffffff;
-    --alepo-inpgrp-color : #f3f3f3;
-    --nav-selected-bgcolor : #304051;
-    --avptable-header-color : #ddd;
-    --error-color : #da1414;
-    --form-border-inactive : #dde2e3;
-  }
+  --alepo-color50: #fff0f0;
+  --alepo-color100: #ffe2e4;
+  --alepo-color200: #ffcacf;
+  --alepo-color300: #ff9fa7;
+  --alepo-color400: #ff6979;
+  --alepo-color500: #ff3d57;
+  --alepo-color600: #ed1139;
+  --alepo-color700: #c80830;
+  --alepo-color800: #a8092f;
+  --alepo-color900: #8f0c2f;
+  --alepo-color950: #500114;
+
+  --alepo-btn-primary-background-color: var(--alepo-color500);
+  --alepo-btn-primary-border-color: #ff3d57;
+  --alepo-btn-primary-color: #ffffff; 
+  --alepo-btn-primary-hover-background-color: #e23c52;
+  --alepo-btn-primary-hover-border-color: #e23c52;
+  --alepo-btn-primary-hover-color: #ffffff;
+
+  --alepo-btn-outline-primary-border-color: #ff3d57;
+  --alepo-btn-outline-primary-color: #ff3d57;
+  --alepo-btn-outline-primary-hover-background-color: #f0f5ff;
+  --alepo-btn-outline-primary-hover-border-color: #ff3d57;
+  --alepo-btn-outline-primary-hover-color: #ff3d57;
+
+  --alepo-btn-secondary-background-color: #ffffff;
+  --alepo-btn-secondary-border-color: #ff3d57;
+  --alepo-btn-secondary-color: #ff3d57;
+  --alepo-btn-secondary-hover-background-color: #f6f6f6;
+  --alepo-btn-secondary-hover-border-color: #ff3d57;
+  --alepo-btn-secondary-hover-color: #ff3d57;
+
+  --alepo-btn-outline-secondary-border-color: #ff6d81;
+  --alepo-btn-outline-secondary-color: #ff3d57;
+  --alepo-btn-outline-secondary-hover-background-color: #f6f6f6;
+  --alepo-btn-outline-secondary-hover-border-color: #fd6b7f;
+  --alepo-btn-outline-secondary-hover-color: #ff6d81;
+
+  --btn-link-color: #0b5fff;
+  --btn-link-hover-color: #004ad7;
+  --generic-text-color: #424242;
+  --link-hover: #e2364d;
+  --datatable-pagination: #838383;
+  --alepo-background-white: #ffffff;
+  --alepo-generic-text-color: #272833;
+  --nav-text-color: #efefef;
+  --nav-bg-color: #212f3c;
+  --nav-dropdown-bgcolor: #304051;
+  --alepo-background: #f2f4f5;
+  --alepo-footer-text-color: #272833;
+  --alepo-footer-background: #ffffff;
+  --alepo-table-odd-color: #f3f3f3;
+  --alepo-table-even-color: #ffffff;
+  --alepo-inpgrp-color: #f3f3f3;
+  --nav-selected-bgcolor: #304051;
+  --avptable-header-color: #ddd;
+  --error-color: #da1414;
+  --form-border-inactive: #dde2e3;
+}
