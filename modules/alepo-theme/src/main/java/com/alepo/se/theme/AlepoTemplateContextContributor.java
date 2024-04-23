@@ -14,20 +14,15 @@ import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PropsUtil;
-
-import java.text.SimpleDateFormat;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
-import java.util.Map;
-import java.util.stream.Collectors;
-
-import javax.servlet.http.HttpServletRequest;
-import javax.servlet.http.HttpSession;
-
 import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
+
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
+import java.text.SimpleDateFormat;
+import java.util.*;
+import java.util.stream.Collectors;
 
 
 @Component(immediate = true, property = "type=" + TemplateContextContributor.TYPE_THEME, service = TemplateContextContributor.class)
@@ -80,6 +75,52 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         {
             contextObjects.put("license_expiration_message", LicenseUtil.getMessageToSend());
         }
+        assignColors(contextObjects);
+    }
+
+
+    private void assignColors(Map<String, Object> contextObjects)
+    {
+        Map<String, String> colorMap = parseColorConfig(GetterUtil.getString(systemConfigurationsLocalService.get("colorScheme"), StringPool.BLANK));
+        if (colorMap.size() > 0)
+        {
+            contextObjects.put("alepoColor50", colorMap.get("50"));
+            contextObjects.put("alepoColor100", colorMap.get("100"));
+            contextObjects.put("alepoColor200", colorMap.get("200"));
+            contextObjects.put("alepoColor300", colorMap.get("300"));
+            contextObjects.put("alepoColor400", colorMap.get("400"));
+            contextObjects.put("alepoColor500", colorMap.get("500"));
+            contextObjects.put("alepoColor600", colorMap.get("600"));
+            contextObjects.put("alepoColor700", colorMap.get("700"));
+            contextObjects.put("alepoColor800", colorMap.get("800"));
+            contextObjects.put("alepoColor900", colorMap.get("900"));
+            contextObjects.put("alepoColor950", colorMap.get("950"));
+        }
+    }
+
+
+    private Map<String, String> parseColorConfig(String colorConfig)
+    {
+        Map<String, String> colorMap = new HashMap<>();
+        int startIndex = colorConfig.indexOf("{");
+        int endIndex = colorConfig.lastIndexOf("}");
+        if (startIndex != -1 && endIndex != -1 && startIndex < endIndex)
+        {
+            // Extract the content inside the curly braces, if curly braces are added in input
+            colorConfig = colorConfig.substring(startIndex + 1, endIndex).trim();
+        }
+        String[] colorPairs = colorConfig.split(",");
+        for (String colorPair : colorPairs)
+        {
+            String[] parts = colorPair.trim().split(":");
+            if (parts.length == 2)
+            {
+                String key = parts[0].trim().replace("'", "");
+                String value = parts[1].trim().replace("'", "");
+                colorMap.put(key, value);
+            }
+        }
+        return colorMap;
     }
 
 
@@ -174,7 +215,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
 
     /**
      * The data read from portal-ext.properties should be read from Theme configuration
-     * 
+     *
      * @param httpServletRequest
      * @return
      */
@@ -182,8 +223,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     {
         try
         {
-            List<String> controlMenuRoleList = Arrays
-                    .asList(GetterUtil.get(PropsUtil.get("alepo.control.menu.admin.role"), "Administrator,Power User").split(","));
+            List<String> controlMenuRoleList = Arrays.asList(
+                    GetterUtil.get(PropsUtil.get("alepo.control.menu.admin.role"), "Administrator,Power User").split(","));
             long count = user.getRoles().stream().filter(role -> controlMenuRoleList.contains(role.getName())).count();
             return count > 0;
         }
