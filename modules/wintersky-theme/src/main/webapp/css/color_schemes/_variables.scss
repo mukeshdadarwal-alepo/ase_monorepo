@@ -12,11 +12,11 @@
   --alepo-color950: #500114;
 
   --alepo-btn-primary-background-color: var(--alepo-color500);
-  --alepo-btn-primary-border-color: #ff3d57;
-  --alepo-btn-primary-color: #ffffff; 
-  --alepo-btn-primary-hover-background-color: #e23c52;
-  --alepo-btn-primary-hover-border-color: #e23c52;
-  --alepo-btn-primary-hover-color: #ffffff;
+  --alepo-btn-primary-border-color: var(--alepo-color600);
+  --alepo-btn-primary-color: var(--alepo-color50); 
+  --alepo-btn-primary-hover-background-color: var(--alepo-color600);
+  --alepo-btn-primary-hover-border-color: var(--alepo-color700);
+  --alepo-btn-primary-hover-color: var(--alepo-color50);
 
   --alepo-btn-outline-primary-border-color: #ff3d57;
   --alepo-btn-outline-primary-color: #ff3d57;
@@ -37,7 +37,7 @@
   --alepo-btn-outline-secondary-hover-border-color: #fd6b7f;
   --alepo-btn-outline-secondary-hover-color: #ff6d81;
 
-  --btn-link-color: #0b5fff;
+  --btn-link-color: var(--alepo-color500);
   --btn-link-hover-color: #004ad7;
   --generic-text-color: #424242;
   --link-hover: #e2364d;
