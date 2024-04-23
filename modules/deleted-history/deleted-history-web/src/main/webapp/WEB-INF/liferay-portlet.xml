@@ -119,14 +119,6 @@
         <header-portal-css>/css/main.css</header-portal-css>
         <css-class-wrapper>customercareaudittrail aleposewrapper</css-class-wrapper>
     </portlet>
-    <portlet>
-        <portlet-name>pcrfAccountingLogHistory</portlet-name>
-        <configuration-action-class>com.alepo.se.administrator.rba.config.RBAConfigurationAction</configuration-action-class>
-        <instanceable>false</instanceable>
-        <requires-namespaced-parameters>false</requires-namespaced-parameters>
-        <header-portal-css>/css/main.css</header-portal-css>
-        <css-class-wrapper>pcrfAccountingLogHistory aleposewrapper</css-class-wrapper>
-    </portlet>
     <role-mapper>
         <role-name>administrator</role-name>
         <role-link>Administrator</role-link>
