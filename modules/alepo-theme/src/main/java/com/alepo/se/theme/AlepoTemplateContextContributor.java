@@ -40,6 +40,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     private ModuleServiceLifecycle _systmeCheckInitialized;
     @Reference
     SystemConfigurationsLocalService systemConfigurationsLocalService;
+    private static final String DEFAULT_COLOR_SCHEME = "'crimson': {'50': '#fff0f1','100': '#ffe2e4','200': '#ffc9cf','300': '#ff9da9','400': '#ff667b','500': '#ff3152','600': '#f00e3c','700': '#e10538','800': '#aa0732','900': '#910a31','950': '#520016'}";
 
 
     @Activate
@@ -81,8 +82,9 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
 
     private void assignColors(Map<String, Object> contextObjects)
     {
-        Map<String, String> colorMap = parseColorConfig(GetterUtil.getString(systemConfigurationsLocalService.get("colorScheme"), StringPool.BLANK));
-        if (colorMap.size() > 0)
+        Map<String, String> colorMap = parseColorConfig(
+                GetterUtil.getString(systemConfigurationsLocalService.get("colorScheme"), DEFAULT_COLOR_SCHEME));
+        if (!colorMap.isEmpty())
         {
             contextObjects.put("alepoColor50", colorMap.get("50"));
             contextObjects.put("alepoColor100", colorMap.get("100"));
@@ -247,6 +249,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
             return "";
         }
     }
+
 
     /** The Constant logger. */
     private static final Log LOGGER = LogFactoryUtil.getLog(AlepoTemplateContextContributor.class);
