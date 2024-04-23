@@ -30,10 +30,8 @@
 		orderIndex=SalesOrderLocalServiceUtil.getUnDispatchedOrderByAffiliateAndSystemUser(LiferayExtensionHelper.getLoggedInAffiliateIndex(), LiferayExtensionHelper.getLoggedInUserId()).getSalesOrderIndex();
 		orderDetailList =  SalesOrderDetailLocalServiceUtil.getSalesOrderDetailBySalesOrderIndex(orderIndex);
 		isFreshOrder=false;
-	}catch(NoSuchSalesOrderException e){
-	    orderIndex=ParamUtil.getLong(request, "orderIndex");
-	    isFreshOrder=true;
-	}
+	}catch(NoSuchSalesOrderException e){}
+	
 	String currencyName = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
 	String currencyFormat = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
 	NumberFormat nFormat=new DecimalFormat(currencyFormat);
