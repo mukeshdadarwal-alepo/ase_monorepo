@@ -1,6 +1,7 @@
-<%@ include file="../init.jsp" %>
-<%@ page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
-<%@ page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
+<%@include file="../init.jsp"%>
+<%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
+<%@page import="org.apache.commons.lang.StringUtils"%>
+<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
 
 <%
 	Log logger = LogFactoryUtil.getLog("inventory_popup_jsp");
@@ -9,9 +10,11 @@
 	long subscriberIndex = ParamUtil.getLong(request, "subscriberIndex",0);
 	String queryId="inventory_allocation.list";
 	String queryUserFilter="userIndex=0";
-	if(!fromAddSubscriber){
+	if(!fromAddSubscriber)
+	{
     	queryId="inventory_allocation_services.list";
-   		if(subscriberIndex>0){
+   		if(subscriberIndex>0)
+		{
    	 		queryUserFilter="userIndex="+subscriberIndex;	    
    		}
 	}
@@ -103,12 +106,12 @@
 
 	function getAppFilterInventoryPopup(formId, data)
 	{
-		var appendFilter = "";
-		<%if(!StringUtils.isEmpty(affiliateName)) { %>
-			appendFilter = ",table.location:"+<%=affiliateName%>;
-		<%}%>;
-		data['appFilter']="table.inventorytype.inventorytypeindex:"+<%=inventoryTypeIndex%>+appendFilter; 
-		data['replaceValues']="<%=queryUserFilter%>";
+		// Constructing additional filter based on affiliate name
+		var appendFilter = '<%=StringUtils.isEmpty(affiliateName) ? "" : ",table.location:" + affiliateName %>';
+		// Setting the app filter based on inventory type and additional filter
+		data['appFilter'] = "table.inventorytype.inventorytypeindex:" + '<%=inventoryTypeIndex%>' + appendFilter;
+		// Replacing specific values within the data object
+		data['replaceValues'] = '<%=queryUserFilter%>';
 	}
 	
 	function setInventory(inventoryRespositoryIndex)
