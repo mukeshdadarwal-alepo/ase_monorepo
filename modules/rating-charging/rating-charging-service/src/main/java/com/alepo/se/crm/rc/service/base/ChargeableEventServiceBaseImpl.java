@@ -14,11 +14,9 @@
 
 package com.alepo.se.crm.rc.service.base;
 
-import com.alepo.se.crm.rc.exception.*;
 import com.alepo.se.crm.rc.model.ChargeableEvent;
 import com.alepo.se.crm.rc.service.ChargeableEventService;
 import com.alepo.se.crm.rc.service.ChargeableEventServiceUtil;
-import com.alepo.se.crm.rc.service.persistence.AccountingLogPersistence;
 import com.alepo.se.crm.rc.service.persistence.BankTypesPersistence;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPersistence;
 import com.alepo.se.crm.rc.service.persistence.CUGPersistence;
@@ -150,9 +148,6 @@ public abstract class ChargeableEventServiceBaseImpl
 			throw new RuntimeException(reflectiveOperationException);
 		}
 	}
-
-	@Reference
-	protected AccountingLogPersistence accountingLogPersistence;
 
 	@Reference
 	protected BankTypesPersistence bankTypesPersistence;

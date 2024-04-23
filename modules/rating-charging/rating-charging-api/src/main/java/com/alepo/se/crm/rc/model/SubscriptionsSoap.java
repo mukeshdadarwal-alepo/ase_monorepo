@@ -71,6 +71,7 @@ public class SubscriptionsSoap implements Serializable {
 		soapModel.setStartDate(model.getStartDate());
 		soapModel.setBarringStatus(model.getBarringStatus());
 		soapModel.setUpbCharge(model.isUpbCharge());
+		soapModel.setSubscriptoinActive(model.getSubscriptoinActive());
 
 		return soapModel;
 	}
@@ -432,6 +433,14 @@ public class SubscriptionsSoap implements Serializable {
 		_upbCharge = upbCharge;
 	}
 
+	public int getSubscriptoinActive() {
+		return _subscriptoinActive;
+	}
+
+	public void setSubscriptoinActive(int subscriptoinActive) {
+		_subscriptoinActive = subscriptoinActive;
+	}
+
 	private long _subscriptionIndex;
 	private String _msisdn;
 	private String _imsi;
@@ -470,5 +479,6 @@ public class SubscriptionsSoap implements Serializable {
 	private Date _startDate;
 	private int _barringStatus;
 	private boolean _upbCharge;
+	private int _subscriptoinActive;
 
 }

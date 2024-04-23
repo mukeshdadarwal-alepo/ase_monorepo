@@ -56,6 +56,7 @@ public class RatePlanSoap implements Serializable {
 		soapModel.setTimeQuotaThreshold(model.getTimeQuotaThreshold());
 		soapModel.setVolumeQuotaThreshold(model.getVolumeQuotaThreshold());
 		soapModel.setVolumeQuota(model.getVolumeQuota());
+		soapModel.setIsPcrf(model.getIsPcrf());
 
 		return soapModel;
 	}
@@ -309,6 +310,14 @@ public class RatePlanSoap implements Serializable {
 		_volumeQuota = volumeQuota;
 	}
 
+	public int getIsPcrf() {
+		return _isPcrf;
+	}
+
+	public void setIsPcrf(int isPcrf) {
+		_isPcrf = isPcrf;
+	}
+
 	private long _ratePlanIndex;
 	private String _name;
 	private Integer _ratingGroupIdentifier;
@@ -333,5 +342,6 @@ public class RatePlanSoap implements Serializable {
 	private int _timeQuotaThreshold;
 	private int _volumeQuotaThreshold;
 	private int _volumeQuota;
+	private int _isPcrf;
 
 }

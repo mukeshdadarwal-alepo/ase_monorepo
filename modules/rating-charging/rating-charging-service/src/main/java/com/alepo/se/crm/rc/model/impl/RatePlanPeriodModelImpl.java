@@ -79,7 +79,8 @@ public class RatePlanPeriodModelImpl
 		{"BankstoDeduct", Types.VARCHAR}, {"RateDisplayUnit", Types.INTEGER},
 		{"Rate", Types.DOUBLE}, {"RateQuery", Types.VARCHAR},
 		{"RateSpecifiedAS", Types.INTEGER}, {"PulseUnit", Types.INTEGER},
-		{"EnablePulseRating", Types.INTEGER}
+		{"EnablePulseRating", Types.INTEGER},
+		{"RatePlanPeriodIndex", Types.INTEGER}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -110,10 +111,11 @@ public class RatePlanPeriodModelImpl
 		TABLE_COLUMNS_MAP.put("RateSpecifiedAS", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("PulseUnit", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("EnablePulseRating", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("RatePlanPeriodIndex", Types.INTEGER);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table rateplanperiod (RatePlanIndex INTEGER not null,DaysInWeek INTEGER not null,StartTime INTEGER not null,HolidayPolicyIndex INTEGER not null,MinuteRatio DOUBLE,TimeDeduct INTEGER,TransferRatio DOUBLE,TransferDeduct INTEGER,MaxSessLength INTEGER,ZoneRateID INTEGER,UsageSectionCode INTEGER,CheckForCredit BOOLEAN,MinuteRatioQuery VARCHAR(75) null,TransferRatioQuery VARCHAR(75) null,PolicyIndex LONG,bankDeduction VARCHAR(75) null,EndTime INTEGER,BankstoDeduct VARCHAR(75) null,RateDisplayUnit INTEGER,Rate DOUBLE,RateQuery VARCHAR(75) null,RateSpecifiedAS INTEGER,PulseUnit INTEGER,EnablePulseRating INTEGER,primary key (RatePlanIndex, DaysInWeek, StartTime, HolidayPolicyIndex))";
+		"create table rateplanperiod (RatePlanIndex INTEGER not null,DaysInWeek INTEGER not null,StartTime INTEGER not null,HolidayPolicyIndex INTEGER not null,MinuteRatio DOUBLE,TimeDeduct INTEGER,TransferRatio DOUBLE,TransferDeduct INTEGER,MaxSessLength INTEGER,ZoneRateID INTEGER,UsageSectionCode INTEGER,CheckForCredit BOOLEAN,MinuteRatioQuery VARCHAR(75) null,TransferRatioQuery VARCHAR(75) null,PolicyIndex LONG,bankDeduction VARCHAR(75) null,EndTime INTEGER,BankstoDeduct VARCHAR(75) null,RateDisplayUnit INTEGER,Rate DOUBLE,RateQuery VARCHAR(75) null,RateSpecifiedAS INTEGER,PulseUnit INTEGER,EnablePulseRating INTEGER,RatePlanPeriodIndex INTEGER,primary key (RatePlanIndex, DaysInWeek, StartTime, HolidayPolicyIndex))";
 
 	public static final String TABLE_SQL_DROP = "drop table rateplanperiod";
 
@@ -209,6 +211,7 @@ public class RatePlanPeriodModelImpl
 		model.setRatespecifiedas(soapModel.getRatespecifiedas());
 		model.setPulseUnit(soapModel.getPulseUnit());
 		model.setEnablePulseRating(soapModel.getEnablePulseRating());
+		model.setRatePlanPeriodIndex(soapModel.getRatePlanPeriodIndex());
 
 		return model;
 	}
@@ -496,6 +499,12 @@ public class RatePlanPeriodModelImpl
 			"enablePulseRating",
 			(BiConsumer<RatePlanPeriod, Integer>)
 				RatePlanPeriod::setEnablePulseRating);
+		attributeGetterFunctions.put(
+			"ratePlanPeriodIndex", RatePlanPeriod::getRatePlanPeriodIndex);
+		attributeSetterBiConsumers.put(
+			"ratePlanPeriodIndex",
+			(BiConsumer<RatePlanPeriod, Integer>)
+				RatePlanPeriod::setRatePlanPeriodIndex);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -904,6 +913,21 @@ public class RatePlanPeriodModelImpl
 		_enablePulseRating = enablePulseRating;
 	}
 
+	@JSON
+	@Override
+	public int getRatePlanPeriodIndex() {
+		return _ratePlanPeriodIndex;
+	}
+
+	@Override
+	public void setRatePlanPeriodIndex(int ratePlanPeriodIndex) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_ratePlanPeriodIndex = ratePlanPeriodIndex;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -969,6 +993,7 @@ public class RatePlanPeriodModelImpl
 		ratePlanPeriodImpl.setRatespecifiedas(getRatespecifiedas());
 		ratePlanPeriodImpl.setPulseUnit(getPulseUnit());
 		ratePlanPeriodImpl.setEnablePulseRating(getEnablePulseRating());
+		ratePlanPeriodImpl.setRatePlanPeriodIndex(getRatePlanPeriodIndex());
 
 		ratePlanPeriodImpl.resetOriginalValues();
 
@@ -1125,6 +1150,8 @@ public class RatePlanPeriodModelImpl
 
 		ratePlanPeriodCacheModel.enablePulseRating = getEnablePulseRating();
 
+		ratePlanPeriodCacheModel.ratePlanPeriodIndex = getRatePlanPeriodIndex();
+
 		return ratePlanPeriodCacheModel;
 	}
 
@@ -1222,6 +1249,7 @@ public class RatePlanPeriodModelImpl
 	private int _ratespecifiedas;
 	private int _pulseUnit;
 	private int _enablePulseRating;
+	private int _ratePlanPeriodIndex;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1276,6 +1304,7 @@ public class RatePlanPeriodModelImpl
 		_columnOriginalValues.put("RateSpecifiedAS", _ratespecifiedas);
 		_columnOriginalValues.put("PulseUnit", _pulseUnit);
 		_columnOriginalValues.put("EnablePulseRating", _enablePulseRating);
+		_columnOriginalValues.put("RatePlanPeriodIndex", _ratePlanPeriodIndex);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -1306,6 +1335,7 @@ public class RatePlanPeriodModelImpl
 		attributeNames.put("RateSpecifiedAS", "ratespecifiedas");
 		attributeNames.put("PulseUnit", "pulseUnit");
 		attributeNames.put("EnablePulseRating", "enablePulseRating");
+		attributeNames.put("RatePlanPeriodIndex", "ratePlanPeriodIndex");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
@@ -1368,6 +1398,8 @@ public class RatePlanPeriodModelImpl
 		columnBitmasks.put("PulseUnit", 4194304L);
 
 		columnBitmasks.put("EnablePulseRating", 8388608L);
+
+		columnBitmasks.put("RatePlanPeriodIndex", 16777216L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

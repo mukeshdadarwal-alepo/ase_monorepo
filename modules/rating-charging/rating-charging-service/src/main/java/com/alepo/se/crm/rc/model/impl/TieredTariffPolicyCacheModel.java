@@ -63,7 +63,7 @@ public class TieredTariffPolicyCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(25);
+		StringBundler sb = new StringBundler(27);
 
 		sb.append("{tieredTariffPolicyIndex=");
 		sb.append(tieredTariffPolicyIndex);
@@ -89,6 +89,8 @@ public class TieredTariffPolicyCacheModel
 		sb.append(usageAccumulator);
 		sb.append(", serviceUnitType=");
 		sb.append(serviceUnitType);
+		sb.append(", isPcrf=");
+		sb.append(isPcrf);
 		sb.append("}");
 
 		return sb.toString();
@@ -138,6 +140,8 @@ public class TieredTariffPolicyCacheModel
 			tieredTariffPolicyImpl.setServiceUnitType(serviceUnitType);
 		}
 
+		tieredTariffPolicyImpl.setIsPcrf(isPcrf);
+
 		tieredTariffPolicyImpl.resetOriginalValues();
 
 		return tieredTariffPolicyImpl;
@@ -164,6 +168,8 @@ public class TieredTariffPolicyCacheModel
 		isActive = objectInput.readInt();
 		usageAccumulator = objectInput.readUTF();
 		serviceUnitType = objectInput.readUTF();
+
+		isPcrf = objectInput.readInt();
 	}
 
 	@Override
@@ -211,6 +217,8 @@ public class TieredTariffPolicyCacheModel
 		else {
 			objectOutput.writeUTF(serviceUnitType);
 		}
+
+		objectOutput.writeInt(isPcrf);
 	}
 
 	public long tieredTariffPolicyIndex;
@@ -225,5 +233,6 @@ public class TieredTariffPolicyCacheModel
 	public int isActive;
 	public String usageAccumulator;
 	public String serviceUnitType;
+	public int isPcrf;
 
 }

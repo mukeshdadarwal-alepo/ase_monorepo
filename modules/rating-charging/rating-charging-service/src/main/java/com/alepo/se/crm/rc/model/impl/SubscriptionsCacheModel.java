@@ -63,7 +63,7 @@ public class SubscriptionsCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(77);
+		StringBundler sb = new StringBundler(79);
 
 		sb.append("{subscriptionIndex=");
 		sb.append(subscriptionIndex);
@@ -141,6 +141,8 @@ public class SubscriptionsCacheModel
 		sb.append(barringStatus);
 		sb.append(", upbCharge=");
 		sb.append(upbCharge);
+		sb.append(", subscriptoinActive=");
+		sb.append(subscriptoinActive);
 		sb.append("}");
 
 		return sb.toString();
@@ -312,6 +314,7 @@ public class SubscriptionsCacheModel
 
 		subscriptionsImpl.setBarringStatus(barringStatus);
 		subscriptionsImpl.setUpbCharge(upbCharge);
+		subscriptionsImpl.setSubscriptoinActive(subscriptoinActive);
 
 		subscriptionsImpl.resetOriginalValues();
 
@@ -371,6 +374,8 @@ public class SubscriptionsCacheModel
 		barringStatus = objectInput.readInt();
 
 		upbCharge = objectInput.readBoolean();
+
+		subscriptoinActive = objectInput.readInt();
 	}
 
 	@Override
@@ -552,6 +557,8 @@ public class SubscriptionsCacheModel
 		objectOutput.writeInt(barringStatus);
 
 		objectOutput.writeBoolean(upbCharge);
+
+		objectOutput.writeInt(subscriptoinActive);
 	}
 
 	public long subscriptionIndex;
@@ -592,5 +599,6 @@ public class SubscriptionsCacheModel
 	public long startDate;
 	public int barringStatus;
 	public boolean upbCharge;
+	public int subscriptoinActive;
 
 }

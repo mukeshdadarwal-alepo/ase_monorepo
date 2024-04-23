@@ -403,4 +403,18 @@ public interface RatePlanPeriodModel extends BaseModel<RatePlanPeriod> {
 	 */
 	public void setEnablePulseRating(int enablePulseRating);
 
+	/**
+	 * Returns the rate plan period index of this rate plan period.
+	 *
+	 * @return the rate plan period index of this rate plan period
+	 */
+	public int getRatePlanPeriodIndex();
+
+	/**
+	 * Sets the rate plan period index of this rate plan period.
+	 *
+	 * @param ratePlanPeriodIndex the rate plan period index of this rate plan period
+	 */
+	public void setRatePlanPeriodIndex(int ratePlanPeriodIndex);
+
 }

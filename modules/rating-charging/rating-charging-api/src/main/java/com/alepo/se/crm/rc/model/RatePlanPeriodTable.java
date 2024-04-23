@@ -102,6 +102,10 @@ public class RatePlanPeriodTable extends BaseTable<RatePlanPeriodTable> {
 		createColumn(
 			"EnablePulseRating", Integer.class, Types.INTEGER,
 			Column.FLAG_DEFAULT);
+	public final Column<RatePlanPeriodTable, Integer> ratePlanPeriodIndex =
+		createColumn(
+			"RatePlanPeriodIndex", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
 
 	private RatePlanPeriodTable() {
 		super("rateplanperiod", RatePlanPeriodTable::new);

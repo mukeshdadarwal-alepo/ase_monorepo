@@ -232,4 +232,18 @@ public interface TieredTariffPolicyModel extends BaseModel<TieredTariffPolicy> {
 	 */
 	public void setServiceUnitType(String serviceUnitType);
 
+	/**
+	 * Returns the is pcrf of this tiered tariff policy.
+	 *
+	 * @return the is pcrf of this tiered tariff policy
+	 */
+	public int getIsPcrf();
+
+	/**
+	 * Sets the is pcrf of this tiered tariff policy.
+	 *
+	 * @param isPcrf the is pcrf of this tiered tariff policy
+	 */
+	public void setIsPcrf(int isPcrf);
+
 }

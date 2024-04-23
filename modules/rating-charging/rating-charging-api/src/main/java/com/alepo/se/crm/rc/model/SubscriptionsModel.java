@@ -615,4 +615,18 @@ public interface SubscriptionsModel extends BaseModel<Subscriptions> {
 	 */
 	public void setUpbCharge(boolean upbCharge);
 
+	/**
+	 * Returns the subscriptoin active of this subscriptions.
+	 *
+	 * @return the subscriptoin active of this subscriptions
+	 */
+	public int getSubscriptoinActive();
+
+	/**
+	 * Sets the subscriptoin active of this subscriptions.
+	 *
+	 * @param subscriptoinActive the subscriptoin active of this subscriptions
+	 */
+	public void setSubscriptoinActive(int subscriptoinActive);
+
 }

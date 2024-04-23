@@ -140,6 +140,10 @@ public class SubscriptionsTable extends BaseTable<SubscriptionsTable> {
 			"barringStatus", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 	public final Column<SubscriptionsTable, Boolean> upbCharge = createColumn(
 		"UPBCharge", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+	public final Column<SubscriptionsTable, Integer> subscriptoinActive =
+		createColumn(
+			"subscriptoinActive", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
 
 	private SubscriptionsTable() {
 		super("subscriptions", SubscriptionsTable::new);

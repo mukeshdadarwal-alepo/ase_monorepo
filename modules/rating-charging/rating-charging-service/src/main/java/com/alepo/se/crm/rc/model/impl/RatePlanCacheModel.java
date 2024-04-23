@@ -60,7 +60,7 @@ public class RatePlanCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(49);
+		StringBundler sb = new StringBundler(51);
 
 		sb.append("{ratePlanIndex=");
 		sb.append(ratePlanIndex);
@@ -110,6 +110,8 @@ public class RatePlanCacheModel
 		sb.append(volumeQuotaThreshold);
 		sb.append(", volumeQuota=");
 		sb.append(volumeQuota);
+		sb.append(", isPcrf=");
+		sb.append(isPcrf);
 		sb.append("}");
 
 		return sb.toString();
@@ -182,6 +184,7 @@ public class RatePlanCacheModel
 		ratePlanImpl.setTimeQuotaThreshold(timeQuotaThreshold);
 		ratePlanImpl.setVolumeQuotaThreshold(volumeQuotaThreshold);
 		ratePlanImpl.setVolumeQuota(volumeQuota);
+		ratePlanImpl.setIsPcrf(isPcrf);
 
 		ratePlanImpl.resetOriginalValues();
 
@@ -231,6 +234,8 @@ public class RatePlanCacheModel
 		volumeQuotaThreshold = objectInput.readInt();
 
 		volumeQuota = objectInput.readInt();
+
+		isPcrf = objectInput.readInt();
 	}
 
 	@Override
@@ -312,6 +317,8 @@ public class RatePlanCacheModel
 		objectOutput.writeInt(volumeQuotaThreshold);
 
 		objectOutput.writeInt(volumeQuota);
+
+		objectOutput.writeInt(isPcrf);
 	}
 
 	public long ratePlanIndex;
@@ -338,5 +345,6 @@ public class RatePlanCacheModel
 	public int timeQuotaThreshold;
 	public int volumeQuotaThreshold;
 	public int volumeQuota;
+	public int isPcrf;
 
 }

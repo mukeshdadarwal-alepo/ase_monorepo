@@ -65,6 +65,7 @@ public class RatePlanPeriodWrapper
 		attributes.put("ratespecifiedas", getRatespecifiedas());
 		attributes.put("pulseUnit", getPulseUnit());
 		attributes.put("enablePulseRating", getEnablePulseRating());
+		attributes.put("ratePlanPeriodIndex", getRatePlanPeriodIndex());
 
 		return attributes;
 	}
@@ -216,6 +217,13 @@ public class RatePlanPeriodWrapper
 
 		if (enablePulseRating != null) {
 			setEnablePulseRating(enablePulseRating);
+		}
+
+		Integer ratePlanPeriodIndex = (Integer)attributes.get(
+			"ratePlanPeriodIndex");
+
+		if (ratePlanPeriodIndex != null) {
+			setRatePlanPeriodIndex(ratePlanPeriodIndex);
 		}
 	}
 
@@ -379,6 +387,16 @@ public class RatePlanPeriodWrapper
 	@Override
 	public int getRatePlanIndex() {
 		return model.getRatePlanIndex();
+	}
+
+	/**
+	 * Returns the rate plan period index of this rate plan period.
+	 *
+	 * @return the rate plan period index of this rate plan period
+	 */
+	@Override
+	public int getRatePlanPeriodIndex() {
+		return model.getRatePlanPeriodIndex();
 	}
 
 	/**
@@ -646,6 +664,16 @@ public class RatePlanPeriodWrapper
 	@Override
 	public void setRatePlanIndex(int ratePlanIndex) {
 		model.setRatePlanIndex(ratePlanIndex);
+	}
+
+	/**
+	 * Sets the rate plan period index of this rate plan period.
+	 *
+	 * @param ratePlanPeriodIndex the rate plan period index of this rate plan period
+	 */
+	@Override
+	public void setRatePlanPeriodIndex(int ratePlanPeriodIndex) {
+		model.setRatePlanPeriodIndex(ratePlanPeriodIndex);
 	}
 
 	/**

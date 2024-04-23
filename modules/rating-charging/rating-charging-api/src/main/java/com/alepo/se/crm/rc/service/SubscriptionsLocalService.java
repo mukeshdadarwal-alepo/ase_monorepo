@@ -15,7 +15,6 @@
 package com.alepo.se.crm.rc.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.rc.exception.*;
 import com.alepo.se.crm.rc.model.Subscriptions;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -54,10 +53,7 @@ import org.osgi.annotation.versioning.ProviderType;
 @ProviderType
 @Transactional(
 	isolation = Isolation.PORTAL,
-	rollbackFor = {
-		PortalException.class, SystemException.class,
-		AlepoRollBackException.class
-	}
+	rollbackFor = {PortalException.class, SystemException.class}
 )
 public interface SubscriptionsLocalService
 	extends BaseLocalService, PersistedModelLocalService {

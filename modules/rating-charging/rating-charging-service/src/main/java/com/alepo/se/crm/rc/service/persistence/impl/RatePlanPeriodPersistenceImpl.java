@@ -638,6 +638,7 @@ public class RatePlanPeriodPersistenceImpl
 		dbColumnNames.put("ratespecifiedas", "RateSpecifiedAS");
 		dbColumnNames.put("pulseUnit", "PulseUnit");
 		dbColumnNames.put("enablePulseRating", "EnablePulseRating");
+		dbColumnNames.put("ratePlanPeriodIndex", "RatePlanPeriodIndex");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -1250,7 +1251,8 @@ public class RatePlanPeriodPersistenceImpl
 			"maxSessLength", "zoneRateID", "usageSectionCode", "checkForCredit",
 			"minuteRatioQuery", "transferRatioQuery", "policyIndex", "endTime",
 			"banksToDeduct", "rateDisplayUnit", "rate", "rateQuery",
-			"ratespecifiedas", "pulseUnit", "enablePulseRating"
+			"ratespecifiedas", "pulseUnit", "enablePulseRating",
+			"ratePlanPeriodIndex"
 		});
 	private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(
 		new String[] {

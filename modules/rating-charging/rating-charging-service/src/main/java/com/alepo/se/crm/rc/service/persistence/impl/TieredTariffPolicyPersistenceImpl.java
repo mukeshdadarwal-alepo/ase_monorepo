@@ -107,6 +107,7 @@ public class TieredTariffPolicyPersistenceImpl
 		dbColumnNames.put("isActive", "IsActive");
 		dbColumnNames.put("usageAccumulator", "UsageAccumulator");
 		dbColumnNames.put("serviceUnitType", "ServiceUnitType");
+		dbColumnNames.put("isPcrf", "IsPcrf");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -671,7 +672,7 @@ public class TieredTariffPolicyPersistenceImpl
 			"tieredTariffPolicyIndex", "name", "description", "countFreeTime",
 			"nonAccumulated", "affiliateIndex", "serviceIdentifier",
 			"ratingGroupidentifier", "isActive", "usageAccumulator",
-			"serviceUnitType"
+			"serviceUnitType", "isPcrf"
 		});
 
 	@Override
