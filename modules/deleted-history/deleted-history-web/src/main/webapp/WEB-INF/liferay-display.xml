@@ -15,6 +15,5 @@
         <portlet id="customerviewhistory"/>
         <portlet id="Deleted Subscribers"/>
         <portlet id="customercareaudittrail"/>
-        <portlet id="pcrfAccountingLogHistory"/>
     </category>
 </display>
