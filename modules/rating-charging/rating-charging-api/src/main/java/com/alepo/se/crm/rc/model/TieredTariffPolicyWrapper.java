@@ -53,6 +53,7 @@ public class TieredTariffPolicyWrapper
 		attributes.put("isActive", getIsActive());
 		attributes.put("usageAccumulator", getUsageAccumulator());
 		attributes.put("serviceUnitType", getServiceUnitType());
+		attributes.put("isPcrf", getIsPcrf());
 
 		return attributes;
 	}
@@ -133,6 +134,12 @@ public class TieredTariffPolicyWrapper
 		if (serviceUnitType != null) {
 			setServiceUnitType(serviceUnitType);
 		}
+
+		Integer isPcrf = (Integer)attributes.get("isPcrf");
+
+		if (isPcrf != null) {
+			setIsPcrf(isPcrf);
+		}
 	}
 
 	/**
@@ -183,6 +190,16 @@ public class TieredTariffPolicyWrapper
 	@Override
 	public int getIsActive() {
 		return model.getIsActive();
+	}
+
+	/**
+	 * Returns the is pcrf of this tiered tariff policy.
+	 *
+	 * @return the is pcrf of this tiered tariff policy
+	 */
+	@Override
+	public int getIsPcrf() {
+		return model.getIsPcrf();
 	}
 
 	/**
@@ -328,6 +345,16 @@ public class TieredTariffPolicyWrapper
 	@Override
 	public void setIsActive(int isActive) {
 		model.setIsActive(isActive);
+	}
+
+	/**
+	 * Sets the is pcrf of this tiered tariff policy.
+	 *
+	 * @param isPcrf the is pcrf of this tiered tariff policy
+	 */
+	@Override
+	public void setIsPcrf(int isPcrf) {
+		model.setIsPcrf(isPcrf);
 	}
 
 	/**

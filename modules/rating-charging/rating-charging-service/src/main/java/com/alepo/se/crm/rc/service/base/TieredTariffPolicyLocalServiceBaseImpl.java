@@ -14,11 +14,9 @@
 
 package com.alepo.se.crm.rc.service.base;
 
-import com.alepo.se.crm.rc.exception.*;
 import com.alepo.se.crm.rc.model.TieredTariffPolicy;
 import com.alepo.se.crm.rc.service.TieredTariffPolicyLocalService;
 import com.alepo.se.crm.rc.service.TieredTariffPolicyLocalServiceUtil;
-import com.alepo.se.crm.rc.service.persistence.AccountingLogPersistence;
 import com.alepo.se.crm.rc.service.persistence.BankTypesPersistence;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPersistence;
 import com.alepo.se.crm.rc.service.persistence.CUGPersistence;
@@ -499,9 +497,6 @@ public abstract class TieredTariffPolicyLocalServiceBaseImpl
 			throw new RuntimeException(reflectiveOperationException);
 		}
 	}
-
-	@Reference
-	protected AccountingLogPersistence accountingLogPersistence;
 
 	@Reference
 	protected BankTypesPersistence bankTypesPersistence;

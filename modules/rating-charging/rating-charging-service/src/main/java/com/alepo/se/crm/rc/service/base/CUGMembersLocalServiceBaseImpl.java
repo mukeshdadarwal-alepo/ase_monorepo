@@ -14,11 +14,9 @@
 
 package com.alepo.se.crm.rc.service.base;
 
-import com.alepo.se.crm.rc.exception.*;
 import com.alepo.se.crm.rc.model.CUGMembers;
 import com.alepo.se.crm.rc.service.CUGMembersLocalService;
 import com.alepo.se.crm.rc.service.CUGMembersLocalServiceUtil;
-import com.alepo.se.crm.rc.service.persistence.AccountingLogPersistence;
 import com.alepo.se.crm.rc.service.persistence.BankTypesPersistence;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPK;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPersistence;
@@ -423,9 +421,6 @@ public abstract class CUGMembersLocalServiceBaseImpl
 			throw new RuntimeException(reflectiveOperationException);
 		}
 	}
-
-	@Reference
-	protected AccountingLogPersistence accountingLogPersistence;
 
 	@Reference
 	protected BankTypesPersistence bankTypesPersistence;

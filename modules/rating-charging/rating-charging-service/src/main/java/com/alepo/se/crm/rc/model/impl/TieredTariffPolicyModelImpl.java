@@ -74,7 +74,8 @@ public class TieredTariffPolicyModelImpl
 		{"accumulation", Types.INTEGER}, {"NonAccumulated", Types.BOOLEAN},
 		{"AffiliateIndex", Types.INTEGER}, {"ServiceIdentifier", Types.INTEGER},
 		{"RatingGroupidentifier", Types.INTEGER}, {"IsActive", Types.INTEGER},
-		{"UsageAccumulator", Types.VARCHAR}, {"ServiceUnitType", Types.VARCHAR}
+		{"UsageAccumulator", Types.VARCHAR}, {"ServiceUnitType", Types.VARCHAR},
+		{"IsPcrf", Types.INTEGER}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -93,10 +94,11 @@ public class TieredTariffPolicyModelImpl
 		TABLE_COLUMNS_MAP.put("IsActive", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("UsageAccumulator", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("ServiceUnitType", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("IsPcrf", Types.INTEGER);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table TieredTariffPolicy (TieredTariffPolicyIndex LONG not null primary key,Name VARCHAR(75) null,Description VARCHAR(75) null,CountFreeTime INTEGER,accumulation INTEGER,NonAccumulated BOOLEAN,AffiliateIndex INTEGER,ServiceIdentifier INTEGER,RatingGroupidentifier INTEGER,IsActive INTEGER,UsageAccumulator VARCHAR(75) null,ServiceUnitType VARCHAR(75) null)";
+		"create table TieredTariffPolicy (TieredTariffPolicyIndex LONG not null primary key,Name VARCHAR(75) null,Description VARCHAR(75) null,CountFreeTime INTEGER,accumulation INTEGER,NonAccumulated BOOLEAN,AffiliateIndex INTEGER,ServiceIdentifier INTEGER,RatingGroupidentifier INTEGER,IsActive INTEGER,UsageAccumulator VARCHAR(75) null,ServiceUnitType VARCHAR(75) null,IsPcrf INTEGER)";
 
 	public static final String TABLE_SQL_DROP = "drop table TieredTariffPolicy";
 
@@ -161,6 +163,7 @@ public class TieredTariffPolicyModelImpl
 		model.setIsActive(soapModel.getIsActive());
 		model.setUsageAccumulator(soapModel.getUsageAccumulator());
 		model.setServiceUnitType(soapModel.getServiceUnitType());
+		model.setIsPcrf(soapModel.getIsPcrf());
 
 		return model;
 	}
@@ -390,6 +393,11 @@ public class TieredTariffPolicyModelImpl
 			"serviceUnitType",
 			(BiConsumer<TieredTariffPolicy, String>)
 				TieredTariffPolicy::setServiceUnitType);
+		attributeGetterFunctions.put("isPcrf", TieredTariffPolicy::getIsPcrf);
+		attributeSetterBiConsumers.put(
+			"isPcrf",
+			(BiConsumer<TieredTariffPolicy, Integer>)
+				TieredTariffPolicy::setIsPcrf);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -603,6 +611,21 @@ public class TieredTariffPolicyModelImpl
 		_serviceUnitType = serviceUnitType;
 	}
 
+	@JSON
+	@Override
+	public int getIsPcrf() {
+		return _isPcrf;
+	}
+
+	@Override
+	public void setIsPcrf(int isPcrf) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_isPcrf = isPcrf;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -672,6 +695,7 @@ public class TieredTariffPolicyModelImpl
 		tieredTariffPolicyImpl.setIsActive(getIsActive());
 		tieredTariffPolicyImpl.setUsageAccumulator(getUsageAccumulator());
 		tieredTariffPolicyImpl.setServiceUnitType(getServiceUnitType());
+		tieredTariffPolicyImpl.setIsPcrf(getIsPcrf());
 
 		tieredTariffPolicyImpl.resetOriginalValues();
 
@@ -808,6 +832,8 @@ public class TieredTariffPolicyModelImpl
 			tieredTariffPolicyCacheModel.serviceUnitType = null;
 		}
 
+		tieredTariffPolicyCacheModel.isPcrf = getIsPcrf();
+
 		return tieredTariffPolicyCacheModel;
 	}
 
@@ -893,6 +919,7 @@ public class TieredTariffPolicyModelImpl
 	private int _isActive;
 	private String _usageAccumulator;
 	private String _serviceUnitType;
+	private int _isPcrf;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -937,6 +964,7 @@ public class TieredTariffPolicyModelImpl
 		_columnOriginalValues.put("IsActive", _isActive);
 		_columnOriginalValues.put("UsageAccumulator", _usageAccumulator);
 		_columnOriginalValues.put("ServiceUnitType", _serviceUnitType);
+		_columnOriginalValues.put("IsPcrf", _isPcrf);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -956,6 +984,7 @@ public class TieredTariffPolicyModelImpl
 		attributeNames.put("IsActive", "isActive");
 		attributeNames.put("UsageAccumulator", "usageAccumulator");
 		attributeNames.put("ServiceUnitType", "serviceUnitType");
+		attributeNames.put("IsPcrf", "isPcrf");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
@@ -994,6 +1023,8 @@ public class TieredTariffPolicyModelImpl
 		columnBitmasks.put("UsageAccumulator", 1024L);
 
 		columnBitmasks.put("ServiceUnitType", 2048L);
+
+		columnBitmasks.put("IsPcrf", 4096L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

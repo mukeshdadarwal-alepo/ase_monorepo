@@ -14,11 +14,9 @@
 
 package com.alepo.se.crm.rc.service.base;
 
-import com.alepo.se.crm.rc.exception.*;
 import com.alepo.se.crm.rc.model.ZoneRates;
 import com.alepo.se.crm.rc.service.ZoneRatesLocalService;
 import com.alepo.se.crm.rc.service.ZoneRatesLocalServiceUtil;
-import com.alepo.se.crm.rc.service.persistence.AccountingLogPersistence;
 import com.alepo.se.crm.rc.service.persistence.BankTypesPersistence;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPersistence;
 import com.alepo.se.crm.rc.service.persistence.CUGPersistence;
@@ -469,9 +467,6 @@ public abstract class ZoneRatesLocalServiceBaseImpl
 			throw new RuntimeException(reflectiveOperationException);
 		}
 	}
-
-	@Reference
-	protected AccountingLogPersistence accountingLogPersistence;
 
 	@Reference
 	protected BankTypesPersistence bankTypesPersistence;

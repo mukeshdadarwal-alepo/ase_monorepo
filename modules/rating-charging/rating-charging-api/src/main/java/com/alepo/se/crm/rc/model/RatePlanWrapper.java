@@ -65,6 +65,7 @@ public class RatePlanWrapper
 		attributes.put("timeQuotaThreshold", getTimeQuotaThreshold());
 		attributes.put("volumeQuotaThreshold", getVolumeQuotaThreshold());
 		attributes.put("volumeQuota", getVolumeQuota());
+		attributes.put("isPcrf", getIsPcrf());
 
 		return attributes;
 	}
@@ -223,6 +224,12 @@ public class RatePlanWrapper
 		if (volumeQuota != null) {
 			setVolumeQuota(volumeQuota);
 		}
+
+		Integer isPcrf = (Integer)attributes.get("isPcrf");
+
+		if (isPcrf != null) {
+			setIsPcrf(isPcrf);
+		}
 	}
 
 	/**
@@ -283,6 +290,16 @@ public class RatePlanWrapper
 	@Override
 	public int getIsActive() {
 		return model.getIsActive();
+	}
+
+	/**
+	 * Returns the is pcrf of this rate plan.
+	 *
+	 * @return the is pcrf of this rate plan
+	 */
+	@Override
+	public int getIsPcrf() {
+		return model.getIsPcrf();
 	}
 
 	/**
@@ -558,6 +575,16 @@ public class RatePlanWrapper
 	@Override
 	public void setIsActive(int isActive) {
 		model.setIsActive(isActive);
+	}
+
+	/**
+	 * Sets the is pcrf of this rate plan.
+	 *
+	 * @param isPcrf the is pcrf of this rate plan
+	 */
+	@Override
+	public void setIsPcrf(int isPcrf) {
+		model.setIsPcrf(isPcrf);
 	}
 
 	/**

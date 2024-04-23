@@ -58,6 +58,7 @@ public class RatePlanPeriodSoap implements Serializable {
 		soapModel.setRatespecifiedas(model.getRatespecifiedas());
 		soapModel.setPulseUnit(model.getPulseUnit());
 		soapModel.setEnablePulseRating(model.getEnablePulseRating());
+		soapModel.setRatePlanPeriodIndex(model.getRatePlanPeriodIndex());
 
 		return soapModel;
 	}
@@ -316,6 +317,14 @@ public class RatePlanPeriodSoap implements Serializable {
 		_enablePulseRating = enablePulseRating;
 	}
 
+	public int getRatePlanPeriodIndex() {
+		return _ratePlanPeriodIndex;
+	}
+
+	public void setRatePlanPeriodIndex(int ratePlanPeriodIndex) {
+		_ratePlanPeriodIndex = ratePlanPeriodIndex;
+	}
+
 	private int _ratePlanIndex;
 	private int _daysInWeek;
 	private int _startTime;
@@ -340,5 +349,6 @@ public class RatePlanPeriodSoap implements Serializable {
 	private int _ratespecifiedas;
 	private int _pulseUnit;
 	private int _enablePulseRating;
+	private int _ratePlanPeriodIndex;
 
 }

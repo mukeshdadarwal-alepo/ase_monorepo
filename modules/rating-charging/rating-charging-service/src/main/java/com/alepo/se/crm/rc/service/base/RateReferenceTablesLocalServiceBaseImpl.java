@@ -14,11 +14,9 @@
 
 package com.alepo.se.crm.rc.service.base;
 
-import com.alepo.se.crm.rc.exception.*;
 import com.alepo.se.crm.rc.model.RateReferenceTables;
 import com.alepo.se.crm.rc.service.RateReferenceTablesLocalService;
 import com.alepo.se.crm.rc.service.RateReferenceTablesLocalServiceUtil;
-import com.alepo.se.crm.rc.service.persistence.AccountingLogPersistence;
 import com.alepo.se.crm.rc.service.persistence.BankTypesPersistence;
 import com.alepo.se.crm.rc.service.persistence.CUGMembersPersistence;
 import com.alepo.se.crm.rc.service.persistence.CUGPersistence;
@@ -495,9 +493,6 @@ public abstract class RateReferenceTablesLocalServiceBaseImpl
 			throw new RuntimeException(reflectiveOperationException);
 		}
 	}
-
-	@Reference
-	protected AccountingLogPersistence accountingLogPersistence;
 
 	@Reference
 	protected BankTypesPersistence bankTypesPersistence;

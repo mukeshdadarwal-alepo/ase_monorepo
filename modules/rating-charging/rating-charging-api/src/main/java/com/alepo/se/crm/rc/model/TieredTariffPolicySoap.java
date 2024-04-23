@@ -45,6 +45,7 @@ public class TieredTariffPolicySoap implements Serializable {
 		soapModel.setIsActive(model.getIsActive());
 		soapModel.setUsageAccumulator(model.getUsageAccumulator());
 		soapModel.setServiceUnitType(model.getServiceUnitType());
+		soapModel.setIsPcrf(model.getIsPcrf());
 
 		return soapModel;
 	}
@@ -207,6 +208,14 @@ public class TieredTariffPolicySoap implements Serializable {
 		_serviceUnitType = serviceUnitType;
 	}
 
+	public int getIsPcrf() {
+		return _isPcrf;
+	}
+
+	public void setIsPcrf(int isPcrf) {
+		_isPcrf = isPcrf;
+	}
+
 	private long _tieredTariffPolicyIndex;
 	private String _name;
 	private String _description;
@@ -219,5 +228,6 @@ public class TieredTariffPolicySoap implements Serializable {
 	private int _isActive;
 	private String _usageAccumulator;
 	private String _serviceUnitType;
+	private int _isPcrf;
 
 }

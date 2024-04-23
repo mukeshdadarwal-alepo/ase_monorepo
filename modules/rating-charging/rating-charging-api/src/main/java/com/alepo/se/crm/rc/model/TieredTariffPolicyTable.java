@@ -74,6 +74,8 @@ public class TieredTariffPolicyTable
 		createColumn(
 			"ServiceUnitType", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
+	public final Column<TieredTariffPolicyTable, Integer> isPcrf = createColumn(
+		"IsPcrf", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 
 	private TieredTariffPolicyTable() {
 		super("TieredTariffPolicy", TieredTariffPolicyTable::new);

@@ -89,7 +89,7 @@ public class SubscriptionsModelImpl
 		{"customNumField10", Types.INTEGER}, {"expiryDate", Types.TIMESTAMP},
 		{"gracePeriodExpiration", Types.TIMESTAMP},
 		{"startDate", Types.TIMESTAMP}, {"barringStatus", Types.INTEGER},
-		{"UPBCharge", Types.BOOLEAN}
+		{"UPBCharge", Types.BOOLEAN}, {"subscriptoinActive", Types.INTEGER}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -134,10 +134,11 @@ public class SubscriptionsModelImpl
 		TABLE_COLUMNS_MAP.put("startDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("barringStatus", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("UPBCharge", Types.BOOLEAN);
+		TABLE_COLUMNS_MAP.put("subscriptoinActive", Types.INTEGER);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table subscriptions (subscriptionIndex LONG not null primary key,msisdn VARCHAR(75) null,imsi VARCHAR(75) null,sip_uri VARCHAR(75) null,user_nai VARCHAR(75) null,subscriberId VARCHAR(75) null,parentAccountId INTEGER,subscriptionCategory VARCHAR(75) null,subscriptionTokens VARCHAR(75) null,ratingTokens VARCHAR(75) null,priorityTokens VARCHAR(75) null,emailAddress VARCHAR(75) null,mobile VARCHAR(75) null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customField6 VARCHAR(75) null,customField7 VARCHAR(75) null,customField8 VARCHAR(75) null,customField9 VARCHAR(75) null,customField10 VARCHAR(75) null,customNumField1 INTEGER,customNumField2 INTEGER,customNumField3 INTEGER,customNumField4 INTEGER,customNumField5 INTEGER,customNumField6 INTEGER,customNumField7 INTEGER,customNumField8 INTEGER,customNumField9 INTEGER,customNumField10 INTEGER,expiryDate DATE null,gracePeriodExpiration DATE null,startDate DATE null,barringStatus INTEGER,UPBCharge BOOLEAN)";
+		"create table subscriptions (subscriptionIndex LONG not null primary key,msisdn VARCHAR(75) null,imsi VARCHAR(75) null,sip_uri VARCHAR(75) null,user_nai VARCHAR(75) null,subscriberId VARCHAR(75) null,parentAccountId INTEGER,subscriptionCategory VARCHAR(75) null,subscriptionTokens VARCHAR(75) null,ratingTokens VARCHAR(75) null,priorityTokens VARCHAR(75) null,emailAddress VARCHAR(75) null,mobile VARCHAR(75) null,customField1 VARCHAR(75) null,customField2 VARCHAR(75) null,customField3 VARCHAR(75) null,customField4 VARCHAR(75) null,customField5 VARCHAR(75) null,customField6 VARCHAR(75) null,customField7 VARCHAR(75) null,customField8 VARCHAR(75) null,customField9 VARCHAR(75) null,customField10 VARCHAR(75) null,customNumField1 INTEGER,customNumField2 INTEGER,customNumField3 INTEGER,customNumField4 INTEGER,customNumField5 INTEGER,customNumField6 INTEGER,customNumField7 INTEGER,customNumField8 INTEGER,customNumField9 INTEGER,customNumField10 INTEGER,expiryDate DATE null,gracePeriodExpiration DATE null,startDate DATE null,barringStatus INTEGER,UPBCharge BOOLEAN,subscriptoinActive INTEGER)";
 
 	public static final String TABLE_SQL_DROP = "drop table subscriptions";
 
@@ -227,6 +228,7 @@ public class SubscriptionsModelImpl
 		model.setStartDate(soapModel.getStartDate());
 		model.setBarringStatus(soapModel.getBarringStatus());
 		model.setUpbCharge(soapModel.isUpbCharge());
+		model.setSubscriptoinActive(soapModel.getSubscriptoinActive());
 
 		return model;
 	}
@@ -577,6 +579,12 @@ public class SubscriptionsModelImpl
 		attributeSetterBiConsumers.put(
 			"upbCharge",
 			(BiConsumer<Subscriptions, Boolean>)Subscriptions::setUpbCharge);
+		attributeGetterFunctions.put(
+			"subscriptoinActive", Subscriptions::getSubscriptoinActive);
+		attributeSetterBiConsumers.put(
+			"subscriptoinActive",
+			(BiConsumer<Subscriptions, Integer>)
+				Subscriptions::setSubscriptoinActive);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -1245,6 +1253,21 @@ public class SubscriptionsModelImpl
 		_upbCharge = upbCharge;
 	}
 
+	@JSON
+	@Override
+	public int getSubscriptoinActive() {
+		return _subscriptoinActive;
+	}
+
+	@Override
+	public void setSubscriptoinActive(int subscriptoinActive) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_subscriptoinActive = subscriptoinActive;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -1337,6 +1360,7 @@ public class SubscriptionsModelImpl
 		subscriptionsImpl.setStartDate(getStartDate());
 		subscriptionsImpl.setBarringStatus(getBarringStatus());
 		subscriptionsImpl.setUpbCharge(isUpbCharge());
+		subscriptionsImpl.setSubscriptoinActive(getSubscriptoinActive());
 
 		subscriptionsImpl.resetOriginalValues();
 
@@ -1645,6 +1669,8 @@ public class SubscriptionsModelImpl
 
 		subscriptionsCacheModel.upbCharge = isUpbCharge();
 
+		subscriptionsCacheModel.subscriptoinActive = getSubscriptoinActive();
+
 		return subscriptionsCacheModel;
 	}
 
@@ -1756,6 +1782,7 @@ public class SubscriptionsModelImpl
 	private Date _startDate;
 	private int _barringStatus;
 	private boolean _upbCharge;
+	private int _subscriptoinActive;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1826,6 +1853,7 @@ public class SubscriptionsModelImpl
 		_columnOriginalValues.put("startDate", _startDate);
 		_columnOriginalValues.put("barringStatus", _barringStatus);
 		_columnOriginalValues.put("UPBCharge", _upbCharge);
+		_columnOriginalValues.put("subscriptoinActive", _subscriptoinActive);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -1924,6 +1952,8 @@ public class SubscriptionsModelImpl
 		columnBitmasks.put("barringStatus", 68719476736L);
 
 		columnBitmasks.put("UPBCharge", 137438953472L);
+
+		columnBitmasks.put("subscriptoinActive", 274877906944L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

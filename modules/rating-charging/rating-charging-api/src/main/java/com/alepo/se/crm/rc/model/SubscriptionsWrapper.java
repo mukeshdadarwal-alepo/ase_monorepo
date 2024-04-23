@@ -80,6 +80,7 @@ public class SubscriptionsWrapper
 		attributes.put("startDate", getStartDate());
 		attributes.put("barringStatus", getBarringStatus());
 		attributes.put("upbCharge", isUpbCharge());
+		attributes.put("subscriptoinActive", getSubscriptoinActive());
 
 		return attributes;
 	}
@@ -315,6 +316,13 @@ public class SubscriptionsWrapper
 
 		if (upbCharge != null) {
 			setUpbCharge(upbCharge);
+		}
+
+		Integer subscriptoinActive = (Integer)attributes.get(
+			"subscriptoinActive");
+
+		if (subscriptoinActive != null) {
+			setSubscriptoinActive(subscriptoinActive);
 		}
 	}
 
@@ -686,6 +694,16 @@ public class SubscriptionsWrapper
 	@Override
 	public String getSubscriptionTokens() {
 		return model.getSubscriptionTokens();
+	}
+
+	/**
+	 * Returns the subscriptoin active of this subscriptions.
+	 *
+	 * @return the subscriptoin active of this subscriptions
+	 */
+	@Override
+	public int getSubscriptoinActive() {
+		return model.getSubscriptoinActive();
 	}
 
 	/**
@@ -1091,6 +1109,16 @@ public class SubscriptionsWrapper
 	@Override
 	public void setSubscriptionTokens(String subscriptionTokens) {
 		model.setSubscriptionTokens(subscriptionTokens);
+	}
+
+	/**
+	 * Sets the subscriptoin active of this subscriptions.
+	 *
+	 * @param subscriptoinActive the subscriptoin active of this subscriptions
+	 */
+	@Override
+	public void setSubscriptoinActive(int subscriptoinActive) {
+		model.setSubscriptoinActive(subscriptoinActive);
 	}
 
 	/**

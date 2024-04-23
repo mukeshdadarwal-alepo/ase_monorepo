@@ -383,6 +383,7 @@ public class RatePlanPersistenceImpl
 		dbColumnNames.put("timeQuotaThreshold", "TimeQuotaThreshold");
 		dbColumnNames.put("volumeQuotaThreshold", "VolumeQuotaThreshold");
 		dbColumnNames.put("volumeQuota", "VolumeQuota");
+		dbColumnNames.put("isPcrf", "IsPcrf");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -996,7 +997,8 @@ public class RatePlanPersistenceImpl
 			"balanceexpiryaction", "redirectAddressType", "redirectAddress",
 			"restrictionFilterRule", "restrictionFilterID", "description",
 			"affiliateIndex", "chargeChild", "chargeParent", "timeQuota",
-			"timeQuotaThreshold", "volumeQuotaThreshold", "volumeQuota"
+			"timeQuotaThreshold", "volumeQuotaThreshold", "volumeQuota",
+			"isPcrf"
 		});
 
 	@Override

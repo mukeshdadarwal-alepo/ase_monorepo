@@ -96,6 +96,8 @@ public class RatePlanTable extends BaseTable<RatePlanTable> {
 			Column.FLAG_DEFAULT);
 	public final Column<RatePlanTable, Integer> volumeQuota = createColumn(
 		"VolumeQuota", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
+	public final Column<RatePlanTable, Integer> isPcrf = createColumn(
+		"IsPcrf", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 
 	private RatePlanTable() {
 		super("rateplan", RatePlanTable::new);

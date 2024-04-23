@@ -1,87 +1,6 @@
 <?xml version="1.0"?>
 
 <model-hints>
-	<model name="com.alepo.se.crm.rc.model.AccountingLog">
-		<field name="alepoEdrId" type="String" />
-		<field name="parentSessionId" type="String" />
-		<field name="nasIdentifier" type="String" />
-		<field name="nasPort" type="int" />
-		<field name="acctSessionId" type="String" />
-		<field name="acctStatusType" type="int" />
-		<field name="acctTimeMark" type="int" />
-		<field name="acctDate" type="Date" />
-		<field name="userId" type="String" />
-		<field name="acctAuthentic" type="int" />
-		<field name="ispService" type="int" />
-		<field name="serviceType" type="int" />
-		<field name="framedProtocol" type="int" />
-		<field name="framedCompression" type="int" />
-		<field name="framedAddress" type="long" />
-		<field name="loginService" type="int" />
-		<field name="loginHost" type="int" />
-		<field name="acctDelayTime" type="int" />
-		<field name="acctSessionTime" type="int" />
-		<field name="acctInputOctets" type="double" />
-		<field name="acctOutputOctets" type="double" />
-		<field name="nasPortType" type="int" />
-		<field name="acctTerminateCause" type="int" />
-		<field name="callerId" type="String" />
-		<field name="callLeg" type="int" />
-		<field name="calledStationId" type="String" />
-		<field name="originalUserId" type="String" />
-		<field name="acctCharge" type="float" />
-		<field name="timeCharged" type="int" />
-		<field name="bytesCharged" type="long" />
-		<field name="dollarBankDeducted" type="float" />
-		<field name="timeBankDeducted" type="int" />
-		<field name="kbBankDeducted" type="int" />
-		<field name="userName" type="String" />
-		<field name="usageSectionCode" type="int" />
-		<field name="supplierId" type="String" />
-		<field name="buyNumberPrefix" type="String" />
-		<field name="sellNumberPrefix" type="String" />
-		<field name="callSuccess" type="boolean" />
-		<field name="buyCharge" type="float" />
-		<field name="eventTimestamp" type="int" />
-		<field name="rated" type="int" />
-		<field name="tieredTariffName" type="String" />
-		<field name="loggedByInterimPacket" type="int" />
-		<field name="nasPortId" type="String" />
-		<field name="authoritative" type="int" />
-		<field name="pdfId" type="String" />
-		<field name="sdfID" type="String" />
-		<field name="cugId" type="String" />
-		<field name="volumeQuotaLog" type="int" />
-		<field name="nasLocation" type="String" />
-		<field name="acctPacketsIn" type="float" />
-		<field name="acctPacketsOut" type="float" />
-		<field name="acctMultiSessionId" type="String" />
-		<field name="customField1" type="String" />
-		<field name="customField2" type="String" />
-		<field name="customField3" type="String" />
-		<field name="customField4" type="String" />
-		<field name="customField5" type="String" />
-		<field name="customField6" type="String" />
-		<field name="customField7" type="String" />
-		<field name="customField8" type="String" />
-		<field name="customField9" type="String" />
-		<field name="customField10" type="String" />
-		<field name="framedInterfaceId" type="String" />
-		<field name="framedIPv6Prefix" type="String" />
-		<field name="bankDeducted" type="String" />
-		<field name="sharedBankDeducted" type="String" />
-		<field name="serviceidentifier" type="int" />
-		<field name="ratinggroupidentifier" type="int" />
-		<field name="rerated" type="int" />
-		<field name="applicationId" type="int" />
-		<field name="connectFee" type="int" />
-		<field name="acctTotalOctets" type="long" />
-		<field name="ECI" type="String" />
-		<field name="originatingPartyAddress" type="String" />
-		<field name="destinationPartyAddress" type="String" />
-		<field name="numberPrefix" type="String" />
-		<field name="chargelabel" type="String" />
-	</model>
 	<model name="com.alepo.se.crm.rc.model.BankTypes">
 		<field name="bankTypeIndex" type="long" />
 		<field name="bankName" type="String" />
@@ -186,6 +105,7 @@
 		<field name="timeQuotaThreshold" type="int" />
 		<field name="volumeQuotaThreshold" type="int" />
 		<field name="volumeQuota" type="int" />
+		<field name="isPcrf" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.RatePlanPeriod">
 		<field name="ratePlanIndex" type="int" />
@@ -212,6 +132,7 @@
 		<field name="ratespecifiedas" type="int" />
 		<field name="pulseUnit" type="int" />
 		<field name="enablePulseRating" type="int" />
+		<field name="ratePlanPeriodIndex" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.RateReferenceTables">
 		<field name="rateReferenceTableIndex" type="long" />
@@ -271,6 +192,7 @@
 		<field name="startDate" type="Date" />
 		<field name="barringStatus" type="int" />
 		<field name="upbCharge" type="boolean" />
+		<field name="subscriptoinActive" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.TieredTariff">
 		<field name="tieredTariffIndex" type="long" />
@@ -295,6 +217,7 @@
 		<field name="isActive" type="int" />
 		<field name="usageAccumulator" type="String" />
 		<field name="serviceUnitType" type="String" />
+		<field name="isPcrf" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.ZoneRateNames">
 		<field name="zoneRateID" type="long" />

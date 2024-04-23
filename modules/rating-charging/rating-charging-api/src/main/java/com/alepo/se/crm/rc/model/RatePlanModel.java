@@ -409,4 +409,18 @@ public interface RatePlanModel extends BaseModel<RatePlan> {
 	 */
 	public void setVolumeQuota(int volumeQuota);
 
+	/**
+	 * Returns the is pcrf of this rate plan.
+	 *
+	 * @return the is pcrf of this rate plan
+	 */
+	public int getIsPcrf();
+
+	/**
+	 * Sets the is pcrf of this rate plan.
+	 *
+	 * @param isPcrf the is pcrf of this rate plan
+	 */
+	public void setIsPcrf(int isPcrf);
+
 }

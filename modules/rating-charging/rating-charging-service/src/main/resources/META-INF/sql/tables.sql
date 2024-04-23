@@ -48,90 +48,8 @@ create table TieredTariffPolicy (
 	RatingGroupidentifier INTEGER,
 	IsActive INTEGER,
 	UsageAccumulator VARCHAR(75) null,
-	ServiceUnitType VARCHAR(75) null
-);
-
-create table accountinglog (
-	AlepoEDRId VARCHAR(75) not null,
-	ParentSessionId VARCHAR(75) null,
-	NASIdentifier VARCHAR(75) null,
-	NASPort INTEGER,
-	AcctSessionId VARCHAR(75) null,
-	AcctStatusType INTEGER,
-	AcctTimeMark INTEGER not null,
-	AcctDate DATE null,
-	UserId VARCHAR(75) null,
-	AcctAuthentic INTEGER,
-	ISPService INTEGER,
-	ServiceType INTEGER,
-	FramedProtocol INTEGER,
-	FramedCompression INTEGER,
-	FramedAddress LONG,
-	LoginService INTEGER,
-	LoginHost INTEGER,
-	AcctDelayTime INTEGER,
-	AcctSessionTime INTEGER,
-	AcctInputOctets DOUBLE,
-	AcctOutputOctets DOUBLE,
-	NASPortType INTEGER,
-	AcctTerminateCause INTEGER,
-	CallerId VARCHAR(75) null,
-	CallLeg INTEGER,
-	CalledStationId VARCHAR(75) null,
-	OriginalUserId VARCHAR(75) null,
-	AcctCharge DOUBLE,
-	TimeCharged INTEGER,
-	BytesCharged LONG,
-	DollarBankDeducted DOUBLE,
-	TimeBankDeducted INTEGER,
-	KBBankDeducted INTEGER,
-	userName VARCHAR(75) null,
-	usageSectionCode INTEGER,
-	SupplierId VARCHAR(75) null,
-	BuyNumberPrefix VARCHAR(75) null,
-	SellNumberPrefix VARCHAR(75) null,
-	CallSuccess BOOLEAN,
-	BuyCharge DOUBLE,
-	eventTimestamp INTEGER,
-	Rated INTEGER,
-	TieredTariffName VARCHAR(75) null,
-	LoggedByInterimPacket INTEGER,
-	NASPortId VARCHAR(75) null,
-	Authoritative INTEGER not null,
-	PDFID VARCHAR(75) null,
-	SDFID VARCHAR(75) null,
-	CugId VARCHAR(75) null,
-	VolumeQuotaLog INTEGER,
-	NasLocation VARCHAR(75) null,
-	AcctPacketsIn DOUBLE,
-	AcctPacketsOut DOUBLE,
-	acctMultiSessionId VARCHAR(75) null,
-	CustomField1 VARCHAR(75) null,
-	CustomField2 VARCHAR(75) null,
-	CustomField3 VARCHAR(75) null,
-	CustomField4 VARCHAR(75) null,
-	CustomField5 VARCHAR(75) null,
-	CustomField6 VARCHAR(75) null,
-	CustomField7 VARCHAR(75) null,
-	CustomField8 VARCHAR(75) null,
-	CustomField9 VARCHAR(75) null,
-	CustomField10 VARCHAR(75) null,
-	FramedInterfaceId VARCHAR(75) null,
-	FramedIPv6Prefix VARCHAR(75) null,
-	BankDeducted VARCHAR(75) null,
-	SharedBankDeducted VARCHAR(75) null,
-	Serviceidentifier INTEGER,
-	Ratinggroupidentifier INTEGER,
-	Rerated INTEGER,
-	ApplicationId INTEGER,
-	ConnectFee INTEGER,
-	AcctTotalOctets LONG,
-	ECI VARCHAR(75) null,
-	OriginatingPartyAddress VARCHAR(75) null,
-	DestinationPartyAddress VARCHAR(75) null,
-	NumberPrefix VARCHAR(75) null,
-	Chargelabel VARCHAR(75) null,
-	primary key (AlepoEDRId, AcctTimeMark, Authoritative)
+	ServiceUnitType VARCHAR(75) null,
+	IsPcrf INTEGER
 );
 
 create table banktypes (
@@ -220,7 +138,8 @@ create table rateplan (
 	TimeQuota INTEGER,
 	TimeQuotaThreshold INTEGER,
 	VolumeQuotaThreshold INTEGER,
-	VolumeQuota INTEGER
+	VolumeQuota INTEGER,
+	IsPcrf INTEGER
 );
 
 create table rateplanperiod (
@@ -248,6 +167,7 @@ create table rateplanperiod (
 	RateSpecifiedAS INTEGER,
 	PulseUnit INTEGER,
 	EnablePulseRating INTEGER,
+	RatePlanPeriodIndex INTEGER,
 	primary key (RatePlanIndex, DaysInWeek, StartTime, HolidayPolicyIndex)
 );
 
@@ -310,7 +230,8 @@ create table subscriptions (
 	gracePeriodExpiration DATE null,
 	startDate DATE null,
 	barringStatus INTEGER,
-	UPBCharge BOOLEAN
+	UPBCharge BOOLEAN,
+	subscriptoinActive INTEGER
 );
 
 create table zoneratenames (

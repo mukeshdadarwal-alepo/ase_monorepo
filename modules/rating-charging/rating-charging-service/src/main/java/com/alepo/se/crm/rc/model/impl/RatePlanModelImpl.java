@@ -83,7 +83,8 @@ public class RatePlanModelImpl
 		{"AffiliateIndex", Types.INTEGER}, {"ChargeChild", Types.BOOLEAN},
 		{"ChargeParent", Types.BOOLEAN}, {"TimeQuota", Types.INTEGER},
 		{"TimeQuotaThreshold", Types.INTEGER},
-		{"VolumeQuotaThreshold", Types.INTEGER}, {"VolumeQuota", Types.INTEGER}
+		{"VolumeQuotaThreshold", Types.INTEGER}, {"VolumeQuota", Types.INTEGER},
+		{"IsPcrf", Types.INTEGER}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -114,10 +115,11 @@ public class RatePlanModelImpl
 		TABLE_COLUMNS_MAP.put("TimeQuotaThreshold", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("VolumeQuotaThreshold", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("VolumeQuota", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("IsPcrf", Types.INTEGER);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table rateplan (RatePlanIndex LONG not null primary key,Name VARCHAR(75) null,RatingGroupIdentifier INTEGER,ServiceIdentifier INTEGER,ServiceUnitType VARCHAR(75) null,Quota DOUBLE,QuotaUnit INTEGER,QuotaThreshold DOUBLE,QuotaThresholdUnit INTEGER,RatingMethod INTEGER,IsActive INTEGER,Balanceexpiryaction INTEGER,RedirectAddressType INTEGER,RedirectAddress VARCHAR(75) null,RestrictionFilterRule VARCHAR(75) null,RestrictionFilterID VARCHAR(75) null,Description VARCHAR(75) null,AffiliateIndex INTEGER,ChargeChild BOOLEAN,ChargeParent BOOLEAN,TimeQuota INTEGER,TimeQuotaThreshold INTEGER,VolumeQuotaThreshold INTEGER,VolumeQuota INTEGER)";
+		"create table rateplan (RatePlanIndex LONG not null primary key,Name VARCHAR(75) null,RatingGroupIdentifier INTEGER,ServiceIdentifier INTEGER,ServiceUnitType VARCHAR(75) null,Quota DOUBLE,QuotaUnit INTEGER,QuotaThreshold DOUBLE,QuotaThresholdUnit INTEGER,RatingMethod INTEGER,IsActive INTEGER,Balanceexpiryaction INTEGER,RedirectAddressType INTEGER,RedirectAddress VARCHAR(75) null,RestrictionFilterRule VARCHAR(75) null,RestrictionFilterID VARCHAR(75) null,Description VARCHAR(75) null,AffiliateIndex INTEGER,ChargeChild BOOLEAN,ChargeParent BOOLEAN,TimeQuota INTEGER,TimeQuotaThreshold INTEGER,VolumeQuotaThreshold INTEGER,VolumeQuota INTEGER,IsPcrf INTEGER)";
 
 	public static final String TABLE_SQL_DROP = "drop table rateplan";
 
@@ -205,6 +207,7 @@ public class RatePlanModelImpl
 		model.setTimeQuotaThreshold(soapModel.getTimeQuotaThreshold());
 		model.setVolumeQuotaThreshold(soapModel.getVolumeQuotaThreshold());
 		model.setVolumeQuota(soapModel.getVolumeQuota());
+		model.setIsPcrf(soapModel.getIsPcrf());
 
 		return model;
 	}
@@ -459,6 +462,9 @@ public class RatePlanModelImpl
 		attributeSetterBiConsumers.put(
 			"volumeQuota",
 			(BiConsumer<RatePlan, Integer>)RatePlan::setVolumeQuota);
+		attributeGetterFunctions.put("isPcrf", RatePlan::getIsPcrf);
+		attributeSetterBiConsumers.put(
+			"isPcrf", (BiConsumer<RatePlan, Integer>)RatePlan::setIsPcrf);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -888,6 +894,21 @@ public class RatePlanModelImpl
 		_volumeQuota = volumeQuota;
 	}
 
+	@JSON
+	@Override
+	public int getIsPcrf() {
+		return _isPcrf;
+	}
+
+	@Override
+	public void setIsPcrf(int isPcrf) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_isPcrf = isPcrf;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -966,6 +987,7 @@ public class RatePlanModelImpl
 		ratePlanImpl.setTimeQuotaThreshold(getTimeQuotaThreshold());
 		ratePlanImpl.setVolumeQuotaThreshold(getVolumeQuotaThreshold());
 		ratePlanImpl.setVolumeQuota(getVolumeQuota());
+		ratePlanImpl.setIsPcrf(getIsPcrf());
 
 		ratePlanImpl.resetOriginalValues();
 
@@ -1143,6 +1165,8 @@ public class RatePlanModelImpl
 
 		ratePlanCacheModel.volumeQuota = getVolumeQuota();
 
+		ratePlanCacheModel.isPcrf = getIsPcrf();
+
 		return ratePlanCacheModel;
 	}
 
@@ -1240,6 +1264,7 @@ public class RatePlanModelImpl
 	private int _timeQuotaThreshold;
 	private int _volumeQuotaThreshold;
 	private int _volumeQuota;
+	private int _isPcrf;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1297,6 +1322,7 @@ public class RatePlanModelImpl
 		_columnOriginalValues.put(
 			"VolumeQuotaThreshold", _volumeQuotaThreshold);
 		_columnOriginalValues.put("VolumeQuota", _volumeQuota);
+		_columnOriginalValues.put("IsPcrf", _isPcrf);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -1328,6 +1354,7 @@ public class RatePlanModelImpl
 		attributeNames.put("TimeQuotaThreshold", "timeQuotaThreshold");
 		attributeNames.put("VolumeQuotaThreshold", "volumeQuotaThreshold");
 		attributeNames.put("VolumeQuota", "volumeQuota");
+		attributeNames.put("IsPcrf", "isPcrf");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
@@ -1390,6 +1417,8 @@ public class RatePlanModelImpl
 		columnBitmasks.put("VolumeQuotaThreshold", 4194304L);
 
 		columnBitmasks.put("VolumeQuota", 8388608L);
+
+		columnBitmasks.put("IsPcrf", 16777216L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

@@ -64,7 +64,7 @@ public class RatePlanPeriodCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(49);
+		StringBundler sb = new StringBundler(51);
 
 		sb.append("{ratePlanIndex=");
 		sb.append(ratePlanIndex);
@@ -114,6 +114,8 @@ public class RatePlanPeriodCacheModel
 		sb.append(pulseUnit);
 		sb.append(", enablePulseRating=");
 		sb.append(enablePulseRating);
+		sb.append(", ratePlanPeriodIndex=");
+		sb.append(ratePlanPeriodIndex);
 		sb.append("}");
 
 		return sb.toString();
@@ -181,6 +183,7 @@ public class RatePlanPeriodCacheModel
 		ratePlanPeriodImpl.setRatespecifiedas(ratespecifiedas);
 		ratePlanPeriodImpl.setPulseUnit(pulseUnit);
 		ratePlanPeriodImpl.setEnablePulseRating(enablePulseRating);
+		ratePlanPeriodImpl.setRatePlanPeriodIndex(ratePlanPeriodIndex);
 
 		ratePlanPeriodImpl.resetOriginalValues();
 
@@ -231,6 +234,8 @@ public class RatePlanPeriodCacheModel
 		pulseUnit = objectInput.readInt();
 
 		enablePulseRating = objectInput.readInt();
+
+		ratePlanPeriodIndex = objectInput.readInt();
 
 		ratePlanPeriodPK = new RatePlanPeriodPK(
 			ratePlanIndex, daysInWeek, startTime, holidayPolicyIndex);
@@ -310,6 +315,8 @@ public class RatePlanPeriodCacheModel
 		objectOutput.writeInt(pulseUnit);
 
 		objectOutput.writeInt(enablePulseRating);
+
+		objectOutput.writeInt(ratePlanPeriodIndex);
 	}
 
 	public int ratePlanIndex;
@@ -336,6 +343,7 @@ public class RatePlanPeriodCacheModel
 	public int ratespecifiedas;
 	public int pulseUnit;
 	public int enablePulseRating;
+	public int ratePlanPeriodIndex;
 	public transient RatePlanPeriodPK ratePlanPeriodPK;
 
 }
