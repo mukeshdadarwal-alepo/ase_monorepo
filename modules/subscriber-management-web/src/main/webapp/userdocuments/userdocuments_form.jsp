@@ -132,11 +132,11 @@
 									</alepo-core:div>
 									<alepo-core:div class="row">
 									<%if(uploadPhoto != null ){%>
-										<select class="alepo-customtag-element" name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocument(this)">
+										<select class="alepo-customtag-element required" name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocument(this)">
 											<option value="Identity Proof">Identity Proof</option>											
 										</select>
 									<%}else{ %>
-										<select class="alepo-customtag-element" name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocument(this)">
+										<select class="alepo-customtag-element required" name="_<%= pName %>_documentType"  id="documentType" onchange="populateDocument(this)">
 											<option value=""><liferay-ui:message key="SELECT"/></option>
 											<%
 											if(userDocumentsDocTypes!=null){
@@ -158,11 +158,11 @@
 									</alepo-core:div>
 									<alepo-core:div class="row">
 										<%if(uploadPhoto != null){%>
-											<select class="alepo-customtag-element" name="_<%= pName %>_document"  id="user_document" onchange="populateDocument(this)">
+											<select class="alepo-customtag-element required" name="_<%= pName %>_document"  id="user_document" onchange="populateDocument(this)">
 												<option value="Subscriber photograph">Subscriber photograph</option>											
 											</select>
 										<%}else{ %>
-											<select class="alepo-customtag-element" name="_<%= pName %>_document"  id="user_document">
+											<select class="alepo-customtag-element required" name="_<%= pName %>_document"  id="user_document">
 												<option value=""><liferay-ui:message key="SELECT"/></option>
 											</select>
 										<%} %>										
