@@ -1,12 +1,10 @@
-<?xml version="1.0"?>
+9<?xml version="1.0"?>
 <!DOCTYPE display PUBLIC "-//Liferay//DTD Display 7.4.0//EN" "http://www.liferay.com/dtd/liferay-display_7_4_0.dtd">
 
 <display>
 	<category name="Rating-Charging">
         <portlet id="sessions"/>
         <portlet id="sessioncalls"/>
-        <portlet id="ocssessioncalls"/>
-        <portlet id="pcrfsessioncalls"/>
         <portlet id="plpmember"/>
         <portlet id="banktypes"/>
         <portlet id="chargeableevent"/>
