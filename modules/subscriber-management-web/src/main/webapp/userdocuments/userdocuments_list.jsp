@@ -44,6 +44,34 @@
             }
         });
     });
+	$("select[name='table.ud.documentType']").change(function(){
+		var val = $(this).val();
+		var attrVal = $("option[value='"+val+"']",$(this)).attr("systemKey");
+		$("[name='table.ud.document'] option").each(function() {
+    	$(this).remove();
+		});
+		$("select[name='table.ud.document']").append('<option value=""><liferay-ui:message key="ALL"/></option>');
+		if(val!=""){
+		<%
+		if(userDocumentsDocNames!=null){
+			Iterator<String> iter = userDocumentsDocTypes.keySet().iterator();
+				while(iter.hasNext()){
+		    		String key = iter.next();
+		      		if(userDocumentsDocNames.containsKey(key)){
+		  				String values[] =userDocumentsDocNames.get(key).split(","); 
+						for(String value :values){
+						%>	
+						if(attrVal == '<%=key%>'){
+							$("select[name='table.ud.document']").append("<option value=<%=value%>><%=value%></option>");
+					}
+					<%
+				}
+		    }
+		}
+	}
+	%>
+}
+	});
 </script>
 <script type="text/javascript">
 
