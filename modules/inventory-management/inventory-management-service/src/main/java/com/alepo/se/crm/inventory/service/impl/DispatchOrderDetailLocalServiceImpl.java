@@ -54,7 +54,7 @@ public class DispatchOrderDetailLocalServiceImpl extends DispatchOrderDetailLoca
     public DispatchOrderDetail addDispatchOrderDetail(DispatchOrderDetail dispatchOrderDetail)
     {
         dispatchOrderDetail.setDeviceType(
-                Optional.ofNullable(dispatchOrderDetail.getDeviceType()).filter(saleableTag -> !saleableTag.isBlank()).orElse(StringPool.SPACE));
+                Optional.ofNullable(dispatchOrderDetail.getDeviceType()).filter(deviceType -> !deviceType.isBlank()).orElse(StringPool.SPACE));
         return super.addDispatchOrderDetail(dispatchOrderDetail);
     }
 }
