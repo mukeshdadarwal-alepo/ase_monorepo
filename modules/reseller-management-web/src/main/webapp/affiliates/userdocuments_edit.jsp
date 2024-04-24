@@ -47,6 +47,8 @@
 	jQuery.validator.addClassRules("documentFile", {
 		documentFile: true
 	});
+	populateDocumentEdit($('#documentType'));
+	$("#affiliateDocument").val('<%=document.getDocument()%>');	
 		
  }); 
  
@@ -58,8 +60,8 @@
  function resetEditForm(){
 		$("#alepo-userdocuments-editfm").resetForm();
 		populateDocumentEdit($("[name=<portlet:namespace/>documentType]",$("#alepo-userdocuments-editfm")));
-		$("[name=<portlet:namespace/>document]",$("#alepo-userdocuments-editfm")).val('<%=document.getDocument()%>');
-	 }
+		$("#affiliateDocument option").val('<%=document.getDocument()%>');	
+ }
  function populateDocumentEdit(field){
 	var val = $(field).val();
 	var attrVal = $("option[value='"+val+"']",$(field)).attr("systemKey");
@@ -189,7 +191,7 @@ $('#verifiedBy1').show();
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFIEDBY"/></label>
 									</alepo-core:div>
 									<alepo-core:div class="row">
-										<input type="text" size="30"  name="_<%= pName %>_verifiedBy" readonly="readonly"	value="<%=verifiedBy %>" />
+										<input type="text" size="30" name="_<%= pName %>_verifiedBy" readonly="readonly" value="<%=verifiedBy %>" />
 									</alepo-core:div>
 							</alepo-core:div>
 							<%	} %>
