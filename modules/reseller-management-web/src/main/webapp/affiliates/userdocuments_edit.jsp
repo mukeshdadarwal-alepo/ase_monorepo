@@ -191,7 +191,7 @@ $('#verifiedBy1').show();
 										<label><alepo-core:message key="USERDOCUMENTS_VERIFIEDBY"/></label>
 									</alepo-core:div>
 									<alepo-core:div class="row">
-										<input type="text" size="30" name="_<%= pName %>_verifiedBy" readonly="readonly" value="<%=verifiedBy %>" />
+										<input type="text" size="30" name="_<%= pName %>_verifiedBy" readonly="readonly" value="<%=user.getScreenName() %>" />
 									</alepo-core:div>
 							</alepo-core:div>
 							<%	} %>
