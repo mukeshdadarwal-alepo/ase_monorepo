@@ -1,28 +1,11 @@
-<%
-ResourceURL standardReplyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-standardReplyURL.setParameter("BLOCK_MODE", "true");
-long plidVal1=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket");
-PortletURL addReplay = new PortletURLImpl(request, "ttstandardreply_WAR_troubleticket", plidVal1, PortletRequest.RENDER_PHASE);
-String strutsPath = "/ase/ttstandardreply_action";
-addReplay.setParameter("mvcPath", "/standardreply/standardreply_form.jsp");
-addReplay.setParameter("CMD", "form");
-addReplay.setWindowState(LiferayWindowState.POP_UP);
-%>	
-<script>
+<%@ include file="../init.jsp"%>
+
+<script type="text/javascript">
 		function onSuccessExecute(data){
 			oTableKB.draw(false);
 		}
-		function returnRenderURL(dataValue, displayVal)
-		{
-			var url = Liferay.PortletURL.createRenderURL();
-			url.setWindowState('exclusive');
-			url.setPlid('<%=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "ttstandardreply_WAR_troubleticket")%>');
-			url.setPortletId('ttstandardreply_WAR_troubleticket');
-			url.setParameter("CMD","edit");
-			url.setParameter("recId",dataValue);
-			return '<a href="javascript:modalPopup(\'Update Reply\',\'' + url + '\');">' + displayVal + '</a>';
-		}
 </script>
+
 <alepo-datatable:datatable tableIdentifier="oTableKB"
 	datatableColumns="checkbox,
 		table.STANDARDREPLY.ttStandardReplyIndex,
@@ -42,16 +25,15 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 	languageKeyPrefix="TROUBLETICKET_STANDARDREPLY"
 	entityClass="<%=TTStandardReply.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath=""
-	sAjaxSource="<%=standardReplyURL.toString() %>"
+	addMvcPath="/standardreply/standardreply_form.jsp"
+	updateMvcPath="/standardreply/standardreply_edit.jsp"
+	showUpdateLink="true"
+	linkColumnIndex="2"
 	deleteCMD="deleteReply"
-	addVisible="false" 
+	addVisible="true" 
 	hidddenColumnsIndex="1"
-	deleteKeyColumnIndex="1">
- 	<fnrender columnIndex="2"> 
-		return returnRenderURL(row['ttStandardReplyIndex'], row['title']);
-	</fnrender>
+	deleteKeyColumnIndex="1"
+	popupWidthHeight = "450,500">
 	<fnrender columnIndex="3"> 
 		if(row['status'] ==1){
 			return "Active";
@@ -80,9 +62,8 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 		{
 			return "N/A";
 		}
-		</fnrender>
-		
-		 <fnrender columnIndex="7"> 
+	</fnrender>
+	<fnrender columnIndex="7"> 
 			if(row['FORAFFILIATES'] ==1)
 			{
 				return "Yes";
@@ -91,7 +72,7 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 			{
 				return "No";
 			}
-		</fnrender>
+	</fnrender>
 	<searchColumnValues columnName="table.STANDARDREPLY.status">
 			 =All,1=Active,0=Inactive
 	</searchColumnValues>
@@ -107,7 +88,4 @@ addReplay.setWindowState(LiferayWindowState.POP_UP);
 	</searchColumnValues>
 	<searchColumnCriterias columnName="table.STANDARDREPLY.FORAFFILIATES">
 	</searchColumnCriterias>
-	<actionHTML> 
-		<input id="add-button"  class="add-button" type="Button" value="<liferay-ui:message key="ADD"/>" onClick="modalPopup('<liferay-ui:message key="ADD_REPLY"/>', '<%=addReplay.toString()%>');" />
-	</actionHTML>
 </alepo-datatable:datatable>

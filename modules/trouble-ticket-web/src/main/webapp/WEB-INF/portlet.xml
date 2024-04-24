@@ -9,7 +9,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/troubleticket/view.jsp</value>
+            <value>/troubleticketcategory/troubleticketcategory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -48,7 +48,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/standardreply/standardreply_view.jsp</value>
+            <value>/standardreply/standardreply_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -126,7 +126,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/troubleticketcategory/troubleticketcategory_view.jsp</value>
+            <value>/troubleticketcategory/troubleticketcategory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -165,7 +165,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/troubleticketcategory/troubleticketsubcategory_view.jsp</value>
+            <value>/troubleticketcategory/troubleticketsubcategory_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
