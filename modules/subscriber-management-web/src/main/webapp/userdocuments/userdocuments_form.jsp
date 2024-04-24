@@ -168,7 +168,7 @@
 										<%} %>										
 									</alepo-core:div>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2" dependson="subscriberIndex">		
+							<alepo-core:div class="col-md-6 pb-2 pt-2" dependson="subscriberIndex">		
 									<alepo-core:div class="row">
 										<label><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
 									</alepo-core:div>
@@ -198,9 +198,7 @@
 								</alepo-core:div>
 								<alepo-core:div class="row">
 									 <input type="file" name="_<%= pName %>_dataFile" class="documentFile required"/>
-								</alepo-core:div>				
-							</alepo-core:div> 
-							<alepo-core:div class="col-md-6 pb-2">			
+								</alepo-core:div>
 								<alepo-core:div class="row" colspan="2">
 									<%if(uploadPhoto != null){%>
 										<span class="imagefiless"> (Only <%=allowedImageExtensions%> file extensions allowed to upload)</span>
@@ -210,8 +208,9 @@
 									<%} %>
 									
 									
-								</alepo-core:div>
-							</alepo-core:div>
+								</alepo-core:div>				
+							</alepo-core:div> 
+							
 						</div>
 					</alepo-core:div>
 					<alepo-core:div class="row" valign="top">
