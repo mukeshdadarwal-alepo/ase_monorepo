@@ -28482,10 +28482,6 @@ button.bg-dark:focus {
   background-color: #111116 !important;
 }
 
-.bg-white {
-  background-color: #fff !important;
-}
-
 .bg-transparent {
   background-color: transparent !important;
 }
@@ -28495,19 +28491,19 @@ button.bg-dark:focus {
 }
 
 .border-top {
-  border-top: 0.0625rem solid #f1f2f5 !important;
+  border-top: 0.0625rem solid  var(--alepo-color200) !important;
 }
 
 .border-right {
-  border-left: 0.0625rem solid #f1f2f5 !important;
+  border-left: 0.0625rem solid var(--alepo-color200) !important;
 }
 
 .border-bottom {
-  border-bottom: 0.0625rem solid #f1f2f5 !important;
+  border-bottom: 0.0625rem solid var(--alepo-color200) !important;
 }
 
 .border-left {
-  border-right: 0.0625rem solid #f1f2f5 !important;
+  border-right: 0.0625rem solid var(--alepo-color200) !important;
 }
 
 .border-0 {

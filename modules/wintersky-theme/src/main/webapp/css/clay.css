@@ -35,7 +35,7 @@
   --info: #2e5aac;
   --warning: #b95000;
   --danger: #da1414;
-  --light: #f1f2f5;
+  --light: var(--alepo-color400);
   --dark: #272833;
   --breakpoint-xs: 0;
   --breakpoint-sm: 576px;
@@ -848,7 +848,7 @@ pre code {
 }
 
 .jumbotron {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   border-radius: 0.375rem;
   margin-bottom: 2rem;
   padding: 2rem 1rem;
@@ -1423,12 +1423,12 @@ input[type=button].btn-block {
   color: #272833;
 }
 .btn-secondary:active {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   border-color: #cdced9;
   color: #272833;
 }
 .btn-secondary[aria-expanded=true], .btn-secondary.active, .btn-secondary.show, .show > .btn-secondary.dropdown-toggle {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   border-color: #cdced9;
   color: #272833;
 }
@@ -1583,8 +1583,8 @@ input[type=button].btn-block {
 }
 
 .btn-light {
-  background-color: #f1f2f5;
-  border-color: #f1f2f5;
+  background-color: var(--alepo-color400);
+  border-color: var(--alepo-color400);
   color: #272833;
 }
 .btn-light:hover {
@@ -1608,8 +1608,8 @@ input[type=button].btn-block {
   color: #272833;
 }
 .btn-light:disabled, .btn-light.disabled {
-  background-color: #f1f2f5;
-  border-color: #f1f2f5;
+  background-color: var(--alepo-color400);
+  border-color: var(--alepo-color400);
   color: #272833;
 }
 .form-file-input:focus + .btn-light {
@@ -1848,12 +1848,12 @@ input[type=button].btn-block {
   color: #da1414;
 }
 .btn-outline-light {
-  border-color: #f1f2f5;
-  color: #f1f2f5;
+  border-color: var(--alepo-color400);
+  color: var(--alepo-color400);
 }
 .btn-outline-light:hover {
   background-color: #e2e4ea;
-  border-color: #f1f2f5;
+  border-color: var(--alepo-color400);
   color: #272833;
 }
 .btn-outline-light:focus, .btn-outline-light.focus {
@@ -1862,17 +1862,17 @@ input[type=button].btn-block {
 }
 .btn-outline-light:active {
   background-color: #d3d6e0;
-  border-color: #f1f2f5;
+  border-color: var(--alepo-color400);
   color: #272833;
 }
 .btn-outline-light[aria-expanded=true], .btn-outline-light.active, .btn-outline-light.show, .show > .btn-outline-light.dropdown-toggle {
   background-color: #d3d6e0;
-  border-color: #f1f2f5;
+  border-color: var(--alepo-color400);
   color: #272833;
 }
 .btn-outline-light:disabled, .btn-outline-light.disabled {
   background-color: transparent;
-  color: #f1f2f5;
+  color: var(--alepo-color400);
 }
 .btn-outline-dark {
   border-color: #272833;
@@ -3896,7 +3896,7 @@ input[type=button].btn-block {
 .alert-dark {
   background-color: #393a4a;
   border-color: #30313f;
-  color: #f1f2f5;
+  color: var(--alepo-color400);
 }
 .alert-dark hr {
   border-top-color: #252631;
@@ -3920,16 +3920,16 @@ input[type=button].btn-block {
   border-color: #1c1d25;
 }
 .alert-dark .close {
-  color: #f1f2f5;
+  color: var(--alepo-color400);
 }
 .alert-dark .close:hover, .alert-dark .close:focus {
-  color: #f1f2f5;
+  color: var(--alepo-color400);
 }
 .alert-dark .alert-link {
-  color: #f1f2f5;
+  color: var(--alepo-color400);
 }
 .alert-dark .lead {
-  color: #f1f2f5;
+  color: var(--alepo-color400);
 }
 
 .badge {
@@ -4158,15 +4158,15 @@ input[type=button].btn-block {
   color: #fff;
 }
 .badge-light {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 .badge-light[href]:hover {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 .badge-light[href]:focus, .badge-light[href].focus {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   box-shadow: 0 0 0 0.2rem rgba(241, 242, 245, 0.5);
   color: #272833;
 }
@@ -4892,12 +4892,12 @@ button.label-dark:focus {
 }
 .label-light {
   background-color: #272833;
-  border-color: #f1f2f5;
-  color: #f1f2f5;
+  border-color: var(--alepo-color400);
+  color: var(--alepo-color400);
 }
 a.label-light:hover,
 button.label-light:hover {
-  border-color: #f1f2f5;
+  border-color: var(--alepo-color400);
   color: #d3d6e0;
 }
 a.label-light:focus,
@@ -4906,7 +4906,7 @@ button.label-light:focus {
 }
 
 .label-light[tabindex]:hover {
-  border-color: #f1f2f5;
+  border-color: var(--alepo-color400);
   color: #d3d6e0;
 }
 .label-light[tabindex]:focus {
@@ -4996,8 +4996,8 @@ button.label-inverse-danger:hover {
   color: #fff;
 }
 .label-inverse-light {
-  background-color: #f1f2f5;
-  border-color: #f1f2f5;
+  background-color: var(--alepo-color400);
+  border-color: var(--alepo-color400);
   color: #272833;
 }
 a.label-inverse-light:hover,
@@ -5953,7 +5953,7 @@ button.label-inverse-dark:hover {
 .card-interactive.card:active, .card-interactive.card.active,
 .card-interactive .card:active,
 .card-interactive .card.active {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .card-interactive::after {
   border-radius: 0 0 0.25rem 0.25rem;
@@ -5988,7 +5988,7 @@ button.label-inverse-dark:hover {
 .card-interactive-primary.card:active, .card-interactive-primary.card.active,
 .card-interactive-primary .card:active,
 .card-interactive-primary .card.active {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .card-interactive-primary:hover::after, .card-interactive-primary.hover::after {
   background-color: #0b5fff;
@@ -7112,7 +7112,7 @@ label .reference-mark {
 }
 
 .form-control {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   border-color: #e7e7ed;
   border-style: solid;
   border-bottom-width: 0.0625rem;
@@ -7157,8 +7157,8 @@ label .reference-mark {
   outline: 0;
 }
 .form-control:disabled, .form-control.disabled {
-  background-color: #f1f2f5;
-  border-color: #f1f2f5;
+  background-color: var(--alepo-color400);
+  border-color: var(--alepo-color400);
   color: #a7a9bc;
   cursor: not-allowed;
   opacity: 1;
@@ -7315,8 +7315,8 @@ div.form-control-sm {
   outline: 0;
 }
 .form-control-inset:disabled, .form-control-inset.disabled {
-  background-color: #f1f2f5;
-  border-color: #f1f2f5;
+  background-color: var(--alepo-color400);
+  border-color: var(--alepo-color400);
   color: #a7a9bc;
   cursor: not-allowed;
   opacity: 1;
@@ -7493,7 +7493,7 @@ fieldset[disabled] label .form-control {
 }
 
 fieldset[disabled] .form-control, .form-control[disabled] {
-  border-color: #f1f2f5;
+  border-color: var(--alepo-color400);
   color: #a7a9bc;
   cursor: not-allowed;
   opacity: 1;
@@ -8144,7 +8144,7 @@ button.component-action:focus {
   margin-left: -0.1875rem;
 }
 .clay-range-input .clay-range-track {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   border-radius: 100px;
   height: 0.25rem;
   margin-top: -0.125rem;
@@ -8294,7 +8294,7 @@ button.component-action:focus {
   cursor: not-allowed;
 }
 .clay-range-input .form-control-range:disabled ~ .clay-range-track {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .clay-range-input .form-control-range:disabled ~ .clay-range-progress {
   background-color: #b3cdff;
@@ -8758,8 +8758,8 @@ label.custom-control-label {
   cursor: not-allowed;
 }
 .custom-control-input[disabled] ~ .custom-control-label::before, .custom-control-input:disabled ~ .custom-control-label::before {
-  background-color: #f1f2f5;
-  border-color: #f1f2f5;
+  background-color: var(--alepo-color400);
+  border-color: var(--alepo-color400);
   box-shadow: none;
 }
 .custom-control-input[disabled] ~ .custom-control-label, .custom-control-input:disabled ~ .custom-control-label {
@@ -8804,7 +8804,7 @@ label.custom-control-label {
   background-size: 50%;
 }
 .custom-radio .custom-control-input:disabled ~ .custom-control-label::before {
-  border-color: #f1f2f5;
+  border-color: var(--alepo-color400);
 }
 .custom-radio .custom-control-input:disabled:checked ~ .custom-control-label::before {
   background-color: #b3cdff;
@@ -8855,7 +8855,7 @@ label.custom-control-label {
 .custom-select {
   -webkit-appearance: none;
   appearance: none;
-  background: #f1f2f5 url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23393a4a' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 1rem center/8px 10px;
+  background: var(--alepo-color400) url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23393a4a' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 1rem center/8px 10px;
   border: 0.0625rem solid #e7e7ed;
   border-radius: 0.25rem;
   box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.075);
@@ -8875,7 +8875,7 @@ label.custom-control-label {
   outline: 0;
 }
 .custom-select:focus::-ms-value {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 .custom-select[multiple], .custom-select[size]:not([size="1"]) {
@@ -8884,7 +8884,7 @@ label.custom-control-label {
   padding-right: 1rem;
 }
 .custom-select:disabled {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #6b6c7e;
 }
 .custom-select::-ms-expand {
@@ -8932,7 +8932,7 @@ label.custom-control-label {
   box-shadow: 0 0 0 0.125rem #fff , 0 0 0 0.25rem #80acff;
 }
 .custom-file-input[disabled] ~ .custom-file-label, .custom-file-input:disabled ~ .custom-file-label {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .custom-file-input:lang(en) ~ .custom-file-label::after {
   content: "Browse";
@@ -8942,7 +8942,7 @@ label.custom-control-label {
 }
 
 .custom-file-label {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   border: 0.0625rem solid #e7e7ed;
   border-radius: 0.25rem;
   box-shadow: 0 0 rgba(0, 0, 0, 0);
@@ -9270,22 +9270,22 @@ label.custom-control-label {
   transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
 }
 .date-picker-nav .nav-btn:hover {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 .date-picker-nav .nav-btn:focus, .date-picker-nav .nav-btn.focus {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   box-shadow: 0 0 0 0.2rem rgba(11, 95, 255, 0.25);
   color: #272833;
 }
 .date-picker-nav .nav-btn:active {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .date-picker-nav .nav-btn:active:focus {
   box-shadow: 0 0 0 0.2rem rgba(11, 95, 255, 0.25);
 }
 .date-picker-nav .nav-btn[aria-expanded=true], .date-picker-nav .nav-btn.active, .date-picker-nav .nav-btn.show, .show > .date-picker-nav .nav-btn.dropdown-toggle {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .date-picker-nav .nav-btn:disabled, .date-picker-nav .nav-btn.disabled {
   background-color: transparent;
@@ -9308,11 +9308,11 @@ label.custom-control-label {
   padding-top: 0;
 }
 .date-picker-nav select.form-control:hover {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 .date-picker-nav select.form-control:focus, .date-picker-nav select.form-control.focus {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 .date-picker-nav select.form-control:disabled, .date-picker-nav select.form-control.disabled {
@@ -9451,11 +9451,11 @@ button.date-picker-date {
 }
 
 .date-picker-date:hover {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 .date-picker-date:focus, .date-picker-date.focus {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   box-shadow: 0 0 0 0.2rem rgba(11, 95, 255, 0.25);
   color: #272833;
   outline: 0;
@@ -9587,7 +9587,7 @@ button.date-picker-date {
 
 .was-validated .custom-select:valid, .custom-select.is-valid {
   border-color: #287d3c;
-  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23393a4a' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 1rem center/8px 10px, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%23287d3c' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e") #f1f2f5 no-repeat center right 2rem/calc(0.75em + 0.4375rem) calc(0.75em + 0.4375rem);
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23393a4a' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 1rem center/8px 10px, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8' viewBox='0 0 8 8'%3e%3cpath fill='%23287d3c' d='M2.3 6.73L.6 4.53c-.4-1.04.46-1.4 1.1-.8l1.1 1.4 3.4-3.8c.6-.63 1.6-.27 1.2.7l-4 4.6c-.43.5-.8.4-1.1.1z'/%3e%3c/svg%3e") var(--alepo-color400) no-repeat center right 2rem/calc(0.75em + 0.4375rem) calc(0.75em + 0.4375rem);
   padding-right: calc( 	(1em * 0.75) + (2 * 0.4375rem * 0.75) + 1rem + 		1rem );
 }
 .was-validated .custom-select:valid:focus, .custom-select.is-valid:focus {
@@ -9679,7 +9679,7 @@ button.date-picker-date {
 
 .was-validated .custom-select:invalid, .custom-select.is-invalid {
   border-color: #da1414;
-  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23393a4a' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 1rem center/8px 10px, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23da1414' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23da1414' stroke='none'/%3e%3c/svg%3e") #f1f2f5 no-repeat center right 2rem/calc(0.75em + 0.4375rem) calc(0.75em + 0.4375rem);
+  background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='4' height='5' viewBox='0 0 4 5'%3e%3cpath fill='%23393a4a' d='M2 0L0 2h4zm0 5L0 3h4z'/%3e%3c/svg%3e") no-repeat right 1rem center/8px 10px, url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%23da1414' viewBox='0 0 12 12'%3e%3ccircle cx='6' cy='6' r='4.5'/%3e%3cpath stroke-linejoin='round' d='M5.8 3.6h.4L6 6.5z'/%3e%3ccircle cx='6' cy='8.2' r='.6' fill='%23da1414' stroke='none'/%3e%3c/svg%3e") var(--alepo-color400) no-repeat center right 2rem/calc(0.75em + 0.4375rem) calc(0.75em + 0.4375rem);
   padding-right: calc( 	(1em * 0.75) + (2 * 0.4375rem * 0.75) + 1rem + 		1rem );
 }
 .was-validated .custom-select:invalid:focus, .custom-select.is-invalid:focus {
@@ -10337,8 +10337,8 @@ button.date-picker-date {
   border-color: #80acff;
 }
 .input-group-inset:disabled ~ .input-group-inset-item {
-  background-color: #f1f2f5;
-  border-color: #f1f2f5;
+  background-color: var(--alepo-color400);
+  border-color: var(--alepo-color400);
 }
 .input-group-inset ~ .form-feedback-group {
   order: 13;
@@ -10346,7 +10346,7 @@ button.date-picker-date {
 
 .input-group .input-group-inset-item {
   align-items: center;
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   border-bottom-width: 0.0625rem;
   border-color: #e7e7ed;
   border-left-width: 0.0625rem;
@@ -10506,7 +10506,7 @@ button.date-picker-date {
   z-index: 1;
 }
 .list-group-item-action:active {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 
@@ -11665,7 +11665,7 @@ button.date-picker-date {
   color: #fff;
 }
 .multi-step-item.active .multi-step-divider {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .multi-step-item.active.complete .multi-step-icon {
   background-color: #0b5fff;
@@ -11695,7 +11695,7 @@ button.date-picker-date {
   color: #a7a9bc;
 }
 .multi-step-item.disabled .multi-step-icon {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   background-repeat: no-repeat;
   color: #a7a9bc;
   cursor: not-allowed;
@@ -11708,7 +11708,7 @@ button.date-picker-date {
   color: #a7a9bc;
 }
 .multi-step-item.disabled .multi-step-divider {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 
 .multi-step-title {
@@ -11726,7 +11726,7 @@ button.date-picker-date {
 }
 
 .multi-step-divider {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   height: 0.25rem;
   margin-left: 2rem;
   margin-top: -0.25rem;
@@ -11763,7 +11763,7 @@ button.date-picker-date {
 
 .multi-step-icon {
   align-items: center;
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   border-radius: 100px;
   border-width: 0;
   color: #6b6c7e;
@@ -11781,12 +11781,12 @@ button.date-picker-date {
   width: 2rem;
 }
 .multi-step-icon:hover {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #6b6c7e;
   text-decoration: none;
 }
 .multi-step-icon:focus {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   box-shadow: 0 0 0 0.125rem #fff , 0 0 0 0.25rem #80acff;
   color: #6b6c7e;
   outline: 0;
@@ -15934,7 +15934,7 @@ button.date-picker-date {
 }
 .navigation-bar-light {
   background-color: #fff;
-  border-color: #f1f2f5;
+  border-color: var(--alepo-color400);
   border-style: solid;
 }
 .navigation-bar-light .nav-link,
@@ -15983,7 +15983,7 @@ button.date-picker-date {
 @media (max-width: 575.98px) {
   .navigation-bar-light.navbar-expand-sm.navbar-collapse-absolute .navbar-collapse {
     background-color: #fff;
-    border-color: #f1f2f5;
+    border-color: var(--alepo-color400);
   }
   .navigation-bar-light.navbar-expand-sm .navbar-collapse .navbar-nav .dropdown-header,
 .navigation-bar-light.navbar-expand-sm .navbar-collapse .navbar-nav .dropdown-item {
@@ -16006,7 +16006,7 @@ button.date-picker-date {
 @media (max-width: 767.98px) {
   .navigation-bar-light.navbar-expand-md.navbar-collapse-absolute .navbar-collapse {
     background-color: #fff;
-    border-color: #f1f2f5;
+    border-color: var(--alepo-color400);
   }
   .navigation-bar-light.navbar-expand-md .navbar-collapse .navbar-nav .dropdown-header,
 .navigation-bar-light.navbar-expand-md .navbar-collapse .navbar-nav .dropdown-item {
@@ -16029,7 +16029,7 @@ button.date-picker-date {
 @media (max-width: 991.98px) {
   .navigation-bar-light.navbar-expand-lg.navbar-collapse-absolute .navbar-collapse {
     background-color: #fff;
-    border-color: #f1f2f5;
+    border-color: var(--alepo-color400);
   }
   .navigation-bar-light.navbar-expand-lg .navbar-collapse .navbar-nav .dropdown-header,
 .navigation-bar-light.navbar-expand-lg .navbar-collapse .navbar-nav .dropdown-item {
@@ -16052,7 +16052,7 @@ button.date-picker-date {
 @media (max-width: 1279.98px) {
   .navigation-bar-light.navbar-expand-xl.navbar-collapse-absolute .navbar-collapse {
     background-color: #fff;
-    border-color: #f1f2f5;
+    border-color: var(--alepo-color400);
   }
   .navigation-bar-light.navbar-expand-xl .navbar-collapse .navbar-nav .dropdown-header,
 .navigation-bar-light.navbar-expand-xl .navbar-collapse .navbar-nav .dropdown-item {
@@ -17147,7 +17147,7 @@ button.date-picker-date {
 }
 
 .progress {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   border-radius: 100px;
   box-shadow: none;
   display: flex;
@@ -17835,7 +17835,7 @@ a.sheet-subtitle:focus {
   color: #272833;
 }
 .sidebar-light .sidebar-panel {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .sidebar-light .sidebar-dt {
   color: #6b6c7e;
@@ -19065,11 +19065,11 @@ caption {
   background-color: #f0f5ff;
 }
 .table-hover tbody .table-active:hover .quick-action-menu {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 
 .table-active .quick-action-menu {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 
 .table-list .quick-action-menu {
@@ -19710,14 +19710,14 @@ caption {
 }
 .tbar-light {
   background-color: #fff;
-  box-shadow: inset 1px 0 0 0 #f1f2f5 , inset -1px 0 0 0 #f1f2f5;
+  box-shadow: inset 1px 0 0 0 var(--alepo-color400) , inset -1px 0 0 0 var(--alepo-color400);
   color: #6b6c7e;
 }
 .tbar-light .tbar-divider-before::before {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .tbar-light .tbar-divider-after::after {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
 }
 .tbar-light .tbar-btn-monospaced:hover {
   color: #272833;
@@ -19726,11 +19726,11 @@ caption {
   color: #272833;
 }
 .tbar-light .tbar-btn-monospaced:active {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 .tbar-light .tbar-btn-monospaced[aria-expanded=true], .tbar-light .tbar-btn-monospaced.active, .tbar-light .tbar-btn-monospaced.show, .show > .tbar-light .tbar-btn-monospaced.dropdown-toggle {
-  background-color: #f1f2f5;
+  background-color: var(--alepo-color400);
   color: #272833;
 }
 .tbar-light .tbar-btn-monospaced:disabled, .tbar-light .tbar-btn-monospaced.disabled {
@@ -25007,7 +25007,7 @@ button.bg-danger:focus {
 }
 
 .bg-light {
-  background-color: #f1f2f5 !important;
+  background-color: var(--alepo-color400) !important;
 }
 
 a.bg-light:hover, a.bg-light:focus,
@@ -25026,32 +25026,28 @@ button.bg-dark:focus {
   background-color: #111116 !important;
 }
 
-.bg-white {
-  background-color: #fff !important;
-}
-
 .bg-transparent {
   background-color: transparent !important;
 }
 
 .border {
-  border: 0.0625rem solid #f1f2f5 !important;
+  border: 0.0625rem solid var(--alepo-color400);
 }
 
 .border-top {
-  border-top: 0.0625rem solid #f1f2f5 !important;
+  border-top: 0.0625rem solid var(--alepo-color400);
 }
 
 .border-right {
-  border-right: 0.0625rem solid #f1f2f5 !important;
+  border-right: 0.0625rem solid var(--alepo-color400) ;
 }
 
 .border-bottom {
-  border-bottom: 0.0625rem solid #f1f2f5 !important;
+  border-bottom: 0.0625rem solid var(--alepo-color400);
 }
 
 .border-left {
-  border-left: 0.0625rem solid #f1f2f5 !important;
+  border-left: 0.0625rem solid var(--alepo-color400) ;
 }
 
 .border-0 {
@@ -25099,7 +25095,7 @@ button.bg-dark:focus {
 }
 
 .border-light {
-  border-color: #f1f2f5 !important;
+  border-color: var(--alepo-color400) !important;
 }
 
 .border-dark {
@@ -30482,7 +30478,7 @@ a.text-danger:hover, a.text-danger:focus {
 }
 
 .text-light {
-  color: #f1f2f5 !important;
+  color: var(--alepo-color400) !important;
 }
 
 a.text-light:hover, a.text-light:focus {
