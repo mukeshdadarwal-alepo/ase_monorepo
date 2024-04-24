@@ -1331,7 +1331,7 @@
 					<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6">
-					<label for="allowedOutstanding">${currencySymbol}&nbsp;<alepo-core:span id="" currencyFormat="true" >${lastPaidAmount}
+					<label for="allowedOutstanding">${currencySymbol}&nbsp;<alepo-core:span id="currencySymbolCls" currencyFormat="true" >${lastPaidAmount}
 					</alepo-core:span>
 					</label>
 				</div>
