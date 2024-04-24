@@ -30,7 +30,11 @@
 		orderIndex=SalesOrderLocalServiceUtil.getUnDispatchedOrderByAffiliateAndSystemUser(LiferayExtensionHelper.getLoggedInAffiliateIndex(), LiferayExtensionHelper.getLoggedInUserId()).getSalesOrderIndex();
 		orderDetailList =  SalesOrderDetailLocalServiceUtil.getSalesOrderDetailBySalesOrderIndex(orderIndex);
 		isFreshOrder=false;
-	}catch(NoSuchSalesOrderException e){}
+	}catch(NoSuchSalesOrderException e){
+		orderIndex=ParamUtil.getLong(request, "orderIndex");
+		orderDetailList =  SalesOrderDetailLocalServiceUtil.getSalesOrderDetailBySalesOrderIndex(orderIndex);
+	    isFreshOrder=true;
+	}
 	
 	String currencyName = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
 	String currencyFormat = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
@@ -52,10 +56,6 @@
                         console.log('decimalPlaces :',decimalPlaces);
                         $('#responselabel').remove();
                         $('.makePayment').css('display','none');
-                        <%if(isFreshOrder){%>
-                        $('.selectpaymentdiv').css('display','none');
-                        $('.selectpaymentdiv').html('&nbsp;');
-                        <%}%>
                         $('.modalClose').click(function(){
                             hideModal();
                         });
