@@ -13,10 +13,12 @@ package com.alepo.se.crm.inventory.service.impl;
 
 import com.alepo.se.crm.inventory.model.DispatchOrderDetail;
 import com.alepo.se.crm.inventory.service.base.DispatchOrderDetailLocalServiceBaseImpl;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.List;
+import java.util.Optional;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -46,5 +48,13 @@ public class DispatchOrderDetailLocalServiceImpl extends DispatchOrderDetailLoca
     public List<DispatchOrderDetail> getDispatchOrderDetails(long dispatchOrderIndex) throws SystemException
     {
         return dispatchOrderDetailPersistence.findByDispatchOrderIndex(dispatchOrderIndex);
+    }
+
+
+    public DispatchOrderDetail addDispatchOrderDetail(DispatchOrderDetail dispatchOrderDetail)
+    {
+        dispatchOrderDetail.setDeviceType(
+                Optional.ofNullable(dispatchOrderDetail.getDeviceType()).filter(saleableTag -> !saleableTag.isBlank()).orElse(StringPool.SPACE));
+        return super.addDispatchOrderDetail(dispatchOrderDetail);
     }
 }
