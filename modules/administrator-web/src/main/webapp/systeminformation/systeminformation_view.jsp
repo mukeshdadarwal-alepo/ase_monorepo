@@ -167,10 +167,10 @@
 	<div class="row">
 		<alepo-core:div dependson="nasConfigured" class="col">
 			<div class="row min-height-row">
-				<div class="col-md-8 col-sm-12">
+				<div class="col-md-10 col-sm-12">
 					<label class="text-font-a2a2a2"><liferay-ui:message key="Configured_Location"/></label>
 				</div>
-				<div class="col-md-4 col-sm-12" id="nasConfigured-refresh">
+				<div class="col-md-2 col-sm-12" id="nasConfigured-refresh">
 					<a href="javascript:;;" onclick="getNasConfigured();">
           				<span class="glyphicon glyphicon-repeat alepo-theme-color"></span>
         			</a>
@@ -201,11 +201,11 @@
 		<alepo-core:div dependson="systemUsersOnline" class="col">
 			<div class="vertical-row"></div>
 			<div class="row min-height-row">
-				<div class="col-md-8 col-sm-12">
+				<div class="col-md-10 col-sm-12">
 					<label class="text-font-a2a2a2"><liferay-ui:message
 							key="SYSTEM_USERS_ONLINE" /></label>
 				</div>
-				<div class="col-md-4 col-sm-12" id="systemUsersOnline-refresh">
+				<div class="col-md-2 col-sm-12" id="systemUsersOnline-refresh">
 					<a href="javascript:;;" onclick="getActiveUsersCount();"> <span
 						class="glyphicon glyphicon-repeat alepo-theme-color"></span>
 					</a>
@@ -234,11 +234,11 @@
 		<alepo-core:div dependson="totalActiveUsers" class="col">
 			<div class="vertical-row"></div>
 			<div class="row min-height-row">
-				<div class="col-md-8 col-sm-12">
+				<div class="col-md-10 col-sm-12">
 					<label class="text-font-a2a2a2"><liferay-ui:message
 							key="TOTAL_ACTIVE_USERS" /></label>
 				</div>
-				<div class="col-md-4 col-sm-12" id="totalActiveUsers-refresh">
+				<div class="col-md-2 col-sm-12" id="totalActiveUsers-refresh">
 					<a href="javascript:;;" onclick="getTotalActiveUsersCount();">
 						<span class="glyphicon glyphicon-repeat alepo-theme-color"></span>
 					</a>
@@ -268,11 +268,11 @@
 		</alepo-core:div>
 		<alepo-core:div dependson="totalUsers" class="col">
 			<div class="row min-height-row">
-				<div class="col-md-8 col-sm-12">
+				<div class="col-md-10 col-sm-12">
 					<label class="text-font-a2a2a2"><liferay-ui:message
 							key="USERS_IN_DATABASE" /></label>
 				</div>
-				<div class="col-md-4 col-sm-12" id="totalUsers-refresh">
+				<div class="col-md-2 col-sm-12" id="totalUsers-refresh">
 					<a href="javascript:;;" onclick="getUsersCount();"> <span
 						class="glyphicon glyphicon-repeat alepo-theme-color"></span>
 					</a>
