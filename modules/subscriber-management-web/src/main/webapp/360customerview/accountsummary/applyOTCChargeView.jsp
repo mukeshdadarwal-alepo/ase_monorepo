@@ -114,7 +114,7 @@
                         </alepo-core:span>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <input id="charge" Onchange="CalculateTax()" type="text" class="required" name="Charge"></input>&nbsp;<%=currencySymbol%>
+                        <input id="charge" Onchange="CalculateTax()" type="text" class="required" name="Charge"></input><div class="pt-2"><%=currencySymbol%></div>
                     </alepo-core:div>
                 </alepo-core:div>
                 <span id="chargeRow"></span>
@@ -146,7 +146,7 @@
                         </alepo-core:span>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <textarea id="chargeRemark" name="Remarks" class="required" maxchars="750"></textarea>
+                        <textarea id="chargeRemark" name="Remarks" class="required mr-3" maxchars="750"></textarea>
                     </alepo-core:div>
                 </alepo-core:div>
             </div>
