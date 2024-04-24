@@ -1,6 +1,5 @@
 <%@ include file="../init.jsp"%>
 	<%! 
-		String strutsActionPath = "/ase/troubleticketsubcategory_action";
 		Map<String,String> subcategoryDeptMap = new HashMap<String,String>();
 		Map<String,String> availableForSavedMap = new HashMap<String,String>();
 	%>
@@ -10,6 +9,7 @@
 	actionURL.setParameter("uniqueCheckColumns", "");
 	actionURL.setParameter("primaryCheckColumns", "");
 	actionURL.setParameter("CMD", "updateSubcategory");
+	
 	long recId = GetterUtil.getLong(request.getParameter("recId"));
 	TroubleTicketSubcategory subcategoryObj = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(recId);	 
 	DynamicQuery updateDependent = TTSubcategoryDeptLocalServiceUtil.dynamicQuery().add(
@@ -142,180 +142,179 @@ function fetchApplicableFor(categoryIndex){
 			});	
 		}
 </script>
-<fieldset>
-	<div class="card">
-    <form id="alepo-troubletickettype-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
-        <input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="ttSubcategoryName" />
-        <input type="hidden" id="ttSubcategoryIndex" name="<portlet:namespace/>ttSubcategoryIndex" value="<%=subcategoryObj.getTtSubcategoryIndex() %>" />
-        <div class="row px-4">
-            <div class="col-md-6 pb-2" <%=getDisplay("ttSubcategoryName")%>>
-                <div class="row"><span class="title"><label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_NAME"/><%=getRequiredFont("ttSubcategoryName")%></label></span></div>
-                <div class="row"><input type="text" name="<portlet:namespace/>ttSubcategoryName" size="30" maxchars="56" class="<%=getRequiredClass("ttSubcategoryName")%>"  value="<%=subcategoryObj.getTtSubcategoryName()%>" ></div>
+
+<div class="container-fluid">
+   <form id="alepo-troubletickettype-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST">
+      <input type="hidden" name="<portlet:namespace/>uniqueCheckColumns" value="ttSubcategoryName" />
+	  <input type="hidden" id="ttSubcategoryIndex" name="<portlet:namespace/>ttSubcategoryIndex" value="<%=subcategoryObj.getTtSubcategoryIndex() %>" />
+      <div class="row px-4">
+         <div <%=getDisplay("ttSubcategoryName")%> class="col-md-6 pb-2" >
+            <div class="row">
+               <label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_NAME"/><%=getRequiredFont("ttSubcategoryName")%></label>
             </div>
-            <div class="col-md-6 pb-2" <%=getDisplay("ttSubcategoryDescription")%>>
-                <div class="row"><span class="title"><label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_DESCRIPTION"/><%=getRequiredFont("ttSubcategoryDescription")%></label></span></div>
-                <div class="row">
-                <textarea  name="<portlet:namespace/>ttSubcategoryDescription" maxchars="256" class="<%=getRequiredClass("ttSubcategoryDescription")%>" ><%=subcategoryObj.getTtSubcategoryDescription()%></textarea>
-               </div>
+            <div class="row">
+               <input type="text" name="<portlet:namespace/>ttSubcategoryName" size="30" maxchars="56" class="<%=getRequiredClass("ttSubcategoryName")%>" value="<%=subcategoryObj.getTtSubcategoryName()%>">
             </div>
-            <div class="col-md-6 pb-2" <%=getDisplay("ttCategoryIndex")%>>
-                <div class="row"><span class="title"><label><liferay-ui:message key="CATEGORY"/><%=getRequiredFont("ttCategoryIndex")%></label></span></div>
-                <div class="row">
-                    <select id="CategoryIndexId" name="<portlet:namespace/>ttCategoryIndex" class="<%=getRequiredClass("ttCategoryIndex")%>" onchange="fetchApplicableFor(this.value)" >
-                        <%
-                            for(TroubleTicketCategory queryCategory : queryCategoryList){
-                        %>
-                            <option value="<%=queryCategory.getTtCategoryIndex()%>"  <%=(queryCategory.getTtCategoryIndex()==subcategoryObj.getTtCategoryIndex())?"selected":"" %>><%=queryCategory.getTtCategoryName() %></option>
-                        <% } %>
-                    </select>
-                </div>
-            </div>
-            <div class="col-md-6 pb-2" <%=getDisplay("ttSubcategoryPriority")%>>
-                <div class="row"><span class="title"><label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_PRIORITY"/><%=getRequiredFont("ttSubcategoryPriority")%></label></span></div>
-                <div class="row">
-                    <select id="subcategoryPriority" name="<portlet:namespace/>ttSubcategoryPriority" class="<%=getRequiredClass("ttSubcategoryPriority")%>" <%=getDisabled("ttSubcategoryPriority")%>>
-                        <%
-                            Map<String, String> priorityMap = ConfUtil.getInstance().getKeyValues("[TTpriority]", "Message.properties");
-                            Set<Map.Entry<String, String>> priorityValues = priorityMap.entrySet();
-                            Iterator<Map.Entry<String, String>> priorityIterator = priorityValues.iterator();
-                            while (priorityIterator.hasNext())
-                            {
-                                Map.Entry<String, String> priorityEntry = priorityIterator.next();
-                        %>
-                        <option value="<%=priorityEntry.getKey()%>"
-                            <%=priorityEntry.getKey().equalsIgnoreCase(subcategoryObj.getTtSubcategoryPriority()) ? "selected" : ""%>>
-                        <%=priorityEntry.getValue()%></option>
-                        <%
-                            }
-                        %>
-                    </select>
-                </div>
-            </div>
-            <div class="col-md-6 pb-2" <%=getDisplay("ttSubcategorySeverity")%>>
-                <div class="row"><span class="title"><label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_SEVERITY"/><%=getRequiredFont("subcategorySeverity")%></label></span></div>
-                <div class="row">
-                    <select id="ttSubcategorySeverity" name="<portlet:namespace/>ttSubcategorySeverity"
-                        class="<%=getRequiredClass("ttSubcategorySeverity")%>"
-                        <%=getDisabled("ttSubcategorySeverity")%>>
-                        <%
-                            Map<String, String> severityMap = ConfUtil.getInstance().getKeyValues("[TTSeverity]", "Message.properties");
-                            Set<Map.Entry<String, String>> severityValues = severityMap.entrySet();
-                            Iterator<Map.Entry<String, String>> severityIterator = severityValues.iterator();
-                            while (severityIterator.hasNext())
-                            {
-                                Map.Entry<String, String> severityEntry = severityIterator.next();
-                        %>
-                        <option value="<%=severityEntry.getKey()%>" 
-                            <%=subcategoryObj.getTtSubcategorySeverity().equalsIgnoreCase(severityEntry.getKey()) ? "selected" : ""%>>
-                            <%=severityEntry.getValue()%>
-                        </option>
-                        <%
-                            }
-                        %>
-                    </select>
-                </div>
-            </div>
-            <div class="col-md-6 pb-2" <%=getDisplay("ttUserGroupIndices")%>>
-                <div class="row"><span class="ttUserGroupIndex"><label><liferay-ui:message key="DEPARTMENT"/><%=getRequiredFont("ttUserGroupIndex")%></label></span></div>
-                <div class="row">
-                    <select name="<portlet:namespace/>ttUserGroupIndex" id="ttUserGroupIndex" multiple="multiple" size="5" class="<%=getRequiredClass("ttUserGroupIndex")%>" <%=getDisabled("ttUserGroupIndex")%>>
-                        <% if(!groupList.isEmpty()){
-                            for(int i=0;i<groupList.size();i++){
-                                UserGroup group = (UserGroup)groupList.get(i);
-                                %>
-                                <option value="<%=group.getUserGroupId()%>" <%if(subcategoryDeptMap.get(group.getUserGroupId()+"")!=null){%> selected="selected" <%} %>><%=group.getName()%></option>
-                                <%
-                            }
-                        }
-                        %>
-                    </select>
-                </div>
-            </div>
-            <div class="col-md-6 pb-2">
-                <div class="row">
-                    <span class="title">							
-                    </span>
-                </div>
-                <div class="row">
-                    <alepo-core:check  id="assignToAffiliate" dependson="assignToAffiliate"  checked="<%=subcategoryObj.getAssignToAffiliate() == true?"true":"false"%>" name="assignToAffiliate" />																
-                    <span style="vertical-align: top;">&nbsp;<liferay-ui:message key="ASSIGN_TO_AFFILIATE"/></span>
-                </div>
-            </div>
-            <div class="col-md-6 pb-2" id="ttApplicableFor"  <%=getDisplay("ttApplicableFor")%>>
-                <div class="row"><label><liferay-ui:message key="ApplicableFor"/><%=getRequiredFont("TTAPPLICABLEFOR")%><font color="red">*</font></label></div>
-                <div class="row">
-                    <select name="<portlet:namespace/>ttApplicableFor" id="ttApplicableFor1" multiple="multiple" class="ApplicableForClass">
-                     <%for(Integer role : applicableForRoleMap.keySet()){	
-                             String selected = "";
-                                    if(userRoleSet.contains(applicableForRoleMap.get(role)))
-                                    {
-                                        selected = "selected = selected";
-                                    } 
-                     %>
-                            <option style="text-align: left;" value="<%=applicableForRoleMap.get(role)%>" <%=selected %>><%=applicableForRoleMap.get(role)%></option>
-                     <%}%>
-                    </select>
-                </div>
-            </div>
-            <div class="col-md-6 pb-2" <%=getDisplay("estimatedHoursToClose")%>>
-                <div class="row">
-                    <span class="title">
-                        <label><liferay-ui:message key="ESTIMATE_HOURS_TOCLOSE"/><%=getRequiredFont("estimatedHoursToClose")%>&nbsp;(Hours)</label>
-                    </span>
-                </div>
-                <div class="row">
-                    <input type="text" name="<portlet:namespace/>estimatedHoursToClose" size="20" maxchars="6" class="<%=getRequiredClass("estimatedHoursToClose")%> digits" value="<%=subcategoryObj.getEstimatedHoursToClose()%>">
-                </div>
-            </div>
-            <div class="col-md-6 pb-2" <%=getDisplay("availableFor")%> style="display:none">
-                <div class="row"><span class="availableFor"><label><liferay-ui:message key="AVAILABLE_FOR"/><font color="red">*</font></label></span></div>
-                <div class="row">
-                    <select name="<portlet:namespace/>availableFor" id="availableFor" size="5" multiple="multiple" class="requried" <%=getDisabled("availableFor")%> style="text-align: left;">
-                        <%
-                            Map<String, String> availableForMap = ConfUtil.getInstance().getKeyValues("[TTCategoryAvailableFor]", "Message.properties");
-                            Set<Map.Entry<String, String>> availableForValues = availableForMap.entrySet();
-                            Iterator<Map.Entry<String, String>> availableForIterator = availableForValues.iterator();
-                            while (availableForIterator.hasNext())
-                            {
-                                Map.Entry<String, String> availableForEntry = availableForIterator.next();
-                        %>
-                        <option value="<%=availableForEntry.getKey()%>" <%=(availableForSavedMap.containsKey(availableForEntry.getKey())==true)?"selected='selected'":"" %> ><%=availableForEntry.getValue()%></option>
-                        <%
-                            }
-                        %>
-                    </select>
-                </div>
-            </div>
-        </div>
-        <span class="additionalDetails"><label style="text-align: inherit !important;"><liferay-ui:message key="ADDITIONAL_DETAILS"/><%=getRequiredFont("additionalDetails")%></label></span></td>
-               <input type="hidden" name="<portlet:namespace/>additionalDetails">    
-          <hr>
-          <div class="row px-4" id="additionalDetails">
-            <div class="col-md-6 pb-2">
-                 <div class="row"><liferay-ui:message key="Label"/></div>
-                 <div class="row"><liferay-ui:message key="Type"/></div>
-                 <div class="row"><liferay-ui:message key="Is Mandatory"/></div>
-                 <div class="row"></div>
-                 <div class="row"></div>
-           </div>
-            <div class="col-md-6 pb-2">
-                <div class="row"><input type="text" id="label" name="label" class="noRepeatValue" value=""></div>
-                <div class="row"><select id="Type" name="type"><option value="text">Text</option><option value="number">Numeric</option></select></div>
-                <div class="row"><input type="checkbox" name="isMandatory" id="isMandatory" /></div>
-                <div class="row"><img src="/wintersky-theme/images/ase/plus.png" id="addmorePOIbutton" onclick="insRow()" style="cursor: pointer;"></div>
-                <div class="row"><img src="/wintersky-theme/images/ase/minus.png" id="delPOIbutton" name="removeFeesOptionRow" onclick="deleteRow(this)" style="cursor: pointer;"></div>
-           </div>			  
          </div>
-        <br>
-        <br>
-        <hr>
-        <br>
-        <br>
-        <div class="alepo-card-footer p-3 mx-2 actions">
-            <input class="save-button" type="submit" onclick="showContent()" value="<liferay-ui:message key="UPDATE" />">
-            <input class="reset-button" type="reset" value="<liferay-ui:message key='RESET'/>">	
-            <input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL'/>" onclick="Liferay.Popup.close(this);"/>
-        </div>
-    </form>
+         <div <%=getDisplay("ttSubcategoryDescription")%> class="col-md-6 pb-2" >
+            <div class="row">
+               <label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_DESCRIPTION"/><%=getRequiredFont("ttSubcategoryDescription")%></label>
+            </div>
+            <div class="row">
+               <textarea  name="<portlet:namespace/>ttSubcategoryDescription" maxchars="256" class="<%=getRequiredClass("ttSubcategoryDescription")%>"><%=subcategoryObj.getTtSubcategoryDescription()%></textarea>
+            </div>
+         </div>
+         <div <%=getDisplay("ttCategoryIndex")%> class="col-md-6 pb-2" >
+            <div class="row">
+               <label><liferay-ui:message key="CATEGORY"/><%=getRequiredFont("ttCategoryIndex")%></label>
+            </div>
+            <div class="row">
+               <select id="CategoryIndexId" name="<portlet:namespace/>ttCategoryIndex" class="<%=getRequiredClass("ttCategoryIndex")%>" onchange="fetchApplicableFor(this.value)" >
+				<%
+				for(TroubleTicketCategory queryCategory : queryCategoryList){
+				%>
+				<option value="<%=queryCategory.getTtCategoryIndex()%>"  <%=(queryCategory.getTtCategoryIndex()==subcategoryObj.getTtCategoryIndex())?"selected":"" %>><%=queryCategory.getTtCategoryName() %></option>
+				<% } %>
+				</select>
+            </div>
+         </div>
+         <div <%=getDisplay("ttSubcategoryPriority")%> class="col-md-6 pb-2" >
+            <div class="row">
+               <label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_PRIORITY"/><%=getRequiredFont("ttSubcategoryPriority")%></label>
+            </div>
+            <div class="row">
+               <select id="subcategoryPriority" name="<portlet:namespace/>ttSubcategoryPriority" class="<%=getRequiredClass("ttSubcategoryPriority")%>" <%=getDisabled("ttSubcategoryPriority")%>>
+				<%
+				Map<String, String> priorityMap = ConfUtil.getInstance().getKeyValues("[TTpriority]", "Message.properties");
+				Set<Map.Entry<String, String>> priorityValues = priorityMap.entrySet();
+				Iterator<Map.Entry<String, String>> priorityIterator = priorityValues.iterator();
+				while (priorityIterator.hasNext())
+				{
+				Map.Entry<String, String> priorityEntry = priorityIterator.next();
+				%>
+				<option value="<%=priorityEntry.getKey()%>" <%=priorityEntry.getKey().equalsIgnoreCase(subcategoryObj.getTtSubcategoryPriority()) ? "selected" : ""%>><%=priorityEntry.getValue()%></option>
+				<%
+				}
+				%>
+				</select>
+            </div>
+         </div>
+         <div <%=getDisplay("ttSubcategorySeverity")%> class="col-md-6 pb-2" >
+            <div class="row">
+               <label><liferay-ui:message key="TROUBLETICKETSUBCATEGORY_SEVERITY"/><%=getRequiredFont("subcategorySeverity")%></label>
+            </div>
+            <div class="row">
+               <select id="ttSubcategorySeverity" name="<portlet:namespace/>ttSubcategorySeverity" class="<%=getRequiredClass("ttSubcategorySeverity")%>" <%=getDisabled("ttSubcategorySeverity")%>>
+				<%
+				Map<String, String> severityMap = ConfUtil.getInstance().getKeyValues("[TTSeverity]", "Message.properties");
+				Set<Map.Entry<String, String>> severityValues = severityMap.entrySet();
+				Iterator<Map.Entry<String, String>> severityIterator = severityValues.iterator();
+				while (severityIterator.hasNext())
+				{
+				Map.Entry<String, String> severityEntry = severityIterator.next();
+				%>
+				<option value="<%=severityEntry.getKey()%>" <%=subcategoryObj.getTtSubcategorySeverity().equalsIgnoreCase(severityEntry.getKey()) ? "selected" : ""%>><%=severityEntry.getValue()%></option>
+				<%
+				}
+				%>
+				</select>
+            </div>
+         </div>
+         <div <%=getDisplay("ttUserGroupIndices")%> class="col-md-6 pb-2" >
+            <div class="row">
+               <label><liferay-ui:message key="DEPARTMENT"/><%=getRequiredFont("ttUserGroupIndex")%></label>
+            </div>
+            <div class="row">
+               <select name="<portlet:namespace/>ttUserGroupIndex" id="ttUserGroupIndex" multiple="multiple" size="5" class="<%=getRequiredClass("ttUserGroupIndex")%>" <%=getDisabled("ttUserGroupIndex")%>>
+				<% if(!groupList.isEmpty()){
+					for(int i=0;i<groupList.size();i++){
+						UserGroup group = (UserGroup)groupList.get(i);
+				%>
+						<option value="<%=group.getUserGroupId()%>" <%if(subcategoryDeptMap.get(group.getUserGroupId()+"")!=null){%> selected="selected" <%} %>><%=group.getName()%></option>
+				<%
+					}
+				}
+				%>
+				</select>
+            </div>
+         </div>
+         <div class="col-md-6 pb-2 pt-4" >
+            <div class="row">
+               <alepo-core:check  id="assignToAffiliate" dependson="assignToAffiliate"  checked="<%=subcategoryObj.getAssignToAffiliate() == true?\"true\":\"false\"%>" name="assignToAffiliate" />
+               <liferay-ui:message key="ASSIGN_TO_AFFILIATE"/>
+            </div>
+         </div>
+         <div id="ttApplicableFor"  <%=getDisplay("ttApplicableFor")%> class="col-md-6 pb-2" >
+            <div class="row">
+               <label><liferay-ui:message key="ApplicableFor"/><%=getRequiredFont("TTAPPLICABLEFOR")%><font color="red">*</font></label>
+            </div>
+            <div class="row">
+               <select name="<portlet:namespace/>ttApplicableFor" id="ttApplicableFor1" multiple="multiple" class="ApplicableForClass">
+				<%for(Integer role : applicableForRoleMap.keySet()){	
+                	String selected = "";
+                	if(userRoleSet.contains(applicableForRoleMap.get(role)))
+                 	{
+                 		selected = "selected = selected";
+                 	}
+					%>
+					<option value="<%=applicableForRoleMap.get(role)%>" <%=selected %>><%=applicableForRoleMap.get(role)%></option>
+					<%}%>
+				</select>
+            </div>
+         </div>
+         <div <%=getDisplay("estimatedHoursToClose")%> class="col-md-6 pb-2" >
+            <div class="row">
+               <label><liferay-ui:message key="ESTIMATE_HOURS_TOCLOSE"/><%=getRequiredFont("estimatedHoursToClose")%>&nbsp;(Hours)</label>
+            </div>
+            <div class="row">
+               <input type="text" name="<portlet:namespace/>estimatedHoursToClose" size="20" maxchars="6" class="<%=getRequiredClass("estimatedHoursToClose")%> digits" value="<%=subcategoryObj.getEstimatedHoursToClose()%>">
+            </div>
+         </div>
+         <div <%=getDisplay("availableFor")%> style="display:none" class="col-md-6 pb-2" >
+            <div class="row">
+               <label><liferay-ui:message key="AVAILABLE_FOR"/><font color="red">*</font></label>
+            </div>
+            <div class="row">
+               <select name="<portlet:namespace/>availableFor" id="availableFor" size="5" multiple="multiple" class="requried" <%=getDisabled("availableFor")%>>
+				<%
+				Map<String, String> availableForMap = ConfUtil.getInstance().getKeyValues("[TTCategoryAvailableFor]", "Message.properties");
+				Set<Map.Entry<String, String>> availableForValues = availableForMap.entrySet();
+			    Iterator<Map.Entry<String, String>> availableForIterator = availableForValues.iterator();
+				while (availableForIterator.hasNext())
+				{
+				Map.Entry<String, String> availableForEntry = availableForIterator.next();
+				%>
+				<option value="<%=availableForEntry.getKey()%>" <%=(availableForSavedMap.containsKey(availableForEntry.getKey())==true)?"selected='selected'":"" %> ><%=availableForEntry.getValue()%></option>
+				<%
+				}
+				%>
+				</select>
+            </div>
+         </div>
+         <span class="additionalDetails"><label style="text-align: inherit !important;"><liferay-ui:message key="ADDITIONAL_DETAILS"/><%=getRequiredFont("additionalDetails")%></label></span></td>
+                   <input type="hidden" name="<portlet:namespace/>additionalDetails">    
+			  <hr>
+         <table class="taglib-search-iterator" width="90%" id="additionalDetails">
+			    <tr>
+            			 <td><label><liferay-ui:message key="Label"/></label></td>
+            			 <td><label><liferay-ui:message key="Type"/></label></td>
+            			 <td><label><liferay-ui:message key="Is Mandatory"/></label></td>
+            			 <td></td>
+            			 <td></td>
+        		   </tr>
+        		    <tr>
+            			<td><input type="text" id="label" name="label" class="noRepeatValue" value=""></td>
+            			<td><select id="Type" name="type"><option value="text">Text</option><option value="number">Numeric</option></select></td>
+						<td><input type="checkbox" name="isMandatory" id="isMandatory" /></td>
+						<td><i class="fa-solid fa-circle-plus" id="addmorePOIbutton" onclick="insRow()"></i></td>
+						<td><i class="fa-solid fa-circle-minus" id="delPOIbutton" name="removeFeesOptionRow" onclick="deleteRow(this)"></i></td>
+       		      </tr>			  
+		</table>
+      </div>
+      <div class="actions alepo-card-footer p-3 mx-2"> 
+         <input class="save-button" type="submit" onclick="showContent()" value="<liferay-ui:message key="UPDATE" />">
+		 <input class="reset-button" type="reset" value="<liferay-ui:message key='RESET'/>">	
+		 <input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL'/>" onclick="Liferay.Popup.close(this);"/>
+      </div>
+   </form>
 </div>
-</fieldset>
