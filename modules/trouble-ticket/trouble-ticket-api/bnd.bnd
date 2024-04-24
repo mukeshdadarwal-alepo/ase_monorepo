@@ -8,6 +8,7 @@ Export-Package:\
 	com.alepo.se.crm.tt.model,\
 	com.alepo.se.crm.tt.service,\
 	com.alepo.se.crm.tt.service.persistence,\
-	com.alepo.se.crm.tt.processor.*
+	com.alepo.se.crm.tt.processor,\
+	com.alepo.se.crm.tt.utils
 -check: EXPORTS
 -includeresource: META-INF/service.xml=../trouble-ticket-service/service.xml
