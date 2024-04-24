@@ -105,7 +105,7 @@
 		return '<%=systemCurrencySymbol%>'+num;
 	</fnrender>
 	<fnrender columnIndex="4">
-		var textboxHtml = '<input type="text" size="10" name="allocatedAmount" style="background:#DEDEDE;" class="allocatedAmount" readonly="readonly">';
+		var textboxHtml = '<input type="text" size="10" name="allocatedAmount" style="background:#DEDEDE;" class="allocatedAmount ml-1" readonly="readonly">';
         return '<%=systemCurrencySymbol%>'+textboxHtml;
 	</fnrender>	
 </alepo-datatable:datatable>
