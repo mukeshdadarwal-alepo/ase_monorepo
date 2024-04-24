@@ -13,9 +13,10 @@ import com.alepo.se.crm.tt.service.TTReplyDeptLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TTStandardReplyLocalServiceUtil;
 import com.alepo.se.crm.tt.utils.TroubleTicketUtil;
 import com.alepo.se.utils.constants.BasicErrorCodes;
+import com.alepo.se.utils.constants.StringPoolExt;
+import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
@@ -257,7 +258,7 @@ public class StandardReplyAction extends GenericCRUDPortlet
         // Deleting record from ttstandardreply table
         try
         {
-            String[] fKeys = req.getParameterValues("deleteItem");
+            String[] fKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
             for (int j = 0; j < fKeys.length; j++)
             {
                 TroubleTicketUtil.getInstance().deleteReplyReferences(GetterUtil.getLong(fKeys[j]));
