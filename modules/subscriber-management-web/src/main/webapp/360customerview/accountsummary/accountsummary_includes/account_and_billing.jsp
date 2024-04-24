@@ -1168,7 +1168,7 @@
 				<div class="col-lg-6 col-md-6 col-xs-6 discountPolicyIndex">  
 					<c:choose>
 						<c:when test="${empty billingInfo.userDiscounts }">
-							<label><liferay-ui:message key="NONE" /><label>
+							<label><liferay-ui:message key="NONE" /></label>
 						</c:when>
 						<c:otherwise>
 						<label>
