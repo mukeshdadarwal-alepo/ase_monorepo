@@ -206,7 +206,7 @@ $(document).ready(function() {
 	sortedColumnIndex="4,5,8,10,"
 	aaSorting="[[ 4, 'desc' ]]"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
-	entityClass="<%=AccountingLog.class.getName()%>"
+	entityClass=""
 	deleteVisible="false"
 	beforecallbackfunction="userFilter">
 	
