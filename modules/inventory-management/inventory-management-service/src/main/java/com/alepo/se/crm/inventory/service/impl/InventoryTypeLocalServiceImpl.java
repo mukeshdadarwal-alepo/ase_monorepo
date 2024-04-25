@@ -17,6 +17,7 @@ import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.base.InventoryTypeLocalServiceBaseImpl;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
+import com.liferay.petra.string.StringPool;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
@@ -27,6 +28,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import org.osgi.service.component.annotations.Component;
@@ -84,6 +86,8 @@ public class InventoryTypeLocalServiceImpl extends InventoryTypeLocalServiceBase
     @Override
     public InventoryType addInventoryType(InventoryType inventoryType) throws SystemException
     {
+        inventoryType.setSaleableTag(
+                Optional.ofNullable(inventoryType.getSaleableTag()).filter(saleableTag -> !saleableTag.isBlank()).orElse(StringPool.SPACE));
         InventoryType addInventoryType = super.addInventoryType(inventoryType);
         try
         {
