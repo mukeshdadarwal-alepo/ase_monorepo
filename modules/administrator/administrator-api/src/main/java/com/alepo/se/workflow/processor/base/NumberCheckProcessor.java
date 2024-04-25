@@ -34,74 +34,84 @@ public class NumberCheckProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
+    /**
      * Processes the request.
      * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+     * @param ctx the delegate context containing request data
+     * @return the processed delegate response
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
-        String value = getConfigurationParamName();
-        String[] param = value.split(",");
+        String[] params = getConfigurationParamName().split(",");
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
-        String inputkey = StringPool.BLANK;
+        String inputKey = StringPool.BLANK;
         try
         {
-            for (String key : param)
+            for (String param : params)
             {
-                inputkey = key;
-                if (key.contains(":"))
+                inputKey = extractInputKey(param);
+                response = checkNumber(inputKey, ctx, response);
+                if (!response.getStatusKey().equals(BasicErrorCodes.KEY_SUCCESS))
                 {
-                    String key_ = key.split(":")[0];
-                    response = checkNumber(key_, ctx, response);
-                    response = checkNumberType(key, ctx, response);
+                    return response;
                 }
-                else
+                if (param.contains(":"))
                 {
-                    response = checkNumber(key, ctx, response);
+                    response = checkNumberType(param, ctx, response);
                 }
             }
         }
         catch (AlepoCustomException e)
         {
-            logger_.error(e.getMessage());
-            response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue(inputkey).toString(), inputkey);
+            logger_.error("Error with key " + inputKey + ": " + e.getMessage());
+            response.setStatusKey(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getStringValue(inputKey), inputKey);
         }
         return response;
     }
 
 
     /**
+     * Extracts the key from the parameter string.
+     * 
+     * @param param the parameter string
+     * @return the extracted key
+     */
+    private String extractInputKey(String param)
+    {
+        if (param.contains(":"))
+        {
+            return param.split(":")[0];
+        }
+        return param;
+    }
+
+
+    /**
      * Checks the number.
      * 
-     * @param key_ the key_
+     * @param numberKey the number key
      * @param ctx the ctx
      * @param response the response
      * @return the delegate response
      * @throws AlepoCustomException the alepo custom exception
      */
-    private DelegateResponse checkNumber(String key_, DelegateContext ctx, DelegateResponse response) throws AlepoCustomException
+    private DelegateResponse checkNumber(String numberKey, DelegateContext ctx, DelegateResponse response) throws AlepoCustomException
     {
-        if (ctx.getValue(key_) != null && ctx.containsKey(key_))
+        if (ctx.getValue(numberKey) != null && ctx.containsKey(numberKey))
         {
-            if (!StringUtils.isEmpty(String.valueOf(ctx.getValue(key_))))
+            if (!StringUtils.isEmpty(String.valueOf(ctx.getValue(numberKey))))
             {
                 try
                 {
-                    double num = Double.parseDouble(String.valueOf(ctx.getValue(key_)));
+                    double num = Double.parseDouble(String.valueOf(ctx.getValue(numberKey)));
                     BigDecimal number = BigDecimal.valueOf(num);
                     logger_.debug("Value is:" + number);
                 }
                 catch (NumberFormatException nfe)
                 {
-                    /// response.setStatusKey(operation,
-                    /// BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue(key_).toString(),
-                    /// key_);
-                    throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue(key_).toString(), key_);
+                    throw new AlepoCustomException(operation, BasicErrorCodes.KEY_INVALID_VALUE, ctx.getValue(numberKey).toString(), numberKey);
                 }
             }
         }
