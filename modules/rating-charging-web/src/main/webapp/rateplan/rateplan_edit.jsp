@@ -495,50 +495,50 @@
 				<legend>
 					<h4><alepo-core:message key="RATEPLAN_RESERVATIONQUOTAS"/></h4>
 				</legend>
-				<div class="row px-4">
+				<div class="row px-3">
 					<alepo-core:div dependson="quota" class="col-md-6 pb-2">
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="RATEPLAN_QUOTA" dependson="quota"/></label>
 						</alepo-core:div>
 						<div class="row input-group">
-						<div class="input-group-prepend">							
-							<alepo-core:select name="quotaUnit" id="quotaUnitId" class="quotaUnitUpdate  w-100">
-								<% if (serviceUnitType.equals("Time")) { %>
-									<option <%= (qunit == 0 ) ? "selected" : "" %> value="0">Hour </option>
-									<option <%= (qunit == 1 ) ? "selected" : "" %> value="1">Minute </option>
-									<option <%= (qunit == 2 ) ? "selected" : "" %> value="2">Sec </option>
-								<% } else if (serviceUnitType.equals("Uplink Volume") || serviceUnitType.equals("Total Volume") || serviceUnitType.equals("Downlink Volume")) { %>
-									<option <%= (qunit == 3 ) ? "selected" : "" %> value="3">KB </option>
-									<option <%= (qunit == 4 ) ? "selected" : "" %> value="4">MB </option>
-								<% } else if (serviceUnitType.equals("Event")) { %>
-									<option <%= (qunit == 5 ) ? "selected" : "" %> value="5">Event </option>
-								<% } %>
-							</alepo-core:select>
-							</div>
-								<alepo-core:input type="text" name="quota" value="${convertedQuota}" id="quotaValue" maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quota"/>
+							<alepo-core:input type="text" name="quota" value="${convertedQuota}" id="quotaValue" maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quota"/>
+							<div class="input-group-postpend">							
+								<alepo-core:select name="quotaUnit" id="quotaUnitId" class="quotaUnitUpdate  w-100">
+									<% if (serviceUnitType.equals("Time")) { %>
+										<option <%= (qunit == 0 ) ? "selected" : "" %> value="0">Hour </option>
+										<option <%= (qunit == 1 ) ? "selected" : "" %> value="1">Minute </option>
+										<option <%= (qunit == 2 ) ? "selected" : "" %> value="2">Sec </option>
+									<% } else if (serviceUnitType.equals("Uplink Volume") || serviceUnitType.equals("Total Volume") || serviceUnitType.equals("Downlink Volume")) { %>
+										<option <%= (qunit == 3 ) ? "selected" : "" %> value="3">KB </option>
+										<option <%= (qunit == 4 ) ? "selected" : "" %> value="4">MB </option>
+									<% } else if (serviceUnitType.equals("Event")) { %>
+										<option <%= (qunit == 5 ) ? "selected" : "" %> value="5">Event </option>
+									<% } %>
+								</alepo-core:select>
+								</div>
 							</div>
 					
 					</alepo-core:div>
-					<alepo-core:div dependson="quotaThreshold" class="col-md-6 pb-2">
+					<alepo-core:div dependson="quotaThreshold" class="col-md-6 pl-4 pr-0 pb-2">
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="RATEPLAN_QUOTATHRESHOLD" dependson="quotaThreshold"/></label>
 						</alepo-core:div>
 						<div class="row input-group">
-						<div class="input-group-prepend">	
-							<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId" class="quotaUnitUpdate  w-100">
-								<% if (serviceUnitType.equals("Time")) { %>
-									<option <%= (qtunit == 0 ) ? "selected" : "" %> value="0">Hour </option>
-									<option <%= (qtunit == 1 ) ? "selected" : "" %> value="1">Minute </option>
-									<option <%= (qtunit == 2 ) ? "selected" : "" %> value="2">Sec </option>
-								<% } else if (serviceUnitType.equals("Uplink Volume") || serviceUnitType.equals("Total Volume") || serviceUnitType.equals("Downlink Volume")) { %>
-									<option <%= (qtunit == 3 ) ? "selected" : "" %> value="3">KB </option>
-									<option <%= (qtunit == 4 ) ? "selected" : "" %> value="4">MB </option>
-								<% } else if (serviceUnitType.equals("Event")) { %>
-									<option <%= (qtunit == 5 ) ? "selected" : "" %> value="5">Event </option>
-								<% } %>
-							</alepo-core:select>
-						</div>
 							<alepo-core:input type="text" name="quotaThreshold" value="${convertedQuotaThreshold}" id="quotaThresholdValue" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quotaThreshold"/>
+							<div class="input-group-postpend">	
+								<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId" class="quotaUnitUpdate  w-100">
+									<% if (serviceUnitType.equals("Time")) { %>
+										<option <%= (qtunit == 0 ) ? "selected" : "" %> value="0">Hour </option>
+										<option <%= (qtunit == 1 ) ? "selected" : "" %> value="1">Minute </option>
+										<option <%= (qtunit == 2 ) ? "selected" : "" %> value="2">Sec </option>
+									<% } else if (serviceUnitType.equals("Uplink Volume") || serviceUnitType.equals("Total Volume") || serviceUnitType.equals("Downlink Volume")) { %>
+										<option <%= (qtunit == 3 ) ? "selected" : "" %> value="3">KB </option>
+										<option <%= (qtunit == 4 ) ? "selected" : "" %> value="4">MB </option>
+									<% } else if (serviceUnitType.equals("Event")) { %>
+										<option <%= (qtunit == 5 ) ? "selected" : "" %> value="5">Event </option>
+									<% } %>
+								</alepo-core:select>
+							</div>
 						</div>	
 						
 					</alepo-core:div>

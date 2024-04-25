@@ -41,7 +41,7 @@
 		table.rateplan.QUOTA,
 		table.rateplan.QUOTATHRESHOLD,
 		table.rateplan.RATINGMETHOD,
-		clone"
+		Clone"
 	searchColumns="table.rateplan.NAME, table.rateplan.RATINGMETHOD"
 	queryId="rateplan.list" 	
 	languageKeyPrefix="RATEPLAN"
@@ -63,7 +63,7 @@
 		return '<div style= "word-wrap: break-word; width: 200px">'+row['DESCRIPTION']+'</div>';
 	</fnrender>
 	<fnrender columnIndex="7"> 
-        return '<a href="javascript: ;;" onclick=returnCloneURL("'+row['RATEPLANINDEX']+'") >Clone</a>';
+       	return '<a href="javascript:;" onclick=\'returnCloneURL("'+row['RATEPLANINDEX'] + '")\'><i class="fa-regular fa-clone"></i></a>';
     </fnrender>
     	
 	<searchColumnCriterias columnName="table.rateplan.NAME">        
