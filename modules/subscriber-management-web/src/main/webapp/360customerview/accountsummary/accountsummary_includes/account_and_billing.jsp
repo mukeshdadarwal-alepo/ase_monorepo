@@ -170,6 +170,7 @@
 
 	Map<String,String> currenciesMap = ConfUtil.getInstance().getKeyValues("[PreferredCurrency]", "admin.conf");
 	Payments payment = PaymentsLocalServiceUtil.getLastPayment(subscriberObj.getSubscriberIndex());
+	request.setAttribute("lastPaidAmount",payment.getAmount()*exhangeRate);
 %>
 <link href="<%=ctxPath %>/360customerview/css/toggle-switch.css?t=<%=timeStamp %>" rel="stylesheet">
 <script type="text/javascript">
@@ -1151,10 +1152,10 @@
 				<div class="col-lg-6 col-md-6 col-xs-6 expirationAccount">  
 					<c:choose >
 						<c:when test="${cusPojo.subscriber.isPrepaid }">
-							<liferay-ui:message key="PREPAID_CONTRACT_TYPE" />
+							<label><liferay-ui:message key="PREPAID_CONTRACT_TYPE" /></label>
 						</c:when>
 						<c:otherwise>
-							<liferay-ui:message key="POSTPAID_CONTRACT_TYPE" />
+							<label><liferay-ui:message key="POSTPAID_CONTRACT_TYPE" /></label>
 						</c:otherwise>
 					</c:choose>
 				</div>
@@ -1167,9 +1168,10 @@
 				<div class="col-lg-6 col-md-6 col-xs-6 discountPolicyIndex">  
 					<c:choose>
 						<c:when test="${empty billingInfo.userDiscounts }">
-							<liferay-ui:message key="NONE" />
+							<label><liferay-ui:message key="NONE" /></label>
 						</c:when>
 						<c:otherwise>
+						<label>
 							<c:forEach items="${billingInfo.userDiscounts}" var="discountPolicy" varStatus = "statusDiv">
 								<c:choose >
 									<c:when test="${statusDiv.first}">
@@ -1179,7 +1181,8 @@
 										,${discountPolicy.discountPolicyName} 
 									</c:otherwise>
 								</c:choose>
-							</c:forEach> 
+							</c:forEach>
+							</label>
 						</c:otherwise>
 					</c:choose>
 					<a href="javascript: void(0);" style="color:#0080C0"  class="changeDiscountPolicy" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=discountPolicyIndex&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 450, 380);">
@@ -1221,7 +1224,8 @@
 					</c:when>
 					<c:otherwise>
 						<div class="col-lg-6 col-md-6 col-xs-6">  
-							${cusPojo.subscriber.expiryDateString}
+							<label>${cusPojo.subscriber.expiryDateString}
+							</label>
 						</div>
 					</c:otherwise>
 				</c:choose>
@@ -1327,9 +1331,9 @@
 					<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6">
-					<label for="allowedOutstanding"><span id="currencySymbolCls"></span> <%= payment.getAmount()%> </label>
-					<label for="allowedOutstanding"><span id="currencySymbolCls"></span> <%= payment.getAmount()%></label>
-
+					<label for="allowedOutstanding">${currencySymbol}&nbsp;<alepo-core:span id="currencySymbolCls" currencyFormat="true" >${lastPaidAmount}
+					</alepo-core:span>
+					</label>
 				</div>
 			</alepo-core:div>
 		

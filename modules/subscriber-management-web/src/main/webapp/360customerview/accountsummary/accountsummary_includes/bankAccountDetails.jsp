@@ -88,13 +88,14 @@
 		});
 		
 	 });
-	 
+
 	 
 	function updateDirecDebitStatus(FieldName) 
 	{
 		if ($('#status').val() != "0") 
 		{
 			alert("If "+FieldName+" is updated then Direct Debit Status will reset/change to Approval Pending");
+			$('#status').val("0");
 		}
 	}
 	
@@ -105,6 +106,9 @@
 	function onSuccessExecute() {
 		$('#reload-account-summary').click()
 	}
+	 function resetDirectDebitDays() {
+	   $('#directDebitDays').val('0');
+	 }
 	
 </script>
 	 
@@ -199,7 +203,7 @@
 		</div>
 		<div class="actions alepo-card-footer p-3 mx-2"> 
 			<alepo-core:submit id="update-button" class="submitbutton" languageKey='UPDATE' onclick=""/>
-			<input id="reset-button" type="button" onclick="resetForm('alepo-bankAccountDetails-fm');" value="<liferay-ui:message key="RESET" />"/>
+			<input id="reset-button" type="button" onclick="resetForm('alepo-bankAccountDetails-fm');resetDirectDebitDays();" value="<liferay-ui:message key="RESET" />"/>
 			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
 		</div>
 	</form>
