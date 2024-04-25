@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="no"?>
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
 	
-	<changeSet author='lovish.kalra' id='25April2024_15:45:00'>
+	<changeSet author='lovish.kalra' id='25April2024_16:50:00'>
 		<comment>CRMUP-1486 : Partitioning Changes For 12.0.0</comment>
 		<sql>
 			<![CDATA[
@@ -247,8 +247,8 @@
 			</sql>
 		</rollback>
 	</changeSet>
-	<changeSet author='lovish.kalra' id='25April2024_15:45:00_tag'>
-		<tagDatabase tag='12.0.0_25April2024_15:45:00' />
+	<changeSet author='lovish.kalra' id='25April2024_16:50:00_tag'>
+		<tagDatabase tag='12.0.0_25April2024_16:50:00' />
 	</changeSet>
 	
 </databaseChangeLog>
