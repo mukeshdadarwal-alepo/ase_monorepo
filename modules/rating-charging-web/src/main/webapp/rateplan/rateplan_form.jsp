@@ -387,29 +387,29 @@
 						<legend>
 							<h4><alepo-core:message key="RATEPLAN_RESERVATIONQUOTAS"/></h4>
 						</legend>
-						<div class="row px-4">
+						<div class="row px-3">
 							<alepo-core:div dependson="quota" class="col-md-6 pb-2">
 								<div class="row">
 									<label><alepo-core:message key="RATEPLAN_QUOTA" dependson="quota"/></label>
 								</div>
 								<div class="row input-group">
-								<div class="input-group-prepend">
-									<alepo-core:select name="quotaUnit" id="quotaUnitId"  class="quotaUnitForm w-100"> 
-									</alepo-core:select>
-								</div>
 									<alepo-core:input type="text" name="quota" value ="0" id="quotaValue"  maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quota"/>
+									<div class="input-group-postpend">
+										<alepo-core:select name="quotaUnit" id="quotaUnitId"  class="quotaUnitForm w-100"> 
+										</alepo-core:select>
+									</div>
 								</div>
 							</alepo-core:div>
-							<alepo-core:div dependson="quotaThreshold" class="col-md-6 pb-2">
+							<alepo-core:div dependson="quotaThreshold" class="col-md-6 pl-4 pr-0 pb-2">
 								<div class="row">
 									<label><alepo-core:message key="RATEPLAN_QUOTATHRESHOLD" dependson="quotaThreshold"/></label>
 								</div>
 								<div class="row input-group">
-								<div class="input-group-prepend">
-									<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId"  class="quotaUnitForm w-100"> 
-									</alepo-core:select>
-								</div>
 									<alepo-core:input type="text" name="quotaThreshold" value ="0" id="quotaThresholdValue"  maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quotaThreshold" />
+									<div class="input-group-postpend">
+										<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId"  class="quotaUnitForm w-100"> 
+										</alepo-core:select>
+									</div>
 								</div>
 							</alepo-core:div>
 						</div>
