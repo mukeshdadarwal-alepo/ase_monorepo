@@ -188,7 +188,6 @@ public class PipelineOperationsConstants
     public static final String GENERATESTOCKTRANSFERNOTE = "generateStockTransferNote";
     public static final String GENERATESUBSCRIBERID = "generateSubscriberId";
     public static final String GENERICBEANACTION = "GenericBeanAction";
-    public static final String GETAAAACCOUNTINGLOGS = "getAAAAccountingLogs";
     public static final String GETACCUMULATEDUSAGE = "getAccumulatedUsage";
     public static final String GETAFFILIATES = "getAffiliates";
     public static final String GETBILLSLIST = "GetBillsList";
@@ -204,15 +203,12 @@ public class PipelineOperationsConstants
     public static final String GETLICENSEINFO = "getLicenseInfo";
     public static final String GETLOCALTOFOREIGNCURRENCYRATE = "getLocalToForeignCurrencyRate";
     public static final String GETMANUALRENEWHISTORY = "getManualRenewHistory";
-    public static final String GETOCSACCOUNTINGLOGS = "getOCSAccountingLogs";
     public static final String GETOUTSTANDINGINVOICESOFSUBSCRIBER = "getOutstandingInvoicesOfSubscriber";
-    public static final String GETPAYGOSTARTDATE = "getPayGoStartDate";
     public static final String GETPAYGOSTATUS = "getPayGoStatus";
     public static final String GETPAYMENTPROMOTION = "getPaymentPromotion";
     public static final String GETPCOFFERLIST = "getPCOfferList";
     public static final String GETPCOFFERSFORCREDITLINE = "getPCOffersForCreditLine";
     public static final String GETPCPROMOTIONOFFERS = "getPCPromotionOffers";
-    public static final String GETPCRFACCOUNTINGLOGS = "getPcrfAccountingLogs";
     public static final String GETPENDINGSETUPFEE = "getPendingSetupFee";
     public static final String GETPLANCONTRACTLIST = "getPlanContractList";
     public static final String GETPLPMEMBERS = "getPLPMembers";
@@ -230,7 +226,6 @@ public class PipelineOperationsConstants
     public static final String GETSERVICEOPTIONSCONFIGURATION = "getServiceOptionsConfiguration";
     public static final String GETSERVICEPARAMINFO = "getServiceParamInfo";
     public static final String GETSERVICEPARAMTERINFO = "getServiceParamterInfo";
-    public static final String GETSESSIONHISTORYLIST = "GetSessionHistoryList";
     public static final String GETSHAREDUSAGE = "getSharedUsage";
     public static final String GETSTATESLIST = "GetStatesList";
     public static final String GETSUBSCRIBER = "getSubscriber";
