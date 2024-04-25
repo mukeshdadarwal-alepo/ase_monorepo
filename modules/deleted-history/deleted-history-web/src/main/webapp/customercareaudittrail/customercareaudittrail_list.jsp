@@ -63,23 +63,23 @@ $(document).ready(function()
 <alepo-datatable:datatable tableIdentifier="oTableCustomerCareAuditTrail"	
 	datatableColumns="
     	table.UsersHistory.UserId,
-    	[d]table.OperationsHistory.EventDate,
-    	table.OperationsHistory.UpdateSummary,
-    	table.OperationsEvent.DisplayEventName,
-    	table.OperationsEvent.CommandName,
-    	table.OperationsHistory.Source,
-    	table.OperationsHistory.OperatorId,
-    	table.OperationsHistory.Comments,
-    	table.OperationsHistory.EventLogIndex,
-    	[ip]table.OperationsHistory.SourceIp,
-    	table.OperationsHistory.TransactionId,
-    	table.OperationsHistory.InstanceId,
-    	null"
+		[d]table.DeletedOperationsHistory.EventDate,
+		table.DeletedOperationsHistory.UpdateSummary,
+		table.DeletedOperationsEvent.DisplayEventName,
+		table.DeletedOperationsEvent.CommandName,
+		table.DeletedOperationsHistory.Source,
+		table.DeletedOperationsHistory.OperatorId,
+		table.DeletedOperationsHistory.Comments,
+		table.DeletedOperationsHistory.EventLogIndex,
+		[ip]table.DeletedOperationsHistory.SourceIp,
+		table.DeletedOperationsHistory.TransactionId,
+		table.DeletedOperationsHistory.InstanceId,
+		null"
 	searchColumns="
-	    table.OperationsHistory.OperatorId,
-		table.OperationsHistory.OperationsEventIndex,
-	    table.UsersHistory.UserId,
-	    [d]table.OperationsHistory.EventDate"
+		table.DeletedOperationsHistory.OperatorId,
+		table.DeletedOperationsHistory.OperationsEventIndex,
+		table.UsersHistory.UserId,
+		[d]table.DeletedOperationsHistory.EventDate"
 	queryId="accounthistory_deleted.list" 	
 	languageKeyPrefix="DELETEDUSERCUSTOMERCAREAUDITTRAIL"
 	hidddenColumnsIndex="2,4,7,8,10,11"
@@ -92,11 +92,11 @@ $(document).ready(function()
 	deleteVisible="false" 
 	showUpdateLink="false" 
 	addUpdateWithPopup="false"
-	dateRangeRestriction="table.OperationsHistory.EventDate:10">
+	dateRangeRestriction="table.DeletedOperationsHistory.EventDate:10">
 	
-	<searchColumnCriterias columnName="table.OperationsHistory.OperationsEventIndex">      
+	<searchColumnCriterias columnName="table.DeletedOperationsHistory.OperationsEventIndex">      
 	</searchColumnCriterias>
-	<searchColumnValues columnName="table.OperationsHistory.OperationsEventIndex">
+	<searchColumnValues columnName="table.DeletedOperationsHistory.OperationsEventIndex">
         <%=SearchCriteriasHelper.getCriteriaByMap(operationEventMap, true)%>
 	</searchColumnValues>
 	
