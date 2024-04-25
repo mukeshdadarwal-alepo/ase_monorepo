@@ -13,7 +13,7 @@
 <script>
 jQuery(document).ready(function() {
 	makeAjaxSubmit('alepo-systemconfiguration-form', false, true);
-	$('.lexicon-icon-question-circle-full').addClass('mt-2 ml-1');
+	$('.lexicon-icon-question-circle-full').addClass('mt-3 ml-2');
 });
 function onSuccessExecute(data){
 	parent.oTableSystemConfiguration.draw(false);
