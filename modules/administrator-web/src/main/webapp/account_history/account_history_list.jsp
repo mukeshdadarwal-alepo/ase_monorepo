@@ -169,10 +169,6 @@ function userFilter(formId, data)
 	beforecallbackfunction="userFilter"
 	aaSorting="<%=aaSortingIndex%>">
 
-	<searchColumnCriterias columnName="table.operationshistory.SOURCE">
-		eq=Is,sw=StartsWith,ew=EndsWith,like=Contains
-    </searchColumnCriterias>
-
 	<searchColumnCriterias columnName="table.OPERATIONSHISTORY.operationsEventIndex">        
 	</searchColumnCriterias>
 	<searchColumnValues columnName="table.OPERATIONSHISTORY.operationsEventIndex">
