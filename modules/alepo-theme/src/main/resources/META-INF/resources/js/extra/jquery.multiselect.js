@@ -344,23 +344,6 @@ if(jQuery) (function($){
           left: multiSelectOptionsOffset.left + 'px'
         });
       }
-
-      // Disappear on hover out
-      multiSelectCurrent = $(this);
-      var timer = '';
-
-      var multiSelectHoverCallback = function() {
-        if( o.focusTimeout != false ) {
-          timer = setTimeout('jQuery(multiSelectCurrent).multiSelectOptionsHide(); $(multiSelectCurrent).unbind("hover");', o.focusTimeout);
-        }
-      };
-
-      $(this).next('.multiSelectOptions').hover( function() {
-        clearTimeout(timer);
-      }, multiSelectHoverCallback).next('.multiSelectConfirmation').hover( function() {
-        clearTimeout(timer);
-      }, multiSelectHoverCallback);
-
     },
 
     // Update the textbox with the total number of selected items
