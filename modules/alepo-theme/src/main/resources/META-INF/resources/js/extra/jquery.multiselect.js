@@ -25,7 +25,7 @@ if(jQuery) (function($){
 		}
 		$(this).removeAttr("disabled");
         var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('name')+'_display" value="" style="cursor: default;" />';
-        html += '<div class="multiSelectOptions" style="position: absolute; z-index: 99999; display: none;">';
+        html += '<div class="multiSelectOptions" style="position: absolute; display: none;">';
         html += '<div style="background:#ffffff;padding:2px;margin-bottom: 1px;"><input type="text" class="searchcontainer" style="height:34px;width: 100% !important;" /> </div>';
         if( o.selectAll ) html += '<label class="selectAll"><input type="checkbox" class="selectAll" />' + o.selectAllText + '</label>';
         var selectedValues = "";
@@ -49,7 +49,7 @@ if(jQuery) (function($){
         
 
         if( o.showConfirmation != false ) {
-          html += '<div class="multiSelectConfirmation" style="position: absolute; z-index: 99999; display: none;">';
+          html += '<div class="multiSelectConfirmation" style="position: absolute; display: none;">';
           html += '<a href="#">' + o.showConfirmation + '</a>';
           html += '</div>';
         }	
