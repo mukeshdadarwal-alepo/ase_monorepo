@@ -26,10 +26,11 @@ import java.util.Arrays;
 import java.util.Base64;
 import java.util.Calendar;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.Iterator;
-import java.util.List;
 import java.util.Map;
 import java.util.Map.Entry;
+import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
@@ -147,12 +148,10 @@ public class AlepoRESTClient
         {
             logInput("GET : " + url);
             URI uri = URI.create(getQueryString() == "" ? url : url + "?" + getQueryString());
-            HttpRequest request = HttpRequest.newBuilder()//
-                    .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
-                    .header("Accept", MediaType.APPLICATION_JSON).uri(uri).GET().build();
-            //
+            HttpRequest request = HttpRequest.newBuilder().header("Authorization", authorizationHeader)
+                    .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED).header("Accept", MediaType.APPLICATION_JSON).uri(uri).GET()
+                    .build();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            //
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
@@ -179,14 +178,9 @@ public class AlepoRESTClient
         try
         {
             logInput("PUT : " + url);
-            //
-            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
-                    .version(HttpClient.Version.HTTP_1_1)//
-                    .header("Authorization", authorizationHeader)//
-                    .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
-                    .header("Accept", MediaType.APPLICATION_JSON)//
-                    .PUT(buildFormData()).build();
-            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url)).version(HttpClient.Version.HTTP_1_1)
+                    .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
+                    .header("Accept", MediaType.APPLICATION_JSON).PUT(buildFormData()).build();
             CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
             HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
             logger.debug("AlepoRESRTClient.put() .clientResponse : " + response);
@@ -216,17 +210,10 @@ public class AlepoRESTClient
         try
         {
             logInput("DELETE : " + url);
-            //
-            //
-            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
-                    .version(HttpClient.Version.HTTP_1_1)//
-                    .header("Authorization", authorizationHeader)//
-                    .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
-                    .header("Accept", MediaType.APPLICATION_JSON)//
-                    .DELETE().build();
-            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url)).version(HttpClient.Version.HTTP_1_1)
+                    .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
+                    .header("Accept", MediaType.APPLICATION_JSON).DELETE().build();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
-            //
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
             return restResponse;
@@ -252,15 +239,10 @@ public class AlepoRESTClient
     {
         try
         {
-            //
             logInput("POST : " + url);
-            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
-                    .version(HttpClient.Version.HTTP_1_1)//
-                    .header("Authorization", authorizationHeader)//
-                    .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
-                    .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(buildFormData()).build();
-            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url)).version(HttpClient.Version.HTTP_1_1)
+                    .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
+                    .header("Accept", MediaType.APPLICATION_JSON).POST(buildFormData()).build();
             CompletableFuture<HttpResponse<String>> responseFuture = client.sendAsync(request, HttpResponse.BodyHandlers.ofString());
             HttpResponse<String> response = responseFuture.get(10, TimeUnit.SECONDS);
             logger.debug("AlepoRESRTClient.put() .clientResponse : " + response);
@@ -297,14 +279,9 @@ public class AlepoRESTClient
         try
         {
             logInput("POST Document : " + url);
-            //
-            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
-                    .version(HttpClient.Version.HTTP_1_1)//
-                    .header("Authorization", authorizationHeader)//
-                    .header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)//
-                    .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(createFileBody(Path.of(fileToUpload.getAbsolutePath()))).build();
-            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url)).version(HttpClient.Version.HTTP_1_1)
+                    .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_FORM_URLENCODED)
+                    .header("Accept", MediaType.APPLICATION_JSON).POST(createFileBody(Path.of(fileToUpload.getAbsolutePath()))).build();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
@@ -374,8 +351,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/ASSETNAME is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators/shared/monthly/reset";
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators/shared/monthly/reset";
+        return this.put(modifiedUrl);
     }
 
 
@@ -391,8 +368,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/ASSETNAME is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators/monthly/deactivate";
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators/monthly/deactivate";
+        return this.put(modifiedUrl);
     }
 
 
@@ -409,9 +386,9 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/removeparentsubscription";
-        logger.debug("removeParentSubscription url::" + url);
-        return this.delete(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/removeparentsubscription";
+        logger.debug("removeParentSubscription url::" + modifiedUrl);
+        return this.delete(modifiedUrl);
     }
 
 
@@ -432,8 +409,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID");
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID");
+        return this.put(modifiedUrl);
     }
 
 
@@ -443,8 +420,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/TOKENS is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/tokens/" + this.getParameter("TOKENS");
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/tokens/" + this.getParameter("TOKENS");
+        return this.put(modifiedUrl);
     }
 
 
@@ -454,8 +431,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/tokens";
-        return this.get(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/tokens";
+        return this.get(modifiedUrl);
     }
 
 
@@ -463,16 +440,16 @@ public class AlepoRESTClient
     {
         if (StringUtils.isEmpty(this.getParameter("SUBSCRIBERID")) && StringUtils.isEmpty(this.getParameter("EXTERNAL_SYSTEM_IDENTIFIER")))
         {
-            return new RestResponse(999, "SUBSCRIBERID/EXTERNAL_SYSTEM_IDENTIFIER  is missing");
+            return new RestResponse(999, "SUBSCRIBERID/EXTERNAL_SYSTEM_IDENTIFIER is missing");
         }
-        String SubscriberId = this.getParameter("EXTERNAL_SYSTEM_IDENTIFIER");
-        if (StringUtils.isEmpty(SubscriberId))
+        String subscriberId = this.getParameter("EXTERNAL_SYSTEM_IDENTIFIER");
+        if (StringUtils.isEmpty(subscriberId))
         {
-            SubscriberId = this.getParameter("SUBSCRIBERID");
+            subscriberId = this.getParameter("SUBSCRIBERID");
         }
-        url = url + "subscriptions/" + SubscriberId;
+        String modifiedUrl = url + "subscriptions/" + subscriberId;
         this.addParameter("", "");
-        return this.delete(url);
+        return this.delete(modifiedUrl);
     }
 
 
@@ -482,9 +459,9 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/PREFERREDSPEED is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/preferredspeed/" + this.getParameter("PREFERREDSPEED");
-        logger.info("preffered speed url: " + url);
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/preferredspeed/" + this.getParameter("PREFERREDSPEED");
+        logger.info("preferred speed url: " + modifiedUrl);
+        return this.put(modifiedUrl);
     }
 
 
@@ -494,8 +471,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/preferredspeed/";
-        return this.delete(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/preferredspeed/";
+        return this.delete(modifiedUrl);
     }
 
 
@@ -505,9 +482,9 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID is missing");
         }
-        url = url + this.getParameter("SUBSCRIBERID") + "/speedprofile/";
+        String modifiedUrl = url + this.getParameter("SUBSCRIBERID") + "/speedprofile/";
         this.addParameter("", "");
-        return this.delete(url);
+        return this.delete(modifiedUrl);
     }
 
 
@@ -517,8 +494,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators";
-        return this.get(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators";
+        return this.get(modifiedUrl);
     }
 
 
@@ -528,11 +505,12 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/ASSETNAME is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators/" + this.getParameter("ASSETNAME");
-        return this.post(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators/" + this.getParameter("ASSETNAME");
+        return this.post(modifiedUrl);
     }
 
 
+    @SuppressWarnings("deprecation")
     public RestResponse updateSpecialDayToken(String url)
     {
         if (StringUtils.isEmpty(this.getParameter("SUBSCRIBERID")) || StringUtils.isEmpty(this.getParameter("SPECIALDAYTYPE"))
@@ -542,8 +520,9 @@ public class AlepoRESTClient
         }
         String specialDay = this.getParameter("SPECIALDAYVALUE");
         logger.debug("specialDay is :" + specialDay);
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/specialday/" + this.getParameter("SPECIALDAYTYPE") + "/" + specialDay;
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/specialday/" + this.getParameter("SPECIALDAYTYPE") + "/"
+                + specialDay;
+        return this.put(modifiedUrl);
     }
 
 
@@ -553,8 +532,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/PACKAGENAME is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/package/" + this.getParameter("PACKAGENAME");
-        return this.post(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/package/" + this.getParameter("PACKAGENAME");
+        return this.post(modifiedUrl);
     }
 
 
@@ -564,8 +543,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/BARRINGSTATUS is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/barringstatus/" + this.getParameter("BARRINGSTATUS");
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/barringstatus/" + this.getParameter("BARRINGSTATUS");
+        return this.put(modifiedUrl);
     }
 
 
@@ -576,8 +555,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/SPEED/DURATION is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/turboboost/";
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/turboboost/";
+        return this.put(modifiedUrl);
     }
 
 
@@ -587,8 +566,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/SPEED is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/turboboost/" + this.getParameter("SPEED");
-        return this.delete(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/turboboost/" + this.getParameter("SPEED");
+        return this.delete(modifiedUrl);
     }
 
 
@@ -598,8 +577,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/SPEED is missing");
         }
-        url = url + this.getParameter("SUBSCRIBERID") + "/turboboost/" + this.getParameter("SPEED");
-        return this.get(url);
+        String modifiedUrl = url + this.getParameter("SUBSCRIBERID") + "/turboboost/" + this.getParameter("SPEED");
+        return this.get(modifiedUrl);
     }
 
 
@@ -609,15 +588,15 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "IMSI is missing");
         }
-        url = url + "identities/imsi/" + this.getParameter("IMSI") + "/subscriptionid";
-        return this.get(url);
+        String modifiedUrl = url + "identities/imsi/" + this.getParameter("IMSI") + "/subscriptionid";
+        return this.get(modifiedUrl);
     }
 
 
     public RestResponse getPackageDetails(String url)
     {
-        url = url + "packages/";
-        return this.get(url);
+        String modifiedUrl = url + "packages/";
+        return this.get(modifiedUrl);
     }
 
 
@@ -627,8 +606,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SubscriberId is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/activebeares";
-        return this.get(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/activebeares";
+        return this.get(modifiedUrl);
     }
 
 
@@ -638,9 +617,9 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/SPECIALDAYTYPE is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/specialday/" + this.getParameter("SPECIALDAYTYPE");
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/specialday/" + this.getParameter("SPECIALDAYTYPE");
         this.addParameter("", "");
-        return this.delete(url);
+        return this.delete(modifiedUrl);
     }
 
 
@@ -650,8 +629,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/MSISDN is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/msisdn/" + this.getParameter("MSISDN");
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/msisdn/" + this.getParameter("MSISDN");
+        return this.put(modifiedUrl);
     }
 
 
@@ -661,8 +640,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/IMSI is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/imsi/" + this.getParameter("IMSI");
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/imsi/" + this.getParameter("IMSI");
+        return this.put(modifiedUrl);
     }
 
 
@@ -672,8 +651,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/IMSI is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/sipuri/" + this.getParameter("SIPURI");
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/sipuri/" + this.getParameter("SIPURI");
+        return this.put(modifiedUrl);
     }
 
 
@@ -683,40 +662,40 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/USERNAI is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/usernai/" + this.getParameter("USERNAI");
-        return this.put(url);
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/usernai/" + this.getParameter("USERNAI");
+        return this.put(modifiedUrl);
     }
 
 
     public RestResponse manageSubscriptionsToken(String url)
     {
-        String SERVICE_TOKENS = this.getParameter("SERVICE_TOKENS");
-        String OLD_SERVICE_TOKENS = this.getParameter("OLD_SERVICE_TOKENS");
-        // In case of add subscriber / purchase new service
-        logger.debug("manageSubscriptionsToken SERVICE_TOKENS : " + SERVICE_TOKENS + ", OLD_SERVICE_TOKENS : " + OLD_SERVICE_TOKENS);
-        if (StringUtils.isNotEmpty(SERVICE_TOKENS) && StringUtils.isEmpty(OLD_SERVICE_TOKENS))
+        String serviceTokens = this.getParameter("SERVICE_TOKENS");
+        String oldServiceTokens = this.getParameter("OLD_SERVICE_TOKENS");
+        // In case of adding a subscriber or purchasing a new service
+        logger.debug("manageSubscriptionsToken SERVICE_TOKENS : " + serviceTokens + ", OLD_SERVICE_TOKENS : " + oldServiceTokens);
+        if (StringUtils.isNotEmpty(serviceTokens) && StringUtils.isEmpty(oldServiceTokens))
         {
-            logger.debug("Old tokens not found , will add token");
+            logger.debug("Old tokens not found, will add token");
             RestResponse addServiceTokenResponse = new RestResponse(999, "failed to update token");
-            // SER-6385
-            String[] service_tokens = SERVICE_TOKENS.split(",");
-            for (String service_token : service_tokens)
+            String[] tokens = serviceTokens.split(",");
+            for (String token : tokens)
             {
-                this.addParameter("TOKENS", service_token);
+                this.addParameter("TOKENS", token);
                 addServiceTokenResponse = this.addSubscriptionsToken(url);
             }
             return addServiceTokenResponse;
         }
         // In case of service update
-        else if (StringUtils.isNotEmpty(SERVICE_TOKENS) && StringUtils.isNotEmpty(OLD_SERVICE_TOKENS)
-                && SERVICE_TOKENS.equalsIgnoreCase(OLD_SERVICE_TOKENS))
+        else if (StringUtils.isNotEmpty(serviceTokens) && StringUtils.isNotEmpty(oldServiceTokens)
+                && serviceTokens.equalsIgnoreCase(oldServiceTokens))
         {
-            logger.debug("Old tokens and new tokens are same , will skip updating token");
-            return new RestResponse(0, "TOKENS not updated skipping provisioning call !");
+            logger.debug("Old tokens and new tokens are the same, will skip updating token");
+            return new RestResponse(0, "TOKENS not updated, skipping provisioning call!");
         }
-        // In case of switch product / purchase service option under same service
-        else if (StringUtils.isNotEmpty(SERVICE_TOKENS) && StringUtils.isNotEmpty(OLD_SERVICE_TOKENS)
-                && !SERVICE_TOKENS.equalsIgnoreCase(OLD_SERVICE_TOKENS))
+        // In case of switching product or purchasing a service option under the same
+        // service
+        else if (StringUtils.isNotEmpty(serviceTokens) && StringUtils.isNotEmpty(oldServiceTokens)
+                && !serviceTokens.equalsIgnoreCase(oldServiceTokens))
         {
             logger.debug("Old tokens and new tokens are different");
             RestResponse tokenRestResponse = new RestResponse(999, "failed to update token");
@@ -724,8 +703,7 @@ public class AlepoRESTClient
             String tokenToRemove = this.getTokenToRemove();
             if (StringUtils.isNotEmpty(tokenToAdd))
             {
-                logger.debug("New token found will add " + tokenToAdd);
-                // SER-6385
+                logger.debug("New token found, will add " + tokenToAdd);
                 String[] addTokens = tokenToAdd.split(",");
                 for (String addToken : addTokens)
                 {
@@ -735,34 +713,32 @@ public class AlepoRESTClient
             }
             if (StringUtils.isNotEmpty(tokenToRemove))
             {
-                logger.debug("Pld token found will remove " + tokenToRemove);
-                // SER-6385
-                String[] tokenToRemoves = tokenToRemove.split(",");
-                for (String tokenRemove : tokenToRemoves)
+                logger.debug("Old token found, will remove " + tokenToRemove);
+                String[] tokensToRemove = tokenToRemove.split(",");
+                for (String removeToken : tokensToRemove)
                 {
-                    tokenRemove = tokenRemove.split("=")[0];
-                    this.addParameter("TOKENS", tokenRemove);
+                    removeToken = removeToken.split("=")[0];
+                    this.addParameter("TOKENS", removeToken);
                     tokenRestResponse = this.removeSubscriptionsToken(url);
                 }
             }
             return tokenRestResponse;
         }
-        // In case of cancel service
-        else if (StringUtils.isEmpty(SERVICE_TOKENS) && StringUtils.isNotEmpty(OLD_SERVICE_TOKENS))
+        // In case of canceling service
+        else if (StringUtils.isEmpty(serviceTokens) && StringUtils.isNotEmpty(oldServiceTokens))
         {
-            logger.debug("In cancel service , will remove token " + OLD_SERVICE_TOKENS);
-            // SER-6385
-            String[] tokens = OLD_SERVICE_TOKENS.split(",");
-            RestResponse rest = new RestResponse(999, "failed to update token");
+            logger.debug("In cancel service, will remove token " + oldServiceTokens);
+            String[] tokens = oldServiceTokens.split(",");
+            RestResponse restResponse = new RestResponse(999, "failed to update token");
             for (String token : tokens)
             {
                 token = token.split("=")[0];
                 this.addParameter("TOKENS", token);
-                rest = this.removeSubscriptionsToken(url);
+                restResponse = this.removeSubscriptionsToken(url);
             }
-            return rest;
+            return restResponse;
         }
-        return new RestResponse(0, "No condition matched for token provisioning !");
+        return new RestResponse(0, "No condition matched for token provisioning!");
     }
 
 
@@ -772,68 +748,67 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID/TOKENS is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/tokens/" + this.getParameter("TOKENS");
-        this.delete(url);
-        RestResponse deleteResponse = new RestResponse(0, "Request Processed successfully");
-        return deleteResponse;
+        String modifiedUrl = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/tokens/" + this.getParameter("TOKENS");
+        this.delete(modifiedUrl);
+        return new RestResponse(0, "Request Processed successfully");
     }
 
 
+    // Helper method that computes both tokens to add and remove
+    private TokensChange computeTokensChange()
+    {
+        logger.debug("Calculating tokens change");
+        String serviceTokens = this.getParameter("SERVICE_TOKENS");
+        String oldServiceTokens = this.getParameter("OLD_SERVICE_TOKENS");
+        Set<String> currentTokenSet = new HashSet<>(Arrays.asList(serviceTokens.split(",")));
+        Set<String> oldTokenSet = new HashSet<>(Arrays.asList(oldServiceTokens.split(",")));
+        String tokensToAdd = currentTokenSet.stream().filter(token -> !oldTokenSet.contains(token)).collect(Collectors.joining(","));
+        String tokensToRemove = oldTokenSet.stream().filter(token -> !currentTokenSet.contains(token)).collect(Collectors.joining(","));
+        return new TokensChange(tokensToAdd, tokensToRemove);
+    }
+
+
+    // Public method to get tokens to add
     private String getTokenToAdd()
     {
-        logger.debug("Calculating token to be add");
-        String tokenToAdd = "";
-        String SERVICE_TOKENS = this.getParameter("SERVICE_TOKENS");
-        String OLD_SERVICE_TOKENS = this.getParameter("OLD_SERVICE_TOKENS");
-        if (StringUtils.isNotEmpty(SERVICE_TOKENS) && StringUtils.isNotEmpty(OLD_SERVICE_TOKENS))
-        {
-            StringBuilder tokenToRemoveBuffer = new StringBuilder();
-            List<String> currentTokenList = Arrays.asList(SERVICE_TOKENS.split(","));
-            List<String> oldTokenList = Arrays.asList(OLD_SERVICE_TOKENS.split(","));
-            for (String currentToken : currentTokenList)
-            {
-                if (!oldTokenList.contains(currentToken))
-                {
-                    tokenToRemoveBuffer.append(",");
-                    tokenToRemoveBuffer.append(currentToken);
-                }
-            }
-            if (tokenToRemoveBuffer.length() > 0)
-            {
-                tokenToAdd = tokenToRemoveBuffer.deleteCharAt(0).toString();
-            }
-        }
-        logger.debug("Found token to be add : " + tokenToAdd);
-        return tokenToAdd;
+        TokensChange tokensChange = computeTokensChange();
+        logger.debug("Found token to be added: " + tokensChange.getTokensToAdd());
+        return tokensChange.getTokensToAdd();
     }
 
 
+    // Public method to get tokens to remove
     private String getTokenToRemove()
     {
-        logger.debug("Calculating token to be removed");
-        String tokenToRemove = "";
-        String SERVICE_TOKENS = this.getParameter("SERVICE_TOKENS");
-        String OLD_SERVICE_TOKENS = this.getParameter("OLD_SERVICE_TOKENS");
-        if (StringUtils.isNotEmpty(SERVICE_TOKENS) && StringUtils.isNotEmpty(OLD_SERVICE_TOKENS))
+        TokensChange tokensChange = computeTokensChange();
+        logger.debug("Found token to be removed: " + tokensChange.getTokensToRemove());
+        return tokensChange.getTokensToRemove();
+    }
+
+    private static class TokensChange
+    {
+
+        private final String tokensToAdd;
+        private final String tokensToRemove;
+
+
+        public TokensChange(String tokensToAdd, String tokensToRemove)
         {
-            StringBuilder tokenToRemoveBuffer = new StringBuilder();
-            List<String> currentTokenList = Arrays.asList(SERVICE_TOKENS.split(","));
-            List<String> oldTokenList = Arrays.asList(OLD_SERVICE_TOKENS.split(","));
-            for (String oldToken : oldTokenList)
-            {
-                if (!currentTokenList.contains(oldToken))
-                {
-                    tokenToRemoveBuffer.append(",");
-                    tokenToRemoveBuffer.append(oldToken);
-                }
-            }
-            if (tokenToRemoveBuffer.length() > 0)
-            {
-                tokenToRemove = tokenToRemoveBuffer.deleteCharAt(0).toString();
-            }
+            this.tokensToAdd = tokensToAdd;
+            this.tokensToRemove = tokensToRemove;
         }
-        logger.debug("Found token to be removed : " + tokenToRemove);
-        return tokenToRemove;
+
+
+        public String getTokensToAdd()
+        {
+            return tokensToAdd;
+        }
+
+
+        public String getTokensToRemove()
+        {
+            return tokensToRemove;
+        }
     }
 
 
@@ -843,8 +818,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID is missing");
         }
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/limits";
-        return this.get(url);
+        String urlValue = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/limits";
+        return this.get(urlValue);
     }
 
 
@@ -861,61 +836,53 @@ public class AlepoRESTClient
             if (prorateCoefficient != 1d)
             {
                 RestResponse restResponseForLimit = getLimits(url);
-                try
+                if (restResponseForLimit.getStatusCode() == 200)
                 {
-                    if (restResponseForLimit.getStatusCode() == 200)
+                    logger.info("get limit pcrf api return json object " + restResponseForLimit.getResponseObject());
+                    JSONObject jsonObj = restResponseForLimit.getResponseObject();
+                    if (jsonObj.has("monthly"))
                     {
-                        logger.info("get limit pcrf api return json object " + restResponseForLimit.getResponseObject());
-                        JSONObject jsonObj = restResponseForLimit.getResponseObject();
-                        if (jsonObj.has("monthly"))
-                        {
-                            jsonObj = jsonObj.getJSONObject("monthly");
-                        }
-                        if (jsonObj.has("data"))
-                        {
-                            jsonObj = jsonObj.getJSONObject("data");
-                        }
-                        Calendar cal = Calendar.getInstance();
-                        String currentMonth = new SimpleDateFormat("MMMM").format(cal.getTime());
-                        logger.info("looking for month in json object " + currentMonth.toLowerCase());
-                        if (jsonObj.has(currentMonth.toLowerCase()))
-                        {
-                            jsonObj = jsonObj.getJSONObject(currentMonth.toLowerCase());
-                        }
+                        jsonObj = jsonObj.getJSONObject("monthly");
+                    }
+                    if (jsonObj.has("data"))
+                    {
+                        jsonObj = jsonObj.getJSONObject("data");
+                    }
+                    Calendar cal = Calendar.getInstance();
+                    String currentMonth = new SimpleDateFormat("MMMM").format(cal.getTime());
+                    logger.info("looking for month in json object " + currentMonth.toLowerCase());
+                    if (jsonObj.has(currentMonth.toLowerCase()))
+                    {
+                        jsonObj = jsonObj.getJSONObject(currentMonth.toLowerCase());
+                    }
+                    if (jsonObj.has("limits"))
+                    {
                         if (jsonObj.has("limits"))
                         {
-                            if (jsonObj.has("limits"))
-                            {
-                                JSONArray josonArray = jsonObj.getJSONArray("limits");
-                                jsonObj = josonArray.getJSONObject(0);
-                            }
-                            else
-                            {
-                                logger.error("json object do not have limits ");
-                            }
+                            JSONArray jsonArray = jsonObj.getJSONArray("limits");
+                            jsonObj = jsonArray.getJSONObject(0);
                         }
-                        long volume = jsonObj.getLong("limit");
-                        logger.info("orignal volumne " + volume);
-                        long proratedValue = (long) (volume * prorateCoefficient);
-                        return setAccumulatorVolume(url, proratedValue);
+                        else
+                        {
+                            logger.error("json object do not have limits ");
+                        }
                     }
-                    else
-                    {
-                        logger.error("fail to get Limits " + restResponseForLimit.getStatusCode() + "and " + restResponseForLimit.getStatusMessage());
-                        return restResponseForLimit;
-                    }
+                    long volume = jsonObj.getLong("limit");
+                    logger.info("original volume " + volume);
+                    long proratedValue = (long) (volume * prorateCoefficient);
+                    return setAccumulatorVolume(url, proratedValue);
                 }
-                catch (Exception e)
+                else
                 {
-                    logger.error(e);
-                    return new RestResponse(999, e.getMessage());
+                    logger.error("fail to get Limits " + restResponseForLimit.getStatusCode() + " and " + restResponseForLimit.getStatusMessage());
+                    return restResponseForLimit;
                 }
             }
             return new RestResponse(0, "Request Processed successfully");
         }
         else
         {
-            logger.info("no service/ service option parameter found which is maped to pcrf PRORATECOEFFICIENT ");
+            logger.info("no service/service option parameter found which is mapped to pcrf PRORATECOEFFICIENT");
             return new RestResponse(0, "Request Processed successfully");
         }
     }
@@ -927,10 +894,10 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "SUBSCRIBERID is missing");
         }
-        logger.info("prorated volumne " + proratedValue);
+        String urlValue = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators/monthly/set";
+        logger.info("prorated volume " + proratedValue);
         this.addParameter("volume", String.valueOf(proratedValue));
-        url = url + "subscriptions/" + this.getParameter("SUBSCRIBERID") + "/accumulators/monthly/set";
-        return this.put(url);
+        return this.put(urlValue);
     }
 
 
@@ -940,8 +907,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "USERID is missing");
         }
-        url = url + "users/" + this.getParameter("USERID");
-        return this.put(url);
+        String userUrl = url + "users/" + this.getParameter("USERID");
+        return this.put(userUrl);
     }
 
 
@@ -951,8 +918,8 @@ public class AlepoRESTClient
         {
             return new RestResponse(999, "USERID is missing");
         }
-        url = url + "users/" + this.getParameter("USERID");
-        return this.delete(url);
+        String userUrl = url + "users/" + this.getParameter("USERID");
+        return this.delete(userUrl);
     }
 
 
@@ -961,13 +928,9 @@ public class AlepoRESTClient
         try
         {
             logInput("CALLING POST OPERATION ON FFM : " + url);
-            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
-                    .version(HttpClient.Version.HTTP_1_1)//
-                    .header("Authorization", authorizationHeader)//
-                    .header("Content-Type", MediaType.APPLICATION_JSON)//
-                    .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString())).build();
-            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url)).version(HttpClient.Version.HTTP_1_1)
+                    .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_JSON)
+                    .header("Accept", MediaType.APPLICATION_JSON).POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString())).build();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
@@ -983,7 +946,7 @@ public class AlepoRESTClient
         }
         catch (Exception e)
         {
-            logger.error(" PCRFClient.post()" + e);
+            logger.error("PCRFClient.postFFM() " + e);
             return new RestResponse(9999, e.getMessage());
         }
     }
@@ -991,18 +954,12 @@ public class AlepoRESTClient
 
     public String postPromotionruleAPI(String url, JSONObject jsonObject)
     {
-        String responseEntity = "";
         try
         {
             logInput("CALLING postPromotionruleAPI : " + url);
-            //
-            HttpRequest request = HttpRequest.newBuilder(new URI(url))//
-                    .version(HttpClient.Version.HTTP_1_1)//
-                    .header("Authorization", authorizationHeader)//
-                    .header("Content-Type", MediaType.APPLICATION_JSON)//
-                    .header("Accept", MediaType.APPLICATION_JSON)//
-                    .POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString())).build();
-            //
+            HttpRequest request = HttpRequest.newBuilder(new URI(url)).version(HttpClient.Version.HTTP_1_1)
+                    .header("Authorization", authorizationHeader).header("Content-Type", MediaType.APPLICATION_JSON)
+                    .header("Accept", MediaType.APPLICATION_JSON).POST(HttpRequest.BodyPublishers.ofString(jsonObject.toString())).build();
             HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
             RestResponse restResponse = new RestResponse(response);
             logOutPut(restResponse);
@@ -1010,9 +967,9 @@ public class AlepoRESTClient
         }
         catch (Exception e)
         {
-            logger.error(" PCRFClient.post()" + e);
+            logger.error("PCRFClient.postPromotionruleAPI() " + e);
         }
-        return responseEntity;
+        return "";
     }
 
 
@@ -1037,7 +994,8 @@ public class AlepoRESTClient
             String encodedKey = URLEncoder.encode(entry.getKey(), StandardCharsets.UTF_8);
             String encodedValue = URLEncoder.encode(entry.getValue(), StandardCharsets.UTF_8);
             return encodedKey + "=" + encodedValue;
-        }).collect(Collectors.joining("&")); // Join the components with "&" separator
+        }).collect(Collectors.joining("&"));
+        // Join the components with "&" separator
         return queryString;
     }
 }
