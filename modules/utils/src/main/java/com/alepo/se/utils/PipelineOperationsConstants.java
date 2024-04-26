@@ -419,4 +419,5 @@ public class PipelineOperationsConstants
     public static final String GENERATEINVOICE = "generateInvoice";
     public static final String CANCELINVOICE = "cancelInvoice";
     public static final String REGENERATEINVOICE = "regenerateInvoice";
+    public static final String LISTALLSERVICESOFSUBSCRIBER = "listAllServicesOfSubscriber";
 }
