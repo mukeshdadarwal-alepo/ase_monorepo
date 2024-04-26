@@ -167,9 +167,6 @@ $(document).ready(function() {
 	<searchColumnValues columnName="table.ud.verificationStatus">
 		<%=SearchCriteriasHelper.getCriteriaByMap(userDocumentsVerificationStatus, true) %>
 	</searchColumnValues>
-	<searchColumnCriterias columnName="table.ud.verificationStatus"> 
-	</searchColumnCriterias>
-
 	<searchFieldHTML columnName="table.ud.documentType">
 	<select class="search form-control" name="table.ud.documentType" searchcondition="UD_DOCUMENTTYPE">
 		<option value=""><liferay-ui:message key="ALL"/></option>
@@ -182,6 +179,9 @@ $(document).ready(function() {
 				<option systemKey="<%=key %>" value="<%=userDocumentsDocTypes.get(key)%>"><%= userDocumentsDocTypes.get(key)%></option>
 		<%}}%>
 		</select>		
+	</searchFieldHTML>
+	<searchFieldHTML columnName="[d]table.ud.lastModifiedDate">
+		<div class="pt-3"></div>
 	</searchFieldHTML>
 
 	<fnrender columnIndex="2"> 

@@ -135,9 +135,9 @@
         <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="USERDOCUMENTS_UPLOAD"/></h4>
         <div class="alepo-card-body">
             <div class="row px-4 taglib-search-iterator">
-                            <alepo-core:div class="col-md-6 pb-2 px-0" dependson="subscriberIndex">		
-                                <alepo-core:div class="row pt-4">
-                                	<alepo-core:div class="col-md-3 pb-2">
+                            <alepo-core:div class="col-md-12 px-0" dependson="subscriberIndex">		
+                                <alepo-core:div class="row">
+                                	<alepo-core:div class="col-md-2 pb-2">
                                 			<label><alepo-core:message key="AFFILIATE_NAME" dependson="subscriberIndex"/></label>
                                 	</alepo-core:div>
                                 	<alepo-core:div class="col-md-6 pb-2">
@@ -213,15 +213,7 @@
                                         %>
                                     </select>
                                 </alepo-core:div>
-                            </alepo-core:div>
-                            <alepo-core:div class="col-md-6 pb-2" dependson="description">
-                                <alepo-core:div class="row">
-                                    <label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION" dependson="description"/></label>
-                                </alepo-core:div>
-                                <alepo-core:div class="row">	
-                                    <textarea name="_<%= pName %>_description" id="description" maxchars="250"	class=""></textarea>	
-                                </alepo-core:div>
-                            </alepo-core:div>
+                            </alepo-core:div>                      
                             
                             <alepo-core:div class="col-md-6 pb-2" dependson="affiliateDataFile">		
                                 <alepo-core:div class="row">
@@ -230,12 +222,20 @@
                                 <alepo-core:div class="row">
                                     <input type="file" name="_<%= pName %>_dataFile" class="documentFile required"/>	
                                 </alepo-core:div>
-                                <br>	
                                 <alepo-core:div class="row">
                                     <span class="imagefiles"> (Only <%=allowedImageExtensions%> file extensions allowed to upload)</span>
                                     <span class="allfiles">(Only <%=allowedFileExtensions%> file extensions allowed to upload) </span>									
                                 </alepo-core:div>			
                             </alepo-core:div> 
+                            
+                            <alepo-core:div class="col-md-6 pb-2" dependson="description">
+                                <alepo-core:div class="row">
+                                    <label><alepo-core:message key="USERDOCUMENTS_DESCRIPTION" dependson="description"/></label>
+                                </alepo-core:div>
+                                <alepo-core:div class="row">	
+                                    <textarea name="_<%= pName %>_description" id="description" maxchars="250"	class=""></textarea>	
+                                </alepo-core:div>
+                            </alepo-core:div>
             </div>					
 
         </div>
