@@ -154,7 +154,7 @@
 				<label><liferay-ui:message key="DESCRIPTION"/></label> 
 			</alepo-core:div>
 			<alepo-core:div class="row">
-				<textarea  class="productDescription" readonly="readonly" maxchars="750" cols="50" rows="5"></textarea>
+				<input type="text"  class="productDescription" readonly="readonly" maxchars="750" cols="50" rows="5" />
 			</alepo-core:div>
 		</alepo-core:div>
 
