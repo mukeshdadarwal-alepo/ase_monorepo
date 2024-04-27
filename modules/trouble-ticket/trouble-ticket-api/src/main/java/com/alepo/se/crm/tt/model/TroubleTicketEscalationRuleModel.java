@@ -393,4 +393,25 @@ public interface TroubleTicketEscalationRuleModel
 	 */
 	public void setCustomDate5(Date customDate5);
 
+	/**
+	 * Returns the assigned to of this trouble ticket escalation rule.
+	 *
+	 * @return the assigned to of this trouble ticket escalation rule
+	 */
+	public boolean getAssignedTo();
+
+	/**
+	 * Returns <code>true</code> if this trouble ticket escalation rule is assigned to.
+	 *
+	 * @return <code>true</code> if this trouble ticket escalation rule is assigned to; <code>false</code> otherwise
+	 */
+	public boolean isAssignedTo();
+
+	/**
+	 * Sets whether this trouble ticket escalation rule is assigned to.
+	 *
+	 * @param assignedTo the assigned to of this trouble ticket escalation rule
+	 */
+	public void setAssignedTo(boolean assignedTo);
+
 }

@@ -712,6 +712,7 @@ public class TroubleTicketEscalationRulePersistenceImpl
 		dbColumnNames.put("customNumField3", "CustomNumField3");
 		dbColumnNames.put("customNumField4", "CustomNumField4");
 		dbColumnNames.put("customNumField5", "CustomNumField5");
+		dbColumnNames.put("assignedTo", "AssignedTo");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -1378,7 +1379,7 @@ public class TroubleTicketEscalationRulePersistenceImpl
 			"active", "userRoleNames", "customField1", "customField2",
 			"customField3", "customField4", "customField5", "customNumField1",
 			"customNumField2", "customNumField3", "customNumField4",
-			"customNumField5"
+			"customNumField5", "assignedTo"
 		});
 
 	@Override

@@ -70,6 +70,7 @@ public class TroubleTicketEscalationRuleWrapper
 		attributes.put("customDate3", getCustomDate3());
 		attributes.put("customDate4", getCustomDate4());
 		attributes.put("customDate5", getCustomDate5());
+		attributes.put("assignedTo", isAssignedTo());
 
 		return attributes;
 	}
@@ -215,6 +216,12 @@ public class TroubleTicketEscalationRuleWrapper
 		if (customDate5 != null) {
 			setCustomDate5(customDate5);
 		}
+
+		Boolean assignedTo = (Boolean)attributes.get("assignedTo");
+
+		if (assignedTo != null) {
+			setAssignedTo(assignedTo);
+		}
 	}
 
 	/**
@@ -225,6 +232,16 @@ public class TroubleTicketEscalationRuleWrapper
 	@Override
 	public boolean getActive() {
 		return model.getActive();
+	}
+
+	/**
+	 * Returns the assigned to of this trouble ticket escalation rule.
+	 *
+	 * @return the assigned to of this trouble ticket escalation rule
+	 */
+	@Override
+	public boolean getAssignedTo() {
+		return model.getAssignedTo();
 	}
 
 	/**
@@ -467,6 +484,16 @@ public class TroubleTicketEscalationRuleWrapper
 		return model.isActive();
 	}
 
+	/**
+	 * Returns <code>true</code> if this trouble ticket escalation rule is assigned to.
+	 *
+	 * @return <code>true</code> if this trouble ticket escalation rule is assigned to; <code>false</code> otherwise
+	 */
+	@Override
+	public boolean isAssignedTo() {
+		return model.isAssignedTo();
+	}
+
 	@Override
 	public void persist() {
 		model.persist();
@@ -480,6 +507,16 @@ public class TroubleTicketEscalationRuleWrapper
 	@Override
 	public void setActive(boolean active) {
 		model.setActive(active);
+	}
+
+	/**
+	 * Sets whether this trouble ticket escalation rule is assigned to.
+	 *
+	 * @param assignedTo the assigned to of this trouble ticket escalation rule
+	 */
+	@Override
+	public void setAssignedTo(boolean assignedTo) {
+		model.setAssignedTo(assignedTo);
 	}
 
 	/**
