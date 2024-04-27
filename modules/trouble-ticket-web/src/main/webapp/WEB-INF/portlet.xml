@@ -9,7 +9,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/troubleticketcategory/troubleticketcategory_list.jsp</value>
+            <value>/troubleticket/troubleticket_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
@@ -204,7 +204,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/troubleticketescalationrule/troubleticketescalationrule_view.jsp</value>
+            <value>/troubleticketescalationrule/troubleticketescalationrule_list.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
