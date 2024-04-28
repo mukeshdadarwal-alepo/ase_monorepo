@@ -720,7 +720,6 @@ public class DataTableAjaxProcessor
     protected String getSearchColumn(String coumnName)
     {
         String resultCoumnName = coumnName.trim().replace("table.", "");
-       
         if (resultCoumnName.startsWith("[d]"))
         {
             resultCoumnName = resultCoumnName.trim().replace("[d]", "");
