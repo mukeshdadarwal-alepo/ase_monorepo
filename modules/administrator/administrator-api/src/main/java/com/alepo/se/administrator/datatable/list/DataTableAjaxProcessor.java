@@ -720,10 +720,15 @@ public class DataTableAjaxProcessor
     protected String getSearchColumn(String coumnName)
     {
         String resultCoumnName = coumnName.trim().replace("table.", "");
+       
         if (resultCoumnName.startsWith("[d]"))
         {
             resultCoumnName = resultCoumnName.trim().replace("[d]", "");
-            resultCoumnName = AjaxHelper.convertDateToString(resultCoumnName);
+            String[] parts = resultCoumnName.split(" ", 2);
+            String firstPart = parts[0];  
+            String secondPart = parts.length > 1 ? parts[1] : "";
+            resultCoumnName = AjaxHelper.convertDateToString(firstPart);
+            resultCoumnName = resultCoumnName + " " + secondPart;
         }
         if (resultCoumnName.startsWith("[ms]"))
         {
