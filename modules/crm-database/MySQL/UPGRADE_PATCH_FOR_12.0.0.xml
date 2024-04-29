@@ -1251,4 +1251,70 @@
     <changeSet author='rimjhim.agarwal' id='22April2024_15:16:54_tag'>
         <tagDatabase tag='12.0.0_22April2024_15:16:54' />
     </changeSet>
+	<changeSet author='shubham.mahajan' id='26April2024_15:00:00'>
+        <comment>CRMUP-69 : Removed line breaks from sql queries as failed to execute</comment>
+        <sql>
+            <![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USER_ LEFT JOIN USERS_ROLES ON USERS_ROLES.USERID=USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID JOIN USERGROUP WHERE WHERE_CLAUSE AND USER_.USERID NOT IN (SELECT USERID FROM USERS_USERGROUPS WHERE USERS_USERGROUPS.USERGROUPID=USERGROUP.USERGROUPID) AND ROLE_.SUBTYPE=\'System Admin\' GROUP BY USER_.USERID' WHERE QUERYID = 'LIFERAYEXTENSION.USERGROUP_ASSIGNMEMBERS';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USER_  LEFT JOIN USERS_ROLES ON USERS_ROLES.USERID = USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID LEFT JOIN USERS_USERGROUPS ON USER_.USERID = USERS_USERGROUPS.USERID LEFT JOIN USERGROUPOWNER ON USERGROUPOWNER.USERID=USER_.USERID WHERE (WHERE_CLAUSE) GROUP BY USER_.USERID' WHERE QUERYID = 'LIFERAYEXTENSION.USERGROUP_MEMBERS';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryrepository inventoryrepository join inventorytype inventorytype on inventoryrepository.InventoryTypeIndex=inventorytype.InventoryTypeIndex LEFT JOIN users users ON inventoryrepository.UserIndex=users.UserIndex WHERE WHERE_CLAUSE' WHERE QUERYID = 'ALLINVENTORYREPOSITORY.LIST';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT DEPARTMENT, SUM(OPEN) AS OPEN, SUM(RESOLVED) AS RESOLVED, SUM(INPROGRESS) AS INPROGRESS, SUM(VERIFIED) AS VERIFIED, SUM(CLOSED) AS CLOSED, SUM(OVERDUE) AS OVERDUE FROM (select CASE WHEN (T.ASSIGNEDAFFILIATEINDEX = \'0\') THEN U.NAME ELSE concat (\'AFF@\', AFF.AFFILIATENAME) END AS DEPARTMENT, CASE WHEN (T.STATUS = \'1\') THEN 1 ELSE 0 END AS \'OPEN\', CASE WHEN (T.STATUS = \'2\') THEN 1 ELSE 0 END AS \'RESOLVED\', CASE WHEN (T.STATUS = \'3\') THEN 1 ELSE 0 END AS \'INPROGRESS\', CASE WHEN (T.STATUS = \'4\') THEN 1 ELSE 0 END AS \'VERIFIED\', CASE WHEN (T.STATUS = \'99\') THEN 1 ELSE 0 END AS \'CLOSED\', CASE WHEN (T.STATUS != \'99\' AND NOW() > T.TICKETDUEDATE) THEN 1 ELSE 0 END AS \'OVERDUE\' FROM TROUBLETICKETS T LEFT JOIN USERGROUP U ON T.USERGROUPINDEX = U.USERGROUPID LEFT JOIN AFFILIATES AFF ON T.ASSIGNEDAFFILIATEINDEX = AFF.AFFILIATEINDEX where WHERE_CLAUSE) A GROUP BY DEPARTMENT' WHERE QUERYID = 'TROUBLETICKET.SUMMARY';
+
+				UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from users LEFT JOIN billingTransactions ON (billingTransactions.userIndex = users.userIndex) LEFT JOIN payments ON (payments.paymentnumber = billingTransactions.reference) JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by billingTransactions.createDate desc' WHERE QUERYID = 'GETTRANSACTIONHISTORYLIST';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname = \'manualRenew\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETMANUALRENEWHISTORY';
+
+				UPDATE sqlquery SET SQLQUERY = ' SELECT [SELECT_CLAUSE] from operationshistory join operationsevent on (operationsevent.commandname=\'SwitchProduct\' or operationsevent.commandname=\'switchProductEndOfPeriod\') AND operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX join users on operationshistory.userIndex=users.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETSWITCHPRODUCTHISTORY';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] from REWARDPOINTSSTATEMENT LEFT JOIN OPERATIONSEVENT ON  REWARDPOINTSSTATEMENT.operationseventindex=OPERATIONSEVENT.OPERATIONSEVENTINDEX LEFT JOIN subscriberrewardpointhistory ON REWARDPOINTSSTATEMENT.historyindex=subscriberrewardpointhistory.rewardpointhistoryindex LEFT JOIN serviceoptions ON serviceoptions.SERVICEOPTIONINDEX=subscriberrewardpointhistory.serviceoptionindex WHERE 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'REDEMPTION.HISTORYLIST.WSRC';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname =\'refill\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'REFILL.LIST.WSRC';
+
+				UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from SUBSCRIBERREWARDPOINTS left join users on users.userindex = SUBSCRIBERREWARDPOINTS.userindex where SUBSCRIBERREWARDPOINTS.EXPIRYDATE >= now() and SUBSCRIBERREWARDPOINTS.REWARDPOINT > 0 AND 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'GETREWARDSPOINTS.LIST';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM MANUALBILLING  mb LEFT JOIN USERS ON USERS.USERINDEX=mb.USERINDEX LEFT JOIN userdetails ON userdetails.USERINDEX=mb.USERINDEX LEFT JOIN CHARGEPOLICY cp ON cp.CHARGEPOLICYINDEX = mb.CHARGEPOLICYINDEX WHERE (WHERE_CLAUSE) AND mb.STATUS != -1  AND (mb.CREATEDATE >userdetails.LASTRENEWALDATE OR userdetails.LASTRENEWALDATE is NULL)' WHERE QUERYID = 'VIEWONETIMECHARGE';
+
+				UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from payments JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by payments.createDate desc' WHERE QUERYID = 'GETPAYMENTSLIST';
+
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE From troubleTicketEscalationRule escalationRule left join troubleticketcategory ttCategory on escalationRule.categoryIndex = ttCategory.ttCategoryIndex  left join troubleticketsubcategory ttSubCategory on escalationRule.subCategoryIndex = ttSubCategory.ttSubcategoryIndex left join user_ user on escalationRule.autoAssignTo = user.userId Where WHERE_CLAUSE' WHERE QUERYID = 'TroubleTicketEscalationRule';
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USER_ LEFT JOIN USERS_ROLES ON USERS_ROLES.USERID=USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID JOIN USERGROUP WHERE WHERE_CLAUSE AND USER_.USERID NOT IN (SELECT USERID FROM USERS_USERGROUPS WHERE USERS_USERGROUPS.USERGROUPID=USERGROUP.USERGROUPID) AND ROLE_.SUBTYPE=\'System Admin\' GROUP BY USER_.USERID' WHERE QUERYID = 'LIFERAYEXTENSION.USERGROUP_ASSIGNMEMBERS';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM USER_  LEFT JOIN USERS_ROLES ON USERS_ROLES.USERID = USER_.USERID JOIN ROLE_ ON USERS_ROLES.ROLEID = ROLE_.ROLEID LEFT JOIN USERS_USERGROUPS ON USER_.USERID = USERS_USERGROUPS.USERID LEFT JOIN USERGROUPOWNER ON USERGROUPOWNER.USERID=USER_.USERID WHERE (WHERE_CLAUSE) GROUP BY USER_.USERID' WHERE QUERYID = 'LIFERAYEXTENSION.USERGROUP_MEMBERS';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM inventoryrepository inventoryrepository join inventorytype inventorytype on inventoryrepository.InventoryTypeIndex=inventorytype.InventoryTypeIndex LEFT JOIN users users ON inventoryrepository.UserIndex=users.UserIndex WHERE WHERE_CLAUSE' WHERE QUERYID = 'ALLINVENTORYREPOSITORY.LIST';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT DEPARTMENT, SUM(OPEN) AS OPEN, SUM(RESOLVED) AS RESOLVED, SUM(INPROGRESS) AS INPROGRESS, SUM(VERIFIED) AS VERIFIED, SUM(CLOSED) AS CLOSED, SUM(OVERDUE) AS OVERDUE FROM (select CASE WHEN (T.ASSIGNEDAFFILIATEINDEX = \'0\') THEN U.NAME ELSE concat (\'AFF@\', AFF.AFFILIATENAME) END AS DEPARTMENT, CASE WHEN (T.STATUS = \'1\') THEN 1 ELSE 0 END AS \'OPEN\', CASE WHEN (T.STATUS = \'2\') THEN 1 ELSE 0 END AS \'RESOLVED\', CASE WHEN (T.STATUS = \'3\') THEN 1 ELSE 0 END AS \'INPROGRESS\', CASE WHEN (T.STATUS = \'4\') THEN 1 ELSE 0 END AS \'VERIFIED\', CASE WHEN (T.STATUS = \'99\') THEN 1 ELSE 0 END AS \'CLOSED\', CASE WHEN (T.STATUS != \'99\' AND NOW() > T.TICKETDUEDATE) THEN 1 ELSE 0 END AS \'OVERDUE\' FROM TROUBLETICKETS T LEFT JOIN USERGROUP U ON T.USERGROUPINDEX = U.USERGROUPID LEFT JOIN AFFILIATES AFF ON T.ASSIGNEDAFFILIATEINDEX = AFF.AFFILIATEINDEX where WHERE_CLAUSE) A GROUP BY DEPARTMENT' WHERE QUERYID = 'TROUBLETICKET.SUMMARY';
+
+					UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from users LEFT JOIN billingTransactions ON (billingTransactions.userIndex = users.userIndex) LEFT JOIN payments ON (payments.paymentnumber = billingTransactions.reference) JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by billingTransactions.createDate desc' WHERE QUERYID = 'GETTRANSACTIONHISTORYLIST';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname = \'manualRenew\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETMANUALRENEWHISTORY';
+
+					UPDATE sqlquery SET SQLQUERY = ' SELECT [SELECT_CLAUSE] from operationshistory join operationsevent on (operationsevent.commandname=\'SwitchProduct\' or operationsevent.commandname=\'switchProductEndOfPeriod\') AND operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX join users on operationshistory.userIndex=users.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'GETSWITCHPRODUCTHISTORY';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] from REWARDPOINTSSTATEMENT LEFT JOIN OPERATIONSEVENT ON  REWARDPOINTSSTATEMENT.operationseventindex=OPERATIONSEVENT.OPERATIONSEVENTINDEX LEFT JOIN subscriberrewardpointhistory ON REWARDPOINTSSTATEMENT.historyindex=subscriberrewardpointhistory.rewardpointhistoryindex LEFT JOIN serviceoptions ON serviceoptions.SERVICEOPTIONINDEX=subscriberrewardpointhistory.serviceoptionindex WHERE 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'REDEMPTION.HISTORYLIST.WSRC';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT [SELECT_CLAUSE] FROM operationshistory join operationsevent on operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  and operationsevent.commandname =\'refill\' join users on operationshistory.userIndex = users.userIndex join userdetails on operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]' WHERE QUERYID = 'REFILL.LIST.WSRC';
+
+					UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from SUBSCRIBERREWARDPOINTS left join users on users.userindex = SUBSCRIBERREWARDPOINTS.userindex where SUBSCRIBERREWARDPOINTS.EXPIRYDATE >= now() and SUBSCRIBERREWARDPOINTS.REWARDPOINT > 0 AND 1=1 [WHERE_CLAUSE]' WHERE QUERYID = 'GETREWARDSPOINTS.LIST';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE FROM MANUALBILLING  mb LEFT JOIN USERS ON USERS.USERINDEX=mb.USERINDEX LEFT JOIN userdetails ON userdetails.USERINDEX=mb.USERINDEX LEFT JOIN CHARGEPOLICY cp ON cp.CHARGEPOLICYINDEX = mb.CHARGEPOLICYINDEX WHERE (WHERE_CLAUSE) AND mb.STATUS != -1  AND (mb.CREATEDATE >userdetails.LASTRENEWALDATE OR userdetails.LASTRENEWALDATE is NULL)' WHERE QUERYID = 'VIEWONETIMECHARGE';
+
+					UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from payments JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by payments.createDate desc' WHERE QUERYID = 'GETPAYMENTSLIST';
+
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE From troubleTicketEscalationRule escalationRule left join troubleticketcategory ttCategory on escalationRule.categoryIndex = ttCategory.ttCategoryIndex  left join troubleticketsubcategory ttSubCategory on escalationRule.subCategoryIndex = ttSubCategory.ttSubcategoryIndex left join user_ user on escalationRule.autoAssignTo = user.userId Where WHERE_CLAUSE' WHERE QUERYID = 'TroubleTicketEscalationRule';
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='26April2024_15:00:00_tag'>
+        <tagDatabase tag='12.0.0_26April2024_15:00:00' />
+    </changeSet>
 </databaseChangeLog>
