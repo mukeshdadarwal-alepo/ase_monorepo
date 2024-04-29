@@ -134,8 +134,8 @@
 				</div>
 		</div>
 
-		<div class="alepo-block">
-			<alepo-core:div class="panel-body" dependson="contract">
+		<div class="alepo-card-body">
+			<alepo-core:div dependson="contract">
 				<alepo-core:div class="row nowrap" dependson="contractName" id="block5_contractName">
 					<div class="col-lg-6 col-md-6 col-xs-6 ">
 						<label class="pull-text-right"><liferay-ui:message key="CONTRACT_NAME"/></label>
@@ -240,7 +240,7 @@
 						</c:forEach>
   					</select>
   					&nbsp;
-  					<a href="javascript:;;" id="gotoServices" style="margin-top:10px" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="SERVICES" />&nbsp;></a>
+  					<a href="javascript:;;" id="gotoServices" style="margin-top:10px" onclick="return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);"><liferay-ui:message key="SERVICES" /></a>
   				   </div>
 				</div>
 			</alepo-core:div>
