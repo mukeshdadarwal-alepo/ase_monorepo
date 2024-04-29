@@ -720,10 +720,26 @@ public class DataTableAjaxProcessor
     protected String getSearchColumn(String coumnName)
     {
         String resultCoumnName = coumnName.trim().replace("table.", "");
+       
         if (resultCoumnName.startsWith("[d]"))
         {
             resultCoumnName = resultCoumnName.trim().replace("[d]", "");
-            resultCoumnName = AjaxHelper.convertDateToString(resultCoumnName);
+            
+            if (resultCoumnName.contains("@")) {
+                // Splitting the resultColumnName by '@'
+                String[] parts = resultCoumnName.split("@");
+                // Handling the case when there's something to append (i.e., more than one part)
+                if (parts.length > 1) {
+                	resultCoumnName = AjaxHelper.convertDateToString(parts[0].trim());
+                    // Appending the part after '@' with "As"
+                    resultCoumnName = resultCoumnName + " AS " + parts[1].trim();
+                } else {
+                    // if there is nothing after '@', just use the first part
+                    resultCoumnName = AjaxHelper.convertDateToString(parts[0].trim());
+                }
+            } else
+            	resultCoumnName = AjaxHelper.convertDateToString(resultCoumnName);
+           
         }
         if (resultCoumnName.startsWith("[ms]"))
         {
