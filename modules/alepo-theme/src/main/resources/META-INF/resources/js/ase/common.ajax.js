@@ -380,6 +380,18 @@ function showErrorAlert(formId, statusText, toastTime) {
 		type: 'danger',
 	});
 }
+
+function showWarningAlert(statusText, toastTime) {
+	Liferay.Util.openToast({
+		title: 'Warning:',
+		message: statusText,
+		toastProps: {
+			autoClose: toastTime || 5000,
+		},
+		type: 'warning',
+	});
+}
+
 function clearAlert() {
 	$('.alert').remove();
 }
