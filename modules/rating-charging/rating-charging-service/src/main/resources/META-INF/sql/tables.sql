@@ -231,7 +231,7 @@ create table subscriptions (
 	startDate DATE null,
 	barringStatus INTEGER,
 	UPBCharge BOOLEAN,
-	subscriptoinActive INTEGER
+	subscriptionActive INTEGER
 );
 
 create table zoneratenames (

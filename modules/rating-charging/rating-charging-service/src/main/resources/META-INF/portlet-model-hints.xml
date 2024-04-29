@@ -192,7 +192,7 @@
 		<field name="startDate" type="Date" />
 		<field name="barringStatus" type="int" />
 		<field name="upbCharge" type="boolean" />
-		<field name="subscriptoinActive" type="int" />
+		<field name="subscriptionActive" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.rc.model.TieredTariff">
 		<field name="tieredTariffIndex" type="long" />

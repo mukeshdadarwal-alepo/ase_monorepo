@@ -267,7 +267,7 @@
 		<column name="startDate" type="Date" />
 		<column name="barringStatus" type="int" db-name="barringStatus" />
 		<column name="upbCharge" type="boolean" db-name="UPBCharge" />
-		<column name="subscriptoinActive" type="int" db-name="subscriptoinActive" />
+		<column name="subscriptionActive" type="int" db-name="subscriptionActive" />
 	</entity>
 
 	<entity name="MessageAttributes" table="messageattributes"

@@ -80,7 +80,7 @@ public class SubscriptionsWrapper
 		attributes.put("startDate", getStartDate());
 		attributes.put("barringStatus", getBarringStatus());
 		attributes.put("upbCharge", isUpbCharge());
-		attributes.put("subscriptoinActive", getSubscriptoinActive());
+		attributes.put("subscriptionActive", getSubscriptionActive());
 
 		return attributes;
 	}
@@ -318,11 +318,11 @@ public class SubscriptionsWrapper
 			setUpbCharge(upbCharge);
 		}
 
-		Integer subscriptoinActive = (Integer)attributes.get(
-			"subscriptoinActive");
+		Integer subscriptionActive = (Integer)attributes.get(
+			"subscriptionActive");
 
-		if (subscriptoinActive != null) {
-			setSubscriptoinActive(subscriptoinActive);
+		if (subscriptionActive != null) {
+			setSubscriptionActive(subscriptionActive);
 		}
 	}
 
@@ -667,6 +667,16 @@ public class SubscriptionsWrapper
 	}
 
 	/**
+	 * Returns the subscription active of this subscriptions.
+	 *
+	 * @return the subscription active of this subscriptions
+	 */
+	@Override
+	public int getSubscriptionActive() {
+		return model.getSubscriptionActive();
+	}
+
+	/**
 	 * Returns the subscription category of this subscriptions.
 	 *
 	 * @return the subscription category of this subscriptions
@@ -694,16 +704,6 @@ public class SubscriptionsWrapper
 	@Override
 	public String getSubscriptionTokens() {
 		return model.getSubscriptionTokens();
-	}
-
-	/**
-	 * Returns the subscriptoin active of this subscriptions.
-	 *
-	 * @return the subscriptoin active of this subscriptions
-	 */
-	@Override
-	public int getSubscriptoinActive() {
-		return model.getSubscriptoinActive();
 	}
 
 	/**
@@ -1082,6 +1082,16 @@ public class SubscriptionsWrapper
 	}
 
 	/**
+	 * Sets the subscription active of this subscriptions.
+	 *
+	 * @param subscriptionActive the subscription active of this subscriptions
+	 */
+	@Override
+	public void setSubscriptionActive(int subscriptionActive) {
+		model.setSubscriptionActive(subscriptionActive);
+	}
+
+	/**
 	 * Sets the subscription category of this subscriptions.
 	 *
 	 * @param subscriptionCategory the subscription category of this subscriptions
@@ -1109,16 +1119,6 @@ public class SubscriptionsWrapper
 	@Override
 	public void setSubscriptionTokens(String subscriptionTokens) {
 		model.setSubscriptionTokens(subscriptionTokens);
-	}
-
-	/**
-	 * Sets the subscriptoin active of this subscriptions.
-	 *
-	 * @param subscriptoinActive the subscriptoin active of this subscriptions
-	 */
-	@Override
-	public void setSubscriptoinActive(int subscriptoinActive) {
-		model.setSubscriptoinActive(subscriptoinActive);
 	}
 
 	/**

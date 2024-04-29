@@ -141,8 +141,8 @@ public class SubscriptionsCacheModel
 		sb.append(barringStatus);
 		sb.append(", upbCharge=");
 		sb.append(upbCharge);
-		sb.append(", subscriptoinActive=");
-		sb.append(subscriptoinActive);
+		sb.append(", subscriptionActive=");
+		sb.append(subscriptionActive);
 		sb.append("}");
 
 		return sb.toString();
@@ -314,7 +314,7 @@ public class SubscriptionsCacheModel
 
 		subscriptionsImpl.setBarringStatus(barringStatus);
 		subscriptionsImpl.setUpbCharge(upbCharge);
-		subscriptionsImpl.setSubscriptoinActive(subscriptoinActive);
+		subscriptionsImpl.setSubscriptionActive(subscriptionActive);
 
 		subscriptionsImpl.resetOriginalValues();
 
@@ -375,7 +375,7 @@ public class SubscriptionsCacheModel
 
 		upbCharge = objectInput.readBoolean();
 
-		subscriptoinActive = objectInput.readInt();
+		subscriptionActive = objectInput.readInt();
 	}
 
 	@Override
@@ -558,7 +558,7 @@ public class SubscriptionsCacheModel
 
 		objectOutput.writeBoolean(upbCharge);
 
-		objectOutput.writeInt(subscriptoinActive);
+		objectOutput.writeInt(subscriptionActive);
 	}
 
 	public long subscriptionIndex;
@@ -599,6 +599,6 @@ public class SubscriptionsCacheModel
 	public long startDate;
 	public int barringStatus;
 	public boolean upbCharge;
-	public int subscriptoinActive;
+	public int subscriptionActive;
 
 }
