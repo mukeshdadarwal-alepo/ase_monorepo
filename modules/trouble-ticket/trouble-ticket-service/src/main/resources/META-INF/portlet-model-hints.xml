@@ -74,6 +74,7 @@
 		<field name="customDate3" type="Date" />
 		<field name="customDate4" type="Date" />
 		<field name="customDate5" type="Date" />
+		<field name="assignedTo" type="boolean" />
 	</model>
 	<model name="com.alepo.se.crm.tt.model.TroubleTickets">
 		<field name="troubleTicketIndex" type="long" />

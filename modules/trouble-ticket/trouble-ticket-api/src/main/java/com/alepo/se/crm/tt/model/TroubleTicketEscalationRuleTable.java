@@ -105,6 +105,9 @@ public class TroubleTicketEscalationRuleTable
 	public final Column<TroubleTicketEscalationRuleTable, Date> customDate5 =
 		createColumn(
 			"customDate5", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<TroubleTicketEscalationRuleTable, Boolean> assignedTo =
+		createColumn(
+			"AssignedTo", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
 
 	private TroubleTicketEscalationRuleTable() {
 		super(

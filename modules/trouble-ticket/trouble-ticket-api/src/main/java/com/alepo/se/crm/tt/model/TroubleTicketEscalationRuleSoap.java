@@ -60,6 +60,7 @@ public class TroubleTicketEscalationRuleSoap implements Serializable {
 		soapModel.setCustomDate3(model.getCustomDate3());
 		soapModel.setCustomDate4(model.getCustomDate4());
 		soapModel.setCustomDate5(model.getCustomDate5());
+		soapModel.setAssignedTo(model.isAssignedTo());
 
 		return soapModel;
 	}
@@ -312,6 +313,18 @@ public class TroubleTicketEscalationRuleSoap implements Serializable {
 		_customDate5 = customDate5;
 	}
 
+	public boolean getAssignedTo() {
+		return _assignedTo;
+	}
+
+	public boolean isAssignedTo() {
+		return _assignedTo;
+	}
+
+	public void setAssignedTo(boolean assignedTo) {
+		_assignedTo = assignedTo;
+	}
+
 	private long _troubleTicketEscalationRuleIndex;
 	private long _categoryIndex;
 	private long _subCategoryIndex;
@@ -335,5 +348,6 @@ public class TroubleTicketEscalationRuleSoap implements Serializable {
 	private Date _customDate3;
 	private Date _customDate4;
 	private Date _customDate5;
+	private boolean _assignedTo;
 
 }

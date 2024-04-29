@@ -67,7 +67,7 @@ public class TroubleTicketEscalationRuleCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(47);
+		StringBundler sb = new StringBundler(49);
 
 		sb.append("{troubleTicketEscalationRuleIndex=");
 		sb.append(troubleTicketEscalationRuleIndex);
@@ -115,6 +115,8 @@ public class TroubleTicketEscalationRuleCacheModel
 		sb.append(customDate4);
 		sb.append(", customDate5=");
 		sb.append(customDate5);
+		sb.append(", assignedTo=");
+		sb.append(assignedTo);
 		sb.append("}");
 
 		return sb.toString();
@@ -235,6 +237,8 @@ public class TroubleTicketEscalationRuleCacheModel
 				new Date(customDate5));
 		}
 
+		troubleTicketEscalationRuleImpl.setAssignedTo(assignedTo);
+
 		troubleTicketEscalationRuleImpl.resetOriginalValues();
 
 		return troubleTicketEscalationRuleImpl;
@@ -274,6 +278,8 @@ public class TroubleTicketEscalationRuleCacheModel
 		customDate3 = objectInput.readLong();
 		customDate4 = objectInput.readLong();
 		customDate5 = objectInput.readLong();
+
+		assignedTo = objectInput.readBoolean();
 	}
 
 	@Override
@@ -353,6 +359,8 @@ public class TroubleTicketEscalationRuleCacheModel
 		objectOutput.writeLong(customDate3);
 		objectOutput.writeLong(customDate4);
 		objectOutput.writeLong(customDate5);
+
+		objectOutput.writeBoolean(assignedTo);
 	}
 
 	public long troubleTicketEscalationRuleIndex;
@@ -378,5 +386,6 @@ public class TroubleTicketEscalationRuleCacheModel
 	public long customDate3;
 	public long customDate4;
 	public long customDate5;
+	public boolean assignedTo;
 
 }

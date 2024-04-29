@@ -102,6 +102,7 @@
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="customDate3" type="org.hibernate.type.TimestampType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="customDate4" type="org.hibernate.type.TimestampType" />
 		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" name="customDate5" type="org.hibernate.type.TimestampType" />
+		<property access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="AssignedTo" name="assignedTo" type="com.liferay.portal.dao.orm.hibernate.BooleanType" />
 	</class>
 	<class name="com.alepo.se.crm.tt.model.impl.TroubleTicketsImpl" table="troubletickets">
 		<id access="com.liferay.portal.dao.orm.hibernate.LiferayPropertyAccessor" column="TroubleTicketIndex" name="troubleTicketIndex" type="long">

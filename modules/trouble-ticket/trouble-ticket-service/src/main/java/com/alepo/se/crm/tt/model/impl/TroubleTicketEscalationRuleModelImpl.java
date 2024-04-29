@@ -82,7 +82,8 @@ public class TroubleTicketEscalationRuleModelImpl
 		{"CustomNumField3", Types.DOUBLE}, {"CustomNumField4", Types.DOUBLE},
 		{"CustomNumField5", Types.DOUBLE}, {"customDate1", Types.TIMESTAMP},
 		{"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP},
-		{"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP}
+		{"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP},
+		{"AssignedTo", Types.BOOLEAN}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -112,10 +113,11 @@ public class TroubleTicketEscalationRuleModelImpl
 		TABLE_COLUMNS_MAP.put("customDate3", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("customDate4", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("customDate5", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("AssignedTo", Types.BOOLEAN);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table troubleTicketEscalationRule (TroubleTicketEscalationRuleIndex LONG not null primary key,CategoryIndex LONG,SubCategoryIndex LONG,EscalationTime INTEGER,AutoAssignTo VARCHAR(75) null,CreateDate DATE null,Active BOOLEAN,UserRoleNames VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null)";
+		"create table troubleTicketEscalationRule (TroubleTicketEscalationRuleIndex LONG not null primary key,CategoryIndex LONG,SubCategoryIndex LONG,EscalationTime INTEGER,AutoAssignTo VARCHAR(75) null,CreateDate DATE null,Active BOOLEAN,UserRoleNames VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,AssignedTo BOOLEAN)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table troubleTicketEscalationRule";
@@ -207,6 +209,7 @@ public class TroubleTicketEscalationRuleModelImpl
 		model.setCustomDate3(soapModel.getCustomDate3());
 		model.setCustomDate4(soapModel.getCustomDate4());
 		model.setCustomDate5(soapModel.getCustomDate5());
+		model.setAssignedTo(soapModel.isAssignedTo());
 
 		return model;
 	}
@@ -509,6 +512,12 @@ public class TroubleTicketEscalationRuleModelImpl
 			"customDate5",
 			(BiConsumer<TroubleTicketEscalationRule, Date>)
 				TroubleTicketEscalationRule::setCustomDate5);
+		attributeGetterFunctions.put(
+			"assignedTo", TroubleTicketEscalationRule::getAssignedTo);
+		attributeSetterBiConsumers.put(
+			"assignedTo",
+			(BiConsumer<TroubleTicketEscalationRule, Boolean>)
+				TroubleTicketEscalationRule::setAssignedTo);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -924,6 +933,27 @@ public class TroubleTicketEscalationRuleModelImpl
 		_customDate5 = customDate5;
 	}
 
+	@JSON
+	@Override
+	public boolean getAssignedTo() {
+		return _assignedTo;
+	}
+
+	@JSON
+	@Override
+	public boolean isAssignedTo() {
+		return _assignedTo;
+	}
+
+	@Override
+	public void setAssignedTo(boolean assignedTo) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_assignedTo = assignedTo;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -1009,6 +1039,7 @@ public class TroubleTicketEscalationRuleModelImpl
 		troubleTicketEscalationRuleImpl.setCustomDate3(getCustomDate3());
 		troubleTicketEscalationRuleImpl.setCustomDate4(getCustomDate4());
 		troubleTicketEscalationRuleImpl.setCustomDate5(getCustomDate5());
+		troubleTicketEscalationRuleImpl.setAssignedTo(isAssignedTo());
 
 		troubleTicketEscalationRuleImpl.resetOriginalValues();
 
@@ -1254,6 +1285,8 @@ public class TroubleTicketEscalationRuleModelImpl
 			troubleTicketEscalationRuleCacheModel.customDate5 = Long.MIN_VALUE;
 		}
 
+		troubleTicketEscalationRuleCacheModel.assignedTo = isAssignedTo();
+
 		return troubleTicketEscalationRuleCacheModel;
 	}
 
@@ -1356,6 +1389,7 @@ public class TroubleTicketEscalationRuleModelImpl
 	private Date _customDate3;
 	private Date _customDate4;
 	private Date _customDate5;
+	private boolean _assignedTo;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1411,6 +1445,7 @@ public class TroubleTicketEscalationRuleModelImpl
 		_columnOriginalValues.put("customDate3", _customDate3);
 		_columnOriginalValues.put("customDate4", _customDate4);
 		_columnOriginalValues.put("customDate5", _customDate5);
+		_columnOriginalValues.put("AssignedTo", _assignedTo);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -1438,6 +1473,7 @@ public class TroubleTicketEscalationRuleModelImpl
 		attributeNames.put("CustomNumField3", "customNumField3");
 		attributeNames.put("CustomNumField4", "customNumField4");
 		attributeNames.put("CustomNumField5", "customNumField5");
+		attributeNames.put("AssignedTo", "assignedTo");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
 	}
@@ -1498,6 +1534,8 @@ public class TroubleTicketEscalationRuleModelImpl
 		columnBitmasks.put("customDate4", 2097152L);
 
 		columnBitmasks.put("customDate5", 4194304L);
+
+		columnBitmasks.put("AssignedTo", 8388608L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}
