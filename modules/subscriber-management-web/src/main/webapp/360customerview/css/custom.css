@@ -420,10 +420,10 @@ font-weight: normal;
 	text-align: right;
 	height: 25px;    
     border-style: solid;
-    border-color: var(--color-500);
+    border-color: var(--alepo-color500);
     color: var(--alepo-text-white);
 	font-weight: bold;
-	background-color: var(--color-600);
+	background-color: var(--alepo-color600);
 	padding-right: 20px;
 	line-height: 18px;
 }
@@ -433,10 +433,10 @@ font-weight: normal;
     text-align: right;
     height: 25px;
     border-style: solid;
-    border-color: var(--color-200);
+    border-color: var(--alepo-color200);
     color: var(--alepo-text-white);
     font-weight: bold;
-    background-color: var(--color-300);
+    background-color: var(--alepo-color300);
     padding-right: 20px;
     line-height: 18px;
 }
@@ -459,7 +459,7 @@ font-weight: normal;
     border-radius: 20px;
     -moz-border-radius: 9px;
     border: 2px solid;
-	background-color: var(--color-400);
+	background-color: var(--alepo-color400);
 }
 
 #block4 .bank-block{
