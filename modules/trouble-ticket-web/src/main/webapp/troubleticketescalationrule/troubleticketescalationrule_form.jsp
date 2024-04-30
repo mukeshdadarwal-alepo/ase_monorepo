@@ -200,7 +200,7 @@
 	
 	function getRoleData(roleData)
 	{
-		if(roleData !== undefined && roleData !== "")
+		if(roleData && roleData !== "")
 		{
 			var array = roleData.split(',');
 			array = $.grep(array, function(value) {
