@@ -34,7 +34,7 @@
 	
     <div class="container-fluid">
         <form id="alepo-affiliate-status-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST" style="max-width: 500px;">
-            <div class="alepo-card-body">
+            <div>
                 <div class="taglib-search-iterator row px-4">
                     <alepo-core:div class="col-md-6 pb-2">
                         <alepo-core:div class="row">

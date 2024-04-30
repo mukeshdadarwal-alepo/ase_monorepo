@@ -18,7 +18,7 @@
 	boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
 %>
 <input id="renderServices" type="hidden" value="<%=renderServices%>"/>
-<alepo-core:div class="row px-3 taglib-search-iterator">
+<alepo-core:div class="row px-0">
 	<alepo-core:div class="col-md-6 pb-2">	
 		<alepo-core:div class="row">
 			<label for="transferPolicy"><alepo-core:message key="STOCK_TRANSFER_POLICY"/><font color="red">*</font></label>

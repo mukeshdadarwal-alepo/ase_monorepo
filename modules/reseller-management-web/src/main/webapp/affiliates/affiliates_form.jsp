@@ -144,11 +144,13 @@
 @import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
 </style>
 
-<div id="alepo-tabs">
-	<ul>
-	<%if(affiliates.getAffiliateIndex()==0){%>
+<%if(affiliates.getAffiliateIndex()==0){%>
 		<jsp:include page="affiliates_account.jsp"></jsp:include>
 <%}else if(affiliates.getAffiliateIndex()>0){%>
+<div id="alepo-tabs">
+	<ul>
+
+
 	<% if(isShowable("INFORMATION")){%>
 		<li><a id='tab-1' href="<%=affiliateAccountURL%>"><liferay-ui:message key="AFFILIATES_INFORMATION"/></a></li>
 	<%} %>
