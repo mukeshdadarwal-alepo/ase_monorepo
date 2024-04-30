@@ -478,8 +478,6 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         }
         if (hiddenFields.size() > 0)
         {
-            out.append("<div style='display:none'> <div class=\"row\">");
-            out.append("<div class=\"col-md-4\"><div class=\"form-group\">  <div class=\"row\">");
             for (String searchColumnName : hiddenFields)
             {
                 String searchColumnNameTmp[] = searchColumnName.split("=", -1);
@@ -543,7 +541,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                         }
                         selectValueText.append("</select>");
                     }
-                    out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/> <select id=\"%s\">%s</select> %s</div>",
+                    out.append(String.format("<div style='display:none' class=\"col-md-4\"><label for='%s'>%s</label><br/> <select id=\"%s\">%s</select> %s</div>",
                             searchColumnName, getLanguageValue(searchColumnLanguage), searchColumnId, selectText.toString(),
                             selectValueText.toString()));
                 }
