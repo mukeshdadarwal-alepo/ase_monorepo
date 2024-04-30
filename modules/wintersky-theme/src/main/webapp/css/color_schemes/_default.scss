@@ -293,14 +293,13 @@ body {
     border: none;
     border-bottom: 2px solid #f3f3f3;
     min-height: 60px;
-    margin-left: 20px;
-    margin-right: 20px;
     background: var(--alepo-background-white);
 }
 
 
 #alepo-tabs .ui-state-default a,#alepo-tabs .ui-state-default a:link,#alepo-tabs .ui-state-default a:visited,#alepo-tabs a.ui-button,#alepo-tabs a:link.ui-button,#alepo-tabs a:visited.ui-button,#alepo-tabs .ui-button {
     color: #848484 !important;
+    border-radius: 8px 8px 0 0;
 }
 
 
@@ -326,20 +325,24 @@ body {
 
 #alepo-tabs .ui-state-default,#alepo-tabs .ui-widget-content .ui-state-default,#alepo-tabs .ui-widget-header .ui-state-default,#alepo-tabs .ui-button,#alepo-tabs html .ui-button.ui-state-disabled:hover,#alepo-tabs html .ui-button.ui-state-disabled:active {
     border: none;
-    background: var(--alepo-background-white) !important;
+    background: var(--alepo-color100) !important;
+    border-radius: 8px 8px 0 0;
+}
+
+#alepo-tabs .ui-tabs .ui-tabs-nav {
+    padding: .1em 0em 0 !important;
 }
 
 #alepo-tabs .ui-state-default,#alepo-tabs .ui-widget-content .ui-state-default,#alepo-tabs .ui-widget-header .ui-state-default,#alepo-tabs .ui-button, html .ui-button.ui-state-disabled:hover,#alepo-tabs html .ui-button.ui-state-disabled:active {
     border: none !important;
-    background: var(--alepo-background-white) !important;
+    background: var(--alepo-color50) !important;
 }
 
-#alepo-tabs .ui-tabs-active.ui-state-active{
-	border-bottom: 4px solid var(--alepo-btn-primary-background-color) !important;
-}
 
 #alepo-tabs .ui-state-active a,#alepo-tabs .ui-state-active a:link,#alepo-tabs .ui-state-active a:visited {
-    color: var(--alepo-btn-primary-background-color) !important;
+    color: var(--alepo-text-white) !important;
+    background-color: var(--alepo-color400) !important;
+    border-radius: 8px 8px 0 0;
 }
 
 #alepo-left-tabs .ui-widget-header {
@@ -347,18 +350,18 @@ body {
     min-height: 60px;
     margin-left: 20px;
     margin-right: 20px;
-    background-color: var(--alepo-background);
+    background-color: #f5f6f6 !important;
 }
 
 
 #alepo-left-tabs .ui-state-default a,#alepo-left-tabs .ui-state-default a:link,#alepo-left-tabs .ui-state-default a:visited,#alepo-left-tabs a.ui-button,#alepo-left-tabs a:link.ui-button,#alepo-left-tabs a:visited.ui-button,#alepo-left-tabs .ui-button {
-    color: var(--alepo-color500);
-    background-color: var(--alepo-background);
+    color: #919191;
+    background-color: #f5f6f6;
 }
 
 
 #alepo-left-tabs .ui-state-hover a,#alepo-left-tabs .ui-state-hover a:hover,#alepo-left-tabs .ui-state-hover a:link,#alepo-left-tabs .ui-state-hover a:visited,#alepo-left-tabs .ui-state-focus a,#alepo-left-tabs .ui-state-focus a:hover,#alepo-left-tabs .ui-state-focus a:link,#alepo-left-tabs .ui-state-focus a:visited,#alepo-left-tabs a.ui-button:hover,#alepo-left-tabs a.ui-button:focus {
-    color: var(--alepo-color1000)
+    color: #000000 !important;
 }
 
 #alepo-left-tabs .ui-state-hover,#alepo-left-tabs .ui-widget-content .ui-state-hover,#alepo-left-tabs .ui-widget-header .ui-state-hover,#alepo-left-tabs .ui-state-focus,#alepo-left-tabs .ui-widget-content .ui-state-focus,#alepo-left-tabs .ui-widget-header .ui-state-focus,#alepo-left-tabs .ui-button:hover,#alepo-left-tabs .ui-button:focus {
@@ -374,16 +377,16 @@ body {
 }
 
 #alepo-left-tabs .ui-tabs .ui-tabs-nav li.ui-tabs-active {
-    border-bottom: 2px solid var(--alepo-color50);
+    border-bottom: 2px solid #e4e7ec !important;
     border-top: none !important;
 }
 
 #alepo-left-tabs .ui-state-default,#alepo-left-tabs .ui-widget-content .ui-state-default,#alepo-left-tabs .ui-widget-header .ui-state-default,#alepo-left-tabs .ui-button,#alepo-left-tabs html .ui-button.ui-state-disabled:hover,#alepo-left-tabs html .ui-button.ui-state-disabled:active {
-    background: var(--alepo-background-white);
-    border-bottom: 2px solid  var(--alepo-color50);
-    border-top: none;
-    border-right: 2px solid  var(--alepo-color50);
-    border-left: 2px solid  var(--alepo-color50);
+    background: var(--alepo-background-white) !important;
+    border-bottom: 2px solid #e4e7ec !important;
+    border-top: none !important;
+    border-right: 2px solid #e4e7ec !important;
+    border-left: 2px solid #e4e7ec !important;
 }
 
 #alepo-left-tabs .ui-state-default,#alepo-left-tabs .ui-widget-content .ui-state-default,#alepo-left-tabs .ui-widget-header .ui-state-default,#alepo-left-tabs .ui-button, html .ui-button.ui-state-disabled:hover,#alepo-left-tabs html .ui-button.ui-state-disabled:active {
@@ -392,14 +395,14 @@ body {
 }
 
 #alepo-left-tabs .ui-tabs-active.ui-state-active{
-	border-bottom: 2px solid var(--alepo-color50);
+	border-bottom: 2px solid #e4e7ec !important;
     border-top: none !important;
     border-left: none !important;
     border-right: none !important;
 }
 
 #alepo-left-tabs .ui-state-active a,#alepo-left-tabs .ui-state-active a:link,#alepo-left-tabs .ui-state-active a:visited {
-    color: var(--alepo-color100);
+    color: #a2a2a2 !important;
     background-color: var(--alepo-background-white) !important;
     border-right: none;
 }
@@ -443,7 +446,7 @@ body {
 }
 
 .ui-widget input{
-    font-size: 1rem !important;
+    font-size: 0.85rem !important;
 }
 
 .ui-tabs .ui-tabs-nav .ui-tabs-anchor {
@@ -476,7 +479,7 @@ body {
 }
 
 .bg-gray{
-	background-color: var(--alepo-background-white);
+	background-color: #f5f6f6;
 }
 
 
@@ -495,22 +498,22 @@ body {
 }
    
 .card-border-color{
-	border-color: #var(--alepo-color100) !important;
+	border-color: #d9dddf !important;
 	border-bottom: 1.5px solid rgb(241, 242, 245) !important;
 }
 
 .card-header-padding{
-	padding: 20px 20px 20px 20px;
+	padding: 15px 15px 15px 20px;
 	font-weight: 500;
-    font-size: large;
+    font-size: medium;
     max-height: 65px;
     cursor: pointer;
 }
 
 .list-header-padding{
-	padding: 10px 20px 10px 20px;
+	padding: 10px 15px 10px 20px;
 	font-weight: 500;
-    font-size: large;
+    font-size: medium;
     cursor: pointer;
 }
 
@@ -537,7 +540,7 @@ body {
     font-family: 'Glyphicons Halflings';
     content: "\e114";
     float: right;
-    color: var(--alepo-color100);
+    color: #818ea2;
     font-size: 12px;
     padding-top: 6px;
      
@@ -554,7 +557,7 @@ body {
     font-family: 'Glyphicons Halflings';
     content: "\2212";
     float: right;
-    color: var(--alepo-color100);
+    color: #818ea2;
     font-size: 15px;
     padding-top: 0px;
      
@@ -575,7 +578,7 @@ body {
 }
 
 .text-font-a2a2a2{
-	color : var(--alepo-color200);
+	color : #a2a2a2;
 }
 
 .font-size-label{
@@ -590,7 +593,7 @@ padding-top: 20px;
  float:right;
  height: 100%;
  width:0.5px;
- background-color: var(--alepo-color200);
+ background-color: #a2a2a2;
  opacity: .5;
 } 
 
@@ -714,15 +717,9 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
     width: 92%;
 }
 
-.aleposewrapper .crudform textarea {
-	padding-top: 5px;
-    padding-bottom: 5px;
-    height: 65px;
-}
- 
-.aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="number"], .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select ,
-.notificationwrapper .crudform input[type="text"] ,  .notificationwrapper .crudform input[type="number"], .notificationwrapper .crudform input[type="password"] , .notificationwrapper .crudform select{
-    height: 34px;
+.aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select ,
+.notificationwrapper .crudform input[type="text"] , .notificationwrapper .crudform input[type="password"] , .notificationwrapper .crudform select{
+	height: 34px;
     min-height: 34px;
 }
 
@@ -793,17 +790,17 @@ select.form-control:not([multiple]) {
     border-bottom-right-radius: 8px !important;
 }
 
-.aleposewrapper .btn , .notificationwrapper .btn{
-	height: 36px !important;
-    padding: 0px 14px 0px 14px !important;
+.aleposewrapper .btn, .notificationwrapper .btn {
+    height: 32px !important;
+    padding: 0px 10px 0px 10px !important;
 }
 
 .paging_full_numbers > .btn.btn-outline-primary.btn-sm , .paging_full_numbers .btn.btn-sm.btn-primary , .paging_full_numbers .btn.btn-outline-primary.btn-sm{
-	padding-bottom: 0.4375rem !important;
+    padding-bottom: 0.4rem !important;
     padding-left: 0.75rem !important;
     padding-right: 0.75rem !important;
-    padding-top: 0.4375rem !important;
-    height: 33px !important;
+    padding-top: 0.4rem !important;
+    height: 30px !important;
 }
 
 select.error:focus, input.error:focus, textarea.error:focus, input[type="file"].error:focus {
@@ -816,7 +813,7 @@ select.error:focus, input.error:focus, textarea.error:focus, input[type="file"].
 
 
 table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border tbody tr:first-child td, table.dataTable.display tbody tr:first-child th, table.dataTable.display tbody tr:first-child td {
-    border-top: 2px solid var(--alepo-color50);
+    border-top: 2px solid #dddddd !important;
 }
 
 .aleposewrapper input[type="button"].btn , .aleposewrapper input[type="submit"].btn , .aleposewrapper button ,
@@ -825,7 +822,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 .border-bottom {
-    border-bottom: 1.5px solid var(--alepo-color50);
+    border-bottom: 1.5px solid #f1f2f5 !important;
 }
 
 
@@ -903,7 +900,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .lfr-nav.nav.nav-underline{
-    border-bottom: 2px solid var(--alepo-color50);
+    border-bottom: 2px solid #f3f3f3;
 }
     
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link.active {
@@ -911,7 +908,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 .aleposewrapper .lfr-nav.nav.nav-underline{
-    border-bottom: 2px solidvar(--alepo-color50);
+    border-bottom: 2px solid #f3f3f3;
 }
 
 .aleposewrapper .nav-underline .nav-link.active {
@@ -919,7 +916,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 .vertical-bar{
-    border-right: 1px solid var(--alepo-color950)
+    border-right: 1px solid #617689;
 }
 
 #portlet_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet button.btn.btn-monospaced{
@@ -987,14 +984,14 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 .ui-datepicker-current-day .ui-state-default.ui-state-active{
-    background-color: var(--alepo-color700);
-    border: 1px solid var(--alepo-color1000);
+    background-color: #9e9e9e !important;
+    border: 1px solid #000000 !important;
 }
 
 .login-container .login{
     font-size: 30px;
     font-weight: 600;
-    color: var(--alepo-color1000);
+    color: #0c0c0c;
 }
 
 //Pagination color change button Primary CSS
@@ -1066,7 +1063,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 .yui3-widget-hd.modal-header {
 	color: var(generic-text-color);
-    border-color: var(--alepo-color100);
+    border-color: #d9dddf;
 	background: var(--alepo-btn-primary-color);
     background-position-x: -1px;
 }
@@ -1159,7 +1156,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 /***************************************************************************/
 .aleposewrapper fieldset , .notificationwrapper fieldset{
 	padding: 10px;
-	border: 2px solid var(--alepo-color50);
+	border: 2px solid #eaeced;
 	display: block;
 	position: relative;
 	margin-bottom: 15px;
@@ -1178,7 +1175,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 .aleposewrapper legend , .notificationwrapper legend {
 	cursor: pointer;
 	text-align: left;
-	color: var(--alepo-color950);
+	color: #474747;
 	display: block;
 	padding-inline-start: 2px;
 	padding-inline-end: 2px;
@@ -1244,7 +1241,7 @@ input.dateTime  {
     cursor: pointer;
   }
 
-.layout-content{ 
+.layout-content{
 	background-color: var(--alepo-background) !important;
 }
 
@@ -1262,7 +1259,7 @@ input.dateTime  {
 .customer360card > .alepo-card-header {
     display: flex !important;
     justify-content: space-between !important;
-    padding: 10px 20px 10px 20px !important; 
+    padding: 10px 20px 10px 20px !important;
 }
 .customer360card .alepo-card-body .row{
     padding: 5px 0px !important;
@@ -1277,7 +1274,7 @@ input.dateTime  {
 }
 .aleposewrapper .nav-underline .nav-link {
     color: var(--alepo-background-white) !important;
-    background-color: var(--alepo-color900) !important;
+    background-color: #6b6c7e !important;
 	font-weight: 600 !important;
 }
 .aleposewrapper .nav-underline .active{
@@ -1291,7 +1288,7 @@ input.dateTime  {
 	outline: 0;
 }
 
-.alptablewrapper table tr th , .alptablewrapper table tr th label {
+.alptablewrapper table tr th {
     background-color: var(--alepo-btn-primary-background-color) !important;
     overflow-x: auto;
     color: var(--alepo-btn-primary-color) !important;
@@ -1329,7 +1326,7 @@ input.dateTime  {
 
 .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
     background-color: var(--alepo-background-white)  !important;
-    color: var(--alepo-color700) !important;
+    color: #848484 !important;
     padding-bottom: 20px !important;
     padding-top: 20px !important;
     font-weight: 500 !important;
@@ -1343,7 +1340,7 @@ input.dateTime  {
 
 .aleposewrapper #alepo-liferay-tabs .nav.nav-underline {
     padding-bottom: 10px;
-    border-bottom: 2px solid var(--alepo-color50);
+    border-bottom: 2px solid #efefef !important;
 }
 
 .aleposewrapper  #alepo-liferay-tabs .nav-underline .nav-link:focus {
@@ -1360,6 +1357,7 @@ input.dateTime  {
 
 .aleposewrapper #alepo-liferay-tabs{
     border-width: 1px !important;
+    border-style:none ;
     background-color: var(--alepo-background-white)  !important;
 }
 
@@ -1420,7 +1418,7 @@ input.dateTime  {
 .aleposewrapper .customer-search-select{
     min-width: 9em !important;
 }
-.aleposewrapper .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item), 
+.aleposewrapper .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item),
 .notificationwrapper .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item)
     {
     color: var(--alepo-btn-primary-color) !important;
@@ -1459,7 +1457,156 @@ input.dateTime  {
 .dropdown-menu{
     max-height: 1000px;
 }
+label {
+    font-size: 0.8rem !important;
+    font-weight: 500 !important;
+}
 
-select.search.form-control{
-    border-radius: 4px  !important;
+.form-control {
+    height: 2.2rem !important;
+    font-size: 0.75rem !important;
+    font-weight: 400 !important;
+    padding-bottom: 0.41rem !important;
+    padding-left: 0.7rem !important;
+    padding-right: 0.7rem !important;
+    padding-top: 0.41em !important;
+}
+
+.dataTables_length label{
+    font-weight: 450 !important;
+}
+
+table.dataTable tbody th, table.dataTable tbody td {
+    padding: 6px 10px !important;
+}
+
+.odd td ,.even td{
+    font-weight: 400 !important;
+}
+
+
+.btn {
+    font-size: 0.75rem !important;
+    font-weight: 500 !important;
+}
+
+.rose-gradient-background {
+    background: linear-gradient(to right, var(--alepo-btn-primary-background-color), var(--alepo-btn-color200));
+
+    h4 ,label {
+        color: var(--alepo-text-white) !important;
+    }
+
+}
+
+.panel-color{
+    background-color: var(--alepo-btn-secondary-background-color) !important;
+}
+
+table.dataTable thead th, table.dataTable thead td {
+    padding: 8px 12px !important;
+}
+
+.navbar-nav .nav-link {
+    padding-left: 0.3rem !important;
+    padding-right: 0.3rem !important;
+}
+
+.dropdown-item {
+    font-size: 0.75rem !important;
+}
+
+.navbar-classic .nav-link {
+  font-size: 0.75rem !important;
+  font-weight: 500 !important;
+}
+
+
+button.input-search-icon{
+    position: absolute !important;
+    right: 0.7em !important;
+    top: 0 !important;
+    border: none !important;
+    background: transparent !important;
+    padding: 0 !important;
+}
+
+input.search.input-icon{
+    width: 50% !important;
+    border-top-right-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+}
+
+.btn:active:focus, .btn.active:focus {
+    box-shadow: none !important;
+}
+
+.btn:focus, .btn.focus {
+    box-shadow: none !important;
+}
+
+.aleposewrapper .btn, .notificationwrapper .btn {
+    height: 32px !important;
+    padding: 0px 10px 0px 10px !important;
+}
+.panel.panel-secondary.lfr-panel{
+    background-color: var(--alepo-color100);
+}
+
+.panel-heading.toggler-header.toggler-header-expanded, .panel-heading.toggler-header.toggler-header-collapsed{
+    padding: 0.5rem 1.5rem 0.5rem 1.5rem;
+}
+
+.bg-50{
+background: var(--alepo-color50);
+}
+.bg-100{
+background: var(--alepo-color100);
+}
+.bg-200{
+background: var(--alepo-color200);
+}
+.bg-300{
+background: var(--alepo-color300);
+}
+.bg-400{
+background: var(--alepo-color400);
+}
+.bg-500{
+background: var(--alepo-color500);
+}
+.bg-600{
+background: var(--alepo-color600);
+}
+.bg-700{
+background: var(--alepo-color700);
+}
+.bg-800{
+background: var(--alepo-color800);
+}
+.bg-900{
+background: var(--alepo-color900);
+}
+
+label.color-white{
+    color: var(--alepo-text-white);
+}
+
+.alpservicetablewrapper table tr th {
+    background-color: var(--alepo-color400) !important;
+    overflow-x: auto;
+    color: var(--alepo-btn-primary-color) !important;
+}
+
+.panel-toggle .title-text{
+    color: var(--generic-text-color) !important;
+    font-weight : 600;
+}
+.input-group .search-condition-select.form-control , .input-group-postpend .form-control{
+	margin-right: 0px;
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-top-left-radius: 8px;
+    border-bottom-right-radius: 8px;
+    background-color: var(--alepo-inpgrp-color) !important;
 }
