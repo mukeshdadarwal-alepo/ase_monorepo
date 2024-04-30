@@ -405,11 +405,13 @@ public class DelegateHandler implements DelegateHandlerService
         setDataStampInContext(ctx);
         addUserInContext(ctx);
         // LicenseValidator check added to check user limit throws
-        validateLicence(ctx);
+        if (!ctx.containsKey("skipLicenceCheck"))
+            validateLicence(ctx);
         // execute prelisteners
         executePreListeners(ctx);
         // create record for taking operation lock
-        createOperationLockRecord(ctx);
+        if (!ctx.containsKey("skipOperationLockCheck"))
+            createOperationLockRecord(ctx);
         // increment operation recurrence
         incrementRecurrence();
     }
