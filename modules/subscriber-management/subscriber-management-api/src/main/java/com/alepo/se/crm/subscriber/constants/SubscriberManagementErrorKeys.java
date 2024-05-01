@@ -138,4 +138,11 @@ public interface SubscriberManagementErrorKeys extends BasicErrorCodes
     public static final String KEY_MISSING_COMPULSORY_SERVICE_ASSOCIATED_WITH_PLAN = "MISSING_COMPULSORY_SERVICE_ASSOCIATED_WITH_PLAN";
     public static final String KEY_FAILED_TO_FETCH_THE_DATA_FROM_DB = "FAILED_TO_FETCH_THE_DATA_FROM_DB";
     public static final String KEY_PURCHASE_SERVICE_NOT_ASSOCIATED_WITH_PLAN = "PURCHASE_SERVICE_NOT_ASSOCIATED_WITH_PLAN";
+    /** The Constant KEY_SELFCARE_NOT_ACCESSIBLE. */
+    public static final String KEY_SELFCARE_NOT_ACCESSIBLE = "SELFCARE_NOT_ACCESSIBLE";
+    public static final String KEY_SYSTEM_USER_NOT_EXIST = "SYSTEM_USER_NOT_EXIST";
+    public static final String KEY_AFFILIATE_NOT_ACTIVE = "AFFILIATE_NOT_ACTIVE";
+    public static final String KEY_SYSTEM_USER_NOT_ACTIVE = "SYSTEM_USER_NOT_ACTIVE";
+    /** The Constant KEY_UPDATE_NOT_ALLOWED */
+    public static final String KEY_SERVICE_UPDATE_NOT_ALLOWED = "SERVICE_UPDATE_NOT_ALLOWED";
 }

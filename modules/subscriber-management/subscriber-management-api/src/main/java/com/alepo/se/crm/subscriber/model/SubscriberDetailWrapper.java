@@ -1808,6 +1808,13 @@ public class SubscriberDetailWrapper
 		return model.getUserFieldsUpdateFor();
 	}
 
+	@Override
+	public String getUserGenderName()
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return model.getUserGenderName();
+	}
+
 	/**
 	 * Returns the user identification no of this subscriber detail.
 	 *

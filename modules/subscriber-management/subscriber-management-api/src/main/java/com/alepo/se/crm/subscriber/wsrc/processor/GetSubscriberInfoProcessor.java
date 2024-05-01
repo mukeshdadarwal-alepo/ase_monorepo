@@ -57,7 +57,7 @@ import org.osgi.service.component.annotations.Component;
 public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
 {
 
-    private final static Log logger_ = LogFactoryUtil.getLog(GetSubscriberInfoProcessor.class);
+    private final static Log logger = LogFactoryUtil.getLog(GetSubscriberInfoProcessor.class);
 
 
     /**
@@ -130,6 +130,19 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
             response.setValue("timeRemaining", subscriber.fetchDaysToExpire());
             response.setValue("userName", subscriberDetail.getFirstName() + " " + subscriberDetail.getLastName());
             response.setValue("paymentDueDate", subscriber.getPaymentDueDate());
+            logger.info("loggged in user" + ctx.getUser().getScreenName());
+            response.setValue("gender", subscriberDetail.getUserGenderName());
+            if (DelegateContext.SOURCE_WSRC.equalsIgnoreCase(ctx.getUser().getScreenName())
+                    || DelegateContext.WSRC_SUBSYSTEM.equalsIgnoreCase(ctx.getUser().getScreenName()))
+            {
+                Boolean Enable = subscriber.getEnableSelfCare();
+                if (!Enable)
+                {
+                    logger.info("Selfcare Access for this user :" + Enable);
+                    response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_SELFCARE_NOT_ACCESSIBLE);
+                    return response;
+                }
+            }
             if (subscriber.isPrepaid())
             {
                 response.setValue("manualExpirationDate", AjaxHelper.formatDate(expiryDate).split(" ")[0]);
@@ -286,7 +299,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            logger_.error("Error occured while fetching subscriber data :" + e);
+            logger.error("Error occured while fetching subscriber data :" + e);
             response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_FAILED_TO_FETCH_SUBSCRIBER_DETAIL);
         }
         return response;
@@ -312,7 +325,7 @@ public class GetSubscriberInfoProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            logger_.info("AlepoDeployedSystems system configuration is not define. It checks Alepo PCRF system is deployed or not.");
+            logger.info("AlepoDeployedSystems system configuration is not define. It checks Alepo PCRF system is deployed or not.");
         }
         return isAlepoPCRFDeployed;
     }

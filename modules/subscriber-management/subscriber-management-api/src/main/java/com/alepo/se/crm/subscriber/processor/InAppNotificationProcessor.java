@@ -59,7 +59,7 @@ public class InAppNotificationProcessor extends Notification
             String restURL = event.getCustom1();
             Map<String, String> notificationDataMap = new HashMap<String, String>();
             notificationDataMap.put("title", escapeSpecialCharacters(parseContents(event.getSentfrom())));
-            notificationDataMap.put("content", escapeSpecialCharacters(parseContents(event.getContents())));
+            notificationDataMap.put("body", escapeSpecialCharacters(parseContents(event.getContents())));
             notificationDataMap.put("iconUrl", event.getCustom2());
             notificationDataMap.put("additionalInfo", event.getCustom3());
             notificationDataMap.put("externalEventId", event.getCustom4());

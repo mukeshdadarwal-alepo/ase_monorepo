@@ -70,6 +70,9 @@ public interface SubscriberDetail
 	public String getUserCategoryName()
 		throws com.liferay.portal.kernel.exception.SystemException;
 
+	public String getUserGenderName()
+		throws com.liferay.portal.kernel.exception.SystemException;
+
 	public boolean isAffiliateSubscriber()
 		throws com.liferay.portal.kernel.exception.PortalException,
 			   com.liferay.portal.kernel.exception.SystemException;

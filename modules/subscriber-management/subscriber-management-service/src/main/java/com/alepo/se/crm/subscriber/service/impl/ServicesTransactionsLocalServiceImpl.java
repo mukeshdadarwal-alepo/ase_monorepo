@@ -24,7 +24,6 @@ import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.inventory.threadlocal.CanceledInventoriesThreadLocal;
-import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.crm.pc.constants.ServiceOptionType;
 import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
@@ -34,6 +33,7 @@ import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
+import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
@@ -54,7 +54,6 @@ import com.alepo.se.crm.subscriber.model.SubscriptionIdentifier;
 import com.alepo.se.crm.subscriber.model.impl.ServicesTransactionsImpl;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberDetailImpl;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberImpl;
-import com.alepo.se.crm.subscriber.model.impl.SubscriberModelImpl;
 import com.alepo.se.crm.subscriber.model.util.BaseModelComparator;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
@@ -81,9 +80,6 @@ import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.Session;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -91,6 +87,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.lang.reflect.Method;
 import java.math.BigInteger;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -112,8 +109,10 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.time.DateUtils;
+import org.json.JSONArray;
+import org.json.JSONException;
+import org.json.JSONObject;
 import org.osgi.service.component.annotations.Component;
-
 
 
 /**
@@ -148,6 +147,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     private static Map<String, Method> servicesTransactionsImplMethodMap = new TreeMap<String, Method>(String.CASE_INSENSITIVE_ORDER);
     private static Map<String, Method> subscriberImplGetMethodMap = new TreeMap<String, Method>(String.CASE_INSENSITIVE_ORDER);
     private static Map<String, Method> subscriberDetailsImplGetMethodMap = new TreeMap<String, Method>(String.CASE_INSENSITIVE_ORDER);
+    private DecimalFormat currencyFormat = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));
     static
     {
         try
@@ -704,6 +704,9 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         Map<String, ServiceParameters> serviceParamMap = ServiceParametersLocalServiceUtil.getAllServiceParameter(serviceOption);
         if (serviceParamMap != null)
         {
+            boolean hasMultipleDependentTransactions = false;
+            ServiceParameters selectedServiceParameterForMultipleTransactions = null;
+            String selectedInputDataForMultipleTransactions = "";
             if (inputDataParam == null)
             {
                 inputDataParam = java.util.Collections.emptyMap();
@@ -716,9 +719,13 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                     inputData = inputDataParam.get(entry.getKey());
                 }
                 ServiceParameters serviceParameter = entry.getValue();
-                String defaultValue = serviceParameter.getDefaultValue();
-                processServiceParameter(servicesTransaction, inputDataParam, subscriber, subscriberDetail, isNewTransaction, inputData,
-                        serviceParameter, isDependentRequest, servicesTransactionIndex);
+                hasMultipleDependentTransactions = processServiceParameter(servicesTransaction, inputDataParam, subscriber, subscriberDetail,
+                        isNewTransaction, inputData, serviceParameter, isDependentRequest, servicesTransactionIndex);
+                if (hasMultipleDependentTransactions)
+                {
+                    selectedServiceParameterForMultipleTransactions = serviceParameter;
+                    selectedInputDataForMultipleTransactions = inputData;
+                }
             }
         }
         return identifierChanged;
@@ -770,11 +777,12 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    private void processServiceParameter(ServicesTransactions servicesTransaction, Map<String, String> inputDataParam, Subscriber subscriber,
+    private boolean processServiceParameter(ServicesTransactions servicesTransaction, Map<String, String> inputDataParam, Subscriber subscriber,
             SubscriberDetail subscriberDetail, boolean isNewTransaction, String inputData, ServiceParameters serviceParameter,
             boolean isDependentRequest, StringJoiner servicesTransactionIndex)
             throws NoSuchInventoryTypeException, SystemException, PortalException, AlepoRollBackException
     {
+        boolean shouldCreateMultipleDependentTransactions = false;
         String defaultValue = serviceParameter.getDefaultValue();
         if (StringUtils.isEmpty(inputData) && defaultValue != null && defaultValue.startsWith("<INV"))
         {
@@ -803,7 +811,8 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             if (!StringUtils.isEmpty(storeValueIn) && !StringUtils.isEmpty(inputData)
                     && "PackageList".equalsIgnoreCase(serviceParameter.getExternalProcessor()))
             {
-                inputData = createMultipleServiceTransaction(inputData, servicesTransaction, servicesTransactionIndex, serviceParameter);
+                shouldCreateMultipleDependentTransactions = true;
+                inputData = Arrays.asList(inputData.split(",")).get(0);
             }
             else if (!StringUtils.isEmpty(storeValueIn) && !StringUtils.isEmpty(inputData))
             {
@@ -814,19 +823,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
                 inputData = StringUtils.isEmpty(inputData)
                         ? getInputDataForSubscriptionIdentifier(storeValueIn, servicesTransaction, subscriber, subscriberDetail)
                         : inputData;
-                // subscriptionIdentifier is being created/updated for this
-                // servicesTransaction in following method
+                // creating/updating subscription Identifier for this services Transaction
                 logger.info("Is request to modify dependent services" + isDependentRequest);
                 SubscriptionIdentifierLocalServiceUtil.manageSubscriptionIdentifierEntity(serviceParameter, inputData, servicesTransaction,
                         isDependentRequest);
             }
             else
             {
-                // subscriptionIdentifier is being linked for this
-                // servicesTransaction in following method
+                // linking subscription Identifier for this services Transaction
                 SubscriptionIdentifierLocalServiceUtil.manageSubscriptionIdentifierForAddon(serviceParameter, inputData, servicesTransaction);
             }
         }
+        return shouldCreateMultipleDependentTransactions;
     }
 
 
@@ -1139,6 +1147,11 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             SubscriberDetail subscriberDetail, boolean isDependentRequest) throws PortalException, SystemException, AlepoRollBackException
     {
         ServicesTransactions serviceTransaction = getServicesTransactions(serviceTransactionIndex);
+        ServiceOptions serviceOptions = serviceTransaction.fetchServiceOption();
+        if (!serviceOptions.getUpdateAllowed())
+        {
+            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_SERVICE_UPDATE_NOT_ALLOWED);
+        }
         serviceTransaction = ServicesTransactionsUpdateHistoryLocalServiceUtil.createServicesTransactionsUpdateHistory(serviceTransaction);
         serviceTransaction.reSetTokens();
         ServicesTransactions clonedTransaction = serviceTransaction.deepClone();
@@ -2692,78 +2705,153 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
     }
 
 
-    public void processServiceDepositAmount(ServicesTransactions serviceTransaction, ServiceOptions serviceOptions, float waiverAmount,
+    /**
+     * Processes deposit waiver amount for service transactions.
+     *
+     * @param serviceTransaction The service transaction object to be processed.
+     * @param serviceOptions The associated service options.
+     * @param depositWaiverAmount The deposit waiver amount as a String.
+     * @param contractIndex The contract index associated with the user.
+     * @throws SystemException the system exception
+     * @throws AlepoRollBackException the alepo roll back exception
+     * 
+     *             This method validates and compares the waiver amount against the actual
+     *             deposit fees, setting the deposit waiver amount within the service
+     *             transaction if valid.
+     */
+    public void processServiceDepositAmount(ServicesTransactions serviceTransaction, ServiceOptions serviceOptions, String depositWaiverAmount,
             long contractIndex) throws SystemException, AlepoRollBackException
     {
-        float depositFee = 0f;
-        // If no contract attached with Plan then fetch the deposit which is assigned in
-        // service option
-        if (contractIndex == 0)
+        try
         {
-            ServiceOptionsFees serviceOptionDepositFee = ServiceOptionsFeesLocalServiceUtil
-                    .findByServiceOptionAndFeeTypeGLCode(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.DEPOSIT_FEE);
-            if (serviceOptionDepositFee != null)
+            // Check if deposit waiver amount is empty or blank
+            if (StringUtils.isEmpty(depositWaiverAmount) || StringUtils.isBlank(depositWaiverAmount))
             {
-                logger.debug("Process Service Deposit Amount :" + serviceOptionDepositFee.getFeeAmount());
-                logger.debug("Process Service Waiver Deposit Amount :" + waiverAmount);
-                depositFee = new Double(serviceOptionDepositFee.getFeeAmount()).floatValue();
+                logger.debug("Deposit waiver amount is empty or blank.");
+                return;
             }
-        }
-        else
-        {
-            ServiceOptionContractFees contractDepositFee = ServiceOptionContractFeesLocalServiceUtil
-                    .findByContractSpecificFee(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.DEPOSIT_FEE, contractIndex);
-            if (contractDepositFee != null)
+            JSONArray depositWaiverFeeArray = new JSONArray(depositWaiverAmount);
+            logger.info("Processing deposit waiver amount: " + depositWaiverFeeArray.toString());
+            // Iterate through each waiver fee in the array
+            for (int waiverFeeIndex = 0; waiverFeeIndex < depositWaiverFeeArray.length(); waiverFeeIndex++)
             {
-                logger.debug("Process Service contract Deposit Amount :" + contractDepositFee.getFeeAmount());
-                logger.debug("Process Service contract Waiver Deposit Amount :" + waiverAmount);
-                depositFee = new Double(contractDepositFee.getFeeAmount()).floatValue();
+                JSONObject waiverFee = depositWaiverFeeArray.getJSONObject(waiverFeeIndex);
+                float depositFee = 0f;
+                float waiverAmount = GetterUtil.getFloat(currencyFormat.format(waiverFee.getDouble("feeAmount")));
+                if (contractIndex == 0)
+                {
+                    // Fetch the deposit fees mentioned in the service option
+                    ServiceOptionsFees serviceOptionDepositFee = ServiceOptionsFeesLocalServiceUtil
+                            .findByServiceOptionAndFeeType(serviceOptions.getServiceOptionIndex(), waiverFee.getLong("feeTypeIndex"));
+                    if (serviceOptionDepositFee != null)
+                    {
+                        logger.debug("Processing Service Deposit Amount: " + serviceOptionDepositFee.getFeeAmount());
+                        logger.debug("Processing Service Waiver Deposit Amount: " + waiverAmount);
+                        depositFee = GetterUtil.getFloat(currencyFormat.format(serviceOptionDepositFee.getFeeAmount()));
+                    }
+                }
+                else
+                {
+                    // Fetch contract-specific deposit fees
+                    ServiceOptionContractFees contractDepositFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
+                            serviceOptions.getServiceOptionIndex(),
+                            FeesTypeLocalServiceUtil.getFeesType(waiverFee.getLong("feeTypeIndex")).getGlCode(), contractIndex);
+                    if (contractDepositFee != null)
+                    {
+                        logger.debug("Processing Service contract Deposit Amount: " + contractDepositFee.getFeeAmount());
+                        logger.debug("Processing Service contract Waiver Deposit Amount: " + waiverAmount);
+                        depositFee = GetterUtil.getFloat(currencyFormat.format(contractDepositFee.getFeeAmount()));
+                    }
+                }
+                // Check if waiver fee exceeds the actual deposit fee
+                if (waiverAmount > depositFee)
+                {
+                    logger.error("Fee amount exceeds the actual deposit fee for waiver: " + waiverFee);
+                    throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_DEPOSIT_FEE);
+                }
             }
+            // Set deposit waiver amount in the service transaction
+            serviceTransaction.setDepositWaiverAmount(depositWaiverAmount);
         }
-        if (waiverAmount > depositFee)
+        catch (JSONException | PortalException e)
         {
-            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_DEPOSIT_FEE);
+            logger.error("Exception occurred during processing waiver for deposit: " + e.getMessage());
         }
-        serviceTransaction.setDeposit(depositFee);
-        serviceTransaction.setDepositWaiverAmount(waiverAmount);
-        updateServicesTransactions(serviceTransaction);
     }
 
 
-    public void processServiceSetupFeeAmount(ServicesTransactions serviceTransaction, ServiceOptions serviceOptions, float setupFeeWaiverAmount,
+    /**
+     * Processes setup fee waiver amount for service transactions.
+     *
+     * @param serviceTransaction The service transaction object to be processed.
+     * @param serviceOptions The associated service options.
+     * @param setUpFeeWaiverAmount The setup fee waiver amount as a String.
+     * @param contractIndex The contract index associated with the user.
+     * @throws SystemException the system exception
+     * @throws AlepoRollBackException the alepo rollback exception
+     * 
+     *             This method validates and compares the waiver amount against the actual
+     *             setup fees, setting the setup fee waiver amount within the service
+     *             transaction if valid.
+     */
+    public void processServiceSetupFeeAmount(ServicesTransactions serviceTransaction, ServiceOptions serviceOptions, String setUpFeeWaiverAmount,
             long contractIndex) throws SystemException, AlepoRollBackException
     {
-        float setupFee = 0f;
-        // If no contract attached with Plan then fetch the deposit which is assigned in
-        // service option
-        if (contractIndex == 0)
+        try
         {
-            ServiceOptionsFees serviceOptionSetupFee = ServiceOptionsFeesLocalServiceUtil
-                    .findByServiceOptionAndFeeTypeGLCode(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.SERVICE_SETUP_FEE);
-            if (serviceOptionSetupFee != null)
+            // Check if setup fee waiver amount is empty or blank
+            if (StringUtils.isEmpty(setUpFeeWaiverAmount) || StringUtils.isBlank(setUpFeeWaiverAmount))
             {
-                logger.debug("Process Service Setup Fee Amount :" + serviceOptionSetupFee.getFeeAmount());
-                logger.debug("Process Service Waiver Setup Fee Amount :" + setupFeeWaiverAmount);
-                setupFee = new Double(serviceOptionSetupFee.getFeeAmount()).floatValue();
+                logger.debug("SetUp waiver amount is empty or blank.");
+                return;
             }
-        }
-        else
-        {
-            ServiceOptionContractFees contractSetupFee = ServiceOptionContractFeesLocalServiceUtil
-                    .findByContractSpecificFee(serviceOptions.getServiceOptionIndex(), FeesTypeGLCodeConstant.SERVICE_SETUP_FEE, contractIndex);
-            if (contractSetupFee != null)
+            JSONArray setUpWaiverFeeArray = new JSONArray(setUpFeeWaiverAmount);
+            logger.info("Processing setUp waiver amount: " + setUpWaiverFeeArray.toString());
+            // Iterate through each waiver fee in the array
+            for (int waiverFeeIndex = 0; waiverFeeIndex < setUpWaiverFeeArray.length(); waiverFeeIndex++)
             {
-                logger.debug("Process Service contract Deposit Amount :" + contractSetupFee.getFeeAmount());
-                logger.debug("Process Service contract Waiver Deposit Amount :" + setupFeeWaiverAmount);
-                setupFee = new Double(contractSetupFee.getFeeAmount()).floatValue();
+                JSONObject waiverFee = setUpWaiverFeeArray.getJSONObject(waiverFeeIndex);
+                float setupFee = 0f;
+                float waiverAmount = GetterUtil.getFloat(currencyFormat.format(waiverFee.getDouble("feeAmount")));
+                if (contractIndex == 0)
+                {
+                    // Fetch the setup fees mentioned in the service option
+                    ServiceOptionsFees serviceOptionSetupFee = ServiceOptionsFeesLocalServiceUtil
+                            .findByServiceOptionAndFeeType(serviceOptions.getServiceOptionIndex(), waiverFee.getLong("feeTypeIndex"));
+                    if (serviceOptionSetupFee != null)
+                    {
+                        logger.debug("Processing Service Setup Fee Amount :" + serviceOptionSetupFee.getFeeAmount());
+                        logger.debug("Processing Service Waiver Setup Fee Amount :" + waiverAmount);
+                        setupFee = new Double(serviceOptionSetupFee.getFeeAmount()).floatValue();
+                    }
+                }
+                else
+                {
+                    // Fetch contract-specific setup fees
+                    ServiceOptionContractFees contractSetupFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
+                            serviceOptions.getServiceOptionIndex(),
+                            FeesTypeLocalServiceUtil.getFeesType(waiverFee.getLong("feeTypeIndex")).getGlCode(), contractIndex);
+                    if (contractSetupFee != null)
+                    {
+                        logger.debug("Processing Service contract Setup Fee Amount :" + contractSetupFee.getFeeAmount());
+                        logger.debug("Processing Service contract Waiver Setup Fee Amount :" + waiverAmount);
+                        setupFee = GetterUtil.getFloat(currencyFormat.format(contractSetupFee.getFeeAmount()));
+                    }
+                }
+                // Check if waiver fee exceeds the actual setup fee
+                if (waiverAmount > setupFee)
+                {
+                    logger.error("Fee amount exceeds the actual setup fee for waiver: " + waiverFee);
+                    throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_SETUP_FEE);
+                }
             }
+            // Set setup fee waiver amount in the service transaction
+            serviceTransaction.setSetupFeeWaiverAmount(setUpFeeWaiverAmount);
         }
-        if (setupFeeWaiverAmount > setupFee)
+        catch (JSONException | PortalException e)
         {
-            throw new AlepoRollBackException(SubscriberManagementErrorKeys.KEY_AMOUNT_CANNOT_EXCEED_THE_ACTUAL_SETUP_FEE);
+            logger.error("Exception occurred during processing waiver for setup fee: " + e.getMessage());
         }
-        serviceTransaction.setSetupFeeWaiverAmount(setupFeeWaiverAmount);
-        updateServicesTransactions(serviceTransaction);
     }
 
 
@@ -3077,7 +3165,7 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         logger.info("updating enddate in prioritytokens JSON :" + endDate);
         try
         {
-            JSONObject prTokenJson = JSONFactoryUtil.createJSONObject(serviceTxn.getPriorityTokens());
+            JSONObject prTokenJson = new JSONObject(serviceTxn.getPriorityTokens());
             Iterator<String> chargeLableKeys = prTokenJson.keys();
             while (chargeLableKeys.hasNext())
             {

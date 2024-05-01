@@ -14,11 +14,14 @@ package com.alepo.se.crm.subscriber.model.impl;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.Arrays;
 import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
+
 
 /**
  * The extended model implementation for the SubscriptionIdentifier service. Represents a
@@ -36,6 +39,8 @@ import org.apache.commons.lang.StringUtils;
 public class SubscriptionIdentifierImpl extends SubscriptionIdentifierBaseImpl
 {
 
+    /** The Constant logger. */
+    private static final Log logger = LogFactoryUtil.getLog(SubscriptionIdentifierImpl.class);
     /**
      * 
      */
@@ -47,19 +52,33 @@ public class SubscriptionIdentifierImpl extends SubscriptionIdentifierBaseImpl
     }
 
 
-    public boolean isExternalActivationRequired() throws PortalException, SystemException
+    private boolean isExternalActionRequired(String actionType) throws PortalException, SystemException
     {
-        boolean isExtenalActivationRequired = false;
-        String tagsForActivationWorkFlowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems",
-                "SubscriptionTagsForActivationWorkFlow");
-        if (StringUtils.isNotEmpty(tagsForActivationWorkFlowConf))
+        logger.debug("Checking if external " + actionType + " is required.");
+        boolean isExternalActionRequired = false;
+        String workflowConfigKey = "SubscriptionTagsFor" + actionType + "WorkFlow";
+        String tagsForWorkflowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems", workflowConfigKey);
+        if (StringUtils.isNotEmpty(tagsForWorkflowConf))
         {
-            List<String> configuredTokenList = Arrays.asList(tagsForActivationWorkFlowConf.split(","));
+            List<String> configuredTokenList = Arrays.asList(tagsForWorkflowConf.split(","));
+            // Check if the subscription type is among the configured tokens
             if (configuredTokenList.contains(this.getSubscriptionType()))
             {
-                isExtenalActivationRequired = true;
+                isExternalActionRequired = true;
             }
         }
-        return isExtenalActivationRequired;
+        return isExternalActionRequired;
+    }
+
+
+    public boolean isExternalActivationRequired() throws PortalException, SystemException
+    {
+        return isExternalActionRequired("Activation");
+    }
+
+
+    public boolean isExternalCancellationRequired() throws PortalException, SystemException
+    {
+        return isExternalActionRequired("Cancellation");
     }
 }

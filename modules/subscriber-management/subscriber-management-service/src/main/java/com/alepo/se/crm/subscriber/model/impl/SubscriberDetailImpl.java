@@ -149,6 +149,17 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
     }
 
 
+    public String getUserGenderName() throws SystemException
+    {
+        String value = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "UserGender", String.valueOf(this.getGender()));
+        if (value == null)
+        {
+            return "";
+        }
+        return value;
+    }
+
+
     public boolean isAffiliateSubscriber() throws PortalException, SystemException
     {
         if (getAffiliateIndex() != 0)
@@ -488,6 +499,8 @@ public class SubscriberDetailImpl extends SubscriberDetailBaseImpl
         sb.append(getSalutation());
         sb.append(", dateOfBirth=");
         sb.append(getDateOfBirth());
+        sb.append(", gender=");
+        sb.append(getGender());
         sb.append(", userFieldsUpdateFor=");
         sb.append(getUserFieldsUpdateFor());
         sb.append(", lastselfcarelogin=");
