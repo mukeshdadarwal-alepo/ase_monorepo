@@ -92,7 +92,18 @@ create table accountsswitchfees (
 	SwitchGLCode INTEGER,
 	ResetCycleCountonSwitch BOOLEAN,
 	NoRefundOnSwitch BOOLEAN,
-	carryOverBank BOOLEAN
+	carryOverBank BOOLEAN,
+	AccountResetRemainBank INTEGER,
+	CustomField1 VARCHAR(75) null,
+	customField2 VARCHAR(75) null,
+	CustomField3 VARCHAR(75) null,
+	CustomField4 VARCHAR(75) null,
+	CustomField5 VARCHAR(75) null,
+	CustomNumField1 INTEGER,
+	CustomNumField2 INTEGER,
+	CustomNumField3 INTEGER,
+	CustomNumField4 INTEGER,
+	CustomNumField5 INTEGER
 );
 
 create table billingPolicies (
@@ -139,7 +150,8 @@ create table billingPolicies (
 	customDate3 DATE null,
 	customDate4 DATE null,
 	customDate5 DATE null,
-	FreezeAccountPolicyIndex LONG
+	FreezeAccountPolicyIndex LONG,
+	RefundRecurringFee INTEGER
 );
 
 create table contract (
@@ -466,12 +478,14 @@ create table serviceoptions (
 	SetupFeeInstalmentPeriod INTEGER,
 	TaxPolicyIndex INTEGER,
 	currency VARCHAR(75) null,
+	updateAllowed BOOLEAN,
 	driveAccountValidity BOOLEAN,
 	autoTopUp BOOLEAN,
 	rewardPointsOnRenewal LONG,
 	ISPLANLEVELTAXAPPLIED BOOLEAN,
 	ISPLANLEVELDISCOUNTAPPLIED BOOLEAN,
-	DISCOUNTPOLICYINDEXES VARCHAR(75) null
+	DISCOUNTPOLICYINDEXES VARCHAR(75) null,
+	CommitmentPeriod INTEGER
 );
 
 create table services (

@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.service.persistence.impl;
 
 import com.alepo.se.crm.pc.exception.NoSuchTaxTypesException;
@@ -60,7 +63,6 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
-
 /**
  * The persistence implementation for the tax types service.
  *
@@ -72,937 +74,960 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {TaxTypesPersistence.class, BasePersistence.class})
-public class TaxTypesPersistenceImpl extends BasePersistenceImpl<TaxTypes> implements TaxTypesPersistence
-{
-
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never modify or reference this class directly. Always use <code>TaxTypesUtil</code>
-     * to access the tax types persistence. Modify <code>service.xml</code> and rerun
-     * ServiceBuilder to regenerate this class.
-     */
-    public static final String FINDER_CLASS_NAME_ENTITY = TaxTypesImpl.class.getName();
-    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
-    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
-    private FinderPath _finderPathWithPaginationFindAll;
-    private FinderPath _finderPathWithoutPaginationFindAll;
-    private FinderPath _finderPathCountAll;
-    private FinderPath _finderPathFetchByName;
-    private FinderPath _finderPathCountByName;
-
-
-    /**
-     * Returns the tax types where name = &#63; or throws a
-     * <code>NoSuchTaxTypesException</code> if it could not be found.
-     *
-     * @param name the name
-     * @return the matching tax types
-     * @throws NoSuchTaxTypesException if a matching tax types could not be found
-     */
-    @Override
-    public TaxTypes findByName(String name) throws NoSuchTaxTypesException
-    {
-        TaxTypes taxTypes = fetchByName(name);
-        if (taxTypes == null)
-        {
-            StringBundler sb = new StringBundler(4);
-            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-            sb.append("name=");
-            sb.append(name);
-            sb.append("}");
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(sb.toString());
-            }
-            throw new NoSuchTaxTypesException(sb.toString());
-        }
-        return taxTypes;
-    }
-
-
-    /**
-     * Returns the tax types where name = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
-     *
-     * @param name the name
-     * @return the matching tax types, or <code>null</code> if a matching tax types could
-     *         not be found
-     */
-    @Override
-    public TaxTypes fetchByName(String name)
-    {
-        return fetchByName(name, true);
-    }
-
-
-    /**
-     * Returns the tax types where name = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
-     *
-     * @param name the name
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching tax types, or <code>null</code> if a matching tax types could
-     *         not be found
-     */
-    @Override
-    public TaxTypes fetchByName(String name, boolean useFinderCache)
-    {
-        name = Objects.toString(name, "");
-        Object[] finderArgs = null;
-        if (useFinderCache)
-        {
-            finderArgs = new Object[]{name};
-        }
-        Object result = null;
-        if (useFinderCache)
-        {
-            result = finderCache.getResult(_finderPathFetchByName, finderArgs);
-        }
-        if (result instanceof TaxTypes)
-        {
-            TaxTypes taxTypes = (TaxTypes) result;
-            if (!Objects.equals(name, taxTypes.getName()))
-            {
-                result = null;
-            }
-        }
-        if (result == null)
-        {
-            StringBundler sb = new StringBundler(3);
-            sb.append(_SQL_SELECT_TAXTYPES_WHERE);
-            boolean bindName = false;
-            if (name.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_NAME_NAME_3);
-            }
-            else
-            {
-                bindName = true;
-                sb.append(_FINDER_COLUMN_NAME_NAME_2);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindName)
-                {
-                    queryPos.add(name);
-                }
-                List<TaxTypes> list = query.list();
-                if (list.isEmpty())
-                {
-                    if (useFinderCache)
-                    {
-                        finderCache.putResult(_finderPathFetchByName, finderArgs, list);
-                    }
-                }
-                else
-                {
-                    TaxTypes taxTypes = list.get(0);
-                    result = taxTypes;
-                    cacheResult(taxTypes);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        if (result instanceof List<?>)
-        {
-            return null;
-        }
-        else
-        {
-            return (TaxTypes) result;
-        }
-    }
-
-
-    /**
-     * Removes the tax types where name = &#63; from the database.
-     *
-     * @param name the name
-     * @return the tax types that was removed
-     */
-    @Override
-    public TaxTypes removeByName(String name) throws NoSuchTaxTypesException
-    {
-        TaxTypes taxTypes = findByName(name);
-        return remove(taxTypes);
-    }
-
-
-    /**
-     * Returns the number of tax typeses where name = &#63;.
-     *
-     * @param name the name
-     * @return the number of matching tax typeses
-     */
-    @Override
-    public int countByName(String name)
-    {
-        name = Objects.toString(name, "");
-        FinderPath finderPath = _finderPathCountByName;
-        Object[] finderArgs = new Object[]{name};
-        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(2);
-            sb.append(_SQL_COUNT_TAXTYPES_WHERE);
-            boolean bindName = false;
-            if (name.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_NAME_NAME_3);
-            }
-            else
-            {
-                bindName = true;
-                sb.append(_FINDER_COLUMN_NAME_NAME_2);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindName)
-                {
-                    queryPos.add(name);
-                }
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_NAME_NAME_2 = "taxTypes.name = ?";
-    private static final String _FINDER_COLUMN_NAME_NAME_3 = "(taxTypes.name IS NULL OR taxTypes.name = '')";
-
-
-    public TaxTypesPersistenceImpl()
-    {
-        Map<String, String> dbColumnNames = new HashMap<String, String>();
-        dbColumnNames.put("taxTypeIndex", "TaxTypeIndex");
-        dbColumnNames.put("name", "Name");
-        dbColumnNames.put("state", "State");
-        dbColumnNames.put("taxOneDesc", "Tax1Desc");
-        dbColumnNames.put("taxOneRate", "Tax1Rate");
-        dbColumnNames.put("taxOneApplyState", "Tax1ApplyState");
-        dbColumnNames.put("taxTwoDesc", "Tax2Desc");
-        dbColumnNames.put("taxTwoRate", "Tax2Rate");
-        dbColumnNames.put("taxTwoApplyState", "Tax2ApplyState");
-        dbColumnNames.put("taxThreeDesc", "Tax3Desc");
-        dbColumnNames.put("taxThreeRate", "Tax3Rate");
-        dbColumnNames.put("taxThreeApplyState", "Tax3ApplyState");
-        dbColumnNames.put("taxOneGlCode", "Tax1GLCode");
-        dbColumnNames.put("taxTwoGlCode", "Tax2GLCode");
-        dbColumnNames.put("taxThreeGlCode", "Tax3GLCode");
-        setDBColumnNames(dbColumnNames);
-        setModelClass(TaxTypes.class);
-        setModelImplClass(TaxTypesImpl.class);
-        setModelPKClass(long.class);
-        setTable(TaxTypesTable.INSTANCE);
-    }
-
-
-    /**
-     * Caches the tax types in the entity cache if it is enabled.
-     *
-     * @param taxTypes the tax types
-     */
-    @Override
-    public void cacheResult(TaxTypes taxTypes)
-    {
-        entityCache.putResult(TaxTypesImpl.class, taxTypes.getPrimaryKey(), taxTypes);
-        finderCache.putResult(_finderPathFetchByName, new Object[]{taxTypes.getName()}, taxTypes);
-    }
-
-
-    /**
-     * Caches the tax typeses in the entity cache if it is enabled.
-     *
-     * @param taxTypeses the tax typeses
-     */
-    @Override
-    public void cacheResult(List<TaxTypes> taxTypeses)
-    {
-        for (TaxTypes taxTypes : taxTypeses)
-        {
-            if (entityCache.getResult(TaxTypesImpl.class, taxTypes.getPrimaryKey()) == null)
-            {
-                cacheResult(taxTypes);
-            }
-        }
-    }
-
-
-    /**
-     * Clears the cache for all tax typeses.
-     *
-     * <p>
-     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
-     * method.
-     * </p>
-     */
-    @Override
-    public void clearCache()
-    {
-        entityCache.clearCache(TaxTypesImpl.class);
-        finderCache.clearCache(TaxTypesImpl.class);
-    }
-
-
-    /**
-     * Clears the cache for the tax types.
-     *
-     * <p>
-     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
-     * method.
-     * </p>
-     */
-    @Override
-    public void clearCache(TaxTypes taxTypes)
-    {
-        entityCache.removeResult(TaxTypesImpl.class, taxTypes);
-    }
-
-
-    @Override
-    public void clearCache(List<TaxTypes> taxTypeses)
-    {
-        for (TaxTypes taxTypes : taxTypeses)
-        {
-            entityCache.removeResult(TaxTypesImpl.class, taxTypes);
-        }
-    }
-
-
-    @Override
-    public void clearCache(Set<Serializable> primaryKeys)
-    {
-        finderCache.clearCache(TaxTypesImpl.class);
-        for (Serializable primaryKey : primaryKeys)
-        {
-            entityCache.removeResult(TaxTypesImpl.class, primaryKey);
-        }
-    }
-
-
-    protected void cacheUniqueFindersCache(TaxTypesModelImpl taxTypesModelImpl)
-    {
-        Object[] args = new Object[]{taxTypesModelImpl.getName()};
-        finderCache.putResult(_finderPathCountByName, args, Long.valueOf(1));
-        finderCache.putResult(_finderPathFetchByName, args, taxTypesModelImpl);
-    }
-
-
-    /**
-     * Creates a new tax types with the primary key. Does not add the tax types to the
-     * database.
-     *
-     * @param taxTypeIndex the primary key for the new tax types
-     * @return the new tax types
-     */
-    @Override
-    public TaxTypes create(long taxTypeIndex)
-    {
-        TaxTypes taxTypes = new TaxTypesImpl();
-        taxTypes.setNew(true);
-        taxTypes.setPrimaryKey(taxTypeIndex);
-        return taxTypes;
-    }
-
-
-    /**
-     * Removes the tax types with the primary key from the database. Also notifies the
-     * appropriate model listeners.
-     *
-     * @param taxTypeIndex the primary key of the tax types
-     * @return the tax types that was removed
-     * @throws NoSuchTaxTypesException if a tax types with the primary key could not be
-     *             found
-     */
-    @Override
-    public TaxTypes remove(long taxTypeIndex) throws NoSuchTaxTypesException
-    {
-        return remove((Serializable) taxTypeIndex);
-    }
-
-
-    /**
-     * Removes the tax types with the primary key from the database. Also notifies the
-     * appropriate model listeners.
-     *
-     * @param primaryKey the primary key of the tax types
-     * @return the tax types that was removed
-     * @throws NoSuchTaxTypesException if a tax types with the primary key could not be
-     *             found
-     */
-    @Override
-    public TaxTypes remove(Serializable primaryKey) throws NoSuchTaxTypesException
-    {
-        Session session = null;
-        try
-        {
-            session = openSession();
-            TaxTypes taxTypes = (TaxTypes) session.get(TaxTypesImpl.class, primaryKey);
-            if (taxTypes == null)
-            {
-                if (_log.isDebugEnabled())
-                {
-                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-                }
-                throw new NoSuchTaxTypesException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-            }
-            return remove(taxTypes);
-        }
-        catch (NoSuchTaxTypesException noSuchEntityException)
-        {
-            throw noSuchEntityException;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    @Override
-    protected TaxTypes removeImpl(TaxTypes taxTypes)
-    {
-        Session session = null;
-        try
-        {
-            session = openSession();
-            if (!session.contains(taxTypes))
-            {
-                taxTypes = (TaxTypes) session.get(TaxTypesImpl.class, taxTypes.getPrimaryKeyObj());
-            }
-            if (taxTypes != null)
-            {
-                session.delete(taxTypes);
-            }
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-        if (taxTypes != null)
-        {
-            clearCache(taxTypes);
-        }
-        return taxTypes;
-    }
-
-
-    @Override
-    public TaxTypes updateImpl(TaxTypes taxTypes)
-    {
-        boolean isNew = taxTypes.isNew();
-        if (!(taxTypes instanceof TaxTypesModelImpl))
-        {
-            InvocationHandler invocationHandler = null;
-            if (ProxyUtil.isProxyClass(taxTypes.getClass()))
-            {
-                invocationHandler = ProxyUtil.getInvocationHandler(taxTypes);
-                throw new IllegalArgumentException("Implement ModelWrapper in taxTypes proxy " + invocationHandler.getClass());
-            }
-            throw new IllegalArgumentException("Implement ModelWrapper in custom TaxTypes implementation " + taxTypes.getClass());
-        }
-        TaxTypesModelImpl taxTypesModelImpl = (TaxTypesModelImpl) taxTypes;
-        Session session = null;
-        try
-        {
-            session = openSession();
-            if (isNew)
-            {
-                session.save(taxTypes);
-            }
-            else
-            {
-                taxTypes = (TaxTypes) session.merge(taxTypes);
-            }
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-        entityCache.putResult(TaxTypesImpl.class, taxTypesModelImpl, false, true);
-        cacheUniqueFindersCache(taxTypesModelImpl);
-        if (isNew)
-        {
-            taxTypes.setNew(false);
-        }
-        taxTypes.resetOriginalValues();
-        return taxTypes;
-    }
-
-
-    /**
-     * Returns the tax types with the primary key or throws a
-     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
-     * not be found.
-     *
-     * @param primaryKey the primary key of the tax types
-     * @return the tax types
-     * @throws NoSuchTaxTypesException if a tax types with the primary key could not be
-     *             found
-     */
-    @Override
-    public TaxTypes findByPrimaryKey(Serializable primaryKey) throws NoSuchTaxTypesException
-    {
-        TaxTypes taxTypes = fetchByPrimaryKey(primaryKey);
-        if (taxTypes == null)
-        {
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-            }
-            throw new NoSuchTaxTypesException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-        }
-        return taxTypes;
-    }
-
-
-    /**
-     * Returns the tax types with the primary key or throws a
-     * <code>NoSuchTaxTypesException</code> if it could not be found.
-     *
-     * @param taxTypeIndex the primary key of the tax types
-     * @return the tax types
-     * @throws NoSuchTaxTypesException if a tax types with the primary key could not be
-     *             found
-     */
-    @Override
-    public TaxTypes findByPrimaryKey(long taxTypeIndex) throws NoSuchTaxTypesException
-    {
-        return findByPrimaryKey((Serializable) taxTypeIndex);
-    }
-
-
-    /**
-     * Returns the tax types with the primary key or returns <code>null</code> if it could
-     * not be found.
-     *
-     * @param taxTypeIndex the primary key of the tax types
-     * @return the tax types, or <code>null</code> if a tax types with the primary key
-     *         could not be found
-     */
-    @Override
-    public TaxTypes fetchByPrimaryKey(long taxTypeIndex)
-    {
-        return fetchByPrimaryKey((Serializable) taxTypeIndex);
-    }
-
-
-    /**
-     * Returns all the tax typeses.
-     *
-     * @return the tax typeses
-     */
-    @Override
-    public List<TaxTypes> findAll()
-    {
-        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-    }
-
-
-    /**
-     * Returns a range of all the tax typeses.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of tax typeses
-     * @param end the upper bound of the range of tax typeses (not inclusive)
-     * @return the range of tax typeses
-     */
-    @Override
-    public List<TaxTypes> findAll(int start, int end)
-    {
-        return findAll(start, end, null);
-    }
-
-
-    /**
-     * Returns an ordered range of all the tax typeses.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of tax typeses
-     * @param end the upper bound of the range of tax typeses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of tax typeses
-     */
-    @Override
-    public List<TaxTypes> findAll(int start, int end, OrderByComparator<TaxTypes> orderByComparator)
-    {
-        return findAll(start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the tax typeses.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of tax typeses
-     * @param end the upper bound of the range of tax typeses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of tax typeses
-     */
-    @Override
-    public List<TaxTypes> findAll(int start, int end, OrderByComparator<TaxTypes> orderByComparator, boolean useFinderCache)
-    {
-        FinderPath finderPath = null;
-        Object[] finderArgs = null;
-        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
-        {
-            if (useFinderCache)
-            {
-                finderPath = _finderPathWithoutPaginationFindAll;
-                finderArgs = FINDER_ARGS_EMPTY;
-            }
-        }
-        else if (useFinderCache)
-        {
-            finderPath = _finderPathWithPaginationFindAll;
-            finderArgs = new Object[]{start, end, orderByComparator};
-        }
-        List<TaxTypes> list = null;
-        if (useFinderCache)
-        {
-            list = (List<TaxTypes>) finderCache.getResult(finderPath, finderArgs);
-        }
-        if (list == null)
-        {
-            StringBundler sb = null;
-            String sql = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
-                sb.append(_SQL_SELECT_TAXTYPES);
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-                sql = sb.toString();
-            }
-            else
-            {
-                sql = _SQL_SELECT_TAXTYPES;
-                sql = sql.concat(TaxTypesModelImpl.ORDER_BY_JPQL);
-            }
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                list = (List<TaxTypes>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
-                {
-                    finderCache.putResult(finderPath, finderArgs, list);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return list;
-    }
-
-
-    /**
-     * Removes all the tax typeses from the database.
-     *
-     */
-    @Override
-    public void removeAll()
-    {
-        for (TaxTypes taxTypes : findAll())
-        {
-            remove(taxTypes);
-        }
-    }
-
-
-    /**
-     * Returns the number of tax typeses.
-     *
-     * @return the number of tax typeses
-     */
-    @Override
-    public int countAll()
-    {
-        Long count = (Long) finderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
-        if (count == null)
-        {
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(_SQL_COUNT_TAXTYPES);
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-
-    @Override
-    public Set<String> getBadColumnNames()
-    {
-        return _badColumnNames;
-    }
-
-
-    @Override
-    protected EntityCache getEntityCache()
-    {
-        return entityCache;
-    }
-
-
-    @Override
-    protected String getPKDBName()
-    {
-        return "TaxTypeIndex";
-    }
-
-
-    @Override
-    protected String getSelectSQL()
-    {
-        return _SQL_SELECT_TAXTYPES;
-    }
-
-
-    @Override
-    protected Map<String, Integer> getTableColumnsMap()
-    {
-        return TaxTypesModelImpl.TABLE_COLUMNS_MAP;
-    }
-
-
-    /**
-     * Initializes the tax types persistence.
-     */
-    @Activate
-    public void activate(BundleContext bundleContext)
-    {
-        _bundleContext = bundleContext;
-        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new TaxTypesModelArgumentsResolver(),
-                new HashMapDictionary<>());
-        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
-        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
-                true);
-        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchByName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByName", new String[]{String.class.getName()}, new String[]{"Name"},
-                true);
-        _finderPathCountByName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByName", new String[]{String.class.getName()},
-                new String[]{"Name"}, false);
-    }
-
-
-    @Deactivate
-    public void deactivate()
-    {
-        entityCache.removeCache(TaxTypesImpl.class.getName());
-        _argumentsResolverServiceRegistration.unregister();
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
-    public void setConfiguration(Configuration configuration)
-    {
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
-    public void setDataSource(DataSource dataSource)
-    {
-        super.setDataSource(dataSource);
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
-    public void setSessionFactory(SessionFactory sessionFactory)
-    {
-        super.setSessionFactory(sessionFactory);
-    }
-
-    private BundleContext _bundleContext;
-    @Reference
-    protected EntityCache entityCache;
-    @Reference
-    protected FinderCache finderCache;
-    private static final String _SQL_SELECT_TAXTYPES = "SELECT taxTypes FROM TaxTypes taxTypes";
-    private static final String _SQL_SELECT_TAXTYPES_WHERE = "SELECT taxTypes FROM TaxTypes taxTypes WHERE ";
-    private static final String _SQL_COUNT_TAXTYPES = "SELECT COUNT(taxTypes) FROM TaxTypes taxTypes";
-    private static final String _SQL_COUNT_TAXTYPES_WHERE = "SELECT COUNT(taxTypes) FROM TaxTypes taxTypes WHERE ";
-    private static final String _ORDER_BY_ENTITY_ALIAS = "taxTypes.";
-    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No TaxTypes exists with the primary key ";
-    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No TaxTypes exists with the key {";
-    private static final Log _log = LogFactoryUtil.getLog(TaxTypesPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil
-            .fromArray(new String[]{"taxTypeIndex", "name", "state", "taxOneDesc", "taxOneRate", "taxOneApplyState", "taxTwoDesc", "taxTwoRate",
-                    "taxTwoApplyState", "taxThreeDesc", "taxThreeRate", "taxThreeApplyState", "taxOneGlCode", "taxTwoGlCode", "taxThreeGlCode"});
-
-
-    @Override
-    protected FinderCache getFinderCache()
-    {
-        return finderCache;
-    }
-
-    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
-
-    private static class TaxTypesModelArgumentsResolver implements ArgumentsResolver
-    {
-
-        @Override
-        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
-        {
-            String[] columnNames = finderPath.getColumnNames();
-            if ((columnNames == null) || (columnNames.length == 0))
-            {
-                if (baseModel.isNew())
-                {
-                    return FINDER_ARGS_EMPTY;
-                }
-                return null;
-            }
-            TaxTypesModelImpl taxTypesModelImpl = (TaxTypesModelImpl) baseModel;
-            long columnBitmask = taxTypesModelImpl.getColumnBitmask();
-            if (!checkColumn || (columnBitmask == 0))
-            {
-                return _getValue(taxTypesModelImpl, columnNames, original);
-            }
-            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
-            if (finderPathColumnBitmask == null)
-            {
-                finderPathColumnBitmask = 0L;
-                for (String columnName : columnNames)
-                {
-                    finderPathColumnBitmask |= taxTypesModelImpl.getColumnBitmask(columnName);
-                }
-                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
-            }
-            if ((columnBitmask & finderPathColumnBitmask) != 0)
-            {
-                return _getValue(taxTypesModelImpl, columnNames, original);
-            }
-            return null;
-        }
-
-
-        @Override
-        public String getClassName()
-        {
-            return TaxTypesImpl.class.getName();
-        }
-
-
-        @Override
-        public String getTableName()
-        {
-            return TaxTypesTable.INSTANCE.getTableName();
-        }
-
-
-        private Object[] _getValue(TaxTypesModelImpl taxTypesModelImpl, String[] columnNames, boolean original)
-        {
-            Object[] arguments = new Object[columnNames.length];
-            for (int i = 0; i < arguments.length; i++)
-            {
-                String columnName = columnNames[i];
-                if (original)
-                {
-                    arguments[i] = taxTypesModelImpl.getColumnOriginalValue(columnName);
-                }
-                else
-                {
-                    arguments[i] = taxTypesModelImpl.getColumnValue(columnName);
-                }
-            }
-            return arguments;
-        }
-
-        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
-    }
+public class TaxTypesPersistenceImpl
+	extends BasePersistenceImpl<TaxTypes> implements TaxTypesPersistence {
+
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify or reference this class directly. Always use <code>TaxTypesUtil</code> to access the tax types persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+	 */
+	public static final String FINDER_CLASS_NAME_ENTITY =
+		TaxTypesImpl.class.getName();
+
+	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List1";
+
+	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List2";
+
+	private FinderPath _finderPathWithPaginationFindAll;
+	private FinderPath _finderPathWithoutPaginationFindAll;
+	private FinderPath _finderPathCountAll;
+	private FinderPath _finderPathFetchByName;
+	private FinderPath _finderPathCountByName;
+
+	/**
+	 * Returns the tax types where name = &#63; or throws a <code>NoSuchTaxTypesException</code> if it could not be found.
+	 *
+	 * @param name the name
+	 * @return the matching tax types
+	 * @throws NoSuchTaxTypesException if a matching tax types could not be found
+	 */
+	@Override
+	public TaxTypes findByName(String name) throws NoSuchTaxTypesException {
+		TaxTypes taxTypes = fetchByName(name);
+
+		if (taxTypes == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("name=");
+			sb.append(name);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchTaxTypesException(sb.toString());
+		}
+
+		return taxTypes;
+	}
+
+	/**
+	 * Returns the tax types where name = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param name the name
+	 * @return the matching tax types, or <code>null</code> if a matching tax types could not be found
+	 */
+	@Override
+	public TaxTypes fetchByName(String name) {
+		return fetchByName(name, true);
+	}
+
+	/**
+	 * Returns the tax types where name = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param name the name
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching tax types, or <code>null</code> if a matching tax types could not be found
+	 */
+	@Override
+	public TaxTypes fetchByName(String name, boolean useFinderCache) {
+		name = Objects.toString(name, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {name};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(_finderPathFetchByName, finderArgs);
+		}
+
+		if (result instanceof TaxTypes) {
+			TaxTypes taxTypes = (TaxTypes)result;
+
+			if (!Objects.equals(name, taxTypes.getName())) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_TAXTYPES_WHERE);
+
+			boolean bindName = false;
+
+			if (name.isEmpty()) {
+				sb.append(_FINDER_COLUMN_NAME_NAME_3);
+			}
+			else {
+				bindName = true;
+
+				sb.append(_FINDER_COLUMN_NAME_NAME_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindName) {
+					queryPos.add(name);
+				}
+
+				List<TaxTypes> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchByName, finderArgs, list);
+					}
+				}
+				else {
+					TaxTypes taxTypes = list.get(0);
+
+					result = taxTypes;
+
+					cacheResult(taxTypes);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (TaxTypes)result;
+		}
+	}
+
+	/**
+	 * Removes the tax types where name = &#63; from the database.
+	 *
+	 * @param name the name
+	 * @return the tax types that was removed
+	 */
+	@Override
+	public TaxTypes removeByName(String name) throws NoSuchTaxTypesException {
+		TaxTypes taxTypes = findByName(name);
+
+		return remove(taxTypes);
+	}
+
+	/**
+	 * Returns the number of tax typeses where name = &#63;.
+	 *
+	 * @param name the name
+	 * @return the number of matching tax typeses
+	 */
+	@Override
+	public int countByName(String name) {
+		name = Objects.toString(name, "");
+
+		FinderPath finderPath = _finderPathCountByName;
+
+		Object[] finderArgs = new Object[] {name};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_TAXTYPES_WHERE);
+
+			boolean bindName = false;
+
+			if (name.isEmpty()) {
+				sb.append(_FINDER_COLUMN_NAME_NAME_3);
+			}
+			else {
+				bindName = true;
+
+				sb.append(_FINDER_COLUMN_NAME_NAME_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindName) {
+					queryPos.add(name);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String _FINDER_COLUMN_NAME_NAME_2 =
+		"taxTypes.name = ?";
+
+	private static final String _FINDER_COLUMN_NAME_NAME_3 =
+		"(taxTypes.name IS NULL OR taxTypes.name = '')";
+
+	public TaxTypesPersistenceImpl() {
+		Map<String, String> dbColumnNames = new HashMap<String, String>();
+
+		dbColumnNames.put("taxTypeIndex", "TaxTypeIndex");
+		dbColumnNames.put("name", "Name");
+		dbColumnNames.put("state", "State");
+		dbColumnNames.put("taxOneDesc", "Tax1Desc");
+		dbColumnNames.put("taxOneRate", "Tax1Rate");
+		dbColumnNames.put("taxOneApplyState", "Tax1ApplyState");
+		dbColumnNames.put("taxTwoDesc", "Tax2Desc");
+		dbColumnNames.put("taxTwoRate", "Tax2Rate");
+		dbColumnNames.put("taxTwoApplyState", "Tax2ApplyState");
+		dbColumnNames.put("taxThreeDesc", "Tax3Desc");
+		dbColumnNames.put("taxThreeRate", "Tax3Rate");
+		dbColumnNames.put("taxThreeApplyState", "Tax3ApplyState");
+		dbColumnNames.put("taxOneGlCode", "Tax1GLCode");
+		dbColumnNames.put("taxTwoGlCode", "Tax2GLCode");
+		dbColumnNames.put("taxThreeGlCode", "Tax3GLCode");
+
+		setDBColumnNames(dbColumnNames);
+
+		setModelClass(TaxTypes.class);
+
+		setModelImplClass(TaxTypesImpl.class);
+		setModelPKClass(long.class);
+
+		setTable(TaxTypesTable.INSTANCE);
+	}
+
+	/**
+	 * Caches the tax types in the entity cache if it is enabled.
+	 *
+	 * @param taxTypes the tax types
+	 */
+	@Override
+	public void cacheResult(TaxTypes taxTypes) {
+		entityCache.putResult(
+			TaxTypesImpl.class, taxTypes.getPrimaryKey(), taxTypes);
+
+		finderCache.putResult(
+			_finderPathFetchByName, new Object[] {taxTypes.getName()},
+			taxTypes);
+	}
+
+	/**
+	 * Caches the tax typeses in the entity cache if it is enabled.
+	 *
+	 * @param taxTypeses the tax typeses
+	 */
+	@Override
+	public void cacheResult(List<TaxTypes> taxTypeses) {
+		for (TaxTypes taxTypes : taxTypeses) {
+			if (entityCache.getResult(
+					TaxTypesImpl.class, taxTypes.getPrimaryKey()) == null) {
+
+				cacheResult(taxTypes);
+			}
+		}
+	}
+
+	/**
+	 * Clears the cache for all tax typeses.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache() {
+		entityCache.clearCache(TaxTypesImpl.class);
+
+		finderCache.clearCache(TaxTypesImpl.class);
+	}
+
+	/**
+	 * Clears the cache for the tax types.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache(TaxTypes taxTypes) {
+		entityCache.removeResult(TaxTypesImpl.class, taxTypes);
+	}
+
+	@Override
+	public void clearCache(List<TaxTypes> taxTypeses) {
+		for (TaxTypes taxTypes : taxTypeses) {
+			entityCache.removeResult(TaxTypesImpl.class, taxTypes);
+		}
+	}
+
+	@Override
+	public void clearCache(Set<Serializable> primaryKeys) {
+		finderCache.clearCache(TaxTypesImpl.class);
+
+		for (Serializable primaryKey : primaryKeys) {
+			entityCache.removeResult(TaxTypesImpl.class, primaryKey);
+		}
+	}
+
+	protected void cacheUniqueFindersCache(
+		TaxTypesModelImpl taxTypesModelImpl) {
+
+		Object[] args = new Object[] {taxTypesModelImpl.getName()};
+
+		finderCache.putResult(_finderPathCountByName, args, Long.valueOf(1));
+		finderCache.putResult(_finderPathFetchByName, args, taxTypesModelImpl);
+	}
+
+	/**
+	 * Creates a new tax types with the primary key. Does not add the tax types to the database.
+	 *
+	 * @param taxTypeIndex the primary key for the new tax types
+	 * @return the new tax types
+	 */
+	@Override
+	public TaxTypes create(long taxTypeIndex) {
+		TaxTypes taxTypes = new TaxTypesImpl();
+
+		taxTypes.setNew(true);
+		taxTypes.setPrimaryKey(taxTypeIndex);
+
+		return taxTypes;
+	}
+
+	/**
+	 * Removes the tax types with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param taxTypeIndex the primary key of the tax types
+	 * @return the tax types that was removed
+	 * @throws NoSuchTaxTypesException if a tax types with the primary key could not be found
+	 */
+	@Override
+	public TaxTypes remove(long taxTypeIndex) throws NoSuchTaxTypesException {
+		return remove((Serializable)taxTypeIndex);
+	}
+
+	/**
+	 * Removes the tax types with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param primaryKey the primary key of the tax types
+	 * @return the tax types that was removed
+	 * @throws NoSuchTaxTypesException if a tax types with the primary key could not be found
+	 */
+	@Override
+	public TaxTypes remove(Serializable primaryKey)
+		throws NoSuchTaxTypesException {
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			TaxTypes taxTypes = (TaxTypes)session.get(
+				TaxTypesImpl.class, primaryKey);
+
+			if (taxTypes == null) {
+				if (_log.isDebugEnabled()) {
+					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+				}
+
+				throw new NoSuchTaxTypesException(
+					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			return remove(taxTypes);
+		}
+		catch (NoSuchTaxTypesException noSuchEntityException) {
+			throw noSuchEntityException;
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+	}
+
+	@Override
+	protected TaxTypes removeImpl(TaxTypes taxTypes) {
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (!session.contains(taxTypes)) {
+				taxTypes = (TaxTypes)session.get(
+					TaxTypesImpl.class, taxTypes.getPrimaryKeyObj());
+			}
+
+			if (taxTypes != null) {
+				session.delete(taxTypes);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		if (taxTypes != null) {
+			clearCache(taxTypes);
+		}
+
+		return taxTypes;
+	}
+
+	@Override
+	public TaxTypes updateImpl(TaxTypes taxTypes) {
+		boolean isNew = taxTypes.isNew();
+
+		if (!(taxTypes instanceof TaxTypesModelImpl)) {
+			InvocationHandler invocationHandler = null;
+
+			if (ProxyUtil.isProxyClass(taxTypes.getClass())) {
+				invocationHandler = ProxyUtil.getInvocationHandler(taxTypes);
+
+				throw new IllegalArgumentException(
+					"Implement ModelWrapper in taxTypes proxy " +
+						invocationHandler.getClass());
+			}
+
+			throw new IllegalArgumentException(
+				"Implement ModelWrapper in custom TaxTypes implementation " +
+					taxTypes.getClass());
+		}
+
+		TaxTypesModelImpl taxTypesModelImpl = (TaxTypesModelImpl)taxTypes;
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (isNew) {
+				session.save(taxTypes);
+			}
+			else {
+				taxTypes = (TaxTypes)session.merge(taxTypes);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		entityCache.putResult(
+			TaxTypesImpl.class, taxTypesModelImpl, false, true);
+
+		cacheUniqueFindersCache(taxTypesModelImpl);
+
+		if (isNew) {
+			taxTypes.setNew(false);
+		}
+
+		taxTypes.resetOriginalValues();
+
+		return taxTypes;
+	}
+
+	/**
+	 * Returns the tax types with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
+	 *
+	 * @param primaryKey the primary key of the tax types
+	 * @return the tax types
+	 * @throws NoSuchTaxTypesException if a tax types with the primary key could not be found
+	 */
+	@Override
+	public TaxTypes findByPrimaryKey(Serializable primaryKey)
+		throws NoSuchTaxTypesException {
+
+		TaxTypes taxTypes = fetchByPrimaryKey(primaryKey);
+
+		if (taxTypes == null) {
+			if (_log.isDebugEnabled()) {
+				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			throw new NoSuchTaxTypesException(
+				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+		}
+
+		return taxTypes;
+	}
+
+	/**
+	 * Returns the tax types with the primary key or throws a <code>NoSuchTaxTypesException</code> if it could not be found.
+	 *
+	 * @param taxTypeIndex the primary key of the tax types
+	 * @return the tax types
+	 * @throws NoSuchTaxTypesException if a tax types with the primary key could not be found
+	 */
+	@Override
+	public TaxTypes findByPrimaryKey(long taxTypeIndex)
+		throws NoSuchTaxTypesException {
+
+		return findByPrimaryKey((Serializable)taxTypeIndex);
+	}
+
+	/**
+	 * Returns the tax types with the primary key or returns <code>null</code> if it could not be found.
+	 *
+	 * @param taxTypeIndex the primary key of the tax types
+	 * @return the tax types, or <code>null</code> if a tax types with the primary key could not be found
+	 */
+	@Override
+	public TaxTypes fetchByPrimaryKey(long taxTypeIndex) {
+		return fetchByPrimaryKey((Serializable)taxTypeIndex);
+	}
+
+	/**
+	 * Returns all the tax typeses.
+	 *
+	 * @return the tax typeses
+	 */
+	@Override
+	public List<TaxTypes> findAll() {
+		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+	}
+
+	/**
+	 * Returns a range of all the tax typeses.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of tax typeses
+	 * @param end the upper bound of the range of tax typeses (not inclusive)
+	 * @return the range of tax typeses
+	 */
+	@Override
+	public List<TaxTypes> findAll(int start, int end) {
+		return findAll(start, end, null);
+	}
+
+	/**
+	 * Returns an ordered range of all the tax typeses.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of tax typeses
+	 * @param end the upper bound of the range of tax typeses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of tax typeses
+	 */
+	@Override
+	public List<TaxTypes> findAll(
+		int start, int end, OrderByComparator<TaxTypes> orderByComparator) {
+
+		return findAll(start, end, orderByComparator, true);
+	}
+
+	/**
+	 * Returns an ordered range of all the tax typeses.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>TaxTypesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of tax typeses
+	 * @param end the upper bound of the range of tax typeses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of tax typeses
+	 */
+	@Override
+	public List<TaxTypes> findAll(
+		int start, int end, OrderByComparator<TaxTypes> orderByComparator,
+		boolean useFinderCache) {
+
+		FinderPath finderPath = null;
+		Object[] finderArgs = null;
+
+		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
+			(orderByComparator == null)) {
+
+			if (useFinderCache) {
+				finderPath = _finderPathWithoutPaginationFindAll;
+				finderArgs = FINDER_ARGS_EMPTY;
+			}
+		}
+		else if (useFinderCache) {
+			finderPath = _finderPathWithPaginationFindAll;
+			finderArgs = new Object[] {start, end, orderByComparator};
+		}
+
+		List<TaxTypes> list = null;
+
+		if (useFinderCache) {
+			list = (List<TaxTypes>)finderCache.getResult(
+				finderPath, finderArgs);
+		}
+
+		if (list == null) {
+			StringBundler sb = null;
+			String sql = null;
+
+			if (orderByComparator != null) {
+				sb = new StringBundler(
+					2 + (orderByComparator.getOrderByFields().length * 2));
+
+				sb.append(_SQL_SELECT_TAXTYPES);
+
+				appendOrderByComparator(
+					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+
+				sql = sb.toString();
+			}
+			else {
+				sql = _SQL_SELECT_TAXTYPES;
+
+				sql = sql.concat(TaxTypesModelImpl.ORDER_BY_JPQL);
+			}
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				list = (List<TaxTypes>)QueryUtil.list(
+					query, getDialect(), start, end);
+
+				cacheResult(list);
+
+				if (useFinderCache) {
+					finderCache.putResult(finderPath, finderArgs, list);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return list;
+	}
+
+	/**
+	 * Removes all the tax typeses from the database.
+	 *
+	 */
+	@Override
+	public void removeAll() {
+		for (TaxTypes taxTypes : findAll()) {
+			remove(taxTypes);
+		}
+	}
+
+	/**
+	 * Returns the number of tax typeses.
+	 *
+	 * @return the number of tax typeses
+	 */
+	@Override
+	public int countAll() {
+		Long count = (Long)finderCache.getResult(
+			_finderPathCountAll, FINDER_ARGS_EMPTY);
+
+		if (count == null) {
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(_SQL_COUNT_TAXTYPES);
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(
+					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	@Override
+	public Set<String> getBadColumnNames() {
+		return _badColumnNames;
+	}
+
+	@Override
+	protected EntityCache getEntityCache() {
+		return entityCache;
+	}
+
+	@Override
+	protected String getPKDBName() {
+		return "TaxTypeIndex";
+	}
+
+	@Override
+	protected String getSelectSQL() {
+		return _SQL_SELECT_TAXTYPES;
+	}
+
+	@Override
+	protected Map<String, Integer> getTableColumnsMap() {
+		return TaxTypesModelImpl.TABLE_COLUMNS_MAP;
+	}
+
+	/**
+	 * Initializes the tax types persistence.
+	 */
+	@Activate
+	public void activate(BundleContext bundleContext) {
+		_bundleContext = bundleContext;
+
+		_argumentsResolverServiceRegistration = _bundleContext.registerService(
+			ArgumentsResolver.class, new TaxTypesModelArgumentsResolver(),
+			new HashMapDictionary<>());
+
+		_finderPathWithPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathWithoutPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathCountAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
+			new String[0], new String[0], false);
+
+		_finderPathFetchByName = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchByName",
+			new String[] {String.class.getName()}, new String[] {"Name"}, true);
+
+		_finderPathCountByName = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByName",
+			new String[] {String.class.getName()}, new String[] {"Name"},
+			false);
+	}
+
+	@Deactivate
+	public void deactivate() {
+		entityCache.removeCache(TaxTypesImpl.class.getName());
+
+		_argumentsResolverServiceRegistration.unregister();
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
+		unbind = "-"
+	)
+	public void setConfiguration(Configuration configuration) {
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setDataSource(DataSource dataSource) {
+		super.setDataSource(dataSource);
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setSessionFactory(SessionFactory sessionFactory) {
+		super.setSessionFactory(sessionFactory);
+	}
+
+	private BundleContext _bundleContext;
+
+	@Reference
+	protected EntityCache entityCache;
+
+	@Reference
+	protected FinderCache finderCache;
+
+	private static final String _SQL_SELECT_TAXTYPES =
+		"SELECT taxTypes FROM TaxTypes taxTypes";
+
+	private static final String _SQL_SELECT_TAXTYPES_WHERE =
+		"SELECT taxTypes FROM TaxTypes taxTypes WHERE ";
+
+	private static final String _SQL_COUNT_TAXTYPES =
+		"SELECT COUNT(taxTypes) FROM TaxTypes taxTypes";
+
+	private static final String _SQL_COUNT_TAXTYPES_WHERE =
+		"SELECT COUNT(taxTypes) FROM TaxTypes taxTypes WHERE ";
+
+	private static final String _ORDER_BY_ENTITY_ALIAS = "taxTypes.";
+
+	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
+		"No TaxTypes exists with the primary key ";
+
+	private static final String _NO_SUCH_ENTITY_WITH_KEY =
+		"No TaxTypes exists with the key {";
+
+	private static final Log _log = LogFactoryUtil.getLog(
+		TaxTypesPersistenceImpl.class);
+
+	private static final Set<String> _badColumnNames = SetUtil.fromArray(
+		new String[] {
+			"taxTypeIndex", "name", "state", "taxOneDesc", "taxOneRate",
+			"taxOneApplyState", "taxTwoDesc", "taxTwoRate", "taxTwoApplyState",
+			"taxThreeDesc", "taxThreeRate", "taxThreeApplyState",
+			"taxOneGlCode", "taxTwoGlCode", "taxThreeGlCode"
+		});
+
+	@Override
+	protected FinderCache getFinderCache() {
+		return finderCache;
+	}
+
+	private ServiceRegistration<ArgumentsResolver>
+		_argumentsResolverServiceRegistration;
+
+	private static class TaxTypesModelArgumentsResolver
+		implements ArgumentsResolver {
+
+		@Override
+		public Object[] getArguments(
+			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
+			boolean original) {
+
+			String[] columnNames = finderPath.getColumnNames();
+
+			if ((columnNames == null) || (columnNames.length == 0)) {
+				if (baseModel.isNew()) {
+					return FINDER_ARGS_EMPTY;
+				}
+
+				return null;
+			}
+
+			TaxTypesModelImpl taxTypesModelImpl = (TaxTypesModelImpl)baseModel;
+
+			long columnBitmask = taxTypesModelImpl.getColumnBitmask();
+
+			if (!checkColumn || (columnBitmask == 0)) {
+				return _getValue(taxTypesModelImpl, columnNames, original);
+			}
+
+			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
+				finderPath);
+
+			if (finderPathColumnBitmask == null) {
+				finderPathColumnBitmask = 0L;
+
+				for (String columnName : columnNames) {
+					finderPathColumnBitmask |=
+						taxTypesModelImpl.getColumnBitmask(columnName);
+				}
+
+				_finderPathColumnBitmasksCache.put(
+					finderPath, finderPathColumnBitmask);
+			}
+
+			if ((columnBitmask & finderPathColumnBitmask) != 0) {
+				return _getValue(taxTypesModelImpl, columnNames, original);
+			}
+
+			return null;
+		}
+
+		@Override
+		public String getClassName() {
+			return TaxTypesImpl.class.getName();
+		}
+
+		@Override
+		public String getTableName() {
+			return TaxTypesTable.INSTANCE.getTableName();
+		}
+
+		private Object[] _getValue(
+			TaxTypesModelImpl taxTypesModelImpl, String[] columnNames,
+			boolean original) {
+
+			Object[] arguments = new Object[columnNames.length];
+
+			for (int i = 0; i < arguments.length; i++) {
+				String columnName = columnNames[i];
+
+				if (original) {
+					arguments[i] = taxTypesModelImpl.getColumnOriginalValue(
+						columnName);
+				}
+				else {
+					arguments[i] = taxTypesModelImpl.getColumnValue(columnName);
+				}
+			}
+
+			return arguments;
+		}
+
+		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
+			new ConcurrentHashMap<>();
+
+	}
+
 }

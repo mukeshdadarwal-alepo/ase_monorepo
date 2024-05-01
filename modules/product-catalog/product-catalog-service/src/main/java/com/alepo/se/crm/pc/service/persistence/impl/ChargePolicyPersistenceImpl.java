@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.service.persistence.impl;
 
 import com.alepo.se.crm.pc.exception.NoSuchChargePolicyException;
@@ -60,7 +63,6 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
-
 /**
  * The persistence implementation for the charge policy service.
  *
@@ -72,924 +74,967 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {ChargePolicyPersistence.class, BasePersistence.class})
-public class ChargePolicyPersistenceImpl extends BasePersistenceImpl<ChargePolicy> implements ChargePolicyPersistence
-{
-
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never modify or reference this class directly. Always use
-     * <code>ChargePolicyUtil</code> to access the charge policy persistence. Modify
-     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-     */
-    public static final String FINDER_CLASS_NAME_ENTITY = ChargePolicyImpl.class.getName();
-    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
-    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
-    private FinderPath _finderPathWithPaginationFindAll;
-    private FinderPath _finderPathWithoutPaginationFindAll;
-    private FinderPath _finderPathCountAll;
-    private FinderPath _finderPathFetchByChargePolicyName;
-    private FinderPath _finderPathCountByChargePolicyName;
-
-
-    /**
-     * Returns the charge policy where chargePolicyName = &#63; or throws a
-     * <code>NoSuchChargePolicyException</code> if it could not be found.
-     *
-     * @param chargePolicyName the charge policy name
-     * @return the matching charge policy
-     * @throws NoSuchChargePolicyException if a matching charge policy could not be found
-     */
-    @Override
-    public ChargePolicy findByChargePolicyName(String chargePolicyName) throws NoSuchChargePolicyException
-    {
-        ChargePolicy chargePolicy = fetchByChargePolicyName(chargePolicyName);
-        if (chargePolicy == null)
-        {
-            StringBundler sb = new StringBundler(4);
-            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-            sb.append("chargePolicyName=");
-            sb.append(chargePolicyName);
-            sb.append("}");
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(sb.toString());
-            }
-            throw new NoSuchChargePolicyException(sb.toString());
-        }
-        return chargePolicy;
-    }
-
-
-    /**
-     * Returns the charge policy where chargePolicyName = &#63; or returns
-     * <code>null</code> if it could not be found. Uses the finder cache.
-     *
-     * @param chargePolicyName the charge policy name
-     * @return the matching charge policy, or <code>null</code> if a matching charge
-     *         policy could not be found
-     */
-    @Override
-    public ChargePolicy fetchByChargePolicyName(String chargePolicyName)
-    {
-        return fetchByChargePolicyName(chargePolicyName, true);
-    }
-
-
-    /**
-     * Returns the charge policy where chargePolicyName = &#63; or returns
-     * <code>null</code> if it could not be found, optionally using the finder cache.
-     *
-     * @param chargePolicyName the charge policy name
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching charge policy, or <code>null</code> if a matching charge
-     *         policy could not be found
-     */
-    @Override
-    public ChargePolicy fetchByChargePolicyName(String chargePolicyName, boolean useFinderCache)
-    {
-        chargePolicyName = Objects.toString(chargePolicyName, "");
-        Object[] finderArgs = null;
-        if (useFinderCache)
-        {
-            finderArgs = new Object[]{chargePolicyName};
-        }
-        Object result = null;
-        if (useFinderCache)
-        {
-            result = finderCache.getResult(_finderPathFetchByChargePolicyName, finderArgs);
-        }
-        if (result instanceof ChargePolicy)
-        {
-            ChargePolicy chargePolicy = (ChargePolicy) result;
-            if (!Objects.equals(chargePolicyName, chargePolicy.getChargePolicyName()))
-            {
-                result = null;
-            }
-        }
-        if (result == null)
-        {
-            StringBundler sb = new StringBundler(3);
-            sb.append(_SQL_SELECT_CHARGEPOLICY_WHERE);
-            boolean bindChargePolicyName = false;
-            if (chargePolicyName.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_3);
-            }
-            else
-            {
-                bindChargePolicyName = true;
-                sb.append(_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_2);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindChargePolicyName)
-                {
-                    queryPos.add(chargePolicyName);
-                }
-                List<ChargePolicy> list = query.list();
-                if (list.isEmpty())
-                {
-                    if (useFinderCache)
-                    {
-                        finderCache.putResult(_finderPathFetchByChargePolicyName, finderArgs, list);
-                    }
-                }
-                else
-                {
-                    if (list.size() > 1)
-                    {
-                        Collections.sort(list, Collections.reverseOrder());
-                        if (_log.isWarnEnabled())
-                        {
-                            if (!useFinderCache)
-                            {
-                                finderArgs = new Object[]{chargePolicyName};
-                            }
-                            _log.warn("ChargePolicyPersistenceImpl.fetchByChargePolicyName(String, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-                        }
-                    }
-                    ChargePolicy chargePolicy = list.get(0);
-                    result = chargePolicy;
-                    cacheResult(chargePolicy);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        if (result instanceof List<?>)
-        {
-            return null;
-        }
-        else
-        {
-            return (ChargePolicy) result;
-        }
-    }
-
-
-    /**
-     * Removes the charge policy where chargePolicyName = &#63; from the database.
-     *
-     * @param chargePolicyName the charge policy name
-     * @return the charge policy that was removed
-     */
-    @Override
-    public ChargePolicy removeByChargePolicyName(String chargePolicyName) throws NoSuchChargePolicyException
-    {
-        ChargePolicy chargePolicy = findByChargePolicyName(chargePolicyName);
-        return remove(chargePolicy);
-    }
-
-
-    /**
-     * Returns the number of charge policies where chargePolicyName = &#63;.
-     *
-     * @param chargePolicyName the charge policy name
-     * @return the number of matching charge policies
-     */
-    @Override
-    public int countByChargePolicyName(String chargePolicyName)
-    {
-        chargePolicyName = Objects.toString(chargePolicyName, "");
-        FinderPath finderPath = _finderPathCountByChargePolicyName;
-        Object[] finderArgs = new Object[]{chargePolicyName};
-        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(2);
-            sb.append(_SQL_COUNT_CHARGEPOLICY_WHERE);
-            boolean bindChargePolicyName = false;
-            if (chargePolicyName.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_3);
-            }
-            else
-            {
-                bindChargePolicyName = true;
-                sb.append(_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_2);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindChargePolicyName)
-                {
-                    queryPos.add(chargePolicyName);
-                }
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_2 = "chargePolicy.chargePolicyName = ?";
-    private static final String _FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_3 = "(chargePolicy.chargePolicyName IS NULL OR chargePolicy.chargePolicyName = '')";
-
-
-    public ChargePolicyPersistenceImpl()
-    {
-        setModelClass(ChargePolicy.class);
-        setModelImplClass(ChargePolicyImpl.class);
-        setModelPKClass(long.class);
-        setTable(ChargePolicyTable.INSTANCE);
-    }
-
-
-    /**
-     * Caches the charge policy in the entity cache if it is enabled.
-     *
-     * @param chargePolicy the charge policy
-     */
-    @Override
-    public void cacheResult(ChargePolicy chargePolicy)
-    {
-        entityCache.putResult(ChargePolicyImpl.class, chargePolicy.getPrimaryKey(), chargePolicy);
-        finderCache.putResult(_finderPathFetchByChargePolicyName, new Object[]{chargePolicy.getChargePolicyName()}, chargePolicy);
-    }
-
-
-    /**
-     * Caches the charge policies in the entity cache if it is enabled.
-     *
-     * @param chargePolicies the charge policies
-     */
-    @Override
-    public void cacheResult(List<ChargePolicy> chargePolicies)
-    {
-        for (ChargePolicy chargePolicy : chargePolicies)
-        {
-            if (entityCache.getResult(ChargePolicyImpl.class, chargePolicy.getPrimaryKey()) == null)
-            {
-                cacheResult(chargePolicy);
-            }
-        }
-    }
-
-
-    /**
-     * Clears the cache for all charge policies.
-     *
-     * <p>
-     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
-     * method.
-     * </p>
-     */
-    @Override
-    public void clearCache()
-    {
-        entityCache.clearCache(ChargePolicyImpl.class);
-        finderCache.clearCache(ChargePolicyImpl.class);
-    }
-
-
-    /**
-     * Clears the cache for the charge policy.
-     *
-     * <p>
-     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
-     * method.
-     * </p>
-     */
-    @Override
-    public void clearCache(ChargePolicy chargePolicy)
-    {
-        entityCache.removeResult(ChargePolicyImpl.class, chargePolicy);
-    }
-
-
-    @Override
-    public void clearCache(List<ChargePolicy> chargePolicies)
-    {
-        for (ChargePolicy chargePolicy : chargePolicies)
-        {
-            entityCache.removeResult(ChargePolicyImpl.class, chargePolicy);
-        }
-    }
-
-
-    @Override
-    public void clearCache(Set<Serializable> primaryKeys)
-    {
-        finderCache.clearCache(ChargePolicyImpl.class);
-        for (Serializable primaryKey : primaryKeys)
-        {
-            entityCache.removeResult(ChargePolicyImpl.class, primaryKey);
-        }
-    }
-
-
-    protected void cacheUniqueFindersCache(ChargePolicyModelImpl chargePolicyModelImpl)
-    {
-        Object[] args = new Object[]{chargePolicyModelImpl.getChargePolicyName()};
-        finderCache.putResult(_finderPathCountByChargePolicyName, args, Long.valueOf(1));
-        finderCache.putResult(_finderPathFetchByChargePolicyName, args, chargePolicyModelImpl);
-    }
-
-
-    /**
-     * Creates a new charge policy with the primary key. Does not add the charge policy to
-     * the database.
-     *
-     * @param chargePolicyIndex the primary key for the new charge policy
-     * @return the new charge policy
-     */
-    @Override
-    public ChargePolicy create(long chargePolicyIndex)
-    {
-        ChargePolicy chargePolicy = new ChargePolicyImpl();
-        chargePolicy.setNew(true);
-        chargePolicy.setPrimaryKey(chargePolicyIndex);
-        return chargePolicy;
-    }
-
-
-    /**
-     * Removes the charge policy with the primary key from the database. Also notifies the
-     * appropriate model listeners.
-     *
-     * @param chargePolicyIndex the primary key of the charge policy
-     * @return the charge policy that was removed
-     * @throws NoSuchChargePolicyException if a charge policy with the primary key could
-     *             not be found
-     */
-    @Override
-    public ChargePolicy remove(long chargePolicyIndex) throws NoSuchChargePolicyException
-    {
-        return remove((Serializable) chargePolicyIndex);
-    }
-
-
-    /**
-     * Removes the charge policy with the primary key from the database. Also notifies the
-     * appropriate model listeners.
-     *
-     * @param primaryKey the primary key of the charge policy
-     * @return the charge policy that was removed
-     * @throws NoSuchChargePolicyException if a charge policy with the primary key could
-     *             not be found
-     */
-    @Override
-    public ChargePolicy remove(Serializable primaryKey) throws NoSuchChargePolicyException
-    {
-        Session session = null;
-        try
-        {
-            session = openSession();
-            ChargePolicy chargePolicy = (ChargePolicy) session.get(ChargePolicyImpl.class, primaryKey);
-            if (chargePolicy == null)
-            {
-                if (_log.isDebugEnabled())
-                {
-                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-                }
-                throw new NoSuchChargePolicyException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-            }
-            return remove(chargePolicy);
-        }
-        catch (NoSuchChargePolicyException noSuchEntityException)
-        {
-            throw noSuchEntityException;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    @Override
-    protected ChargePolicy removeImpl(ChargePolicy chargePolicy)
-    {
-        Session session = null;
-        try
-        {
-            session = openSession();
-            if (!session.contains(chargePolicy))
-            {
-                chargePolicy = (ChargePolicy) session.get(ChargePolicyImpl.class, chargePolicy.getPrimaryKeyObj());
-            }
-            if (chargePolicy != null)
-            {
-                session.delete(chargePolicy);
-            }
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-        if (chargePolicy != null)
-        {
-            clearCache(chargePolicy);
-        }
-        return chargePolicy;
-    }
-
-
-    @Override
-    public ChargePolicy updateImpl(ChargePolicy chargePolicy)
-    {
-        boolean isNew = chargePolicy.isNew();
-        if (!(chargePolicy instanceof ChargePolicyModelImpl))
-        {
-            InvocationHandler invocationHandler = null;
-            if (ProxyUtil.isProxyClass(chargePolicy.getClass()))
-            {
-                invocationHandler = ProxyUtil.getInvocationHandler(chargePolicy);
-                throw new IllegalArgumentException("Implement ModelWrapper in chargePolicy proxy " + invocationHandler.getClass());
-            }
-            throw new IllegalArgumentException("Implement ModelWrapper in custom ChargePolicy implementation " + chargePolicy.getClass());
-        }
-        ChargePolicyModelImpl chargePolicyModelImpl = (ChargePolicyModelImpl) chargePolicy;
-        Session session = null;
-        try
-        {
-            session = openSession();
-            if (isNew)
-            {
-                session.save(chargePolicy);
-            }
-            else
-            {
-                chargePolicy = (ChargePolicy) session.merge(chargePolicy);
-            }
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-        entityCache.putResult(ChargePolicyImpl.class, chargePolicyModelImpl, false, true);
-        cacheUniqueFindersCache(chargePolicyModelImpl);
-        if (isNew)
-        {
-            chargePolicy.setNew(false);
-        }
-        chargePolicy.resetOriginalValues();
-        return chargePolicy;
-    }
-
-
-    /**
-     * Returns the charge policy with the primary key or throws a
-     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
-     * not be found.
-     *
-     * @param primaryKey the primary key of the charge policy
-     * @return the charge policy
-     * @throws NoSuchChargePolicyException if a charge policy with the primary key could
-     *             not be found
-     */
-    @Override
-    public ChargePolicy findByPrimaryKey(Serializable primaryKey) throws NoSuchChargePolicyException
-    {
-        ChargePolicy chargePolicy = fetchByPrimaryKey(primaryKey);
-        if (chargePolicy == null)
-        {
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-            }
-            throw new NoSuchChargePolicyException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-        }
-        return chargePolicy;
-    }
-
-
-    /**
-     * Returns the charge policy with the primary key or throws a
-     * <code>NoSuchChargePolicyException</code> if it could not be found.
-     *
-     * @param chargePolicyIndex the primary key of the charge policy
-     * @return the charge policy
-     * @throws NoSuchChargePolicyException if a charge policy with the primary key could
-     *             not be found
-     */
-    @Override
-    public ChargePolicy findByPrimaryKey(long chargePolicyIndex) throws NoSuchChargePolicyException
-    {
-        return findByPrimaryKey((Serializable) chargePolicyIndex);
-    }
-
-
-    /**
-     * Returns the charge policy with the primary key or returns <code>null</code> if it
-     * could not be found.
-     *
-     * @param chargePolicyIndex the primary key of the charge policy
-     * @return the charge policy, or <code>null</code> if a charge policy with the primary
-     *         key could not be found
-     */
-    @Override
-    public ChargePolicy fetchByPrimaryKey(long chargePolicyIndex)
-    {
-        return fetchByPrimaryKey((Serializable) chargePolicyIndex);
-    }
-
-
-    /**
-     * Returns all the charge policies.
-     *
-     * @return the charge policies
-     */
-    @Override
-    public List<ChargePolicy> findAll()
-    {
-        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-    }
-
-
-    /**
-     * Returns a range of all the charge policies.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ChargePolicyModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of charge policies
-     * @param end the upper bound of the range of charge policies (not inclusive)
-     * @return the range of charge policies
-     */
-    @Override
-    public List<ChargePolicy> findAll(int start, int end)
-    {
-        return findAll(start, end, null);
-    }
-
-
-    /**
-     * Returns an ordered range of all the charge policies.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ChargePolicyModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of charge policies
-     * @param end the upper bound of the range of charge policies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of charge policies
-     */
-    @Override
-    public List<ChargePolicy> findAll(int start, int end, OrderByComparator<ChargePolicy> orderByComparator)
-    {
-        return findAll(start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the charge policies.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ChargePolicyModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of charge policies
-     * @param end the upper bound of the range of charge policies (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of charge policies
-     */
-    @Override
-    public List<ChargePolicy> findAll(int start, int end, OrderByComparator<ChargePolicy> orderByComparator, boolean useFinderCache)
-    {
-        FinderPath finderPath = null;
-        Object[] finderArgs = null;
-        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
-        {
-            if (useFinderCache)
-            {
-                finderPath = _finderPathWithoutPaginationFindAll;
-                finderArgs = FINDER_ARGS_EMPTY;
-            }
-        }
-        else if (useFinderCache)
-        {
-            finderPath = _finderPathWithPaginationFindAll;
-            finderArgs = new Object[]{start, end, orderByComparator};
-        }
-        List<ChargePolicy> list = null;
-        if (useFinderCache)
-        {
-            list = (List<ChargePolicy>) finderCache.getResult(finderPath, finderArgs);
-        }
-        if (list == null)
-        {
-            StringBundler sb = null;
-            String sql = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
-                sb.append(_SQL_SELECT_CHARGEPOLICY);
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-                sql = sb.toString();
-            }
-            else
-            {
-                sql = _SQL_SELECT_CHARGEPOLICY;
-                sql = sql.concat(ChargePolicyModelImpl.ORDER_BY_JPQL);
-            }
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                list = (List<ChargePolicy>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
-                {
-                    finderCache.putResult(finderPath, finderArgs, list);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return list;
-    }
-
-
-    /**
-     * Removes all the charge policies from the database.
-     *
-     */
-    @Override
-    public void removeAll()
-    {
-        for (ChargePolicy chargePolicy : findAll())
-        {
-            remove(chargePolicy);
-        }
-    }
-
-
-    /**
-     * Returns the number of charge policies.
-     *
-     * @return the number of charge policies
-     */
-    @Override
-    public int countAll()
-    {
-        Long count = (Long) finderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
-        if (count == null)
-        {
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(_SQL_COUNT_CHARGEPOLICY);
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-
-    @Override
-    protected EntityCache getEntityCache()
-    {
-        return entityCache;
-    }
-
-
-    @Override
-    protected String getPKDBName()
-    {
-        return "chargePolicyIndex";
-    }
-
-
-    @Override
-    protected String getSelectSQL()
-    {
-        return _SQL_SELECT_CHARGEPOLICY;
-    }
-
-
-    @Override
-    protected Map<String, Integer> getTableColumnsMap()
-    {
-        return ChargePolicyModelImpl.TABLE_COLUMNS_MAP;
-    }
-
-
-    /**
-     * Initializes the charge policy persistence.
-     */
-    @Activate
-    public void activate(BundleContext bundleContext)
-    {
-        _bundleContext = bundleContext;
-        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new ChargePolicyModelArgumentsResolver(),
-                new HashMapDictionary<>());
-        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
-        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
-                true);
-        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchByChargePolicyName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByChargePolicyName", new String[]{String.class.getName()},
-                new String[]{"chargePolicyName"}, true);
-        _finderPathCountByChargePolicyName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByChargePolicyName",
-                new String[]{String.class.getName()}, new String[]{"chargePolicyName"}, false);
-    }
-
-
-    @Deactivate
-    public void deactivate()
-    {
-        entityCache.removeCache(ChargePolicyImpl.class.getName());
-        _argumentsResolverServiceRegistration.unregister();
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
-    public void setConfiguration(Configuration configuration)
-    {
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
-    public void setDataSource(DataSource dataSource)
-    {
-        super.setDataSource(dataSource);
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
-    public void setSessionFactory(SessionFactory sessionFactory)
-    {
-        super.setSessionFactory(sessionFactory);
-    }
-
-    private BundleContext _bundleContext;
-    @Reference
-    protected EntityCache entityCache;
-    @Reference
-    protected FinderCache finderCache;
-    private static final String _SQL_SELECT_CHARGEPOLICY = "SELECT chargePolicy FROM ChargePolicy chargePolicy";
-    private static final String _SQL_SELECT_CHARGEPOLICY_WHERE = "SELECT chargePolicy FROM ChargePolicy chargePolicy WHERE ";
-    private static final String _SQL_COUNT_CHARGEPOLICY = "SELECT COUNT(chargePolicy) FROM ChargePolicy chargePolicy";
-    private static final String _SQL_COUNT_CHARGEPOLICY_WHERE = "SELECT COUNT(chargePolicy) FROM ChargePolicy chargePolicy WHERE ";
-    private static final String _ORDER_BY_ENTITY_ALIAS = "chargePolicy.";
-    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No ChargePolicy exists with the primary key ";
-    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No ChargePolicy exists with the key {";
-    private static final Log _log = LogFactoryUtil.getLog(ChargePolicyPersistenceImpl.class);
-
-
-    @Override
-    protected FinderCache getFinderCache()
-    {
-        return finderCache;
-    }
-
-    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
-
-    private static class ChargePolicyModelArgumentsResolver implements ArgumentsResolver
-    {
-
-        @Override
-        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
-        {
-            String[] columnNames = finderPath.getColumnNames();
-            if ((columnNames == null) || (columnNames.length == 0))
-            {
-                if (baseModel.isNew())
-                {
-                    return FINDER_ARGS_EMPTY;
-                }
-                return null;
-            }
-            ChargePolicyModelImpl chargePolicyModelImpl = (ChargePolicyModelImpl) baseModel;
-            long columnBitmask = chargePolicyModelImpl.getColumnBitmask();
-            if (!checkColumn || (columnBitmask == 0))
-            {
-                return _getValue(chargePolicyModelImpl, columnNames, original);
-            }
-            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
-            if (finderPathColumnBitmask == null)
-            {
-                finderPathColumnBitmask = 0L;
-                for (String columnName : columnNames)
-                {
-                    finderPathColumnBitmask |= chargePolicyModelImpl.getColumnBitmask(columnName);
-                }
-                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
-            }
-            if ((columnBitmask & finderPathColumnBitmask) != 0)
-            {
-                return _getValue(chargePolicyModelImpl, columnNames, original);
-            }
-            return null;
-        }
-
-
-        @Override
-        public String getClassName()
-        {
-            return ChargePolicyImpl.class.getName();
-        }
-
-
-        @Override
-        public String getTableName()
-        {
-            return ChargePolicyTable.INSTANCE.getTableName();
-        }
-
-
-        private Object[] _getValue(ChargePolicyModelImpl chargePolicyModelImpl, String[] columnNames, boolean original)
-        {
-            Object[] arguments = new Object[columnNames.length];
-            for (int i = 0; i < arguments.length; i++)
-            {
-                String columnName = columnNames[i];
-                if (original)
-                {
-                    arguments[i] = chargePolicyModelImpl.getColumnOriginalValue(columnName);
-                }
-                else
-                {
-                    arguments[i] = chargePolicyModelImpl.getColumnValue(columnName);
-                }
-            }
-            return arguments;
-        }
-
-        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
-    }
+public class ChargePolicyPersistenceImpl
+	extends BasePersistenceImpl<ChargePolicy>
+	implements ChargePolicyPersistence {
+
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify or reference this class directly. Always use <code>ChargePolicyUtil</code> to access the charge policy persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+	 */
+	public static final String FINDER_CLASS_NAME_ENTITY =
+		ChargePolicyImpl.class.getName();
+
+	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List1";
+
+	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List2";
+
+	private FinderPath _finderPathWithPaginationFindAll;
+	private FinderPath _finderPathWithoutPaginationFindAll;
+	private FinderPath _finderPathCountAll;
+	private FinderPath _finderPathFetchByChargePolicyName;
+	private FinderPath _finderPathCountByChargePolicyName;
+
+	/**
+	 * Returns the charge policy where chargePolicyName = &#63; or throws a <code>NoSuchChargePolicyException</code> if it could not be found.
+	 *
+	 * @param chargePolicyName the charge policy name
+	 * @return the matching charge policy
+	 * @throws NoSuchChargePolicyException if a matching charge policy could not be found
+	 */
+	@Override
+	public ChargePolicy findByChargePolicyName(String chargePolicyName)
+		throws NoSuchChargePolicyException {
+
+		ChargePolicy chargePolicy = fetchByChargePolicyName(chargePolicyName);
+
+		if (chargePolicy == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("chargePolicyName=");
+			sb.append(chargePolicyName);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchChargePolicyException(sb.toString());
+		}
+
+		return chargePolicy;
+	}
+
+	/**
+	 * Returns the charge policy where chargePolicyName = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param chargePolicyName the charge policy name
+	 * @return the matching charge policy, or <code>null</code> if a matching charge policy could not be found
+	 */
+	@Override
+	public ChargePolicy fetchByChargePolicyName(String chargePolicyName) {
+		return fetchByChargePolicyName(chargePolicyName, true);
+	}
+
+	/**
+	 * Returns the charge policy where chargePolicyName = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param chargePolicyName the charge policy name
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching charge policy, or <code>null</code> if a matching charge policy could not be found
+	 */
+	@Override
+	public ChargePolicy fetchByChargePolicyName(
+		String chargePolicyName, boolean useFinderCache) {
+
+		chargePolicyName = Objects.toString(chargePolicyName, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {chargePolicyName};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchByChargePolicyName, finderArgs);
+		}
+
+		if (result instanceof ChargePolicy) {
+			ChargePolicy chargePolicy = (ChargePolicy)result;
+
+			if (!Objects.equals(
+					chargePolicyName, chargePolicy.getChargePolicyName())) {
+
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_CHARGEPOLICY_WHERE);
+
+			boolean bindChargePolicyName = false;
+
+			if (chargePolicyName.isEmpty()) {
+				sb.append(_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_3);
+			}
+			else {
+				bindChargePolicyName = true;
+
+				sb.append(_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindChargePolicyName) {
+					queryPos.add(chargePolicyName);
+				}
+
+				List<ChargePolicy> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchByChargePolicyName, finderArgs,
+							list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {chargePolicyName};
+							}
+
+							_log.warn(
+								"ChargePolicyPersistenceImpl.fetchByChargePolicyName(String, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					ChargePolicy chargePolicy = list.get(0);
+
+					result = chargePolicy;
+
+					cacheResult(chargePolicy);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (ChargePolicy)result;
+		}
+	}
+
+	/**
+	 * Removes the charge policy where chargePolicyName = &#63; from the database.
+	 *
+	 * @param chargePolicyName the charge policy name
+	 * @return the charge policy that was removed
+	 */
+	@Override
+	public ChargePolicy removeByChargePolicyName(String chargePolicyName)
+		throws NoSuchChargePolicyException {
+
+		ChargePolicy chargePolicy = findByChargePolicyName(chargePolicyName);
+
+		return remove(chargePolicy);
+	}
+
+	/**
+	 * Returns the number of charge policies where chargePolicyName = &#63;.
+	 *
+	 * @param chargePolicyName the charge policy name
+	 * @return the number of matching charge policies
+	 */
+	@Override
+	public int countByChargePolicyName(String chargePolicyName) {
+		chargePolicyName = Objects.toString(chargePolicyName, "");
+
+		FinderPath finderPath = _finderPathCountByChargePolicyName;
+
+		Object[] finderArgs = new Object[] {chargePolicyName};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_CHARGEPOLICY_WHERE);
+
+			boolean bindChargePolicyName = false;
+
+			if (chargePolicyName.isEmpty()) {
+				sb.append(_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_3);
+			}
+			else {
+				bindChargePolicyName = true;
+
+				sb.append(_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindChargePolicyName) {
+					queryPos.add(chargePolicyName);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_2 =
+			"chargePolicy.chargePolicyName = ?";
+
+	private static final String
+		_FINDER_COLUMN_CHARGEPOLICYNAME_CHARGEPOLICYNAME_3 =
+			"(chargePolicy.chargePolicyName IS NULL OR chargePolicy.chargePolicyName = '')";
+
+	public ChargePolicyPersistenceImpl() {
+		setModelClass(ChargePolicy.class);
+
+		setModelImplClass(ChargePolicyImpl.class);
+		setModelPKClass(long.class);
+
+		setTable(ChargePolicyTable.INSTANCE);
+	}
+
+	/**
+	 * Caches the charge policy in the entity cache if it is enabled.
+	 *
+	 * @param chargePolicy the charge policy
+	 */
+	@Override
+	public void cacheResult(ChargePolicy chargePolicy) {
+		entityCache.putResult(
+			ChargePolicyImpl.class, chargePolicy.getPrimaryKey(), chargePolicy);
+
+		finderCache.putResult(
+			_finderPathFetchByChargePolicyName,
+			new Object[] {chargePolicy.getChargePolicyName()}, chargePolicy);
+	}
+
+	/**
+	 * Caches the charge policies in the entity cache if it is enabled.
+	 *
+	 * @param chargePolicies the charge policies
+	 */
+	@Override
+	public void cacheResult(List<ChargePolicy> chargePolicies) {
+		for (ChargePolicy chargePolicy : chargePolicies) {
+			if (entityCache.getResult(
+					ChargePolicyImpl.class, chargePolicy.getPrimaryKey()) ==
+						null) {
+
+				cacheResult(chargePolicy);
+			}
+		}
+	}
+
+	/**
+	 * Clears the cache for all charge policies.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache() {
+		entityCache.clearCache(ChargePolicyImpl.class);
+
+		finderCache.clearCache(ChargePolicyImpl.class);
+	}
+
+	/**
+	 * Clears the cache for the charge policy.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache(ChargePolicy chargePolicy) {
+		entityCache.removeResult(ChargePolicyImpl.class, chargePolicy);
+	}
+
+	@Override
+	public void clearCache(List<ChargePolicy> chargePolicies) {
+		for (ChargePolicy chargePolicy : chargePolicies) {
+			entityCache.removeResult(ChargePolicyImpl.class, chargePolicy);
+		}
+	}
+
+	@Override
+	public void clearCache(Set<Serializable> primaryKeys) {
+		finderCache.clearCache(ChargePolicyImpl.class);
+
+		for (Serializable primaryKey : primaryKeys) {
+			entityCache.removeResult(ChargePolicyImpl.class, primaryKey);
+		}
+	}
+
+	protected void cacheUniqueFindersCache(
+		ChargePolicyModelImpl chargePolicyModelImpl) {
+
+		Object[] args = new Object[] {
+			chargePolicyModelImpl.getChargePolicyName()
+		};
+
+		finderCache.putResult(
+			_finderPathCountByChargePolicyName, args, Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchByChargePolicyName, args, chargePolicyModelImpl);
+	}
+
+	/**
+	 * Creates a new charge policy with the primary key. Does not add the charge policy to the database.
+	 *
+	 * @param chargePolicyIndex the primary key for the new charge policy
+	 * @return the new charge policy
+	 */
+	@Override
+	public ChargePolicy create(long chargePolicyIndex) {
+		ChargePolicy chargePolicy = new ChargePolicyImpl();
+
+		chargePolicy.setNew(true);
+		chargePolicy.setPrimaryKey(chargePolicyIndex);
+
+		return chargePolicy;
+	}
+
+	/**
+	 * Removes the charge policy with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param chargePolicyIndex the primary key of the charge policy
+	 * @return the charge policy that was removed
+	 * @throws NoSuchChargePolicyException if a charge policy with the primary key could not be found
+	 */
+	@Override
+	public ChargePolicy remove(long chargePolicyIndex)
+		throws NoSuchChargePolicyException {
+
+		return remove((Serializable)chargePolicyIndex);
+	}
+
+	/**
+	 * Removes the charge policy with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param primaryKey the primary key of the charge policy
+	 * @return the charge policy that was removed
+	 * @throws NoSuchChargePolicyException if a charge policy with the primary key could not be found
+	 */
+	@Override
+	public ChargePolicy remove(Serializable primaryKey)
+		throws NoSuchChargePolicyException {
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			ChargePolicy chargePolicy = (ChargePolicy)session.get(
+				ChargePolicyImpl.class, primaryKey);
+
+			if (chargePolicy == null) {
+				if (_log.isDebugEnabled()) {
+					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+				}
+
+				throw new NoSuchChargePolicyException(
+					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			return remove(chargePolicy);
+		}
+		catch (NoSuchChargePolicyException noSuchEntityException) {
+			throw noSuchEntityException;
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+	}
+
+	@Override
+	protected ChargePolicy removeImpl(ChargePolicy chargePolicy) {
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (!session.contains(chargePolicy)) {
+				chargePolicy = (ChargePolicy)session.get(
+					ChargePolicyImpl.class, chargePolicy.getPrimaryKeyObj());
+			}
+
+			if (chargePolicy != null) {
+				session.delete(chargePolicy);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		if (chargePolicy != null) {
+			clearCache(chargePolicy);
+		}
+
+		return chargePolicy;
+	}
+
+	@Override
+	public ChargePolicy updateImpl(ChargePolicy chargePolicy) {
+		boolean isNew = chargePolicy.isNew();
+
+		if (!(chargePolicy instanceof ChargePolicyModelImpl)) {
+			InvocationHandler invocationHandler = null;
+
+			if (ProxyUtil.isProxyClass(chargePolicy.getClass())) {
+				invocationHandler = ProxyUtil.getInvocationHandler(
+					chargePolicy);
+
+				throw new IllegalArgumentException(
+					"Implement ModelWrapper in chargePolicy proxy " +
+						invocationHandler.getClass());
+			}
+
+			throw new IllegalArgumentException(
+				"Implement ModelWrapper in custom ChargePolicy implementation " +
+					chargePolicy.getClass());
+		}
+
+		ChargePolicyModelImpl chargePolicyModelImpl =
+			(ChargePolicyModelImpl)chargePolicy;
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (isNew) {
+				session.save(chargePolicy);
+			}
+			else {
+				chargePolicy = (ChargePolicy)session.merge(chargePolicy);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		entityCache.putResult(
+			ChargePolicyImpl.class, chargePolicyModelImpl, false, true);
+
+		cacheUniqueFindersCache(chargePolicyModelImpl);
+
+		if (isNew) {
+			chargePolicy.setNew(false);
+		}
+
+		chargePolicy.resetOriginalValues();
+
+		return chargePolicy;
+	}
+
+	/**
+	 * Returns the charge policy with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
+	 *
+	 * @param primaryKey the primary key of the charge policy
+	 * @return the charge policy
+	 * @throws NoSuchChargePolicyException if a charge policy with the primary key could not be found
+	 */
+	@Override
+	public ChargePolicy findByPrimaryKey(Serializable primaryKey)
+		throws NoSuchChargePolicyException {
+
+		ChargePolicy chargePolicy = fetchByPrimaryKey(primaryKey);
+
+		if (chargePolicy == null) {
+			if (_log.isDebugEnabled()) {
+				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			throw new NoSuchChargePolicyException(
+				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+		}
+
+		return chargePolicy;
+	}
+
+	/**
+	 * Returns the charge policy with the primary key or throws a <code>NoSuchChargePolicyException</code> if it could not be found.
+	 *
+	 * @param chargePolicyIndex the primary key of the charge policy
+	 * @return the charge policy
+	 * @throws NoSuchChargePolicyException if a charge policy with the primary key could not be found
+	 */
+	@Override
+	public ChargePolicy findByPrimaryKey(long chargePolicyIndex)
+		throws NoSuchChargePolicyException {
+
+		return findByPrimaryKey((Serializable)chargePolicyIndex);
+	}
+
+	/**
+	 * Returns the charge policy with the primary key or returns <code>null</code> if it could not be found.
+	 *
+	 * @param chargePolicyIndex the primary key of the charge policy
+	 * @return the charge policy, or <code>null</code> if a charge policy with the primary key could not be found
+	 */
+	@Override
+	public ChargePolicy fetchByPrimaryKey(long chargePolicyIndex) {
+		return fetchByPrimaryKey((Serializable)chargePolicyIndex);
+	}
+
+	/**
+	 * Returns all the charge policies.
+	 *
+	 * @return the charge policies
+	 */
+	@Override
+	public List<ChargePolicy> findAll() {
+		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+	}
+
+	/**
+	 * Returns a range of all the charge policies.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ChargePolicyModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of charge policies
+	 * @param end the upper bound of the range of charge policies (not inclusive)
+	 * @return the range of charge policies
+	 */
+	@Override
+	public List<ChargePolicy> findAll(int start, int end) {
+		return findAll(start, end, null);
+	}
+
+	/**
+	 * Returns an ordered range of all the charge policies.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ChargePolicyModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of charge policies
+	 * @param end the upper bound of the range of charge policies (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of charge policies
+	 */
+	@Override
+	public List<ChargePolicy> findAll(
+		int start, int end, OrderByComparator<ChargePolicy> orderByComparator) {
+
+		return findAll(start, end, orderByComparator, true);
+	}
+
+	/**
+	 * Returns an ordered range of all the charge policies.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ChargePolicyModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of charge policies
+	 * @param end the upper bound of the range of charge policies (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of charge policies
+	 */
+	@Override
+	public List<ChargePolicy> findAll(
+		int start, int end, OrderByComparator<ChargePolicy> orderByComparator,
+		boolean useFinderCache) {
+
+		FinderPath finderPath = null;
+		Object[] finderArgs = null;
+
+		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
+			(orderByComparator == null)) {
+
+			if (useFinderCache) {
+				finderPath = _finderPathWithoutPaginationFindAll;
+				finderArgs = FINDER_ARGS_EMPTY;
+			}
+		}
+		else if (useFinderCache) {
+			finderPath = _finderPathWithPaginationFindAll;
+			finderArgs = new Object[] {start, end, orderByComparator};
+		}
+
+		List<ChargePolicy> list = null;
+
+		if (useFinderCache) {
+			list = (List<ChargePolicy>)finderCache.getResult(
+				finderPath, finderArgs);
+		}
+
+		if (list == null) {
+			StringBundler sb = null;
+			String sql = null;
+
+			if (orderByComparator != null) {
+				sb = new StringBundler(
+					2 + (orderByComparator.getOrderByFields().length * 2));
+
+				sb.append(_SQL_SELECT_CHARGEPOLICY);
+
+				appendOrderByComparator(
+					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+
+				sql = sb.toString();
+			}
+			else {
+				sql = _SQL_SELECT_CHARGEPOLICY;
+
+				sql = sql.concat(ChargePolicyModelImpl.ORDER_BY_JPQL);
+			}
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				list = (List<ChargePolicy>)QueryUtil.list(
+					query, getDialect(), start, end);
+
+				cacheResult(list);
+
+				if (useFinderCache) {
+					finderCache.putResult(finderPath, finderArgs, list);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return list;
+	}
+
+	/**
+	 * Removes all the charge policies from the database.
+	 *
+	 */
+	@Override
+	public void removeAll() {
+		for (ChargePolicy chargePolicy : findAll()) {
+			remove(chargePolicy);
+		}
+	}
+
+	/**
+	 * Returns the number of charge policies.
+	 *
+	 * @return the number of charge policies
+	 */
+	@Override
+	public int countAll() {
+		Long count = (Long)finderCache.getResult(
+			_finderPathCountAll, FINDER_ARGS_EMPTY);
+
+		if (count == null) {
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(_SQL_COUNT_CHARGEPOLICY);
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(
+					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	@Override
+	protected EntityCache getEntityCache() {
+		return entityCache;
+	}
+
+	@Override
+	protected String getPKDBName() {
+		return "chargePolicyIndex";
+	}
+
+	@Override
+	protected String getSelectSQL() {
+		return _SQL_SELECT_CHARGEPOLICY;
+	}
+
+	@Override
+	protected Map<String, Integer> getTableColumnsMap() {
+		return ChargePolicyModelImpl.TABLE_COLUMNS_MAP;
+	}
+
+	/**
+	 * Initializes the charge policy persistence.
+	 */
+	@Activate
+	public void activate(BundleContext bundleContext) {
+		_bundleContext = bundleContext;
+
+		_argumentsResolverServiceRegistration = _bundleContext.registerService(
+			ArgumentsResolver.class, new ChargePolicyModelArgumentsResolver(),
+			new HashMapDictionary<>());
+
+		_finderPathWithPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathWithoutPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathCountAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
+			new String[0], new String[0], false);
+
+		_finderPathFetchByChargePolicyName = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchByChargePolicyName",
+			new String[] {String.class.getName()},
+			new String[] {"chargePolicyName"}, true);
+
+		_finderPathCountByChargePolicyName = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countByChargePolicyName", new String[] {String.class.getName()},
+			new String[] {"chargePolicyName"}, false);
+	}
+
+	@Deactivate
+	public void deactivate() {
+		entityCache.removeCache(ChargePolicyImpl.class.getName());
+
+		_argumentsResolverServiceRegistration.unregister();
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
+		unbind = "-"
+	)
+	public void setConfiguration(Configuration configuration) {
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setDataSource(DataSource dataSource) {
+		super.setDataSource(dataSource);
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setSessionFactory(SessionFactory sessionFactory) {
+		super.setSessionFactory(sessionFactory);
+	}
+
+	private BundleContext _bundleContext;
+
+	@Reference
+	protected EntityCache entityCache;
+
+	@Reference
+	protected FinderCache finderCache;
+
+	private static final String _SQL_SELECT_CHARGEPOLICY =
+		"SELECT chargePolicy FROM ChargePolicy chargePolicy";
+
+	private static final String _SQL_SELECT_CHARGEPOLICY_WHERE =
+		"SELECT chargePolicy FROM ChargePolicy chargePolicy WHERE ";
+
+	private static final String _SQL_COUNT_CHARGEPOLICY =
+		"SELECT COUNT(chargePolicy) FROM ChargePolicy chargePolicy";
+
+	private static final String _SQL_COUNT_CHARGEPOLICY_WHERE =
+		"SELECT COUNT(chargePolicy) FROM ChargePolicy chargePolicy WHERE ";
+
+	private static final String _ORDER_BY_ENTITY_ALIAS = "chargePolicy.";
+
+	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
+		"No ChargePolicy exists with the primary key ";
+
+	private static final String _NO_SUCH_ENTITY_WITH_KEY =
+		"No ChargePolicy exists with the key {";
+
+	private static final Log _log = LogFactoryUtil.getLog(
+		ChargePolicyPersistenceImpl.class);
+
+	@Override
+	protected FinderCache getFinderCache() {
+		return finderCache;
+	}
+
+	private ServiceRegistration<ArgumentsResolver>
+		_argumentsResolverServiceRegistration;
+
+	private static class ChargePolicyModelArgumentsResolver
+		implements ArgumentsResolver {
+
+		@Override
+		public Object[] getArguments(
+			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
+			boolean original) {
+
+			String[] columnNames = finderPath.getColumnNames();
+
+			if ((columnNames == null) || (columnNames.length == 0)) {
+				if (baseModel.isNew()) {
+					return FINDER_ARGS_EMPTY;
+				}
+
+				return null;
+			}
+
+			ChargePolicyModelImpl chargePolicyModelImpl =
+				(ChargePolicyModelImpl)baseModel;
+
+			long columnBitmask = chargePolicyModelImpl.getColumnBitmask();
+
+			if (!checkColumn || (columnBitmask == 0)) {
+				return _getValue(chargePolicyModelImpl, columnNames, original);
+			}
+
+			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
+				finderPath);
+
+			if (finderPathColumnBitmask == null) {
+				finderPathColumnBitmask = 0L;
+
+				for (String columnName : columnNames) {
+					finderPathColumnBitmask |=
+						chargePolicyModelImpl.getColumnBitmask(columnName);
+				}
+
+				_finderPathColumnBitmasksCache.put(
+					finderPath, finderPathColumnBitmask);
+			}
+
+			if ((columnBitmask & finderPathColumnBitmask) != 0) {
+				return _getValue(chargePolicyModelImpl, columnNames, original);
+			}
+
+			return null;
+		}
+
+		@Override
+		public String getClassName() {
+			return ChargePolicyImpl.class.getName();
+		}
+
+		@Override
+		public String getTableName() {
+			return ChargePolicyTable.INSTANCE.getTableName();
+		}
+
+		private Object[] _getValue(
+			ChargePolicyModelImpl chargePolicyModelImpl, String[] columnNames,
+			boolean original) {
+
+			Object[] arguments = new Object[columnNames.length];
+
+			for (int i = 0; i < arguments.length; i++) {
+				String columnName = columnNames[i];
+
+				if (original) {
+					arguments[i] = chargePolicyModelImpl.getColumnOriginalValue(
+						columnName);
+				}
+				else {
+					arguments[i] = chargePolicyModelImpl.getColumnValue(
+						columnName);
+				}
+			}
+
+			return arguments;
+		}
+
+		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
+			new ConcurrentHashMap<>();
+
+	}
+
 }

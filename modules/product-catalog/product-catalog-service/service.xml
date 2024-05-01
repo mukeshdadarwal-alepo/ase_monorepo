@@ -352,6 +352,7 @@
 		<column name="setupFeeInstalmentPeriod" type="int" db-name="SetupFeeInstalmentPeriod" />
 		<column name="taxPolicyIndex" type="int" db-name="TaxPolicyIndex"/>
 		<column name="currency" type="String" db-name="currency"/>
+		<column name="updateAllowed" type="boolean" />
 		<column name="driveAccountValidity" type="boolean" db-name="driveAccountValidity"/>
 		<column name="autoTopUp" type="boolean" db-name="autoTopUp"/>
 		<column name="rewardPointsOnRenewal" type="long" db-name="rewardPointsOnRenewal"/>
@@ -660,7 +661,10 @@
 		</finder>
 		<finder return-type="FeesType" name="GLCode">
 			<finder-column name="glCode"/>
-		</finder>		
+		</finder>	
+		<finder return-type="Collection" name="FeeCategory">
+			<finder-column name="feeCategory"/>
+ 		</finder>	
 	</entity>
 	
 	<entity name="ServiceOptionsFees" table="serviceOptionsFees" local-service="true" cache-enabled="true">
@@ -678,6 +682,10 @@
 		<finder name="ServiceOptionAndFeeType" return-type="ServiceOptionsFees">
 			<finder-column name="serviceOptionIndex" />
 			<finder-column name="feeTypeIndex" />
+		</finder>
+		<finder name="ServiceOptionAndFeeCategory" return-type="Collection">
+			<finder-column name="serviceOptionIndex" />
+			<finder-column name="feeCategory" />
 		</finder>
 	</entity>
 	

@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.crm.pc.model.TagsAndTokens;
@@ -23,124 +26,120 @@ import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
-
 /**
  * The cache model class for representing TagsAndTokens in entity cache.
  *
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class TagsAndTokensCacheModel implements CacheModel<TagsAndTokens>, Externalizable
-{
+public class TagsAndTokensCacheModel
+	implements CacheModel<TagsAndTokens>, Externalizable {
 
-    @Override
-    public boolean equals(Object object)
-    {
-        if (this == object)
-        {
-            return true;
-        }
-        if (!(object instanceof TagsAndTokensCacheModel))
-        {
-            return false;
-        }
-        TagsAndTokensCacheModel tagsAndTokensCacheModel = (TagsAndTokensCacheModel) object;
-        if (tagsAndTokensPK.equals(tagsAndTokensCacheModel.tagsAndTokensPK))
-        {
-            return true;
-        }
-        return false;
-    }
+	@Override
+	public boolean equals(Object object) {
+		if (this == object) {
+			return true;
+		}
 
+		if (!(object instanceof TagsAndTokensCacheModel)) {
+			return false;
+		}
 
-    @Override
-    public int hashCode()
-    {
-        return HashUtil.hash(0, tagsAndTokensPK);
-    }
+		TagsAndTokensCacheModel tagsAndTokensCacheModel =
+			(TagsAndTokensCacheModel)object;
 
+		if (tagsAndTokensPK.equals(tagsAndTokensCacheModel.tagsAndTokensPK)) {
+			return true;
+		}
 
-    @Override
-    public String toString()
-    {
-        StringBundler sb = new StringBundler(9);
-        sb.append("{entity=");
-        sb.append(entity);
-        sb.append(", entityIndex=");
-        sb.append(entityIndex);
-        sb.append(", type=");
-        sb.append(type);
-        sb.append(", tagToken=");
-        sb.append(tagToken);
-        sb.append("}");
-        return sb.toString();
-    }
+		return false;
+	}
 
+	@Override
+	public int hashCode() {
+		return HashUtil.hash(0, tagsAndTokensPK);
+	}
 
-    @Override
-    public TagsAndTokens toEntityModel()
-    {
-        TagsAndTokensImpl tagsAndTokensImpl = new TagsAndTokensImpl();
-        if (entity == null)
-        {
-            tagsAndTokensImpl.setEntity("");
-        }
-        else
-        {
-            tagsAndTokensImpl.setEntity(entity);
-        }
-        tagsAndTokensImpl.setEntityIndex(entityIndex);
-        tagsAndTokensImpl.setType(type);
-        if (tagToken == null)
-        {
-            tagsAndTokensImpl.setTagToken("");
-        }
-        else
-        {
-            tagsAndTokensImpl.setTagToken(tagToken);
-        }
-        tagsAndTokensImpl.resetOriginalValues();
-        return tagsAndTokensImpl;
-    }
+	@Override
+	public String toString() {
+		StringBundler sb = new StringBundler(9);
 
+		sb.append("{entity=");
+		sb.append(entity);
+		sb.append(", entityIndex=");
+		sb.append(entityIndex);
+		sb.append(", type=");
+		sb.append(type);
+		sb.append(", tagToken=");
+		sb.append(tagToken);
+		sb.append("}");
 
-    @Override
-    public void readExternal(ObjectInput objectInput) throws IOException
-    {
-        entity = objectInput.readUTF();
-        entityIndex = objectInput.readLong();
-        type = objectInput.readInt();
-        tagToken = objectInput.readUTF();
-        tagsAndTokensPK = new TagsAndTokensPK(entity, entityIndex, tagToken);
-    }
+		return sb.toString();
+	}
 
+	@Override
+	public TagsAndTokens toEntityModel() {
+		TagsAndTokensImpl tagsAndTokensImpl = new TagsAndTokensImpl();
 
-    @Override
-    public void writeExternal(ObjectOutput objectOutput) throws IOException
-    {
-        if (entity == null)
-        {
-            objectOutput.writeUTF("");
-        }
-        else
-        {
-            objectOutput.writeUTF(entity);
-        }
-        objectOutput.writeLong(entityIndex);
-        objectOutput.writeInt(type);
-        if (tagToken == null)
-        {
-            objectOutput.writeUTF("");
-        }
-        else
-        {
-            objectOutput.writeUTF(tagToken);
-        }
-    }
+		if (entity == null) {
+			tagsAndTokensImpl.setEntity("");
+		}
+		else {
+			tagsAndTokensImpl.setEntity(entity);
+		}
 
-    public String entity;
-    public long entityIndex;
-    public int type;
-    public String tagToken;
-    public transient TagsAndTokensPK tagsAndTokensPK;
+		tagsAndTokensImpl.setEntityIndex(entityIndex);
+		tagsAndTokensImpl.setType(type);
+
+		if (tagToken == null) {
+			tagsAndTokensImpl.setTagToken("");
+		}
+		else {
+			tagsAndTokensImpl.setTagToken(tagToken);
+		}
+
+		tagsAndTokensImpl.resetOriginalValues();
+
+		return tagsAndTokensImpl;
+	}
+
+	@Override
+	public void readExternal(ObjectInput objectInput) throws IOException {
+		entity = objectInput.readUTF();
+
+		entityIndex = objectInput.readLong();
+
+		type = objectInput.readInt();
+		tagToken = objectInput.readUTF();
+
+		tagsAndTokensPK = new TagsAndTokensPK(entity, entityIndex, tagToken);
+	}
+
+	@Override
+	public void writeExternal(ObjectOutput objectOutput) throws IOException {
+		if (entity == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(entity);
+		}
+
+		objectOutput.writeLong(entityIndex);
+
+		objectOutput.writeInt(type);
+
+		if (tagToken == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(tagToken);
+		}
+	}
+
+	public String entity;
+	public long entityIndex;
+	public int type;
+	public String tagToken;
+	public transient TagsAndTokensPK tagsAndTokensPK;
+
 }

@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.PromotionalPolicy;
@@ -23,333 +26,286 @@ import java.io.Serializable;
 
 import java.util.List;
 
-
 /**
  * Provides the local service utility for PromotionalPolicy. This utility wraps
- * <code>com.alepo.se.crm.pc.service.impl.PromotionalPolicyLocalServiceImpl</code> and is
- * an access point for service operations in application layer code running on the local
- * server. Methods of this service will not have security checks based on the propagated
- * JAAS credentials because this service can only be accessed from within the same VM.
+ * <code>com.alepo.se.crm.pc.service.impl.PromotionalPolicyLocalServiceImpl</code> and
+ * is an access point for service operations in application layer code running
+ * on the local server. Methods of this service will not have security checks
+ * based on the propagated JAAS credentials because this service can only be
+ * accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see PromotionalPolicyLocalService
  * @generated
  */
-public class PromotionalPolicyLocalServiceUtil
-{
+public class PromotionalPolicyLocalServiceUtil {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never modify this class directly. Add custom service methods to
-     * <code>com.alepo.se.crm.pc.service.impl.PromotionalPolicyLocalServiceImpl</code> and
-     * rerun ServiceBuilder to regenerate this class.
-     */
-    /**
-     * Adds the promotional policy to the database. Also notifies the appropriate model
-     * listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect PromotionalPolicyLocalServiceImpl for
-     * overloaded versions of the method. If provided, use these entry points to the API,
-     * as the implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param promotionalPolicy the promotional policy
-     * @return the promotional policy that was added
-     */
-    public static PromotionalPolicy addPromotionalPolicy(PromotionalPolicy promotionalPolicy)
-    {
-        return getService().addPromotionalPolicy(promotionalPolicy);
-    }
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.pc.service.impl.PromotionalPolicyLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
+	 */
 
+	/**
+	 * Adds the promotional policy to the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect PromotionalPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param promotionalPolicy the promotional policy
+	 * @return the promotional policy that was added
+	 */
+	public static PromotionalPolicy addPromotionalPolicy(
+		PromotionalPolicy promotionalPolicy) {
 
-    /**
-     * @throws PortalException
-     */
-    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
-    {
-        return getService().createPersistedModel(primaryKeyObj);
-    }
+		return getService().addPromotionalPolicy(promotionalPolicy);
+	}
 
+	/**
+	 * @throws PortalException
+	 */
+	public static PersistedModel createPersistedModel(
+			Serializable primaryKeyObj)
+		throws PortalException {
 
-    /**
-     * Creates a new promotional policy with the primary key. Does not add the promotional
-     * policy to the database.
-     *
-     * @param promotionalPolicyIndex the primary key for the new promotional policy
-     * @return the new promotional policy
-     */
-    public static PromotionalPolicy createPromotionalPolicy(long promotionalPolicyIndex)
-    {
-        return getService().createPromotionalPolicy(promotionalPolicyIndex);
-    }
+		return getService().createPersistedModel(primaryKeyObj);
+	}
 
+	/**
+	 * Creates a new promotional policy with the primary key. Does not add the promotional policy to the database.
+	 *
+	 * @param promotionalPolicyIndex the primary key for the new promotional policy
+	 * @return the new promotional policy
+	 */
+	public static PromotionalPolicy createPromotionalPolicy(
+		long promotionalPolicyIndex) {
 
-    /**
-     * @throws PortalException
-     */
-    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
-    {
-        return getService().deletePersistedModel(persistedModel);
-    }
+		return getService().createPromotionalPolicy(promotionalPolicyIndex);
+	}
 
+	/**
+	 * @throws PortalException
+	 */
+	public static PersistedModel deletePersistedModel(
+			PersistedModel persistedModel)
+		throws PortalException {
 
-    /**
-     * Deletes the promotional policy with the primary key from the database. Also
-     * notifies the appropriate model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect PromotionalPolicyLocalServiceImpl for
-     * overloaded versions of the method. If provided, use these entry points to the API,
-     * as the implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param promotionalPolicyIndex the primary key of the promotional policy
-     * @return the promotional policy that was removed
-     * @throws PortalException if a promotional policy with the primary key could not be
-     *             found
-     */
-    public static PromotionalPolicy deletePromotionalPolicy(long promotionalPolicyIndex) throws PortalException
-    {
-        return getService().deletePromotionalPolicy(promotionalPolicyIndex);
-    }
+		return getService().deletePersistedModel(persistedModel);
+	}
 
+	/**
+	 * Deletes the promotional policy with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect PromotionalPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param promotionalPolicyIndex the primary key of the promotional policy
+	 * @return the promotional policy that was removed
+	 * @throws PortalException if a promotional policy with the primary key could not be found
+	 */
+	public static PromotionalPolicy deletePromotionalPolicy(
+			long promotionalPolicyIndex)
+		throws PortalException {
 
-    /**
-     * Deletes the promotional policy from the database. Also notifies the appropriate
-     * model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect PromotionalPolicyLocalServiceImpl for
-     * overloaded versions of the method. If provided, use these entry points to the API,
-     * as the implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param promotionalPolicy the promotional policy
-     * @return the promotional policy that was removed
-     */
-    public static PromotionalPolicy deletePromotionalPolicy(PromotionalPolicy promotionalPolicy)
-    {
-        return getService().deletePromotionalPolicy(promotionalPolicy);
-    }
+		return getService().deletePromotionalPolicy(promotionalPolicyIndex);
+	}
 
+	/**
+	 * Deletes the promotional policy from the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect PromotionalPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param promotionalPolicy the promotional policy
+	 * @return the promotional policy that was removed
+	 */
+	public static PromotionalPolicy deletePromotionalPolicy(
+		PromotionalPolicy promotionalPolicy) {
 
-    public static <T> T dslQuery(DSLQuery dslQuery)
-    {
-        return getService().dslQuery(dslQuery);
-    }
+		return getService().deletePromotionalPolicy(promotionalPolicy);
+	}
 
+	public static <T> T dslQuery(DSLQuery dslQuery) {
+		return getService().dslQuery(dslQuery);
+	}
 
-    public static DynamicQuery dynamicQuery()
-    {
-        return getService().dynamicQuery();
-    }
+	public static DynamicQuery dynamicQuery() {
+		return getService().dynamicQuery();
+	}
 
+	/**
+	 * Performs a dynamic query on the database and returns the matching rows.
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @return the matching rows
+	 */
+	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
+		return getService().dynamicQuery(dynamicQuery);
+	}
 
-    /**
-     * Performs a dynamic query on the database and returns the matching rows.
-     *
-     * @param dynamicQuery the dynamic query
-     * @return the matching rows
-     */
-    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
-    {
-        return getService().dynamicQuery(dynamicQuery);
-    }
+	/**
+	 * Performs a dynamic query on the database and returns a range of the matching rows.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.PromotionalPolicyModelImpl</code>.
+	 * </p>
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @param start the lower bound of the range of model instances
+	 * @param end the upper bound of the range of model instances (not inclusive)
+	 * @return the range of matching rows
+	 */
+	public static <T> List<T> dynamicQuery(
+		DynamicQuery dynamicQuery, int start, int end) {
 
+		return getService().dynamicQuery(dynamicQuery, start, end);
+	}
 
-    /**
-     * Performs a dynamic query on the database and returns a range of the matching rows.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
-     * full result set. If <code>orderByComparator</code> is specified, then the query
-     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
-     * then the query will include the default ORDER BY logic from
-     * <code>com.alepo.se.crm.pc.model.impl.PromotionalPolicyModelImpl</code>.
-     * </p>
-     *
-     * @param dynamicQuery the dynamic query
-     * @param start the lower bound of the range of model instances
-     * @param end the upper bound of the range of model instances (not inclusive)
-     * @return the range of matching rows
-     */
-    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
-    {
-        return getService().dynamicQuery(dynamicQuery, start, end);
-    }
+	/**
+	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.PromotionalPolicyModelImpl</code>.
+	 * </p>
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @param start the lower bound of the range of model instances
+	 * @param end the upper bound of the range of model instances (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching rows
+	 */
+	public static <T> List<T> dynamicQuery(
+		DynamicQuery dynamicQuery, int start, int end,
+		OrderByComparator<T> orderByComparator) {
 
+		return getService().dynamicQuery(
+			dynamicQuery, start, end, orderByComparator);
+	}
 
-    /**
-     * Performs a dynamic query on the database and returns an ordered range of the
-     * matching rows.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
-     * full result set. If <code>orderByComparator</code> is specified, then the query
-     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
-     * then the query will include the default ORDER BY logic from
-     * <code>com.alepo.se.crm.pc.model.impl.PromotionalPolicyModelImpl</code>.
-     * </p>
-     *
-     * @param dynamicQuery the dynamic query
-     * @param start the lower bound of the range of model instances
-     * @param end the upper bound of the range of model instances (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching rows
-     */
-    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
-    {
-        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
-    }
+	/**
+	 * Returns the number of rows matching the dynamic query.
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @return the number of rows matching the dynamic query
+	 */
+	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
+		return getService().dynamicQueryCount(dynamicQuery);
+	}
 
+	/**
+	 * Returns the number of rows matching the dynamic query.
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @param projection the projection to apply to the query
+	 * @return the number of rows matching the dynamic query
+	 */
+	public static long dynamicQueryCount(
+		DynamicQuery dynamicQuery,
+		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
-    /**
-     * Returns the number of rows matching the dynamic query.
-     *
-     * @param dynamicQuery the dynamic query
-     * @return the number of rows matching the dynamic query
-     */
-    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
-    {
-        return getService().dynamicQueryCount(dynamicQuery);
-    }
+		return getService().dynamicQueryCount(dynamicQuery, projection);
+	}
 
+	public static PromotionalPolicy fetchPromotionalPolicy(
+		long promotionalPolicyIndex) {
 
-    /**
-     * Returns the number of rows matching the dynamic query.
-     *
-     * @param dynamicQuery the dynamic query
-     * @param projection the projection to apply to the query
-     * @return the number of rows matching the dynamic query
-     */
-    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
-    {
-        return getService().dynamicQueryCount(dynamicQuery, projection);
-    }
+		return getService().fetchPromotionalPolicy(promotionalPolicyIndex);
+	}
 
+	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
+		getActionableDynamicQuery() {
 
-    public static PromotionalPolicy fetchPromotionalPolicy(long promotionalPolicyIndex)
-    {
-        return getService().fetchPromotionalPolicy(promotionalPolicyIndex);
-    }
+		return getService().getActionableDynamicQuery();
+	}
 
+	public static
+		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
+			getIndexableActionableDynamicQuery() {
 
-    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
-    {
-        return getService().getActionableDynamicQuery();
-    }
+		return getService().getIndexableActionableDynamicQuery();
+	}
 
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	public static String getOSGiServiceIdentifier() {
+		return getService().getOSGiServiceIdentifier();
+	}
 
-    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
-    {
-        return getService().getIndexableActionableDynamicQuery();
-    }
+	/**
+	 * @throws PortalException
+	 */
+	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
+		throws PortalException {
 
+		return getService().getPersistedModel(primaryKeyObj);
+	}
 
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    public static String getOSGiServiceIdentifier()
-    {
-        return getService().getOSGiServiceIdentifier();
-    }
+	/**
+	 * Returns a range of all the promotional policies.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.PromotionalPolicyModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of promotional policies
+	 * @param end the upper bound of the range of promotional policies (not inclusive)
+	 * @return the range of promotional policies
+	 */
+	public static List<PromotionalPolicy> getPromotionalPolicies(
+		int start, int end) {
 
+		return getService().getPromotionalPolicies(start, end);
+	}
 
-    /**
-     * @throws PortalException
-     */
-    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
-    {
-        return getService().getPersistedModel(primaryKeyObj);
-    }
+	/**
+	 * Returns the number of promotional policies.
+	 *
+	 * @return the number of promotional policies
+	 */
+	public static int getPromotionalPoliciesCount() {
+		return getService().getPromotionalPoliciesCount();
+	}
 
+	/**
+	 * Returns the promotional policy with the primary key.
+	 *
+	 * @param promotionalPolicyIndex the primary key of the promotional policy
+	 * @return the promotional policy
+	 * @throws PortalException if a promotional policy with the primary key could not be found
+	 */
+	public static PromotionalPolicy getPromotionalPolicy(
+			long promotionalPolicyIndex)
+		throws PortalException {
 
-    /**
-     * Returns a range of all the promotional policies.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
-     * full result set. If <code>orderByComparator</code> is specified, then the query
-     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
-     * then the query will include the default ORDER BY logic from
-     * <code>com.alepo.se.crm.pc.model.impl.PromotionalPolicyModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of promotional policies
-     * @param end the upper bound of the range of promotional policies (not inclusive)
-     * @return the range of promotional policies
-     */
-    public static List<PromotionalPolicy> getPromotionalPolicies(int start, int end)
-    {
-        return getService().getPromotionalPolicies(start, end);
-    }
+		return getService().getPromotionalPolicy(promotionalPolicyIndex);
+	}
 
+	/**
+	 * Updates the promotional policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect PromotionalPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param promotionalPolicy the promotional policy
+	 * @return the promotional policy that was updated
+	 */
+	public static PromotionalPolicy updatePromotionalPolicy(
+		PromotionalPolicy promotionalPolicy) {
 
-    /**
-     * Returns the number of promotional policies.
-     *
-     * @return the number of promotional policies
-     */
-    public static int getPromotionalPoliciesCount()
-    {
-        return getService().getPromotionalPoliciesCount();
-    }
+		return getService().updatePromotionalPolicy(promotionalPolicy);
+	}
 
+	public static PromotionalPolicyLocalService getService() {
+		return _service;
+	}
 
-    /**
-     * Returns the promotional policy with the primary key.
-     *
-     * @param promotionalPolicyIndex the primary key of the promotional policy
-     * @return the promotional policy
-     * @throws PortalException if a promotional policy with the primary key could not be
-     *             found
-     */
-    public static PromotionalPolicy getPromotionalPolicy(long promotionalPolicyIndex) throws PortalException
-    {
-        return getService().getPromotionalPolicy(promotionalPolicyIndex);
-    }
+	private static volatile PromotionalPolicyLocalService _service;
 
-
-    /**
-     * Updates the promotional policy in the database or adds it if it does not yet exist.
-     * Also notifies the appropriate model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect PromotionalPolicyLocalServiceImpl for
-     * overloaded versions of the method. If provided, use these entry points to the API,
-     * as the implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param promotionalPolicy the promotional policy
-     * @return the promotional policy that was updated
-     */
-    public static PromotionalPolicy updatePromotionalPolicy(PromotionalPolicy promotionalPolicy)
-    {
-        return getService().updatePromotionalPolicy(promotionalPolicy);
-    }
-
-
-    public static PromotionalPolicyLocalService getService()
-    {
-        return _service;
-    }
-
-    private static volatile PromotionalPolicyLocalService _service;
 }

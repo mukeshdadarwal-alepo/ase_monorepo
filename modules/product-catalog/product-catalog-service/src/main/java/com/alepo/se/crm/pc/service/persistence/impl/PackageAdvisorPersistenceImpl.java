@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.service.persistence.impl;
 
 import com.alepo.se.crm.pc.exception.NoSuchPackageAdvisorException;
@@ -55,7 +58,6 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
-
 /**
  * The persistence implementation for the package advisor service.
  *
@@ -67,689 +69,689 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {PackageAdvisorPersistence.class, BasePersistence.class})
-public class PackageAdvisorPersistenceImpl extends BasePersistenceImpl<PackageAdvisor> implements PackageAdvisorPersistence
-{
-
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never modify or reference this class directly. Always use
-     * <code>PackageAdvisorUtil</code> to access the package advisor persistence. Modify
-     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-     */
-    public static final String FINDER_CLASS_NAME_ENTITY = PackageAdvisorImpl.class.getName();
-    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
-    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
-    private FinderPath _finderPathWithPaginationFindAll;
-    private FinderPath _finderPathWithoutPaginationFindAll;
-    private FinderPath _finderPathCountAll;
-
-
-    public PackageAdvisorPersistenceImpl()
-    {
-        Map<String, String> dbColumnNames = new HashMap<String, String>();
-        dbColumnNames.put("packageAdvisorID", "PackageAdvisorID");
-        dbColumnNames.put("planID", "PlanID");
-        dbColumnNames.put("minUsageIndicator", "MinUsageIndicator");
-        dbColumnNames.put("maxUsageIndicator", "MaxUsageIndicator");
-        dbColumnNames.put("usageIndicatorUnit", "UsageIndicatorUnit");
-        dbColumnNames.put("minBandwidthIndicator", "MinBandwidthIndicator");
-        dbColumnNames.put("maxBandwidthIndicator", "MaxBandwidthIndicator");
-        dbColumnNames.put("bandwidthUnit", "BandwidthUnit");
-        setDBColumnNames(dbColumnNames);
-        setModelClass(PackageAdvisor.class);
-        setModelImplClass(PackageAdvisorImpl.class);
-        setModelPKClass(long.class);
-        setTable(PackageAdvisorTable.INSTANCE);
-    }
-
-
-    /**
-     * Caches the package advisor in the entity cache if it is enabled.
-     *
-     * @param packageAdvisor the package advisor
-     */
-    @Override
-    public void cacheResult(PackageAdvisor packageAdvisor)
-    {
-        dummyEntityCache.putResult(PackageAdvisorImpl.class, packageAdvisor.getPrimaryKey(), packageAdvisor);
-    }
-
-
-    /**
-     * Caches the package advisors in the entity cache if it is enabled.
-     *
-     * @param packageAdvisors the package advisors
-     */
-    @Override
-    public void cacheResult(List<PackageAdvisor> packageAdvisors)
-    {
-        for (PackageAdvisor packageAdvisor : packageAdvisors)
-        {
-            if (dummyEntityCache.getResult(PackageAdvisorImpl.class, packageAdvisor.getPrimaryKey()) == null)
-            {
-                cacheResult(packageAdvisor);
-            }
-        }
-    }
-
-
-    /**
-     * Clears the cache for all package advisors.
-     *
-     * <p>
-     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
-     * method.
-     * </p>
-     */
-    @Override
-    public void clearCache()
-    {
-        dummyEntityCache.clearCache(PackageAdvisorImpl.class);
-        dummyFinderCache.clearCache(PackageAdvisorImpl.class);
-    }
-
-
-    /**
-     * Clears the cache for the package advisor.
-     *
-     * <p>
-     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
-     * method.
-     * </p>
-     */
-    @Override
-    public void clearCache(PackageAdvisor packageAdvisor)
-    {
-        dummyEntityCache.removeResult(PackageAdvisorImpl.class, packageAdvisor);
-    }
-
-
-    @Override
-    public void clearCache(List<PackageAdvisor> packageAdvisors)
-    {
-        for (PackageAdvisor packageAdvisor : packageAdvisors)
-        {
-            dummyEntityCache.removeResult(PackageAdvisorImpl.class, packageAdvisor);
-        }
-    }
-
-
-    @Override
-    public void clearCache(Set<Serializable> primaryKeys)
-    {
-        dummyFinderCache.clearCache(PackageAdvisorImpl.class);
-        for (Serializable primaryKey : primaryKeys)
-        {
-            dummyEntityCache.removeResult(PackageAdvisorImpl.class, primaryKey);
-        }
-    }
-
-
-    /**
-     * Creates a new package advisor with the primary key. Does not add the package
-     * advisor to the database.
-     *
-     * @param packageAdvisorID the primary key for the new package advisor
-     * @return the new package advisor
-     */
-    @Override
-    public PackageAdvisor create(long packageAdvisorID)
-    {
-        PackageAdvisor packageAdvisor = new PackageAdvisorImpl();
-        packageAdvisor.setNew(true);
-        packageAdvisor.setPrimaryKey(packageAdvisorID);
-        return packageAdvisor;
-    }
-
-
-    /**
-     * Removes the package advisor with the primary key from the database. Also notifies
-     * the appropriate model listeners.
-     *
-     * @param packageAdvisorID the primary key of the package advisor
-     * @return the package advisor that was removed
-     * @throws NoSuchPackageAdvisorException if a package advisor with the primary key
-     *             could not be found
-     */
-    @Override
-    public PackageAdvisor remove(long packageAdvisorID) throws NoSuchPackageAdvisorException
-    {
-        return remove((Serializable) packageAdvisorID);
-    }
-
-
-    /**
-     * Removes the package advisor with the primary key from the database. Also notifies
-     * the appropriate model listeners.
-     *
-     * @param primaryKey the primary key of the package advisor
-     * @return the package advisor that was removed
-     * @throws NoSuchPackageAdvisorException if a package advisor with the primary key
-     *             could not be found
-     */
-    @Override
-    public PackageAdvisor remove(Serializable primaryKey) throws NoSuchPackageAdvisorException
-    {
-        Session session = null;
-        try
-        {
-            session = openSession();
-            PackageAdvisor packageAdvisor = (PackageAdvisor) session.get(PackageAdvisorImpl.class, primaryKey);
-            if (packageAdvisor == null)
-            {
-                if (_log.isDebugEnabled())
-                {
-                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-                }
-                throw new NoSuchPackageAdvisorException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-            }
-            return remove(packageAdvisor);
-        }
-        catch (NoSuchPackageAdvisorException noSuchEntityException)
-        {
-            throw noSuchEntityException;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    @Override
-    protected PackageAdvisor removeImpl(PackageAdvisor packageAdvisor)
-    {
-        Session session = null;
-        try
-        {
-            session = openSession();
-            if (!session.contains(packageAdvisor))
-            {
-                packageAdvisor = (PackageAdvisor) session.get(PackageAdvisorImpl.class, packageAdvisor.getPrimaryKeyObj());
-            }
-            if (packageAdvisor != null)
-            {
-                session.delete(packageAdvisor);
-            }
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-        if (packageAdvisor != null)
-        {
-            clearCache(packageAdvisor);
-        }
-        return packageAdvisor;
-    }
-
-
-    @Override
-    public PackageAdvisor updateImpl(PackageAdvisor packageAdvisor)
-    {
-        boolean isNew = packageAdvisor.isNew();
-        Session session = null;
-        try
-        {
-            session = openSession();
-            if (isNew)
-            {
-                session.save(packageAdvisor);
-            }
-            else
-            {
-                packageAdvisor = (PackageAdvisor) session.merge(packageAdvisor);
-            }
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-        dummyEntityCache.putResult(PackageAdvisorImpl.class, packageAdvisor, false, true);
-        if (isNew)
-        {
-            packageAdvisor.setNew(false);
-        }
-        packageAdvisor.resetOriginalValues();
-        return packageAdvisor;
-    }
-
-
-    /**
-     * Returns the package advisor with the primary key or throws a
-     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
-     * not be found.
-     *
-     * @param primaryKey the primary key of the package advisor
-     * @return the package advisor
-     * @throws NoSuchPackageAdvisorException if a package advisor with the primary key
-     *             could not be found
-     */
-    @Override
-    public PackageAdvisor findByPrimaryKey(Serializable primaryKey) throws NoSuchPackageAdvisorException
-    {
-        PackageAdvisor packageAdvisor = fetchByPrimaryKey(primaryKey);
-        if (packageAdvisor == null)
-        {
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-            }
-            throw new NoSuchPackageAdvisorException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-        }
-        return packageAdvisor;
-    }
-
-
-    /**
-     * Returns the package advisor with the primary key or throws a
-     * <code>NoSuchPackageAdvisorException</code> if it could not be found.
-     *
-     * @param packageAdvisorID the primary key of the package advisor
-     * @return the package advisor
-     * @throws NoSuchPackageAdvisorException if a package advisor with the primary key
-     *             could not be found
-     */
-    @Override
-    public PackageAdvisor findByPrimaryKey(long packageAdvisorID) throws NoSuchPackageAdvisorException
-    {
-        return findByPrimaryKey((Serializable) packageAdvisorID);
-    }
-
-
-    /**
-     * Returns the package advisor with the primary key or returns <code>null</code> if it
-     * could not be found.
-     *
-     * @param packageAdvisorID the primary key of the package advisor
-     * @return the package advisor, or <code>null</code> if a package advisor with the
-     *         primary key could not be found
-     */
-    @Override
-    public PackageAdvisor fetchByPrimaryKey(long packageAdvisorID)
-    {
-        return fetchByPrimaryKey((Serializable) packageAdvisorID);
-    }
-
-
-    /**
-     * Returns all the package advisors.
-     *
-     * @return the package advisors
-     */
-    @Override
-    public List<PackageAdvisor> findAll()
-    {
-        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-    }
-
-
-    /**
-     * Returns a range of all the package advisors.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>PackageAdvisorModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of package advisors
-     * @param end the upper bound of the range of package advisors (not inclusive)
-     * @return the range of package advisors
-     */
-    @Override
-    public List<PackageAdvisor> findAll(int start, int end)
-    {
-        return findAll(start, end, null);
-    }
-
-
-    /**
-     * Returns an ordered range of all the package advisors.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>PackageAdvisorModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of package advisors
-     * @param end the upper bound of the range of package advisors (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of package advisors
-     */
-    @Override
-    public List<PackageAdvisor> findAll(int start, int end, OrderByComparator<PackageAdvisor> orderByComparator)
-    {
-        return findAll(start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the package advisors.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>PackageAdvisorModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of package advisors
-     * @param end the upper bound of the range of package advisors (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of package advisors
-     */
-    @Override
-    public List<PackageAdvisor> findAll(int start, int end, OrderByComparator<PackageAdvisor> orderByComparator, boolean useFinderCache)
-    {
-        FinderPath finderPath = null;
-        Object[] finderArgs = null;
-        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
-        {
-            if (useFinderCache)
-            {
-                finderPath = _finderPathWithoutPaginationFindAll;
-                finderArgs = FINDER_ARGS_EMPTY;
-            }
-        }
-        else if (useFinderCache)
-        {
-            finderPath = _finderPathWithPaginationFindAll;
-            finderArgs = new Object[]{start, end, orderByComparator};
-        }
-        List<PackageAdvisor> list = null;
-        if (useFinderCache)
-        {
-            list = (List<PackageAdvisor>) dummyFinderCache.getResult(finderPath, finderArgs);
-        }
-        if (list == null)
-        {
-            StringBundler sb = null;
-            String sql = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
-                sb.append(_SQL_SELECT_PACKAGEADVISOR);
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-                sql = sb.toString();
-            }
-            else
-            {
-                sql = _SQL_SELECT_PACKAGEADVISOR;
-                sql = sql.concat(PackageAdvisorModelImpl.ORDER_BY_JPQL);
-            }
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                list = (List<PackageAdvisor>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
-                {
-                    dummyFinderCache.putResult(finderPath, finderArgs, list);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return list;
-    }
-
-
-    /**
-     * Removes all the package advisors from the database.
-     *
-     */
-    @Override
-    public void removeAll()
-    {
-        for (PackageAdvisor packageAdvisor : findAll())
-        {
-            remove(packageAdvisor);
-        }
-    }
-
-
-    /**
-     * Returns the number of package advisors.
-     *
-     * @return the number of package advisors
-     */
-    @Override
-    public int countAll()
-    {
-        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
-        if (count == null)
-        {
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(_SQL_COUNT_PACKAGEADVISOR);
-                count = (Long) query.uniqueResult();
-                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-
-    @Override
-    public Set<String> getBadColumnNames()
-    {
-        return _badColumnNames;
-    }
-
-
-    @Override
-    protected EntityCache getEntityCache()
-    {
-        return dummyEntityCache;
-    }
-
-
-    @Override
-    protected String getPKDBName()
-    {
-        return "PackageAdvisorID";
-    }
-
-
-    @Override
-    protected String getSelectSQL()
-    {
-        return _SQL_SELECT_PACKAGEADVISOR;
-    }
-
-
-    @Override
-    protected Map<String, Integer> getTableColumnsMap()
-    {
-        return PackageAdvisorModelImpl.TABLE_COLUMNS_MAP;
-    }
-
-
-    /**
-     * Initializes the package advisor persistence.
-     */
-    @Activate
-    public void activate(BundleContext bundleContext)
-    {
-        _bundleContext = bundleContext;
-        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new PackageAdvisorModelArgumentsResolver(),
-                new HashMapDictionary<>());
-        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
-        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
-                true);
-        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-    }
-
-
-    @Deactivate
-    public void deactivate()
-    {
-        dummyEntityCache.removeCache(PackageAdvisorImpl.class.getName());
-        _argumentsResolverServiceRegistration.unregister();
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
-    public void setConfiguration(Configuration configuration)
-    {
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
-    public void setDataSource(DataSource dataSource)
-    {
-        super.setDataSource(dataSource);
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
-    public void setSessionFactory(SessionFactory sessionFactory)
-    {
-        super.setSessionFactory(sessionFactory);
-    }
-
-    private BundleContext _bundleContext;
-    private static final String _SQL_SELECT_PACKAGEADVISOR = "SELECT packageAdvisor FROM PackageAdvisor packageAdvisor";
-    private static final String _SQL_COUNT_PACKAGEADVISOR = "SELECT COUNT(packageAdvisor) FROM PackageAdvisor packageAdvisor";
-    private static final String _ORDER_BY_ENTITY_ALIAS = "packageAdvisor.";
-    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No PackageAdvisor exists with the primary key ";
-    private static final Log _log = LogFactoryUtil.getLog(PackageAdvisorPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"packageAdvisorID", "planID", "minUsageIndicator",
-            "maxUsageIndicator", "usageIndicatorUnit", "minBandwidthIndicator", "maxBandwidthIndicator", "bandwidthUnit"});
-
-
-    @Override
-    protected FinderCache getFinderCache()
-    {
-        return dummyFinderCache;
-    }
-
-    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
-
-    private static class PackageAdvisorModelArgumentsResolver implements ArgumentsResolver
-    {
-
-        @Override
-        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
-        {
-            String[] columnNames = finderPath.getColumnNames();
-            if ((columnNames == null) || (columnNames.length == 0))
-            {
-                if (baseModel.isNew())
-                {
-                    return FINDER_ARGS_EMPTY;
-                }
-                return null;
-            }
-            PackageAdvisorModelImpl packageAdvisorModelImpl = (PackageAdvisorModelImpl) baseModel;
-            long columnBitmask = packageAdvisorModelImpl.getColumnBitmask();
-            if (!checkColumn || (columnBitmask == 0))
-            {
-                return _getValue(packageAdvisorModelImpl, columnNames, original);
-            }
-            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
-            if (finderPathColumnBitmask == null)
-            {
-                finderPathColumnBitmask = 0L;
-                for (String columnName : columnNames)
-                {
-                    finderPathColumnBitmask |= packageAdvisorModelImpl.getColumnBitmask(columnName);
-                }
-                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
-            }
-            if ((columnBitmask & finderPathColumnBitmask) != 0)
-            {
-                return _getValue(packageAdvisorModelImpl, columnNames, original);
-            }
-            return null;
-        }
-
-
-        @Override
-        public String getClassName()
-        {
-            return PackageAdvisorImpl.class.getName();
-        }
-
-
-        @Override
-        public String getTableName()
-        {
-            return PackageAdvisorTable.INSTANCE.getTableName();
-        }
-
-
-        private Object[] _getValue(PackageAdvisorModelImpl packageAdvisorModelImpl, String[] columnNames, boolean original)
-        {
-            Object[] arguments = new Object[columnNames.length];
-            for (int i = 0; i < arguments.length; i++)
-            {
-                String columnName = columnNames[i];
-                if (original)
-                {
-                    arguments[i] = packageAdvisorModelImpl.getColumnOriginalValue(columnName);
-                }
-                else
-                {
-                    arguments[i] = packageAdvisorModelImpl.getColumnValue(columnName);
-                }
-            }
-            return arguments;
-        }
-
-        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
-    }
+public class PackageAdvisorPersistenceImpl
+	extends BasePersistenceImpl<PackageAdvisor>
+	implements PackageAdvisorPersistence {
+
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify or reference this class directly. Always use <code>PackageAdvisorUtil</code> to access the package advisor persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+	 */
+	public static final String FINDER_CLASS_NAME_ENTITY =
+		PackageAdvisorImpl.class.getName();
+
+	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List1";
+
+	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List2";
+
+	private FinderPath _finderPathWithPaginationFindAll;
+	private FinderPath _finderPathWithoutPaginationFindAll;
+	private FinderPath _finderPathCountAll;
+
+	public PackageAdvisorPersistenceImpl() {
+		Map<String, String> dbColumnNames = new HashMap<String, String>();
+
+		dbColumnNames.put("packageAdvisorID", "PackageAdvisorID");
+		dbColumnNames.put("planID", "PlanID");
+		dbColumnNames.put("minUsageIndicator", "MinUsageIndicator");
+		dbColumnNames.put("maxUsageIndicator", "MaxUsageIndicator");
+		dbColumnNames.put("usageIndicatorUnit", "UsageIndicatorUnit");
+		dbColumnNames.put("minBandwidthIndicator", "MinBandwidthIndicator");
+		dbColumnNames.put("maxBandwidthIndicator", "MaxBandwidthIndicator");
+		dbColumnNames.put("bandwidthUnit", "BandwidthUnit");
+
+		setDBColumnNames(dbColumnNames);
+
+		setModelClass(PackageAdvisor.class);
+
+		setModelImplClass(PackageAdvisorImpl.class);
+		setModelPKClass(long.class);
+
+		setTable(PackageAdvisorTable.INSTANCE);
+	}
+
+	/**
+	 * Caches the package advisor in the entity cache if it is enabled.
+	 *
+	 * @param packageAdvisor the package advisor
+	 */
+	@Override
+	public void cacheResult(PackageAdvisor packageAdvisor) {
+		dummyEntityCache.putResult(
+			PackageAdvisorImpl.class, packageAdvisor.getPrimaryKey(),
+			packageAdvisor);
+	}
+
+	/**
+	 * Caches the package advisors in the entity cache if it is enabled.
+	 *
+	 * @param packageAdvisors the package advisors
+	 */
+	@Override
+	public void cacheResult(List<PackageAdvisor> packageAdvisors) {
+		for (PackageAdvisor packageAdvisor : packageAdvisors) {
+			if (dummyEntityCache.getResult(
+					PackageAdvisorImpl.class, packageAdvisor.getPrimaryKey()) ==
+						null) {
+
+				cacheResult(packageAdvisor);
+			}
+		}
+	}
+
+	/**
+	 * Clears the cache for all package advisors.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache() {
+		dummyEntityCache.clearCache(PackageAdvisorImpl.class);
+
+		dummyFinderCache.clearCache(PackageAdvisorImpl.class);
+	}
+
+	/**
+	 * Clears the cache for the package advisor.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache(PackageAdvisor packageAdvisor) {
+		dummyEntityCache.removeResult(PackageAdvisorImpl.class, packageAdvisor);
+	}
+
+	@Override
+	public void clearCache(List<PackageAdvisor> packageAdvisors) {
+		for (PackageAdvisor packageAdvisor : packageAdvisors) {
+			dummyEntityCache.removeResult(
+				PackageAdvisorImpl.class, packageAdvisor);
+		}
+	}
+
+	@Override
+	public void clearCache(Set<Serializable> primaryKeys) {
+		dummyFinderCache.clearCache(PackageAdvisorImpl.class);
+
+		for (Serializable primaryKey : primaryKeys) {
+			dummyEntityCache.removeResult(PackageAdvisorImpl.class, primaryKey);
+		}
+	}
+
+	/**
+	 * Creates a new package advisor with the primary key. Does not add the package advisor to the database.
+	 *
+	 * @param packageAdvisorID the primary key for the new package advisor
+	 * @return the new package advisor
+	 */
+	@Override
+	public PackageAdvisor create(long packageAdvisorID) {
+		PackageAdvisor packageAdvisor = new PackageAdvisorImpl();
+
+		packageAdvisor.setNew(true);
+		packageAdvisor.setPrimaryKey(packageAdvisorID);
+
+		return packageAdvisor;
+	}
+
+	/**
+	 * Removes the package advisor with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param packageAdvisorID the primary key of the package advisor
+	 * @return the package advisor that was removed
+	 * @throws NoSuchPackageAdvisorException if a package advisor with the primary key could not be found
+	 */
+	@Override
+	public PackageAdvisor remove(long packageAdvisorID)
+		throws NoSuchPackageAdvisorException {
+
+		return remove((Serializable)packageAdvisorID);
+	}
+
+	/**
+	 * Removes the package advisor with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param primaryKey the primary key of the package advisor
+	 * @return the package advisor that was removed
+	 * @throws NoSuchPackageAdvisorException if a package advisor with the primary key could not be found
+	 */
+	@Override
+	public PackageAdvisor remove(Serializable primaryKey)
+		throws NoSuchPackageAdvisorException {
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			PackageAdvisor packageAdvisor = (PackageAdvisor)session.get(
+				PackageAdvisorImpl.class, primaryKey);
+
+			if (packageAdvisor == null) {
+				if (_log.isDebugEnabled()) {
+					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+				}
+
+				throw new NoSuchPackageAdvisorException(
+					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			return remove(packageAdvisor);
+		}
+		catch (NoSuchPackageAdvisorException noSuchEntityException) {
+			throw noSuchEntityException;
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+	}
+
+	@Override
+	protected PackageAdvisor removeImpl(PackageAdvisor packageAdvisor) {
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (!session.contains(packageAdvisor)) {
+				packageAdvisor = (PackageAdvisor)session.get(
+					PackageAdvisorImpl.class,
+					packageAdvisor.getPrimaryKeyObj());
+			}
+
+			if (packageAdvisor != null) {
+				session.delete(packageAdvisor);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		if (packageAdvisor != null) {
+			clearCache(packageAdvisor);
+		}
+
+		return packageAdvisor;
+	}
+
+	@Override
+	public PackageAdvisor updateImpl(PackageAdvisor packageAdvisor) {
+		boolean isNew = packageAdvisor.isNew();
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (isNew) {
+				session.save(packageAdvisor);
+			}
+			else {
+				packageAdvisor = (PackageAdvisor)session.merge(packageAdvisor);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		dummyEntityCache.putResult(
+			PackageAdvisorImpl.class, packageAdvisor, false, true);
+
+		if (isNew) {
+			packageAdvisor.setNew(false);
+		}
+
+		packageAdvisor.resetOriginalValues();
+
+		return packageAdvisor;
+	}
+
+	/**
+	 * Returns the package advisor with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
+	 *
+	 * @param primaryKey the primary key of the package advisor
+	 * @return the package advisor
+	 * @throws NoSuchPackageAdvisorException if a package advisor with the primary key could not be found
+	 */
+	@Override
+	public PackageAdvisor findByPrimaryKey(Serializable primaryKey)
+		throws NoSuchPackageAdvisorException {
+
+		PackageAdvisor packageAdvisor = fetchByPrimaryKey(primaryKey);
+
+		if (packageAdvisor == null) {
+			if (_log.isDebugEnabled()) {
+				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			throw new NoSuchPackageAdvisorException(
+				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+		}
+
+		return packageAdvisor;
+	}
+
+	/**
+	 * Returns the package advisor with the primary key or throws a <code>NoSuchPackageAdvisorException</code> if it could not be found.
+	 *
+	 * @param packageAdvisorID the primary key of the package advisor
+	 * @return the package advisor
+	 * @throws NoSuchPackageAdvisorException if a package advisor with the primary key could not be found
+	 */
+	@Override
+	public PackageAdvisor findByPrimaryKey(long packageAdvisorID)
+		throws NoSuchPackageAdvisorException {
+
+		return findByPrimaryKey((Serializable)packageAdvisorID);
+	}
+
+	/**
+	 * Returns the package advisor with the primary key or returns <code>null</code> if it could not be found.
+	 *
+	 * @param packageAdvisorID the primary key of the package advisor
+	 * @return the package advisor, or <code>null</code> if a package advisor with the primary key could not be found
+	 */
+	@Override
+	public PackageAdvisor fetchByPrimaryKey(long packageAdvisorID) {
+		return fetchByPrimaryKey((Serializable)packageAdvisorID);
+	}
+
+	/**
+	 * Returns all the package advisors.
+	 *
+	 * @return the package advisors
+	 */
+	@Override
+	public List<PackageAdvisor> findAll() {
+		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+	}
+
+	/**
+	 * Returns a range of all the package advisors.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PackageAdvisorModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of package advisors
+	 * @param end the upper bound of the range of package advisors (not inclusive)
+	 * @return the range of package advisors
+	 */
+	@Override
+	public List<PackageAdvisor> findAll(int start, int end) {
+		return findAll(start, end, null);
+	}
+
+	/**
+	 * Returns an ordered range of all the package advisors.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PackageAdvisorModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of package advisors
+	 * @param end the upper bound of the range of package advisors (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of package advisors
+	 */
+	@Override
+	public List<PackageAdvisor> findAll(
+		int start, int end,
+		OrderByComparator<PackageAdvisor> orderByComparator) {
+
+		return findAll(start, end, orderByComparator, true);
+	}
+
+	/**
+	 * Returns an ordered range of all the package advisors.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PackageAdvisorModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of package advisors
+	 * @param end the upper bound of the range of package advisors (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of package advisors
+	 */
+	@Override
+	public List<PackageAdvisor> findAll(
+		int start, int end, OrderByComparator<PackageAdvisor> orderByComparator,
+		boolean useFinderCache) {
+
+		FinderPath finderPath = null;
+		Object[] finderArgs = null;
+
+		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
+			(orderByComparator == null)) {
+
+			if (useFinderCache) {
+				finderPath = _finderPathWithoutPaginationFindAll;
+				finderArgs = FINDER_ARGS_EMPTY;
+			}
+		}
+		else if (useFinderCache) {
+			finderPath = _finderPathWithPaginationFindAll;
+			finderArgs = new Object[] {start, end, orderByComparator};
+		}
+
+		List<PackageAdvisor> list = null;
+
+		if (useFinderCache) {
+			list = (List<PackageAdvisor>)dummyFinderCache.getResult(
+				finderPath, finderArgs);
+		}
+
+		if (list == null) {
+			StringBundler sb = null;
+			String sql = null;
+
+			if (orderByComparator != null) {
+				sb = new StringBundler(
+					2 + (orderByComparator.getOrderByFields().length * 2));
+
+				sb.append(_SQL_SELECT_PACKAGEADVISOR);
+
+				appendOrderByComparator(
+					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+
+				sql = sb.toString();
+			}
+			else {
+				sql = _SQL_SELECT_PACKAGEADVISOR;
+
+				sql = sql.concat(PackageAdvisorModelImpl.ORDER_BY_JPQL);
+			}
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				list = (List<PackageAdvisor>)QueryUtil.list(
+					query, getDialect(), start, end);
+
+				cacheResult(list);
+
+				if (useFinderCache) {
+					dummyFinderCache.putResult(finderPath, finderArgs, list);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return list;
+	}
+
+	/**
+	 * Removes all the package advisors from the database.
+	 *
+	 */
+	@Override
+	public void removeAll() {
+		for (PackageAdvisor packageAdvisor : findAll()) {
+			remove(packageAdvisor);
+		}
+	}
+
+	/**
+	 * Returns the number of package advisors.
+	 *
+	 * @return the number of package advisors
+	 */
+	@Override
+	public int countAll() {
+		Long count = (Long)dummyFinderCache.getResult(
+			_finderPathCountAll, FINDER_ARGS_EMPTY);
+
+		if (count == null) {
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(_SQL_COUNT_PACKAGEADVISOR);
+
+				count = (Long)query.uniqueResult();
+
+				dummyFinderCache.putResult(
+					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	@Override
+	public Set<String> getBadColumnNames() {
+		return _badColumnNames;
+	}
+
+	@Override
+	protected EntityCache getEntityCache() {
+		return dummyEntityCache;
+	}
+
+	@Override
+	protected String getPKDBName() {
+		return "PackageAdvisorID";
+	}
+
+	@Override
+	protected String getSelectSQL() {
+		return _SQL_SELECT_PACKAGEADVISOR;
+	}
+
+	@Override
+	protected Map<String, Integer> getTableColumnsMap() {
+		return PackageAdvisorModelImpl.TABLE_COLUMNS_MAP;
+	}
+
+	/**
+	 * Initializes the package advisor persistence.
+	 */
+	@Activate
+	public void activate(BundleContext bundleContext) {
+		_bundleContext = bundleContext;
+
+		_argumentsResolverServiceRegistration = _bundleContext.registerService(
+			ArgumentsResolver.class, new PackageAdvisorModelArgumentsResolver(),
+			new HashMapDictionary<>());
+
+		_finderPathWithPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathWithoutPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathCountAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
+			new String[0], new String[0], false);
+	}
+
+	@Deactivate
+	public void deactivate() {
+		dummyEntityCache.removeCache(PackageAdvisorImpl.class.getName());
+
+		_argumentsResolverServiceRegistration.unregister();
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
+		unbind = "-"
+	)
+	public void setConfiguration(Configuration configuration) {
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setDataSource(DataSource dataSource) {
+		super.setDataSource(dataSource);
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setSessionFactory(SessionFactory sessionFactory) {
+		super.setSessionFactory(sessionFactory);
+	}
+
+	private BundleContext _bundleContext;
+
+	private static final String _SQL_SELECT_PACKAGEADVISOR =
+		"SELECT packageAdvisor FROM PackageAdvisor packageAdvisor";
+
+	private static final String _SQL_COUNT_PACKAGEADVISOR =
+		"SELECT COUNT(packageAdvisor) FROM PackageAdvisor packageAdvisor";
+
+	private static final String _ORDER_BY_ENTITY_ALIAS = "packageAdvisor.";
+
+	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
+		"No PackageAdvisor exists with the primary key ";
+
+	private static final Log _log = LogFactoryUtil.getLog(
+		PackageAdvisorPersistenceImpl.class);
+
+	private static final Set<String> _badColumnNames = SetUtil.fromArray(
+		new String[] {
+			"packageAdvisorID", "planID", "minUsageIndicator",
+			"maxUsageIndicator", "usageIndicatorUnit", "minBandwidthIndicator",
+			"maxBandwidthIndicator", "bandwidthUnit"
+		});
+
+	@Override
+	protected FinderCache getFinderCache() {
+		return dummyFinderCache;
+	}
+
+	private ServiceRegistration<ArgumentsResolver>
+		_argumentsResolverServiceRegistration;
+
+	private static class PackageAdvisorModelArgumentsResolver
+		implements ArgumentsResolver {
+
+		@Override
+		public Object[] getArguments(
+			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
+			boolean original) {
+
+			String[] columnNames = finderPath.getColumnNames();
+
+			if ((columnNames == null) || (columnNames.length == 0)) {
+				if (baseModel.isNew()) {
+					return FINDER_ARGS_EMPTY;
+				}
+
+				return null;
+			}
+
+			PackageAdvisorModelImpl packageAdvisorModelImpl =
+				(PackageAdvisorModelImpl)baseModel;
+
+			long columnBitmask = packageAdvisorModelImpl.getColumnBitmask();
+
+			if (!checkColumn || (columnBitmask == 0)) {
+				return _getValue(
+					packageAdvisorModelImpl, columnNames, original);
+			}
+
+			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
+				finderPath);
+
+			if (finderPathColumnBitmask == null) {
+				finderPathColumnBitmask = 0L;
+
+				for (String columnName : columnNames) {
+					finderPathColumnBitmask |=
+						packageAdvisorModelImpl.getColumnBitmask(columnName);
+				}
+
+				_finderPathColumnBitmasksCache.put(
+					finderPath, finderPathColumnBitmask);
+			}
+
+			if ((columnBitmask & finderPathColumnBitmask) != 0) {
+				return _getValue(
+					packageAdvisorModelImpl, columnNames, original);
+			}
+
+			return null;
+		}
+
+		@Override
+		public String getClassName() {
+			return PackageAdvisorImpl.class.getName();
+		}
+
+		@Override
+		public String getTableName() {
+			return PackageAdvisorTable.INSTANCE.getTableName();
+		}
+
+		private Object[] _getValue(
+			PackageAdvisorModelImpl packageAdvisorModelImpl,
+			String[] columnNames, boolean original) {
+
+			Object[] arguments = new Object[columnNames.length];
+
+			for (int i = 0; i < arguments.length; i++) {
+				String columnName = columnNames[i];
+
+				if (original) {
+					arguments[i] =
+						packageAdvisorModelImpl.getColumnOriginalValue(
+							columnName);
+				}
+				else {
+					arguments[i] = packageAdvisorModelImpl.getColumnValue(
+						columnName);
+				}
+			}
+
+			return arguments;
+		}
+
+		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
+			new ConcurrentHashMap<>();
+
+	}
+
 }

@@ -15,6 +15,17 @@
 		<field name="resetCycleCountonSwitch" type="boolean" />
 		<field name="noRefundOnSwitch" type="boolean" />
 		<field name="carryOverBank" type="boolean" />
+		<field name="accountResetRemainBank" type="int" />
+		<field name="customField1" type="String" />
+		<field name="customField2" type="String" />
+		<field name="customField3" type="String" />
+		<field name="customField4" type="String" />
+		<field name="customField5" type="String" />
+		<field name="customNumField1" type="int" />
+		<field name="customNumField2" type="int" />
+		<field name="customNumField3" type="int" />
+		<field name="customNumField4" type="int" />
+		<field name="customNumField5" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.AffiliatePlan">
 		<field name="affiliatePlanIndex" type="long" />
@@ -66,6 +77,7 @@
 		<field name="customDate4" type="Date" />
 		<field name="customDate5" type="Date" />
 		<field name="freezeAccountPolicyIndex" type="long" />
+		<field name="refundRecurringFee" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ChargePolicy">
 		<field name="chargePolicyIndex" type="long" />
@@ -405,12 +417,14 @@
 		<field name="setupFeeInstalmentPeriod" type="int" />
 		<field name="taxPolicyIndex" type="int" />
 		<field name="currency" type="String" />
+		<field name="updateAllowed" type="boolean" />
 		<field name="driveAccountValidity" type="boolean" />
 		<field name="autoTopUp" type="boolean" />
 		<field name="rewardPointsOnRenewal" type="long" />
 		<field name="isPlanLevelTaxApplied" type="boolean" />
 		<field name="isPlanLevelDiscountApplied" type="boolean" />
 		<field name="discountPolicyIndexes" type="String" />
+		<field name="commitmentPeriod" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.pc.model.ServiceOptionsFees">
 		<field name="serviceOptionFeeIndex" type="long" />

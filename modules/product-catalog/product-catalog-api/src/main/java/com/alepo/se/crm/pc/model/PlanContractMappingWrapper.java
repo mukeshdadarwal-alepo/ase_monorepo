@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -16,7 +19,6 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
-
 
 /**
  * <p>
@@ -27,157 +29,138 @@ import java.util.Map;
  * @see PlanContractMapping
  * @generated
  */
-public class PlanContractMappingWrapper extends BaseModelWrapper<PlanContractMapping>
-        implements
-            ModelWrapper<PlanContractMapping>,
-            PlanContractMapping
-{
+public class PlanContractMappingWrapper
+	extends BaseModelWrapper<PlanContractMapping>
+	implements ModelWrapper<PlanContractMapping>, PlanContractMapping {
 
-    public PlanContractMappingWrapper(PlanContractMapping planContractMapping)
-    {
-        super(planContractMapping);
-    }
+	public PlanContractMappingWrapper(PlanContractMapping planContractMapping) {
+		super(planContractMapping);
+	}
 
+	@Override
+	public Map<String, Object> getModelAttributes() {
+		Map<String, Object> attributes = new HashMap<String, Object>();
 
-    @Override
-    public Map<String, Object> getModelAttributes()
-    {
-        Map<String, Object> attributes = new HashMap<String, Object>();
-        attributes.put("planContractMappingIndex", getPlanContractMappingIndex());
-        attributes.put("planIndex", getPlanIndex());
-        attributes.put("contractIndex", getContractIndex());
-        return attributes;
-    }
+		attributes.put(
+			"planContractMappingIndex", getPlanContractMappingIndex());
+		attributes.put("planIndex", getPlanIndex());
+		attributes.put("contractIndex", getContractIndex());
 
+		return attributes;
+	}
 
-    @Override
-    public void setModelAttributes(Map<String, Object> attributes)
-    {
-        Long planContractMappingIndex = (Long) attributes.get("planContractMappingIndex");
-        if (planContractMappingIndex != null)
-        {
-            setPlanContractMappingIndex(planContractMappingIndex);
-        }
-        Long planIndex = (Long) attributes.get("planIndex");
-        if (planIndex != null)
-        {
-            setPlanIndex(planIndex);
-        }
-        Long contractIndex = (Long) attributes.get("contractIndex");
-        if (contractIndex != null)
-        {
-            setContractIndex(contractIndex);
-        }
-    }
+	@Override
+	public void setModelAttributes(Map<String, Object> attributes) {
+		Long planContractMappingIndex = (Long)attributes.get(
+			"planContractMappingIndex");
 
+		if (planContractMappingIndex != null) {
+			setPlanContractMappingIndex(planContractMappingIndex);
+		}
 
-    /**
-     * Returns the contract index of this plan contract mapping.
-     *
-     * @return the contract index of this plan contract mapping
-     */
-    @Override
-    public long getContractIndex()
-    {
-        return model.getContractIndex();
-    }
+		Long planIndex = (Long)attributes.get("planIndex");
 
+		if (planIndex != null) {
+			setPlanIndex(planIndex);
+		}
 
-    /**
-     * Returns the plan contract mapping index of this plan contract mapping.
-     *
-     * @return the plan contract mapping index of this plan contract mapping
-     */
-    @Override
-    public long getPlanContractMappingIndex()
-    {
-        return model.getPlanContractMappingIndex();
-    }
+		Long contractIndex = (Long)attributes.get("contractIndex");
 
+		if (contractIndex != null) {
+			setContractIndex(contractIndex);
+		}
+	}
 
-    /**
-     * Returns the plan index of this plan contract mapping.
-     *
-     * @return the plan index of this plan contract mapping
-     */
-    @Override
-    public long getPlanIndex()
-    {
-        return model.getPlanIndex();
-    }
+	/**
+	 * Returns the contract index of this plan contract mapping.
+	 *
+	 * @return the contract index of this plan contract mapping
+	 */
+	@Override
+	public long getContractIndex() {
+		return model.getContractIndex();
+	}
 
+	/**
+	 * Returns the plan contract mapping index of this plan contract mapping.
+	 *
+	 * @return the plan contract mapping index of this plan contract mapping
+	 */
+	@Override
+	public long getPlanContractMappingIndex() {
+		return model.getPlanContractMappingIndex();
+	}
 
-    /**
-     * Returns the primary key of this plan contract mapping.
-     *
-     * @return the primary key of this plan contract mapping
-     */
-    @Override
-    public long getPrimaryKey()
-    {
-        return model.getPrimaryKey();
-    }
+	/**
+	 * Returns the plan index of this plan contract mapping.
+	 *
+	 * @return the plan index of this plan contract mapping
+	 */
+	@Override
+	public long getPlanIndex() {
+		return model.getPlanIndex();
+	}
 
+	/**
+	 * Returns the primary key of this plan contract mapping.
+	 *
+	 * @return the primary key of this plan contract mapping
+	 */
+	@Override
+	public long getPrimaryKey() {
+		return model.getPrimaryKey();
+	}
 
-    @Override
-    public void persist()
-    {
-        model.persist();
-    }
+	@Override
+	public void persist() {
+		model.persist();
+	}
 
+	/**
+	 * Sets the contract index of this plan contract mapping.
+	 *
+	 * @param contractIndex the contract index of this plan contract mapping
+	 */
+	@Override
+	public void setContractIndex(long contractIndex) {
+		model.setContractIndex(contractIndex);
+	}
 
-    /**
-     * Sets the contract index of this plan contract mapping.
-     *
-     * @param contractIndex the contract index of this plan contract mapping
-     */
-    @Override
-    public void setContractIndex(long contractIndex)
-    {
-        model.setContractIndex(contractIndex);
-    }
+	/**
+	 * Sets the plan contract mapping index of this plan contract mapping.
+	 *
+	 * @param planContractMappingIndex the plan contract mapping index of this plan contract mapping
+	 */
+	@Override
+	public void setPlanContractMappingIndex(long planContractMappingIndex) {
+		model.setPlanContractMappingIndex(planContractMappingIndex);
+	}
 
+	/**
+	 * Sets the plan index of this plan contract mapping.
+	 *
+	 * @param planIndex the plan index of this plan contract mapping
+	 */
+	@Override
+	public void setPlanIndex(long planIndex) {
+		model.setPlanIndex(planIndex);
+	}
 
-    /**
-     * Sets the plan contract mapping index of this plan contract mapping.
-     *
-     * @param planContractMappingIndex the plan contract mapping index of this plan
-     *            contract mapping
-     */
-    @Override
-    public void setPlanContractMappingIndex(long planContractMappingIndex)
-    {
-        model.setPlanContractMappingIndex(planContractMappingIndex);
-    }
+	/**
+	 * Sets the primary key of this plan contract mapping.
+	 *
+	 * @param primaryKey the primary key of this plan contract mapping
+	 */
+	@Override
+	public void setPrimaryKey(long primaryKey) {
+		model.setPrimaryKey(primaryKey);
+	}
 
+	@Override
+	protected PlanContractMappingWrapper wrap(
+		PlanContractMapping planContractMapping) {
 
-    /**
-     * Sets the plan index of this plan contract mapping.
-     *
-     * @param planIndex the plan index of this plan contract mapping
-     */
-    @Override
-    public void setPlanIndex(long planIndex)
-    {
-        model.setPlanIndex(planIndex);
-    }
+		return new PlanContractMappingWrapper(planContractMapping);
+	}
 
-
-    /**
-     * Sets the primary key of this plan contract mapping.
-     *
-     * @param primaryKey the primary key of this plan contract mapping
-     */
-    @Override
-    public void setPrimaryKey(long primaryKey)
-    {
-        model.setPrimaryKey(primaryKey);
-    }
-
-
-    @Override
-    protected PlanContractMappingWrapper wrap(PlanContractMapping planContractMapping)
-    {
-        return new PlanContractMappingWrapper(planContractMapping);
-    }
 }
