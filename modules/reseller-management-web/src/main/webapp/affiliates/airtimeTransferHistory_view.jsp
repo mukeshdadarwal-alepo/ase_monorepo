@@ -84,7 +84,7 @@
 	addVisible="false" 
 	aaSorting="[[ 12, \"asc\" ]]"
 	defaultDate="1"
-	dataColumnToAddDefaultDateSerach="table.AirtimeTransferHistory.transactionDate"
+	dataColumnToAddDefaultDateSearch="table.AirtimeTransferHistory.transactionDate"
 	deleteVisible="false"
 	usePostMethod="true" showUpdateLink="false">
 	<searchColumnValues columnName="table.AirtimeTransferHistory.transfertype">
