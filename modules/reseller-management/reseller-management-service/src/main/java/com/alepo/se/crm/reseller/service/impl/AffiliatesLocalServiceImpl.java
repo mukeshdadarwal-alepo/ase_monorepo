@@ -12,10 +12,13 @@
 package com.alepo.se.crm.reseller.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.administrator.service.ActionLogLocalServiceUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.reseller.exception.NoSuchAffiliatesException;
+import com.alepo.se.crm.reseller.model.AffiliateAllowances;
 import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliateHierarchyLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.base.AffiliatesLocalServiceBaseImpl;
@@ -23,6 +26,8 @@ import com.alepo.se.crm.reseller.vo.AffiliateSubscriber;
 import com.alepo.se.crm.reseller.vo.AffiliateSubscriberDetail;
 import com.alepo.se.extension.model.SystemUserExtended;
 import com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil;
+import com.alepo.se.utils.user.UserObjectThreadLocal;
+import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.helper.DependentCheckUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.aop.AopService;
@@ -67,14 +72,15 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
 {
 
     protected final Log logger = LogFactoryUtil.getLog(this.getClass());
-    
-    public Affiliates fetchByMobileNumber(String mobileNumber) 
+
+
+    public Affiliates fetchByMobileNumber(String mobileNumber)
     {
-        try 
+        try
         {
             return affiliatesPersistence.fetchByMobileNumber(mobileNumber);
-        } 
-        catch (SystemException e) 
+        }
+        catch (SystemException e)
         {
             logger.info("Couldn't find the record for the provided mobile number:" + mobileNumber);
             return null;
@@ -85,8 +91,10 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.AffiliatesLocalService#updateAffiliates(com.alepo. product.ase.model.Affiliates,
-     * com.alepo.aop.vo.AffiliateSubscriber, com.alepo.aop.vo.AffiliateSubscriberDetail)
+     * @see
+     * com.alepo.product.ase.service.AffiliatesLocalService#updateAffiliates(com.alepo.
+     * product.ase.model.Affiliates, com.alepo.aop.vo.AffiliateSubscriber,
+     * com.alepo.aop.vo.AffiliateSubscriberDetail)
      */
     public Affiliates updateAffiliates(Affiliates affiliates, AffiliateSubscriber subscriber, AffiliateSubscriberDetail subscriberDetail)
             throws SystemException, NumberFormatException, PortalException, AlepoRollBackException
@@ -126,17 +134,28 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     {
         DependentCheckUtil.getInstance().validateDependencies("affiliate", affiliates.getAffiliateName(), affiliates);
         long affiliateIndex = affiliates.getAffiliateIndex();
-        
-        String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
+        String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                "associateAffiliateWithPlan");
         boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-        if(!isAssociateAffiliateWithPlan)
+        if (!isAssociateAffiliateWithPlan)
         {
-            logger.info("Deleting the allowances associated with affiliate");
-            CustomQueryLocalServiceUtil.queryExecute("DELETE FROM AFFILIATEALLOWANCES WHERE" + " AFFILIATEINDEX = "+ affiliateIndex, null);
+            try
+            {
+                List<AffiliateAllowances> affiliateallowances = AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(affiliateIndex);
+                UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
+                for (Object allowanceObj : affiliateallowances)
+                {
+                    AffiliateAllowances allowanceData = (AffiliateAllowances) allowanceObj;
+                    CustomQueryLocalServiceUtil.queryExecute("DELETE FROM AFFILIATEALLOWANCES WHERE" + " AFFILIATEINDEX = " + affiliateIndex, null);
+                    ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) allowanceData);
+                }
+            }
+            catch (Exception e)
+            {
+                logger.error("Error occurred while deleting the allowances associated with affiliate", e);
+            }
         }
-        
-        DynamicQuery query = SystemUserExtendedLocalServiceUtil.dynamicQuery()
-                .add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
+        DynamicQuery query = SystemUserExtendedLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
         List<SystemUserExtended> listOfSystemUser = (List) SystemUserExtendedLocalServiceUtil.dynamicQuery(query);
         if (listOfSystemUser != null && !listOfSystemUser.isEmpty())
         {
@@ -160,8 +179,7 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     {
         try
         {
-            DynamicQuery query = AffiliatesLocalServiceUtil.dynamicQuery()
-                    .add(PropertyFactoryUtil.forName("affiliateName").eq(affiliateName));
+            DynamicQuery query = AffiliatesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("affiliateName").eq(affiliateName));
             return (Affiliates) AffiliatesLocalServiceUtil.dynamicQuery(query).get(0);
         }
         catch (Exception ex)
@@ -194,8 +212,9 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
 
 
     /**
-     * Validates the affiliate name. Throws exception if affiliate name is not a valid affiliate but if the affiliate name is valid, sets affiliate
-     * index in the users details.
+     * Validates the affiliate name. Throws exception if affiliate name is not a valid
+     * affiliate but if the affiliate name is valid, sets affiliate index in the users
+     * details.
      *
      * @param affiliateName the affiliate name
      * @return the long
@@ -368,7 +387,9 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     /*
      * (non-Javadoc) returns true if the affiliate have the status passed
      * 
-     * @see com.alepo.product.ase.service.AffiliatesLocalService#isCurrentStatus(java.lang.Long, int)
+     * @see
+     * com.alepo.product.ase.service.AffiliatesLocalService#isCurrentStatus(java.lang.
+     * Long, int)
      */
     public boolean isCurrentStatus(Long affiliateIndex, int status) throws PortalException, SystemException
     {
@@ -392,12 +413,11 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     public List<SystemUserExtended> fetchSystemUserExtendedByAffiliateIndex(Affiliates affiliates) throws SystemException, PortalException
     {
         long affiliateIndex = affiliates.getAffiliateIndex();
-        DynamicQuery query = SystemUserExtendedLocalServiceUtil.dynamicQuery()
-                .add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
+        DynamicQuery query = SystemUserExtendedLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("affiliateIndex", affiliateIndex));
         List<SystemUserExtended> listOfSystemUser = (List) SystemUserExtendedLocalServiceUtil.dynamicQuery(query);
         return listOfSystemUser;
     }
-    
+
 
     /**
      * fetches the active system users from the affiliate Index.
@@ -409,13 +429,11 @@ public class AffiliatesLocalServiceImpl extends AffiliatesLocalServiceBaseImpl
     public Map<Long, String> fetchActiveSystemUsersByAffiliateIndex(long affiliateIndex) throws SystemException
     {
         Map<Long, String> idAndNameMap = new HashMap<>();
-        
         int maxResult = Integer.valueOf(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "data.max.fetchsize"));
         String query = SqlQueriesUtil.getInstance().getQuery("getActiveSystemUsersByAffiliateIndex");
         query = query.replace("AFF_INDEX", String.valueOf(affiliateIndex));
         logger.info("Executing Query to fetch the active system users for the affiliate index " + affiliateIndex + ": " + query);
         List<Object[]> userList = (List) CustomQueryLocalServiceUtil.queryResultSet(query, 0, maxResult);
-        
         for (Object[] user : userList)
         {
             idAndNameMap.put(Long.valueOf(String.valueOf(user[0])), String.valueOf(user[1]));
