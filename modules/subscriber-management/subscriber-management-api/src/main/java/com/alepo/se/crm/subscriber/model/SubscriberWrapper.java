@@ -118,6 +118,9 @@ public class SubscriberWrapper
 		attributes.put("frequency", getFrequency());
 		attributes.put("nextUpcomingTopupDate", getNextUpcomingTopupDate());
 		attributes.put("isAffiliate", isIsAffiliate());
+		attributes.put("CustomDate1", getCustomDate1());
+		attributes.put("CustomDate2", getCustomDate2());
+		attributes.put("ReferralDiscount", getReferralDiscount());
 
 		return attributes;
 	}
@@ -563,6 +566,24 @@ public class SubscriberWrapper
 		if (isAffiliate != null) {
 			setIsAffiliate(isAffiliate);
 		}
+
+		Date CustomDate1 = (Date)attributes.get("CustomDate1");
+
+		if (CustomDate1 != null) {
+			setCustomDate1(CustomDate1);
+		}
+
+		Date CustomDate2 = (Date)attributes.get("CustomDate2");
+
+		if (CustomDate2 != null) {
+			setCustomDate2(CustomDate2);
+		}
+
+		Integer ReferralDiscount = (Integer)attributes.get("ReferralDiscount");
+
+		if (ReferralDiscount != null) {
+			setReferralDiscount(ReferralDiscount);
+		}
 	}
 
 	@Override
@@ -960,6 +981,26 @@ public class SubscriberWrapper
 	@Override
 	public long getContractIndex() {
 		return model.getContractIndex();
+	}
+
+	/**
+	 * Returns the custom date1 of this subscriber.
+	 *
+	 * @return the custom date1 of this subscriber
+	 */
+	@Override
+	public Date getCustomDate1() {
+		return model.getCustomDate1();
+	}
+
+	/**
+	 * Returns the custom date2 of this subscriber.
+	 *
+	 * @return the custom date2 of this subscriber
+	 */
+	@Override
+	public Date getCustomDate2() {
+		return model.getCustomDate2();
 	}
 
 	/**
@@ -1597,6 +1638,16 @@ public class SubscriberWrapper
 	}
 
 	/**
+	 * Returns the referral discount of this subscriber.
+	 *
+	 * @return the referral discount of this subscriber
+	 */
+	@Override
+	public int getReferralDiscount() {
+		return model.getReferralDiscount();
+	}
+
+	/**
 	 * Returns the referred by user index of this subscriber.
 	 *
 	 * @return the referred by user index of this subscriber
@@ -1956,6 +2007,26 @@ public class SubscriberWrapper
 	@Override
 	public void setContractIndex(long contractIndex) {
 		model.setContractIndex(contractIndex);
+	}
+
+	/**
+	 * Sets the custom date1 of this subscriber.
+	 *
+	 * @param CustomDate1 the custom date1 of this subscriber
+	 */
+	@Override
+	public void setCustomDate1(Date CustomDate1) {
+		model.setCustomDate1(CustomDate1);
+	}
+
+	/**
+	 * Sets the custom date2 of this subscriber.
+	 *
+	 * @param CustomDate2 the custom date2 of this subscriber
+	 */
+	@Override
+	public void setCustomDate2(Date CustomDate2) {
+		model.setCustomDate2(CustomDate2);
 	}
 
 	/**
@@ -2501,6 +2572,16 @@ public class SubscriberWrapper
 	@Override
 	public void setReferralCount(Integer referralCount) {
 		model.setReferralCount(referralCount);
+	}
+
+	/**
+	 * Sets the referral discount of this subscriber.
+	 *
+	 * @param ReferralDiscount the referral discount of this subscriber
+	 */
+	@Override
+	public void setReferralDiscount(int ReferralDiscount) {
+		model.setReferralDiscount(ReferralDiscount);
 	}
 
 	/**

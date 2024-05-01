@@ -94,6 +94,9 @@ public class ServicesTransactionsSoap implements Serializable {
 		soapModel.setItem(model.getItem());
 		soapModel.setRenewalOptions(model.getRenewalOptions());
 		soapModel.setBillingActionCode(model.getBillingActionCode());
+		soapModel.setLastModify(model.getLastModify());
+		soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
+		soapModel.setProrateCoefficient(model.getProrateCoefficient());
 
 		return soapModel;
 	}
@@ -556,19 +559,19 @@ public class ServicesTransactionsSoap implements Serializable {
 		_lastHistoryIndex = lastHistoryIndex;
 	}
 
-	public float getDeposit() {
+	public String getDeposit() {
 		return _deposit;
 	}
 
-	public void setDeposit(float deposit) {
+	public void setDeposit(String deposit) {
 		_deposit = deposit;
 	}
 
-	public float getDepositWaiverAmount() {
+	public String getDepositWaiverAmount() {
 		return _depositWaiverAmount;
 	}
 
-	public void setDepositWaiverAmount(float depositWaiverAmount) {
+	public void setDepositWaiverAmount(String depositWaiverAmount) {
 		_depositWaiverAmount = depositWaiverAmount;
 	}
 
@@ -582,11 +585,11 @@ public class ServicesTransactionsSoap implements Serializable {
 		_subscriptionIdentifierIndex = subscriptionIdentifierIndex;
 	}
 
-	public float getSetupFeeWaiverAmount() {
+	public String getSetupFeeWaiverAmount() {
 		return _setupFeeWaiverAmount;
 	}
 
-	public void setSetupFeeWaiverAmount(float setupFeeWaiverAmount) {
+	public void setSetupFeeWaiverAmount(String setupFeeWaiverAmount) {
 		_setupFeeWaiverAmount = setupFeeWaiverAmount;
 	}
 
@@ -612,6 +615,30 @@ public class ServicesTransactionsSoap implements Serializable {
 
 	public void setBillingActionCode(int billingActionCode) {
 		_billingActionCode = billingActionCode;
+	}
+
+	public Date getLastModify() {
+		return _LastModify;
+	}
+
+	public void setLastModify(Date LastModify) {
+		_LastModify = LastModify;
+	}
+
+	public int getSubscriptionIndex() {
+		return _SubscriptionIndex;
+	}
+
+	public void setSubscriptionIndex(int SubscriptionIndex) {
+		_SubscriptionIndex = SubscriptionIndex;
+	}
+
+	public float getProrateCoefficient() {
+		return _ProrateCoefficient;
+	}
+
+	public void setProrateCoefficient(float ProrateCoefficient) {
+		_ProrateCoefficient = ProrateCoefficient;
 	}
 
 	private long _serviceTransactionIndex;
@@ -664,12 +691,15 @@ public class ServicesTransactionsSoap implements Serializable {
 	private Date _suspendDate;
 	private int _barringStatus;
 	private long _lastHistoryIndex;
-	private float _deposit;
-	private float _depositWaiverAmount;
+	private String _deposit;
+	private String _depositWaiverAmount;
 	private long _subscriptionIdentifierIndex;
-	private float _setupFeeWaiverAmount;
+	private String _setupFeeWaiverAmount;
 	private String _item;
 	private int _renewalOptions;
 	private int _billingActionCode;
+	private Date _LastModify;
+	private int _SubscriptionIndex;
+	private float _ProrateCoefficient;
 
 }

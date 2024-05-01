@@ -780,28 +780,30 @@ public interface ServicesTransactionsUpdateHistoryModel
 	 *
 	 * @return the deposit of this services transactions update history
 	 */
-	public float getDeposit();
+	@AutoEscape
+	public String getDeposit();
 
 	/**
 	 * Sets the deposit of this services transactions update history.
 	 *
 	 * @param deposit the deposit of this services transactions update history
 	 */
-	public void setDeposit(float deposit);
+	public void setDeposit(String deposit);
 
 	/**
 	 * Returns the deposit waiver amount of this services transactions update history.
 	 *
 	 * @return the deposit waiver amount of this services transactions update history
 	 */
-	public float getDepositWaiverAmount();
+	@AutoEscape
+	public String getDepositWaiverAmount();
 
 	/**
 	 * Sets the deposit waiver amount of this services transactions update history.
 	 *
 	 * @param depositWaiverAmount the deposit waiver amount of this services transactions update history
 	 */
-	public void setDepositWaiverAmount(float depositWaiverAmount);
+	public void setDepositWaiverAmount(String depositWaiverAmount);
 
 	/**
 	 * Returns the subscription identifier index of this services transactions update history.
@@ -819,6 +821,21 @@ public interface ServicesTransactionsUpdateHistoryModel
 		long subscriptionIdentifierIndex);
 
 	/**
+	 * Returns the setup fee waiver amount of this services transactions update history.
+	 *
+	 * @return the setup fee waiver amount of this services transactions update history
+	 */
+	@AutoEscape
+	public String getSetupFeeWaiverAmount();
+
+	/**
+	 * Sets the setup fee waiver amount of this services transactions update history.
+	 *
+	 * @param setupFeeWaiverAmount the setup fee waiver amount of this services transactions update history
+	 */
+	public void setSetupFeeWaiverAmount(String setupFeeWaiverAmount);
+
+	/**
 	 * Returns the billing action code of this services transactions update history.
 	 *
 	 * @return the billing action code of this services transactions update history
@@ -831,5 +848,47 @@ public interface ServicesTransactionsUpdateHistoryModel
 	 * @param billingActionCode the billing action code of this services transactions update history
 	 */
 	public void setBillingActionCode(int billingActionCode);
+
+	/**
+	 * Returns the last modify of this services transactions update history.
+	 *
+	 * @return the last modify of this services transactions update history
+	 */
+	public Date getLastModify();
+
+	/**
+	 * Sets the last modify of this services transactions update history.
+	 *
+	 * @param LastModify the last modify of this services transactions update history
+	 */
+	public void setLastModify(Date LastModify);
+
+	/**
+	 * Returns the subscription index of this services transactions update history.
+	 *
+	 * @return the subscription index of this services transactions update history
+	 */
+	public int getSubscriptionIndex();
+
+	/**
+	 * Sets the subscription index of this services transactions update history.
+	 *
+	 * @param SubscriptionIndex the subscription index of this services transactions update history
+	 */
+	public void setSubscriptionIndex(int SubscriptionIndex);
+
+	/**
+	 * Returns the lasthistory index of this services transactions update history.
+	 *
+	 * @return the lasthistory index of this services transactions update history
+	 */
+	public int getLasthistoryIndex();
+
+	/**
+	 * Sets the lasthistory index of this services transactions update history.
+	 *
+	 * @param LasthistoryIndex the lasthistory index of this services transactions update history
+	 */
+	public void setLasthistoryIndex(int LasthistoryIndex);
 
 }

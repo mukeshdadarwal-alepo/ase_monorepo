@@ -211,6 +211,14 @@ public class SubscriberTable extends BaseTable<SubscriberTable> {
 			Column.FLAG_DEFAULT);
 	public final Column<SubscriberTable, Boolean> isAffiliate = createColumn(
 		"isAffiliate", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+	public final Column<SubscriberTable, Date> CustomDate1 = createColumn(
+		"CustomDate1", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<SubscriberTable, Date> CustomDate2 = createColumn(
+		"CustomDate2", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<SubscriberTable, Integer> ReferralDiscount =
+		createColumn(
+			"ReferralDiscount", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
 
 	private SubscriberTable() {
 		super("users", SubscriberTable::new);

@@ -102,6 +102,9 @@ public class ServicesTransactionsWrapper
 		attributes.put("item", getItem());
 		attributes.put("renewalOptions", getRenewalOptions());
 		attributes.put("billingActionCode", getBillingActionCode());
+		attributes.put("LastModify", getLastModify());
+		attributes.put("SubscriptionIndex", getSubscriptionIndex());
+		attributes.put("ProrateCoefficient", getProrateCoefficient());
 
 		return attributes;
 	}
@@ -413,13 +416,13 @@ public class ServicesTransactionsWrapper
 			setLastHistoryIndex(lastHistoryIndex);
 		}
 
-		Float deposit = (Float)attributes.get("deposit");
+		String deposit = (String)attributes.get("deposit");
 
 		if (deposit != null) {
 			setDeposit(deposit);
 		}
 
-		Float depositWaiverAmount = (Float)attributes.get(
+		String depositWaiverAmount = (String)attributes.get(
 			"depositWaiverAmount");
 
 		if (depositWaiverAmount != null) {
@@ -433,7 +436,7 @@ public class ServicesTransactionsWrapper
 			setSubscriptionIdentifierIndex(subscriptionIdentifierIndex);
 		}
 
-		Float setupFeeWaiverAmount = (Float)attributes.get(
+		String setupFeeWaiverAmount = (String)attributes.get(
 			"setupFeeWaiverAmount");
 
 		if (setupFeeWaiverAmount != null) {
@@ -457,6 +460,25 @@ public class ServicesTransactionsWrapper
 
 		if (billingActionCode != null) {
 			setBillingActionCode(billingActionCode);
+		}
+
+		Date LastModify = (Date)attributes.get("LastModify");
+
+		if (LastModify != null) {
+			setLastModify(LastModify);
+		}
+
+		Integer SubscriptionIndex = (Integer)attributes.get(
+			"SubscriptionIndex");
+
+		if (SubscriptionIndex != null) {
+			setSubscriptionIndex(SubscriptionIndex);
+		}
+
+		Float ProrateCoefficient = (Float)attributes.get("ProrateCoefficient");
+
+		if (ProrateCoefficient != null) {
+			setProrateCoefficient(ProrateCoefficient);
 		}
 	}
 
@@ -571,7 +593,7 @@ public class ServicesTransactionsWrapper
 	 * @return the deposit of this services transactions
 	 */
 	@Override
-	public float getDeposit() {
+	public String getDeposit() {
 		return model.getDeposit();
 	}
 
@@ -581,7 +603,7 @@ public class ServicesTransactionsWrapper
 	 * @return the deposit waiver amount of this services transactions
 	 */
 	@Override
-	public float getDepositWaiverAmount() {
+	public String getDepositWaiverAmount() {
 		return model.getDepositWaiverAmount();
 	}
 
@@ -916,6 +938,16 @@ public class ServicesTransactionsWrapper
 	}
 
 	/**
+	 * Returns the last modify of this services transactions.
+	 *
+	 * @return the last modify of this services transactions
+	 */
+	@Override
+	public Date getLastModify() {
+		return model.getLastModify();
+	}
+
+	/**
 	 * Returns the plan index of this services transactions.
 	 *
 	 * @return the plan index of this services transactions
@@ -943,6 +975,16 @@ public class ServicesTransactionsWrapper
 	@Override
 	public String getPriorityTokens() {
 		return model.getPriorityTokens();
+	}
+
+	/**
+	 * Returns the prorate coefficient of this services transactions.
+	 *
+	 * @return the prorate coefficient of this services transactions
+	 */
+	@Override
+	public float getProrateCoefficient() {
+		return model.getProrateCoefficient();
 	}
 
 	/**
@@ -1061,7 +1103,7 @@ public class ServicesTransactionsWrapper
 	 * @return the setup fee waiver amount of this services transactions
 	 */
 	@Override
-	public float getSetupFeeWaiverAmount() {
+	public String getSetupFeeWaiverAmount() {
 		return model.getSetupFeeWaiverAmount();
 	}
 
@@ -1093,6 +1135,16 @@ public class ServicesTransactionsWrapper
 	@Override
 	public long getSubscriptionIdentifierIndex() {
 		return model.getSubscriptionIdentifierIndex();
+	}
+
+	/**
+	 * Returns the subscription index of this services transactions.
+	 *
+	 * @return the subscription index of this services transactions
+	 */
+	@Override
+	public int getSubscriptionIndex() {
+		return model.getSubscriptionIndex();
 	}
 
 	/**
@@ -1182,7 +1234,7 @@ public class ServicesTransactionsWrapper
 	 * @param deposit the deposit of this services transactions
 	 */
 	@Override
-	public void setDeposit(float deposit) {
+	public void setDeposit(String deposit) {
 		model.setDeposit(deposit);
 	}
 
@@ -1192,7 +1244,7 @@ public class ServicesTransactionsWrapper
 	 * @param depositWaiverAmount the deposit waiver amount of this services transactions
 	 */
 	@Override
-	public void setDepositWaiverAmount(float depositWaiverAmount) {
+	public void setDepositWaiverAmount(String depositWaiverAmount) {
 		model.setDepositWaiverAmount(depositWaiverAmount);
 	}
 
@@ -1527,6 +1579,16 @@ public class ServicesTransactionsWrapper
 	}
 
 	/**
+	 * Sets the last modify of this services transactions.
+	 *
+	 * @param LastModify the last modify of this services transactions
+	 */
+	@Override
+	public void setLastModify(Date LastModify) {
+		model.setLastModify(LastModify);
+	}
+
+	/**
 	 * Sets the plan index of this services transactions.
 	 *
 	 * @param planIndex the plan index of this services transactions
@@ -1554,6 +1616,16 @@ public class ServicesTransactionsWrapper
 	@Override
 	public void setPriorityTokens(String priorityTokens) {
 		model.setPriorityTokens(priorityTokens);
+	}
+
+	/**
+	 * Sets the prorate coefficient of this services transactions.
+	 *
+	 * @param ProrateCoefficient the prorate coefficient of this services transactions
+	 */
+	@Override
+	public void setProrateCoefficient(float ProrateCoefficient) {
+		model.setProrateCoefficient(ProrateCoefficient);
 	}
 
 	/**
@@ -1672,7 +1744,7 @@ public class ServicesTransactionsWrapper
 	 * @param setupFeeWaiverAmount the setup fee waiver amount of this services transactions
 	 */
 	@Override
-	public void setSetupFeeWaiverAmount(float setupFeeWaiverAmount) {
+	public void setSetupFeeWaiverAmount(String setupFeeWaiverAmount) {
 		model.setSetupFeeWaiverAmount(setupFeeWaiverAmount);
 	}
 
@@ -1706,6 +1778,16 @@ public class ServicesTransactionsWrapper
 		long subscriptionIdentifierIndex) {
 
 		model.setSubscriptionIdentifierIndex(subscriptionIdentifierIndex);
+	}
+
+	/**
+	 * Sets the subscription index of this services transactions.
+	 *
+	 * @param SubscriptionIndex the subscription index of this services transactions
+	 */
+	@Override
+	public void setSubscriptionIndex(int SubscriptionIndex) {
+		model.setSubscriptionIndex(SubscriptionIndex);
 	}
 
 	/**

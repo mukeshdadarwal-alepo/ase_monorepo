@@ -63,7 +63,7 @@ public class SubscriberCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(143);
+		StringBundler sb = new StringBundler(149);
 
 		sb.append("{subscriberIndex=");
 		sb.append(subscriberIndex);
@@ -207,6 +207,12 @@ public class SubscriberCacheModel
 		sb.append(nextUpcomingTopupDate);
 		sb.append(", isAffiliate=");
 		sb.append(isAffiliate);
+		sb.append(", CustomDate1=");
+		sb.append(CustomDate1);
+		sb.append(", CustomDate2=");
+		sb.append(CustomDate2);
+		sb.append(", ReferralDiscount=");
+		sb.append(ReferralDiscount);
 		sb.append("}");
 
 		return sb.toString();
@@ -504,6 +510,22 @@ public class SubscriberCacheModel
 
 		subscriberImpl.setIsAffiliate(isAffiliate);
 
+		if (CustomDate1 == Long.MIN_VALUE) {
+			subscriberImpl.setCustomDate1(null);
+		}
+		else {
+			subscriberImpl.setCustomDate1(new Date(CustomDate1));
+		}
+
+		if (CustomDate2 == Long.MIN_VALUE) {
+			subscriberImpl.setCustomDate2(null);
+		}
+		else {
+			subscriberImpl.setCustomDate2(new Date(CustomDate2));
+		}
+
+		subscriberImpl.setReferralDiscount(ReferralDiscount);
+
 		subscriberImpl.resetOriginalValues();
 
 		return subscriberImpl;
@@ -617,6 +639,10 @@ public class SubscriberCacheModel
 		nextUpcomingTopupDate = objectInput.readLong();
 
 		isAffiliate = objectInput.readBoolean();
+		CustomDate1 = objectInput.readLong();
+		CustomDate2 = objectInput.readLong();
+
+		ReferralDiscount = objectInput.readInt();
 	}
 
 	@Override
@@ -860,6 +886,10 @@ public class SubscriberCacheModel
 		objectOutput.writeLong(nextUpcomingTopupDate);
 
 		objectOutput.writeBoolean(isAffiliate);
+		objectOutput.writeLong(CustomDate1);
+		objectOutput.writeLong(CustomDate2);
+
+		objectOutput.writeInt(ReferralDiscount);
 	}
 
 	public long subscriberIndex;
@@ -933,5 +963,8 @@ public class SubscriberCacheModel
 	public int frequency;
 	public long nextUpcomingTopupDate;
 	public boolean isAffiliate;
+	public long CustomDate1;
+	public long CustomDate2;
+	public int ReferralDiscount;
 
 }

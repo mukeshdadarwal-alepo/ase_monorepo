@@ -146,6 +146,7 @@ public class ServicesTransactionsUpdateHistoryPersistenceImpl
 		dbColumnNames.put("suspendDate", "SuspendDate");
 		dbColumnNames.put("deposit", "Deposit");
 		dbColumnNames.put("depositWaiverAmount", "DepositWaiverAmount");
+		dbColumnNames.put("setupFeeWaiverAmount", "SetupFeeWaiverAmount");
 		dbColumnNames.put("billingActionCode", "billingActionPerformed");
 
 		setDBColumnNames(dbColumnNames);
@@ -762,7 +763,7 @@ public class ServicesTransactionsUpdateHistoryPersistenceImpl
 			"inputData26", "inputData27", "inputData28", "inputData29",
 			"inputData30", "planIndex", "serviceTokens", "ratingTokens",
 			"priorityTokens", "suspendDate", "deposit", "depositWaiverAmount",
-			"billingActionCode"
+			"setupFeeWaiverAmount", "billingActionCode"
 		});
 
 	@Override

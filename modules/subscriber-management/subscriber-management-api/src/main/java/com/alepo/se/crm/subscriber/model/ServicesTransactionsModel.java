@@ -794,28 +794,30 @@ public interface ServicesTransactionsModel
 	 *
 	 * @return the deposit of this services transactions
 	 */
-	public float getDeposit();
+	@AutoEscape
+	public String getDeposit();
 
 	/**
 	 * Sets the deposit of this services transactions.
 	 *
 	 * @param deposit the deposit of this services transactions
 	 */
-	public void setDeposit(float deposit);
+	public void setDeposit(String deposit);
 
 	/**
 	 * Returns the deposit waiver amount of this services transactions.
 	 *
 	 * @return the deposit waiver amount of this services transactions
 	 */
-	public float getDepositWaiverAmount();
+	@AutoEscape
+	public String getDepositWaiverAmount();
 
 	/**
 	 * Sets the deposit waiver amount of this services transactions.
 	 *
 	 * @param depositWaiverAmount the deposit waiver amount of this services transactions
 	 */
-	public void setDepositWaiverAmount(float depositWaiverAmount);
+	public void setDepositWaiverAmount(String depositWaiverAmount);
 
 	/**
 	 * Returns the subscription identifier index of this services transactions.
@@ -837,14 +839,15 @@ public interface ServicesTransactionsModel
 	 *
 	 * @return the setup fee waiver amount of this services transactions
 	 */
-	public float getSetupFeeWaiverAmount();
+	@AutoEscape
+	public String getSetupFeeWaiverAmount();
 
 	/**
 	 * Sets the setup fee waiver amount of this services transactions.
 	 *
 	 * @param setupFeeWaiverAmount the setup fee waiver amount of this services transactions
 	 */
-	public void setSetupFeeWaiverAmount(float setupFeeWaiverAmount);
+	public void setSetupFeeWaiverAmount(String setupFeeWaiverAmount);
 
 	/**
 	 * Returns the item of this services transactions.
@@ -888,5 +891,47 @@ public interface ServicesTransactionsModel
 	 * @param billingActionCode the billing action code of this services transactions
 	 */
 	public void setBillingActionCode(int billingActionCode);
+
+	/**
+	 * Returns the last modify of this services transactions.
+	 *
+	 * @return the last modify of this services transactions
+	 */
+	public Date getLastModify();
+
+	/**
+	 * Sets the last modify of this services transactions.
+	 *
+	 * @param LastModify the last modify of this services transactions
+	 */
+	public void setLastModify(Date LastModify);
+
+	/**
+	 * Returns the subscription index of this services transactions.
+	 *
+	 * @return the subscription index of this services transactions
+	 */
+	public int getSubscriptionIndex();
+
+	/**
+	 * Sets the subscription index of this services transactions.
+	 *
+	 * @param SubscriptionIndex the subscription index of this services transactions
+	 */
+	public void setSubscriptionIndex(int SubscriptionIndex);
+
+	/**
+	 * Returns the prorate coefficient of this services transactions.
+	 *
+	 * @return the prorate coefficient of this services transactions
+	 */
+	public float getProrateCoefficient();
+
+	/**
+	 * Sets the prorate coefficient of this services transactions.
+	 *
+	 * @param ProrateCoefficient the prorate coefficient of this services transactions
+	 */
+	public void setProrateCoefficient(float ProrateCoefficient);
 
 }

@@ -187,19 +187,35 @@ public class ServicesTransactionsUpdateHistoryTable
 	public final Column<ServicesTransactionsUpdateHistoryTable, Integer>
 		barringStatus = createColumn(
 			"barringStatus", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
-	public final Column<ServicesTransactionsUpdateHistoryTable, Float> deposit =
-		createColumn("Deposit", Float.class, Types.FLOAT, Column.FLAG_DEFAULT);
-	public final Column<ServicesTransactionsUpdateHistoryTable, Float>
+	public final Column<ServicesTransactionsUpdateHistoryTable, String>
+		deposit = createColumn(
+			"Deposit", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<ServicesTransactionsUpdateHistoryTable, String>
 		depositWaiverAmount = createColumn(
-			"DepositWaiverAmount", Float.class, Types.FLOAT,
+			"DepositWaiverAmount", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<ServicesTransactionsUpdateHistoryTable, Long>
 		subscriptionIdentifierIndex = createColumn(
 			"subscriptionIdentifierIndex", Long.class, Types.BIGINT,
 			Column.FLAG_DEFAULT);
+	public final Column<ServicesTransactionsUpdateHistoryTable, String>
+		setupFeeWaiverAmount = createColumn(
+			"SetupFeeWaiverAmount", String.class, Types.VARCHAR,
+			Column.FLAG_DEFAULT);
 	public final Column<ServicesTransactionsUpdateHistoryTable, Integer>
 		billingActionCode = createColumn(
 			"billingActionPerformed", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
+	public final Column<ServicesTransactionsUpdateHistoryTable, Date>
+		LastModify = createColumn(
+			"LastModify", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<ServicesTransactionsUpdateHistoryTable, Integer>
+		SubscriptionIndex = createColumn(
+			"SubscriptionIndex", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
+	public final Column<ServicesTransactionsUpdateHistoryTable, Integer>
+		LasthistoryIndex = createColumn(
+			"LasthistoryIndex", Integer.class, Types.INTEGER,
 			Column.FLAG_DEFAULT);
 
 	private ServicesTransactionsUpdateHistoryTable() {

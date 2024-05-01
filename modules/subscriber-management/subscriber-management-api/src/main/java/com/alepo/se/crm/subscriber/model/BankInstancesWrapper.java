@@ -59,6 +59,7 @@ public class BankInstancesWrapper
 		attributes.put("features", getFeatures());
 		attributes.put("previousBalance", getPreviousBalance());
 		attributes.put("recurringBalance", getRecurringBalance());
+		attributes.put("reservedUnits", getReservedUnits());
 
 		return attributes;
 	}
@@ -161,6 +162,12 @@ public class BankInstancesWrapper
 
 		if (recurringBalance != null) {
 			setRecurringBalance(recurringBalance);
+		}
+
+		Double reservedUnits = (Double)attributes.get("reservedUnits");
+
+		if (reservedUnits != null) {
+			setReservedUnits(reservedUnits);
 		}
 	}
 
@@ -338,6 +345,16 @@ public class BankInstancesWrapper
 	@Override
 	public Double getRecurringBalance() {
 		return model.getRecurringBalance();
+	}
+
+	/**
+	 * Returns the reserved units of this bank instances.
+	 *
+	 * @return the reserved units of this bank instances
+	 */
+	@Override
+	public Double getReservedUnits() {
+		return model.getReservedUnits();
 	}
 
 	/**
@@ -559,6 +576,16 @@ public class BankInstancesWrapper
 	@Override
 	public void setRecurringBalance(Double recurringBalance) {
 		model.setRecurringBalance(recurringBalance);
+	}
+
+	/**
+	 * Sets the reserved units of this bank instances.
+	 *
+	 * @param reservedUnits the reserved units of this bank instances
+	 */
+	@Override
+	public void setReservedUnits(Double reservedUnits) {
+		model.setReservedUnits(reservedUnits);
 	}
 
 	/**

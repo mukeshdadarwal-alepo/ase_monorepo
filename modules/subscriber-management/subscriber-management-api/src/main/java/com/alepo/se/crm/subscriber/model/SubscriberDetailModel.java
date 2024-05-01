@@ -1367,6 +1367,20 @@ public interface SubscriberDetailModel extends BaseModel<SubscriberDetail> {
 	public void setDateOfBirth(Date dateOfBirth);
 
 	/**
+	 * Returns the gender of this subscriber detail.
+	 *
+	 * @return the gender of this subscriber detail
+	 */
+	public int getGender();
+
+	/**
+	 * Sets the gender of this subscriber detail.
+	 *
+	 * @param gender the gender of this subscriber detail
+	 */
+	public void setGender(int gender);
+
+	/**
 	 * Returns the user fields update for of this subscriber detail.
 	 *
 	 * @return the user fields update for of this subscriber detail

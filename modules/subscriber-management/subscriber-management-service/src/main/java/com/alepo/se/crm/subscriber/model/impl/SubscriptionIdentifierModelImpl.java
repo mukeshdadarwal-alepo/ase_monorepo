@@ -471,12 +471,7 @@ public class SubscriptionIdentifierModelImpl
 	@JSON
 	@Override
 	public String getSubscriptionType() {
-		if (_subscriptionType == null) {
-			return "";
-		}
-		else {
-			return _subscriptionType;
-		}
+		return _subscriptionType;
 	}
 
 	@Override

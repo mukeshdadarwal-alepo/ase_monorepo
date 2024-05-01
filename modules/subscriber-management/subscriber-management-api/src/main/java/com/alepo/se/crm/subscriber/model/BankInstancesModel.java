@@ -283,4 +283,18 @@ public interface BankInstancesModel extends BaseModel<BankInstances> {
 	 */
 	public void setRecurringBalance(Double recurringBalance);
 
+	/**
+	 * Returns the reserved units of this bank instances.
+	 *
+	 * @return the reserved units of this bank instances
+	 */
+	public Double getReservedUnits();
+
+	/**
+	 * Sets the reserved units of this bank instances.
+	 *
+	 * @param reservedUnits the reserved units of this bank instances
+	 */
+	public void setReservedUnits(Double reservedUnits);
+
 }

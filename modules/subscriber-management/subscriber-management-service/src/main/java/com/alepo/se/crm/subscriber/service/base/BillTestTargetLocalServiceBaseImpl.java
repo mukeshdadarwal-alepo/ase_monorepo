@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.subscriber.service.base;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.BillTestTarget;
 import com.alepo.se.crm.subscriber.service.BillTestTargetLocalService;
 import com.alepo.se.crm.subscriber.service.BillTestTargetLocalServiceUtil;
@@ -26,6 +25,8 @@ import com.alepo.se.crm.subscriber.service.persistence.BillingAllowancePromotion
 import com.alepo.se.crm.subscriber.service.persistence.ChatbotLogsPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CreditLineStatementPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CreditTransferHistoryPersistence;
+import com.alepo.se.crm.subscriber.service.persistence.CustomQueryFinder;
+import com.alepo.se.crm.subscriber.service.persistence.CustomQueryPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CustomerPasswordPolicyPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CustomerViewHistoryTabPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CustomerViewTabPersistence;
@@ -530,6 +531,12 @@ public abstract class BillTestTargetLocalServiceBaseImpl
 
 	@Reference
 	protected CustomerViewTabPersistence customerViewTabPersistence;
+
+	@Reference
+	protected CustomQueryPersistence customQueryPersistence;
+
+	@Reference
+	protected CustomQueryFinder customQueryFinder;
 
 	@Reference
 	protected DunningNotificationLogsPersistence

@@ -1684,6 +1684,7 @@ public class SubscriberDetailPersistenceImpl
 		dbColumnNames.put("faxHome", "FaxHome");
 		dbColumnNames.put("salutation", "Salutation");
 		dbColumnNames.put("dateOfBirth", "DateOfBirth");
+		dbColumnNames.put("gender", "Gender");
 		dbColumnNames.put("invoicePreference", "InvoicePreference");
 		dbColumnNames.put("userSubCategory", "UserSubCategory");
 
@@ -2376,7 +2377,8 @@ public class SubscriberDetailPersistenceImpl
 			"transferCurrencyType", "newPlanIndex", "language",
 			"preferredCurrency", "userCategory", "userIdentificationNo",
 			"mobile", "securityQuestion", "securityAnswer", "faxHome",
-			"salutation", "dateOfBirth", "invoicePreference", "userSubCategory"
+			"salutation", "dateOfBirth", "gender", "invoicePreference",
+			"userSubCategory"
 		});
 
 	@Override

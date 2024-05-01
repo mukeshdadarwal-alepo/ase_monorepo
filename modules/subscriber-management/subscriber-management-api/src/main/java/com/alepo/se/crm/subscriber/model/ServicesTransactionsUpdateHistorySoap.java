@@ -90,7 +90,11 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable {
 		soapModel.setDepositWaiverAmount(model.getDepositWaiverAmount());
 		soapModel.setSubscriptionIdentifierIndex(
 			model.getSubscriptionIdentifierIndex());
+		soapModel.setSetupFeeWaiverAmount(model.getSetupFeeWaiverAmount());
 		soapModel.setBillingActionCode(model.getBillingActionCode());
+		soapModel.setLastModify(model.getLastModify());
+		soapModel.setSubscriptionIndex(model.getSubscriptionIndex());
+		soapModel.setLasthistoryIndex(model.getLasthistoryIndex());
 
 		return soapModel;
 	}
@@ -545,19 +549,19 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable {
 		_barringStatus = barringStatus;
 	}
 
-	public float getDeposit() {
+	public String getDeposit() {
 		return _deposit;
 	}
 
-	public void setDeposit(float deposit) {
+	public void setDeposit(String deposit) {
 		_deposit = deposit;
 	}
 
-	public float getDepositWaiverAmount() {
+	public String getDepositWaiverAmount() {
 		return _depositWaiverAmount;
 	}
 
-	public void setDepositWaiverAmount(float depositWaiverAmount) {
+	public void setDepositWaiverAmount(String depositWaiverAmount) {
 		_depositWaiverAmount = depositWaiverAmount;
 	}
 
@@ -571,12 +575,44 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable {
 		_subscriptionIdentifierIndex = subscriptionIdentifierIndex;
 	}
 
+	public String getSetupFeeWaiverAmount() {
+		return _setupFeeWaiverAmount;
+	}
+
+	public void setSetupFeeWaiverAmount(String setupFeeWaiverAmount) {
+		_setupFeeWaiverAmount = setupFeeWaiverAmount;
+	}
+
 	public int getBillingActionCode() {
 		return _billingActionCode;
 	}
 
 	public void setBillingActionCode(int billingActionCode) {
 		_billingActionCode = billingActionCode;
+	}
+
+	public Date getLastModify() {
+		return _LastModify;
+	}
+
+	public void setLastModify(Date LastModify) {
+		_LastModify = LastModify;
+	}
+
+	public int getSubscriptionIndex() {
+		return _SubscriptionIndex;
+	}
+
+	public void setSubscriptionIndex(int SubscriptionIndex) {
+		_SubscriptionIndex = SubscriptionIndex;
+	}
+
+	public int getLasthistoryIndex() {
+		return _LasthistoryIndex;
+	}
+
+	public void setLasthistoryIndex(int LasthistoryIndex) {
+		_LasthistoryIndex = LasthistoryIndex;
 	}
 
 	private long _historyIndex;
@@ -628,9 +664,13 @@ public class ServicesTransactionsUpdateHistorySoap implements Serializable {
 	private String _priorityTokens;
 	private Date _suspendDate;
 	private int _barringStatus;
-	private float _deposit;
-	private float _depositWaiverAmount;
+	private String _deposit;
+	private String _depositWaiverAmount;
 	private long _subscriptionIdentifierIndex;
+	private String _setupFeeWaiverAmount;
 	private int _billingActionCode;
+	private Date _LastModify;
+	private int _SubscriptionIndex;
+	private int _LasthistoryIndex;
 
 }

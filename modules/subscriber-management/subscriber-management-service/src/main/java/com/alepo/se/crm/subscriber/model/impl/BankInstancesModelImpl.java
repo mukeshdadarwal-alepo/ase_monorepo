@@ -79,7 +79,7 @@ public class BankInstancesModelImpl
 		{"creditLine", Types.DOUBLE}, {"isUnlimitedBank", Types.INTEGER},
 		{"subscriptionIdentifierIndex", Types.BIGINT},
 		{"features", Types.VARCHAR}, {"previousBalance", Types.DOUBLE},
-		{"recurringBalance", Types.DOUBLE}
+		{"recurringBalance", Types.DOUBLE}, {"reservedUnits", Types.DOUBLE}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -102,10 +102,11 @@ public class BankInstancesModelImpl
 		TABLE_COLUMNS_MAP.put("features", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("previousBalance", Types.DOUBLE);
 		TABLE_COLUMNS_MAP.put("recurringBalance", Types.DOUBLE);
+		TABLE_COLUMNS_MAP.put("reservedUnits", Types.DOUBLE);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table bankinstances (bankInstanceIndex LONG not null primary key,subscriptionIndex LONG,BankTypeIndex LONG,crmSystemId VARCHAR(75) null,balance DOUBLE,accumulatedUsage DOUBLE,startDate DATE null,validityDate DATE null,AssociatedServices VARCHAR(75) null,CreditLimit DOUBLE,creditLine DOUBLE,isUnlimitedBank INTEGER,subscriptionIdentifierIndex LONG,features VARCHAR(75) null,previousBalance DOUBLE,recurringBalance DOUBLE)";
+		"create table bankinstances (bankInstanceIndex LONG not null primary key,subscriptionIndex LONG,BankTypeIndex LONG,crmSystemId VARCHAR(75) null,balance DOUBLE,accumulatedUsage DOUBLE,startDate DATE null,validityDate DATE null,AssociatedServices VARCHAR(75) null,CreditLimit DOUBLE,creditLine DOUBLE,isUnlimitedBank INTEGER,subscriptionIdentifierIndex LONG,features VARCHAR(75) null,previousBalance DOUBLE,recurringBalance DOUBLE,reservedUnits DOUBLE)";
 
 	public static final String TABLE_SQL_DROP = "drop table bankinstances";
 
@@ -210,6 +211,7 @@ public class BankInstancesModelImpl
 		model.setFeatures(soapModel.getFeatures());
 		model.setPreviousBalance(soapModel.getPreviousBalance());
 		model.setRecurringBalance(soapModel.getRecurringBalance());
+		model.setReservedUnits(soapModel.getReservedUnits());
 
 		return model;
 	}
@@ -447,6 +449,11 @@ public class BankInstancesModelImpl
 			"recurringBalance",
 			(BiConsumer<BankInstances, Double>)
 				BankInstances::setRecurringBalance);
+		attributeGetterFunctions.put(
+			"reservedUnits", BankInstances::getReservedUnits);
+		attributeSetterBiConsumers.put(
+			"reservedUnits",
+			(BiConsumer<BankInstances, Double>)BankInstances::setReservedUnits);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -768,6 +775,21 @@ public class BankInstancesModelImpl
 		_recurringBalance = recurringBalance;
 	}
 
+	@JSON
+	@Override
+	public Double getReservedUnits() {
+		return _reservedUnits;
+	}
+
+	@Override
+	public void setReservedUnits(Double reservedUnits) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_reservedUnits = reservedUnits;
+	}
+
 	public long getColumnBitmask() {
 		if (_columnBitmask > 0) {
 			return _columnBitmask;
@@ -839,6 +861,7 @@ public class BankInstancesModelImpl
 		bankInstancesImpl.setFeatures(getFeatures());
 		bankInstancesImpl.setPreviousBalance(getPreviousBalance());
 		bankInstancesImpl.setRecurringBalance(getRecurringBalance());
+		bankInstancesImpl.setReservedUnits(getReservedUnits());
 
 		bankInstancesImpl.resetOriginalValues();
 
@@ -1004,6 +1027,12 @@ public class BankInstancesModelImpl
 			bankInstancesCacheModel.recurringBalance = recurringBalance;
 		}
 
+		Double reservedUnits = getReservedUnits();
+
+		if (reservedUnits != null) {
+			bankInstancesCacheModel.reservedUnits = reservedUnits;
+		}
+
 		return bankInstancesCacheModel;
 	}
 
@@ -1093,6 +1122,7 @@ public class BankInstancesModelImpl
 	private String _features;
 	private Double _previousBalance;
 	private Double _recurringBalance;
+	private Double _reservedUnits;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -1140,6 +1170,7 @@ public class BankInstancesModelImpl
 		_columnOriginalValues.put("features", _features);
 		_columnOriginalValues.put("previousBalance", _previousBalance);
 		_columnOriginalValues.put("recurringBalance", _recurringBalance);
+		_columnOriginalValues.put("reservedUnits", _reservedUnits);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -1196,6 +1227,8 @@ public class BankInstancesModelImpl
 		columnBitmasks.put("previousBalance", 16384L);
 
 		columnBitmasks.put("recurringBalance", 32768L);
+
+		columnBitmasks.put("reservedUnits", 65536L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

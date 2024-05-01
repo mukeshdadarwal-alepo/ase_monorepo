@@ -50,6 +50,7 @@ public class BankInstancesSoap implements Serializable {
 		soapModel.setFeatures(model.getFeatures());
 		soapModel.setPreviousBalance(model.getPreviousBalance());
 		soapModel.setRecurringBalance(model.getRecurringBalance());
+		soapModel.setReservedUnits(model.getReservedUnits());
 
 		return soapModel;
 	}
@@ -233,6 +234,14 @@ public class BankInstancesSoap implements Serializable {
 		_recurringBalance = recurringBalance;
 	}
 
+	public Double getReservedUnits() {
+		return _reservedUnits;
+	}
+
+	public void setReservedUnits(Double reservedUnits) {
+		_reservedUnits = reservedUnits;
+	}
+
 	private long _bankInstanceIndex;
 	private long _subscriptionIndex;
 	private long _bankTypeIndex;
@@ -249,5 +258,6 @@ public class BankInstancesSoap implements Serializable {
 	private String _features;
 	private Double _previousBalance;
 	private Double _recurringBalance;
+	private Double _reservedUnits;
 
 }

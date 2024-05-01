@@ -66,7 +66,7 @@ public class ServicesTransactionsUpdateHistoryCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(107);
+		StringBundler sb = new StringBundler(115);
 
 		sb.append("{historyIndex=");
 		sb.append(historyIndex);
@@ -172,8 +172,16 @@ public class ServicesTransactionsUpdateHistoryCacheModel
 		sb.append(depositWaiverAmount);
 		sb.append(", subscriptionIdentifierIndex=");
 		sb.append(subscriptionIdentifierIndex);
+		sb.append(", setupFeeWaiverAmount=");
+		sb.append(setupFeeWaiverAmount);
 		sb.append(", billingActionCode=");
 		sb.append(billingActionCode);
+		sb.append(", LastModify=");
+		sb.append(LastModify);
+		sb.append(", SubscriptionIndex=");
+		sb.append(SubscriptionIndex);
+		sb.append(", LasthistoryIndex=");
+		sb.append(LasthistoryIndex);
 		sb.append("}");
 
 		return sb.toString();
@@ -476,13 +484,48 @@ public class ServicesTransactionsUpdateHistoryCacheModel
 		}
 
 		servicesTransactionsUpdateHistoryImpl.setBarringStatus(barringStatus);
-		servicesTransactionsUpdateHistoryImpl.setDeposit(deposit);
-		servicesTransactionsUpdateHistoryImpl.setDepositWaiverAmount(
-			depositWaiverAmount);
+
+		if (deposit == null) {
+			servicesTransactionsUpdateHistoryImpl.setDeposit("");
+		}
+		else {
+			servicesTransactionsUpdateHistoryImpl.setDeposit(deposit);
+		}
+
+		if (depositWaiverAmount == null) {
+			servicesTransactionsUpdateHistoryImpl.setDepositWaiverAmount("");
+		}
+		else {
+			servicesTransactionsUpdateHistoryImpl.setDepositWaiverAmount(
+				depositWaiverAmount);
+		}
+
 		servicesTransactionsUpdateHistoryImpl.setSubscriptionIdentifierIndex(
 			subscriptionIdentifierIndex);
+
+		if (setupFeeWaiverAmount == null) {
+			servicesTransactionsUpdateHistoryImpl.setSetupFeeWaiverAmount("");
+		}
+		else {
+			servicesTransactionsUpdateHistoryImpl.setSetupFeeWaiverAmount(
+				setupFeeWaiverAmount);
+		}
+
 		servicesTransactionsUpdateHistoryImpl.setBillingActionCode(
 			billingActionCode);
+
+		if (LastModify == Long.MIN_VALUE) {
+			servicesTransactionsUpdateHistoryImpl.setLastModify(null);
+		}
+		else {
+			servicesTransactionsUpdateHistoryImpl.setLastModify(
+				new Date(LastModify));
+		}
+
+		servicesTransactionsUpdateHistoryImpl.setSubscriptionIndex(
+			SubscriptionIndex);
+		servicesTransactionsUpdateHistoryImpl.setLasthistoryIndex(
+			LasthistoryIndex);
 
 		servicesTransactionsUpdateHistoryImpl.resetOriginalValues();
 
@@ -550,14 +593,18 @@ public class ServicesTransactionsUpdateHistoryCacheModel
 		suspendDate = objectInput.readLong();
 
 		barringStatus = objectInput.readInt();
-
-		deposit = objectInput.readFloat();
-
-		depositWaiverAmount = objectInput.readFloat();
+		deposit = objectInput.readUTF();
+		depositWaiverAmount = objectInput.readUTF();
 
 		subscriptionIdentifierIndex = objectInput.readLong();
+		setupFeeWaiverAmount = objectInput.readUTF();
 
 		billingActionCode = objectInput.readInt();
+		LastModify = objectInput.readLong();
+
+		SubscriptionIndex = objectInput.readInt();
+
+		LasthistoryIndex = objectInput.readInt();
 	}
 
 	@Override
@@ -821,13 +868,35 @@ public class ServicesTransactionsUpdateHistoryCacheModel
 
 		objectOutput.writeInt(barringStatus);
 
-		objectOutput.writeFloat(deposit);
+		if (deposit == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(deposit);
+		}
 
-		objectOutput.writeFloat(depositWaiverAmount);
+		if (depositWaiverAmount == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(depositWaiverAmount);
+		}
 
 		objectOutput.writeLong(subscriptionIdentifierIndex);
 
+		if (setupFeeWaiverAmount == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(setupFeeWaiverAmount);
+		}
+
 		objectOutput.writeInt(billingActionCode);
+		objectOutput.writeLong(LastModify);
+
+		objectOutput.writeInt(SubscriptionIndex);
+
+		objectOutput.writeInt(LasthistoryIndex);
 	}
 
 	public long historyIndex;
@@ -879,9 +948,13 @@ public class ServicesTransactionsUpdateHistoryCacheModel
 	public String priorityTokens;
 	public long suspendDate;
 	public int barringStatus;
-	public float deposit;
-	public float depositWaiverAmount;
+	public String deposit;
+	public String depositWaiverAmount;
 	public long subscriptionIdentifierIndex;
+	public String setupFeeWaiverAmount;
 	public int billingActionCode;
+	public long LastModify;
+	public int SubscriptionIndex;
+	public int LasthistoryIndex;
 
 }

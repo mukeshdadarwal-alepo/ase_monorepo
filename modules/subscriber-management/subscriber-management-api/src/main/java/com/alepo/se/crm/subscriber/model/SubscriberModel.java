@@ -1108,4 +1108,46 @@ public interface SubscriberModel extends BaseModel<Subscriber> {
 	 */
 	public void setIsAffiliate(boolean isAffiliate);
 
+	/**
+	 * Returns the custom date1 of this subscriber.
+	 *
+	 * @return the custom date1 of this subscriber
+	 */
+	public Date getCustomDate1();
+
+	/**
+	 * Sets the custom date1 of this subscriber.
+	 *
+	 * @param CustomDate1 the custom date1 of this subscriber
+	 */
+	public void setCustomDate1(Date CustomDate1);
+
+	/**
+	 * Returns the custom date2 of this subscriber.
+	 *
+	 * @return the custom date2 of this subscriber
+	 */
+	public Date getCustomDate2();
+
+	/**
+	 * Sets the custom date2 of this subscriber.
+	 *
+	 * @param CustomDate2 the custom date2 of this subscriber
+	 */
+	public void setCustomDate2(Date CustomDate2);
+
+	/**
+	 * Returns the referral discount of this subscriber.
+	 *
+	 * @return the referral discount of this subscriber
+	 */
+	public int getReferralDiscount();
+
+	/**
+	 * Sets the referral discount of this subscriber.
+	 *
+	 * @param ReferralDiscount the referral discount of this subscriber
+	 */
+	public void setReferralDiscount(int ReferralDiscount);
+
 }

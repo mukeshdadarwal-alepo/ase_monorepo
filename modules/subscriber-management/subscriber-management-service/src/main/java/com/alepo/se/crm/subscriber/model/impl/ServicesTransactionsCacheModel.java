@@ -65,7 +65,7 @@ public class ServicesTransactionsCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(115);
+		StringBundler sb = new StringBundler(121);
 
 		sb.append("{serviceTransactionIndex=");
 		sb.append(serviceTransactionIndex);
@@ -181,6 +181,12 @@ public class ServicesTransactionsCacheModel
 		sb.append(renewalOptions);
 		sb.append(", billingActionCode=");
 		sb.append(billingActionCode);
+		sb.append(", LastModify=");
+		sb.append(LastModify);
+		sb.append(", SubscriptionIndex=");
+		sb.append(SubscriptionIndex);
+		sb.append(", ProrateCoefficient=");
+		sb.append(ProrateCoefficient);
 		sb.append("}");
 
 		return sb.toString();
@@ -475,11 +481,32 @@ public class ServicesTransactionsCacheModel
 
 		servicesTransactionsImpl.setBarringStatus(barringStatus);
 		servicesTransactionsImpl.setLastHistoryIndex(lastHistoryIndex);
-		servicesTransactionsImpl.setDeposit(deposit);
-		servicesTransactionsImpl.setDepositWaiverAmount(depositWaiverAmount);
+
+		if (deposit == null) {
+			servicesTransactionsImpl.setDeposit("");
+		}
+		else {
+			servicesTransactionsImpl.setDeposit(deposit);
+		}
+
+		if (depositWaiverAmount == null) {
+			servicesTransactionsImpl.setDepositWaiverAmount("");
+		}
+		else {
+			servicesTransactionsImpl.setDepositWaiverAmount(
+				depositWaiverAmount);
+		}
+
 		servicesTransactionsImpl.setSubscriptionIdentifierIndex(
 			subscriptionIdentifierIndex);
-		servicesTransactionsImpl.setSetupFeeWaiverAmount(setupFeeWaiverAmount);
+
+		if (setupFeeWaiverAmount == null) {
+			servicesTransactionsImpl.setSetupFeeWaiverAmount("");
+		}
+		else {
+			servicesTransactionsImpl.setSetupFeeWaiverAmount(
+				setupFeeWaiverAmount);
+		}
 
 		if (item == null) {
 			servicesTransactionsImpl.setItem("");
@@ -490,6 +517,16 @@ public class ServicesTransactionsCacheModel
 
 		servicesTransactionsImpl.setRenewalOptions(renewalOptions);
 		servicesTransactionsImpl.setBillingActionCode(billingActionCode);
+
+		if (LastModify == Long.MIN_VALUE) {
+			servicesTransactionsImpl.setLastModify(null);
+		}
+		else {
+			servicesTransactionsImpl.setLastModify(new Date(LastModify));
+		}
+
+		servicesTransactionsImpl.setSubscriptionIndex(SubscriptionIndex);
+		servicesTransactionsImpl.setProrateCoefficient(ProrateCoefficient);
 
 		servicesTransactionsImpl.resetOriginalValues();
 
@@ -559,19 +596,21 @@ public class ServicesTransactionsCacheModel
 		barringStatus = objectInput.readInt();
 
 		lastHistoryIndex = objectInput.readLong();
-
-		deposit = objectInput.readFloat();
-
-		depositWaiverAmount = objectInput.readFloat();
+		deposit = objectInput.readUTF();
+		depositWaiverAmount = objectInput.readUTF();
 
 		subscriptionIdentifierIndex = objectInput.readLong();
-
-		setupFeeWaiverAmount = objectInput.readFloat();
+		setupFeeWaiverAmount = objectInput.readUTF();
 		item = objectInput.readUTF();
 
 		renewalOptions = objectInput.readInt();
 
 		billingActionCode = objectInput.readInt();
+		LastModify = objectInput.readLong();
+
+		SubscriptionIndex = objectInput.readInt();
+
+		ProrateCoefficient = objectInput.readFloat();
 	}
 
 	@Override
@@ -837,13 +876,28 @@ public class ServicesTransactionsCacheModel
 
 		objectOutput.writeLong(lastHistoryIndex);
 
-		objectOutput.writeFloat(deposit);
+		if (deposit == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(deposit);
+		}
 
-		objectOutput.writeFloat(depositWaiverAmount);
+		if (depositWaiverAmount == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(depositWaiverAmount);
+		}
 
 		objectOutput.writeLong(subscriptionIdentifierIndex);
 
-		objectOutput.writeFloat(setupFeeWaiverAmount);
+		if (setupFeeWaiverAmount == null) {
+			objectOutput.writeUTF("");
+		}
+		else {
+			objectOutput.writeUTF(setupFeeWaiverAmount);
+		}
 
 		if (item == null) {
 			objectOutput.writeUTF("");
@@ -855,6 +909,11 @@ public class ServicesTransactionsCacheModel
 		objectOutput.writeInt(renewalOptions);
 
 		objectOutput.writeInt(billingActionCode);
+		objectOutput.writeLong(LastModify);
+
+		objectOutput.writeInt(SubscriptionIndex);
+
+		objectOutput.writeFloat(ProrateCoefficient);
 	}
 
 	public long serviceTransactionIndex;
@@ -907,12 +966,15 @@ public class ServicesTransactionsCacheModel
 	public long suspendDate;
 	public int barringStatus;
 	public long lastHistoryIndex;
-	public float deposit;
-	public float depositWaiverAmount;
+	public String deposit;
+	public String depositWaiverAmount;
 	public long subscriptionIdentifierIndex;
-	public float setupFeeWaiverAmount;
+	public String setupFeeWaiverAmount;
 	public String item;
 	public int renewalOptions;
 	public int billingActionCode;
+	public long LastModify;
+	public int SubscriptionIndex;
+	public float ProrateCoefficient;
 
 }

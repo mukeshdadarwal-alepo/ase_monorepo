@@ -77,6 +77,9 @@ public class BankInstancesTable extends BaseTable<BankInstancesTable> {
 		createColumn(
 			"recurringBalance", Double.class, Types.DOUBLE,
 			Column.FLAG_DEFAULT);
+	public final Column<BankInstancesTable, Double> reservedUnits =
+		createColumn(
+			"reservedUnits", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
 
 	private BankInstancesTable() {
 		super("bankinstances", BankInstancesTable::new);

@@ -293,6 +293,8 @@ public class SubscriberDetailTable extends BaseTable<SubscriberDetailTable> {
 			"Salutation", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailTable, Date> dateOfBirth = createColumn(
 		"DateOfBirth", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailTable, Integer> gender = createColumn(
+		"Gender", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailTable, String> userFieldsUpdateFor =
 		createColumn(
 			"userFieldsUpdateFor", String.class, Types.VARCHAR,
