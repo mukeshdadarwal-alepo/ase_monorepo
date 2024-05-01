@@ -148,7 +148,6 @@ public final class LicenseExpiryNotificationSender implements Serializable
     public String getMessageToSend()
     {
         String message = "";
-        Long days = 0L;
         SimpleDateFormat dateFormat = new SimpleDateFormat("dd/MM/yyyy");
         Date expirationDate = LicenseValidator.getInstance().getLicenseObject().getExpirationDate();
         logger.trace("expirationDate: " + expirationDate);
@@ -156,7 +155,7 @@ public final class LicenseExpiryNotificationSender implements Serializable
         String expirationDateString = dateFormat.format(expirationDate);
         logger.trace("expirationDateString: " + expirationDateString);
         logger.trace("newExpiryDateString: " + newExpiryDateString);
-        days = calaculateExpirationDays(expirationDate);
+        Long days = calaculateExpirationDays(expirationDate);
         logger.debug("days Remaining: " + days);
         if (days >= 0 && days <= 30)
         {
