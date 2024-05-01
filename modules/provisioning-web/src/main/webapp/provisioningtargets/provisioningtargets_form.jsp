@@ -259,7 +259,7 @@
 			                    <alepo-core:message key="TARGET_SYSTEM_PARAMETER" /></label>
 			                </legend>
 			                <alepo-core:div>
-			                    <input type="button" onclick="addParameterRow();" value="Add" class="add-button float-right">
+			                    <input type="button" onclick="addParameterRow();" value="<alepo-core:message key='Add' />" class="add-button float-right">
 			                </alepo-core:div>
 			                <br>
 			                <table border="1" id="targetParameterTable">
