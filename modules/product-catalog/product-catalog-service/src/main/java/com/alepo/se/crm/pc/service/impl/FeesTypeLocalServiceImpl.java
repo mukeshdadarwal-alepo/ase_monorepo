@@ -19,6 +19,8 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.util.List;
+
 import org.osgi.service.component.annotations.Component;
 
 
@@ -61,6 +63,27 @@ public class FeesTypeLocalServiceImpl extends FeesTypeLocalServiceBaseImpl
         catch (NoSuchFeesTypeException | SystemException e)
         {
             logger.trace(e.getCause());
+            return null;
+        }
+    }
+
+
+    /**
+     * Finds FeesType by the fee category.
+     * 
+     * @param category The category of the fee
+     * @return A list of FeesType found for the given fee category, or null if not found
+     *         or an error occurs
+     */
+    public List<FeesType> findByFeeCategory(int category)
+    {
+        try
+        {
+            return this.feesTypePersistence.findByFeeCategory(category);
+        }
+        catch (SystemException e)
+        {
+            logger.error("An error occurred while finding FeesType by fee category: " + e.getMessage());
             return null;
         }
     }

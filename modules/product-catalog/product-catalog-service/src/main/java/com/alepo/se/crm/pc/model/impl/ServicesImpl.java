@@ -44,8 +44,20 @@ import org.apache.commons.lang.StringUtils;
 public class ServicesImpl extends ServicesBaseImpl
 {
 
+    /** The Constant serialVersionUID. */
+    private static final long serialVersionUID = 1L;
     /** The Constant logger. */
     private static final Log logger = LogFactoryUtil.getLog(ServicesImpl.class);
+    /** The Constant SERVICE_BASE_. */
+    public static final int SERVICE_BASE_ = 1;
+    /** The Constant SERVICE_DEVICE_. */
+    public static final int SERVICE_DEVICE_ = 2;
+    /** The Constant SERVICE_ADD_ON_. */
+    public static final int SERVICE_ADD_ON_ = 3;
+    /** The Constant SERVICE_CUG_. */
+    public static final int SERVICE_CUG_ = 4;
+    /** The Constant SERVICE_CONTENT_. */
+    public static final int SERVICE_CONTENT_ = 5;
 
 
     /*
@@ -151,30 +163,33 @@ public class ServicesImpl extends ServicesBaseImpl
     }
 
 
-    public boolean isExternalActivationRequired() throws PortalException, SystemException
+    private boolean isExternalActionRequired(String actionType) throws PortalException, SystemException
     {
-        boolean isExtenalActivationRequired = false;
-        String tagsForActivationWorkFlowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems",
-                "SubscriptionTagsForActivationWorkFlow");
-        if (StringUtils.isNotEmpty(tagsForActivationWorkFlowConf))
+        logger.debug("Checking if external " + actionType + " is required.");
+        boolean isExternalActionRequired = false;
+        String workflowConfigKey = "SubscriptionTagsFor" + actionType + "WorkFlow";
+        String tagsForWorkflowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems", workflowConfigKey);
+        if (StringUtils.isNotEmpty(tagsForWorkflowConf))
         {
-            List<String> configuredTokenList = Arrays.asList(tagsForActivationWorkFlowConf.split(","));
+            List<String> configuredTokenList = Arrays.asList(tagsForWorkflowConf.split(","));
+            // Check if the subscription type is among the configured tokens
             if (configuredTokenList.contains(this.getSubscriptionType()))
             {
-                isExtenalActivationRequired = true;
+                isExternalActionRequired = true;
             }
         }
-        return isExtenalActivationRequired;
+        return isExternalActionRequired;
     }
 
-    /** The Constant SERVICE_BASE_. */
-    public static final int SERVICE_BASE_ = 1;
-    /** The Constant SERVICE_DEVICE_. */
-    public static final int SERVICE_DEVICE_ = 2;
-    /** The Constant SERVICE_ADD_ON_. */
-    public static final int SERVICE_ADD_ON_ = 3;
-    /** The Constant SERVICE_CUG_. */
-    public static final int SERVICE_CUG_ = 4;
-    /** The Constant SERVICE_CONTENT_. */
-    public static final int SERVICE_CONTENT_ = 5;
+
+    public boolean isExternalActivationRequired() throws PortalException, SystemException
+    {
+        return isExternalActionRequired("Activation");
+    }
+
+
+    public boolean isExternalCancellationRequired() throws PortalException, SystemException
+    {
+        return isExternalActionRequired("Cancellation");
+    }
 }

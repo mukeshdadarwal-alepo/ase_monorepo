@@ -55,18 +55,34 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
     public List<Object> getReferenceColumns(String referenceTable) throws SystemException
     {
         List<Object> columnList_ = CustomQueryLocalServiceUtil.queryResultSet("Select * FROM " + referenceTable, 1000);
-        // List<String> columns = new ArrayList<>();
         if (columnList_ != null && !columnList_.isEmpty())
         {
-            /*
-             * for (Object columnMeta : columnList_) { logger.info(columnMeta+
-             * "columnMeta"); Object[] columnMetaValues = (Object[]) columnMeta; String
-             * columnName = String.valueOf(columnMetaValues[0]); columns.add(columnName);
-             * }
-             */
             return columnList_;
         }
         return null;
+    }
+
+
+    /**
+     * Finds ServiceOptionsFees by the service option index and fee category.
+     * 
+     * @param serviceOptionIndex The index of the service option
+     * @param feeCategory The category of the fee
+     * @return A list of ServiceOptionsFees found for the given service option index and
+     *         fee category, or null if not found or an error occurs
+     */
+    public List<ServiceOptionsFees> findByServiceOptionAndFeeCategory(long serviceOptionIndex, int feeCategory)
+    {
+        try
+        {
+            logger.info("Searching for Service Option Fees with service option index " + serviceOptionIndex + " and fee category " + feeCategory);
+            return serviceOptionsFeesPersistence.findByServiceOptionAndFeeCategory(serviceOptionIndex, feeCategory);
+        }
+        catch (SystemException e)
+        {
+            logger.error("An error occurred while finding Service Options Fees: " + e.getMessage());
+            return null;
+        }
     }
 
 
@@ -114,7 +130,7 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
         boolean isNew = false;
         if (serviceOptionsFeesObj == null)
         {
-            logger.info("New Service option fee type found, So we will add this.");
+            logger.trace("New Service option fee type found, So we will add this.");
             isNew = true;
             serviceOptionsFeesObj = createServiceOptionsFees(CounterLocalServiceUtil.increment(ServiceOptionsFees.class.getName()));
             serviceOptionsFeesObj.setServiceOptionIndex(serviceOptionIndex);
@@ -123,12 +139,12 @@ public class ServiceOptionsFeesLocalServiceImpl extends ServiceOptionsFeesLocalS
         }
         else
         {
-            logger.info("Update Service option fee type amount.");
+            logger.trace("Update Service option fee type amount.");
             serviceOptionsFeesObj.setFeeAmount(feeAmount);
         }
         if (optionFeePriceColumn != null && serviceOptionsFeesObj != null)
         {
-            logger.info("Update Service option fee price identifier.");
+            logger.trace("Update Service option fee price identifier.");
             serviceOptionsFeesObj.setReferenceColumn(optionFeePriceColumn);
             serviceOptionsFeesObj.setFeeMultiplier(feeMultiplier);
         }

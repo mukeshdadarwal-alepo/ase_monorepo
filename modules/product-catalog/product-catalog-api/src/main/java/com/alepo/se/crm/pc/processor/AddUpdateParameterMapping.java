@@ -24,7 +24,6 @@ import java.util.List;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The Class AddUpdateParameterMapping.
  */
@@ -181,7 +180,8 @@ public class AddUpdateParameterMapping extends RequestProcessorAbstract
         {
             ParameterMapping parameterMapping = ParameterMappingLocalServiceUtil.findByProvisioningTargetAndServiceParameter(provisioningTargetIndex,
                     serviceParameters.getServiceParameterIndex());
-            ParameterMappingLocalServiceUtil.deleteParameterMapping(parameterMapping);
+            ParameterMappingLocalServiceUtil.deleteParameterMapping(parameterMapping.getParameterMappingIndex());
+            ParameterMappingLocalServiceUtil.clearCache();
         }
         catch (Exception e)
         {
