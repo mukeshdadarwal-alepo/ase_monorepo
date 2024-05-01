@@ -157,6 +157,7 @@
 	}
 </style>
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
+
 <script type="text/javascript">
 	function Close()
 	{
@@ -169,16 +170,16 @@
 		var usageRatingRowCount = parseInt($("#serviceUsageRatingConfigurationBase").children().length) + 1;
 		
 		$('#serviceUsageRatingConfigurationBase').
-		append("<tr id='UsageRatingRow-"+usageRatingRowCount+"'>"+
-			"<td colspan='3'>"+
+			append("<tr id='UsageRatingRow-"+usageRatingRowCount+"'>"+
+			"<td>"+
 			"<select index="+usageRatingRowCount+" name='<portlet:namespace/>eventChargeLabel' id='eventChargeLabel-"+usageRatingRowCount+"' class='eventChargeName form-control' style='width:210px;' >"+
 			"</select>"+
 			"</td>"+
-			"<td colspan='3'>"+
+			"<td>"+
 			"<select index="+usageRatingRowCount+" name='<portlet:namespace/>ratePlan' class='form-control' id='ratePlanId-"+usageRatingRowCount+"' style='width:210px;'>"+
 			"</select>"+
 			"</td>"+
-			"<td colspan='3' id='priorityColumn-"+usageRatingRowCount+"'>"+
+			"<td id='priorityColumn-"+usageRatingRowCount+"'>"+
 			"<input id='priority-"+usageRatingRowCount+"'  type='Number' class='ratePlanPriority form-control' min='1' />"+
 			"</td>"+
 			"<td>"+
@@ -378,7 +379,7 @@
 	
 	function showTemplate(){
 	   	var referencetable = $('#itemList').val();
-	   	modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable);
+	   	modalPopup('<liferay-ui:message key="REFERENCE_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable);
 	   	return false;
 	}
 		function alphabeticSort(a, b) {    
@@ -457,9 +458,17 @@
 					</tr>
 				</table>
 				<br>
+				<table>
+					<tr>
+						<td>
+				
 				<label id="feeListTh1" style="font-weight: bold;white-space:normal;margin-left:200px; text-align: center;">
 					<liferay-ui:message key="AMOUNT"/>
 				</label>
+				</td>
+						<tr>
+				</table>
+				
 				<br>
 				<table class="taglib-search-iterator" style="margin-left:20px;width:95%;">
 					<tr>
@@ -561,10 +570,10 @@
 				<legend><label><alepo-core:message key="USEAGE_RATING" /></label></legend>
 				<table class="taglib-search-iterator" > 
 			 		<alepo-core:tr>
-						<th colspan="3" style="text-align:center;">
+						<th>
 							<b><alepo-core:message key="EVENT_CHARGE_LABEL" /></b>
 						</th>
-				 		<th colspan="3" style="text-align:center;" >
+				 		<th>
 							<b><alepo-core:message key="RATE_PLAN"/></b>
 			    		</th>
 						<%if(isRatecutter){%>
@@ -582,7 +591,7 @@
 			  		<tbody id="serviceUsageRatingConfigurationBase">
 			<%	for(int index = 1; index <= 8; index++) { %>
 					<alepo-core:tr dependson="eventChargeLabel">
-						<alepo-core:td colspan="3" >
+						<alepo-core:td>
 							<select index="<%=index %>" name="<portlet:namespace/>eventChargeLabel" id="eventChargeLabel-<%=index %>" class="eventChargeName" style="width:210px;" >
 								<option value="">--Select--</option>
 								<c:forEach var="chargeableEvent" items="${chargeableEventMap}">
@@ -590,7 +599,7 @@
 								</c:forEach>
 							</select>
 						</alepo-core:td>
-						<alepo-core:td colspan="3" style="">
+						<alepo-core:td>
 							<select name="<portlet:namespace/>ratePlan" id="ratePlanId-<%=index %>" style="width:210px;" index="<%=index %>" class=""  >
 								<option  value="">--Select--</option>
 								<option style="font-weight: bold; color: red" disabled="disabled" value="--Rate Plan--"> --Rate Plan-- </option>
@@ -604,7 +613,7 @@
 							</select>
 						</alepo-core:td>
 						<%if(isRatecutter){%>
-						<alepo-core:td colspan="3" style="">
+						<alepo-core:td>
 						 <input id="priority-<%=index %>"  type="Number" class="ratePlanPriority form-control" min="1" /> 
 						</alepo-core:td>						
 				<%}	if(index == 8) { %>
@@ -715,20 +724,26 @@
 		$("#serviceOptionFeesConfiguration").
 		append("<tr id='serviceOptionFee-" + feesChildren + "' class='serviceOptionFeeTRData'>" +
 				"	<td>" +
-				"		<select id='optionFeeType-" + feesChildren + "' name='optionFeeType-" + feesChildren + "' class='optionFeeType form-control' style='width: 200px;' >" +
+				"		<select id='optionFeeType-" + feesChildren + "' name='optionFeeType-" + feesChildren + "' class='optionFeeType form-control'>" +
 				"		</select>" +
 				"	</td>" +
-				"	<td class='row pt-3'>" +
-				"		<input type='text' placeholder='$column name' value='' id='optionFeePriceColumn-" + feesChildren + "' name='optionFeePriceColumn-" + feesChildren + "' class='optionFeePriceColumn form-control' style='width: 115px;'/>" +
-				"		&nbsp;<span class='pt-2'>X</span>" +
+				"	<td>" +
+				"    <div>"+
+				"		<input type='text' placeholder='$column name' value='' id='optionFeePriceColumn-" + feesChildren + "' name='optionFeePriceColumn-" + feesChildren + "' class='optionFeePriceColumn form-control'/>" +
+				"		&nbsp;<span>X</span>" +
+				"    </div>"+
 				"	</td>" +
-				"	<td class='pt-3'>" +
-				"		<input type='text' value='0.0' id='optionFeeMultiplier-" + feesChildren + "' name='optionFeeMultiplier-" + feesChildren + "' class='optionFeeMultiplier form-control' style='width: 115px;'/>" +
+				"	<td>" +
+				"    <div>"+
+				"		<input type='text' value='0.0' id='optionFeeMultiplier-" + feesChildren + "' name='optionFeeMultiplier-" + feesChildren + "' class='optionFeeMultiplier form-control' oninput='validateDecimalInput(event)'/>" +
 				"		&nbsp;" +
+				"    </div>"+
 				"	</td>" +
-				"	<td class='row'>" +
-				"		<input type='text' value='0' id='optionFeeAmount-" + feesChildren + "' name='optionFeeAmount-" + feesChildren + "' class='optionFeeAmount number form-control' style='width: 150px;'/>" +
-				"		&nbsp;<span id='currencyName' class='currencyName pt-2'></span>" +
+				"	<td>" +
+				"    <div>"+
+				"		<input type='text' value='0' id='optionFeeAmount-" + feesChildren + "' name='optionFeeAmount-" + feesChildren + "' class='optionFeeAmount number' oninput='validateDecimalInput(event)'/>" +
+				"		&nbsp;<span id='currencyName' class='currencyName'></span>" +
+				"      </div>"+
 				"	</td>" +
 				"	<td>" +
 				"	<i class='fa-solid fa-circle-plus' id='buttonAddNewOptionFee-" + feesChildren + "' name='addFeesOptionRow' onclick='addNewOptionFeesRow(this)'></i>"+

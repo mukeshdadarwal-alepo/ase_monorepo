@@ -12,180 +12,165 @@
     
 %>
 <script type="text/javascript">
-	
+	var oPcPackageTable;
 	function setPackage(offerName)
 	{
 		offerName=decodeURIComponent(offerName)
 		if(offerName != null)
 		{
-			parent.window[0].jQuery('#alepo-serviceparameters-fm #packageName').val(offerName);
+			jQuery('#alepo-serviceparameters-fm #packageName').val(offerName);
 			showchannelList();
 		}
 		$('#packageList .cancel-button').click();
 	}
-
-	function showchannelList(){
-    	parent.window[0].$('#packageListTR').removeClass('d-none').addClass('d-block');
-    }
 	
 	function doSearch() {
 		$('.error').hide();
-		var ele='#packageMessage';
+		var ele = '#packageMessage';
 		var name = $('input[name="name"]').val();
 		var tagsName = $('input[name="tags"]').val();
 		var category = $('input[name="category"]').val();
+	
 		$.ajax({
-				type: "POST",
-				dataType: "json",
-				url: '<%=fetchPackage%>',
-				data: { "name" : name ,
-					    "tags" : tagsName,
-						"category" : category},
-				beforeSend: function(){
-					downloading = $(ele).html();
-					$(ele).html('<span class="processing">&nbsp;</span>');
-				},
-				success: function(json)
-				{
-					if(json.statusCode == "0")
-					{
-						$('.dynamicrow').remove();
-						$.each(json.additional.rowMap, function (i,obj){
-							var tbl = ('#pcPackageTable');
-							var description = '';
+			type: "POST",
+			dataType: "json",
+			url: '<%=fetchPackage%>',
+			data: {
+				"name": name,
+				"tags": tagsName,
+				"category": category
+			},
+			beforeSend: function () {
+				downloading = $(ele).html();
+				$(ele).html('<span class="processing">&nbsp;</span>');
+			},
+			success: function (json) {
+				oPcPackageTable.fnClearTable();
+				if (json.statusCode == "0") {
+					var rowsData = [];
+					$.each(json.additional.rowMap, function (i, obj) {
+						var description = '';
 							if(obj.description != null && !obj.description.includes('null'))
 								description = obj.description;
 							var category = '';
 							if(obj.category != null && !obj.category.includes('null'))
 								category = obj.category;
-							var $row = '';
-							if(i % 2 != 0)
-							{
-								$row = $('<tr class ="odd dynamicrow">'+
-								'<td><a href="javascript:;;" onClick="javascript:setPackage(\''+obj.name+'\');">'+obj.name+'</a></td>'+
-								'<td>'+description+'</td>'+
-								'<td>'+category+'</td>'+
-								'<td>'+obj.tags+'</td>'+
-								'</tr>'); 
-							}
-							else
-							{
-								$row = $('<tr class ="even dynamicrow">'+
-								'<td><a href="javascript:;;" onClick="javascript:setPackage(\''+obj.name+'\');">'+obj.name+'</a></td>'+
-								'<td>'+description+'</td>'+
-								'<td>'+category+'</td>'+
-								'<td>'+obj.tags+'</td>'+
-								'</tr>');  
-							} 
-							$('table> tbody:last').append($row);
-						});
-						if(json.additional.rowMap.length == 0)
-						{
-							$('.dynamicrow').remove();
-							$('.error').show();		
-						}
-					}
-					else
-					{
-						$('.dynamicrow').remove();
-						$('.error').show();
-						$("#save-button").attr("disabled", true);
-					}
-					$(ele).html(downloading);
-				},
-				error: function(data)
-				{
-					$('.dynamicrow').remove();
+						var rowData = [
+							'<a href="javascript:;;" onClick="javascript:setPackage(\'' + obj.name + '\');">' + obj.name + '</a>',
+							description,
+							category,
+							obj.tags
+						];
+	
+						rowsData.push(rowData); 
+					});
+	
+					oPcPackageTable.fnAddData(rowsData);
+					oPcPackageTable.fnDraw();
+					oPcPackageTable.fnSettings().iTotalRecords = 0;
+					oPcPackageTable.fnSettings().iTotalDisplayRecords = 0;
+					$('#pcPackageTable tbody tr').addClass('dynamicrow');
+				} else {
+					oPcPackageTable.fnClearTable();
 					$('.error').show();
-					$(ele).html(downloading);
-					 $("#save-button").attr("disabled", true);
-				},
-				
-			});
-		
+					$("#save-button").attr("disabled", true);
+					oPcPackageTable.fnSettings().iTotalRecords = 0;
+					oPcPackageTable.fnSettings().iTotalDisplayRecords = 0;
+				}
+				$(ele).html(downloading);
+			},
+			error: function (data) {
+				oPcPackageTable.fnClearTable();
+				$('.error').show();
+				$(ele).html(downloading);
+				$("#save-button").attr("disabled", true);
+				oPcPackageTable.fnSettings().iTotalRecords = 0;
+				oPcPackageTable.fnSettings().iTotalDisplayRecords = 0;
+			},
+		});
 	}
 	
-	jQuery(document).ready(function(){
-      listAllPackages();
-      $("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-  
-  });
+	jQuery(document).ready(function () {
+		listAllPackages();
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*', showTooltip: true });
+		var pcPackageTableAlign = document.getElementsByClassName("ui-dialog")[1];
+		pcPackageTableAlign.style.left = "50%";
+		pcPackageTableAlign.style.transform = "translateX(-50%)";
+		pcPackageTableAlign.style.top = "0px";
+	});
 	
 	function listAllPackages() {
 		$('.error').hide();
-		var ele1='#packageMessage';
-		 $.ajax({
-				type: "POST",
-				dataType: "json",
-				url: '<%=fetchPackage%>',
-				data: {
-					"tags" : '<%=itemOffersTags%>'
-				},
-				beforeSend: function(){
-					downloading = $(ele1).html();
-					$(ele1).html('<span class="processing">&nbsp;</span>');
-				},
-				success: function(json)
-				{
-					if(json.statusCode == "0")
-					{
-						$('.dynamicrow').remove();
-						$.each(json.additional.rowMap, function (i,obj){
-							var tbl = ('#pcPackageTable');
-							var description = '';
+		var ele1 = '#packageMessage';
+		$.ajax({
+			type: "POST",
+			dataType: "json",
+			url: '<%=fetchPackage%>',
+			data: {
+				"tags": '<%=itemOffersTags%>'
+			},
+			beforeSend: function () {
+				downloading = $(ele1).html();
+				$(ele1).html('<span class="processing">&nbsp;</span>');
+			},
+			success: function (json) {
+				if (json.statusCode == "0") {
+					var rowsData = [];
+	
+					$.each(json.additional.rowMap, function (i, obj) {
+						var description = '';
 							if(obj.description != null && !obj.description.includes('null'))
 								description = obj.description;
 							var category = '';
 							if(obj.category != null && !obj.category.includes('null'))
 								category = obj.category;
-							var $row = '';
-							if(i % 2 != 0)
-							{
-								$row = $('<tr class ="even dynamicrow">'+
-								'<td><a href="javascript:;;" onClick="javascript:setPackage(\''+encodeURIComponent(obj.name)+'\');">'+obj.name+'</a></td>'+
-								'<td>'+description+'</td>'+
-								'<td>'+category+'</td>'+
-								'<td>'+obj.tags+'</td>'+
-								'</tr>'); 
-							}
-							else
-							{
-								$row = $('<tr class ="even dynamicrow">'+
-								'<td><a href="javascript:;;" onClick="javascript:setPackage(\''+encodeURIComponent(obj.name)+'\');">'+obj.name+'</a></td>'+
-								'<td>'+description+'</td>'+
-								'<td>'+category+'</td>'+
-								'<td>'+obj.tags+'</td>'+
-								'</tr>');  
-							}			
-							$('table> tbody:last').append($row);
-						});
-						if(json.additional.rowMap.length == 0)
-						{
-							$('.dynamicrow').remove();
-							$('.error').show();
-						}
-					}
-					else
-					{
-						$('.error').show();
-					}
-					$(ele1).html(downloading);
-				},
-				error: function(data)
-				{
-					$('.dynamicrow').remove();
+						var rowData = [
+							'<a href="javascript:;;" onClick="javascript:setPackage(\'' + encodeURIComponent(obj.name) + '\');">' + obj.name + '</a>',
+							description,
+							category,
+							obj.tags
+						];
+	
+						rowsData.push(rowData);
+					});
+	
+					oPcPackageTable = $('#pcPackageTable').dataTable({
+						"sPaginationType": "full_numbers",
+						"bAutoWidth": false,
+						"aaSorting": [[0, "asc"]],
+						"aoColumns": [
+							{ "bVisible": true },  
+							{ "bVisible": true },
+							{ "bVisible": true },
+							{ "bVisible": true }
+						],
+						"bSort": false,
+						"bDestroy": true
+					});
+	
+					oPcPackageTable.fnAddData(rowsData);
+					oPcPackageTable.fnDraw();
+					$("#pcPackageTable_filter").css("display", "none");
+					$("#pcPackageTable_paginate").css("padding-bottom", "50px");
+					$("#pcPackageTable").css("width","500px");
+				} else {
 					$('.error').show();
-					$(ele1).html(downloading);
-					 $("#save-button").attr("disabled", true);
-				},
-				
-			});
+				}
+				$(ele1).html(downloading);
+			},
+			error: function (data) {
+				$('.error').show();
+				$(ele1).html(downloading);
+				$("#save-button").attr("disabled", true);
+			},
+		});
 	}
 
 </script>
+
 <input type="hidden" id ="index" name="indexData">
 		<h2><label><alepo-core:message key="PACKAGE_LIST"/></label></h2>
-		<jsp:include page="/serviceparameters/packagelist_search.jsp" />
+		<jsp:include page="/serviceparameters/packagelist_search.jsp" />		
 <div class="table-responsive alptablewrapper">
     <table class="table table-striped table-bordered table-hover" id="pcPackageTable alepo-table">
         <thead>
@@ -202,10 +187,6 @@
     </table>
 </div>
 
-<div id="packageMessage" ></div>
-<div class ="alert alert-danger fade in alert-dismissable error portlet-msg-error">
-	No Package found.
-</div>
 <br>
 <alepo-core:div class="actions alepo-card-footer p-3 mx-2 d-flex flex-row-reverse row border-top pt-2" id="packageList">
 		<alepo-core:button class="cancel-button" languageKey="CANCEL"  onclick="Liferay.Popup.close(this);"/>

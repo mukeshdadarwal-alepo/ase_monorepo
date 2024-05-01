@@ -120,7 +120,7 @@
 				                        <alepo-core:input name="maxFreezePeriod" size="39" class="digits" />
 				                    </c:otherwise>
 				                </c:choose>
-				                <alepo-core:span><b>&nbsp;Days </b></alepo-core:span>
+				                <alepo-core:span><b>&nbsp;<liferay-ui:message key="Days" /> </b></alepo-core:span>
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
@@ -157,7 +157,7 @@
 				                        <alepo-core:input name="minInterval" size="39" class="digits" />
 				                    </c:otherwise>
 				                </c:choose>
-				                <alepo-core:span><b>&nbsp;Days </b></alepo-core:span>
+				                <alepo-core:span><b>&nbsp;<liferay-ui:message key="Days" /> </b></alepo-core:span>
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    

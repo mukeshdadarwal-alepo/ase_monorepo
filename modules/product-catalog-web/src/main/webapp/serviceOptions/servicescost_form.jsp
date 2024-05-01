@@ -472,6 +472,16 @@ function Close()
 											</alepo-core:div>
 										</alepo-core:div>
 									</alepo-core:div>
+									<alepo-core:div class="row px-4 pb-2" dependson="isupdateAllowed">
+               							<alepo-core:div class="col-sm-12 pb-2">
+                  							<alepo-core:div class="row" >
+                     							<alepo-core:check name="updateAllowed" checked='<%=serviceTagsList.contains(alacarteServiceTag)?"false":"true"%>'/>
+                     							<b>	
+                        							<alepo-core:message key="ALLOWED_UPDATE"/>
+                     							</b>
+                  							</alepo-core:div>
+               							</alepo-core:div>
+            						</alepo-core:div>
 
 									</fieldset>	
 										<alepo-core:div class="row">

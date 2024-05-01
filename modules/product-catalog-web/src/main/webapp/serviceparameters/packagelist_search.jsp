@@ -1,4 +1,4 @@
-
+	
 
 <%@ include file="../init.jsp" %>
 
@@ -105,7 +105,7 @@ input[type=text] {
                <alepo-core:div class="alepo-card-footer">
                   <br />
                   <input class="search-button" TYPE="button" value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="addTags(); doSearch();"/>
-                  <input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="resetForm('searchPCPackage');listAllPackages();resetClicked();"/>
+                  <input class="reset-button" TYPE="button"	value="<liferay-ui:message key='RESET'/>" onclick="resetForm('searchPCPackage');listAllPackages();resetClicked();oPcPackageTable.fnClearTable();"/
                </alepo-core:div>
             </div>
          </div>

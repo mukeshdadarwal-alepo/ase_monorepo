@@ -88,13 +88,15 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 	}
 	
 	function setCalculatedFees()
-	{
-		jQuery('#service-renderer #PeriodFee_<%=serviceOptionIndex%>').html(currencyFormater(selectedChannelsPeriodFee,'<%=decimalPlaces%>'));
-		jQuery('#service-renderer #SetupFee_<%=serviceOptionIndex%>').html(currencyFormater(selectedChannelsSetupFee,'<%=decimalPlaces%>'));
-		jQuery('#service-renderer #DepositFee_<%=serviceOptionIndex%>').html(currencyFormater(selectedChannelsDepositFee,'<%=decimalPlaces%>'));
-		jQuery('#service-renderer #Actual_PeriodFee_<%=serviceOptionIndex%>').attr('value',currencyFormater(selectedChannelsPeriodFee,'<%=decimalPlaces%>'));
-		jQuery('#service-renderer #Actual_SetupFee_<%=serviceOptionIndex%>').attr('value',currencyFormater(selectedChannelsSetupFee,'<%=decimalPlaces%>'));
-		jQuery('#service-renderer #Actual_DepositFee_<%=serviceOptionIndex%>').attr('value',currencyFormater(selectedChannelsDepositFee,'<%=decimalPlaces%>'));
+	{		
+		jQuery('#service-renderer .PeriodFees_<%=serviceOptionIndex%>').html(currencyFormater(selectedChannelsPeriodFee,'<%=decimalPlaces%>'));
+		jQuery('#service-renderer .SetupFees_<%=serviceOptionIndex%>').html(currencyFormater(selectedChannelsSetupFee,'<%=decimalPlaces%>'));
+		jQuery('#service-renderer .DepositFees_<%=serviceOptionIndex%>').html(currencyFormater(selectedChannelsDepositFee,'<%=decimalPlaces%>'));
+		jQuery('#service-renderer .Actual_PeriodFee_<%=serviceOptionIndex%>').attr('value',currencyFormater(selectedChannelsPeriodFee,'<%=decimalPlaces%>'));
+		jQuery('#service-renderer .Actual_SetupFee_<%=serviceOptionIndex%>').attr('value',currencyFormater(selectedChannelsSetupFee,'<%=decimalPlaces%>'));
+		jQuery('#service-renderer .Actual_DepositFee_<%=serviceOptionIndex%>').attr('value',currencyFormater(selectedChannelsDepositFee,'<%=decimalPlaces%>'));
+	}
+
 	}
 	
 	function setMultipleChannels()
@@ -154,8 +156,27 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 	{
  		createAndAddTabs();
  		loadChannelImages();
- 		$('#listContainer').html(getTable());
-			loadDataTable();   
+ 		$('#listContainer').html(getTable());   
+			loadDataTable(); 
+			$('select[name="pcChannelTable_length"]').change(function() {
+				setTimeout(function() {
+					var items = $("[name=selectChannel]");
+					for ( var i=0; i< items.length; i++)
+		            {
+						if(!items[i].checked)
+						{
+							$("[name=allChannel]").attr('checked',false);
+							break;	
+						}
+						else
+						{
+							$("[name=allChannel]").attr('checked',true);
+						}
+		            }
+
+				}, 500);
+			});    
+
 				
 		$("#PeriodFeeFromInput").change(function(){
 			var multiplier = parseFloat('<%=feesColumnsInfo.get(0)[1]%>');
@@ -502,12 +523,28 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 					else{
 						checkBoxHtml = '<td><input type="checkbox" name="selectChannel" id="channelsName_'+channelsName+'" value="'+row[1]+'" '+isSelected+' onclick="selectedChannelPopups()"/></td>';
 					}
+					setTimeout(function () {
+						var itemsOnPage = document.querySelectorAll("[name=selectChannel]");
+						for (var i = 0; i < itemsOnPage.length; i++) {
+						if (!itemsOnPage[i].checked) {
+						$("[name=allChannel]").attr('checked',false);
+						 break;
+						}
+						else{
+							$("[name=allChannel]").attr('checked',true);	
+						}
+						}
+						},200);
+
 					return checkBoxHtml;
                 }
             }]
         });
         // code end to populate dataTable
-		preSelectedChannelsList();
+        setTimeout(function () {
+  		  preSelectedChannelsList();
+  		},500);
+
     }
 	
 		function loadChannelImages(){		    
@@ -567,21 +604,29 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 			var selectedChannelName = null;
 			var addChannel = "";
 			var preChannelSelected = '<%=previousChannels %>';
+			if(channels != undefined)
+			{
+			var preChannelSelected =channels;
 			var temp = '';
 			if(preChannelSelected !=''){
-				temp = preChannelSelected.split(',');
+				temp = preChannelSelected.split(",");
 			}
-			for(i=0;i<temp.length;i++){
-				var test=temp[i];
-				if(!selectedData.includes(test)){
-					selectedData.push(test);
+							
+			for(i=0; i<temp.length;i++){
+				var prechannelName=temp[i];
+					if(!selectedData.includes(prechannelName)){
+						selectedData.push(prechannelName);
+
+					
 					feesArray.push({
-						"name":previousFeesArray[i].name,
-						"periodFees":previousFeesArray[i].periodFees,
-						"setupFees":previousFeesArray[i].setupFees ,
-						"depositFees":previousFeesArray[i].depositFees
+						"name": prechannelName,
+						"periodFees":document.getElementById("PeriodFee_"+prechannelName)?document.getElementById("PeriodFee_"+prechannelName).value:0,
+						"setupFees":document.getElementById("SetupFee_"+prechannelName)?document.getElementById("SetupFee_"+prechannelName).value:0,
+						"depositFees":document.getElementById("DepositFee_"+prechannelName)?document.getElementById("DepositFee_"+prechannelName).value:0
+
 					})
 				}	
+			}
 			}
 			for (i=0; i< items.length; i++)
 			{
@@ -638,10 +683,33 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 			if(selectedData.length == 0){
 				$(".channelIcon").css('display', 'none');
 			}
-			$("#count").html('<span style="font-weight:600"><liferay-ui:message key="selected_channels" />('+selectedChannelCount+')</span>');
+			$("#count").html('<span style="font-weight:600"><liferay-ui:message key="selected_channels" />&nbsp;('+selectedChannelCount+')</span>');
+			var rowsInTable = document.querySelectorAll("#pcChannelTable tbody tr");
+			var numberOfRows = rowsInTable.length;
+			var deselectChannelCount;
+			for(i=0; i< items.length; i++)
+			{
+				if(!items[i].checked){
+					deselectChannelCount = true;
+					break;
+				}
+			}
+			if(channels)
+			{
+			 var channelsArray = channels.split(',');
+			 var filteredChannels = [];
+			for(var i=0 ; i<channelsArray.length; i++)
+		    {
+				if(selectedData.includes(channelsArray[i]))
+				{
+					filteredChannels.push(channelsArray[i]);
+				}
+			}
+			channels = filteredChannels.join(',');
+		    }
+			if(selectedChannelCount >= numberOfRows && !deselectChannelCount)
+			{
 
-			var selectedChannelelem = document.getElementsByName("pcChannelTable_length")[0].value;
-			if(selectedChannelCount >= selectedChannelelem){
 				$("[name=allChannel]").attr('checked',true);
 			}else{
 				$("[name=allChannel]").attr('checked',false);
@@ -660,6 +728,19 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 					selectedData.splice(i,1);
 				}
 			}
+			if(channels != undefined)
+			{
+			  channels=channels.split(",");
+			for(var i=0 ; i< channels.length ; i++)
+			{
+			  if(channels[i] == channelId)
+			  {
+				channels.splice(i, 1);
+			  }
+			}
+			 channels=channels.join(",");
+		    }
+
 			selectedChannelPopups();
 		}
 
@@ -689,10 +770,18 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 			$("#count").html('<span style="font-weight:600"><liferay-ui:message key="selected_channels"/>'+' ('+selectedChannelCount+')</span>');
 			var sPopup = "#sChannelsPopups";
 			$(sPopup).html(addChannel);	
-			var selectedChannelelem = document.getElementsByName("pcChannelTable_length")[0].value;
-			console.log("selectedChannelelem",selectedChannelelem);
-			if(selectedChannelCount >= selectedChannelelem){
-				$("[name=allChannel]").attr('checked',true);
+			var listofitems = $("[name=selectChannel]");
+			for ( var i=0; i< listofitems .length; i++)
+			{
+				if(!listofitems[i].checked)
+				{
+					$("[name=allChannel]").attr('checked',false);
+					break;	
+				}
+				else
+				{
+				   $("[name=allChannel]").attr('checked',true);
+				}
 			}
 		}
 
@@ -715,7 +804,7 @@ var tabsToDisplay = '<%=tabsToDisplay%>';
 	   {
 		   $("#tab-"+categoryIndex).attr("class","current");
 	   }
-	   
+	   $("[name=allChannel]").attr('checked',false);
 	   oTablepcChannels.draw(true);   
    }
    

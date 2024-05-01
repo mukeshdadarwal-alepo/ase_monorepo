@@ -479,6 +479,16 @@ function renewalPointOnExpiresAfterCycles(){
                   </alepo-core:div>
                </alepo-core:div>
             </alepo-core:div>
+            <alepo-core:div class="row px-4 pb-2" dependson="isupdateAllowed">
+               <alepo-core:div class="col-sm-12 pb-2">
+                  <alepo-core:div class="row" >
+                     <alepo-core:check name="updateAllowed" checked='<%=serviceOptions.getUpdateAllowed()?"true":"false"%>'/>
+                     <b>
+                        <alepo-core:message key="ALLOWED_UPDATE"/>
+                     </b>
+                  </alepo-core:div>
+               </alepo-core:div>
+            </alepo-core:div>
          </fieldset>
          <alepo-core:div class="row">
             <alepo-core:div class="col-md pb-2">
