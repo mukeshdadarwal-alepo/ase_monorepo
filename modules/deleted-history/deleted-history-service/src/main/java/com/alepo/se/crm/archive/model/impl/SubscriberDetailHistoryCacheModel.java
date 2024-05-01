@@ -63,7 +63,7 @@ public class SubscriberDetailHistoryCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(205);
+		StringBundler sb = new StringBundler(207);
 
 		sb.append("{historyDate=");
 		sb.append(historyDate);
@@ -235,6 +235,8 @@ public class SubscriberDetailHistoryCacheModel
 		sb.append(salutation);
 		sb.append(", dateOfBirth=");
 		sb.append(dateOfBirth);
+		sb.append(", gender=");
+		sb.append(gender);
 		sb.append(", userFieldsUpdateFor=");
 		sb.append(userFieldsUpdateFor);
 		sb.append(", lastselfcarelogin=");
@@ -813,6 +815,8 @@ public class SubscriberDetailHistoryCacheModel
 			subscriberDetailHistoryImpl.setDateOfBirth(new Date(dateOfBirth));
 		}
 
+		subscriberDetailHistoryImpl.setGender(gender);
+
 		if (userFieldsUpdateFor == null) {
 			subscriberDetailHistoryImpl.setUserFieldsUpdateFor("");
 		}
@@ -1029,6 +1033,8 @@ public class SubscriberDetailHistoryCacheModel
 		faxHome = objectInput.readUTF();
 		salutation = objectInput.readUTF();
 		dateOfBirth = objectInput.readLong();
+
+		gender = objectInput.readInt();
 		userFieldsUpdateFor = objectInput.readUTF();
 		lastselfcarelogin = objectInput.readLong();
 
@@ -1566,6 +1572,8 @@ public class SubscriberDetailHistoryCacheModel
 
 		objectOutput.writeLong(dateOfBirth);
 
+		objectOutput.writeInt(gender);
+
 		if (userFieldsUpdateFor == null) {
 			objectOutput.writeUTF("");
 		}
@@ -1720,6 +1728,7 @@ public class SubscriberDetailHistoryCacheModel
 	public String faxHome;
 	public String salutation;
 	public long dateOfBirth;
+	public int gender;
 	public String userFieldsUpdateFor;
 	public long lastselfcarelogin;
 	public int paymentResponsible;

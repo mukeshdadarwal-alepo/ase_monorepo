@@ -414,6 +414,7 @@ create table userdetailshistory (
 	FaxHome VARCHAR(75) null,
 	Salutation VARCHAR(75) null,
 	DateOfBirth DATE null,
+	Gender INTEGER,
 	UserFieldsUpdateFor VARCHAR(75) null,
 	lastselfcarelogin DATE null,
 	paymentResponsible INTEGER,

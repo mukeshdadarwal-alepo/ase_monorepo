@@ -182,6 +182,7 @@ public class SubscriberDetailHistoryPersistenceImpl
 		dbColumnNames.put("faxHome", "FaxHome");
 		dbColumnNames.put("salutation", "Salutation");
 		dbColumnNames.put("dateOfBirth", "DateOfBirth");
+		dbColumnNames.put("gender", "Gender");
 		dbColumnNames.put("userFieldsUpdateFor", "UserFieldsUpdateFor");
 		dbColumnNames.put("lastRenewalDate", "LastRenewalDate");
 		dbColumnNames.put("shippingaddress1", "ShippingAddress1");
@@ -787,7 +788,7 @@ public class SubscriberDetailHistoryPersistenceImpl
 			"newPlanIndex", "language", "preferredCurrency", "userCategory",
 			"userSubCategory", "userIdentificationNo", "mobile",
 			"securityQuestion", "securityAnswer", "faxHome", "salutation",
-			"dateOfBirth", "userFieldsUpdateFor", "lastRenewalDate",
+			"dateOfBirth", "gender", "userFieldsUpdateFor", "lastRenewalDate",
 			"shippingaddress1", "shippingaddress2", "shippingcity",
 			"shippingstate", "shippingcountry", "shippingzip"
 		});

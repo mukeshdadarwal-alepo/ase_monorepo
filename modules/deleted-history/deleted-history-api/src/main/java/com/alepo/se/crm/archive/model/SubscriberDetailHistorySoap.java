@@ -121,6 +121,7 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		soapModel.setFaxHome(model.getFaxHome());
 		soapModel.setSalutation(model.getSalutation());
 		soapModel.setDateOfBirth(model.getDateOfBirth());
+		soapModel.setGender(model.getGender());
 		soapModel.setUserFieldsUpdateFor(model.getUserFieldsUpdateFor());
 		soapModel.setLastselfcarelogin(model.getLastselfcarelogin());
 		soapModel.setPaymentResponsible(model.getPaymentResponsible());
@@ -885,6 +886,14 @@ public class SubscriberDetailHistorySoap implements Serializable {
 		_dateOfBirth = dateOfBirth;
 	}
 
+	public int getGender() {
+		return _gender;
+	}
+
+	public void setGender(int gender) {
+		_gender = gender;
+	}
+
 	public String getUserFieldsUpdateFor() {
 		return _userFieldsUpdateFor;
 	}
@@ -1106,6 +1115,7 @@ public class SubscriberDetailHistorySoap implements Serializable {
 	private String _faxHome;
 	private String _salutation;
 	private Date _dateOfBirth;
+	private int _gender;
 	private String _userFieldsUpdateFor;
 	private Date _lastselfcarelogin;
 	private int _paymentResponsible;
