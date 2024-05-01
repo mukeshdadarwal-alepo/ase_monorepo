@@ -63,7 +63,7 @@
 		table.WebPaymentLogs.postAmountStatusCode,
 		[d]table.WebPaymentLogs.paymentDate
 		"
-	dataColumnToAddDefaultDateSerach="table.WebPaymentLogs.paymentDate"	
+	dataColumnToAddDefaultDateSearch="table.WebPaymentLogs.paymentDate"	
 	languageKeyPrefix="PAYMENT_GATEWAY"
 	addUpdateWithPopup="false"
 	aaSorting="[[ 8, 'desc' ]]"	
