@@ -267,7 +267,7 @@ $(document).ready(function() {
 	sortedColumnIndex="4,8,9"
 	deleteKeyColumnIndex="1"
 	defaultDate="0"
-	dataColumnToAddDefaultDateSerach="table.sessions.startDateTime"
+	dataColumnToAddDefaultDateSearch="table.sessions.startDateTime"
 	aaSorting="[[ 1, 'desc' ]]"
 	addVisible="false"
 	deleteVisible="true" showUpdateLink="false">	
