@@ -54,6 +54,54 @@
 		})
 	});
 	
+	jQuery.validator.addMethod("commonValidationMethod", function(value, element, params){
+        var items = document.getElementsByClassName(params.waiverClass);
+        for (var i = 0; i < items.length; i++) 
+        {
+            var waiverAmount = parseFloat($(items[i]).val());
+            var eleId = $(element).attr("id");
+            var itemId = $(items[i]).attr("id");
+            if (eleId === itemId)
+            {
+                var actualItems = document.getElementsByClassName(params.actualClass);
+                if (waiverAmount !== "NaN")
+                {
+                    var actualAmount = parseFloat($(actualItems[i]).val());
+                    if (waiverAmount > actualAmount)
+                    { 
+                    	flag = false;
+                    	params.errorMessage = "Waiver amount cannot exceed the actual fee amount.";
+                    }
+                    else
+                    {
+                    	flag = true;
+                        params.errorMessage = "";
+                    }
+                }
+            }
+        }
+		return flag;
+	}, function(params, element){
+        return params.errorMessage;
+	});
+	
+	jQuery.validator.addClassRules("waiverDepositAmount", {
+        commonValidationMethod: {
+            waiverClass: "waiverDepositAmount",
+            actualClass: "actualDepositAmount"
+        }
+    });
+	
+	jQuery.validator.addClassRules("SetupFeeWaiverAmount", {
+        commonValidationMethod: {
+            waiverClass: "SetupFeeWaiverAmount",
+            actualClass: "actualSetupAmount" 
+        }
+    });
+	
+});
+
+	
 	function onSuccessExecute(data){
 		$('.update-button').css('display','none');
 		$('#reload-account-summary').click();
