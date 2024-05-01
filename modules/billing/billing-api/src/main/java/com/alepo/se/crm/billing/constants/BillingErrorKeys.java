@@ -6,7 +6,6 @@ package com.alepo.se.crm.billing.constants;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
 
-
 /**
  * The class BillingErrorKeys provides information on error messages with a specified
  * detail.
@@ -25,4 +24,5 @@ public interface BillingErrorKeys extends BasicErrorCodes
     public static final String KEY_PASS_ONLY_AMOUNT_OR_INVOICENUMBER = "PASS_ONLY_AMOUNT_OR_INVOICENUMBER";
     public static final String KEY_SUBSCRIBER_HAS_OUTSTANDING_INVOCIES = "SUBSCRIBER_HAS_OUTSTANDING_INVOCIES";
     public static final String KEY_PAYMENT_AGAINST_CANCEL_INVOICE = "PAYMENT_AGAINST_CANCEL_INVOICE";
+    public static final String KEY_NO_BILL_EXISTS_FOR_BILL_INDEX = "NO_BILL_EXISTS_FOR_BILL_INDEX";
 }
