@@ -40,7 +40,7 @@
 	sortedColumnIndex="0,1,2,4"
 	aaSorting="[[ 3, 'asc' ]]" 
 	defaultDate="1" 
-	dataColumnToAddDefaultDateSerach="table.UserBankLogHistory.HistoryDate">
+	dataColumnToAddDefaultDateSearch="table.UserBankLogHistory.HistoryDate">
 	
 	<searchColumnCriterias columnName="table.UserBankLogHistory.TransactionValue">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals
