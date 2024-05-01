@@ -66,10 +66,10 @@
 		$(field).prev().val("");
 	}
 	function viewBuildPopup(){
-		modalPopup("Build Cron Expression","<%=cronBuilderRenderURL.toString()%>", 850, 700, 'cronDialog');
+		modalPopup("<liferay-ui:message key='Build_Cron_Expression'/>","<%=cronBuilderRenderURL.toString()%>", 850, 700, 'cronDialog');
 	}
 	function viewHelpPopup(){
-		modalPopup("Help","<%=helpPopupRenderURL.toString()%>", 750, 700, 'helpDialog');
+		modalPopup("<liferay-ui:message key='PaymentGatewayConfig_HelpHeading'/>","<%=helpPopupRenderURL.toString()%>", 750, 700, 'helpDialog');
 	}
 </script> 
 
@@ -104,10 +104,10 @@
 						<input type="text" name="<portlet:namespace/>cronText" size="20"  class="required">
 					</div>
 					<div class="col-md-1 px-0">
-						<input type="button" class="edit-button" value="Build" onclick='viewBuildPopup();	return false;' /> 
+						<input type="button" class="edit-button" value="<liferay-ui:message key='BUILD'/>" onclick='viewBuildPopup();	return false;' /> 
 					</div>
 					<div class="col-md-1 px-0">
-						<input type="button" class="edit-button" value="Help" onclick='viewHelpPopup();return false;' /> 
+						<input type="button" class="edit-button" value="<liferay-ui:message key='PaymentGatewayConfig_HelpHeading'/>" onclick='viewHelpPopup();return false;' /> 
 					</div>
 				</div>
 			</div>
@@ -116,7 +116,7 @@
 					<label><liferay-ui:message key="START_DATE"/><font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)">Clear</></a>
+					<input type="text" size="20" class="dateTime required" readonly="readonly"  name="<portlet:namespace/>startDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" >
@@ -124,15 +124,15 @@
 					<label><liferay-ui:message key="END_DATE"/><font color="red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" class="pt-2" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)">Clear</></a>
+					<input type="text" class="pt-2" size="20" class="dateTime required" readonly="readonly" name="<portlet:namespace/>endDate" size="15"><a class="pt-2" href="#" onclick="resetPrevField(this)"><alepo-core:message key="CLEAR" /></a>
 				</div>
 			</div>
 		</div>
 	</div>
 	<div class="actions alepo-card-footer p-3 mx-2">
-		<input type="submit" class="save-button" value="Save" onclick="return validateDate('scheduler-fm');"/>
+		<input type="submit" class="save-button" value="<alepo-core:message key='SAVE' />" onclick="return validateDate('scheduler-fm');"/>
 		<input type="hidden" id="eventtypeid" name="<portlet:namespace/>jobName" value="" />
-		<input id="reset-button" type="reset" value="Reset">
+		<input id="reset-button" type="reset" value="<alepo-core:message key='RESET' />">
 	</div>
 </form>
 </div>
