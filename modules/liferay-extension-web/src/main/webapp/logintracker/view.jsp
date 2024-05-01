@@ -76,7 +76,7 @@
 					table.LOGINTRACKER.STATUS,
 					[d]table.LOGINTRACKER.EVENTDATE"
 	hidddenColumnsIndex="0,5,6,7"
-	defaultDate="0" dataColumnToAddDefaultDateSerach="table.LOGINTRACKER.EVENTDATE"
+	defaultDate="0" dataColumnToAddDefaultDateSearch="table.LOGINTRACKER.EVENTDATE"
 	aaSorting="[[ 4, 'desc' ]]"
 	sortedColumnIndex="0,1,2,3,4">
 	<searchColumnCriterias columnName="table.LOGINTRACKER.STATUS">
