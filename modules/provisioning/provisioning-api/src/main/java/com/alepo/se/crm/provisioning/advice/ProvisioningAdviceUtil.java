@@ -7,7 +7,6 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.service.ParameterMappingLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceParametersServiceUtil;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.producer.ProvisioningCommandProducer;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
@@ -40,7 +39,6 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
 
 
-
 /**
  * The class ProvisioningQueueUtil contains utility methods which stores the command for
  * performing the provisioning queue operation.
@@ -50,7 +48,8 @@ public class ProvisioningAdviceUtil
 
     /** The _log. */
     static Log logger = LogFactoryUtil.getLog(ProvisioningAdviceUtil.class);
-    private static Set<String> PROVISIONING_IDENTIFIER_KEY_SET = new HashSet<>(Arrays.asList("MSISDN", "IMSI", "SIP_URI", "USER_NAI"));
+    private static Set<String> PROVISIONING_PARAMETERS_KEY_SET = new HashSet<>(Arrays.asList("MSISDN", "IMSI", "SIP_URI", "USER_NAI", "PACKAGENAME"));
+
 
     /** The Constant EXPIRE_SERVICETRANSACTION and ACTIVE_SERVICETRANSACTION. */
     /**
@@ -92,7 +91,7 @@ public class ProvisioningAdviceUtil
                                         || (StringUtils.isNotEmpty(parameter.getStoreValueIn())
                                                 && detailedCompareResult.containsKey(parameter.getStoreValueIn().toUpperCase()))
                                         || (StringUtils.isNotBlank(parameter.getParameterName())
-                                                && PROVISIONING_IDENTIFIER_KEY_SET.contains(parameter.getParameterName()));
+                                                && PROVISIONING_PARAMETERS_KEY_SET.contains(parameter.getParameterName()));
                             }).collect(Collectors.toList());
                     //
                     ProvisioningAdviceUtil.commonHelper(provisioningTargets, servicesTransactions, ProvisioningConstants.SERVICESONUPDATECOMMAND,

@@ -19,9 +19,13 @@ import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalSe
 import com.alepo.se.crm.provisioning.service.base.ProvisioningTargetsLocalServiceBaseImpl;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.lang.reflect.InvocationTargetException;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -32,6 +36,10 @@ import org.osgi.service.component.annotations.Component;
 @Component(property = "model.class.name=com.alepo.se.crm.provisioning.model.ProvisioningTargets", service = AopService.class)
 public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLocalServiceBaseImpl
 {
+
+    private static Map<String, ProvisioningTargets> PROVISIONING_TARGETS_CACHE = new ConcurrentHashMap<String, ProvisioningTargets>();
+    private static final Log logger = LogFactoryUtil.getLog(ProvisioningTargetsLocalServiceImpl.class);
+
 
     /*
      * (non-Javadoc)
@@ -109,12 +117,34 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
     /*
      * (non-Javadoc)
      * 
+     * @see com.alepo.product.ase.service.base.ProvisioningTargetsLocalServiceBaseImpl#
+     * deleteProvisioningTargets(com.alepo.product.ase.model.ProvisioningTargets)
+     */
+    @Override
+    public ProvisioningTargets updateProvisioningTargets(ProvisioningTargets provisioningTargets) throws SystemException, AlepoRollBackException
+    {
+        clearCache();
+        return super.updateProvisioningTargets(provisioningTargets);
+    }
+
+
+    /*
+     * (non-Javadoc)
+     * 
      * @see com.alepo.product.ase.service.ProvisioningTargetsLocalService#
      * getProvisioningTargets(java.lang.String)
      */
     public ProvisioningTargets getProvisioningTargets(String provisioningTargetsName) throws SystemException, NoSuchProvisioningTargetsException
     {
-        return provisioningTargetsPersistence.findByprovisioningTargetName(provisioningTargetsName);
+        if (PROVISIONING_TARGETS_CACHE.isEmpty() || !PROVISIONING_TARGETS_CACHE.containsKey(provisioningTargetsName))
+        {
+            synchronized (PROVISIONING_TARGETS_CACHE)
+            {
+                PROVISIONING_TARGETS_CACHE.put(provisioningTargetsName,
+                        provisioningTargetsPersistence.findByprovisioningTargetName(provisioningTargetsName));
+            }
+        }
+        return PROVISIONING_TARGETS_CACHE.get(provisioningTargetsName);
     }
 
 
@@ -127,6 +157,7 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
     @Override
     public ProvisioningTargets deleteProvisioningTargets(ProvisioningTargets provisioningTargets) throws SystemException
     {
+        clearCache();
         ProvisioningTargets deleteProvisioningTargets = super.deleteProvisioningTargets(provisioningTargets);
         List<ProvisioningTargetParameters> listProvisioningTargetParameters = ProvisioningTargetParametersLocalServiceUtil
                 .getAllParametersByProvisioningTarget(provisioningTargets.getProvisioningTargetIndex());
@@ -138,5 +169,16 @@ public class ProvisioningTargetsLocalServiceImpl extends ProvisioningTargetsLoca
             }
         }
         return deleteProvisioningTargets;
+    }
+
+
+    public void clearCache()
+    {
+        logger.debug("Clearing PROVISIONING_TARGETS_CACHE cache...");
+        synchronized (PROVISIONING_TARGETS_CACHE)
+        {
+            PROVISIONING_TARGETS_CACHE.clear();
+        }
+        logger.info("Provisioning Targets Cache Map " + PROVISIONING_TARGETS_CACHE);
     }
 }

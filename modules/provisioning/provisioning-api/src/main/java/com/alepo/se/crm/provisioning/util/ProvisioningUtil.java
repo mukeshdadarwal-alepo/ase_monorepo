@@ -76,13 +76,18 @@ public class ProvisioningUtil
     private static Set<String> SERVICE_TOKEN_KEY_SET = new HashSet<>(Arrays.asList("SUBSCRIPTIONTOKENS", "RATINGTOKENS", "PRIORITYTOKENS"));
     private Services service = null;
 
+
     public ProvisioningUtil(ProvisioningTargets provisioningTargets, String provisioningHook, long serviceIndex)
     {
         this.provisioningHook = provisioningHook;
         this.provisioningTargets = provisioningTargets;
         try
         {
-            service = ServicesLocalServiceUtil.getServices(serviceIndex);
+            // Check if the service index is valid (i.e., greater than 0)
+            if (serviceIndex > 0)
+            {
+                service = ServicesLocalServiceUtil.getServices(serviceIndex);
+            }
         }
         catch (PortalException | SystemException e)
         {
@@ -427,7 +432,8 @@ public class ProvisioningUtil
         }
         return provisioningParameterMap;
     }
-    
+
+
     private String getCommandWiseTarget()
     {
         String commandWiseTarget = StringPool.BLANK;

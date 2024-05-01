@@ -161,7 +161,7 @@ public class ScriptExecutor
                 }
                 catch (InterruptedException e)
                 {
-                    logger.warn("Error occurred: "+e.getMessage());
+                    logger.warn("Error occurred: " + e.getMessage());
                 }
                 extecuteScriptOrRetry(provisioningCommandVO, statusCode, statusMessage, jobName, ++retryCount, maxRetryCount);
             }
@@ -205,27 +205,25 @@ public class ScriptExecutor
         {
             ProvisioningTargets provisioningTarget = ProvisioningTargetsLocalServiceUtil
                     .getProvisioningTargets(provisioningVO.getProvisioningTargetIndex());
-            long serviceIndex = Long.parseLong(provisioningVO.getProvisioningParameterMap().get("servicesIndex"));
+            // If servicesIndex is not available, default to 0 to prevent a
+            // NumberFormatException
+            long serviceIndex = Long.parseLong(provisioningVO.getProvisioningParameterMap().getOrDefault("servicesIndex", "0"));
             ProvisioningUtil util = new ProvisioningUtil(provisioningTarget, provisioningVO.getProvisioningHook(), serviceIndex);
-            //
             boolean hasSubscriptionIdentifier = provisioningVO.getProvisioningParameterMap().keySet().stream().anyMatch(key -> {
                 key = key.toUpperCase();
                 return (key.contains("MSISDN") || key.contains("IMSI") || key.contains("SIP_URI") || key.contains("SIPURI")
                         || key.contains("USER_NAI") || key.contains("USERNAI"));
             });
-            //
             provisioningVO.getProvisioningParameterMap().put("hasSubscriptionIdentifier", String.valueOf(hasSubscriptionIdentifier));
             provisioningVO.getProvisioningParameterMap().put("provisioningLogIdentifier", UIHelper.getNonNullStringValue(MDC.get("RequestId")));
             provisioningVO.getProvisioningParameterMap().put("transactionId", provisioningVO.getProvisioningTransactionID());
             provisioningVO.getProvisioningParameterMap().put("provisioningTransactionID", provisioningVO.getProvisioningTransactionID());
-            //
             if (!util.shouldPreParseTransformServiceParameter())
             {
                 logger.info("provisioningVO: " + provisioningVO.getProvisioningParameterMap());
                 Map<String, String> mapToBeParsed = provisioningVO.getProvisioningParameterMap().entrySet().stream()
                         .filter(map -> map.getValue().startsWith("@@TO_BE_REPLACED:"))
                         .collect(Collectors.toMap(map -> map.getKey(), map -> map.getValue().replace("@@TO_BE_REPLACED:", "")));
-                //
                 Map<String, Object> entityMap = getEntityMapForPostListenerParsing(provisioningVO, mapToBeParsed);
                 // Change for optimizing the entity processing
                 Map<String, Map<String, Object>> mapOfEntityObjectAsMap = util.getMapOfEntityObjectAsMap(entityMap);
@@ -237,7 +235,6 @@ public class ScriptExecutor
                     String dbStoreEntity = dbStoreEntityAndColumn[0];
                     String dbStoreColumn = dbStoreEntityAndColumn[1];
                     String defaultValue = dbStoreEntityAndColumn.length > 2 ? dbStoreEntityAndColumn[2] : StringPool.BLANK;
-                    //
                     util.entityWiseMapProcessing(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap,
                             provisioningVO.getProvisioningParameterMap(), true,
                             mapOfEntityObjectAsMap.getOrDefault(dbStoreEntity, Collections.emptyMap()));
@@ -256,7 +253,6 @@ public class ScriptExecutor
     {
         List<String> list = getDataStoreEntitiesForPostProcessing(mapToBeParsed);
         Map<String, Object> entityMap = new LinkedHashMap<>();
-        ServicesTransactions servicesTransactions = waitForServiceTransaction(provisioningVO.getServiceTransactionIndex(), 3, 500);
         //
         entityMap.put(ServicesTransactions.class.getSimpleName(), servicesTransactions);
         if (list.contains("Subscriber"))
@@ -269,6 +265,14 @@ public class ScriptExecutor
             SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(provisioningVO.getSubscriberIndex());
             entityMap.put(SubscriberDetail.class.getSimpleName(), subscriberDetail);
         }
+        // Check if the service transaction index is valid (i.e., greater than 0)
+        // If not valid, subsequent code for entity retrieval and mapping is unnecessary
+        if (provisioningVO.getServiceTransactionIndex() <= 0)
+        {
+            return entityMap;
+        }
+        ServicesTransactions servicesTransactions = waitForServiceTransaction(provisioningVO.getServiceTransactionIndex(), 3, 500);
+        entityMap.put(ServicesTransactions.class.getSimpleName(), servicesTransactions);
         //
         if (list.contains("Tokens"))
         {
@@ -336,7 +340,7 @@ public class ScriptExecutor
                     + " subscriberIndex, String[] arguments, Map<String, String> provisioningParam)";
             String returnStatement = "return response;";
             String convertContents = GroovyConverter.convertContents(scriptContents, methodDefinition, returnStatement);
-            logger.debug("Converted Contents" + convertContents);
+            logger.debug("Converted Script Contents:\n" + convertContents);
             instance.script = new GroovyShell().parse(convertContents);
             instance.script.setProperty("logger", logger);
             instance.script.setProperty("factory", AlepoSoapClientFactory.getInstance());
