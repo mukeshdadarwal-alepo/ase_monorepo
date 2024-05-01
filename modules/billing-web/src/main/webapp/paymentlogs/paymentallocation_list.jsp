@@ -27,6 +27,6 @@
 		aaSorting="[[ 2, 'desc' ]]"
 		addVisible="false" 
 		defaultDate="1" 
-		dataColumnToAddDefaultDateSerach=""
+		dataColumnToAddDefaultDateSearch=""
 		beforecallbackfunction="pushFunctionPaymentsAllocationLogs">
 </alepo-datatable:datatable>

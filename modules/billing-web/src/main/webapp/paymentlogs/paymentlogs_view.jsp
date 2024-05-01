@@ -294,7 +294,7 @@
 	usePostMethod="true"
 	deleteKeyColumnIndex="1"
 	beforecallbackfunction="pushFunctionPaymentsLogs"
-	dataColumnToAddDefaultDateSerach="table.paymentLogs.createDate"
+	dataColumnToAddDefaultDateSearch="table.paymentLogs.createDate"
 	aaSorting="[[1,'desc']]">
 	<searchColumnCriterias columnName="table.Payments.paymentMethod">        
 	</searchColumnCriterias>

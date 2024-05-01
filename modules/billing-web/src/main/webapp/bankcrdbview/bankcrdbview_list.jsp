@@ -69,7 +69,7 @@
 	aaSorting="[[ 3, 'asc' ]]" 
 	beforecallbackfunction="pushfunction" 
 	defaultDate="1" 
-	dataColumnToAddDefaultDateSerach="table.USERBANKLOG.CREATEDATE">
+	dataColumnToAddDefaultDateSearch="table.USERBANKLOG.CREATEDATE">
 	
 	<searchColumnCriterias columnName="table.USERBANKLOG.TRANSACTIONVALUE">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals

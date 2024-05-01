@@ -62,7 +62,7 @@
    		 sortedColumnIndex="1"
 		 aaSorting="[[1,'asc']]"
    		 popupWidthHeight = "550,550" 
-   		 dataColumnToAddDefaultDateSerach="table.MANUALBILLING.CREATEDATE">
+   		 dataColumnToAddDefaultDateSearch="table.MANUALBILLING.CREATEDATE">
 
     <searchColumnCriterias columnName="table.USERCATEGORY.CONFIGVALUE">
         eq=Is
