@@ -89,7 +89,7 @@
 	<searchColumnValues columnName="table.S.SUBSCRIPTIONCATEGORY">
         <%=SearchCriteriasHelper.getCriteriaByMap(UserCategoryMap, true) %>
 	</searchColumnValues>
-		<searchColumnCriterias columnName="table.S.SUBSCRIPTIONTOKENS">
+	<searchColumnCriterias columnName="table.S.SUBSCRIPTIONTOKENS">
         eq=Is,like=Contains
 	</searchColumnCriterias>
 	<searchColumnCriterias columnName="table.S.USER_NAI">
