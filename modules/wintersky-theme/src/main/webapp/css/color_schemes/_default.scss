@@ -1610,3 +1610,9 @@ label.color-white{
     border-bottom-right-radius: 8px;
     background-color: var(--alepo-inpgrp-color) !important;
 }
+#provisioningStatus_header{
+    font-weight:600;
+    color:var(--alepo-text-white) !important;
+    background-color:var(--color-400) !important;
+    border:#999 1px solid; 
+}
