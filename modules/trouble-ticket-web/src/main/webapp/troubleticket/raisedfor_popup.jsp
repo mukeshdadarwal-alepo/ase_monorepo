@@ -21,14 +21,12 @@
 var requestFrom="";	
 function returnJavascript(userindex, userid,affiliateIndex)
 {
-	 console.log("userindex, userid,affiliateIndex",userindex, userid,affiliateIndex,affiliateIndex=="");
 	 if(affiliateIndex==""){
-		 console
 		 setCustomerFilter(userindex,userid)
 	 }else{
 		 setAffiliateFilter(affiliateIndex,userid)
 	 }
-	 $('.ui-dialog-titlebar-close').click();
+	 closePopup('raisedPopup');
 }
 jQuery(document).ready(function() {
 	 requestFrom="<%=requestFrom%>";
@@ -52,8 +50,6 @@ jQuery(document).ready(function() {
 	languageKeyPrefix="USERS"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	addMvcPath=""
-	updateMvcPath="" 
 	hidddenColumnsIndex="0,2" addVisible="false" >
 	<fnrender columnIndex="1"> 
 		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\',\'" + row['affiliateIndex'] +"\');\">" + row['userId'] + "</a>";

@@ -31,7 +31,7 @@ function returnJavascript(affiliateIndex, affiliateName)
 	}else{
 		setAssignedAffiliate(affiliateIndex , affiliateName );
 	}
-	$('.ui-dialog-titlebar-close').click();
+	closePopup('affiliatePopup');
 }
 jQuery(document).ready(function() {
 	 requestFrom="<%=requestFrom%>";

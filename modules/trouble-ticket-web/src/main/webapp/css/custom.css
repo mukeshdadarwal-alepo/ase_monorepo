@@ -1,21 +1,39 @@
-   /* subscriber details */
-   .globalSearchInput{
-	height: 22px!important;
-    font-size: 12pt!important;
-    font-family: sans-serif!important;
-   }  
-   
-   	.alepoGlobalSearch {
-		background-attachment: scroll!important ;
-		background-clip: border-box!important ;
-		background-color: rgba(0, 0, 0, 0)!important;
-		background-image: url("/subscriber-management-5.2.3.1/html/images/searchButton.png")!important;
-		background-origin: padding-box !important;
-		background-position: 0 0 !important;
-		background-repeat: no-repeat !important ;
-		background-size: 28px 28px !important;
-		border: medium none !important;
-		height: 30px !important;
-		width: 30px !important;
-	}
-   
+.tooltipTT {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted black;
+}
+
+.tooltipTT .tooltiptextTT {
+  visibility: hidden;
+  width: 120px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px 0;
+  position: absolute;
+  z-index: 1;
+  bottom: 125%;
+  left: 50%;
+  margin-left: -60px;
+  opacity: 0;
+  transition: opacity 0.3s;
+  word-wrap: break-word;
+}
+
+.tooltipTT .tooltiptextTT::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #555 transparent transparent transparent;
+}
+
+.tooltipTT:hover .tooltiptextTT {
+  visibility: visible;
+  opacity: 1;
+}
