@@ -27,6 +27,8 @@
 		 getTotalActiveUsersCount();
 		 getActiveUsersCount();
 		 getNasConfigured();
+		 getAffiliatesCount();
+		 getNewCustomersCount();
 	});
 
 	function getUsersCount(){
@@ -111,6 +113,50 @@
 		return false;
 	}
 
+	function getNewCustomersCount(){
+    		$('#totalNewCustomers').html('<img src="/o/wintersky-theme/images/ajax/loader-small.gif">');
+    		$.ajax({
+    			url:  '<%=ctxPath%>/systeminformation/details.jsp',
+    			type: 'POST',
+    			data: {'type':'newCustomers'},
+    			dataType: 'json',
+    			beforeSend: function(){
+    				return true;
+    			},
+    			success: function(data) {
+    				$('#totalNewCustomers').html('<label class="font-size-label">' +
+    										data.newCustomers +
+    										'</label>');
+    			},
+    			error: function(error, data){
+    			}
+    		});
+    		return false;
+    	}
+
+
+	function getAffiliatesCount(){
+    		$('#totalAffiliates').html('<img src="/o/wintersky-theme/images/ajax/loader-small.gif">');
+
+    		$.ajax({
+    			url:  '<%=ctxPath%>/systeminformation/details.jsp',
+    			type: 'POST',
+    			dataType: 'json',
+    			data: {'type':'totalAffiliates'},
+    			beforeSend: function(){
+    				return true;
+    			},
+    			success: function(data) {
+    				$('#totalAffiliates').html('<label class="font-size-label">' +
+    												data.totalAffiliates +
+    												'</label>');
+    			},
+    			error: function(error, data){
+    			}
+    		});
+    		return false;
+    	}
+
 	function getNasConfigured(){
 		return false;
 		$('#nasConfigured').html('<img src="/o/wintersky-theme/images/ajax/loader-small.gif">');
@@ -165,7 +211,7 @@
 <%if(RoleBasedAccessUtility.getInstance().hasRole("POS Admin",user.getUserId())){%>
 	<div class="container card p-4 mb-3">
 	<div class="row">
-		<alepo-core:div dependson="nasConfigured" class="col">
+		<alepo-core:div dependson="nasConfigured" class="col px-1">
 			<div class="row min-height-row">
 				<div class="col-md-10 col-sm-12">
 					<label class="text-font-a2a2a2"><liferay-ui:message key="Configured_Location"/></label>
@@ -196,112 +242,90 @@
 </div>
 
 <%}else{%>
-<div class="container card p-4 mb-3">
-	<div class="row">
-		<alepo-core:div dependson="systemUsersOnline" class="col">
-			<div class="vertical-row"></div>
-			<div class="row min-height-row">
-				<div class="col-md-10 col-sm-12">
-					<label class="text-font-a2a2a2"><liferay-ui:message
-							key="SYSTEM_USERS_ONLINE" /></label>
-				</div>
-				<div class="col-md-2 col-sm-12" id="systemUsersOnline-refresh">
-					<a href="javascript:;;" onclick="getActiveUsersCount();"> <span
-						class="glyphicon glyphicon-repeat alepo-theme-color"></span>
-					</a>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-12 col-sm-12">
-					<div class="row">
-						<div class="col-md-12 col-sm-12">
-							<div id="systemUsersOnline">
-								<img src="/o/wintersky-theme/images/ajax/loading.gif">
-							</div>
-						</div>
-					</div>
+<div class="container-fluid mb-3">
+    <div class="row">
+        <!-- Card for Online System Users -->
+        <alepo-core:div dependson="systemUsersOnline" class="col px-1">
+            <div class="data-card">
+                <div class="card-title"><liferay-ui:message key="SYSTEM_USERS_ONLINE" /></div>
+                <div class="card-info">
+                    <div class="card-value" id="systemUsersOnline"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
+                    <div class="card-action">
+                        <a href="javascript:;" onclick="getActiveUsersCount();">
+                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </alepo-core:div>
 
-					<div class="row">
-						<div class="col-md-12 col-sm-12">
-							<div id="systemUsersOnline-show" class="view-show-text"
-								style="visibility: hidden"></div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</alepo-core:div>
+        <!-- Card for Customers Currently Active -->
+        <alepo-core:div dependson="totalActiveUsers" class="col px-1">
+            <div class="data-card">
+                <div class="card-title"><liferay-ui:message key="TOTAL_ACTIVE_USERS" /></div>
+                <div class="card-info">
+                    <div class="card-value" id="totalActiveUsers"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
+                    <div class="card-action">
+                        <a href="javascript:;" onclick="getTotalActiveUsersCount();">
+                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="card-view">
+                    <a href="<%=subscriberDetailURL.toString()%>&userActive=1" class="view-link">View</a>
+                </div>
+            </div>
+        </alepo-core:div>
 
-		<alepo-core:div dependson="totalActiveUsers" class="col">
-			<div class="vertical-row"></div>
-			<div class="row min-height-row">
-				<div class="col-md-10 col-sm-12">
-					<label class="text-font-a2a2a2"><liferay-ui:message
-							key="TOTAL_ACTIVE_USERS" /></label>
-				</div>
-				<div class="col-md-2 col-sm-12" id="totalActiveUsers-refresh">
-					<a href="javascript:;;" onclick="getTotalActiveUsersCount();">
-						<span class="glyphicon glyphicon-repeat alepo-theme-color"></span>
-					</a>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-12 col-sm-12">
-					<div class="row">
-						<div class="col-md-12 col-sm-12">
-							<div id="totalActiveUsers">
-								<img src="/o/wintersky-theme/images/ajax/loading.gif">
-							</div>
-						</div>
-					</div>
+        <!-- Card for Total Customers in Database -->
+        <alepo-core:div dependson="totalUsers" class="col px-1">
+            <div class="data-card">
+                <div class="card-title"><liferay-ui:message key="USERS_IN_DATABASE" /></div>
+                <div class="card-info">
+                    <div class="card-value" id="totalUsers"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
+                    <div class="card-action">
+                        <a href="javascript:;" onclick="getUsersCount();">
+                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                        </a>
+                    </div>
+                </div>
+                <div class="card-view">
+                    <a href="<%=subscriberDetailURL.toString()%>" class="view-link">View</a>
+                </div>
+            </div>
+        </alepo-core:div>
 
-					<div class="row">
-						<div class="col-md-12 col-sm-12">
-							<div id="totalActiveUsers-show" class="view-show-text"
-								style="visibility: hidden">
-								<a href="<%=subscriberDetailURL.toString()%>&userActive=1"
-									class="alepo-theme-color url-font">View</a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</alepo-core:div>
-		<alepo-core:div dependson="totalUsers" class="col">
-			<div class="row min-height-row">
-				<div class="col-md-10 col-sm-12">
-					<label class="text-font-a2a2a2"><liferay-ui:message
-							key="USERS_IN_DATABASE" /></label>
-				</div>
-				<div class="col-md-2 col-sm-12" id="totalUsers-refresh">
-					<a href="javascript:;;" onclick="getUsersCount();"> <span
-						class="glyphicon glyphicon-repeat alepo-theme-color"></span>
-					</a>
-				</div>
-			</div>
-			<div class="row">
-				<div class="col-md-12 col-sm-12">
-					<div class="row">
-						<div class="col-md-12 col-sm-12">
-							<div id="totalUsers">
-								<img src="/o/wintersky-theme/images/ajax/loading.gif">
-							</div>
-						</div>
-					</div>
+        <!-- Card for Number of Affiliates -->
+        <alepo-core:div dependson="totalAffiliates" class="col px-1">
+            <div class="data-card">
+                <div class="card-title"><liferay-ui:message key="TOTAL_AFFILIATES" /></div>
+                <div class="card-info">
+                    <div class="card-value" id="totalAffiliates"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
+                    <div class="card-action">
+                        <a href="javascript:;" onclick="getAffiliatesCount();">
+                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </alepo-core:div>
 
-					<div class="row">
-						<div class="col-md-12 col-sm-12">
-							<div id="totalUsers-show" class="view-show-text"
-								style="visibility: hidden">
-								<a href="<%=subscriberDetailURL.toString()%>"
-									class="alepo-theme-color url-font">View</a>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</alepo-core:div>
-	</div>
+        <alepo-core:div dependson="totalNewCustomers" class="col px-1">
+            <div class="data-card">
+                <div class="card-title"><liferay-ui:message key="NEW_CUSTOMERS" /></div>
+                <div class="card-info">
+                    <div class="card-value" id="totalNewCustomers"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
+                    <div class="card-action">
+                        <a href="javascript:;" onclick="getNewCustomersCount();">
+                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </alepo-core:div>
+    </div>
 </div>
+
 <%}%>
 
 <style>
@@ -311,7 +335,9 @@
 }
 .font-size-label {
 	display: table;
-	font-size: 3.2vw;
+	font-size: 3.2vw !important;
+	font-weight: 400 !important;
+	color: var(--alepo-text-white);
 }
 .view-show-text{
 	position: absolute;
