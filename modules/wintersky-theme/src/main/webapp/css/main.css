@@ -2875,61 +2875,61 @@ a.taglib-icon.btn:focus .taglib-text, a.taglib-icon.btn:hover .taglib-text {
 .user-icon-color-0 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #6b6c7e;
+  color: var(--alepo-color600);
 }
 
 .user-icon-color-1 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #4b9bff;
+  color: var(--alepo-color600) !important;
 }
 
 .user-icon-color-2 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #ffb46e;
+  color: var(--alepo-color600) !important;
 }
 
 .user-icon-color-3 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #ff5f5f;
+  color: var(--alepo-color600) !important;
 }
 
 .user-icon-color-4 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #50d2a0;
+  color: var(--alepo-color600) !important;
 }
 
 .user-icon-color-5 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #ff73c3;
+  color: var(--alepo-color600) !important;
 }
 
 .user-icon-color-6 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #9be169;
+  color: var(--alepo-color600) !important;
 }
 
 .user-icon-color-7 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #af78ff;
+  color: var(--alepo-color600) !important;
 }
 
 .user-icon-color-8 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #ffd76e;
+  color: var(--alepo-color600) !important;
 }
 
 .user-icon-color-9 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: #5fc8ff;
+  color: var(--alepo-color600) !important;
 }
 
 .portlet-column-content.empty {

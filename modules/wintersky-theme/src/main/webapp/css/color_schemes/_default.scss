@@ -168,7 +168,7 @@ body {
   border-color: var(--alepo-btn-outline-secondary-border-color);
 }
 .aleposewrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):hover ,.notificationwrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):hover , .login-container .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):hover {
-  color: var(--alepo-btn-outline-secondary-hover-color);
+  color: var(--alepo-text-white);
   border-color: var(--alepo-btn-outline-secondary-hover-border-color);
   background-color: var(--alepo-btn-outline-secondary-hover-background-color);
 }
@@ -292,7 +292,7 @@ body {
 #alepo-tabs .ui-widget-header {
     border: none;
     border-bottom: 2px solid #f3f3f3;
-    min-height: 60px;
+    min-height: 40px;
     background: var(--alepo-background-white);
 }
 
@@ -1607,6 +1607,99 @@ label.color-white{
     border-top-left-radius: 8px;
     border-bottom-left-radius: 8px;
     border-top-left-radius: 8px;
-    border-bottom-right-radius: 8px;
     background-color: var(--alepo-inpgrp-color) !important;
+}
+
+.dropdown-item:hover {
+    background-color: var(--alepo-color50) !important;
+}
+
+.dropdown-item:focus {
+    background-color: var(--alepo-color100) !important;
+    box-shadow: inset 0 0 0 0.125rem var(--alepo-color400) , inset 0 0 0 0.25rem #fff !important;
+}
+
+table.dataTable tr.dtrg-group td {
+    background-color: var(--alepo-color200) !important;
+}
+
+.yui3-widget-hd.modal-header {
+  height: 55px ;
+  font-size: medium !important;
+}
+
+.data-card {
+    background: linear-gradient(to bottom right, var(--alepo-color400), var(--alepo-color600)); /* Gradient background */
+    border-radius: 8px; /* Rounded corners */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Shadow for depth */
+    color: white; /* White text */
+    min-height: 220px;
+    margin: 5px; /* Space between cards */
+    padding: 20px; /* Padding inside card */
+    text-align: center; /* Center the text */
+    border: 1.5px solid var(--alepo-color600);
+    @include media-breakpoint-up(md) {
+        min-height: 210px;
+    }
+    @include media-breakpoint-up(lg) {
+            min-height: 230px;
+    }
+}
+
+.card-title {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: var(--alepo-text-white);
+    text-align: left;
+    min-height: 60px;
+}
+
+.card-value {
+    font-size: 24px; /* Even larger text for the value */
+    float: left;
+    font-weight: bold; /* Make the number bold */
+}
+
+.card-action a {
+    color: white; /* White text for links */
+    text-decoration: none; /* No underline */
+    font-size: 16px; /* Size of the action text */
+    opacity: 0.8; /* Slightly see-through */
+    float: right;
+}
+
+.card-action a:hover {
+    opacity: 1; /* Solid color on hover */
+}
+
+.alepo-card-icon-color{
+	color: var(--alepo-text-white);
+    font-size: large;
+}
+
+.card-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+a.view-link {
+    color: var(--alepo-text-white) !important;
+    text-decoration: none;
+    font-size: 16px;
+    float: right;
+    display: block; /* Ensures it takes full width if necessary */
+}
+
+.view-link:hover {
+    opacity: 1;
+    text-decoration: underline; /* Optional */
+}
+
+.modal-title {
+    font-size: medium !important;
+}
+
+.card {
+    box-shadow: 0 1px 2.5px -1px rgba(0, 0, 0, 0.6) !important;
 }
