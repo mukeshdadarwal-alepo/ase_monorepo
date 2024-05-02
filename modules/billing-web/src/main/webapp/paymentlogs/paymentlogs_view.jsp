@@ -204,8 +204,6 @@
     function toggleDropdown(element) {
             var dropdown = element.querySelector('ul');
             dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
-            var actionmenu = document.querySelectorAll("#paymentActionmenu");
-            actionmenu.style.display = "none";
         }
     
 	function getPaymentIdList()
