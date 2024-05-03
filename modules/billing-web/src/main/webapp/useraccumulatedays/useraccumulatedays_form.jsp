@@ -17,7 +17,6 @@
 <script type="text/javascript">
     
     jQuery(document).ready(function() {
-    	$("#expireValue-error").hide();
         makeAjaxSubmit('alepo-userAccumDays-fm', true, true);
     });
     function onSuccessExecute(data) {
