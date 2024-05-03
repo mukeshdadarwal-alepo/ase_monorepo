@@ -17,11 +17,25 @@
 <script type="text/javascript">
     
     jQuery(document).ready(function() {
+    	$("#expireValue-error").hide();
         makeAjaxSubmit('alepo-userAccumDays-fm', true, true);
     });
     function onSuccessExecute(data) {
         $('#reload-account-summary').click(); 
     }
+    
+    jQuery.validator.addMethod("notZero", function(value, element) {
+    	if(value === "0")
+    	{
+    		$("#expireValue-error").show();
+    		return false;
+    	}
+    	else
+    	{
+    		$("#expireValue-error").hide();
+    		return true;
+    	}
+	}, '<liferay-ui:message key="ENTER_NON_ZERO_VALUE"/>');
 </script>
 
 <div class="container-fluid">
@@ -71,12 +85,13 @@
                <label><liferay-ui:message key="DURATION1" /><font color="red">*</font> </label>
             </alepo-core:div>
             <alepo-core:div class="row">
-               <alepo-core:input  id="expireValue" min="0" style="width: 51%;" name="duration" class="required digit" />
+               <alepo-core:input  id="expireValue" min="0" style="width: 51%;" name="duration" class="required digit notZero" />
                <alepo-core:select name="durationOption" style="width: 40%;">
                		<option value="Days">Days</option>
                		<option value="Months">Months</option>
                		<option value="Minutes">Minutes</option>
                 </alepo-core:select>
+                <label id="expireValue-error" class="error" for="expireValue"></label>
             </alepo-core:div>
          </alepo-core:div>
          <alepo-core:div class="col-md-6 pb-2" >
