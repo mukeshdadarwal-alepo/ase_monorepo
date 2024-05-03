@@ -1,10 +1,14 @@
 package com.alepo.se.crm.tt.processor;
 
-
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
+import com.alepo.se.crm.provisioning.producer.ProvisioningCommandProducer;
+import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
+import com.alepo.se.crm.subscriber.constants.ProvisioningConstants;
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TroubleTickets;
@@ -14,99 +18,101 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.io.File;
 import java.util.Arrays;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 
-import org.json.JSONObject;
-
+import org.osgi.service.component.annotations.Component;
 
 
 @Component(service = RequestProcessorAbstract.class)
 public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorAbstract
 {
-    private String configurationString = StringPool.BLANK;
+
+    private String configurationParamString = StringPool.BLANK;
+    private static Log logger = LogFactoryUtil.getLog(InvokeTroubleTicktetProvisioningProcessor.class);
+
+
     public InvokeTroubleTicktetProvisioningProcessor(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);
-        this.configurationString = configurationParam;
+        this.configurationParamString = configurationParam;
     }
+
+
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
+        Long troubleTicketIndex = GetterUtil.getLong(ctx.getStringValue("troubleTicketIndex")) != 0l
+                ? GetterUtil.getLong(ctx.getStringValue("troubleTicketIndex"))
+                : GetterUtil.getLong(ctx.getStringValue("primaryKey"));
         try
         {
-            JSONObject ConfigurationObj = (JSONObject) new JSONObject(configurationString);
-            String[] arrayOfSubCategory = ConfigurationObj.getString("subCategory").split(",");
-            List<String> listOfSubCategory = Arrays.asList(arrayOfSubCategory);
-            Long troubleTicketIndex = GetterUtil.getLong(ctx.getStringValue("troubleTicketIndex")) != 0l
-                    ? GetterUtil.getLong(ctx.getStringValue("troubleTicketIndex"))
-                    : GetterUtil.getLong(ctx.getStringValue("primaryKey"));
-            TroubleTickets troubleTicketObj = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTicketIndex);
+            JSONObject configurationJson = JSONFactoryUtil.createJSONObject(configurationParamString);
+            logger.debug("Current pipeline configuration input parameters: " + configurationJson);
+            List<String> listOfSubCategory = Arrays.asList(configurationJson.getString("subCategory").split(","));
             String subCategoryName = TroubleTicketSubcategoryLocalServiceUtil
                     .getTroubleTicketSubcategory(GetterUtil.getLong(ctx.getStringValue("ttSubCategoryIndex"))).getTtSubcategoryName();
             if (listOfSubCategory.contains(subCategoryName))
             {
-                Map<String, String> provisionConfMap = ConfUtil.getInstance().getKeyValues("Provision", "");
-                String provisionLocation = provisionConfMap.get("ProvisionExecPath");
-                String command = provisionLocation + "/" + ConfigurationObj.getString("file");
-                long userIndex = 0l;
-                Map<String, Object> inputParamterMap = (Map<String, Object>) ctx.getKeyparamMap();
-                if (inputParamterMap == null)
-                {
-                    inputParamterMap = new ConcurrentHashMap<String, Object>();
-                }
-                command = command + " TROUBLETICKETINDEX=" + troubleTicketIndex;
-                command = command + " TTSUBCATEGORYINDEX=" + ctx.getStringValue("ttSubCategoryIndex");
+                Map<String, String> provisioningParameterMap = new LinkedHashMap<>();
+                TroubleTickets troubleTicketObj = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTicketIndex);
+                Subscriber subscriber = null;
                 if (troubleTicketObj.getRaisedFor().equals("Customer"))
                 {
-                    command = command + " RAISEDFOR=" + troubleTicketObj.getRaisedFor();
-                    userIndex = troubleTicketObj.getSubscriberIndex();
-                    command = command + " USERINDEX=" + troubleTicketObj.getSubscriberIndex();
+                    subscriber = SubscriberLocalServiceUtil.getSubscriber(troubleTicketObj.getSubscriberIndex());
+                    provisioningParameterMap.put("USERINDEX", String.valueOf(troubleTicketObj.getSubscriberIndex()));
+                    provisioningParameterMap.put("USERID", subscriber.getSubscriberId());
                 }
                 else if (troubleTicketObj.getRaisedFor().equals("Affiliate"))
                 {
-                    command = command + " RAISEDFOR=" + troubleTicketObj.getRaisedFor();
-                    command = command + " AFFILIATEINDEX=" + troubleTicketObj.getAffiliateIndex();
                     Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(troubleTicketObj.getAffiliateIndex());
-                    String userId = affiliate.getAffiliateName();
-                    userIndex = SubscriberLocalServiceUtil.getSubscriber(userId).getSubscriberIndex();
+                    subscriber = SubscriberLocalServiceUtil.getSubscriber(affiliate.getAffiliateName());
+                    provisioningParameterMap.put("AFFILIATEINDEX", String.valueOf(affiliate.getAffiliateIndex()));
+                    provisioningParameterMap.put("AFFILIATENAME", affiliate.getAffiliateName());
                 }
-                inputParamterMap.put("operationCommand", ctx.getOperationCode());
-                String columnName = ConfigurationObj.getString("commandName");
-                String commandName = ConfigurationObj.getString("commandName");
-                if (userIndex != 0)
+                if (subscriber != null)
                 {
-                    //TODO:provisioning handling
-                    /*
-                     * List<ServicesTransactions> servicesTransactions =
-                     * ServicesTransactionsLocalServiceUtil
-                     * .getServiceTransactionsBySubscriberIndex(userIndex); long
-                     * serviceTransactionIndex =
-                     * servicesTransactions.get(0).getServiceTransactionIndex();
-                     * ProvisioningTargets provisioningTarget =
-                     * ProvisioningTargetsLocalServiceUtil
-                     * .getProvisioningTargets(ConfigurationObj.getString("externalSystem"
-                     * )); ProvisioningLocalThreadObject.getThreadObject().queueCommand(
-                     * userIndex, command, columnName, commandName,
-                     * serviceTransactionIndex, inputParamterMap, ctx.getOperationCode(),
-                     * provisioningTarget, null);
-                     */}
+                    // Default service transaction index for TT service order workflow
+                    Long serviceTransactionIndex = 0L;
+                    String scriptFilePath = ConfUtil.getInstance().getKeyValues("Provision", "").get("ProvisionExecPath") + File.separator
+                            + configurationJson.getString("file");
+                    provisioningParameterMap.put("OPERATIONNAME", ctx.getOperationCode());
+                    provisioningParameterMap.put("TROUBLETICKETINDEX", String.valueOf(troubleTicketIndex));
+                    provisioningParameterMap.put("TTCATEGORYINDEX", ctx.getStringValue("ttCategoryIndex"));
+                    provisioningParameterMap.put("TTSUBCATEGORYINDEX", ctx.getStringValue("ttSubCategoryIndex"));
+                    provisioningParameterMap.put("RAISEDFOR", troubleTicketObj.getRaisedFor());
+                    provisioningParameterMap.put("SUBSCRIBERSTATE", subscriber.getState().toString());
+                    ProvisioningTargets provisioningTarget = ProvisioningTargetsLocalServiceUtil
+                            .getProvisioningTargets(configurationJson.getString("externalSystem"));
+                    logger.debug("Provisioning Target: " + provisioningTarget);
+                    provisioningParameterMap.put(ProvisioningConstants.TARGETSYSTEM, provisioningTarget.getProvisioningTargetName());
+                    logger.info("Provisioning Parameter Map: " + provisioningParameterMap.entrySet());
+                    ProvisioningCommandProducer
+                            .getInstance(subscriber.getSubscriberIndex(), serviceTransactionIndex, new HashMap<String, Object>(),
+                                    configurationJson.getString("commandName"), provisioningTarget)
+                            .queueTTWorkOrderCommand(provisioningParameterMap, scriptFilePath);
+                }
                 else
                 {
-                    logger_.info("Unable to fetch use rindex");
+                    logger.info("Subscriber is null. Unable to fetch the user object.");
                 }
             }
             else
             {
-                logger_.info("Provisioning skipe for subcategory " + subCategoryName);
+                logger.info("Provisioning skipped for the subcategory " + subCategoryName);
             }
         }
         catch (Exception e)
