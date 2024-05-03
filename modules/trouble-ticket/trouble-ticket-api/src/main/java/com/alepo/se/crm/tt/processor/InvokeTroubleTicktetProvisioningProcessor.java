@@ -117,7 +117,7 @@ public class InvokeTroubleTicktetProvisioningProcessor extends RequestProcessorA
         }
         catch (Exception e)
         {
-            logger_.error("unable to provision ticket data " + e);
+            logger.error("Unable to provision the trouble ticket with trouble ticket index  " + troubleTicketIndex + " getting error " + e);
             response.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_UNABLE_INVOKE_PROVISIONING);
         }
         return response;
