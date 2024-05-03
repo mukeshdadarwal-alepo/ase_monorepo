@@ -44,6 +44,11 @@
 	com.liferay.portal.kernel.dao.orm.Order defaultOrder = OrderFactoryUtil.asc("userGroupId");
 	DynamicQuery query = UserGroupLocalServiceUtil.dynamicQuery().addOrder(defaultOrder);
 	List<Object> groupList = UserGroupLocalServiceUtil.dynamicQuery(query);
+	
+	PortletURL getApplicableForURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
+	getApplicableForURL.setParameter("CMD", "getApplicableForInTicketCategory");
+	getApplicableForURL.setParameter("ENTITY", TroubleTicketSubcategory.class.getName());
 %>
 <script>
     var additionalDetails = []
@@ -112,35 +117,33 @@ function insRow() {
 	 tables.appendChild(new_row);
 }
 function fetchApplicableFor(categoryIndex){
-        var url = window.location.href;
-        url = url.split('/')[0] + "//" + url.split('/')[1] + url.split('/')[2] +"/rest-services/generic/getApplicableForInTicketCategory";
-				$.ajax({
-				type: "POST",
-				url: url,
-				dataType: 'json',
-				data: {'CATEGORYINDEX':categoryIndex},
-				beforeSend: function (xhr) {
-				xhr.setRequestHeader ("Authorization", "Basic " + btoa("external:password"));
-				},
-				success: function(data)
-				{
-				var value = data.response[0].APPLICABLEFOR;
-        console.log("value:",value.toLowerCase());
-				if(value.toLowerCase() == 'affiliate,customer' || value.toLowerCase() == 'customer,affiliate' ){
-		$('#ttApplicableFor').show();
-          $(".ApplicableForClass").attr('required',true);
-				}else if(value.toLowerCase() == 'affiliate' || value.toLowerCase() == 'customer'){
-         console.log(value);
-         $('#ttApplicableFor').hide();
-         $(".ApplicableForClass").val(value);
-				}
-				},
-				error: function(data)
-				{
-					console.log('error:',data);
-				}
-			});	
+	var url = "<%=getApplicableForURL%>";
+	$.ajax({
+		type: "POST",
+		url: url,
+		dataType: 'json',
+		data: {'CATEGORYINDEX':categoryIndex},
+		success: function(data)
+		{
+			var applicableFor = '';
+			$.each(data.additional.rowMap, function(key,value){
+				applicableFor = value.APPLICABLEFOR;
+			});
+			if(applicableFor.toLowerCase() == 'affiliate,customer' || applicableFor.toLowerCase() == 'customer,affiliate' ){
+    					$('#ttApplicableFor').show();
+    					$(".ApplicableForClass").attr('required',true);
+			}
+			else if(applicableFor.toLowerCase() == 'affiliate' || applicableFor.toLowerCase() == 'customer'){
+   					$('#ttApplicableFor').hide();
+   					$(".ApplicableForClass").val(applicableFor);
+			}
+		},
+		error: function(data)
+		{
+			console.log('error:',data);
 		}
+	});	
+}
 </script>
 
 <div class="container-fluid">
@@ -291,25 +294,30 @@ function fetchApplicableFor(categoryIndex){
 				</select>
             </div>
          </div>
-         <span class="additionalDetails"><label style="text-align: inherit !important;"><liferay-ui:message key="ADDITIONAL_DETAILS"/><%=getRequiredFont("additionalDetails")%></label></span></td>
-                   <input type="hidden" name="<portlet:namespace/>additionalDetails">    
-			  <hr>
-         <table class="taglib-search-iterator" width="90%" id="additionalDetails">
-			    <tr>
-            			 <td><label><liferay-ui:message key="Label"/></label></td>
-            			 <td><label><liferay-ui:message key="Type"/></label></td>
-            			 <td><label><liferay-ui:message key="Is Mandatory"/></label></td>
-            			 <td></td>
-            			 <td></td>
-        		   </tr>
-        		    <tr>
-            			<td><input type="text" id="label" name="label" class="noRepeatValue" value=""></td>
-            			<td><select id="Type" name="type"><option value="text">Text</option><option value="number">Numeric</option></select></td>
-						<td><input type="checkbox" name="isMandatory" id="isMandatory" /></td>
-						<td><i class="fa-solid fa-circle-plus" id="addmorePOIbutton" onclick="insRow()"></i></td>
-						<td><i class="fa-solid fa-circle-minus" id="delPOIbutton" name="removeFeesOptionRow" onclick="deleteRow(this)"></i></td>
-       		      </tr>			  
-		</table>
+         <div class="col-md-12 pt-2">
+         	<div class="row">
+             	<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="ADDITIONAL_DETAILS" /></label></a>
+             	<input type="hidden" name="<portlet:namespace/>additionalDetails">
+            </div>
+         </div>
+         <div class="col-md-12 pb-4">
+         	<table class="taglib-search-iterator" id="additionalDetails">
+				<tr>
+            		<td style="width:40%"><label><liferay-ui:message key="Label"/></label></td>
+            		<td style="width:40%"><label><liferay-ui:message key="Type"/></label></td>
+            		<td style="width:12%"><label><liferay-ui:message key="Is Mandatory"/></label></td>
+            		<td></td>
+            		<td></td>
+        		</tr>
+        		<tr>
+            		<td><input type="text" id="label" name="label" class="noRepeatValue" value=""></td>
+            		<td><select id="Type" name="type"><option value="text">Text</option><option value="number">Numeric</option></select></td>
+					<td><input type="checkbox" name="isMandaory" id="isMandaory" /></td>
+					<td><i class="fa-solid fa-circle-plus" id="addmorePOIbutton" onclick="insRow()"></i></td>
+					<td><i class="fa-solid fa-circle-minus" id="delPOIbutton" name="removeFeesOptionRow" onclick="deleteRow(this)"></i></td>
+       		    </tr>			  
+			</table>
+         </div>
       </div>
       <div class="actions alepo-card-footer p-3 mx-2"> 
          <input class="save-button" type="submit" onclick="showContent()" value="<liferay-ui:message key="UPDATE" />">
