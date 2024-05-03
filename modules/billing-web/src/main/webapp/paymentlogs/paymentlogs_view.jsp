@@ -2,7 +2,7 @@
 <%@page import="com.alepo.se.crm.reseller.model.Affiliates"%>
 <%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
 <%
-	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
+	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
 	Map<String, String> paymentMethodMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "paymentMethods");
 	String userId = ParamUtil.getString(request,"userId");
 	String userIndex = ParamUtil.getString(request,"userIndex");
@@ -19,9 +19,9 @@
 	downloadResource.setParameter("design-file", "paymentreceipt.rptdesign");
 	downloadResource.setParameter("downloadRequest", "downloadRequest");
 
-	String searchColumns = "table.users.userId,table.Payments.paymentNumber,table.Payments.paymentReceiver,table.Payments.paymentMethod,[d]table.Payments.createDate";
-	if(isFromCust360){
-	    searchColumns = "table.Payments.paymentNumber,table.Payments.paymentReceiver,table.Payments.paymentMethod,[d]table.Payments.createDate";
+	String searchColumns = "table.Payments.paymentNumber,table.Payments.paymentReceiver,table.Payments.paymentMethod,[d]table.Payments.createDate";
+	if(!isFromCust360){
+	    searchColumns = "table.users.userId,table.Payments.paymentNumber,table.Payments.paymentReceiver,table.Payments.paymentMethod,[d]table.Payments.createDate";
 	}
 
 	String pushVariables="";
@@ -182,10 +182,11 @@
 	jQuery(document).ready(function() {
 		<%if(StringUtils.isNotEmpty(userId)){%>
 			$("[name='table.users.userId']").val('<%=userId%>');
-			$("[name='table.users.userId']").attr('readonly', 'readonly');			
-		<%}%>				
-		
+			$("[name='table.users.userId']").attr('readonly', 'readonly');
+		<%}%>
+
 	});
+
 	
 	function viewAllocations() 
     {
@@ -200,6 +201,10 @@
 		else
 		  return false;
     }
+    function toggleDropdown(element) {
+            var dropdown = element.querySelector('ul');
+            dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
+        }
     
 	function getPaymentIdList()
 	{
@@ -231,9 +236,10 @@
   	
 	function returnMenu(index,language) {
 		var str='';
-		str=str+'<div tabindex="0" class="onclick-dropdown"> ';//need to add this after css changes onclick-dropdown and onclick-dropdown-content //'<img id="ReceiptActionmenu" src="/o/alepo-theme/images/ase/MenuIcon.png" style="height:30px;float:left;padding-left:20px;">';
-		str=str+'<ul class="onclick-dropdown-content">';
-		str=str+'<li>';
+		str += '<div tabindex="0" style="position: relative; display: inline-block;" onclick="toggleDropdown(this);">';
+        str += '<i id="paymentActionmenu" class="fa-solid fa-bars"></i>';
+        str += '<ul style="list-style-type: none; margin: 0; padding: 0; position: absolute; display: none; background-color: #f9f9f9; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);">';
+        str += '<li>';
 		str=str+'<a href="javascript:;;" onclick="return getEditUrl('+index+','+language+',this);"> View/Download</a>';
 		str=str+'</li>';
 		<%if(roleBasedAccess.isShowable("EmailPaymentReceipt")){%>
