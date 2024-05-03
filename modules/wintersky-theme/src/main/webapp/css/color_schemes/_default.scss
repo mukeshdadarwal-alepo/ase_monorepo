@@ -298,7 +298,7 @@ body {
 
 
 #alepo-tabs .ui-state-default a,#alepo-tabs .ui-state-default a:link,#alepo-tabs .ui-state-default a:visited,#alepo-tabs a.ui-button,#alepo-tabs a:link.ui-button,#alepo-tabs a:visited.ui-button,#alepo-tabs .ui-button {
-    color: #848484 !important;
+    color: #000000 !important;
     border-radius: 8px 8px 0 0;
 }
 
@@ -341,7 +341,7 @@ body {
 
 #alepo-tabs .ui-state-active a,#alepo-tabs .ui-state-active a:link,#alepo-tabs .ui-state-active a:visited {
     color: var(--alepo-text-white) !important;
-    background-color: var(--alepo-color400) !important;
+    background-color: var(--alepo-color500) !important;
     border-radius: 8px 8px 0 0;
 }
 
@@ -901,6 +901,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .lfr-nav.nav.nav-underline{
     border-bottom: 2px solid #f3f3f3;
+    background-color: var(--alepo-color100);
 }
     
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link.active {
@@ -1148,7 +1149,6 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 .pb-3 .container-fluid {
 	background-color: var(--nav-bg-color);
     padding-left: 15px;
-    margin-bottom: 5px;
 }
 
 /***************************************************************************/
@@ -1513,11 +1513,11 @@ table.dataTable thead th, table.dataTable thead td {
 }
 
 .dropdown-item {
-    font-size: 0.75rem !important;
+    font-size: 0.85rem !important;
 }
 
 .navbar-classic .nav-link {
-  font-size: 0.75rem !important;
+  font-size: 0.85rem !important;
   font-weight: 500 !important;
 }
 
@@ -1633,16 +1633,15 @@ table.dataTable tr.dtrg-group td {
     border-radius: 8px; /* Rounded corners */
     box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Shadow for depth */
     color: white; /* White text */
-    min-height: 220px;
     margin: 5px; /* Space between cards */
     padding: 20px; /* Padding inside card */
     text-align: center; /* Center the text */
+    min-height: 230px;
     border: 1.5px solid var(--alepo-color600);
-    @include media-breakpoint-up(md) {
-        min-height: 210px;
-    }
-    @include media-breakpoint-up(lg) {
-            min-height: 230px;
+}
+@media (max-width: 1399px) {
+    .data-card {
+        min-height: 200px;
     }
 }
 
@@ -1702,4 +1701,13 @@ a.view-link {
 
 .card {
     box-shadow: 0 1px 2.5px -1px rgba(0, 0, 0, 0.6) !important;
+}
+
+
+.layout-content {
+    background: linear-gradient(var(--alepo-color50), var(--alepo-color300));
+}
+
+.flex-fill {
+    background: var(--alepo-color300) !important;
 }
