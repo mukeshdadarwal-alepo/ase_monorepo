@@ -12477,6 +12477,11 @@ Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This conf
 	</changeSet>
 	
 	<changeSet author='lovish.kalra' id='01Dec2023_20:45:00'>
+		<preConditions onFail="MARK_RAN">
+			<sqlCheck expectedResult="0">              
+            	  SELECT COUNT(*) FROM information_schema.PARTITIONS WHERE TABLE_SCHEMA = (SELECT DATABASE()) AND TABLE_NAME IN ('actionlog', 'billingtransactions', 'billingtransactionshistory', 'dunningnotificationlogs', 'externaltransactionlog', 'financialtransactionshistory', 'logintracker', 'notifications', 'operationserrorhistory', 'operationshistory', 'payments', 'paymentshistory', 'provisioninglogs') AND PARTITION_NAME = 'P202312'
+         	</sqlCheck>
+         </preConditions>
 		<comment>SER-11163 : Unbale to add customer from CRM/selfcare/MPOS</comment>
 		<sql>
 			<![CDATA[
@@ -12725,4 +12730,495 @@ Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This conf
 		<tagDatabase tag='11.3.6.10_01Dec2023_20:45:00' />
 	</changeSet>
 	
+	<changeSet author='kapish.tikkiwal' id='04Dec2023_13:00:00'>
+		<comment>SER-11138:Separate operation events for refill by voucher and refill by offer</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO operationsevent (`COMMANDNAME`,`DISPLAYEVENTNAME`,`FIELDSUPDATED`,`ENTITYCLASS`,`ALLOWINSERT`,`ROLESLIMIT`,`ROLLBACKSUPPORTED`,`FIELDPERMISSIONKEY`,`OPERATIONHISTORYSUPPORTED`,`RELATIVE`) VALUES ('RefillByOffer','Refills the subscriber account based on product catalog offer','OfferId, VoucherId, OfferCost, Allowances, Actor, OfferName, transactionId,PCOfferDetails,operationComment,MAINWALLETBALANCE,refillType','com.alepo.product.ase.model.Subscriber',0,'',0,'',1,0);
+				INSERT INTO operationsevent (`COMMANDNAME`,`DISPLAYEVENTNAME`,`FIELDSUPDATED`,`ENTITYCLASS`,`ALLOWINSERT`,`ROLESLIMIT`,`ROLLBACKSUPPORTED`,`FIELDPERMISSIONKEY`,`OPERATIONHISTORYSUPPORTED`,`RELATIVE`) VALUES ('RefillByVoucher','Refills the subscriber account based on voucher','OfferId, VoucherId, OfferCost, Allowances, Actor, OfferName, transactionId,PCOfferDetails,operationComment,MAINWALLETBALANCE,refillType','com.alepo.product.ase.model.Subscriber',0,'',0,'',1,0);	
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				delete from operationsevent where commandname in ('RefillByVoucher','RefillByOffer');
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='kapish.tikkiwal' id='04Dec2023_13:00:00_tag'>
+		<tagDatabase tag='11.3.6.11_04Dec2023_13:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='04Dec2023_18:30:00'>
+		<comment>SER-11106: TT_ASSIGNED_TO_SYSTEMUSER_INAPP event is not working as expected</comment>
+		<sql>
+			<![CDATA[
+				UPDATE event SET BEFORESC = NULL WHERE EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE event SET BEFORESC = NULL WHERE EVENTNAME = 'TT_ASSIGNED_TO_SYSTEMUSER';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='04Dec2023_18:30:00_tag'>
+		<tagDatabase tag='11.3.6.11_04Dec2023_18:30:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='07Dec2023_16:30:00'>
+		<comment>SER-11155: As an operator, I want the CRM to capture customer gender while customer onboarding</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('1','Male','text',1,'UserGender','This configuration is used to define gender of user','',0,'R&D and SI');
+                INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('2','Female','text',1,'UserGender','This configuration is used to define gender of user','',0,'R&D and SI');
+                INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('3','Others','text',1,'UserGender','This configuration is used to define gender of user','',0,'R&D and SI');
+                ALTER TABLE userdetails ADD COLUMN GENDER smallint(6) DEFAULT 0 COMMENT 'Gender of user' AFTER DATEOFBIRTH;
+                UPDATE operationsevent SET FIELDSUPDATED = 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName,gender' WHERE COMMANDNAME = 'addSubscriber';
+                INSERT INTO portletfieldstable (PORTLETNAME ,CONTROLLNAME,CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) VALUES ('addcustomerwizard_WAR_SubscriberManagement5231' ,'userDetails_gender', 'text','GENDER',0,0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE from systemconfigurations where CONFIGGROUP="UserGender";
+				ALTER TABLE userdetails DROP COLUMN GENDER;
+				UPDATE operationsevent SET FIELDSUPDATED = 'serviceIndex,servicesTransactionIndex,serviceOptions,service_,promotionalCode,serviceOptionName' WHERE COMMANDNAME = 'addSubscriber';
+				DELETE FROM portletfieldstable WHERE PORTLETNAME = 'addcustomerwizard_WAR_SubscriberManagement5231' AND CONTROLLNAME = 'userDetails_gender';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='rimjhim.agarwal' id='07Dec2023_16:30:00_tag'>
+		<tagDatabase tag='11.3.6.11_07Dec2023_16:30:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='07Dec2023_18:30:00'>
+		<comment>SER-11158: As an operator, I want the deleted history of the customer to support gender field</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE userdetailshistory ADD COLUMN GENDER smallint(6) DEFAULT 0 COMMENT 'Gender of user' AFTER DATEOFBIRTH;
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+			   ALTER TABLE userdetailshistory DROP COLUMN GENDER;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='rimjhim.agarwal' id='07Dec2023_18:30:00_tag'>
+		<tagDatabase tag='11.3.6.11_07Dec2023_18:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='08Dec2023_18:40:00'>
+		<comment> SER-11085 : Requirement for API to fetch all services contracted by customer</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery VALUES (0,"getAllServicesOfSubscriber","SELECT [SELECT_CLAUSE] FROM ServicesTransactions ST, Users U, ServiceOptions SO, Services S WHERE ST.UserIndex=U.UserIndex AND ST.ServiceIndex=SO.ServiceIndex AND ST.planIndex=U.planIndex AND ST.ServiceIndex=S.ServiceIndex  AND ST.ServiceOptionIndex=SO.ServiceOptionIndex [WHERE_CLAUSE]","ALL","Fetches the list of all the services of the subscriber.");
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM sqlquery WHERE queryid = "getAllServicesOfSubscriber";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='08Dec2023_18:40:00_tag'>
+		<tagDatabase tag='11.3.6.11_08Dec2023_18:40:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='11Dec2023_12:00:00'>
+		<comment>SER-11156: As a CSR agent, I shall be able to view and update the customer gender via customer 360</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO portletfieldstable (PORTLETNAME ,CONTROLLNAME,CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) VALUES ('customerview_WAR_subscribermanagement5231' ,'userDetails_gender', 'text','GENDER',0,0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+			   DELETE FROM portletfieldstable WHERE PORTLETNAME = 'customerview_WAR_subscribermanagement5231' AND CONTROLLNAME = 'userDetails_gender';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='rimjhim.agarwal' id='11Dec2023_12:00:00_tag'>
+		<tagDatabase tag='11.3.6.11_11Dec2023_12:00:00' />
+	</changeSet>
+	 
+	 <changeSet author='lovish.kalra' id='21Dec2023_16:30:00'>
+		<comment>SER-10437: Adding field level permission for 'Assign ticket on escalation to'</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO portletfieldstable (PORTLETNAME ,CONTROLLNAME,CONTROLLTYPE, CONTROLLKEY, MANDATORY, SYSTEMMANDATORY) VALUES ('affiliates_WAR_resellermanagement5231' ,'assignTicketOnEscalationTo', 'text','assign_Ticket_On_Escalation_To',0,0);
+				INSERT INTO portletfieldspermission (PORTLETFIELDID, ROLENAME, PERMISSION, PORTLETNAME)
+					SELECT pft.ID, role, 'R', 'affiliates_WAR_resellermanagement5231' FROM portletfieldstable pft
+					CROSS JOIN (SELECT 'POS Admin' AS role UNION ALL SELECT 'POS Agent' UNION ALL SELECT 'Distributor Agent' UNION ALL SELECT 'Distributor Admin') AS roles
+					WHERE pft.PORTLETNAME = 'affiliates_WAR_resellermanagement5231'	AND pft.CONTROLLNAME = 'assignTicketOnEscalationTo';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM portletfieldspermission WHERE PORTLETFIELDID IN (SELECT pft.ID FROM portletfieldstable pft 
+					WHERE pft.PORTLETNAME = 'affiliates_WAR_resellermanagement5231' AND pft.CONTROLLNAME = 'assignTicketOnEscalationTo');
+				DELETE FROM portletfieldstable WHERE PORTLETNAME = 'affiliates_WAR_resellermanagement5231' AND CONTROLLNAME = 'assignTicketOnEscalationTo';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='21Dec2023_16:30:00_tag'>
+		<tagDatabase tag='11.3.6.11_21Dec2023_16:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='26Dec2023_16:00:00'>
+		<comment>SER-11180:Preventing notification to the customer on any update in internal comments</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,DISABLED,WhoCanUpdate) VALUES("SkipTroubleTicketNotification","internalComments",'text',1,"MISC","This system paramter use for the skipping Email and whatsapp notification of the user on the updating the trouble ticket. The Configuration contains the comma seperated values.The key must be in appropriate case.",0,0);
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,DISABLED,WhoCanUpdate) VALUES("SkippingNotificationForEvents","TROUBLE_TICKET_CUSTOM_EMAIL,TROUBLE_TICKET_CUSTOM_WHATSAPP",'text',1,"MISC","This system paramter contains the comma seperated event name use for the skipping the notification sending for the user",0,0);
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE from systemconfigurations where CONFIGGROUP="MISC" and CONFIGKEY="SkipTroubleTicketNotification";
+				DELETE from systemconfigurations where CONFIGGROUP="MISC" and CONFIGKEY="SkippingNotificationForEvents";
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mayur.jaware' id='26Dec2023_16:00:00_tag'>
+		<tagDatabase tag='11.3.6.12_26Dec2023_16:00:00' />
+	</changeSet>
+	
+	<changeSet author='sparsh.gupta' id='05Jan2024_16:00:00'>
+		<comment>SER-11206:CRM Language translation changes</comment>
+		<sql>
+			<![CDATA[
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Title'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'Body'},
+					'custom1':{'enable':1,'label':'REST_URL'},
+					'custom2':{'enable':1,'label':'Icon_URL'},
+					'custom3':{'enable':1,'label':'Additional_Fields'},
+					'custom4':{'enable':1,'label':'External_Event_Id'}
+				}" where EVENTTYPEID= "22";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Email_From'},
+					'subject':{'enable':1,'label':'Email_Subject'},
+					'contents':{'enable':1,'label':'Email_Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':1,'label':'Attachments'},
+					'custom3':{'enable':1,'label':'BCC/CC'}
+				}" where EVENTTYPEID= "1";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'SMS_From'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'SMS_Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':0,'label':'N/A'},
+					'custom3':{'enable':0,'label':'N/A'},
+					'custom4':{'enable':1,'label':'Data_Encoding'}
+				}" where EVENTTYPEID= "17";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Server_API_Key'},
+					'subject':{'enable':1,'label':'Title'},
+					'contents':{'enable':1,'label':'Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':1,'label':'Server_URL'},
+					'custom3':{'enable':1,'label':'Type'}
+				}" where EVENTTYPEID= "20";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'SMS_From'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'SMS_Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':0,'label':'N/A'},
+					'custom3':{'enable':0,'label':'N/A'}
+				}" where EVENTTYPEID= "21";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Title'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'Body'},
+					'custom1':{'enable':1,'label':'REST URL'},
+					'custom2':{'enable':1,'label':'Icon URL'},
+					'custom3':{'enable':1,'label':'Additional Fields'},
+					'custom4':{'enable':1,'label':'External Event Id'}
+				}" where EVENTTYPEID= "22";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Email From'},
+					'subject':{'enable':1,'label':'Email Subject'},
+					'contents':{'enable':1,'label':'Email Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':1,'label':'Attachments'},
+					'custom3':{'enable':1,'label':'BCC/CC'}
+				}" where EVENTTYPEID= "1";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'SMS From'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'SMS Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':0,'label':'N/A'},
+					'custom3':{'enable':0,'label':'N/A'},
+					'custom4':{'enable':1,'label':'Data Encoding'}
+				}" where EVENTTYPEID= "17";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'Server API Key'},
+					'subject':{'enable':1,'label':'Title'},
+					'contents':{'enable':1,'label':'Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':1,'label':'Server URL'},
+					'custom3':{'enable':1,'label':'Type'}
+				}" where EVENTTYPEID= "20";
+				update eventtype set FIELDCONFIG="{
+					'from':{'enable':1,'label':'SMS From'},
+					'subject':{'enable':0,'label':'N/A'},
+					'contents':{'enable':1,'label':'SMS Body'},
+					'custom1':{'enable':1,'label':'To'},
+					'custom2':{'enable':0,'label':'N/A'},
+					'custom3':{'enable':0,'label':'N/A'}
+				}" where EVENTTYPEID= "21";
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='sparsh.gupta' id='05Jan2024_16:00:00_tag'>
+		<tagDatabase tag='11.3.6.12_05Jan2024_16:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='11Jan2024_11:30:00'>
+		<comment>SER-10988: As an operator I want the schema of the waiver amount column in the service transactions table to be changed to support multiple setup and deposit charges</comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE servicestransactions MODIFY COLUMN SETUPFEEWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service setup fee.';
+				ALTER TABLE servicestransactions MODIFY COLUMN DEPOSITWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service deposit fee.';
+				ALTER TABLE servicestransactions MODIFY COLUMN DEPOSIT TEXT DEFAULT '' COMMENT 'Represents the deposit amount required during service registration.';
+				
+				ALTER TABLE servicestransupdatehistory MODIFY COLUMN SETUPFEEWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service setup fee.';
+				ALTER TABLE servicestransupdatehistory MODIFY COLUMN DEPOSITWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service deposit fee.';
+				ALTER TABLE servicestransupdatehistory MODIFY COLUMN DEPOSIT TEXT DEFAULT '' COMMENT 'Represents the deposit amount required during service registration.';
+				
+				ALTER TABLE servicestransactionshist MODIFY COLUMN SETUPFEEWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service setup fee.';
+				ALTER TABLE servicestransactionshist MODIFY COLUMN DEPOSITWAIVERAMOUNT TEXT DEFAULT '' COMMENT 'Stores the amount waived for the service deposit fee.';
+				ALTER TABLE servicestransactionshist MODIFY COLUMN DEPOSIT TEXT DEFAULT '' COMMENT 'Represents the deposit amount required during service registration.';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+					ALTER TABLE servicestransactions MODIFY COLUMN SETUPFEEWAIVERAMOUNT double DEFAULT 0 COMMENT 'It stores the waived amount on service setup fee';
+					ALTER TABLE servicestransactions MODIFY COLUMN DEPOSITWAIVERAMOUNT double DEFAULT 0 COMMENT 'Waiver Amount that the user has to deposit at the time of registration.';
+					ALTER TABLE servicestransactions MODIFY COLUMN DEPOSIT double DEFAULT 0 COMMENT 'Amount that the user has to deposit at the time of registration.';
+					
+					ALTER TABLE servicestransupdatehistory MODIFY COLUMN SETUPFEEWAIVERAMOUNT double DEFAULT 0 COMMENT 'It stores the waived amount on service setup fee';
+					ALTER TABLE servicestransupdatehistory MODIFY COLUMN DEPOSITWAIVERAMOUNT double DEFAULT 0 COMMENT 'Waiver Amount that the user has to deposit at the time of registration.';
+					ALTER TABLE servicestransupdatehistory MODIFY COLUMN DEPOSIT double DEFAULT 0 COMMENT 'Amount that the user has to deposit at the time of registration.';
+					
+					ALTER TABLE servicestransactionshist MODIFY COLUMN SETUPFEEWAIVERAMOUNT double DEFAULT 0;
+					ALTER TABLE servicestransactionshist MODIFY COLUMN DEPOSITWAIVERAMOUNT double DEFAULT 0;
+					ALTER TABLE servicestransactionshist MODIFY COLUMN DEPOSIT double DEFAULT 0;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='11Jan2024_11:30:00_tag'>
+		<tagDatabase tag='11.3.6.12_11Jan2024_11:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='11Jan2024_15:00:00'>
+		<comment>SER-11181:As an operator I want the waiver amount field to be RBA enabled</comment>
+		<sql>
+			<![CDATA[
+				UPDATE portletfieldstable SET CONTROLLKEY = 'DEPOSIT_WAIVER_AMOUNT' WHERE PORTLETNAME='addcustomerwizard_WAR_subscribermanagement5231' AND CONTROLLNAME='Subscriber_DepositWaiverAmount';
+				UPDATE portletfieldstable SET CONTROLLKEY = 'DEPOSIT_WAIVER_AMOUNT' WHERE PORTLETNAME='customerview_WAR_subscribermanagement5231' AND CONTROLLNAME='Subscriber_DepositWaiverAmount';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE portletfieldstable SET CONTROLLKEY = 'WAIVER_AMOUNT' WHERE PORTLETNAME='addcustomerwizard_WAR_subscribermanagement5231' AND CONTROLLNAME='Subscriber_DepositWaiverAmount';
+				UPDATE portletfieldstable SET CONTROLLKEY = 'WAIVER_AMOUNT' WHERE PORTLETNAME='customerview_WAR_subscribermanagement5231' AND CONTROLLNAME='Subscriber_DepositWaiverAmount';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mayur.jaware' id='11Jan2024_15:00:00_tag'>
+		<tagDatabase tag='11.3.6.12_11Jan2024_15:00:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='17Jan2024_19:10:00'>
+		<comment>SER-10248:Subscriber Registration API Unable to register a customer with category Enterprise and subcategory MNC</comment>
+		<sql>
+			<![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'Manufacturing,Merchandising,Franchise' WHERE CONFIGKEY='2' AND CONFIGGROUP='UserSubCategory';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = 'Manufacturing,Merchandising,MNC,Franchise' WHERE CONFIGKEY='2' AND CONFIGGROUP='UserSubCategory';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mayur.jaware' id='17Jan2024_19:10:00_tag'>
+		<tagDatabase tag='11.3.6.12_17Jan2024_19:10:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='05Feb2024_11:30:00'>
+		<comment>SER-11254:Unable to Search Customers based on Contract type on ManageCustomers Page on CRM</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from users users join userdetails userDetails on userDetails.userIndex=users.userIndex join plans plans on plans.planIndex = users.planIndex left join userhierarchy userhierarchy on users.userIndex = userhierarchy.subscriberindex left join affiliates on   users.userid = affiliates.affiliatename left join billingpolicies on users.BILLINGPOLICYINDEX = billingpolicies.BILLINGPOLICYINDEX where affiliates.affiliatename is null and  WHERE_CLAUSE ' WHERE QUERYID = 'CUSTOMER.QUERY';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE from users users join userdetails userDetails on userDetails.userIndex=users.userIndex join plans plans on plans.planIndex = users.planIndex left join userhierarchy userhierarchy on users.userIndex = userhierarchy.subscriberindex left join affiliates on   users.userid = affiliates.affiliatename  where affiliates.affiliatename is null and  WHERE_CLAUSE ' WHERE QUERYID = 'CUSTOMER.QUERY';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='rimjhim.agarwal' id='05Feb2024_11:30:00_tag'>
+		<tagDatabase tag='11.3.6.12_05Feb2024_11:30:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='12Feb2024_15:20:00'>
+		<comment>SER-11349:Handling Separate operation events for refill by voucher and refill by offer in getRefillHistory API</comment>
+		<sql>
+			<![CDATA[
+				UPDATE sqlquery SET sqlquery = 'SELECT [SELECT_CLAUSE] FROM operationshistory JOIN operationsevent ON operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  AND operationsevent.commandname IN (''refillAccountByVoucher'', ''refillAccountByOffer'',''refill'') JOIN users ON operationshistory.userIndex = users.userIndex JOIN userdetails ON operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]'WHERE QueryID = 'REFILL.LIST.WSRC';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE sqlquery SET sqlquery = 'SELECT [SELECT_CLAUSE] FROM operationshistory JOIN operationsevent ON operationshistory.OPERATIONSEVENTINDEX = operationsevent.OPERATIONSEVENTINDEX  AND operationsevent.commandname = ''refill '' JOIN users ON operationshistory.userIndex = users.userIndex JOIN userdetails ON operationshistory.userIndex = userdetails.userIndex WHERE 1=1 [WHERE_CLAUSE] ORDER BY operationshistory.eventdate [ORDERBY_CLAUSE]'WHERE QueryID = 'REFILL.LIST.WSRC';
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mayur.jaware' id='12Feb2024_15:20:00_tag'>
+		<tagDatabase tag='11.3.6.12_12Feb2024_15:20:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='13Feb2024_19:00:00'>
+		<comment>SER-11323: As an operator, I want the triggering of the OMS workflow upon service cancellation to be configurable, so depending on the use case the same can be enabled</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, DISABLED, WhoCanUpdate) VALUES ('SubscriptionTagsForCancellationWorkFlow', '', 'text', '1', 'ExternalSystems', 'Comma-separated list of subscription types requiring external processing for cancellation workflow.', '0', 'R&D,SI');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations WHERE CONFIGKEY = 'SubscriptionTagsForCancellationWorkFlow' AND CONFIGGROUP = 'ExternalSystems';
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='13Feb2024_19:00:00_tag'>
+		<tagDatabase tag='11.3.6.12_13Feb2024_19:00:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='14Feb2024_18:30:00'>
+		<comment>SER-11372: As an operator, I want when a certain discount policy is associated to billing policy or service or user then it should be allowed to get deleted, So that the system integrity remains intact and the system functions properly</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO sqlquery VALUES (0,"DiscountPolicyDependencyCheckOnServiceOptions","SELECT serviceoptionindex FROM serviceoptions WHERE FIND_IN_SET([DISCOUNTPOLICYINDEX],DISCOUNTPOLICYINDEXES)","ALL","This query checks the dependency of billing promotions with service options");
+				INSERT INTO sqlquery VALUES (0,"DiscountPolicyDependencyCheckOnUsers","SELECT userindex FROM users WHERE FIND_IN_SET([DISCOUNTPOLICYINDEX],DISCOUNTPOLICYINDEX)","ALL","This query checks the dependency of billing promotions with service options");
+				UPDATE systemconfigurations SET CONFIGVALUE="DiscountPolicydependencyCheckonbilling,DiscountPolicyDependencyCheckOnServiceOptions,DiscountPolicyDependencyCheckOnUsers" WHERE CONFIGKEY="discountPolicies" and CONFIGGROUP="DependentCheckQueryIds";
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE="DiscountPolicydependencyCheckonbilling" WHERE CONFIGKEY="discountPolicies" and CONFIGGROUP="DependentCheckQueryIds";
+				DELETE FROM sqlquery WHERE queryid="DiscountPolicyDependencyCheckOnServiceOptions";
+				DELETE FROM sqlquery WHERE queryid="DiscountPolicyDependencyCheckOnUsers";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='14Feb2024_18:30:00_tag'>
+		<tagDatabase tag='11.3.6.12_14Feb2024_18:30:00' />
+	</changeSet>
+	
+	<changeSet author='lovish.kalra' id='29Feb2024_15:15:00'>
+		<comment> SER-11403 : The display of column names related to content rates should in sync at all the places</comment>
+		<sql>
+			<![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = '@ContentLabel@|@Category@|@Description@|@Rate1@|@Rate2@|@Rate3@\nRingtone123|VAS1|test desc|3|2|1' WHERE CONFIGKEY = 'addContentRate' and CONFIGGROUP = 'ImportTemplates';
+				ALTER TABLE ref_chargepcrates CHANGE COLUMN rate rate1 DOUBLE;
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				UPDATE systemconfigurations SET CONFIGVALUE = '@contentlabel@|@category@|@description@|@rate@|@rate2@|@rate3@\nRingtone123|VAS1|test desc|3|2|1' WHERE CONFIGKEY = 'addContentRate' and CONFIGGROUP = 'ImportTemplates';
+				ALTER TABLE ref_chargepcrates CHANGE COLUMN rate1 rate DOUBLE;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='lovish.kalra' id='29Feb2024_15:15:00_tag'>
+		<tagDatabase tag='11.3.6.13_29Feb2024_15:15:00' />
+	</changeSet>
+
+	<changeSet author='mayur.jaware' id='29Feb2024_18:20:00'>
+		<comment> SER-6565:As a product catalog manger I should be able to configure whether service information can be updated or not </comment>
+		<sql>
+			<![CDATA[
+				ALTER TABLE serviceoptions ADD COLUMN UPDATEALLOWED smallint(6) NOT NULL DEFAULT 1 AFTER BLOCKALLOWED;
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				ALTER TABLE serviceoptions drop column UPDATEALLOWED;
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='mayur.jaware' id='29Feb2024_18:20:00_tag'>
+		<tagDatabase tag='11.3.6.13_29Feb2024_18:20:00' />
+	</changeSet>
+	
+	<changeSet author='rimjhim.agarwal' id='29Mar2024_15:00:00'>
+		<comment> SER-11341:As an operator, I want CRM to have a system parameter named chargeOnDayOfSwitch which will control charging method on the day of service option and plan switching </comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('chargeOnDayOfSwitch','0','text',1,'Billing','This configuration is used to check the charging method on the day of service option and plan switching ,probable value can be 0,1,2 but the default value is 0 which means on the day of switching the old and new service both will charged on that day','',0,'0');
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				DELETE FROM systemconfigurations where CONFIGKEY="chargeOnDayOfSwitch" AND CONFIGGROUP="Billing";
+			]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='rimjhim.agarwal' id='29Mar2024_15:00:00_tag'>
+		<tagDatabase tag='11.3.6.13_29Mar2024_15:00:00' />
+	</changeSet>	
+
+	<changeSet author='mangesh.sawant' id='16Apr2024_18:00:00'>
+		<comment>SEBL-910 : Single Charging on Switching Day</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('ChargeOnDayOfSwitch','0','text',1,'Billing','This configuration is used to decide if source or destination plan shall be charged on day of switch.','',0,'R&D and SI');
+				ALTER TABLE UserDetails ADD COLUMN LastAction SMALLINT DEFAULT 0 NULL COMMENT 'Stores last billing action like switch or optionswitch. To be used by billing only.';
+				ALTER TABLE UserDetailsHistory ADD COLUMN LastAction SMALLINT DEFAULT 0 NULL COMMENT 'Stores last billing action like switch or optionswitch. To be used by billing only.';
+			]]>
+		</sql>
+		<rollback>
+			<sql><![CDATA[
+				Delete FROM systemconfigurations WHERE CONFIGKEY="ChargeOnDayOfSwitch" AND CONFIGGROUP="Billing";
+				ALTER TABLE UserDetails DROP COLUMN LastAction;
+				ALTER TABLE UserDetailsHistory DROP COLUMN LastAction;
+			]]>
+			</sql>
+		</rollback>
+    </changeSet>	
+	<changeSet author='mangesh.sawant' id='16Apr2024_18:30:00_tag'>
+		<tagDatabase tag='11.3.6.13_16Apr2024_18:30:00' />
+	</changeSet>
+
 </databaseChangeLog>
