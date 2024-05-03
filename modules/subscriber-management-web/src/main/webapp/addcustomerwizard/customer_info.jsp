@@ -30,7 +30,7 @@
 		loggedInAffiliateId = AffiliatesLocalServiceUtil.getAffiliates(loggedInAffiliateIndex).getAffiliateName();
 		session.setAttribute(RoleBasedAccessConstants.AFFILIATEINDEX,loggedInAffiliateIndex);
 	}
- %>
+%>	
 
 <script type="text/javascript">
 	$("#ui-datepicker-div").bind("click", function() {
@@ -312,7 +312,7 @@
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2"	dependson="tags">
 								<alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
-								<alepo-core:div class="row" dependson="tags">
+								<alepo-core:div class="row" dependson="tags">	
 									<div>
 										<div class="tagContainer">
 											<div id="myTags" class="simple-tags autocomplete" ></div>
