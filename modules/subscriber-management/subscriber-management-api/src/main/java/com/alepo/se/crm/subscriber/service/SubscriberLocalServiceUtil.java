@@ -58,9 +58,7 @@ public class SubscriberLocalServiceUtil {
 	 * @throws AlepoRollBackException the alepo roll back exception
 	 */
 	public static Subscriber addAffiliateAsSubscriber(Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   PortalException, SystemException {
+		throws PortalException, SystemException {
 
 		return getService().addAffiliateAsSubscriber(subscriber);
 	}
@@ -74,13 +72,10 @@ public class SubscriberLocalServiceUtil {
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static Subscriber addSubscriber(Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().addSubscriber(subscriber);
 	}
@@ -800,9 +795,7 @@ public class SubscriberLocalServiceUtil {
 	 * @throws AlepoRollBackException
 	 */
 	public static Subscriber rollBackSubscriber(Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   NumberFormatException, PortalException, SystemException {
+		throws NumberFormatException, PortalException, SystemException {
 
 		return getService().rollBackSubscriber(subscriber);
 	}
@@ -950,9 +943,7 @@ public class SubscriberLocalServiceUtil {
 	 * @throws AlepoRollBackException the alepo roll back exception
 	 */
 	public static Subscriber updateAffiliateAsSubscriber(Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   PortalException, SystemException {
+		throws PortalException, SystemException {
 
 		return getService().updateAffiliateAsSubscriber(subscriber);
 	}
@@ -966,14 +957,11 @@ public class SubscriberLocalServiceUtil {
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was updated
-	 * @throws AlepoRollBackException
 	 * @throws NumberFormatException
 	 * @throws SystemException
 	 */
 	public static Subscriber updateSubscriber(Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   NumberFormatException, SystemException {
+		throws NumberFormatException, SystemException {
 
 		return getService().updateSubscriber(subscriber);
 	}

@@ -45,9 +45,7 @@ public class SubscriberLocalServiceWrapper
 	public com.alepo.se.crm.subscriber.model.Subscriber
 			addAffiliateAsSubscriber(
 				com.alepo.se.crm.subscriber.model.Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.PortalException,
+		throws com.liferay.portal.kernel.exception.PortalException,
 			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _subscriberLocalService.addAffiliateAsSubscriber(subscriber);
@@ -62,15 +60,12 @@ public class SubscriberLocalServiceWrapper
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.subscriber.model.Subscriber addSubscriber(
 			com.alepo.se.crm.subscriber.model.Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _subscriberLocalService.addSubscriber(subscriber);
 	}
@@ -925,9 +920,7 @@ public class SubscriberLocalServiceWrapper
 	@Override
 	public com.alepo.se.crm.subscriber.model.Subscriber rollBackSubscriber(
 			com.alepo.se.crm.subscriber.model.Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.PortalException,
+		throws com.liferay.portal.kernel.exception.PortalException,
 			   com.liferay.portal.kernel.exception.SystemException,
 			   NumberFormatException {
 
@@ -1112,9 +1105,7 @@ public class SubscriberLocalServiceWrapper
 	public com.alepo.se.crm.subscriber.model.Subscriber
 			updateAffiliateAsSubscriber(
 				com.alepo.se.crm.subscriber.model.Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.PortalException,
+		throws com.liferay.portal.kernel.exception.PortalException,
 			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _subscriberLocalService.updateAffiliateAsSubscriber(subscriber);
@@ -1129,16 +1120,13 @@ public class SubscriberLocalServiceWrapper
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was updated
-	 * @throws AlepoRollBackException
 	 * @throws NumberFormatException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.subscriber.model.Subscriber updateSubscriber(
 			com.alepo.se.crm.subscriber.model.Subscriber subscriber)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException,
+		throws com.liferay.portal.kernel.exception.SystemException,
 			   NumberFormatException {
 
 		return _subscriberLocalService.updateSubscriber(subscriber);

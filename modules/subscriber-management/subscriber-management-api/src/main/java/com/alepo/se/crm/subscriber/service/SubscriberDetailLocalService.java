@@ -76,17 +76,16 @@ public interface SubscriberDetailLocalService
 	 *
 	 * @param subscriberDetail the subscriber detail
 	 * @return the subscriber detail that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public SubscriberDetail addSubscriberDetail(
 			SubscriberDetail subscriberDetail)
-		throws AlepoRollBackException, SystemException;
+		throws SystemException;
 
 	public SubscriberDetail addSubscriberDetailAsAffiliate(
 			SubscriberDetail subscriberDetail)
-		throws AlepoRollBackException, PortalException, SystemException;
+		throws PortalException, SystemException;
 
 	public Map<String, Result> compareWithOriginal(
 		SubscriberDetail subscriberDetail);

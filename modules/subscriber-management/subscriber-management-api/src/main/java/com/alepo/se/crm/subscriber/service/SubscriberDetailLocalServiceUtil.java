@@ -57,23 +57,18 @@ public class SubscriberDetailLocalServiceUtil {
 	 *
 	 * @param subscriberDetail the subscriber detail
 	 * @return the subscriber detail that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static SubscriberDetail addSubscriberDetail(
 			SubscriberDetail subscriberDetail)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().addSubscriberDetail(subscriberDetail);
 	}
 
 	public static SubscriberDetail addSubscriberDetailAsAffiliate(
 			SubscriberDetail subscriberDetail)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   PortalException, SystemException {
+		throws PortalException, SystemException {
 
 		return getService().addSubscriberDetailAsAffiliate(subscriberDetail);
 	}

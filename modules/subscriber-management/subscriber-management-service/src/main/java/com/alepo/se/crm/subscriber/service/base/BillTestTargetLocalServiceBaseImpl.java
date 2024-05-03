@@ -172,13 +172,12 @@ public abstract class BillTestTargetLocalServiceBaseImpl
 	 *
 	 * @param billTestTarget the bill test target
 	 * @return the bill test target that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	@Override
 	public BillTestTarget deleteBillTestTarget(BillTestTarget billTestTarget)
-		throws AlepoRollBackException, SystemException {
+		throws SystemException {
 
 		return billTestTargetPersistence.remove(billTestTarget);
 	}

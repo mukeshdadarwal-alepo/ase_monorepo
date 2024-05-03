@@ -123,13 +123,12 @@ public abstract class SubscriberLocalServiceBaseImpl
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public Subscriber addSubscriber(Subscriber subscriber)
-		throws AlepoRollBackException, SystemException {
+		throws SystemException {
 
 		subscriber.setNew(true);
 
@@ -407,14 +406,13 @@ public abstract class SubscriberLocalServiceBaseImpl
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was updated
-	 * @throws AlepoRollBackException
 	 * @throws NumberFormatException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public Subscriber updateSubscriber(Subscriber subscriber)
-		throws AlepoRollBackException, NumberFormatException, SystemException {
+		throws NumberFormatException, SystemException {
 
 		return subscriberPersistence.update(subscriber);
 	}

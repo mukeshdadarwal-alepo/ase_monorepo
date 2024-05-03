@@ -93,7 +93,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      * @throws PortalException the portal exception
      * @throws AlepoRollBackException the alepo roll back exception
      */
-    public SubscriberDetail addSubscriberDetail(SubscriberDetail subscriberDetail) throws SystemException, AlepoRollBackException
+    public SubscriberDetail addSubscriberDetail(SubscriberDetail subscriberDetail) throws SystemException
     {
         try
         {
@@ -258,7 +258,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      * addSubscriberDetailAsAffiliate(com.alepo.product.ase.model.SubscriberDetail)
      */
     public SubscriberDetail addSubscriberDetailAsAffiliate(SubscriberDetail subscriberDetail)
-            throws PortalException, SystemException, AlepoRollBackException
+            throws PortalException, SystemException
     {
         // Subscriber subscriber =
         // SubscriberLocalServiceUtil.getSubscriber(subscriberDetail.getUserIndex());

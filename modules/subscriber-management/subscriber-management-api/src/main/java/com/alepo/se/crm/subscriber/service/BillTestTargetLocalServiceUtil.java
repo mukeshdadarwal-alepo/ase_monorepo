@@ -94,14 +94,11 @@ public class BillTestTargetLocalServiceUtil {
 	 *
 	 * @param billTestTarget the bill test target
 	 * @return the bill test target that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	public static BillTestTarget deleteBillTestTarget(
 			BillTestTarget billTestTarget)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
+		throws SystemException {
 
 		return getService().deleteBillTestTarget(billTestTarget);
 	}

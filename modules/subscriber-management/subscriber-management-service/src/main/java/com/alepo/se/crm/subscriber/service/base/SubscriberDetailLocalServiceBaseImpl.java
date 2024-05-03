@@ -124,14 +124,13 @@ public abstract class SubscriberDetailLocalServiceBaseImpl
 	 *
 	 * @param subscriberDetail the subscriber detail
 	 * @return the subscriber detail that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public SubscriberDetail addSubscriberDetail(
 			SubscriberDetail subscriberDetail)
-		throws AlepoRollBackException, SystemException {
+		throws SystemException {
 
 		subscriberDetail.setNew(true);
 

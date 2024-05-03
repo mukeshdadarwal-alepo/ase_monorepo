@@ -56,7 +56,7 @@ public class BillTestTargetLocalServiceImpl extends BillTestTargetLocalServiceBa
      * @throws AlepoRollBackException
      * 
      */
-    public BillTestTarget deleteBillTestTarget(BillTestTarget billTestTarget) throws SystemException, AlepoRollBackException
+    public BillTestTarget deleteBillTestTarget(BillTestTarget billTestTarget) throws SystemException
     {
         DependentCheckUtil.getInstance().validateDependencies("billTestTarget", billTestTarget.getBillTestTargetName(), billTestTarget);
         return super.deleteBillTestTarget(billTestTarget);
