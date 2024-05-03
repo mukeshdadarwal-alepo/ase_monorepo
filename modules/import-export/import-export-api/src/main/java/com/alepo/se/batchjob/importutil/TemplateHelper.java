@@ -222,7 +222,14 @@ public class TemplateHelper
 			buildQuery = SqlQueriesUtil.getInstance().getQuery(tableName) + " where " + whereclause;
 		}
 
-        List<Object> exportData = CustomQueryLocalServiceUtil.queryResultSet(buildQuery, start, maxLimit);
+        List<Object> exportData = new ArrayList<Object>();
+        try{
+            exportData = CustomQueryLocalServiceUtil.queryResultSet(buildQuery, start, maxLimit);
+        }  catch (SystemException e)
+        {
+            returnList = null;
+            return returnList;
+        }
         String[] columns = columnList.split(",");
         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
         {

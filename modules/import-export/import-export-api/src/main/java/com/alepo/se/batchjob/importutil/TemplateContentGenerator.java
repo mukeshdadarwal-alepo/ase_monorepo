@@ -25,6 +25,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.ClassName;
 import com.liferay.portal.kernel.service.ClassNameLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
+import com.alepo.se.administrator.conf.ConfUtil;
 
 
 public class TemplateContentGenerator
@@ -408,11 +409,17 @@ public class TemplateContentGenerator
 	public static String handleGroupsExport(String stringValue, String column) {
 
 		if (column.equalsIgnoreCase("AllowedAccessTypes")) {
-			if (!stringValue.equalsIgnoreCase("null")) {
-				String allowedAccessTypeName =
-					SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue(
-						"admin", ALLOWED_ACCESS_TYPES, stringValue);
-				return allowedAccessTypeName;
+			if (!stringValue.isEmpty()) {
+                String[] accessTypes = stringValue.split(",");
+                List<String> allowedAccessTypeNames = new ArrayList<String>();
+                for (String accessType : accessTypes) {
+                    String allowedAccessTypeName = ConfUtil.getInstance().getKeyValue("[AllowedAccessTypes]", accessType.trim(), "admin.conf");
+                    if(allowedAccessTypeName != null && !allowedAccessTypeName.isEmpty()) {
+                        allowedAccessTypeNames.add(allowedAccessTypeName);
+                    }
+                }
+                String combinedAllowedAccessTypes = String.join(",", allowedAccessTypeNames);
+                return combinedAllowedAccessTypes;
 			}
 		}
 		if (column.toLowerCase().contains("customnumfield")) {
