@@ -8,6 +8,7 @@
 <%@page import="org.json.JSONObject"%>
 <%@page import="org.json.JSONArray"%>
 <%@page import="java.util.Iterator"%>
+<%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
 
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/multiselect.jsp" %>
@@ -197,7 +198,7 @@ jQuery(document).ready(function() {
 	document.getElementById('radioButtonWithCondition').addEventListener('change', toggleQueryFieldset);
     document.getElementById('radioButtonAlwaysSend').addEventListener('change', toggleQueryFieldset);
 	toggleQueryFieldset();
-
+	checkWhereClause();
 
 });
 jQuery(document).ready(function() {
@@ -459,6 +460,17 @@ function onSuccessExecute(data){
 		return true; 
 	}
 
+	function checkWhereClause(){
+		jQuery('#whereClauseCustomQuery').on('input', function() {
+			var whereClauseContent = jQuery(this).val().trim();
+			if (whereClauseContent === '') {
+				jQuery('#save-button').prop('disabled', true);
+			} else {
+				jQuery('#save-button').prop('disabled', false);
+			}
+		});
+		jQuery('#whereClauseCustomQuery').trigger('input');
+	}
 </script>
 
 <div class="card">
@@ -481,7 +493,7 @@ function onSuccessExecute(data){
 					<label><liferay-ui:message key="TEMPLATE_NAME"/><font style="color:red">*</font></label>
 				</div>
 				<div class="row">
-					<input type="text" class="required" id="templateName" name="templateName"/>
+					<input type="text" class="required" id="templateName" name="templateName" maxlength="16"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -707,7 +719,7 @@ function onSuccessExecute(data){
 			</div>	
 			<div class="col-md-12 pb-2">
 				<div class="row">
-					<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
+					<label><liferay-ui:message key="WHERE_CLAUSE"/><font style="color:red">*</font></label>
 				</div>
 				<div class="row">
 					<textarea name="<portlet:namespace/>whereClause" id="whereClauseCustomQuery" style="width: 100%; height: 65px;" >1=1</textarea>

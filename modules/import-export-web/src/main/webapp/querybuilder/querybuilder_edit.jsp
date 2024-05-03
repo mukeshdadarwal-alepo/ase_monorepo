@@ -8,6 +8,7 @@
 <%@page import="com.alepo.aaa.ems.services.service.*"%>
 <%@ include file="../init.jsp" %>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
+<%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
 <%
 final Log logger = LogFactoryUtil.getLog("querybuilder_edit.jsp");
 String recId = request.getParameter("recId");
@@ -65,6 +66,12 @@ jQuery(document).ready(function() {
 	$("input[name='<portlet:namespace/>queryType']").change(function(){
 		checkQueryTypeAndToggleFieldset();
 	});
+
+	checkAndToggleUpdateExportButtons();
+
+	$('#whereClauseCustomQuery').on('input', function() {
+		checkAndToggleUpdateExportButtons();
+	});
 });
 
 function checkQueryTypeAndToggleFieldset() {
@@ -103,6 +110,11 @@ function changeUrlToExport(){
 		}
 	}
 
+	function checkAndToggleUpdateExportButtons() {
+    var isWhereClauseEmpty = $('#whereClauseCustomQuery').val().trim() === '';
+    $("#update-button").prop('disabled', isWhereClauseEmpty);
+    $("#export-button").prop('disabled', isWhereClauseEmpty);
+}
 </script>
 	<%
 		String userId = "";
@@ -155,7 +167,7 @@ function changeUrlToExport(){
 				<input type="hidden" name="<portlet:namespace/>lastUpdatedOn" readonly="readonly" value="<%=currDate%>" />
 			</div>
 		</div>
-		<div class="col-md-6 pb-2" <%=getDisplay("outputFormat")%>>
+		<div class="col-md-6 pb-2" style="display:none" <%=getDisplay("outputFormat")%>>
 			<div class="row">
 				<label><liferay-ui:message key="OUTPUT_FORMAT"/></label>
 				<%
@@ -165,7 +177,7 @@ function changeUrlToExport(){
 				<input type="radio" name="<portlet:namespace/>outputFormat" value="1" <%=outputFormatValue == 1?"checked":"" %> /> .txt	
 			</div>
 		</div>
-		<div class="col-md-6 pb-2" <%=getDisplay("queryType")%>>
+		<div class="col-md-6 pb-2" style="display:none"<%=getDisplay("queryType")%>>
 			<div class="row">
 				<label><liferay-ui:message key="QUERY_TYPE"/></label>
 				<%
@@ -212,7 +224,6 @@ function changeUrlToExport(){
 					<Select name="<portlet:namespace/>queryId"
 						class="<%=getRequiredClass("queryId")%>"
 						<%=getDisabled("queryId")%>>
-						<option value="">None</option>
 						<%
 							DynamicQuery query = DynamicQueryFactoryUtil.forClass(SqlQuery.class).add(PropertyFactoryUtil.forName("exportEnabled").eq(true));
 							List<SqlQuery> sqlQueryList = SqlQueryLocalServiceUtil.dynamicQuery(query);
@@ -230,7 +241,7 @@ function changeUrlToExport(){
 			</div>
 			<div class="col-sm-12 pb-2" <%=getDisplay("whereClause")%> >
 				<div class="row">
-					<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
+					<label><liferay-ui:message key="WHERE_CLAUSE"/><font style="color:red">*</font></label>
 				</div>
 				<div class="row">
 					<textarea class="txtarea_fullpage" name="<portlet:namespace/>whereClause" id="whereClauseCustomQuery" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=queryTypeValue == 1 ? exportTemplate.getWhereClause() : ""%></textarea>

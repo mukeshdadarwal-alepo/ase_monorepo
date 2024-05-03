@@ -74,6 +74,27 @@
         postImportOperationSelect.appendChild(optionElement);
       }
     }
+
+    document.querySelector('[name="<portlet:namespace/>dataFile"]').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      if (!file) {
+          return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function (e) {
+          const content = e.target.result;
+          const firstLine = content.split('\n')[0].trim();
+          const regex = /^\s*@\s*(?:[^\s@]+\s*@\s*)(?:\|\s*@\s*[^\s@]+\s*@\s*)*$/;
+
+          if (!regex.test(firstLine)) {
+              document.getElementById('error-message').innerHTML = '<span style="color: red;">Invalid file format. The header does not match the expected format.</span>';
+          } else {
+              document.getElementById('error-message').innerHTML = '';
+          }
+      };
+      reader.readAsText(file);
+    });
 </script>
 
 <div class="card uploadContentsDiv">
@@ -105,6 +126,7 @@
             </div>
             <div class="col-md-3">
               <input type="file" name="<portlet:namespace/>dataFile" class="required" accept="text/plain">
+              <div id="error-message"></div>
             </div>
           </div>
           <div class="row px-4 pb-4">

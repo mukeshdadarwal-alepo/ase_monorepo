@@ -217,6 +217,13 @@ public class QueryBuilderAction extends GenericCRUDPortlet
 					outputFormat);
 			}
 			else if (queryType == 1) {
+                List<String> exportedData = null;
+                    exportedData = TemplateHelper.exportData(
+                            querId, columnList, whereClause, count, 1000, queryType);
+
+                                if(exportedData == null) {
+                    return new ActionResponseClass(9998, "Failed to execute query.");
+                }                
 				templteGenerator = TemplateContentGenerator.parseInsertableData(
 					columnList,
 					TemplateHelper.exportData(
@@ -239,7 +246,7 @@ public class QueryBuilderAction extends GenericCRUDPortlet
         downloadResourceURL.setParameter("downloadRequest", "downloadRequest");
         downloadResourceURL.setParameter("fileName", f.getName());
         return new ActionResponseClass(0,
-                count + " Records Exported Successfully <a id='fileToDownload' href='" + downloadResourceURL + "' >(Download File)</a>", obj);
+                count + " Record(s) Exported Successfully <a id='fileToDownload' href='" + downloadResourceURL + "' >(Download File)</a>", obj);
     }
 
 
