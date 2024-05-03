@@ -85,11 +85,9 @@ function viewStatusInfo(entityData){
                 <alepo-core:div class="row px-4 taglib-search-iterator">
                     <alepo-core:div class="col-md-6 pb-2 pt-4">
                         <alepo-core:div class="row pb-2">
-                            <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>
-                        </alepo-core:div>
-                        <alepo-core:div class="row pb-2">
+                            <label><alepo-core:message key="INVENTORY_BULK_TRANSFER_FILE"/><font color="red">*</font></label>&nbsp;&nbsp;
                             <input type="file"   accept="text/plain" id="myFile"  name="_<%=pName%>_dataFile" class="documentFile required"/>
-                            <a href="#" id="viewTemplate" onclick="return showTemplate();" >View Template</a>				
+                            <a href="#" id="viewTemplate" onclick="return showTemplate();" >View Template</a>
                         </alepo-core:div>
                     </alepo-core:div>
 

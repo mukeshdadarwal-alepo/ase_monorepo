@@ -226,7 +226,11 @@
 	affiliate360URL.setParameter("CMD","form");
 	affiliate360URL.setParameter("recId",affiliateUser);  
 %>
-
+<script>
+ jQuery(document).ready(function() {
+ 	$('.lexicon-icon-question-circle-full').addClass('mt-2 ml-1');
+ });
+</script>
 
 <div class="card">
 <form id="alepo-agentdetails-fm" name="_<%= pName %>_fm" action="<%= actionURL3 %>" method="POST">
@@ -239,7 +243,7 @@
 				</div>
 				<div class="row">
 					<input type="text" id="systemUserScreenName"    name="_<%= pName %>_screenName" <%=createUser?"":"readonly=readonly" %> value="<%=selectedUser.getScreenName() %>"  class="required" style="float: left;"   />
-                    <liferay-ui:icon-help message="screenname-help" />
+                    <liferay-ui:icon-help message="screenname-help"/>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
