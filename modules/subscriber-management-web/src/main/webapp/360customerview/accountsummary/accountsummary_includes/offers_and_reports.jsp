@@ -111,7 +111,7 @@ font-weight: normal;
 						<%
 					 }
 				}else{%>
-				<div class="dataTables_empty px-9">No data available in table</div>
+				<div class="dataTables_empty px-9"><liferay-ui:message key="NO_DATA_AVAILABLE" /></div>
 		<%}%>
 			</alepo-core:div>
 		</alepo-core:div>

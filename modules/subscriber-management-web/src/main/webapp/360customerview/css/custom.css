@@ -433,7 +433,7 @@ font-weight: normal;
     text-align: right;
     height: 25px;
     border-style: solid;
-    border-color: var(--alepo-color200);
+    border-color: var(--alepo-color400);
     color: var(--alepo-text-white);
     font-weight: bold;
     background-color: var(--alepo-color300);
@@ -445,7 +445,7 @@ font-weight: normal;
 	position: absolute;    
     height: 100%;
 	text-align: right;
-    background-color: #aec7e8;
+    background-color: var(--alepo-color300);
 	padding-right: 20px;
 	line-height: 18px;
 }

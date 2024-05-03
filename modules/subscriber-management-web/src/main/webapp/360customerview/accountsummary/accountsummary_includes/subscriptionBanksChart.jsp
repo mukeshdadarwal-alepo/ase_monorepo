@@ -268,12 +268,3 @@
 </div>
 </form>
 
-<style>
-	.progressbarsone2{
-		border-color: var(--alepo-color400) !important;
-		background-color: var(--alepo-color300) !important;
-	}
-	.mybar {
-		background-color: var(--alepo-color300) !important;
-	}
-</style>

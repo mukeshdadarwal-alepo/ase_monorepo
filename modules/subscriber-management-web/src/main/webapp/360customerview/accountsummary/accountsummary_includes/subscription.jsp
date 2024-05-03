@@ -234,7 +234,7 @@
     					<c:forEach items="${sInfo.blocks}" var="block"> 
 							<option value="${block.indentifier}-${block.iType}">
 								<c:if test="${not empty block.indentifier }" > 
-									${block.indentifier}  ${block.subscriptionType}
+									${block.indentifier} - {block.iType}
 								</c:if> 
 							</option>
 						</c:forEach>
