@@ -4,7 +4,7 @@
 package com.alepo.se.crm.billing.invoice;
 
 import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.crm.billing.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.utils.io.FileUtils;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
