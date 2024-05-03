@@ -9,7 +9,7 @@
         </init-param>
         <init-param>
             <name>view-template</name>
-            <value>/troubleticket/troubleticket_list.jsp</value>
+            <value>/troubleticket/view.jsp</value>
         </init-param>
         <init-param>
             <name>config-template</name>
