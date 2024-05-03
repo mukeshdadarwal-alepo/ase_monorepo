@@ -253,8 +253,6 @@ public class ScriptExecutor
     {
         List<String> list = getDataStoreEntitiesForPostProcessing(mapToBeParsed);
         Map<String, Object> entityMap = new LinkedHashMap<>();
-        //
-        entityMap.put(ServicesTransactions.class.getSimpleName(), servicesTransactions);
         if (list.contains("Subscriber"))
         {
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(provisioningVO.getSubscriberIndex());
