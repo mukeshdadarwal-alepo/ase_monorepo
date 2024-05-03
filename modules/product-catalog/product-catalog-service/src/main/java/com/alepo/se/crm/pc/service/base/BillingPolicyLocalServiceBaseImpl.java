@@ -14,6 +14,7 @@
 
 package com.alepo.se.crm.pc.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.BillingPolicy;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalService;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
@@ -54,7 +55,6 @@ import com.alepo.se.crm.pc.service.persistence.TagsAndTokensPersistence;
 import com.alepo.se.crm.pc.service.persistence.TaxTypesExtendedPersistence;
 import com.alepo.se.crm.pc.service.persistence.TaxTypesPersistence;
 import com.alepo.se.crm.pc.service.persistence.UsageActivityRangePersistence;
-
 import com.liferay.petra.sql.dsl.query.DSLQuery;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.db.DB;
@@ -81,9 +81,7 @@ import com.liferay.portal.kernel.util.OrderByComparator;
 import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.io.Serializable;
-
 import java.lang.reflect.Field;
-
 import java.util.List;
 
 import javax.sql.DataSource;
