@@ -14,13 +14,13 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.List;
 
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -61,7 +61,7 @@ public class CancelSubscriptionProcessor extends RequestProcessorAbstract
         {
             String subscriptionType = ctx.getStringValue("subscriptionType");
             long subscriptionIdentifierIndex = GetterUtil.getLong(ctx.getStringValue("subscriptionIdentifierIndex"));
-            if (servicefacade.isExternalActivationRequired(subscriptionType) && ctx.isInternal())
+            if (servicefacade.isExternalCancellationRequired(subscriptionType) && ctx.isInternal())
             {
                 List<ServicesTransactions> servicesTransactionList = ServicesTransactionsLocalServiceUtil
                         .getServiceTransactionsBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex, ServiceState.ACTIVE.getIntValue());

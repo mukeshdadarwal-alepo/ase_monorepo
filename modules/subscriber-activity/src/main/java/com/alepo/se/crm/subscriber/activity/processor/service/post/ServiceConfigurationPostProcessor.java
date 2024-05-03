@@ -8,16 +8,14 @@ import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
-import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
+import com.alepo.se.crm.pc.constants.FeeCategoryConstants;
 import com.alepo.se.crm.pc.model.FeesType;
 import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
 import com.alepo.se.crm.pc.model.ServiceOptions;
-import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
@@ -30,11 +28,10 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-
+import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -52,7 +49,7 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.apache.commons.lang.StringUtils;
-
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -129,9 +126,11 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
             }
             if (serviceOptions.getPurchaseOption() == 0)
             {
-                String serviceName_AlreadyPurchased = serviceName + StringPool.UNDERLINE + "AlreadyPurchased";
-                if (servicesTransactions.getDepositWaiverAmount() > 0)
-                    map.put(serviceName_AlreadyPurchased, String.valueOf(servicesTransactions.getDepositWaiverAmount()));
+                String serviceName_AlreadyPurchased_ = serviceName + StringPool.UNDERLINE + "AlreadyPurchased_";
+                if (!servicesTransactions.getDepositWaiverAmount().isEmpty())
+                    map.put(serviceName_AlreadyPurchased_ + "DepositWaiver", String.valueOf(servicesTransactions.getDepositWaiverAmount()));
+                if (!servicesTransactions.getSetupFeeWaiverAmount().isEmpty())
+                    map.put(serviceName_AlreadyPurchased_ + "SetupWaiver", String.valueOf(servicesTransactions.getSetupFeeWaiverAmount()));
             }
         }
         String alreadyPurchasedParameters = "";
@@ -225,63 +224,11 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         String serviceToken = GetterUtil.get(tempMap.get("serviceToken"), "");
                         String optionDeposit = "0";
                         String subscriptionToken = GetterUtil.get(tempMap.get("subscriptionToken"), "");
-                        DynamicQuery feesQuery = ServiceOptionsFeesLocalServiceUtil.dynamicQuery()
-                                .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(Long.valueOf(serviceOptionIndex)));
-                        List<ServiceOptionsFees> allFees = (List) ServiceOptionsFeesLocalServiceUtil.dynamicQuery(feesQuery);
-                        if (allFees.size() > 0)
-                        {
-                            for (ServiceOptionsFees fees : allFees)
-                            {
-                                if (fees != null)
-                                {
-                                    List<Integer> existingFees = Arrays.asList(10, 11, 18);
-                                    Integer feeTypeIndex = (int) fees.getFeeTypeIndex();
-                                    if (!existingFees.contains(feeTypeIndex))
-                                    {
-                                        String[] nameAndCode = getFeesNameFromFeeIndex(Long.valueOf(feeTypeIndex));
-                                        ServiceOptionContractFees contractNewFee = null;
-                                        if (contractIndex != 0)
-                                        {
-                                            contractNewFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
-                                                    Long.parseLong(serviceOptionIndex), Integer.valueOf(nameAndCode[1]), contractIndex);
-                                        }
-                                        String feeAmount = "";
-                                        if (contractNewFee != null)
-                                        {
-                                            feeAmount = GetterUtil.get(String.valueOf(contractNewFee.getFeeAmount()), "0");
-                                        }
-                                        else
-                                        {
-                                            feeAmount = GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0");
-                                        }
-                                        parameterMap.put(nameAndCode[0], String.format("%.2f", Float.parseFloat(feeAmount)));
-                                    }
-                                }
-                            }
-                        }
-                        ServiceOptionContractFees contractDepositFee = null, contractSetupfee = null, contractPeriodfee = null;
-                        ServiceOptionsFees depositFee = ServiceOptionsFeesLocalServiceUtil
-                                .findByServiceOptionAndFeeTypeGLCode(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.DEPOSIT_FEE);
-                        if (contractIndex != 0)
-                        {
-                            contractDepositFee = ServiceOptionContractFeesLocalServiceUtil
-                                    .findByContractSpecificFee(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.DEPOSIT_FEE, contractIndex);
-                            contractSetupfee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(Long.parseLong(serviceOptionIndex),
-                                    FeesTypeGLCodeConstant.SERVICE_SETUP_FEE, contractIndex);
-                            contractPeriodfee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(
-                                    Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE, contractIndex);
-                            logger_.debug("Contract deposit fee:" + contractDepositFee);
-                            logger_.debug("Contract setup fee:" + contractSetupfee);
-                            logger_.debug("Contract period fee:" + contractPeriodfee);
-                        }
-                        if (contractDepositFee != null)
-                        {
-                            optionDeposit = GetterUtil.get(String.valueOf(contractDepositFee.getFeeAmount()), "0");
-                        }
-                        else if (depositFee != null)
-                        {
-                            optionDeposit = GetterUtil.get(String.valueOf(depositFee.getFeeAmount()), "0");
-                        }
+                        // This method retrieves all service options fees within allowed
+                        // fee categories. If a contract-specific fee exists for the same
+                        // fee type index, it will override existing default fees.
+                        ServiceConfigurationsFacade.getInstance().fetchCompleteServiceOptionFees(Long.valueOf(serviceOptionIndex), contractIndex,
+                                parameterMap);
                         serviceOptionSet.add(optionName);
                         ServiceOptions serviceOptionObj = ServiceOptionsLocalServiceUtil.getServiceOptions(Long.valueOf(serviceOptionIndex));
                         logger_.info(serviceOptionObj);
@@ -290,8 +237,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         for (Object paramKey : serviceParamMap.keySet().toArray())
                         {
                             ServiceParameters objServiceParameters = serviceParamMap.get(paramKey);
-                            // code added to remove the service parameter of type DO not
-                            // Display.
+                            // Ignoring the service parameter of type do not display
                             if (objServiceParameters.getValueInputControl() != 7)
                             {
                                 if (isFirst)
@@ -343,7 +289,7 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         // If enableWebCancel parameter is present in the input map it
                         // means that this service option is allowed to cancel from
                         // self-care. If MAP doesn't contains this parameter then this
-                        // service option cant be cancelled from self-care.
+                        // service option can't be cancelled from self-care.
                         if (tempMap.containsKey("enableWebCancel"))
                         {
                             parameterMap.put("enableWebCancel", tempMap.get("enableWebCancel"));
@@ -363,32 +309,6 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                             parameterMap.put("serviceParameters", template.toString());
                         else
                             parameterMap.put("serviceParameters", "");
-                        parameterMap.put("setupFees", String.format("%.2f", Float.parseFloat("0")));
-                        parameterMap.put("periodFees", String.format("%.2f", Float.parseFloat("0")));
-                        ServiceOptionsFees setupfee = ServiceOptionsFeesLocalServiceUtil
-                                .findByServiceOptionAndFeeTypeGLCode(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.SERVICE_SETUP_FEE);
-                        if (contractSetupfee != null)
-                        {
-                            String setupfeeStr = GetterUtil.get(String.valueOf(contractSetupfee.getFeeAmount()), "0");
-                            parameterMap.put("setupFees", String.format("%.2f", Float.parseFloat(setupfeeStr)));
-                        }
-                        else if (setupfee != null)
-                        {
-                            String setupfeeStr = GetterUtil.get(String.valueOf(setupfee.getFeeAmount()), "0");
-                            parameterMap.put("setupFees", String.format("%.2f", Float.parseFloat(setupfeeStr)));
-                        }
-                        ServiceOptionsFees periodfee = ServiceOptionsFeesLocalServiceUtil
-                                .findByServiceOptionAndFeeTypeGLCode(Long.parseLong(serviceOptionIndex), FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE);
-                        if (contractPeriodfee != null)
-                        {
-                            String periodfeeStr = GetterUtil.get(String.valueOf(contractPeriodfee.getFeeAmount()), "0");
-                            parameterMap.put("periodFees", String.format("%.2f", Float.parseFloat(periodfeeStr)));
-                        }
-                        else if (periodfee != null)
-                        {
-                            String periodfeeStr = GetterUtil.get(String.valueOf(periodfee.getFeeAmount()), "0");
-                            parameterMap.put("periodFees", String.format("%.2f", Float.parseFloat(periodfeeStr)));
-                        }
                         if (bundledInventory != null)
                         {
                             parameterMap.put("bundledInventory", bundledInventory.toString());
@@ -416,35 +336,32 @@ public class ServiceConfigurationPostProcessor extends RequestProcessorAbstract
                         }
                         parameterMap.put("setupFeeInstalmentPeriod", setupFeeInstalmentPeriod);
                         parameterMap.put("serviceToken", serviceToken);
-                        if (ctx.getOperationCode().equalsIgnoreCase("getSubscribersAvailableServices") && !(subscriberId.isEmpty()))
+                        // it will add only those fees that are available only for the
+                        // contract specific not for the service options
+                        if (contractIndex > 0 && !(subscriberId.isEmpty()))
                         {
                             Subscriber contractedSubscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-                            DynamicQuery contractFeesQuery = ServiceOptionContractFeesLocalServiceUtil.dynamicQuery()
+                            DynamicQuery contractFeesQuery = DynamicQueryFactoryUtil.forClass(ServiceOptionContractFees.class)
                                     .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(Long.valueOf(serviceOptionIndex)))
                                     .add(PropertyFactoryUtil.forName("contractIndex").eq(contractedSubscriber.getContractIndex()));
                             List<ServiceOptionContractFees> contractFees = (List) ServiceOptionContractFeesLocalServiceUtil
                                     .dynamicQuery(contractFeesQuery);
                             if (contractFees.size() > 0)
                             {
+                                // Contract specific service option fees are fetched from
+                                // the ServiceOptionsContractFees system parameter
+                                List<Long> defaultFeeTypeIndexes = Arrays.asList(
+                                        FeeCategoryConstants.FeeCategory.SERVICE_PERIOD_FEE.getDefaultTypeIndex(),
+                                        FeeCategoryConstants.FeeCategory.SERVICE_SETUP_FEE.getDefaultTypeIndex(),
+                                        FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getDefaultTypeIndex());
                                 for (ServiceOptionContractFees fees : contractFees)
                                 {
-                                    String feeName = getFeesNameFromFeeIndex(fees.getFeeTypeIndex())[0];
-                                    String feeAmount = GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0");
-                                    if (feeName.equals("depositFee"))
+                                    // Check if the fee is not a default fee
+                                    if (!defaultFeeTypeIndexes.contains(fees.getFeeTypeIndex()))
                                     {
-                                        parameterMap.put("serviceOptionDeposit", String.format("%.2f", Float.parseFloat(feeAmount)));
-                                    }
-                                    else if (feeName.equals("servicePeriodFee"))
-                                    {
-                                        parameterMap.put("periodFees", String.format("%.2f", Float.parseFloat(feeAmount)));
-                                    }
-                                    else if (feeName.equals("serviceSetupFee"))
-                                    {
-                                        parameterMap.put("setupFees", String.format("%.2f", Float.parseFloat(feeAmount)));
-                                    }
-                                    else
-                                    {
-                                        parameterMap.put(feeName, String.format("%.2f", Float.parseFloat(feeAmount)));
+                                        String feeName = FeesTypeLocalServiceUtil.getFeesType(fees.getFeeTypeIndex()).getName();
+                                        parameterMap.put(feeName,
+                                                String.format("%.2f", Float.parseFloat(GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0"))));
                                     }
                                 }
                             }

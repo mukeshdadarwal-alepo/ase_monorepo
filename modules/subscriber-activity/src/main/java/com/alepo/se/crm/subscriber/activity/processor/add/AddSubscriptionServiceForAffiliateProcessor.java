@@ -10,8 +10,8 @@ import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKey
 import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
+import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -19,10 +19,17 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Map.Entry;
 
+import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -35,6 +42,8 @@ public class AddSubscriptionServiceForAffiliateProcessor extends RequestProcesso
 {
 
     private static final Log logger = LogFactoryUtil.getLog(AddSubscriptionServiceForAffiliateProcessor.class);
+    /** The Constant SERVICE_PREFIX. */
+    private static final String SERVICE_PREFIX = "service_";
 
 
     public AddSubscriptionServiceForAffiliateProcessor() throws Exception
@@ -46,6 +55,51 @@ public class AddSubscriptionServiceForAffiliateProcessor extends RequestProcesso
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
+        if (!ctx.containsKey(("serviceoptions")))
+        {
+            List<String> serviceOptionsArray = new ArrayList<>();
+            Map<String, Object> ctxRequestMap = ctx.getKeyparamMap();
+            try
+            {
+                if (MapUtils.isNotEmpty(ctxRequestMap))
+                {
+                    for (Entry<String, Object> entry : ctxRequestMap.entrySet())
+                    {
+                        if (containsServiceName(entry))
+                        {
+                            String serviceName = entry.getKey().replace(SERVICE_PREFIX, "");
+                            String serviceOptionName = ContextHelperUtil.getString(entry.getValue());
+                            ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceName, serviceOptionName);
+                            long serviceIndex = serviceOptions.getServiceIndex();
+                            long serviceOptionIndex = serviceOptions.getServiceOptionIndex();
+                            long purchaceCount = serviceOptions.getPurchaseCount();
+                            String parameterString = ctx.getStringValue(serviceName + "_parameters");
+                            String[] keyValuePairs = parameterString.split(";");
+                            HashMap<String, String> keyValueMap = new HashMap<>();
+                            for (String pair : keyValuePairs)
+                            {
+                                String[] entryArray = pair.split("=");
+                                keyValueMap.put(entryArray[0], entryArray[1]);
+                                ctx.setValue("parameterName_" + serviceIndex + "_" + serviceOptionIndex + "_" + purchaceCount, entryArray[0]);
+                                ctx.setValue("parameterValue_" + serviceIndex + "_" + serviceOptionIndex + "_" + purchaceCount + "_" + entryArray[0],
+                                        entryArray[1]);
+                            }
+                            serviceOptionsArray.add(serviceIndex + "_" + serviceOptionIndex + "_" + purchaceCount);
+                        }
+                    }
+                    String serviceOptionsString = String.join(",", serviceOptionsArray);
+                    logger.info("Service Options String : " + serviceOptionsString);
+                    if (!serviceOptionsString.equals(""))
+                    {
+                        ctx.setValue("serviceoptions", serviceOptionsString);
+                    }
+                }
+            }
+            catch (Exception e)
+            {
+                logger.error("Error while adding service options for affiliate", e);
+            }
+        }
         DelegateResponse response = getNewResponseObject();
         try
         {
@@ -58,6 +112,23 @@ public class AddSubscriptionServiceForAffiliateProcessor extends RequestProcesso
         }
         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
         return response;
+    }
+
+
+    /**
+     * Checks whether the object contains service.
+     * 
+     * @param entry the entry
+     * @return true, if successful
+     */
+    private static boolean containsServiceName(Entry<String, Object> entry)
+    {
+        String key = entry.getKey();
+        if (StringUtils.isNotEmpty(key) && key.toLowerCase(Locale.getDefault()).startsWith(SERVICE_PREFIX))
+        {
+            return true;
+        }
+        return false;
     }
 
 

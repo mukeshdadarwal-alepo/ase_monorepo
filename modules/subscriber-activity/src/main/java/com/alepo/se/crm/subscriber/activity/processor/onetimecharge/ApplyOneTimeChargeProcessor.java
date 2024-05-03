@@ -17,12 +17,12 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -46,7 +46,9 @@ public class ApplyOneTimeChargeProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -104,9 +106,9 @@ public class ApplyOneTimeChargeProcessor extends RequestProcessorAbstract
                 Float taxOneCharge = (taxtypes.getTaxOneRate() * totalcharge) / 100;
                 Float taxTwoCharge = (taxtypes.getTaxTwoRate() * totalcharge) / 100;
                 Float taxThreeCharge = (taxtypes.getTaxThreeRate() * totalcharge) / 100;
-                addManualBilling(userId, taxtypes.getTaxOneGlCode(), taxOneCharge, ChargePolicyIndex, -1, ctx, 4);
-                addManualBilling(userId, taxtypes.getTaxTwoGlCode(), taxTwoCharge, ChargePolicyIndex, -1, ctx, 4);
-                addManualBilling(userId, taxtypes.getTaxThreeGlCode(), taxThreeCharge, ChargePolicyIndex, -1, ctx, 4);
+                addManualBilling(userId, taxtypes.getTaxOneGlCode(), taxOneCharge, ChargePolicyIndex, -1, ctx, 7);
+                addManualBilling(userId, taxtypes.getTaxTwoGlCode(), taxTwoCharge, ChargePolicyIndex, -1, ctx, 7);
+                addManualBilling(userId, taxtypes.getTaxThreeGlCode(), taxThreeCharge, ChargePolicyIndex, -1, ctx, 7);
                 if (ctx.containsKey("oldObject"))
                 {
                     updateLogObject(manualBillingLog, ctx);
@@ -177,8 +179,10 @@ public class ApplyOneTimeChargeProcessor extends RequestProcessorAbstract
         return null;
     }
 
+
     /**
-     * updates oldObject and newObject present in the context which will gets inserted in operations history table.
+     * updates oldObject and newObject present in the context which will gets inserted in
+     * operations history table.
      * 
      * @param ManualBilling the ManualBilling
      * @param DelegateContext the DelegateContext

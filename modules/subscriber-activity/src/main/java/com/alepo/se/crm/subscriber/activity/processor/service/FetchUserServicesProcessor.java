@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service;
 
-
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
 import com.alepo.se.crm.pc.model.ServiceOptions;
@@ -19,7 +18,6 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -36,11 +34,12 @@ import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
 import org.apache.commons.lang.StringUtils;
-
+import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class FetchUserServicesProcessor extends a request processor class to fetch the services associated with a subscriber.
+ * The class FetchUserServicesProcessor extends a request processor class to fetch the
+ * services associated with a subscriber.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchUserServicesProcessor extends RequestProcessorAbstract
@@ -60,7 +59,9 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     @SuppressWarnings("unchecked")
@@ -101,7 +102,7 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
                         String serviceDisplayName = GetterUtil.getString(tempMap.get("serviceDisplayName"), "");
                         String serviceIndex = GetterUtil.getString(tempMap.get("serviceIndex"), "0");
                         String serviceTransactionIndex = GetterUtil.getString(tempMap.get("ServiceTransactionIndex"), "0");
-                        String purchaseOption = GetterUtil.getString(tempMap.get("purchaseOption"),"");
+                        String purchaseOption = GetterUtil.getString(tempMap.get("purchaseOption"), "");
                         serviceTransactionIndexSet.add(serviceTransactionIndex);
                         ServiceOptions serviceOptionObj;
                         serviceOptionObj = ServiceOptionsLocalServiceUtil.getServiceOptions(Long.valueOf(serviceOptionIndex));
@@ -117,15 +118,14 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
                                 {
                                     if (isFirst)
                                     {
-                                        template = addParam(objServiceParameters, users, serviceTransactionIndex, bundledInventory,
-                                                parameterMap);
+                                        template = addParam(objServiceParameters, users, serviceTransactionIndex, bundledInventory, parameterMap);
                                         isFirst = false;
                                     }
                                     else
                                     {
                                         template.append("@@");
-                                        template.append(addParam(objServiceParameters, users, serviceTransactionIndex,
-                                                bundledInventory, parameterMap));
+                                        template.append(
+                                                addParam(objServiceParameters, users, serviceTransactionIndex, bundledInventory, parameterMap));
                                     }
                                     logger_.trace(" Service Parameters : " + template);
                                 }
@@ -152,10 +152,10 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
                         {
                             parameterMap.put("bundledInventory", bundledInventory.toString());
                         }
-                        if(tempMap.containsKey("endDate") && !tempMap.get("endDate").isEmpty()) 
+                        if (tempMap.containsKey("endDate") && !tempMap.get("endDate").isEmpty())
                         {
                             endDate = String.valueOf(tempMap.get("endDate"));
-                            endDate = simpleDateFormat.format(simpleDateFormatdb.parse(endDate));   
+                            endDate = simpleDateFormat.format(simpleDateFormatdb.parse(endDate));
                         }
                         parameterMap.put("endDate", endDate);
                         mapObj.add(parameterMap);
@@ -213,7 +213,7 @@ public class FetchUserServicesProcessor extends RequestProcessorAbstract
         template.append(";storeValueIn=" + serviceParameters.getStoreValueIn());
         template.append(";isIdentifierForAddon=" + serviceParameters.isIdentifierForAddon());
         template.append(";packageName=" + serviceParameters.getPackageName());
-
+        template.append(";defaultValue=" + serviceParameters.getDefaultValue());
         if (transactionsIndex != null)
         {
             Long serviceTransactionIndex = Long.parseLong(transactionsIndex);

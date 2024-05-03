@@ -18,8 +18,8 @@ import com.alepo.se.crm.reseller.model.Affiliates;
 import com.alepo.se.crm.reseller.processor.AffiliateAllowedStateUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
-import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.activity.processor.affiliate.AffiliateManageBalanceFacade;
+import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.processor.SubscriberUtil;
@@ -29,7 +29,6 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
@@ -42,6 +41,7 @@ import java.text.DecimalFormat;
 
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -52,7 +52,7 @@ import org.apache.commons.lang.math.NumberUtils;
 public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
 {
 
-    boolean paymentReponsible = true;
+    boolean paymentResponsible = true;
     SubscriberDetail subscriberDetail = null;
 
 
@@ -146,7 +146,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
                     aff.setUserPaymentBalance(GetterUtil.getDouble(df.format(updatedUBP), 0));
                     AffiliatesLocalServiceUtil.updateAffiliates(aff);
                 }
-                logPayments(ctx, (int)affSubscriber.getSubscriberIndex(), postedAmount);
+                logPayments(ctx, (int) affSubscriber.getSubscriberIndex(), postedAmount);
             }
         }
         catch (AlepoRollBackException e)
@@ -220,14 +220,13 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
             payment.setPrimaryKey(pKey);
             payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(),
                     GetterUtil.getString((String) ctx.getValue("description")), null, "Debit");
+            ctx.setValue("payment", payment);
             logger_.debug("Payment logged for Affiliate: " + payment.toString());
         }
-        catch (PortalException | SystemException | AlepoRollBackException | AlepoCustomException |ClassNotFoundException e)
+        catch (PortalException | SystemException | AlepoRollBackException | AlepoCustomException | ClassNotFoundException e)
         {
             logger_.error(e.getMessage());
         }
-        
-     
     }
 
 
@@ -236,9 +235,9 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         try
         {
             subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(GetterUtil.getLong(ctx.getValue("subscriberIndex") + ""));
-            paymentReponsible = subscriberDetail.getPaymentResponsible();
+            paymentResponsible = subscriberDetail.getPaymentResponsible();
         }
-        catch (Exception e)
+        catch (PortalException | SystemException e)
         {
             logger_.error(e.getMessage());
         }
@@ -263,7 +262,7 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         }
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         boolean isAffiliate = subscriber.getIsAffiliate();
-        if (!paymentReponsible && !isAffiliate)
+        if (!paymentResponsible && !isAffiliate)
         {
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_PAYMENT_RESPONSIBLE_NOT_PERMITTED,
                     LanguageUtil.get(LocaleUtil.getDefault(), SubscriberActivityErrorKeys.KEY_PAYMENT_RESPONSIBLE_NOT_PERMITTED_MESSAGE));

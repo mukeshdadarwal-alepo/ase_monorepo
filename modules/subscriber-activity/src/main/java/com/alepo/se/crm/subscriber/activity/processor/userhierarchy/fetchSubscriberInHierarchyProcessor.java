@@ -6,15 +6,12 @@ import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.crm.pc.constants.ProductCatalogErrorKeys;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
-import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.SubscriberHierarchy;
-import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberHierarchyLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -34,17 +31,18 @@ import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONException;
 import org.json.JSONObject;
+import org.osgi.service.component.annotations.Component;
 
 
 @Component(service = RequestProcessorAbstract.class)
-public class fetchSubscriberInHierarchyProcessor extends RequestProcessorAbstract
+public class FetchSubscriberInHierarchyProcessor extends RequestProcessorAbstract
 {
 
-    private final static Log logger = LogFactoryUtil.getLog(fetchSubscriberInHierarchyProcessor.class);
-    private final String GET_USERID = "GETUSERIDS";
+    private final static Log LOGGER = LogFactoryUtil.getLog(FetchSubscriberInHierarchyProcessor.class);
+    private final static String GET_USERID = "GETUSERIDS";
 
 
-    public fetchSubscriberInHierarchyProcessor() throws AlepoCustomException
+    public FetchSubscriberInHierarchyProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
@@ -69,25 +67,24 @@ public class fetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
             try
             {
                 long loggedInSubscriberIndex = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("subscriberId")).getSubscriberIndex();
-                loggedInSubscriberChildList = getAllChildrensInhierarchy(loggedInSubscriberIndex);
+                loggedInSubscriberChildList = getAllChildrensInHierarchy(loggedInSubscriberIndex);
                 loggedInSubscriberChildList.add(ctx.getStringValue("subscriberId"));
-                logger.info(" All Child Subscriber Id List in the Hierarchy :: " + loggedInSubscriberChildList);
+                LOGGER.info(" All Child Subscriber Id List in the Hierarchy :: " + loggedInSubscriberChildList);
             }
             catch (NoSuchSubscriberException | SystemException e)
             {
-                logger.error(e);
-                logger.trace(e);
+                LOGGER.error("Error Message " + e.getMessage());
                 delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_RECORD_NOT_FOUND);
                 return;
             }
         }
         else
         {
-            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING,"");
+            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, "");
             return;
         }
         String query = SqlQueriesUtil.getInstance().getQuery(GET_USERID);
-        StringBuffer whereClause = new StringBuffer();
+        StringBuilder whereClause = new StringBuilder();
         if (ctx.containsKey("childSubscriberId") && !StringUtils.isBlank(ctx.getStringValue("childSubscriberId")))
         {
             whereClause.append(" and " + "users.USERID='" + ctx.getStringValue("childSubscriberId") + "'");
@@ -102,17 +99,17 @@ public class fetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
         }
         if (whereClause.length() == 0)
         {
-            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING,"");
+            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, "");
             return;
         }
         else
         {
             query = query.replace("WHERE_CLAUSE", whereClause.toString());
-            logger.info("Executing query : " + query);
+            LOGGER.info("Executing query : " + query);
             try
             {
                 int maxResultSize = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Misc", "maxResultSize", ""), 0);
-                logger.info("  maxResultSize : " + maxResultSize);
+                LOGGER.info("  maxResultSize : " + maxResultSize);
                 List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, maxResultSize);
                 for (Object item : items)
                 {
@@ -121,22 +118,23 @@ public class fetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
             }
             catch (SystemException e)
             {
-                logger.error("Error", e);
+                LOGGER.error("Error while executing the custom query.");
+                LOGGER.error("Error Message " + e.getMessage());
             }
         }
-        logger.info(" subscriberIdList :: " + subscriberIdList);
+        LOGGER.info(" subscriberIdList :: " + subscriberIdList);
         StringBuilder responseStr = new StringBuilder();
-        for (String Id : subscriberIdList)
+        for (String subscriberId : subscriberIdList)
         {
-            if (loggedInSubscriberChildList.contains(Id))
+            if (loggedInSubscriberChildList.contains(subscriberId))
             {
                 try
                 {
-                    long subscriberIndex = SubscriberLocalServiceUtil.getSubscriber(Id).getSubscriberIndex();
+                    long subscriberIndex = SubscriberLocalServiceUtil.getSubscriber(subscriberId).getSubscriberIndex();
                     Map<Integer, SubscriberHierarchy> hierarchyMap = SubscriberHierarchyLocalServiceUtil.getHierarchyForSubscriber(subscriberIndex);
                     if (MapUtils.isEmpty(hierarchyMap))
                     {
-                        logger.info("Subscriber entry not found in hierarchy");
+                        LOGGER.info("Subscriber entry not found in hierarchy");
                         return;
                     }
                     Map<Integer, SubscriberHierarchy> reverseMap = new TreeMap<>(Collections.reverseOrder());
@@ -151,11 +149,12 @@ public class fetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
                     {
                         responseStr = responseStr.append(",");
                     }
-                    responseStr = responseStr.append(createJsonResponseForSearchUserInHierarchy(hierarchies, subscriberIndex).toString());
+                    responseStr = responseStr.append(createJsonResponseForSearchUserInHierarchy(hierarchies).toString());
                 }
                 catch (SystemException | PortalException | JSONException e)
                 {
-                    logger.error(e.getMessage());
+                    LOGGER.error("Error while creating the json list response for subscriber Id " + subscriberId);
+                    LOGGER.error("Error Message " + e.getMessage());
                 }
             }
         }
@@ -170,63 +169,15 @@ public class fetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
     }
 
 
-    private Set<String> getAllChildrensInhierarchy(long loggedInSubscriberIndex)
+    private Set<String> getAllChildrensInHierarchy(long subscriberIndex)
     {
-        Set<String> IdList = new HashSet<>();
-        addChildren(loggedInSubscriberIndex, IdList);
-        return IdList;
+        return SubscriberHierarchyFacade.findSubscriberChildrenIds(subscriberIndex);
     }
 
 
-    private void addChildren(long parent, Set<String> children)
-    {
-        try
-        {
-            SubscriberHierarchy subscriberHierarchy = SubscriberHierarchyLocalServiceUtil.getSubscriberHierarchy(parent);
-            if (subscriberHierarchy.getIsParent() == 1)
-            {
-                List<SubscriberHierarchy> childTicketHierarchyList = SubscriberHierarchyLocalServiceUtil
-                        .findByParentSubscriberIndex(subscriberHierarchy.getSubscriberIndex());
-                for (SubscriberHierarchy childTicketHierarchy : childTicketHierarchyList)
-                {
-                    SubscriberHierarchy child = SubscriberHierarchyLocalServiceUtil.getSubscriberHierarchy(childTicketHierarchy.getSubscriberIndex());
-                    children.add(child.getSubscriberId());
-                    addChildren(child.getSubscriberIndex(), children);
-                }
-            }
-        }
-        catch (PortalException | SystemException e)
-        {
-            logger.error("No SubscriberHierarchy exists with the primary key");
-        }
-    }
-
-
-    private List<JSONObject> createJsonResponseForSearchUserInHierarchy(List<SubscriberHierarchy> hierarchies, long subscriberIndex)
+    private List<JSONObject> createJsonResponseForSearchUserInHierarchy(List<SubscriberHierarchy> hierarchies)
             throws JSONException, PortalException, SystemException
     {
-        List<JSONObject> array = new ArrayList<>();
-        for (SubscriberHierarchy hierarchy : hierarchies)
-        {
-            SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(hierarchy.getSubscriberIndex());
-            if (subscriberDetail != null)
-            {
-                JSONObject json = new JSONObject();
-                json.put("firstName", subscriberDetail.getFirstName());
-                json.put("middleName", subscriberDetail.getMiddleName());
-                json.put("lastname", subscriberDetail.getLastName());
-                json.put("subscriberId", hierarchy.getSubscriberId());
-                json.put("isParent", hierarchy.getIsParent() == 1);
-                json.put("isRoot", hierarchy.getIsRoot() == 1);
-                json.put("level", hierarchy.getLevel());
-                json.put("userIndex", hierarchy.getSubscriberIndex());
-                array.add(json);
-            }
-            else
-            {
-                logger.info(" subscriber Detail not present for the subscriber tich is in the hierarchy");
-            }
-        }
-        return array;
+        return SubscriberHierarchyFacade.convertHierarchiesToJsonList(hierarchies);
     }
 }

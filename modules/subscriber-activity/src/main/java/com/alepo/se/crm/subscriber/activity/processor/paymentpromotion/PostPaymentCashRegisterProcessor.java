@@ -21,6 +21,8 @@ import com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.history.SubscriberOperationsHistoryUtil;
+import com.alepo.se.crm.subscriber.model.BankInstances;
+import com.alepo.se.crm.subscriber.model.SubscriberRewardPoint;
 import com.alepo.se.crm.subscriber.service.BankInstancesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberRewardPointLocalServiceUtil;
 import com.alepo.se.taglib.util.LiferayExtensionHelper;
@@ -32,6 +34,8 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -48,12 +52,6 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
-
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-
-import com.alepo.se.crm.subscriber.model.BankInstances;
-import com.alepo.se.crm.subscriber.model.SubscriberRewardPoint;
 
 
 /**
@@ -322,22 +320,32 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
                     if (airtimereversals != null)
                         comments = airtimereversals.getComments();
                     SortedMap<String, Object> changedAttributes = new TreeMap<String, Object>();
-                    Map valueMap = new HashMap<String, String>();
-                    valueMap.put("Bank old value", subscribersWalletBank.getBalance() + costTotal);
-                    valueMap.put("Bank new value", (subscribersWalletBank.getBalance()));
-                    changedAttributes.put(subscribersWalletBank.getBankName(), valueMap);
+                    SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
+                    Map<String, Object> changedAttributesMap = new HashMap<String, Object>();
+                    Map<String, Object> originalAttributesMap = new HashMap<String, Object>();
+                    originalAttributesMap.put("Bank old value", subscribersWalletBank.getBalance() + costTotal);
+                    originalAttributesMap.put("Balance", subscribersWalletBank.getBalance() + costTotal);
+                    changedAttributesMap.put("Bank new value", (subscribersWalletBank.getBalance()));
+                    changedAttributesMap.put("Balance", (subscribersWalletBank.getBalance()));
+                    originalAttributes.put(subscribersWalletBank.getBankName(), originalAttributesMap);
+                    changedAttributes.put(subscribersWalletBank.getBankName(), changedAttributesMap);
                     DelegateContext ctxNew = new DelegateContext();
                     ctxNew.setValue("operationComment", comments);
                     ctxNew.setValue("subscriberIndex", String.valueOf(subscriberIndex));
                     ctxNew.setValue("changedAttributes", changedAttributes);
+                    ctxNew.setValue("originalAttributes", originalAttributes);
                     ctxNew.setUser(UserObjectThreadLocal.getObject().getUser());
+                    ctxNew.setOperationCode(ctx.getOperationCode());
+                    ctxNew.setSource(ctx.getSource());
                     OperationsEvent event = OperationsEventLocalServiceUtil.getOperationsEvent(ctx.getOperationCode());
                     if (event != null && event.isOperationHistorySupported())
                     {
                         SubscriberOperationsHistoryUtil.writeOperationsHistory(event.getCommandName(), event, ctxNew);
                     }
                     changedAttributes = new TreeMap<String, Object>();
-                    valueMap = new HashMap<String, String>();
+                    originalAttributes = new TreeMap<String, Object>();
+                    changedAttributesMap = new HashMap<String, Object>();
+                    originalAttributesMap = new HashMap<String, Object>();
                     costTotal = Double.valueOf(ctx.getStringValue("affiliateCreditedAmount"));
                     if (isAssociateAffiliateWithPlan)
                     {
@@ -345,9 +353,12 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
                         BankInstances affiliateWalletBank = affiliateBankList != null && !affiliateBankList.isEmpty()
                                 ? affiliateBankList.get(0)
                                 : null;
-                        valueMap.put("Bank old value", affiliateWalletBank.getBalance() - costTotal);
-                        valueMap.put("Bank new value", (affiliateWalletBank.getBalance()));
-                        changedAttributes.put(affiliateWalletBank.getBankName(), valueMap);
+                        originalAttributesMap.put("Bank old value", affiliateWalletBank.getBalance() - costTotal);
+                        originalAttributesMap.put("Balance", affiliateWalletBank.getBalance() - costTotal);
+                        changedAttributesMap.put("Bank new value", (affiliateWalletBank.getBalance()));
+                        changedAttributesMap.put("Balance", (affiliateWalletBank.getBalance()));
+                        changedAttributes.put(affiliateWalletBank.getBankName(), changedAttributesMap);
+                        originalAttributes.put(affiliateWalletBank.getBankName(), originalAttributesMap);
                     }
                     else
                     {
@@ -380,16 +391,23 @@ public class PostPaymentCashRegisterProcessor extends RequestProcessorAbstract
                         {
                             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_AIRTIME_BANK_NOT_FOUND, affiliate.getAffiliateName());
                         }
-                        valueMap.put("Bank old value", sourceWalletAllowance.getBalance() - costTotal);
-                        valueMap.put("Bank new value", (sourceWalletAllowance.getBalance()));
-                        changedAttributes.put(sourceWalletAllowance.getBankName(), valueMap);
+                        originalAttributesMap.put("Bank old value", subscribersWalletBank.getBalance() - costTotal);
+                        originalAttributesMap.put("Balance", subscribersWalletBank.getBalance() - costTotal);
+                        changedAttributesMap.put("Bank new value", (sourceWalletAllowance.getBalance()));
+                        changedAttributesMap.put("Balance", (sourceWalletAllowance.getBalance()));
+                        originalAttributes.put(sourceWalletAllowance.getBankName(), originalAttributesMap);
+                        changedAttributes.put(sourceWalletAllowance.getBankName(), changedAttributesMap);
                     }
                     logger.info("Changed values: " + changedAttributes);
                     ctxNew = new DelegateContext();
                     ctxNew.setValue("operationComment", comments);
                     ctxNew.setValue("affiliateName", affiliate.getAffiliateName());
                     ctxNew.setValue("changedAttributes", changedAttributes);
+                    ctxNew.setValue("originalAttributes", originalAttributes);
                     ctxNew.setUser(UserObjectThreadLocal.getObject().getUser());
+                    logger_.info("ctx..." + ctx.getKeyparamMap());
+                    ctxNew.setOperationCode(ctx.getOperationCode());
+                    ctxNew.setSource(ctx.getSource());
                     event = OperationsEventLocalServiceUtil.getOperationsEvent(PipelineOperationsConstants.CREDITAFFILIATEWALLET);
                     if (event != null && event.isOperationHistorySupported())
                     {

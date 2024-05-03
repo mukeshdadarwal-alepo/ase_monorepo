@@ -3,10 +3,12 @@
  */
 package com.alepo.se.crm.subscriber.activity.service.facade;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.DateUtil;
+import com.alepo.se.crm.pc.constants.FeeCategoryConstants;
 import com.alepo.se.crm.pc.constants.ServiceOptionType;
 import com.alepo.se.crm.pc.exception.NoSuchServiceOptionsException;
 import com.alepo.se.crm.pc.exception.NoSuchServicesException;
@@ -51,13 +53,15 @@ import com.alepo.se.workflow.constants.AdminErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.alepo.se.workflow.handler.DelegateResponse;
-import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.Role;
@@ -65,6 +69,7 @@ import com.liferay.portal.kernel.model.User;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.lang.reflect.Method;
+import java.text.DecimalFormat;
 import java.text.ParseException;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -104,6 +109,7 @@ public final class ServiceFacade
     private String operation = StringPool.BLANK;
     private static final List<String> ADD_OPERATION_LIST = Arrays.asList(PipelineOperationsConstants.ADDSUBSCRIBER,
             PipelineOperationsConstants.ADDSUBSCRIBERMIGRATION);
+    private DecimalFormat currencyFormat = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));
 
 
     private ServiceFacade()
@@ -167,10 +173,27 @@ public final class ServiceFacade
         Set<String> providesTokensSet = new HashSet<>();
         Set<String> creditLimitTokenSet = new HashSet<>();
         SortedMap<String, Object> updatedChangedAttributes = new TreeMap<String, Object>();
+        ArrayList<String> unableAddserviceList = new ArrayList<>();
         for (ServiceRequest serviceRequest : serviceRequests)
         {
             serviceRequest.log(logger);
             ServiceOptions serviceOption = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceRequest.getServiceOptionName());
+            String subscriberToken = "";
+            subscriberToken = subscriber.getUsertokens();
+            logger.info("Subscriber token " + subscriberToken);
+            if (ADD_OPERATION_LIST.contains(ctx.getOperationCode()))
+            {
+                try
+                {
+                    ServiceOptionsLocalServiceUtil.validateServices(serviceOption, subscriberToken);
+                }
+                catch (AlepoRollBackException e)
+                {
+                    unableAddserviceList.add(serviceOption.getServiceName());
+                    ctx.setValue("Message", "Unable to add service  [" + unableAddserviceList + "]. Required Token missing");
+                    continue;
+                }
+            }
             serviceOptMap.put(serviceOption.getServiceOptionIndex(), serviceOption);
             serviceOptionsList.add(serviceOption.getServiceOptionIndex());
             serviceOption.validate();
@@ -195,6 +218,7 @@ public final class ServiceFacade
             //
             logger.info("Service purchased successfully with ServiceTransactionIndex " + serviceTransaction.getServiceTransactionIndex()
                     + " and valid upto " + serviceTransaction.getEndDate());
+            // HERE WE PROCESS SERVICE FEE WAIVER AMOUNT
             processServiceWaivers(ctx, serviceRequest, serviceTransaction, serviceOption);
             servicesIndex.add(String.valueOf(serviceTransaction.getServiceIndex()));
             servicesTransactionIndex.add(String.valueOf(serviceTransaction.getServiceTransactionIndex()));
@@ -219,6 +243,16 @@ public final class ServiceFacade
                 {
                     List<ServiceOptionsFees> serviceOptionsFees = ServiceOptionsFeesLocalServiceUtil
                             .findByServiceOption(serviceOption.getServiceOptionIndex());
+                    if (serviceTransaction.fetchServiceTransactionState() == ServiceState.PENDING)
+                    {
+                        ctx.setValue("skipBilling", true);
+                    }
+                    long bonusPoint = RewardPointUtils.getRewardPoint(ctx);
+                    if (bonusPoint > 0 && serviceTransaction.fetchServiceTransactionState() != ServiceState.PENDING)
+                    {
+                        RewardPointUtils.setRewardPointAndMakeStatement(bonusPoint, subscriberDetail.getUserIndex(),
+                                RewardPointUtils.getComments(ctx), serviceOptionsList);
+                    }
                     if (serviceOptionsFees != null && serviceOptionsFees.size() > 0)
                     {
                         for (ServiceOptionsFees fees : serviceOptionsFees)
@@ -230,6 +264,8 @@ public final class ServiceFacade
                             }
                         }
                     }
+                    updatedChangedAttributes.put("Deposit Waiver", ctx.getValue("waiverDepositAmount"));
+                    updatedChangedAttributes.put("Setup Waiver", ctx.getValue("setupFeeWaiverAmount"));
                 }
                 updatedChangedAttributes.putAll(serviceRequest.getInputDataParameters());
             }
@@ -260,12 +296,6 @@ public final class ServiceFacade
                 updatedChangedAttributes.putAll((SortedMap<String, Object>) changedAttributesObject);
             }
             ctx.setValue("changedAttributes", updatedChangedAttributes);
-        }
-        long bonusPoint = RewardPointUtils.getRewardPoint(ctx);
-        if (bonusPoint > 0 && ContextHelperUtil.getOpereationCode().equalsIgnoreCase("purchaseService"))
-        {
-            String comments = RewardPointUtils.getComments(ctx);
-            RewardPointUtils.setRewardPointAndMakeStatement(bonusPoint, subscriberDetail.getUserIndex(), comments, serviceOptionsList);
         }
         Date endDate = validateAndGetUserExpirationDate(subscriber, purchasedTxns, serviceOptMap);
         calculateToken(subscriber, ratingTokensSet, providesTokensSet, creditLimitTokenSet);
@@ -408,8 +438,7 @@ public final class ServiceFacade
     }
 
 
-    // processServiceWaivers will apply waivers if given on Service charges like setup fee
-    // ,deposit fee
+    // processServiceWaivers will apply waivers if provided on service option fees
     private void processServiceWaivers(DelegateContext ctx, ServiceRequest serviceRequest, ServicesTransactions serviceTransaction,
             ServiceOptions serviceOption) throws AlepoRollBackException, SystemException
     {
@@ -418,24 +447,153 @@ public final class ServiceFacade
         {
             contractIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("contractIndex")));
         }
-        float waiverDepositeAmount = getWaiverDepositAmount(serviceRequest, ctx);
-        float setupFeeWaiverAmount = getSetupFeeWaiverAmount(serviceRequest, ctx);
-        ServicesTransactionsLocalServiceUtil.processServiceDepositAmount(serviceTransaction, serviceOption, waiverDepositeAmount, contractIndex);
+        String waiverDepositAmount = getWaiverDepositAmount(serviceTransaction, serviceRequest, ctx);
+        ctx.setValue("waiverDepositAmount", waiverDepositAmount);
+        String setupFeeWaiverAmount = getSetupFeeWaiverAmount(serviceTransaction, serviceRequest, ctx);
+        ctx.setValue("setupFeeWaiverAmount", setupFeeWaiverAmount);
+        // PROCESSING DEPOSIT WAIVER AMOUNT
+        ServicesTransactionsLocalServiceUtil.processServiceDepositAmount(serviceTransaction, serviceOption, waiverDepositAmount, contractIndex);
+        // PROCESSING SET UP WAIVER AMOUNT
         ServicesTransactionsLocalServiceUtil.processServiceSetupFeeAmount(serviceTransaction, serviceOption, setupFeeWaiverAmount, contractIndex);
     }
 
 
-    public float getWaiverDepositAmount(ServiceRequest serviceRequest, DelegateContext ctx) throws AlepoRollBackException
+    public String getWaiverDepositAmount(ServicesTransactions serviceTransaction, ServiceRequest serviceRequest, DelegateContext ctx)
+            throws AlepoRollBackException, SystemException
     {
-        String waiverDepositServiceKey = serviceRequest.getServiceName() + StringPool.UNDERLINE + DEPOSIT_WAIVER_AMOUNT;
-        logger.info("Waiver deposit Key Found : " + waiverDepositServiceKey);
-        if (ctx.containsKey(waiverDepositServiceKey) && StringUtils.isNotBlank(ctx.getStringValue(waiverDepositServiceKey))
-                && GetterUtil.getFloat((String) ctx.getValue(waiverDepositServiceKey)) > 0)
+        logger.info("Fetching deposit service options fees for service option index: " + serviceTransaction.getServiceOptionIndex());
+        // Retrieve deposit service options fees list
+        List<ServiceOptionsFees> depositServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
+                serviceTransaction.getServiceOptionIndex(), FeeCategoryConstants.FeeCategory.DEPOSIT_FEE.getCategory());
+        // If no deposit service options fees found, return an empty string
+        if (depositServiceOptionsFeesList.isEmpty())
         {
-            checkWaiverAllowedForCurrentRole(serviceRequest, ctx);
-            return GetterUtil.getFloat(ctx.getStringValue(waiverDepositServiceKey), 0);
+            logger.info("No deposit service options fees found.");
+            return "";
         }
-        return 0f;
+        // Initialize JSON arrays to store deposit waiver and deposit fee details
+        JSONArray depositWaiverFeeArray = JSONFactoryUtil.createJSONArray();
+        JSONArray depositFeeArray = JSONFactoryUtil.createJSONArray();
+        // Iterate through each service option fee
+        for (ServiceOptionsFees optionFee : depositServiceOptionsFeesList)
+        {
+            logger.debug("Processing option fee with fee type index: " + optionFee.getFeeTypeIndex());
+            JSONObject fee = JSONFactoryUtil.createJSONObject();
+            FeesType feeType = null;
+            try
+            {
+                feeType = FeesTypeLocalServiceUtil.getFeesType(optionFee.getFeeTypeIndex());
+            }
+            catch (PortalException e)
+            {
+                logger.error("Error retrieving fee type: " + e.getMessage());
+                logger.debug("Skipping fee type index: " + optionFee.getFeeTypeIndex());
+            }
+            // If fee type is null, continue to the next iteration
+            if (feeType == null)
+            {
+                logger.error("Fee type not found for fee type index: " + optionFee.getFeeTypeIndex());
+                continue;
+            }
+            // Populate deposit fee details in JSON
+            fee.put("feeTypeIndex", optionFee.getFeeTypeIndex());
+            fee.put("feeAmount", currencyFormat.format(optionFee.getFeeAmount()));
+            fee.put("feeName", feeType.getName());
+            fee.put("glCode", feeType.getGlCode());
+            depositFeeArray.put(fee);
+            JSONObject waiverFee = JSONFactoryUtil.createJSONObject();
+            String waiverDepositServiceKey = serviceRequest.getServiceName() + StringPool.UNDERLINE + DEPOSIT_WAIVER_AMOUNT + StringPool.UNDERLINE
+                    + feeType.getName();
+            // Check if waiver amount is available in context for the current fee
+            if (ctx.containsKey(waiverDepositServiceKey) && StringUtils.isNotBlank(ctx.getStringValue(waiverDepositServiceKey))
+                    && GetterUtil.getFloat((String) ctx.getValue(waiverDepositServiceKey)) > 0)
+            {
+                checkWaiverAllowedForCurrentRole(serviceRequest, ctx);
+                float waiverAmount = GetterUtil.getFloat(ctx.getStringValue(waiverDepositServiceKey), 0);
+                waiverFee.put("feeTypeIndex", optionFee.getFeeTypeIndex());
+                waiverFee.put("feeAmount", currencyFormat.format(waiverAmount));
+                waiverFee.put("feeName", feeType.getName());
+                waiverFee.put("glCode", feeType.getGlCode());
+                logger.debug("Waiver fee details for fee name " + feeType.getName() + ". Contents: " + waiverFee.toString());
+                depositWaiverFeeArray.put(waiverFee);
+            }
+        }
+        // Set deposit fee details to the service transaction
+        serviceTransaction.setDeposit(depositFeeArray.toString());
+        // If no deposit waiver fees are applicable, return an empty string
+        if (depositWaiverFeeArray.length() == 0)
+        {
+            logger.info("No deposit waiver fees found.");
+            return "";
+        }
+        logger.debug("Deposit Waiver fees processed successfully.");
+        // Return deposit waiver fees as a JSON string
+        return depositWaiverFeeArray.toString();
+    }
+
+
+    public String getSetupFeeWaiverAmount(ServicesTransactions serviceTransaction, ServiceRequest serviceRequest, DelegateContext ctx)
+            throws AlepoRollBackException, SystemException
+    {
+        logger.info("Fetching setup service options fees for service option: " + serviceTransaction.getServiceOptionIndex());
+        // Retrieve setup service options fees list
+        List<ServiceOptionsFees> setUpServiceOptionsFeesList = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeCategory(
+                serviceTransaction.getServiceOptionIndex(), FeeCategoryConstants.FeeCategory.SERVICE_SETUP_FEE.getCategory());
+        // If no setup service options fees found, return an empty string
+        if (setUpServiceOptionsFeesList.isEmpty())
+        {
+            logger.info("No setup fees found for service option: " + serviceTransaction.getServiceOptionIndex());
+            return "";
+        }
+        // Initialize JSON array to store setup fee waiver details
+        JSONArray setUpWaiverFeeArray = JSONFactoryUtil.createJSONArray();
+        // Iterate through each setup service option fee
+        for (ServiceOptionsFees optionFee : setUpServiceOptionsFeesList)
+        {
+            logger.debug("Processing option fee with fee type index: " + optionFee.getFeeTypeIndex());
+            // Initialize variables
+            FeesType feeType = null;
+            try
+            {
+                feeType = FeesTypeLocalServiceUtil.getFeesType(optionFee.getFeeTypeIndex());
+            }
+            catch (PortalException e)
+            {
+                logger.error("Error retrieving fee type: " + e.getMessage());
+                logger.debug("Skipping fee type index: " + optionFee.getFeeTypeIndex());
+            }
+            // If fee type is null, continue to the next iteration
+            if (feeType == null)
+            {
+                logger.error("Fee type not found for fee type index: " + optionFee.getFeeTypeIndex());
+                continue;
+            }
+            JSONObject waiverFee = JSONFactoryUtil.createJSONObject();
+            String waiverSetUpServiceKey = serviceRequest.getServiceName() + StringPool.UNDERLINE + SETUPFEE_WAIVER_AMOUNT + StringPool.UNDERLINE
+                    + feeType.getName();
+            // Check if waiver amount is available in context for the current fee
+            if (ctx.containsKey(waiverSetUpServiceKey) && StringUtils.isNotBlank(ctx.getStringValue(waiverSetUpServiceKey))
+                    && GetterUtil.getFloat((String) ctx.getValue(waiverSetUpServiceKey)) > 0)
+            {
+                checkWaiverAllowedForCurrentRole(serviceRequest, ctx);
+                float waiverAmount = GetterUtil.getFloat(ctx.getStringValue(waiverSetUpServiceKey), 0);
+                waiverFee.put("feeTypeIndex", optionFee.getFeeTypeIndex());
+                waiverFee.put("feeAmount", currencyFormat.format(waiverAmount));
+                waiverFee.put("feeName", feeType.getName());
+                waiverFee.put("glCode", feeType.getGlCode());
+                logger.debug("Waiver fee details for fee name " + feeType.getName() + ". Contents: " + waiverFee.toString());
+                setUpWaiverFeeArray.put(waiverFee);
+            }
+        }
+        // If no setup fee waiver fees are applicable, return an empty string
+        if (setUpWaiverFeeArray.length() == 0)
+        {
+            logger.info("No waiver fees added to the array.");
+            return "";
+        }
+        logger.debug("Set up Waiver fees processed successfully.");
+        // Return set up waiver fees as a JSON string
+        return setUpWaiverFeeArray.toString();
     }
 
 
@@ -466,20 +624,6 @@ public final class ServiceFacade
                 logger.trace(e);
             }
         }
-    }
-
-
-    private float getSetupFeeWaiverAmount(ServiceRequest serviceRequest, DelegateContext ctx) throws AlepoRollBackException
-    {
-        String setupFeeWaiverServiceKey = serviceRequest.getServiceOptionName() + StringPool.UNDERLINE + SETUPFEE_WAIVER_AMOUNT;
-        logger.info("Waiver set up fee Key Found : " + setupFeeWaiverServiceKey);
-        if (ctx.containsKey(setupFeeWaiverServiceKey) && StringUtils.isNotBlank(ctx.getStringValue(setupFeeWaiverServiceKey))
-                && GetterUtil.getFloat((String) ctx.getValue(setupFeeWaiverServiceKey)) > 0)
-        {
-            checkSetupFeeWaiverAllowedForCurrentRole(serviceRequest, ctx);
-            return GetterUtil.getFloat(ctx.getStringValue(setupFeeWaiverServiceKey), 0);
-        }
-        return 0f;
     }
 
 
@@ -844,6 +988,7 @@ public final class ServiceFacade
                                 (int) serviceOptionPurchase.getServiceOptionIndex(), ctx.getDateStamp(), subscriptionIdentifier);
                 StringJoiner canceledServicesTransactionIndex = new StringJoiner(",");
                 String operationName = ctx.getOperationCode();
+                ctx.setValue("optionSwitch", "0");
                 try
                 {
                     if (servicesTransactionList != null && !servicesTransactionList.isEmpty()
@@ -856,6 +1001,7 @@ public final class ServiceFacade
                         // skip to reset subscriptionIdentifier as it is a purchase
                         // request of same service and different service option
                         ctx.setValue("skipResettingIdentifier", "true");
+                        ctx.setValue("optionSwitch", "1");
                     }
                     for (ServicesTransactions servicesTransactions : servicesTransactionList)
                     {
@@ -1175,6 +1321,16 @@ public final class ServiceFacade
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         ServicesTransactions servicesTransaction = ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex);
         ServicesTransactionsLocalServiceUtil.activatServiceTransaction(servicesTransaction, subscriber);
+        List<Long> serviceOptionList = new ArrayList<>();
+        ServiceOptions serviceOption = servicesTransaction.fetchServiceOption();
+        long serviceOptionidx = serviceOption.getServiceOptionIndex();
+        if (serviceOption.getRewardPoint() > 0)
+        {
+            serviceOptionList.add(serviceOptionidx);
+        }
+        long bonusPoint = serviceOption.getRewardPoint();
+        long subscriberIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("subscriberIndex")), 0);
+        RewardPointUtils.setRewardPointAndMakeStatement(bonusPoint, subscriberIndex, RewardPointUtils.getComments(ctx), serviceOptionList);
         ServiceBankFacade.getInstance().allocatedServiceBank(servicesTransaction, servicesTransaction.fetchServiceOption());
         return String.valueOf(servicesTransaction.getServiceIndex());
     }
@@ -1358,8 +1514,9 @@ public final class ServiceFacade
     {
         for (ServicesTransactions serviceTransaction : serviceTransactionsList)
         {
-            // Check if external activation is required and if the context is internal
-            if (serviceTransaction.fetchService().isExternalActivationRequired()
+            // Check if external activation or cancellation is required & if the context
+            // is internal
+            if (serviceTransaction.fetchService().isExternalCancellationRequired()
                     && DelegateHandlerThreadLocal.getThreadObect().getContext().isInternal())
             {
                 // Initiate external provisioning
@@ -1435,20 +1592,34 @@ public final class ServiceFacade
     }
 
 
-    public boolean isExternalActivationRequired(String subscriptionType) throws PortalException, SystemException
+    private boolean isExternalActionRequired(String subscriptionType, String actionType) throws PortalException, SystemException
     {
-        boolean isExtenalActivationRequired = false;
-        String tagsForActivationWorkFlowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems",
-                "SubscriptionTagsForActivationWorkFlow");
-        if (StringUtils.isNotEmpty(tagsForActivationWorkFlowConf))
+        logger.debug("Checking if external " + actionType + " is required.");
+        boolean isExternalActionRequired = false;
+        String workflowConfigKey = "SubscriptionTagsFor" + actionType + "WorkFlow";
+        String tagsForWorkflowConf = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems", workflowConfigKey);
+        if (StringUtils.isNotEmpty(tagsForWorkflowConf))
         {
-            List<String> configuredTokenList = Arrays.asList(tagsForActivationWorkFlowConf.split(","));
+            List<String> configuredTokenList = Arrays.asList(tagsForWorkflowConf.split(","));
+            // Check if the subscription type is among the configured tokens
             if (configuredTokenList.contains(subscriptionType))
             {
-                isExtenalActivationRequired = true;
+                isExternalActionRequired = true;
             }
         }
-        return isExtenalActivationRequired;
+        return isExternalActionRequired;
+    }
+
+
+    public boolean isExternalActivationRequired(String subscriptionType) throws PortalException, SystemException
+    {
+        return isExternalActionRequired(subscriptionType, "Activation");
+    }
+
+
+    public boolean isExternalCancellationRequired(String subscriptionType) throws PortalException, SystemException
+    {
+        return isExternalActionRequired(subscriptionType, "Cancellation");
     }
 
 
@@ -1484,7 +1655,8 @@ public final class ServiceFacade
             }
             servicesTransactionsClone.setState(ServiceState.PENDING.getIntValue());
             // TODO: resolve for pending service
-            // ServiceTxnUpdateProvisioningAdvice advice = new ServiceTxnUpdateProvisioningAdvice();
+            // ServiceTxnUpdateProvisioningAdvice advice = new
+            // ServiceTxnUpdateProvisioningAdvice();
             // advice.serviceTxnUpdateProvisioningAdvice(null, servicesTransactionsClone);
             ctx.setValue("skipBilling", "true");
         }

@@ -278,13 +278,17 @@ public class SwitchProductFacade
                 serviceOption.validate();
                 ServicesTransactions serviceTransaction = ServicesTransactionsLocalServiceUtil.addServicesTransactions(subscriber, subscriberDetail,
                         serviceOption, serviceRequest.getInputDataParameters(), null);
-                float waiverDepositeAmount = serviceFacade.getWaiverDepositAmount(serviceRequest, ctx);
+                String waiverDepositAmount = serviceFacade.getWaiverDepositAmount(serviceTransaction, serviceRequest, ctx);
+                String setupFeeWaiverAmount = serviceFacade.getSetupFeeWaiverAmount(serviceTransaction, serviceRequest, ctx);
                 long contractIndex = 0;
                 if (ctx.containsKey("contractIndex"))
                 {
                     contractIndex = GetterUtil.getLong(String.valueOf(ctx.getValue("contractIndex")));
                 }
-                ServicesTransactionsLocalServiceUtil.processServiceDepositAmount(serviceTransaction, serviceOption, waiverDepositeAmount,
+                // HERE WE PROCESS SERVICE FEE WAIVER AMOUNT
+                ServicesTransactionsLocalServiceUtil.processServiceDepositAmount(serviceTransaction, serviceOption, waiverDepositAmount,
+                        contractIndex);
+                ServicesTransactionsLocalServiceUtil.processServiceSetupFeeAmount(serviceTransaction, serviceOption, setupFeeWaiverAmount,
                         contractIndex);
                 ctx.setValue("serviceIndex", String.valueOf(serviceTransaction.getServiceIndex()));
                 ctx.setValue("servicesTransactionIndex", String.valueOf(serviceTransaction.getServiceTransactionIndex()));

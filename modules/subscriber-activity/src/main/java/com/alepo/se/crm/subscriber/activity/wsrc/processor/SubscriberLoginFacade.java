@@ -9,6 +9,7 @@ import com.alepo.se.administrator.security.EncoderAlgo;
 import com.alepo.se.administrator.security.EncoderFactory;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.activity.processor.password.CustomerPasswordPolicyDurationUnitEnum;
+import com.alepo.se.crm.subscriber.constants.SubscriberManagementErrorKeys;
 import com.alepo.se.crm.subscriber.model.CustomerPasswordPolicy;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
@@ -40,7 +41,6 @@ import org.json.JSONObject;
 import org.springframework.util.CollectionUtils;
 
 
-
 /**
  * The class SubscriberLoginFacade allows to perform the login operations on a subscriber.
  */
@@ -55,8 +55,8 @@ public class SubscriberLoginFacade
     private final String operation;
     /** The ctx. */
     private final DelegateContext ctx;
-    
     CustomerPasswordPolicy customerPasswordPolicy = null;
+
 
     /**
      * Instantiates a new subscriber login facade.
@@ -80,16 +80,14 @@ public class SubscriberLoginFacade
         DelegateResponse response = DelegateResponse.createResponse();
         try
         {
-        	List<CustomerPasswordPolicy> customerPasswordPolicyList = CustomerPasswordPolicyLocalServiceUtil
-    				.getCustomerPasswordPolicies(0, 1);
-			if (!CollectionUtils.isEmpty(customerPasswordPolicyList)) {
-				customerPasswordPolicy = customerPasswordPolicyList.get(0);
-				logger_.debug("Lockout Enabled:" + customerPasswordPolicy.getLockout() + " Retries:"
-						+ customerPasswordPolicy.getRetryAttempts() + " Lockout Duration:"
-						+ customerPasswordPolicy.getLockoutDuration() + " Lockout Duration Units:"
-						+ CustomerPasswordPolicyDurationUnitEnum
-								.nameForValue(customerPasswordPolicy.getLockoutDurationUnit()));
-			}
+            List<CustomerPasswordPolicy> customerPasswordPolicyList = CustomerPasswordPolicyLocalServiceUtil.getCustomerPasswordPolicies(0, 1);
+            if (!CollectionUtils.isEmpty(customerPasswordPolicyList))
+            {
+                customerPasswordPolicy = customerPasswordPolicyList.get(0);
+                logger_.debug("Lockout Enabled:" + customerPasswordPolicy.getLockout() + " Retries:" + customerPasswordPolicy.getRetryAttempts()
+                        + " Lockout Duration:" + customerPasswordPolicy.getLockoutDuration() + " Lockout Duration Units:"
+                        + CustomerPasswordPolicyDurationUnitEnum.nameForValue(customerPasswordPolicy.getLockoutDurationUnit()));
+            }
             // validating if subscriber is eligible to login
             JSONObject obj = new JSONObject();
             Subscriber subscriber = validateSubscriberLogin();
@@ -104,28 +102,33 @@ public class SubscriberLoginFacade
                                         .equalsIgnoreCase(GetterUtil.getString(String.valueOf(ctx.getValue("deviceToken"))))))
                         || isSwitchAccountRequest())
                 {
-					try {
-						Date expiryDate = null;
-						String passwordPin = "Password/PIN";
-						if (ctx.containsKey("password") && !StringUtils.isEmpty(subscriber.getPasswordExpiry())) {
-							logger_.debug("PASSWORD EXPIRY:" + subscriber.getPasswordExpiry());
-							expiryDate = new SimpleDateFormat(DATETIMEFORMAT).parse(subscriber.getPasswordExpiry());
-							passwordPin = "password";
-						} else if (ctx.containsKey("pin") && !StringUtils.isEmpty(subscriber.getPinExpiry())) {
-							logger_.debug("PIN EXPIRY:" + subscriber.getPinExpiry());
-							expiryDate = new SimpleDateFormat(DATETIMEFORMAT).parse(subscriber.getPinExpiry());
-							passwordPin = "PIN";
-						}
-
-						if (expiryDate != null && expiryDate.compareTo(new Date()) == -1) {
-							logger_.error(passwordPin + " expired");
-							response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PASSWORD_PIN_EXPIRED,
-									passwordPin);
-							return response;
-						}
-					} catch (ParseException e) {
-						logger_.error("Password/ PIN expiry date is not is correct format", e);
-					}
+                    try
+                    {
+                        Date expiryDate = null;
+                        String passwordPin = "Password/PIN";
+                        if (ctx.containsKey("password") && !StringUtils.isEmpty(subscriber.getPasswordExpiry()))
+                        {
+                            logger_.debug("PASSWORD EXPIRY:" + subscriber.getPasswordExpiry());
+                            expiryDate = new SimpleDateFormat(DATETIMEFORMAT).parse(subscriber.getPasswordExpiry());
+                            passwordPin = "password";
+                        }
+                        else if (ctx.containsKey("pin") && !StringUtils.isEmpty(subscriber.getPinExpiry()))
+                        {
+                            logger_.debug("PIN EXPIRY:" + subscriber.getPinExpiry());
+                            expiryDate = new SimpleDateFormat(DATETIMEFORMAT).parse(subscriber.getPinExpiry());
+                            passwordPin = "PIN";
+                        }
+                        if (expiryDate != null && expiryDate.compareTo(new Date()) == -1)
+                        {
+                            logger_.error(passwordPin + " expired");
+                            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PASSWORD_PIN_EXPIRED, passwordPin);
+                            return response;
+                        }
+                    }
+                    catch (ParseException e)
+                    {
+                        logger_.error("Password/ PIN expiry date is not is correct format", e);
+                    }
                     logger_.debug("Lock Out ---------" + subscriber.getLockout());
                     logger_.debug("Get Lockout Time : " + subscriber.getLockoutTime());
                     subscriber.setLockoutCount(0);
@@ -215,13 +218,15 @@ public class SubscriberLoginFacade
      * 
      * @return the lock out duration
      */
-	private int getLockOutDuration() {
-		int lockoutDurationMin = customerPasswordPolicy.getLockoutDuration();
-		if (customerPasswordPolicy.getLockoutDurationUnit() == CustomerPasswordPolicyDurationUnitEnum.HOURS.value) {//If in hours
-			lockoutDurationMin = lockoutDurationMin * 60;
-		}
-		return lockoutDurationMin;
-	}
+    private int getLockOutDuration()
+    {
+        int lockoutDurationMin = customerPasswordPolicy.getLockoutDuration();
+        if (customerPasswordPolicy.getLockoutDurationUnit() == CustomerPasswordPolicyDurationUnitEnum.HOURS.value)
+        {// If in hours
+            lockoutDurationMin = lockoutDurationMin * 60;
+        }
+        return lockoutDurationMin;
+    }
 
 
     /**
@@ -236,34 +241,34 @@ public class SubscriberLoginFacade
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         boolean isSwitchAccount = false;
         boolean parentSelfCareEnabled = false;
-
         if (isSwitchAccountRequest())
         {
-        	isSwitchAccount = true;
+            isSwitchAccount = true;
             SubscriberDetail subscriberDetail = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
             if (ctx.containsKey("parentSubscriberId"))
             {
                 Subscriber parentSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("parentSubscriberId"));
                 parentSelfCareEnabled = parentSubscriber.getEnableSelfCare();
-                if ((long)subscriberDetail.getMbrUserIndex() != parentSubscriber.getSubscriberIndex())
+                if ((long) subscriberDetail.getMbrUserIndex() != parentSubscriber.getSubscriberIndex())
                 {
                     throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE);
                 }
             }
             else if (ctx.containsKey("childSubscriberId"))
             {
-            	parentSelfCareEnabled = subscriber.getEnableSelfCare();
+                parentSelfCareEnabled = subscriber.getEnableSelfCare();
                 SubscriberDetail childSubscriberDetail = SubscriberDetailLocalServiceUtil
                         .getSubscriberDetails(ctx.getStringValue("childSubscriberId"));
-                if ((long)childSubscriberDetail.getMbrUserIndex() != subscriber.getSubscriberIndex())
+                if ((long) childSubscriberDetail.getMbrUserIndex() != subscriber.getSubscriberIndex())
                 {
                     throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE);
                 }
             }
         }
-		if (subscriber == null) {
-			throw new AlepoRollBackException(BasicErrorCodes.KEY_RECORD_NOT_FOUND);
-		}
+        if (subscriber == null)
+        {
+            throw new AlepoRollBackException(BasicErrorCodes.KEY_RECORD_NOT_FOUND);
+        }
         DelegateResponse response = SubscriberUtil.validateSubcriberStateForSelfcare(ctx, subscriber);
         if (response.getStatusCode() == 110100095)
         {
@@ -273,9 +278,10 @@ public class SubscriberLoginFacade
         {
             throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_AUTHENTICATION_FAILURE);
         }
-		else if ((isSwitchAccount && !parentSelfCareEnabled) || (!isSwitchAccount && !subscriber.getEnableSelfCare())) {
-			throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_SELFCARE_NOT_ACCESSIBLE);
-		}
+        else if ((isSwitchAccount && !parentSelfCareEnabled) || (!isSwitchAccount && !subscriber.getEnableSelfCare()))
+        {
+            throw new AlepoCustomException(operation, SubscriberManagementErrorKeys.KEY_SELFCARE_NOT_ACCESSIBLE);
+        }
         return subscriber;
     }
 
@@ -363,7 +369,7 @@ public class SubscriberLoginFacade
         }
         catch (Exception e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return null;
     }

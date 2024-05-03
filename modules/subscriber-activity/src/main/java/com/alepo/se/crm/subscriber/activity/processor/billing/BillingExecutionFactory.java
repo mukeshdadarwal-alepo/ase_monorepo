@@ -21,6 +21,7 @@ import com.alepo.se.crm.subscriber.enums.SubscriberState;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.taglib.util.LiferayExtensionHelper;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandler;
@@ -42,11 +43,11 @@ import org.json.JSONObject;
 
 
 /**
- * The class BillingExecutionFactory allows to create and perform the operations
- * related
+ * The class BillingExecutionFactory allows to create and perform the operations related
  * to billing.
  */
-public final class BillingExecutionFactory {
+public final class BillingExecutionFactory
+{
 
     /** The Constant NEW_USER_COMMAND. */
     public static final String NEW_USER_COMMAND = "newuser";
@@ -76,8 +77,8 @@ public final class BillingExecutionFactory {
     public static final String UNFREEZE_SUBSCRIBER = "unfreezsubscriber";
     /** The instance. */
     private static BillingExecutionFactory instance;
-    /** The logger_. */
-    protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
+    /** The LOGGER. */
+    protected static final Log LOGGER = LogFactoryUtil.getLog(BillingExecutionFactory.class);
     /** The Constant BLOCK SUBSCRIBER SERVICE */
     public static final String BLOCK_SUBSCRIBER_SERVICE = "blocksubscriberservice";
     /** The Constant UNBLOCK SUBSCRIBER SERVICE */
@@ -92,235 +93,304 @@ public final class BillingExecutionFactory {
     public static final String REGENERATE_INVOICE = "regenerateinvoice";
     /** The Constant for create Invoice */
     public static final String CREATE_INVOICE = "createInvoice";
-    private final static Log logger = LogFactoryUtil.getLog(BillingExecutionFactory.class);
+
 
     /**
      * Instantiates a new billing execution factory.
      *
      */
-    private BillingExecutionFactory() {}
+    private BillingExecutionFactory()
+    {
+    }
+
 
     /**
      * Executes billing.
      *
      * @param command the command
-     * @param ctx     the ctx
+     * @param ctx the ctx
      * @return the billing response
-     * @throws AlepoCustomException      the alepo custom exception
+     * @throws AlepoCustomException the alepo custom exception
      * @throws SystemException
      * @throws NoSuchSubscriberException
      * @throws ParseException
      */
     public BillingResponse executeBilling(String command, DelegateContext ctx)
-            throws AlepoCustomException, NoSuchSubscriberException, SystemException, ParseException, JSONException,
-            PortalException {
+            throws AlepoCustomException, NoSuchSubscriberException, SystemException, ParseException, JSONException, PortalException
+    {
         BillingExecutor executor = BillingExecutorFactory.getBillingExecutor();
         BillingResponse billingExecutionStatus = null;
         Subscriber subscriber = null;
         SubscriberState subscriberState = null;
         String subscriberId = null;
         String promotionalDiscountIndex = null;
-        if (ctx.containsKey("promotionalDiscountIndex")) {
+        if (ctx.containsKey("promotionalDiscountIndex"))
+        {
             promotionalDiscountIndex = ctx.getStringValue("promotionalDiscountIndex");
         }
-        if (!TEST_USER_BILL.equalsIgnoreCase(command) && !PROFORMA_INVOICE.equalsIgnoreCase(command)) {
+        if (!TEST_USER_BILL.equalsIgnoreCase(command) && !PROFORMA_INVOICE.equalsIgnoreCase(command))
+        {
             validateKey(ctx, "subscriberId");
             subscriberId = (String) ctx.getValue("subscriberId");
             subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-            logger_.debug("Subscriber object before billing call : \n" + subscriber);
-            logger_.debug("ctx : \n" + ctx.getKeyparamMapForLog());
+            LOGGER.debug("Subscriber object before billing call : \n" + subscriber);
+            LOGGER.debug("ctx : \n" + ctx.getKeyparamMapForLog());
             subscriberState = subscriber.getState();
         }
-        if (NEW_USER_COMMAND.equalsIgnoreCase(command)) {
+        if (NEW_USER_COMMAND.equalsIgnoreCase(command))
+        {
             String affiliateName = GetterUtil.getString((String) ctx.getValue("affiliateName"));
-            if (subscriberState == SubscriberState.UNAPPROVED || subscriberState == SubscriberState.NOT_STARTED) {
-                logger_.info("Skiping billing call for user state " + subscriberState);
+            if (subscriberState == SubscriberState.UNAPPROVED || subscriberState == SubscriberState.NOT_STARTED)
+            {
+                LOGGER.info("Skiping billing call for user state " + subscriberState);
                 return new BillingResponse(0, "SKIPING_BILLING_CALL", null);
-            } else {
+            }
+            else
+            {
                 billingExecutionStatus = executor.newUserBill(subscriberId, affiliateName, promotionalDiscountIndex);
             }
-        } else if (RENEW_USER_COMMAND.equalsIgnoreCase(command)) {
-            billingExecutionStatus = executor.renewUser(subscriberId,
-                    String.valueOf(GetterUtil.getInteger((String) ctx.getValue("forceRenew"))));
-        } else if (SWITCH_USER_PROMOTION.equalsIgnoreCase(command) || SWITCH_USER.equalsIgnoreCase(command)) {
+        }
+        else if (RENEW_USER_COMMAND.equalsIgnoreCase(command))
+        {
+            billingExecutionStatus = executor.renewUser(subscriberId, String.valueOf(GetterUtil.getInteger((String) ctx.getValue("forceRenew"))));
+        }
+        else if (SWITCH_USER_PROMOTION.equalsIgnoreCase(command) || SWITCH_USER.equalsIgnoreCase(command))
+        {
             String accountIndex = GetterUtil.getString((String) ctx.getValue("accountIndex"));
             String affiliateName = GetterUtil.getString((String) ctx.getValue("affiliateName"));
             Date dateStamp = ctx.getDateStamp();
             String overagecharges = GetterUtil.getString((String) ctx.getValue("overagecharges"));
-            if (SWITCH_USER_PROMOTION.equalsIgnoreCase(command)) {
+            if (SWITCH_USER_PROMOTION.equalsIgnoreCase(command))
+            {
                 String promotionIndex = GetterUtil.getString((String) ctx.getValue("promotionIndex"));
-                billingExecutionStatus = executor.switchUserNewAccount(subscriberId, accountIndex, affiliateName,
-                        promotionIndex, dateStamp,
+                billingExecutionStatus = executor.switchUserNewAccount(subscriberId, accountIndex, affiliateName, promotionIndex, dateStamp,
                         overagecharges);
-            } else {
-                billingExecutionStatus = executor.switchUserNowNewAccount(subscriberId, accountIndex, affiliateName,
-                        dateStamp, overagecharges,
+            }
+            else
+            {
+                billingExecutionStatus = executor.switchUserNowNewAccount(subscriberId, accountIndex, affiliateName, dateStamp, overagecharges,
                         promotionalDiscountIndex);
             }
-        } else if (PURCHASE_SERVICE.equalsIgnoreCase(command) || FINALIZE_SERVICE.equalsIgnoreCase(command)) {
+        }
+        else if (PURCHASE_SERVICE.equalsIgnoreCase(command) || FINALIZE_SERVICE.equalsIgnoreCase(command))
+        {
             String service = GetterUtil.getString((String) ctx.getValue("serviceIndex"));
             String servicesTransaction = GetterUtil.getString((String) ctx.getValue("servicesTransactionIndex"));
-            logger_.debug(
-                    " Command : " + command + " service :" + service + " servicesTransaction :" + servicesTransaction);
-            if (PURCHASE_SERVICE.equalsIgnoreCase(command)) {
+            String optionSwitch = GetterUtil.getString((String) ctx.getValue("optionSwitch"));
+            LOGGER.debug(" Command : " + command + " service :" + service + " servicesTransaction :" + servicesTransaction);
+            if (PURCHASE_SERVICE.equalsIgnoreCase(command))
+            {
                 String purSerXList = GetterUtil.getString((String) ctx.getValue("servicesTransactionIndex"));
                 String canSerXList = GetterUtil.getString((String) ctx.getValue("canceledServicesTransactionIndex"));
-                billingExecutionStatus = executor.newUserService(subscriberId, canSerXList, purSerXList,
-                        promotionalDiscountIndex);
-            } else {
-                billingExecutionStatus = executor.finalizeService(subscriberId, service, servicesTransaction);
+                billingExecutionStatus = executor.newUserService(subscriberId, canSerXList, purSerXList, promotionalDiscountIndex, optionSwitch);
             }
-        } else if (APPROVE_SUBSCRIBER.equalsIgnoreCase(command)) {
-            if (subscriberState == SubscriberState.NOT_STARTED) {
-                logger_.info("Skiping billing call for user state " + subscriberState);
+            else
+            {
+                billingExecutionStatus = executor.finalizeService(subscriberId, service, servicesTransaction, optionSwitch);
+            }
+        }
+        else if (APPROVE_SUBSCRIBER.equalsIgnoreCase(command))
+        {
+            if (subscriberState == SubscriberState.NOT_STARTED)
+            {
+                LOGGER.info("Skiping billing call for user state " + subscriberState);
                 return new BillingResponse(0, "SKIPING_BILLING_CALL", null);
-            } else {
+            }
+            else
+            {
                 billingExecutionStatus = executor.newUserBill_Autoapprove(subscriberId);
             }
-        } else if (FINALIZE_SUBSCRIBER.equalsIgnoreCase(command)) {
+        }
+        else if (FINALIZE_SUBSCRIBER.equalsIgnoreCase(command))
+        {
             billingExecutionStatus = executor.finalizeSubscriber(subscriberId);
-        } else if (GENERATE_INVOICE.equalsIgnoreCase(command)) {
+        }
+        else if (GENERATE_INVOICE.equalsIgnoreCase(command))
+        {
             subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-            if (subscriber.isPrepaid()) {
-                logger_.info("Billing call skipped for prepaid subscriber.");
+            if (subscriber.isPrepaid())
+            {
+                LOGGER.info("Billing call skipped for prepaid subscriber.");
                 throw new AlepoCustomException(ctx.getOperationCode(), "API is restricted for prepaid users");
-            } else {
+            }
+            else
+            {
                 JSONObject reqData = new JSONObject(ctx.getStringValue("invoiceData"));
                 reqData.put("userid", subscriberId);
                 reqData.put("userindex", subscriber.getSubscriberIndex());
                 billingExecutionStatus = executor.generateInvoice(reqData);
             }
-        } else if (ADHOCBILL.equalsIgnoreCase(command)) {
-            if (ctx.containsKey("ADHOCBILL")) {
-                logger_.info("AdHocBill call for subscriber : " + subscriber.getSubscriberIndex());
+        }
+        else if (ADHOCBILL.equalsIgnoreCase(command))
+        {
+            if (ctx.containsKey("ADHOCBILL"))
+            {
+                LOGGER.info("AdHocBill call for subscriber : " + subscriber.getSubscriberIndex());
                 if (ctx.getStringValue("eventId").equalsIgnoreCase("CONTRACT_TERMINATE")
-                        || ctx.getStringValue("eventId").equalsIgnoreCase("CONTRACT_PURCHASE")) {
+                        || ctx.getStringValue("eventId").equalsIgnoreCase("CONTRACT_PURCHASE"))
+                {
                     billingExecutionStatus = executor.adHocBill(subscriberId, ctx.getStringValue("ChargeAmount"),
-                            ctx.getStringValue("billingFunctionCode"), ctx.getStringValue("billEndDate"),
-                            ctx.getStringValue("GLCode"),
-                            ctx.getStringValue("Remark"), ctx.getStringValue("eventId"),
-                            ctx.getStringValue("contractIndex"));
-                } else {
+                            ctx.getStringValue("billingFunctionCode"), ctx.getStringValue("billEndDate"), ctx.getStringValue("GLCode"),
+                            ctx.getStringValue("Remark"), ctx.getStringValue("eventId"), ctx.getStringValue("contractIndex"));
+                }
+                else
+                {
                     billingExecutionStatus = executor.adHocBill(subscriberId, ctx.getStringValue("ChargeAmount"),
-                            ctx.getStringValue("billingFunctionCode"), ctx.getStringValue("billEndDate"),
-                            ctx.getStringValue("GLCode"),
+                            ctx.getStringValue("billingFunctionCode"), ctx.getStringValue("billEndDate"), ctx.getStringValue("GLCode"),
                             ctx.getStringValue("Remark"));
                 }
-            } else {
-                logger_.info("Success billing call for user " + subscriberId);
+            }
+            else
+            {
+                LOGGER.info("Success billing call for user " + subscriberId);
                 return new BillingResponse(0, BasicErrorCodes.KEY_SUCCESS, null);
             }
-        } else if (FETCH_ADVANCE_PAYMENTS.equalsIgnoreCase(command)) {
+        }
+        else if (FETCH_ADVANCE_PAYMENTS.equalsIgnoreCase(command))
+        {
             billingExecutionStatus = executor.fetchAdvancePayments(subscriberId);
-        } else if (TEST_USER_BILL.equalsIgnoreCase(command)) {
+        }
+        else if (TEST_USER_BILL.equalsIgnoreCase(command))
+        {
             SimpleDateFormat dateFormat1 = new SimpleDateFormat("dd-MMM-yy");
             SimpleDateFormat dateFormat2 = new SimpleDateFormat("dd-MM-yy");
             Date startDate = dateFormat1.parse((String) ctx.getValue("effectivestartdate"));
-            logger_.info("startDate " + startDate);
+            LOGGER.info("startDate " + startDate);
             Date endDate = dateFormat1.parse((String) ctx.getValue("effectiveenddate"));
-            logger_.info("endDate " + endDate);
+            LOGGER.info("endDate " + endDate);
             String dateRange = dateFormat2.format(startDate) + "_" + dateFormat2.format(endDate);
-            logger_.info("dateRange " + dateRange);
+            LOGGER.info("dateRange " + dateRange);
             billingExecutionStatus = executor.testUserBill(ctx.getStringValue("testTargetName"), dateRange);
-        } else if (UNFREEZE_SUBSCRIBER.equalsIgnoreCase(command)) {
+        }
+        else if (UNFREEZE_SUBSCRIBER.equalsIgnoreCase(command))
+        {
             subscriberId = String.valueOf(ctx.getValue("subscriberId"));
             subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-            try {
-                if (subscriber.isPrepaid()) {
-                    logger_.info("Billing call skip for prepaid subscriber.");
+            try
+            {
+                if (subscriber.isPrepaid())
+                {
+                    LOGGER.info("Billing call skip for prepaid subscriber.");
                     return new BillingResponse(0, BasicErrorCodes.KEY_SUCCESS, null);
-                } else {
+                }
+                else
+                {
                     String freezepolicyindex = String.valueOf(ctx.getValue("freezeAccountPolicyIndex"));
                     Date timestamp = ctx.getDateStamp();
                     billingExecutionStatus = executor.unfreezeSubscriber(subscriberId, freezepolicyindex, timestamp);
                 }
-            } catch (PortalException e) {
-                throw new AlepoCustomException(ctx.getOperationCode(),
-                        SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_NOT_SUPPORTED, command);
             }
-        } else if (BLOCK_SUBSCRIBER_SERVICE.equalsIgnoreCase(command)) {
+            catch (PortalException e)
+            {
+                throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_NOT_SUPPORTED, command);
+            }
+        }
+        else if (BLOCK_SUBSCRIBER_SERVICE.equalsIgnoreCase(command))
+        {
             subscriberId = String.valueOf(ctx.getValue("subscriberId"));
             String serviceTransactionIndex = String.valueOf(ctx.getValue("serviceTransactionIndex"));
             String serviceOptionIndex = String.valueOf(ctx.getValue("serviceOptionIndex"));
-            billingExecutionStatus = executor.blockSubscriberService(subscriberId, serviceTransactionIndex,
-                    serviceOptionIndex);
-        } else if (UNBLOCK_SUBSCRIBER_SERVICE.equalsIgnoreCase(command)) {
+            billingExecutionStatus = executor.blockSubscriberService(subscriberId, serviceTransactionIndex, serviceOptionIndex);
+        }
+        else if (UNBLOCK_SUBSCRIBER_SERVICE.equalsIgnoreCase(command))
+        {
             subscriberId = String.valueOf(ctx.getValue("subscriberId"));
             String serviceTransactionIndex = String.valueOf(ctx.getValue("serviceTransactionIndex"));
             String serviceOptionIndex = String.valueOf(ctx.getValue("serviceOptionIndex"));
-            billingExecutionStatus = executor.unblockSubscriberService(subscriberId, serviceTransactionIndex,
-                    serviceOptionIndex);
-        } else if (PROFORMA_BILL.equalsIgnoreCase(command)) {
+            billingExecutionStatus = executor.unblockSubscriberService(subscriberId, serviceTransactionIndex, serviceOptionIndex);
+        }
+        else if (PROFORMA_BILL.equalsIgnoreCase(command))
+        {
             subscriberId = String.valueOf(ctx.getValue("subscriberId"));
             billingExecutionStatus = executor.proformaBill(subscriberId);
-        } else if (PROFORMA_INVOICE.equalsIgnoreCase(command)) {
+        }
+        else if (PROFORMA_INVOICE.equalsIgnoreCase(command))
+        {
             subscriberId = ctx.getStringValue("subscriberId");
             String planName = String.valueOf(ctx.getValue("planName"));
             String serviceOptions = String.valueOf(ctx.getValue("serviceOptions"));
             String eventId = ctx.getStringValue("eventId");
             String discountBillingPolicyIndex = ctx.getStringValue("discountpolicyindex");
-            String discountPolicyIndex = StringUtils.isNotBlank(discountBillingPolicyIndex) ? discountBillingPolicyIndex
-                    : "0";
-            Long contractIndex = Long.parseLong(
-                    String.valueOf(ctx.getValue("contractIndex") != null ? ctx.getValue("contractIndex") : 0l));
-            logger.info("contractIndex : " + contractIndex);
+            String discountPolicyIndex = StringUtils.isNotBlank(discountBillingPolicyIndex) ? discountBillingPolicyIndex : "0";
+            String serviceTransIndices = StringUtils.isNotBlank(ctx.getStringValue("ServiceTransIndices"))
+                    ? ctx.getStringValue("ServiceTransIndices")
+                    : "";
+            String items = StringUtils.isNotBlank(ctx.getStringValue("items")) ? ctx.getStringValue("items") : "";
+            Long contractIndex = Long.parseLong(String.valueOf(ctx.getValue("contractIndex") != null ? ctx.getValue("contractIndex") : 0l));
+            LOGGER.info("contractIndex : " + contractIndex);
             if (contractIndex > 0)
-                billingExecutionStatus = executor.proformaInvoice(planName, serviceOptions, subscriberId, eventId,
-                        discountPolicyIndex,
-                        contractIndex);
+                billingExecutionStatus = executor.proformaInvoice(planName, serviceOptions, subscriberId, eventId, discountPolicyIndex,
+                        serviceTransIndices, items, contractIndex);
             else
-                billingExecutionStatus = executor.proformaInvoice(planName, serviceOptions, subscriberId, eventId,
-                        discountPolicyIndex);
-        } else if (CANCEL_INVOICE.equalsIgnoreCase(command)) {
+                billingExecutionStatus = executor.proformaInvoice(planName, serviceOptions, subscriberId, eventId, discountPolicyIndex,
+                        serviceTransIndices, items);
+        }
+        else if (CANCEL_INVOICE.equalsIgnoreCase(command))
+        {
             subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
             String userId = subscriber.getSubscriberId();
             long userIndex = subscriber.getSubscriberIndex();
             String billIndex = ctx.getStringValue("billIndex");
             billingExecutionStatus = executor.cancelInvoice(userId, userIndex, billIndex);
-        } else if (REGENERATE_INVOICE.equalsIgnoreCase(command)) {
+        }
+        else if (REGENERATE_INVOICE.equalsIgnoreCase(command))
+        {
             subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-            if (subscriber.isPrepaid()) {
-                logger_.info("Billing call skipped for prepaid subscriber.");
+            if (subscriber.isPrepaid())
+            {
+                LOGGER.info("Billing call skipped for prepaid subscriber.");
                 throw new AlepoCustomException(ctx.getOperationCode(), "API is restricted for prepaid users");
-            } else {
+            }
+            else
+            {
                 JSONObject reqData = new JSONObject(ctx.getStringValue("invoiceData"));
                 reqData.put("userid", subscriberId);
                 reqData.put("userindex", subscriber.getSubscriberIndex());
                 billingExecutionStatus = executor.regenerateInvoice(reqData);
             }
-        } else if (CREATE_INVOICE.equalsIgnoreCase(command)) {
-            billingExecutionStatus = executor.createInvoice(subscriberId, ctx.getStringValue("Charge"),
-                    ctx.getStringValue("GLCode"),
+        }
+        else if (CREATE_INVOICE.equalsIgnoreCase(command))
+        {
+            billingExecutionStatus = executor.createInvoice(subscriberId, ctx.getStringValue("Charge"), ctx.getStringValue("GLCode"),
                     ctx.getStringValue("Remark"));
-        } else {
-            throw new AlepoCustomException(ctx.getOperationCode(),
-                    SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_NOT_SUPPORTED, command);
         }
-        if (!TEST_USER_BILL.equalsIgnoreCase(command) && !PROFORMA_INVOICE.equalsIgnoreCase(command)) {
+        else
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_NOT_SUPPORTED, command);
+        }
+        if (!TEST_USER_BILL.equalsIgnoreCase(command) && !PROFORMA_INVOICE.equalsIgnoreCase(command))
+        {
             subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-            logger_.debug("Subscriber object after billing call :\n" + subscriber);
+            LOGGER.debug("Subscriber object after billing call :\n" + subscriber);
         }
-        if (ctx.containsKey("promotionalDiscountIndex")) {
+        if (ctx.containsKey("promotionalDiscountIndex"))
+        {
             promotionalDiscountIndex = ctx.getStringValue("promotionalDiscountIndex");
             ctx.setValue("promotionType", "DiscountBased");
             ctx.setValue("promotionRule", "promotionServicePurchase");
-            if (billingExecutionStatus.getStatusCode() == 0) {
-                new Thread(new Runnable() {
+            if (billingExecutionStatus.getStatusCode() == 0)
+            {
+                new Thread(new Runnable()
+                {
 
-                    public void run() {
+                    public void run()
+                    {
                         callPromotionalManagerAPI(ctx, ctx.getStringValue("promotionalDiscountIndex"));
                     }
                 }).start();
             }
         }
-        if ((command.equalsIgnoreCase(CANCEL_INVOICE) || command.equalsIgnoreCase(REGENERATE_INVOICE)
-                || command.equalsIgnoreCase(GENERATE_INVOICE))
-                && billingExecutionStatus.getStatusCode() == 0) {
+        if ((command.equalsIgnoreCase(CANCEL_INVOICE) || command.equalsIgnoreCase(REGENERATE_INVOICE) || command.equalsIgnoreCase(GENERATE_INVOICE))
+                && billingExecutionStatus.getStatusCode() == 0)
+        {
             String statusMessage = billingExecutionStatus.getStatusMessage();
-            CompletableFuture.runAsync(new Runnable() {
+            ctx.setValue("performedBy", LiferayExtensionHelper.getLoggedInUserScreenName());
+            CompletableFuture.runAsync(new Runnable()
+            {
 
                 @Override
-                public void run() {
+                public void run()
+                {
                     processPostPaymentValidation(command, ctx, statusMessage);
                 }
             });
@@ -328,8 +398,10 @@ public final class BillingExecutionFactory {
         return billingExecutionStatus;
     }
 
+
     // Method to validate the necessity of post payment
-    private void processPostPaymentValidation(String commandName, DelegateContext ctx, String statusMessage) {
+    private void processPostPaymentValidation(String commandName, DelegateContext ctx, String statusMessage)
+    {
         JSONObject billingResponseJson = parseStatusMessageAsJson(statusMessage);
         double amount = billingResponseJson.optDouble("upbdelta", 0.0);
         int invoiceNumber = billingResponseJson.optInt("oldbillindex", 0);
@@ -340,119 +412,149 @@ public final class BillingExecutionFactory {
         boolean extraPostPayment = false;
         double extraPostAmount = 0d;
         String comment = "";
-        logger.info("Validating post payment for command: " + commandName);
-        if (commandName.equalsIgnoreCase(GENERATE_INVOICE)) {
-            if (amount >= 0) {
-                logger.debug("No post payment required as amount is non-negative for command: " + commandName);
+        LOGGER.info("Validating post payment for command: " + commandName);
+        if (commandName.equalsIgnoreCase(GENERATE_INVOICE))
+        {
+            if (amount >= 0)
+            {
+                LOGGER.debug("No post payment required as amount is non-negative for command: " + commandName);
                 return;
             }
-            int newBillIndex = billingResponseJson.optInt("newbillindex", 0);
-            ;
+            int newBillIndex = billingResponseJson.optInt("newbillindex", 0);;
             comment = "Posted against the invoice #" + newBillIndex;
-            if (invoiceNumber > 0) {
+            if (invoiceNumber > 0)
+            {
                 postPaymentWithAmount = false;
-                try {
+                try
+                {
                     // Fetching the bill for the old bill index
                     Bills oldBill = BillsLocalServiceUtil.getBills(Long.parseLong(String.valueOf(invoiceNumber)));
-                    if (oldBill.getTotal() > Math.abs(amount)) {
+                    if (oldBill.getTotal() > Math.abs(amount))
+                    {
                         partialInvoicePayment = true;
-                    } else {
+                    }
+                    else
+                    {
                         // Handling surplus amount as credit
                         extraPostPayment = true;
                         // Adjusting for negative amount, treated as credit in our logic
                         extraPostAmount = -(Math.abs(amount) - oldBill.getTotal());
                     }
-                } catch (NumberFormatException | PortalException | SystemException e) {
-                    logger.trace("Unable to fetch the bill details for the bill index " + invoiceNumber);
-                    logger.error(
-                            "Error fetching bill details for invoice number " + invoiceNumber + " : " + e.getMessage());
+                }
+                catch (NumberFormatException | PortalException | SystemException e)
+                {
+                    LOGGER.trace("Unable to fetch the bill details for the bill index " + invoiceNumber);
+                    LOGGER.error("Error fetching bill details for invoice number " + invoiceNumber + " : " + e.getMessage());
                 }
             }
-        } else if (amount == 0) {
-            logger.debug("No post payment required as amount is zero for command: " + commandName);
+        }
+        else if (amount == 0)
+        {
+            LOGGER.debug("No post payment required as amount is zero for command: " + commandName);
             return;
-        } else {
-            if (CANCEL_INVOICE.equals(commandName)) {
+        }
+        else
+        {
+            if (CANCEL_INVOICE.equals(commandName))
+            {
                 invoiceNumber = Integer.parseInt(StringUtils.defaultIfEmpty(ctx.getStringValue("billIndex"), "0"));
             }
             comment = "Posted against the cancellation of invoice #" + invoiceNumber;
-            if (amount < 0) {
+            if (amount < 0)
+            {
                 postPaymentWithAmount = false;
             }
         }
         // Initiating post payment process
-        doPostPayment(subscriberId, amount, invoiceNumber, comment, postPaymentWithAmount, paidAmount,
-                partialInvoicePayment);
-        if (extraPostPayment) {
+        doPostPayment(subscriberId, amount, invoiceNumber, comment, postPaymentWithAmount, paidAmount, partialInvoicePayment);
+        if (extraPostPayment && extraPostAmount != 0d)
+        {
             // Handling surplus amount credit
             doPostPayment(subscriberId, extraPostAmount, invoiceNumber, comment, true, 0, false);
         }
     }
 
+
     // Parses status message into a JSON object.
-    private JSONObject parseStatusMessageAsJson(String statusMessage) {
+    private JSONObject parseStatusMessageAsJson(String statusMessage)
+    {
         JSONObject billingResponseJson = null;
-        try {
+        try
+        {
             billingResponseJson = new JSONObject(statusMessage);
-        } catch (JSONException e) {
-            logger.trace("Unable to parse the billing response as json " + statusMessage);
-            logger.error("Error while parsing the billing response as json " + statusMessage + " : " + e.getMessage());
+        }
+        catch (JSONException e)
+        {
+            LOGGER.trace("Unable to parse the billing response as json " + statusMessage);
+            LOGGER.error("Error while parsing the billing response as json " + statusMessage + " : " + e.getMessage());
         }
         return billingResponseJson;
     }
 
+
     // Handles post-payment operations based on provided parameters.
-    private void doPostPayment(String subscriberId, double amount, int invoiceNumber, String comment,
-            boolean postPaymentWithAmount,
-            double paidAmount, boolean partialInvoicePayment) {
-        DelegateContext postPaymentCtx = preparePostPaymentContext(subscriberId, amount, invoiceNumber, comment,
-                postPaymentWithAmount,
+    private void doPostPayment(String subscriberId, double amount, int invoiceNumber, String comment, boolean postPaymentWithAmount,
+            double paidAmount, boolean partialInvoicePayment)
+    {
+        DelegateContext postPaymentCtx = preparePostPaymentContext(subscriberId, amount, invoiceNumber, comment, postPaymentWithAmount,
                 partialInvoicePayment);
         // Execute post payment operation
         DelegateResponse postPaymentResponse = DelegateHandler.getInstance().process(postPaymentCtx);
-        logger.debug("Post payment response for subscriber with subscriber id " + subscriberId
+        LOGGER.debug("Post payment response for subscriber with subscriber id " + subscriberId
                 + (postPaymentWithAmount
                         ? (" for amount " + amount)
-                        : (" for " + (partialInvoicePayment ? "partial" : "full") + " payment of invoice number "
-                                + invoiceNumber))
+                        : (" for " + (partialInvoicePayment ? "partial" : "full") + " payment of invoice number " + invoiceNumber))
                 + " : " + postPaymentResponse.getStatusMessage());
-        if (paidAmount > 0 && postPaymentResponse.getStatusCode() == 0) {
+        if (paidAmount > 0 && postPaymentResponse.getStatusCode() == 0)
+        {
             // Updating the unallocated amount for the post payment done
-            updateUnallocatedAmount(paidAmount,
-                    String.valueOf(postPaymentResponse.getKeyparamMap().get("paymentNumber")));
+            updateUnallocatedAmount(paidAmount, String.valueOf(postPaymentResponse.getKeyparamMap().get("paymentNumber")));
         }
     }
 
+
     // Updates the unallocated amount for a payment.
-    private void updateUnallocatedAmount(double paidAmount, String paymentNumber) {
-        try {
+    private void updateUnallocatedAmount(double paidAmount, String paymentNumber)
+    {
+        try
+        {
             Payments payment = PaymentsLocalServiceUtil.getPayments(Long.valueOf(paymentNumber));
             payment.setUnAllocatedAmount(paidAmount);
             PaymentsLocalServiceUtil.updatePayments(payment);
-            logger.debug("Payment number - " + paymentNumber + ". Updated unallocated amount with the paid amount.");
-        } catch (NumberFormatException | PortalException | SystemException e) {
-            logger.error("Error occurred while updating the unallocated amount for the payment " + e.getMessage());
+            LOGGER.debug("Payment number - " + paymentNumber + ". Updated unallocated amount with the paid amount.");
+        }
+        catch (NumberFormatException | PortalException | SystemException e)
+        {
+            LOGGER.error("Error occurred while updating the unallocated amount for the payment " + e.getMessage());
         }
     }
 
+
     // Method to prepare the post payment context
-    private DelegateContext preparePostPaymentContext(String subscriberId, double amount, int invoiceNumber,
-            String comment,
-            boolean postPaymentWithAmount, boolean partialInvoicePayment) {
+    private DelegateContext preparePostPaymentContext(String subscriberId, double amount, int invoiceNumber, String comment,
+            boolean postPaymentWithAmount, boolean partialInvoicePayment)
+    {
         DelegateContext postPaymentCtx = new DelegateContext();
         postPaymentCtx.setOperationCode("postAmount");
         postPaymentCtx.setValue("subscriberId", subscriberId);
-        if (postPaymentWithAmount) {
+        postPaymentCtx.setValue("paymentReceiver", subscriberId);
+        if (postPaymentWithAmount)
+        {
             // When the amount is positive, we will do a debit post payment .
             // Conversely, if the amount is negative, we will do a credit.
             postPaymentCtx.setValue("amount", Math.abs(amount));
             postPaymentCtx.setValue("transactionType", amount > 0 ? "Debit" : "Credit");
-        } else {
+        }
+        else
+        {
             postPaymentCtx.setValue("invoiceNumber", invoiceNumber);
             postPaymentCtx.setValue("transactionType", "Credit");
-            if (partialInvoicePayment) {
+            if (partialInvoicePayment)
+            {
                 postPaymentCtx.setValue("partialInvoiceAmount", Math.abs(amount));
-            } else {
+            }
+            else
+            {
                 postPaymentCtx.setValue("settleCancelledInvoice", "true");
             }
         }
@@ -470,36 +572,45 @@ public final class BillingExecutionFactory {
      * @param key the key
      * @throws AlepoCustomException the alepo custom exception
      */
-    private void validateKey(DelegateContext ctx, String key) throws AlepoCustomException {
-        if (!ctx.containsKey(key)) {
-            throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING,
-                    key);
+    private void validateKey(DelegateContext ctx, String key) throws AlepoCustomException
+    {
+        if (!ctx.containsKey(key))
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_MANDATORY_PARAMETER_MISSING, key);
         }
     }
+
 
     /**
      * Sets the instance.
      *
      * @param instanceObj the new instance
      */
-    public static void setInstance(BillingExecutionFactory instanceObj) {
+    public static void setInstance(BillingExecutionFactory instanceObj)
+    {
         instance = instanceObj;
     }
+
 
     /**
      * Returns the single instance of billing execution factory.
      *
      * @return single instance of BillingExecutionFactory
      */
-    public static BillingExecutionFactory getInstance() {
-        if (instance == null) {
+    public static BillingExecutionFactory getInstance()
+    {
+        if (instance == null)
+        {
             setInstance(new BillingExecutionFactory());
         }
         return instance;
     }
 
-    public void callPromotionalManagerAPI(DelegateContext context, String promotionalDiscountIndex) {
-        try {
+
+    public void callPromotionalManagerAPI(DelegateContext context, String promotionalDiscountIndex)
+    {
+        try
+        {
             ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("PromotionalManager");
             AlepoRESTClient restClient = ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(context.getStringValue("subscriberId"));
@@ -531,13 +642,16 @@ public final class BillingExecutionFactory {
                 restClient.addParameter("offerName", "DUMMY_OFFER");
             String autoPurchaseOfferURL = provisioningTargets.getWebServiceEndPoint() + "/discountUsage";
             RestResponse response = restClient.put(autoPurchaseOfferURL);
-            logger.info("RESPONSE:" + response);
-            if (response.getStatusCode() == 200) {
+            LOGGER.info("RESPONSE:" + response);
+            if (response.getStatusCode() == 200)
+            {
                 response.setStatusCode(0);
-                logger.info("Promotional Manager Response:" + response.getResponseObject().toString());
+                LOGGER.info("Promotional Manager Response:" + response.getResponseObject().toString());
             }
-        } catch (SystemException | PortalException e) {
-            logger.error("Error occurred while instantiating restclient " + e);
+        }
+        catch (SystemException | PortalException e)
+        {
+            LOGGER.error("Error occurred while instantiating restclient " + e);
         }
     }
 }

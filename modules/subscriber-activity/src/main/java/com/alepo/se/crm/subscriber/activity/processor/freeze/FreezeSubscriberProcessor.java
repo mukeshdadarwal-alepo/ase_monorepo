@@ -5,8 +5,6 @@ package com.alepo.se.crm.subscriber.activity.processor.freeze;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.facade.ExternalAPIMethodCallFacade;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.FreezeRequests;
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -16,20 +14,13 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
-import com.liferay.portal.kernel.json.JSONArray;
-import com.liferay.portal.kernel.json.JSONException;
-import com.liferay.portal.kernel.json.JSONFactoryUtil;
-import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-import java.util.concurrent.TimeUnit;
-
-import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -63,7 +54,9 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -93,7 +86,8 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
                 try
                 {
                     ctx.setValue("subscriberId", subscriberId);
-                    adjustDataPassValidity(ctx, "add-validity", freezePeriod);
+                    FreezeSubscriberFacade freezeSubscriberFacade = FreezeSubscriberFacade.getInstance(operation);
+                    freezeSubscriberFacade.adjustDataPassValidity(ctx, "add-validity", freezePeriod);
                 }
                 catch (AlepoCustomException e)
                 {
@@ -137,91 +131,5 @@ public class FreezeSubscriberProcessor extends RequestProcessorAbstract
         freezeRequests.setStatus(FREEZE);
         FreezeRequestsLocalServiceUtil.updateFreezeRequests(freezeRequests);
         return freezeRequests;
-    }
-
-
-    /**
-     * @param ctx
-     * @param freezeRequests
-     * @throws NoSuchProvisioningTargetsException
-     * @throws SystemException
-     * @throws JSONException
-     * @throws AlepoRollBackException
-     * @throws AlepoCustomException
-     */
-    private void adjustDataPassValidity(DelegateContext ctx, String validityType, long intervalPeriodDays)
-            throws SystemException, JSONException, AlepoRollBackException, AlepoCustomException
-    {
-        ExternalAPIMethodCallFacade methodCall;
-        try
-        {
-            methodCall = new ExternalAPIMethodCallFacade("PCRF");
-        }
-        catch (NoSuchProvisioningTargetsException e)
-        {
-            return;
-        }
-        if (intervalPeriodDays != 0 && methodCall.getProvisioningTargets().isActive())
-        {
-            JSONObject datapassJSON = methodCall.getAllDatapass(ctx);
-            JSONArray passesArray = getDataPassArray(datapassJSON);
-            if (passesArray != null && passesArray.length() > 0)
-            {
-                for (int i = 0; i < passesArray.length(); i++)
-                {
-                    String status = passesArray.getJSONObject(i).getString("status");
-                    logger_.debug("Status of Datapass : " + status);
-                    if (("1").equals(status))
-                    {
-                        String id = passesArray.getJSONObject(i).getString("id");
-                        logger_.debug("Datapass id to adjust validity : " + id + " and its status : " + status);
-                        ctx.setValue("datapassid", id);
-                        ctx.setValue(validityType, TimeUnit.SECONDS.convert(intervalPeriodDays, TimeUnit.DAYS));
-                        try
-                        {
-                            JSONObject validityJSON = methodCall.adjustValidityDataPass(ctx);
-                            String statusCode = validityJSON.getString("statusCode");
-                            if (statusCode.equals("0"))
-                            {
-                                logger_.info("Datapass adjusted : " + id);
-                            }
-                            else
-                            {
-                                throw new AlepoRollBackException(operation, SubscriberActivityErrorKeys.KEY_UNABLE_TO_ADJUST_DATAPASS_VALIDITY);
-                            }
-                        }
-                        catch (AlepoCustomException e)
-                        {
-                            logger_.error(e);
-                            throw new AlepoRollBackException(operation, SubscriberActivityErrorKeys.KEY_UNABLE_TO_ADJUST_DATAPASS_VALIDITY);
-                        }
-                    }
-                }
-            }
-        }
-        else
-        {
-            logger_.info("No need to adjust datapass because adjust period is ZERO./ Provisioning target is not active");
-        }
-    }
-
-
-    /**
-     * @param datapassJSON
-     * @return
-     * @throws JSONException
-     */
-    private JSONArray getDataPassArray(JSONObject datapassJSON) throws JSONException
-    {
-        logger_.info(datapassJSON.getString("datapass"));
-        JSONArray passesArray = null;
-        String json = datapassJSON.getString("datapass");
-        if (StringUtils.isNotBlank(json))
-        {
-            JSONObject obj = JSONFactoryUtil.createJSONObject(json);
-            if (!obj.isNull("data"))
-                passesArray = obj.getJSONObject("data").getJSONArray("passes");
-        }
-        return passesArray;
     }
 }

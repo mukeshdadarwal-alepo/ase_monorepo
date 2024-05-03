@@ -3,14 +3,20 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
+import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.crm.inventory.model.InventoryRepository;
 import com.alepo.se.crm.inventory.model.InventoryType;
 import com.alepo.se.crm.inventory.service.InventoryRepositoryLocalServiceUtil;
 import com.alepo.se.crm.inventory.service.InventoryTypeLocalServiceUtil;
+import com.alepo.se.crm.pc.constants.FeeCategoryConstants;
 import com.alepo.se.crm.pc.model.FeesType;
+import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
 import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.service.FeesTypeLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
+import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -19,12 +25,17 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONArray;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 
@@ -33,7 +44,7 @@ import org.apache.commons.lang.StringUtils;
  * The class ServiceConfigurationsFacade handles various operations related to service
  * configurations.
  */
-public class ServiceConfigurationsFacade
+public final class ServiceConfigurationsFacade
 {
 
     /**
@@ -66,7 +77,7 @@ public class ServiceConfigurationsFacade
      * Gets fees name and GL code from fee index.
      *
      * @param index Fee index
-     * @return Array containing fee name and GL code
+     * @return Array containing fee name in the camel case and GL code
      * @throws PortalException If a portal-related exception occurs
      * @throws SystemException If a system-related exception occurs
      */
@@ -146,7 +157,7 @@ public class ServiceConfigurationsFacade
             {
                 InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(bundledInventoryName);
                 List<InventoryRepository> inventoryItemList = InventoryRepositoryLocalServiceUtil
-                        .getSubscriberInventoryByType(users.getSubscriberIndex(), GetterUtil.getInteger(inventoryType.getInventoryTypeIndex()));
+                        .getSubscriberInventoryByType(users.getSubscriberIndex(), (int) inventoryType.getInventoryTypeIndex());
                 logger.trace("Retrieved Inventory List: " + inventoryItemList);
                 if (inventoryItemList.size() > 0)
                 {
@@ -214,7 +225,7 @@ public class ServiceConfigurationsFacade
                 ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(optionName);
                 logger.debug("Retrieved Service Options: " + serviceOptions);
                 List<ServicesTransactions> list = ServicesTransactionsLocalServiceUtil.getServicesTransactions(users.getSubscriberIndex(),
-                        GetterUtil.getInteger(serviceOptions.getServiceOptionIndex()), 2);
+                        (int) serviceOptions.getServiceOptionIndex(), 2);
                 if (list.size() != 0)
                 {
                     if (!serviceParameters.getServiceTransactionColumn().equals("ITEM"))
@@ -303,5 +314,65 @@ public class ServiceConfigurationsFacade
         }
         logger.debug("columnName : " + columnName);
         return (String) UIHelper.getValue(invr, columnName);
+    }
+
+
+    void fetchCompleteServiceOptionFees(long svcOptionIndex, long contractIdx, Map<String, String> feesMap) throws SystemException, PortalException
+    {
+        List<Integer> svcOptionAllowedFeeCategoryList = Arrays
+                .asList(ConfUtil.getInstance().getKeyValues("[FeesConfiguration]", "admin.conf").get("ServiceOptionsAllowedFeeCategory").split(","))
+                .stream().map(Integer::parseInt).collect(Collectors.toList());
+        for (int feeCat : svcOptionAllowedFeeCategoryList)
+        {
+            String feeCategoryName = FeeCategoryConstants.getNameForFeeCategory(feeCat);
+            if (StringUtils.isBlank(feeCategoryName))
+            {
+                logger.debug("Empty or blank fee category name encountered for fee category " + feeCat + ". Skipping for this category.");
+                continue;
+            }
+            JSONArray jsonArray = JSONFactoryUtil.createJSONArray();
+            List<ServiceOptionsFees> svcOptionsFeesList = ServiceOptionsFeesLocalServiceUtil
+                    .findByServiceOptionAndFeeCategory(Long.valueOf(svcOptionIndex), feeCat);
+            if (svcOptionsFeesList == null || svcOptionsFeesList.size() == 0)
+            {
+                logger.info("No service option fees found for fee category named " + feeCategoryName + ". Adding a default fee with a zero amount.");
+                String defaultFeeName = FeesTypeLocalServiceUtil.getFeesType(FeeCategoryConstants.getDefaultTypeIndexForFeeCategory(feeCat))
+                        .getName();
+                JSONObject jsonObject = JSONFactoryUtil.createJSONObject().put("feeAmount", String.format("%.2f", 0.0)).put("feeName",
+                        defaultFeeName);
+                jsonArray.put(jsonObject);
+                logger.debug("Adding default fee details for fee category name " + feeCategoryName + ". Contents: " + jsonArray.toString());
+                feesMap.put(feeCategoryName, jsonArray.length() == 0 ? "" : jsonArray.toString());
+                continue;
+            }
+            for (ServiceOptionsFees svcOptionsFee : svcOptionsFeesList)
+            {
+                if (svcOptionsFee == null)
+                {
+                    logger.trace("Null service option fee found for fee category " + feeCat);
+                    continue;
+                }
+                JSONObject jsonObject = JSONFactoryUtil.createJSONObject();
+                FeesType feeType = FeesTypeLocalServiceUtil.getFeesType(svcOptionsFee.getFeeTypeIndex());
+                String feeAmt = String.format("%.2f", svcOptionsFee.getFeeAmount());
+                if (contractIdx != 0)
+                {
+                    ServiceOptionContractFees contractFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(svcOptionIndex,
+                            feeType.getGlCode(), contractIdx);
+                    logger.debug("Overriding the service option fees to service option contract fees for the fees type index "
+                            + feeType.getFeeTypeIndex());
+                    if (contractFee != null)
+                    {
+                        feeAmt = String.format("%.2f", contractFee.getFeeAmount());
+                    }
+                }
+                jsonObject.put("feeAmount", feeAmt);
+                jsonObject.put("feeName", feeType.getName());
+                jsonArray.put(jsonObject);
+            }
+            logger.debug("Adding fee details for fee category name " + feeCategoryName + ". Contents: " + jsonArray.toString());
+            feesMap.put(feeCategoryName, jsonArray.length() == 0 ? "" : jsonArray.toString());
+        }
+        logger.info("Fees fetching and processing completed.");
     }
 }

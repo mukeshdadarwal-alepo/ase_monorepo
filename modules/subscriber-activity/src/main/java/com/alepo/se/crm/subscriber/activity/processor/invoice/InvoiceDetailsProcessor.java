@@ -2,11 +2,11 @@ package com.alepo.se.crm.subscriber.activity.processor.invoice;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.crm.billing.constants.BillingErrorKeys;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -16,6 +16,7 @@ import java.util.List;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.osgi.service.component.annotations.Component;
 
 
 @Component(service = RequestProcessorAbstract.class)
@@ -40,8 +41,14 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
         {
             String billIndex = ctx.getStringValue("billIndex");
             String mainquery = "SELECT b.*, u.userId FROM bills b JOIN users u ON b.userindex = u.userindex WHERE b.billindex = " + billIndex;
-            logger.debug("Executing Query: " + mainquery);
+            logger.debug("Executing query to fetch bills table data for bill index " + billIndex + " : " + mainquery);
             List<Object> billsobjectList = CustomQueryLocalServiceUtil.queryResultSet(mainquery, 1000);
+            if (billsobjectList.size() == 0)
+            {
+                logger.info("No bill exists for the bill index " + billIndex);
+                response.setStatusKey(ctx.getOperationCode(), BillingErrorKeys.KEY_NO_BILL_EXISTS_FOR_BILL_INDEX, billIndex);
+                return response;
+            }
             JSONObject billsjson = new JSONObject();
             for (Object item : billsobjectList)
             {
@@ -93,7 +100,7 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
             jsonObject = billsjson;
             String query = "select * from billssections where billindex=" + billIndex;
             JSONArray billSectionsArray = new JSONArray();
-            logger.debug("Executing Query: " + query);
+            logger.debug("Executing query to fetch bills sections table data for bill index " + billIndex + " : " + query);
             List<Object> objectList = CustomQueryLocalServiceUtil.queryResultSet(query, 1000);
             billSectionsArray = convertDataInJsonArray(objectList);
             jsonObject.put("billssections", billSectionsArray);
@@ -109,33 +116,33 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
     }
 
 
-    public JSONArray convertDataInJsonArray(List<Object> objectList) {
+    public JSONArray convertDataInJsonArray(List<Object> objectList)
+    {
         JSONArray jsonArray = new JSONArray();
-        try {
-            for (Object item : objectList) {
+        try
+        {
+            for (Object item : objectList)
+            {
                 JSONObject json = new JSONObject();
                 Object[] values = (Object[]) item;
-    
-                String[] keys = {
-                        "billindex", "billsectionindex", "serviceoptionindex", "type", "charge",
-                        "info1", "info2", "info3", "remark", "glcode", "foreigncurrencycharge",
-                        "productindex", "serviceidentifier", "customfield1", "customfield2",
-                        "customfield3", "customfield4", "customfield5", "servicetransactionindex"
-                };
-    
-                for (int i = 0; i < keys.length; i++) {
+                String[] keys = {"billindex", "billsectionindex", "serviceoptionindex", "type", "charge", "info1", "info2", "info3", "remark",
+                        "glcode", "foreigncurrencycharge", "productindex", "serviceidentifier", "customfield1", "customfield2", "customfield3",
+                        "customfield4", "customfield5", "servicetransactionindex"};
+                for (int i = 0; i < keys.length; i++)
+                {
                     json.put(keys[i], values[i] != null ? values[i] : "");
                 }
-    
                 jsonArray.put(json);
             }
-        } catch (Exception e) {
+        }
+        catch (Exception e)
+        {
             logger.debug(e.getCause());
             logger.error(e);
         }
         return jsonArray;
     }
-    
+
 
     private String formatDate(Object dateObject)
     {
@@ -150,7 +157,7 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            logger.error("Error occurred in formatting date: "+e.getMessage());
+            logger.error("Error occurred in formatting date: " + e.getMessage());
         }
         return "";
     }
