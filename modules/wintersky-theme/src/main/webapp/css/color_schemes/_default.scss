@@ -30,7 +30,7 @@ body {
 		}
 
 		.text-default {
-			color: #6b6c7e;
+			color: var(--alepo-color200);
 			font-weight: 600;
 		}
 
@@ -646,11 +646,11 @@ a.generic-text-color{
 }
 
 a.generic-text-color:hover{
-	color: var(generic-text-color);
+	color: var(--generic-text-color);
 }
 
 label{
-	color: var(generic-text-color);
+	color: var(--generic-text-color);
 }
 
 .lic-popup{
@@ -935,7 +935,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #portlet_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet .btn-secondary:not(.alert-btn):not(.dropdown-item) {
-    color: var(generic-text-color);
+    color: var(--alepo-color-black);
     border-color: var(--alepo-background-white) !important;
     background-color: var(--alepo-background-white) !important;
 }
@@ -1063,7 +1063,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 .yui3-widget-hd.modal-header {
-	color: var(generic-text-color);
+	color: var(--generic-text-color);
     border-color: #d9dddf;
 	background: var(--alepo-btn-primary-color);
     background-position-x: -1px;
@@ -1274,7 +1274,7 @@ input.dateTime  {
 }
 .aleposewrapper .nav-underline .nav-link {
     color: var(--alepo-background-white) !important;
-    background-color: #6b6c7e !important;
+    background-color: var(--alepo-color200) !important;
 	font-weight: 600 !important;
 }
 .aleposewrapper .nav-underline .active{
