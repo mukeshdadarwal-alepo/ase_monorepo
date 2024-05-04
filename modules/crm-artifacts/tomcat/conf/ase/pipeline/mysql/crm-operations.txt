@@ -1280,16 +1280,19 @@ JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.service.LogCredit
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.history.HistoryLogProcessor@|@creditLinePurchase
 
 [addTroubleTicketEscalationRule][This operation is used to add Trouble ticket escalation rule Policy]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@categoryIndex,subCategoryIndex,escalationTime,autoAssignTo
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@categoryIndex,subCategoryIndex,escalationTime
 JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@escalationTime:POSITIVE
+JavaProcessor@|@com.alepo.product.ase.processor.ValidateTroubleTicketEscalationRuleProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.tt.model.TroubleTicketEscalationRule","generatePrimaryKey":"true","command":"add"}
 
 [updateTroubleTicketEscalationRule][This operation is used to update Trouble ticket escalation rule Policy]
-JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@troubleTicketEscalationRuleIndex,categoryIndex,subCategoryIndex,escalationTime,autoAssignTo
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@troubleTicketEscalationRuleIndex,categoryIndex,subCategoryIndex,escalationTime
 JavaProcessor@|@com.alepo.se.workflow.processor.base.NumberCheckProcessor@|@escalationTime:POSITIVE
+JavaProcessor@|@com.alepo.product.ase.processor.ValidateTroubleTicketEscalationRuleProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.tt.model.TroubleTicketEscalationRule","command":"update"}
 
 [deleteTroubleTicketEscalationRule][This operation is used to delete Trouble ticket escalation rule Policy]
+JavaProcessor@|@com.alepo.product.ase.processor.ValidateTroubleTicketEscalationRuleProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.tt.model.TroubleTicketEscalationRule","command":"delete"}
 
 [GetTroubleTicketSubCategory][This operation is used to delete Trouble ticket escalation rule Policy]
@@ -1807,10 +1810,12 @@ JavaProcessor@|@com.alepo.se.crm.tt.processor.TicketHierarchyProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@troubleTicketIndex|assignedAffiliateIndex
 
 [updateTroubleTicket][This operation will be responsible for updating trouble tickets from CRM portal]
+JavaProcessor@|@com.alepo.product.ase.processor.ValidateTicketStatusProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetUpdatedValueInContext@|@{"entityClass":"com.alepo.se.crm.tt.model.TroubleTickets","sourceColumn":"troubleTicketIndex","destinationKey":"modifiedValues"}
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.tt.model.TroubleTickets","command":"update"}
 JavaProcessor@|@com.alepo.se.crm.tt.processor.ChildTicketStatusUpdateProcessor@|@
-JavaProcessor@|@com.alepo.se.crm.tt.processor.InvokeTroubleTicktetProvisioningProcessor@|@{"externalSystem":"FFM","file":"ffm_troubleticket_provisioning.bsh","commandName":"updateTicket","subCategory":"Device Request,Hardware Replacement"}
+JavaProcessor@|@com.alepo.se.crm.tt.processor.InvokeTroubleTicktetProvisioningProcessor@|@{"externalSystem":"FFM","file":"ffm_troubleticket_provisioning.bsh","commandName":"updateTicket",subCategory:"Device Service Sub,Device Service Sub 1"}
+JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@updateTroubleTicketParams|TT_ASSIGNED_TO_SYSTEMUSER|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@updateTroubleTicketParams|TROUBLE_TICKET_CUSTOM_WHATSAPP|true|false
 JavaProcessor@|@com.alepo.se.notification.processors.NotificationEventProcessor@|@updateTroubleTicketParams|TROUBLE_TICKET_CUSTOM_EMAIL|true|false
 JavaProcessor@|@com.alepo.se.workflow.processor.base.SetResponseProcessor@|@assignedAffiliateIndex
