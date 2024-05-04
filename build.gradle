@@ -58,4 +58,6 @@ generateGitProperties.finalizedBy copyRootGitProperties
 if (project.hasProperty("skipCheck")) {
   gradle.startParameter.excludedTaskNames += "check"
   gradle.startParameter.excludedTaskNames += "sonarqube"
+  gradle.startParameter.excludedTaskNames += "test"
+  gradle.startParameter.excludedTaskNames += "checkstyleMain"
 }
