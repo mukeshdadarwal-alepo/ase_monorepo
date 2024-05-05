@@ -1279,7 +1279,7 @@
 
 				UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from payments JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by payments.createDate desc' WHERE QUERYID = 'GETPAYMENTSLIST';
 
-				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE From troubleTicketEscalationRule escalationRule left join troubleticketcategory ttCategory on escalationRule.categoryIndex = ttCategory.ttCategoryIndex  left join troubleticketsubcategory ttSubCategory on escalationRule.subCategoryIndex = ttSubCategory.ttSubcategoryIndex left join user_ user on escalationRule.autoAssignTo = user.userId Where WHERE_CLAUSE' WHERE QUERYID = 'TroubleTicketEscalationRule';
+				UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE From troubleTicketEscalationRule escalationRule left join troubleticketcategory ttCategory on escalationRule.categoryIndex = ttCategory.ttCategoryIndex  left join troubleticketsubcategory ttSubCategory on escalationRule.subCategoryIndex = ttSubCategory.ttSubcategoryIndex left join user_ user on escalationRule.autoAssignTo = user.userId Where WHERE_CLAUSE' WHERE QUERYID = 'troubleTicketEscalationRule.list';
 			]]>
         </sql>
         <rollback>
@@ -1309,7 +1309,7 @@
 
 					UPDATE sqlquery SET SQLQUERY = 'select [SELECT_CLAUSE] from payments JOIN systemConfigurations  ON systemConfigurations.configgroup=\'paymentmethods\' and systemConfigurations.configKey=payments.paymentmethod WHERE 1=1 [WHERE_CLAUSE] order by payments.createDate desc' WHERE QUERYID = 'GETPAYMENTSLIST';
 
-					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE From troubleTicketEscalationRule escalationRule left join troubleticketcategory ttCategory on escalationRule.categoryIndex = ttCategory.ttCategoryIndex  left join troubleticketsubcategory ttSubCategory on escalationRule.subCategoryIndex = ttSubCategory.ttSubcategoryIndex left join user_ user on escalationRule.autoAssignTo = user.userId Where WHERE_CLAUSE' WHERE QUERYID = 'TroubleTicketEscalationRule';
+					UPDATE sqlquery SET SQLQUERY = 'SELECT SELECT_CLAUSE From troubleTicketEscalationRule escalationRule left join troubleticketcategory ttCategory on escalationRule.categoryIndex = ttCategory.ttCategoryIndex  left join troubleticketsubcategory ttSubCategory on escalationRule.subCategoryIndex = ttSubCategory.ttSubcategoryIndex left join user_ user on escalationRule.autoAssignTo = user.userId Where WHERE_CLAUSE' WHERE QUERYID = 'troubleTicketEscalationRule.list';
 				]]>
             </sql>
         </rollback>
