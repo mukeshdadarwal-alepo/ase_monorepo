@@ -111,6 +111,10 @@ public class DataTableTagAttributes extends BodyTagSupport
     protected int searchColumnCount = 3;
     /** The beforecallbackfunction. */
     protected String beforecallbackfunction;
+    /** The afterCallBackFunction. */
+    protected String afterCallBackFunction;
+    /** The initCallBackFunction. */
+    protected String initCallBackFunction;
     /** The push variables. */
     protected String pushVariables;
     /** The default date. */
@@ -137,6 +141,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     private String popupWidthHeight = "450,630";
     private boolean externalSearchEnabled = false;
     private boolean showSearchColumnPreferences = true;
+
 
     /**
      * Returns the table identifier.
@@ -745,6 +750,50 @@ public class DataTableTagAttributes extends BodyTagSupport
 
 
     /**
+     * Sets the after call back function.
+     *
+     * @param afterCallBackFunction the new afterCallBackFunction
+     */
+    public void setAfterCallBackFunction(String afterCallBackFunction)
+    {
+        this.afterCallBackFunction = afterCallBackFunction;
+    }
+
+
+    /**
+     * Returns the after call back function.
+     *
+     * @return the afterCallBackFunction
+     */
+    public String getAfterCallBackFunction()
+    {
+        return afterCallBackFunction;
+    }
+
+
+    /**
+     * Sets the initialization call back function.
+     *
+     * @param initCallBackFunction the new initCallBackFunction
+     */
+    public void setInitCallBackFunction(String initCallBackFunction)
+    {
+        this.initCallBackFunction = initCallBackFunction;
+    }
+
+
+    /**
+     * Returns the initialization call back function.
+     *
+     * @return the initCallBackFunction
+     */
+    public String getInitCallBackFunction()
+    {
+        return initCallBackFunction;
+    }
+
+
+    /**
      * Returns the push variable.
      *
      * @return the push variables
@@ -1097,7 +1146,8 @@ public class DataTableTagAttributes extends BodyTagSupport
     {
         this.externalSearchEnabled = externalSearchEnabled;
     }
-    
+
+
     public boolean showSearchColumnPreferences()
     {
         return showSearchColumnPreferences;
