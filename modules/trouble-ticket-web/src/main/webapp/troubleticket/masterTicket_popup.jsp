@@ -3,7 +3,10 @@
 <%
     ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	resourceURL.setParameter("BLOCK_MODE", "true");
- 
+ 	
+	String troubleTicketIndex = request.getParameter("TroubleTicketIndex");
+    String pushVariables = "ADD_NO_SELECT=ADD_NO_SELECT#appFilter=table.TROUBLETICKETS.troubleTicketIndex:"+troubleTicketIndex+":<>";
+    
     Map<String, String> statusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTStatus");
     Map<String, String> ticketTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "TTType");
     
@@ -56,7 +59,7 @@
 	queryId="TROUBLETICKETS_MASTERPOPUPLIST"
 	addVisible="false"
 	sAjaxSource="<%=resourceURL.toString() %>"
- 	pushVariables="ADD_NO_SELECT=ADD_NO_SELECT"
+ 	pushVariables="<%=pushVariables%>"
 	defaultDate="30"
 	dataColumnToAddDefaultDateSerach="table.TROUBLETICKETS.CREATEDATE">
  

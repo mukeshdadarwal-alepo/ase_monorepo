@@ -6,34 +6,23 @@
 <%
     Long recId = ParamUtil.getLong(request, "recId");
 	String affiliateName=ParamUtil.getString(request, "affiliateName");
-    int escalationLevel = 0;
-	int orgStatus = -1;
-	Integer tCount = 0;
-	TroubleTickets ticketObj = null;
-	Date createDate = null;
-	try
-	{
-	    ticketObj = TroubleTicketsLocalServiceUtil.getTroubleTickets(recId);
-	    request.setAttribute(TroubleTickets.class.getName(), ticketObj);
-	    actionURL.setParameter("CMD", "updateTroubleTicket");
-	    actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
-	    createDate = ticketObj.getCreateDate();
-	    escalationLevel = AppliedEscalationRuleLocalServiceUtil.getAppliedEscalationRuleCount(ticketObj.getTroubleTicketIndex());
-		orgStatus = ticketObj.getStatus();
-		
-		String ticketCountQuery = SqlQueriesUtil.getInstance().getQuery("troubleticket.list");
-		ticketCountQuery = ticketCountQuery.replace("SELECT_CLAUSE", "count(*)");
-		String whereClause = "MASTERTICKETID = " + recId;
-		ticketCountQuery = ticketCountQuery.replace("WHERE_CLAUSE", whereClause);
-		List<Object> ticketCount = (List) CustomQueryLocalServiceUtil.queryResultSet(ticketCountQuery, 0, 10);
-		String countString = String.valueOf(ticketCount.get(0));
-		tCount = Integer.valueOf(countString);
-	}
-	catch (Exception e)
-	{
-	    //TODO:Catch Exception
-	}
-    //
+	
+	TroubleTickets ticketObj = TroubleTicketsLocalServiceUtil.getTroubleTickets(recId);
+    request.setAttribute(TroubleTickets.class.getName(), ticketObj);
+    actionURL.setParameter("CMD", "updateTroubleTicket");
+    actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
+    Date createDate = ticketObj.getCreateDate();
+    int escalationLevel = AppliedEscalationRuleLocalServiceUtil.getAppliedEscalationRuleCount(ticketObj.getTroubleTicketIndex());
+    int orgStatus = ticketObj.getStatus();
+	
+	String ticketCountQuery = SqlQueriesUtil.getInstance().getQuery("troubleticket.list");
+	ticketCountQuery = ticketCountQuery.replace("SELECT_CLAUSE", "count(*)");
+	String whereClause = "MASTERTICKETID = " + recId;
+	ticketCountQuery = ticketCountQuery.replace("WHERE_CLAUSE", whereClause);
+	List<Object> ticketCount = (List) CustomQueryLocalServiceUtil.queryResultSet(ticketCountQuery, 0, 10);
+	String countString = String.valueOf(ticketCount.get(0));
+	Integer tCount = Integer.valueOf(countString);
+	
 	com.liferay.portal.kernel.dao.orm.Order defaultOrderCategory = OrderFactoryUtil.asc("ttCategoryIndex");
 	List<Object> categoryList = TroubleTicketCategoryLocalServiceUtil.dynamicQuery(TroubleTicketCategoryLocalServiceUtil.dynamicQuery().addOrder(defaultOrderCategory));
 	
@@ -89,6 +78,15 @@
     confirmStatusURL.setParameter("updateChild", "[name=_troubleticket_WAR_troubleticket_updateChild]");
     confirmStatusURL.setWindowState(LiferayWindowState.POP_UP);
 
+    PortletURL ttServiceOrderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	ttServiceOrderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
+	ttServiceOrderURL.setParameter("struts_action", "/ase/troubleticket_action");
+	ttServiceOrderURL.setParameter("CMD", "ttServiceOrder");
+	ttServiceOrderURL.setParameter("recId", String.valueOf(recId));
+	
+	Boolean showTTServiceOrder = GetterUtil.getBoolean(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems","IsServiceOrderShowable"), true);
+	
     String from360 = "";
     if(request.getParameter("from360") != null)
     {
@@ -452,18 +450,34 @@
 		var subcateoryfields0 = document.getElementById('subcateoryfields_0');  
  		var rCount0 = subcateoryfields0.rows.length;
         var additionalDetails = [] 
-        for(var i=0;i<rCount0;i++){
-            var jsonObj = {};
-            jsonObj[subcateoryfields0.rows[i].cells[1].getElementsByTagName('input')[0].name]= subcateoryfields0.rows[i].cells[1].getElementsByTagName('input')[0].value;
-            additionalDetails.push(jsonObj);
-          }
+        for (var i = 0; i < rCount0; i++) {
+			var jsonObj = {};
+			// Check if the input field is present
+			var inputField = subcateoryfields0.rows[i].cells[1].getElementsByTagName('input')[0];
+			if (inputField) {
+				jsonObj[inputField.name] = inputField.value;
+			} else {
+				// If input field is not present, it's a select field
+				var selectField = subcateoryfields0.rows[i].cells[1].getElementsByTagName('select')[0];
+				jsonObj[selectField.name] = selectField.options[selectField.selectedIndex].value;
+			}
+			additionalDetails.push(jsonObj);
+		}
         var subcateoryfields1 = document.getElementById('subcateoryfields_1');  
  		var rCount1 = subcateoryfields1.rows.length;
- 		for(var i=0;i<rCount1;i++){
-            var jsonObj = {};
-            jsonObj[subcateoryfields1.rows[i].cells[1].getElementsByTagName('input')[0].name]= subcateoryfields1.rows[i].cells[1].getElementsByTagName('input')[0].value;
-            additionalDetails.push(jsonObj);
-          }
+ 		for (var i = 0; i < rCount1; i++) {
+			var jsonObj = {};
+			// Check if the input field is present
+			var inputField = subcateoryfields1.rows[i].cells[1].getElementsByTagName('input')[0];
+			if (inputField) {
+				jsonObj[inputField.name] = inputField.value;
+			} else {
+				// If input field is not present, it's a select field
+				var selectField = subcateoryfields1.rows[i].cells[1].getElementsByTagName('select')[0];
+				jsonObj[selectField.name] = selectField.options[selectField.selectedIndex].value;
+			}
+			additionalDetails.push(jsonObj);
+		}
  		if(additionalDetails.length>0){
         	$('[name="<portlet:namespace/>additionalDetails"]').val(JSON.stringify(additionalDetails));
         }	
@@ -527,7 +541,11 @@
                	<div class="row">
 					<label><liferay-ui:message key="TROUBLETICKETS_TROUBLETICKETINDEX" /><%=getRequiredFont("ticketNumber")%></label>
 					<%=ticketObj.getTroubleTicketIndex()%>
-					<a href="#" class="ml-2" onclick="$('#collapseTTHistory').collapse('show');">(View History)</a>
+					<a href="#" class="ml-2" onclick="$('#collapseTTHistory').collapse('show');">View History</a>
+					<%if(recId>0 && showTTServiceOrder){%>
+						/
+					<a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/>','<%=ttServiceOrderURL%>');"><liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/></a>
+					<%}%>
                	</div>
             </div>
 			<div <%=getDisplay("creator")%> class="col-md-6 pb-2">

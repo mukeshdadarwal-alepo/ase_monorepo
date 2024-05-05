@@ -95,10 +95,15 @@
 	        	$('[name=<portlet:namespace/>userGroupIndex]').append('<option value="' + key + '">' + value + '</option>');
 			}); */
 			if (setFromObject){
-				var newCreateDateObject = new Date(parseInt($('[name=<portlet:namespace/>ticketDueDateSecond]').val())).addHours(JSONObject[selectedSubcategory].sla);			
-				$('#dueDateLabel').text(getSearchDateFormat().format(newCreateDateObject));
+				if ($('[name=<portlet:namespace/>ticketDueDateSecond]').val() != undefined)
+				{
+				var newCreateDateObject = new Date(parseInt($('[name=<portlet:namespace/>ticketDueDateSecond]').val())).addHours(JSONObject[selectedSubcategory].sla);
+				$('#dueDateLabel').text(searchDateFormat.format(newCreateDateObject));
 				$('[name=<portlet:namespace/>ticketDueDate]').val($('#dueDateLabel').text());
-				$('[name=<portlet:namespace/>userGroupIndex]').val(data.UserGroupIndex);
+				}
+				if (json){
+					$('[name=<portlet:namespace/>userGroupIndex]').val(json.UserGroupIndex);
+				}
 			}else {
 				$('#dueDateLabel').text(getSearchDateFormat().format(new Date().addHours(JSONObject[selectedSubcategory].sla))+'');
 				$('[name=<portlet:namespace/>ticketDueDate]').val($('#dueDateLabel').text());
@@ -107,8 +112,38 @@
 		loadSubCategoryFields(JSONObject,savedAdditionalFields,savedSubCategoryIndex);
 		getMembers(plid, JSONObject);
 	}
-	function loadSubCategoryFields(JSONObject, additionalFields, savedSubCategoryIndex) 
+	
+	function getConfiguration(configGroup){
+		return new Promise((resolve,reject)=>{
+			try{
+				var url = Liferay.PortletURL.createActionURL();
+				url.setWindowState('exclusive');
+
+				url.setPortletId('troubleticket_WAR_troubleticket5231');
+				url.setParameter("struts_action", "/ase/troubleticket_action");
+				url.setParameter("CMD", "getConfiguration");  // Updated CMD parameter
+				url.setParameter("configGroup", configGroup);  // Updated CMD parameter
+				$.ajax({
+					type: "POST",
+					url: url,
+					contentType: "application/json",     // Set the content type to JSON
+					success: function(data) {
+						resolve(JSON.parse(data));
+					},
+					error: function(e) {
+						reject(e);
+					}
+				});
+			}
+			catch(e){
+				reject(e);
+			}	
+		})
+	}
+	
+	async function loadSubCategoryFields(JSONObject, additionalFields, savedSubCategoryIndex) 
 	{
+		let sysParams = await getConfiguration("TroubleTickets");
 		var key = $('[name=<portlet:namespace/>ttSubCategoryIndex]').val();
 		var subCategoryObj = JSONObject[key];
 		if (subCategoryObj && subCategoryObj.additionalDetails) 
@@ -142,17 +177,38 @@
 					}
 					cell1.appendChild(t1);
 					var cell2 = row.insertCell(1);
-					var t2 = document.createElement("input");
-					t2.id = additionalDetail.label + i;
-					t2.name = additionalDetail.label
-					t2.type = 'text'
-					if (additionalFields && savedSubCategoryIndex && key === savedSubCategoryIndex) 
-					{
-						t2.value = getAdditionalFieldsValue(additionalDetail.label, additionalFields)
-						t2.readOnly = true;
+					if (additionalDetail.type === 'dropDown') {
+						var t2 = document.createElement("select");
+						t2.id = additionalDetail.label + i;
+						t2.name = additionalDetail.label;
+						console.log(JSONObject,additionalFields)
+						if(sysParams.additional.hasOwnProperty(additionalDetail.label)){
+							sysParams.additional[additionalDetail.label]=" -- Select -- ,"+sysParams.additional[additionalDetail.label];
+							sysParams.additional[additionalDetail.label].split(",").forEach(function(item){
+								var option = document.createElement("option");
+								option.value = item;
+								option.text = item;
+								t2.appendChild(option);
+							});
+						}
+						if(additionalFields && savedSubCategoryIndex && key === savedSubCategoryIndex){
+							t2.value = getAdditionalFieldsValue(additionalDetail.label, additionalFields);
+							t2.readOnly = true;
+						}
+						var classes = additionalDetail.isMandatory ? 'required' : '';
+						t2.className = classes;
+					} else {
+						var t2 = document.createElement("input");
+						t2.id = additionalDetail.label + i;
+						t2.name = additionalDetail.label;
+						t2.type = 'text';
+						if (additionalFields && savedSubCategoryIndex && key === savedSubCategoryIndex) {
+							t2.value = getAdditionalFieldsValue(additionalDetail.label, additionalFields);
+							t2.readOnly = true;
+						}
+						var classes = (additionalDetail.type === 'number') ? (additionalDetail.isMandatory ? 'number required' : 'number') : (additionalDetail.isMandatory ? 'required' : '');
+						t2.className = classes;
 					}
-					var classes = (additionalDetail.type === 'number') ? (additionalDetail.isMandatory ? 'number required' : 'number') : (additionalDetail.isMandatory ? 'required' : '');
-					t2.className = classes;
 					cell2.appendChild(t2);
 				}
 			}
@@ -212,7 +268,7 @@
 				else{
 					var subCategoryIndex = $('[name=<portlet:namespace/>ttSubCategoryIndex]').val();
 					subcategoryOnChange(plid, JSONObject,setFromObject,data.entity);
-					if (setFromObject && JSONObject[subCategoryIndex]){
+					if (setFromObject && JSONObject[subCategoryIndex] != undefined){
 						$('#dueDateLabel').text(getSearchDateFormat().format(new Date().addHours(JSONObject[subCategoryIndex].sla))+'');
 						$('[name=<portlet:namespace/>ticketDueDate]').val($('#dueDateLabel').text());
 					}
@@ -289,17 +345,20 @@
 			url: url,
 			success: function(data)
 			{
-				if(typeof data.additional !=='undefined')
+				if(json.statusCode == '0')
 				{
-					$.each(data.additional.rowMap, function(key,value){
-						if((value.ttApplicableFor).includes(tRaisedFor)){
-							$('[name=<portlet:namespace/>ttCategoryIndex]').append('<option value="'+ value.TTCATEGORYINDEX +'">' + value.TTCATEGORYNAME + '</option>');
-							JSONObject[key] = value;
-		        	}
-					});	
-				}
-				if(ttCategoryIndex){
-					$('[name=<portlet:namespace/>ttCategoryIndex]').val(ttCategoryIndex);
+					if(typeof data.additional !=='undefined')
+					{
+						$.each(data.additional.rowMap, function(key,value){
+							if((value.ttApplicableFor).includes(tRaisedFor)){
+								$('[name=<portlet:namespace/>ttCategoryIndex]').append('<option value="'+ value.TTCATEGORYINDEX +'">' + value.TTCATEGORYNAME + '</option>');
+								JSONObject[key] = value;
+			        	}
+						});	
+					}
+					if(ttCategoryIndex){
+						$('[name=<portlet:namespace/>ttCategoryIndex]').val(ttCategoryIndex);
+					}
 				}
 			}
 	 	});
