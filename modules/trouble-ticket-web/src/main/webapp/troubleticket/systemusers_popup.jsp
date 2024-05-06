@@ -9,7 +9,7 @@
 var requestFrom="";	
 function returnJavascript(userId, screenName)
 {
-	if(requestFrom==="serachFilter"){
+	if(requestFrom==="searchFilter"){
 		parent.setSystemUser(userId,screenName);
 	}
 	closePopup('systemUserPopup');

@@ -23,13 +23,12 @@
 var requestFrom="";	
 function returnJavascript(affiliateIndex, affiliateName)
 {
-	console.log("var requestFrom",requestFrom)
 	if(requestFrom===""){
-		setAffiliate(affiliateIndex , affiliateName );
-	}else if(requestFrom==="serachFilter"){
-		setAffiliateSearchFor(affiliateIndex , affiliateName );
+		parent.setAffiliate(affiliateIndex , affiliateName );
+	}else if(requestFrom==="searchFilter"){
+		parent.setAffiliateSearchFor(affiliateIndex , affiliateName );
 	}else{
-		setAssignedAffiliate(affiliateIndex , affiliateName );
+		parent.setAssignedAffiliate(affiliateIndex , affiliateName );
 	}
 	closePopup('affiliatePopup');
 }
@@ -60,6 +59,7 @@ jQuery(document).ready(function() {
 	queryId="TROUBLETICKET_AFFILIATES.LIST" 
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="AFFILIATES"
+	aaSorting="[[0,'asc']]"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0" addVisible="false" >

@@ -61,7 +61,7 @@
 	sAjaxSource="<%=resourceURL.toString() %>"
  	pushVariables="<%=pushVariables%>"
 	defaultDate="30"
-	dataColumnToAddDefaultDateSerach="table.TROUBLETICKETS.CREATEDATE">
+	dataColumnToAddDefaultDateSearch="table.TROUBLETICKETS.CREATEDATE">
  
 	<searchColumnCriterias columnName="table.TROUBLETICKETS.TROUBLETICKETINDEX">
 	</searchColumnCriterias>

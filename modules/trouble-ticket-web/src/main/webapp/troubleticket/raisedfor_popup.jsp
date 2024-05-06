@@ -22,9 +22,9 @@ var requestFrom="";
 function returnJavascript(userindex, userid,affiliateIndex)
 {
 	 if(affiliateIndex==""){
-		 setCustomerFilter(userindex,userid)
+		 parent.setCustomerFilter(userindex,userid)
 	 }else{
-		 setAffiliateFilter(affiliateIndex,userid)
+		 parent.setAffiliateFilter(affiliateIndex,userid)
 	 }
 	 closePopup('raisedPopup');
 }
