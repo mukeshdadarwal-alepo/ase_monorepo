@@ -67,7 +67,7 @@
                     </label>
                 </alepo-core:div>
                 <alepo-core:div class="row">
-                    <alepo-core:input type="text" name="amount" class="digits required"/>
+                    <alepo-core:input type="text" name="amount" class="number required" oninput="validateDecimalInput(event)"/>
                 </alepo-core:div>
             </alepo-core:div>
             <alepo-core:div class="col-md-6 pb-2">

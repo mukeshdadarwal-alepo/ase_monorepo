@@ -20,7 +20,7 @@
         searchColumns += "table.b.UserId,table.a.BillIndex,[d]table.a.CreateDate,table.a.isactive";
         
     }else{
-    	isFromCust360=true;
+    	isFromCust360=true;	
     	searchColumns += "table.a.BillIndex,[d]table.a.CreateDate,table.a.isactive";
     }
     
@@ -42,6 +42,7 @@
     Map<Long, String> preferredCurrencyPaidAmountMap = new HashMap<Long, String>();
     Map<Long, String> preferredCurrencyMap = new HashMap<Long, String>();
     Log logger = LogFactoryUtil.getLog(Bills.class);
+    JSONArray billsJsonArray = JSONFactoryUtil.createJSONArray();
     try
     {
         DynamicQuery dynamicQuery = BillsLocalServiceUtil.dynamicQuery();
@@ -76,11 +77,16 @@
             preferredCurrencyPaidAmountMap.put(bill.getBillIndex(), foreignCurrencypaidValue);
             preferredCurrencyMap.put(bill.getBillIndex(), SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin",
                     "PreferredCurrency", bill.getPreferredCurrency()));
+            JSONObject billJson = JSONFactoryUtil.createJSONObject();
+            billJson.put("billIndex", bill.getBillIndex());
+            billJson.put("Isactive",bill.getIsActive());
+            billsJsonArray.put(billJson);
         }
         request.setAttribute("preferredCurrencyInvoiceAmountMap", preferredCurrencyInvoiceAmountMap);
         request.setAttribute("preferredCurrencyUnpaidAmountMap", preferredCurrencyUnpaidAmountMap);
         request.setAttribute("preferredCurrencyPaidAmountMap", preferredCurrencyPaidAmountMap);
         request.setAttribute("preferredCurrencyMap", preferredCurrencyMap);
+        request.setAttribute("billsJsonArray", billsJsonArray.toString());
     }
     catch (Exception e)
     {
@@ -165,8 +171,26 @@ jQuery(document).ready(function() {
 
 function sendEmail(billIndex, ele) {
 	   var postData = {};
+	   var selectedBill;
+       var renderUrl = "<%=sendEmailURL%>";
+       var finalUrl;
+       for (var i = 0; i < parsedBillsJsonArray.length; i++) {
+           var bill = parsedBillsJsonArray[i];
+           if(bill.billIndex === billIndex){
+               selectedBill = bill;
+               if (selectedBill.Isactive) {
+                   finalUrl='<%=sendEmailURL%>'+'&templateName=invoice.rptdesign'+
+                   '&billIndex='+billIndex;
+               }
+               else {
+                   finalUrl='<%=sendEmailURL%>'+'&templateName=cancelledinvoice.rptdesign'+
+                   '&billIndex='+billIndex;
+               }
+               break;
+           }   
+       }
 		$.ajax({
-		url: '<%=sendEmailURL%>&billIndex='+billIndex,
+		url: finalUrl,
 		type: 'POST',
 		dataType: 'json',
 		data:postData,
@@ -207,10 +231,33 @@ $(document).ready(function() {
 	});
 });
 
-    function openInvoicePopUp(billIndex, ele) {
-		window.open('<%=downloadURL%>&billIndex='+billIndex);
-		return false;
+var parsedBillsJsonArray = <%= request.getAttribute("billsJsonArray") %>;
+
+function openInvoicePopUp(billIndex, ele) {
+
+    var selectedBill;
+    var renderUrl = "<%=downloadURL%>";
+    var finalUrl;
+    for (var i = 0; i < parsedBillsJsonArray.length; i++) {
+        var bill = parsedBillsJsonArray[i];
+        if(bill.billIndex === billIndex){
+            selectedBill = bill;
+            if (selectedBill.Isactive) {
+                console.log("select bill is active");
+                finalUrl='<%=downloadURL%>'+'&templateName=invoice.rptdesign'+
+                '&billIndex='+billIndex;
+            }
+            else {
+                console.log("Selected bill is not active");
+                finalUrl='<%=downloadURL%>'+'&templateName=cancelledinvoice.rptdesign'+
+                '&billIndex='+billIndex;
+            }
+            break;
+        }   
     }
+    window.open(finalUrl);
+    return false;
+}
 
     function renderURL(userId, userIndex) { 
         var url = '<%=pUsersURL%>' +
