@@ -47,7 +47,7 @@
 	deleteVisible="true"
 	deleteKeyColumnIndex="1"
 	deleteCMD="deleteNotificationLogs"
-	dataColumnToAddDefaultDateSerach="table.notifications.createdDate">
+	dataColumnToAddDefaultDateSearch="table.notifications.createdDate">
 	<fnrender columnIndex="5">
 		if(data == 102){
 			return "Success";
