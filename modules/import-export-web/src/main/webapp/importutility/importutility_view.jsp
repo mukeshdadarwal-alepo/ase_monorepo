@@ -155,7 +155,7 @@ $ = jQuery = oldJQuery;
 	addVisible="true"
 	deleteVisible="true"
 	showUpdateLink = "true"
-	dataColumnToAddDefaultDateSerach="table.BatchImportLogs.ImportDate">			
+	dataColumnToAddDefaultDateSearch="table.BatchImportLogs.ImportDate">			
 	<actionHTML>	
 		 <input type="Button" class="btn btn-outline-primary float-right" value="<liferay-ui:message key="VIEW_IMPORTS_IN_PROGRESS"/>" onclick="displayPage('<%=renderURL2 %>','view-content-panel','showPageData');return false;"/>		
 	</actionHTML>
