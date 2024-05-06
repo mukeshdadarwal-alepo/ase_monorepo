@@ -471,6 +471,11 @@ function setRestrictionOnDateSerach(searchFordId,fromField,toField,days){
 	}
 
 }
+function validateDecimalInput(event) 
+{
+    const input = event.target;
+    input.value = input.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');
+}
 function removeLastZeroOfDate(date){
 	try
 	{
