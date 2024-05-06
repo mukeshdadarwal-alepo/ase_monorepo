@@ -65,6 +65,10 @@ public class TicketSubcategoryAction extends GenericCRUDPortlet
         {
             response = updateSubcategory(req, url, entity);
         }
+        else
+        {
+        	return super.processSpecific(req, url, entity);
+        }
         return response;
     }
 
