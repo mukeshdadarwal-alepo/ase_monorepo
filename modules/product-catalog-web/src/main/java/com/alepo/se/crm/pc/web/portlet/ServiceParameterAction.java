@@ -35,7 +35,6 @@ import javax.portlet.RenderResponse;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class ServiceParameterAction processes the service parameter action request and
  * returns the service parameter list.
@@ -43,8 +42,8 @@ import org.apache.commons.lang.StringUtils;
 public class ServiceParameterAction extends GenericPortlet
 {
 
-    private static final List<String> referanceTableColumns = Arrays.asList("SERVICECATEGORYINDEX", "CONTENTLABEL", "CATEGORY", "DESCRIPTION", "RATE",
-            "RATE2", "RATE3");
+    private static final List<String> referanceTableColumns = Arrays.asList("SERVICECATEGORYINDEX", "CONTENTLABEL", "CATEGORY", "DESCRIPTION",
+            "RATE1", "RATE2", "RATE3");
 
 
     /*

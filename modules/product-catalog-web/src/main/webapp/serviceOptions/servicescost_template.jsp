@@ -11,7 +11,7 @@
 	<div style="background-color:#EFEFEF">
 		</br>
 		<% if(columns!=null){ %>
-			<b style="text-align:center"> Table MetaData </b></br>
+			<b style="text-align:center"> <%= referencetable %></b></br>
 				
 			<table class="display" id="referenceTable alepo-table" >
 				<thead>
@@ -19,7 +19,7 @@
 						<th><liferay-ui:message key="ContentLabel" /><br></th>
 						<th><liferay-ui:message key="Category" /><br></th>
 						<th><liferay-ui:message key="PCITEM_DESCRIPTION" /><br></th>
-						<th><liferay-ui:message key="Rate" /><br></th>
+						<th><liferay-ui:message key="Rate1" /><br></th>
 						<th><liferay-ui:message key="Rate2" /><br></th>
 						<th><liferay-ui:message key="Rate3" /><br></th>
 					<tr>
