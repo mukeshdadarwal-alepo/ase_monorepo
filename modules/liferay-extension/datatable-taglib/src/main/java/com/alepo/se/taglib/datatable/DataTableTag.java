@@ -467,8 +467,8 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                             + " sqlDate inp-bdr-rad\" readonly=\"readonly\"  name=\"%s\" searchCondition=\"%s\"" + " size=\"20\"></div></div>",
                             searchColumnName, getLanguageValue(searchColumnLanguage + "_TO"), searchColumnToId, searchColumnName, searchColumnToId));
                     if (getDefaultDate() != null && !getDefaultDate().equalsIgnoreCase(StringPool.BLANK)
-                            && getDataColumnToAddDefaultDateSerach() != null
-                            && getDataColumnToAddDefaultDateSerach().equalsIgnoreCase(searchColumnName))
+                            && getDataColumnToAddDefaultDateSearch() != null
+                            && getDataColumnToAddDefaultDateSearch().equalsIgnoreCase(searchColumnName))
                     {
                         setDefaultDateSetText(String.format(" setDefaultSearchDate('%s','%s','%s','%s'); ", searchFormId, searchColumnFromId,
                                 searchColumnToId, getDefaultDate()));

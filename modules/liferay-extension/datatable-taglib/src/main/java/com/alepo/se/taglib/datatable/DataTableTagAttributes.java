@@ -116,7 +116,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     /** The default date. */
     protected String defaultDate;
     /** The data column to add default date serach. */
-    protected String dataColumnToAddDefaultDateSerach;
+    protected String dataColumnToAddDefaultDateSearch;
     /** The add update with popup. */
     protected boolean addUpdateWithPopup = true;
     /** The show update link. */
@@ -797,21 +797,21 @@ public class DataTableTagAttributes extends BodyTagSupport
      *
      * @return the data column to add default date serach
      */
-    public String getDataColumnToAddDefaultDateSerach()
+    public String getDataColumnToAddDefaultDateSearch()
     {
-        return dataColumnToAddDefaultDateSerach;
+        return dataColumnToAddDefaultDateSearch;
     }
 
 
     /**
      * Sets the data column to add default date search.
      *
-     * @param dataColumnToAddDefaultDateSerach the new data column to add default date
+     * @param dataColumnToAddDefaultDateSearch the new data column to add default date
      *            serach
      */
-    public void setDataColumnToAddDefaultDateSerach(String dataColumnToAddDefaultDateSerach)
+    public void setDataColumnToAddDefaultDateSearch(String dataColumnToAddDefaultDateSearch)
     {
-        this.dataColumnToAddDefaultDateSerach = dataColumnToAddDefaultDateSerach;
+        this.dataColumnToAddDefaultDateSearch = dataColumnToAddDefaultDateSearch;
     }
 
 
@@ -1082,7 +1082,7 @@ public class DataTableTagAttributes extends BodyTagSupport
                 + ", updateCMD=" + updateCMD + ", entityClass=" + entityClass + ", languageKeyPrefix=" + languageKeyPrefix + ", hidddenColumnsIndex="
                 + hidddenColumnsIndex + ", sortedColumnIndex=" + sortedColumnIndex + ", sTaglibTable=" + sTaglibTable + ", searchColumnCount="
                 + searchColumnCount + ", beforecallbackfunction=" + beforecallbackfunction + ", pushVariables=" + pushVariables + ", defaultDate="
-                + defaultDate + ", dataColumnToAddDefaultDateSerach=" + dataColumnToAddDefaultDateSerach + ", addUpdateWithPopup="
+                + defaultDate + ", dataColumnToAddDefaultDateSearch=" + dataColumnToAddDefaultDateSearch + ", addUpdateWithPopup="
                 + addUpdateWithPopup + ", showUpdateLink=" + showUpdateLink + ", autoAlignDates=" + autoAlignDates + "]";
     }
 
