@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.model;
 
 import java.io.Serializable;
@@ -16,241 +19,200 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
- * This class is used by SOAP remote services, specifically
- * {@link com.alepo.se.crm.pc.service.http.FreezeAccountPolicyServiceSoap}.
+ * This class is used by SOAP remote services, specifically {@link com.alepo.se.crm.pc.service.http.FreezeAccountPolicyServiceSoap}.
  *
  * @author Brian Wing Shun Chan
  * @deprecated As of Athanasius (7.3.x), with no direct replacement
  * @generated
  */
 @Deprecated
-public class FreezeAccountPolicySoap implements Serializable
-{
+public class FreezeAccountPolicySoap implements Serializable {
 
-    public static FreezeAccountPolicySoap toSoapModel(FreezeAccountPolicy model)
-    {
-        FreezeAccountPolicySoap soapModel = new FreezeAccountPolicySoap();
-        soapModel.setFreezeAccountPolicyIndex(model.getFreezeAccountPolicyIndex());
-        soapModel.setFreezeAccountPolicyName(model.getFreezeAccountPolicyName());
-        soapModel.setDescription(model.getDescription());
-        soapModel.setMaxFreezePeriod(model.getMaxFreezePeriod());
-        soapModel.setMinInterval(model.getMinInterval());
-        soapModel.setMaxTimesInYear(model.getMaxTimesInYear());
-        soapModel.setFixedFreezeFee(model.getFixedFreezeFee());
-        soapModel.setGlCodeForFixedFreezeFee(model.getGlCodeForFixedFreezeFee());
-        soapModel.setActive(model.isActive());
-        soapModel.setFreezeFeePerBillingCycle(model.getFreezeFeePerBillingCycle());
-        soapModel.setGlCodePerBillingCycle(model.getGlCodePerBillingCycle());
-        return soapModel;
-    }
+	public static FreezeAccountPolicySoap toSoapModel(
+		FreezeAccountPolicy model) {
 
+		FreezeAccountPolicySoap soapModel = new FreezeAccountPolicySoap();
 
-    public static FreezeAccountPolicySoap[] toSoapModels(FreezeAccountPolicy[] models)
-    {
-        FreezeAccountPolicySoap[] soapModels = new FreezeAccountPolicySoap[models.length];
-        for (int i = 0; i < models.length; i++)
-        {
-            soapModels[i] = toSoapModel(models[i]);
-        }
-        return soapModels;
-    }
+		soapModel.setFreezeAccountPolicyIndex(
+			model.getFreezeAccountPolicyIndex());
+		soapModel.setFreezeAccountPolicyName(
+			model.getFreezeAccountPolicyName());
+		soapModel.setDescription(model.getDescription());
+		soapModel.setMaxFreezePeriod(model.getMaxFreezePeriod());
+		soapModel.setMinInterval(model.getMinInterval());
+		soapModel.setMaxTimesInYear(model.getMaxTimesInYear());
+		soapModel.setFixedFreezeFee(model.getFixedFreezeFee());
+		soapModel.setGlCodeForFixedFreezeFee(
+			model.getGlCodeForFixedFreezeFee());
+		soapModel.setActive(model.isActive());
+		soapModel.setFreezeFeePerBillingCycle(
+			model.getFreezeFeePerBillingCycle());
+		soapModel.setGlCodePerBillingCycle(model.getGlCodePerBillingCycle());
 
+		return soapModel;
+	}
 
-    public static FreezeAccountPolicySoap[][] toSoapModels(FreezeAccountPolicy[][] models)
-    {
-        FreezeAccountPolicySoap[][] soapModels = null;
-        if (models.length > 0)
-        {
-            soapModels = new FreezeAccountPolicySoap[models.length][models[0].length];
-        }
-        else
-        {
-            soapModels = new FreezeAccountPolicySoap[0][0];
-        }
-        for (int i = 0; i < models.length; i++)
-        {
-            soapModels[i] = toSoapModels(models[i]);
-        }
-        return soapModels;
-    }
+	public static FreezeAccountPolicySoap[] toSoapModels(
+		FreezeAccountPolicy[] models) {
 
+		FreezeAccountPolicySoap[] soapModels =
+			new FreezeAccountPolicySoap[models.length];
 
-    public static FreezeAccountPolicySoap[] toSoapModels(List<FreezeAccountPolicy> models)
-    {
-        List<FreezeAccountPolicySoap> soapModels = new ArrayList<FreezeAccountPolicySoap>(models.size());
-        for (FreezeAccountPolicy model : models)
-        {
-            soapModels.add(toSoapModel(model));
-        }
-        return soapModels.toArray(new FreezeAccountPolicySoap[soapModels.size()]);
-    }
+		for (int i = 0; i < models.length; i++) {
+			soapModels[i] = toSoapModel(models[i]);
+		}
 
+		return soapModels;
+	}
 
-    public FreezeAccountPolicySoap()
-    {
-    }
+	public static FreezeAccountPolicySoap[][] toSoapModels(
+		FreezeAccountPolicy[][] models) {
 
+		FreezeAccountPolicySoap[][] soapModels = null;
 
-    public long getPrimaryKey()
-    {
-        return _freezeAccountPolicyIndex;
-    }
+		if (models.length > 0) {
+			soapModels =
+				new FreezeAccountPolicySoap[models.length][models[0].length];
+		}
+		else {
+			soapModels = new FreezeAccountPolicySoap[0][0];
+		}
 
+		for (int i = 0; i < models.length; i++) {
+			soapModels[i] = toSoapModels(models[i]);
+		}
 
-    public void setPrimaryKey(long pk)
-    {
-        setFreezeAccountPolicyIndex(pk);
-    }
+		return soapModels;
+	}
 
+	public static FreezeAccountPolicySoap[] toSoapModels(
+		List<FreezeAccountPolicy> models) {
 
-    public long getFreezeAccountPolicyIndex()
-    {
-        return _freezeAccountPolicyIndex;
-    }
+		List<FreezeAccountPolicySoap> soapModels =
+			new ArrayList<FreezeAccountPolicySoap>(models.size());
 
+		for (FreezeAccountPolicy model : models) {
+			soapModels.add(toSoapModel(model));
+		}
 
-    public void setFreezeAccountPolicyIndex(long freezeAccountPolicyIndex)
-    {
-        _freezeAccountPolicyIndex = freezeAccountPolicyIndex;
-    }
+		return soapModels.toArray(
+			new FreezeAccountPolicySoap[soapModels.size()]);
+	}
 
+	public FreezeAccountPolicySoap() {
+	}
 
-    public String getFreezeAccountPolicyName()
-    {
-        return _freezeAccountPolicyName;
-    }
+	public long getPrimaryKey() {
+		return _freezeAccountPolicyIndex;
+	}
 
+	public void setPrimaryKey(long pk) {
+		setFreezeAccountPolicyIndex(pk);
+	}
 
-    public void setFreezeAccountPolicyName(String freezeAccountPolicyName)
-    {
-        _freezeAccountPolicyName = freezeAccountPolicyName;
-    }
+	public long getFreezeAccountPolicyIndex() {
+		return _freezeAccountPolicyIndex;
+	}
 
+	public void setFreezeAccountPolicyIndex(long freezeAccountPolicyIndex) {
+		_freezeAccountPolicyIndex = freezeAccountPolicyIndex;
+	}
 
-    public String getDescription()
-    {
-        return _description;
-    }
+	public String getFreezeAccountPolicyName() {
+		return _freezeAccountPolicyName;
+	}
 
+	public void setFreezeAccountPolicyName(String freezeAccountPolicyName) {
+		_freezeAccountPolicyName = freezeAccountPolicyName;
+	}
 
-    public void setDescription(String description)
-    {
-        _description = description;
-    }
+	public String getDescription() {
+		return _description;
+	}
 
+	public void setDescription(String description) {
+		_description = description;
+	}
 
-    public int getMaxFreezePeriod()
-    {
-        return _maxFreezePeriod;
-    }
+	public int getMaxFreezePeriod() {
+		return _maxFreezePeriod;
+	}
 
+	public void setMaxFreezePeriod(int maxFreezePeriod) {
+		_maxFreezePeriod = maxFreezePeriod;
+	}
 
-    public void setMaxFreezePeriod(int maxFreezePeriod)
-    {
-        _maxFreezePeriod = maxFreezePeriod;
-    }
+	public int getMinInterval() {
+		return _minInterval;
+	}
 
+	public void setMinInterval(int minInterval) {
+		_minInterval = minInterval;
+	}
 
-    public int getMinInterval()
-    {
-        return _minInterval;
-    }
+	public int getMaxTimesInYear() {
+		return _maxTimesInYear;
+	}
 
+	public void setMaxTimesInYear(int maxTimesInYear) {
+		_maxTimesInYear = maxTimesInYear;
+	}
 
-    public void setMinInterval(int minInterval)
-    {
-        _minInterval = minInterval;
-    }
+	public double getFixedFreezeFee() {
+		return _fixedFreezeFee;
+	}
 
+	public void setFixedFreezeFee(double fixedFreezeFee) {
+		_fixedFreezeFee = fixedFreezeFee;
+	}
 
-    public int getMaxTimesInYear()
-    {
-        return _maxTimesInYear;
-    }
+	public int getGlCodeForFixedFreezeFee() {
+		return _glCodeForFixedFreezeFee;
+	}
 
+	public void setGlCodeForFixedFreezeFee(int glCodeForFixedFreezeFee) {
+		_glCodeForFixedFreezeFee = glCodeForFixedFreezeFee;
+	}
 
-    public void setMaxTimesInYear(int maxTimesInYear)
-    {
-        _maxTimesInYear = maxTimesInYear;
-    }
+	public boolean getActive() {
+		return _active;
+	}
 
+	public boolean isActive() {
+		return _active;
+	}
 
-    public double getFixedFreezeFee()
-    {
-        return _fixedFreezeFee;
-    }
+	public void setActive(boolean active) {
+		_active = active;
+	}
 
+	public double getFreezeFeePerBillingCycle() {
+		return _freezeFeePerBillingCycle;
+	}
 
-    public void setFixedFreezeFee(double fixedFreezeFee)
-    {
-        _fixedFreezeFee = fixedFreezeFee;
-    }
+	public void setFreezeFeePerBillingCycle(double freezeFeePerBillingCycle) {
+		_freezeFeePerBillingCycle = freezeFeePerBillingCycle;
+	}
 
+	public int getGlCodePerBillingCycle() {
+		return _glCodePerBillingCycle;
+	}
 
-    public int getGlCodeForFixedFreezeFee()
-    {
-        return _glCodeForFixedFreezeFee;
-    }
+	public void setGlCodePerBillingCycle(int glCodePerBillingCycle) {
+		_glCodePerBillingCycle = glCodePerBillingCycle;
+	}
 
+	private long _freezeAccountPolicyIndex;
+	private String _freezeAccountPolicyName;
+	private String _description;
+	private int _maxFreezePeriod;
+	private int _minInterval;
+	private int _maxTimesInYear;
+	private double _fixedFreezeFee;
+	private int _glCodeForFixedFreezeFee;
+	private boolean _active;
+	private double _freezeFeePerBillingCycle;
+	private int _glCodePerBillingCycle;
 
-    public void setGlCodeForFixedFreezeFee(int glCodeForFixedFreezeFee)
-    {
-        _glCodeForFixedFreezeFee = glCodeForFixedFreezeFee;
-    }
-
-
-    public boolean getActive()
-    {
-        return _active;
-    }
-
-
-    public boolean isActive()
-    {
-        return _active;
-    }
-
-
-    public void setActive(boolean active)
-    {
-        _active = active;
-    }
-
-
-    public double getFreezeFeePerBillingCycle()
-    {
-        return _freezeFeePerBillingCycle;
-    }
-
-
-    public void setFreezeFeePerBillingCycle(double freezeFeePerBillingCycle)
-    {
-        _freezeFeePerBillingCycle = freezeFeePerBillingCycle;
-    }
-
-
-    public int getGlCodePerBillingCycle()
-    {
-        return _glCodePerBillingCycle;
-    }
-
-
-    public void setGlCodePerBillingCycle(int glCodePerBillingCycle)
-    {
-        _glCodePerBillingCycle = glCodePerBillingCycle;
-    }
-
-    private long _freezeAccountPolicyIndex;
-    private String _freezeAccountPolicyName;
-    private String _description;
-    private int _maxFreezePeriod;
-    private int _minInterval;
-    private int _maxTimesInYear;
-    private double _fixedFreezeFee;
-    private int _glCodeForFixedFreezeFee;
-    private boolean _active;
-    private double _freezeFeePerBillingCycle;
-    private int _glCodePerBillingCycle;
 }

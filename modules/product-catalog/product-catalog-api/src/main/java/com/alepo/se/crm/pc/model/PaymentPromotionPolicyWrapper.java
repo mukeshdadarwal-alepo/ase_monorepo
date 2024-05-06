@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -17,7 +20,6 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-
 
 /**
  * <p>
@@ -28,276 +30,246 @@ import java.util.Map;
  * @see PaymentPromotionPolicy
  * @generated
  */
-public class PaymentPromotionPolicyWrapper extends BaseModelWrapper<PaymentPromotionPolicy>
-        implements
-            ModelWrapper<PaymentPromotionPolicy>,
-            PaymentPromotionPolicy
-{
+public class PaymentPromotionPolicyWrapper
+	extends BaseModelWrapper<PaymentPromotionPolicy>
+	implements ModelWrapper<PaymentPromotionPolicy>, PaymentPromotionPolicy {
 
-    public PaymentPromotionPolicyWrapper(PaymentPromotionPolicy paymentPromotionPolicy)
-    {
-        super(paymentPromotionPolicy);
-    }
+	public PaymentPromotionPolicyWrapper(
+		PaymentPromotionPolicy paymentPromotionPolicy) {
 
+		super(paymentPromotionPolicy);
+	}
 
-    @Override
-    public Map<String, Object> getModelAttributes()
-    {
-        Map<String, Object> attributes = new HashMap<String, Object>();
-        attributes.put("promotionIndex", getPromotionIndex());
-        attributes.put("paymentMethod", getPaymentMethod());
-        attributes.put("description", getDescription());
-        attributes.put("availableFrom", getAvailableFrom());
-        attributes.put("availableUpto", getAvailableUpto());
-        attributes.put("promotionType", getPromotionType());
-        attributes.put("createDate", getCreateDate());
-        return attributes;
-    }
+	@Override
+	public Map<String, Object> getModelAttributes() {
+		Map<String, Object> attributes = new HashMap<String, Object>();
 
+		attributes.put("promotionIndex", getPromotionIndex());
+		attributes.put("paymentMethod", getPaymentMethod());
+		attributes.put("description", getDescription());
+		attributes.put("availableFrom", getAvailableFrom());
+		attributes.put("availableUpto", getAvailableUpto());
+		attributes.put("promotionType", getPromotionType());
+		attributes.put("createDate", getCreateDate());
 
-    @Override
-    public void setModelAttributes(Map<String, Object> attributes)
-    {
-        Long promotionIndex = (Long) attributes.get("promotionIndex");
-        if (promotionIndex != null)
-        {
-            setPromotionIndex(promotionIndex);
-        }
-        Long paymentMethod = (Long) attributes.get("paymentMethod");
-        if (paymentMethod != null)
-        {
-            setPaymentMethod(paymentMethod);
-        }
-        String description = (String) attributes.get("description");
-        if (description != null)
-        {
-            setDescription(description);
-        }
-        Date availableFrom = (Date) attributes.get("availableFrom");
-        if (availableFrom != null)
-        {
-            setAvailableFrom(availableFrom);
-        }
-        Date availableUpto = (Date) attributes.get("availableUpto");
-        if (availableUpto != null)
-        {
-            setAvailableUpto(availableUpto);
-        }
-        Integer promotionType = (Integer) attributes.get("promotionType");
-        if (promotionType != null)
-        {
-            setPromotionType(promotionType);
-        }
-        Date createDate = (Date) attributes.get("createDate");
-        if (createDate != null)
-        {
-            setCreateDate(createDate);
-        }
-    }
+		return attributes;
+	}
 
+	@Override
+	public void setModelAttributes(Map<String, Object> attributes) {
+		Long promotionIndex = (Long)attributes.get("promotionIndex");
 
-    /**
-     * Returns the available from of this payment promotion policy.
-     *
-     * @return the available from of this payment promotion policy
-     */
-    @Override
-    public Date getAvailableFrom()
-    {
-        return model.getAvailableFrom();
-    }
+		if (promotionIndex != null) {
+			setPromotionIndex(promotionIndex);
+		}
 
+		Long paymentMethod = (Long)attributes.get("paymentMethod");
 
-    /**
-     * Returns the available upto of this payment promotion policy.
-     *
-     * @return the available upto of this payment promotion policy
-     */
-    @Override
-    public Date getAvailableUpto()
-    {
-        return model.getAvailableUpto();
-    }
+		if (paymentMethod != null) {
+			setPaymentMethod(paymentMethod);
+		}
 
+		String description = (String)attributes.get("description");
 
-    /**
-     * Returns the create date of this payment promotion policy.
-     *
-     * @return the create date of this payment promotion policy
-     */
-    @Override
-    public Date getCreateDate()
-    {
-        return model.getCreateDate();
-    }
+		if (description != null) {
+			setDescription(description);
+		}
 
+		Date availableFrom = (Date)attributes.get("availableFrom");
 
-    /**
-     * Returns the description of this payment promotion policy.
-     *
-     * @return the description of this payment promotion policy
-     */
-    @Override
-    public String getDescription()
-    {
-        return model.getDescription();
-    }
+		if (availableFrom != null) {
+			setAvailableFrom(availableFrom);
+		}
 
+		Date availableUpto = (Date)attributes.get("availableUpto");
 
-    /**
-     * Returns the payment method of this payment promotion policy.
-     *
-     * @return the payment method of this payment promotion policy
-     */
-    @Override
-    public long getPaymentMethod()
-    {
-        return model.getPaymentMethod();
-    }
+		if (availableUpto != null) {
+			setAvailableUpto(availableUpto);
+		}
 
+		Integer promotionType = (Integer)attributes.get("promotionType");
 
-    /**
-     * Returns the primary key of this payment promotion policy.
-     *
-     * @return the primary key of this payment promotion policy
-     */
-    @Override
-    public long getPrimaryKey()
-    {
-        return model.getPrimaryKey();
-    }
+		if (promotionType != null) {
+			setPromotionType(promotionType);
+		}
 
+		Date createDate = (Date)attributes.get("createDate");
 
-    /**
-     * Returns the promotion index of this payment promotion policy.
-     *
-     * @return the promotion index of this payment promotion policy
-     */
-    @Override
-    public long getPromotionIndex()
-    {
-        return model.getPromotionIndex();
-    }
+		if (createDate != null) {
+			setCreateDate(createDate);
+		}
+	}
 
+	/**
+	 * Returns the available from of this payment promotion policy.
+	 *
+	 * @return the available from of this payment promotion policy
+	 */
+	@Override
+	public Date getAvailableFrom() {
+		return model.getAvailableFrom();
+	}
 
-    /**
-     * Returns the promotion type of this payment promotion policy.
-     *
-     * @return the promotion type of this payment promotion policy
-     */
-    @Override
-    public int getPromotionType()
-    {
-        return model.getPromotionType();
-    }
+	/**
+	 * Returns the available upto of this payment promotion policy.
+	 *
+	 * @return the available upto of this payment promotion policy
+	 */
+	@Override
+	public Date getAvailableUpto() {
+		return model.getAvailableUpto();
+	}
 
+	/**
+	 * Returns the create date of this payment promotion policy.
+	 *
+	 * @return the create date of this payment promotion policy
+	 */
+	@Override
+	public Date getCreateDate() {
+		return model.getCreateDate();
+	}
 
-    @Override
-    public void persist()
-    {
-        model.persist();
-    }
+	/**
+	 * Returns the description of this payment promotion policy.
+	 *
+	 * @return the description of this payment promotion policy
+	 */
+	@Override
+	public String getDescription() {
+		return model.getDescription();
+	}
 
+	/**
+	 * Returns the payment method of this payment promotion policy.
+	 *
+	 * @return the payment method of this payment promotion policy
+	 */
+	@Override
+	public long getPaymentMethod() {
+		return model.getPaymentMethod();
+	}
 
-    /**
-     * Sets the available from of this payment promotion policy.
-     *
-     * @param availableFrom the available from of this payment promotion policy
-     */
-    @Override
-    public void setAvailableFrom(Date availableFrom)
-    {
-        model.setAvailableFrom(availableFrom);
-    }
+	/**
+	 * Returns the primary key of this payment promotion policy.
+	 *
+	 * @return the primary key of this payment promotion policy
+	 */
+	@Override
+	public long getPrimaryKey() {
+		return model.getPrimaryKey();
+	}
 
+	/**
+	 * Returns the promotion index of this payment promotion policy.
+	 *
+	 * @return the promotion index of this payment promotion policy
+	 */
+	@Override
+	public long getPromotionIndex() {
+		return model.getPromotionIndex();
+	}
 
-    /**
-     * Sets the available upto of this payment promotion policy.
-     *
-     * @param availableUpto the available upto of this payment promotion policy
-     */
-    @Override
-    public void setAvailableUpto(Date availableUpto)
-    {
-        model.setAvailableUpto(availableUpto);
-    }
+	/**
+	 * Returns the promotion type of this payment promotion policy.
+	 *
+	 * @return the promotion type of this payment promotion policy
+	 */
+	@Override
+	public int getPromotionType() {
+		return model.getPromotionType();
+	}
 
+	@Override
+	public void persist() {
+		model.persist();
+	}
 
-    /**
-     * Sets the create date of this payment promotion policy.
-     *
-     * @param createDate the create date of this payment promotion policy
-     */
-    @Override
-    public void setCreateDate(Date createDate)
-    {
-        model.setCreateDate(createDate);
-    }
+	/**
+	 * Sets the available from of this payment promotion policy.
+	 *
+	 * @param availableFrom the available from of this payment promotion policy
+	 */
+	@Override
+	public void setAvailableFrom(Date availableFrom) {
+		model.setAvailableFrom(availableFrom);
+	}
 
+	/**
+	 * Sets the available upto of this payment promotion policy.
+	 *
+	 * @param availableUpto the available upto of this payment promotion policy
+	 */
+	@Override
+	public void setAvailableUpto(Date availableUpto) {
+		model.setAvailableUpto(availableUpto);
+	}
 
-    /**
-     * Sets the description of this payment promotion policy.
-     *
-     * @param description the description of this payment promotion policy
-     */
-    @Override
-    public void setDescription(String description)
-    {
-        model.setDescription(description);
-    }
+	/**
+	 * Sets the create date of this payment promotion policy.
+	 *
+	 * @param createDate the create date of this payment promotion policy
+	 */
+	@Override
+	public void setCreateDate(Date createDate) {
+		model.setCreateDate(createDate);
+	}
 
+	/**
+	 * Sets the description of this payment promotion policy.
+	 *
+	 * @param description the description of this payment promotion policy
+	 */
+	@Override
+	public void setDescription(String description) {
+		model.setDescription(description);
+	}
 
-    /**
-     * Sets the payment method of this payment promotion policy.
-     *
-     * @param paymentMethod the payment method of this payment promotion policy
-     */
-    @Override
-    public void setPaymentMethod(long paymentMethod)
-    {
-        model.setPaymentMethod(paymentMethod);
-    }
+	/**
+	 * Sets the payment method of this payment promotion policy.
+	 *
+	 * @param paymentMethod the payment method of this payment promotion policy
+	 */
+	@Override
+	public void setPaymentMethod(long paymentMethod) {
+		model.setPaymentMethod(paymentMethod);
+	}
 
+	/**
+	 * Sets the primary key of this payment promotion policy.
+	 *
+	 * @param primaryKey the primary key of this payment promotion policy
+	 */
+	@Override
+	public void setPrimaryKey(long primaryKey) {
+		model.setPrimaryKey(primaryKey);
+	}
 
-    /**
-     * Sets the primary key of this payment promotion policy.
-     *
-     * @param primaryKey the primary key of this payment promotion policy
-     */
-    @Override
-    public void setPrimaryKey(long primaryKey)
-    {
-        model.setPrimaryKey(primaryKey);
-    }
+	/**
+	 * Sets the promotion index of this payment promotion policy.
+	 *
+	 * @param promotionIndex the promotion index of this payment promotion policy
+	 */
+	@Override
+	public void setPromotionIndex(long promotionIndex) {
+		model.setPromotionIndex(promotionIndex);
+	}
 
+	/**
+	 * Sets the promotion type of this payment promotion policy.
+	 *
+	 * @param promotionType the promotion type of this payment promotion policy
+	 */
+	@Override
+	public void setPromotionType(int promotionType) {
+		model.setPromotionType(promotionType);
+	}
 
-    /**
-     * Sets the promotion index of this payment promotion policy.
-     *
-     * @param promotionIndex the promotion index of this payment promotion policy
-     */
-    @Override
-    public void setPromotionIndex(long promotionIndex)
-    {
-        model.setPromotionIndex(promotionIndex);
-    }
+	@Override
+	protected PaymentPromotionPolicyWrapper wrap(
+		PaymentPromotionPolicy paymentPromotionPolicy) {
 
+		return new PaymentPromotionPolicyWrapper(paymentPromotionPolicy);
+	}
 
-    /**
-     * Sets the promotion type of this payment promotion policy.
-     *
-     * @param promotionType the promotion type of this payment promotion policy
-     */
-    @Override
-    public void setPromotionType(int promotionType)
-    {
-        model.setPromotionType(promotionType);
-    }
-
-
-    @Override
-    protected PaymentPromotionPolicyWrapper wrap(PaymentPromotionPolicy paymentPromotionPolicy)
-    {
-        return new PaymentPromotionPolicyWrapper(paymentPromotionPolicy);
-    }
 }

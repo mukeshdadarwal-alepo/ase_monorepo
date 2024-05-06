@@ -1,18 +1,20 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
-
 
 /**
  * Provides a wrapper for {@link PaymentPromotionPolicyDetailService}.
@@ -22,41 +24,42 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @generated
  */
 public class PaymentPromotionPolicyDetailServiceWrapper
-        implements
-            PaymentPromotionPolicyDetailService,
-            ServiceWrapper<PaymentPromotionPolicyDetailService>
-{
+	implements PaymentPromotionPolicyDetailService,
+			   ServiceWrapper<PaymentPromotionPolicyDetailService> {
 
-    public PaymentPromotionPolicyDetailServiceWrapper(PaymentPromotionPolicyDetailService paymentPromotionPolicyDetailService)
-    {
-        _paymentPromotionPolicyDetailService = paymentPromotionPolicyDetailService;
-    }
+	public PaymentPromotionPolicyDetailServiceWrapper(
+		PaymentPromotionPolicyDetailService
+			paymentPromotionPolicyDetailService) {
 
+		_paymentPromotionPolicyDetailService =
+			paymentPromotionPolicyDetailService;
+	}
 
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    @Override
-    public String getOSGiServiceIdentifier()
-    {
-        return _paymentPromotionPolicyDetailService.getOSGiServiceIdentifier();
-    }
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	@Override
+	public String getOSGiServiceIdentifier() {
+		return _paymentPromotionPolicyDetailService.getOSGiServiceIdentifier();
+	}
 
+	@Override
+	public PaymentPromotionPolicyDetailService getWrappedService() {
+		return _paymentPromotionPolicyDetailService;
+	}
 
-    @Override
-    public PaymentPromotionPolicyDetailService getWrappedService()
-    {
-        return _paymentPromotionPolicyDetailService;
-    }
+	@Override
+	public void setWrappedService(
+		PaymentPromotionPolicyDetailService
+			paymentPromotionPolicyDetailService) {
 
+		_paymentPromotionPolicyDetailService =
+			paymentPromotionPolicyDetailService;
+	}
 
-    @Override
-    public void setWrappedService(PaymentPromotionPolicyDetailService paymentPromotionPolicyDetailService)
-    {
-        _paymentPromotionPolicyDetailService = paymentPromotionPolicyDetailService;
-    }
+	private PaymentPromotionPolicyDetailService
+		_paymentPromotionPolicyDetailService;
 
-    private PaymentPromotionPolicyDetailService _paymentPromotionPolicyDetailService;
 }

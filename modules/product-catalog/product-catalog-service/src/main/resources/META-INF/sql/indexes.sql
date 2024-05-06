@@ -27,6 +27,7 @@ create index IX_C6294E86 on creditTransferPolicy (AllowedPlanIndex[$COLUMN_LENGT
 create unique index IX_CB73E3A9 on discountpolicies (DiscountPolicyName[$COLUMN_LENGTH:75$]);
 create unique index IX_D4EBFD0 on discountpolicies (NoOfRentals);
 
+create index IX_9F9E2247 on feesType (FeeCategory);
 create index IX_26356AF3 on feesType (GLCode);
 create index IX_A552A6AC on feesType (Name[$COLUMN_LENGTH:75$]);
 
@@ -52,6 +53,7 @@ create index IX_2E06FE69 on rolloverpolicies (rolloverpolicyname[$COLUMN_LENGTH:
 
 create index IX_68B1079F on serviceOptionContractFees (ServiceOptionIndex, FeeTypeIndex, ContractIndex);
 
+create index IX_110526FC on serviceOptionsFees (ServiceOptionIndex, FeeCategory);
 create index IX_5323721E on serviceOptionsFees (ServiceOptionIndex, FeeTypeIndex);
 
 create index IX_623AEA05 on serviceoptions (ServiceIndex, ServiceOptionName[$COLUMN_LENGTH:75$]);

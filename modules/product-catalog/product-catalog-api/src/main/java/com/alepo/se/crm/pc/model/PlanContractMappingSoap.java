@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.model;
 
 import java.io.Serializable;
@@ -16,123 +19,113 @@ import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
- * This class is used by SOAP remote services, specifically
- * {@link com.alepo.se.crm.pc.service.http.PlanContractMappingServiceSoap}.
+ * This class is used by SOAP remote services, specifically {@link com.alepo.se.crm.pc.service.http.PlanContractMappingServiceSoap}.
  *
  * @author Brian Wing Shun Chan
  * @deprecated As of Athanasius (7.3.x), with no direct replacement
  * @generated
  */
 @Deprecated
-public class PlanContractMappingSoap implements Serializable
-{
+public class PlanContractMappingSoap implements Serializable {
 
-    public static PlanContractMappingSoap toSoapModel(PlanContractMapping model)
-    {
-        PlanContractMappingSoap soapModel = new PlanContractMappingSoap();
-        soapModel.setPlanContractMappingIndex(model.getPlanContractMappingIndex());
-        soapModel.setPlanIndex(model.getPlanIndex());
-        soapModel.setContractIndex(model.getContractIndex());
-        return soapModel;
-    }
+	public static PlanContractMappingSoap toSoapModel(
+		PlanContractMapping model) {
 
+		PlanContractMappingSoap soapModel = new PlanContractMappingSoap();
 
-    public static PlanContractMappingSoap[] toSoapModels(PlanContractMapping[] models)
-    {
-        PlanContractMappingSoap[] soapModels = new PlanContractMappingSoap[models.length];
-        for (int i = 0; i < models.length; i++)
-        {
-            soapModels[i] = toSoapModel(models[i]);
-        }
-        return soapModels;
-    }
+		soapModel.setPlanContractMappingIndex(
+			model.getPlanContractMappingIndex());
+		soapModel.setPlanIndex(model.getPlanIndex());
+		soapModel.setContractIndex(model.getContractIndex());
 
+		return soapModel;
+	}
 
-    public static PlanContractMappingSoap[][] toSoapModels(PlanContractMapping[][] models)
-    {
-        PlanContractMappingSoap[][] soapModels = null;
-        if (models.length > 0)
-        {
-            soapModels = new PlanContractMappingSoap[models.length][models[0].length];
-        }
-        else
-        {
-            soapModels = new PlanContractMappingSoap[0][0];
-        }
-        for (int i = 0; i < models.length; i++)
-        {
-            soapModels[i] = toSoapModels(models[i]);
-        }
-        return soapModels;
-    }
+	public static PlanContractMappingSoap[] toSoapModels(
+		PlanContractMapping[] models) {
 
+		PlanContractMappingSoap[] soapModels =
+			new PlanContractMappingSoap[models.length];
 
-    public static PlanContractMappingSoap[] toSoapModels(List<PlanContractMapping> models)
-    {
-        List<PlanContractMappingSoap> soapModels = new ArrayList<PlanContractMappingSoap>(models.size());
-        for (PlanContractMapping model : models)
-        {
-            soapModels.add(toSoapModel(model));
-        }
-        return soapModels.toArray(new PlanContractMappingSoap[soapModels.size()]);
-    }
+		for (int i = 0; i < models.length; i++) {
+			soapModels[i] = toSoapModel(models[i]);
+		}
 
+		return soapModels;
+	}
 
-    public PlanContractMappingSoap()
-    {
-    }
+	public static PlanContractMappingSoap[][] toSoapModels(
+		PlanContractMapping[][] models) {
 
+		PlanContractMappingSoap[][] soapModels = null;
 
-    public long getPrimaryKey()
-    {
-        return _planContractMappingIndex;
-    }
+		if (models.length > 0) {
+			soapModels =
+				new PlanContractMappingSoap[models.length][models[0].length];
+		}
+		else {
+			soapModels = new PlanContractMappingSoap[0][0];
+		}
 
+		for (int i = 0; i < models.length; i++) {
+			soapModels[i] = toSoapModels(models[i]);
+		}
 
-    public void setPrimaryKey(long pk)
-    {
-        setPlanContractMappingIndex(pk);
-    }
+		return soapModels;
+	}
 
+	public static PlanContractMappingSoap[] toSoapModels(
+		List<PlanContractMapping> models) {
 
-    public long getPlanContractMappingIndex()
-    {
-        return _planContractMappingIndex;
-    }
+		List<PlanContractMappingSoap> soapModels =
+			new ArrayList<PlanContractMappingSoap>(models.size());
 
+		for (PlanContractMapping model : models) {
+			soapModels.add(toSoapModel(model));
+		}
 
-    public void setPlanContractMappingIndex(long planContractMappingIndex)
-    {
-        _planContractMappingIndex = planContractMappingIndex;
-    }
+		return soapModels.toArray(
+			new PlanContractMappingSoap[soapModels.size()]);
+	}
 
+	public PlanContractMappingSoap() {
+	}
 
-    public long getPlanIndex()
-    {
-        return _planIndex;
-    }
+	public long getPrimaryKey() {
+		return _planContractMappingIndex;
+	}
 
+	public void setPrimaryKey(long pk) {
+		setPlanContractMappingIndex(pk);
+	}
 
-    public void setPlanIndex(long planIndex)
-    {
-        _planIndex = planIndex;
-    }
+	public long getPlanContractMappingIndex() {
+		return _planContractMappingIndex;
+	}
 
+	public void setPlanContractMappingIndex(long planContractMappingIndex) {
+		_planContractMappingIndex = planContractMappingIndex;
+	}
 
-    public long getContractIndex()
-    {
-        return _contractIndex;
-    }
+	public long getPlanIndex() {
+		return _planIndex;
+	}
 
+	public void setPlanIndex(long planIndex) {
+		_planIndex = planIndex;
+	}
 
-    public void setContractIndex(long contractIndex)
-    {
-        _contractIndex = contractIndex;
-    }
+	public long getContractIndex() {
+		return _contractIndex;
+	}
 
-    private long _planContractMappingIndex;
-    private long _planIndex;
-    private long _contractIndex;
+	public void setContractIndex(long contractIndex) {
+		_contractIndex = contractIndex;
+	}
+
+	private long _planContractMappingIndex;
+	private long _planIndex;
+	private long _contractIndex;
+
 }

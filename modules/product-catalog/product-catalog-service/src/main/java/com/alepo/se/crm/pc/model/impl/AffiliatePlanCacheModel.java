@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.crm.pc.model.AffiliatePlan;
@@ -22,88 +25,88 @@ import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
-
 /**
  * The cache model class for representing AffiliatePlan in entity cache.
  *
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class AffiliatePlanCacheModel implements CacheModel<AffiliatePlan>, Externalizable
-{
+public class AffiliatePlanCacheModel
+	implements CacheModel<AffiliatePlan>, Externalizable {
 
-    @Override
-    public boolean equals(Object object)
-    {
-        if (this == object)
-        {
-            return true;
-        }
-        if (!(object instanceof AffiliatePlanCacheModel))
-        {
-            return false;
-        }
-        AffiliatePlanCacheModel affiliatePlanCacheModel = (AffiliatePlanCacheModel) object;
-        if (affiliatePlanIndex == affiliatePlanCacheModel.affiliatePlanIndex)
-        {
-            return true;
-        }
-        return false;
-    }
+	@Override
+	public boolean equals(Object object) {
+		if (this == object) {
+			return true;
+		}
 
+		if (!(object instanceof AffiliatePlanCacheModel)) {
+			return false;
+		}
 
-    @Override
-    public int hashCode()
-    {
-        return HashUtil.hash(0, affiliatePlanIndex);
-    }
+		AffiliatePlanCacheModel affiliatePlanCacheModel =
+			(AffiliatePlanCacheModel)object;
 
+		if (affiliatePlanIndex == affiliatePlanCacheModel.affiliatePlanIndex) {
+			return true;
+		}
 
-    @Override
-    public String toString()
-    {
-        StringBundler sb = new StringBundler(7);
-        sb.append("{affiliatePlanIndex=");
-        sb.append(affiliatePlanIndex);
-        sb.append(", affiliateIndex=");
-        sb.append(affiliateIndex);
-        sb.append(", planIndex=");
-        sb.append(planIndex);
-        sb.append("}");
-        return sb.toString();
-    }
+		return false;
+	}
 
+	@Override
+	public int hashCode() {
+		return HashUtil.hash(0, affiliatePlanIndex);
+	}
 
-    @Override
-    public AffiliatePlan toEntityModel()
-    {
-        AffiliatePlanImpl affiliatePlanImpl = new AffiliatePlanImpl();
-        affiliatePlanImpl.setAffiliatePlanIndex(affiliatePlanIndex);
-        affiliatePlanImpl.setAffiliateIndex(affiliateIndex);
-        affiliatePlanImpl.setPlanIndex(planIndex);
-        affiliatePlanImpl.resetOriginalValues();
-        return affiliatePlanImpl;
-    }
+	@Override
+	public String toString() {
+		StringBundler sb = new StringBundler(7);
 
+		sb.append("{affiliatePlanIndex=");
+		sb.append(affiliatePlanIndex);
+		sb.append(", affiliateIndex=");
+		sb.append(affiliateIndex);
+		sb.append(", planIndex=");
+		sb.append(planIndex);
+		sb.append("}");
 
-    @Override
-    public void readExternal(ObjectInput objectInput) throws IOException
-    {
-        affiliatePlanIndex = objectInput.readLong();
-        affiliateIndex = objectInput.readLong();
-        planIndex = objectInput.readLong();
-    }
+		return sb.toString();
+	}
 
+	@Override
+	public AffiliatePlan toEntityModel() {
+		AffiliatePlanImpl affiliatePlanImpl = new AffiliatePlanImpl();
 
-    @Override
-    public void writeExternal(ObjectOutput objectOutput) throws IOException
-    {
-        objectOutput.writeLong(affiliatePlanIndex);
-        objectOutput.writeLong(affiliateIndex);
-        objectOutput.writeLong(planIndex);
-    }
+		affiliatePlanImpl.setAffiliatePlanIndex(affiliatePlanIndex);
+		affiliatePlanImpl.setAffiliateIndex(affiliateIndex);
+		affiliatePlanImpl.setPlanIndex(planIndex);
 
-    public long affiliatePlanIndex;
-    public long affiliateIndex;
-    public long planIndex;
+		affiliatePlanImpl.resetOriginalValues();
+
+		return affiliatePlanImpl;
+	}
+
+	@Override
+	public void readExternal(ObjectInput objectInput) throws IOException {
+		affiliatePlanIndex = objectInput.readLong();
+
+		affiliateIndex = objectInput.readLong();
+
+		planIndex = objectInput.readLong();
+	}
+
+	@Override
+	public void writeExternal(ObjectOutput objectOutput) throws IOException {
+		objectOutput.writeLong(affiliatePlanIndex);
+
+		objectOutput.writeLong(affiliateIndex);
+
+		objectOutput.writeLong(planIndex);
+	}
+
+	public long affiliatePlanIndex;
+	public long affiliateIndex;
+	public long planIndex;
+
 }

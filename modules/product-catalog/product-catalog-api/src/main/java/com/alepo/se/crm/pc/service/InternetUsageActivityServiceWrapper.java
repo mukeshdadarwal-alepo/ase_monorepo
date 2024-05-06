@@ -1,18 +1,20 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
-
 
 /**
  * Provides a wrapper for {@link InternetUsageActivityService}.
@@ -21,39 +23,38 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see InternetUsageActivityService
  * @generated
  */
-public class InternetUsageActivityServiceWrapper implements InternetUsageActivityService, ServiceWrapper<InternetUsageActivityService>
-{
+public class InternetUsageActivityServiceWrapper
+	implements InternetUsageActivityService,
+			   ServiceWrapper<InternetUsageActivityService> {
 
-    public InternetUsageActivityServiceWrapper(InternetUsageActivityService internetUsageActivityService)
-    {
-        _internetUsageActivityService = internetUsageActivityService;
-    }
+	public InternetUsageActivityServiceWrapper(
+		InternetUsageActivityService internetUsageActivityService) {
 
+		_internetUsageActivityService = internetUsageActivityService;
+	}
 
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    @Override
-    public String getOSGiServiceIdentifier()
-    {
-        return _internetUsageActivityService.getOSGiServiceIdentifier();
-    }
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	@Override
+	public String getOSGiServiceIdentifier() {
+		return _internetUsageActivityService.getOSGiServiceIdentifier();
+	}
 
+	@Override
+	public InternetUsageActivityService getWrappedService() {
+		return _internetUsageActivityService;
+	}
 
-    @Override
-    public InternetUsageActivityService getWrappedService()
-    {
-        return _internetUsageActivityService;
-    }
+	@Override
+	public void setWrappedService(
+		InternetUsageActivityService internetUsageActivityService) {
 
+		_internetUsageActivityService = internetUsageActivityService;
+	}
 
-    @Override
-    public void setWrappedService(InternetUsageActivityService internetUsageActivityService)
-    {
-        _internetUsageActivityService = internetUsageActivityService;
-    }
+	private InternetUsageActivityService _internetUsageActivityService;
 
-    private InternetUsageActivityService _internetUsageActivityService;
 }

@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.service.persistence;
 
 import com.alepo.se.crm.pc.model.Plan;
@@ -27,13 +30,8 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
-
 /**
- * The persistence utility for the plan service. This utility wraps
- * <code>com.alepo.se.crm.pc.service.persistence.impl.PlanPersistenceImpl</code> and
- * provides direct access to the database for CRUD operations. This utility should only be
- * used by the service layer, as it must operate within a transaction. Never access this
- * utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the plan service. This utility wraps <code>com.alepo.se.crm.pc.service.persistence.impl.PlanPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -43,564 +41,476 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see PlanPersistence
  * @generated
  */
-public class PlanUtil
-{
-
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never modify this class directly. Modify <code>service.xml</code> and rerun
-     * ServiceBuilder to regenerate this class.
-     */
-    /**
-     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-     */
-    public static void clearCache()
-    {
-        getPersistence().clearCache();
-    }
-
-
-    /**
-     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-     */
-    public static void clearCache(Plan plan)
-    {
-        getPersistence().clearCache(plan);
-    }
-
-
-    /**
-     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-     */
-    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
-    {
-        return getPersistence().countWithDynamicQuery(dynamicQuery);
-    }
-
-
-    /**
-     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-     */
-    public static Map<Serializable, Plan> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
-    {
-        return getPersistence().fetchByPrimaryKeys(primaryKeys);
-    }
-
-
-    /**
-     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-     */
-    public static List<Plan> findWithDynamicQuery(DynamicQuery dynamicQuery)
-    {
-        return getPersistence().findWithDynamicQuery(dynamicQuery);
-    }
-
-
-    /**
-     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
-     *      int, int)
-     */
-    public static List<Plan> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
-    {
-        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-    }
-
-
-    /**
-     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
-     *      int, int, OrderByComparator)
-     */
-    public static List<Plan> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<Plan> orderByComparator)
-    {
-        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
-    }
-
-
-    /**
-     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-     */
-    public static Plan update(Plan plan)
-    {
-        return getPersistence().update(plan);
-    }
-
-
-    /**
-     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
-     *      ServiceContext)
-     */
-    public static Plan update(Plan plan, ServiceContext serviceContext)
-    {
-        return getPersistence().update(plan, serviceContext);
-    }
-
-
-    /**
-     * Returns the plan where planName = &#63; or throws a
-     * <code>NoSuchPlanException</code> if it could not be found.
-     *
-     * @param planName the plan name
-     * @return the matching plan
-     * @throws NoSuchPlanException if a matching plan could not be found
-     */
-    public static Plan findByplanName(String planName) throws com.alepo.se.crm.pc.exception.NoSuchPlanException
-    {
-        return getPersistence().findByplanName(planName);
-    }
-
-
-    /**
-     * Returns the plan where planName = &#63; or returns <code>null</code> if it could
-     * not be found. Uses the finder cache.
-     *
-     * @param planName the plan name
-     * @return the matching plan, or <code>null</code> if a matching plan could not be
-     *         found
-     */
-    public static Plan fetchByplanName(String planName)
-    {
-        return getPersistence().fetchByplanName(planName);
-    }
-
-
-    /**
-     * Returns the plan where planName = &#63; or returns <code>null</code> if it could
-     * not be found, optionally using the finder cache.
-     *
-     * @param planName the plan name
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching plan, or <code>null</code> if a matching plan could not be
-     *         found
-     */
-    public static Plan fetchByplanName(String planName, boolean useFinderCache)
-    {
-        return getPersistence().fetchByplanName(planName, useFinderCache);
-    }
-
-
-    /**
-     * Removes the plan where planName = &#63; from the database.
-     *
-     * @param planName the plan name
-     * @return the plan that was removed
-     */
-    public static Plan removeByplanName(String planName) throws com.alepo.se.crm.pc.exception.NoSuchPlanException
-    {
-        return getPersistence().removeByplanName(planName);
-    }
-
-
-    /**
-     * Returns the number of plans where planName = &#63;.
-     *
-     * @param planName the plan name
-     * @return the number of matching plans
-     */
-    public static int countByplanName(String planName)
-    {
-        return getPersistence().countByplanName(planName);
-    }
-
-
-    /**
-     * Returns all the plans where billingPolicyIndex = &#63;.
-     *
-     * @param billingPolicyIndex the billing policy index
-     * @return the matching plans
-     */
-    public static List<Plan> findByBillingIndex(long billingPolicyIndex)
-    {
-        return getPersistence().findByBillingIndex(billingPolicyIndex);
-    }
-
-
-    /**
-     * Returns a range of all the plans where billingPolicyIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
-     * </p>
-     *
-     * @param billingPolicyIndex the billing policy index
-     * @param start the lower bound of the range of plans
-     * @param end the upper bound of the range of plans (not inclusive)
-     * @return the range of matching plans
-     */
-    public static List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end)
-    {
-        return getPersistence().findByBillingIndex(billingPolicyIndex, start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
-     * </p>
-     *
-     * @param billingPolicyIndex the billing policy index
-     * @param start the lower bound of the range of plans
-     * @param end the upper bound of the range of plans (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching plans
-     */
-    public static List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end, OrderByComparator<Plan> orderByComparator)
-    {
-        return getPersistence().findByBillingIndex(billingPolicyIndex, start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
-     * </p>
-     *
-     * @param billingPolicyIndex the billing policy index
-     * @param start the lower bound of the range of plans
-     * @param end the upper bound of the range of plans (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching plans
-     */
-    public static List<Plan> findByBillingIndex(long billingPolicyIndex, int start, int end, OrderByComparator<Plan> orderByComparator,
-            boolean useFinderCache)
-    {
-        return getPersistence().findByBillingIndex(billingPolicyIndex, start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
-     *
-     * @param billingPolicyIndex the billing policy index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching plan
-     * @throws NoSuchPlanException if a matching plan could not be found
-     */
-    public static Plan findByBillingIndex_First(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchPlanException
-    {
-        return getPersistence().findByBillingIndex_First(billingPolicyIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
-     *
-     * @param billingPolicyIndex the billing policy index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching plan, or <code>null</code> if a matching plan could not
-     *         be found
-     */
-    public static Plan fetchByBillingIndex_First(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
-    {
-        return getPersistence().fetchByBillingIndex_First(billingPolicyIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
-     *
-     * @param billingPolicyIndex the billing policy index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching plan
-     * @throws NoSuchPlanException if a matching plan could not be found
-     */
-    public static Plan findByBillingIndex_Last(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchPlanException
-    {
-        return getPersistence().findByBillingIndex_Last(billingPolicyIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
-     *
-     * @param billingPolicyIndex the billing policy index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching plan, or <code>null</code> if a matching plan could not
-     *         be found
-     */
-    public static Plan fetchByBillingIndex_Last(long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
-    {
-        return getPersistence().fetchByBillingIndex_Last(billingPolicyIndex, orderByComparator);
-    }
-
-
-    /**
-     * Returns the plans before and after the current plan in the ordered set where
-     * billingPolicyIndex = &#63;.
-     *
-     * @param planIndex the primary key of the current plan
-     * @param billingPolicyIndex the billing policy index
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next plan
-     * @throws NoSuchPlanException if a plan with the primary key could not be found
-     */
-    public static Plan[] findByBillingIndex_PrevAndNext(long planIndex, long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
-            throws com.alepo.se.crm.pc.exception.NoSuchPlanException
-    {
-        return getPersistence().findByBillingIndex_PrevAndNext(planIndex, billingPolicyIndex, orderByComparator);
-    }
-
-
-    /**
-     * Removes all the plans where billingPolicyIndex = &#63; from the database.
-     *
-     * @param billingPolicyIndex the billing policy index
-     */
-    public static void removeByBillingIndex(long billingPolicyIndex)
-    {
-        getPersistence().removeByBillingIndex(billingPolicyIndex);
-    }
-
-
-    /**
-     * Returns the number of plans where billingPolicyIndex = &#63;.
-     *
-     * @param billingPolicyIndex the billing policy index
-     * @return the number of matching plans
-     */
-    public static int countByBillingIndex(long billingPolicyIndex)
-    {
-        return getPersistence().countByBillingIndex(billingPolicyIndex);
-    }
-
-
-    /**
-     * Caches the plan in the entity cache if it is enabled.
-     *
-     * @param plan the plan
-     */
-    public static void cacheResult(Plan plan)
-    {
-        getPersistence().cacheResult(plan);
-    }
-
-
-    /**
-     * Caches the plans in the entity cache if it is enabled.
-     *
-     * @param plans the plans
-     */
-    public static void cacheResult(List<Plan> plans)
-    {
-        getPersistence().cacheResult(plans);
-    }
-
-
-    /**
-     * Creates a new plan with the primary key. Does not add the plan to the database.
-     *
-     * @param planIndex the primary key for the new plan
-     * @return the new plan
-     */
-    public static Plan create(long planIndex)
-    {
-        return getPersistence().create(planIndex);
-    }
-
-
-    /**
-     * Removes the plan with the primary key from the database. Also notifies the
-     * appropriate model listeners.
-     *
-     * @param planIndex the primary key of the plan
-     * @return the plan that was removed
-     * @throws NoSuchPlanException if a plan with the primary key could not be found
-     */
-    public static Plan remove(long planIndex) throws com.alepo.se.crm.pc.exception.NoSuchPlanException
-    {
-        return getPersistence().remove(planIndex);
-    }
-
-
-    public static Plan updateImpl(Plan plan)
-    {
-        return getPersistence().updateImpl(plan);
-    }
-
-
-    /**
-     * Returns the plan with the primary key or throws a <code>NoSuchPlanException</code>
-     * if it could not be found.
-     *
-     * @param planIndex the primary key of the plan
-     * @return the plan
-     * @throws NoSuchPlanException if a plan with the primary key could not be found
-     */
-    public static Plan findByPrimaryKey(long planIndex) throws com.alepo.se.crm.pc.exception.NoSuchPlanException
-    {
-        return getPersistence().findByPrimaryKey(planIndex);
-    }
-
-
-    /**
-     * Returns the plan with the primary key or returns <code>null</code> if it could not
-     * be found.
-     *
-     * @param planIndex the primary key of the plan
-     * @return the plan, or <code>null</code> if a plan with the primary key could not be
-     *         found
-     */
-    public static Plan fetchByPrimaryKey(long planIndex)
-    {
-        return getPersistence().fetchByPrimaryKey(planIndex);
-    }
-
-
-    /**
-     * Returns all the plans.
-     *
-     * @return the plans
-     */
-    public static List<Plan> findAll()
-    {
-        return getPersistence().findAll();
-    }
-
-
-    /**
-     * Returns a range of all the plans.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of plans
-     * @param end the upper bound of the range of plans (not inclusive)
-     * @return the range of plans
-     */
-    public static List<Plan> findAll(int start, int end)
-    {
-        return getPersistence().findAll(start, end);
-    }
-
-
-    /**
-     * Returns an ordered range of all the plans.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of plans
-     * @param end the upper bound of the range of plans (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of plans
-     */
-    public static List<Plan> findAll(int start, int end, OrderByComparator<Plan> orderByComparator)
-    {
-        return getPersistence().findAll(start, end, orderByComparator);
-    }
-
-
-    /**
-     * Returns an ordered range of all the plans.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>PlanModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of plans
-     * @param end the upper bound of the range of plans (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of plans
-     */
-    public static List<Plan> findAll(int start, int end, OrderByComparator<Plan> orderByComparator, boolean useFinderCache)
-    {
-        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
-    }
-
-
-    /**
-     * Removes all the plans from the database.
-     */
-    public static void removeAll()
-    {
-        getPersistence().removeAll();
-    }
-
-
-    /**
-     * Returns the number of plans.
-     *
-     * @return the number of plans
-     */
-    public static int countAll()
-    {
-        return getPersistence().countAll();
-    }
-
-
-    public static PlanPersistence getPersistence()
-    {
-        return _serviceTracker.getService();
-    }
-
-    private static ServiceTracker<PlanPersistence, PlanPersistence> _serviceTracker;
-    static
-    {
-        Bundle bundle = FrameworkUtil.getBundle(PlanPersistence.class);
-        ServiceTracker<PlanPersistence, PlanPersistence> serviceTracker = new ServiceTracker<PlanPersistence, PlanPersistence>(
-                bundle.getBundleContext(), PlanPersistence.class, null);
-        serviceTracker.open();
-        _serviceTracker = serviceTracker;
-    }
+public class PlanUtil {
+
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+	 */
+
+	/**
+	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+	 */
+	public static void clearCache() {
+		getPersistence().clearCache();
+	}
+
+	/**
+	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+	 */
+	public static void clearCache(Plan plan) {
+		getPersistence().clearCache(plan);
+	}
+
+	/**
+	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+	 */
+	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
+		return getPersistence().countWithDynamicQuery(dynamicQuery);
+	}
+
+	/**
+	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+	 */
+	public static Map<Serializable, Plan> fetchByPrimaryKeys(
+		Set<Serializable> primaryKeys) {
+
+		return getPersistence().fetchByPrimaryKeys(primaryKeys);
+	}
+
+	/**
+	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+	 */
+	public static List<Plan> findWithDynamicQuery(DynamicQuery dynamicQuery) {
+		return getPersistence().findWithDynamicQuery(dynamicQuery);
+	}
+
+	/**
+	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
+	 */
+	public static List<Plan> findWithDynamicQuery(
+		DynamicQuery dynamicQuery, int start, int end) {
+
+		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+	}
+
+	/**
+	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
+	 */
+	public static List<Plan> findWithDynamicQuery(
+		DynamicQuery dynamicQuery, int start, int end,
+		OrderByComparator<Plan> orderByComparator) {
+
+		return getPersistence().findWithDynamicQuery(
+			dynamicQuery, start, end, orderByComparator);
+	}
+
+	/**
+	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+	 */
+	public static Plan update(Plan plan) {
+		return getPersistence().update(plan);
+	}
+
+	/**
+	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
+	 */
+	public static Plan update(Plan plan, ServiceContext serviceContext) {
+		return getPersistence().update(plan, serviceContext);
+	}
+
+	/**
+	 * Returns the plan where planName = &#63; or throws a <code>NoSuchPlanException</code> if it could not be found.
+	 *
+	 * @param planName the plan name
+	 * @return the matching plan
+	 * @throws NoSuchPlanException if a matching plan could not be found
+	 */
+	public static Plan findByplanName(String planName)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException {
+
+		return getPersistence().findByplanName(planName);
+	}
+
+	/**
+	 * Returns the plan where planName = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param planName the plan name
+	 * @return the matching plan, or <code>null</code> if a matching plan could not be found
+	 */
+	public static Plan fetchByplanName(String planName) {
+		return getPersistence().fetchByplanName(planName);
+	}
+
+	/**
+	 * Returns the plan where planName = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param planName the plan name
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching plan, or <code>null</code> if a matching plan could not be found
+	 */
+	public static Plan fetchByplanName(
+		String planName, boolean useFinderCache) {
+
+		return getPersistence().fetchByplanName(planName, useFinderCache);
+	}
+
+	/**
+	 * Removes the plan where planName = &#63; from the database.
+	 *
+	 * @param planName the plan name
+	 * @return the plan that was removed
+	 */
+	public static Plan removeByplanName(String planName)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException {
+
+		return getPersistence().removeByplanName(planName);
+	}
+
+	/**
+	 * Returns the number of plans where planName = &#63;.
+	 *
+	 * @param planName the plan name
+	 * @return the number of matching plans
+	 */
+	public static int countByplanName(String planName) {
+		return getPersistence().countByplanName(planName);
+	}
+
+	/**
+	 * Returns all the plans where billingPolicyIndex = &#63;.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @return the matching plans
+	 */
+	public static List<Plan> findByBillingIndex(long billingPolicyIndex) {
+		return getPersistence().findByBillingIndex(billingPolicyIndex);
+	}
+
+	/**
+	 * Returns a range of all the plans where billingPolicyIndex = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PlanModelImpl</code>.
+	 * </p>
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @param start the lower bound of the range of plans
+	 * @param end the upper bound of the range of plans (not inclusive)
+	 * @return the range of matching plans
+	 */
+	public static List<Plan> findByBillingIndex(
+		long billingPolicyIndex, int start, int end) {
+
+		return getPersistence().findByBillingIndex(
+			billingPolicyIndex, start, end);
+	}
+
+	/**
+	 * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PlanModelImpl</code>.
+	 * </p>
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @param start the lower bound of the range of plans
+	 * @param end the upper bound of the range of plans (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching plans
+	 */
+	public static List<Plan> findByBillingIndex(
+		long billingPolicyIndex, int start, int end,
+		OrderByComparator<Plan> orderByComparator) {
+
+		return getPersistence().findByBillingIndex(
+			billingPolicyIndex, start, end, orderByComparator);
+	}
+
+	/**
+	 * Returns an ordered range of all the plans where billingPolicyIndex = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PlanModelImpl</code>.
+	 * </p>
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @param start the lower bound of the range of plans
+	 * @param end the upper bound of the range of plans (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching plans
+	 */
+	public static List<Plan> findByBillingIndex(
+		long billingPolicyIndex, int start, int end,
+		OrderByComparator<Plan> orderByComparator, boolean useFinderCache) {
+
+		return getPersistence().findByBillingIndex(
+			billingPolicyIndex, start, end, orderByComparator, useFinderCache);
+	}
+
+	/**
+	 * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching plan
+	 * @throws NoSuchPlanException if a matching plan could not be found
+	 */
+	public static Plan findByBillingIndex_First(
+			long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException {
+
+		return getPersistence().findByBillingIndex_First(
+			billingPolicyIndex, orderByComparator);
+	}
+
+	/**
+	 * Returns the first plan in the ordered set where billingPolicyIndex = &#63;.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching plan, or <code>null</code> if a matching plan could not be found
+	 */
+	public static Plan fetchByBillingIndex_First(
+		long billingPolicyIndex, OrderByComparator<Plan> orderByComparator) {
+
+		return getPersistence().fetchByBillingIndex_First(
+			billingPolicyIndex, orderByComparator);
+	}
+
+	/**
+	 * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching plan
+	 * @throws NoSuchPlanException if a matching plan could not be found
+	 */
+	public static Plan findByBillingIndex_Last(
+			long billingPolicyIndex, OrderByComparator<Plan> orderByComparator)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException {
+
+		return getPersistence().findByBillingIndex_Last(
+			billingPolicyIndex, orderByComparator);
+	}
+
+	/**
+	 * Returns the last plan in the ordered set where billingPolicyIndex = &#63;.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching plan, or <code>null</code> if a matching plan could not be found
+	 */
+	public static Plan fetchByBillingIndex_Last(
+		long billingPolicyIndex, OrderByComparator<Plan> orderByComparator) {
+
+		return getPersistence().fetchByBillingIndex_Last(
+			billingPolicyIndex, orderByComparator);
+	}
+
+	/**
+	 * Returns the plans before and after the current plan in the ordered set where billingPolicyIndex = &#63;.
+	 *
+	 * @param planIndex the primary key of the current plan
+	 * @param billingPolicyIndex the billing policy index
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next plan
+	 * @throws NoSuchPlanException if a plan with the primary key could not be found
+	 */
+	public static Plan[] findByBillingIndex_PrevAndNext(
+			long planIndex, long billingPolicyIndex,
+			OrderByComparator<Plan> orderByComparator)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException {
+
+		return getPersistence().findByBillingIndex_PrevAndNext(
+			planIndex, billingPolicyIndex, orderByComparator);
+	}
+
+	/**
+	 * Removes all the plans where billingPolicyIndex = &#63; from the database.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 */
+	public static void removeByBillingIndex(long billingPolicyIndex) {
+		getPersistence().removeByBillingIndex(billingPolicyIndex);
+	}
+
+	/**
+	 * Returns the number of plans where billingPolicyIndex = &#63;.
+	 *
+	 * @param billingPolicyIndex the billing policy index
+	 * @return the number of matching plans
+	 */
+	public static int countByBillingIndex(long billingPolicyIndex) {
+		return getPersistence().countByBillingIndex(billingPolicyIndex);
+	}
+
+	/**
+	 * Caches the plan in the entity cache if it is enabled.
+	 *
+	 * @param plan the plan
+	 */
+	public static void cacheResult(Plan plan) {
+		getPersistence().cacheResult(plan);
+	}
+
+	/**
+	 * Caches the plans in the entity cache if it is enabled.
+	 *
+	 * @param plans the plans
+	 */
+	public static void cacheResult(List<Plan> plans) {
+		getPersistence().cacheResult(plans);
+	}
+
+	/**
+	 * Creates a new plan with the primary key. Does not add the plan to the database.
+	 *
+	 * @param planIndex the primary key for the new plan
+	 * @return the new plan
+	 */
+	public static Plan create(long planIndex) {
+		return getPersistence().create(planIndex);
+	}
+
+	/**
+	 * Removes the plan with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param planIndex the primary key of the plan
+	 * @return the plan that was removed
+	 * @throws NoSuchPlanException if a plan with the primary key could not be found
+	 */
+	public static Plan remove(long planIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException {
+
+		return getPersistence().remove(planIndex);
+	}
+
+	public static Plan updateImpl(Plan plan) {
+		return getPersistence().updateImpl(plan);
+	}
+
+	/**
+	 * Returns the plan with the primary key or throws a <code>NoSuchPlanException</code> if it could not be found.
+	 *
+	 * @param planIndex the primary key of the plan
+	 * @return the plan
+	 * @throws NoSuchPlanException if a plan with the primary key could not be found
+	 */
+	public static Plan findByPrimaryKey(long planIndex)
+		throws com.alepo.se.crm.pc.exception.NoSuchPlanException {
+
+		return getPersistence().findByPrimaryKey(planIndex);
+	}
+
+	/**
+	 * Returns the plan with the primary key or returns <code>null</code> if it could not be found.
+	 *
+	 * @param planIndex the primary key of the plan
+	 * @return the plan, or <code>null</code> if a plan with the primary key could not be found
+	 */
+	public static Plan fetchByPrimaryKey(long planIndex) {
+		return getPersistence().fetchByPrimaryKey(planIndex);
+	}
+
+	/**
+	 * Returns all the plans.
+	 *
+	 * @return the plans
+	 */
+	public static List<Plan> findAll() {
+		return getPersistence().findAll();
+	}
+
+	/**
+	 * Returns a range of all the plans.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PlanModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of plans
+	 * @param end the upper bound of the range of plans (not inclusive)
+	 * @return the range of plans
+	 */
+	public static List<Plan> findAll(int start, int end) {
+		return getPersistence().findAll(start, end);
+	}
+
+	/**
+	 * Returns an ordered range of all the plans.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PlanModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of plans
+	 * @param end the upper bound of the range of plans (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of plans
+	 */
+	public static List<Plan> findAll(
+		int start, int end, OrderByComparator<Plan> orderByComparator) {
+
+		return getPersistence().findAll(start, end, orderByComparator);
+	}
+
+	/**
+	 * Returns an ordered range of all the plans.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PlanModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of plans
+	 * @param end the upper bound of the range of plans (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of plans
+	 */
+	public static List<Plan> findAll(
+		int start, int end, OrderByComparator<Plan> orderByComparator,
+		boolean useFinderCache) {
+
+		return getPersistence().findAll(
+			start, end, orderByComparator, useFinderCache);
+	}
+
+	/**
+	 * Removes all the plans from the database.
+	 */
+	public static void removeAll() {
+		getPersistence().removeAll();
+	}
+
+	/**
+	 * Returns the number of plans.
+	 *
+	 * @return the number of plans
+	 */
+	public static int countAll() {
+		return getPersistence().countAll();
+	}
+
+	public static PlanPersistence getPersistence() {
+		return _serviceTracker.getService();
+	}
+
+	private static ServiceTracker<PlanPersistence, PlanPersistence>
+		_serviceTracker;
+
+	static {
+		Bundle bundle = FrameworkUtil.getBundle(PlanPersistence.class);
+
+		ServiceTracker<PlanPersistence, PlanPersistence> serviceTracker =
+			new ServiceTracker<PlanPersistence, PlanPersistence>(
+				bundle.getBundleContext(), PlanPersistence.class, null);
+
+		serviceTracker.open();
+
+		_serviceTracker = serviceTracker;
+	}
+
 }

@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.service.persistence.impl;
 
 import com.alepo.se.crm.pc.exception.NoSuchServicesException;
@@ -62,7 +65,6 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
-
 /**
  * The persistence implementation for the services service.
  *
@@ -74,1703 +76,1843 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {ServicesPersistence.class, BasePersistence.class})
-public class ServicesPersistenceImpl extends BasePersistenceImpl<Services> implements ServicesPersistence
-{
-
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never modify or reference this class directly. Always use <code>ServicesUtil</code>
-     * to access the services persistence. Modify <code>service.xml</code> and rerun
-     * ServiceBuilder to regenerate this class.
-     */
-    public static final String FINDER_CLASS_NAME_ENTITY = ServicesImpl.class.getName();
-    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
-    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
-    private FinderPath _finderPathWithPaginationFindAll;
-    private FinderPath _finderPathWithoutPaginationFindAll;
-    private FinderPath _finderPathCountAll;
-    private FinderPath _finderPathFetchByServiceName;
-    private FinderPath _finderPathCountByServiceName;
-
-
-    /**
-     * Returns the services where serviceName = &#63; or throws a
-     * <code>NoSuchServicesException</code> if it could not be found.
-     *
-     * @param serviceName the service name
-     * @return the matching services
-     * @throws NoSuchServicesException if a matching services could not be found
-     */
-    @Override
-    public Services findByServiceName(String serviceName) throws NoSuchServicesException
-    {
-        Services services = fetchByServiceName(serviceName);
-        if (services == null)
-        {
-            StringBundler sb = new StringBundler(4);
-            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-            sb.append("serviceName=");
-            sb.append(serviceName);
-            sb.append("}");
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(sb.toString());
-            }
-            throw new NoSuchServicesException(sb.toString());
-        }
-        return services;
-    }
-
-
-    /**
-     * Returns the services where serviceName = &#63; or returns <code>null</code> if it
-     * could not be found. Uses the finder cache.
-     *
-     * @param serviceName the service name
-     * @return the matching services, or <code>null</code> if a matching services could
-     *         not be found
-     */
-    @Override
-    public Services fetchByServiceName(String serviceName)
-    {
-        return fetchByServiceName(serviceName, true);
-    }
-
-
-    /**
-     * Returns the services where serviceName = &#63; or returns <code>null</code> if it
-     * could not be found, optionally using the finder cache.
-     *
-     * @param serviceName the service name
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching services, or <code>null</code> if a matching services could
-     *         not be found
-     */
-    @Override
-    public Services fetchByServiceName(String serviceName, boolean useFinderCache)
-    {
-        serviceName = Objects.toString(serviceName, "");
-        Object[] finderArgs = null;
-        if (useFinderCache)
-        {
-            finderArgs = new Object[]{serviceName};
-        }
-        Object result = null;
-        if (useFinderCache)
-        {
-            result = finderCache.getResult(_finderPathFetchByServiceName, finderArgs);
-        }
-        if (result instanceof Services)
-        {
-            Services services = (Services) result;
-            if (!Objects.equals(serviceName, services.getServiceName()))
-            {
-                result = null;
-            }
-        }
-        if (result == null)
-        {
-            StringBundler sb = new StringBundler(3);
-            sb.append(_SQL_SELECT_SERVICES_WHERE);
-            boolean bindServiceName = false;
-            if (serviceName.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_3);
-            }
-            else
-            {
-                bindServiceName = true;
-                sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_2);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindServiceName)
-                {
-                    queryPos.add(serviceName);
-                }
-                List<Services> list = query.list();
-                if (list.isEmpty())
-                {
-                    if (useFinderCache)
-                    {
-                        finderCache.putResult(_finderPathFetchByServiceName, finderArgs, list);
-                    }
-                }
-                else
-                {
-                    Services services = list.get(0);
-                    result = services;
-                    cacheResult(services);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        if (result instanceof List<?>)
-        {
-            return null;
-        }
-        else
-        {
-            return (Services) result;
-        }
-    }
-
-
-    /**
-     * Removes the services where serviceName = &#63; from the database.
-     *
-     * @param serviceName the service name
-     * @return the services that was removed
-     */
-    @Override
-    public Services removeByServiceName(String serviceName) throws NoSuchServicesException
-    {
-        Services services = findByServiceName(serviceName);
-        return remove(services);
-    }
-
-
-    /**
-     * Returns the number of serviceses where serviceName = &#63;.
-     *
-     * @param serviceName the service name
-     * @return the number of matching serviceses
-     */
-    @Override
-    public int countByServiceName(String serviceName)
-    {
-        serviceName = Objects.toString(serviceName, "");
-        FinderPath finderPath = _finderPathCountByServiceName;
-        Object[] finderArgs = new Object[]{serviceName};
-        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(2);
-            sb.append(_SQL_COUNT_SERVICES_WHERE);
-            boolean bindServiceName = false;
-            if (serviceName.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_3);
-            }
-            else
-            {
-                bindServiceName = true;
-                sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_2);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindServiceName)
-                {
-                    queryPos.add(serviceName);
-                }
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_SERVICENAME_SERVICENAME_2 = "services.serviceName = ?";
-    private static final String _FINDER_COLUMN_SERVICENAME_SERVICENAME_3 = "(services.serviceName IS NULL OR services.serviceName = '')";
-    private FinderPath _finderPathFetchBySubscriptionTypeAndServiceIndex;
-    private FinderPath _finderPathCountBySubscriptionTypeAndServiceIndex;
-
-
-    /**
-     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or
-     * throws a <code>NoSuchServicesException</code> if it could not be found.
-     *
-     * @param subscriptionType the subscription type
-     * @param serviceIndex the service index
-     * @return the matching services
-     * @throws NoSuchServicesException if a matching services could not be found
-     */
-    @Override
-    public Services findBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex) throws NoSuchServicesException
-    {
-        Services services = fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex);
-        if (services == null)
-        {
-            StringBundler sb = new StringBundler(6);
-            sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-            sb.append("subscriptionType=");
-            sb.append(subscriptionType);
-            sb.append(", serviceIndex=");
-            sb.append(serviceIndex);
-            sb.append("}");
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(sb.toString());
-            }
-            throw new NoSuchServicesException(sb.toString());
-        }
-        return services;
-    }
-
-
-    /**
-     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or
-     * returns <code>null</code> if it could not be found. Uses the finder cache.
-     *
-     * @param subscriptionType the subscription type
-     * @param serviceIndex the service index
-     * @return the matching services, or <code>null</code> if a matching services could
-     *         not be found
-     */
-    @Override
-    public Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex)
-    {
-        return fetchBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex, true);
-    }
-
-
-    /**
-     * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or
-     * returns <code>null</code> if it could not be found, optionally using the finder
-     * cache.
-     *
-     * @param subscriptionType the subscription type
-     * @param serviceIndex the service index
-     * @param useFinderCache whether to use the finder cache
-     * @return the matching services, or <code>null</code> if a matching services could
-     *         not be found
-     */
-    @Override
-    public Services fetchBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex, boolean useFinderCache)
-    {
-        subscriptionType = Objects.toString(subscriptionType, "");
-        Object[] finderArgs = null;
-        if (useFinderCache)
-        {
-            finderArgs = new Object[]{subscriptionType, serviceIndex};
-        }
-        Object result = null;
-        if (useFinderCache)
-        {
-            result = finderCache.getResult(_finderPathFetchBySubscriptionTypeAndServiceIndex, finderArgs);
-        }
-        if (result instanceof Services)
-        {
-            Services services = (Services) result;
-            if (!Objects.equals(subscriptionType, services.getSubscriptionType()) || (serviceIndex != services.getServiceIndex()))
-            {
-                result = null;
-            }
-        }
-        if (result == null)
-        {
-            StringBundler sb = new StringBundler(4);
-            sb.append(_SQL_SELECT_SERVICES_WHERE);
-            boolean bindSubscriptionType = false;
-            if (subscriptionType.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_3);
-            }
-            else
-            {
-                bindSubscriptionType = true;
-                sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_2);
-            }
-            sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2);
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindSubscriptionType)
-                {
-                    queryPos.add(subscriptionType);
-                }
-                queryPos.add(serviceIndex);
-                List<Services> list = query.list();
-                if (list.isEmpty())
-                {
-                    if (useFinderCache)
-                    {
-                        finderCache.putResult(_finderPathFetchBySubscriptionTypeAndServiceIndex, finderArgs, list);
-                    }
-                }
-                else
-                {
-                    if (list.size() > 1)
-                    {
-                        Collections.sort(list, Collections.reverseOrder());
-                        if (_log.isWarnEnabled())
-                        {
-                            if (!useFinderCache)
-                            {
-                                finderArgs = new Object[]{subscriptionType, serviceIndex};
-                            }
-                            _log.warn("ServicesPersistenceImpl.fetchBySubscriptionTypeAndServiceIndex(String, long, boolean) with parameters ("
-                                    + StringUtil.merge(finderArgs)
-                                    + ") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
-                        }
-                    }
-                    Services services = list.get(0);
-                    result = services;
-                    cacheResult(services);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        if (result instanceof List<?>)
-        {
-            return null;
-        }
-        else
-        {
-            return (Services) result;
-        }
-    }
-
-
-    /**
-     * Removes the services where subscriptionType = &#63; and serviceIndex = &#63; from
-     * the database.
-     *
-     * @param subscriptionType the subscription type
-     * @param serviceIndex the service index
-     * @return the services that was removed
-     */
-    @Override
-    public Services removeBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex) throws NoSuchServicesException
-    {
-        Services services = findBySubscriptionTypeAndServiceIndex(subscriptionType, serviceIndex);
-        return remove(services);
-    }
-
-
-    /**
-     * Returns the number of serviceses where subscriptionType = &#63; and serviceIndex =
-     * &#63;.
-     *
-     * @param subscriptionType the subscription type
-     * @param serviceIndex the service index
-     * @return the number of matching serviceses
-     */
-    @Override
-    public int countBySubscriptionTypeAndServiceIndex(String subscriptionType, long serviceIndex)
-    {
-        subscriptionType = Objects.toString(subscriptionType, "");
-        FinderPath finderPath = _finderPathCountBySubscriptionTypeAndServiceIndex;
-        Object[] finderArgs = new Object[]{subscriptionType, serviceIndex};
-        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(3);
-            sb.append(_SQL_COUNT_SERVICES_WHERE);
-            boolean bindSubscriptionType = false;
-            if (subscriptionType.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_3);
-            }
-            else
-            {
-                bindSubscriptionType = true;
-                sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_2);
-            }
-            sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2);
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindSubscriptionType)
-                {
-                    queryPos.add(subscriptionType);
-                }
-                queryPos.add(serviceIndex);
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_2 = "services.subscriptionType = ? AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_3 = "(services.subscriptionType IS NULL OR services.subscriptionType = '') AND ";
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2 = "services.serviceIndex = ?";
-    private FinderPath _finderPathWithPaginationFindBySubscriptionType;
-    private FinderPath _finderPathWithoutPaginationFindBySubscriptionType;
-    private FinderPath _finderPathCountBySubscriptionType;
-
-
-    /**
-     * Returns all the serviceses where subscriptionType = &#63;.
-     *
-     * @param subscriptionType the subscription type
-     * @return the matching serviceses
-     */
-    @Override
-    public List<Services> findBySubscriptionType(String subscriptionType)
-    {
-        return findBySubscriptionType(subscriptionType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-    }
-
-
-    /**
-     * Returns a range of all the serviceses where subscriptionType = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
-     * </p>
-     *
-     * @param subscriptionType the subscription type
-     * @param start the lower bound of the range of serviceses
-     * @param end the upper bound of the range of serviceses (not inclusive)
-     * @return the range of matching serviceses
-     */
-    @Override
-    public List<Services> findBySubscriptionType(String subscriptionType, int start, int end)
-    {
-        return findBySubscriptionType(subscriptionType, start, end, null);
-    }
-
-
-    /**
-     * Returns an ordered range of all the serviceses where subscriptionType = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
-     * </p>
-     *
-     * @param subscriptionType the subscription type
-     * @param start the lower bound of the range of serviceses
-     * @param end the upper bound of the range of serviceses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching serviceses
-     */
-    @Override
-    public List<Services> findBySubscriptionType(String subscriptionType, int start, int end, OrderByComparator<Services> orderByComparator)
-    {
-        return findBySubscriptionType(subscriptionType, start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the serviceses where subscriptionType = &#63;.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
-     * </p>
-     *
-     * @param subscriptionType the subscription type
-     * @param start the lower bound of the range of serviceses
-     * @param end the upper bound of the range of serviceses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of matching serviceses
-     */
-    @Override
-    public List<Services> findBySubscriptionType(String subscriptionType, int start, int end, OrderByComparator<Services> orderByComparator,
-            boolean useFinderCache)
-    {
-        subscriptionType = Objects.toString(subscriptionType, "");
-        FinderPath finderPath = null;
-        Object[] finderArgs = null;
-        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
-        {
-            if (useFinderCache)
-            {
-                finderPath = _finderPathWithoutPaginationFindBySubscriptionType;
-                finderArgs = new Object[]{subscriptionType};
-            }
-        }
-        else if (useFinderCache)
-        {
-            finderPath = _finderPathWithPaginationFindBySubscriptionType;
-            finderArgs = new Object[]{subscriptionType, start, end, orderByComparator};
-        }
-        List<Services> list = null;
-        if (useFinderCache)
-        {
-            list = (List<Services>) finderCache.getResult(finderPath, finderArgs);
-            if ((list != null) && !list.isEmpty())
-            {
-                for (Services services : list)
-                {
-                    if (!subscriptionType.equals(services.getSubscriptionType()))
-                    {
-                        list = null;
-                        break;
-                    }
-                }
-            }
-        }
-        if (list == null)
-        {
-            StringBundler sb = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(3 + (orderByComparator.getOrderByFields().length * 2));
-            }
-            else
-            {
-                sb = new StringBundler(3);
-            }
-            sb.append(_SQL_SELECT_SERVICES_WHERE);
-            boolean bindSubscriptionType = false;
-            if (subscriptionType.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3);
-            }
-            else
-            {
-                bindSubscriptionType = true;
-                sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
-            }
-            if (orderByComparator != null)
-            {
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-            }
-            else
-            {
-                sb.append(ServicesModelImpl.ORDER_BY_JPQL);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindSubscriptionType)
-                {
-                    queryPos.add(subscriptionType);
-                }
-                list = (List<Services>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
-                {
-                    finderCache.putResult(finderPath, finderArgs, list);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return list;
-    }
-
-
-    /**
-     * Returns the first services in the ordered set where subscriptionType = &#63;.
-     *
-     * @param subscriptionType the subscription type
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching services
-     * @throws NoSuchServicesException if a matching services could not be found
-     */
-    @Override
-    public Services findBySubscriptionType_First(String subscriptionType, OrderByComparator<Services> orderByComparator)
-            throws NoSuchServicesException
-    {
-        Services services = fetchBySubscriptionType_First(subscriptionType, orderByComparator);
-        if (services != null)
-        {
-            return services;
-        }
-        StringBundler sb = new StringBundler(4);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("subscriptionType=");
-        sb.append(subscriptionType);
-        sb.append("}");
-        throw new NoSuchServicesException(sb.toString());
-    }
-
-
-    /**
-     * Returns the first services in the ordered set where subscriptionType = &#63;.
-     *
-     * @param subscriptionType the subscription type
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the first matching services, or <code>null</code> if a matching services
-     *         could not be found
-     */
-    @Override
-    public Services fetchBySubscriptionType_First(String subscriptionType, OrderByComparator<Services> orderByComparator)
-    {
-        List<Services> list = findBySubscriptionType(subscriptionType, 0, 1, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the last services in the ordered set where subscriptionType = &#63;.
-     *
-     * @param subscriptionType the subscription type
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching services
-     * @throws NoSuchServicesException if a matching services could not be found
-     */
-    @Override
-    public Services findBySubscriptionType_Last(String subscriptionType, OrderByComparator<Services> orderByComparator) throws NoSuchServicesException
-    {
-        Services services = fetchBySubscriptionType_Last(subscriptionType, orderByComparator);
-        if (services != null)
-        {
-            return services;
-        }
-        StringBundler sb = new StringBundler(4);
-        sb.append(_NO_SUCH_ENTITY_WITH_KEY);
-        sb.append("subscriptionType=");
-        sb.append(subscriptionType);
-        sb.append("}");
-        throw new NoSuchServicesException(sb.toString());
-    }
-
-
-    /**
-     * Returns the last services in the ordered set where subscriptionType = &#63;.
-     *
-     * @param subscriptionType the subscription type
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the last matching services, or <code>null</code> if a matching services
-     *         could not be found
-     */
-    @Override
-    public Services fetchBySubscriptionType_Last(String subscriptionType, OrderByComparator<Services> orderByComparator)
-    {
-        int count = countBySubscriptionType(subscriptionType);
-        if (count == 0)
-        {
-            return null;
-        }
-        List<Services> list = findBySubscriptionType(subscriptionType, count - 1, count, orderByComparator);
-        if (!list.isEmpty())
-        {
-            return list.get(0);
-        }
-        return null;
-    }
-
-
-    /**
-     * Returns the serviceses before and after the current services in the ordered set
-     * where subscriptionType = &#63;.
-     *
-     * @param serviceIndex the primary key of the current services
-     * @param subscriptionType the subscription type
-     * @param orderByComparator the comparator to order the set by (optionally
-     *            <code>null</code>)
-     * @return the previous, current, and next services
-     * @throws NoSuchServicesException if a services with the primary key could not be
-     *             found
-     */
-    @Override
-    public Services[] findBySubscriptionType_PrevAndNext(long serviceIndex, String subscriptionType, OrderByComparator<Services> orderByComparator)
-            throws NoSuchServicesException
-    {
-        subscriptionType = Objects.toString(subscriptionType, "");
-        Services services = findByPrimaryKey(serviceIndex);
-        Session session = null;
-        try
-        {
-            session = openSession();
-            Services[] array = new ServicesImpl[3];
-            array[0] = getBySubscriptionType_PrevAndNext(session, services, subscriptionType, orderByComparator, true);
-            array[1] = services;
-            array[2] = getBySubscriptionType_PrevAndNext(session, services, subscriptionType, orderByComparator, false);
-            return array;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    protected Services getBySubscriptionType_PrevAndNext(Session session, Services services, String subscriptionType,
-            OrderByComparator<Services> orderByComparator, boolean previous)
-    {
-        StringBundler sb = null;
-        if (orderByComparator != null)
-        {
-            sb = new StringBundler(
-                    4 + (orderByComparator.getOrderByConditionFields().length * 3) + (orderByComparator.getOrderByFields().length * 3));
-        }
-        else
-        {
-            sb = new StringBundler(3);
-        }
-        sb.append(_SQL_SELECT_SERVICES_WHERE);
-        boolean bindSubscriptionType = false;
-        if (subscriptionType.isEmpty())
-        {
-            sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3);
-        }
-        else
-        {
-            bindSubscriptionType = true;
-            sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
-        }
-        if (orderByComparator != null)
-        {
-            String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
-            if (orderByConditionFields.length > 0)
-            {
-                sb.append(WHERE_AND);
-            }
-            for (int i = 0; i < orderByConditionFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByConditionFields[i]);
-                if ((i + 1) < orderByConditionFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(WHERE_GREATER_THAN);
-                    }
-                    else
-                    {
-                        sb.append(WHERE_LESSER_THAN);
-                    }
-                }
-            }
-            sb.append(ORDER_BY_CLAUSE);
-            String[] orderByFields = orderByComparator.getOrderByFields();
-            for (int i = 0; i < orderByFields.length; i++)
-            {
-                sb.append(_ORDER_BY_ENTITY_ALIAS);
-                sb.append(orderByFields[i]);
-                if ((i + 1) < orderByFields.length)
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC_HAS_NEXT);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC_HAS_NEXT);
-                    }
-                }
-                else
-                {
-                    if (orderByComparator.isAscending() ^ previous)
-                    {
-                        sb.append(ORDER_BY_ASC);
-                    }
-                    else
-                    {
-                        sb.append(ORDER_BY_DESC);
-                    }
-                }
-            }
-        }
-        else
-        {
-            sb.append(ServicesModelImpl.ORDER_BY_JPQL);
-        }
-        String sql = sb.toString();
-        Query query = session.createQuery(sql);
-        query.setFirstResult(0);
-        query.setMaxResults(2);
-        QueryPos queryPos = QueryPos.getInstance(query);
-        if (bindSubscriptionType)
-        {
-            queryPos.add(subscriptionType);
-        }
-        if (orderByComparator != null)
-        {
-            for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(services))
-            {
-                queryPos.add(orderByConditionValue);
-            }
-        }
-        List<Services> list = query.list();
-        if (list.size() == 2)
-        {
-            return list.get(1);
-        }
-        else
-        {
-            return null;
-        }
-    }
-
-
-    /**
-     * Removes all the serviceses where subscriptionType = &#63; from the database.
-     *
-     * @param subscriptionType the subscription type
-     */
-    @Override
-    public void removeBySubscriptionType(String subscriptionType)
-    {
-        for (Services services : findBySubscriptionType(subscriptionType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
-        {
-            remove(services);
-        }
-    }
-
-
-    /**
-     * Returns the number of serviceses where subscriptionType = &#63;.
-     *
-     * @param subscriptionType the subscription type
-     * @return the number of matching serviceses
-     */
-    @Override
-    public int countBySubscriptionType(String subscriptionType)
-    {
-        subscriptionType = Objects.toString(subscriptionType, "");
-        FinderPath finderPath = _finderPathCountBySubscriptionType;
-        Object[] finderArgs = new Object[]{subscriptionType};
-        Long count = (Long) finderCache.getResult(finderPath, finderArgs);
-        if (count == null)
-        {
-            StringBundler sb = new StringBundler(2);
-            sb.append(_SQL_COUNT_SERVICES_WHERE);
-            boolean bindSubscriptionType = false;
-            if (subscriptionType.isEmpty())
-            {
-                sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3);
-            }
-            else
-            {
-                bindSubscriptionType = true;
-                sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
-            }
-            String sql = sb.toString();
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                QueryPos queryPos = QueryPos.getInstance(query);
-                if (bindSubscriptionType)
-                {
-                    queryPos.add(subscriptionType);
-                }
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(finderPath, finderArgs, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2 = "services.subscriptionType = ?";
-    private static final String _FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3 = "(services.subscriptionType IS NULL OR services.subscriptionType = '')";
-
-
-    public ServicesPersistenceImpl()
-    {
-        Map<String, String> dbColumnNames = new HashMap<String, String>();
-        dbColumnNames.put("serviceIndex", "ServiceIndex");
-        dbColumnNames.put("serviceName", "ServiceName");
-        dbColumnNames.put("description", "Description");
-        dbColumnNames.put("serviceType", "ServiceType");
-        dbColumnNames.put("onAddCommand", "OnAddCommand");
-        dbColumnNames.put("onUpdateCommand", "OnUpdateCommand");
-        dbColumnNames.put("onRemoveCommand", "OnRemoveCommand");
-        dbColumnNames.put("serviceDisplayName", "ServiceDisplayName");
-        setDBColumnNames(dbColumnNames);
-        setModelClass(Services.class);
-        setModelImplClass(ServicesImpl.class);
-        setModelPKClass(long.class);
-        setTable(ServicesTable.INSTANCE);
-    }
-
-
-    /**
-     * Caches the services in the entity cache if it is enabled.
-     *
-     * @param services the services
-     */
-    @Override
-    public void cacheResult(Services services)
-    {
-        entityCache.putResult(ServicesImpl.class, services.getPrimaryKey(), services);
-        finderCache.putResult(_finderPathFetchByServiceName, new Object[]{services.getServiceName()}, services);
-        finderCache.putResult(_finderPathFetchBySubscriptionTypeAndServiceIndex,
-                new Object[]{services.getSubscriptionType(), services.getServiceIndex()}, services);
-    }
-
-
-    /**
-     * Caches the serviceses in the entity cache if it is enabled.
-     *
-     * @param serviceses the serviceses
-     */
-    @Override
-    public void cacheResult(List<Services> serviceses)
-    {
-        for (Services services : serviceses)
-        {
-            if (entityCache.getResult(ServicesImpl.class, services.getPrimaryKey()) == null)
-            {
-                cacheResult(services);
-            }
-        }
-    }
-
-
-    /**
-     * Clears the cache for all serviceses.
-     *
-     * <p>
-     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
-     * method.
-     * </p>
-     */
-    @Override
-    public void clearCache()
-    {
-        entityCache.clearCache(ServicesImpl.class);
-        finderCache.clearCache(ServicesImpl.class);
-    }
-
-
-    /**
-     * Clears the cache for the services.
-     *
-     * <p>
-     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
-     * method.
-     * </p>
-     */
-    @Override
-    public void clearCache(Services services)
-    {
-        entityCache.removeResult(ServicesImpl.class, services);
-    }
-
-
-    @Override
-    public void clearCache(List<Services> serviceses)
-    {
-        for (Services services : serviceses)
-        {
-            entityCache.removeResult(ServicesImpl.class, services);
-        }
-    }
-
-
-    @Override
-    public void clearCache(Set<Serializable> primaryKeys)
-    {
-        finderCache.clearCache(ServicesImpl.class);
-        for (Serializable primaryKey : primaryKeys)
-        {
-            entityCache.removeResult(ServicesImpl.class, primaryKey);
-        }
-    }
-
-
-    protected void cacheUniqueFindersCache(ServicesModelImpl servicesModelImpl)
-    {
-        Object[] args = new Object[]{servicesModelImpl.getServiceName()};
-        finderCache.putResult(_finderPathCountByServiceName, args, Long.valueOf(1));
-        finderCache.putResult(_finderPathFetchByServiceName, args, servicesModelImpl);
-        args = new Object[]{servicesModelImpl.getSubscriptionType(), servicesModelImpl.getServiceIndex()};
-        finderCache.putResult(_finderPathCountBySubscriptionTypeAndServiceIndex, args, Long.valueOf(1));
-        finderCache.putResult(_finderPathFetchBySubscriptionTypeAndServiceIndex, args, servicesModelImpl);
-    }
-
-
-    /**
-     * Creates a new services with the primary key. Does not add the services to the
-     * database.
-     *
-     * @param serviceIndex the primary key for the new services
-     * @return the new services
-     */
-    @Override
-    public Services create(long serviceIndex)
-    {
-        Services services = new ServicesImpl();
-        services.setNew(true);
-        services.setPrimaryKey(serviceIndex);
-        return services;
-    }
-
-
-    /**
-     * Removes the services with the primary key from the database. Also notifies the
-     * appropriate model listeners.
-     *
-     * @param serviceIndex the primary key of the services
-     * @return the services that was removed
-     * @throws NoSuchServicesException if a services with the primary key could not be
-     *             found
-     */
-    @Override
-    public Services remove(long serviceIndex) throws NoSuchServicesException
-    {
-        return remove((Serializable) serviceIndex);
-    }
-
-
-    /**
-     * Removes the services with the primary key from the database. Also notifies the
-     * appropriate model listeners.
-     *
-     * @param primaryKey the primary key of the services
-     * @return the services that was removed
-     * @throws NoSuchServicesException if a services with the primary key could not be
-     *             found
-     */
-    @Override
-    public Services remove(Serializable primaryKey) throws NoSuchServicesException
-    {
-        Session session = null;
-        try
-        {
-            session = openSession();
-            Services services = (Services) session.get(ServicesImpl.class, primaryKey);
-            if (services == null)
-            {
-                if (_log.isDebugEnabled())
-                {
-                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-                }
-                throw new NoSuchServicesException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-            }
-            return remove(services);
-        }
-        catch (NoSuchServicesException noSuchEntityException)
-        {
-            throw noSuchEntityException;
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-    }
-
-
-    @Override
-    protected Services removeImpl(Services services)
-    {
-        Session session = null;
-        try
-        {
-            session = openSession();
-            if (!session.contains(services))
-            {
-                services = (Services) session.get(ServicesImpl.class, services.getPrimaryKeyObj());
-            }
-            if (services != null)
-            {
-                session.delete(services);
-            }
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-        if (services != null)
-        {
-            clearCache(services);
-        }
-        return services;
-    }
-
-
-    @Override
-    public Services updateImpl(Services services)
-    {
-        boolean isNew = services.isNew();
-        if (!(services instanceof ServicesModelImpl))
-        {
-            InvocationHandler invocationHandler = null;
-            if (ProxyUtil.isProxyClass(services.getClass()))
-            {
-                invocationHandler = ProxyUtil.getInvocationHandler(services);
-                throw new IllegalArgumentException("Implement ModelWrapper in services proxy " + invocationHandler.getClass());
-            }
-            throw new IllegalArgumentException("Implement ModelWrapper in custom Services implementation " + services.getClass());
-        }
-        ServicesModelImpl servicesModelImpl = (ServicesModelImpl) services;
-        Session session = null;
-        try
-        {
-            session = openSession();
-            if (isNew)
-            {
-                session.save(services);
-            }
-            else
-            {
-                services = (Services) session.merge(services);
-            }
-        }
-        catch (Exception exception)
-        {
-            throw processException(exception);
-        }
-        finally
-        {
-            closeSession(session);
-        }
-        entityCache.putResult(ServicesImpl.class, servicesModelImpl, false, true);
-        cacheUniqueFindersCache(servicesModelImpl);
-        if (isNew)
-        {
-            services.setNew(false);
-        }
-        services.resetOriginalValues();
-        return services;
-    }
-
-
-    /**
-     * Returns the services with the primary key or throws a
-     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
-     * not be found.
-     *
-     * @param primaryKey the primary key of the services
-     * @return the services
-     * @throws NoSuchServicesException if a services with the primary key could not be
-     *             found
-     */
-    @Override
-    public Services findByPrimaryKey(Serializable primaryKey) throws NoSuchServicesException
-    {
-        Services services = fetchByPrimaryKey(primaryKey);
-        if (services == null)
-        {
-            if (_log.isDebugEnabled())
-            {
-                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-            }
-            throw new NoSuchServicesException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-        }
-        return services;
-    }
-
-
-    /**
-     * Returns the services with the primary key or throws a
-     * <code>NoSuchServicesException</code> if it could not be found.
-     *
-     * @param serviceIndex the primary key of the services
-     * @return the services
-     * @throws NoSuchServicesException if a services with the primary key could not be
-     *             found
-     */
-    @Override
-    public Services findByPrimaryKey(long serviceIndex) throws NoSuchServicesException
-    {
-        return findByPrimaryKey((Serializable) serviceIndex);
-    }
-
-
-    /**
-     * Returns the services with the primary key or returns <code>null</code> if it could
-     * not be found.
-     *
-     * @param serviceIndex the primary key of the services
-     * @return the services, or <code>null</code> if a services with the primary key could
-     *         not be found
-     */
-    @Override
-    public Services fetchByPrimaryKey(long serviceIndex)
-    {
-        return fetchByPrimaryKey((Serializable) serviceIndex);
-    }
-
-
-    /**
-     * Returns all the serviceses.
-     *
-     * @return the serviceses
-     */
-    @Override
-    public List<Services> findAll()
-    {
-        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-    }
-
-
-    /**
-     * Returns a range of all the serviceses.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of serviceses
-     * @param end the upper bound of the range of serviceses (not inclusive)
-     * @return the range of serviceses
-     */
-    @Override
-    public List<Services> findAll(int start, int end)
-    {
-        return findAll(start, end, null);
-    }
-
-
-    /**
-     * Returns an ordered range of all the serviceses.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of serviceses
-     * @param end the upper bound of the range of serviceses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of serviceses
-     */
-    @Override
-    public List<Services> findAll(int start, int end, OrderByComparator<Services> orderByComparator)
-    {
-        return findAll(start, end, orderByComparator, true);
-    }
-
-
-    /**
-     * Returns an ordered range of all the serviceses.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
-     * <code>orderByComparator</code> is specified, then the query will include the given
-     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
-     * include the default ORDER BY logic from <code>ServicesModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of serviceses
-     * @param end the upper bound of the range of serviceses (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @param useFinderCache whether to use the finder cache
-     * @return the ordered range of serviceses
-     */
-    @Override
-    public List<Services> findAll(int start, int end, OrderByComparator<Services> orderByComparator, boolean useFinderCache)
-    {
-        FinderPath finderPath = null;
-        Object[] finderArgs = null;
-        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
-        {
-            if (useFinderCache)
-            {
-                finderPath = _finderPathWithoutPaginationFindAll;
-                finderArgs = FINDER_ARGS_EMPTY;
-            }
-        }
-        else if (useFinderCache)
-        {
-            finderPath = _finderPathWithPaginationFindAll;
-            finderArgs = new Object[]{start, end, orderByComparator};
-        }
-        List<Services> list = null;
-        if (useFinderCache)
-        {
-            list = (List<Services>) finderCache.getResult(finderPath, finderArgs);
-        }
-        if (list == null)
-        {
-            StringBundler sb = null;
-            String sql = null;
-            if (orderByComparator != null)
-            {
-                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
-                sb.append(_SQL_SELECT_SERVICES);
-                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-                sql = sb.toString();
-            }
-            else
-            {
-                sql = _SQL_SELECT_SERVICES;
-                sql = sql.concat(ServicesModelImpl.ORDER_BY_JPQL);
-            }
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(sql);
-                list = (List<Services>) QueryUtil.list(query, getDialect(), start, end);
-                cacheResult(list);
-                if (useFinderCache)
-                {
-                    finderCache.putResult(finderPath, finderArgs, list);
-                }
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return list;
-    }
-
-
-    /**
-     * Removes all the serviceses from the database.
-     *
-     */
-    @Override
-    public void removeAll()
-    {
-        for (Services services : findAll())
-        {
-            remove(services);
-        }
-    }
-
-
-    /**
-     * Returns the number of serviceses.
-     *
-     * @return the number of serviceses
-     */
-    @Override
-    public int countAll()
-    {
-        Long count = (Long) finderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
-        if (count == null)
-        {
-            Session session = null;
-            try
-            {
-                session = openSession();
-                Query query = session.createQuery(_SQL_COUNT_SERVICES);
-                count = (Long) query.uniqueResult();
-                finderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-            }
-            catch (Exception exception)
-            {
-                throw processException(exception);
-            }
-            finally
-            {
-                closeSession(session);
-            }
-        }
-        return count.intValue();
-    }
-
-
-    @Override
-    public Set<String> getBadColumnNames()
-    {
-        return _badColumnNames;
-    }
-
-
-    @Override
-    protected EntityCache getEntityCache()
-    {
-        return entityCache;
-    }
-
-
-    @Override
-    protected String getPKDBName()
-    {
-        return "ServiceIndex";
-    }
-
-
-    @Override
-    protected String getSelectSQL()
-    {
-        return _SQL_SELECT_SERVICES;
-    }
-
-
-    @Override
-    protected Map<String, Integer> getTableColumnsMap()
-    {
-        return ServicesModelImpl.TABLE_COLUMNS_MAP;
-    }
-
-
-    /**
-     * Initializes the services persistence.
-     */
-    @Activate
-    public void activate(BundleContext bundleContext)
-    {
-        _bundleContext = bundleContext;
-        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new ServicesModelArgumentsResolver(),
-                new HashMapDictionary<>());
-        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
-        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
-                true);
-        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
-        _finderPathFetchByServiceName = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchByServiceName", new String[]{String.class.getName()},
-                new String[]{"ServiceName"}, true);
-        _finderPathCountByServiceName = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServiceName",
-                new String[]{String.class.getName()}, new String[]{"ServiceName"}, false);
-        _finderPathFetchBySubscriptionTypeAndServiceIndex = new FinderPath(FINDER_CLASS_NAME_ENTITY, "fetchBySubscriptionTypeAndServiceIndex",
-                new String[]{String.class.getName(), Long.class.getName()}, new String[]{"subscriptionType", "ServiceIndex"}, true);
-        _finderPathCountBySubscriptionTypeAndServiceIndex = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
-                "countBySubscriptionTypeAndServiceIndex", new String[]{String.class.getName(), Long.class.getName()},
-                new String[]{"subscriptionType", "ServiceIndex"}, false);
-        _finderPathWithPaginationFindBySubscriptionType = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriptionType",
-                new String[]{String.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"subscriptionType"}, true);
-        _finderPathWithoutPaginationFindBySubscriptionType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriptionType",
-                new String[]{String.class.getName()}, new String[]{"subscriptionType"}, true);
-        _finderPathCountBySubscriptionType = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countBySubscriptionType",
-                new String[]{String.class.getName()}, new String[]{"subscriptionType"}, false);
-    }
-
-
-    @Deactivate
-    public void deactivate()
-    {
-        entityCache.removeCache(ServicesImpl.class.getName());
-        _argumentsResolverServiceRegistration.unregister();
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
-    public void setConfiguration(Configuration configuration)
-    {
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
-    public void setDataSource(DataSource dataSource)
-    {
-        super.setDataSource(dataSource);
-    }
-
-
-    @Override
-    @Reference(target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
-    public void setSessionFactory(SessionFactory sessionFactory)
-    {
-        super.setSessionFactory(sessionFactory);
-    }
-
-    private BundleContext _bundleContext;
-    @Reference
-    protected EntityCache entityCache;
-    @Reference
-    protected FinderCache finderCache;
-    private static final String _SQL_SELECT_SERVICES = "SELECT services FROM Services services";
-    private static final String _SQL_SELECT_SERVICES_WHERE = "SELECT services FROM Services services WHERE ";
-    private static final String _SQL_COUNT_SERVICES = "SELECT COUNT(services) FROM Services services";
-    private static final String _SQL_COUNT_SERVICES_WHERE = "SELECT COUNT(services) FROM Services services WHERE ";
-    private static final String _ORDER_BY_ENTITY_ALIAS = "services.";
-    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No Services exists with the primary key ";
-    private static final String _NO_SUCH_ENTITY_WITH_KEY = "No Services exists with the key {";
-    private static final Log _log = LogFactoryUtil.getLog(ServicesPersistenceImpl.class);
-    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"serviceIndex", "serviceName", "description", "serviceType",
-            "onAddCommand", "onUpdateCommand", "onRemoveCommand", "serviceDisplayName"});
-
-
-    @Override
-    protected FinderCache getFinderCache()
-    {
-        return finderCache;
-    }
-
-    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
-
-    private static class ServicesModelArgumentsResolver implements ArgumentsResolver
-    {
-
-        @Override
-        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
-        {
-            String[] columnNames = finderPath.getColumnNames();
-            if ((columnNames == null) || (columnNames.length == 0))
-            {
-                if (baseModel.isNew())
-                {
-                    return FINDER_ARGS_EMPTY;
-                }
-                return null;
-            }
-            ServicesModelImpl servicesModelImpl = (ServicesModelImpl) baseModel;
-            long columnBitmask = servicesModelImpl.getColumnBitmask();
-            if (!checkColumn || (columnBitmask == 0))
-            {
-                return _getValue(servicesModelImpl, columnNames, original);
-            }
-            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
-            if (finderPathColumnBitmask == null)
-            {
-                finderPathColumnBitmask = 0L;
-                for (String columnName : columnNames)
-                {
-                    finderPathColumnBitmask |= servicesModelImpl.getColumnBitmask(columnName);
-                }
-                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
-            }
-            if ((columnBitmask & finderPathColumnBitmask) != 0)
-            {
-                return _getValue(servicesModelImpl, columnNames, original);
-            }
-            return null;
-        }
-
-
-        @Override
-        public String getClassName()
-        {
-            return ServicesImpl.class.getName();
-        }
-
-
-        @Override
-        public String getTableName()
-        {
-            return ServicesTable.INSTANCE.getTableName();
-        }
-
-
-        private Object[] _getValue(ServicesModelImpl servicesModelImpl, String[] columnNames, boolean original)
-        {
-            Object[] arguments = new Object[columnNames.length];
-            for (int i = 0; i < arguments.length; i++)
-            {
-                String columnName = columnNames[i];
-                if (original)
-                {
-                    arguments[i] = servicesModelImpl.getColumnOriginalValue(columnName);
-                }
-                else
-                {
-                    arguments[i] = servicesModelImpl.getColumnValue(columnName);
-                }
-            }
-            return arguments;
-        }
-
-        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
-    }
+public class ServicesPersistenceImpl
+	extends BasePersistenceImpl<Services> implements ServicesPersistence {
+
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify or reference this class directly. Always use <code>ServicesUtil</code> to access the services persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+	 */
+	public static final String FINDER_CLASS_NAME_ENTITY =
+		ServicesImpl.class.getName();
+
+	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List1";
+
+	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
+		FINDER_CLASS_NAME_ENTITY + ".List2";
+
+	private FinderPath _finderPathWithPaginationFindAll;
+	private FinderPath _finderPathWithoutPaginationFindAll;
+	private FinderPath _finderPathCountAll;
+	private FinderPath _finderPathFetchByServiceName;
+	private FinderPath _finderPathCountByServiceName;
+
+	/**
+	 * Returns the services where serviceName = &#63; or throws a <code>NoSuchServicesException</code> if it could not be found.
+	 *
+	 * @param serviceName the service name
+	 * @return the matching services
+	 * @throws NoSuchServicesException if a matching services could not be found
+	 */
+	@Override
+	public Services findByServiceName(String serviceName)
+		throws NoSuchServicesException {
+
+		Services services = fetchByServiceName(serviceName);
+
+		if (services == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("serviceName=");
+			sb.append(serviceName);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchServicesException(sb.toString());
+		}
+
+		return services;
+	}
+
+	/**
+	 * Returns the services where serviceName = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param serviceName the service name
+	 * @return the matching services, or <code>null</code> if a matching services could not be found
+	 */
+	@Override
+	public Services fetchByServiceName(String serviceName) {
+		return fetchByServiceName(serviceName, true);
+	}
+
+	/**
+	 * Returns the services where serviceName = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param serviceName the service name
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching services, or <code>null</code> if a matching services could not be found
+	 */
+	@Override
+	public Services fetchByServiceName(
+		String serviceName, boolean useFinderCache) {
+
+		serviceName = Objects.toString(serviceName, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {serviceName};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchByServiceName, finderArgs);
+		}
+
+		if (result instanceof Services) {
+			Services services = (Services)result;
+
+			if (!Objects.equals(serviceName, services.getServiceName())) {
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_SELECT_SERVICES_WHERE);
+
+			boolean bindServiceName = false;
+
+			if (serviceName.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_3);
+			}
+			else {
+				bindServiceName = true;
+
+				sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindServiceName) {
+					queryPos.add(serviceName);
+				}
+
+				List<Services> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchByServiceName, finderArgs, list);
+					}
+				}
+				else {
+					Services services = list.get(0);
+
+					result = services;
+
+					cacheResult(services);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (Services)result;
+		}
+	}
+
+	/**
+	 * Removes the services where serviceName = &#63; from the database.
+	 *
+	 * @param serviceName the service name
+	 * @return the services that was removed
+	 */
+	@Override
+	public Services removeByServiceName(String serviceName)
+		throws NoSuchServicesException {
+
+		Services services = findByServiceName(serviceName);
+
+		return remove(services);
+	}
+
+	/**
+	 * Returns the number of serviceses where serviceName = &#63;.
+	 *
+	 * @param serviceName the service name
+	 * @return the number of matching serviceses
+	 */
+	@Override
+	public int countByServiceName(String serviceName) {
+		serviceName = Objects.toString(serviceName, "");
+
+		FinderPath finderPath = _finderPathCountByServiceName;
+
+		Object[] finderArgs = new Object[] {serviceName};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_SERVICES_WHERE);
+
+			boolean bindServiceName = false;
+
+			if (serviceName.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_3);
+			}
+			else {
+				bindServiceName = true;
+
+				sb.append(_FINDER_COLUMN_SERVICENAME_SERVICENAME_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindServiceName) {
+					queryPos.add(serviceName);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String _FINDER_COLUMN_SERVICENAME_SERVICENAME_2 =
+		"services.serviceName = ?";
+
+	private static final String _FINDER_COLUMN_SERVICENAME_SERVICENAME_3 =
+		"(services.serviceName IS NULL OR services.serviceName = '')";
+
+	private FinderPath _finderPathFetchBySubscriptionTypeAndServiceIndex;
+	private FinderPath _finderPathCountBySubscriptionTypeAndServiceIndex;
+
+	/**
+	 * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or throws a <code>NoSuchServicesException</code> if it could not be found.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param serviceIndex the service index
+	 * @return the matching services
+	 * @throws NoSuchServicesException if a matching services could not be found
+	 */
+	@Override
+	public Services findBySubscriptionTypeAndServiceIndex(
+			String subscriptionType, long serviceIndex)
+		throws NoSuchServicesException {
+
+		Services services = fetchBySubscriptionTypeAndServiceIndex(
+			subscriptionType, serviceIndex);
+
+		if (services == null) {
+			StringBundler sb = new StringBundler(6);
+
+			sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+			sb.append("subscriptionType=");
+			sb.append(subscriptionType);
+
+			sb.append(", serviceIndex=");
+			sb.append(serviceIndex);
+
+			sb.append("}");
+
+			if (_log.isDebugEnabled()) {
+				_log.debug(sb.toString());
+			}
+
+			throw new NoSuchServicesException(sb.toString());
+		}
+
+		return services;
+	}
+
+	/**
+	 * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param serviceIndex the service index
+	 * @return the matching services, or <code>null</code> if a matching services could not be found
+	 */
+	@Override
+	public Services fetchBySubscriptionTypeAndServiceIndex(
+		String subscriptionType, long serviceIndex) {
+
+		return fetchBySubscriptionTypeAndServiceIndex(
+			subscriptionType, serviceIndex, true);
+	}
+
+	/**
+	 * Returns the services where subscriptionType = &#63; and serviceIndex = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param serviceIndex the service index
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the matching services, or <code>null</code> if a matching services could not be found
+	 */
+	@Override
+	public Services fetchBySubscriptionTypeAndServiceIndex(
+		String subscriptionType, long serviceIndex, boolean useFinderCache) {
+
+		subscriptionType = Objects.toString(subscriptionType, "");
+
+		Object[] finderArgs = null;
+
+		if (useFinderCache) {
+			finderArgs = new Object[] {subscriptionType, serviceIndex};
+		}
+
+		Object result = null;
+
+		if (useFinderCache) {
+			result = finderCache.getResult(
+				_finderPathFetchBySubscriptionTypeAndServiceIndex, finderArgs);
+		}
+
+		if (result instanceof Services) {
+			Services services = (Services)result;
+
+			if (!Objects.equals(
+					subscriptionType, services.getSubscriptionType()) ||
+				(serviceIndex != services.getServiceIndex())) {
+
+				result = null;
+			}
+		}
+
+		if (result == null) {
+			StringBundler sb = new StringBundler(4);
+
+			sb.append(_SQL_SELECT_SERVICES_WHERE);
+
+			boolean bindSubscriptionType = false;
+
+			if (subscriptionType.isEmpty()) {
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_3);
+			}
+			else {
+				bindSubscriptionType = true;
+
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_2);
+			}
+
+			sb.append(
+				_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindSubscriptionType) {
+					queryPos.add(subscriptionType);
+				}
+
+				queryPos.add(serviceIndex);
+
+				List<Services> list = query.list();
+
+				if (list.isEmpty()) {
+					if (useFinderCache) {
+						finderCache.putResult(
+							_finderPathFetchBySubscriptionTypeAndServiceIndex,
+							finderArgs, list);
+					}
+				}
+				else {
+					if (list.size() > 1) {
+						Collections.sort(list, Collections.reverseOrder());
+
+						if (_log.isWarnEnabled()) {
+							if (!useFinderCache) {
+								finderArgs = new Object[] {
+									subscriptionType, serviceIndex
+								};
+							}
+
+							_log.warn(
+								"ServicesPersistenceImpl.fetchBySubscriptionTypeAndServiceIndex(String, long, boolean) with parameters (" +
+									StringUtil.merge(finderArgs) +
+										") yields a result set with more than 1 result. This violates the logical unique restriction. There is no order guarantee on which result is returned by this finder.");
+						}
+					}
+
+					Services services = list.get(0);
+
+					result = services;
+
+					cacheResult(services);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		if (result instanceof List<?>) {
+			return null;
+		}
+		else {
+			return (Services)result;
+		}
+	}
+
+	/**
+	 * Removes the services where subscriptionType = &#63; and serviceIndex = &#63; from the database.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param serviceIndex the service index
+	 * @return the services that was removed
+	 */
+	@Override
+	public Services removeBySubscriptionTypeAndServiceIndex(
+			String subscriptionType, long serviceIndex)
+		throws NoSuchServicesException {
+
+		Services services = findBySubscriptionTypeAndServiceIndex(
+			subscriptionType, serviceIndex);
+
+		return remove(services);
+	}
+
+	/**
+	 * Returns the number of serviceses where subscriptionType = &#63; and serviceIndex = &#63;.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param serviceIndex the service index
+	 * @return the number of matching serviceses
+	 */
+	@Override
+	public int countBySubscriptionTypeAndServiceIndex(
+		String subscriptionType, long serviceIndex) {
+
+		subscriptionType = Objects.toString(subscriptionType, "");
+
+		FinderPath finderPath =
+			_finderPathCountBySubscriptionTypeAndServiceIndex;
+
+		Object[] finderArgs = new Object[] {subscriptionType, serviceIndex};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(3);
+
+			sb.append(_SQL_COUNT_SERVICES_WHERE);
+
+			boolean bindSubscriptionType = false;
+
+			if (subscriptionType.isEmpty()) {
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_3);
+			}
+			else {
+				bindSubscriptionType = true;
+
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_2);
+			}
+
+			sb.append(
+				_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2);
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindSubscriptionType) {
+					queryPos.add(subscriptionType);
+				}
+
+				queryPos.add(serviceIndex);
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_2 =
+			"services.subscriptionType = ? AND ";
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SUBSCRIPTIONTYPE_3 =
+			"(services.subscriptionType IS NULL OR services.subscriptionType = '') AND ";
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIPTIONTYPEANDSERVICEINDEX_SERVICEINDEX_2 =
+			"services.serviceIndex = ?";
+
+	private FinderPath _finderPathWithPaginationFindBySubscriptionType;
+	private FinderPath _finderPathWithoutPaginationFindBySubscriptionType;
+	private FinderPath _finderPathCountBySubscriptionType;
+
+	/**
+	 * Returns all the serviceses where subscriptionType = &#63;.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @return the matching serviceses
+	 */
+	@Override
+	public List<Services> findBySubscriptionType(String subscriptionType) {
+		return findBySubscriptionType(
+			subscriptionType, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+	}
+
+	/**
+	 * Returns a range of all the serviceses where subscriptionType = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param start the lower bound of the range of serviceses
+	 * @param end the upper bound of the range of serviceses (not inclusive)
+	 * @return the range of matching serviceses
+	 */
+	@Override
+	public List<Services> findBySubscriptionType(
+		String subscriptionType, int start, int end) {
+
+		return findBySubscriptionType(subscriptionType, start, end, null);
+	}
+
+	/**
+	 * Returns an ordered range of all the serviceses where subscriptionType = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param start the lower bound of the range of serviceses
+	 * @param end the upper bound of the range of serviceses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching serviceses
+	 */
+	@Override
+	public List<Services> findBySubscriptionType(
+		String subscriptionType, int start, int end,
+		OrderByComparator<Services> orderByComparator) {
+
+		return findBySubscriptionType(
+			subscriptionType, start, end, orderByComparator, true);
+	}
+
+	/**
+	 * Returns an ordered range of all the serviceses where subscriptionType = &#63;.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param start the lower bound of the range of serviceses
+	 * @param end the upper bound of the range of serviceses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of matching serviceses
+	 */
+	@Override
+	public List<Services> findBySubscriptionType(
+		String subscriptionType, int start, int end,
+		OrderByComparator<Services> orderByComparator, boolean useFinderCache) {
+
+		subscriptionType = Objects.toString(subscriptionType, "");
+
+		FinderPath finderPath = null;
+		Object[] finderArgs = null;
+
+		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
+			(orderByComparator == null)) {
+
+			if (useFinderCache) {
+				finderPath = _finderPathWithoutPaginationFindBySubscriptionType;
+				finderArgs = new Object[] {subscriptionType};
+			}
+		}
+		else if (useFinderCache) {
+			finderPath = _finderPathWithPaginationFindBySubscriptionType;
+			finderArgs = new Object[] {
+				subscriptionType, start, end, orderByComparator
+			};
+		}
+
+		List<Services> list = null;
+
+		if (useFinderCache) {
+			list = (List<Services>)finderCache.getResult(
+				finderPath, finderArgs);
+
+			if ((list != null) && !list.isEmpty()) {
+				for (Services services : list) {
+					if (!subscriptionType.equals(
+							services.getSubscriptionType())) {
+
+						list = null;
+
+						break;
+					}
+				}
+			}
+		}
+
+		if (list == null) {
+			StringBundler sb = null;
+
+			if (orderByComparator != null) {
+				sb = new StringBundler(
+					3 + (orderByComparator.getOrderByFields().length * 2));
+			}
+			else {
+				sb = new StringBundler(3);
+			}
+
+			sb.append(_SQL_SELECT_SERVICES_WHERE);
+
+			boolean bindSubscriptionType = false;
+
+			if (subscriptionType.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3);
+			}
+			else {
+				bindSubscriptionType = true;
+
+				sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
+			}
+
+			if (orderByComparator != null) {
+				appendOrderByComparator(
+					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+			}
+			else {
+				sb.append(ServicesModelImpl.ORDER_BY_JPQL);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindSubscriptionType) {
+					queryPos.add(subscriptionType);
+				}
+
+				list = (List<Services>)QueryUtil.list(
+					query, getDialect(), start, end);
+
+				cacheResult(list);
+
+				if (useFinderCache) {
+					finderCache.putResult(finderPath, finderArgs, list);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return list;
+	}
+
+	/**
+	 * Returns the first services in the ordered set where subscriptionType = &#63;.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching services
+	 * @throws NoSuchServicesException if a matching services could not be found
+	 */
+	@Override
+	public Services findBySubscriptionType_First(
+			String subscriptionType,
+			OrderByComparator<Services> orderByComparator)
+		throws NoSuchServicesException {
+
+		Services services = fetchBySubscriptionType_First(
+			subscriptionType, orderByComparator);
+
+		if (services != null) {
+			return services;
+		}
+
+		StringBundler sb = new StringBundler(4);
+
+		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+		sb.append("subscriptionType=");
+		sb.append(subscriptionType);
+
+		sb.append("}");
+
+		throw new NoSuchServicesException(sb.toString());
+	}
+
+	/**
+	 * Returns the first services in the ordered set where subscriptionType = &#63;.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the first matching services, or <code>null</code> if a matching services could not be found
+	 */
+	@Override
+	public Services fetchBySubscriptionType_First(
+		String subscriptionType,
+		OrderByComparator<Services> orderByComparator) {
+
+		List<Services> list = findBySubscriptionType(
+			subscriptionType, 0, 1, orderByComparator);
+
+		if (!list.isEmpty()) {
+			return list.get(0);
+		}
+
+		return null;
+	}
+
+	/**
+	 * Returns the last services in the ordered set where subscriptionType = &#63;.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching services
+	 * @throws NoSuchServicesException if a matching services could not be found
+	 */
+	@Override
+	public Services findBySubscriptionType_Last(
+			String subscriptionType,
+			OrderByComparator<Services> orderByComparator)
+		throws NoSuchServicesException {
+
+		Services services = fetchBySubscriptionType_Last(
+			subscriptionType, orderByComparator);
+
+		if (services != null) {
+			return services;
+		}
+
+		StringBundler sb = new StringBundler(4);
+
+		sb.append(_NO_SUCH_ENTITY_WITH_KEY);
+
+		sb.append("subscriptionType=");
+		sb.append(subscriptionType);
+
+		sb.append("}");
+
+		throw new NoSuchServicesException(sb.toString());
+	}
+
+	/**
+	 * Returns the last services in the ordered set where subscriptionType = &#63;.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the last matching services, or <code>null</code> if a matching services could not be found
+	 */
+	@Override
+	public Services fetchBySubscriptionType_Last(
+		String subscriptionType,
+		OrderByComparator<Services> orderByComparator) {
+
+		int count = countBySubscriptionType(subscriptionType);
+
+		if (count == 0) {
+			return null;
+		}
+
+		List<Services> list = findBySubscriptionType(
+			subscriptionType, count - 1, count, orderByComparator);
+
+		if (!list.isEmpty()) {
+			return list.get(0);
+		}
+
+		return null;
+	}
+
+	/**
+	 * Returns the serviceses before and after the current services in the ordered set where subscriptionType = &#63;.
+	 *
+	 * @param serviceIndex the primary key of the current services
+	 * @param subscriptionType the subscription type
+	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
+	 * @return the previous, current, and next services
+	 * @throws NoSuchServicesException if a services with the primary key could not be found
+	 */
+	@Override
+	public Services[] findBySubscriptionType_PrevAndNext(
+			long serviceIndex, String subscriptionType,
+			OrderByComparator<Services> orderByComparator)
+		throws NoSuchServicesException {
+
+		subscriptionType = Objects.toString(subscriptionType, "");
+
+		Services services = findByPrimaryKey(serviceIndex);
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			Services[] array = new ServicesImpl[3];
+
+			array[0] = getBySubscriptionType_PrevAndNext(
+				session, services, subscriptionType, orderByComparator, true);
+
+			array[1] = services;
+
+			array[2] = getBySubscriptionType_PrevAndNext(
+				session, services, subscriptionType, orderByComparator, false);
+
+			return array;
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+	}
+
+	protected Services getBySubscriptionType_PrevAndNext(
+		Session session, Services services, String subscriptionType,
+		OrderByComparator<Services> orderByComparator, boolean previous) {
+
+		StringBundler sb = null;
+
+		if (orderByComparator != null) {
+			sb = new StringBundler(
+				4 + (orderByComparator.getOrderByConditionFields().length * 3) +
+					(orderByComparator.getOrderByFields().length * 3));
+		}
+		else {
+			sb = new StringBundler(3);
+		}
+
+		sb.append(_SQL_SELECT_SERVICES_WHERE);
+
+		boolean bindSubscriptionType = false;
+
+		if (subscriptionType.isEmpty()) {
+			sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3);
+		}
+		else {
+			bindSubscriptionType = true;
+
+			sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
+		}
+
+		if (orderByComparator != null) {
+			String[] orderByConditionFields =
+				orderByComparator.getOrderByConditionFields();
+
+			if (orderByConditionFields.length > 0) {
+				sb.append(WHERE_AND);
+			}
+
+			for (int i = 0; i < orderByConditionFields.length; i++) {
+				sb.append(_ORDER_BY_ENTITY_ALIAS);
+				sb.append(orderByConditionFields[i]);
+
+				if ((i + 1) < orderByConditionFields.length) {
+					if (orderByComparator.isAscending() ^ previous) {
+						sb.append(WHERE_GREATER_THAN_HAS_NEXT);
+					}
+					else {
+						sb.append(WHERE_LESSER_THAN_HAS_NEXT);
+					}
+				}
+				else {
+					if (orderByComparator.isAscending() ^ previous) {
+						sb.append(WHERE_GREATER_THAN);
+					}
+					else {
+						sb.append(WHERE_LESSER_THAN);
+					}
+				}
+			}
+
+			sb.append(ORDER_BY_CLAUSE);
+
+			String[] orderByFields = orderByComparator.getOrderByFields();
+
+			for (int i = 0; i < orderByFields.length; i++) {
+				sb.append(_ORDER_BY_ENTITY_ALIAS);
+				sb.append(orderByFields[i]);
+
+				if ((i + 1) < orderByFields.length) {
+					if (orderByComparator.isAscending() ^ previous) {
+						sb.append(ORDER_BY_ASC_HAS_NEXT);
+					}
+					else {
+						sb.append(ORDER_BY_DESC_HAS_NEXT);
+					}
+				}
+				else {
+					if (orderByComparator.isAscending() ^ previous) {
+						sb.append(ORDER_BY_ASC);
+					}
+					else {
+						sb.append(ORDER_BY_DESC);
+					}
+				}
+			}
+		}
+		else {
+			sb.append(ServicesModelImpl.ORDER_BY_JPQL);
+		}
+
+		String sql = sb.toString();
+
+		Query query = session.createQuery(sql);
+
+		query.setFirstResult(0);
+		query.setMaxResults(2);
+
+		QueryPos queryPos = QueryPos.getInstance(query);
+
+		if (bindSubscriptionType) {
+			queryPos.add(subscriptionType);
+		}
+
+		if (orderByComparator != null) {
+			for (Object orderByConditionValue :
+					orderByComparator.getOrderByConditionValues(services)) {
+
+				queryPos.add(orderByConditionValue);
+			}
+		}
+
+		List<Services> list = query.list();
+
+		if (list.size() == 2) {
+			return list.get(1);
+		}
+		else {
+			return null;
+		}
+	}
+
+	/**
+	 * Removes all the serviceses where subscriptionType = &#63; from the database.
+	 *
+	 * @param subscriptionType the subscription type
+	 */
+	@Override
+	public void removeBySubscriptionType(String subscriptionType) {
+		for (Services services :
+				findBySubscriptionType(
+					subscriptionType, QueryUtil.ALL_POS, QueryUtil.ALL_POS,
+					null)) {
+
+			remove(services);
+		}
+	}
+
+	/**
+	 * Returns the number of serviceses where subscriptionType = &#63;.
+	 *
+	 * @param subscriptionType the subscription type
+	 * @return the number of matching serviceses
+	 */
+	@Override
+	public int countBySubscriptionType(String subscriptionType) {
+		subscriptionType = Objects.toString(subscriptionType, "");
+
+		FinderPath finderPath = _finderPathCountBySubscriptionType;
+
+		Object[] finderArgs = new Object[] {subscriptionType};
+
+		Long count = (Long)finderCache.getResult(finderPath, finderArgs);
+
+		if (count == null) {
+			StringBundler sb = new StringBundler(2);
+
+			sb.append(_SQL_COUNT_SERVICES_WHERE);
+
+			boolean bindSubscriptionType = false;
+
+			if (subscriptionType.isEmpty()) {
+				sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3);
+			}
+			else {
+				bindSubscriptionType = true;
+
+				sb.append(_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2);
+			}
+
+			String sql = sb.toString();
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				QueryPos queryPos = QueryPos.getInstance(query);
+
+				if (bindSubscriptionType) {
+					queryPos.add(subscriptionType);
+				}
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(finderPath, finderArgs, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2 =
+			"services.subscriptionType = ?";
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3 =
+			"(services.subscriptionType IS NULL OR services.subscriptionType = '')";
+
+	public ServicesPersistenceImpl() {
+		Map<String, String> dbColumnNames = new HashMap<String, String>();
+
+		dbColumnNames.put("serviceIndex", "ServiceIndex");
+		dbColumnNames.put("serviceName", "ServiceName");
+		dbColumnNames.put("description", "Description");
+		dbColumnNames.put("serviceType", "ServiceType");
+		dbColumnNames.put("onAddCommand", "OnAddCommand");
+		dbColumnNames.put("onUpdateCommand", "OnUpdateCommand");
+		dbColumnNames.put("onRemoveCommand", "OnRemoveCommand");
+		dbColumnNames.put("serviceDisplayName", "ServiceDisplayName");
+
+		setDBColumnNames(dbColumnNames);
+
+		setModelClass(Services.class);
+
+		setModelImplClass(ServicesImpl.class);
+		setModelPKClass(long.class);
+
+		setTable(ServicesTable.INSTANCE);
+	}
+
+	/**
+	 * Caches the services in the entity cache if it is enabled.
+	 *
+	 * @param services the services
+	 */
+	@Override
+	public void cacheResult(Services services) {
+		entityCache.putResult(
+			ServicesImpl.class, services.getPrimaryKey(), services);
+
+		finderCache.putResult(
+			_finderPathFetchByServiceName,
+			new Object[] {services.getServiceName()}, services);
+
+		finderCache.putResult(
+			_finderPathFetchBySubscriptionTypeAndServiceIndex,
+			new Object[] {
+				services.getSubscriptionType(), services.getServiceIndex()
+			},
+			services);
+	}
+
+	/**
+	 * Caches the serviceses in the entity cache if it is enabled.
+	 *
+	 * @param serviceses the serviceses
+	 */
+	@Override
+	public void cacheResult(List<Services> serviceses) {
+		for (Services services : serviceses) {
+			if (entityCache.getResult(
+					ServicesImpl.class, services.getPrimaryKey()) == null) {
+
+				cacheResult(services);
+			}
+		}
+	}
+
+	/**
+	 * Clears the cache for all serviceses.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache() {
+		entityCache.clearCache(ServicesImpl.class);
+
+		finderCache.clearCache(ServicesImpl.class);
+	}
+
+	/**
+	 * Clears the cache for the services.
+	 *
+	 * <p>
+	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
+	 * </p>
+	 */
+	@Override
+	public void clearCache(Services services) {
+		entityCache.removeResult(ServicesImpl.class, services);
+	}
+
+	@Override
+	public void clearCache(List<Services> serviceses) {
+		for (Services services : serviceses) {
+			entityCache.removeResult(ServicesImpl.class, services);
+		}
+	}
+
+	@Override
+	public void clearCache(Set<Serializable> primaryKeys) {
+		finderCache.clearCache(ServicesImpl.class);
+
+		for (Serializable primaryKey : primaryKeys) {
+			entityCache.removeResult(ServicesImpl.class, primaryKey);
+		}
+	}
+
+	protected void cacheUniqueFindersCache(
+		ServicesModelImpl servicesModelImpl) {
+
+		Object[] args = new Object[] {servicesModelImpl.getServiceName()};
+
+		finderCache.putResult(
+			_finderPathCountByServiceName, args, Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchByServiceName, args, servicesModelImpl);
+
+		args = new Object[] {
+			servicesModelImpl.getSubscriptionType(),
+			servicesModelImpl.getServiceIndex()
+		};
+
+		finderCache.putResult(
+			_finderPathCountBySubscriptionTypeAndServiceIndex, args,
+			Long.valueOf(1));
+		finderCache.putResult(
+			_finderPathFetchBySubscriptionTypeAndServiceIndex, args,
+			servicesModelImpl);
+	}
+
+	/**
+	 * Creates a new services with the primary key. Does not add the services to the database.
+	 *
+	 * @param serviceIndex the primary key for the new services
+	 * @return the new services
+	 */
+	@Override
+	public Services create(long serviceIndex) {
+		Services services = new ServicesImpl();
+
+		services.setNew(true);
+		services.setPrimaryKey(serviceIndex);
+
+		return services;
+	}
+
+	/**
+	 * Removes the services with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param serviceIndex the primary key of the services
+	 * @return the services that was removed
+	 * @throws NoSuchServicesException if a services with the primary key could not be found
+	 */
+	@Override
+	public Services remove(long serviceIndex) throws NoSuchServicesException {
+		return remove((Serializable)serviceIndex);
+	}
+
+	/**
+	 * Removes the services with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * @param primaryKey the primary key of the services
+	 * @return the services that was removed
+	 * @throws NoSuchServicesException if a services with the primary key could not be found
+	 */
+	@Override
+	public Services remove(Serializable primaryKey)
+		throws NoSuchServicesException {
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			Services services = (Services)session.get(
+				ServicesImpl.class, primaryKey);
+
+			if (services == null) {
+				if (_log.isDebugEnabled()) {
+					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+				}
+
+				throw new NoSuchServicesException(
+					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			return remove(services);
+		}
+		catch (NoSuchServicesException noSuchEntityException) {
+			throw noSuchEntityException;
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+	}
+
+	@Override
+	protected Services removeImpl(Services services) {
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (!session.contains(services)) {
+				services = (Services)session.get(
+					ServicesImpl.class, services.getPrimaryKeyObj());
+			}
+
+			if (services != null) {
+				session.delete(services);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		if (services != null) {
+			clearCache(services);
+		}
+
+		return services;
+	}
+
+	@Override
+	public Services updateImpl(Services services) {
+		boolean isNew = services.isNew();
+
+		if (!(services instanceof ServicesModelImpl)) {
+			InvocationHandler invocationHandler = null;
+
+			if (ProxyUtil.isProxyClass(services.getClass())) {
+				invocationHandler = ProxyUtil.getInvocationHandler(services);
+
+				throw new IllegalArgumentException(
+					"Implement ModelWrapper in services proxy " +
+						invocationHandler.getClass());
+			}
+
+			throw new IllegalArgumentException(
+				"Implement ModelWrapper in custom Services implementation " +
+					services.getClass());
+		}
+
+		ServicesModelImpl servicesModelImpl = (ServicesModelImpl)services;
+
+		Session session = null;
+
+		try {
+			session = openSession();
+
+			if (isNew) {
+				session.save(services);
+			}
+			else {
+				services = (Services)session.merge(services);
+			}
+		}
+		catch (Exception exception) {
+			throw processException(exception);
+		}
+		finally {
+			closeSession(session);
+		}
+
+		entityCache.putResult(
+			ServicesImpl.class, servicesModelImpl, false, true);
+
+		cacheUniqueFindersCache(servicesModelImpl);
+
+		if (isNew) {
+			services.setNew(false);
+		}
+
+		services.resetOriginalValues();
+
+		return services;
+	}
+
+	/**
+	 * Returns the services with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
+	 *
+	 * @param primaryKey the primary key of the services
+	 * @return the services
+	 * @throws NoSuchServicesException if a services with the primary key could not be found
+	 */
+	@Override
+	public Services findByPrimaryKey(Serializable primaryKey)
+		throws NoSuchServicesException {
+
+		Services services = fetchByPrimaryKey(primaryKey);
+
+		if (services == null) {
+			if (_log.isDebugEnabled()) {
+				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+			}
+
+			throw new NoSuchServicesException(
+				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+		}
+
+		return services;
+	}
+
+	/**
+	 * Returns the services with the primary key or throws a <code>NoSuchServicesException</code> if it could not be found.
+	 *
+	 * @param serviceIndex the primary key of the services
+	 * @return the services
+	 * @throws NoSuchServicesException if a services with the primary key could not be found
+	 */
+	@Override
+	public Services findByPrimaryKey(long serviceIndex)
+		throws NoSuchServicesException {
+
+		return findByPrimaryKey((Serializable)serviceIndex);
+	}
+
+	/**
+	 * Returns the services with the primary key or returns <code>null</code> if it could not be found.
+	 *
+	 * @param serviceIndex the primary key of the services
+	 * @return the services, or <code>null</code> if a services with the primary key could not be found
+	 */
+	@Override
+	public Services fetchByPrimaryKey(long serviceIndex) {
+		return fetchByPrimaryKey((Serializable)serviceIndex);
+	}
+
+	/**
+	 * Returns all the serviceses.
+	 *
+	 * @return the serviceses
+	 */
+	@Override
+	public List<Services> findAll() {
+		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+	}
+
+	/**
+	 * Returns a range of all the serviceses.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of serviceses
+	 * @param end the upper bound of the range of serviceses (not inclusive)
+	 * @return the range of serviceses
+	 */
+	@Override
+	public List<Services> findAll(int start, int end) {
+		return findAll(start, end, null);
+	}
+
+	/**
+	 * Returns an ordered range of all the serviceses.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of serviceses
+	 * @param end the upper bound of the range of serviceses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of serviceses
+	 */
+	@Override
+	public List<Services> findAll(
+		int start, int end, OrderByComparator<Services> orderByComparator) {
+
+		return findAll(start, end, orderByComparator, true);
+	}
+
+	/**
+	 * Returns an ordered range of all the serviceses.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ServicesModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of serviceses
+	 * @param end the upper bound of the range of serviceses (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @param useFinderCache whether to use the finder cache
+	 * @return the ordered range of serviceses
+	 */
+	@Override
+	public List<Services> findAll(
+		int start, int end, OrderByComparator<Services> orderByComparator,
+		boolean useFinderCache) {
+
+		FinderPath finderPath = null;
+		Object[] finderArgs = null;
+
+		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
+			(orderByComparator == null)) {
+
+			if (useFinderCache) {
+				finderPath = _finderPathWithoutPaginationFindAll;
+				finderArgs = FINDER_ARGS_EMPTY;
+			}
+		}
+		else if (useFinderCache) {
+			finderPath = _finderPathWithPaginationFindAll;
+			finderArgs = new Object[] {start, end, orderByComparator};
+		}
+
+		List<Services> list = null;
+
+		if (useFinderCache) {
+			list = (List<Services>)finderCache.getResult(
+				finderPath, finderArgs);
+		}
+
+		if (list == null) {
+			StringBundler sb = null;
+			String sql = null;
+
+			if (orderByComparator != null) {
+				sb = new StringBundler(
+					2 + (orderByComparator.getOrderByFields().length * 2));
+
+				sb.append(_SQL_SELECT_SERVICES);
+
+				appendOrderByComparator(
+					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+
+				sql = sb.toString();
+			}
+			else {
+				sql = _SQL_SELECT_SERVICES;
+
+				sql = sql.concat(ServicesModelImpl.ORDER_BY_JPQL);
+			}
+
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(sql);
+
+				list = (List<Services>)QueryUtil.list(
+					query, getDialect(), start, end);
+
+				cacheResult(list);
+
+				if (useFinderCache) {
+					finderCache.putResult(finderPath, finderArgs, list);
+				}
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return list;
+	}
+
+	/**
+	 * Removes all the serviceses from the database.
+	 *
+	 */
+	@Override
+	public void removeAll() {
+		for (Services services : findAll()) {
+			remove(services);
+		}
+	}
+
+	/**
+	 * Returns the number of serviceses.
+	 *
+	 * @return the number of serviceses
+	 */
+	@Override
+	public int countAll() {
+		Long count = (Long)finderCache.getResult(
+			_finderPathCountAll, FINDER_ARGS_EMPTY);
+
+		if (count == null) {
+			Session session = null;
+
+			try {
+				session = openSession();
+
+				Query query = session.createQuery(_SQL_COUNT_SERVICES);
+
+				count = (Long)query.uniqueResult();
+
+				finderCache.putResult(
+					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+			}
+			catch (Exception exception) {
+				throw processException(exception);
+			}
+			finally {
+				closeSession(session);
+			}
+		}
+
+		return count.intValue();
+	}
+
+	@Override
+	public Set<String> getBadColumnNames() {
+		return _badColumnNames;
+	}
+
+	@Override
+	protected EntityCache getEntityCache() {
+		return entityCache;
+	}
+
+	@Override
+	protected String getPKDBName() {
+		return "ServiceIndex";
+	}
+
+	@Override
+	protected String getSelectSQL() {
+		return _SQL_SELECT_SERVICES;
+	}
+
+	@Override
+	protected Map<String, Integer> getTableColumnsMap() {
+		return ServicesModelImpl.TABLE_COLUMNS_MAP;
+	}
+
+	/**
+	 * Initializes the services persistence.
+	 */
+	@Activate
+	public void activate(BundleContext bundleContext) {
+		_bundleContext = bundleContext;
+
+		_argumentsResolverServiceRegistration = _bundleContext.registerService(
+			ArgumentsResolver.class, new ServicesModelArgumentsResolver(),
+			new HashMapDictionary<>());
+
+		_finderPathWithPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathWithoutPaginationFindAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
+			new String[0], true);
+
+		_finderPathCountAll = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
+			new String[0], new String[0], false);
+
+		_finderPathFetchByServiceName = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchByServiceName",
+			new String[] {String.class.getName()}, new String[] {"ServiceName"},
+			true);
+
+		_finderPathCountByServiceName = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countByServiceName",
+			new String[] {String.class.getName()}, new String[] {"ServiceName"},
+			false);
+
+		_finderPathFetchBySubscriptionTypeAndServiceIndex = new FinderPath(
+			FINDER_CLASS_NAME_ENTITY, "fetchBySubscriptionTypeAndServiceIndex",
+			new String[] {String.class.getName(), Long.class.getName()},
+			new String[] {"subscriptionType", "ServiceIndex"}, true);
+
+		_finderPathCountBySubscriptionTypeAndServiceIndex = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBySubscriptionTypeAndServiceIndex",
+			new String[] {String.class.getName(), Long.class.getName()},
+			new String[] {"subscriptionType", "ServiceIndex"}, false);
+
+		_finderPathWithPaginationFindBySubscriptionType = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findBySubscriptionType",
+			new String[] {
+				String.class.getName(), Integer.class.getName(),
+				Integer.class.getName(), OrderByComparator.class.getName()
+			},
+			new String[] {"subscriptionType"}, true);
+
+		_finderPathWithoutPaginationFindBySubscriptionType = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findBySubscriptionType",
+			new String[] {String.class.getName()},
+			new String[] {"subscriptionType"}, true);
+
+		_finderPathCountBySubscriptionType = new FinderPath(
+			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION,
+			"countBySubscriptionType", new String[] {String.class.getName()},
+			new String[] {"subscriptionType"}, false);
+	}
+
+	@Deactivate
+	public void deactivate() {
+		entityCache.removeCache(ServicesImpl.class.getName());
+
+		_argumentsResolverServiceRegistration.unregister();
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
+		unbind = "-"
+	)
+	public void setConfiguration(Configuration configuration) {
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setDataSource(DataSource dataSource) {
+		super.setDataSource(dataSource);
+	}
+
+	@Override
+	@Reference(
+		target = productcatalogPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
+		unbind = "-"
+	)
+	public void setSessionFactory(SessionFactory sessionFactory) {
+		super.setSessionFactory(sessionFactory);
+	}
+
+	private BundleContext _bundleContext;
+
+	@Reference
+	protected EntityCache entityCache;
+
+	@Reference
+	protected FinderCache finderCache;
+
+	private static final String _SQL_SELECT_SERVICES =
+		"SELECT services FROM Services services";
+
+	private static final String _SQL_SELECT_SERVICES_WHERE =
+		"SELECT services FROM Services services WHERE ";
+
+	private static final String _SQL_COUNT_SERVICES =
+		"SELECT COUNT(services) FROM Services services";
+
+	private static final String _SQL_COUNT_SERVICES_WHERE =
+		"SELECT COUNT(services) FROM Services services WHERE ";
+
+	private static final String _ORDER_BY_ENTITY_ALIAS = "services.";
+
+	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
+		"No Services exists with the primary key ";
+
+	private static final String _NO_SUCH_ENTITY_WITH_KEY =
+		"No Services exists with the key {";
+
+	private static final Log _log = LogFactoryUtil.getLog(
+		ServicesPersistenceImpl.class);
+
+	private static final Set<String> _badColumnNames = SetUtil.fromArray(
+		new String[] {
+			"serviceIndex", "serviceName", "description", "serviceType",
+			"onAddCommand", "onUpdateCommand", "onRemoveCommand",
+			"serviceDisplayName"
+		});
+
+	@Override
+	protected FinderCache getFinderCache() {
+		return finderCache;
+	}
+
+	private ServiceRegistration<ArgumentsResolver>
+		_argumentsResolverServiceRegistration;
+
+	private static class ServicesModelArgumentsResolver
+		implements ArgumentsResolver {
+
+		@Override
+		public Object[] getArguments(
+			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
+			boolean original) {
+
+			String[] columnNames = finderPath.getColumnNames();
+
+			if ((columnNames == null) || (columnNames.length == 0)) {
+				if (baseModel.isNew()) {
+					return FINDER_ARGS_EMPTY;
+				}
+
+				return null;
+			}
+
+			ServicesModelImpl servicesModelImpl = (ServicesModelImpl)baseModel;
+
+			long columnBitmask = servicesModelImpl.getColumnBitmask();
+
+			if (!checkColumn || (columnBitmask == 0)) {
+				return _getValue(servicesModelImpl, columnNames, original);
+			}
+
+			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
+				finderPath);
+
+			if (finderPathColumnBitmask == null) {
+				finderPathColumnBitmask = 0L;
+
+				for (String columnName : columnNames) {
+					finderPathColumnBitmask |=
+						servicesModelImpl.getColumnBitmask(columnName);
+				}
+
+				_finderPathColumnBitmasksCache.put(
+					finderPath, finderPathColumnBitmask);
+			}
+
+			if ((columnBitmask & finderPathColumnBitmask) != 0) {
+				return _getValue(servicesModelImpl, columnNames, original);
+			}
+
+			return null;
+		}
+
+		@Override
+		public String getClassName() {
+			return ServicesImpl.class.getName();
+		}
+
+		@Override
+		public String getTableName() {
+			return ServicesTable.INSTANCE.getTableName();
+		}
+
+		private Object[] _getValue(
+			ServicesModelImpl servicesModelImpl, String[] columnNames,
+			boolean original) {
+
+			Object[] arguments = new Object[columnNames.length];
+
+			for (int i = 0; i < arguments.length; i++) {
+				String columnName = columnNames[i];
+
+				if (original) {
+					arguments[i] = servicesModelImpl.getColumnOriginalValue(
+						columnName);
+				}
+				else {
+					arguments[i] = servicesModelImpl.getColumnValue(columnName);
+				}
+			}
+
+			return arguments;
+		}
+
+		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
+			new ConcurrentHashMap<>();
+
+	}
+
 }

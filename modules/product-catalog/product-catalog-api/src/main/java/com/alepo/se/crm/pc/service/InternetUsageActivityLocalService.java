@@ -1,14 +1,17 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
+ * This library is free software; you can redistribute it and/or modify it under
+ * the terms of the GNU Lesser General Public License as published by the Free
+ * Software Foundation; either version 2.1 of the License, or (at your option)
+ * any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT
+ * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
+ * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
+ * details.
  */
+
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.InternetUsageActivity;
@@ -36,285 +39,234 @@ import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
 
-
 /**
- * Provides the local service interface for InternetUsageActivity. Methods of this service
- * will not have security checks based on the propagated JAAS credentials because this
- * service can only be accessed from within the same VM.
+ * Provides the local service interface for InternetUsageActivity. Methods of this
+ * service will not have security checks based on the propagated JAAS
+ * credentials because this service can only be accessed from within the same
+ * VM.
  *
  * @author Brian Wing Shun Chan
  * @see InternetUsageActivityLocalServiceUtil
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
-public interface InternetUsageActivityLocalService extends BaseLocalService, PersistedModelLocalService
-{
+@Transactional(
+	isolation = Isolation.PORTAL,
+	rollbackFor = {PortalException.class, SystemException.class}
+)
+public interface InternetUsageActivityLocalService
+	extends BaseLocalService, PersistedModelLocalService {
 
-    /*
-     * NOTE FOR DEVELOPERS:
-     *
-     * Never modify this interface directly. Add custom service methods to
-     * <code>com.alepo.se.crm.pc.service.impl.InternetUsageActivityLocalServiceImpl</code>
-     * and rerun ServiceBuilder to automatically copy the method declarations to this
-     * interface. Consume the internet usage activity local service via injection or a
-     * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
-     * InternetUsageActivityLocalServiceUtil} if injection and service tracking are not
-     * available.
-     */
-    /**
-     * Adds the internet usage activity to the database. Also notifies the appropriate
-     * model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect InternetUsageActivityLocalServiceImpl for
-     * overloaded versions of the method. If provided, use these entry points to the API,
-     * as the implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param internetUsageActivity the internet usage activity
-     * @return the internet usage activity that was added
-     */
-    @Indexable(type = IndexableType.REINDEX)
-    public InternetUsageActivity addInternetUsageActivity(InternetUsageActivity internetUsageActivity);
+	/*
+	 * NOTE FOR DEVELOPERS:
+	 *
+	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.crm.pc.service.impl.InternetUsageActivityLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the internet usage activity local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link InternetUsageActivityLocalServiceUtil} if injection and service tracking are not available.
+	 */
 
+	/**
+	 * Adds the internet usage activity to the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect InternetUsageActivityLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param internetUsageActivity the internet usage activity
+	 * @return the internet usage activity that was added
+	 */
+	@Indexable(type = IndexableType.REINDEX)
+	public InternetUsageActivity addInternetUsageActivity(
+		InternetUsageActivity internetUsageActivity);
 
-    /**
-     * Creates a new internet usage activity with the primary key. Does not add the
-     * internet usage activity to the database.
-     *
-     * @param activityID the primary key for the new internet usage activity
-     * @return the new internet usage activity
-     */
-    @Transactional(enabled = false)
-    public InternetUsageActivity createInternetUsageActivity(long activityID);
+	/**
+	 * Creates a new internet usage activity with the primary key. Does not add the internet usage activity to the database.
+	 *
+	 * @param activityID the primary key for the new internet usage activity
+	 * @return the new internet usage activity
+	 */
+	@Transactional(enabled = false)
+	public InternetUsageActivity createInternetUsageActivity(long activityID);
 
+	/**
+	 * @throws PortalException
+	 */
+	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
+		throws PortalException;
 
-    /**
-     * @throws PortalException
-     */
-    public PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException;
+	/**
+	 * Deletes the internet usage activity from the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect InternetUsageActivityLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param internetUsageActivity the internet usage activity
+	 * @return the internet usage activity that was removed
+	 */
+	@Indexable(type = IndexableType.DELETE)
+	public InternetUsageActivity deleteInternetUsageActivity(
+		InternetUsageActivity internetUsageActivity);
 
+	/**
+	 * Deletes the internet usage activity with the primary key from the database. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect InternetUsageActivityLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param activityID the primary key of the internet usage activity
+	 * @return the internet usage activity that was removed
+	 * @throws PortalException if a internet usage activity with the primary key could not be found
+	 */
+	@Indexable(type = IndexableType.DELETE)
+	public InternetUsageActivity deleteInternetUsageActivity(long activityID)
+		throws PortalException;
 
-    /**
-     * Deletes the internet usage activity from the database. Also notifies the
-     * appropriate model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect InternetUsageActivityLocalServiceImpl for
-     * overloaded versions of the method. If provided, use these entry points to the API,
-     * as the implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param internetUsageActivity the internet usage activity
-     * @return the internet usage activity that was removed
-     */
-    @Indexable(type = IndexableType.DELETE)
-    public InternetUsageActivity deleteInternetUsageActivity(InternetUsageActivity internetUsageActivity);
+	/**
+	 * @throws PortalException
+	 */
+	@Override
+	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
+		throws PortalException;
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public <T> T dslQuery(DSLQuery dslQuery);
 
-    /**
-     * Deletes the internet usage activity with the primary key from the database. Also
-     * notifies the appropriate model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect InternetUsageActivityLocalServiceImpl for
-     * overloaded versions of the method. If provided, use these entry points to the API,
-     * as the implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param activityID the primary key of the internet usage activity
-     * @return the internet usage activity that was removed
-     * @throws PortalException if a internet usage activity with the primary key could not
-     *             be found
-     */
-    @Indexable(type = IndexableType.DELETE)
-    public InternetUsageActivity deleteInternetUsageActivity(long activityID) throws PortalException;
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public DynamicQuery dynamicQuery();
 
+	/**
+	 * Performs a dynamic query on the database and returns the matching rows.
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @return the matching rows
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-    /**
-     * @throws PortalException
-     */
-    @Override
-    public PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException;
+	/**
+	 * Performs a dynamic query on the database and returns a range of the matching rows.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.InternetUsageActivityModelImpl</code>.
+	 * </p>
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @param start the lower bound of the range of model instances
+	 * @param end the upper bound of the range of model instances (not inclusive)
+	 * @return the range of matching rows
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public <T> List<T> dynamicQuery(
+		DynamicQuery dynamicQuery, int start, int end);
 
+	/**
+	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.InternetUsageActivityModelImpl</code>.
+	 * </p>
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @param start the lower bound of the range of model instances
+	 * @param end the upper bound of the range of model instances (not inclusive)
+	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
+	 * @return the ordered range of matching rows
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public <T> List<T> dynamicQuery(
+		DynamicQuery dynamicQuery, int start, int end,
+		OrderByComparator<T> orderByComparator);
 
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public <T> T dslQuery(DSLQuery dslQuery);
+	/**
+	 * Returns the number of rows matching the dynamic query.
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @return the number of rows matching the dynamic query
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public long dynamicQueryCount(DynamicQuery dynamicQuery);
 
+	/**
+	 * Returns the number of rows matching the dynamic query.
+	 *
+	 * @param dynamicQuery the dynamic query
+	 * @param projection the projection to apply to the query
+	 * @return the number of rows matching the dynamic query
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public long dynamicQueryCount(
+		DynamicQuery dynamicQuery, Projection projection);
 
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public DynamicQuery dynamicQuery();
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public InternetUsageActivity fetchInternetUsageActivity(long activityID);
 
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public ActionableDynamicQuery getActionableDynamicQuery();
 
-    /**
-     * Performs a dynamic query on the database and returns the matching rows.
-     *
-     * @param dynamicQuery the dynamic query
-     * @return the matching rows
-     */
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
+	/**
+	 * Returns a range of all the internet usage activities.
+	 *
+	 * <p>
+	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.InternetUsageActivityModelImpl</code>.
+	 * </p>
+	 *
+	 * @param start the lower bound of the range of internet usage activities
+	 * @param end the upper bound of the range of internet usage activities (not inclusive)
+	 * @return the range of internet usage activities
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public List<InternetUsageActivity> getInternetUsageActivities(
+		int start, int end);
 
-    /**
-     * Performs a dynamic query on the database and returns a range of the matching rows.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
-     * full result set. If <code>orderByComparator</code> is specified, then the query
-     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
-     * then the query will include the default ORDER BY logic from
-     * <code>com.alepo.se.crm.pc.model.impl.InternetUsageActivityModelImpl</code>.
-     * </p>
-     *
-     * @param dynamicQuery the dynamic query
-     * @param start the lower bound of the range of model instances
-     * @param end the upper bound of the range of model instances (not inclusive)
-     * @return the range of matching rows
-     */
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end);
+	/**
+	 * Returns the number of internet usage activities.
+	 *
+	 * @return the number of internet usage activities
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public int getInternetUsageActivitiesCount();
 
+	/**
+	 * Returns the internet usage activity with the primary key.
+	 *
+	 * @param activityID the primary key of the internet usage activity
+	 * @return the internet usage activity
+	 * @throws PortalException if a internet usage activity with the primary key could not be found
+	 */
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public InternetUsageActivity getInternetUsageActivity(long activityID)
+		throws PortalException;
 
-    /**
-     * Performs a dynamic query on the database and returns an ordered range of the
-     * matching rows.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
-     * full result set. If <code>orderByComparator</code> is specified, then the query
-     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
-     * then the query will include the default ORDER BY logic from
-     * <code>com.alepo.se.crm.pc.model.impl.InternetUsageActivityModelImpl</code>.
-     * </p>
-     *
-     * @param dynamicQuery the dynamic query
-     * @param start the lower bound of the range of model instances
-     * @param end the upper bound of the range of model instances (not inclusive)
-     * @param orderByComparator the comparator to order the results by (optionally
-     *            <code>null</code>)
-     * @return the ordered range of matching rows
-     */
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator);
+	/**
+	 * Returns the OSGi service identifier.
+	 *
+	 * @return the OSGi service identifier
+	 */
+	public String getOSGiServiceIdentifier();
 
+	/**
+	 * @throws PortalException
+	 */
+	@Override
+	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
+		throws PortalException;
 
-    /**
-     * Returns the number of rows matching the dynamic query.
-     *
-     * @param dynamicQuery the dynamic query
-     * @return the number of rows matching the dynamic query
-     */
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public long dynamicQueryCount(DynamicQuery dynamicQuery);
+	/**
+	 * Updates the internet usage activity in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
+	 *
+	 * <p>
+	 * <strong>Important:</strong> Inspect InternetUsageActivityLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
+	 * </p>
+	 *
+	 * @param internetUsageActivity the internet usage activity
+	 * @return the internet usage activity that was updated
+	 */
+	@Indexable(type = IndexableType.REINDEX)
+	public InternetUsageActivity updateInternetUsageActivity(
+		InternetUsageActivity internetUsageActivity);
 
-
-    /**
-     * Returns the number of rows matching the dynamic query.
-     *
-     * @param dynamicQuery the dynamic query
-     * @param projection the projection to apply to the query
-     * @return the number of rows matching the dynamic query
-     */
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection);
-
-
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public InternetUsageActivity fetchInternetUsageActivity(long activityID);
-
-
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public ActionableDynamicQuery getActionableDynamicQuery();
-
-
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
-
-
-    /**
-     * Returns a range of all the internet usage activities.
-     *
-     * <p>
-     * Useful when paginating results. Returns a maximum of <code>end - start</code>
-     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
-     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
-     * set. Setting both <code>start</code> and <code>end</code> to
-     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
-     * full result set. If <code>orderByComparator</code> is specified, then the query
-     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
-     * then the query will include the default ORDER BY logic from
-     * <code>com.alepo.se.crm.pc.model.impl.InternetUsageActivityModelImpl</code>.
-     * </p>
-     *
-     * @param start the lower bound of the range of internet usage activities
-     * @param end the upper bound of the range of internet usage activities (not
-     *            inclusive)
-     * @return the range of internet usage activities
-     */
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public List<InternetUsageActivity> getInternetUsageActivities(int start, int end);
-
-
-    /**
-     * Returns the number of internet usage activities.
-     *
-     * @return the number of internet usage activities
-     */
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public int getInternetUsageActivitiesCount();
-
-
-    /**
-     * Returns the internet usage activity with the primary key.
-     *
-     * @param activityID the primary key of the internet usage activity
-     * @return the internet usage activity
-     * @throws PortalException if a internet usage activity with the primary key could not
-     *             be found
-     */
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public InternetUsageActivity getInternetUsageActivity(long activityID) throws PortalException;
-
-
-    /**
-     * Returns the OSGi service identifier.
-     *
-     * @return the OSGi service identifier
-     */
-    public String getOSGiServiceIdentifier();
-
-
-    /**
-     * @throws PortalException
-     */
-    @Override
-    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-    public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
-
-
-    /**
-     * Updates the internet usage activity in the database or adds it if it does not yet
-     * exist. Also notifies the appropriate model listeners.
-     *
-     * <p>
-     * <strong>Important:</strong> Inspect InternetUsageActivityLocalServiceImpl for
-     * overloaded versions of the method. If provided, use these entry points to the API,
-     * as the implementation logic may require the additional parameters defined there.
-     * </p>
-     *
-     * @param internetUsageActivity the internet usage activity
-     * @return the internet usage activity that was updated
-     */
-    @Indexable(type = IndexableType.REINDEX)
-    public InternetUsageActivity updateInternetUsageActivity(InternetUsageActivity internetUsageActivity);
 }
