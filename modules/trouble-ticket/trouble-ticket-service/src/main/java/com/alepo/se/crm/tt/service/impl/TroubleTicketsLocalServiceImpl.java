@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.tt.service.impl;
 
+import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.crm.tt.exception.NoSuchEscalationJobException;
@@ -27,6 +28,7 @@ import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsHistoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.crm.tt.service.base.TroubleTicketsLocalServiceBaseImpl;
+import com.alepo.se.crm.tt.utils.TroubleTicketUtil;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
@@ -35,9 +37,10 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.counter.kernel.service.CounterLocalServiceUtil;
 import com.liferay.portal.aop.AopService;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-
 import com.liferay.portal.kernel.dao.orm.ProjectionFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
+import com.liferay.portal.kernel.exception.PortalException;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -53,11 +56,6 @@ import org.apache.commons.collections.CollectionUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.time.DateUtils;
 import org.osgi.service.component.annotations.Component;
-
-import com.liferay.portal.kernel.exception.PortalException;
-import com.liferay.portal.kernel.exception.SystemException;
-
-import com.alepo.se.crm.subscriber.model.Subscriber;
 
 
 /**
@@ -283,6 +281,7 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
     @Override
     public TroubleTickets updateTroubleTickets(TroubleTickets troubleTicket) throws SystemException
     {
+        TroubleTicketUtil.getInstance().getkeyDifference(troubleTicket);
         if (troubleTicket.getOldStatus() != troubleTicket.getStatus())
         {
             LogFactoryUtil.getLog(this.getClass())

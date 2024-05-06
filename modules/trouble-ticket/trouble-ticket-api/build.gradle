@@ -60,4 +60,5 @@ dependencies {
 	compileOnly project(":modules:reseller-management:reseller-management-api")
 	compileOnly project(":modules:inventory-management:inventory-management-api")
 	compileOnly project(":modules:liferay-extension:liferay-extension-api")
+	compileOnly project(":modules:provisioning:provisioning-api")
 }

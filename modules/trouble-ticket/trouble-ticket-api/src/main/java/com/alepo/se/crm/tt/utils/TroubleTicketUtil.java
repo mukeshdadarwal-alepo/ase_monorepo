@@ -4,20 +4,31 @@
 package com.alepo.se.crm.tt.utils;
 
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.tt.model.TTReplyDept;
 import com.alepo.se.crm.tt.model.TroubleTicketSubcategory;
+import com.alepo.se.crm.tt.model.TroubleTickets;
 import com.alepo.se.crm.tt.service.TTReplyDeptLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TTStandardReplyLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
+import com.alepo.se.workflow.handler.DelegateContext;
+import com.alepo.se.workflow.handler.DelegateHandlerThreadLocal;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
 import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
+import java.util.HashSet;
+import java.util.Iterator;
 import java.util.List;
+import java.util.Set;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 
 public class TroubleTicketUtil
@@ -111,6 +122,95 @@ public class TroubleTicketUtil
         catch (PortalException e)
         {
             logger.error("Could not delete Category / Subcategory : " + e.getMessage());
+        }
+    }
+
+
+    // This function uses for the conversion of the strng in the json
+    public JSONObject convertStringToJSON(String inputString) throws JSONException
+    {
+        JSONObject jsonObject = new JSONObject();
+        String[] pairs = inputString.substring(1, inputString.length() - 1).split(",");
+        for (String pair : pairs)
+        {
+            String[] keyValue = pair.split("=");
+            if (keyValue.length == 2)
+            {
+                jsonObject.put(keyValue[0].trim(), keyValue[1].trim());
+            }
+        }
+        return jsonObject;
+    }
+
+
+    // This function uses for the comparing two json object
+    public Set<String> compareData(JSONObject oldjson, JSONObject newjson)
+    {
+        Set<String> differingKeys = new HashSet<>();
+        try
+        {
+            String dateString = oldjson.getString("ticketDueDate");
+            String newdateString = newjson.getString("ticketDueDate");
+            SimpleDateFormat inputFormat = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss.S");
+            Date date = new Date();
+            date = inputFormat.parse(dateString);
+            SimpleDateFormat outputFormat = new SimpleDateFormat("EEE MMM dd HH:mm:ss z yyyy");
+            String formattedDate = outputFormat.format(date);
+            // Update the original JSON object with the formatted date
+            oldjson.put("ticketDueDate", formattedDate);
+            Iterator<String> keys = newjson.keys();
+            while (keys.hasNext())
+            {
+                String key = keys.next();
+                if (!oldjson.has(key) || !oldjson.get(key).equals(newjson.get(key)))
+                {
+                    differingKeys.add(key);
+                }
+            }
+        }
+        catch (Exception e)
+        {
+            logger.info(e);
+        }
+        return differingKeys;
+    }
+
+
+    public void getkeyDifference(TroubleTickets troubleTicket)
+    {
+        DelegateContext ctx = DelegateHandlerThreadLocal.getThreadObect().getContext();
+        Object oldTTObject = ctx.getValue("oldTTObject");
+        Object newTTObject = troubleTicket;
+        try
+        {
+            JSONObject oldjson = convertStringToJSON(oldTTObject.toString());
+            JSONObject newjson = convertStringToJSON(newTTObject.toString());
+            Set<String> ignorekeyset = new HashSet<>();
+            String[] elements = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "SkipTroubleTicketNotification")
+                    .split(",");
+            for (String element : elements)
+            {
+                ignorekeyset.add(element.trim());
+            }
+            Set<String> differingKeys = compareData(oldjson, newjson);
+            if (differingKeys.contains("lastUpdatedFromIP"))
+            {
+                differingKeys.remove("lastUpdatedFromIP");
+            }
+            logger.info("Different keys : " + differingKeys);
+            if (ignorekeyset.equals(differingKeys) || differingKeys.isEmpty())
+            {
+                ctx.setValue("skippingNotifications", true);
+                logger.info("skipping notification send to the customer");
+            }
+            else
+            {
+                logger.info("sending notification to the customer");
+            }
+        }
+        catch (Exception e)
+        {
+            logger.error(e);
         }
     }
 }
