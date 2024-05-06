@@ -2,6 +2,11 @@
 <databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-2.0.xsd">
 	
 	<changeSet author='lovish.kalra' id='25April2024_16:50:00'>
+		<preConditions onFail="MARK_RAN">
+			<sqlCheck expectedResult="0">              
+            	  SELECT COUNT(*) FROM information_schema.PARTITIONS WHERE TABLE_SCHEMA = (SELECT DATABASE()) AND TABLE_NAME IN ('actionlog', 'billingtransactions', 'billingtransactionshistory', 'dunningnotificationlogs', 'externaltransactionlog', 'financialtransactionshistory', 'logintracker', 'notifications', 'operationserrorhistory', 'operationshistory', 'payments', 'paymentshistory', 'provisioninglogs') AND PARTITION_NAME = 'P202501'
+         	</sqlCheck>
+        </preConditions>
 		<comment>CRMUP-1486 : Partitioning Changes For 12.0.0</comment>
 		<sql>
 			<![CDATA[
@@ -251,6 +256,11 @@
 		<tagDatabase tag='12.0.0_25April2024_16:50:00' />
 	</changeSet>
 	<changeSet author='lovish.kalra' id='25April2024_17:50:00'>
+		<preConditions onFail="MARK_RAN">
+			<sqlCheck expectedResult="0">              
+            	  SELECT COUNT(*) FROM information_schema.PARTITIONS WHERE TABLE_SCHEMA = (SELECT DATABASE()) AND TABLE_NAME IN ('mediationedrhistory') AND PARTITION_NAME = 'P202312'
+         	</sqlCheck>
+        </preConditions>
 		<comment>CRMUP-98 : Session Calls - added the partioning changes</comment>
 		<sql>
 			<![CDATA[
