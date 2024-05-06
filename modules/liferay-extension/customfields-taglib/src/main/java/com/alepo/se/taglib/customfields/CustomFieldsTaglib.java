@@ -7,6 +7,7 @@ import com.alepo.se.administrator.model.CustomFieldsEntity;
 import com.alepo.se.administrator.service.CustomFieldsEntityLocalServiceUtil;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
 import com.alepo.se.administrator.service.persistence.CustomFieldsEntityPK;
+import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.taglib.util.FetchRoles;
 import com.alepo.se.taglib.util.PortletMapClass;
 import com.alepo.se.taglib.util.RoleBasedAccess;
@@ -22,8 +23,8 @@ import com.liferay.portal.kernel.util.PortalUtil;
 
 import java.lang.reflect.Method;
 import java.util.List;
+import java.util.Locale;
 
-import javax.portlet.RenderResponse;
 import javax.servlet.ServletRequest;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.jsp.JspException;
@@ -106,12 +107,15 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
         try
         {
             logger.debug("Entity to get fields =" + entity + ", record id =" + recordId);
-            String entity1 = findModelClassesByName(entity);
-            String entityName = Class.forName(entity1).getSimpleName();
+            Locale locale = CommonUtils.getUserLocale();
+            String showMore = LanguageUtil.get(locale, "SHOW_MORE");
+            String showLess = LanguageUtil.get(locale, "SHOW_LESS");
+            String modelClassName = findModelClassesByName(entity);
+            String entityName = Class.forName(modelClassName).getSimpleName();
             Class entityUtilClass = Class
-                    .forName(AjaxHelper.getServicePackage(Class.forName(entity1).getPackage().getName()) + entityName + "LocalServiceUtil");
+                    .forName(AjaxHelper.getServicePackage(Class.forName(modelClassName).getPackage().getName()) + entityName + "LocalServiceUtil");
             Method getMethod = null;
-            Class returnType = UIHelper.getMethod(Class.forName(entity1), "primaryKey").getReturnType();
+            Class returnType = UIHelper.getMethod(Class.forName(modelClassName), "primaryKey").getReturnType();
             getMethod = entityUtilClass.getMethod("create" + entityName, returnType);
             Object record = getMethod.invoke(null, AjaxHelper.getValueByType(returnType, recordId));
             getMethod = entityUtilClass.getMethod("get" + entityName, returnType);
@@ -127,20 +131,13 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
             List<Object> items = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
             if (items.size() > 0)
             {
-                String plns1 = "";
                 HttpServletRequest request = (HttpServletRequest) pageContext.getRequest();
-                RenderResponse renderResponse = (RenderResponse) pageContext.getAttribute("renderResponse");
-                if (request != null)
-                {
-                    plns1 = renderResponse.getNamespace();
-                }
                 User user = PortalUtil.getUser(request);
                 PortletMapClass portletMapClass = FetchRoles.getPortletMapClass(getPortletId(request), request, user);
                 RoleBasedAccess roleBasedAccess = new RoleBasedAccess(portletMapClass);
                 JspWriter out = pageContext.getOut();
                 out.println("<div class=\"row px-4\">");
                 out.println("<div class=\"col-sm-6 pb-2\">");
-                // logger.debug(record.toString());
                 int i = 1;
                 for (Object fieldObj : items)
                 {
@@ -160,7 +157,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
                         out.println("</div></div>");
                         out.println("<div id=\"showMoreDiv" + entityName
                                 + "\" style=\"margin:5px 20px;\"> <a href=\"#\" id=\"showMoreLink\" onClick=\"showMoreRows" + entityName
-                                + "();return false;\" >Show More</a></div>");
+                                + "();return false;\" >" + showMore + "</a></div>");
                         out.println("<div class=\"row px-4\"  id=\"showMoreTable" + entityName + "\" style=\"display:none\">");
                         out.println("<div class=\"col-sm-6 pb-2 taglib-search-iterator\">");
                     }
@@ -168,7 +165,7 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
                 out.println("</div></div>");
                 out.println(
                         "<div id=\"showLessDiv" + entityName + "\" style=\"display:none\"> <a href=\"#\" id=\"showLessLink\" onClick=\"showLessRows"
-                                + entityName + "();return false;\" >Show Less</a></div>");
+                                + entityName + "();return false;\" >" + showLess + "</a></div>");
                 out.println("<script type=\"text/javascript\">" + "function showMoreRows" + entityName + "(){" + "$('#showMoreTable" + entityName
                         + "').removeAttr('style');" + "$('#showMoreDiv" + entityName + "').attr('style','display:none');" + "$('#showLessDiv"
                         + entityName + "').removeAttr('style');" + "$('#showLessDiv" + entityName + "').css('margin','5px 20px');return false;" + "}"
@@ -252,7 +249,6 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
         String expressionString = "";
         String requiredFont = "";
         String roleBaseAccessString = entity.getFieldName();
-        // logger.debug(roleBaseAccessString);
         if (!(roleBasedAccess.isShowable(roleBaseAccessString)))
         {
             return "";
@@ -342,8 +338,8 @@ public class CustomFieldsTaglib extends TagSupport implements TagInf
             returnElement += "<input type='text'  maxchars='" + fieldLenth + "' size='30' name='" + entity.getFieldName() + "' class='" + " "
                     + fieldClasses + "' " + " value=\"" + recordValue + "\"" + expressionString + "/>";
         }
-        String returnString = "<div class=\"row\"><label for='" + entity.getFieldlabel() + "'>" + LanguageUtil.get(request.getLocale(), entity.getFieldlabel()) + requiredFont
-                + " </label></div> ";
+        String returnString = "<div class=\"row\"><label for='" + entity.getFieldlabel() + "'>"
+                + LanguageUtil.get(request.getLocale(), entity.getFieldlabel()) + requiredFont + " </label></div> ";
         returnString += "<div class=\"row pb-2\">" + returnElement + "</div>";
         return returnString;
     }
