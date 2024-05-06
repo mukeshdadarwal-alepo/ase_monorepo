@@ -541,7 +541,8 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                         }
                         selectValueText.append("</select>");
                     }
-                    out.append(String.format("<div style='display:none' class=\"col-md-4\"><label for='%s'>%s</label><br/> <select id=\"%s\">%s</select> %s</div>",
+                    out.append(String.format(
+                            "<div style='display:none' class=\"col-md-4\"><label for='%s'>%s</label><br/> <select id=\"%s\">%s</select> %s</div>",
                             searchColumnName, getLanguageValue(searchColumnLanguage), searchColumnId, selectText.toString(),
                             selectValueText.toString()));
                 }
@@ -645,7 +646,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 if (tagName.equalsIgnoreCase("actionHTML"))
                 {
                     actionHTML = (regexMatcher.group(2));
-                    if (!actionHTML.contains("float-right") && actionHTML.toLowerCase().contains("button")) 
+                    if (!actionHTML.contains("float-right") && actionHTML.toLowerCase().contains("button"))
                     {
                         actionHTML = actionHTML.replaceAll("class='(.*?)'", "class='$1 float-right'");
                         actionHTML = actionHTML.replaceAll("class=\"(.*?)\"", "class=\"$1 float-right\"");
@@ -820,7 +821,17 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
             out.append(String.format(" if(api.rows().data().length == 0){  showSearch('#%s','#%s'); } ", searchFormId, listFormId));
             out.append(String.format(" else { hideSearch('#%s','#%s'); } ", searchFormId, listFormId));
         }
+        if (!StringUtils.isEmpty(getAfterCallBackFunction()))
+        {
+            out.append(getAfterCallBackFunction() + "();");
+        }
         out.append("},");
+        if (!StringUtils.isEmpty(getInitCallBackFunction()))
+        {
+            out.append("'initComplete': function (settings, json) { ");
+            out.append(getInitCallBackFunction() + "();");
+            out.append("},");
+        }
         out.append(String.format(" 'columnDefs': [%s],", getColumnDefinations()));
         out.append(String.format(" 'columns': [%s],", getColumns()));
         if (rowGroupingJS != null && rowGroupingJS.size() > 0)
@@ -1162,12 +1173,12 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         }
         catch (WindowStateException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
         }
         catch (SystemException e1)
         {
             logger.error(e1);
-            logger.error("Error occurred: "+e1.getMessage());
+            logger.error("Error occurred: " + e1.getMessage());
         }
         return importUrl;
     }
