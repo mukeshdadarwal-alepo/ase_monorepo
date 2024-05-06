@@ -19,22 +19,39 @@
 	attachmentURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <script type="text/javascript">
+	//Map for setting parameters and values for actionUrls
+	var paramMap = new Map();
+	var baseActionUrl = "<%=tt_actionURL%>";
+	
+	//Function for appending parameters and values which returns actionUrl
+	function getActionUrl(paramMap)
+	{
+		var url = baseActionUrl;
+		paramMap.forEach((value, key) => {
+            url += "&&"+key+"="+value;
+		});
+        return url;
+	}
+	
 	Date.prototype.addHours= function(h){
 	    this.setHours(this.getHours()+h);
 	    return this;
 	}
 	function getMembers(plid, JSONObject){
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
-		var url = "<%=tt_actionURL%>";
-		url = url+"&&CMD=getGroupMembers&&recId="+troubleTicketIndex+"&&assignedTo="+$('input[name=<portlet:namespace/>assignedTo]:checked').val();
+		paramMap.clear();
+		paramMap.set('CMD', 'getGroupMembers');
+		paramMap.set('recId', troubleTicketIndex);
+		paramMap.set('assignedTo', $('input[name=<portlet:namespace/>assignedTo]:checked').val());
 	 	if($('[name=<portlet:namespace/>userGroupIndex]').val()>0){
-			url=url+"&&userGroupIndex="+$('[name=<portlet:namespace/>userGroupIndex]').val();
+			paramMap.set('userGroupIndex', $('[name=<portlet:namespace/>userGroupIndex]').val());
 		}
 		if($('[name=<portlet:namespace/>assignedAffiliateIndex]').val()>0){
 			$('[name=<portlet:namespace/>userGroupIndex]').empty();
 			$('[name=<portlet:namespace/>userGroupIndex]').val(null);
-			url=url+"&&assignedAffiliateIndex="+$('[name=<portlet:namespace/>assignedAffiliateIndex]').val();
+			paramMap.set('assignedAffiliateIndex', $('[name=<portlet:namespace/>assignedAffiliateIndex]').val());
 		}
+		var url = getActionUrl(paramMap);
 	 	$.ajax({
 			type: "POST",
 			url: url,
@@ -80,7 +97,7 @@
 			}
 		});
 	}
-	function subcategoryOnChange(plid, JSONObject,setFromObject, data,savedAdditionalFields,savedSubCategoryIndex){
+	function subcategoryOnChange(plid, JSONObject, setFromObject, data, savedAdditionalFields, savedSubCategoryIndex){
 		var selectedSubcategory = $('[name=<portlet:namespace/>ttSubCategoryIndex]').val();
 		$('[name=<portlet:namespace/>userGroupIndex]').empty();
 		if (JSONObject[selectedSubcategory]){
@@ -98,11 +115,11 @@
 				if ($('[name=<portlet:namespace/>ticketDueDateSecond]').val() != undefined)
 				{
 				var newCreateDateObject = new Date(parseInt($('[name=<portlet:namespace/>ticketDueDateSecond]').val())).addHours(JSONObject[selectedSubcategory].sla);
-				$('#dueDateLabel').text(searchDateFormat.format(newCreateDateObject));
+				$('#dueDateLabel').text(getSearchDateFormat().format(newCreateDateObject));
 				$('[name=<portlet:namespace/>ticketDueDate]').val($('#dueDateLabel').text());
 				}
-				if (json){
-					$('[name=<portlet:namespace/>userGroupIndex]').val(json.UserGroupIndex);
+				if (data){
+					$('[name=<portlet:namespace/>userGroupIndex]').val(data.UserGroupIndex);
 				}
 			}else {
 				$('#dueDateLabel').text(getSearchDateFormat().format(new Date().addHours(JSONObject[selectedSubcategory].sla))+'');
@@ -116,19 +133,14 @@
 	function getConfiguration(configGroup){
 		return new Promise((resolve,reject)=>{
 			try{
-				var url = Liferay.PortletURL.createActionURL();
-				url.setWindowState('exclusive');
-
-				url.setPortletId('troubleticket_WAR_troubleticket5231');
-				url.setParameter("struts_action", "/ase/troubleticket_action");
-				url.setParameter("CMD", "getConfiguration");  // Updated CMD parameter
-				url.setParameter("configGroup", configGroup);  // Updated CMD parameter
+				var url = "<%=tt_actionURL%>";
+				url=url+"&&CMD=getConfiguration&&configGroup="+configGroup;
 				$.ajax({
 					type: "POST",
 					url: url,
 					contentType: "application/json",     // Set the content type to JSON
 					success: function(data) {
-						resolve(JSON.parse(data));
+						resolve(data);
 					},
 					error: function(e) {
 						reject(e);
@@ -181,7 +193,6 @@
 						var t2 = document.createElement("select");
 						t2.id = additionalDetail.label + i;
 						t2.name = additionalDetail.label;
-						console.log(JSONObject,additionalFields)
 						if(sysParams.additional.hasOwnProperty(additionalDetail.label)){
 							sysParams.additional[additionalDetail.label]=" -- Select -- ,"+sysParams.additional[additionalDetail.label];
 							sysParams.additional[additionalDetail.label].split(",").forEach(function(item){
@@ -196,7 +207,7 @@
 							t2.readOnly = true;
 						}
 						var classes = additionalDetail.isMandatory ? 'required' : '';
-						t2.className = classes;
+						t2.className = classes + ' form-control';
 					} else {
 						var t2 = document.createElement("input");
 						t2.id = additionalDetail.label + i;
@@ -207,7 +218,7 @@
 							t2.readOnly = true;
 						}
 						var classes = (additionalDetail.type === 'number') ? (additionalDetail.isMandatory ? 'number required' : 'number') : (additionalDetail.isMandatory ? 'required' : '');
-						t2.className = classes;
+						t2.className = classes + ' form-control';
 					}
 					cell2.appendChild(t2);
 				}
@@ -232,15 +243,17 @@
 		var JSONObject = new Object();
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
 		$('[name=<portlet:namespace/>ttSubCategoryIndex]').empty();
-		var url = "<%=tt_actionURL%>";
-	 	url=url+"&&CMD=getSubcategory&&recId="+troubleTicketIndex;
+		paramMap.clear();
+		paramMap.set('CMD', 'getSubcategory');
+		paramMap.set('recId', troubleTicketIndex);
 	 	if(categoryIndex){
-	 		url=url+"&&category="+categoryIndex;
+	 		paramMap.set('category', categoryIndex);
 	 	}else{
-	 		url=url+"&&category="+$('[name=<portlet:namespace/>ttCategoryIndex]').val();
+	 		paramMap.set('category', $('[name=<portlet:namespace/>ttCategoryIndex]').val());
 	 	}
 		var raisedForParameter = raisedFor?raisedFor:$('[name=<portlet:namespace/>raisedFor]').val(); 
-		url=url+"&&raisedFor="+raisedForParameter;
+		paramMap.set('raisedFor', raisedForParameter);
+		var url = getActionUrl(paramMap);
 		$.ajax({
 			type: "POST",
 			url: url,
@@ -281,13 +294,15 @@
 		var JSONObject = new Object();
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
 		$('[name=<portlet:namespace/>ttSubCategoryIndex]').empty();
-		var url = "<%=tt_actionURL%>";
-		url=url+"&&CMD=getSubcategory&&recId="+troubleTicketIndex;
+		paramMap.clear();
+		paramMap.set('CMD', 'getSubcategory');
+		paramMap.set('recId', troubleTicketIndex);
 	 	if(categoryIndex){
-	 		url=url+"&&category="+categoryIndex;
+	 		paramMap.set('category', categoryIndex);
 	 	}else{
-	 		url=url+"&&category="+$('[name=<portlet:namespace/>ttCategoryIndex]').val();
+	 		paramMap.set('category', $('[name=<portlet:namespace/>ttCategoryIndex]').val());
 	 	}
+	 	var url = getActionUrl(paramMap); 
 		$.ajax({
 			type: "POST",
 			url: url,
@@ -338,14 +353,17 @@
 		$('[name=<portlet:namespace/>ttCategoryIndex]').empty();
 		$('[name=<portlet:namespace/>ttCategoryIndex]').append("<option value=''>-- Suggested Categories --</option>");
 		$('[name=<portlet:namespace/>ttSubCategoryIndex]').empty();
-		var url = "<%=tt_actionURL%>";
-		url=url+"&&CMD=getTTCategoryList&&recId="+troubleTicketIndex+"&&TTType="+ttType;
+		paramMap.clear();
+		paramMap.set('CMD', 'getTTCategoryList');
+		paramMap.set('recId', troubleTicketIndex);
+		paramMap.set('TTType', ttType);
+		var url = getActionUrl(paramMap);
 	 	$.ajax({
 			type: "POST",
 			url: url,
 			success: function(data)
 			{
-				if(json.statusCode == '0')
+				if(data.statusCode == '0')
 				{
 					if(typeof data.additional !=='undefined')
 					{
@@ -370,8 +388,11 @@
 		$('[name=<portlet:namespace/>ttCategoryIndex]').empty();
 		$('[name=<portlet:namespace/>ttCategoryIndex]').append("<option value=''>-- Suggested Categories --</option>");
 		$('[name=<portlet:namespace/>ttSubCategoryIndex]').empty();
-		var url = "<%=tt_actionURL%>";
-	 	url=url+"&&CMD=getTTCategoryListForBothCustomerAndAffiliate&&recId="+troubleTicketIndex+"&&TTType="+ttType;
+		paramMap.clear();
+		paramMap.set('CMD', 'getTTCategoryListForBothCustomerAndAffiliate');
+		paramMap.set('recId', troubleTicketIndex);
+		paramMap.set('TTType', ttType);
+		var url = getActionUrl(paramMap);
 	 	$.ajax({
 			type: "POST",
 			url: url,
@@ -391,8 +412,11 @@
 	function changingSlaTimeOnSubcategory(plid,selectedSubCategoryValue){
 		var JSONObject = new Object();
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
-		var url = "<%=tt_actionURL%>";
-	 	url=url+"&&CMD=getSubcategory&&recId="+troubleTicketIndex+"&&category="+$('[name=<portlet:namespace/>ttCategoryIndex]').val();
+		paramMap.clear();
+		paramMap.set('CMD', 'getSubcategory');
+		paramMap.set('recId', troubleTicketIndex);
+		paramMap.set('category', $('[name=<portlet:namespace/>ttCategoryIndex]').val());
+		var url = getActionUrl(paramMap);
 	    $.ajax({
 			type: "POST",
 			url: url,
@@ -429,9 +453,12 @@
 	function setUserDetails(plid)
 	{
 		var userIndex = $('[name=<portlet:namespace/>subscriberIndex]').val();
-		var userDetailsURL = "<%=tt_actionURL%>";
+		var userDetailsURL = '';
+		paramMap.clear();
 	 	if (userIndex != '0'){
-	 		userDetailsURL = userDetailsURL+"&&CMD=getUserTemplate&&userIndex="+userIndex;
+	 		paramMap.set('CMD', 'getUserTemplate');
+			paramMap.set('userIndex', userIndex);
+			userDetailsURL = getActionUrl(paramMap);
 	 	}
 	 	else{
 			return;
