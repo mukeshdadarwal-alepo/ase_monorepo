@@ -9,7 +9,7 @@
     String userIndex = ParamUtil.getString(request,"userIndex");
     String subscriberId = ParamUtil.getString(request,"subscriberId");
 	Services service=ServicesLocalServiceUtil.getServices(serviceName);
-    boolean omsFlag = service.isExternalActivationRequired();
+    boolean omsFlag = service.isExternalCancellationRequired();
    %>
 <script type="text/javascript">
 jQuery(document).ready(function() {

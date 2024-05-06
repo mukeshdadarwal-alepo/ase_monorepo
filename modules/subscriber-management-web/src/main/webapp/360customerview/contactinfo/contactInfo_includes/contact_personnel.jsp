@@ -23,6 +23,7 @@
 	Map<String, String> preferredCurrencyMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","PreferredCurrency");
 	Map<String, String> userCategoryMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","UserCategory");
 	Map<String, String>	userSubCategoryMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","UserSubCategory");
+	Map<String, String>	userGenderMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","UserGender");
 	try
     	{
 	    	double unpaidAmount=0f;
@@ -41,6 +42,7 @@
     request.setAttribute("preferredCurrencyMap", preferredCurrencyMap);
     request.setAttribute("userCategoryMap", userCategoryMap);
     request.setAttribute("preferredLanguageMap", paramPreferredLanguage);
+    request.setAttribute("userGenderMap", userGenderMap);
     SubscriberState currentState = subscriberOj.getState();
     String availableGlobalTags = ConfUtil.getInstance().getMapValuesAsCommaSeparatedString("admin", "", "SubscriberTags");
 %>
@@ -212,7 +214,26 @@ function dobValidate()
             <alepo-core:div class="row">
                 <alepo-core:input type="text" maxchars="120" id="lastName" name="lastName" value="${subscriberDetailOj.lastName}"> </alepo-core:input>
             </alepo-core:div>
-
+			<alepo-core:div dependson="gender">
+    			<alepo-core:div>
+        			<label for="gender">
+		            	<alepo-core:message key="GENDER" />
+	        		</label>
+    			</alepo-core:div>
+    			<alepo-core:div dependson="gender">
+        			<alepo-core:select name="Gender">
+            			<option value="">
+                			<liferay-ui:message key="--None--"/>
+            			</option>
+            			<c:forEach items="${userGenderMap}" var="userGenderEntry">
+                			<option value="${userGenderEntry.key}" <c:out value="${subscriberDetailOj.gender==userGenderEntry.key?'selected':''}"/>>
+                    			${userGenderEntry.value}
+                			</option>
+            			</c:forEach>                            
+        			</alepo-core:select>    
+    			</alepo-core:div>                            
+			</alepo-core:div>
+			<alepo-core:div dependson="dateOfBirth">
             <%
                 String displayDOB = "";
                 String hiddenDOB = "";
@@ -222,10 +243,12 @@ function dobValidate()
                 }
                     catch(Exception e){
                 }
-            %>
+            %>            
             <alepo-core:div class="row"><label for="dateOfBirth1"><alepo-core:message key="DATE_OF_BIRTH" dependson="dateOfBirth1"/></label></alepo-core:div>
             <alepo-core:div class="row" dependson="dateOfBirth">
+            	<input type="hidden" name="<portlet:namespace/>dateOfBirth" id="dateOfBirth_Field" readonly="readonly"   value="<%=displayDOB%>"/>
 				<alepo-core:input type="text" name="dateOfBirth" readonly="readonly"  id="dateOfBirth"  class="dateTime notFutureDate" value="<%=hiddenDOB%>"></alepo-core:input> 
+            </alepo-core:div>
             </alepo-core:div>
             <alepo-core:div class="row"><label for="userIdentificationNo"><alepo-core:message key="NATIONALID_PASSPORT" dependson="userIdentificationNo"/></label></alepo-core:div>
             <alepo-core:div id="test" class="row" dependson="userIdentificationNo">

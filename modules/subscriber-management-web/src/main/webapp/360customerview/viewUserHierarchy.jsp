@@ -79,7 +79,7 @@ function getHierarchyListData(subscriberId, childUserId, firstName, lastName)
 					var classType = (hierarchy % 2) == 0 ? "odd" : "even"; 
 					
 					addTableData = addTableData.concat('<tr class="',classType,'">');
-					addTableData = addTableData.concat(addHierarchyRowData(hierarchyId.subscriberId, hierarchyId.userIndex, hierarchyId.firstName,hierarchyId.lastname));
+					addTableData = addTableData.concat(addHierarchyRowData(hierarchyId.subscriberId, hierarchyId.userIndex, hierarchyId.firstName,hierarchyId.lastName));
 					addTableData = addTableData.concat('</tr>');
 				}                                                     
 			}
