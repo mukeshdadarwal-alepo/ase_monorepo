@@ -236,7 +236,7 @@
 		<column name="isAffiliate" type="boolean" db-name="isAffiliate"></column>
 		<column name="CustomDate1" type="Date" db-name="CustomDate1"></column>
 		<column name="CustomDate2" type="Date" db-name="CustomDate2"></column>
-		<column name="ReferralDiscount" type="int" db-name="ReferralDiscount"></column>
+		<column name="referralDiscountProcessed" type="int" db-name="ReferralDiscountProcessed"></column>
 		
 		<finder return-type="Subscriber" name="subscriberId">
 			<finder-column name="subscriberId" />

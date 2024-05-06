@@ -1137,17 +1137,17 @@ public interface SubscriberModel extends BaseModel<Subscriber> {
 	public void setCustomDate2(Date CustomDate2);
 
 	/**
-	 * Returns the referral discount of this subscriber.
+	 * Returns the referral discount processed of this subscriber.
 	 *
-	 * @return the referral discount of this subscriber
+	 * @return the referral discount processed of this subscriber
 	 */
-	public int getReferralDiscount();
+	public int getReferralDiscountProcessed();
 
 	/**
-	 * Sets the referral discount of this subscriber.
+	 * Sets the referral discount processed of this subscriber.
 	 *
-	 * @param ReferralDiscount the referral discount of this subscriber
+	 * @param referralDiscountProcessed the referral discount processed of this subscriber
 	 */
-	public void setReferralDiscount(int ReferralDiscount);
+	public void setReferralDiscountProcessed(int referralDiscountProcessed);
 
 }

@@ -120,7 +120,8 @@ public class SubscriberWrapper
 		attributes.put("isAffiliate", isIsAffiliate());
 		attributes.put("CustomDate1", getCustomDate1());
 		attributes.put("CustomDate2", getCustomDate2());
-		attributes.put("ReferralDiscount", getReferralDiscount());
+		attributes.put(
+			"referralDiscountProcessed", getReferralDiscountProcessed());
 
 		return attributes;
 	}
@@ -579,10 +580,11 @@ public class SubscriberWrapper
 			setCustomDate2(CustomDate2);
 		}
 
-		Integer ReferralDiscount = (Integer)attributes.get("ReferralDiscount");
+		Integer referralDiscountProcessed = (Integer)attributes.get(
+			"referralDiscountProcessed");
 
-		if (ReferralDiscount != null) {
-			setReferralDiscount(ReferralDiscount);
+		if (referralDiscountProcessed != null) {
+			setReferralDiscountProcessed(referralDiscountProcessed);
 		}
 	}
 
@@ -1638,13 +1640,13 @@ public class SubscriberWrapper
 	}
 
 	/**
-	 * Returns the referral discount of this subscriber.
+	 * Returns the referral discount processed of this subscriber.
 	 *
-	 * @return the referral discount of this subscriber
+	 * @return the referral discount processed of this subscriber
 	 */
 	@Override
-	public int getReferralDiscount() {
-		return model.getReferralDiscount();
+	public int getReferralDiscountProcessed() {
+		return model.getReferralDiscountProcessed();
 	}
 
 	/**
@@ -2575,13 +2577,13 @@ public class SubscriberWrapper
 	}
 
 	/**
-	 * Sets the referral discount of this subscriber.
+	 * Sets the referral discount processed of this subscriber.
 	 *
-	 * @param ReferralDiscount the referral discount of this subscriber
+	 * @param referralDiscountProcessed the referral discount processed of this subscriber
 	 */
 	@Override
-	public void setReferralDiscount(int ReferralDiscount) {
-		model.setReferralDiscount(ReferralDiscount);
+	public void setReferralDiscountProcessed(int referralDiscountProcessed) {
+		model.setReferralDiscountProcessed(referralDiscountProcessed);
 	}
 
 	/**

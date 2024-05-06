@@ -1656,6 +1656,8 @@ public class SubscriberPersistenceImpl
 		dbColumnNames.put("frequencyPeriod", "FrequencyPeriod");
 		dbColumnNames.put("frequency", "Frequency");
 		dbColumnNames.put("nextUpcomingTopupDate", "NextUpcomingTopupDate");
+		dbColumnNames.put(
+			"referralDiscountProcessed", "ReferralDiscountProcessed");
 
 		setDBColumnNames(dbColumnNames);
 
@@ -2339,7 +2341,7 @@ public class SubscriberPersistenceImpl
 			"prorateCoefficient", "maxDebt", "paymentType", "lockOutReason",
 			"contractIndex", "purchaseContractDate", "pushNotificationToken",
 			"mauticId", "referralBonusNotification", "frequencyPeriod",
-			"frequency", "nextUpcomingTopupDate"
+			"frequency", "nextUpcomingTopupDate", "referralDiscountProcessed"
 		});
 
 	@Override
