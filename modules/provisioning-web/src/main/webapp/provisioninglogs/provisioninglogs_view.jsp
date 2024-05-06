@@ -242,7 +242,7 @@
 	popupWidthHeight = "650,450"
 	usePostMethod="true"
 	defaultDate="0"
-	dataColumnToAddDefaultDateSerach="table.ProvisioningLogs.dateOfProvisioning"
+	dataColumnToAddDefaultDateSearch="table.ProvisioningLogs.dateOfProvisioning"
 	beforecallbackfunction="pushFunctionSubscriberProvisioningLogs"
 	dateRangeRestriction="<%=limit%>">
 	<searchColumnValues columnName="table.ProvisioningLogs.provisioningTargetIndex">
