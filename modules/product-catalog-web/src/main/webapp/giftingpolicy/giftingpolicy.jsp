@@ -183,7 +183,7 @@
 							
 							<alepo-core:div class="col-md-6 pb-2">
 								<alepo-core:div class="row px-0">
-									<alepo-core:div class="col-md-12 pb-2" dependson="chargeAmount">
+									<alepo-core:div class="col-md-12" dependson="chargeAmount">
 										<alepo-core:div class="row">
 											<alepo-core:span class="chargeAmount">												
 												<label><alepo-core:message key="CREDITTRANSFERPOLICY_chargeAmount" dependson="chargeAmount"/></label>
@@ -191,14 +191,15 @@
 										</alepo-core:div>
 										<alepo-core:div class="row">
 											<alepo-core:div class="col-md-6 px-0 pb-2">
-												<alepo-core:input type="text" name="chargeAmount" class="number" value="${creditTransferPolicy.chargeAmount}" ></alepo-core:input>
+												<alepo-core:input id="expireValue" type="text" name="chargeAmount" class="number notZero" value="${creditTransferPolicy.chargeAmount}" ></alepo-core:input>
 											</alepo-core:div>
 											<alepo-core:div class="col-md-6 px-4 pb-2">
-												<alepo-core:select name="chargeAmountType">
+												<alepo-core:select id="chargeAmountType" name="chargeAmountType">
 														<option value="0" > Flat </option>
 														<option value="1" <%if(recordId != 0L && creditTransferPolicy!=null && creditTransferPolicy.getChargeAmountType()==1){%> selected="selected" <%} %>> Percentage </option>						
 												</alepo-core:select>
 											</alepo-core:div>
+											<label id="expireValue-error" class="error mt-0" for="expireValue"></label>
 										</alepo-core:div>
 									</alepo-core:div>
 								</alepo-core:div>
@@ -211,10 +212,10 @@
 										</alepo-core:div>
 										<alepo-core:div class="row">
 											<alepo-core:div class="col-md-4 px-1 pb-2">
-												<alepo-core:input type="text" name="dataCommission" class="number" value="${creditTransferPolicy.dataCommission}"></alepo-core:input>
+												<alepo-core:input id="expireValueDataComission" type="text" name="dataCommission" class="number dataCommissionPercentage" value="${creditTransferPolicy.dataCommission}"></alepo-core:input>
 											</alepo-core:div>	
 											<alepo-core:div class="col-md-4 px-0 pb-2">		
-												<alepo-core:select name="dataCommissionType">
+												<alepo-core:select id="dataCommissionType" name="dataCommissionType">
 													<option value="0" > Flat </option>
 													<option value="1" <%if(recordId != 0L &&  creditTransferPolicy!=null && creditTransferPolicy.getDataCommissionType()==1){%> selected="selected" <%} %>> Percentage </option>						
 												</alepo-core:select>
@@ -224,6 +225,7 @@
 													<option value="MB" > MB </option>
 												</alepo-core:select>
 											</alepo-core:div>
+											<label id="expireValueDataComission-error" class="error mt-0" for="expireValueDataComission"></label>
 										</alepo-core:div>
 									</alepo-core:div >
 								</alepo-core:div>										
@@ -278,4 +280,41 @@
 		setDefaultValues();
 	}
 	
+	jQuery.validator.addMethod("notZero", function(value, element) {
+		var chargeAmountType = $("#chargeAmountType").val(); 
+		if(chargeAmountType == 1 && value > 100)
+    	{
+    		$("#expireValue-error").show();
+    		return false;
+    	}
+    	else if(chargeAmountType == 0)
+    	{
+    		$("#expireValue-error").hide();
+    		return true;
+    	}
+    	else
+    	{
+    		$("#expireValue-error").hide();
+    		return true;
+    	}
+	}, '<liferay-ui:message key="ENTER_MIN_PERCENTAGE_VALUE"/>');
+	
+	jQuery.validator.addMethod("dataCommissionPercentage", function(value, element) {
+		var dataCommissionType = $("#dataCommissionType").val(); 
+		if(dataCommissionType == 1 && value > 100)
+    	{
+    		$("#expireValueDataComission-error").show();
+    		return false;
+    	}
+    	else if(dataCommissionType == 0)
+    	{
+    		$("#expireValueDataComission-error").hide();
+    		return true;
+    	}
+    	else
+    	{
+    		$("#expireValueDataComission-error").hide();
+    		return true;
+    	}
+	}, '<liferay-ui:message key="ENTER_MIN_PERCENTAGE_VALUE"/>');
 </script>
