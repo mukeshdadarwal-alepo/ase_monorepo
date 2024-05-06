@@ -242,13 +242,12 @@ jQuery(document).ready(function() {
 function showdata() {
     $('.tooltiptextTT').remove();
     var index = $("select[name=_troubleticket_WAR_troubleticket_ttCategoryIndex]").val();
-    var dataToshow = Dept_Map.get(index);
-    deptInfoTooltip = dataToshow;
-	if(!Dept_Map.has(index))
+    deptInfoTooltip='null';
+	if(Dept_Map.has(index))
 	{
-		dataToshow='';
+		deptInfoTooltip = Dept_Map.get(index);
 	}
-	$('.tooltipTT').append("<span class='tooltiptextTT'>" + dataToshow + "</span>");
+	$('.tooltipTT').append("<span class='tooltiptextTT'>" + deptInfoTooltip + "</span>");
 }
 
 function renderURLfun() {

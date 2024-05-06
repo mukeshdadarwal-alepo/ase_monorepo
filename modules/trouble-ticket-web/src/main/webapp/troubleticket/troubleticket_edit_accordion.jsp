@@ -15,7 +15,7 @@
                   </alepo-core:div>
                   <alepo-core:div id="collapseTTEdit" class="collapse show" data-parent="#tt-edit-accordion">
                      <alepo-core:div class="card-body">
-                        AAA
+                        <jsp:include page="troubleticket_edit.jsp" />
                      </alepo-core:div>
                   </alepo-core:div>
                </alepo-core:div>
@@ -39,7 +39,7 @@
                   </alepo-core:div>
                   <alepo-core:div id="collapseTTHistory" class="collapse" data-parent="#tt-edit-accordion">
                      <alepo-core:div class="card-body">
-                        BBBB
+                        <jsp:include page="troubletickethistory_list.jsp"/>
                      </alepo-core:div>
                   </alepo-core:div>
                </alepo-core:div>
