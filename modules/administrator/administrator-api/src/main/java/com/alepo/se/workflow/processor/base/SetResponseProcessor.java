@@ -9,8 +9,10 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 
+import java.util.Arrays;
+import java.util.HashSet;
 import java.util.Map;
-import java.util.Map.Entry;
+import java.util.Set;
 
 import org.osgi.service.component.annotations.Component;
 
@@ -81,14 +83,12 @@ public class SetResponseProcessor extends RequestProcessorAbstract
         else
         {
             Map<String, Object> map = ctx.getKeyparamMap();
-            for (Entry<String, Object> entry : map.entrySet())
+            Set<String> keys = new HashSet<>(Arrays.asList(keys_));
+            for (String key : keys)
             {
-                for (String key : keys_)
+                if (map.containsKey(key))
                 {
-                    if (entry.getKey().contains(key))
-                    {
-                        response.setValue(entry.getKey().replace(key, ""), entry.getValue());
-                    }
+                    response.setValue(key, map.get(key));
                 }
             }
         }

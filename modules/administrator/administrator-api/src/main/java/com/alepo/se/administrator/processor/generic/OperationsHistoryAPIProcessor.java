@@ -8,10 +8,10 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessor;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.AjaxHelper;
-
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
@@ -33,6 +33,7 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
 {
 
     private static Log logger = LogFactoryUtil.getLog(OperationsHistoryAPIProcessor.class);
+    private static final DateTimeFormatter DATEFORMATTER = DateTimeFormatter.ofPattern(AjaxHelper.GLOBAL_DATE_FORMAT);
 
 
     public OperationsHistoryAPIProcessor() throws AlepoCustomException
@@ -77,9 +78,8 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
     {
         try
         {
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern(AjaxHelper.GLOBAL_DATE_FORMAT);
-            Integer range = Integer
-                    .valueOf(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "OperationsHistoryRange"));
+            int range = GetterUtil
+                    .getInteger(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "OperationsHistoryRange"), 7);
             logger.info("Current Range allowed between the dates: " + range);
             if ((ctx.containsKey("fromEventDate") && !StringUtils.isBlank(ctx.getStringValue("fromEventDate")))
                     || (ctx.containsKey("toEventDate") && !StringUtils.isBlank(ctx.getStringValue("toEventDate"))))
@@ -90,8 +90,8 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
                     String toDate = ctx.getStringValue("toEventDate");
                     if (validateFormatAndDate(fromDate) && validateFormatAndDate(toDate))
                     {
-                        LocalDate fromEventDate = LocalDate.parse(fromDate, formatter);
-                        LocalDate toEventDate = LocalDate.parse(toDate, formatter);
+                        LocalDate fromEventDate = LocalDate.parse(fromDate, DATEFORMATTER);
+                        LocalDate toEventDate = LocalDate.parse(toDate, DATEFORMATTER);
                         Period period = Period.between(fromEventDate, toEventDate);
                         if (period.getDays() <= range)
                         {
@@ -112,7 +112,7 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
                     {
                         logger.error("Please enter valid dates and in the correct format 'yyyy-MM-dd'");
                         delegateResponse.setStatusKey(ctx.getOperationCode(), AdminErrorCodes.KEY_GET_OPERATIONS_HISTORY_FAILED,
-                                "Please enter valid dates in the correct format 'yyyy-MM-dd'");
+                                "Please enter valid dates in the correct format " + AjaxHelper.GLOBAL_DATE_FORMAT);
                     }
                 }
                 else
@@ -126,8 +126,8 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
             {
                 logger.info("By Default passing dates for last" + range + "days");
                 LocalDate nowDate = LocalDate.now();
-                String fromDate = nowDate.minusDays(range - 1).format(formatter);
-                String toDate = nowDate.format(formatter);
+                String fromDate = nowDate.minusDays(range - 1).format(DATEFORMATTER);
+                String toDate = nowDate.format(DATEFORMATTER);
                 ctx.setValue("fromEventDate", fromDate.concat(" 00:00:00"));
                 ctx.setValue("toEventDate", toDate.concat(" 23:59:59"));
             }
@@ -153,8 +153,7 @@ public class OperationsHistoryAPIProcessor extends RequestProcessor
         }
         catch (ParseException e)
         {
-            logger.error(
-                    "Incorrect Date format or Invalid Date; Please enter valid date in correct date format '" + AjaxHelper.GLOBAL_DATE_FORMAT + "'");
+            logger.error("Incorrect Date format or Invalid Date; Please enter valid date in correct date format 'yyyy-MM-dd'");
             flag = false;
         }
         return flag;
