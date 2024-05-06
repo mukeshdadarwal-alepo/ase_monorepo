@@ -24,7 +24,6 @@ import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.model.ClassName;
 import com.liferay.portal.kernel.service.ClassNameLocalServiceUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.conf.ConfUtil;
 
 
@@ -33,7 +32,8 @@ public class TemplateContentGenerator
 
     private static Log logger = LogFactoryUtil.getLog(TemplateContentGenerator.class);
     private static Map<String, String> entityClassMap_ = new HashMap<String, String>();
-    private static final String ALLOWED_ACCESS_TYPES = "AllowedAccessTypes";
+    private static final int CSV_FORMAT = 0;
+    private static final int TXT_FORMAT = 1;
 
     public static String parseColumnList(String tableName, List<String> columnList) throws Exception
     {
@@ -228,7 +228,7 @@ public class TemplateContentGenerator
             String _data = (String) iterator.next();
             String[] _columnData = {};
 
-			if (outputFormat == 1) {
+			if (outputFormat == TXT_FORMAT) {
 				_columnData = _data.split("\\|", -1);
 			}
 			else {
@@ -335,10 +335,10 @@ public class TemplateContentGenerator
                 returnValuesString.append(_columnData[i]);
 
 				if (i != columns.length - 1) {
-					if (outputFormat == 1) {
+					if (outputFormat == TXT_FORMAT) {
 						returnValuesString.append("|");
 					}
-					else if (outputFormat == 0) {
+					else if (outputFormat == CSV_FORMAT) {
 						returnValuesString.append(",");
 					}
 				}
@@ -407,19 +407,19 @@ public class TemplateContentGenerator
     }
 
 	public static String handleGroupsExport(String stringValue, String column) {
-
 		if (column.equalsIgnoreCase("AllowedAccessTypes")) {
 			if (!stringValue.isEmpty()) {
-                String[] accessTypes = stringValue.split(",");
-                List<String> allowedAccessTypeNames = new ArrayList<String>();
-                for (String accessType : accessTypes) {
-                    String allowedAccessTypeName = ConfUtil.getInstance().getKeyValue("[AllowedAccessTypes]", accessType.trim(), "admin.conf");
-                    if(allowedAccessTypeName != null && !allowedAccessTypeName.isEmpty()) {
-                        allowedAccessTypeNames.add(allowedAccessTypeName);
-                    }
-                }
-                String combinedAllowedAccessTypes = String.join(",", allowedAccessTypeNames);
-                return combinedAllowedAccessTypes;
+				String[] accessTypes = stringValue.split(",");
+				List<String> allowedAccessTypeNames = new ArrayList<String>();
+				for (String accessType : accessTypes) {
+					String allowedAccessTypeName = ConfUtil.getInstance().getKeyValue("[AllowedAccessTypes]",
+							accessType.trim(), "admin.conf");
+					if (allowedAccessTypeName != null && !allowedAccessTypeName.isEmpty()) {
+						allowedAccessTypeNames.add(allowedAccessTypeName);
+					}
+				}
+				String combinedAllowedAccessTypes = String.join(",", allowedAccessTypeNames);
+				return combinedAllowedAccessTypes;
 			}
 		}
 		if (column.toLowerCase().contains("customnumfield")) {
@@ -427,18 +427,15 @@ public class TemplateContentGenerator
 		}
 		if (column.equalsIgnoreCase("RemoteIp")) {
 			long ipAddress = Long.parseLong(stringValue);
-			stringValue =
-				CommonUtils.getInstance().convertIpToString(ipAddress);
+			stringValue = CommonUtils.getInstance().convertIpToString(ipAddress);
 		}
 		return stringValue;
 	}
 
 	public static String handleNASExport(String stringValue, String column) {
-
 		if (column.equalsIgnoreCase("NasIP")) {
 			long ipAddress = Long.parseLong(stringValue);
-			stringValue =
-				CommonUtils.getInstance().convertIpToString(ipAddress);
+			stringValue = CommonUtils.getInstance().convertIpToString(ipAddress);
 		}
 		return stringValue;
 	}

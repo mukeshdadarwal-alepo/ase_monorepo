@@ -346,22 +346,17 @@ public class ImportFileProcessor implements Runnable
 		try {
 			DelegateContext ctx = new DelegateContext();
 			ctx.setValue("commandName", importData.getCommandName());
-			String postImportOperationsRaw =
-				importData.getPostImportOperation();
+			String postImportOperationsRaw = importData.getPostImportOperation();
 
-			if (postImportOperationsRaw != null &&
-				!postImportOperationsRaw.isEmpty()) {
-				String[] postImportOperations =
-					postImportOperationsRaw.split(",");
+			if (postImportOperationsRaw != null && !postImportOperationsRaw.isEmpty()) {
+				String[] postImportOperations = postImportOperationsRaw.split(",");
 
 				for (String operation : postImportOperations) {
 					ctx.setOperationCode(operation);
-					DelegateResponse response =
-						DelegateHandler.getInstance().process(ctx);
+					DelegateResponse response = DelegateHandler.getInstance().process(ctx);
 				}
 			}
-		}
-		catch (Exception e) {
+		} catch (Exception e) {
 			logger_.error(e);
 		}
 	}

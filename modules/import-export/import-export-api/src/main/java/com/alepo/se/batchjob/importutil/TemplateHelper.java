@@ -17,7 +17,6 @@ import com.alepo.se.utils.io.FileUtils;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
-import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 
 
@@ -29,7 +28,8 @@ public class TemplateHelper
 {
 
     private static Log logger = LogFactoryUtil.getLog(TemplateHelper.class);
-    private static final String EXPORT_CUSTOM_QUERIES = "ExportCustomQueries";
+    private static final int BUILD_QUERY = 0;
+	private static final int CUSTOM_QUERY = 1;
 
     public static void tplWriter(String fileName, List<String> writingContent)
     {
@@ -213,24 +213,22 @@ public class TemplateHelper
             throws Exception, SystemException
     {
         List<String> returnList = new ArrayList<String>();
-        String buildQuery = "";
+		String buildQuery = "";
 
-		if (queryType == 0) {
-            buildQuery = buildQuery(tableName, columnList, whereclause);
-		}
-		else if(queryType == 1) {
+		if (queryType == BUILD_QUERY) {
+			buildQuery = buildQuery(tableName, columnList, whereclause);
+		} else if (queryType == CUSTOM_QUERY) {
 			buildQuery = SqlQueriesUtil.getInstance().getQuery(tableName) + " where " + whereclause;
 		}
 
-        List<Object> exportData = new ArrayList<Object>();
-        try{
-            exportData = CustomQueryLocalServiceUtil.queryResultSet(buildQuery, start, maxLimit);
-        }  catch (SystemException e)
-        {
-            returnList = null;
-            return returnList;
-        }
-        String[] columns = columnList.split(",");
+		List<Object> exportData = new ArrayList<Object>();
+		try {
+			exportData = CustomQueryLocalServiceUtil.queryResultSet(buildQuery, start, maxLimit);
+		} catch (SystemException e) {
+			returnList = null;
+			return returnList;
+		}
+		String[] columns = columnList.split(",");
         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
         {
             Object valueString = (Object) iterator.next();
@@ -243,29 +241,23 @@ public class TemplateHelper
                 {
                     String stringValue = String.valueOf(object);
 
-					if (queryType == 1 &&
-						tableName.equalsIgnoreCase("Add/Update Group") &&
-						((columns[i].equalsIgnoreCase("AllowedAccessTypes")) ||
-							(columns[i].toLowerCase().contains(
-								"customnumfield")) ||
-							(columns[i].equalsIgnoreCase("RemoteIp")))) {
-						stringValue =
-							TemplateContentGenerator.handleGroupsExport(
-								stringValue, columns[i]);
+					if (queryType == CUSTOM_QUERY && tableName.equalsIgnoreCase("Add/Update Group")
+							&& ((columns[i].equalsIgnoreCase("AllowedAccessTypes"))
+									|| (columns[i].toLowerCase().contains("customnumfield"))
+									|| (columns[i].equalsIgnoreCase("RemoteIp")))) {
+						stringValue = TemplateContentGenerator.handleGroupsExport(stringValue, columns[i]);
 					}
-					if (queryType == 1 &&
-						tableName.equalsIgnoreCase("Add/Update NAS") &&
-						((columns[i].equalsIgnoreCase("NasIP")))) {
-						stringValue = TemplateContentGenerator.handleNASExport(
-							stringValue, columns[i]);
+					if (queryType == CUSTOM_QUERY && tableName.equalsIgnoreCase("Add/Update NAS")
+							&& ((columns[i].equalsIgnoreCase("NasIP")))) {
+						stringValue = TemplateContentGenerator.handleNASExport(stringValue, columns[i]);
 					}
                     forCommaIssue.add(stringValue);
                     i++;
                 }
-				if (queryType == 0) {
+				if (queryType == BUILD_QUERY) {
                     returnList.add(StringUtils.join(forCommaIssue, ","));
 				}
-				else if(queryType == 1) {
+				else if(queryType == CUSTOM_QUERY) {
 					returnList.add(StringUtils.join(forCommaIssue, "|"));
 				}
             }
