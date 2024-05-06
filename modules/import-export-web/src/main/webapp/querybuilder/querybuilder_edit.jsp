@@ -66,26 +66,7 @@ jQuery(document).ready(function() {
 	$("input[name='<portlet:namespace/>queryType']").change(function(){
 		checkQueryTypeAndToggleFieldset();
 	});
-
-	checkAndToggleUpdateExportButtons();
-
-	$('#whereClauseCustomQuery').on('input', function() {
-		checkAndToggleUpdateExportButtons();
-	});
 });
-
-function checkQueryTypeAndToggleFieldset() {
-	var queryType = $("input[name='<portlet:namespace/>queryType']:checked").val();
-	if(queryType == "0") {
-		$("#handleBuildQuery").show();
-        $("#handleCustomQuery").hide().find('input, textarea, select').prop('disabled', true);
-        $("#handleBuildQuery").find('input, textarea, select').prop('disabled', false);
-	} else {
-		$("#handleCustomQuery").show();
-        $("#handleBuildQuery").hide().find('input, textarea, select').prop('disabled', true);
-        $("#handleCustomQuery").find('input, textarea, select').prop('disabled', false);
-	}
-}
 
 function changeUrlToExport(){
 	$("#alepo-eportTemplate-updatefm").attr("action","<%=exportUrl%>");
@@ -110,11 +91,18 @@ function changeUrlToExport(){
 		}
 	}
 
-	function checkAndToggleUpdateExportButtons() {
-    var isWhereClauseEmpty = $('#whereClauseCustomQuery').val().trim() === '';
-    $("#update-button").prop('disabled', isWhereClauseEmpty);
-    $("#export-button").prop('disabled', isWhereClauseEmpty);
-}
+	function checkQueryTypeAndToggleFieldset() {
+		var queryType = $("input[name='<portlet:namespace/>queryType']:checked").val();
+		if(queryType == "0") {
+			$("#handleBuildQuery").show();
+			$("#handleCustomQuery").hide().find('input, textarea, select').prop('disabled', true);
+			$("#handleBuildQuery").find('input, textarea, select').prop('disabled', false);
+		} else {
+			$("#handleCustomQuery").show();
+			$("#handleBuildQuery").hide().find('input, textarea, select').prop('disabled', true);
+			$("#handleCustomQuery").find('input, textarea, select').prop('disabled', false);
+		}
+	}
 </script>
 	<%
 		String userId = "";
@@ -188,7 +176,8 @@ function changeUrlToExport(){
 			</div>
 		</div>
 		<fieldset style="width: 96%" id="handleBuildQuery">
-			<div class="row">
+			<legend><liferay-ui:message key="BUILD_QUERY"/></legend>
+			<div class="row" style="margin-left: 5px;">
 				<div class="col-sm-6 pb-2" <%=getDisplay("selectedFields")%>>
 					<div class="row">
 						<label><liferay-ui:message key="SELECTED_FIELDS"/><%=getRequiredFont("selectedFields")%></label>
@@ -206,7 +195,7 @@ function changeUrlToExport(){
 					</div>
 				</div>
 			</div>
-			<div class="col-sm-12 pb-2" <%=getDisplay("whereClause")%> >
+			<div class="col-sm-12 pb-2" style="margin-left: 5px;" <%=getDisplay("whereClause")%> >
 				<div class="row">
 					<label><liferay-ui:message key="WHERE_CLAUSE"/></label>
 				</div>
@@ -216,6 +205,7 @@ function changeUrlToExport(){
 			</div>	
 		</fieldset>
 		<fieldset style="width: 96%" id="handleCustomQuery">
+			<legend><liferay-ui:message key="CUSTOM_QUERY"/></legend>
 			<div class="col-md-6 pb-2" <%=getDisplay("queryId")%>>
 				<div class="row">
 					<label><liferay-ui:message key="SELECT_QUERY"/></label>
@@ -244,7 +234,7 @@ function changeUrlToExport(){
 					<label><liferay-ui:message key="WHERE_CLAUSE"/><font style="color:red">*</font></label>
 				</div>
 				<div class="row">
-					<textarea class="txtarea_fullpage" name="<portlet:namespace/>whereClause" id="whereClauseCustomQuery" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=queryTypeValue == 1 ? exportTemplate.getWhereClause() : ""%></textarea>
+					<textarea class="txtarea_fullpage required" name="<portlet:namespace/>whereClause" id="whereClauseCustomQuery" class="<%=getRequiredClass("whereClause")%>" <%=getDisabled("whereClause")%> ><%=queryTypeValue == 1 ? exportTemplate.getWhereClause() : ""%></textarea>
 				</div>
 			</div>	
 		</fieldset>

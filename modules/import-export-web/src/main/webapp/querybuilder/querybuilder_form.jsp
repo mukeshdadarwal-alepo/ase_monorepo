@@ -6,7 +6,6 @@
 <%@page import="java.util.Date"%>
 <%@page import="com.alepo.aaa.ems.services.service.*"%>
 <%@page import="org.json.JSONObject"%>
-<%@page import="org.json.JSONArray"%>
 <%@page import="java.util.Iterator"%>
 <%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
 
@@ -58,10 +57,6 @@
 	PortletURL cancelUrl = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	cancelUrl.setParameter("mvcPath","/querybuilder/querybuilder_view.jsp");
 	cancelUrl.setParameter("CMD", "view");
-
-	String jsonString = "{ \"Groups\": [ \"Add/Update Group\", \"Delete Groups\" ], \"Speedmaps\": [ \"Add/Update Speedmap\", \"Delete Speedmaps\" ], \"GroupsNetworkService\": [ \"Add GroupsNetworkService\", \"Update GroupsNetworkService\", \"Delete GroupsNetworkService\" ], \"NAS\": [ \"Add/Update NAS\", \"Delete NAS\" ], \"Proxy Targets\": [ \"Add/Update ProxyTargets\", \"Delete ProxyTargets\" ], \"IP Pools\": [ \"Add/Update IpPool\", \"Delete IpPool\" ], \"AAA Servers\": [ \"Add/Update AAAServers\", \"Delete AAAServers\" ], \"GroupsTimeOfDay\": [ \"Add/Update GroupsTimeOfDay\", \"Delete GroupsTimeOfDay\" ], \"Users\": [ \"Add/Update Users\", \"Delete Users\" ] }";
-	JSONObject jsonObj = new JSONObject(jsonString);
-	Iterator<String> keys = jsonObj.keys();
 %>
 
 <%@page import="com.alepo.se.batchjob.importutil.TemplateContentGenerator"%>
@@ -198,7 +193,51 @@ jQuery(document).ready(function() {
 	document.getElementById('radioButtonWithCondition').addEventListener('change', toggleQueryFieldset);
     document.getElementById('radioButtonAlwaysSend').addEventListener('change', toggleQueryFieldset);
 	toggleQueryFieldset();
-	checkWhereClause();
+	// checkWhereClauseAndQueryId();
+
+	$('input[name="<portlet:namespace/>queryType"]:checked').trigger('change');
+
+	$('input[name="<portlet:namespace/>outputFormat"]').change(function() {
+		var outputFormat = $(this).val();
+
+		if(outputFormat === '0') {
+			$('input[name="<portlet:namespace/>queryType"][value="0"]').prop('checked', true);
+			const dropdown = document.getElementById('table-list');
+        	const selectedValues = Array.from(dropdown.options).filter(option => option.selected && option.value);
+
+			if (selectedValues.length > 0) {
+				$("#save-button").removeAttr("disabled");
+			} else {
+				$("#save-button").attr("disabled", "disabled");
+			}
+		}
+		else if (outputFormat === '1') {
+			$('input[name="<portlet:namespace/>queryType"][value="1"]').prop('checked', true);
+			checkWhereClauseAndQueryId();
+		}
+		toggleQueryFieldset();
+	});
+
+
+	$('input[name="<portlet:namespace/>queryType"]').change(function() {
+		var queryType = $(this).val();
+		if(queryType === '0') { 
+			$('input[name="<portlet:namespace/>outputFormat"][value="0"]').prop('checked', true);
+			const dropdown = document.getElementById('table-list');
+        	const selectedValues = Array.from(dropdown.options).filter(option => option.selected && option.value);
+
+			if (selectedValues.length > 0) {
+				$("#save-button").removeAttr("disabled");
+			} else {
+				$("#save-button").attr("disabled", "disabled");
+			}
+		}
+		else if (queryType === '1') { 
+			$('input[name="<portlet:namespace/>outputFormat"][value="1"]').prop('checked', true);
+			checkWhereClauseAndQueryId();
+		}
+	});
+
 
 });
 jQuery(document).ready(function() {
@@ -425,23 +464,6 @@ function onSuccessExecute(data){
 		}
 	}
 
-	function updateQueryIdOptions(selectedEntity) {
-		var jsonString = '<%=jsonString%>';
-		var jsonObj = JSON.parse(jsonString);
-		
-		var queryIdDropdown = jQuery("select[name='<portlet:namespace/>queryId']");
-		
-		queryIdDropdown.empty();
-		
-		queryIdDropdown.append(jQuery('<option></option>').val('').text('None'));
-		
-		if (jsonObj.hasOwnProperty(selectedEntity)) {
-			jsonObj[selectedEntity].forEach(function(query) {
-				queryIdDropdown.append(jQuery('<option></option>').val(query).text(query));
-			});
-		}
-	}
-
 	function handleSubmit() {
 		var buildQueryRadioButton = document.getElementById('radioButtonAlwaysSend');
 
@@ -460,16 +482,15 @@ function onSuccessExecute(data){
 		return true; 
 	}
 
-	function checkWhereClause(){
-		jQuery('#whereClauseCustomQuery').on('input', function() {
-			var whereClauseContent = jQuery(this).val().trim();
-			if (whereClauseContent === '') {
-				jQuery('#save-button').prop('disabled', true);
-			} else {
-				jQuery('#save-button').prop('disabled', false);
-			}
-		});
-		jQuery('#whereClauseCustomQuery').trigger('input');
+	function checkWhereClauseAndQueryId(){
+		var whereClauseCustomQuery = jQuery('#whereClauseCustomQuery').val();
+        var queryId = jQuery("select[name='<portlet:namespace/>queryId']").val();
+
+        if (whereClauseCustomQuery && whereClauseCustomQuery.trim() !== "" && queryId) {
+            jQuery('#save-button').prop('disabled', false);
+        } else {
+            jQuery('#save-button').prop('disabled', true);
+        }
 	}
 </script>
 
@@ -698,7 +719,7 @@ function onSuccessExecute(data){
 						<label><liferay-ui:message key="SELECT_QUERY"/><font style="color:red">*</font></label>
 					</div>
 					<div class="row">
-						<Select name="<portlet:namespace/>queryId">
+						<Select name="<portlet:namespace/>queryId" class="required">
 							<option value="">None</option>
 							<%
 								DynamicQuery query = DynamicQueryFactoryUtil.forClass(SqlQuery.class).add(PropertyFactoryUtil.forName("exportEnabled").eq(true));
@@ -722,7 +743,7 @@ function onSuccessExecute(data){
 					<label><liferay-ui:message key="WHERE_CLAUSE"/><font style="color:red">*</font></label>
 				</div>
 				<div class="row">
-					<textarea name="<portlet:namespace/>whereClause" id="whereClauseCustomQuery" style="width: 100%; height: 65px;" >1=1</textarea>
+					<textarea name="<portlet:namespace/>whereClause" id="whereClauseCustomQuery" style="width: 100%; height: 65px;" class="required">1=1</textarea>
 				</div>
 			</div>
 		</fieldset>	
