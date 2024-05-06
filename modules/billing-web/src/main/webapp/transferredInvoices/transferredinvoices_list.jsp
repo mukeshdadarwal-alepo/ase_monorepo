@@ -66,6 +66,6 @@ function pushfunction(formId, data)
 		languageKeyPrefix="TRANSFERREDINVOICES"
 		showUpdateLink="false" 
 		aaSorting="[[ 3, 'desc' ]]"
-    	dataColumnToAddDefaultDateSerach="table.ManualBilling.CreateDate">  
+    	dataColumnToAddDefaultDateSearch="table.ManualBilling.CreateDate">  
   
 </alepo-datatable:datatable> 

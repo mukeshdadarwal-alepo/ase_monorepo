@@ -21,7 +21,7 @@
 		hidddenColumnsIndex="0,5" 
 		addVisible="false" 
 		defaultDate="1" 
-		dataColumnToAddDefaultDateSerach="">
+		dataColumnToAddDefaultDateSearch="">
     <fnServerDataAdditionalJS>
 		{ 'name': 'appFilter', 'value': 'table.pa.billindex:' + <%=billIndex%>},	
 	</fnServerDataAdditionalJS>

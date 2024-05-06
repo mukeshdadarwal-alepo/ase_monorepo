@@ -19,5 +19,5 @@
 	defaultDate="1"
 	sortedColumnIndex="1"
     aaSorting="[[1,'asc']]"
-    dataColumnToAddDefaultDateSerach="table.CURRENCYEXCHANGERATES.IMPORTDATE">
+    dataColumnToAddDefaultDateSearch="table.CURRENCYEXCHANGERATES.IMPORTDATE">
 </alepo-datatable:datatable>

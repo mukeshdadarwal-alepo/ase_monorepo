@@ -634,7 +634,7 @@ function openInvoicePopUp(billIndex, ele) {
 	defaultDate="1" 
 	autoAlignDates="true"
 	beforecallbackfunction="pushFunctionInvoices"
-	dataColumnToAddDefaultDateSerach="table.a.CreateDate"
+	dataColumnToAddDefaultDateSearch="table.a.CreateDate"
 	usePostMethod="true">
 	
     <searchColumnValues columnName="table.b.userIndex"><%=ParamUtil.getString(request,"userIndex") %>=<%=ParamUtil.getString(request,"userIndex")  %></searchColumnValues>

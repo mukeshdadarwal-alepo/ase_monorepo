@@ -89,7 +89,7 @@ datatableColumns="
 	sortedColumnIndex="1"
     aaSorting="[[1,'asc']]"
 	beforecallbackfunction="pushfunction" 
-	dataColumnToAddDefaultDateSerach="table.USERACCUMULATEDAYS.ADJUSTEDONDATE">
+	dataColumnToAddDefaultDateSearch="table.USERACCUMULATEDAYS.ADJUSTEDONDATE">
 
     <searchColumnCriterias columnName="table.USERACCUMULATEDAYS.TRANSACTIONTYPE">
     </searchColumnCriterias>
