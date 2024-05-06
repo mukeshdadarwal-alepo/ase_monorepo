@@ -535,10 +535,10 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
 
                 <% if (recordId != 0L) { %>
 				<alepo-core:div class="col-md-6 pb-2" >
-                  <alepo-core:div class="row">
+                  <alepo-core:div class="row" dependson="assignTicketOnEscalationTo">
                     <label><alepo-core:message key="assign_Ticket_On_Escalation_To" /></label>
                   </alepo-core:div>
-                  <alepo-core:div class="row">
+                  <alepo-core:div class="row" dependson="assignTicketOnEscalationTo">
                     <alepo-core:select name="assignTicketOnEscalationTo"  id="assignTicketOnEscalationTo" >
                         <option value="0"></option>
                         <%for (Map.Entry<Long, String> entry : activeScreenNamesMap.entrySet()) { %>
@@ -589,10 +589,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                     <label style="width:40%"><alepo-core:message key="CREDITTRANSFER_PAYMENT_BALANCE" /></label>
 					<%=currencySymbol%><alepo-core:span id="afftotalBalance" currencyFormat="true" > <%=userPaymentBalance%></alepo-core:span>&nbsp;
 
-               <!-- SER-6878-->
-               <% if(loggedInAffiliateId != affiliates.getAffiliateName() )
-                  {%>
-				  &nbsp;
+               <%if(affiliates.getAffiliateIndex() != loggedInAffiliateIndex){%>
                <alepo-core:span dependson="PostPayment">
                   <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="POSTPAYMENTS"/>', '<%=postPaymentURL %>',500,600);  return false;"><alepo-core:message key="POSTPAYMENTS"/></a>
                </alepo-core:span>
