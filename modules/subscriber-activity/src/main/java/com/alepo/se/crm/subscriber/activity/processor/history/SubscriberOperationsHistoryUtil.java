@@ -7,6 +7,7 @@ import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.model.OperationsHistory;
 import com.alepo.se.administrator.service.OperationsHistoryLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.administrator.utils.CommonUtils;
 import com.alepo.se.crm.pc.model.Services;
 import com.alepo.se.crm.pc.service.ContractLocalServiceUtil;
@@ -38,6 +39,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.lang.reflect.Method;
 import java.net.InetAddress;
 import java.net.UnknownHostException;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.Iterator;
@@ -300,13 +302,6 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                                     modifiedAttributes.put(str, newValue);
                                     oldAttributes.put(str, oldValue);
                                 }
-                                modifiedAttributes.put(str, newValue);
-                                oldAttributes.put(str, oldValue);
-                            }
-                            if (str.equalsIgnoreCase("BankName"))
-                            {
-                                modifiedAttributes.put(str, newValue);
-                                oldAttributes.put(str, oldValue);
                             }
                         }
                         else if (ctx.containsKey(str))
@@ -315,8 +310,19 @@ public class SubscriberOperationsHistoryUtil implements Runnable
                                     + "].. checking it in Context");
                             if (str.equalsIgnoreCase("serviceIndex"))
                             {
-                                String newValue = ServicesLocalServiceUtil.getServices(Long.parseLong(ctx.getValue(str).toString())).getServiceName();
-                                modifiedAttributes.put("Service Name", newValue);
+                                Object value = ctx.getStringValue(str);
+                                if (value != null)
+                                {
+                                    String[] serviceIndexes = value.toString().split(",");
+                                    List<String> serviceNames = new ArrayList<>();
+                                    for (String index : serviceIndexes)
+                                    {
+                                        long serviceIndex = Long.parseLong(index.trim());
+                                        String serviceName = ServicesLocalServiceUtil.getServices(serviceIndex).getServiceName();
+                                        serviceNames.add(serviceName);
+                                    }
+                                    modifiedAttributes.put("Service Name", serviceNames);
+                                }
                             }
                             else
                             {
@@ -508,6 +514,9 @@ public class SubscriberOperationsHistoryUtil implements Runnable
         operationsHistory.setEventLogIndex(CounterLocalServiceUtil.increment(OperationsHistory.class.getName()));
         operationsHistory.setEventDate(new Date());
         operationsHistory.setOperationsEventIndex(operationsEvent.getOperationsEventIndex());
+        String[] systemConfigurationValues = SystemConfigurationsLocalServiceUtil.get("operationCommands", "refill,RefillByOffer,RefillByVoucher")
+                .split(",");
+        List<String> operationCommands = Arrays.asList(systemConfigurationValues);
         if (!StringUtils.isEmpty(getRemoteIp()))
         {
             logger_.debug("Operation initiated from source IP :" + getRemoteIp());
@@ -528,7 +537,12 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             operationsHistory.setOperationComment(operationsHistory.getOperationComment() + ((String) ctx.getValue("operationComment", "")));
         }
         operationsHistory.setSource(ctx.getSource());
-        if (ctx.getUser().getScreenName().equalsIgnoreCase(StringPoolExt.WSRC_SUBSYSTEM))
+        if (operationCommands.contains(operationsEvent.getCommandName()))
+        {
+            logger_.info("operationCommand : " + operationsEvent.getCommandName());
+            operationsHistory.setOperatorID(ctx.getStringValue("Actor"));
+        }
+        else if (ctx.getUser().getScreenName().equalsIgnoreCase(DelegateContext.WSRC_SUBSYSTEM))
         {
             operationsHistory.setOperatorID(String.valueOf(ctx.getValue("userId")));
             operationsHistory.setSource(StringPoolExt.SOURCE_WSRC);
@@ -553,9 +567,13 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             logger_.info(
                     "Writing operation history for operation " + operationsEvent.getDisplayEventName() + " and subscriber index : " + primaryKey);
             boolean isNew = false;
-            if (operationsEvent.getCommandName().equalsIgnoreCase("refill") || operationsEvent.getCommandName().equalsIgnoreCase("creditLinePurchase")
+            if (operationCommands.contains(operationsEvent.getCommandName())
+                    || operationsEvent.getCommandName().equalsIgnoreCase("creditLinePurchase")
                     || operationsEvent.getCommandName().equalsIgnoreCase("addTroubleTicket"))
+            {
+                logger_.info("operationCommand : " + operationsEvent.getCommandName());
                 isNew = true;
+            }
             String updateSummary = "";
             if (operationsEvent.getCommandName().equalsIgnoreCase("updateSubscriberService"))
             {

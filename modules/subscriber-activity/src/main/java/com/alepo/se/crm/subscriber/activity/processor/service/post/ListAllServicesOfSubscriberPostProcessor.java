@@ -5,13 +5,9 @@ package com.alepo.se.crm.subscriber.activity.processor.service.post;
 
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
-import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
 import com.alepo.se.crm.pc.model.ServiceOptions;
-import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
 import com.alepo.se.crm.pc.model.Services;
-import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.TagsAndTokensLocalServiceUtil;
@@ -25,9 +21,6 @@ import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import com.alepo.se.workflow.utils.UIHelper;
-import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-import com.liferay.portal.kernel.dao.orm.DynamicQueryFactoryUtil;
-import com.liferay.portal.kernel.dao.orm.PropertyFactoryUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
@@ -35,7 +28,6 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.StringJoiner;
@@ -164,7 +156,7 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
         }
         catch (NumberFormatException | PortalException | SystemException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
         }
         for (Object paramKey : serviceParamMap.keySet().toArray())
         {
@@ -248,83 +240,16 @@ public class ListAllServicesOfSubscriberPostProcessor extends RequestProcessorAb
      * @param serviceOptionIndex Index of the service option
      * @param userContractIndex Index of the user contract
      */
-    @SuppressWarnings({"unchecked", "serial", "rawtypes"})
     private void addServiceOptionFees(Map<String, String> tempMap, long serviceOptionIndex, int userContractIndex)
     {
-        DynamicQuery serviceOptionFeesQuery = DynamicQueryFactoryUtil.forClass(ServiceOptionsFees.class)
-                .add(PropertyFactoryUtil.forName("serviceOptionIndex").eq(serviceOptionIndex));
-        List<ServiceOptionsFees> serviceOptionFeesList = null;
         try
         {
-            serviceOptionFeesList = (List) ServiceOptionsFeesLocalServiceUtil.dynamicQuery(serviceOptionFeesQuery);
+            ServiceConfigurationsFacade.getInstance().fetchCompleteServiceOptionFees(serviceOptionIndex, userContractIndex, tempMap);
         }
-        catch (SystemException e)
+        catch (SystemException | PortalException e)
         {
             logger.error("Error while fetching the service option fees for the service option index " + serviceOptionIndex + " : " + e.getMessage());
         }
-        Map<String, String> defaultFeesMap = new HashMap<String, String>()
-        {
-
-            {
-                put("10", "periodFees");
-                put("11", "setUpFees");
-                put("18", "depositFees");
-            }
-        };
-        for (ServiceOptionsFees fees : serviceOptionFeesList)
-        {
-            if (fees != null)
-            {
-                long feeTypeIndex = fees.getFeeTypeIndex();
-                String[] feesNameAndGlCode = getFeesNameAndGlCodeFromFeeIndex(feeTypeIndex);
-                String feeName = defaultFeesMap.containsKey(String.valueOf(feeTypeIndex))
-                        ? defaultFeesMap.get(String.valueOf(feeTypeIndex))
-                        : feesNameAndGlCode[0];
-                String feeAmount = GetterUtil.get(String.valueOf(fees.getFeeAmount()), "0");
-                if (userContractIndex != 0)
-                {
-                    ServiceOptionContractFees contractFee = null;
-                    try
-                    {
-                        contractFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(serviceOptionIndex,
-                                Long.valueOf(feesNameAndGlCode[1]), userContractIndex);
-                        if (contractFee != null)
-                        {
-                            logger.debug(
-                                    "Overriding the service option fees to service option contract fees for the fees type index " + feeTypeIndex);
-                            feeAmount = GetterUtil.get(String.valueOf(contractFee.getFeeAmount()), "0");
-                        }
-                    }
-                    catch (NumberFormatException | SystemException e)
-                    {
-                        logger.error("Error while fetching the service option contract fees for the service option index " + serviceOptionIndex
-                                + " and contract index " + userContractIndex + " : " + e.getMessage());
-                    }
-                }
-                tempMap.put(feeName, feeAmount);
-            }
-        }
         tempMap.remove("userContractIndex");
-    }
-
-
-    /**
-     * Retrieves fees name and GL code from the provided fee index.
-     *
-     * @param feeTypeIndex Index of the fee type
-     * @return String array containing fee name and GL code
-     */
-    private String[] getFeesNameAndGlCodeFromFeeIndex(long feeTypeIndex)
-    {
-        String[] feeNameAndFeeIndex = new String[2];
-        try
-        {
-            feeNameAndFeeIndex = serviceConfigurationsFacade.getFeesNameAndGlCodeFromFeeIndex(feeTypeIndex);
-        }
-        catch (PortalException | SystemException e)
-        {
-            logger.error("Error while fetching the feestype for the fee type index " + feeTypeIndex + " : " + e.getMessage());
-        }
-        return feeNameAndFeeIndex;
     }
 }

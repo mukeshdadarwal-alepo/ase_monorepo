@@ -127,23 +127,26 @@ public class DispatchOrderFacade
         dispatchOrder.setCustomerMobile(ctx.getStringValue("msisdn"));
         dispatchOrder.setCustomerName(GetterUtil.getString((String) ctx.getValue("customerName"), ctx.getStringValue("subscriberId")));
         dispatchOrder.setDispatchDate(ContextHelperUtil.getContextDate());
-        try {
-			String query = SqlQueriesUtil.getInstance().getQuery("airtimereversal.userindex");
-			query = query.replace("WHERE_CLAUSE","IDENTIFIERVALUE="+ctx.getStringValue("msisdn"));
-			logger_.info("Executing query:" + query);
-			List<Object> balanceData = CustomQueryLocalServiceUtil.queryResultSet(query, 0, 10);
-			Object data = balanceData.get(0);
-			Long userIndex = Long.valueOf(data.toString());
-			dispatchOrder.setDebitedFrom(affiliate.getUserIndex());
-			dispatchOrder.setCreditedTo(userIndex);
-			dispatchOrder.setRemark("Inventory for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + " transferred to user "
-					+ userIndex);
-			dispatchOrder.setGlCode(534);
-			dispatchOrder.setRewardPoints(getRewardPoint(userIndex+""));
-			ctx.setValue("subscriberIndex", userIndex);
-        } catch (SystemException e) {
-			logger_.error(e);
-		}
+        try
+        {
+            String query = SqlQueriesUtil.getInstance().getQuery("airtimereversal.userindex");
+            query = query.replace("WHERE_CLAUSE", "IDENTIFIERVALUE=" + ctx.getStringValue("msisdn"));
+            logger_.info("Executing query:" + query);
+            List<Object> balanceData = CustomQueryLocalServiceUtil.queryResultSet(query, 0, 10);
+            Object data = balanceData.get(0);
+            Long userIndex = Long.valueOf(data.toString());
+            dispatchOrder.setDebitedFrom(affiliate.getUserIndex());
+            dispatchOrder.setCreditedTo(userIndex);
+            dispatchOrder
+                    .setRemark("Inventory for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + " transferred to user " + userIndex);
+            dispatchOrder.setGlCode(534);
+            dispatchOrder.setRewardPoints(getRewardPoint(userIndex + ""));
+            ctx.setValue("subscriberIndex", userIndex);
+        }
+        catch (SystemException e)
+        {
+            logger_.error(e);
+        }
         return DispatchOrderLocalServiceUtil.addDispatchOrder(dispatchOrder);
     }
 
@@ -167,6 +170,7 @@ public class DispatchOrderFacade
         logger_.debug("creating Dispatch order details ...");
         logger_.info("inventoryRepository..." + inventoryRepository.getInventoryItem() + " " + inventoryRepository.getCost() + " serialNumber:"
                 + inventoryRepository.getSerialNumber());
+        logger_.info("inventoryRepository..." + inventoryRepository.toString());
         ctx.setValue("serialNumber", inventoryRepository.getSerialNumber());
         double itemCost = inventoryRepository.getCost();
         double itemCostTotal = GetterUtil.getDouble((ctx.getStringValue("transferAmount")));
@@ -181,7 +185,9 @@ public class DispatchOrderFacade
         DispatchOrderDetail dispatchOrderDetail = DispatchOrderDetailLocalServiceUtil
                 .createDispatchOrderDetail(CounterLocalServiceUtil.increment(DispatchOrderDetail.class.getName()));
         dispatchOrderDetail.setCost(itemCost);
+        logger_.info("dispatchOrderDetail..." + dispatchOrderDetail.toString());
         dispatchOrderDetail.setDeviceType(invType.getSaleableTag());
+        logger_.info("dispatchOrderDetail..." + dispatchOrderDetail.toString());
         dispatchOrderDetail.setDispatchOrderIndex(dispatchOrder.getDispatchOrderIndex());
         dispatchOrderDetail.setDiscountPercent(discountPercent);
         dispatchOrderDetail.setDiscountTotal(discountTotal);
@@ -194,7 +200,9 @@ public class DispatchOrderFacade
         dispatchOrderDetail.setQuantity(quantity);
         dispatchOrderDetail.setIsReturned(true);
         dispatchOrderDetail.setSerialNumber(inventoryRepository.getSerialNumber());
+        logger_.info("dispatchOrderDetail..." + dispatchOrderDetail.toString());
         DispatchOrderDetailLocalServiceUtil.addDispatchOrderDetail(dispatchOrderDetail);
+        logger_.info("dispatchOrderDetail..." + dispatchOrderDetail.toString());
         ctx.setValue("dispatchOrderDetailIndex", String.valueOf(dispatchOrderDetail.getDispatchOrderDetailIndex()));
         logger_.info("totalPayable..." + itemCostTotal + " orderDiscountTotal " + orderDiscountTotal + "orderTaxTotal " + orderTaxTotal
                 + " orderCostTotal" + itemCostTotal);
@@ -288,13 +296,13 @@ public class DispatchOrderFacade
         Map<String, String> offerMap = ((Map<String, String>[]) responseMap.get("rowMap"))[0];
         ctx.setValue("offerId", offerMap.get("id"));
     }
-    
+
+
     private String getRewardPoint(String subscribeIndex) throws SystemException
     {
         StringBuffer str = new StringBuffer("");
         List<SubscriberRewardPoint> rewardPoints = SubscriberRewardPointLocalServiceUtil.getActiveRewardPoints(Long.valueOf(subscribeIndex));
-        logger_.info("REWARD POINTS:"+rewardPoints);
-        
+        logger_.info("REWARD POINTS:" + rewardPoints);
         if (!rewardPoints.isEmpty())
         {
             for (SubscriberRewardPoint rewardPoint : rewardPoints)

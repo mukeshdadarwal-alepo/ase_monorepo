@@ -26,6 +26,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
 
+
 @Component(immediate = true, service = DelegatePreOperationListener.class)
 public class ValidateAffilateOperationsAgainstSubscriberListener implements DelegatePreOperationListener
 {
@@ -42,7 +43,8 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
         logger.debug("ValidateAffilateOperationsAgainstSubscriberListener.activate()");
         _delegateHandlerService.registerPreListener(this);
     }
-    
+
+
     @Override
     public void processContext(DelegateContext ctx) throws AlepoCustomException
     {
@@ -69,14 +71,12 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
                 {
                     return;
                 }
-                
                 Affiliates checkAffiliateType = AffiliatesLocalServiceUtil.getAffiliates(Long.valueOf(ctx.getStringValue("affiliateIndex")));
-				boolean checkOperation = (ctx.getOperationCode().equals("fetchSubscriber"));
-				if (checkOperation && checkAffiliateType.getPartnerType() == 1) 
-				{
-					return;		
-				}
-                
+                if (checkAffiliateType.getPartnerType() == 1)
+                {
+                    logger.info("For internal affiliates, all operations are allowed.");
+                    return;
+                }
                 String affiliateIndexes = AffiliateHierarchyCollaborator.extractChilds(ctx.getStringValue("affiliateIndex"));
                 logger.info("Affiliates hierarchy contains " + affiliateIndexes);
                 affiliateIndexes = affiliateIndexes.replaceFirst("\\(", "");
@@ -95,7 +95,7 @@ public class ValidateAffilateOperationsAgainstSubscriberListener implements Dele
         }
         catch (PortalException | SystemException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
         }
     }
 

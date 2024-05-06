@@ -20,7 +20,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
-
 /**
  * The class AbstractBillingExecutor implements billing executor interface to perform and
  * handle billing operations.
@@ -219,7 +218,8 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
      * java.lang.String, java.lang.String)
      */
     @Override
-    public BillingResponse newUserService(String subscriberId, String canSerXList, String purSerXList, String promotionalDiscountIndex)
+    public BillingResponse newUserService(String subscriberId, String canSerXList, String purSerXList, String promotionalDiscountIndex,
+            String optionSwitch)
     {
         List<String> list = new ArrayList<String>();
         list.add(billLocation);
@@ -227,6 +227,7 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         list.add("/u=\"" + subscriberId + "\"");
         list.add("/CanSerXList=" + canSerXList + "\"");
         list.add("/PurSerXList=" + purSerXList + "\"");
+        list.add("/OptionSwitch=" + optionSwitch + "\"");
         if (StringUtils.isNotEmpty(promotionalDiscountIndex))
         {
             list.add("/DiscountPolicyIndex=" + promotionalDiscountIndex);
@@ -242,14 +243,15 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
      * java.lang.String, java.lang.String)
      */
     @Override
-    public BillingResponse finalizeService(String subscriberId, String service, String serviceTransactionIndex)
+    public BillingResponse finalizeService(String subscriberId, String service, String serviceTransactionIndex, String optionSwitch)
     {
-        String[] runParams = new String[5];
+        String[] runParams = new String[6];
         runParams[0] = billLocation;
         runParams[1] = "finalizeservice";
         runParams[2] = "/u=\"" + subscriberId + "\"";
         runParams[3] = "/Service=" + service;
         runParams[4] = "/SerivceList=" + serviceTransactionIndex;
+        runParams[5] = "/OptionSwitch=" + optionSwitch;
         return executeBilling(subscriberId, runParams);
     }
 
@@ -431,9 +433,10 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
 
 
     @Override
-    public BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex)
+    public BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex,
+            String serviceTransIndices, String items)
     {
-        String[] runParams = new String[7];
+        String[] runParams = new String[9];
         runParams[0] = billLocation;
         runParams[1] = "proformainvoice";
         runParams[2] = "/planname=\"" + planName + "\"";
@@ -441,15 +444,17 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[4] = "/userid=" + subscriberId;
         runParams[5] = "/eventid=" + eventId;
         runParams[6] = "/DiscountPolicyIndex=" + discountPolicyIndex;
+        runParams[7] = "/ServiceTransIndices=" + serviceTransIndices;
+        runParams[8] = "/items=" + items;
         return executeBilling(subscriberId, runParams);
     }
 
 
     @Override
     public BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex,
-            Long contractIndex)
+            String serviceTransIndices, String items, Long contractIndex)
     {
-        String[] runParams = new String[8];
+        String[] runParams = new String[10];
         runParams[0] = billLocation;
         runParams[1] = "proformainvoice";
         runParams[2] = "/planname=\"" + planName + "\"";
@@ -457,6 +462,8 @@ public abstract class AbstractBillingExecutor implements BillingExecutor
         runParams[4] = "/userid=" + subscriberId;
         runParams[5] = "/eventid=" + eventId;
         runParams[6] = "/DiscountPolicyIndex=" + discountPolicyIndex;
+        runParams[7] = "/ServiceTransIndices=" + serviceTransIndices;
+        runParams[8] = "/items=" + items;
         runParams[7] = "/ContractIndex=" + contractIndex;
         return executeBilling(subscriberId, runParams);
     }

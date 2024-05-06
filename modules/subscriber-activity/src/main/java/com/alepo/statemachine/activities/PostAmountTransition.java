@@ -46,7 +46,6 @@ import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class PostAmountTransition implements transition action to post the transition
  * state details for suspended, active and inactive subscribers.
@@ -71,6 +70,9 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
         Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
         DecimalFormat decimalFormat = new DecimalFormat(constantsMap.get("currencyFormat"));
         boolean isPrepaidUser = false;
+        String paymentReceiver = (ctx.containsKey("paymentReceiver") && StringUtils.isNotEmpty(ctx.getStringValue("paymentReceiver")))
+                ? ctx.getStringValue("paymentReceiver")
+                : ctx.getUser().getScreenName();
         Payments payment = (Payments) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(Payments.class));
         payment.setUserIndex(subscriber.getSubscriberIndex());
         if (subscriber.isIsAffiliate())
@@ -97,7 +99,7 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
                 partialInvoicePayment = true;
                 partialInvoiceAmount = Double.parseDouble(ctx.getStringValue("partialInvoiceAmount"));
             }
-            payment = PaymentsLocalServiceUtil.postPaymentByInvoice(payment, invoiceNumber, ctx.getUser().getScreenName(),
+            payment = PaymentsLocalServiceUtil.postPaymentByInvoice(payment, invoiceNumber, paymentReceiver,
                     GetterUtil.getString((String) ctx.getValue("description")), transactionType, paymentCurrency, partialInvoicePayment,
                     partialInvoiceAmount);
             Bills bill = BillsLocalServiceUtil.getBills(invoiceNumber, payment.getUserIndex());
@@ -136,15 +138,15 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
             if (!isPrepaidUser && isAgingFeatureEnabled && MapUtils.isNotEmpty(allocateedInvoiceAmountMap))
             {
                 logger.info("Cyclic user found. Aging is TRUE and Start automatic payment allocation against unpaid invoice");
-                payment = PaymentsLocalServiceUtil.agingPostPayment(payment, allocateedInvoiceAmountMap, ctx.getUser().getScreenName(),
+                payment = PaymentsLocalServiceUtil.agingPostPayment(payment, allocateedInvoiceAmountMap, paymentReceiver,
                         GetterUtil.getString((String) ctx.getValue("description")), transactionType);
                 // amount = payment.getAmount();
             }
             else
             {
                 logger.debug("Regular Payment.");
-                payment = PaymentsLocalServiceUtil.postPayment(payment, ctx.getUser().getScreenName(),
-                        GetterUtil.getString((String) ctx.getValue("description")), null, transactionType);
+                payment = PaymentsLocalServiceUtil.postPayment(payment, paymentReceiver, GetterUtil.getString((String) ctx.getValue("description")),
+                        null, transactionType);
                 if (transactionType.equalsIgnoreCase("Debit"))
                 {
                     double modifiedAmount = PaymentsLocalServiceUtil.settlePostiveUnallocatedPayment(subscriber.getSubscriberIndex(),
@@ -267,8 +269,8 @@ public class PostAmountTransition implements TransitionAction<Subscriber, Subscr
         }
         catch (SystemException | AlepoRollBackException | PortalException | AlepoCustomException e)
         {
-            logger.error("Error occurred in fetching credit line: "+e.getMessage());
-        } 
+            logger.error("Error occurred in fetching credit line: " + e.getMessage());
+        }
         return creditLineStatement;
     }
 

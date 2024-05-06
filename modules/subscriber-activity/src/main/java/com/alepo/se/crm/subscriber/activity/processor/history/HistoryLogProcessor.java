@@ -7,6 +7,7 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.exception.NoSuchOperationsEventException;
 import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.BankInstances;
 import com.alepo.se.crm.subscriber.model.Subscriber;
@@ -14,13 +15,15 @@ import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import java.util.Arrays;
 import java.util.List;
 import java.util.SortedMap;
 import java.util.TreeMap;
+
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -78,11 +81,14 @@ public class HistoryLogProcessor extends RequestProcessorAbstract
         try
         {
             String operationCommand = getConfigurationParamName();
+            String[] systemConfigurationValues = SystemConfigurationsLocalServiceUtil.get("operationCommands", "refill,RefillByOffer,RefillByVoucher")
+                    .split(",");
+            List<String> operationCommands = Arrays.asList(systemConfigurationValues);
             if (operationCommand != null)
             {
                 operationsEvent = OperationsEventLocalServiceUtil.getOperationsEvent(operationCommand);
             }
-            if (operationCommand != null && operationCommand.equalsIgnoreCase("refill"))
+            if (operationCommand != null && operationCommands.contains(operationCommand))
             {
                 Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
                 if (ctx.containsKey("oldMainWalletBalance") && ctx.getValue("oldMainWalletBalance") != null)

@@ -6,10 +6,10 @@ import com.alepo.se.administrator.model.OperationsEvent;
 import com.alepo.se.administrator.service.OperationsEventLocalServiceUtil;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
-import com.alepo.se.crm.reseller.processor.AffiliateAllowanceTransferProcessor;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.crm.reseller.model.AffiliateAllowances;
 import com.alepo.se.crm.reseller.model.Affiliates;
+import com.alepo.se.crm.reseller.processor.AffiliateAllowanceTransferProcessor;
 import com.alepo.se.crm.reseller.service.AffiliateAllowancesLocalServiceUtil;
 import com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -28,7 +28,6 @@ import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -43,6 +42,7 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.collections.MapUtils;
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -198,14 +198,22 @@ public class DebitAffiliateBankProcessor extends RequestProcessorAbstract
             throws PortalException, SystemException
     {
         SortedMap<String, Object> changedAttributes = new TreeMap<String, Object>();
-        Map valueMap = new HashMap<String, String>();
-        valueMap.put("Bank old value", currentBalance);
-        valueMap.put("Bank new value", updatedBalance);
-        changedAttributes.put(bankName, valueMap);
+        SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
+        Map<String, Object> changedAttributesMap = new HashMap<String, Object>();
+        Map<String, Object> originalAttributesMap = new HashMap<String, Object>();
+        changedAttributesMap.put("Bank new value", updatedBalance);
+        changedAttributesMap.put("Balance", updatedBalance);
+        originalAttributesMap.put("Bank old value", currentBalance);
+        originalAttributesMap.put("Balance", currentBalance);
+        changedAttributes.put(bankName, changedAttributesMap);
+        originalAttributes.put(bankName, originalAttributesMap);
         DelegateContext ctxNew = new DelegateContext();
         ctxNew.setValue("affiliateName", ctx.getValue("affiliateName"));
         ctxNew.setValue("changedAttributes", changedAttributes);
+        ctxNew.setValue("originalAttributes", originalAttributes);
         ctxNew.setUser(UserObjectThreadLocal.getObject().getUser());
+        ctxNew.setOperationCode(ctx.getOperationCode());
+        ctxNew.setSource(ctx.getSource());
         OperationsEvent event = OperationsEventLocalServiceUtil.getOperationsEvent(PipelineOperationsConstants.DEBITAFFILIATEWALLET);
         if (event != null && event.isOperationHistorySupported())
         {

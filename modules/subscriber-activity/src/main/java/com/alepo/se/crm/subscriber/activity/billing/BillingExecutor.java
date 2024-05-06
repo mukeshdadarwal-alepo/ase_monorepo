@@ -9,7 +9,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
-
 /**
  * This is the interface for BillingExecutor. The interface executes the submitted billing
  * tasks and returns its result.
@@ -87,7 +86,8 @@ public interface BillingExecutor
      * @param servicesTransaction the services transaction
      * @return the billing response
      */
-    BillingResponse newUserService(String subscriberId, String service, String servicesTransaction, String promotionalDiscountIndex);
+    BillingResponse newUserService(String subscriberId, String service, String servicesTransaction, String promotionalDiscountIndex,
+            String optionSwitch);
 
 
     /**
@@ -98,7 +98,7 @@ public interface BillingExecutor
      * @param serviceTransactionIndex the service transaction index
      * @return the billing response
      */
-    BillingResponse finalizeService(String subscriberId, String service, String serviceTransactionIndex);
+    BillingResponse finalizeService(String subscriberId, String service, String serviceTransactionIndex, String optionSwitch);
 
 
     /**
@@ -185,11 +185,12 @@ public interface BillingExecutor
     /**
      * Proforma Invoice New from PlanName & ServiceOptions
      */
-    BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex);
+    BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex,
+            String serviceTransIndices, String items);
 
 
     BillingResponse proformaInvoice(String planName, String serviceOptions, String subscriberId, String eventId, String discountPolicyIndex,
-            Long contractIndex);
+            String serviceTransIndices, String items, Long contractIndex);
 
 
     /**

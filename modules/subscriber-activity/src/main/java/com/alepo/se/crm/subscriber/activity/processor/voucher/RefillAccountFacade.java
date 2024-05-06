@@ -4,8 +4,7 @@ import com.alepo.crm.provisioning.rest.client.AlepoRESTClient;
 import com.alepo.crm.provisioning.rest.client.RestResponse;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
-import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
-import com.alepo.se.crm.provisioning.helper.ProvisioningHelper;
+import com.alepo.se.crm.provisioning.helper.RestClientCache;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalServiceUtil;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
@@ -29,7 +28,6 @@ import org.apache.log4j.MDC;
 import org.json.JSONException;
 
 
-
 /**
  * The class RefillAccountFacade allows to perform refill operations using physical
  * voucher and offer id on a subscriber's account.
@@ -40,15 +38,25 @@ public class RefillAccountFacade
     /** The operation. */
     final private String operation;
     /** The rest client. */
-    final private AlepoRESTClient restClient;
+    private AlepoRESTClient restClient;
     /** The provisioning targets. */
-    final private ProvisioningTargets provisioningTargets;
+    private ProvisioningTargets provisioningTargets;
     /** The logger_. */
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     /** The recharge with offer url. */
-    final private String rechargeWithOfferURL;
+    private String rechargeWithOfferURL;
     /** The recharge with voucher url. */
-    final private String rechargeWithVoucherURL;
+    private String rechargeWithVoucherURL;
+    /** Constant for the Provisioning target */
+    private static final String targetConstant = "ApplicationGateWay";
+    /** Constant for RestClient */
+    private static final String restClientConstant = "httpRestClient";
+    /** Constant for rechargeWithVoucherURL */
+    private static final String rechargeWithVoucherURLConstant = "/subscriber/";
+    /** Constant for rechargeWithOfferURLConstant */
+    private static final String rechargeWithOfferURLConstant = "/recharge/offer/";
+    /** Refill Account by offer */
+    private static final String refillAccountByVoucher = "refillAccountByVoucher";
 
 
     /**
@@ -60,22 +68,33 @@ public class RefillAccountFacade
     public RefillAccountFacade(String operationCode) throws AlepoCustomException
     {
         this.operation = operationCode;
+    }
+
+
+    private void initialize() throws AlepoCustomException
+    {
         try
         {
-            provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("ApplicationGateWay");
-            restClient =  ProvisioningHelper.getProvisioningRestClient(provisioningTargets);
-            rechargeWithVoucherURL = provisioningTargets.getWebServiceEndPoint() + "/subscriber/";
-            rechargeWithOfferURL = provisioningTargets.getWebServiceEndPoint() + "/recharge/offer/";
-            logger_.debug("Detected the configured rest server." + provisioningTargets.getWebServiceEndPoint());
+            if (provisioningTargets == null)
+            {
+                provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets(targetConstant);
+                logger_.info("provisioningTargets : " + provisioningTargets);
+            }
+            if (restClient == null)
+            {
+                restClient = RestClientCache.getInstance().getCachedRestClient(restClientConstant);
+                logger_.info("restClient : " + restClient);
+            }
+            if (rechargeWithVoucherURL == null || rechargeWithOfferURL == null)
+            {
+                String webServiceEndPoint = provisioningTargets.getWebServiceEndPoint();
+                rechargeWithVoucherURL = webServiceEndPoint + rechargeWithVoucherURLConstant;
+                rechargeWithOfferURL = webServiceEndPoint + rechargeWithOfferURLConstant;
+            }
         }
-        catch (SystemException e)
+        catch (Exception e)
         {
-            logger_.error("Error occurred while instantiating restclient " + e);
-            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
-        }
-        catch (NoSuchProvisioningTargetsException e)
-        {
-            logger_.error("End point URL is not configured in the provisioning target for restclient is " + e);
+            logger_.error("Error occurred while initializing RefillAccountFacade: " + e);
             throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_INITIATE_RECHARGE_CLIENT, e);
         }
     }
@@ -90,6 +109,7 @@ public class RefillAccountFacade
      */
     public DelegateResponse refillWithPhysicalVoucher(DelegateContext ctx) throws AlepoCustomException
     {
+        initialize();
         addParametersToRestClient(ctx);
         logger_.info("Data recieved for refill with physical voucher : ");
         return executeRefillByPhysicalVocuher();
@@ -181,6 +201,7 @@ public class RefillAccountFacade
      */
     public DelegateResponse refillByOfferID(DelegateContext ctx) throws AlepoCustomException
     {
+        initialize();
         addParametersToRestClient(ctx);
         logger_.info("Data recieved for refill with offer : ");
         return executeRefillByOfferID();

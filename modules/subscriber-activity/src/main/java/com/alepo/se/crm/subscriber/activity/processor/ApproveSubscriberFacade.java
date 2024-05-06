@@ -1,7 +1,11 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.pc.model.ServiceOptions;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
+import com.alepo.se.crm.subscriber.activity.processor.bonusPoint.RewardPointUtils;
 import com.alepo.se.crm.subscriber.activity.service.facade.ServiceBankFacade;
+import com.alepo.se.crm.subscriber.enums.ServiceState;
 import com.alepo.se.crm.subscriber.model.ServicesTransactions;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.ServicesTransactionsLocalServiceUtil;
@@ -52,10 +56,24 @@ public class ApproveSubscriberFacade
         List<ServicesTransactions> activeServiceTransactions = new ArrayList<ServicesTransactions>();
         activeServiceTransactions = ServicesTransactionsLocalServiceUtil.getServicesOfSubscriber(subscriber.getSubscriberIndex(),
                 subscriber.getProductIndex());
+        List<Long> ServiceOptionIndexList = new ArrayList<>();
+        long bonusPoint = 0;
         logger_.info("Fetching activated services list of subscriber, size for list is  " + activeServiceTransactions.size());
         for (ServicesTransactions serviceTransaction : activeServiceTransactions)
         {
             approveService(serviceTransaction, subscriber);
+            long optionIndex = (long) serviceTransaction.getServiceOptionIndex();
+            ServiceOptions serviceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(optionIndex);
+            if (serviceOptions.getRewardPoint() > 0 && serviceTransaction.fetchServiceTransactionState() != ServiceState.PENDING)
+            {
+                ServiceOptionIndexList.add(optionIndex);
+                bonusPoint = bonusPoint + serviceOptions.getRewardPoint();
+            }
+        }
+        if (bonusPoint > 0)
+        {
+            RewardPointUtils.setRewardPointAndMakeStatement(bonusPoint, subscriber.getSubscriberIndex(), RewardPointUtils.getComments(ctx),
+                    ServiceOptionIndexList);
         }
     }
 
@@ -63,10 +81,10 @@ public class ApproveSubscriberFacade
     public void approveService(ServicesTransactions serviceTransaction, Subscriber subscriber)
             throws PortalException, SystemException, AlepoRollBackException
     {
-    	ServicesTransactions approvedServiceTransaction = serviceTransaction;
+        ServicesTransactions approvedServiceTransaction = serviceTransaction;
         logger_.info("Renew service for unapproved/notStarted user");
         approvedServiceTransaction = ServicesTransactionsLocalServiceUtil.approveServiceTransaction(approvedServiceTransaction,
-        		approvedServiceTransaction.fetchServiceOption(), subscriber);
+                approvedServiceTransaction.fetchServiceOption(), subscriber);
         logger_.info("updated serviceTransactions:: " + approvedServiceTransaction.toString());
         ServiceBankFacade.getInstance().allocatedServiceBank(approvedServiceTransaction, approvedServiceTransaction.fetchServiceOption());
     }
@@ -80,5 +98,4 @@ public class ApproveSubscriberFacade
         ServiceBankFacade.getInstance().allocatedServiceBank(serviceTransaction, serviceTransaction.fetchServiceOption());
         logger_.info("updated serviceTransactions:: " + serviceTransaction.toString());
     }
-	
 }

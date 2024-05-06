@@ -18,6 +18,7 @@ import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberDetailImpl;
 import com.alepo.se.crm.subscriber.model.impl.SubscriberImpl;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
@@ -29,12 +30,13 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 import java.util.HashSet;
+import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
+import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
-
 
 
 /**
@@ -99,9 +101,10 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             // In Subscriber on-boarding journey, register subscriber in payment pending
             // state if required parameters are received
             checkPaymentPendingForOnboarding(ctx, subscriber);
-            //Validate if same tag is set multiple times
-            if(ctx.containsKey("tags")) {
-            	validateTags(ctx.getStringValue("tags"), response);
+            // Validate if same tag is set multiple times
+            if (ctx.containsKey("tags"))
+            {
+                validateTags(ctx.getStringValue("tags"), response);
             }
             // subscriber = SubscriberLocalServiceUtil.addSubscriber(subscriber);
             SubscriberDetail subscriberDetail = (SubscriberDetail) UIHelper.getObject(ctx.getKeyparamMap(), SubscriberDetailImpl.class);
@@ -110,9 +113,13 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
                     : true;
             subscriberDetail.setPaymentResponsible(paymentResponsible);
             subscriberDetail.setUserIndex(subscriber.getSubscriberIndex());
-            if(subscriber.getAccountStatus() == SubscriberAccountState.UNAPPROVED.getIntValue())
+            if (subscriber.getAccountStatus() == SubscriberAccountState.UNAPPROVED.getIntValue())
             {
                 subscriberDetail.setNewUser(1);
+            }
+            if (ctx.containsKey("gender") && !StringPoolExt.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
+            {
+                validateGender(ctx.getStringValue("gender"), subscriberDetail);
             }
             // SubscriberDetailLocalServiceUtil.addSubscriberDetail(subscriberDetail);
             logger_.info("Subscriber added with subscriber ID  " + subscriber.getSubscriberId() + " and subscriber index "
@@ -123,8 +130,8 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             response.setValue(SubscriberDetail.class.getName(), subscriberDetail);
             response.setValue("subscriberIndex", subscriber.getSubscriberIndex());
             response.setValue("newObject", subscriber);
-			PasswordHistoryManagementUtil.addSubscriberPasswordHistory(subscriber.getSubscriberIndex(),
-					ctx.getStringValue("password"));
+            ctx.setValue("gender", subscriberDetail.getGender());
+            PasswordHistoryManagementUtil.addSubscriberPasswordHistory(subscriber.getSubscriberIndex(), ctx.getStringValue("password"));
         }
         catch (LicenseValidationException le)
         {
@@ -168,6 +175,20 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
+    private String getKeyByValue(Map<String, String> map, String value)
+    {
+        // TODO Auto-generated method stub
+        for (Map.Entry<String, String> entry : map.entrySet())
+        {
+            if (value.equalsIgnoreCase(entry.getValue().toLowerCase()))
+            {
+                return entry.getKey();
+            }
+        }
+        return null;
+    }
+
+
     private void checkPaymentPendingForOnboarding(DelegateContext ctx, Subscriber subscriber)
     {
         if (ctx.containsKey("accountStatus") && ctx.containsKey("userActive"))
@@ -187,7 +208,7 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             try
             {
                 Subscriber referredSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("referredByUserId"));
-                subscriber.setReferredByUserIndex((int)referredSubscriber.getSubscriberIndex());
+                subscriber.setReferredByUserIndex((int) referredSubscriber.getSubscriberIndex());
                 ctx.setValue("referredByUserIndex", referredSubscriber.getSubscriberIndex());
             }
             catch (PortalException | SystemException e)
@@ -220,14 +241,35 @@ public class AddSubscriberProcessor extends RequestProcessorAbstract
             ctx.setValue("password", generateAutoSubscriberId);
         }
     }
-    
-    private void validateTags(String tags, DelegateResponse response) throws AlepoRollBackException {
-		logger_.info("Validating tags:" + tags);
-		Stream<String> stream = Stream.of(tags.split(","));
-		Set<String> items = new HashSet<>();
-		if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0) {
-			logger_.error("Same tag is set multiple times to the subscriber.");
-			throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
-		}
-	}
+
+
+    private void validateTags(String tags, DelegateResponse response) throws AlepoRollBackException
+    {
+        logger_.info("Validating tags:" + tags);
+        Stream<String> stream = Stream.of(tags.split(","));
+        Set<String> items = new HashSet<>();
+        if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0)
+        {
+            logger_.error("Same tag is set multiple times to the subscriber.");
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
+        }
+    }
+
+
+    private void validateGender(String gender, SubscriberDetail userDetail) throws AlepoRollBackException
+    {
+        Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin", "", "UserGender");
+        String key = getKeyByValue(userGenderMap, gender);
+        if (!StringUtils.isEmpty(gender) && gender != null && key == null)
+        {
+            throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_INVALID_GENDER_PROVIDED);
+        }
+        else
+        {
+            if (key != null)
+            {
+                userDetail.setGender(Integer.valueOf(key));
+            }
+        }
+    }
 }

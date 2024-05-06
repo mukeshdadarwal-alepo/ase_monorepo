@@ -26,11 +26,9 @@ import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.orm.DynamicQuery;
-
 import com.liferay.portal.kernel.dao.orm.RestrictionsFactoryUtil;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.model.Role;
@@ -49,7 +47,7 @@ import java.util.stream.Stream;
 
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
-
+import org.osgi.service.component.annotations.Component;
 
 
 /**
@@ -107,6 +105,13 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
             if (ctx.containsKey("pin") && StringUtils.isNotBlank(ctx.getStringValue("pin")))
             {
                 ctx.setValue("pin", encryptPIN(ctx.getStringValue("pin")));
+            }
+            if (ctx.containsKey("gender") && !StringPoolExt.SOURCE_ADMIN.equalsIgnoreCase(ctx.getSource()))
+            {
+                if (validateGender(ctx.getStringValue("gender"), response, ctx) == false)
+                {
+                    return response;
+                }
             }
             if (!ctx.containsKey("ENTITY"))
             {
@@ -198,6 +203,10 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
                 else if (actualImplObj instanceof SubscriberDetail)
                 {
                     ctx.setValue(SubscriberDetail.class.getName(), actualImplObj);
+                    if (!areUserCategoryAndSubCategoryValid(response, ctx))
+                    {
+                        return response;
+                    }
                 }
                 logger_.debug("updateMethod=" + updateMethod.getName());
                 updateMethod.invoke(null, actualImplObj);
@@ -229,6 +238,56 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUBSCRIBER_UPDATE_FAILED, "Failed to update subscriber");
         }
         return response;
+    }
+
+
+    private boolean areUserCategoryAndSubCategoryValid(DelegateResponse response, DelegateContext contextData)
+    {
+        logger_.debug("Validating the user category and user sub-category");
+        try
+        {
+            new CheckAndValidateValuesProcessor().validateCategoryAndSubCategory(response, contextData);
+        }
+        catch (AlepoCustomException exception)
+        {
+            logger_.error("Validation failed" + exception.getErrorMessage());
+            return false;
+        }
+        return SubscriberActivityErrorKeys.KEY_SUCCESS.equals(response.getStatusKey());
+    }
+
+
+    @SuppressWarnings("static-access")
+    private boolean validateGender(String gender, DelegateResponse response, DelegateContext ctx)
+    {
+        Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin", "", "UserGender");
+        String key = getKeyByValue(userGenderMap, gender);
+        if (!StringUtils.isEmpty(gender) && gender != null && key == null)
+        {
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_INVALID_GENDER_PROVIDED);
+            return false;
+        }
+        else
+        {
+            if (key != null)
+            {
+                ctx.setValue("gender", key);
+            }
+            return true;
+        }
+    }
+
+
+    private String getKeyByValue(Map<String, String> map, String value)
+    {
+        for (Map.Entry<String, String> entry : map.entrySet())
+        {
+            if (value.equalsIgnoreCase(entry.getValue().toLowerCase()))
+            {
+                return entry.getKey();
+            }
+        }
+        return null;
     }
 
 
@@ -378,7 +437,7 @@ public class UpdateSubscriberProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return null;
     }
