@@ -8,6 +8,7 @@ import com.alepo.notification.processors.vo.TriggerRequest;
 import com.alepo.notification.processors.vo.TriggerResponse;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
+import com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil;
 import com.alepo.se.notification.constants.NotificationErrorKeys;
 import com.alepo.se.notification.service.NotificationServiceUtil;
 import com.alepo.se.utils.constants.StringPoolExt;
@@ -65,6 +66,8 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
             add("userId");
         }
     };
+    // skipping event name configuration
+    String elements = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "SkippingNotificationForEvents");
 
 
     /**
@@ -158,6 +161,11 @@ public class NotificationEventProcessor extends RequestProcessorAbstract
             return response;
         }
         if (ctx.containsKey("skipEmail"))
+        {
+            response.setStatusKey(operation, NotificationErrorKeys.KEY_SUCCESS);
+            return response;
+        }
+        if (ctx.containsKey("skippingNotifications") && (elements.contains(eventName)))
         {
             response.setStatusKey(operation, NotificationErrorKeys.KEY_SUCCESS);
             return response;
