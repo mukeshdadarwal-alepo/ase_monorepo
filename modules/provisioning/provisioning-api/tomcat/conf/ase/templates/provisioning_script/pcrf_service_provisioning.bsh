@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.Map.Entry;
+import org.apache.commons.lang.StringUtils;
 
 def pcrfclient = restFactory.getClient(targetServerUser, targetServerPassword, "PCRF");
 if(basicAuth)
@@ -164,6 +165,12 @@ else if(("cancelNotActivatedService".equalsIgnoreCase(operationName))||("blockSu
 {
 	response.setStatusCode(0);
 	response.setStatusMessage("Provisioning is skipped for " + operationName+ " service operation");
+}
+//SER-10730:skipping provisioning if MSISDN identifier is blank
+else if(provisioningParam.get("hasSubscriptionIdentifier").equalsIgnoreCase("true") && (provisioningParam.containsKey("MSISDN") && StringUtils.isBlank(provisioningParam.get("MSISDN")) && provisioningParam.containsKey("OLD_MSISDN") && StringUtils.isBlank(provisioningParam.get("OLD_MSISDN"))))
+{
+	response.setStatusCode(0);
+	response.setStatusMessage("Provisioning Skipped as service does not contains value of subscription identifier");
 }
 else
 {

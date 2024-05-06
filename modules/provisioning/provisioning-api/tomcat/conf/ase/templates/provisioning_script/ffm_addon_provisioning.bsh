@@ -8,7 +8,7 @@ import java.util.Map.Entry;
 def ffmClient = restFactory.getClient(targetServerUser, targetServerPassword, "FFM", "Basic");
 if(!basicAuth)
 {
-	ffmClient = restFactory.getClient(targetServerUser, targetServerPassword, "FFF");
+	ffmClient = restFactory.getClient(targetServerUser, targetServerPassword, "FFM");
 }
 
 def CRM_COMMAND="";
