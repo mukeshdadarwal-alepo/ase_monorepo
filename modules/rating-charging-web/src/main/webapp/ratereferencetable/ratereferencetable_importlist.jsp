@@ -24,7 +24,7 @@ function getTableName(formId, data)
 		table.category,
 		table.contentlabel,
 		table.description,
-		table.rate"
+		table.rate1"
 	languageKeyPrefix="RATE_REFERENCE_IMPORT"
 	queryId="RATEREFERENCETABLE_IMPORT.LIST"
 	entityClass="<%=RateReferenceTables.class.getName()%>"

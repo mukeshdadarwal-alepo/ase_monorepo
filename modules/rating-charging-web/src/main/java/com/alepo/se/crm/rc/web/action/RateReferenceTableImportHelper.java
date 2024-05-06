@@ -23,7 +23,6 @@ import javax.portlet.ActionRequest;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class RateReferenceTableImportHelper is used to import the rate reference table
  * into the database.
@@ -133,7 +132,7 @@ public class RateReferenceTableImportHelper
         else
         {
             String _queryColums = "SERVICECATEGORYINDEX INT(11) NOT NULL AUTO_INCREMENT ," + "CONTENTLABEL VARCHAR(100) NOT NULL, "
-                    + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE DOUBLE NOT NULL ,"
+                    + "CATEGORY VARCHAR(100) NOT NULL ," + "DESCRIPTION VARCHAR(400) ," + "RATE1 DOUBLE NOT NULL ,"
                     + "RATE2 DOUBLE NOT NULL DEFAULT 0," + "RATE3 DOUBLE NOT NULL DEFAULT 0," + "PRIMARY KEY (SERVICECATEGORYINDEX)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " );";
             CustomQueryLocalServiceUtil.queryExecute(_createQuery, null);
@@ -152,7 +151,7 @@ public class RateReferenceTableImportHelper
         try
         {
             String _queryColums = "SERVICECATEGORYINDEX NUMBER(10) NOT NULL, " + "CONTENTLABEL VARCHAR2(100) NOT NULL, "
-                    + "CATEGORY VARCHAR2(100) NOT NULL, " + "DESCRIPTION VARCHAR2(400), " + "RATE NUMBER (38, 6) NOT NULL, "
+                    + "CATEGORY VARCHAR2(100) NOT NULL, " + "DESCRIPTION VARCHAR2(400), " + "RATE1 NUMBER (38, 6) NOT NULL, "
                     + "RATE2 NUMBER (38, 6) NOT NULL DEFAULT 0, " + "RATE3 NUMBER (38, 6) NOT NULL DEFAULT 0, "
                     + "PRIMARY KEY (SERVICECATEGORYINDEX)";
             String _createQuery = "create table " + referenceTableName + " ( " + _queryColums + " )";
