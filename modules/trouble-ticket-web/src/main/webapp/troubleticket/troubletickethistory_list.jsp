@@ -1,20 +1,33 @@
-
-
 <%@ include file="../init.jsp" %>
+
 <% 
 String recId = request.getParameter("recId");
 Map<String, String> statusMap = null;
 statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.properties");
-%>
 
+String pushVariables = "appFilter=table.TROUBLETICKETS.troubleTicketIndex:" + (String) request.getParameter("recId");
+%>
 
 <script type="text/javascript">
+	
+$(document).ready(function() {
+	// Add event listener for opening and closing details
+	$('#oTableTroubleTicketsHistory-table tbody').on('click', 'td.dt-control', function() {
+		var tr = $(this).closest('tr');
+		var row = oTableTroubleTicketsHistory.row(tr);
 
-<%
-
-	ResourceURL resourceURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-	resourceURL.setParameter("BLOCK_MODE", "true");
-%>
+		if (row.child.isShown()) {
+			// This row is already open - close it
+			row.child.hide();
+			tr.removeClass('shown');
+		} else {
+			// Open this row
+			row.child(fnFormatDetails(row.data())).show();
+			tr.addClass('shown');
+			
+		}
+	});
+});
 
 	function getStatusName(statusNumber){
 		<% for (String s : statusMap.keySet()){%>
@@ -24,302 +37,101 @@ statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.propertie
 		<%}%>
 	}
 
-	function fnFormatDetails ( key )
+	function fnFormatDetails(row)
 	{
-	    var sOut = '<table id="active-sessions-' + escape(key[1]) + '" class="taglib-search-iterator">';
+	    var sOut = '<table id="tt-history-' + escape(row['historyDate']) + '" class="taglib-search-iterator width80">';
 	    	sOut +='<tbody>';
 	    	sOut +='<tr>';
 	    	sOut +='<td colspan="4">';
-	    	sOut +='<label><liferay-ui:message key="INTERNAL_COMMENTS" /></label><BR/>';
-	    	sOut +='<textarea readonly="readonly">'+ key[40] +'</textarea>';
+	    	sOut +='<label><liferay-ui:message key="INTERNAL_COMMENTS" /></label><br/>';
+	    	sOut +='<textarea readonly="readonly" class="form-control">'+ row['internalComments'] +'</textarea>';
 	    	sOut +='</td>';
 	    	sOut +='</tr>';
 	    	sOut +='<tr>';
 	    	sOut +='<td colspan="4">';
-	    	sOut +='<label><liferay-ui:message key="EXTERNAL_COMMENTS" /></label><BR/>';
-	    	sOut +='<textarea readonly="readonly">'+ key[41] +'</textarea>';
+	    	sOut +='<label><liferay-ui:message key="EXTERNAL_COMMENTS" /></label><br/>';
+	    	sOut +='<textarea readonly="readonly" class="form-control">'+ row['externalComments'] +'</textarea>';
 	    	sOut +='</td>';
 	    	sOut +='</tr>';
 	    	sOut +='</tbody>';
 	    	sOut +='</table>';
 	    return sOut;
 	}
-	
-	/* Add event listener for opening and closing details
-	    * Note that the indicator for showing which row is open is not controlled by DataTables,
-	    * rather it is done here
-	    */
-	function details(id) {
-	       var nTr = id.parentNode.parentNode;
-	       if ( id.src.match('minus') )
-	       {
-	           /* This row is already open - close it */
-	           id.src = "/wintersky-theme/images/ase/plus.png";
-	           oTableTroubleTicketsHistory.fnClose( nTr );
-	           var aData = oTableTroubleTicketsHistory.fnGetData( nTr );
-	           $('#active-sessions-' + escape(aData[1])).remove();
-	       }
-	       else
-	       {
-	           /* Open this row */
-	           id.src = "/wintersky-theme/images/ase/minus.png";
-	           var aData = oTableTroubleTicketsHistory.fnGetData( nTr );
-	           var id = aData[1];
-	          oTableTroubleTicketsHistory.fnOpen( nTr, fnFormatDetails(aData), 'details' );
-	       }
-	   }
-	var oTableTroubleTicketsHistory;
-	var searchColumns='';
-	var searchValues='';
-	var searchConditions='';
-	function viewHistory() {
-		TableToolsInit.sSwfPath = swfPath;
-		TableToolsInit.oFeatures.bPrint = false;
-		TableToolsInit.oFeatures.bCopy = false;
-		TableToolsInit.oFeatures.bXls = false;
-		oTableTroubleTicketsHistory = jQuery('#alepo-troubleticketshistory-table').dataTable({
-			"bProcessing": true,
-			"bServerSide": true,
-			"bRetrieve":true,
-			"sAjaxSource": '<%=resourceURL.toString()%>',
-			"serverProcessing": true,
-			"fnServerData": function ( sSource, aoData, fnCallback ) {
-				aoData.push( 
-						{ "name": "queryId",			"value": "TROUBLETICKETS_HISTORY_LIST"},   						
-						{ "name": "searchColumns", 		"value": searchColumns},
-						{ "name": "searchValues", 		"value": searchValues},
-						{ "name": "searchConditions", 	"value": searchConditions},
-						{ "name" : "appFilter", "value": 'table.TROUBLETICKETS.troubleTicketIndex:<%=(String) request.getParameter("recId")%>' }
-						);
-				jQuery.getJSON( sSource, aoData, function (json) {
-					if (json.iTotalDisplayRecords != 0){
-						$('#history-table').css('display', '');
-					}
-					fnCallback(json)
-				} );
-			},
-			"sPaginationType": "full_numbers",
-			"sDom": 'lCTrRtip',
-			"bAutoWidth": false,
-			"aaSorting": [[ 1, "desc" ]],
-			"aoColumnDefs": [
-								{"sName" : "details",
-									"fnRender": function ( oObj ) {
-										return '<img class="expand" src="/wintersky-theme/images/ase//plus.png" onclick="details(this)">';
-									},"bSortable": false, "sClass": "table_colapse",  "aTargets": [0]
-								},
-								{"sName" : "[d]table.TROUBLETICKETS.historyDate", "bVisible": true , "bSortable": false , "aTargets": [1],
-									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(row[1]);
-									}
-								},
-								{"sName" : "table.TROUBLETICKETS.operator" , "bVisible": true , "bSortable": false , "aTargets":[2]},
-								{"sName" : "table.TROUBLETICKETS.problemDescription" , "bVisible": false , "bSortable": false , "aTargets": [3]},
-								{"sName" : "table.TROUBLETICKETS.resoultionDescription" , "bVisible": false , "bSortable": false , "aTargets": [4]},
-								{"sName" : "table.TROUBLETICKETS.severity" , "bVisible": true , "bSortable": false , "aTargets": [5]},
-								{"sName" : "table.TROUBLETICKETS.status" ,"bVisible":true,"aTargets": [6],
-									"fnRender": function ( oObj ) {
-										return getStatusName(row[6]);
-									}
-    								},
-								{"sName" : "[d]table.TROUBLETICKETS.lastStatusUpdateTime", "aTargets": [7],
-									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(row[7]);
-									}
-								},
-								{"sName" : "[d]table.TROUBLETICKETS.createDate" , "aTargets": [8],
-									"fnRender": function ( oObj ) {
-										return toDateTimeFormat(row[8]);
-									}
-								},
-								{"sName" : "table.TROUBLETICKETS.createdBy" , "bVisible": false , "bSortable": false , "aTargets": [9]},
-								{"sName" : "table.CATEGORY.TTCATEGORYNAME", "bVisible": false ,"aTargets": [10]},
-								{"sName" : "table.ASSIGNEDUSER.SCREENNAME" , "bVisible": true ,"aTargets": [11],
-									"fnRender": function ( oObj ) {
-										if(row[11]=="") {
-											return "Unassigned";
-										}else{
-											return row[11];
-										}
-									}
-								},
-								{"sName" : "table.PRIORITY.CONFIGVALUE" , "bVisible": true , "bSortable": false , "aTargets": [12]},
-								{"sName" : "table.TROUBLETICKETS.synopsis", "bVisible": false , "bSortable": false , "aTargets": [13]},
-								{"sName" : "table.CUSTOMERS.userid", "bVisible": false , "bSortable": false , "aTargets": [14]},
-								{"sName" : "table.TROUBLETICKETS.masterTicketId", "bVisible": false , "bSortable": false , "aTargets": [15]},
-								{"sName" : "table.SUBCATEGORY.TTSUBCATEGORYNAME", "bVisible": false , "bSortable": false , "aTargets": [16]},
-								{"sName" : "table.DEPARTMENT.name", "bVisible": false , "bSortable": false , "aTargets": [17]},
-								{"sName" : "table.TROUBLETICKETS.lastUpdatedFromIP", "bVisible": false , "bSortable": false , "aTargets": [18],
-										"fnRender": function( oObj ) {
-										return (row[18]);
-									}
-								},
-								{"sName" : "table.TROUBLETICKETS.customField1", "bVisible": false , "bSortable": false , "aTargets": [19]},
-								{"sName" : "table.TROUBLETICKETS.customField2", "bVisible": false , "bSortable": false , "aTargets": [20]},
-								{"sName" : "table.TROUBLETICKETS.customField3", "bVisible": false , "bSortable": false , "aTargets": [21]},
-								{"sName" : "table.TROUBLETICKETS.customField4", "bVisible": false , "bSortable": false , "aTargets": [22]},
-								{"sName" : "table.TROUBLETICKETS.customField5", "bVisible": false , "bSortable": false , "aTargets": [23]},
-								{"sName" : "table.TROUBLETICKETS.customField6", "bVisible": false , "bSortable": false , "aTargets": [24]},
-								{"sName" : "table.TROUBLETICKETS.customField7", "bVisible": false , "bSortable": false , "aTargets": [25]},
-								{"sName" : "table.TROUBLETICKETS.customField8", "bVisible": false , "bSortable": false , "aTargets": [26]},
-								{"sName" : "table.TROUBLETICKETS.customField9", "bVisible": false , "bSortable": false , "aTargets": [27]},
-								{"sName" : "table.TROUBLETICKETS.customField10", "bVisible": false , "bSortable": false , "aTargets": [28]},
-								{"sName" : "table.TROUBLETICKETS.customField11", "bVisible": false , "bSortable": false , "aTargets": [29]},
-								{"sName" : "table.TROUBLETICKETS.customField12", "bVisible": false , "bSortable": false , "aTargets": [30]},
-								{"sName" : "table.TROUBLETICKETS.customField13", "bVisible": false , "bSortable": false , "aTargets": [31]},
-								{"sName" : "table.TROUBLETICKETS.customField14", "bVisible": false , "bSortable": false , "aTargets": [32]},
-								{"sName" : "table.TROUBLETICKETS.customField15", "bVisible": false , "bSortable": false , "aTargets": [33]},
-								{"sName" : "table.TROUBLETICKETS.customField16", "bVisible": false , "bSortable": false , "aTargets": [34]},
-								{"sName" : "table.TROUBLETICKETS.customField17", "bVisible": false , "bSortable": false , "aTargets": [35]},
-								{"sName" : "table.TROUBLETICKETS.customField18", "bVisible": false , "bSortable": false , "aTargets": [36]},
-								{"sName" : "table.TROUBLETICKETS.customField19", "bVisible": false , "bSortable": false , "aTargets": [37]},
-								{"sName" : "table.TROUBLETICKETS.customField20", "bVisible": false , "bSortable": false , "aTargets": [38]},
-								{"sName" : "table.TROUBLETICKETS.ticketDueDate", "bVisible": false , "bSortable": false , "aTargets": [39]},
-								{"sName" : "table.TROUBLETICKETS.internalComments", "bVisible": false , "bSortable": false , "aTargets": [40]},
-								{"sName" : "table.TROUBLETICKETS.externalComments", "bVisible": false , "bSortable": false , "aTargets": [41]}
-							]
-		});
-	}
 </script>
-<fieldset id="history-table">
-		<table id="alepo-troubleticketshistory-table" class="display">
-			<thead>
-				<tr class="portlet-section-header results-header">
-					<th>
-					</th>
-					<th>
-						<liferay-ui:message key="HISTORY_DATE" />
-					</th>
-					<th>
-						<liferay-ui:message key="OPERATOR" />
-					</th>
-					<th>
-						<liferay-ui:message key="PROBLEM_DESCRIPTION" />
-					</th>
-					<th>
-						<liferay-ui:message key="RESOLUTION_DESCRIPTION" />
-					</th>
-					<th>
-						<liferay-ui:message key="SEVERITY" />
-					</th>
-					<th>
-						<liferay-ui:message key="STATUS" />
-					</th>
-					<th>
-						<liferay-ui:message key="STATUS_SINCE" />
-					</th>
 
-					<th>
-						<liferay-ui:message key="OPEN_SINCE" />
-					</th>
-					<th>
-						<liferay-ui:message key="PERFORMED_BY" />
-					</th>
-					<th>
-						<liferay-ui:message key="CATEGORY_NAME" />
-					</th>
-					<th>
-						<liferay-ui:message key="OWNER" />
-					</th>
-					<th>
-						<liferay-ui:message key="PRIORITY" />
-					</th>
-					<th>
-						<liferay-ui:message key="SYNOPSIS" />
-					</th>
-					<th>
-						<liferay-ui:message key="CUSTOMER_U_ID" />
-					</th>
-					<th>
-						<liferay-ui:message key="MASTER_TICKET_ID" />
-					</th>
-					<th>
-						<liferay-ui:message key="SUB_CATEGORY" />
-					</th>
-					<th>
-						<liferay-ui:message key="DEPARTMENT" />
-					</th>
-					<th>
-						<liferay-ui:message key="LASTUPDATEDFROMIP" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD1" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD2" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD3" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD4" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD5" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD6" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD7" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD8" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD9" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD10" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD11" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD12" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD13" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD14" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD15" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD16" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD17" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD18" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD19" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_CUSTOMFIELD20" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_TICKETDUEDATE" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_INTERNALCOMMENTS" />
-					</th>
-					<th>
-						<liferay-ui:message key="TT_EXTERNALCOMMENTS" />
-					</th>
-					
-				</tr>
-			</thead>
-			<tbody>
-				<tr>
-					<td colspan="4" class="dataTables_empty">
-						Loading data from server
-					</td>
-				</tr>
-			</tbody>
-		</table>
-</fieldset>
+<alepo-datatable:datatable tableIdentifier="oTableTroubleTicketsHistory"
+	datatableColumns="
+		[d]table.TROUBLETICKETS.historyDate,
+		table.TROUBLETICKETS.operator,
+		table.TROUBLETICKETS.problemDescription,
+		table.TROUBLETICKETS.resoultionDescription,
+		table.TROUBLETICKETS.severity,
+		table.TROUBLETICKETS.status,
+		[d]table.TROUBLETICKETS.lastStatusUpdateTime,
+		[d]table.TROUBLETICKETS.createDate,
+		table.TROUBLETICKETS.createdBy,
+		table.CATEGORY.TTCATEGORYNAME,
+		table.ASSIGNEDUSER.SCREENNAME,
+		table.PRIORITY.CONFIGVALUE,
+		table.TROUBLETICKETS.synopsis,
+		table.CUSTOMERS.userid,
+		table.TROUBLETICKETS.masterTicketId,
+		table.SUBCATEGORY.TTSUBCATEGORYNAME,
+		table.DEPARTMENT.name,
+		table.TROUBLETICKETS.lastUpdatedFromIP,
+		table.TROUBLETICKETS.customField1,
+		table.TROUBLETICKETS.customField2,
+		table.TROUBLETICKETS.customField3,
+		table.TROUBLETICKETS.customField4,
+		table.TROUBLETICKETS.customField5,
+		table.TROUBLETICKETS.customField6,
+		table.TROUBLETICKETS.customField7,
+		table.TROUBLETICKETS.customField8,
+		table.TROUBLETICKETS.customField9,
+		table.TROUBLETICKETS.customField10,
+		table.TROUBLETICKETS.customField11,
+		table.TROUBLETICKETS.customField12,
+		table.TROUBLETICKETS.customField13,
+		table.TROUBLETICKETS.customField14,
+		table.TROUBLETICKETS.customField15,
+		table.TROUBLETICKETS.customField16,
+		table.TROUBLETICKETS.customField17,
+		table.TROUBLETICKETS.customField18,
+		table.TROUBLETICKETS.customField19,
+		table.TROUBLETICKETS.customField20,
+		table.TROUBLETICKETS.ticketDueDate,
+		table.TROUBLETICKETS.internalComments,
+		table.TROUBLETICKETS.externalComments,		
+		details"
+	languageKeyPrefix="TROUBLETICKET_HISTORY"
+	aaSorting="[[ 1, 'desc' ]]"
+	entityClass="<%=TroubleTickets.class.getName() %>"
+	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
+	queryId="TROUBLETICKETS_HISTORY_LIST"
+	addVisible="false"
+	sAjaxSource="<%=cleanResourceURL.toString() %>"
+	pushVariables="<%=pushVariables%>"
+	hidddenColumnsIndex="2,3,8,9,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40" 
+	usePostMethod="true">
+
+	<fnrender columnIndex="0"> 
+		return toDateTimeFormat(row['historyDate']);		
+	</fnrender>
+	<fnrender columnIndex="5"> 
+		return getStatusName(row['status']);		
+	</fnrender>
+	<fnrender columnIndex="6"> 
+		return toDateTimeFormat(row['lastStatusUpdateTime']);		
+	</fnrender>
+	<fnrender columnIndex="7"> 
+		return toDateTimeFormat(row['createDate']);		
+	</fnrender>
+	<fnrender columnIndex="10"> 
+		if(row['SCREENNAME']=="") {
+			return "Unassigned";
+		}else{
+			return row['SCREENNAME'];
+		}		
+	</fnrender>
+	
+</alepo-datatable:datatable>
