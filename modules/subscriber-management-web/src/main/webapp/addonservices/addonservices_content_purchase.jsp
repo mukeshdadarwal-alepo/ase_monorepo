@@ -25,6 +25,10 @@
 	#ServiceViewer table{
 		border:#999 1px solid;
 	}
+	#ServiceViewer{
+     padding-right: 5em !important;
+     padding-top: 1em !important;
+	}
 </style>
 <%!public String getServiceOptionCurrency(String serviceOptionIndex) throws Exception {
 		ServiceOptions serviceOptionObj = ServiceOptionsLocalServiceUtil
