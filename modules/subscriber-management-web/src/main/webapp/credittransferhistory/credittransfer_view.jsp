@@ -28,7 +28,7 @@
 	sortedColumnIndex="7"
 	aaSorting="[[ 7, 'desc' ]]"
 	defaultDate="1"
-	dataColumnToAddDefaultDateSerach="table.CreditTransferHistory.transactionDate"
+	dataColumnToAddDefaultDateSearch="table.CreditTransferHistory.transactionDate"
 	deleteVisible="false" showUpdateLink="false">
     
     <fnrender columnIndex="4">

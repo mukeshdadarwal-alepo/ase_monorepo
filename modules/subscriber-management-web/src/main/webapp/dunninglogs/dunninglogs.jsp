@@ -21,7 +21,7 @@
 	hidddenColumnsIndex="0" 
 	addVisible="false"
 	defaultDate="1"
-	dataColumnToAddDefaultDateSerach="table.dunning.timeStamp"
+	dataColumnToAddDefaultDateSearch="table.dunning.timeStamp"
 	sortedColumnIndex="1"
 	aaSorting="[[1,'asc']]">
 	<fnrender columnIndex="3">
