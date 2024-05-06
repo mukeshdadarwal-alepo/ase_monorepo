@@ -107,6 +107,7 @@
 		<field name="faxHome" type="String" />
 		<field name="salutation" type="String" />
 		<field name="dateOfBirth" type="Date" />
+		<field name="gender" type="int" />
 		<field name="userFieldsUpdateFor" type="String" />
 		<field name="lastselfcarelogin" type="Date" />
 		<field name="paymentResponsible" type="int" />

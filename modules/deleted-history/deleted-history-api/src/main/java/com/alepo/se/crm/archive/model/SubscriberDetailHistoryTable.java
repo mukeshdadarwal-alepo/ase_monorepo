@@ -303,6 +303,9 @@ public class SubscriberDetailHistoryTable
 	public final Column<SubscriberDetailHistoryTable, Date> dateOfBirth =
 		createColumn(
 			"DateOfBirth", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<SubscriberDetailHistoryTable, Integer> gender =
+		createColumn(
+			"Gender", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
 	public final Column<SubscriberDetailHistoryTable, String>
 		userFieldsUpdateFor = createColumn(
 			"UserFieldsUpdateFor", String.class, Types.VARCHAR,

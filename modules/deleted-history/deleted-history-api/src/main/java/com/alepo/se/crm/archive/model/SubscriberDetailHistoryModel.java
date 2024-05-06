@@ -1323,6 +1323,20 @@ public interface SubscriberDetailHistoryModel
 	public void setDateOfBirth(Date dateOfBirth);
 
 	/**
+	 * Returns the gender of this subscriber detail history.
+	 *
+	 * @return the gender of this subscriber detail history
+	 */
+	public int getGender();
+
+	/**
+	 * Sets the gender of this subscriber detail history.
+	 *
+	 * @param gender the gender of this subscriber detail history
+	 */
+	public void setGender(int gender);
+
+	/**
 	 * Returns the user fields update for of this subscriber detail history.
 	 *
 	 * @return the user fields update for of this subscriber detail history

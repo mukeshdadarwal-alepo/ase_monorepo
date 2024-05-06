@@ -92,6 +92,7 @@
 		<column name="faxHome" type="String" db-name="FaxHome" />
 		<column name="salutation" type="String" db-name="Salutation" />
 		<column name="dateOfBirth" type="Date" db-name="DateOfBirth" />
+		<column name="gender" type ="int" db-name="Gender" />
 		<column name="userFieldsUpdateFor" type="String" db-name="UserFieldsUpdateFor" />
 		<column name="lastselfcarelogin" type="Date" db-name="lastselfcarelogin" />
 		<column name="paymentResponsible" type="int" db-name="paymentResponsible" />
