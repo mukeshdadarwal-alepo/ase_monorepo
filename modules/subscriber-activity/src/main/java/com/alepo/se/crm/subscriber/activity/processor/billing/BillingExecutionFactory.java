@@ -18,6 +18,7 @@ import com.alepo.se.crm.subscriber.activity.billing.BillingExecutorFactory;
 import com.alepo.se.crm.subscriber.activity.billing.BillingResponse;
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.enums.SubscriberState;
+import com.alepo.se.crm.subscriber.enums.SubscriberType;
 import com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -203,7 +204,15 @@ public final class BillingExecutionFactory
         }
         else if (FINALIZE_SUBSCRIBER.equalsIgnoreCase(command))
         {
-            billingExecutionStatus = executor.finalizeSubscriber(subscriberId);
+            if (subscriber.getType() == SubscriberType.CYCLIC)
+            {
+                billingExecutionStatus = executor.finalizeSubscriber(subscriberId);
+            }
+            else
+            {
+                LOGGER.info("Skipping billing call during subscriber finalization because the subscriber type is " + subscriber.getType());
+                return new BillingResponse(0, "SKIPING_BILLING_CALL", null);
+            }
         }
         else if (GENERATE_INVOICE.equalsIgnoreCase(command))
         {
