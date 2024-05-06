@@ -182,9 +182,12 @@
 		<%	if(currentState != SubscriberState.FINALIZED) { %>
 				if(oObj['purchaseOption'] != 4  && serviceStateMap.get(oObj['state']) != 'BLOCKED')
 				{
+					if(oObj.aData[19] != 0)
+					{
 						actionString=actionString+'<li>';
 						actionString+= '<a href="javascript:;;" id="update-'+oObj['ServiceOptionIndex']+'" onclick="addParamToUpdateLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');"><liferay-ui:message key="UPDATE_SERVICE" /></a>';
 						actionString=actionString+'</li>';
+					}	
 				}
 				
 								
@@ -316,6 +319,7 @@
 	table.servicestransactions.state,
 	table.serviceoptions.cancelAllowed,
 	table.serviceoptions.blockAllowed,
+	table.serviceoptions.updateAllowed,
 	table.subscriptionidentifier.subscriptionIdentifierIndex,
 	table.servicesTransactions.Item,
 	Action"
@@ -331,7 +335,9 @@
 	usePostMethod="true"
 	sortedColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
-	hidddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19" addVisible="false" deleteVisible="false" 
+	hidddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19,20" 
+	addVisible="false" 
+	deleteVisible="false" 
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	showUpdateLink="false">
 	<actionHTML> 
@@ -353,7 +359,7 @@
 		  var state = toCamelCase(serviceStateMap.get(row['state']));
 		  return '<span class='+serviceStateMap.get(row['state'])+' >'+ state +'</span>';
 	  </fnrender>
-	  <fnrender columnIndex="21"> 
+	  <fnrender columnIndex="22"> 
 		  return returnMenu(row);
 	  </fnrender>
 </alepo-datatable:datatable>	

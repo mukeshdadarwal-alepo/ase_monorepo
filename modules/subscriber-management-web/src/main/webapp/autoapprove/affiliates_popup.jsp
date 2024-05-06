@@ -17,7 +17,7 @@ function selectAffiliate(affiliateIndex, affiliateName)
 function returnJavascript()
 {
 	var affiliates = "";
-	if(requestFrom==="serachFilter")
+	if(requestFrom==="searchFilter")
 	{
 		var items = document.getElementsByName("addItems");
 		for (i = 0; i < items.length; i++)

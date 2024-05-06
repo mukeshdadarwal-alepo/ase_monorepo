@@ -9,6 +9,7 @@
 	Map<String, String> userCategory = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
 	Map<String, String> paramPreferredLanguage = ConfUtil.getInstance().getConfiguration("admin", "", "PreferredLanguage");
 	Map<String, String> userSubCategory = ConfUtil.getInstance().getConfiguration("admin","","UserSubCategory");
+	Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin","","UserGender");
 	String availableGlobalTags = ConfUtil.getInstance().getMapValuesAsCommaSeparatedString("admin", "", "SubscriberTags");
 	
 	String salutationName = ConfUtil.getInstance().getKeyValue("salutation", "salutationKeys", "Message.properties");
@@ -23,6 +24,7 @@
 	
 	request.setAttribute("userCategory", userCategory);
 	request.setAttribute("preferredLanguage", paramPreferredLanguage);
+	request.setAttribute("userGenderMap", userGenderMap);
 	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
 	String loggedInAffiliateId = "";
 	if(loggedInAffiliateIndex >0){
@@ -268,6 +270,27 @@
 <alepo-core:div class="col-md-6 pb-2">						
 		<fieldset><legend><h4><alepo-core:message key="PERSONAL_INFORMATION"/></h4></legend>
 						<div class="taglib-search-iterator row px-4">
+							<alepo-core:div class="col-md-6 pb-2">
+    							<alepo-core:div class="row">
+        							<label>
+            							<alepo-core:message key="GENDER"/>
+        							</label>
+    							</alepo-core:div>
+    							<alepo-core:div class="row">
+        							<alepo-core:select name="Gender" id="Gender" class="form-control">
+            							<option value="0"><alepo-core:message key="--None--"/></option>
+            							<% if(userGenderMap != null) {
+                							Iterator<String> iterator = userGenderMap.keySet().iterator();
+                							while(iterator.hasNext()) {
+                    						String key = iterator.next();
+            							%>
+            								<option value="<%=key%>"><%= userGenderMap.get(key)%></option>
+            							<%    }
+            							}
+            							%>
+        							</alepo-core:select>
+    							</alepo-core:div>
+							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2">
 								<alepo-core:div class="row">
 									<label>

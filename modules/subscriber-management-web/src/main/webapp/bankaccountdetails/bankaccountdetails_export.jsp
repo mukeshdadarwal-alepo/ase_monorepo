@@ -9,6 +9,7 @@
             downloadURL.setParameter("ENTITY", SubscriberAccount.class.getName());
             downloadURL.setParameter("queryId", "SubscriberAccountExport");
 			
+            String downloadRequest = themeDisplay.getURLPortal() + "/servlet/DownloadServlet?";
 			
 		    String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
 		    String[] accountTypeList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "AccountType").split(",");

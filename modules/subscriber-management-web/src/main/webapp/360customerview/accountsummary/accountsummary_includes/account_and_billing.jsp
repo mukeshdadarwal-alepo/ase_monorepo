@@ -918,7 +918,7 @@
 					<div class="col-lg-6 col-md-6 col-xs-6 notificationPreference"> 
 						<liferay-ui:message key="VIEW_PREFERENCES"/>
 						<alepo-core:span>
-						   <a href="javascript: void(0);" class="editNotificationPreference" onClick="modalPopup('<liferay-ui:message key="NOTIFICATION_PREFERENCE" />', '${openPageUrl}&CMD=NotificationPreferencesView&userIndex=<%=recId%>&mvcPath=/notificationpreferences/notificationPreferences_view.jsp', 600, 600);">
+						   <a href="javascript: void(0);" class="editNotificationPreference" onClick="modalPopup('<liferay-ui:message key="NOTIFICATION_PREFERENCE" />', '${openPageUrl}&CMD=NotificationPreferencesView&userIndex=<%=recId%>&mvcPath=/notificationpreferences/notificationPreferences_view.jsp', 1000, 600);">
 							<i id="block1_edit_notificationPreference" class="fa-solid fa-pen-to-square float-right mr-6 mt-1"></i>
 						   </a>
 						</alepo-core:span>

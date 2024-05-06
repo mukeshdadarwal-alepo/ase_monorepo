@@ -70,7 +70,8 @@ $(document).ready(function()
             
 			var previousrequest=$.get('<%=renderServices%>&contractIndex='+contractIndex+'',function(data){	
 				$("#ServiceViewer").html(data);				
-				$.unblockUI();	
+				$.unblockUI();
+				$("#ServiceViewer").css("height","115px");
 			});
                  
         }
@@ -103,6 +104,9 @@ $(document).ready(function()
 #ServiceViewer table th, #ServiceViewer table td {
 	padding: 4px;
 }
+#service-renderer{
+    margin-right: 2em !important;
+}
 
 #ServiceViewer table tr.header {
 	font-weight: bold;
@@ -114,9 +118,7 @@ $(document).ready(function()
 	padding: 6px;
 }
 
-#ServiceViewer{
-	height: 115px;
-}
+
 
 #ServiceViewer table {
 	border: #999 1px solid;
@@ -161,9 +163,14 @@ $(document).ready(function()
 <alepo-core:div class="col-md-6 pb-2">
     <alepo-core:div class="row">
         <label><liferay-ui:message key="CONTRACT_DESCRIPTION" /></label>
-        <alepo-core:div class="ml-6"> <span id="contractDescription"> </span></alepo-core:div>
-    </alepo-core:div>
-</alepo-core:div> 
+        </alepo-core:div>
+        <alepo-core:div class="row"> <span id="contractDescription"> </span></alepo-core:div>
+</alepo-core:div>
+<alepo-core:div class="col-md-6 pb-2 mr-3 ml-1 pt-2">
+<alepo-core:div class="row">
+    <div id="ServiceViewer"></div>
+</alepo-core:div>
+</alepo-core:div>
 <alepo-core:div class="col-md-6 pb-2">
 <alepo-core:div class="row">
     <label><liferay-ui:message key="COMMENTS" /><font color="red">*</font></label>
@@ -172,12 +179,6 @@ $(document).ready(function()
     <textarea id="operationComment" name="<portlet:namespace/>operationComment" maxchars="750" cols="100" rows="5" class="required"></textarea>
 </alepo-core:div>
 </alepo-core:div>
-<alepo-core:div class="col-md-6 pb-2 mr-5 ml-2 pt-2">
-<alepo-core:div class="row">
-    <div id="ServiceViewer"></div>
-</alepo-core:div>
-</alepo-core:div>
-
  </alepo-core:div>
  <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
  <input type="submit" class="save-button" id="purchaseContractSubmitBTN" value="<liferay-ui:message key="SUBMIT"/>" /> 
