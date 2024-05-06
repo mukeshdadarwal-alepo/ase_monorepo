@@ -63,7 +63,7 @@ public class BankInstancesCacheModel
 
 	@Override
 	public String toString() {
-		StringBundler sb = new StringBundler(33);
+		StringBundler sb = new StringBundler(35);
 
 		sb.append("{bankInstanceIndex=");
 		sb.append(bankInstanceIndex);
@@ -97,6 +97,8 @@ public class BankInstancesCacheModel
 		sb.append(previousBalance);
 		sb.append(", recurringBalance=");
 		sb.append(recurringBalance);
+		sb.append(", reservedUnits=");
+		sb.append(reservedUnits);
 		sb.append("}");
 
 		return sb.toString();
@@ -156,6 +158,7 @@ public class BankInstancesCacheModel
 
 		bankInstancesImpl.setPreviousBalance(previousBalance);
 		bankInstancesImpl.setRecurringBalance(recurringBalance);
+		bankInstancesImpl.setReservedUnits(reservedUnits);
 
 		bankInstancesImpl.resetOriginalValues();
 
@@ -190,6 +193,8 @@ public class BankInstancesCacheModel
 		previousBalance = objectInput.readDouble();
 
 		recurringBalance = objectInput.readDouble();
+
+		reservedUnits = objectInput.readDouble();
 	}
 
 	@Override
@@ -238,6 +243,8 @@ public class BankInstancesCacheModel
 		objectOutput.writeDouble(previousBalance);
 
 		objectOutput.writeDouble(recurringBalance);
+
+		objectOutput.writeDouble(reservedUnits);
 	}
 
 	public long bankInstanceIndex;
@@ -256,5 +263,6 @@ public class BankInstancesCacheModel
 	public String features;
 	public double previousBalance;
 	public double recurringBalance;
+	public double reservedUnits;
 
 }

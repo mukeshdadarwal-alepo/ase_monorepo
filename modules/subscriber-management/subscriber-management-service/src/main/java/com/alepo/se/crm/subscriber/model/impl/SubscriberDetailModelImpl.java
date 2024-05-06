@@ -119,7 +119,7 @@ public class SubscriberDetailModelImpl
 		{"UserIdentificationNo", Types.VARCHAR}, {"Mobile", Types.VARCHAR},
 		{"SecurityQuestion", Types.VARCHAR}, {"SecurityAnswer", Types.VARCHAR},
 		{"FaxHome", Types.VARCHAR}, {"Salutation", Types.VARCHAR},
-		{"DateOfBirth", Types.TIMESTAMP},
+		{"DateOfBirth", Types.TIMESTAMP}, {"Gender", Types.INTEGER},
 		{"userFieldsUpdateFor", Types.VARCHAR},
 		{"lastselfcarelogin", Types.TIMESTAMP},
 		{"paymentResponsible", Types.BOOLEAN},
@@ -222,6 +222,7 @@ public class SubscriberDetailModelImpl
 		TABLE_COLUMNS_MAP.put("FaxHome", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("Salutation", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("DateOfBirth", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("Gender", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("userFieldsUpdateFor", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("lastselfcarelogin", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("paymentResponsible", Types.BOOLEAN);
@@ -237,7 +238,7 @@ public class SubscriberDetailModelImpl
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table userdetails (UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Zip VARCHAR(75) null,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod INTEGER,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,userFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible BOOLEAN,lastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,InvoicePreference LONG,tags VARCHAR(75) null,UserSubCategory VARCHAR(75) null)";
+		"create table userdetails (UserIndex LONG not null primary key,Firstname VARCHAR(75) null,MiddleName VARCHAR(75) null,LastName VARCHAR(75) null,Company VARCHAR(75) null,Address1 VARCHAR(75) null,Address2 VARCHAR(75) null,City VARCHAR(75) null,State VARCHAR(75) null,Country VARCHAR(75) null,Zip VARCHAR(75) null,ShippingAddress1 VARCHAR(75) null,ShippingAddress2 VARCHAR(75) null,ShippingCity VARCHAR(75) null,ShippingState VARCHAR(75) null,ShippingCountry VARCHAR(75) null,ShippingZip VARCHAR(75) null,PhoneHome VARCHAR(75) null,PhoneWork VARCHAR(75) null,PhoneFax VARCHAR(75) null,Email VARCHAR(75) null,CreateDate DATE null,LastModify DATE null,NewUser INTEGER,TaxType INTEGER,CreditCardType INTEGER,CreditCardNumber VARCHAR(75) null,CCEncryptionMethod INTEGER,CreditExpiration INTEGER,CreditHolderName VARCHAR(75) null,CreditHolderAddress VARCHAR(75) null,CreditHolderCity VARCHAR(75) null,CreditHolderState VARCHAR(75) null,CreditHolderCountry VARCHAR(75) null,CreditHolderCityZip VARCHAR(75) null,CustomInfo1 VARCHAR(75) null,CustomInfo2 VARCHAR(75) null,CustomInfo3 VARCHAR(75) null,CustomInfo4 VARCHAR(75) null,CustomInfo5 VARCHAR(75) null,CustomInfo6 VARCHAR(75) null,CustomInfo7 VARCHAR(75) null,CustomInfo8 VARCHAR(75) null,CustomInfo9 VARCHAR(75) null,CustomInfo10 VARCHAR(75) null,CustomInfo11 VARCHAR(75) null,CustomInfo12 VARCHAR(75) null,CustomInfo13 VARCHAR(75) null,CustomInfo14 VARCHAR(75) null,CustomInfo15 VARCHAR(75) null,CustomInfo16 VARCHAR(75) null,CustomInfo17 VARCHAR(75) null,CustomInfo18 VARCHAR(75) null,CustomInfo19 VARCHAR(75) null,CustomInfo20 VARCHAR(75) null,CustomInfo21 VARCHAR(75) null,CustomInfo22 VARCHAR(75) null,CustomInfo23 VARCHAR(75) null,CustomInfo24 VARCHAR(75) null,CustomInfo25 VARCHAR(75) null,CustomInfo26 VARCHAR(75) null,CustomInfo27 VARCHAR(75) null,CustomInfo28 VARCHAR(75) null,CustomInfo29 VARCHAR(75) null,CustomInfo30 VARCHAR(75) null,Comments VARCHAR(75) null,OnExpireAction INTEGER,NewUserBill INTEGER,MbrUserindex INTEGER,IsMbr BOOLEAN,AffiliateIndex INTEGER,PaymentMethod INTEGER,BankName VARCHAR(75) null,BankAddress VARCHAR(75) null,BankAccountName VARCHAR(75) null,BankAccountNumber VARCHAR(75) null,TransferCurrencyType VARCHAR(75) null,NewPlanIndex INTEGER,Language VARCHAR(75) null,PreferredCurrency VARCHAR(75) null,UserCategory VARCHAR(75) null,UserIdentificationNo VARCHAR(75) null,Mobile VARCHAR(75) null,SecurityQuestion VARCHAR(75) null,SecurityAnswer VARCHAR(75) null,FaxHome VARCHAR(75) null,Salutation VARCHAR(75) null,DateOfBirth DATE null,Gender INTEGER,userFieldsUpdateFor VARCHAR(75) null,lastselfcarelogin DATE null,paymentResponsible BOOLEAN,lastRenewalDate DATE null,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,InvoicePreference LONG,tags VARCHAR(75) null,UserSubCategory VARCHAR(75) null)";
 
 	public static final String TABLE_SQL_DROP = "drop table userdetails";
 
@@ -371,6 +372,7 @@ public class SubscriberDetailModelImpl
 		model.setFaxHome(soapModel.getFaxHome());
 		model.setSalutation(soapModel.getSalutation());
 		model.setDateOfBirth(soapModel.getDateOfBirth());
+		model.setGender(soapModel.getGender());
 		model.setUserFieldsUpdateFor(soapModel.getUserFieldsUpdateFor());
 		model.setLastselfcarelogin(soapModel.getLastselfcarelogin());
 		model.setPaymentResponsible(soapModel.isPaymentResponsible());
@@ -1039,6 +1041,10 @@ public class SubscriberDetailModelImpl
 			"dateOfBirth",
 			(BiConsumer<SubscriberDetail, Date>)
 				SubscriberDetail::setDateOfBirth);
+		attributeGetterFunctions.put("gender", SubscriberDetail::getGender);
+		attributeSetterBiConsumers.put(
+			"gender",
+			(BiConsumer<SubscriberDetail, Integer>)SubscriberDetail::setGender);
 		attributeGetterFunctions.put(
 			"userFieldsUpdateFor", SubscriberDetail::getUserFieldsUpdateFor);
 		attributeSetterBiConsumers.put(
@@ -2842,6 +2848,21 @@ public class SubscriberDetailModelImpl
 
 	@JSON
 	@Override
+	public int getGender() {
+		return _gender;
+	}
+
+	@Override
+	public void setGender(int gender) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_gender = gender;
+	}
+
+	@JSON
+	@Override
 	public String getUserFieldsUpdateFor() {
 		if (_userFieldsUpdateFor == null) {
 			return "";
@@ -3162,6 +3183,7 @@ public class SubscriberDetailModelImpl
 		subscriberDetailImpl.setFaxHome(getFaxHome());
 		subscriberDetailImpl.setSalutation(getSalutation());
 		subscriberDetailImpl.setDateOfBirth(getDateOfBirth());
+		subscriberDetailImpl.setGender(getGender());
 		subscriberDetailImpl.setUserFieldsUpdateFor(getUserFieldsUpdateFor());
 		subscriberDetailImpl.setLastselfcarelogin(getLastselfcarelogin());
 		subscriberDetailImpl.setPaymentResponsible(isPaymentResponsible());
@@ -3903,6 +3925,8 @@ public class SubscriberDetailModelImpl
 			subscriberDetailCacheModel.dateOfBirth = Long.MIN_VALUE;
 		}
 
+		subscriberDetailCacheModel.gender = getGender();
+
 		subscriberDetailCacheModel.userFieldsUpdateFor =
 			getUserFieldsUpdateFor();
 
@@ -4161,6 +4185,7 @@ public class SubscriberDetailModelImpl
 	private String _faxHome;
 	private String _salutation;
 	private Date _dateOfBirth;
+	private int _gender;
 	private String _userFieldsUpdateFor;
 	private Date _lastselfcarelogin;
 	private boolean _paymentResponsible;
@@ -4294,6 +4319,7 @@ public class SubscriberDetailModelImpl
 		_columnOriginalValues.put("FaxHome", _faxHome);
 		_columnOriginalValues.put("Salutation", _salutation);
 		_columnOriginalValues.put("DateOfBirth", _dateOfBirth);
+		_columnOriginalValues.put("Gender", _gender);
 		_columnOriginalValues.put("userFieldsUpdateFor", _userFieldsUpdateFor);
 		_columnOriginalValues.put("lastselfcarelogin", _lastselfcarelogin);
 		_columnOriginalValues.put("paymentResponsible", _paymentResponsible);
@@ -4401,6 +4427,7 @@ public class SubscriberDetailModelImpl
 		attributeNames.put("FaxHome", "faxHome");
 		attributeNames.put("Salutation", "salutation");
 		attributeNames.put("DateOfBirth", "dateOfBirth");
+		attributeNames.put("Gender", "gender");
 		attributeNames.put("InvoicePreference", "invoicePreference");
 		attributeNames.put("UserSubCategory", "userSubCategory");
 

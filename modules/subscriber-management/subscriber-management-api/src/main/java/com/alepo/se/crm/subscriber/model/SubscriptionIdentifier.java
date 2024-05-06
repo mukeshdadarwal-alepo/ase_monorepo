@@ -65,4 +65,8 @@ public interface SubscriptionIdentifier
 		throws com.liferay.portal.kernel.exception.PortalException,
 			   com.liferay.portal.kernel.exception.SystemException;
 
+	public boolean isExternalCancellationRequired()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException;
+
 }

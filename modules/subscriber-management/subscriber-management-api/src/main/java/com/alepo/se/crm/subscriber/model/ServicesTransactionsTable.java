@@ -190,19 +190,20 @@ public class ServicesTransactionsTable
 	public final Column<ServicesTransactionsTable, Long> lastHistoryIndex =
 		createColumn(
 			"lastHistoryIndex", Long.class, Types.BIGINT, Column.FLAG_DEFAULT);
-	public final Column<ServicesTransactionsTable, Float> deposit =
-		createColumn("Deposit", Float.class, Types.FLOAT, Column.FLAG_DEFAULT);
-	public final Column<ServicesTransactionsTable, Float> depositWaiverAmount =
+	public final Column<ServicesTransactionsTable, String> deposit =
 		createColumn(
-			"DepositWaiverAmount", Float.class, Types.FLOAT,
+			"Deposit", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+	public final Column<ServicesTransactionsTable, String> depositWaiverAmount =
+		createColumn(
+			"DepositWaiverAmount", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<ServicesTransactionsTable, Long>
 		subscriptionIdentifierIndex = createColumn(
 			"subscriptionIdentifierIndex", Long.class, Types.BIGINT,
 			Column.FLAG_DEFAULT);
-	public final Column<ServicesTransactionsTable, Float> setupFeeWaiverAmount =
-		createColumn(
-			"SetupFeeWaiverAmount", Float.class, Types.FLOAT,
+	public final Column<ServicesTransactionsTable, String>
+		setupFeeWaiverAmount = createColumn(
+			"SetupFeeWaiverAmount", String.class, Types.VARCHAR,
 			Column.FLAG_DEFAULT);
 	public final Column<ServicesTransactionsTable, String> item = createColumn(
 		"Item", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
@@ -213,6 +214,17 @@ public class ServicesTransactionsTable
 	public final Column<ServicesTransactionsTable, Integer> billingActionCode =
 		createColumn(
 			"billingActionPerformed", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
+	public final Column<ServicesTransactionsTable, Date> LastModify =
+		createColumn(
+			"LastModify", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+	public final Column<ServicesTransactionsTable, Integer> SubscriptionIndex =
+		createColumn(
+			"SubscriptionIndex", Integer.class, Types.INTEGER,
+			Column.FLAG_DEFAULT);
+	public final Column<ServicesTransactionsTable, Float> ProrateCoefficient =
+		createColumn(
+			"ProrateCoefficient", Float.class, Types.FLOAT,
 			Column.FLAG_DEFAULT);
 
 	private ServicesTransactionsTable() {

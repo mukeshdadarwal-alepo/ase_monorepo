@@ -42,7 +42,6 @@ public class SubscriberDetailLocalServiceWrapper
 	 *
 	 * @param subscriberDetail the subscriber detail
 	 * @return the subscriber detail that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
@@ -50,9 +49,7 @@ public class SubscriberDetailLocalServiceWrapper
 			addSubscriberDetail(
 				com.alepo.se.crm.subscriber.model.SubscriberDetail
 					subscriberDetail)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _subscriberDetailLocalService.addSubscriberDetail(
 			subscriberDetail);
@@ -63,9 +60,7 @@ public class SubscriberDetailLocalServiceWrapper
 			addSubscriberDetailAsAffiliate(
 				com.alepo.se.crm.subscriber.model.SubscriberDetail
 					subscriberDetail)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.PortalException,
+		throws com.liferay.portal.kernel.exception.PortalException,
 			   com.liferay.portal.kernel.exception.SystemException {
 
 		return _subscriberDetailLocalService.addSubscriberDetailAsAffiliate(

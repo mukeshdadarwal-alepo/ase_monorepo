@@ -84,16 +84,13 @@ public class BillTestTargetLocalServiceWrapper
 	 *
 	 * @param billTestTarget the bill test target
 	 * @return the bill test target that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Override
 	public com.alepo.se.crm.subscriber.model.BillTestTarget
 			deleteBillTestTarget(
 				com.alepo.se.crm.subscriber.model.BillTestTarget billTestTarget)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   com.liferay.portal.kernel.exception.SystemException {
+		throws com.liferay.portal.kernel.exception.SystemException {
 
 		return _billTestTargetLocalService.deleteBillTestTarget(billTestTarget);
 	}

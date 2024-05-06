@@ -868,15 +868,41 @@ public interface ServicesTransactionsLocalService
 		throws AlepoRollBackException, NumberFormatException, PortalException,
 			   SystemException;
 
+	/**
+	 * Processes deposit waiver amount for service transactions.
+	 *
+	 * @param serviceTransaction The service transaction object to be processed.
+	 * @param serviceOptions The associated service options.
+	 * @param depositWaiverAmount The deposit waiver amount as a String.
+	 * @param contractIndex The contract index associated with the user.
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 This method validates and compares the waiver amount against the actual
+	 deposit fees, setting the deposit waiver amount within the service
+	 transaction if valid.
+	 */
 	public void processServiceDepositAmount(
 			ServicesTransactions serviceTransaction,
-			ServiceOptions serviceOptions, float waiverAmount,
+			ServiceOptions serviceOptions, String depositWaiverAmount,
 			long contractIndex)
 		throws AlepoRollBackException, SystemException;
 
+	/**
+	 * Processes setup fee waiver amount for service transactions.
+	 *
+	 * @param serviceTransaction The service transaction object to be processed.
+	 * @param serviceOptions The associated service options.
+	 * @param setUpFeeWaiverAmount The setup fee waiver amount as a String.
+	 * @param contractIndex The contract index associated with the user.
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo rollback exception
+	 This method validates and compares the waiver amount against the actual
+	 setup fees, setting the setup fee waiver amount within the service
+	 transaction if valid.
+	 */
 	public void processServiceSetupFeeAmount(
 			ServicesTransactions serviceTransaction,
-			ServiceOptions serviceOptions, float setupFeeWaiverAmount,
+			ServiceOptions serviceOptions, String setUpFeeWaiverAmount,
 			long contractIndex)
 		throws AlepoRollBackException, SystemException;
 

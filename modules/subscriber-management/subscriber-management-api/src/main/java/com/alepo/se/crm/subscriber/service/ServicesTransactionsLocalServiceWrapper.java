@@ -1338,32 +1338,59 @@ public class ServicesTransactionsLocalServiceWrapper
 			subscriberDetail, isNewTransaction);
 	}
 
+	/**
+	 * Processes deposit waiver amount for service transactions.
+	 *
+	 * @param serviceTransaction The service transaction object to be processed.
+	 * @param serviceOptions The associated service options.
+	 * @param depositWaiverAmount The deposit waiver amount as a String.
+	 * @param contractIndex The contract index associated with the user.
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo roll back exception
+	 This method validates and compares the waiver amount against the actual
+	 deposit fees, setting the deposit waiver amount within the service
+	 transaction if valid.
+	 */
 	@Override
 	public void processServiceDepositAmount(
 			com.alepo.se.crm.subscriber.model.ServicesTransactions
 				serviceTransaction,
 			com.alepo.se.crm.pc.model.ServiceOptions serviceOptions,
-			float waiverAmount, long contractIndex)
+			String depositWaiverAmount, long contractIndex)
 		throws com.alepo.se.administrator.custom.exception.
 			AlepoRollBackException,
 			   com.liferay.portal.kernel.exception.SystemException {
 
 		_servicesTransactionsLocalService.processServiceDepositAmount(
-			serviceTransaction, serviceOptions, waiverAmount, contractIndex);
+			serviceTransaction, serviceOptions, depositWaiverAmount,
+			contractIndex);
 	}
 
+	/**
+	 * Processes setup fee waiver amount for service transactions.
+	 *
+	 * @param serviceTransaction The service transaction object to be processed.
+	 * @param serviceOptions The associated service options.
+	 * @param setUpFeeWaiverAmount The setup fee waiver amount as a String.
+	 * @param contractIndex The contract index associated with the user.
+	 * @throws SystemException the system exception
+	 * @throws AlepoRollBackException the alepo rollback exception
+	 This method validates and compares the waiver amount against the actual
+	 setup fees, setting the setup fee waiver amount within the service
+	 transaction if valid.
+	 */
 	@Override
 	public void processServiceSetupFeeAmount(
 			com.alepo.se.crm.subscriber.model.ServicesTransactions
 				serviceTransaction,
 			com.alepo.se.crm.pc.model.ServiceOptions serviceOptions,
-			float setupFeeWaiverAmount, long contractIndex)
+			String setUpFeeWaiverAmount, long contractIndex)
 		throws com.alepo.se.administrator.custom.exception.
 			AlepoRollBackException,
 			   com.liferay.portal.kernel.exception.SystemException {
 
 		_servicesTransactionsLocalService.processServiceSetupFeeAmount(
-			serviceTransaction, serviceOptions, setupFeeWaiverAmount,
+			serviceTransaction, serviceOptions, setUpFeeWaiverAmount,
 			contractIndex);
 	}
 

@@ -136,7 +136,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      * @throws AlepoRollBackException the alepo roll back exception
      */
     @Override
-    public Subscriber addSubscriber(Subscriber subscriber) throws SystemException, AlepoRollBackException
+    public Subscriber addSubscriber(Subscriber subscriber) throws SystemException
     {
         // LicenseValidator.getInstance().validateLicense();
         // subscriber.checkSubscriberIdForDuplicate();
@@ -767,7 +767,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      * @throws AlepoRollBackException the alepo roll back exception
      */
     @Override
-    public Subscriber updateSubscriber(Subscriber subscriber) throws SystemException, NumberFormatException, AlepoRollBackException
+    public Subscriber updateSubscriber(Subscriber subscriber) throws SystemException, NumberFormatException
     {
         subscriber.setLastModify(new Date());
         return super.updateSubscriber(subscriber);
@@ -784,7 +784,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      * @throws PortalException
      * @throws AlepoRollBackException
      */
-    public Subscriber rollBackSubscriber(Subscriber subscriber) throws SystemException, NumberFormatException, PortalException, AlepoRollBackException
+    public Subscriber rollBackSubscriber(Subscriber subscriber) throws SystemException, NumberFormatException, PortalException
     {
         return super.updateSubscriber(subscriber);
     }
@@ -1137,7 +1137,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      * @throws PortalException the portal exception
      * @throws AlepoRollBackException the alepo roll back exception
      */
-    public Subscriber addAffiliateAsSubscriber(Subscriber subscriber) throws SystemException, PortalException, AlepoRollBackException
+    public Subscriber addAffiliateAsSubscriber(Subscriber subscriber) throws SystemException, PortalException
     {
         return super.addSubscriber(subscriber);
     }
@@ -1152,7 +1152,7 @@ public class SubscriberLocalServiceImpl extends SubscriberLocalServiceBaseImpl
      * @throws PortalException the portal exception
      * @throws AlepoRollBackException the alepo roll back exception
      */
-    public Subscriber updateAffiliateAsSubscriber(Subscriber subscriber) throws SystemException, PortalException, AlepoRollBackException
+    public Subscriber updateAffiliateAsSubscriber(Subscriber subscriber) throws SystemException, PortalException
     {
         return super.updateSubscriber(subscriber);
     }

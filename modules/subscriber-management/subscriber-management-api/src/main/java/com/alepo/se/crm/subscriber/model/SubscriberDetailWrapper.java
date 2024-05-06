@@ -131,6 +131,7 @@ public class SubscriberDetailWrapper
 		attributes.put("faxHome", getFaxHome());
 		attributes.put("salutation", getSalutation());
 		attributes.put("dateOfBirth", getDateOfBirth());
+		attributes.put("gender", getGender());
 		attributes.put("userFieldsUpdateFor", getUserFieldsUpdateFor());
 		attributes.put("lastselfcarelogin", getLastselfcarelogin());
 		attributes.put("paymentResponsible", isPaymentResponsible());
@@ -682,6 +683,12 @@ public class SubscriberDetailWrapper
 
 		if (dateOfBirth != null) {
 			setDateOfBirth(dateOfBirth);
+		}
+
+		Integer gender = (Integer)attributes.get("gender");
+
+		if (gender != null) {
+			setGender(gender);
 		}
 
 		String userFieldsUpdateFor = (String)attributes.get(
@@ -1390,6 +1397,16 @@ public class SubscriberDetailWrapper
 	}
 
 	/**
+	 * Returns the gender of this subscriber detail.
+	 *
+	 * @return the gender of this subscriber detail
+	 */
+	@Override
+	public int getGender() {
+		return model.getGender();
+	}
+
+	/**
 	 * Returns the invoice preference of this subscriber detail.
 	 *
 	 * @return the invoice preference of this subscriber detail
@@ -1789,6 +1806,13 @@ public class SubscriberDetailWrapper
 	@Override
 	public String getUserFieldsUpdateFor() {
 		return model.getUserFieldsUpdateFor();
+	}
+
+	@Override
+	public String getUserGenderName()
+		throws com.liferay.portal.kernel.exception.SystemException {
+
+		return model.getUserGenderName();
 	}
 
 	/**
@@ -2477,6 +2501,16 @@ public class SubscriberDetailWrapper
 	@Override
 	public void setFirstName(String firstName) {
 		model.setFirstName(firstName);
+	}
+
+	/**
+	 * Sets the gender of this subscriber detail.
+	 *
+	 * @param gender the gender of this subscriber detail
+	 */
+	@Override
+	public void setGender(int gender) {
+		model.setGender(gender);
 	}
 
 	/**

@@ -82,7 +82,7 @@ public interface SubscriberLocalService
 	 * @throws AlepoRollBackException the alepo roll back exception
 	 */
 	public Subscriber addAffiliateAsSubscriber(Subscriber subscriber)
-		throws AlepoRollBackException, PortalException, SystemException;
+		throws PortalException, SystemException;
 
 	/**
 	 * Adds the subscriber to the database. Also notifies the appropriate model listeners.
@@ -93,12 +93,11 @@ public interface SubscriberLocalService
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public Subscriber addSubscriber(Subscriber subscriber)
-		throws AlepoRollBackException, SystemException;
+		throws SystemException;
 
 	public Subscriber adjustValidity(Subscriber subscriber, Date expireDate)
 		throws AlepoRollBackException, NumberFormatException, PortalException,
@@ -623,8 +622,7 @@ public interface SubscriberLocalService
 	 * @throws AlepoRollBackException
 	 */
 	public Subscriber rollBackSubscriber(Subscriber subscriber)
-		throws AlepoRollBackException, NumberFormatException, PortalException,
-			   SystemException;
+		throws NumberFormatException, PortalException, SystemException;
 
 	/**
 	 * update subscribers state to dunning
@@ -718,7 +716,7 @@ public interface SubscriberLocalService
 	 * @throws AlepoRollBackException the alepo roll back exception
 	 */
 	public Subscriber updateAffiliateAsSubscriber(Subscriber subscriber)
-		throws AlepoRollBackException, PortalException, SystemException;
+		throws PortalException, SystemException;
 
 	/**
 	 * Updates the subscriber in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
@@ -729,13 +727,12 @@ public interface SubscriberLocalService
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was updated
-	 * @throws AlepoRollBackException
 	 * @throws NumberFormatException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	public Subscriber updateSubscriber(Subscriber subscriber)
-		throws AlepoRollBackException, NumberFormatException, SystemException;
+		throws NumberFormatException, SystemException;
 
 	public Subscriber updateSubscriberPaymentBalance(
 			Subscriber subscriber, double transactionAmount)

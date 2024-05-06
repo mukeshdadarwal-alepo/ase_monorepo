@@ -156,6 +156,14 @@ public class SubscriptionIdentifierWrapper
 	}
 
 	@Override
+	public boolean isExternalCancellationRequired()
+		throws com.liferay.portal.kernel.exception.PortalException,
+			   com.liferay.portal.kernel.exception.SystemException {
+
+		return model.isExternalCancellationRequired();
+	}
+
+	@Override
 	public void persist() {
 		model.persist();
 	}

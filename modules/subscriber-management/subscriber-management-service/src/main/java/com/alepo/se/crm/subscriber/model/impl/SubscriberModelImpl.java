@@ -114,7 +114,8 @@ public class SubscriberModelImpl
 		{"AutoTopAssociatedServiceOption", Types.VARCHAR},
 		{"FrequencyPeriod", Types.INTEGER}, {"Frequency", Types.INTEGER},
 		{"NextUpcomingTopupDate", Types.TIMESTAMP},
-		{"isAffiliate", Types.BOOLEAN}
+		{"isAffiliate", Types.BOOLEAN}, {"CustomDate1", Types.TIMESTAMP},
+		{"CustomDate2", Types.TIMESTAMP}, {"ReferralDiscount", Types.INTEGER}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -192,10 +193,13 @@ public class SubscriberModelImpl
 		TABLE_COLUMNS_MAP.put("Frequency", Types.INTEGER);
 		TABLE_COLUMNS_MAP.put("NextUpcomingTopupDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("isAffiliate", Types.BOOLEAN);
+		TABLE_COLUMNS_MAP.put("CustomDate1", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("CustomDate2", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("ReferralDiscount", Types.INTEGER);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table users (UserIndex LONG not null primary key,UserId VARCHAR(75) null,Location VARCHAR(75) null,Password VARCHAR(75) null,ExpiryDate DATE null,StartDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,BillingPolicyIndex LONG,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex LONG,DepositPaid DOUBLE,OldPlanIndex LONG,PasswordEncryptionMethod INTEGER,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,itemizedBill BOOLEAN,BarringStatus INTEGER,SuspensionEndDate DATE null,Usertokens VARCHAR(75) null,HotLineStatus INTEGER,DunningActionStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,LastModify DATE null,FirstLogon DATE null,LastLoginTime DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,ProrateCoefficient DOUBLE,MaxDebt LONG,PaymentType INTEGER,LockOutReason VARCHAR(75) null,ContractIndex LONG,PurchaseContractDate DATE null,pin VARCHAR(75) null,deviceToken VARCHAR(75) null,PushNotificationToken VARCHAR(75) null,MauticId LONG,ReferralBonusNotification INTEGER,AutoTopup INTEGER,AutoTopAssociatedServiceOption VARCHAR(75) null,FrequencyPeriod INTEGER,Frequency INTEGER,NextUpcomingTopupDate DATE null,isAffiliate BOOLEAN)";
+		"create table users (UserIndex LONG not null primary key,UserId VARCHAR(75) null,Location VARCHAR(75) null,Password VARCHAR(75) null,ExpiryDate DATE null,StartDate DATE null,SuspendDate DATE null,UserActive BOOLEAN,BillingPolicyIndex LONG,UserPaymentBalance DOUBLE,Lockout BOOLEAN,LockoutTime DATE null,LockoutCount INTEGER,GracePeriodExpiration DATE null,GracePeriodDays INTEGER,ReferralCount INTEGER,ReferredByUserIndex INTEGER,BillingCycle INTEGER,PlanIndex LONG,DepositPaid DOUBLE,OldPlanIndex LONG,PasswordEncryptionMethod INTEGER,enableSelfCare BOOLEAN,forceChangePassword BOOLEAN,itemizedBill BOOLEAN,BarringStatus INTEGER,SuspensionEndDate DATE null,Usertokens VARCHAR(75) null,HotLineStatus INTEGER,DunningActionStatus INTEGER,BalanceTriggerThresholdsDn VARCHAR(75) null,CustomField1 VARCHAR(75) null,CustomField2 VARCHAR(75) null,CustomField3 VARCHAR(75) null,CustomField4 VARCHAR(75) null,CustomField5 VARCHAR(75) null,CustomField6 VARCHAR(75) null,CustomField7 VARCHAR(75) null,CustomField8 VARCHAR(75) null,CustomField9 VARCHAR(75) null,CustomField10 VARCHAR(75) null,CustomNumField1 DOUBLE,CustomNumField2 DOUBLE,CustomNumField3 DOUBLE,CustomNumField4 DOUBLE,CustomNumField5 DOUBLE,LastModify DATE null,FirstLogon DATE null,LastLoginTime DATE null,RatingTokens VARCHAR(75) null,DiscountPolicyIndex VARCHAR(75) null,AccountStatus INTEGER,AccountStatusDate DATE null,FirstActivationDate DATE null,ProrateCoefficient DOUBLE,MaxDebt LONG,PaymentType INTEGER,LockOutReason VARCHAR(75) null,ContractIndex LONG,PurchaseContractDate DATE null,pin VARCHAR(75) null,deviceToken VARCHAR(75) null,PushNotificationToken VARCHAR(75) null,MauticId LONG,ReferralBonusNotification INTEGER,AutoTopup INTEGER,AutoTopAssociatedServiceOption VARCHAR(75) null,FrequencyPeriod INTEGER,Frequency INTEGER,NextUpcomingTopupDate DATE null,isAffiliate BOOLEAN,CustomDate1 DATE null,CustomDate2 DATE null,ReferralDiscount INTEGER)";
 
 	public static final String TABLE_SQL_DROP = "drop table users";
 
@@ -314,6 +318,9 @@ public class SubscriberModelImpl
 		model.setFrequency(soapModel.getFrequency());
 		model.setNextUpcomingTopupDate(soapModel.getNextUpcomingTopupDate());
 		model.setIsAffiliate(soapModel.isIsAffiliate());
+		model.setCustomDate1(soapModel.getCustomDate1());
+		model.setCustomDate2(soapModel.getCustomDate2());
+		model.setReferralDiscount(soapModel.getReferralDiscount());
 
 		return model;
 	}
@@ -805,6 +812,19 @@ public class SubscriberModelImpl
 		attributeSetterBiConsumers.put(
 			"isAffiliate",
 			(BiConsumer<Subscriber, Boolean>)Subscriber::setIsAffiliate);
+		attributeGetterFunctions.put("CustomDate1", Subscriber::getCustomDate1);
+		attributeSetterBiConsumers.put(
+			"CustomDate1",
+			(BiConsumer<Subscriber, Date>)Subscriber::setCustomDate1);
+		attributeGetterFunctions.put("CustomDate2", Subscriber::getCustomDate2);
+		attributeSetterBiConsumers.put(
+			"CustomDate2",
+			(BiConsumer<Subscriber, Date>)Subscriber::setCustomDate2);
+		attributeGetterFunctions.put(
+			"ReferralDiscount", Subscriber::getReferralDiscount);
+		attributeSetterBiConsumers.put(
+			"ReferralDiscount",
+			(BiConsumer<Subscriber, Integer>)Subscriber::setReferralDiscount);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -2049,6 +2069,51 @@ public class SubscriberModelImpl
 		_isAffiliate = isAffiliate;
 	}
 
+	@JSON
+	@Override
+	public Date getCustomDate1() {
+		return _CustomDate1;
+	}
+
+	@Override
+	public void setCustomDate1(Date CustomDate1) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_CustomDate1 = CustomDate1;
+	}
+
+	@JSON
+	@Override
+	public Date getCustomDate2() {
+		return _CustomDate2;
+	}
+
+	@Override
+	public void setCustomDate2(Date CustomDate2) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_CustomDate2 = CustomDate2;
+	}
+
+	@JSON
+	@Override
+	public int getReferralDiscount() {
+		return _ReferralDiscount;
+	}
+
+	@Override
+	public void setReferralDiscount(int ReferralDiscount) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_ReferralDiscount = ReferralDiscount;
+	}
+
 	@Override
 	public ExpandoBridge getExpandoBridge() {
 		return ExpandoBridgeFactoryUtil.getExpandoBridge(
@@ -2156,6 +2221,9 @@ public class SubscriberModelImpl
 		subscriberImpl.setFrequency(getFrequency());
 		subscriberImpl.setNextUpcomingTopupDate(getNextUpcomingTopupDate());
 		subscriberImpl.setIsAffiliate(isIsAffiliate());
+		subscriberImpl.setCustomDate1(getCustomDate1());
+		subscriberImpl.setCustomDate2(getCustomDate2());
+		subscriberImpl.setReferralDiscount(getReferralDiscount());
 
 		subscriberImpl.resetOriginalValues();
 
@@ -2632,6 +2700,26 @@ public class SubscriberModelImpl
 
 		subscriberCacheModel.isAffiliate = isIsAffiliate();
 
+		Date CustomDate1 = getCustomDate1();
+
+		if (CustomDate1 != null) {
+			subscriberCacheModel.CustomDate1 = CustomDate1.getTime();
+		}
+		else {
+			subscriberCacheModel.CustomDate1 = Long.MIN_VALUE;
+		}
+
+		Date CustomDate2 = getCustomDate2();
+
+		if (CustomDate2 != null) {
+			subscriberCacheModel.CustomDate2 = CustomDate2.getTime();
+		}
+		else {
+			subscriberCacheModel.CustomDate2 = Long.MIN_VALUE;
+		}
+
+		subscriberCacheModel.ReferralDiscount = getReferralDiscount();
+
 		return subscriberCacheModel;
 	}
 
@@ -2776,6 +2864,9 @@ public class SubscriberModelImpl
 	private int _frequency;
 	private Date _nextUpcomingTopupDate;
 	private boolean _isAffiliate;
+	private Date _CustomDate1;
+	private Date _CustomDate2;
+	private int _ReferralDiscount;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -2885,6 +2976,9 @@ public class SubscriberModelImpl
 		_columnOriginalValues.put(
 			"NextUpcomingTopupDate", _nextUpcomingTopupDate);
 		_columnOriginalValues.put("isAffiliate", _isAffiliate);
+		_columnOriginalValues.put("CustomDate1", _CustomDate1);
+		_columnOriginalValues.put("CustomDate2", _CustomDate2);
+		_columnOriginalValues.put("ReferralDiscount", _ReferralDiscount);
 	}
 
 	private static final Map<String, String> _attributeNames;

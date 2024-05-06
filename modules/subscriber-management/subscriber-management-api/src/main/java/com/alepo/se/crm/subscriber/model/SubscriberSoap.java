@@ -108,6 +108,9 @@ public class SubscriberSoap implements Serializable {
 		soapModel.setFrequency(model.getFrequency());
 		soapModel.setNextUpcomingTopupDate(model.getNextUpcomingTopupDate());
 		soapModel.setIsAffiliate(model.isIsAffiliate());
+		soapModel.setCustomDate1(model.getCustomDate1());
+		soapModel.setCustomDate2(model.getCustomDate2());
+		soapModel.setReferralDiscount(model.getReferralDiscount());
 
 		return soapModel;
 	}
@@ -753,6 +756,30 @@ public class SubscriberSoap implements Serializable {
 		_isAffiliate = isAffiliate;
 	}
 
+	public Date getCustomDate1() {
+		return _CustomDate1;
+	}
+
+	public void setCustomDate1(Date CustomDate1) {
+		_CustomDate1 = CustomDate1;
+	}
+
+	public Date getCustomDate2() {
+		return _CustomDate2;
+	}
+
+	public void setCustomDate2(Date CustomDate2) {
+		_CustomDate2 = CustomDate2;
+	}
+
+	public int getReferralDiscount() {
+		return _ReferralDiscount;
+	}
+
+	public void setReferralDiscount(int ReferralDiscount) {
+		_ReferralDiscount = ReferralDiscount;
+	}
+
 	private long _subscriberIndex;
 	private String _subscriberId;
 	private String _location;
@@ -824,5 +851,8 @@ public class SubscriberSoap implements Serializable {
 	private int _frequency;
 	private Date _nextUpcomingTopupDate;
 	private boolean _isAffiliate;
+	private Date _CustomDate1;
+	private Date _CustomDate2;
+	private int _ReferralDiscount;
 
 }

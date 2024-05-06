@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.subscriber.service.base;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.model.Subscriber;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalService;
 import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
@@ -26,6 +25,8 @@ import com.alepo.se.crm.subscriber.service.persistence.BillingAllowancePromotion
 import com.alepo.se.crm.subscriber.service.persistence.ChatbotLogsPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CreditLineStatementPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CreditTransferHistoryPersistence;
+import com.alepo.se.crm.subscriber.service.persistence.CustomQueryFinder;
+import com.alepo.se.crm.subscriber.service.persistence.CustomQueryPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CustomerPasswordPolicyPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CustomerViewHistoryTabPersistence;
 import com.alepo.se.crm.subscriber.service.persistence.CustomerViewTabPersistence;
@@ -122,13 +123,12 @@ public abstract class SubscriberLocalServiceBaseImpl
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was added
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public Subscriber addSubscriber(Subscriber subscriber)
-		throws AlepoRollBackException, SystemException {
+		throws SystemException {
 
 		subscriber.setNew(true);
 
@@ -406,14 +406,13 @@ public abstract class SubscriberLocalServiceBaseImpl
 	 *
 	 * @param subscriber the subscriber
 	 * @return the subscriber that was updated
-	 * @throws AlepoRollBackException
 	 * @throws NumberFormatException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.REINDEX)
 	@Override
 	public Subscriber updateSubscriber(Subscriber subscriber)
-		throws AlepoRollBackException, NumberFormatException, SystemException {
+		throws NumberFormatException, SystemException {
 
 		return subscriberPersistence.update(subscriber);
 	}
@@ -532,6 +531,12 @@ public abstract class SubscriberLocalServiceBaseImpl
 
 	@Reference
 	protected CustomerViewTabPersistence customerViewTabPersistence;
+
+	@Reference
+	protected CustomQueryPersistence customQueryPersistence;
+
+	@Reference
+	protected CustomQueryFinder customQueryFinder;
 
 	@Reference
 	protected DunningNotificationLogsPersistence

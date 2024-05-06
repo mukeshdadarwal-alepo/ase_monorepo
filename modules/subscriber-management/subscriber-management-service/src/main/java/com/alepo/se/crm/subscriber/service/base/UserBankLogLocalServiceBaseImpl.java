@@ -526,6 +526,12 @@ public abstract class UserBankLogLocalServiceBaseImpl
 	protected CustomerViewTabPersistence customerViewTabPersistence;
 
 	@Reference
+	protected CustomQueryPersistence customQueryPersistence;
+
+	@Reference
+	protected CustomQueryFinder customQueryFinder;
+
+	@Reference
 	protected DunningNotificationLogsPersistence
 		dunningNotificationLogsPersistence;
 
@@ -627,10 +633,5 @@ public abstract class UserBankLogLocalServiceBaseImpl
 	@Reference
 	protected com.liferay.portal.kernel.service.UserLocalService
 		userLocalService;
-	
-	@Reference
-    protected CustomQueryPersistence customQueryPersistence;
 
-    @Reference
-    protected CustomQueryFinder customQueryFinder;
 }

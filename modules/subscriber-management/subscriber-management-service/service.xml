@@ -134,6 +134,7 @@
 		<column name="faxHome" type="String" db-name="FaxHome" />
 		<column name="salutation" type="String" db-name="Salutation" />
 		<column name="dateOfBirth" type="Date" db-name="DateOfBirth" />
+		<column name="gender" type ="int" db-name="Gender" />
 		<column name="userFieldsUpdateFor" type="String" db-name="userFieldsUpdateFor" />
 		<column name="lastselfcarelogin" type="Date" db-name="lastselfcarelogin" />
 		<column name="paymentResponsible" type="boolean" db-name="paymentResponsible" />
@@ -302,10 +303,10 @@
 		<column name="suspendDate" type="Date" db-name="SuspendDate" />
 		<column name="barringStatus" type="int" db-name="barringStatus" />
 		<column name="lastHistoryIndex" type="long" db-name="lastHistoryIndex" />
-		<column name="deposit" type="float" db-name="Deposit" />
-		<column name="depositWaiverAmount" type="float" db-name="DepositWaiverAmount" />
+		<column name="deposit" type="String" db-name="Deposit" />
+		<column name="depositWaiverAmount" type="String" db-name="DepositWaiverAmount" />
 		<column name="subscriptionIdentifierIndex" type="long" db-name="subscriptionIdentifierIndex" />
-		<column name="setupFeeWaiverAmount" type="float" db-name="SetupFeeWaiverAmount" />
+		<column name="setupFeeWaiverAmount" type="String" db-name="SetupFeeWaiverAmount" />
 		<column name="item" type="String" db-name="Item" />
 		<column name="renewalOptions" type="int" db-name="renewalOptions" />
 		<column name="billingActionCode" type="int" db-name="billingActionPerformed" />
@@ -441,11 +442,12 @@
 		<column name="serviceTokens" type="String" db-name="ServiceTokens" />
 		<column name="ratingTokens" type="String" db-name="RatingTokens" />
 		<column name="priorityTokens" type="String" db-name="PriorityTokens" />
-		<column name="suspendDate" type="Date" db-name="SuspendDate" />
-		<column name="barringStatus" type="int" db-name="barringStatus" />
-		<column name="deposit" type="float" db-name="Deposit" />
-		<column name="depositWaiverAmount" type="float" db-name="DepositWaiverAmount" />
-		<column name="subscriptionIdentifierIndex" type="long" db-name="subscriptionIdentifierIndex" />
+		<column name="suspendDate" type="Date" db-name="SuspendDate" />		
+		<column name="barringStatus" type="int" db-name="barringStatus" />		
+		<column name="deposit" type="String" db-name="Deposit" />
+		<column name="depositWaiverAmount" type="String" db-name="DepositWaiverAmount" />
+ 		<column name="subscriptionIdentifierIndex" type="long" db-name="subscriptionIdentifierIndex" />
+		<column name="setupFeeWaiverAmount" type="String" db-name="SetupFeeWaiverAmount" />
 		<column name="billingActionCode" type="int" db-name="billingActionPerformed" />
 		<column name="LastModify" type="Date" db-name="LastModify" />
 		<column name="SubscriptionIndex" type="int" db-name="SubscriptionIndex" />

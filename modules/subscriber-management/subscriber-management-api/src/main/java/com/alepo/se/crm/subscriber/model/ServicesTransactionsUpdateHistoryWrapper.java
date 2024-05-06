@@ -98,7 +98,11 @@ public class ServicesTransactionsUpdateHistoryWrapper
 		attributes.put("depositWaiverAmount", getDepositWaiverAmount());
 		attributes.put(
 			"subscriptionIdentifierIndex", getSubscriptionIdentifierIndex());
+		attributes.put("setupFeeWaiverAmount", getSetupFeeWaiverAmount());
 		attributes.put("billingActionCode", getBillingActionCode());
+		attributes.put("LastModify", getLastModify());
+		attributes.put("SubscriptionIndex", getSubscriptionIndex());
+		attributes.put("LasthistoryIndex", getLasthistoryIndex());
 
 		return attributes;
 	}
@@ -404,13 +408,13 @@ public class ServicesTransactionsUpdateHistoryWrapper
 			setBarringStatus(barringStatus);
 		}
 
-		Float deposit = (Float)attributes.get("deposit");
+		String deposit = (String)attributes.get("deposit");
 
 		if (deposit != null) {
 			setDeposit(deposit);
 		}
 
-		Float depositWaiverAmount = (Float)attributes.get(
+		String depositWaiverAmount = (String)attributes.get(
 			"depositWaiverAmount");
 
 		if (depositWaiverAmount != null) {
@@ -424,11 +428,37 @@ public class ServicesTransactionsUpdateHistoryWrapper
 			setSubscriptionIdentifierIndex(subscriptionIdentifierIndex);
 		}
 
+		String setupFeeWaiverAmount = (String)attributes.get(
+			"setupFeeWaiverAmount");
+
+		if (setupFeeWaiverAmount != null) {
+			setSetupFeeWaiverAmount(setupFeeWaiverAmount);
+		}
+
 		Integer billingActionCode = (Integer)attributes.get(
 			"billingActionCode");
 
 		if (billingActionCode != null) {
 			setBillingActionCode(billingActionCode);
+		}
+
+		Date LastModify = (Date)attributes.get("LastModify");
+
+		if (LastModify != null) {
+			setLastModify(LastModify);
+		}
+
+		Integer SubscriptionIndex = (Integer)attributes.get(
+			"SubscriptionIndex");
+
+		if (SubscriptionIndex != null) {
+			setSubscriptionIndex(SubscriptionIndex);
+		}
+
+		Integer LasthistoryIndex = (Integer)attributes.get("LasthistoryIndex");
+
+		if (LasthistoryIndex != null) {
+			setLasthistoryIndex(LasthistoryIndex);
 		}
 	}
 
@@ -468,7 +498,7 @@ public class ServicesTransactionsUpdateHistoryWrapper
 	 * @return the deposit of this services transactions update history
 	 */
 	@Override
-	public float getDeposit() {
+	public String getDeposit() {
 		return model.getDeposit();
 	}
 
@@ -478,7 +508,7 @@ public class ServicesTransactionsUpdateHistoryWrapper
 	 * @return the deposit waiver amount of this services transactions update history
 	 */
 	@Override
-	public float getDepositWaiverAmount() {
+	public String getDepositWaiverAmount() {
 		return model.getDepositWaiverAmount();
 	}
 
@@ -803,6 +833,26 @@ public class ServicesTransactionsUpdateHistoryWrapper
 	}
 
 	/**
+	 * Returns the lasthistory index of this services transactions update history.
+	 *
+	 * @return the lasthistory index of this services transactions update history
+	 */
+	@Override
+	public int getLasthistoryIndex() {
+		return model.getLasthistoryIndex();
+	}
+
+	/**
+	 * Returns the last modify of this services transactions update history.
+	 *
+	 * @return the last modify of this services transactions update history
+	 */
+	@Override
+	public Date getLastModify() {
+		return model.getLastModify();
+	}
+
+	/**
 	 * Returns the plan index of this services transactions update history.
 	 *
 	 * @return the plan index of this services transactions update history
@@ -923,6 +973,16 @@ public class ServicesTransactionsUpdateHistoryWrapper
 	}
 
 	/**
+	 * Returns the setup fee waiver amount of this services transactions update history.
+	 *
+	 * @return the setup fee waiver amount of this services transactions update history
+	 */
+	@Override
+	public String getSetupFeeWaiverAmount() {
+		return model.getSetupFeeWaiverAmount();
+	}
+
+	/**
 	 * Returns the start date of this services transactions update history.
 	 *
 	 * @return the start date of this services transactions update history
@@ -950,6 +1010,16 @@ public class ServicesTransactionsUpdateHistoryWrapper
 	@Override
 	public long getSubscriptionIdentifierIndex() {
 		return model.getSubscriptionIdentifierIndex();
+	}
+
+	/**
+	 * Returns the subscription index of this services transactions update history.
+	 *
+	 * @return the subscription index of this services transactions update history
+	 */
+	@Override
+	public int getSubscriptionIndex() {
+		return model.getSubscriptionIndex();
 	}
 
 	/**
@@ -1013,7 +1083,7 @@ public class ServicesTransactionsUpdateHistoryWrapper
 	 * @param deposit the deposit of this services transactions update history
 	 */
 	@Override
-	public void setDeposit(float deposit) {
+	public void setDeposit(String deposit) {
 		model.setDeposit(deposit);
 	}
 
@@ -1023,7 +1093,7 @@ public class ServicesTransactionsUpdateHistoryWrapper
 	 * @param depositWaiverAmount the deposit waiver amount of this services transactions update history
 	 */
 	@Override
-	public void setDepositWaiverAmount(float depositWaiverAmount) {
+	public void setDepositWaiverAmount(String depositWaiverAmount) {
 		model.setDepositWaiverAmount(depositWaiverAmount);
 	}
 
@@ -1348,6 +1418,26 @@ public class ServicesTransactionsUpdateHistoryWrapper
 	}
 
 	/**
+	 * Sets the lasthistory index of this services transactions update history.
+	 *
+	 * @param LasthistoryIndex the lasthistory index of this services transactions update history
+	 */
+	@Override
+	public void setLasthistoryIndex(int LasthistoryIndex) {
+		model.setLasthistoryIndex(LasthistoryIndex);
+	}
+
+	/**
+	 * Sets the last modify of this services transactions update history.
+	 *
+	 * @param LastModify the last modify of this services transactions update history
+	 */
+	@Override
+	public void setLastModify(Date LastModify) {
+		model.setLastModify(LastModify);
+	}
+
+	/**
 	 * Sets the plan index of this services transactions update history.
 	 *
 	 * @param planIndex the plan index of this services transactions update history
@@ -1468,6 +1558,16 @@ public class ServicesTransactionsUpdateHistoryWrapper
 	}
 
 	/**
+	 * Sets the setup fee waiver amount of this services transactions update history.
+	 *
+	 * @param setupFeeWaiverAmount the setup fee waiver amount of this services transactions update history
+	 */
+	@Override
+	public void setSetupFeeWaiverAmount(String setupFeeWaiverAmount) {
+		model.setSetupFeeWaiverAmount(setupFeeWaiverAmount);
+	}
+
+	/**
 	 * Sets the start date of this services transactions update history.
 	 *
 	 * @param startDate the start date of this services transactions update history
@@ -1497,6 +1597,16 @@ public class ServicesTransactionsUpdateHistoryWrapper
 		long subscriptionIdentifierIndex) {
 
 		model.setSubscriptionIdentifierIndex(subscriptionIdentifierIndex);
+	}
+
+	/**
+	 * Sets the subscription index of this services transactions update history.
+	 *
+	 * @param SubscriptionIndex the subscription index of this services transactions update history
+	 */
+	@Override
+	public void setSubscriptionIndex(int SubscriptionIndex) {
+		model.setSubscriptionIndex(SubscriptionIndex);
 	}
 
 	/**

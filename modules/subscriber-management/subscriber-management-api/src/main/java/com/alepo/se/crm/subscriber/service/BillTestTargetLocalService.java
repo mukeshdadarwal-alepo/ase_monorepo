@@ -14,7 +14,6 @@
 
 package com.alepo.se.crm.subscriber.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.subscriber.exception.NoSuchBillTestTargetException;
 import com.alepo.se.crm.subscriber.model.BillTestTarget;
 
@@ -102,12 +101,11 @@ public interface BillTestTargetLocalService
 	 *
 	 * @param billTestTarget the bill test target
 	 * @return the bill test target that was removed
-	 * @throws AlepoRollBackException
 	 * @throws SystemException
 	 */
 	@Indexable(type = IndexableType.DELETE)
 	public BillTestTarget deleteBillTestTarget(BillTestTarget billTestTarget)
-		throws AlepoRollBackException, SystemException;
+		throws SystemException;
 
 	/**
 	 * Deletes the bill test target with the primary key from the database. Also notifies the appropriate model listeners.

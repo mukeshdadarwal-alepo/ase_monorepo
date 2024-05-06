@@ -103,12 +103,7 @@ public class SubscriptionIdentifierCacheModel
 			subscriptionIdentifierImpl.setIdentifierValue(identifierValue);
 		}
 
-		if (subscriptionType == null) {
-			subscriptionIdentifierImpl.setSubscriptionType("");
-		}
-		else {
-			subscriptionIdentifierImpl.setSubscriptionType(subscriptionType);
-		}
+		subscriptionIdentifierImpl.setSubscriptionType(subscriptionType);
 
 		subscriptionIdentifierImpl.resetOriginalValues();
 

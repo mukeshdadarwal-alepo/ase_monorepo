@@ -96,10 +96,13 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 		{"InputData30", Types.VARCHAR}, {"PlanIndex", Types.BIGINT},
 		{"ServiceTokens", Types.VARCHAR}, {"RatingTokens", Types.VARCHAR},
 		{"PriorityTokens", Types.VARCHAR}, {"SuspendDate", Types.TIMESTAMP},
-		{"barringStatus", Types.INTEGER}, {"Deposit", Types.FLOAT},
-		{"DepositWaiverAmount", Types.FLOAT},
+		{"barringStatus", Types.INTEGER}, {"Deposit", Types.VARCHAR},
+		{"DepositWaiverAmount", Types.VARCHAR},
 		{"subscriptionIdentifierIndex", Types.BIGINT},
-		{"billingActionPerformed", Types.INTEGER}
+		{"SetupFeeWaiverAmount", Types.VARCHAR},
+		{"billingActionPerformed", Types.INTEGER},
+		{"LastModify", Types.TIMESTAMP}, {"SubscriptionIndex", Types.INTEGER},
+		{"LasthistoryIndex", Types.INTEGER}
 	};
 
 	public static final Map<String, Integer> TABLE_COLUMNS_MAP =
@@ -155,14 +158,18 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 		TABLE_COLUMNS_MAP.put("PriorityTokens", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("SuspendDate", Types.TIMESTAMP);
 		TABLE_COLUMNS_MAP.put("barringStatus", Types.INTEGER);
-		TABLE_COLUMNS_MAP.put("Deposit", Types.FLOAT);
-		TABLE_COLUMNS_MAP.put("DepositWaiverAmount", Types.FLOAT);
+		TABLE_COLUMNS_MAP.put("Deposit", Types.VARCHAR);
+		TABLE_COLUMNS_MAP.put("DepositWaiverAmount", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("subscriptionIdentifierIndex", Types.BIGINT);
+		TABLE_COLUMNS_MAP.put("SetupFeeWaiverAmount", Types.VARCHAR);
 		TABLE_COLUMNS_MAP.put("billingActionPerformed", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("LastModify", Types.TIMESTAMP);
+		TABLE_COLUMNS_MAP.put("SubscriptionIndex", Types.INTEGER);
+		TABLE_COLUMNS_MAP.put("LasthistoryIndex", Types.INTEGER);
 	}
 
 	public static final String TABLE_SQL_CREATE =
-		"create table servicestransupdatehistory (historyIndex LONG not null primary key,ServiceTransactionIndex LONG,ServiceIndex INTEGER,userIndex LONG,ServicePurchaseDate DATE null,ServiceActivationDate DATE null,StartDate DATE null,EndDate DATE null,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,ProvisioningStatus INTEGER,State INTEGER,ServiceCycleCount INTEGER,AlertsCount INTEGER,ServiceOptionIndex INTEGER,inputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,PlanIndex LONG,ServiceTokens VARCHAR(75) null,RatingTokens VARCHAR(75) null,PriorityTokens VARCHAR(75) null,SuspendDate DATE null,barringStatus INTEGER,Deposit DOUBLE,DepositWaiverAmount DOUBLE,subscriptionIdentifierIndex LONG,billingActionPerformed INTEGER)";
+		"create table servicestransupdatehistory (historyIndex LONG not null primary key,ServiceTransactionIndex LONG,ServiceIndex INTEGER,userIndex LONG,ServicePurchaseDate DATE null,ServiceActivationDate DATE null,StartDate DATE null,EndDate DATE null,InputData1 VARCHAR(75) null,InputData2 VARCHAR(75) null,InputData3 VARCHAR(75) null,InputData4 VARCHAR(75) null,InputData5 VARCHAR(75) null,InputData6 VARCHAR(75) null,InputData7 VARCHAR(75) null,InputData8 VARCHAR(75) null,InputData9 VARCHAR(75) null,InputData10 VARCHAR(75) null,ProvisioningStatus INTEGER,State INTEGER,ServiceCycleCount INTEGER,AlertsCount INTEGER,ServiceOptionIndex INTEGER,inputData11 VARCHAR(75) null,InputData12 VARCHAR(75) null,InputData13 VARCHAR(75) null,InputData14 VARCHAR(75) null,InputData15 VARCHAR(75) null,InputData16 VARCHAR(75) null,InputData17 VARCHAR(75) null,InputData18 VARCHAR(75) null,InputData19 VARCHAR(75) null,InputData20 VARCHAR(75) null,InputData21 VARCHAR(75) null,InputData22 VARCHAR(75) null,InputData23 VARCHAR(75) null,InputData24 VARCHAR(75) null,InputData25 VARCHAR(75) null,InputData26 VARCHAR(75) null,InputData27 VARCHAR(75) null,InputData28 VARCHAR(75) null,InputData29 VARCHAR(75) null,InputData30 VARCHAR(75) null,PlanIndex LONG,ServiceTokens VARCHAR(75) null,RatingTokens VARCHAR(75) null,PriorityTokens VARCHAR(75) null,SuspendDate DATE null,barringStatus INTEGER,Deposit VARCHAR(75) null,DepositWaiverAmount VARCHAR(75) null,subscriptionIdentifierIndex LONG,SetupFeeWaiverAmount VARCHAR(75) null,billingActionPerformed INTEGER,LastModify DATE null,SubscriptionIndex INTEGER,LasthistoryIndex INTEGER)";
 
 	public static final String TABLE_SQL_DROP =
 		"drop table servicestransupdatehistory";
@@ -272,7 +279,11 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 		model.setDepositWaiverAmount(soapModel.getDepositWaiverAmount());
 		model.setSubscriptionIdentifierIndex(
 			soapModel.getSubscriptionIdentifierIndex());
+		model.setSetupFeeWaiverAmount(soapModel.getSetupFeeWaiverAmount());
 		model.setBillingActionCode(soapModel.getBillingActionCode());
+		model.setLastModify(soapModel.getLastModify());
+		model.setSubscriptionIndex(soapModel.getSubscriptionIndex());
+		model.setLasthistoryIndex(soapModel.getLasthistoryIndex());
 
 		return model;
 	}
@@ -745,14 +756,14 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 			"deposit", ServicesTransactionsUpdateHistory::getDeposit);
 		attributeSetterBiConsumers.put(
 			"deposit",
-			(BiConsumer<ServicesTransactionsUpdateHistory, Float>)
+			(BiConsumer<ServicesTransactionsUpdateHistory, String>)
 				ServicesTransactionsUpdateHistory::setDeposit);
 		attributeGetterFunctions.put(
 			"depositWaiverAmount",
 			ServicesTransactionsUpdateHistory::getDepositWaiverAmount);
 		attributeSetterBiConsumers.put(
 			"depositWaiverAmount",
-			(BiConsumer<ServicesTransactionsUpdateHistory, Float>)
+			(BiConsumer<ServicesTransactionsUpdateHistory, String>)
 				ServicesTransactionsUpdateHistory::setDepositWaiverAmount);
 		attributeGetterFunctions.put(
 			"subscriptionIdentifierIndex",
@@ -763,12 +774,39 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 				ServicesTransactionsUpdateHistory::
 					setSubscriptionIdentifierIndex);
 		attributeGetterFunctions.put(
+			"setupFeeWaiverAmount",
+			ServicesTransactionsUpdateHistory::getSetupFeeWaiverAmount);
+		attributeSetterBiConsumers.put(
+			"setupFeeWaiverAmount",
+			(BiConsumer<ServicesTransactionsUpdateHistory, String>)
+				ServicesTransactionsUpdateHistory::setSetupFeeWaiverAmount);
+		attributeGetterFunctions.put(
 			"billingActionCode",
 			ServicesTransactionsUpdateHistory::getBillingActionCode);
 		attributeSetterBiConsumers.put(
 			"billingActionCode",
 			(BiConsumer<ServicesTransactionsUpdateHistory, Integer>)
 				ServicesTransactionsUpdateHistory::setBillingActionCode);
+		attributeGetterFunctions.put(
+			"LastModify", ServicesTransactionsUpdateHistory::getLastModify);
+		attributeSetterBiConsumers.put(
+			"LastModify",
+			(BiConsumer<ServicesTransactionsUpdateHistory, Date>)
+				ServicesTransactionsUpdateHistory::setLastModify);
+		attributeGetterFunctions.put(
+			"SubscriptionIndex",
+			ServicesTransactionsUpdateHistory::getSubscriptionIndex);
+		attributeSetterBiConsumers.put(
+			"SubscriptionIndex",
+			(BiConsumer<ServicesTransactionsUpdateHistory, Integer>)
+				ServicesTransactionsUpdateHistory::setSubscriptionIndex);
+		attributeGetterFunctions.put(
+			"LasthistoryIndex",
+			ServicesTransactionsUpdateHistory::getLasthistoryIndex);
+		attributeSetterBiConsumers.put(
+			"LasthistoryIndex",
+			(BiConsumer<ServicesTransactionsUpdateHistory, Integer>)
+				ServicesTransactionsUpdateHistory::setLasthistoryIndex);
 
 		_attributeGetterFunctions = Collections.unmodifiableMap(
 			attributeGetterFunctions);
@@ -1678,12 +1716,17 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 
 	@JSON
 	@Override
-	public float getDeposit() {
-		return _deposit;
+	public String getDeposit() {
+		if (_deposit == null) {
+			return "";
+		}
+		else {
+			return _deposit;
+		}
 	}
 
 	@Override
-	public void setDeposit(float deposit) {
+	public void setDeposit(String deposit) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
@@ -1693,12 +1736,17 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 
 	@JSON
 	@Override
-	public float getDepositWaiverAmount() {
-		return _depositWaiverAmount;
+	public String getDepositWaiverAmount() {
+		if (_depositWaiverAmount == null) {
+			return "";
+		}
+		else {
+			return _depositWaiverAmount;
+		}
 	}
 
 	@Override
-	public void setDepositWaiverAmount(float depositWaiverAmount) {
+	public void setDepositWaiverAmount(String depositWaiverAmount) {
 		if (_columnOriginalValues == Collections.EMPTY_MAP) {
 			_setColumnOriginalValues();
 		}
@@ -1725,6 +1773,26 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 
 	@JSON
 	@Override
+	public String getSetupFeeWaiverAmount() {
+		if (_setupFeeWaiverAmount == null) {
+			return "";
+		}
+		else {
+			return _setupFeeWaiverAmount;
+		}
+	}
+
+	@Override
+	public void setSetupFeeWaiverAmount(String setupFeeWaiverAmount) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_setupFeeWaiverAmount = setupFeeWaiverAmount;
+	}
+
+	@JSON
+	@Override
 	public int getBillingActionCode() {
 		return _billingActionCode;
 	}
@@ -1736,6 +1804,51 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 		}
 
 		_billingActionCode = billingActionCode;
+	}
+
+	@JSON
+	@Override
+	public Date getLastModify() {
+		return _LastModify;
+	}
+
+	@Override
+	public void setLastModify(Date LastModify) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_LastModify = LastModify;
+	}
+
+	@JSON
+	@Override
+	public int getSubscriptionIndex() {
+		return _SubscriptionIndex;
+	}
+
+	@Override
+	public void setSubscriptionIndex(int SubscriptionIndex) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_SubscriptionIndex = SubscriptionIndex;
+	}
+
+	@JSON
+	@Override
+	public int getLasthistoryIndex() {
+		return _LasthistoryIndex;
+	}
+
+	@Override
+	public void setLasthistoryIndex(int LasthistoryIndex) {
+		if (_columnOriginalValues == Collections.EMPTY_MAP) {
+			_setColumnOriginalValues();
+		}
+
+		_LasthistoryIndex = LasthistoryIndex;
 	}
 
 	public long getColumnBitmask() {
@@ -1861,8 +1974,15 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 			getDepositWaiverAmount());
 		servicesTransactionsUpdateHistoryImpl.setSubscriptionIdentifierIndex(
 			getSubscriptionIdentifierIndex());
+		servicesTransactionsUpdateHistoryImpl.setSetupFeeWaiverAmount(
+			getSetupFeeWaiverAmount());
 		servicesTransactionsUpdateHistoryImpl.setBillingActionCode(
 			getBillingActionCode());
+		servicesTransactionsUpdateHistoryImpl.setLastModify(getLastModify());
+		servicesTransactionsUpdateHistoryImpl.setSubscriptionIndex(
+			getSubscriptionIndex());
+		servicesTransactionsUpdateHistoryImpl.setLasthistoryIndex(
+			getLasthistoryIndex());
 
 		servicesTransactionsUpdateHistoryImpl.resetOriginalValues();
 
@@ -2366,14 +2486,60 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 
 		servicesTransactionsUpdateHistoryCacheModel.deposit = getDeposit();
 
+		String deposit = servicesTransactionsUpdateHistoryCacheModel.deposit;
+
+		if ((deposit != null) && (deposit.length() == 0)) {
+			servicesTransactionsUpdateHistoryCacheModel.deposit = null;
+		}
+
 		servicesTransactionsUpdateHistoryCacheModel.depositWaiverAmount =
 			getDepositWaiverAmount();
+
+		String depositWaiverAmount =
+			servicesTransactionsUpdateHistoryCacheModel.depositWaiverAmount;
+
+		if ((depositWaiverAmount != null) &&
+			(depositWaiverAmount.length() == 0)) {
+
+			servicesTransactionsUpdateHistoryCacheModel.depositWaiverAmount =
+				null;
+		}
 
 		servicesTransactionsUpdateHistoryCacheModel.
 			subscriptionIdentifierIndex = getSubscriptionIdentifierIndex();
 
+		servicesTransactionsUpdateHistoryCacheModel.setupFeeWaiverAmount =
+			getSetupFeeWaiverAmount();
+
+		String setupFeeWaiverAmount =
+			servicesTransactionsUpdateHistoryCacheModel.setupFeeWaiverAmount;
+
+		if ((setupFeeWaiverAmount != null) &&
+			(setupFeeWaiverAmount.length() == 0)) {
+
+			servicesTransactionsUpdateHistoryCacheModel.setupFeeWaiverAmount =
+				null;
+		}
+
 		servicesTransactionsUpdateHistoryCacheModel.billingActionCode =
 			getBillingActionCode();
+
+		Date LastModify = getLastModify();
+
+		if (LastModify != null) {
+			servicesTransactionsUpdateHistoryCacheModel.LastModify =
+				LastModify.getTime();
+		}
+		else {
+			servicesTransactionsUpdateHistoryCacheModel.LastModify =
+				Long.MIN_VALUE;
+		}
+
+		servicesTransactionsUpdateHistoryCacheModel.SubscriptionIndex =
+			getSubscriptionIndex();
+
+		servicesTransactionsUpdateHistoryCacheModel.LasthistoryIndex =
+			getLasthistoryIndex();
 
 		return servicesTransactionsUpdateHistoryCacheModel;
 	}
@@ -2505,10 +2671,14 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 	private String _priorityTokens;
 	private Date _suspendDate;
 	private int _barringStatus;
-	private float _deposit;
-	private float _depositWaiverAmount;
+	private String _deposit;
+	private String _depositWaiverAmount;
 	private long _subscriptionIdentifierIndex;
+	private String _setupFeeWaiverAmount;
 	private int _billingActionCode;
+	private Date _LastModify;
+	private int _SubscriptionIndex;
+	private int _LasthistoryIndex;
 
 	public <T> T getColumnValue(String columnName) {
 		columnName = _attributeNames.getOrDefault(columnName, columnName);
@@ -2594,7 +2764,12 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 		_columnOriginalValues.put("DepositWaiverAmount", _depositWaiverAmount);
 		_columnOriginalValues.put(
 			"subscriptionIdentifierIndex", _subscriptionIdentifierIndex);
+		_columnOriginalValues.put(
+			"SetupFeeWaiverAmount", _setupFeeWaiverAmount);
 		_columnOriginalValues.put("billingActionPerformed", _billingActionCode);
+		_columnOriginalValues.put("LastModify", _LastModify);
+		_columnOriginalValues.put("SubscriptionIndex", _SubscriptionIndex);
+		_columnOriginalValues.put("LasthistoryIndex", _LasthistoryIndex);
 	}
 
 	private static final Map<String, String> _attributeNames;
@@ -2650,6 +2825,7 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 		attributeNames.put("SuspendDate", "suspendDate");
 		attributeNames.put("Deposit", "deposit");
 		attributeNames.put("DepositWaiverAmount", "depositWaiverAmount");
+		attributeNames.put("SetupFeeWaiverAmount", "setupFeeWaiverAmount");
 		attributeNames.put("billingActionPerformed", "billingActionCode");
 
 		_attributeNames = Collections.unmodifiableMap(attributeNames);
@@ -2770,7 +2946,15 @@ public class ServicesTransactionsUpdateHistoryModelImpl
 
 		columnBitmasks.put("subscriptionIdentifierIndex", 2251799813685248L);
 
-		columnBitmasks.put("billingActionPerformed", 4503599627370496L);
+		columnBitmasks.put("SetupFeeWaiverAmount", 4503599627370496L);
+
+		columnBitmasks.put("billingActionPerformed", 9007199254740992L);
+
+		columnBitmasks.put("LastModify", 18014398509481984L);
+
+		columnBitmasks.put("SubscriptionIndex", 36028797018963968L);
+
+		columnBitmasks.put("LasthistoryIndex", 72057594037927936L);
 
 		_columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
 	}

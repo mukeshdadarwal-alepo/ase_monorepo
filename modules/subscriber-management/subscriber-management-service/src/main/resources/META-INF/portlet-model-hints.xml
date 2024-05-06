@@ -50,6 +50,7 @@
 		<field name="features" type="String" />
 		<field name="previousBalance" type="Double" />
 		<field name="recurringBalance" type="Double" />
+		<field name="reservedUnits" type="Double" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.BillingAllowancePromotion">
 		<field name="promotionIndex" type="long" />
@@ -167,6 +168,9 @@
 		<field name="tabName" type="String" />
 		<field name="portletId" type="String" />
 		<field name="cmd" type="String" />
+	</model>
+	<model name="com.alepo.se.crm.subscriber.model.CustomQuery">
+		<field name="queryId" type="long" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.DunningNotificationLogs">
 		<field name="notificationLogIndex" type="long" />
@@ -362,13 +366,16 @@
 		<field name="suspendDate" type="Date" />
 		<field name="barringStatus" type="int" />
 		<field name="lastHistoryIndex" type="long" />
-		<field name="deposit" type="float" />
-		<field name="depositWaiverAmount" type="float" />
+		<field name="deposit" type="String" />
+		<field name="depositWaiverAmount" type="String" />
 		<field name="subscriptionIdentifierIndex" type="long" />
-		<field name="setupFeeWaiverAmount" type="float" />
+		<field name="setupFeeWaiverAmount" type="String" />
 		<field name="item" type="String" />
 		<field name="renewalOptions" type="int" />
 		<field name="billingActionCode" type="int" />
+		<field name="LastModify" type="Date" />
+		<field name="SubscriptionIndex" type="int" />
+		<field name="ProrateCoefficient" type="float" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ServicesTransactionsUpdateHistory">
 		<field name="historyIndex" type="long" />
@@ -420,10 +427,14 @@
 		<field name="priorityTokens" type="String" />
 		<field name="suspendDate" type="Date" />
 		<field name="barringStatus" type="int" />
-		<field name="deposit" type="float" />
-		<field name="depositWaiverAmount" type="float" />
+		<field name="deposit" type="String" />
+		<field name="depositWaiverAmount" type="String" />
 		<field name="subscriptionIdentifierIndex" type="long" />
+		<field name="setupFeeWaiverAmount" type="String" />
 		<field name="billingActionCode" type="int" />
+		<field name="LastModify" type="Date" />
+		<field name="SubscriptionIndex" type="int" />
+		<field name="LasthistoryIndex" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping">
 		<field name="serviceTransactionBankIndex" type="long" />
@@ -502,6 +513,9 @@
 		<field name="frequency" type="int" />
 		<field name="nextUpcomingTopupDate" type="Date" />
 		<field name="isAffiliate" type="boolean" />
+		<field name="CustomDate1" type="Date" />
+		<field name="CustomDate2" type="Date" />
+		<field name="ReferralDiscount" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberAccount">
 		<field name="accountIndex" type="long" />
@@ -620,6 +634,7 @@
 		<field name="faxHome" type="String" />
 		<field name="salutation" type="String" />
 		<field name="dateOfBirth" type="Date" />
+		<field name="gender" type="int" />
 		<field name="userFieldsUpdateFor" type="String" />
 		<field name="lastselfcarelogin" type="Date" />
 		<field name="paymentResponsible" type="boolean" />

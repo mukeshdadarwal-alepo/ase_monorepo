@@ -190,7 +190,6 @@ public class SubscriptionIdentifierPersistenceImpl
 
 		identifierKey = Objects.toString(identifierKey, "");
 		identifierValue = Objects.toString(identifierValue, "");
-		subscriptionType = Objects.toString(subscriptionType, "");
 
 		Object[] finderArgs = null;
 
@@ -264,7 +263,11 @@ public class SubscriptionIdentifierPersistenceImpl
 
 			boolean bindSubscriptionType = false;
 
-			if (subscriptionType.isEmpty()) {
+			if (subscriptionType == null) {
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_1);
+			}
+			else if (subscriptionType.isEmpty()) {
 				sb.append(
 					_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3);
 			}
@@ -391,7 +394,6 @@ public class SubscriptionIdentifierPersistenceImpl
 
 		identifierKey = Objects.toString(identifierKey, "");
 		identifierValue = Objects.toString(identifierValue, "");
-		subscriptionType = Objects.toString(subscriptionType, "");
 
 		FinderPath finderPath =
 			_finderPathCountBySubscriberIdentifierAndSubscriptionType;
@@ -438,7 +440,11 @@ public class SubscriptionIdentifierPersistenceImpl
 
 			boolean bindSubscriptionType = false;
 
-			if (subscriptionType.isEmpty()) {
+			if (subscriptionType == null) {
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_1);
+			}
+			else if (subscriptionType.isEmpty()) {
 				sb.append(
 					_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_3);
 			}
@@ -508,6 +514,10 @@ public class SubscriptionIdentifierPersistenceImpl
 	private static final String
 		_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_IDENTIFIERVALUE_3 =
 			"(subscriptionIdentifier.identifierValue IS NULL OR subscriptionIdentifier.identifierValue = '') AND ";
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_1 =
+			"subscriptionIdentifier.subscriptionType IS NULL";
 
 	private static final String
 		_FINDER_COLUMN_SUBSCRIBERIDENTIFIERANDSUBSCRIPTIONTYPE_SUBSCRIPTIONTYPE_2 =
@@ -961,7 +971,6 @@ public class SubscriptionIdentifierPersistenceImpl
 		boolean useFinderCache) {
 
 		identifierKey = Objects.toString(identifierKey, "");
-		subscriptionType = Objects.toString(subscriptionType, "");
 
 		FinderPath finderPath = null;
 		Object[] finderArgs = null;
@@ -998,7 +1007,8 @@ public class SubscriptionIdentifierPersistenceImpl
 							subscriptionIdentifier.getSubscriberIndex()) ||
 						!identifierKey.equals(
 							subscriptionIdentifier.getIdentifierKey()) ||
-						!subscriptionType.equals(
+						!Objects.equals(
+							subscriptionType,
 							subscriptionIdentifier.getSubscriptionType())) {
 
 						list = null;
@@ -1040,7 +1050,11 @@ public class SubscriptionIdentifierPersistenceImpl
 
 			boolean bindSubscriptionType = false;
 
-			if (subscriptionType.isEmpty()) {
+			if (subscriptionType == null) {
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_1);
+			}
+			else if (subscriptionType.isEmpty()) {
 				sb.append(
 					_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_3);
 			}
@@ -1263,7 +1277,6 @@ public class SubscriptionIdentifierPersistenceImpl
 		throws NoSuchSubscriptionIdentifierException {
 
 		identifierKey = Objects.toString(identifierKey, "");
-		subscriptionType = Objects.toString(subscriptionType, "");
 
 		SubscriptionIdentifier subscriptionIdentifier = findByPrimaryKey(
 			subscriptionIdentifierIndex);
@@ -1332,7 +1345,11 @@ public class SubscriptionIdentifierPersistenceImpl
 
 		boolean bindSubscriptionType = false;
 
-		if (subscriptionType.isEmpty()) {
+		if (subscriptionType == null) {
+			sb.append(
+				_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_1);
+		}
+		else if (subscriptionType.isEmpty()) {
 			sb.append(
 				_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_3);
 		}
@@ -1474,7 +1491,6 @@ public class SubscriptionIdentifierPersistenceImpl
 		long subscriberIndex, String identifierKey, String subscriptionType) {
 
 		identifierKey = Objects.toString(identifierKey, "");
-		subscriptionType = Objects.toString(subscriptionType, "");
 
 		FinderPath finderPath = _finderPathCountBySubscriberTypeAndIdentifier;
 
@@ -1507,7 +1523,11 @@ public class SubscriptionIdentifierPersistenceImpl
 
 			boolean bindSubscriptionType = false;
 
-			if (subscriptionType.isEmpty()) {
+			if (subscriptionType == null) {
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_1);
+			}
+			else if (subscriptionType.isEmpty()) {
 				sb.append(
 					_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_3);
 			}
@@ -1565,6 +1585,10 @@ public class SubscriptionIdentifierPersistenceImpl
 	private static final String
 		_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_IDENTIFIERKEY_3 =
 			"(subscriptionIdentifier.identifierKey IS NULL OR subscriptionIdentifier.identifierKey = '') AND ";
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_1 =
+			"subscriptionIdentifier.subscriptionType IS NULL";
 
 	private static final String
 		_FINDER_COLUMN_SUBSCRIBERTYPEANDIDENTIFIER_SUBSCRIPTIONTYPE_2 =
@@ -1660,8 +1684,6 @@ public class SubscriptionIdentifierPersistenceImpl
 		OrderByComparator<SubscriptionIdentifier> orderByComparator,
 		boolean useFinderCache) {
 
-		subscriptionType = Objects.toString(subscriptionType, "");
-
 		FinderPath finderPath = null;
 		Object[] finderArgs = null;
 
@@ -1691,7 +1713,8 @@ public class SubscriptionIdentifierPersistenceImpl
 				for (SubscriptionIdentifier subscriptionIdentifier : list) {
 					if ((subscriberIndex !=
 							subscriptionIdentifier.getSubscriberIndex()) ||
-						!subscriptionType.equals(
+						!Objects.equals(
+							subscriptionType,
 							subscriptionIdentifier.getSubscriptionType())) {
 
 						list = null;
@@ -1719,7 +1742,11 @@ public class SubscriptionIdentifierPersistenceImpl
 
 			boolean bindSubscriptionType = false;
 
-			if (subscriptionType.isEmpty()) {
+			if (subscriptionType == null) {
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_1);
+			}
+			else if (subscriptionType.isEmpty()) {
 				sb.append(
 					_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_3);
 			}
@@ -1922,8 +1949,6 @@ public class SubscriptionIdentifierPersistenceImpl
 			OrderByComparator<SubscriptionIdentifier> orderByComparator)
 		throws NoSuchSubscriptionIdentifierException {
 
-		subscriptionType = Objects.toString(subscriptionType, "");
-
 		SubscriptionIdentifier subscriptionIdentifier = findByPrimaryKey(
 			subscriptionIdentifierIndex);
 
@@ -1977,7 +2002,10 @@ public class SubscriptionIdentifierPersistenceImpl
 
 		boolean bindSubscriptionType = false;
 
-		if (subscriptionType.isEmpty()) {
+		if (subscriptionType == null) {
+			sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_1);
+		}
+		else if (subscriptionType.isEmpty()) {
 			sb.append(_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_3);
 		}
 		else {
@@ -2110,8 +2138,6 @@ public class SubscriptionIdentifierPersistenceImpl
 	public int countBySubscriberIndexAndType(
 		long subscriberIndex, String subscriptionType) {
 
-		subscriptionType = Objects.toString(subscriptionType, "");
-
 		FinderPath finderPath = _finderPathCountBySubscriberIndexAndType;
 
 		Object[] finderArgs = new Object[] {subscriberIndex, subscriptionType};
@@ -2127,7 +2153,11 @@ public class SubscriptionIdentifierPersistenceImpl
 
 			boolean bindSubscriptionType = false;
 
-			if (subscriptionType.isEmpty()) {
+			if (subscriptionType == null) {
+				sb.append(
+					_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_1);
+			}
+			else if (subscriptionType.isEmpty()) {
 				sb.append(
 					_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_3);
 			}
@@ -2173,6 +2203,10 @@ public class SubscriptionIdentifierPersistenceImpl
 	private static final String
 		_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIBERINDEX_2 =
 			"subscriptionIdentifier.subscriberIndex = ? AND ";
+
+	private static final String
+		_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_1 =
+			"subscriptionIdentifier.subscriptionType IS NULL";
 
 	private static final String
 		_FINDER_COLUMN_SUBSCRIBERINDEXANDTYPE_SUBSCRIPTIONTYPE_2 =
