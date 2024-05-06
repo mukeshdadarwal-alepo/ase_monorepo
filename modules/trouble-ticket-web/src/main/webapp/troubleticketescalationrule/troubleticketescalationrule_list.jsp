@@ -1,11 +1,4 @@
-
 <%@ include file="../init.jsp"%>
-
-
-
-
-
-
 
 <%
 	List<TroubleTicketCategory> ttCategoryList = TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategories(0, TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategoriesCount());
@@ -18,36 +11,36 @@ datatableColumns="
 	table.escalationRule.troubleTicketEscalationRuleIndex,
 	table.ttCategory.ttCategoryName,
 	table.ttSubCategory.ttSubcategoryName,
-	table.escalationRule.assignedTo@ASSIGNED_TO,
+	table.escalationRule.assignedTo,
 	table.escalationRule.escalationTime,
 	table.user.screenName,
 	[d]table.escalationRule.createDate,
 	table.escalationRule.active,
 	table.escalationRule.userRoleNames"
 aaSorting="[[2,'asc'],[3,'asc'],[5,'asc']]"
-searchColumns=""
 queryId="troubleTicketEscalationRule.list" 	
 languageKeyPrefix="TroubleTicketEscalationRule"
 entityClass="<%=TroubleTicketEscalationRule.class.getName()%>"
 processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-addMvcPath=""
-updateMvcPath=""
+addMvcPath="/troubleticketescalationrule/troubleticketescalationrule_form.jsp"
+updateMvcPath="/troubleticketescalationrule/troubleticketescalationrule_form.jsp"
 hidddenColumnsIndex="1,7,8"
 deleteCMD="deleteTroubleTicketEscalationRule"
 addVisible="true" 
 deleteVisible="true"
 showUpdateLink="true"
 addUpdateWithPopup="false"
-deleteKeyColumnIndex="1">
+deleteKeyColumnIndex="1"
+linkColumnIndex="2">
 
 <fnrender columnIndex="3">
-	if(row['ttCategoryName'] === '')
+	if(row['ttSubcategoryName'] === '')
 	{
 		return 'Any';
 	} 
 	else 
 	{
-		return row['ttCategoryName'];
+		return row['ttSubcategoryName'];
 	}
 </fnrender>
 <fnrender columnIndex="6">
