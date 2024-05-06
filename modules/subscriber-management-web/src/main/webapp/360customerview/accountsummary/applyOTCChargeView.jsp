@@ -45,8 +45,8 @@
 			 makeAjaxSubmit('alepo-raiseotccharges-fm', true, true);
 					console.log(charge);
 
-				 document.getElementById("tax").innerHTML ='0&nbsp;<%=currencySymbol%>';	
-				  document.getElementById("amount").innerHTML ='0&nbsp;<%=currencySymbol%>';
+				 document.getElementById("tax").innerHTML ='<%=currencySymbol%>&nbsp;0';
+				  document.getElementById("amount").innerHTML ='<%=currencySymbol%>&nbsp;0';
 					 });
 		function onSuccessExecute(data){
 			$('#update-button').css('display','none');
@@ -58,8 +58,8 @@
 					 var totalTax = (charge[index][0]*charge[index][2]/100 ) + (charge[index][0]*charge[index][3]/100 ) +(charge[index][0]*charge[index][4]/100 );	
 					 $('#Glcode').val(charge[index][1]);
 					 $('#charge').val(charge[index][0]);
-					document.getElementById("tax").innerHTML = totalTax.toFixed(2)+'&nbsp;<%=currencySymbol%>';
-					document.getElementById("amount").innerHTML = (Number(charge[index][0])+Number(totalTax)).toFixed(2)+'&nbsp;<%=currencySymbol%>';
+					document.getElementById("tax").innerHTML = '<%=currencySymbol%>&nbsp;'+totalTax.toFixed(2);
+					document.getElementById("amount").innerHTML ='%=currencySymbol%>&nbsp;'+ (Number(charge[index][0])+Number(totalTax)).toFixed(2);
 		}
 	
 		function CalculateTax(){
@@ -68,8 +68,8 @@
 					var amount =	$('#charge').val();
 					if(amount >= 0 ){
 					 var totalTax = (amount*charge[index][2]/100 ) + (amount*charge[index][3]/100 ) +(amount*charge[index][4]/100 );
-					document.getElementById("tax").innerHTML = totalTax.toFixed(2)+'&nbsp;<%=currencySymbol%>';	
-					document.getElementById("amount").innerHTML =(Number(amount)+Number(totalTax)).toFixed(2)+'&nbsp;<%=currencySymbol%>';	
+					document.getElementById("tax").innerHTML = '<%=currencySymbol%>&nbsp;'+totalTax.toFixed(2);
+					document.getElementById("amount").innerHTML ='<%=currencySymbol%>&nbsp;'+(Number(amount)+Number(totalTax)).toFixed(2);
 			}
 			else{
 						CalculateCharge();				
@@ -114,7 +114,7 @@
                         </alepo-core:span>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <input id="charge" Onchange="CalculateTax()" type="text" class="required" name="Charge"></input><div class="pt-2"><%=currencySymbol%></div>
+                        <div class="pt-2"><%=currencySymbol%></div><input id="charge" Onchange="CalculateTax()" type="text" class="required" name="Charge"></input>
                     </alepo-core:div>
                 </alepo-core:div>
                 <span id="chargeRow"></span>
