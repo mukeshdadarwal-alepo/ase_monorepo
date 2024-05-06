@@ -155,12 +155,12 @@ var titleLength = '';
 				temp = temp.replace(/'/g, '"');
 				obj = JSON.parse(temp);
 			}
-			jQuery(".fromLable").html(obj.from.label);
-			jQuery(".subjectLable").html(obj.subject.label);
-			jQuery(".contentsLable").html(obj.contents.label);
-			jQuery(".custom1Field").html(obj.custom1.label);
-			jQuery(".custom2Field").html(obj.custom2.label);
-			jQuery(".custom3Field").html(obj.custom3.label);
+			jQuery(".fromLable").html(Liferay.Language.get(obj.from.label));
+			jQuery(".subjectLable").html(Liferay.Language.get(obj.subject.label));
+			jQuery(".contentsLable").html(Liferay.Language.get(obj.contents.label));
+			jQuery(".custom1Field").html(Liferay.Language.get(obj.custom1.label));
+			jQuery(".custom2Field").html(Liferay.Language.get(obj.custom2.label));
+			jQuery(".custom3Field").html(Liferay.Language.get(obj.custom3.label));
 			if(obj.from.enable !== 1) {
 				jQuery("#fromField").hide();
 			}
@@ -169,7 +169,7 @@ var titleLength = '';
 				if (isInAppEvent == true) {
 					jQuery("#fromText").attr("required", true);
 					jQuery("#fromText").attr("maxchars", titleLength);
-					jQuery("#fromText").attr("placeholder", "Notification Title");
+					jQuery("#fromText").attr("placeholder", Liferay.Language.get("Notification_Title"));
 				} else {
 					jQuery("#fromText").attr("required", false);
 					jQuery("#fromText").removeAttr("maxchars");
@@ -195,7 +195,7 @@ var titleLength = '';
 				jQuery("#custom1Field").show();	
 				if (isInAppEvent == true) {
 					jQuery("#custom1").attr("required", true);
-					jQuery("#custom1").attr("placeholder", "Notification Redirect URL");
+					jQuery("#custom1").attr("placeholder", Liferay.Language.get("Notification_Redirect_URL"));
 				} else {
 					jQuery("#custom1").attr("required", false);
 					jQuery("#custom1").attr("placeholder", "");
@@ -208,7 +208,7 @@ var titleLength = '';
 				jQuery("#custom2Field").show();
 				if (isInAppEvent == true) {
 					jQuery("#custom2").attr("required", true);
-					jQuery("#custom2").attr("placeholder", "Notification Icon Image Path");
+					jQuery("#custom2").attr("placeholder", Liferay.Language.get("Notification_Icon_Image_Path"));
 				} else {
 					jQuery("#custom2").attr("required", false);
 					jQuery("#custom2").attr("placeholder", "");
@@ -228,7 +228,7 @@ var titleLength = '';
 				if (jQuery("#custom4").val() == null || jQuery("#custom4").val() == "") 
 				{
 					if(obj.custom4.defaultValue !=null){
-						jQuery("#custom4").val(obj.custom4.defaultValue);
+						jQuery(".custom4Field").html(Liferay.Language.get(obj.custom4.label));	
 					}else{
 						jQuery("#custom4").val(0);
 					}

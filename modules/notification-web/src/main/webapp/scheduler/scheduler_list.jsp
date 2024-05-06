@@ -126,11 +126,11 @@
 		var link ='';
 		var status = data;
 		if(status=="NORMAL"){
-			link +=  "Running - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Pause</a>]<br>" ;
+			link +=  "Running - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'><liferay-ui:message key='SCHEDULER_CLICK_TO_PAUSE'/></a>]<br>" ;
 		}else{
-			link +="Paused - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'>Click to Start</a>]<br>" ;
+			link +="Paused - "+"[<a href='#' onclick='return changeStatus(\""+status+"\",\""+row['jobName']+"\")'><liferay-ui:message key='SCHEDULER_CLICK_TO_START'/></a>]<br>" ;
 		}
-		return link + "<a href='#' onclick='return executeNow(\""+row['eventId']+"\")'>Trigger Now</a>";
+		return link + "<a href='#' onclick='return executeNow(\""+row['eventId']+"\")'><liferay-ui:message key='SCHEDULER_TRIGGER_NOW'/></a>";
 	</fnrender>
 	<actionHTML>
 		<input type="button" class="delete-button float-right" id="oTableScheduler_delete-button" value='Delete'
