@@ -180,7 +180,6 @@
 	
 	function bulkModifyCall(){  
 		var items = document.getElementsByName("deleteItem");
-		console.log('items ',items);
 		var ticketIndex;
 		for (i=0; i< items.length; i++){
 	        if(items[i].checked){
@@ -201,7 +200,7 @@
 		   bulkModifyUrls=bulkModifyUrls+"&&fromAffiliate360="+"<%=_fromAffiliate360%>"+"&&affiliateIndex="+"<%=_affiliateIndex%>"+"&&affiliateName="+"<%=_affiliateName%>";
 	    <%}%>
 		
-		displayPage(bulkModifyUrls,'ticket-content-panel','showPageData','search-list-panel');
+		location.href = bulkModifyUrls;
 	}
 	function findMasterOrChild(valueofId){
 		<%
@@ -252,7 +251,7 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	hidddenColumnsIndex="9,10,12,13,14,15,16,17,20" 
 	pushVariables="ADD_NO_SELECT=ADD_NO_SELECT" 
-	dataColumnToAddDefaultDateSerach="table.TROUBLETICKETS.LASTMODIFY"
+	dataColumnToAddDefaultDateSearch="table.TROUBLETICKETS.LASTMODIFY"
 	usePostMethod="true">
 
 	<%if(currentState != SubscriberState.FINALIZED){%>
@@ -285,7 +284,7 @@
 	<%if(currentState != SubscriberState.FINALIZED){ %>
 		<input <%=getDisplay("addTicket")%> class="add-button" type="Button" value="<liferay-ui:message key="ADD_TICKET"/>" onClick="location.href='<%=addTicketURL.toString()%>'" />
 	<%}%>
-		<input <%=getDisplay("bulkModify")%> type="button" class="lockbutton" id="bulkmodify-button-button" value="<liferay-ui:message key="BULK_MODIFY" />"  onclick="return bulkModify();" style="display:none">
+		<input <%=getDisplay("bulkModify")%> type="button" class="lockbutton oTroubleTicket_delete-button" id="bulkmodify-button-button" value="<liferay-ui:message key="BULK_MODIFY" />"  onclick="return bulkModify();" style="display:none">
 	</actionHTML>
 	
 </alepo-datatable:datatable>

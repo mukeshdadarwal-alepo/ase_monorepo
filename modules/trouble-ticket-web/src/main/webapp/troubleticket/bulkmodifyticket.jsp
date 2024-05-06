@@ -1,5 +1,6 @@
 <%@ include file="../init.jsp" %>
 <%@ include file="../js/portlet_js.jsp" %>
+<%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%
 	List<String> tickets = null;	
 	StringJoiner mbrTickets = new StringJoiner(",");
@@ -49,6 +50,20 @@
 		selectedTab = "INTERNAL_NOTES";
 	}
 	String troubleTicketCategoryApplicableFor = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "TroubleTicketCategoryApplicableFor");
+	
+	PortletURL selectMasterTicketURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    selectMasterTicketURL.setParameter("mvcPath", "/troubleticket/masterTicket_popup.jsp");
+    selectMasterTicketURL.setParameter("CMD", "masterTicket");
+    selectMasterTicketURL.setParameter("TroubleTicketIndex", "0");
+    selectMasterTicketURL.setWindowState(LiferayWindowState.POP_UP);
+    
+    PortletURL selectAffiliateURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+    selectAffiliateURL.setParameter("mvcPath", "/troubleticket/affiliates_popup.jsp");
+    selectAffiliateURL.setParameter("CMD", "affiliates");
+    selectAffiliateURL.setParameter("openfrom", "assginedTo");
+    selectAffiliateURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <script type="text/javascript">
 	var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
@@ -284,7 +299,6 @@
 				}
 			} else if(rb == 'Affiliate') {
 				var affName = $('<portlet:namespace/>assignedAffiliateName').val();
-				console.log(JSON.stringify(affName));				
 				if(affName === undefined) {
 					//document.getElementById("errorMsgAssignedAffiliateName").innerHTML = "<p style='color: red; font-size: 0.500em;'>Please select Affiliate, since you have selected Ticket for Affiliate</p>";
 					//$('[name=<portlet:namespace/>assignedAffiliateName]').focus();
@@ -306,277 +320,275 @@
 		renderURLfun();
  	}
 </script>
-<div id="troubleTicketDiv" class="ui-dialog-container">
-	<div id="accordion">
-		<br/>
-		<legend><liferay-ui:message key="Bulk Modify" /><legend>
-		<div>
-			<fieldset>
-				<form id="alepo-troubleticket-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST"  class="crudform">
-					<div class="lockAlertBox" style="width: 100%" >
-						<h5>For the selected tickets, fields that are not modified will remain unchanged.</h5>
-						<br>
+
+<div class="card">
+   <form id="alepo-troubleticket-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST"  class="crudform">
+      <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="BULK_MODIFY"/></h4>
+      <input id="ticketIds" type="hidden" name="<portlet:namespace/>ticketIds" readonly="readonly"
+		value="<%=tickets%>" class="<%=getRequiredClass("ticketIds")%>" <%=getDisabled("ticketIds")%>>
+	  <input type="hidden" name="<portlet:namespace/>updateChildrenStatus" value="0" />
+	  <input type="hidden" name="<portlet:namespace/>mbrTickets" />
+	  <input type="hidden" name="<portlet:namespace/>updateChild" />
+	  <input type="hidden" name="<portlet:namespace/>CategoryCustomerValue" />
+	  <input type="hidden" name="<portlet:namespace/>CategoryAffiliateValue" />
+	  <input type="hidden" name="<portlet:namespace/>SubCategoryCustomerValue" />
+	  <input type="hidden" name="<portlet:namespace/>SubCategoryAffiliateValue" />
+      <div class="alepo-card-body border-bottom card-border-color">
+         <div class="row px-4">
+         	<div class="col-md-12 pb-2" >
+            	<div class="row lockAlertBox">
+               		<h5>For the selected tickets, fields that are not modified will remain unchanged.</h5>
+            	</div>
+         	</div>
+         	<div class="col-md-12">
+         		<div class="row">
+            		<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="TICKET_ACTION" /></label></a>
+            	</div>
+         	</div>
+            <div <%=getDisplay("ticketType")%> class="col-md-6 pb-2">
+               <div class="row">
+               		<label><liferay-ui:message key="TROUBLE_TICKET_TYPE" /><%=getRequiredFont("ticketType")%></label>
+               </div>
+               <div class="row">
+               		<select name="<portlet:namespace/>troubleTicketType" <%=getDisabled("ticketType")%> >
+						<option value=''>-- Ticket Type Unchanged --</option>
+						<%
+						Map<String, String> ttTypeMap = ConfUtil.getInstance().getKeyValues("[TTType]", "Message.properties");
+						Set<Map.Entry<String, String>> ttTypeValues = ttTypeMap.entrySet();
+						Iterator<Map.Entry<String, String>> ttTypeIterator = ttTypeValues.iterator();
+						while (ttTypeIterator.hasNext()) {
+							Map.Entry<String, String> ttTypeEntry = ttTypeIterator.next();
+						%>
+						<option value="<%=ttTypeEntry.getKey()%>"><%=ttTypeEntry.getValue()%></option>
+						<%
+						}
+						%>
+					</select>
+               	</div>
+            </div>
+           	<div <%=getDisplay("masterTicketId")%> class="col-md-6 pb-2">
+              		<div class="row">
+              			<label><liferay-ui:message key="MASTER_TICKET_ID" /><%=getRequiredFont("masterTicketId")%></label>
+              		</div>
+              		<div class="row">
+              			<input id="masterTid" type="text" name="<portlet:namespace/>masterTicketId" readonly="readonly"
+								value="" class="<%=getRequiredClass("masterTicketId")%>" <%=getDisabled("masterTicketId")%>>
+                       <button id="search-masterTicket" type="button" onClick="modalPopup('<liferay-ui:message key="OPEN_TICKETS" />','<%=selectMasterTicketURL%>','1200','800','masterTidPopup');" class="btn btn-outline-primary input-search-icon mt-4 mr-4">
+						<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
+					   </button>
+              		</div>
+           	</div>
+           	<div <%=getDisplay("ttCategoryIndex")%> class="col-md-6 pb-2">
+              		<div class="row">
+              			<label><liferay-ui:message key="CATEGORY_TTCATEGORYNAME" /><font style="color:red">*</font></label>
+              		</div>
+              		<div class="row">
+              			<select name="<portlet:namespace/>ttCategoryIndex"<%=getDisabled("ttCategoryIndex")%>></select>
+              			<legend id="errorMsgTtCategoryIndex"></legend>
+              		</div>
+           	</div>
+           	<div <%=getDisplay("ttSubCategoryIndex")%> class="col-md-6 pb-2">
+              		<div class="row">
+              			<label><liferay-ui:message key="SUBCATEGORY_TTSUBCATEGORYNAME" /></label>
+              		</div>
+              		<div class="row">
+              			<select name="<portlet:namespace/>ttSubCategoryIndex" <%=getDisabled("ttSubCategoryIndex")%> >
+						<option value=''>-- Suggested Subcategories --</option>
+					</select>
+					<legend id="errorMsgTtSubCategoryIndex"></legend>
+              		</div>
+           	</div>
+           	<div <%=getDisplay("priority")%> class="col-md-6 pb-2">
+              		<div class="row">
+              			<label><liferay-ui:message key="PRIORITY_CONFIGVALUE" /><%=getRequiredFont("priority")%></label>	
+              		</div>
+              		<div class="row">
+              			<select id="priority" name="<portlet:namespace/>priority" class="<%=getRequiredClass("priority")%>" <%=getDisabled("priority")%>>
+						<option value=''>-- Priority Unchanged --</option>
+						<%
+							Map<String, String> priorityMap = ConfUtil.getInstance().getKeyValues("[TTpriority]", "Message.properties");
+							Set<Map.Entry<String, String>> priorityValues = priorityMap.entrySet();
+							Iterator<Map.Entry<String, String>> priorityIterator = priorityValues.iterator();
+							while (priorityIterator.hasNext())
+							{
+								Map.Entry<String, String> priorityEntry = priorityIterator.next();
+								%>
+								<option value="<%=priorityEntry.getKey()%>">
+									<%=priorityEntry.getValue()%>
+								</option>
+								<%
+							}
+						%>
+					</select>
+              		</div>
+           	</div>
+           	<div <%=getDisplay("severity")%> class="col-md-6 pb-2">
+              		<div class="row">
+              			<label><liferay-ui:message key="SEVERITY_CONFIGVALUE" /><%=getRequiredFont("severity")%></label>
+              		</div>
+              		<div class="row">
+              			<select name="<portlet:namespace/>severity"
+						class="<%=getRequiredClass("severity")%>"
+						<%=getDisabled("severity")%>>
+						<option value=''>-- Severity Unchanged --</option>
+						<%
+							Map<String, String> severityMap = ConfUtil.getInstance().getKeyValues("[TTSeverity]", "Message.properties");
+							Set<Map.Entry<String, String>> severityValues = severityMap.entrySet();
+							Iterator<Map.Entry<String, String>> severityIterator = severityValues.iterator();
+							while (severityIterator.hasNext())
+							{
+								Map.Entry<String, String> severityEntry = severityIterator.next();
+						%>
+						<option value="<%=severityEntry.getKey()%>">
+							<%=severityEntry.getValue()%>
+						</option>
+						<%
+							}
+						%>
+					</select>
+              		</div>
+           	</div>
+           	<div class="col-md-6 mb-2 pt-2">
+               		<div class="row">
+               			<input type="checkbox" name="<portlet:namespace/>convertToInd">
+               			<label><alepo-core:message key="INDIVIDUAL_TICKET" /></label>
+               		</div>
+            </div>
+            	<div class="col-md-6 pt-4">
+               		<div class="row">
+               			<label class="mr-3"><liferay-ui:message key="TICKET_BELONG_TO"/></label>
+               			<input <%=getDisplay("department")%> type="radio" class="mr-1" name="<portlet:namespace/>assignedTo" checked="true" value="Department">
+               			<div <%=getDisplay("department")%> class="mr-3"><liferay-ui:message key="Department"/></div>
+               			<input <%=getDisplay("affiliates")%> type="radio" class="mr-1" name="<portlet:namespace/>assignedTo" value="Affiliate">
+               			<div <%=getDisplay("affiliates")%> class="mr-3"><liferay-ui:message key="Affiliate"/></div>
+               		</div>
+            	</div>
+            	<div <%=getDisplay("department")%> class="col-md-6 pb-2">
+               		<div class="row">
+               			<label><liferay-ui:message key="DEPARTMENT_NAME" /></label>
+               		</div>
+               		<div class="row">
+               			<select name="<portlet:namespace/>userGroupIndex" class="" <%=getDisabled("userGroupIndex")%>></select>
+               			<legend id="errorMsgUserGroupIndex"></legend>
+               		</div>
+            	</div>
+            	<div <%=getDisplay("affiliates")%> class="col-md-6 pb-2">
+               		<div class="row">
+               			<label><liferay-ui:message key="AFFILIATE" /><%=getRequiredFont("affiliates")%></label>
+               		</div>
+               		<div class="row">
+               			<input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="">
+               			<button id="affiliate-assign-search" type="button" <%=getDisabled("affiliates")%> 
+               			onClick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=selectAffiliateURL%>','800','800','affiliatePopup');" 
+               			class="btn btn-outline-primary input-search-icon mt-4 mr-4">
+							<i class="fa-solid fa-magnifying-glass demo pt-1 pr-3"></i>
+						</button>
+               			<input type="hidden" name="<portlet:namespace/>assignedAffiliateIndex" value="">
+               			<legend id="errorMsgAssignedAffiliateName"></legend>
+               		</div>
+            	</div>
+            	<div <%=getDisplay("ticketOwner")%> class="col-md-6 pb-2">
+               		<div class="row">
+               			<label><liferay-ui:message key="ASSIGNEDUSER_SCREENNAME" /><%=getRequiredFont("ticketOwner")%></label>
+               		</div>
+               		<div class="row">
+               			<select name="<portlet:namespace/>ticketOwner" class="<%=getRequiredClass("ticketOwner")%>" >
+							<option value=''>-- Owner Unchanged --</option>
+						</select>
+               		</div>
+            	</div>
+            	<div <%=getDisplay("status")%> class="col-md-6 pb-2">
+               		<div class="row">
+               			<label><liferay-ui:message key="STATUS_CONFIGVALUE" /><%=getRequiredFont("status")%></label>
+               		</div>
+               		<div class="row">
+               			<select name="<portlet:namespace/>status">
+							<option value=''>-- Status Unchanged --</option>
+							<%
+								Map<String, String> statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.properties");
+								Set<Map.Entry<String, String>> statusValues = statusMap.entrySet();
+								Iterator<Map.Entry<String, String>> statusIterator = statusValues.iterator();
+								while (statusIterator.hasNext())
+								{
+									Map.Entry<String, String> statusEntry = statusIterator.next();
+									if(!disallowedStatusArray.contains(statusEntry.getKey())) {
+							%>
+										<option value="<%=statusEntry.getKey()%>">
+										<%=statusEntry.getValue()%></option>
+							
+							<%
+									}
+								}
+							%>
+						</select>
+               		</div>
+            	</div>
+            <div class="col-md-12">
+				<div class="row">
+					<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"><label><liferay-ui:message key="NOTES" /></label></a>
+				</div>
+			</div>
+			<div class="col-md-12">
+					<div id="alepo-liferay-tabs">
+						<liferay-ui:tabs names="EXTERNAL_NOTES,INTERNAL_NOTES" value="<%=selectedTab%>" refresh="false">
+						 <div id="EXTERNAL_NOTES" <%=getDisplay("externalnotes")%>>
+							<liferay-ui:section>	
+								<div class="row px-4">
+            						<div class="col-md-6 pt-1 pl-0">
+               							<div class="row">
+               								<div class="col-6">
+               									<select id="selectExternal"></select>
+               								</div>
+               								<div class="col-3 pt-2">
+               									<input type="checkbox" checked="checked" id="appendExternal"><liferay-ui:message key="APPEND" />
+               								</div>
+               							</div>
+            						</div>
+            						<div class="col-md-12 pb-2">
+               							<div class="row">
+               								<textarea name="<portlet:namespace/>externalComments" value=""></textarea>
+               							</div>
+            						</div>
+         						</div>
+							</liferay-ui:section>
+						</div>	
+						<div id="INTERNAL_NOTES" <%=getDisplay("internalnotes")%>>
+							<liferay-ui:section>
+								<div class="row px-4">
+            						<div class="col-md-6 pt-1 pl-0">
+               							<div class="row">
+               								<div class="col-6">
+               									<select id="selectInternal"></select>
+               								</div>
+               								<div class="col-3 pt-2">
+               									<input type="checkbox" id="appendInternal"><liferay-ui:message key="APPEND" />
+               								</div>
+               							</div>
+            						</div>
+            						<div class="col-md-12 pb-2">
+               							<div class="row">
+               								<textarea name="<portlet:namespace/>externalComments" value=""></textarea>
+               							</div>
+            						</div>
+         						</div>
+							</liferay-ui:section>
+						  </div>		
+						</liferay-ui:tabs>
 					</div>
-					<input id="ticketIds" type="hidden" name="<portlet:namespace/>ticketIds" readonly="readonly"
-											value="<%=tickets%>" class="<%=getRequiredClass("ticketIds")%>"
-											<%=getDisabled("ticketIds")%>>
-					<input type="hidden" name="<portlet:namespace/>updateChildrenStatus" value="0" />
-					<input type="hidden" name="<portlet:namespace/>mbrTickets" />
-					<input type="hidden" name="<portlet:namespace/>updateChild" />
-					<input type="hidden" name="<portlet:namespace/>CategoryCustomerValue" />
-					<input type="hidden" name="<portlet:namespace/>CategoryAffiliateValue" />
-					<input type="hidden" name="<portlet:namespace/>SubCategoryCustomerValue" />
-					<input type="hidden" name="<portlet:namespace/>SubCategoryAffiliateValue" />
-					<hr><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="TICKET_ACTION" /></label></a>
-					<br/>
-					<table class="taglib-search-iterator">
-						<tr>
-							<td valign="top">
-								<table class="taglib-search-iterator">
-									<tr>
-										<td width="13%" <%=getDisplay("ticketType")%>>
-											<label><liferay-ui:message key="TROUBLE_TICKET_TYPE" /><%=getRequiredFont("ticketType")%></label>
-										</td>
-										<td width="37%" <%=getDisplay("ticketType")%>>
-											<select name="<portlet:namespace/>troubleTicketType" <%=getDisabled("ticketType")%> >
-												<option value=''>-- Ticket Type Unchanged --</option>
-												<%
-												Map<String, String> ttTypeMap = ConfUtil.getInstance().getKeyValues("[TTType]", "Message.properties");
-												Set<Map.Entry<String, String>> ttTypeValues = ttTypeMap.entrySet();
-												Iterator<Map.Entry<String, String>> ttTypeIterator = ttTypeValues.iterator();
-												while (ttTypeIterator.hasNext()) {
-													Map.Entry<String, String> ttTypeEntry = ttTypeIterator.next();
-												%>
-												<option value="<%=ttTypeEntry.getKey()%>"><%=ttTypeEntry.getValue()%></option>
-												<%
-												}
-												%>
-											</select>
-										</td>
-									</tr>
-									<tr>
-										<td width="13%" <%=getDisplay("masterTicketId")%>>
-											<label><liferay-ui:message key="MASTER_TICKET_ID" /><%=getRequiredFont("masterTicketId")%></label>
-										</td>
-										<td width="37%" <%=getDisplay("masterTicketId")%>>
-											<input id="masterTid" type="text" name="<portlet:namespace/>masterTicketId" readonly="readonly"
-											value="" class="<%=getRequiredClass("masterTicketId")%>"
-											<%=getDisabled("masterTicketId")%>>
-											<input id="search-button" type="button" value="&nbsp;"
-											onclick="modalPopup('<liferay-ui:message key="OPEN_TICKETS"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-											<portlet:param name="mvcPath" value="/troubleticket/masterTicket_popup.jsp" />
-											<portlet:param name="CMD" value="masterTicket" />
-											</portlet:renderURL>');">
-										</td>										
-									</tr>
-									<tr <%=getDisplay("ttCategoryIndex")%>>
-										<td width="13%"><label><liferay-ui:message key="CATEGORY_TTCATEGORYNAME" /></td>
-										<td width="37%">
-											<select name="<portlet:namespace/>ttCategoryIndex"<%=getDisabled("ttCategoryIndex")%> >		    
-											</select>
-											<legend id="errorMsgTtCategoryIndex"></legend>
-										</td>
-									</tr>
-									<tr <%=getDisplay("ttSubCategoryIndex")%>>
-										<td><label><liferay-ui:message key="SUBCATEGORY_TTSUBCATEGORYNAME" /></label></td>
-										<td>
-											<select name="<portlet:namespace/>ttSubCategoryIndex" <%=getDisabled("ttSubCategoryIndex")%> >
-												<option value=''>-- Suggested Subcategories --</option>
-											</select>
-											<legend id="errorMsgTtSubCategoryIndex"></legend>
-										</td>
-									</tr>
-									<tr <%=getDisplay("priority")%>>
-										<td><label><liferay-ui:message key="PRIORITY_CONFIGVALUE" /><%=getRequiredFont("priority")%></label></td>
-										<td>
-											<select id="priority" name="<portlet:namespace/>priority" class="<%=getRequiredClass("priority")%>" <%=getDisabled("priority")%>>
-												<option value=''>-- Priority Unchanged --</option>
-												<%
-													Map<String, String> priorityMap = ConfUtil.getInstance().getKeyValues("[TTpriority]", "Message.properties");
-													Set<Map.Entry<String, String>> priorityValues = priorityMap.entrySet();
-													Iterator<Map.Entry<String, String>> priorityIterator = priorityValues.iterator();
-													while (priorityIterator.hasNext())
-													{
-														Map.Entry<String, String> priorityEntry = priorityIterator.next();
-														%>
-														<option value="<%=priorityEntry.getKey()%>">
-															<%=priorityEntry.getValue()%>
-														</option>
-														<%
-													}
-												%>
-											</select>
-										</td>
-									</tr>
-									<tr <%=getDisplay("severity")%>>
-										<td><label><liferay-ui:message key="SEVERITY_CONFIGVALUE" /><%=getRequiredFont("severity")%></label></td>
-										<td>
-											<select name="<portlet:namespace/>severity"
-												class="<%=getRequiredClass("severity")%>"
-												<%=getDisabled("severity")%>>
-												<option value=''>-- Severity Unchanged --</option>
-												<%
-													Map<String, String> severityMap = ConfUtil.getInstance().getKeyValues("[TTSeverity]", "Message.properties");
-													Set<Map.Entry<String, String>> severityValues = severityMap.entrySet();
-													Iterator<Map.Entry<String, String>> severityIterator = severityValues.iterator();
-													while (severityIterator.hasNext())
-													{
-														Map.Entry<String, String> severityEntry = severityIterator.next();
-												%>
-												<option value="<%=severityEntry.getKey()%>">
-													<%=severityEntry.getValue()%>
-												</option>
-												<%
-													}
-												%>
-											</select>
-										</td>
-									</tr>
-								</table>
-							</td>
-							<td valign="top">
-								<table class="taglib-search-iterator">
-									<tr>
-										<td></td>
-										<td width="13%"><label><liferay-ui:message key="Make As Individual Ticket" /></label></td>
-										<td width="37%">
-											<input type="checkbox" name="<portlet:namespace/>convertToInd" style="float:left">
-										</td>
-									</tr>
-									<tr <%=getDisplay("department")%>>
-										<td width="5%">
-											<input type="radio" name="<portlet:namespace/>assignedTo" checked="true" value="Department" style="float:right">
-										</td>
-										<td width="9%">
-											<label><liferay-ui:message key="DEPARTMENT_NAME" /></label>
-										</td>
-										<td width="37%">
-											<select name="<portlet:namespace/>userGroupIndex" class="" <%=getDisabled("userGroupIndex")%>>
-											</select>
-											<legend id="errorMsgUserGroupIndex"></legend>
-										</td>
-									</tr>
-									<tr <%=getDisplay("affiliates")%>>
-										<td width="5%">
-											<input type="radio" name="<portlet:namespace/>assignedTo"  value="Affiliate" style="float:right">
-										</td>
-										<td width="9%">
-											<label><liferay-ui:message key="AFFILIATE" /><%=getRequiredFont("affiliates")%></label>
-										</td>
-										<td width="37%">
-											<input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="">						
-											<input id="affiliate-assign-search" class="search-button demo" type="button" value="&nbsp;" <%=getDisabled("affiliates")%>
-											onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
-											<portlet:param name="mvcPath" value="/troubleticket/affiliates_popup.jsp" />
-											<portlet:param name="CMD" value="affiliates" />
-											<portlet:param name="openfrom" value= "assginedTo" />
-											</portlet:renderURL>');">
-											<input type="hidden" name="<portlet:namespace/>assignedAffiliateIndex" value="">
-											<legend id="errorMsgAssignedAffiliateName"></legend>
-										</td>
-									</tr>
-									<tr <%=getDisplay("ticketOwner")%>>
-										<td></td>
-										<td width="13%"><label><liferay-ui:message key="ASSIGNEDUSER_SCREENNAME" /><%=getRequiredFont("ticketOwner")%></label></td>
-										<td width="37%">
-											<select name="<portlet:namespace/>ticketOwner" class="<%=getRequiredClass("ticketOwner")%>" >
-												<option value=''>-- Owner Unchanged --</option>
-											</select>
-										</td>
-									</tr>
-									<tr <%=getDisplay("status")%>>
-										<td></td>
-										<td><label><liferay-ui:message key="STATUS_CONFIGVALUE" /><%=getRequiredFont("status")%></label></td>
-										<td>
-											<select name="<portlet:namespace/>status">
-												<option value=''>-- Status Unchanged --</option>
-												<%
-													Map<String, String> statusMap = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.properties");
-													Set<Map.Entry<String, String>> statusValues = statusMap.entrySet();
-													Iterator<Map.Entry<String, String>> statusIterator = statusValues.iterator();
-													while (statusIterator.hasNext())
-													{
-														Map.Entry<String, String> statusEntry = statusIterator.next();
-														if(!disallowedStatusArray.contains(statusEntry.getKey())) {
-												%>
-															<option value="<%=statusEntry.getKey()%>">
-															<%=statusEntry.getValue()%></option>
-												<%
-														}
-													}
-												%>
-											</select>
-										</td>
-									</tr>
-								</table>
-							</td>
-						</tr>
-					</table>
-					<table class="taglib-search-iterator" width="100%">
-						<tr>
-							<td colspan="2">
-								<hr><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="NOTES" /></label></a>
-							</td>
-						</tr>
-						<tr>
-							<td width="13%"></td>
-							<td>
-								<liferay-ui:tabs names="EXTERNAL_NOTES,INTERNAL_NOTES"  value="<%=selectedTab%>" refresh="<%= false %>">
-								<span id="EXTERNAL_NOTES" <%=getDisplay("externalnotes")%>>
-								<liferay-ui:section>
-								<table class="taglib-search-iterator" width="80%">
-									<tr>
-										<td>
-											<select id="selectExternal"></select>
-											<input type="checkbox" checked="checked" id="appendExternal" style="width: 50px;"><liferay-ui:message key="APPEND" />
-										</td>
-									</tr>
-									<tr>
-										<td colspan="2">
-											<textarea name="<portlet:namespace/>externalComments" value=""></textarea>
-										</td>
-									</tr>
-								</table>
-								</liferay-ui:section>
-								</span>
-								<span  id="INTERNAL_NOTES"	<%=getDisplay("internalnotes")%>>
-								<liferay-ui:section>
-								<table class="taglib-search-iterator" width="100%">
-									<tr>
-										<td width="13%">
-											<select id="selectInternal"></select>
-											<input type="checkbox" id="appendInternal" style="width: 50px;"><liferay-ui:message key="APPEND" />
-										</td>
-									</tr>
-									<tr>
-										<td colspan="2" >
-											<textarea name="<portlet:namespace/>internalComments" value=""></textarea>	
-										</td>
-									</tr>
-								</table>
-								</liferay-ui:section>
-								</span>
-								</liferay-ui:tabs>
-							</td>
-						</tr>
-					</table>
-					<br/><hr>
-					<a class="seperator" href="javascript: return false;">
-						<label><liferay-ui:message key="ADDITIONAL_DETAILS"/></label>
-					</a>
-					<table class="taglib-search-iterator customfieldstable" width="100%">
-						<tr><td>
-							<customfields:customfields entity="TroubleTickets" recordId="" />
-						</td></tr>
-					</table>
-					<br/><hr/><br/>
-					<div class="actions">
-						<input class="save-button" type="submit" value="<liferay-ui:message key='UPDATE' />" onclick="return validateOnSubmit();">
-						<input class="reset-button" type="reset" value="<liferay-ui:message key='RESET' />">
-						<input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL' />" onclick="renderURLfun();">
-					</div>
-				</form>
-			</fieldset>
-		</div>
-	</div>
+			</div>
+			<div class="col-md-12">
+         		<div class="row">
+            		<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"  ><label><liferay-ui:message key="ADDITIONAL_DETAILS" /></label></a>
+            	</div>
+         	</div>
+         	<div class="col-md-12">
+         		<customfields:customfields entity="TroubleTickets" recordId="0" />
+         	</div>
+      </div>
+      <div class="actions alepo-card-footer p-3 mx-2">
+            <input class="save-button" type="submit" value="<liferay-ui:message key='UPDATE' />" onclick="return validateOnSubmit();">
+			<input class="reset-button" type="reset" value="<liferay-ui:message key='RESET' />">
+			<input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL' />" onclick="renderURLfun();">
+      </div>
+   </form>
 </div>
