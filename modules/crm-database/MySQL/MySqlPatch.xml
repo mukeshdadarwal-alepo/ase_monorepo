@@ -13181,24 +13181,6 @@ Emma|Debit|75|Debit|Debiting Amount', 'Text', '1', 'ImportTemplates', 'This conf
 		<tagDatabase tag='11.3.6.13_29Feb2024_18:20:00' />
 	</changeSet>
 	
-	<changeSet author='rimjhim.agarwal' id='29Mar2024_15:00:00'>
-		<comment> SER-11341:As an operator, I want CRM to have a system parameter named chargeOnDayOfSwitch which will control charging method on the day of service option and plan switching </comment>
-		<sql>
-			<![CDATA[
-				INSERT INTO systemconfigurations (CONFIGKEY,CONFIGVALUE,VALUETYPE,SUBSYSTEMINDEX,CONFIGGROUP,DESCRIPTION,LISTVALUE,DISABLED,WhoCanUpdate) VALUES ('chargeOnDayOfSwitch','0','text',1,'Billing','This configuration is used to check the charging method on the day of service option and plan switching ,probable value can be 0,1,2 but the default value is 0 which means on the day of switching the old and new service both will charged on that day','',0,'0');
-			]]>
-		</sql>
-		<rollback>
-			<sql><![CDATA[
-				DELETE FROM systemconfigurations where CONFIGKEY="chargeOnDayOfSwitch" AND CONFIGGROUP="Billing";
-			]]>
-			</sql>
-		</rollback>
-	</changeSet>
-	<changeSet author='rimjhim.agarwal' id='29Mar2024_15:00:00_tag'>
-		<tagDatabase tag='11.3.6.13_29Mar2024_15:00:00' />
-	</changeSet>	
-
 	<changeSet author='mangesh.sawant' id='16Apr2024_18:00:00'>
 		<comment>SEBL-910 : Single Charging on Switching Day</comment>
 		<sql>
