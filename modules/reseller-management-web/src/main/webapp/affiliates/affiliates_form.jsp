@@ -33,6 +33,7 @@
             
 			long portletTroubleTickets = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
 			troubleTicketURL = PortletURLFactoryUtil.create(httpRequest ,"troubleticket_WAR_troubleticket", portletTroubleTickets ,PortletRequest.RENDER_PHASE);
+			troubleTicketURL.setParameter("mvcPath","/troubleticket/view.jsp");
 			troubleTicketURL.setParameter("p_p_state","pop_up");
 			troubleTicketURL.setParameter("CMD","view");
 			troubleTicketURL.setParameter("displayActive", String.valueOf(true));
