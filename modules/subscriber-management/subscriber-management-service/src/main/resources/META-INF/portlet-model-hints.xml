@@ -515,7 +515,7 @@
 		<field name="isAffiliate" type="boolean" />
 		<field name="CustomDate1" type="Date" />
 		<field name="CustomDate2" type="Date" />
-		<field name="ReferralDiscount" type="int" />
+		<field name="referralDiscountProcessed" type="int" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.SubscriberAccount">
 		<field name="accountIndex" type="long" />

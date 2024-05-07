@@ -764,5 +764,5 @@ create table users (
 	isAffiliate BOOLEAN,
 	CustomDate1 DATE null,
 	CustomDate2 DATE null,
-	ReferralDiscount INTEGER
+	ReferralDiscountProcessed INTEGER
 );

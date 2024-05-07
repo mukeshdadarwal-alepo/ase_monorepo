@@ -215,9 +215,9 @@ public class SubscriberTable extends BaseTable<SubscriberTable> {
 		"CustomDate1", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
 	public final Column<SubscriberTable, Date> CustomDate2 = createColumn(
 		"CustomDate2", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
-	public final Column<SubscriberTable, Integer> ReferralDiscount =
+	public final Column<SubscriberTable, Integer> referralDiscountProcessed =
 		createColumn(
-			"ReferralDiscount", Integer.class, Types.INTEGER,
+			"ReferralDiscountProcessed", Integer.class, Types.INTEGER,
 			Column.FLAG_DEFAULT);
 
 	private SubscriberTable() {

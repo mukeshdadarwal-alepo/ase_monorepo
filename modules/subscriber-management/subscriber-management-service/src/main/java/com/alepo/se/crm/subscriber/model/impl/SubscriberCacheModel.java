@@ -211,8 +211,8 @@ public class SubscriberCacheModel
 		sb.append(CustomDate1);
 		sb.append(", CustomDate2=");
 		sb.append(CustomDate2);
-		sb.append(", ReferralDiscount=");
-		sb.append(ReferralDiscount);
+		sb.append(", referralDiscountProcessed=");
+		sb.append(referralDiscountProcessed);
 		sb.append("}");
 
 		return sb.toString();
@@ -524,7 +524,7 @@ public class SubscriberCacheModel
 			subscriberImpl.setCustomDate2(new Date(CustomDate2));
 		}
 
-		subscriberImpl.setReferralDiscount(ReferralDiscount);
+		subscriberImpl.setReferralDiscountProcessed(referralDiscountProcessed);
 
 		subscriberImpl.resetOriginalValues();
 
@@ -642,7 +642,7 @@ public class SubscriberCacheModel
 		CustomDate1 = objectInput.readLong();
 		CustomDate2 = objectInput.readLong();
 
-		ReferralDiscount = objectInput.readInt();
+		referralDiscountProcessed = objectInput.readInt();
 	}
 
 	@Override
@@ -889,7 +889,7 @@ public class SubscriberCacheModel
 		objectOutput.writeLong(CustomDate1);
 		objectOutput.writeLong(CustomDate2);
 
-		objectOutput.writeInt(ReferralDiscount);
+		objectOutput.writeInt(referralDiscountProcessed);
 	}
 
 	public long subscriberIndex;
@@ -965,6 +965,6 @@ public class SubscriberCacheModel
 	public boolean isAffiliate;
 	public long CustomDate1;
 	public long CustomDate2;
-	public int ReferralDiscount;
+	public int referralDiscountProcessed;
 
 }
