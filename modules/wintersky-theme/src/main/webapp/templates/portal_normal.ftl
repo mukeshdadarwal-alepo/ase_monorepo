@@ -72,6 +72,8 @@
 				document.documentElement.style.setProperty('--alepo-color-white',alepoColorBlack);
 				document.documentElement.style.setProperty('--alepo-color0', alepoColorWhite);
 				document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
+				document.documentElement.style.setProperty('--alepo-color0',alepoColorBlack);
+				document.documentElement.style.setProperty('--alepo-color1000',alepoColorWhite);
 			}else {
 				document.documentElement.style.setProperty('--alepo-color50', alepoColor50);
 				document.documentElement.style.setProperty('--alepo-color100', alepoColor100);
@@ -87,8 +89,8 @@
 				document.documentElement.style.setProperty('--alepo-color-black', alepoColorBlack);
 				document.documentElement.style.setProperty('--alepo-color-white',alepoColorWhite);
 				document.documentElement.style.setProperty('--alepo-background', alepoColor50);
-				document.documentElement.style.setProperty('--alepo-color0',alepoColorBlack);
-				document.documentElement.style.setProperty('--alepo-color1000',alepoColorWhite);
+				document.documentElement.style.setProperty('--alepo-color0', alepoColorWhite);
+				document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
 			}
 		}
 		
