@@ -1340,7 +1340,22 @@
             </sql>
         </rollback>
     </changeSet>
-    <changeSet author='shubham.mahajan' id='30April2024_00:30:00_tag'>
-        <tagDatabase tag='12.0.0_30April2024_00:30:00' />
+	<changeSet author='shubham.mahajan' id='07May2024_15:30:00'>
+        <comment>CRMUP-71 : Added mvcPath for Trouble Ticket Tab from customer 360 </comment>
+        <sql>
+            <![CDATA[
+				UPDATE customerviewtabs SET PORTLETID = 'troubleticket_WAR_troubleticket', CMD = '/troubleticket/view.jsp' WHERE (TABNAME = 'HELPDESK');
+			]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+					UPDATE customerviewtabs SET PORTLETID = 'troubleticket_WAR_troubleticket5231', CMD = 'view' WHERE (TABNAME = 'HELPDESK');
+				]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='shubham.mahajan' id='07May2024_15:30:00_tag'>
+        <tagDatabase tag='12.0.0_07May2024_15:30:00' />
     </changeSet>
 </databaseChangeLog>
