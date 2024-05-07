@@ -96,9 +96,7 @@
             <div class="taglib-search-iterator row px-4">
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row">
-                        <label><alepo-core:message key="AFFILIATE_NAME"/></label>
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
+                        <label><alepo-core:message key="AFFILIATE_NAME"/></label>&nbsp;
                         <span><%=affiliate.getAffiliateName() %></span>
                         <input type="hidden" name="transferFrom" value="<%=affiliate.getAffiliateName() %>" />
                     </alepo-core:div>
