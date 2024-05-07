@@ -162,7 +162,7 @@
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>
 		<attribute>
-			<name>dataColumnToAddDefaultDateSerach</name>
+			<name>dataColumnToAddDefaultDateSearch</name>
 			<required>false</required>
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>
@@ -213,6 +213,11 @@
 		</attribute>
 		<attribute>
 			<name>afterCallBackFunction</name>
+			<required>false</required>
+			<rtexprvalue>true</rtexprvalue>
+		</attribute>
+		<attribute>
+			<name>usePostMethod</name>
 			<required>false</required>
 			<rtexprvalue>true</rtexprvalue>
 		</attribute>

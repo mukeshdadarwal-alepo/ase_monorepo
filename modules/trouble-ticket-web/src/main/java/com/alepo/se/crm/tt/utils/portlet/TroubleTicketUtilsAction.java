@@ -38,6 +38,7 @@ import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsHistoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketsLocalServiceUtil;
 import com.alepo.se.extension.constants.RoleBasedAccessConstants;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.utils.user.UserObjectThreadLocal;
 import com.alepo.se.utils.user.UserThreadObject;
 import com.alepo.se.workflow.utils.AjaxHelper;
@@ -212,7 +213,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
             {
                 int deletedCount = 0;
                 int notDeletedCount = 0;
-                String[] pKeys = req.getParameterValues("deleteItem");
+                String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
                 Map<String, String[]> parameterMap = new HashMap<String, String[]>();
                 Map<String, Method> methods = AjaxHelper.getGetterMethods(entity);
                 parameterMap.put("pKeys", pKeys);
@@ -563,7 +564,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
         try
         {
             String customQuery = SqlQueriesUtil.getInstance().getQuery("TROUBLETICKET.GETMEMBERS");
-            if (assignedTo.equals("Affiliate"))
+            if (assignedTo != null && assignedTo.equals("Affiliate"))
             {
                 customQuery = SqlQueriesUtil.getInstance().getQuery("TROUBLETICKET.GETAFFILIATEMEMBERS");
                 customQuery = customQuery.replace("1=1", "AFFILIATEINDEX = '" + assignedAffiliateIndex + "'");
@@ -776,7 +777,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
             {
                 int deletedCount = 0;
                 int notDeletedCount = 0;
-                String[] pKeys = req.getParameterValues("deleteItem");
+                String[] pKeys = UIHelper.getStringValues(req, StringPoolExt.DELETEITEM);
                 int totalCount = 0;
                 StringBuffer fileNme = new StringBuffer();
                 long troubleTicketIndex = 0L;

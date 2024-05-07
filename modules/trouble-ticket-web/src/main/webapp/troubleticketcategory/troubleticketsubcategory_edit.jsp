@@ -61,7 +61,6 @@
 		makeAjaxSubmit('alepo-troubletickettype-fm', true, true);
 		$('#ttUserGroupIndex').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		$('#availableFor').multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-		console.log(additionalDetails)
 		for(var i=0;i<additionalDetails.length;i++){
 			var obj = additionalDetails[i];
 			if(i===0){

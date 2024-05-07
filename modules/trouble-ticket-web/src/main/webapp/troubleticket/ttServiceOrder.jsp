@@ -1,6 +1,5 @@
 <%@ include file="../init.jsp"%>
 <jsp:directive.page isELIgnored="false"/>
-<jsp:directive.page import="com.alepo.product.ase.common.utils.ConfUtil" />
 
 <% 
     String recId = request.getParameter("recId");
@@ -24,7 +23,7 @@
         iframe {
             border-style: none;
             width: 100%;
-            height: 600px;
+            height: 395px;
         }
 
         .ui-dialog {

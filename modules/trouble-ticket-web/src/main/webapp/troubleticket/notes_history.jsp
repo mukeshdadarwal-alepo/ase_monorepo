@@ -3,16 +3,9 @@
 Long troubleTicketIndex = Long.parseLong(request.getParameter("recId"));
 String noteType = request.getParameter("noteType");
 DynamicQuery ticketHistory = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery().
-	add(PropertyFactoryUtil.forName("primaryKey.troubleTicketIndex").eq(troubleTicketIndex));
+	add(PropertyFactoryUtil.forName("troubleTicketIndex").eq(troubleTicketIndex));
 List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(ticketHistory);
 %>
-<style>
-  span{
-    display:block;
-    width:700px;
-    word-break:break-all;
-}
-</style>
 <FIELDSET>
 	<div style="max-height:500px;overflow-y:auto;margin-bottom:10px;padding-right: 25px;">
 	<table class="taglib-search-iterator" style="width:700px;">
