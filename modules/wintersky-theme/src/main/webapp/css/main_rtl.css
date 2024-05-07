@@ -1582,11 +1582,11 @@ a.taglib-icon.btn:hover .taglib-text {
 }
 
 .lfr-search-container-wrapper a:not(.component-action) {
-  color: var(--alepo-color900);
+  color: #272833;
 }
 
 .lfr-search-container-wrapper .lfr-icon-menu > .dropdown-toggle {
-  color: var(--alepo-color200);
+  color: #6b6c7e;
 }
 
 .lfr-search-container-wrapper .lfr-icon-menu > .dropdown-toggle:active,
@@ -1594,7 +1594,7 @@ a.taglib-icon.btn:hover .taglib-text {
 .lfr-search-container-wrapper .lfr-icon-menu > .dropdown-toggle:hover {
   background-color: #f7f8f9;
   border-radius: 4px;
-  color: var(--alepo-color900);
+  color: #272833;
 }
 
 .lfr-search-container-wrapper .lfr-search-container-list .list-group:last-child .list-group-item:nth-last-child(2) {
@@ -2430,11 +2430,11 @@ a.taglib-icon.btn:hover .taglib-text {
 }
 
 .lfr-source-editor .lfr-source-editor-code .ace_gutter .ace_fold-widget.ace_open:before {
-  content: "▾";
+  content: "â–¾";
 }
 
 .lfr-source-editor .lfr-source-editor-code .ace_gutter .ace_fold-widget.ace_closed:before {
-  content: "▸";
+  content: "â–¸";
 }
 
 .lfr-source-editor .lfr-source-editor-code .ace_gutter .ace_gutter-active-cell {
@@ -2509,7 +2509,7 @@ a.taglib-icon.btn:hover .taglib-text {
 
 .file-icon-color-0 {
   background-color: #fff;
-  color: var(--alepo-color200);
+  color: #6b6c7e;
 }
 
 .file-icon-color-1 {
@@ -2544,7 +2544,7 @@ a.taglib-icon.btn:hover .taglib-text {
 
 .file-icon-color-7 {
   background-color: #fff;
-  color: var(--alepo-color900);
+  color: #272833;
 }
 
 .item-selector .item-selector-list-row:hover {
@@ -3176,7 +3176,7 @@ a.taglib-icon.btn:hover .taglib-text {
 }
 
 .tooltip .tooltip-arrow {
-  background-color: var(--alepo-color900);
+  background-color: #272833;
   height: 0.6rem;
   position: absolute;
   transform: rotate(45deg);
@@ -3293,7 +3293,7 @@ a.taglib-icon.btn:hover .taglib-text {
 .user-icon-color-0 {
   background-color: #fff;
   box-shadow: 0 0 0 1px #e7e7ed;
-  color: var(--alepo-color200);
+  color: #6b6c7e;
 }
 
 .user-icon-color-1 {
@@ -4666,7 +4666,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .navbar-classic .navbar-form .field-wrapper .lfr-icon-item {
-  color: var(--alepo-color200);
+  color: #6b6c7e;
 }
 
 @media (max-width: 767.98px) {
@@ -4690,7 +4690,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .navbar-classic .nav-link {
-  color: var(--alepo-color200);
+  color: #6b6c7e;
   font-size: 0.9375rem;
   font-weight: 600;
 }
@@ -4734,13 +4734,13 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .sidebar-light .sidebar-header .text-default {
-  color: var(--alepo-color200);
+  color: #6b6c7e;
   font-size: 0.875rem;
   font-weight: 400;
 }
 
 .sidebar-light .sidebar-header .icon-monospaced {
-  color: var(--alepo-color200);
+  color: #6b6c7e;
 }
 
 .sidebar-light .navbar-collapse {
@@ -4768,7 +4768,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .widget-mode-detail .title {
-  color: var(--alepo-color900);
+  color: #272833;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -4787,7 +4787,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .widget-mode-detail .widget-metadata .username {
-  color: var(--alepo-color900);
+  color: #272833;
   font-weight: 600;
   line-height: 2;
 }
@@ -4809,7 +4809,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .widget-mode-card .widget-topbar .title-link {
-  color: var(--alepo-color900);
+  color: #272833;
 }
 
 .widget-mode-card .widget-topbar .title {
@@ -4828,7 +4828,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .widget-mode-card .widget-metadata .username {
-  color: var(--alepo-color900);
+  color: #272833;
   font-weight: 600;
 }
 
@@ -4855,7 +4855,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .widget-mode-simple .widget-topbar .title-link {
-  color: var(--alepo-color900);
+  color: #272833;
 }
 
 .widget-mode-simple .widget-topbar .title {
@@ -4872,7 +4872,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .widget-mode-simple .widget-metadata .username {
-  color: var(--alepo-color900);
+  color: #272833;
   font-weight: 600;
 }
 
@@ -4887,7 +4887,7 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 }
 
 .portlet-layout .portlet .portlet-title-text {
-  color: var(--alepo-color200);
+  color: #6b6c7e;
   font-size: 0.875rem;
   font-weight: 600;
   line-height: 2.2;
@@ -5016,18 +5016,18 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
 :root {
   --btn-secondary-background-color: #fff;
   --btn-secondary-border-color: #cdced9;
-  --btn-secondary-color: var(--alepo-color950);
+  --btn-secondary-color: #6b6c7e;
   --btn-secondary-hover-background-color: #f7f8f9;
   --btn-secondary-hover-border-color: #cdced9;
-  --btn-secondary-hover-color: var(--alepo-color900);
+  --btn-secondary-hover-color: #272833;
 }
 
 :root {
   --btn-outline-secondary-border-color: #cdced9;
-  --btn-outline-secondary-color: var(--alepo-color200);
+  --btn-outline-secondary-color: #6b6c7e;
   --btn-outline-secondary-hover-background-color: rgba(39, 40, 51, 0.03);
   --btn-outline-secondary-hover-border-color: transparent;
-  --btn-outline-secondary-hover-color: var(--alepo-color900);
+  --btn-outline-secondary-hover-color: #272833;
 }
 
 :root {
@@ -5041,10 +5041,10 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
   --aspect-ratio-16-to-9: 56.25%;
   --aspect-ratio: 100%;
   --blockquote-font-size: 1rem * 1.25;
-  --blockquote-small-color: var(--alepo-color200);
+  --blockquote-small-color: #6b6c7e;
   --blockquote-small-font-size: 0.875rem;
   --body-bg: #fff;
-  --body-color: var(--alepo-color900);
+  --body-color: #272833;
   --border-radius-circle: 50%;
   --border-radius-lg: 0.375rem;
   --border-radius-sm: 0.1875rem;
@@ -5056,20 +5056,20 @@ input.switch:empty ~ .switch-bar .switch-toggle:before {
   --gray-300: #e7e7ed;
   --gray-400: #cdced9;
   --gray-500: #a7a9bc;
-  --gray-600: var(--alepo-color200);
+  --gray-600: #6b6c7e;
   --gray-700: #495057;
   --gray-800: #393a4a;
-  --gray-900: var(--alepo-color900);
+  --gray-900: #272833;
   --transparent: transparent;
   --white: #fff;
   --primary: #0b5fff;
-  --secondary: var(--alepo-color200);
+  --secondary: #6b6c7e;
   --success: #287d3c;
   --info: #2e5aac;
   --warning: #b95000;
   --danger: #da1414;
   --light: #f1f2f5;
-  --dark: var(--alepo-color900);
+  --dark: #272833;
   --container-max-sm: 540px;
   --container-max-md: 720px;
   --container-max-lg: 960px;
@@ -13357,7 +13357,7 @@ body header .search-input {
 }
 
 body header .text-default {
-  color: var(--alepo-color200);
+  color: #6b6c7e;
   font-weight: 600;
 }
 

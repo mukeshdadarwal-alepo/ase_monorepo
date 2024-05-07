@@ -35,7 +35,7 @@
 	alepoColor900 = '${alepoColor900}';
 	alepoColor950 = '${alepoColor950}';
 	alepoColorWhite='#ffffff';
-	alepoColorBlack='#000000';
+	alepoColorBlack='#1b1e21';
 	<#if globalDateFormat??>
 		globalDateFormat = '${globalDateFormat}';
 		globalTimeFormat = '${globalTimeFormat}';
@@ -74,6 +74,8 @@
 				document.documentElement.style.setProperty('--alepo-color950', alepoColor950);
 				document.documentElement.style.setProperty('--alepo-color-black', alepoColorBlack);
 				document.documentElement.style.setProperty('--alepo-color-white',alepoColorWhite);
+				document.documentElement.style.setProperty('--alepo-color0', alepoColorWhite);
+				document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
 			} else {
 				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
 				document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
@@ -88,8 +90,12 @@
 				document.documentElement.style.setProperty('--alepo-color100', alepoColor900);
 				document.documentElement.style.setProperty('--alepo-color50', alepoColor950);
 				document.documentElement.style.setProperty('--nav-text-color', '#fff');
+
+				document.documentElement.style.setProperty('--alepo-background', alepoColor50);
 				document.documentElement.style.setProperty('--alepo-color-black',alepoColorWhite);
 				document.documentElement.style.setProperty('--alepo-color-white',alepoColorBlack);
+				document.documentElement.style.setProperty('--alepo-color0',alepoColorBlack);
+				document.documentElement.style.setProperty('--alepo-color1000',alepoColorWhite);
 			}
 		});
 
