@@ -67,14 +67,14 @@
 	margin: .5em .2em;
 	padding: .5em;
 	color: #fff;
-	background-color: var(--color-400);
+	background-color: var(--alepo-color400);
 	border-radius: 5px
 }
 
 .simple-tags ul li a {
 	margin: .5em .2em;
 	text-decoration: none;
-	color: var(--color-900) !important;
+	color: var(--alepo-color900) !important;
 	cursor: pointer;
 }
 

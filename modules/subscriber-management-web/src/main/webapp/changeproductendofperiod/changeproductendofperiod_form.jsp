@@ -108,7 +108,7 @@
 		<alepo-core:div class="col-md-12 pb-2">
 			<alepo-core:div class="row">
 				<label><liferay-ui:message key="OPERATION"/> </label>
-				<alepo-core:div class="ml-7">
+				<alepo-core:div class="ml-6 pl-2">
 					<span><liferay-ui:message key="CHANGE_PLAN"/><input type="hidden" name="<portlet:namespace/>onExpireAction" value="1"/></span>
 				</alepo-core:div>
 			</alepo-core:div>	
@@ -154,7 +154,7 @@
 				<label><liferay-ui:message key="DESCRIPTION"/></label> 
 			</alepo-core:div>
 			<alepo-core:div class="row">
-				<textarea  class="productDescription" readonly="readonly" maxchars="750" cols="50" rows="5"></textarea>
+				<input type="text"  class="productDescription" readonly="readonly" maxchars="750" cols="50" rows="5" />
 			</alepo-core:div>
 		</alepo-core:div>
 

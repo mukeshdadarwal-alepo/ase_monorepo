@@ -182,9 +182,12 @@
 		<%	if(currentState != SubscriberState.FINALIZED) { %>
 				if(oObj['purchaseOption'] != 4  && serviceStateMap.get(oObj['state']) != 'BLOCKED')
 				{
+					if(oObj.aData[19] != 0)
+					{
 						actionString=actionString+'<li>';
 						actionString+= '<a href="javascript:;;" id="update-'+oObj['ServiceOptionIndex']+'" onclick="addParamToUpdateLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');"><liferay-ui:message key="UPDATE_SERVICE" /></a>';
 						actionString=actionString+'</li>';
+					}	
 				}
 				
 								
@@ -196,8 +199,9 @@
 				}
 		 <%	} %>
 		var str='';
-		str=str+'<div tabindex="0" class="onclick-dropdown"> <img id="invoiceActionmenu-'+oObj["ServiceOptionIndex"]+'" style="height:20px;float:left;padding-left:20px;">';
-		str=str+'<ul class="onclick-dropdown-content">';
+		str += '<div tabindex="0" style="position: relative; display: inline-block;" onclick="toggleDropdown(this);">';
+        str += '<i id="invoiceActionmenu" class="fa-solid fa-bars"></i>';
+        str += '<ul style="list-style-type: none; margin: 0; padding: 0; position: absolute; display: none; background-color: #f9f9f9; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);">';
 		str=str+actionString;
 		if(oObj["blockAllowed"] == 1)
 		{
@@ -228,7 +232,12 @@
 		modalPopup('Cancel Subscription',url,"500","400");
 		return true;
 	}
-	
+
+	function toggleDropdown(element) {
+            var dropdown = element.querySelector('ul');
+            dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
+    }
+
 	function updateSubscriptions(identifierIndex,subscriptionType)
 	{
 		$('.response').remove();
@@ -316,6 +325,7 @@
 	table.servicestransactions.state,
 	table.serviceoptions.cancelAllowed,
 	table.serviceoptions.blockAllowed,
+	table.serviceoptions.updateAllowed,
 	table.subscriptionidentifier.subscriptionIdentifierIndex,
 	table.servicesTransactions.Item,
 	Action"
@@ -331,7 +341,9 @@
 	usePostMethod="true"
 	sortedColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
-	hidddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19" addVisible="false" deleteVisible="false" 
+	hidddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19,20" 
+	addVisible="false" 
+	deleteVisible="false" 
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	showUpdateLink="false">
 	<actionHTML> 
@@ -353,7 +365,7 @@
 		  var state = toCamelCase(serviceStateMap.get(row['state']));
 		  return '<span class='+serviceStateMap.get(row['state'])+' >'+ state +'</span>';
 	  </fnrender>
-	  <fnrender columnIndex="21"> 
+	  <fnrender columnIndex="22"> 
 		  return returnMenu(row);
 	  </fnrender>
 </alepo-datatable:datatable>	

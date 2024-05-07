@@ -50,7 +50,7 @@ request.setAttribute("dir", dir);
                         <%} %>
                     </div>
                     <div class="col-md-6">
-                        <div class="row pb-1">${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}</div>
+                        <div class="row pb-1"><label>${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}</label></div>
                         <div class="row pb-1">${cusPojo.subscriberDetail.mobile}</div>
                         <div class="row pb-1"><a href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="Send Email" />', '${sendMailUrl}&CMD=sendemail','800','800');">${cusPojo.subscriberDetail.email}</a></div>
                     </div>

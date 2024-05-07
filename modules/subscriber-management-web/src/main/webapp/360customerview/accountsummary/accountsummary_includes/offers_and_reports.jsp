@@ -77,37 +77,59 @@ font-weight: normal;
 
 		<alepo-core:div dependson="provisioningStatus">
 			<alepo-core:div class="row nowrap" id="provisioningStatus_table" dependson="PreferredCurrency">
-				<div class="col-lg-6 col-md-6 col-xs-6">
-					<label><h6><liferay-ui:message key="OPERATION_NAME" /></h6></label>
-				</div>
-				<div class="col-lg-6 col-md-6 col-xs-6">
-					<label><h6><liferay-ui:message key="STATUS" /></h6></label>		
+				<div id="provisioningStatus_header" class="col-lg-12 col-md-12 col-xs-12">
+					<div class="row">
+						<div  class="col-lg-6 col-md-6 col-xs-6">
+							<liferay-ui:message key="OPERATION_NAME" />
+						</div>
+						<div  class="col-lg-6 col-md-6 col-xs-6">
+							<liferay-ui:message key="STATUS" />
+						</div>
+					</div>
 				</div>
 			</alepo-core:div>
-			<alepo-core:div class="row nowrap" id="provisioningStatus_body	" dependson="PreferredCurrency">
+			<alepo-core:div class="row nowrap" id="provisioningStatus_body" dependson="PreferredCurrency">
 				<%
 				String query = "select errorCode, operationName from provisioninglogs where userIndex= "+recId+" order by dateOfProvisioning desc " ;
 				List list = CustomQueryLocalServiceUtil.queryResultSet(query, 5);
-				for(Object obj: list){
-					if(list.size()>0){
-					Object[] objArray = (Object[])obj;
-					Integer errorCode = (Integer)objArray[0];
-					String operationName = (String)objArray[1];
-					%>
-					<div class="col-lg-6 col-md-6 col-xs-6"><%=operationName %></div>
-						
-						<%if(errorCode==0 ){%>
-							<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/success.png"><span class="tooltiptext"><liferay-ui:message key="SUCCESS-PROVISIONING"/></span></div>
-						<%}else if(errorCode == -1){%>	
-							<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/alert.png"><span class="tooltiptext"><liferay-ui:message key="IN_PROGRESS"/></span></div>
-						<%}else{%>
-							<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/error.png"><span class="tooltiptext"><liferay-ui:message key="FAILED-PROVISIONING"/></span></div>
-						<%} %>	    	
-					<%
-					}
-				}
-				%>
+				if(list.size()>0){
+					for(Object obj: list){
+
+						Object[] objArray = (Object[])obj;
+						Integer errorCode = (Integer)objArray[0];
+						String operationName = (String)objArray[1];
+						%>
+						<div class="col-lg-6 col-md-6 col-xs-6"><%=operationName %></div>
+
+							<%if(errorCode==0 ){%>
+								<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/success.png"><span class="tooltiptext"><liferay-ui:message key="SUCCESS-PROVISIONING"/></span></div>
+							<%}else if(errorCode == -1){%>
+								<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/alert.png"><span class="tooltiptext"><liferay-ui:message key="IN_PROGRESS"/></span></div>
+							<%}else{%>
+								<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/error.png"><span class="tooltiptext"><liferay-ui:message key="FAILED-PROVISIONING"/></span></div>
+							<%} %>
+						<%
+					 }
+				}else{%>
+				<div class="dataTables_empty px-9"><liferay-ui:message key="NO_DATA_AVAILABLE" /></div>
+		<%}%>
 			</alepo-core:div>
 		</alepo-core:div>
 	</div>
 </alepo-core:div>
+<style>
+	#provisioningStatus_header{
+    font-weight:600;
+    color:var(--alepo-text-white) !important;
+    background-color: var(--alepo-color400) !important;
+    border:var(--alepo-color400) 1px solid !important;
+	}
+	#provisioningStatus_body{
+		border:var(--alepo-color400) 1px solid !important;
+	}
+
+	#provisioningStatus_table{
+        padding: 0px 0px !important;
+    }
+
+</style>

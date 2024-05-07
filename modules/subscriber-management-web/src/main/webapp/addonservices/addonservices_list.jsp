@@ -77,7 +77,7 @@
 	<fnrender columnIndex="9"> 
 		var actionString = "";       	
 		<%if(currentState != SubscriberState.FINALIZED){%>
-			actionString = "<a onclick=\"addParamToURL('"+row['ServiceName']+"','"+row['ServiceOptionName']+"');\"><liferay-ui:message key="PURCHASE" /></a>";
+			actionString = "<a onclick=\"addParamToURL('"+row['ServiceName']+"','"+row['ServiceOptionName']+"');\"><liferay-ui:message key='PURCHASE' /></a>";
 		<%}%>
 		return actionString;
     </fnrender>	

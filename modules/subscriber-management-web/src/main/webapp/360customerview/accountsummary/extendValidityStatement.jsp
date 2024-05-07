@@ -65,7 +65,7 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
 	addVisible="false" 
 	defaultDate="1"
 	beforecallbackfunction="pushfunction" 
-	dataColumnToAddDefaultDateSerach="table.USERACCUMULATEDAYS.ADJUSTEDONDATE"
+	dataColumnToAddDefaultDateSearch="table.USERACCUMULATEDAYS.ADJUSTEDONDATE"
 	sortedColumnIndex="1"
 	aaSorting="[[1,'asc']]">
 

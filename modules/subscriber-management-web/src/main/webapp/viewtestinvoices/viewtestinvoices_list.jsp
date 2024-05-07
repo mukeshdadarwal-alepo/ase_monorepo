@@ -223,7 +223,7 @@ function loadDataTable(row){
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	aaSorting="[[ 8, 'desc' ]]"
 	defaultDate="1" addVisible="false"
-	dataColumnToAddDefaultDateSerach="table.bills.CreateDate"
+	dataColumnToAddDefaultDateSearch="table.bills.CreateDate"
 	usePostMethod="true">
 	
 	<searchColumnCriterias columnName="table.billTestTarget.billTestTargetName">            

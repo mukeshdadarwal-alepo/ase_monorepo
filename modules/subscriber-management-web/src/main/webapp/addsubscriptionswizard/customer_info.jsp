@@ -227,9 +227,8 @@
         </div>
        <div class="col-md-6">
                     <h4 class="text-light bg-dark p-2 rounded"><alepo-core:message key="SUBSCRIPTION_INFORMATION" /></h4>
-                   <table class="taglib-search-iterator" width="100%" style="white-space: nowrap;">
+                   <table class="taglib-search-iterator" width="100%">
                         <alepo-core:tr>
-                            <alepo-core:td>&nbsp;</alepo-core:td>
                             <alepo-core:td colspan="2" style="padding-left: 8px;" width="25%"><label><liferay-ui:message key="PLAN" /></label></alepo-core:td>
                             <alepo-core:td colspan="2" ><span class="productName"></span></alepo-core:td>
                             <alepo-core:td >&nbsp;</alepo-core:td>
@@ -256,9 +255,7 @@
                                 if(StringUtils.isNotEmpty(UIHelper.invokeMethod(servicesTransaction, serviceParameter.getServiceTransactionColumn()))){
                                 %>
                                 <alepo-core:tr>
-                                    <alepo-core:td>&nbsp;</alepo-core:td>
-                                    <alepo-core:td>&nbsp;</alepo-core:td>
-                                    <alepo-core:td style="text-align:right;"><%=serviceParameter.getParameterName() %></alepo-core:td>
+                                    <alepo-core:td><%=serviceParameter.getParameterName() %></alepo-core:td>
                                     <alepo-core:td><%=UIHelper.invokeMethod(servicesTransaction, serviceParameter.getServiceTransactionColumn()) %></alepo-core:td>
                                     <alepo-core:td>&nbsp;</alepo-core:td>
                                     <alepo-core:td>&nbsp;</alepo-core:td>

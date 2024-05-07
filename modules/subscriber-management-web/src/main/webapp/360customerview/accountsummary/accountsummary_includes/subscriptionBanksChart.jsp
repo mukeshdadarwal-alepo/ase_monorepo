@@ -17,7 +17,6 @@
 		$("#accor1").click();		
 	});
 	
-
 	function getBanksByCategory(bankCategory){		
 		$(".subscriptionIdentifierForBanks").val($("#block3_identifier option:selected").val());
 		var identifierName = $(".subscriptionIdentifierForBanks").val().split("-")[1];
@@ -29,22 +28,22 @@
 				"type": "POST",
 				"url": '<%=actionURL2%>' + "&" + "subscriptionIdentifierForBanks" + "=" + $(".subscriptionIdentifierForBanks").val() + "&" + "bankCategory" + "=" + $(".bankCategory").val(),
 				"data": {},
-				beforeSend: function(){										
+				beforeSend: function(){
 					actionHTML = $('#banksfrm').find('.actions').html();
 					$('#banksfrm').find('.actions').html('<span class="processing">&nbsp;</span>');
 					return true;
-					
-					
+
+
 				},
-				success:    function(data) {										
-					var html = '';	
+				success:    function(data) {
+					var html = '';
 					var nobanks = false;
 					if(data.statusCode == 0)
-					{						
-						var dataObject = JSON.parse(data.additional.jsonBanksList);	
+					{
+						var dataObject = JSON.parse(data.additional.jsonBanksList);
 						if(dataObject != ''){
-							
-							$.each(dataObject, function(index, value) {								
+
+							$.each(dataObject, function(index, value) {
 								var data = dataObject[index];
 								var usedPercentage = data.usagePercentage;
 								var total = 100-usedPercentage;
@@ -56,9 +55,9 @@
 									 totalWithUnit = data.totalWithUnit;
 								 }
 								var usageWithUnit = data.usageWithUnit;
-								html += '<tr style="text-align:center">'									 
+								html += '<tr style="text-align:center">'
 									 + '<td class="td-wrapper" style="text-align: left;padding-left: 3px;"> <b>'
-									 + data.bankName 
+									 + data.bankName
 									 + ' </b> </td>';
 								if(data.isUnlimitedBank == 1 ){
 								html += '<td> '
@@ -90,7 +89,7 @@
 											 + '</td>';
 										<%}%>
 									}
-								}									 								
+								}
 								html += '</tr>'
 									 +'<tr  class="bankPercent">'
 									 + '<td colspan="2">';
@@ -109,114 +108,114 @@
 									}
 									if(data.isCreditLimitUsed == 'true')
 									{
-										html += '<div class="progressbarsone1" style="background-color:#fde78e">' +  '<div class="mybar" style="width: ' + total + '%; background-color:#f99e22">' + totalWithUnit + '</div>' + usageWithUnit +      '</div>' ;								
+										html += '<div class="progressbarsone1" style="background-color:#fde78e">' +  '<div class="mybar" style="width: ' + total + '%; background-color:#f99e22">' + totalWithUnit + '</div>' + usageWithUnit +      '</div>' ;
 										html += '<div style="text-align:right" class="banks-info"> ' + '<font color="red" size="2"> <b> (Credit Limit in use) </b></font>  ' +   validityDate + '</div> </div>'
 									}
-								html += '</td>' 	
+								html += '</td>'
 									 + '<td> </td>'
-									 + '<td>' 									
-									 + '<div class="tooltip">'			    													
-									 + 	'<img src="/o/alepo-theme/images/ase/Credit-Limit-Icon2.png" class="Credit-Limit-Icon2" />'
+									 + '<td>'
+									 + '<div class="tooltip">'
+									 + 	'<i class="fa-solid fa-wallet ml-1"></i>'
 									 +		'<span class="tooltiptext">'
 									 + 			'Total Credit Limit : ' + data.creditLimitString +'<br>'
 									 +			'Valid Up to : ' + data.creditLineValidity + '<br>'
-									 +			'Used Credit Limit : ' +  data.creditLimitUsed		
-									 +		'</span>	'									 
-									 + '</div>'		
+									 +			'Used Credit Limit : ' +  data.creditLimitUsed
+									 +		'</span>	'
+									 + '</div>'
 									 + '</td>'
 									 +'</tr>'
-									 ;								
+									 ;
 							});
 						}else{
-							html += '<tr style="text-align:center"> <td> No Banks </td> </tr>';	
+							html += '<tr style="text-align:center"> <td> No Banks </td> </tr>';
 							nobanks = true;
 						}
-						
-							
-						if(bankCategory == 'Wallet'){													
+
+
+						if(bankCategory == 'Wallet'){
 							if($('#walletbankssection tr').length > 0){
-								$("#walletbankssection tr").remove();							
+								$("#walletbankssection tr").remove();
 							}else{
-								$("#datavolumebankssection tr").remove();	
+								$("#datavolumebankssection tr").remove();
 								$("#smsbankssection tr").remove();
-								$("#timebankssection tr").remove();		
+								$("#timebankssection tr").remove();
 								$('#walletbankssection').append(html);
-								
+
 							}
-							/*if(nobanks){
+							if(nobanks){
 								$("#accor1").hide();
 								$('#walletbankssection').hide();
 							}else{
 								$("#accor1").show();
 								$('#walletbankssection').show();
-								
-							}*/
+
+							}
 						}
 						if(bankCategory == 'Time'){
 							if($('#timebankssection tr').length > 0){
-								$("#timebankssection tr").remove();							
+								$("#timebankssection tr").remove();
 							}else{
 								$("#walletbankssection tr").remove();
-								$("#datavolumebankssection tr").remove();	
+								$("#datavolumebankssection tr").remove();
 								$("#smsbankssection tr").remove();
 								$('#timebankssection').append(html);
-							}	
-							/*if(nobanks){
+							}
+							if(nobanks){
 								$("#accor2").hide();
 								$('#timebankssection').hide();
 							}else{
 								$("#accor2").show();
 								$('#timebankssection').show();
-								
-							}*/
+
+							}
 						}
 						if(bankCategory == 'Data Volume'){
 							if($('#datavolumebankssection tr').length > 0){
-								$("#datavolumebankssection tr").remove();							
+								$("#datavolumebankssection tr").remove();
 							}else{
 								$("#timebankssection tr").remove();
 								$("#smsbankssection tr").remove();
-								$("#walletbankssection tr").remove();	
+								$("#walletbankssection tr").remove();
 								$('#datavolumebankssection').append(html);
-								
-							}	
-							/*if(nobanks){
+
+							}
+							if(nobanks){
 								$("#accor3").hide();
 								$('#datavolumebankssection').hide();
 							}else{
 								$("#accor3").show();
 								$('#datavolumebankssection').show();
-								
-							}*/
+
+							}
 						}
 						if(bankCategory == 'SMS'){
 							if($('#smsbankssection tr').length > 0){
-								$("#smsbankssection tr").remove();							
+								$("#smsbankssection tr").remove();
 							}else{
 								$("#timebankssection tr").remove();
 								$("#walletbankssection tr").remove();
-								$("#datavolumebankssection tr").remove();		
+								$("#datavolumebankssection tr").remove();
 								$('#smsbankssection').append(html);
-								
-							}	
-							/*if(nobanks){
+
+							}
+							if(nobanks){
 								$("#accor4").hide();
 								$('#smsbankssection').hide();
 							}else{
 								$("#accor4").show();
 								$('#smsbankssection').show();
-								
-							}*/
+
+							}
 						}
-						
+
 						$('#banksfrm').parent('<fieldset>').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 						$('#banksfrm').find('.actions').html(actionHTML);
 					}
 					else
 					{
 						var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
-						$('#banksfrm').find('.actions').html(msgString);	
-					}					
+						$('#banksfrm').find('.actions').html(msgString);
+					}
 				},
 				error: function(data)
 				{
@@ -227,44 +226,45 @@
 						$(window).scrollTop( top -50);
 					}
 				}
-			});		
-	}	 
-	
-	
+			});
+	}
+
+
 	function getAllowanceValidityLink(bankName, bankInstacneIndex){
 		var html = "";
 	}
-	
+
 	function onSuccessExecute(data)
 	{
 		 if(data.statusCode == 0)
 	    	{
-				var dataObject = JSON.parse(data.additional.additionalAttributes);					
-				//showMakePaymentForm(dataObject);					
+				var dataObject = JSON.parse(data.additional.additionalAttributes);
+				//showMakePaymentForm(dataObject);
 				$('.response').fadeOut(10000);
 			}else{
 				var msgString='<span class="response portlet-msg-error"> '+ data.statusText;
-				$('#banksfrm').find('.actions').html(msgString);		            
+				$('#banksfrm').find('.actions').html(msgString);
 			}
 	}
 
 </script>
 <form id="banksfrm"  name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
-	<div > 
+	<div >
 	<a href="javascript:void(0)"> <div class="accordian1" id="accor1" onClick="getBanksByCategory('Wallet');"> <b><liferay-ui:message key="WALLET_BANK_ACCORDIAN"/> </b> </div> </a>
-		<table class="alepo-block1" id="walletbankssection" width="100%"></table> 
-	<a href="javascript:void(0)"> <div class="accordian1" id="accor2" onClick="getBanksByCategory('Time');" > <b> <liferay-ui:message key="TIME_BANK_ACCORDIAN"/>	</b></div> </a>	
+		<table class="alepo-block1" id="walletbankssection" width="100%"></table>
+	<a href="javascript:void(0)"> <div class="accordian1" id="accor2" onClick="getBanksByCategory('Time');" > <b> <liferay-ui:message key="TIME_BANK_ACCORDIAN"/>	</b></div> </a>
 		<table class="alepo-block1" id="timebankssection" width="100%"> </table>
-	<a href="javascript:void(0)"> <div class="accordian1" id="accor3" onClick="getBanksByCategory('Data Volume');" ><b>  <liferay-ui:message key="DATA_BANK_ACCORDIAN"/>  </b>	</div> </a>	
+	<a href="javascript:void(0)"> <div class="accordian1" id="accor3" onClick="getBanksByCategory('Data Volume');" ><b>  <liferay-ui:message key="DATA_BANK_ACCORDIAN"/>  </b>	</div> </a>
 		<table class="alepo-block1" id="datavolumebankssection" width="100%"> </table>
-	<a href="javascript:void(0)"><div class="accordian1" id="accor4" onClick="getBanksByCategory('SMS');" > <b> <liferay-ui:message key="SMS_BANK_ACCORDIAN"/> </b> </div> </a>	
+	<a href="javascript:void(0)"><div class="accordian1" id="accor4" onClick="getBanksByCategory('SMS');" > <b> <liferay-ui:message key="SMS_BANK_ACCORDIAN"/> </b> </div> </a>
 		<table class="alepo-block1" id="smsbankssection" width="100%"> </table>
 	 <table>
-		<tr> 
+		<tr>
 			<td > <input type="hidden" name="subscriptionIdentifierForBanks" class="subscriptionIdentifierForBanks" /> </td>
 			<td > <input type="hidden" name="bankCategory" class="bankCategory"/> </td>
-		</tr>		
+		</tr>
 	</table>
 	<input type="submit" style="display: none;" class="save1-button"/>
 </div>
 </form>
+

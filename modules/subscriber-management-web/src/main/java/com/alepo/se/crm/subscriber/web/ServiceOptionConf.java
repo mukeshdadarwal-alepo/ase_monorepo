@@ -22,12 +22,12 @@ public class ServiceOptionConf implements Serializable
     private float setupFeeInEachInstallment;
     private String subscriptionType;
     private String serviceOptionCurrency;
-    private float serviceOptionDeposit;
+    private String serviceOptionDeposit;
     private String autorenew;
     private String validity;
     private String enableWebCancel;
-    private float setupFees;
-    private float periodFees;
+    private String setupFees;
+    private String periodFees;
     private boolean titleChanged = false;
     private String serviceOptionDisplayName;
     private String serviceDisplayName;
@@ -44,11 +44,15 @@ public class ServiceOptionConf implements Serializable
         this.serviceName = serviceName;
     }
 
-    public String getServiceDisplayName(){
+
+    public String getServiceDisplayName()
+    {
         return serviceDisplayName;
     }
 
-    public void setServiceDisplayName(String serviceDisplayName){
+
+    public void setServiceDisplayName(String serviceDisplayName)
+    {
         this.serviceDisplayName = serviceDisplayName;
     }
 
@@ -64,11 +68,15 @@ public class ServiceOptionConf implements Serializable
         this.serviceOptionName = serviceOptionName;
     }
 
-    public String getServiceOptionDisplayName(){
+
+    public String getServiceOptionDisplayName()
+    {
         return serviceOptionDisplayName;
     }
 
-    public void setServiceOptionDisplayName(String serviceOptionDisplayName){
+
+    public void setServiceOptionDisplayName(String serviceOptionDisplayName)
+    {
         this.serviceOptionDisplayName = serviceOptionDisplayName;
     }
 
@@ -94,13 +102,6 @@ public class ServiceOptionConf implements Serializable
     public void setSetupFeeInstalmentPeriod(String setupFeeInstalmentPeriod)
     {
         this.setupFeeInstalmentPeriod = setupFeeInstalmentPeriod;
-    }
-
-
-    @Override
-    public String toString()
-    {
-        return super.toString();
     }
 
 
@@ -182,57 +183,49 @@ public class ServiceOptionConf implements Serializable
     }
 
 
-    
     public float getSetupFeeInEachInstallment()
     {
         return setupFeeInEachInstallment;
     }
 
 
-    
     public void setSetupFeeInEachInstallment(float setupFeeInEachInstallment)
     {
         this.setupFeeInEachInstallment = setupFeeInEachInstallment;
     }
 
 
-    
-    public float getServiceOptionDeposit()
+    public String getServiceOptionDeposit()
     {
         return serviceOptionDeposit;
     }
 
 
-    
-    public void setServiceOptionDeposit(float serviceOptionDeposit)
+    public void setServiceOptionDeposit(String serviceOptionDeposit)
     {
         this.serviceOptionDeposit = serviceOptionDeposit;
     }
 
 
-    
-    public float getSetupFees()
+    public String getSetupFees()
     {
         return setupFees;
     }
 
 
-    
-    public void setSetupFees(float setupFees)
+    public void setSetupFees(String setupFees)
     {
         this.setupFees = setupFees;
     }
 
 
-    
-    public float getPeriodFees()
+    public String getPeriodFees()
     {
         return periodFees;
     }
 
 
-    
-    public void setPeriodFees(float periodFees)
+    public void setPeriodFees(String periodFees)
     {
         this.periodFees = periodFees;
     }
@@ -289,5 +282,12 @@ public class ServiceOptionConf implements Serializable
     public void setAvailableCount(int availableCount)
     {
         this.availableCount = availableCount;
+    }
+
+
+    @Override
+    public String toString()
+    {
+        return super.toString();
     }
 }
