@@ -53,7 +53,7 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
-        return ctx.containsKey("AIRTIMEREVERSALINDEX") ? updateAirtimeReversalRemarks(ctx) : updateDispatchOrdeRemarks(ctx);
+        return ctx.containsKey("AIRTIMEREVERSALINDEX") ? updateAirtimeReversalRemarks(ctx) : updateDispatchOrderRemarks(ctx);
     }
 
 
@@ -96,7 +96,7 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
      * @param ctx DelegateContext containing request data for the dispatch order
      * @return DelegateResponse indicating success or failure of the operation
      */
-    private DelegateResponse updateDispatchOrdeRemarks(DelegateContext ctx)
+    private DelegateResponse updateDispatchOrderRemarks(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
