@@ -199,8 +199,9 @@
 				}
 		 <%	} %>
 		var str='';
-		str=str+'<div tabindex="0" class="onclick-dropdown"> <img id="invoiceActionmenu-'+oObj["ServiceOptionIndex"]+'" style="height:20px;float:left;padding-left:20px;">';
-		str=str+'<ul class="onclick-dropdown-content">';
+		str += '<div tabindex="0" style="position: relative; display: inline-block;" onclick="toggleDropdown(this);">';
+        str += '<i id="invoiceActionmenu" class="fa-solid fa-bars"></i>';
+        str += '<ul style="list-style-type: none; margin: 0; padding: 0; position: absolute; display: none; background-color: #f9f9f9; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);">';
 		str=str+actionString;
 		if(oObj["blockAllowed"] == 1)
 		{
@@ -231,7 +232,12 @@
 		modalPopup('Cancel Subscription',url,"500","400");
 		return true;
 	}
-	
+
+	function toggleDropdown(element) {
+            var dropdown = element.querySelector('ul');
+            dropdown.style.display = (dropdown.style.display === 'none' || dropdown.style.display === '') ? 'block' : 'none';
+    }
+
 	function updateSubscriptions(identifierIndex,subscriptionType)
 	{
 		$('.response').remove();
