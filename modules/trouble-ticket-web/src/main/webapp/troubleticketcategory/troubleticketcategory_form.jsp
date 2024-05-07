@@ -92,7 +92,7 @@
                <label><liferay-ui:message key="ApplicableFor"/><font color="red">*</font></label>
             </div>
             <div class="row">
-               <select name="<portlet:namespace/>ttApplicableFor" id="ttApplicableFor" value="<%=ticket.getTtApplicableFor()%>" multiple="multiple" class=required>
+               <select name="<portlet:namespace/>ttApplicableFor" id="ttApplicableFor" value="<%=ticket.getTtApplicableFor()%>" multiple="multiple" class="required">
                		<%for(Integer role : applicableForRoleMap.keySet()){	
                      	String selected = "";
 	                    if(userRoleSet.contains(applicableForRoleMap.get(role)))

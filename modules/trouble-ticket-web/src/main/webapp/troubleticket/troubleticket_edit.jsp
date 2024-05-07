@@ -80,8 +80,8 @@
 
     PortletURL ttServiceOrderURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	ttServiceOrderURL.setWindowState(LiferayWindowState.EXCLUSIVE);
-	ttServiceOrderURL.setParameter("struts_action", "/ase/troubleticket_action");
+	ttServiceOrderURL.setWindowState(LiferayWindowState.POP_UP);
+	ttServiceOrderURL.setParameter("mvcPath", "/troubleticket/ttServiceOrder.jsp");
 	ttServiceOrderURL.setParameter("CMD", "ttServiceOrder");
 	ttServiceOrderURL.setParameter("recId", String.valueOf(recId));
 	
@@ -237,18 +237,18 @@
 		  $('.tooltip').append("<span class='tooltiptext'>"+dataToshow+"</span>");
 	}
 	
-	function renderURLfun() {	
+	function redirectToPage() {	
 		var url = "";
 		if("<%=from360%>" == "true")
 		{
 			var userindex360 = $('[name=<portlet:namespace/>subscriberIndex]').val();
 			if(userindex360 != null && userId360 != null)
 			{
-				<% String pName = "customerview_WAR_subscribermanagement5231";
-				long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement5231");
+				<% String pName = "customerview_WAR_subscribermanagement";
+				long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
 		        PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
 		        pUsersURL.setWindowState(WindowState.NORMAL);
-		        pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+		        pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
 		        pUsersURL.setParameter("CMD", "view");
 		        String currentTime = String.valueOf(System.currentTimeMillis()); %>
 		        url = '<%=pUsersURL%>' +
@@ -264,11 +264,11 @@
 			var affiliateName= $('[name=<portlet:namespace/>affiliateName]').val();
 			if(userindex360 != null && userId360 != null)
 			{
-			<% String apName = "affiliates_WAR_resellermanagement5231";
-			long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231");
+			<% String apName = "affiliates_WAR_resellermanagement";
+			long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
 	        PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
 	        afPUsersURL.setWindowState(WindowState.NORMAL);
-	        afPUsersURL.setParameter("struts_action", "/ase/affiliates_view");
+	        afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	        afPUsersURL.setParameter("CMD", "form");
 	        
 	        %>
@@ -287,11 +287,11 @@
  	{
 		if(data.statusText && data.statusText==="Attachment uploaded successfully"){
 		}else{
-		   renderURLfun();	
+		   redirectToPage();	
 		}
  	}
 	
-	function onclickFunction()
+	function showHierarchy()
 	{
 	 var ticketHierarchyURL='<%=ticketHierarchyURL%>';
 		if(document.getElementById("masterTid").value != "0")
@@ -311,6 +311,22 @@
 	function clearcheckbox(){
 		document.getElementById("showHierarchy").checked=false;
 		$("#uniqueId").hide();
+	}
+	
+	function setUser(userIndex, userId){
+		$('[name=<portlet:namespace/>subscriberIndex]').val(userIndex);
+		$('[name=<portlet:namespace/>customerName]').val(userId);
+		setUserDetails(troubleTicketPlid);
+	}
+	function setAffiliate(affiliateIndex, affiliateName){
+		$('[name=<portlet:namespace/>affiliateIndex]').val(affiliateIndex);
+		$('[name=<portlet:namespace/>affiliateName]').val(affiliateName);
+		setUserDetails(troubleTicketPlid);
+	}
+	function setAssignedAffiliate(affiliateIndex, affiliateName){
+		$('[name=<portlet:namespace/>assignedAffiliateIndex]').val(affiliateIndex);
+		$('[name=<portlet:namespace/>assignedAffiliateName]').val(affiliateName);
+		getMembers(troubleTicketPlid, JSONObject);
 	}
 
 </script>
@@ -544,7 +560,7 @@
 					<a href="#" class="ml-2" onclick="$('#collapseTTHistory').collapse('show');">View History</a>
 					<%if(recId>0 && showTTServiceOrder){%>
 						/
-					<a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/>','<%=ttServiceOrderURL%>');"><liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/></a>
+					<a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/>','<%=ttServiceOrderURL%>', '800', '500');"><liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/></a>
 					<%}%>
                	</div>
             </div>
@@ -611,7 +627,7 @@
 				<div class="row">
 					<input type=checkbox id="showHierarchy" value=1/>
 					<alepo-core:message key="SHOW_HIERARCHY"/>
-					<a id="uniqueId" class="ml-2" onClick="javascript:onclickFunction();"><liferay-ui:message key="VIEW_HIERARCHY" /></a> 
+					<a id="uniqueId" class="ml-2" onClick="javascript:showHierarchy();"><liferay-ui:message key="VIEW_HIERARCHY" /></a> 
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
@@ -831,13 +847,13 @@
 					</select>
 				</div>
 			</div>
-			<div class="col-md-6 pb-2">
+			<div class="col-md-6 pt-4">
 				<div class="row">
-					<label><liferay-ui:message key="Ticket_Belong_To"/></label>
-					<input <%=getDisplay("department")%> type="radio" name="<portlet:namespace/>assignedTo" <%=ticketObj.getUserGroupIndex()!=0 ? "checked=checked" : "" %> value="Department">
-					<div <%=getDisplay("department")%>><liferay-ui:message key="Department"/></div>
-					<input <%=getDisplay("affiliates")%> type="radio" name="<portlet:namespace/>assignedTo"  <%= ticketObj.getAssignedAffiliateIndex()!=0 ? "checked=checked" : "" %> value="Affiliate">
-					<div <%=getDisplay("affiliates")%>><liferay-ui:message key="Affiliate"/></div>
+					<label class="mr-3"><liferay-ui:message key="TICKET_BELONG_TO"/></label>
+					<input <%=getDisplay("department")%> type="radio" class="mr-1 name="<portlet:namespace/>assignedTo" <%=ticketObj.getUserGroupIndex()!=0 ? "checked=checked" : "" %> value="Department">
+					<div <%=getDisplay("department")%> class="mr-3"><liferay-ui:message key="Department"/></div>
+					<input <%=getDisplay("affiliates")%> type="radio" class="mr-1" name="<portlet:namespace/>assignedTo"  <%= ticketObj.getAssignedAffiliateIndex()!=0 ? "checked=checked" : "" %> value="Affiliate">
+					<div <%=getDisplay("affiliates")%> class="mr-3"><liferay-ui:message key="Affiliate"/></div>
 				</div>
 			</div>
 			<div <%=getDisplay("department")%> class="col-md-6 pb-2">
@@ -854,7 +870,12 @@
 				</div>
 				<div class="row">
 					<input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="<%= ticketObj.getAssignedAffiliateIndex() !=0 ? AffiliatesLocalServiceUtil.getAffiliates(ticketObj.getAssignedAffiliateIndex()).getAffiliateName():""%>">
-					<input id="affiliate-assign-search" class="demo" type="button" value="&nbsp;" <%=getDisabled("affiliates")%> onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=selectAffiliateURL%>','700','600');">
+					<button id="affiliate-assign-search" type="button" <%=getDisabled("affiliates")%> 
+               			onClick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=selectAffiliateURL%>','800','800','affiliatePopup');" 
+               			class="demo btn btn-outline-primary input-search-icon mt-4 mr-4">
+							<i class="fa-solid fa-magnifying-glass demo pt-1 pr-3"></i>
+					</button>
+						
 					<input type="hidden" name="<portlet:namespace/>assignedAffiliateIndex" value="<%=ticketObj.getAssignedAffiliateIndex()%>">
 				</div>
 			</div>
@@ -981,6 +1002,6 @@
 		    <input class="save-button"  type="submit" onclick="subAdditonalFields()" value="<liferay-ui:message key="UPDATE" />">
 		<% }%>
 		<input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
-		<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="renderURLfun();">
+		<input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="redirectToPage();">
       </div>
    </form>

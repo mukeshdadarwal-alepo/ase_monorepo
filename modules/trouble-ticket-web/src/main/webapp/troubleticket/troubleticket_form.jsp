@@ -250,18 +250,18 @@ function showdata() {
 	$('.tooltipTT').append("<span class='tooltiptextTT'>" + deptInfoTooltip + "</span>");
 }
 
-function renderURLfun() {
+function redirectToPage() {
     var url = "";
     if ("<%=from360%>" == "true") {
         var userindex360 = $('[name=<portlet:namespace/>subscriberIndex]').val();
         var userId360 = $('[name=<portlet:namespace/>customerName]').val();
         if (userindex360 != null && userId360 != null) {
-            <% String pName = "customerview_WAR_subscribermanagement5231";
-            long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement5231");
+            <% String pName = "customerview_WAR_subscribermanagement";
+            long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
 
             PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
             pUsersURL.setWindowState(WindowState.NORMAL);
-            pUsersURL.setParameter("struts_action", "/ase/customerview_action");
+            pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
             pUsersURL.setParameter("CMD", "view");
             String currentTime = String.valueOf(System.currentTimeMillis()); %>
             url = '<%=pUsersURL%>' +
@@ -275,11 +275,11 @@ function renderURLfun() {
         var affiliateIndex = $('[name=<portlet:namespace/>affiliateIndex]').val();
         var affiliateName = $('[name=<portlet:namespace/>affiliateName]').val();
         if (userindex360 != null && userId360 != null) {
-            <% String apName = "affiliates_WAR_resellermanagement5231";
-            long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement5231");
+            <% String apName = "affiliates_WAR_resellermanagement";
+            long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
             PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
             afPUsersURL.setWindowState(WindowState.NORMAL);
-            afPUsersURL.setParameter("struts_action", "/ase/affiliates_view");
+            afPUsersURL.setParameter("mvcPath", "/ase/affiliates_view");
             afPUsersURL.setParameter("CMD", "form");
 
             %>
@@ -294,7 +294,7 @@ function renderURLfun() {
 
 function onSuccessExecute(data) {
     if (data.statusText && data.statusText === "Attachment uploaded successfully") {} else {
-        renderURLfun();
+        redirectToPage();
     }
 }
 
@@ -665,7 +665,7 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
             <input class="save-button" type="submit" onclick="subAdditonalFields()" value="<liferay-ui:message key="SAVE" />">
             <% }%>
             <input class="reset-button" type="reset" value="<liferay-ui:message key="RESET" />">
-            <input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="renderURLfun();">
+            <input class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="redirectToPage();">
       </div>
    </form>
 </div>

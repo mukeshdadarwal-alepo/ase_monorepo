@@ -86,7 +86,6 @@
 				});
 				if(applicableFor.toLowerCase() == 'affiliate,customer' || applicableFor.toLowerCase() == 'customer,affiliate' ){
         					$('#ttApplicableFor').show();
-        					$(".ApplicableForClass").attr('required',true);
 				}
 				else if(applicableFor.toLowerCase() == 'affiliate' || applicableFor.toLowerCase() == 'customer'){
        					$('#ttApplicableFor').hide();
@@ -209,7 +208,7 @@
                <label><liferay-ui:message key="ApplicableFor"/><%=getRequiredFont("TTAPPLICABLEFOR")%><font color="red">*</font></label>
             </div>
             <div class="row">
-               <select name="<portlet:namespace/>ttApplicableFor" id="ttApplicableFor1" multiple="multiple" class="ApplicableForClass">
+               <select name="<portlet:namespace/>ttApplicableFor" id="ttApplicableFor1" multiple="multiple" class="ApplicableForClass required">
 				<%for(Integer role : applicableForRoleMap.keySet()){	
                 	String selected = "";
 					%>
