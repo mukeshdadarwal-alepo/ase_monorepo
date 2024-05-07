@@ -59,7 +59,7 @@
 					 $('#Glcode').val(charge[index][1]);
 					 $('#charge').val(charge[index][0]);
 					document.getElementById("tax").innerHTML = '<%=currencySymbol%>&nbsp;'+totalTax.toFixed(2);
-					document.getElementById("amount").innerHTML ='%=currencySymbol%>&nbsp;'+ (Number(charge[index][0])+Number(totalTax)).toFixed(2);
+					document.getElementById("amount").innerHTML ='<%=currencySymbol%>&nbsp;'+ (Number(charge[index][0])+Number(totalTax)).toFixed(2);
 		}
 	
 		function CalculateTax(){
