@@ -205,7 +205,7 @@ $("#reset-button").click(function(){
 				            </label>
 				        </alepo-core:div>
 				        <alepo-core:div class="row">
-				            <alepo-core:input id="minReferralRevenue" type="text" name="minReferralRevenue" class="digits" /><%=currencySymbol%>
+				            <alepo-core:input id="minReferralRevenue" type="text" name="minReferralRevenue" class="digits" /><b class="pt-2"><%=currencySymbol%></b>
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
@@ -225,7 +225,7 @@ $("#reset-button").click(function(){
 				            </label>
 				        </alepo-core:div>
 				        <alepo-core:div class="row">
-				            <alepo-core:input type="text" id="percentDiscount" name="percentDiscount" min="0" max="100" class="number" /><b>(%)</b>
+				            <alepo-core:input type="text" id="percentDiscount" name="percentDiscount" min="0" max="100" class="number" /><b class="pt-2">(%)</b>
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
@@ -236,7 +236,7 @@ $("#reset-button").click(function(){
 				                </label>
 				            </alepo-core:div>
 				            <alepo-core:div class="row">
-				                <alepo-core:input id="dollarFixedDiscount" type="text" name="fixedDiscount" class="number" /><%=currencySymbol%>
+				                <alepo-core:input id="dollarFixedDiscount" type="text" name="fixedDiscount" class="number" /><b class="pt-2"><%=currencySymbol%></b>
 				            </alepo-core:div>
 				    </alepo-core:div>
 				    
@@ -284,7 +284,7 @@ $("#reset-button").click(function(){
 		                        </label>
 		                    </alepo-core:div>
 		                    <alepo-core:div class="row">
-		                        <alepo-core:input id="cap" name="cap" class="number" type="text" min="0" oninput="validate(this)" /><%=currencySymbol%>
+		                        <alepo-core:input id="cap" name="cap" class="number" type="text" min="0" oninput="validate(this)" /><b class="pt-2"><%=currencySymbol%></b>
 		                    </alepo-core:div>
 		             </alepo-core:div>
 

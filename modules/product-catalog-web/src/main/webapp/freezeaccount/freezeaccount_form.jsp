@@ -203,7 +203,7 @@
 									<alepo-core:input name="freezeFeePerBillingCycle" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" size="39"/>
 								</c:otherwise>
 							</c:choose>
-							<alepo-core:span><b>&nbsp;${currencySymbol}</b></alepo-core:span>
+							<alepo-core:span class="pt-2">&nbsp;${currencySymbol}</alepo-core:span>
 						</alepo-core:div>
 					</alepo-core:div>
 					
@@ -222,7 +222,7 @@
 											<alepo-core:input name="fixedFreezeFee" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" size="39"/>
 										</c:otherwise>
 									</c:choose>
-									<alepo-core:span><b>&nbsp;${currencySymbol}</b></alepo-core:span>
+									<alepo-core:span  class="pt-2">&nbsp;${currencySymbol}</alepo-core:span>
 								</alepo-core:div>
 					</alepo-core:div>
 					

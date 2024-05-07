@@ -81,7 +81,7 @@
 		                        </label>
 		                    </alepo-core:div>
 		                    <alepo-core:div class="row">
-		                        <alepo-core:input id="charge" type="text" class="number required" name="charge" value="${oneTimeCharge.charge}" /><%=currencySymbol%>
+		                        <alepo-core:input id="charge" type="text" class="number required" name="charge" value="${oneTimeCharge.charge}" /><b class="pt-2"><%=currencySymbol%></b>
 		                    </alepo-core:div>
 		                </alepo-core:div>
 		                
