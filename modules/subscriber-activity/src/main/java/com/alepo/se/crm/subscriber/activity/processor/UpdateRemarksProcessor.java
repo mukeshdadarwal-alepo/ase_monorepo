@@ -1,5 +1,6 @@
 package com.alepo.se.crm.subscriber.activity.processor;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.inventory.model.AirtimeReversals;
 import com.alepo.se.crm.inventory.model.DispatchOrder;
 import com.alepo.se.crm.inventory.service.AirtimeReversalsLocalServiceUtil;
@@ -14,40 +15,54 @@ import com.alepo.se.crm.subscriber.service.SubscriberLocalServiceUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
 import org.apache.commons.lang.StringUtils;
+import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class UpdateRemarksProcessor updates the remarks section
+ * Processor class for updating remarks associated with airtime reversals or dispatch
+ * orders.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class UpdateRemarksProcessor extends RequestProcessorAbstract
 {
 
-    public UpdateRemarksProcessor() throws Exception
+    /**
+     * Default constructor for UpdateRemarksProcessor.
+     * 
+     * @throws Alepo Custom Exception if there is an error in the construction process
+     */
+    public UpdateRemarksProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
 
 
+    /**
+     * Processes the given request and updates remarks accordingly.
+     *
+     * @param ctx DelegateContext containing request data
+     * @return DelegateResponse indicating success or failure
+     */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
-        if (ctx.containsKey("AIRTIMEREVERSALINDEX"))
-        {
-            return updateAirtimeReversalRemarks(ctx);
-        }
-        else
-        {
-            return updateDispatchOrdeRemarks(ctx);
-        }
+        return ctx.containsKey("AIRTIMEREVERSALINDEX") ? updateAirtimeReversalRemarks(ctx) : updateDispatchOrdeRemarks(ctx);
     }
 
 
+    /**
+     * Updates the remark for a specific AirtimeReversal entry based on request context.
+     *
+     * @param ctx DelegateContext containing request data for the airtime reversal
+     * @return DelegateResponse indicating success or failure of the operation
+     */
     private DelegateResponse updateAirtimeReversalRemarks(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
@@ -57,23 +72,14 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
         try
         {
             DispatchOrder dispatchOrder = DispatchOrderLocalServiceUtil.getDispatchOrder(Long.valueOf(dispatchOrderIndex));
-            AirtimeReversals airtimereversals = AirtimeReversalsLocalServiceUtil.getAirtimeReversals(Long.valueOf(reversalIndex));
+            AirtimeReversals airtimeReversals = AirtimeReversalsLocalServiceUtil.getAirtimeReversals(Long.valueOf(reversalIndex));
             Affiliates affiliates = AffiliatesLocalServiceUtil.getAffiliates(dispatchOrder.getAffiliateIndex());
-            Subscriber customerid = SubscriberLocalServiceUtil.getSubscriber(airtimereversals.getDebitedFrom());
-            SubscriberDetail customer = SubscriberDetailLocalServiceUtil.getSubscriberDetail(airtimereversals.getDebitedFrom());
-            String customername = customer.getFirstName();
-            if (!StringUtils.isBlank(customer.getMiddleName()))
-            {
-                customername += " " + customer.getMiddleName();
-            }
-            if (!StringUtils.isBlank(customer.getLastName()))
-            {
-                customername += " " + customer.getLastName();
-            }
-            airtimereversals.setRemark(
+            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(airtimeReversals.getDebitedFrom());
+            String userName = getCustomerFullName(airtimeReversals.getDebitedFrom());
+            airtimeReversals.setRemark(
                     "Inventory for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + " credited back to " + affiliates.getUserIndex()
-                            + " (" + affiliates.getAffiliateName() + ") from " + customerid.getSubscriberId() + " (" + customername + ").");
-            logger_.info("Remark set for Airtime Reversal Index " + airtimereversals.getAirtimeReversalIndex() + ": " + airtimereversals.getRemark());
+                            + " (" + affiliates.getAffiliateName() + ") from " + subscriber.getSubscriberId() + " (" + userName + ").");
+            logger_.info("Remark set for Airtime Reversal Index " + airtimeReversals.getAirtimeReversalIndex() + ": " + airtimeReversals.getRemark());
         }
         catch (SystemException | PortalException e)
         {
@@ -83,38 +89,34 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Updates the remark for a specific DispatchOrder entry based on request context.
+     *
+     * @param ctx DelegateContext containing request data for the dispatch order
+     * @return DelegateResponse indicating success or failure of the operation
+     */
     private DelegateResponse updateDispatchOrdeRemarks(DelegateContext ctx)
     {
         DelegateResponse delegateResponse = DelegateResponse.createResponse();
         delegateResponse.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
-        String userIndex = ctx.getValue("subscriberIndex").toString();
+        Long userIndex = Long.valueOf(ctx.getValue("subscriberIndex").toString());
         String dispatchOrderIndex = ctx.getValue("dispatchOrderIndex").toString();
         try
         {
             DispatchOrder dispatchOrder = DispatchOrderLocalServiceUtil.getDispatchOrder(Long.valueOf(dispatchOrderIndex));
             Affiliates affiliates = AffiliatesLocalServiceUtil.getAffiliates(dispatchOrder.getAffiliateIndex());
-            Long uIndex = Long.valueOf(userIndex);
-            if (uIndex == 0 || uIndex == null)
+            if (userIndex == 0 || userIndex == null)
             {
                 dispatchOrder.setRemark("Inventory for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + " transferred to "
                         + ctx.getStringValue("customerName") + " from " + affiliates.getUserIndex() + " (" + affiliates.getAffiliateName() + ").");
             }
             else
             {
-                Subscriber userid = SubscriberLocalServiceUtil.getSubscriber(Long.valueOf(userIndex));
-                SubscriberDetail user = SubscriberDetailLocalServiceUtil.getSubscriberDetail(Long.valueOf(userIndex));
-                String username = user.getFirstName();
-                if (!(StringUtils.isBlank(user.getMiddleName())))
-                {
-                    username += " " + user.getMiddleName();
-                }
-                if (!(StringUtils.isBlank(user.getLastName())))
-                {
-                    username += " " + user.getLastName();
-                }
+                Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(userIndex);
+                String userName = getCustomerFullName(userIndex);
                 dispatchOrder.setRemark(
-                        "Inventory for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + " credited to " + userid.getSubscriberId()
-                                + " (" + username + ") from " + affiliates.getUserIndex() + " (" + affiliates.getAffiliateName() + ").");
+                        "Inventory for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + " credited to " + subscriber.getSubscriberId()
+                                + " (" + userName + ") from " + affiliates.getUserIndex() + " (" + affiliates.getAffiliateName() + ").");
             }
             logger_.info("Remark set for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + ": " + dispatchOrder.getRemark());
         }
@@ -123,5 +125,20 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
             delegateResponse.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAILED_TO_UPDATE_DISPATCH_ORDER_REMARK, dispatchOrderIndex);
         }
         return delegateResponse;
+    }
+
+
+    /**
+     * Constructs the full name of a subscriber from their details.
+     *
+     * @param subscriberIndex The ID of the subscriber
+     * @return A string representing the full name of the subscriber
+     * @throws PortalException when retrieving subscriber details fails
+     */
+    private String getCustomerFullName(Long subscriberIndex) throws PortalException
+    {
+        SubscriberDetail userDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriberIndex);
+        return Stream.of(userDetail.getFirstName(), userDetail.getMiddleName(), userDetail.getLastName()).filter(StringUtils::isNotBlank)
+                .collect(Collectors.joining(" "));
     }
 }
