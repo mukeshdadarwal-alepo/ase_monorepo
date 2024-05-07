@@ -310,8 +310,8 @@ function fetchApplicableFor(categoryIndex){
         		</tr>
         		<tr>
             		<td><input type="text" id="label" name="label" class="noRepeatValue" value=""></td>
-            		<td><select id="Type" name="type"><option value="text">Text</option><option value="number">Numeric</option></select></td>
-					<td><input type="checkbox" name="isMandaory" id="isMandaory" /></td>
+            		<td><select id="Type" name="type"><option value="text">Text</option><option value="number">Numeric</option><option value="dropDown">DropDown</option></select></td>
+					<td><input type="checkbox" name="isMandatory" id="isMandatory" /></td>
 					<td><i class="fa-solid fa-circle-plus" id="addmorePOIbutton" onclick="insRow()"></i></td>
 					<td><i class="fa-solid fa-circle-minus" id="delPOIbutton" name="removeFeesOptionRow" onclick="deleteRow(this)"></i></td>
        		    </tr>			  
