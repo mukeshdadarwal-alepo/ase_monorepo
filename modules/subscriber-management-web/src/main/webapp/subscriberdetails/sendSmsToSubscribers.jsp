@@ -171,7 +171,7 @@ function populateSearch(){
 }
 
 </script>
-<alepo-core:div class="card">
+<alepo-core:div>
 	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="SMS"/></h4>
 	<form id="sms_fm<%=formAppend%>" enctype="multipart/form-data"
 		name="sms_fm<%=formAppend%>"
@@ -229,12 +229,12 @@ function populateSearch(){
 			    else
 			    {
 			%>
-			<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="col-md-12 pb-0 pt-1">
 				<alepo-core:div class="row px-4"><label><liferay-ui:message
 						key="CUSTOMER_DETAILS_SMS_TO_USER" /> <font color="red">*</font></label></alepo-core:div>
 			</alepo-core:div>
 			<alepo-core:div class="col-md-12 pb-2">
-	
+
 				<alepo-core:div class="row px-4"><textarea readOnly="readOnly"
 						rows="2" cols="100"><%=selectUserIds%></textarea> <input
 					type="hidden" value="individualsms"
@@ -243,7 +243,7 @@ function populateSearch(){
 			<%
 			    }
 			%>
-			<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="col-md-12 pb-0 pt-1">
 				<alepo-core:div class="row px-4"><label><liferay-ui:message
 						key="CUSTOMER_DETAILS_SMS_BODY" /> <font color="red">*</font></label></alepo-core:div>
 			</alepo-core:div>
