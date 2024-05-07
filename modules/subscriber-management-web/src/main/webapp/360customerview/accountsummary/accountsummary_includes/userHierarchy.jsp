@@ -131,7 +131,7 @@
 	<div class="zTreeDemoBackground left">
 	<ul id="treeDemo" class="ztree popup-pane"></ul>
 	</div>
-	<div class="alepo-card-footer p-3 mx-2 pt-7">
+	<div class="alepo-card-footer p-3 mx-2">
 			<input type="button" class="cancel-button float-right" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
 	</div>
 
