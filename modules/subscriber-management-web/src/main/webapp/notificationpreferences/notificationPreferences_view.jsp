@@ -31,12 +31,11 @@
 						 updatePreferencesURL = '<%=updatePreferencesURL%>';
 						 subscriberIndex = '<%=subscriberIndex%>';		 		 
 						 var parentEle = $("#oTableUserNotificationPreferences_<%=eventType%>-table .results-header input[name=check]").parent();
-						 var checkALLHTML = parentEle.html();
-						 var checkALLSlider = '<label class="switch mb-3">'
-						 checkALLSlider += checkALLHTML;
+						 var checkALLSlider = '<label class="switch mb-3">';
+						 checkALLSlider += '<input type="checkbox" name="check" onclick="toggleAll(this,\'<%=eventType%>\');">';
 						 checkALLSlider += '<div class="slider round"></div></label>';
 						 parentEle.html(checkALLSlider);         
-				         validateSelectAll('<%=eventType%>');		 
+				         validateSelectAll('<%=eventType%>');
 					});	
 					function validateSelectAll(eventType)
 					{
@@ -117,6 +116,14 @@
 				        var isNotificationEnabled = isChecked ? 'true' : 'false';
 				        checkbox.setAttribute('isNotificationEnabled', isNotificationEnabled);
 				    }
+					function toggleAll(obj,elementName) {
+					    var isChecked = $('input[name=check]').prop('checked');
+						$('input[type=checkbox][name="' + elementName + '_deleteItem"]').prop('checked', isChecked).each(function() {
+							console.log('Name attribute value:', $(this).attr('name'));
+							toggleNotification(this);
+						});
+					}
+					
 				</script>
 				
 				    <alepo-datatable:datatable tableIdentifier="<%=tableIdentifier%>"
