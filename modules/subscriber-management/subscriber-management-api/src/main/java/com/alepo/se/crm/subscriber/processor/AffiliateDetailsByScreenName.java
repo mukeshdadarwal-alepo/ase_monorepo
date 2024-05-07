@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
+import com.liferay.portal.kernel.workflow.WorkflowConstants;
 
 import java.util.List;
 
@@ -74,21 +75,15 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
     {
         DelegateResponse response = DelegateResponse.createResponse();
         response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_SUCCESS);
-        if (!ctx.containsKey("screenName"))
-        {
-            logger.info("Parameter " + SCREEN_NAME + " is missing");
-            response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, SCREEN_NAME);
-            return response;
-        }
-        String inputScreenName = ctx.getStringValue("screenName");
-        String query = SqlQueriesUtil.getInstance().getQuery(SCREENNAME_QUERY_ID).replace("userid", "userid, active_").replace("WHERE_CLAUSE",
-                "screenName='" + inputScreenName + "'");
+        String inputScreenName = ctx.getStringValue(SCREEN_NAME);
+        String query = SqlQueriesUtil.getInstance().getQuery(SCREENNAME_QUERY_ID).replace("userid", "userid, status").replace("WHERE_CLAUSE",
+                SCREEN_NAME + "='" + inputScreenName + "'");
         logger.debug("Executing query : " + query);
         List<Object> userObject = CustomQueryLocalServiceUtil.queryResultSet(query, 10);
         // Checking whether the system user exists with the provided screen name
-        if (userObject.isEmpty() && userObject.size() == 0)
+        if (userObject.isEmpty())
         {
-            logger.info("No system user exist with screen name " + inputScreenName);
+            logger.info("No system user exists with screen name " + inputScreenName);
             response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_SYSTEM_USER_NOT_EXIST, inputScreenName);
             return response;
         }
@@ -104,7 +99,7 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
                 response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_AFFILIATE_NOT_ACTIVE, affiliate.getAffiliateName());
                 return response;
             }
-            return prepareResponse(inputScreenName, affiliate, idAndStatus);
+            return prepareResponse(response, inputScreenName, affiliate, idAndStatus);
         }
         catch (SystemException | PortalException e)
         {
@@ -123,11 +118,12 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
      * @return Response object populated with affiliate details.
      * @throws PortalException if there is a failure fetching subscriber details
      */
-    private DelegateResponse prepareResponse(String screenName, Affiliates affiliate, Object[] idAndStatus) throws PortalException
+    private DelegateResponse prepareResponse(DelegateResponse delegateResponse, String screenName, Affiliates affiliate, Object[] idAndStatus)
+            throws PortalException
     {
-        DelegateResponse response = DelegateResponse.createResponse();
+        DelegateResponse response = delegateResponse;
         // Checking whether the system user is active or inactive
-        if ("0".equals(String.valueOf(idAndStatus[1])))
+        if (WorkflowConstants.STATUS_INACTIVE == Integer.parseInt(String.valueOf(idAndStatus[1])))
         {
             logger.info("The system user with the screen name " + screenName + " is not in active state");
             response.setStatusKey(operation, SubscriberManagementErrorKeys.KEY_SYSTEM_USER_NOT_ACTIVE, screenName);
