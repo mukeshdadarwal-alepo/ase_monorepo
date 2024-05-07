@@ -24,7 +24,7 @@ if(jQuery) (function($){
 			searchConditionAttr = $(this).attr("searchCondition");
 		}
 		$(this).removeAttr("disabled");
-        var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('name')+'_display" value="" style="cursor: default;" />';
+		    var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('name')+'_display" value="" style="cursor: default;" />';
         html += '<div class="multiSelectOptions" style="position: absolute; z-index: 900; display: none;">';
         html += '<div style="background:#ffffff;padding:2px;margin-bottom: 1px;"><input type="text" class="searchcontainer" style="height:34px;width: 100% !important;" /> </div>';
         if( o.selectAll ) html += '<label class="selectAll"><input type="checkbox" class="selectAll" />' + o.selectAllText + '</label>';
@@ -53,8 +53,12 @@ if(jQuery) (function($){
           html += '<a href="#">' + o.showConfirmation + '</a>';
           html += '</div>';
         }	
-	
-		var tooltipOpt = $('<input id="'+$(select).attr("name")+'" class="multiselect_hidden_required '+className.replace("search","")+'" '+disabled+'  type="hidden" name="'+$(select).attr("name")+'_hidden" value="'+selectedValues+'" />');			
+    var requiredMultiple = "";
+    if (className && className.includes('required'))
+    {
+      requiredMultiple = "validate-multiselect";
+    }
+		var tooltipOpt = $('<input id="'+$(select).attr("name")+'" class="multiselect_hidden_required '+className.replace("search","")+' '+requiredMultiple+'" '+disabled+'  type="hidden" name="'+$(select).attr("name")+'_hidden" value="'+selectedValues+'" />');
 		$(select).after(tooltipOpt);
 		
 		
