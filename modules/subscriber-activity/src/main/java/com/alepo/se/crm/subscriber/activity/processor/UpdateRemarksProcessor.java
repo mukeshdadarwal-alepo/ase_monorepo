@@ -80,6 +80,7 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
                     "Inventory for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + " credited back to " + affiliates.getUserIndex()
                             + " (" + affiliates.getAffiliateName() + ") from " + subscriber.getSubscriberId() + " (" + userName + ").");
             logger_.info("Remark set for Airtime Reversal Index " + airtimeReversals.getAirtimeReversalIndex() + ": " + airtimeReversals.getRemark());
+            AirtimeReversalsLocalServiceUtil.updateAirtimeReversals(airtimeReversals);
         }
         catch (SystemException | PortalException e)
         {
@@ -119,6 +120,7 @@ public class UpdateRemarksProcessor extends RequestProcessorAbstract
                                 + " (" + userName + ") from " + affiliates.getUserIndex() + " (" + affiliates.getAffiliateName() + ").");
             }
             logger_.info("Remark set for Dispatch Order Index " + dispatchOrder.getDispatchOrderIndex() + ": " + dispatchOrder.getRemark());
+            DispatchOrderLocalServiceUtil.updateDispatchOrder(dispatchOrder);
         }
         catch (SystemException | PortalException e)
         {
