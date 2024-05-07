@@ -44,23 +44,35 @@
 	</#if>
 	$(document).ready(function(){
 	  	$('[data-toggle="popover"]').popover();
-		document.documentElement.style.setProperty('--alepo-color50', alepoColor50);
-		document.documentElement.style.setProperty('--alepo-color100', alepoColor100);
-		document.documentElement.style.setProperty('--alepo-color200', alepoColor200);
-		document.documentElement.style.setProperty('--alepo-color300', alepoColor300);
-		document.documentElement.style.setProperty('--alepo-color400', alepoColor400);
-		document.documentElement.style.setProperty('--alepo-color500', alepoColor500);
-		document.documentElement.style.setProperty('--alepo-color600', alepoColor600);
-		document.documentElement.style.setProperty('--alepo-color700', alepoColor700);
-		document.documentElement.style.setProperty('--alepo-color800', alepoColor800);
-		document.documentElement.style.setProperty('--alepo-color900', alepoColor900);
-		document.documentElement.style.setProperty('--alepo-color950', alepoColor950);
-		document.documentElement.style.setProperty('--alepo-color-black', alepoColorBlack);
-		document.documentElement.style.setProperty('--alepo-color-white',alepoColorWhite);
-		$("#toggle-color").click(function() {
-			var useElement = this.querySelector("use");
-			if (useElement.getAttribute("href") === "/o/wintersky-theme/images/clay/icons.svg#sun") {
-				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#moon"); // Change #moon to the appropriate icon name
+		var isDarkTheme = localStorage.getItem('darkTheme');
+		var useElement = $("#toggle-color").find("use");
+		if (isDarkTheme === 'true') {
+			useElement.attr("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
+			applyColor('moon'); // Apply dark theme
+		}else{
+			useElement.attr("href", "/o/wintersky-theme/images/clay/icons.svg#moon");
+			applyColor('sun');
+		}
+	function applyColor(colorTheme){
+			if(colorTheme==='moon')
+			{
+				document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
+				document.documentElement.style.setProperty('--alepo-color900', alepoColor100);
+				document.documentElement.style.setProperty('--alepo-color800', alepoColor200);
+				document.documentElement.style.setProperty('--alepo-color700', alepoColor300);
+				document.documentElement.style.setProperty('--alepo-color600', alepoColor400);
+				document.documentElement.style.setProperty('--alepo-color500', alepoColor500);
+				document.documentElement.style.setProperty('--alepo-color400', alepoColor600);
+				document.documentElement.style.setProperty('--alepo-color300', alepoColor700);
+				document.documentElement.style.setProperty('--alepo-color200', alepoColor800);
+				document.documentElement.style.setProperty('--alepo-color100', alepoColor900);
+				document.documentElement.style.setProperty('--alepo-color50', alepoColor950);
+				document.documentElement.style.setProperty('--nav-text-color', '#fff');
+				document.documentElement.style.setProperty('--alepo-color-black',alepoColorWhite);
+				document.documentElement.style.setProperty('--alepo-color-white',alepoColorBlack);
+				document.documentElement.style.setProperty('--alepo-color0', alepoColorWhite);
+				document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
+			}else {
 				document.documentElement.style.setProperty('--alepo-color50', alepoColor50);
 				document.documentElement.style.setProperty('--alepo-color100', alepoColor100);
 				document.documentElement.style.setProperty('--alepo-color200', alepoColor200);
@@ -74,28 +86,22 @@
 				document.documentElement.style.setProperty('--alepo-color950', alepoColor950);
 				document.documentElement.style.setProperty('--alepo-color-black', alepoColorBlack);
 				document.documentElement.style.setProperty('--alepo-color-white',alepoColorWhite);
-				document.documentElement.style.setProperty('--alepo-color0', alepoColorWhite);
-				document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
-			} else {
-				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
-				document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
-				document.documentElement.style.setProperty('--alepo-color900', alepoColor100);
-				document.documentElement.style.setProperty('--alepo-color800', alepoColor200);
-				document.documentElement.style.setProperty('--alepo-color700', alepoColor300);
-				document.documentElement.style.setProperty('--alepo-color600', alepoColor400);
-				document.documentElement.style.setProperty('--alepo-color500', alepoColor500);
-				document.documentElement.style.setProperty('--alepo-color400', alepoColor600);
-				document.documentElement.style.setProperty('--alepo-color300', alepoColor700);
-				document.documentElement.style.setProperty('--alepo-color200', alepoColor800);
-				document.documentElement.style.setProperty('--alepo-color100', alepoColor900);
-				document.documentElement.style.setProperty('--alepo-color50', alepoColor950);
-				document.documentElement.style.setProperty('--nav-text-color', '#fff');
-
 				document.documentElement.style.setProperty('--alepo-background', alepoColor50);
-				document.documentElement.style.setProperty('--alepo-color-black',alepoColorWhite);
-				document.documentElement.style.setProperty('--alepo-color-white',alepoColorBlack);
 				document.documentElement.style.setProperty('--alepo-color0',alepoColorBlack);
 				document.documentElement.style.setProperty('--alepo-color1000',alepoColorWhite);
+			}
+		}
+		
+		$("#toggle-color").click(function() {
+			var useElement = this.querySelector("use");
+			if (useElement.getAttribute("href") === "/o/wintersky-theme/images/clay/icons.svg#sun") {
+				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#moon"); // Change #moon to the appropriate icon name
+				localStorage.setItem('darkTheme', 'false');
+				applyColor('sun');
+			} else {
+				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
+				localStorage.setItem('darkTheme', 'true');
+				applyColor('moon');	
 			}
 		});
 
