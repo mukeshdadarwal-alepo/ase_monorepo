@@ -174,7 +174,7 @@ function setAffiliateSearchFor(affiliateNames) {
 				 onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
 				 <portlet:param name="mvcPath" value="/autoapprove/affiliates_popup.jsp" />
 				 <portlet:param name="CMD" value="affiliates" />
-				 <portlet:param name="openfrom" value= "serachFilter" />
+				 <portlet:param name="openfrom" value= "searchFilter" />
 				</portlet:renderURL>', 700, 600, 'affiliatesPopup');">
 			</div>		
 		</div>	
