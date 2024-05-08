@@ -1463,7 +1463,6 @@ label {
 }
 
 .form-control {
-    height: 2.2rem !important;
     font-size: 0.75rem !important;
     font-weight: 400 !important;
     padding-bottom: 0.41rem !important;
@@ -1615,4 +1614,15 @@ label.color-white{
     color:var(--alepo-text-white) !important;
     background-color:var(--color-400) !important;
     border:#999 1px solid; 
+}
+#myTags
+{
+    overflow-y:auto;
+    max-height:2.7rem !important;
+    white-space: nowrap;
+    width:100%;
+}
+.dateimepicker-hour
+{
+ margin-left:33px;
 }
