@@ -245,7 +245,7 @@ function dobValidate()
                 }
             %>            
             <alepo-core:div class="row"><label for="dateOfBirth1"><alepo-core:message key="DATE_OF_BIRTH" dependson="dateOfBirth1"/></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="dateOfBirth">
+            <alepo-core:div class="row pb-2" dependson="dateOfBirth">
             	<input type="hidden" name="<portlet:namespace/>dateOfBirth" id="dateOfBirth_Field" readonly="readonly"   value="<%=displayDOB%>"/>
 				<alepo-core:input type="text" name="dateOfBirth" readonly="readonly"  id="dateOfBirth"  class="dateTime notFutureDate" value="<%=hiddenDOB%>"></alepo-core:input> 
             </alepo-core:div>

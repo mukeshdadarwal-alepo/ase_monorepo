@@ -125,7 +125,7 @@
 				</alepo-core:div>
 				<alepo-core:div class="row">
 					<label for="state"><alepo-core:message key="ADDSTATE" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<select id="<portlet:namespace/>state"  name="<portlet:namespace/>state"></select>
 				</alepo-core:div>
 			</alepo-core:div>
@@ -163,7 +163,7 @@
 				</alepo-core:div>
 				<alepo-core:div class="row">
 					<label for="shippingstate"><alepo-core:message key="ADDSTATE" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<select id="<portlet:namespace/>shippingstate"  name="<portlet:namespace/>shippingstate"></select>
 				</alepo-core:div>
 			</alepo-core:div>
