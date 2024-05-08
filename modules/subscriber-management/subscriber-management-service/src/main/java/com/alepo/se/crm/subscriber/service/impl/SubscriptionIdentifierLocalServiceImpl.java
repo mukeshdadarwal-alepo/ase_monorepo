@@ -44,6 +44,7 @@ import java.util.Iterator;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Map.Entry;
 
 import org.apache.commons.lang.StringUtils;
@@ -73,6 +74,14 @@ public class SubscriptionIdentifierLocalServiceImpl extends SubscriptionIdentifi
 {
 
     private static final Log logger = LogFactoryUtil.getLog(SubscriptionIdentifierLocalServiceImpl.class);
+
+
+    public SubscriptionIdentifier addSubscriptionIdentifier(SubscriptionIdentifier subscriptionIdentifier)
+    {
+        subscriptionIdentifier.setSubscriptionType(Optional.ofNullable(subscriptionIdentifier.getSubscriptionType())
+                .filter(identifier -> !identifier.isBlank()).orElse(StringPool.SPACE));
+        return subscriptionIdentifierPersistence.update(subscriptionIdentifier);
+    }
 
 
     public SubscriptionIdentifier manageSubscriptionIdentifierEntity(ServiceParameters serviceParameter, String identifierValue,
