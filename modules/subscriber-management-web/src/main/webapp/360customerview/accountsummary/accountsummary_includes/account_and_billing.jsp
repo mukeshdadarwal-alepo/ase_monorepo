@@ -820,7 +820,6 @@
 	    			${cusPojo.subscriber.startDateString}
 					 <alepo-core:span  dependson="startDate_edit" >
 						<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_STARTDATE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 430, 350);">
-
 							<i id="block2_startDate_change" class="fa-solid fa-pen-to-square float-right mr-6 mt-1"></i>
 						</a>
 					</alepo-core:span>	
