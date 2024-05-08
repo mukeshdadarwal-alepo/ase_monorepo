@@ -237,7 +237,7 @@
 			$("#autoAssignTo").append($("<option value='0' selected>none</option>"));
 			$("#userRoles").val("");
 		}else{
-			$("#autoAssignTo").attr('class', "required");
+			$("#autoAssignTo").addClass("required");
 		}
 	}
 </script>
@@ -253,6 +253,8 @@
       <h4 class="alepo-card-header generic-text-color"><alepo-core:message key="ETESCALATION_RULE"/></h4>
       <div class="alepo-card-body border-bottom card-border-color">
          <div class="row px-4">
+          <div class="col-12">
+           <div class="row">
             <alepo-core:div class="col-md-6 pb-2" dependson="assignedTo">
                <alepo-core:div class="row assignedTo pt-4">
                		<label class="mr-3"><alepo-core:message key="ASSIGNED_TO" dependson="assignedTo"/></label>
@@ -304,7 +306,11 @@
 					</c:choose>             		
                </alepo-core:div>
             </alepo-core:div>
-            <alepo-core:div class="col-md-6 pb-2" dependson="subCategoryIndex">
+          </div>
+         </div>
+          <div class="col-6">
+          <div class="row">
+            <alepo-core:div class="col-md-12 pb-2" dependson="subCategoryIndex">
                <alepo-core:div class="row">
 					<label><alepo-core:message key="ETESCALATION_SUBCATEGORY_NAME" dependson="subCategoryIndex"/></label>
                </alepo-core:div>
@@ -325,21 +331,7 @@
 					</c:choose>
                </alepo-core:div>
             </alepo-core:div>
-            <alepo-core:div class="col-md-6 pb-2">
-               <alepo-core:div class="row" dependson="ttSubcategoryPriority">
-					<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_PRIORITY" dependson="ttSubcategoryPriority"/></label>
-					<label for="ttSubcategoryPriority"></label>
-               </alepo-core:div>
-               <alepo-core:div class="row" dependson="ttSubcategorySeverity">
-					<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_SEVERITY" dependson="ttSubcategorySeverity"/></label>
-					<label for="ttSubcategorySeverity"></label>
-               </alepo-core:div>
-               <alepo-core:div class="row userGroup" dependson="userGroup">
-					<label><alepo-core:message key="ETESCALATION_USERGROUP" dependson="userGroup"/></label>
-					<label for="userGroup"></label>
-               </alepo-core:div>
-            </alepo-core:div>
-            <alepo-core:div class="col-md-6 pb-2" dependson="escalationTime">
+            <alepo-core:div class="col-md-12 pb-2" dependson="escalationTime">
                <alepo-core:div class="row">
 					<label><alepo-core:message key="ETESCALATION_ESCALATIONTIME" dependson="escalationTime"/></label>
                </alepo-core:div>
@@ -354,34 +346,59 @@
 					</c:choose>
                </alepo-core:div>
             </alepo-core:div>
-			<alepo-core:div class="col-md-6 pb-2 autoAssignTo" dependson="autoAssignTo">
+			<alepo-core:div class="col-md-12 pb-2 autoAssignTo" dependson="autoAssignTo">
                <alepo-core:div class="row">
 					<label><alepo-core:message key="ETESCALATION_AUTOASSIGNTO" dependson="autoAssignTo"/><font color="red">*</font></label>	
                </alepo-core:div>
                <alepo-core:div class="row">
 					<c:choose>
 						<c:when test="${recordId!=0}">
-							<select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo" 
-							onmouseover="Liferay.Portal.ToolTip.show(event,this,'<font size=1><liferay-ui:message key="TROUBLETICK_AUTOASSIGNTO"/></font>')">
-							</select>
+							<select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo"></select>
 						</c:when>
 						<c:otherwise>
-							<alepo-core:select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo">
-							</alepo-core:select>
+							<alepo-core:select name="autoAssignTo" id="autoAssignTo" onchange="setUserRoles()" class="autoAssignTo"></alepo-core:select>
 						</c:otherwise>
 					</c:choose>
                </alepo-core:div>
             </alepo-core:div>
-			<alepo-core:div class="col-md-6 pb-2 autoAssignTo" dependson="autoAssignTo">
-               <alepo-core:div class="row">
-					<label><alepo-core:message key="ETESCALATION_USER_ROLE" dependson="autoAssignTo"/></label>
-					<label for="userRoles"></label>
-               </alepo-core:div>
-            </alepo-core:div>
-			
-			
          </div>
+        </div>
+        <div class="col-6">
+        	<alepo-core:div class="row pb-4 pt-4" dependson="ttSubcategoryPriority">
+        		<div class="col-2 pl-0">
+					<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_PRIORITY" dependson="ttSubcategoryPriority"/></label>
+				</div>
+				<div class="col-6">
+					<label for="ttSubcategoryPriority"></label>
+				</div>
+            </alepo-core:div>
+            <alepo-core:div class="row pb-4" dependson="ttSubcategorySeverity">
+            	<div class="col-2 pl-0">
+					<label><alepo-core:message key="TROUBLETICKETSUBCATEGORY_SEVERITY" dependson="ttSubcategorySeverity"/></label>
+				</div>
+				<div class="col-6">
+					<label for="ttSubcategorySeverity"></label>
+				</div>
+            </alepo-core:div>
+            <alepo-core:div class="row userGroup pb-4" dependson="userGroup">
+            	<div class="col-2 pl-0">
+					<label><alepo-core:message key="ETESCALATION_USERGROUP" dependson="userGroup"/></label>
+				</div>
+				<div class="col-6">
+					<label for="userGroup"></label>
+				</div>
+            </alepo-core:div>
+            <alepo-core:div class="row pb-4">
+            	<div class="col-2 pl-0">
+					<label><alepo-core:message key="ETESCALATION_USER_ROLE" dependson="autoAssignTo"/></label>
+				</div>
+				<div class="col-6">
+					<label for="userRoles"></label>
+				</div>
+            </alepo-core:div>
+        </div>
       </div>
+     </div>
       <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
       	<c:choose>
         	<c:when test="${recordId==0}">
