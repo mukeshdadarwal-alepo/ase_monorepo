@@ -216,6 +216,7 @@
 		languageKeyPrefix="AIRTIMEREVERSAL"
 		pushVariables="<%=pushVariables%>"
 		entityClass="" 
+		processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 		hidddenColumnsIndex="5,6,7,10" 
 		deleteVisible="false" 
 		addVisible="false" 
