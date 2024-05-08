@@ -52,10 +52,11 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
 
 
     /**
-     * Primary method that processes the incoming request using DelegateContext.
+     * Overrides processRequest method of RequestProcessorAbstract to handle the incoming
+     * request.
      *
-     * @param ctx The context containing request data
-     * @return A response indicating success or failure of the process
+     * @param ctx The context providing access to request-specific data.
+     * @return A DelegateResponse instance representing the result of the processing.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -110,13 +111,16 @@ public class AffiliateDetailsByScreenName extends RequestProcessorAbstract
 
 
     /**
-     * Prepares the response object with details of the affiliate.
+     * Prepares the affiliate details in the DelegateResponse object.
      *
-     * @param screenName The screen name of the affiliate's related system user
-     * @param affiliate The affiliate entity with details to be returned
-     * @param idAndStatus Array containing system user's ID and status
-     * @return Response object populated with affiliate details.
-     * @throws PortalException if there is a failure fetching subscriber details
+     * @param delegateResponse The response instance being populated with affiliate
+     *            information.
+     * @param screenName The screen name of the associated system user.
+     * @param affiliate The affiliate entity to extract details from.
+     * @param idAndStatus An array containing the system user's ID and status.
+     * @return The updated DelegateResponse with added affiliate details.
+     * @throws PortalException If there is an issue retrieving subscriber information from
+     *             the service layer.
      */
     private DelegateResponse prepareResponse(DelegateResponse delegateResponse, String screenName, Affiliates affiliate, Object[] idAndStatus)
             throws PortalException
