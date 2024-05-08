@@ -128,7 +128,7 @@
 	
 	<searchFieldHTML columnName="table.T.ASSIGNEDAFFILIATEINDEX">
 	<alepo-core:div dependson="assignedTo" id="assignee">
-		<select class="" name="table.T.ASSIGNEDAFFILIATEINDEX" id="assignedTo" searchCondition="assignedaffiliateindex">
+		<select name="table.T.ASSIGNEDAFFILIATEINDEX" id="assignedTo" searchCondition="assignedaffiliateindex">
 			<% if(affiliateName != null && !StringUtils.isEmpty(affiliateName)) { %>
 				<option value="" selected="selected"><%=affiliateName%></option>
 			<%}else{%>
