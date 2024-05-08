@@ -270,7 +270,7 @@
 		table.Payments.paymentReceiver,
 		[d]table.Payments.createDate,
 		table.Payments.remark,
-		table.Payments.exported1@Exported,
+		table.Payments.exported1,
 		table.Payments.prepayCardId,
 		table.Payments.paymentCurrency,
 		table.Payments.paymentCurrencyRate,
