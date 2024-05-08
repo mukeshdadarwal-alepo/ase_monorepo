@@ -25,11 +25,11 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
+@Component(service = RequestProcessorAbstract.class)
 /**
  * Processor class for updating remarks associated with airtime reversals or dispatch
  * orders.
  */
-@Component(service = RequestProcessorAbstract.class)
 public class UpdateRemarksProcessor extends RequestProcessorAbstract
 {
 
