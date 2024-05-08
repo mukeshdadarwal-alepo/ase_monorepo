@@ -2308,6 +2308,7 @@ JavaProcessor@|@com.alepo.se.administrator.processor.list.SqlTableConfigProcesso
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.GetPromotionalCodeDetailsProcessor@|@
 
 [getAffiliateDetailsByScreenName]
+JavaProcessor@|@com.alepo.se.workflow.processor.base.MandatoryCheckProcessor@|@screenName
 JavaProcessor@|@com.alepo.se.crm.subscriber.processor.AffiliateDetailsByScreenName@|@
 
 [sendNotificationBeforeAutoTopup]
