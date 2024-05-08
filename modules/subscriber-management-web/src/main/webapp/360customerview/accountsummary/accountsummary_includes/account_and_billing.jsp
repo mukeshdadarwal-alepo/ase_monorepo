@@ -84,7 +84,6 @@
     request.setAttribute("subscriberMainWalletBalance", subscriberMainWalletBalance);
     request.setAttribute("mainWalletBalanceBasedOnPreferredCurrency", subscriberMainWalletBalance*exhangeRate);
     request.setAttribute("outstandingBalanceBasedOnPreferredCurrency", subscriberObj.getUserPaymentBalance()*exhangeRate);
-    request.setAttribute("unallocatedBalanceBasedOnPreferredCurrency", advancePayment*exhangeRate);
     request.setAttribute("maxdebitBalanceBasedOnPreferredCurrency", subscriberObj.getMaxDebt()*exhangeRate);
     String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
     String subscriberAccountStatus = "";
@@ -581,7 +580,7 @@
 							<c:when test="${_currentState ne 'FINALIZED'}">
 							<alepo-core:span  dependson="userAccountType" >
 								<a href="javascript: void(0);"  class="editAccountType" onClick="modalPopup('<liferay-ui:message key="UPDATE_USER_ACCOUNT_TYPE" />',
-								'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '710', '290');">
+								'${openPageUrl}&CMD=accountTypeEdit&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountTypeEdit.jsp', '710', '400');">
 									<i class="fa-solid fa-pen-to-square float-right mr-6 mt-1" id="block1_edit_accounttype"></i>
 								</a>
 								
@@ -750,7 +749,7 @@
 							</c:otherwise>
 						</c:choose>
 						<alepo-core:span dependson="enableSelfCareAccess_edit" >
-							<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=enableSelfCare&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 430, 290);">
+							<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="ENABLE_SELFCARE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=enableSelfCare&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 430, 290);">
 								<i id="block1-enableselfcareaccess-edit" class="fa-solid fa-pen-to-square float-right mr-6 mt-1"></i>
 							</a>
 						</alepo-core:span>
@@ -820,7 +819,8 @@
 	    			<div class="col-lg-6 col-md-6 col-xs-6">
 	    			${cusPojo.subscriber.startDateString}
 					 <alepo-core:span  dependson="startDate_edit" >
-						<a href="javascript: void(0);"  class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_ACCOUNTS"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 430, 350);">
+						<a href="javascript: void(0);" style="color:#0080C0"  class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="UPDATE_STARTDATE"/>', '${openPageUrl}&CMD=AccountInformationEdit&conditional=true&toDisplay=startDate&mvcPath=/360customerview/accountsummary/accountsummary_includes/accountInformationEdit.jsp', 430, 350);">
+
 							<i id="block2_startDate_change" class="fa-solid fa-pen-to-square float-right mr-6 mt-1"></i>
 						</a>
 					</alepo-core:span>	
@@ -1096,26 +1096,6 @@
 					</c:if>
 				</div>
 			</alepo-core:div>
-		
-			<c:if test="${not cusPojo.subscriber.isPrepaid}">
-				<alepo-core:div class="row nowrap" id="block2_isPrepaid" dependson="advancePayment">
-					<div class="col-lg-6 col-md-6 col-xs-6">
-						<label class="pull-text-right"><liferay-ui:message key="UNALLOCATED_ADVANCE_PAYMENT" /></label>
-					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6">  
-						<label for="advancePayment">${currencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${advancePayment}</alepo-core:span></label>
-					</div>
-				</alepo-core:div>
-				<alepo-core:div class="row nowrap" id="block2_isPrepaid_PreferredCurrency" dependson="advancePayment" style="display: none;">
-					<div class="col-lg-6 col-md-6 col-xs-6">
-						<label class="pull-text-right"><liferay-ui:message key="UNALLOCATED_ADVANCE_PAYMENT" /></label>
-					</div>
-					<div class="col-lg-6 col-md-6 col-xs-6">  
-						<label for="advancePayment">${preferredCurrencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${unallocatedBalanceBasedOnPreferredCurrency}</alepo-core:span></label>
-					</div>
-				</alepo-core:div>
-			</c:if>	
-		
 			<alepo-core:div class="row nowrap" id="block2_allowedOutstanding" dependson="maxDebt">
 				<div class="col-lg-6 col-md-6 col-xs-6">
 					<label class="pull-text-right"><liferay-ui:message key="MAX_DEBT" /></label>
@@ -1283,9 +1263,9 @@
     						</div>
     						<div class="col">
      						 	<c:if test="${cusPojo.subscriber.paymentType eq 1}">
-									<div class="col-lg-9 col-md-9 col-xs-9">	
-									<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 450);">
-										<liferay-ui:message key="EDIT_DETAILS"/>
+									<div class="col-lg-9 col-md-9 col-xs-9">
+									<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 450);">
+										<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square float-right mr-6 mt-1"></i>
 									</a>		
 									</div>
 								</c:if>
