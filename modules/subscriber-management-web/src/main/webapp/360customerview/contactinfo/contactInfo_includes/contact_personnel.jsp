@@ -197,8 +197,8 @@ function dobValidate()
                         </select>
                     </alepo-core:div>
                 </alepo-core:div>
-                <alepo-core:div class="col-md-9">
-                    <alepo-core:div class="row" dependson="firstName">
+                <alepo-core:div class="col-md-9 pr-4">
+                    <alepo-core:div class="row pb-2" dependson="firstName">
                         <alepo-core:input type="text" maxchars="384"  id="firstName" name="firstName" value="${subscriberDetailOj.firstName}"> </alepo-core:input>
                     </alepo-core:div>
                 </alepo-core:div>
@@ -206,21 +206,21 @@ function dobValidate()
             </alepo-core:div>
 
             <alepo-core:div class="row"><label for="middleName"><alepo-core:message key="MIDDLE_NAME" dependson="middleName"/></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="middleName">
+            <alepo-core:div class="row pb-2" dependson="middleName">
                 <alepo-core:input type="text" maxchars="120"  id="middleName" name="middleName" value="${subscriberDetailOj.middleName}"> </alepo-core:input>
             </alepo-core:div>
 
             <alepo-core:div class="row"> <label for="lastName"><alepo-core:message key="LAST_NAME" dependson="lastName"/>    </label></alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pb-2">
                 <alepo-core:input type="text" maxchars="120" id="lastName" name="lastName" value="${subscriberDetailOj.lastName}"> </alepo-core:input>
             </alepo-core:div>
 			<alepo-core:div dependson="gender">
-    			<alepo-core:div>
+    			<alepo-core:div class="row">
         			<label for="gender">
 		            	<alepo-core:message key="GENDER" />
 	        		</label>
     			</alepo-core:div>
-    			<alepo-core:div dependson="gender">
+    			<alepo-core:div dependson="gender" class="row pb-2">
         			<alepo-core:select name="Gender">
             			<option value="">
                 			<liferay-ui:message key="--None--"/>
@@ -245,33 +245,33 @@ function dobValidate()
                 }
             %>            
             <alepo-core:div class="row"><label for="dateOfBirth1"><alepo-core:message key="DATE_OF_BIRTH" dependson="dateOfBirth1"/></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="dateOfBirth">
+            <alepo-core:div class="row pb-2" dependson="dateOfBirth">
             	<input type="hidden" name="<portlet:namespace/>dateOfBirth" id="dateOfBirth_Field" readonly="readonly"   value="<%=displayDOB%>"/>
 				<alepo-core:input type="text" name="dateOfBirth" readonly="readonly"  id="dateOfBirth"  class="dateTime notFutureDate" value="<%=hiddenDOB%>"></alepo-core:input> 
             </alepo-core:div>
             </alepo-core:div>
             <alepo-core:div class="row"><label for="userIdentificationNo"><alepo-core:message key="NATIONALID_PASSPORT" dependson="userIdentificationNo"/></label></alepo-core:div>
-            <alepo-core:div id="test" class="row" dependson="userIdentificationNo">
+            <alepo-core:div id="test" class="row pb-2" dependson="userIdentificationNo">
                 <alepo-core:input type="text" maxchars="50" id="userIdentificationNo" name="userIdentificationNo" value="${subscriberDetailOj.userIdentificationNo}"> </alepo-core:input>
             </alepo-core:div>
             <alepo-core:div class="row"><label for="referralCount"><alepo-core:message key="REFFERAL_COUNT" dependson="referralCount"/></label></alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pb-2">
                 <span>${subscriberOj.referralCount == null ? '0':subscriberOj.referralCount}</span>
             </alepo-core:div>
 
             <alepo-core:div class="row"><label for="referredByUserIndex"><alepo-core:message key="REFERRED_BY_USER"  dependson="referredByUserIndex"/></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="referredByUserIndex">
+            <alepo-core:div class="row pb-2" dependson="referredByUserIndex">
                 <span><%=(subscriberOj.getReferredByUserIndex()!=null && subscriberOj.getReferredByUserIndex()!=0)?SubscriberLocalServiceUtil.getSubscriber(subscriberOj.getReferredByUserIndex().longValue()).getSubscriberId():""%></span>
                 <input type="hidden" name="referredByUserIndex"  value="<%=(subscriberOj.getReferredByUserIndex()!=null)?subscriberOj.getReferredByUserIndex():""%>" />
             </alepo-core:div>
 		</alepo-core:div>
         <alepo-core:div class="col-md-6 pb-2">
             <alepo-core:div class="row"><label for="company"><alepo-core:message key="COMPANY_NAME" dependson="company" /></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="company">
+            <alepo-core:div class="row pb-2" dependson="company">
                 <alepo-core:input type="text" maxchars="180" id="company" name="company" value="${subscriberDetailOj.company}"> </alepo-core:input>
             </alepo-core:div>
             <alepo-core:div class="row"><label for="language"><alepo-core:message key="LANGUAGE" dependson="preferredLanguage"/></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="preferredLanguage">
+            <alepo-core:div class="row pb-2" dependson="preferredLanguage">
                 <alepo-core:select name="language" >
                     <c:forEach items="${preferredLanguageMap}" var="preferredLanguage">
                         <option value="${preferredLanguage.key}" <c:out value="${subscriberDetailOj.language == preferredLanguage.key ? 'selected' : '' }"/> >${preferredLanguage.value}</option>
@@ -280,7 +280,7 @@ function dobValidate()
                 <span></span>
             </alepo-core:div>
             <alepo-core:div class="row"><label for="preferredCurrency"><alepo-core:message key="PREFERRED_CURRENCY" dependson="preferredCurrency" /></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="preferredCurrency">
+            <alepo-core:div class="row pb-2" dependson="preferredCurrency">
                 <alepo-core:select name="preferredCurrency"  onchange="preferredCurrencySwitch();" id="preferredCurrency">
                     <c:forEach items="${preferredCurrencyMap}" var="preferredCurrencyEntry">
                         <option value="${preferredCurrencyEntry.key}" <c:out value="${subscriberDetailOj.preferredCurrency==preferredCurrencyEntry.key?'selected':''}"/>>${preferredCurrencyEntry.key}</option>
@@ -288,7 +288,7 @@ function dobValidate()
                 </alepo-core:select>
             </alepo-core:div>
             <alepo-core:div class="row"><label for="userCategory"><alepo-core:message key="CUSTOMER_TYPE" dependson="userCategory"/></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="userCategory">
+            <alepo-core:div class="row pb-2" dependson="userCategory">
                 <alepo-core:select name="userCategory" onchange="populateSubType(this)">
                     <c:forEach items="${userCategoryMap}" var="userCategoryEntry">
                         <option systemKey="${userCategoryEntry.key}" value="${userCategoryEntry.key}" <c:out value="${subscriberDetailOj.userCategory==userCategoryEntry.key?'selected':''}"/>>${userCategoryEntry.value}</option>
@@ -298,13 +298,13 @@ function dobValidate()
             <alepo-core:div class="row">
                 <label><alepo-core:message key="SUB_TYPE" dependson="userSubCategory"/></label>
             </alepo-core:div>
-            <alepo-core:div class="row">
+            <alepo-core:div class="row pb-2">
                 <alepo-core:select class="alepo-customtag-element" name="userSubCategory" id="userSubCategory">
                     <option value=""><liferay-ui:message key="--None--"/></option>
                 </alepo-core:select>
             </alepo-core:div>
             <alepo-core:div class="row"><label><alepo-core:message key="SECURITY_QUESTION" dependson="securityQuestion"/></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="securityQuestion">
+            <alepo-core:div class="row pb-2" dependson="securityQuestion">
                 <alepo-core:select name="securityQuestion"   >
                     <option value="">Choose One</option>
                     <c:forEach items="${securityQuestionMap}" var="securityQuestionEntry">
@@ -313,7 +313,7 @@ function dobValidate()
                 </alepo-core:select>
             </alepo-core:div>
             <alepo-core:div class="row"><label><alepo-core:message key="SECURITY_ANSWER" dependson="securityAnswer"/></label></alepo-core:div>
-            <alepo-core:div class="row" dependson="securityAnswer">
+            <alepo-core:div class="row pb-2" dependson="securityAnswer">
                 <alepo-core:input type="text" maxchars="150" id="securityAnswer" name="securityAnswer" value="${subscriberDetailOj.securityAnswer}"> </alepo-core:input>
             </alepo-core:div>
             <alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
