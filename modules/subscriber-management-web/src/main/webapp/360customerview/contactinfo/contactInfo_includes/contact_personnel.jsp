@@ -215,12 +215,12 @@ function dobValidate()
                 <alepo-core:input type="text" maxchars="120" id="lastName" name="lastName" value="${subscriberDetailOj.lastName}"> </alepo-core:input>
             </alepo-core:div>
 			<alepo-core:div dependson="gender">
-    			<alepo-core:div>
+    			<alepo-core:div class="row">
         			<label for="gender">
 		            	<alepo-core:message key="GENDER" />
 	        		</label>
     			</alepo-core:div>
-    			<alepo-core:div dependson="gender">
+    			<alepo-core:div dependson="gender" class="row pb-2">
         			<alepo-core:select name="Gender">
             			<option value="">
                 			<liferay-ui:message key="--None--"/>

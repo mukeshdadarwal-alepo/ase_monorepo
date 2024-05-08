@@ -94,9 +94,9 @@
 
 	<form id="addressdetails-fm" name="<portlet:namespace/>fm" action="<%= addressDetailsActionURL %>" method="POST" >
 		<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
-		<div class="taglib-search-iterator row px-4" style="padding-top: 25px">
+		<div class="taglib-search-iterator row px-4 pt-3">
 			<alepo-core:div class="col-md-6 pb-2">
-				<alepo-core:div class="row"><label for="address1" style="font-size:15px"><alepo-core:message key="BILLING_ADDRESS" /></label></alepo-core:div>		
+				<alepo-core:div class="row"><label for="address1"><alepo-core:message key="BILLING_ADDRESS" /></label></alepo-core:div>
 			    &nbsp;&nbsp;
 				<alepo-core:div class="row pt-2"><label for="address1"><alepo-core:message key="ADDRESS1" /></label></alepo-core:div>
 				<alepo-core:div class="row pb-2">
