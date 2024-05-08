@@ -83,7 +83,7 @@ body {
 //button Primary CSS
 
 .aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item), .notificationwrapper .btn-primary:not(.alert-btn):not(.dropdown-item) , .login-container .btn-primary:not(.alert-btn):not(.dropdown-item) {
-  color: var(--alepo-btn-primary-color);
+  color: var(--alepo-offwhite);
   border-color: var(--alepo-btn-primary-border-color);
   background-color: var(--alepo-color500);
 }
@@ -250,6 +250,7 @@ body {
 .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) ,.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) , .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item) {
   color: var(--alepo-btn-outline-primary-color);
   border-color: var(--alepo-btn-outline-primary-border-color);
+  background-color: var(--alepo-color300);
 }
 .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover ,.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover ,
 .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover {
@@ -527,11 +528,11 @@ body {
     min-height: 40px;
 }
 
-.alepo-card-body{
+.alepo-card-body.card-body{
 	padding-top: 16px;
-    padding-right: 24px;
+    padding-right: 0rem !important;
     padding-bottom: 4px;
-    padding-left: 24px;
+    padding-left: 0rem !important;
 }
 
 
@@ -600,7 +601,6 @@ padding-top: 20px;
 /**  Code to override white background on all pages  */
 
 .flex-fill {
-  background-color: var(--alepo-color100) !important;
   margin-top: -3px;
 }
 
@@ -622,6 +622,11 @@ padding-top: 20px;
 
 .aleposewrapper a ,.notificationwrapper a , .login-container a {
     color: var(--alepo-color500) !important;
+    font-weight: 500;
+}
+
+.moon .aleposewrapper a,.moon .notificationwrapper a,.moon .login-container a {
+    color: var(--alepo-color700) !important;
     font-weight: 500;
 }
 
@@ -668,13 +673,32 @@ label{
 .odd td{
 	padding-left: 20px !important;
 	font-weight: 600;
-	background-color: var(--alepo-table-odd-color) !important;
+	background-color: var(--alepo-color50) ;
+}
+
+tr.odd td ,tr.even td {
+    background-color: var(--alepo-color100) !important;
+}
+
+.moon tr.odd td ,.moon tr.even td {
+   background-color: var(--alepo-dark400) !important;
 }
 
 .even td{
 	padding-left: 20px !important;
 	font-weight: 600;
-	background-color: var(--alepo-table-even-color) !important;
+	background-color: var(--alepo-color50);
+}
+
+table.dataTable.display tbody tr:hover> td {
+    background-color: var(--alepo-color200) !important;
+}
+
+table.dataTable.display tbody tr.even>.sorting_2, table.dataTable.order-column.stripe tbody tr.even>.sorting_2 {
+    background-color: var(--alepo-color100) ;
+}
+table.dataTable.display tbody tr.odd>.sorting_2, table.dataTable.order-column.stripe tbody tr.odd>.sorting_2 {
+    background-color: var(--alepo-color100) ;
 }
 
 .alptablewrapper a{
@@ -687,10 +711,6 @@ table.dataTable thead th {
 
 table.dataTable.display tbody tr.odd>.sorting_1, table.dataTable.order-column.stripe tbody tr.odd>.sorting_1 {
     background-color: var(--alepo-table-odd-color) !important;
-}
-
-table.dataTable.no-footer {
-    border-bottom: var(--alepo-btn-primary-color) !important;
 }
 
 .sorting_disabled input[type=checkbox]{
@@ -716,6 +736,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 .aleposewrapper .crudform textarea, .aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="number"], .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select ,
 .notificationwrapper .crudform textarea, .notificationwrapper .crudform input[type="text"] , .notificationwrapper .crudform input[type="number"] , .notificationwrapper .crudform input[type="password"] , .notificationwrapper .crudform select{
     width: 92%;
+    color: var(--alepo-color1000);
 }
 
 .aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select ,
@@ -754,7 +775,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 
 .form-control {
     background-color: var(--alepo-btn-primary-color) !important;
-    border: 2px solid var(--form-border-inactive) !important;  
+    border: 1px solid var(--form-border-inactive) !important;
 }
 
 select.valid:focus, input.valid:focus, textarea.valid:focus, input[type="file"].valid:focus {
@@ -823,12 +844,8 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 .border-bottom {
-    border-bottom: 1.5px solid #f1f2f5 !important;
+    border-bottom: 1.5px solid var(--alepo-color0) !important;
 }
-
-
-
-
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-item .nav-link.active::after {
     background-color: var(--alepo-color500) !important;
@@ -876,13 +893,13 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-secondary:not(.alert-btn):not(.dropdown-item):active {
     color: var(--alepo-background-white);
-    border-color: var(--alepo-btn-secondary-hover-border-color);
-    background-color: var(--alepo-btn-secondary-hover-border-color);
+    border-color: var(--alepo-color600);
+    background-color: var(--alepo-color600);
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-secondary:not(.alert-btn):not(.dropdown-item) {
-    color: var(--alepo-btn-secondary-color);
-    border-color: var(--alepo-btn-secondary-border-color);
+    color: var(--alepo-color500);
+    border-color: var(--alepo-color500);
     background-color: var(--alepo-background-white);
 }
 
@@ -897,18 +914,18 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-primary:not(.alert-btn):not(.dropdown-item):active {
-    color: var(--alepo-btn-primary-hover-color);
+    color: var(--alepo-color50);
     border-color: var(--alepo-btn-primary-hover-border-color);
-    background-color: var(--alepo-btn-primary-hover-background-color);
+    background-color: var(--alepo-color600);
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .lfr-nav.nav.nav-underline{
-    border-bottom: 2px solid #f3f3f3;
+    border-bottom: 2px solid var(--alepo-color0);
     background-color: var(--alepo-color100);
 }
     
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link.active {
-    color: var(--alepo-color500) !important;
+    color: var(--alepo-color800) !important;
 }
 
 .aleposewrapper .lfr-nav.nav.nav-underline{
@@ -972,7 +989,12 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 .nav_ht{
     height: 60px;
-    background-color: var(--alepo-background-white) !important;
+     background-color: var(--alepo-background-white) !important;
+}
+
+.moon .nav_ht{
+    height: 60px;
+     background-color: var(--alepo-dark300) !important;
 }
 
 .lang_ht{
@@ -1003,22 +1025,22 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item) {
   color: var(--alepo-btn-primary-color);
   border-color: var(--datatable-pagination);
-  background-color: var(--datatable-pagination);
+  background-color: var(--alepo-color200);
 }
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item):hover{
-  color: var(--alepo-btn-primary-hover-color);
+  color: var(--alepo-color50);
   border-color: var(--datatable-pagination);
   background-color: var(--datatable-pagination);
 }
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item):focus, .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item).focus 
  {
-  color: var(--alepo-btn-primary-hover-color);
+  color: var(--alepo-color50);
   border-color: var(--datatable-pagination);
   background-color: var(--datatable-pagination);
 }
 .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item):active
 {
-  color: var(--alepo-btn-primary-hover-color);
+  color: var(--alepo-color50);
   border-color:  var(--datatable-pagination);
   background-color: var(--datatable-pagination);
 }
@@ -1044,7 +1066,27 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
   border-color: var(--datatable-pagination);
   background-color: var(--alepo-btn-outline-primary-hover-background-color);
 }
+//Pagination Button outline Primary css for Dark
 
+.moon .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item){
+  color: var(--alepo-color1000) !important;
+  border-color: var(--datatable-pagination);
+}
+.moon .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):hover {
+  color: var(--alepo-color1000) !important;
+  border-color: var(--datatable-pagination);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.moon .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):active {
+  color: var(--alepo-color1000) !important;
+  border-color: var(--datatable-pagination);
+  background-color: var( --alepo-btn-outline-primary-hover-background-color);
+}
+.moon .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item):disabled,.moon .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-outline-primary:not(.alert-btn):not(.dropdown-item).disabled{
+  color: var(--alepo-color0) !important;
+  border-color: var(--alepo-color950);
+  background-color: var(--alepo-color700);
+}
 .btn-group+.info-panel {
 	@include media-breakpoint-up(sm) {
 		top: auto;
@@ -1188,6 +1230,10 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 	width: auto;
 	font-size: 14pt;
 }
+
+.moon .aleposewrapper legend,.moon .notificationwrapper legend {
+    color: var(--alepo-color1000);
+}
 //For sticky Menu at the top  to attch to pb-3
 .sticky {
 	position: fixed;
@@ -1226,7 +1272,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #footer {
-    background: linear-gradient( var(--alepo-color0), var(--alepo-color100));
+    background: var(--alepo-color50);
     box-shadow: 0px 2px 10px 0px rgba(0,0,0,0.1);
 }
 .license_expiration_message{
@@ -1242,10 +1288,6 @@ input.dateTime  {
     background-size: 25px 25px;
     cursor: pointer;
   }
-
-.layout-content{
-	background: linear-gradient( var(--alepo-color0), var(--alepo-color100));
-}
 
 .emssearch .btn:focus, .btn.focus {
     box-shadow: none;
@@ -1297,8 +1339,15 @@ input.dateTime  {
 }
 
 .alptablewrapper table {
-    border: 1px solid var(--datatable-pagination) !important;
-    border-radius: 5px;
+    border-radius: 2px;
+}
+.alptablewrapper tr table {
+    border: 1px solid var(--alepo-color200) !important;
+    border-radius: 2px;
+}
+
+.alptablewrapper td {
+    color: var(--alepo-color1000) !important;
 }
 @media (min-width: 992px) {
     .mb-lg-4, .my-lg-4 {
@@ -1423,13 +1472,15 @@ input.dateTime  {
 .aleposewrapper .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item),
 .notificationwrapper .dataTables_paginate.paging_full_numbers.btn-group.btn-group-toggle .btn-primary:not(.alert-btn):not(.dropdown-item)
     {
-    color: var(--alepo-btn-primary-color) !important;
+    color: var(--alepo-color1000) !important;
 
 }
 
 .aleposewrapper .dataTables_length select,
 .notificationwrapper .dataTables_length select {
     min-width: 4em !important;
+    background-color: var(--alepo-color0) !important;
+    color: var(--alepo-color1000)  !important;
 }
 .aleposewrapper .ui-widget{
     font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol" !important;
@@ -1464,6 +1515,14 @@ label {
     font-size: 0.8rem !important;
     font-weight: 500 !important;
     color: var(--alepo-color1000);
+}
+
+.moon label {
+    color: var(--alepo-color1000) !important;
+}
+
+.moon .border-top {
+    border-top: 0.0625rem solid var(--alepo-dark100) !important;
 }
 
 .form-control {
@@ -1505,7 +1564,7 @@ table.dataTable tbody th, table.dataTable tbody td {
 }
 
 .panel-color{
-    background-color: var(--alepo-btn-secondary-background-color) !important;
+    background-color: var(--alepo-color50) !important;
 }
 
 table.dataTable thead th, table.dataTable thead td {
@@ -1628,6 +1687,9 @@ table.dataTable tr.dtrg-group td {
     background-color: var(--alepo-color200) !important;
     color: var(--alepo-color900) !important;
 }
+table.dataTable tbody tr{
+    background-color: var(--alepo-color0) !important;
+}
 
 .yui3-widget-hd.modal-header {
   height: 55px ;
@@ -1650,6 +1712,11 @@ table.dataTable tr.dtrg-group td {
     .data-card {
         min-height: 200px;
     }
+}
+
+.moon .data-card {
+    background: linear-gradient(to bottom right,var(--alepo-color400), var(--alepo-color0)) !important;
+    border: 1.5px solid var(--alepo-color100) !important;
 }
 
 .card-title {
@@ -1715,6 +1782,10 @@ a.view-link:hover {
    background: var(--alepo-color50) !important;
 }
 
+.moon .card-header {
+    background: transparent !important;
+}
+
 .entry-content{
     font-size: small;
 }
@@ -1739,10 +1810,144 @@ color: var(--alepo-color950);
 }
 
 .btn.disabled, .btn:disabled{
-opacity:0.65;
+opacity:1;
 }
 
  .dataTables_wrapper .dataTables_paginate {
     color: var(--alepo-color950) !important ;
 }
 
+select.form-control{
+    color : var(--alepo-color1000) !important;
+}
+
+select.valid, input.valid, textarea.valid, input[type="file"].valid {
+    color: var(--alepo-color1000) !important;
+}
+
+.dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate {
+    color: var(--alepo-color1000) !important;
+}
+
+.card-border-color {
+    border-color: var(--alepo-color0) !important;
+    border-bottom: 1.5px solid var(--alepo-color0) !important;
+}
+
+.layout-bg{
+     background: var(--alepo-color0);
+}
+
+.moon .layout-bg{
+    background-color: var(--alepo-dark100);
+}
+
+table.dataTable.row-border tbody th, table.dataTable.row-border tbody td, table.dataTable.display tbody th, table.dataTable.display tbody td {
+    border-top: 1px solid var(--alepo-color200) !important;
+}
+
+table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border tbody tr:first-child td, table.dataTable.display tbody tr:first-child th, table.dataTable.display tbody tr:first-child td {
+    border-top: none !important;
+}
+
+.component-title {
+    color: var(--alepo-color1000) !important;
+}
+
+.moon.portal-popup .portlet-body{
+    background-color: var(--alepo-dark300);
+}
+
+#content{
+    background-color: var(--alepo-color0) !important;
+}
+
+.moon #content{
+     background-color: var(--alepo-dark100) !important;
+}
+.moon .modal-content .dialog-iframe-node {
+    background-color: var(--alepo-dark300);
+}
+
+.moon .yui3-widget-hd.modal-header {
+    background-color: var(--alepo-dark300) !important;
+    border-color: var(--alepo-dark100) !important;
+}
+
+.moon #portlet_com_liferay_site_navigation_language_web_portlet_SiteNavigationLanguagePortlet .btn-secondary:not(.alert-btn):not(.dropdown-item) {
+    color: var(--alepo-color-black);
+    border-color: var(--alepo-dark300) !important;
+    background-color: var(--alepo-dark300) !important;
+}
+
+.moon .dropdown-menu.dropdown-menu-left-side{
+    background-color: var(--alepo-dark300) !important;
+}
+
+.moon .dropdown-item {
+    background-color: var(--alepo-dark300) ;
+    color: var(--alepo-color1000);
+}
+
+.moon .dropdown-item:hover {
+    background-color: var(--alepo-dark200) !important;
+}
+
+.dataTables_paginate .btn {
+     font-weight: 400 !important;
+}
+
+ .moon .dropdown-menu {
+     background-color: var(--alepo-dark300) !important;
+     border: 1px solid var(--alepo-dark300) !important;
+ }
+
+  .moon .dropdown-subheader {
+     color: var(--alepo-color1000) !important;
+ }
+
+ .moon .alepo-list-search a, .moon .alepo-list-header .generic-text-color{
+    color : var(--alepo-color1000) !important;
+ }
+
+ .moon table.dataTable.display tbody tr:hover > td {
+     background-color: var(--alepo-dark300) !important;
+ }
+
+ .moon .close {
+           color: var(--alepo-color1000) !important;
+ }
+
+ .moon select.valid,.moon input.valid,.moon textarea.valid,.moon input[type="file"].valid {
+    color: transparent;
+    background-color: transparent;
+ }
+
+  .moon .aleposewrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item), .moon .notificationwrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item), .moon .login-container .btn-outline-secondary:not(.alert-btn):not(.dropdown-item) {
+     color: var(--alepo-color1000) !important;
+ }
+
+   .moon .yui3-widget-hd.modal-header {
+     color: var(--alepo-color1000) !important;
+ }
+
+.moon .simple-tags input {
+    background-color: var(--alepo-dark100) !important;
+}
+
+
+.moon .autocomplete-items div {
+    background-color: var(--alepo-dark200) !important;
+    color: var(--alepo-color1000) !important;
+}
+.moon .simple-tags ul li {
+    background-color: var(--alepo-color400) !important;
+}
+
+.dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_processing, .dataTables_wrapper .dataTables_paginate{
+    margin: 0.5rem 1rem 0.5rem  1rem !important;
+}
+
+.alptabletop .dt-buttons{
+    margin: 0.5rem 1rem 0.5rem;
+}

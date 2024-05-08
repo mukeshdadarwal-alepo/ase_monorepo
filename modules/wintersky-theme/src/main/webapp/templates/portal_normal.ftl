@@ -56,6 +56,10 @@
 	function applyColor(colorTheme){
 			if(colorTheme==='moon')
 			{
+				$('body.default').addClass('moon').removeClass('sun');
+				jQuery('.aleposewrapper .card').addClass('bg-dark');
+				$('.bg-whiteColor').css('background-color', 'var(--dark)');
+				$('.border-gray300Color').css('border-color', 'var(--gray-800)');
 				document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
 				document.documentElement.style.setProperty('--alepo-color900', alepoColor100);
 				document.documentElement.style.setProperty('--alepo-color800', alepoColor200);
@@ -70,11 +74,13 @@
 				document.documentElement.style.setProperty('--nav-text-color', '#fff');
 				document.documentElement.style.setProperty('--alepo-color-black',alepoColorWhite);
 				document.documentElement.style.setProperty('--alepo-color-white',alepoColorBlack);
-				document.documentElement.style.setProperty('--alepo-color0', alepoColorWhite);
-				document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
 				document.documentElement.style.setProperty('--alepo-color0',alepoColorBlack);
 				document.documentElement.style.setProperty('--alepo-color1000',alepoColorWhite);
 			}else {
+				$('body.default').addClass('sun').removeClass('moon');
+				jQuery('.aleposewrapper .card').removeClass('bg-dark');
+				$('.bg-whiteColor').css('background-color', 'var(--white)');
+				$('.border-gray300Color').css('border-color', 'var(--gray-300)');
 				document.documentElement.style.setProperty('--alepo-color50', alepoColor50);
 				document.documentElement.style.setProperty('--alepo-color100', alepoColor100);
 				document.documentElement.style.setProperty('--alepo-color200', alepoColor200);
@@ -93,7 +99,7 @@
 				document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
 			}
 		}
-		
+
 		$("#toggle-color").click(function() {
 			var useElement = this.querySelector("use");
 			if (useElement.getAttribute("href") === "/o/wintersky-theme/images/clay/icons.svg#sun") {
@@ -189,7 +195,7 @@
 
 		<#if show_footer>
 			<footer id="footer" role="contentinfo">
-				<div class="container">
+				<div class="container-fluid p-3">
 					<div class="row px-2">
 						<div class="col-md-5 text-center text-md-left">
 							<@liferay.language key="footer-copyright" />

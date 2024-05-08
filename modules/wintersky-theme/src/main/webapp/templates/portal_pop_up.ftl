@@ -34,6 +34,8 @@
 	function applyColor(colorTheme){
 			if(colorTheme==='moon')
 			{
+				$('body.default').addClass('moon').removeClass('sun');
+				jQuery('.modal-header').addClass('bg-dark');
 				document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
 				document.documentElement.style.setProperty('--alepo-color900', alepoColor100);
 				document.documentElement.style.setProperty('--alepo-color800', alepoColor200);
@@ -53,6 +55,8 @@
 				document.documentElement.style.setProperty('--alepo-color0',alepoColorBlack);
 				document.documentElement.style.setProperty('--alepo-color1000',alepoColorWhite);
 			}else {
+				$('body.default').addClass('sun').removeClass('moon');
+				jQuery('.modal-header').removeClass('bg-dark');
 				document.documentElement.style.setProperty('--alepo-color50', alepoColor50);
 				document.documentElement.style.setProperty('--alepo-color100', alepoColor100);
 				document.documentElement.style.setProperty('--alepo-color200', alepoColor200);
