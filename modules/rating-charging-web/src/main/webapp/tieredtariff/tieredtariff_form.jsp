@@ -131,7 +131,7 @@
 					<label><alepo-core:message key="TIEREDTARIFF_FIXED_CHARGE" dependson="fixedCharge"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<input type="text" maxlength="9" name="fixedCharge" value="${tieredTariff.fixedCharge}" class="fixedCharge number" size="9" /><%=currencyName%>
+					<input type="text" maxlength="9" name="fixedCharge" value="${tieredTariff.fixedCharge}" class="fixedCharge number" size="9" /><b class="pt-2"><%=currencyName%></b>
 				</alepo-core:div>
 				<alepo-core:div class="row">
 					
@@ -144,7 +144,7 @@
 					<label><alepo-core:message key="TIEREDTARIFF_BANK_FOR_FIXED_CHARGE" dependson="bankForFixedCharge"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<input type="text" maxlength="9" name="bankForFixedCharge" value="${tieredTariff.bankForFixedCharge}" class="bankForFixedCharge digits" size="9" /><%=currencyName%>
+					<input type="text" maxlength="9" name="bankForFixedCharge" value="${tieredTariff.bankForFixedCharge}" class="bankForFixedCharge digits" size="9" /><b class="pt-2"><%=currencyName%></b>
 				</alepo-core:div>
 			</alepo-core:div>
 		</alepo-core:div>
