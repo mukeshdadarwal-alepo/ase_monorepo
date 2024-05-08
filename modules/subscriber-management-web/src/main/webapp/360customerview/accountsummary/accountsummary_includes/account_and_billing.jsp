@@ -1264,7 +1264,7 @@
     						<div class="col">
      						 	<c:if test="${cusPojo.subscriber.paymentType eq 1}">
 									<div class="col-lg-9 col-md-9 col-xs-9">
-									<a href="javascript: void(0);" style="color:#0080C0" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 450);">
+									<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 450);">
 										<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square float-right mr-6 mt-1"></i>
 									</a>		
 									</div>
