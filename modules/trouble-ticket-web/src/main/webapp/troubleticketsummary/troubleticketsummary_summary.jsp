@@ -80,17 +80,18 @@
 	function getAppFilter(formId, data)
 	{
 		resetCount();
-		/* TODO: Compare the search filter with 11.x
 		var assignedTo = $("#assignedTo").val()?$("#assignedTo").val():'';
 		var filterSearch='';
-		if(assignedTo !== 0){
-			filterSearch = filterSearch +(',table.T.ASSIGNEDAFFILIATEINDEX:0:>');
+		if(assignedTo === '0'){
+			filterSearch = filterSearch +('table.T.ASSIGNEDAFFILIATEINDEX:0');
+		}	
+		else if(assignedTo === '1' ){
+			filterSearch = filterSearch +('table.T.ASSIGNEDAFFILIATEINDEX:0:>');
 		}	
 		if(loggedInAffiliateIndex>0) {
 			filterSearch = filterSearch +(',table.T.ASSIGNEDAFFILIATEINDEX:'+loggedInAffiliateIndex);
 		}
 		data['appFilter']= filterSearch;
-		*/
 		data['ADD_NO_SELECT']= "ADD_NO_SELECT";
 	}
 </script>
@@ -127,13 +128,13 @@
 	
 	<searchFieldHTML columnName="table.T.ASSIGNEDAFFILIATEINDEX">
 	<alepo-core:div dependson="assignedTo" id="assignee">
-		<select class="search" name="table.T.ASSIGNEDAFFILIATEINDEX" id="assignedTo" searchCondition="assignedaffiliateindex">
+		<select name="table.T.ASSIGNEDAFFILIATEINDEX" id="assignedTo" searchCondition="assignedaffiliateindex">
 			<% if(affiliateName != null && !StringUtils.isEmpty(affiliateName)) { %>
 				<option value="" selected="selected"><%=affiliateName%></option>
 			<%}else{%>
 				<option value="" selected="selected">All</option>
 				<option value="0" >Department</option>
-				<option value="" >Affiliate</option>
+				<option value="1" >Affiliate</option>
 			<%}%>
 		</select>	
 	</alepo-core:div>
