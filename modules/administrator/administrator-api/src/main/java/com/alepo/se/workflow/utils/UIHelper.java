@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.util.PortalUtil;
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.text.DateFormat;
+import java.text.DecimalFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -700,6 +701,10 @@ public final class UIHelper
             if (returnType.equals(Date.class.getName()))
             {
                 returnVal = AjaxHelper.formatDate((Date) returnVal);
+            } 
+            else if (returnType.equals("double") || returnType.equals(Double.class.getName())) {
+                DecimalFormat formatter = new DecimalFormat("#.####");
+                returnVal =  formatter.format(returnVal);
             }
             if (returnVal == null)
             {
