@@ -79,7 +79,7 @@
 						<alepo-core:input type="text" name="rewardPoints" size="25" id="rewardPoints" class="rewardPoints" value="${rewardPointPolicyObj.rewardPoints}" ></alepo-core:input>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-1 pb-2 pt-1">=</alepo-core:div>
-	 				<alepo-core:div class="pb-2 px-0 pt-1">${currencySymbol}</alepo-core:div>
+	 				<alepo-core:div class="pb-2 px-0 pt-2">${currencySymbol}</alepo-core:div>
 					<alepo-core:div class="col-md-5 pb-2 px-0" dependson="amount">
 						<alepo-core:input type="text" name="amount" size="25" id="amount" class="amount RegularExpression" expression="^\d*\.?([0-9]+)?$" value="${rewardPointPolicyObj.amount}"></alepo-core:input>
 					</alepo-core:div>

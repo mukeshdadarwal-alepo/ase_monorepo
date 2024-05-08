@@ -175,7 +175,7 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 							<label><alepo-core:message key="MIN_REFERRAL_REVENUE"/></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:input type="text" id="minReferralRevenue" name="minReferralRevenue" class="digits" value="${discountPolicies.minReferralRevenue}" /><%=currencySymbol%>
+							<alepo-core:input type="text" id="minReferralRevenue" name="minReferralRevenue" class="digits" value="${discountPolicies.minReferralRevenue}" /><b class="pt-2"><%=currencySymbol%></b>
 						</alepo-core:div>
 				</alepo-core:div>
 				
@@ -191,7 +191,7 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 							<label><alepo-core:message key="DOLLAR_PERCENT_DISCOUNT"/></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:input type="text" id="percentDiscount" name="percentDiscount" class="number" min="0" max="100" value="${discountPolicies.percentDiscount}" />(%)
+							<alepo-core:input type="text" id="percentDiscount" name="percentDiscount" class="number" min="0" max="100" value="${discountPolicies.percentDiscount}" /><b class="pt-2">(%)</b>
 						</alepo-core:div>
 				</alepo-core:div>
 				
@@ -200,7 +200,7 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 							<label><alepo-core:message key="DOLLAR_FIXED_DISCOUNT"/></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<alepo-core:input type="text" id="dollarFixedDiscount" name="fixedDiscount" class="number" value="${discountPolicies.fixedDiscount}" /><%=currencySymbol%>
+							<alepo-core:input type="text" id="dollarFixedDiscount" name="fixedDiscount" class="number" value="${discountPolicies.fixedDiscount}" /><b class="pt-2"><%=currencySymbol%></b>
 						</alepo-core:div>
 				</alepo-core:div>
 				
