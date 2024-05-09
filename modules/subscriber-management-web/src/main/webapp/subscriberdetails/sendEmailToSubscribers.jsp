@@ -262,7 +262,7 @@
 				<alepo-core:div class="row px-4 mr-1">
 					<label><liferay-ui:message key="CUSTOMER_DETAILS_EMAIL_TO_USER" /> <font color="red">*</font></label>
 					<br/>
-					<textarea class="w-100 h-25" readOnly="readOnly" rows="1" cols="100"><%=selectUserIds%></textarea>
+					<textarea class="w-100" style="height:35px;" readOnly="readOnly" rows="1" cols="100"><%=selectUserIds%></textarea>
 					<input type="hidden" value="individualemail" name="type"/>
 				</alepo-core:div>
 			</alepo-core:div>
