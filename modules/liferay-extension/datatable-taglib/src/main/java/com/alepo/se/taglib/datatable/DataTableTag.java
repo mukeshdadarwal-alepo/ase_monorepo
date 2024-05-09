@@ -1010,6 +1010,15 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 outText.append(String.format("{'data' : '%s'  , 'name': '%s', 'title': '%s'  %s} ", currentColumnName, columnNameKey,
                         currentColumnName, fnRenderString));
             }
+            else if (columnNameKey.equalsIgnoreCase("noLabel"))
+            {
+                String fnRenderString = StringPool.BLANK;
+                if (fnRenderFunctions.containsKey(StringPool.BLANK + i))
+                {
+                    fnRenderString = ", \"render\": function (  data, type, row  ) { " + fnRenderFunctions.get(StringPool.BLANK + i) + " }";
+                }
+                outText.append(String.format("{'data': null, 'defaultContent': '' %s} ", fnRenderString));
+            }
             else
             {
                 String fnRenderString = StringPool.BLANK;
@@ -1299,7 +1308,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 logger.info("evalString :" + evalString);
                 out.append("<th>" + evalString + "</th>");
             }
-            else if (entry.getKey().equalsIgnoreCase("null"))
+            else if (entry.getKey().equalsIgnoreCase("null") || entry.getKey().equalsIgnoreCase("noLabel"))
             {
                 out.append("<th></th>");
             }
