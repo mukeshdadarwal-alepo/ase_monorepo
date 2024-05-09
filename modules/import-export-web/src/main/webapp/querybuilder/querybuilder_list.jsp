@@ -70,7 +70,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	addMvcPath="/querybuilder/querybuilder_form.jsp"
 	queryId="exportTemplate.list"
-	showUpdateLink = "true">			
+	showUpdateLink = "false">			
 	<fnrender columnIndex="2">
 		return '<a href="javascript: ;;" onclick="createURL(' + row['templateIndex'] + ');">' + row['templateName'] + '</a>';	
 	</fnrender>

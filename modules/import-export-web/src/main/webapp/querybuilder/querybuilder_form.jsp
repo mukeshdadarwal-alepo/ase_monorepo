@@ -241,7 +241,7 @@ jQuery(document).ready(function() {
 
 });
 jQuery(document).ready(function() {
-	makeAjaxSubmit('alepo-managetemplates-form', false, true);
+	makeAjaxSubmit('alepo-managetemplates-form', true, true);
 });
 
 function onSuccessExecute(data){

@@ -8,8 +8,8 @@ function makeAjaxSubmitUpload(formId, doFormReset, extendSuccessAction){
 		dataType: 'json',	
 		beforeSubmit: function(){
 			$('.response').remove();
-			$("#import-button").remove();
 			if($('#' + formId).valid()){
+				$("#import-button").remove();
 				actionHTMLUpload = $('#' + formId).find('.actions:first').html();				
 				$('#' + formId).find('.actions:first').html('<span class="processing">&nbsp;</span>');
 				$(".uploadProgressDiv").show();
