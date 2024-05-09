@@ -31,7 +31,7 @@
 	{
 		var cancelFreezeRequestURL = "<%=cancelFreezeURL.toString()%>";
 		cancelFreezeRequestURL = cancelFreezeRequestURL.replace('replace',freezeRequestIndex);
-		modalPopup('<liferay-ui:message key="CANCEL_REQUEST" />', cancelFreezeRequestURL);
+		modalPopup('<liferay-ui:message key="CANCEL_REQUEST" />', cancelFreezeRequestURL,400,300);
 	}
 
 	function userFilter(formId, data)

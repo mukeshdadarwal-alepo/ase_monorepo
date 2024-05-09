@@ -148,9 +148,7 @@ jQuery(document).ready(function() {
 	                    <c:if test="${mode eq 'Freeze'}">
 	                        <alepo-core:div class="col-md-12 pb-2" dependson="startFreezeDate">
 								<alepo-core:div class="row">
-									<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FROMDATE" dependson="startFreezeDate"/></label>
-								</alepo-core:div>
-								<alepo-core:div class="row">
+									<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FROMDATE" dependson="startFreezeDate"/></label>&nbsp;&nbsp;
 									<%if(subscriber.isPrepaid()){%>
 										<alepo-core:input name="startFreezeDate1" id="fromDate" readonly="readonly" value="<%=currentDate %>"/>
 									<%}else{%>
@@ -181,8 +179,8 @@ jQuery(document).ready(function() {
 							
 							<alepo-core:div class="col-md-12 pb-2 px-0" dependson="freezeFeePerBillingCycle">
 								<alepo-core:div class="row px-3">
-										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
-									<alepo-core:div class="ml-7">
+										<label class="pl-1"><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
+									<alepo-core:div class="ml-6 pl-2">
 										<label id="freezeFeePerBillingCycle" for="freezeFeePerBillingCycle" >${currencySymbol} ${freezeFeePerBillingCycle}</label>
 									</alepo-core:div>
 								</alepo-core:div>
@@ -214,7 +212,7 @@ jQuery(document).ready(function() {
 									<label><alepo-core:message key="Comments" dependson="unFreezeComments"/></label>
 	                            </alepo-core:div>
 								<alepo-core:div class="row">
-	                                <textarea name="<portlet:namespace/>unFreezeComments" id="unFreezeComments" class="required" maxchars="750"></textarea>
+	                                <textarea name="<portlet:namespace/>unFreezeComments" id="unFreezeComments" class="w-100 required" maxchars="750"></textarea>
 	                            </alepo-core:div>
 	                        </alepo-core:div>
 						</c:if>

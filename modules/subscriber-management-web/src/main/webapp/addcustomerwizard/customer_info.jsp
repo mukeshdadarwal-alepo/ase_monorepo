@@ -157,12 +157,12 @@
 				</alepo-core:select>
 		</alepo-core:div>
 		</alepo-core:div>
-		<alepo-core:div dependson="userSubCategory" class="col-md-6 pb-2">
+		<alepo-core:div dependson="userSubCategory" class="col-md-6 pb-2 pl-4">
 			<alepo-core:div class="row">
 				<label><alepo-core:message key="SUB_TYPE"/></label>
 			</alepo-core:div>
 			<alepo-core:div class="row">
-				<alepo-core:select class="alepo-customtag-element" name="userSubCategory" id="userSubCategory">
+				<alepo-core:select class="alepo-customtag-element w-100" name="userSubCategory" id="userSubCategory">
 					<option value=""><liferay-ui:message key="--None--"/></option>
 				</alepo-core:select>
 			</alepo-core:div>
@@ -330,13 +330,13 @@
 											<portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
 											<portlet:param name="CMD" value="referreduser_popup" />
 									</portlet:renderURL>
-									<alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="mt-4 mx-2" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="700" popupheight="600" popupId="" />
+									<alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="mt-4 mx-2" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
 								</alepo-core:div>							
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2"	dependson="tags">
 								<alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
 								<alepo-core:div class="row" dependson="tags">	
-									<div>
+									<div class="scrollContainer">
 										<div class="tagContainer">
 											<div id="myTags" class="simple-tags autocomplete" ></div>
 										</div>
