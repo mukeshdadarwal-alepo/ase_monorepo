@@ -16,17 +16,16 @@
 		emailFlag = true;
 	}		
 	
-	
-	PortletURL proformaInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	proformaInvoice.setParameter("mvcPath", "/360customerview/accountsummary/proformaInvoice.jsp");
+    String pName = "viewtestinvoices_WAR_subscribermanagement"; 
+    long plidVal=LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true, pName);
+	PortletURL proformaInvoice = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);
 	proformaInvoice.setParameter("CMD", "generateProformaInvoice");
 	proformaInvoice.setParameter("subscriberId", subscriberObj.getSubscriberId());
 	
-	PortletURL getGeneratedProformaInvoice = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
-	getGeneratedProformaInvoice.setParameter("mvcPath", "/360customerview/accountsummary/proformaInvoice.jsp");
+	PortletURL getGeneratedProformaInvoice = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);
 	getGeneratedProformaInvoice.setParameter("CMD", "getProformaInvoice");
 	
-	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RESOURCE_PHASE);
 	downloadURL.setParameter("CMD", "downloadFile");
 	downloadURL.setParameter("templateName","testinvoice.rptdesign");
 	downloadURL.setParameter("testInvoice","true");
@@ -114,15 +113,24 @@
 			}
 		});
 	}
+	function formatDate(dateString) {
+		  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+		  const date = new Date(dateString);
+		  return date.toLocaleDateString('en-US', options);
+	}
 	function loadProformaInvoice(proformaInvoiceRowMap,billIndex,total)
 	{		
 		var TotalAmount = currencyFormater(proformaInvoiceRowMap[0].total);
 		var startDate = new Date(proformaInvoiceRowMap[0].billstartdate); 
 		var endDate = new Date(proformaInvoiceRowMap[0].billenddate); 
 		createDate = proformaInvoiceRowMap[0].createdate; 
-		invoicePath = new Date(proformaInvoiceRowMap[0].invoicepath); 
+		invoicePath = proformaInvoiceRowMap[0].invoicepath; 
+		const inputStartDate = startDate;
+		const formattedStartDate = formatDate(inputStartDate);
+		const inputEndDate = endDate;
+		const formattedEndDate = formatDate(inputEndDate);
 		
-		var date = startDate.format('M d, Y') + " - " + endDate.format('M d, Y');
+		var date = formattedStartDate + " - " + formattedEndDate;
 		var invoiceHeader = 	"	<tr> " +
 									"	<td> " +
 									"		<label style='text-align:left;'><liferay-ui:message key='INVOICE_NUMBER'/></label> " +
@@ -195,7 +203,7 @@
 		$("#invoiceTable").append("<tr style=' border-top: thin solid; border-bottom: thin solid;'><td colspan = 2><label style='text-align:left;'><liferay-ui:message key='INVOICE_TOTAL'/><label></td><td></td><td>"+TotalAmount+"</td></tr>");
 	}
 	function openInvoicePopUp() {	
-		window.open('<%=downloadURL%>&billIndex='+billIndex+'&createDate='+createDate+'&userIndex='+<%=recId%>+'&invoicePath'+invoicePath);
+		window.open('<%=downloadURL%>&billIndex='+billIndex+'&createDate='+createDate+'&userIndex='+<%=recId%>);
 		return false;
     }
 	function sendEmail(){
@@ -207,7 +215,7 @@
 			return;
 		}
 			
-		$.getJSON('<%=downloadURL%>&billIndex='+billIndex+'&createDate='+createDate+'&userIndex='+<%=recId%>+'&invoicePath'+invoicePath,function(data){
+		$.getJSON('<%=downloadURL%>&billIndex='+billIndex+'&createDate='+createDate+'&userIndex='+<%=recId%>,function(data){
 			
 			if(data.downloadFilePath!=null || data.downloadFilePath!='undefined'){
 				
@@ -261,17 +269,11 @@
 	<form id="alepo-proformaInvoice-fm" name="<portlet:namespace/>fm"  method="POST">
 
 		<alepo-core:div  class="taglib-search-iterator">
-			
-
-		<fieldset class="ui-accordion-header">
-			
 			<table style="padding:10px 10px 20px 20px" class="column">
 				<tbody id="invoiceTable">
 				</tbody>
 			</table>
 			
-		</fieldset>
-
 		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 			<input type="button" class="save-button" id="terminateContractSubmitBTN" value="<liferay-ui:message key="DOWNLOAD"/>" onclick="return openInvoicePopUp()" /> 
 			<input type="button" class="email-button btn btn-primary" value="<liferay-ui:message key="SEND_EMAIL"/>"  onclick="sendEmail();" />

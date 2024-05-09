@@ -234,7 +234,7 @@
 		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){
 		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','<%=listOTCCharges%>',1000,800);
 		    }else if($(this).parent().attr('class').indexOf('generatePerformaInvoice')>-1){
-		    	modalPopup('<liferay-ui:message key="PROFORMA_INVOICE" />','<%=generateProformaInvoiceUrl%>',450,300);
+		    	modalPopup('<liferay-ui:message key="PROFORMA_INVOICE" />','<%=generateProformaInvoiceUrl%>',700,450);
 		    }   
 		});
 		if('<%=subscriberObj.getPaymentType()%>' == 0)
