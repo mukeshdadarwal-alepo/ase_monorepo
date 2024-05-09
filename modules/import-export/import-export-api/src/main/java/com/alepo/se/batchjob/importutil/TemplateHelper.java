@@ -219,6 +219,8 @@ public class TemplateHelper
 			buildQuery = buildQuery(tableName, columnList, whereclause);
 		} else if (queryType == CUSTOM_QUERY) {
 			buildQuery = SqlQueriesUtil.getInstance().getQuery(tableName) + " where " + whereclause;
+            String baseQuery = "SELECT %s FROM (%s) as subquery";
+            buildQuery = String.format(baseQuery, columnList, buildQuery);
 		}
 
 		List<Object> exportData = new ArrayList<Object>();
@@ -229,6 +231,8 @@ public class TemplateHelper
 			return returnList;
 		}
 		String[] columns = columnList.split(",");
+        String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter",
+                            "admin.conf");
         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
         {
             Object valueString = (Object) iterator.next();
@@ -258,7 +262,7 @@ public class TemplateHelper
                     returnList.add(StringUtils.join(forCommaIssue, ","));
 				}
 				else if(queryType == CUSTOM_QUERY) {
-					returnList.add(StringUtils.join(forCommaIssue, "|"));
+					returnList.add(StringUtils.join(forCommaIssue, delimiter));
 				}
             }
             else

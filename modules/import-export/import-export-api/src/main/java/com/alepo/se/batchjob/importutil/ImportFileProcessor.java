@@ -12,6 +12,7 @@ import com.alepo.se.workflow.handler.DelegateHandler;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.alepo.se.administrator.conf.ConfUtil;
 
 import java.io.BufferedReader;
 import java.io.DataInputStream;
@@ -110,6 +111,8 @@ public class ImportFileProcessor implements Runnable
                 boolean first = true;
                 BufferedReader br = new BufferedReader(new InputStreamReader(dataInputStream, Charset.defaultCharset()));
                 String line = null;
+                String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter",
+                            "admin.conf");
                 while ((line = br.readLine()) != null)
                 {
                     if (!isCancelled())
@@ -147,7 +150,7 @@ public class ImportFileProcessor implements Runnable
                                     line = line + "|" + keyToOverride[1];
                                 }
                             }
-                            String[] columns = line.split("\\|", -1);
+                            String[] columns = line.split("\\" + delimiter, -1);
                             if (isOverrideAllowed && overridePosition != -1)
                             {
                                 columns[overridePosition] = keyToOverride[1];

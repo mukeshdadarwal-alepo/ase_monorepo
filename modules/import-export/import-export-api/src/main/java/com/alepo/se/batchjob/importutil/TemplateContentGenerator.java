@@ -223,13 +223,15 @@ public class TemplateContentGenerator
         String[] invalidDaaValues = null;
         Map<String, String[]> resultMap = new HashMap<String, String[]>();
         int j = 0;
+        String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter",
+                            "admin.conf");
         for (Iterator iterator = dataToInsert.iterator(); iterator.hasNext();)
         {
             String _data = (String) iterator.next();
             String[] _columnData = {};
 
 			if (outputFormat == TXT_FORMAT) {
-				_columnData = _data.split("\\|", -1);
+				_columnData = _data.split("\\" + delimiter, -1);
 			}
 			else {
 				_columnData = _data.split("\\,", -1);
@@ -336,7 +338,7 @@ public class TemplateContentGenerator
 
 				if (i != columns.length - 1) {
 					if (outputFormat == TXT_FORMAT) {
-						returnValuesString.append("|");
+						returnValuesString.append(delimiter);
 					}
 					else if (outputFormat == CSV_FORMAT) {
 						returnValuesString.append(",");
