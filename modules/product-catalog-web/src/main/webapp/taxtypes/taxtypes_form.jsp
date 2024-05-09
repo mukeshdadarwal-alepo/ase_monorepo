@@ -37,8 +37,8 @@
 
 	$(document).ready(function(){
 		diplayTaxSlabs();
-	    var recId = "<%= recId %>";
-	    if(recId > 0){
+	    var taxIndex = "<%= recId %>";
+	    if(taxIndex > 0){
 			$('.tax').each(function() {
 		        if(parseFloat($(this).val()) <= 0.0) {
 		            $(this).val('');
