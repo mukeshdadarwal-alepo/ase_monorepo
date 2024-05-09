@@ -250,11 +250,11 @@
                 <div class="card-title"><liferay-ui:message key="SYSTEM_USERS_ONLINE" /></div>
                 <div class="card-info">
                     <div class="card-value" id="systemUsersOnline"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
-                    <div class="card-action">
-                        <a href="javascript:;" onclick="getActiveUsersCount();">
-                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
-                        </a>
-                    </div>
+                </div>
+                <div class="card-view d-flex flex-row-reverse">
+                    <a href="javascript:;" class="refresh-link" onclick="getActiveUsersCount();">
+                       <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                   </a>
                 </div>
             </div>
         </alepo-core:div>
@@ -265,14 +265,12 @@
                 <div class="card-title"><liferay-ui:message key="TOTAL_ACTIVE_USERS" /></div>
                 <div class="card-info">
                     <div class="card-value" id="totalActiveUsers"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
-                    <div class="card-action">
-                        <a href="javascript:;" onclick="getTotalActiveUsersCount();">
-                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
-                        </a>
-                    </div>
                 </div>
-                <div class="card-view">
-                    <a href="<%=subscriberDetailURL.toString()%>&userActive=1" class="view-link">View</a>
+                <div class="card-view d-flex flex-row-reverse">
+                    <a href="<%=subscriberDetailURL.toString()%>&userActive=1" class="view-link"><span class="fa-solid fa-arrow-up-right-from-square alepo-card-icon-color"></span></a>
+                    <a href="javascript:;" class="refresh-link" onclick="getTotalActiveUsersCount();">
+                        <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                    </a>
                 </div>
             </div>
         </alepo-core:div>
@@ -283,14 +281,12 @@
                 <div class="card-title"><liferay-ui:message key="USERS_IN_DATABASE" /></div>
                 <div class="card-info">
                     <div class="card-value" id="totalUsers"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
-                    <div class="card-action">
-                        <a href="javascript:;" onclick="getUsersCount();">
-                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
-                        </a>
-                    </div>
                 </div>
-                <div class="card-view">
-                    <a href="<%=subscriberDetailURL.toString()%>" class="view-link">View</a>
+                <div class="card-view d-flex flex-row-reverse">
+                    <a href="<%=subscriberDetailURL.toString()%>" class="view-link"><span class="fa-solid fa-arrow-up-right-from-square alepo-card-icon-color"></span></a>
+                    <a href="javascript:;" class="refresh-link" onclick="getUsersCount();" >
+                        <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                    </a>
                 </div>
             </div>
         </alepo-core:div>
@@ -301,11 +297,11 @@
                 <div class="card-title"><liferay-ui:message key="TOTAL_AFFILIATES" /></div>
                 <div class="card-info">
                     <div class="card-value" id="totalAffiliates"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
-                    <div class="card-action">
-                        <a href="javascript:;" onclick="getAffiliatesCount();">
-                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
-                        </a>
-                    </div>
+                </div>
+                <div class="card-view d-flex flex-row-reverse">
+                   <a href="javascript:;" class="refresh-link" onclick="getAffiliatesCount();">
+                       <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                   </a>
                 </div>
             </div>
         </alepo-core:div>
@@ -315,11 +311,11 @@
                 <div class="card-title"><liferay-ui:message key="NEW_CUSTOMERS" /></div>
                 <div class="card-info">
                     <div class="card-value" id="totalNewCustomers"><img src="/o/wintersky-theme/images/ajax/loading.gif"></div>
-                    <div class="card-action">
-                        <a href="javascript:;" onclick="getNewCustomersCount();">
-                            <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
-                        </a>
-                    </div>
+                </div>
+                <div class="card-view d-flex flex-row-reverse">
+                    <a href="javascript:;" class="refresh-link" onclick="getNewCustomersCount();">
+                       <span class="glyphicon glyphicon-repeat alepo-card-icon-color"></span>
+                   </a>
                 </div>
             </div>
         </alepo-core:div>
@@ -334,10 +330,10 @@
 	padding: 0.1vw 0.1vw;
 }
 .font-size-label {
-	display: table;
-	font-size: 3.2vw !important;
-	font-weight: 400 !important;
-	color: var(--alepo-text-white);
+    display: table;
+    font-size: 3.2vw !important;
+    font-weight: 500 !important;
+    color: var(--alepo-color900);
 }
 .view-show-text{
 	position: absolute;
