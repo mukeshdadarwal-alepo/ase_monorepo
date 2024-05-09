@@ -248,7 +248,7 @@ body {
  
 
 .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) ,.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) , .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item) {
-  color: var(--alepo-btn-outline-primary-color);
+  color: var(--alepo-offwhite);
   border-color: var(--alepo-btn-outline-primary-border-color);
   background-color: var(--alepo-color300);
 }
@@ -710,7 +710,19 @@ table.dataTable thead th {
 }
 
 table.dataTable.display tbody tr.odd>.sorting_1, table.dataTable.order-column.stripe tbody tr.odd>.sorting_1 {
-    background-color: var(--alepo-table-odd-color) !important;
+    background-color: var(--alepo-color100) !important;
+}
+
+.moon table.dataTable.display tbody tr.odd>.sorting_1,.moon table.dataTable.order-column.stripe tbody tr.odd>.sorting_1 {
+    background-color: var(--alepo-dark400) !important;
+}
+
+table.dataTable.display tbody tr.odd:hover>.sorting_1, table.dataTable.order-column.stripe tbody tr.odd:hover>.sorting_1 {
+    background-color: var(--alepo-color200) !important;
+}
+
+.moon table.dataTable.display tbody tr.odd:hover>.sorting_1,.moon table.dataTable.order-column.stripe tbody tr.odd:hover>.sorting_1 {
+    background-color: var(--alepo-dark300) !important;
 }
 
 .sorting_disabled input[type=checkbox]{
@@ -853,6 +865,10 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-group.c-mb-4{
 	margin-left: 1.5rem !important;
+}
+
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .portlet-content{
+    padding :0px !important;
 }
 
 
@@ -1748,6 +1764,8 @@ table.dataTable tbody tr{
 .alepo-card-icon-color{
 	color: var(--alepo-color900);
     font-size: large;
+    font-size: 20px !important;
+    padding: 5px;
 }
 
 .card-info {
@@ -1786,10 +1804,6 @@ a.view-link:hover {
     background: transparent !important;
 }
 
-.entry-content{
-    font-size: small;
-}
-
 .breadcrumb-item.active, .breadcrumb-item .active {
     color: var(--alepo-color950) !important;
 }
@@ -1799,6 +1813,7 @@ a.view-link:hover {
 
 .entry-content {
     color: var(--alepo-color1000) !important;
+    font-size: 0.8rem;
 }
 
 .component-subtitle {
@@ -1870,7 +1885,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 .moon .yui3-widget-hd.modal-header {
-    background-color: var(--alepo-dark300) !important;
+    background-color: var(--alepo-dark200) !important;
     border-color: var(--alepo-dark100) !important;
 }
 
@@ -1950,4 +1965,89 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 .alptabletop .dt-buttons{
     margin: 0.5rem 1rem 0.5rem;
+}
+
+table.dataTable.no-footer {
+    border-bottom: none !important;
+}
+
+.moon table.dataTable tr.dtrg-group td {
+          background-color: var(--alepo-dark200) !important;
+      }
+
+.moon .ui-dialog-titlebar.ui-corner-all.ui-widget-header.ui-helper-clearfix.ui-draggable-handle {
+    border-bottom: 1px solid var(--alepo-dark100) !important;
+    background: var(--alepo-dark200) !important;
+}
+
+.moon .ui-widget-header {
+    color: var(--alepo-color1000) !important;
+}
+
+.moon .ui-widget-content {
+  color: var(--alepo-color1000) !important;
+}
+
+.moon .ui-dialog .ui-dialog-content {
+   background: var(--alepo-dark300) !important;
+}
+
+.moon .ui-widget-content {
+          border: 1px solid var(--alepo-dark100) !important;
+          background-color: var(--alepo-dark200) !important;
+          color: var(--alepo-color1000) !important;
+      }
+
+.moon .preferences-dialog .row:nth-child(even) {
+          background-color: var(--alepo-dark300) !important;
+      }
+
+.moon .preferences-header {
+          background-color: var(--alepo-color300) !important;
+      }
+.moon .preferences-container {
+          border: 1px solid var(--alepo-dark100) !important;
+      }
+
+.moon .preferences-dialog .row {
+          border-bottom: 1px solid var(--alepo-dark100) !important;
+      }
+.moon .ui-state-default,.moon .ui-widget-content .ui-state-default,.moon .ui-widget-header .ui-state-default,.moon .ui-button,.moon html .ui-button.ui-state-disabled:hover,.moon html .ui-button.ui-state-disabled:active {
+          background: var(--alepo-dark200) !important;
+      }
+      
+.moon .ui-state-default,.moon .ui-widget-content .ui-state-default,.moon .ui-widget-header .ui-state-default,.moon .ui-button,.moon html .ui-button.ui-state-disabled:hover,.moon html .ui-button.ui-state-disabled:active {
+    border: 1px solid var(--alepo-dark200);
+}
+
+.alptablewrapper .fa-solid.fa-pen {
+   color: var(--alepo-color900) !important;
+   font-size: 8px;
+}
+
+.moon .taglib-header .header-title{
+    color: var(--alepo-color1000) !important;
+}
+
+.moon a.sheet-subtitle {
+    color: var(--alepo-color1000) !important;
+}
+
+.moon .sheet {
+      background-color: var(--alepo-dark200) !important;
+      border-color: var(--alepo-dark200) !important;
+}
+.entries .lexicon-icon {
+    fill: var(--alepo-color1000) !important;
+}
+
+.taglib-header  .lexicon-icon {
+    fill: var(--alepo-color1000) !important;
+}
+
+.moon .sticker .lexicon-icon {
+    fill: var(--alepo-color0) !important;
+}
+.component-subtitle{
+    font-size : 0.9rem !important
 }

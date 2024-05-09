@@ -110,6 +110,7 @@ Liferay.on('allPortletsReady', function() {
 	jQuery('.notificationwrapper .alepo-list-header').addClass('card-header list-header-padding bg-white border-bottom card-border-color');
 	jQuery('.notificationwrapper .alepo-accordion-header').addClass('card-header card-header-padding bg-gray border-bottom card-border-color');
 	jQuery('.notificationwrapper .alepo-card-body').addClass('card-body card-border-color');
+	$('.portlet-announcements a.btn.btn-secondary').removeClass('btn-secondary').addClass('btn-primary');
 	jQuery('.layout-content.portlet-layout').addClass('layout-bg');
 	jQuery('#content').addClass('alp-bg');
 

@@ -197,13 +197,13 @@
 			<footer id="footer" role="contentinfo">
 				<div class="container-fluid p-3">
 					<div class="row px-2">
-						<div class="col-md-5 text-center text-md-left">
+						<div class="col-3 text-center text-md-left">
 							<@liferay.language key="footer-copyright" />
 							<a class="footer-text-color" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external"><@liferay.language key="footer.company" /></a>&nbsp;<@liferay.language key="footer.year" />&nbsp;
 							| &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html" target="popup" 
   									onclick="window.open('/o/alepo-theme/html/agreement.html','popup','width=600,height=600'); return false;"><@liferay.language key="footer.company.agreement" /></a> 
 						</div>
-						<div class="col-md-7 text-center text-md-left">
+						<div class="col text-center text-md-left">
 						<marquee class="license_expiration_message"> ${license_expiration_message} </marquee>
 						</div>
 					</div>
