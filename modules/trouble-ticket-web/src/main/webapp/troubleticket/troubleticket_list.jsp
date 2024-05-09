@@ -3,16 +3,10 @@
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 
 <%
-	String _from360 = null;
-	String _fromAffiliate360 = null;
-	if(request.getParameter("from360")!=null && Boolean.parseBoolean(request.getParameter("from360"))){
-		_from360 = request.getParameter("from360");	
-	}
-	 if(request.getParameter("fromAffiliate360")!=null && Boolean.parseBoolean(request.getParameter("fromAffiliate360"))){
-		 _fromAffiliate360 =request.getParameter("fromAffiliate360");
-	 }
-	 cleanResourceURL.setParameter("BLOCK_MODE", "true");
-	if(_from360==null) {
+	boolean fromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("isFromCust360")),false);
+	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
+	cleanResourceURL.setParameter("BLOCK_MODE", "true");
+	if(!fromCust360) {
 		if(UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "Ticket Owner", user.getUserId(), true)) {
 		    cleanResourceURL.setParameter("appFilter", "table.ASSIGNEDUSER.SCREENNAME:" + user.getScreenName());
 		}	
@@ -27,14 +21,11 @@
 			}  
 			cleanResourceURL.setParameter("appFilter", values);
 		}
-		else if((sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") && request.getParameter("fromAffiliate360")!=null && Boolean.parseBoolean(request.getParameter("fromAffiliate360"))) {
+		else if((sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)+"").equals("admin") && fromAffiliate360) {
 			String values = "table.AFFILIATES.AFFILIATENAME:" +request.getParameter("affiliateName") +"," + "table.ASSGINEDAFFILIATES.AFFILIATENAME:" + request.getParameter("affiliateName")  +":or";
 			cleanResourceURL.setParameter("appFilter", values);
 		}
 	}
-	
-	long plidValADD = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(),true,"troubleticket_WAR_troubleticket");
-	String pNameADD = "troubleticket_WAR_troubleticket";
 	
 	 Map<String, String> statusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTStatus");
 	 
@@ -43,27 +34,24 @@
 	 String _userId = null;
 	 String customerId=null;
 	 SubscriberState currentState = SubscriberState.ACTIVE;
-	 if(request.getParameter("from360")!=null && Boolean.parseBoolean(request.getParameter("from360")))
+	 if(fromCust360)
 	 {
-		 _from360 = request.getParameter("from360");
-			_userIndex =(request.getParameter("from360")!=null && Boolean.parseBoolean(request.getParameter("from360")))?request.getParameter("userIndex"):"";
-			if(request.getParameter("recId")!=null && (request.getParameter("from360")!=null && Boolean.parseBoolean(request.getParameter("from360")))){
-			   _userId=request.getParameter("recId");	
-			   Subscriber subscriberObj = SubscriberLocalServiceUtil.getSubscriber(new Long(_userId));
-			   customerId=subscriberObj.getSubscriberId();
-				currentState = subscriberObj.getState();
-			}
+		_userIndex =request.getParameter("userIndex");
+		if(request.getParameter("recId")!=null){
+		   _userId=request.getParameter("recId");	
+		   Subscriber subscriberObj = SubscriberLocalServiceUtil.getSubscriber(new Long(_userId));
+		   customerId=subscriberObj.getSubscriberId();
+		   currentState = subscriberObj.getState();
+		}
 	 }
 	 
 	 
 	 String _affiliateIndex=null;
 	 String _affiliateName = null;
 	 
-	 if(request.getParameter("fromAffiliate360")!=null && Boolean.parseBoolean(request.getParameter("fromAffiliate360"))){
-		 _fromAffiliate360 = request.getParameter("fromAffiliate360");
+	 if(fromAffiliate360){
 		 _affiliateIndex = request.getParameter("affiliateIndex");
 		 _affiliateName = request.getParameter("affiliateName");
-		 
 	 }
 	 
 	 List<Object> troubleTicketList=new ArrayList<Object>();
@@ -111,30 +99,27 @@
 	function returnRenderURL(dataValue)
 	{
 		var url = "<%=updateTicketURL%>";
-		url = url+"&&recId="+dataValue;
-		<%if(_from360 !=null){%>
-		 	var from360="<%=_from360%>";		 	
-			url = url+"&&from360="+from360;
+		url = url+"&recId="+dataValue;
+		<%if(fromCust360){%>
+		 	var from360="<%=fromCust360%>";		 	
+			url = url+"&from360="+from360;
 		<%}%>
-		  <%if(_fromAffiliate360 !=null){%>
-	 		var fromAffiliate360="<%=_fromAffiliate360%>";		 	
-			url = url+"&&fromAffiliate360="+fromAffiliate360;
+		  <%if(fromAffiliate360){%>
+	 		var fromAffiliate360="<%=fromAffiliate360%>";		 	
+			url = url+"&fromAffiliate360="+fromAffiliate360;
 		<%}%>
 	return '<a href="#" onClick="location.href=\''+url+'\'">'+dataValue+'</a>';
 	
 	}
 
 	jQuery(document).ready(function() {
-    var  fromCustomer360="<%=_from360%>"
-    var  fromAffiliate360="<%=_fromAffiliate360%>"
+    var  fromCustomer360=<%=fromCust360%>;
 	$("select[name='table.STATUS.CONFIGKEY']").append('<option value="99">Overdue</option>');
-		if(fromCustomer360==="true")
+		if(fromCustomer360)
 		{
-			$("[name=table.RAISEDFOR]").val("<%=customerId%>");
-			$("[name=table.CUSTOMERS.USERID]").val("<%=customerId%>");
+			$("[name='table.RAISEDFOR']").val("<%=customerId%>");
+			$("[name='table.CUSTOMERS.USERID']").val("<%=customerId%>");
 		}
-		$("#status").css("display","none");
-		
 		$("label[for=advanceSearch]").css('display', 'none');
 	});
 	jQuery(document).change(function() {
@@ -191,13 +176,13 @@
 	        }
 		}
 		
-		var bulkModifyUrls = "<%=bulkModifyUrls%>"+"&&ticketIndex"+ticketIndex;
-		<%if(_from360 !=null){%>
-			bulkModifyUrls=bulkModifyUrls+"&&from360="+"<%=_from360%>"+"&&userID="+"<%=_userId%>"+"&&recId="+"<%=_userIndex%>";
+		var bulkModifyUrls = "<%=bulkModifyUrls%>"+"&ticketIndex"+ticketIndex;
+		<%if(fromCust360){%>
+			bulkModifyUrls=bulkModifyUrls+"&from360="+"<%=fromCust360%>"+"&userID="+"<%=_userId%>"+"&recId="+"<%=_userIndex%>";
 		<%}%>
 		// adding affiliate360 details 
-		<%if(_fromAffiliate360 !=null){%>	 	
-		   bulkModifyUrls=bulkModifyUrls+"&&fromAffiliate360="+"<%=_fromAffiliate360%>"+"&&affiliateIndex="+"<%=_affiliateIndex%>"+"&&affiliateName="+"<%=_affiliateName%>";
+		<%if(fromAffiliate360){%>	 	
+		   bulkModifyUrls=bulkModifyUrls+"&fromAffiliate360="+"<%=fromAffiliate360%>"+"&affiliateIndex="+"<%=_affiliateIndex%>"+"&affiliateName="+"<%=_affiliateName%>";
 	    <%}%>
 		
 		location.href = bulkModifyUrls;
@@ -214,13 +199,27 @@
 		%>
 		return "";
 	}
+
+	function addTicket()
+	{
+		var url = "<%=addTicketURL%>";
+		// adding details from customer 360
+		<%if(fromCust360){%>
+			url=url+"&from360="+"<%=fromCust360%>"+"&userID="+"<%=_userId%>"+"&recId="+"<%=_userIndex%>";
+		<%}%>
+		// adding affiliate360 details 
+		<%if(fromAffiliate360){%>
+		   url=url+"&fromAffiliate360="+"<%=fromAffiliate360%>"+"&affiliateIndex="+"<%=_affiliateIndex%>"+"&affiliateName="+"<%=_affiliateName%>";
+	    <%}%>
+		location.href=url;
+	}
 	
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTroubleTicket"
 	datatableColumns="
 		checkbox,
-		table.TROUBLETICKETS.TROUBLETICKETINDEX@orig,
+		noLabel,
 		table.TROUBLETICKETS.TROUBLETICKETINDEX,
 		table.TROUBLETICKETS.TROUBLETICKETTYPE,
 		table.RAISEDFOR,
@@ -250,7 +249,7 @@
 	addVisible="false"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	hidddenColumnsIndex="9,10,12,13,14,15,16,17,20" 
-	pushVariables="ADD_NO_SELECT=ADD_NO_SELECT" 
+	pushVariables="ADD_NO_SELECT=ADD_NO_SELECT"
 	dataColumnToAddDefaultDateSearch="table.TROUBLETICKETS.LASTMODIFY"
 	usePostMethod="true">
 
@@ -282,7 +281,7 @@
 	</fnrender>
 	<actionHTML> 
 	<%if(currentState != SubscriberState.FINALIZED){ %>
-		<input <%=getDisplay("addTicket")%> class="add-button" type="Button" value="<liferay-ui:message key="ADD_TICKET"/>" onClick="location.href='<%=addTicketURL.toString()%>'" />
+		<input <%=getDisplay("addTicket")%> class="add-button" type="Button" value="<liferay-ui:message key="ADD_TICKET"/>" onClick="addTicket();" />
 	<%}%>
 		<input <%=getDisplay("bulkModify")%> type="button" class="lockbutton oTroubleTicket_delete-button" id="bulkmodify-button-button" value="<liferay-ui:message key="BULK_MODIFY" />"  onclick="return bulkModify();" style="display:none">
 	</actionHTML>

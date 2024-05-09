@@ -46,7 +46,11 @@ function showMoreSearchOptions(obj) {
                      </div>
                      <div class="col-md-4">
                         <label><liferay-ui:message key="STATUS_CONFIGKEY" /></label>
-                        <br> 
+                        <br>
+                        <select class="search-condition-select form-control" id="status" style="display: none;">
+                        	<option value="eq">Is</option>
+                        	<option value="ne">Not Equals</option>
+                        </select> 
                         <select class="search form-control" name="table.STATUS.CONFIGKEY" searchcondition="status">
                               <option value="">All</option>
                               <%for (String statusKey : statusMap.keySet()) {%>
@@ -121,7 +125,7 @@ function showMoreSearchOptions(obj) {
                         <input type="text" class="toDate search sqlDate inp-bdr-rad" readonly="" name="table.TROUBLETICKETS.TICKETDUEDATE" searchcondition="TICKETDUEDATEToCheck" size="20" style="display:none;">
                      </div>
                      <div class="col-md-12 pt-3 pb-2">
-                        <a id="showMoreSearchOptions" href="#" onclick="showMoreSearchOptions(this);">
+                        <a id="showMoreSearchOptions" onclick="showMoreSearchOptions(this);">
                            <liferay-ui:message key="SHOW_ADVANCED_OPTIONS"/>
                         </a>
                      </div>
