@@ -87,16 +87,8 @@
 	
 	Boolean showTTServiceOrder = GetterUtil.getBoolean(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems","IsServiceOrderShowable"), true);
 	
-    String from360 = "";
-    if(request.getParameter("from360") != null)
-    {
-    	from360= request.getParameter("from360");
-    }
-    String fromAffiliate360 = null;
-    if(request.getParameter("fromAffiliate360") != null)
-    {
-    	fromAffiliate360= request.getParameter("fromAffiliate360");
-    }
+    boolean fromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("from360")),false);
+	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
     
 	  String selectedTab = "EXTERNAL_NOTES";
 	   if(!isShowable("externalnotes"))
@@ -239,7 +231,7 @@
 	
 	function redirectToPage() {	
 		var url = "";
-		if("<%=from360%>" == "true")
+		if(<%=fromCust360%>)
 		{
 			var userindex360 = $('[name=<portlet:namespace/>subscriberIndex]').val();
 			if(userindex360 != null && userId360 != null)
@@ -259,7 +251,7 @@
 		            '&refreshTime=<%=currentTime%>';
 			}	
 		}
-		else if("<%=fromAffiliate360%>" == "true"){
+		else if(<%=fromAffiliate360%>){
 			var affiliateIndex = $('[name=<portlet:namespace/>affiliateIndex]').val();
 			var affiliateName= $('[name=<portlet:namespace/>affiliateName]').val();
 			if(userindex360 != null && userId360 != null)

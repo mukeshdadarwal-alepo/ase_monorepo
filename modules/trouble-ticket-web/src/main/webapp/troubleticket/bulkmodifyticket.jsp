@@ -22,15 +22,10 @@
 			}
 		}
 	}
-	String from360 = null;
-    if(request.getParameter("from360") != null)
-    {
-    	from360= request.getParameter("from360");
-    }
-	String fromAffiliate360 = null;
-    if(request.getParameter("fromAffiliate360") != null) {
-    	fromAffiliate360= request.getParameter("fromAffiliate360");
-    }
+    
+    boolean fromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("from360")),false);
+	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
+	
 	Map<String, String> disallowedStatusMap = ConfUtil.getInstance().getKeyValues("[TTBulkModifyDisallowedStatus]", "Message.properties");
 	String disallowedStatus = disallowedStatusMap.get("TTBulkModifyDisallowedStatus");
 	List<String> disallowedStatusArray = Arrays.asList(disallowedStatus.split(","));
@@ -74,7 +69,7 @@
 		$('#affiliate-assign-search').hide();
 		$('[name=<portlet:namespace/>assignedAffiliateName]').attr("readOnly",true);
 		$('[name=<portlet:namespace/>assignedAffiliateIndex]').val("");
-		<%if(fromAffiliate360!=null) {%>
+		<%if(fromAffiliate360) {%>
 	    	$("#affiliate-search").hide();
 		<%}%>
 		$('[name=<portlet:namespace/>troubleTicketType]').change(function(){
@@ -216,7 +211,7 @@
 	}
 	function renderURLfun() {
 		var url = "";
-		if("<%=from360%>" == "true")
+		if(<%=fromCust360%>)
 		{
 			var userindex360 = $('[name=<portlet:namespace/>subscriberIndex]').val();
 			var userId360= $('[name=<portlet:namespace/>customerName]').val();
@@ -237,7 +232,7 @@
 		            '&refreshTime=<%=currentTime%>';
 			}	
 		}
-		else if("<%=fromAffiliate360%>" == "true"){
+		else if(<%=fromAffiliate360%>){
 			var affiliateIndex = $('[name=<portlet:namespace/>affiliateIndex]').val();
 			var affiliateName= $('[name=<portlet:namespace/>affiliateName]').val();
 			if(userindex360 != null && userId360 != null)

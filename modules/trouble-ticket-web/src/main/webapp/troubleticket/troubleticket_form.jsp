@@ -3,7 +3,6 @@
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 
 <%
-	Long recId = ParamUtil.getLong(request, "recId");
 	long userIndex = ParamUtil.getLong(request, "userIndex");
 	long affiliateIndex = ParamUtil.getInteger(request, "affiliateIndex");
 	String affiliateName = ParamUtil.getString(request, "affiliateName");
@@ -42,15 +41,8 @@
 	createURL.setParameter("CMD", "view");
 	createURL.setWindowState(WindowState.NORMAL);
 	
-	
-	String from360 = "";
-	if (request.getParameter("from360") != null) {
-	  from360 = request.getParameter("from360");
-	}
-	String fromAffiliate360 = null;
-	if (request.getParameter("fromAffiliate360") != null) {
-	  fromAffiliate360 = request.getParameter("fromAffiliate360");
-	}
+	boolean fromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("from360")),false);
+	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
 	
 	String userId = "";
 	
@@ -90,7 +82,7 @@ jQuery(document).ready(function() {
     var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
     var userId360 = <%=userId360%> ;
     var fromAffiliate360 = <%=fromAffiliate360%> ;
-    if (userId360 == null && fromAffiliate360 == null) {
+    if (userId360 == null && !fromAffiliate360) {
         var tRaisedFor = "Customer";
         setCategory(troubleTicketPlid, ttType, null, null, tRaisedFor);
     } 
@@ -135,7 +127,6 @@ $().ready(function() {
 });
 
 jQuery(document).ready(function() {
-
     var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
     var categoryIndex = $('[name=<portlet:namespace/>ttCategoryIndex]').val()
     $(".subcategoryaddtionals").hide();
@@ -146,7 +137,7 @@ jQuery(document).ready(function() {
     $('[name=<portlet:namespace/>assignedAffiliateIndex]').val("");
     $('[name=<portlet:namespace/>userGroupIndex]').addClass("required"); 
     <%
-    if (fromAffiliate360 != null) {
+    if (fromAffiliate360) {
         %>
         $(".customerSelection").css("display", "none");
         $(".affilaiteSelection").show();
@@ -252,7 +243,7 @@ function showdata() {
 
 function redirectToPage() {
     var url = "";
-    if ("<%=from360%>" == "true") {
+    if (<%=fromCust360%>) {
         var userindex360 = $('[name=<portlet:namespace/>subscriberIndex]').val();
         var userId360 = $('[name=<portlet:namespace/>customerName]').val();
         if (userindex360 != null && userId360 != null) {
@@ -271,7 +262,7 @@ function redirectToPage() {
                 '&userId=' + userId360 +
                 '&refreshTime=<%=currentTime%>';
         }
-    } else if ("<%=fromAffiliate360%>" == "true") {
+    } else if (<%=fromAffiliate360%>) {
         var affiliateIndex = $('[name=<portlet:namespace/>affiliateIndex]').val();
         var affiliateName = $('[name=<portlet:namespace/>affiliateName]').val();
         if (userindex360 != null && userId360 != null) {
