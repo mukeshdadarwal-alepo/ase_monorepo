@@ -106,9 +106,22 @@ public class SubscriberOperationsHistoryUtil implements Runnable
     }
 
 
+    /**
+     * Validates the IP address of the userThreadObject ensuring it is not a loopback
+     * address. If it is, attempts to replace it with the local host's IP address. Logs
+     * warnings or errors as appropriate when validation or correction cannot be
+     * performed.
+     */
     private void validateIpAddress()
     {
+        // If userThreadObject is null, there's nothing to validate.
+        if (this.userThreadObject == null)
+        {
+            logger_.warn("userThreadObject is null; cannot validate IP address.");
+            return;
+        }
         String ip = this.userThreadObject.getRemoteIp().toLowerCase();
+        // Try to set the correct IP address if it's a loopback address.
         if ("127.0.0.1".equals(ip) || "0.0.0.0".equals(ip))
         {
             try
@@ -117,7 +130,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             }
             catch (UnknownHostException e)
             {
-                logger_.error(e.getMessage());
+                logger_.error("Unable to determine local host IP address." + e.getMessage());
             }
         }
     }
