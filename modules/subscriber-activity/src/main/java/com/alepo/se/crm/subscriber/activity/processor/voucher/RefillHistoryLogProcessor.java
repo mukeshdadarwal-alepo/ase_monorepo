@@ -40,8 +40,8 @@ import org.json.simple.parser.ParseException;
 public class RefillHistoryLogProcessor extends RequestProcessorAbstract
 {
 
-    private static Log logger = LogFactoryUtil.getLog(RefillHistoryLogProcessor.class);
-    private static JSONParser parser = new JSONParser();
+    private static final Log logger = LogFactoryUtil.getLog(RefillHistoryLogProcessor.class);
+    private static final JSONParser parser = new JSONParser();
 
 
     public RefillHistoryLogProcessor() throws AlepoCustomException
