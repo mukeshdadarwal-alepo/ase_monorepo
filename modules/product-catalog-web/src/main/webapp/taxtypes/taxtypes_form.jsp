@@ -4,11 +4,12 @@
 
 
 <%
+	final String EDIT_MODE = "edit";
     String mode = request.getParameter("CMD");
     TaxTypes resultSet = null;
 	TaxTypesExtended extended = null;
 	String recId = "";
-    if (mode.equals("edit"))
+    if (mode.equals(EDIT_MODE))
     {
         recId = (String) request.getParameter("recId");
         resultSet = TaxTypesLocalServiceUtil.getTaxTypes(Long.parseLong(recId));
@@ -109,7 +110,7 @@
 		}
 	}
 
-	function validate() {		
+	function validateTitles() {		
 		var title1 = $('#taxOneDesc').val();
 		var title2 = $('#taxTwoDesc').val();
 		var title3 = $('#taxThreeDesc').val();
@@ -1291,12 +1292,12 @@ function renderStringUrl(){
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
             <c:choose>
                 <c:when test="${param.CMD == 'form'}">
-                    <alepo-core:submit id="save-button" languageKey="Save" onClick="return validate()" dependson="save" />
+                    <alepo-core:submit id="save-button" languageKey="Save" onClick="return validateTitles()" dependson="save" />
                     <input name="reset-button" id="reset-button" type="reset" />
                     <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" />
                 </c:when>
                 <c:when test="${param.CMD == 'edit'}">
-                    <alepo-core:submit id="update-button" onClick="return validate()" languageKey="UPDATE" dependson="update" />
+                    <alepo-core:submit id="update-button" onClick="return validateTitles()" languageKey="UPDATE" dependson="update" />
                     <input name="reset-button" id="reset-button" type="reset" />
                     <c:choose>
 						<c:when test="${fromInventorySales == 'true'}">
