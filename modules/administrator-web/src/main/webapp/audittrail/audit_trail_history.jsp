@@ -38,6 +38,8 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 			"autoWidth": false,
 			"order": [[ 1, "asc" ]]
 		});
+		$(".dataTables_paginate paging_full_numbers").addClass("dbtn-group btn-group-toggle");
+		$(".paginate_button").addClass("btn btn-outline-primary btn-sm");
 	});
 	function checkCheckbox()
 	{
@@ -79,6 +81,7 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 			<input type="button" class="cancel-button" value="<liferay-ui:message key='CANCEL'/>" onClick="location.href='<%=renderBackURL.toString()%>'">
 		</div>
 		<br/>
+		<div class="alptablewrapper">
 		<table id="alepo-audittrail-table" class="display">
 			<thead>
 				<tr class="portlet-section-header results-header">
@@ -110,6 +113,7 @@ PortletURL renderBackURL = renderResponse.createRenderURL();
 				%>
 			</tbody>
 		</table>
+		</div>
 	</div>
 </form>
 </div>
