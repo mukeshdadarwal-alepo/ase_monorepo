@@ -115,6 +115,7 @@ public class ManageSubscriptionProcessor extends RequestProcessorAbstract
             throws SystemException, AlepoRollBackException
     {
         subscriptionFromRequest.setSubscriptionIndex(CounterLocalServiceUtil.increment(Subscriptions.class.getName()));
+        subscriptionFromRequest.setSubscriptionActive(1);
         return subscriptionFromRequest;
     }
 
