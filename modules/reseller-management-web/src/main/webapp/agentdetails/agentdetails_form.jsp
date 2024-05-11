@@ -290,17 +290,8 @@
 			<% } %>
 			<div class="col-md-6 pb-2 myaccount departments">
 				<%			
-                        PortletURL portletURLGroup = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-                    	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-                        portletURLGroup.setParameter("struts_action", "/enterprise_admin/select_user_group");
-                        SearchContainer searchContainerGroup =	new UserGroupSearch(renderRequest, portletURLGroup);
-                        
-                        UserGroupDisplayTerms displayTerms = (UserGroupDisplayTerms)searchContainerGroup.getSearchTerms();
-                        LinkedHashMap groupParamsGroup = new LinkedHashMap();
-                        int maxUserGroupLimit = 999;
-                        List<UserGroup> userGroups  = UserGroupLocalServiceUtil.search(company.getCompanyId(), displayTerms.getName(), displayTerms.getDescription(), groupParamsGroup, false, searchContainerGroup.getStart(), searchContainerGroup.getEnd(), searchContainerGroup.getOrderByComparator());			
-                        				
-                        %>
+                List<UserGroup> userGroups  = UserGroupLocalServiceUtil.getUserGroups(0, UserGroupLocalServiceUtil.getUserGroupsCount());        			
+                %>
 				<div class="row">
 					<label>
                            <alepo-core:message key="SYSUSERGROUPS" />
@@ -321,16 +312,7 @@
 			</div>
 			<div class="col-md-6 pb-2 myaccount" style="display: none">
 				<%			
-                        PortletURL portletURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-                    	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-                        portletURL.setParameter("struts_action", "/enterprise_admin/select_community");
-                        SearchContainer searchContainer =	new GroupSearch(renderRequest, portletURL);
-                        
-                        GroupSearchTerms searchTerms = (GroupSearchTerms)searchContainer.getSearchTerms();
-                        
-                        LinkedHashMap groupParams = new LinkedHashMap();
-                        
-                        List<Group> groups  = GroupLocalServiceUtil.search(company.getCompanyId(), searchTerms.getName(), searchTerms.getDescription(), groupParams, false, searchContainer.getStart(), searchContainer.getEnd(), searchContainer.getOrderByComparator());			
+					List<Group> groups  = GroupLocalServiceUtil.getGroups(0, GroupLocalServiceUtil.getGroupsCount());
                 %>
 				<div class="row">
 					<label>
