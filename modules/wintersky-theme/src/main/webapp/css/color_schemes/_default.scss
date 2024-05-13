@@ -1631,3 +1631,12 @@ label.color-white{
 {
  margin-left:33px;
 }
+ .context-menu
+ {
+ list-style-type: none;
+ margin: 0;
+ padding: 0;
+ display: none;
+ background-color: #f9f9f9;
+ box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+ }
