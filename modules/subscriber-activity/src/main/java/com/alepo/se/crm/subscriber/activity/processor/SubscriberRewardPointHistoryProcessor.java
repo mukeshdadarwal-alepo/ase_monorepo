@@ -20,7 +20,7 @@ import org.osgi.service.component.annotations.Component;
 public class SubscriberRewardPointHistoryProcessor extends RequestProcessorAbstract
 {
 
-    protected final static Log LOGGER = LogFactoryUtil.getLog(SubscriberRewardPointHistoryProcessor.class);
+    private final static Log LOGGER = LogFactoryUtil.getLog(SubscriberRewardPointHistoryProcessor.class);
 
 
     /**
