@@ -36,7 +36,7 @@ jQuery(document).ready(function() {
 	 requestFrom="<%=requestFrom%>";
 	    <%		   
 	    	if (loggedInAffiliateIndex > 0) {
-				appFilter.add("table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
+				appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
 			 	pushVariables ="appFilter="+appFilter;			
 				 if(requestFrom.equalsIgnoreCase("assginedTo")){
 					 appFilter.add("table.affiliates.affiliateIndex:" + affiliates+":in");
