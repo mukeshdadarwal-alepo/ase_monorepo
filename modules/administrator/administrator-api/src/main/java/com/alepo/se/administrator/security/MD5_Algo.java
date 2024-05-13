@@ -8,7 +8,6 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 
 
-
 /**
  * The class MD5_Algo is used to encrypt the MD5 password.
  */

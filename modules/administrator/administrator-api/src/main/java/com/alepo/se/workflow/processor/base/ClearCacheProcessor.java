@@ -21,7 +21,8 @@ import java.lang.reflect.Method;
 
 
 /**
- * The class GenericEntityRequest extends a request processor abstract class to process, add, update and delete the generic entity data.
+ * The class GenericEntityRequest extends a request processor abstract class to process,
+ * add, update and delete the generic entity data.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ClearCacheProcessor extends RequestProcessorAbstract
@@ -62,7 +63,7 @@ public class ClearCacheProcessor extends RequestProcessorAbstract
             Class entityClass = Class.forName(entityName);
             EntityCacheUtil.clearCache(entityClass);
             FinderCacheUtil.clearCache(entityClass);
-            //FinderCacheUtil.clearCache(FINDER_CLASS_NAME_LIST);
+            // FinderCacheUtil.clearCache(FINDER_CLASS_NAME_LIST);
             logger_.debug(" Processing request for entity..." + entityName);
             Class entityLocalServiceUtil = UIHelper.returnEntityUTIL(entityClass);
             Method method = entityLocalServiceUtil.getMethod("clearCache");

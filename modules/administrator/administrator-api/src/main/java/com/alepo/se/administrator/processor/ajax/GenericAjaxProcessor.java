@@ -18,7 +18,6 @@ import org.json.JSONArray;
 import org.json.JSONException;
 
 
-
 /**
  * The class GenericAjaxProcessor extends Ajax processor class to add, filter, search and
  * list the final value.

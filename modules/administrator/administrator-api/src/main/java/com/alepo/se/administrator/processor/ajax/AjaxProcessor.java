@@ -30,7 +30,6 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
-
 /**
  * The class AjaxProcessor is used to perform the search and filter operations for listing
  * the final result.

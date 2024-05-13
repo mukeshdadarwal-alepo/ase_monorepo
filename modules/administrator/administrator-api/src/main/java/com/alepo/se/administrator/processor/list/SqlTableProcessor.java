@@ -47,7 +47,6 @@ import org.springframework.util.LinkedCaseInsensitiveMap;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
  * The class SqlTableProcessor processes and executes the Sql table queries from either
  * system or database.
@@ -427,77 +426,77 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
             else
             {
-              if (inputMap.containsKey(inputEntry.getKey()))
-              {
-                TableData columnData = inputEntry.getValue();
-                if (columnData == null)
+                if (inputMap.containsKey(inputEntry.getKey()))
                 {
-                    continue;
-                }
-                String actualValue = inputMap.get(inputEntry.getKey());
-                if (columnData.getCondition().equals("like"))
-                {
-                    whereClause = whereClause + " AND " + columnData.getColumnName() + " like '%" + actualValue + "%' ";
-                }
-                else
-                {
-                    if (columnData.getColumnName().contains("[d]"))
+                    TableData columnData = inputEntry.getValue();
+                    if (columnData == null)
                     {
-                        logger_.trace("date element appending to_date ");
-                        try
-                        {
-                            if (columnData.getCondition().equalsIgnoreCase("le") && actualValue.split(StringPoolExt.SPACE).length == 1)
-                            {
-                                actualValue = actualValue + " 23:59:59";
-                            }
-                            actualValue = AjaxHelper.getDbDateFormat(actualValue);
-                        }
-                        catch (AlepoCustomException e1)
-                        {
-                            throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1,
-                                    inputEntry.getKey().replaceAll("\\[[a-z]*\\]", ""));
-                        }
-                        whereClause = whereClause + "and " + columnData.getColumnName().replace("[d]", "") + " "
-                                + AjaxHelper.getSQLOperator(columnData.getCondition()) + " " + actualValue + " ";
+                        continue;
                     }
-                    else if (columnData.getColumnName().contains(IPSTRING))
+                    String actualValue = inputMap.get(inputEntry.getKey());
+                    if (columnData.getCondition().equals("like"))
                     {
-                        logger_.trace("got ip in request ip=" + actualValue + ", converting it to integer="
-                                + CommonUtils.getInstance().convertIpIntoLong(actualValue));
-                        whereClause = whereClause + "and " + columnData.getColumnName().replace(IPSTRING, "") + " "
-                                + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '"
-                                + CommonUtils.getInstance().convertIpIntoLong(actualValue) + "' ";
+                        whereClause = whereClause + " AND " + columnData.getColumnName() + " like '%" + actualValue + "%' ";
                     }
                     else
                     {
-                        if (AjaxHelper.getSQLOperator(columnData.getCondition()).equals("in"))
+                        if (columnData.getColumnName().contains("[d]"))
                         {
-                            if (actualValue.contains(","))
+                            logger_.trace("date element appending to_date ");
+                            try
                             {
-                                actualValue = actualValue.replaceAll(StringPool.SPACE, StringPool.BLANK).replaceAll(StringPool.COMMA, "','");
+                                if (columnData.getCondition().equalsIgnoreCase("le") && actualValue.split(StringPoolExt.SPACE).length == 1)
+                                {
+                                    actualValue = actualValue + " 23:59:59";
+                                }
+                                actualValue = AjaxHelper.getDbDateFormat(actualValue);
                             }
-                            if (StringUtils.isEmpty(actualValue))
+                            catch (AlepoCustomException e1)
                             {
-                                continue;
+                                throw new AlepoCustomException(e1.getOperation(), e1.getErrorKey(), e1,
+                                        inputEntry.getKey().replaceAll("\\[[a-z]*\\]", ""));
                             }
-                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
-                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + "( '" + actualValue + "' )";
+                            whereClause = whereClause + "and " + columnData.getColumnName().replace("[d]", "") + " "
+                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + " " + actualValue + " ";
                         }
-                        else if (SERIAL_NUMBER_STRING_LIST.contains(inputEntry.getKey().toUpperCase()))
+                        else if (columnData.getColumnName().contains(IPSTRING))
                         {
-                            String modifiedvalue = "cast(" + actualValue + " as int)";
-                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
-                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + modifiedvalue + " ";
+                            logger_.trace("got ip in request ip=" + actualValue + ", converting it to integer="
+                                    + CommonUtils.getInstance().convertIpIntoLong(actualValue));
+                            whereClause = whereClause + "and " + columnData.getColumnName().replace(IPSTRING, "") + " "
+                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '"
+                                    + CommonUtils.getInstance().convertIpIntoLong(actualValue) + "' ";
                         }
                         else
                         {
-                            whereClause = whereClause + "and " + columnData.getColumnName() + " "
-                                    + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '" + actualValue + "' ";
+                            if (AjaxHelper.getSQLOperator(columnData.getCondition()).equals("in"))
+                            {
+                                if (actualValue.contains(","))
+                                {
+                                    actualValue = actualValue.replaceAll(StringPool.SPACE, StringPool.BLANK).replaceAll(StringPool.COMMA, "','");
+                                }
+                                if (StringUtils.isEmpty(actualValue))
+                                {
+                                    continue;
+                                }
+                                whereClause = whereClause + "and " + columnData.getColumnName() + " "
+                                        + AjaxHelper.getSQLOperator(columnData.getCondition()) + "( '" + actualValue + "' )";
+                            }
+                            else if (SERIAL_NUMBER_STRING_LIST.contains(inputEntry.getKey().toUpperCase()))
+                            {
+                                String modifiedvalue = "cast(" + actualValue + " as int)";
+                                whereClause = whereClause + "and " + columnData.getColumnName() + " "
+                                        + AjaxHelper.getSQLOperator(columnData.getCondition()) + modifiedvalue + " ";
+                            }
+                            else
+                            {
+                                whereClause = whereClause + "and " + columnData.getColumnName() + " "
+                                        + AjaxHelper.getSQLOperator(columnData.getCondition()) + " '" + actualValue + "' ";
+                            }
                         }
                     }
                 }
             }
-          }    
         }
         logger_.trace("{where clause appended: " + whereClause + "}");
         // if no fields found to filter , throw

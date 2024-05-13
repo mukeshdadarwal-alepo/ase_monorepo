@@ -10,7 +10,6 @@ import java.io.UnsupportedEncodingException;
 import org.apache.commons.codec.binary.Hex;
 
 
-
 /**
  * The class XOR_Algo is used to encrypt and decrypt the password.
  */

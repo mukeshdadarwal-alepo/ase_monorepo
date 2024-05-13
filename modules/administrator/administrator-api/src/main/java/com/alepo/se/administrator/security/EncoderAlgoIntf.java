@@ -3,7 +3,6 @@
  */
 package com.alepo.se.administrator.security;
 
-
 /**
  * This is the interface for EncoderAlgoIntf.
  */

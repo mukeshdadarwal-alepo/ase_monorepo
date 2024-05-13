@@ -85,7 +85,7 @@ public class CustomQueryFinderImpl extends CustomQueryFinderBaseImpl implements 
         }
         catch (Exception e)
         {
-            logger.error("Error occured "+e.getMessage());
+            logger.error("Error occured " + e.getMessage());
         }
         return openSession;
     }

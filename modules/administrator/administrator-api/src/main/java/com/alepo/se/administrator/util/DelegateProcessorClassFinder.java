@@ -22,7 +22,6 @@ import org.springframework.context.annotation.ClassPathScanningCandidateComponen
 import org.springframework.core.type.filter.AssignableTypeFilter;
 
 
-
 /**
  * The class ClassFinder is used to find classes.
  */
@@ -91,7 +90,7 @@ public class DelegateProcessorClassFinder
                     }
                     catch (ClassNotFoundException e)
                     {
-                        _logger.error("Error occurred: "+e.getMessage());
+                        _logger.error("Error occurred: " + e.getMessage());
                     }
                 }
                 //

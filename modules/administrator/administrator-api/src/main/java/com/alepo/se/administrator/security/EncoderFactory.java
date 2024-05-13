@@ -11,7 +11,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class EncoderFactory acts as a factory for creating encoder objects.
  * 

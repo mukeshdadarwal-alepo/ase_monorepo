@@ -16,6 +16,7 @@ import java.nio.file.WatchService;
 
 public class ResourceReloadThread implements Runnable
 {
+
     private static final Log logger = LogFactoryUtil.getLog(ResourceReloadThread.class);
     private StatusCodeResourceBundleService statusCodeResourceBundle;
     private File watchedFolder = new File(System.getProperties().getProperty("catalina.base") + File.separator + "webapps" + File.separator + "ROOT"
@@ -53,11 +54,11 @@ public class ResourceReloadThread implements Runnable
         }
         catch (IOException e)
         {
-            logger.warn("Error occurred: "+e.getMessage());
+            logger.warn("Error occurred: " + e.getMessage());
         }
         catch (InterruptedException e)
         {
-            logger.warn("Error occurred: "+e.getMessage());
+            logger.warn("Error occurred: " + e.getMessage());
         }
     }
 

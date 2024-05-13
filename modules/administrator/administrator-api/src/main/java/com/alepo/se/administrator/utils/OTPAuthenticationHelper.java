@@ -14,6 +14,8 @@ public class OTPAuthenticationHelper
 {
 
     private static final Log logger = LogFactoryUtil.getLog(OTPAuthenticationHelper.class);
+
+
     public static DelegateResponse authenticateOTP(DelegateContext ctx, String decryptedOTP)
     {
         DelegateResponse response = new DelegateResponse();
@@ -47,7 +49,7 @@ public class OTPAuthenticationHelper
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
         }
         return response;
     }

@@ -10,7 +10,6 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class EncoderAlgo is used for the purpose of encrypting the password and maintain
  * the password security.
