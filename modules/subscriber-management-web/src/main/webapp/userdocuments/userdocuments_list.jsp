@@ -6,7 +6,6 @@
     actionURL2 = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.ACTION_PHASE);
     actionURL2.setParameter("CMD", "delete");
 	actionURL2.setParameter("ENTITY", UserDocuments.class.getName());
-	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
 	
     
     actionURL.setParameter("CMD", "delete");
@@ -31,8 +30,6 @@
 <script type="text/javascript">
     $(document).ready(function() {
         // Add event listener for opening and closing details
-        var is360 = " <=%isFromCust360%>";
-        console.log("is30",is360);
         $('#oTableInventoryType-table tbody').on('click', 'td.dt-control', function() {
             var tr = $(this).closest('tr');
             var row = oTableInventoryType.row(tr);
