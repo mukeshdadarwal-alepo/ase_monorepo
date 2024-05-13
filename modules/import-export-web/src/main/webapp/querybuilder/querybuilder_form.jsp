@@ -576,7 +576,7 @@ function onSuccessExecute(data){
 				<div class="col-md-3">
 					<input type="text" id="value" name="<portlet:namespace/>value" disabled="disabled"/>
 				</div>
-				<div class="col-md-3">
+				<div class="col-md-3 pt-1">
 					<input type="button" class="btn btn-outline-secondary" id="addToClause" value="<liferay-ui:message key="ADD" />" name="addToClause"/>
 				</div>
 				</div>
