@@ -4,7 +4,7 @@
 package com.alepo.product.ase.extensions.action;
 
 import static com.alepo.se.extension.constants.LiferayExtensionErrorKeys.ADD_AGENT_FAILED;
-import static com.alepo.se.extension.constants.LiferayExtensionErrorKeys.FAILED_TO_UPDATE_PASSWORD;
+import static com.alepo.se.extension.constants.LiferayExtensionErrorKeys.KEY_FAILED_TO_UPDATE_PASSWORD;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
@@ -270,7 +270,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 }
                 else if (upe instanceof UserPasswordException.MustNotBeEqualToCurrent)
                 {
-                    throw new AlepoCustomException("",FAILED_TO_UPDATE_PASSWORD);
+                    throw new AlepoCustomException("",KEY_FAILED_TO_UPDATE_PASSWORD);
                 }
                 if (upe instanceof UserPasswordException.MustNotBeChangedYet)
                 {
