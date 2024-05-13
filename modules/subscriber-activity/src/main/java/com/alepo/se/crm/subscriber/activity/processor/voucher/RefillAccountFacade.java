@@ -122,7 +122,7 @@ public class RefillAccountFacade
         {
             Map<String, String> configuration = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "cardRecharge");
             boolean isScratchCardEnabled = Boolean.parseBoolean(configuration.get("scratchCardEnabled"));
-            if (isScratchCardEnabled && "refillAccountByVoucher".equalsIgnoreCase(operation))
+            if (isScratchCardEnabled && refillAccountByVoucher.equalsIgnoreCase(operation))
             {
                 restClient.addParameter("voucherId", StringPool.BLANK);
             }
