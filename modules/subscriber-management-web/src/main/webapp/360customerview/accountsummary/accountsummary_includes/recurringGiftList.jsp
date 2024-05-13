@@ -9,6 +9,7 @@
 	function pushFunction(formId, data){
 			data['appFilter']= "table.rgt.gifterSubscriberIndex:<%=userIndex%>";
 	}
+	// This method moves the "Cancel" button to a new location on the screen
 	function moveCancelButton() {
                 var dataTableContainer = $('#oTableRecurringGiftTransfer-list');
                 var cancelButton = $('.cancel-button.float-right');

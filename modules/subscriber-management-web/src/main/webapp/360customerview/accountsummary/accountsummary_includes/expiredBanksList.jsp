@@ -9,6 +9,7 @@
 function pushFunction(formId, data){
 		data['appFilter']= "table.bi.crmSystemId:<%=userIndex%>";
 }
+// This method moves the "Cancel" button to a new location on the screen
 function moveCancelButton() {
             var dataTableContainer = $('#oTableExpiredBanks-list');
             var cancelButton = $('.cancel-button.float-right');
