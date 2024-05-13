@@ -91,9 +91,9 @@
 %>
 
 <script type="text/javascript">
-     var ttStatus =  new Object();
+     var ttStatus = new Map();
 	 <%for(Map.Entry<String,String> entry:statusMap.entrySet()){%>
-	   	 ttStatus['<%=entry.getKey()%>']='<%=entry.getValue()%>';	 
+	   	 ttStatus.set('<%=entry.getKey()%>', '<%=entry.getValue()%>');
 	 <%}%>
 	var  userid;
 	function returnRenderURL(dataValue)
@@ -266,8 +266,8 @@
 			return "No";
 		}			
 	</fnrender>
-	<fnrender columnIndex="6"> 		
-		return ttStatus[row['Status']];
+	<fnrender columnIndex="6">
+	 	return ttStatus.get(row['Status']);
 	</fnrender>
 	<fnrender columnIndex="9"> 
 		if(row['SCREENNAME']=="") {
