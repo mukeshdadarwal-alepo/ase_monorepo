@@ -3,7 +3,6 @@
  */
 package com.alepo.se.administrator.processor.list;
 
-
 /**
  * The class TableData is used to set and process the table data request and return the
  * table column name.

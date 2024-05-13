@@ -192,27 +192,27 @@ public class GenericPortlet extends MVCPortlet
         }
         catch (ClassNotFoundException | NoSuchMethodException | SecurityException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (InstantiationException e)
         {
-            logger.error("Error occurred in instantiation: "+e.getMessage());
+            logger.error("Error occurred in instantiation: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (IllegalAccessException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (IllegalArgumentException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         catch (InvocationTargetException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
             logger.info("Error in processParallelly" + e.getCause());
         }
         return actionResponseClass;

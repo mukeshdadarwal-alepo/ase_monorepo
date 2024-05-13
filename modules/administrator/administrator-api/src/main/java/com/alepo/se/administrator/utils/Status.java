@@ -6,7 +6,6 @@ package com.alepo.se.administrator.utils;
 import com.liferay.petra.string.StringPool;
 
 
-
 /**
  * The class Status provides information on status code, status key and status message.
  */

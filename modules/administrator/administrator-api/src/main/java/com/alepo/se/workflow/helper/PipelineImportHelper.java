@@ -32,7 +32,7 @@ public class PipelineImportHelper
     /** The _log. */
     private static final Log _log = LogFactoryUtil.getLog(PipelineImportHelper.class);
     /** The ase home. */
-    String ASE_HOME ;
+    String ASE_HOME;
 
 
     /**

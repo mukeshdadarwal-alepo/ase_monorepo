@@ -6,7 +6,6 @@ package com.alepo.se.administrator.custom.exception;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
  * The class LicenseValidationException indicates license validation and throws license
  * validation exception messages.

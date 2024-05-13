@@ -276,16 +276,19 @@ public class StatusCodeUtil implements StatusCodeService
      * @param argIndex the arg index
      * @return the string
      */
-    public String replaceArgeument(String messageToReplace, String arg, int argIndex) {
-        if (StringUtils.isEmpty(arg)) {
+    public String replaceArgeument(String messageToReplace, String arg, int argIndex)
+    {
+        if (StringUtils.isEmpty(arg))
+        {
             return messageToReplace.replaceAll("\\[\\{\\d\\}\\]", "");
-        } else {
+        }
+        else
+        {
             String escapedArg = Pattern.quote(arg);
             escapedArg = escapedArg.replaceAll("^\\\\Q|\\\\E$", "");
             return messageToReplace.replaceAll("\\{" + argIndex + "\\}", Matcher.quoteReplacement(escapedArg));
-         }
+        }
     }
-
 
 
     public StatusCodeResourceBundleService getResourceBundle()

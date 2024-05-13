@@ -450,19 +450,26 @@ public abstract class TableAjaxProcessor
         if (resultCoumnName.startsWith("[d]"))
         {
             resultCoumnName = resultCoumnName.trim().replace("[d]", BLANK);
-            if (resultCoumnName.contains("@")) {
+            if (resultCoumnName.contains("@"))
+            {
                 // Splitting the resultColumnName by '@'
                 String[] parts = resultCoumnName.split("@");
-                // Handling the case when there's something to append (i.e., more than one part)
-                if (parts.length > 1) {
+                // Handling the case when there's something to append (i.e., more than one
+                // part)
+                if (parts.length > 1)
+                {
                     resultCoumnName = AjaxHelper.convertDateToString(parts[0].trim());
                     // Appending the part after '@' with "As"
                     resultCoumnName = resultCoumnName + " AS " + parts[1].trim();
-                } else {
+                }
+                else
+                {
                     // if there is nothing after '@', just use the first part
                     resultCoumnName = AjaxHelper.convertDateToString(parts[0].trim());
                 }
-            } else {
+            }
+            else
+            {
                 resultCoumnName = AjaxHelper.convertDateToString(resultCoumnName);
             }
         }

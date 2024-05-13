@@ -465,7 +465,7 @@ public final class LicenseValidator implements Runnable
                     }
                     catch (Exception e)
                     {
-                        logger.error("Error occurred: "+e.getMessage());
+                        logger.error("Error occurred: " + e.getMessage());
                     }
                     if ((expirationDate != null) && (currentDate.after(expirationDate)))
                     {
@@ -901,7 +901,7 @@ public final class LicenseValidator implements Runnable
                 }
                 catch (Exception e)
                 {
-                    logger.error("Error occurred: "+e.getMessage());
+                    logger.error("Error occurred: " + e.getMessage());
                 }
             }
             return expirationDate;

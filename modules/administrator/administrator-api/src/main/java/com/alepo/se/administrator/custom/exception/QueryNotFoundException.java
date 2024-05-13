@@ -3,7 +3,6 @@
  */
 package com.alepo.se.administrator.custom.exception;
 
-
 /**
  * The Class QueryNotFoundException.
  */
