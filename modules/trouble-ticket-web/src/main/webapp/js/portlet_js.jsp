@@ -28,7 +28,7 @@
 	{
 		var url = baseActionUrl;
 		paramMap.forEach((value, key) => {
-            url += "&&"+key+"="+value;
+            url += "&"+key+"="+value;
 		});
         return url;
 	}
@@ -134,7 +134,7 @@
 		return new Promise((resolve,reject)=>{
 			try{
 				var url = "<%=tt_actionURL%>";
-				url=url+"&&CMD=getConfiguration&&configGroup="+configGroup;
+				url=url+"&CMD=getConfiguration&configGroup="+configGroup;
 				$.ajax({
 					type: "POST",
 					url: url,
@@ -455,7 +455,7 @@
 		var userIndex = $('[name=<portlet:namespace/>subscriberIndex]').val();
 		var userDetailsURL = '';
 		paramMap.clear();
-	 	if (userIndex != '0'){
+	 	if (userIndex && userIndex != '0'){
 	 		paramMap.set('CMD', 'getUserTemplate');
 			paramMap.set('userIndex', userIndex);
 			userDetailsURL = getActionUrl(paramMap);
@@ -536,7 +536,8 @@
 					$('#alepo-troubleticket-fm').find('input, textarea, button, select').removeAttr('disabled');
 					$('.attachments').find('input, textarea, button, select').removeAttr('disabled');
 					$('.lockButton').css('visibility','hidden');
-					//$('[name=<portlet:namespace/>userGroupIndex]').attr('disabled','disabled');
+					
+					enableDisableFields();
 				}
 			}
 		});
