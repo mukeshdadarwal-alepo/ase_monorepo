@@ -53,27 +53,27 @@ font-weight: normal;
 
  %>
 
-<!-- <alepo-core:div id="block6"  class="card customer360card offerreports">
+<!-- <alepo-core:div id="block6"  class="customer360card offerreports">
 	
-	<div class="alepo-card-header generic-text-color">
+	<div class="customer-card-header">
 		<h4>&nbsp;<liferay-ui:message key="CUSTOMER_INSIGHT"/></h4>
 	</div>
-	<div class="alepo-card-body">
+	<div class="customer-card-body">
 		<div id="report_holder" style="width:100%;">	
 		</div>
 	</div>
 </alepo-core:div> -->
 
 <link href="<%=ctxPath %>/360customerview/css/custom.css?t=<%=currentTime %>" rel="stylesheet">
-<alepo-core:div id="block7" dependson="provisioningStatus"  class="card customer360card offerreports">
-	
-	<div class="alepo-card-header rose-gradient-background  generic-text-color">
+<alepo-core:div id="block7" dependson="provisioningStatus"  class="customer360card offerreports">
+
+	<div class="customer-card-header">
 		<h4>&nbsp;<liferay-ui:message key="PROVISIONING_STATUS"/></h4>
 		<div id="" class="onclick-Menu" >
 			<a href="javascript: modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',850,580);" >Details</a>
 		</div>	
 	</div>
-	<div class="alepo-card-body">
+	<div class="customer-card-body">
 
 		<alepo-core:div dependson="provisioningStatus">
 			<alepo-core:div class="row nowrap" id="provisioningStatus_table" dependson="PreferredCurrency">
