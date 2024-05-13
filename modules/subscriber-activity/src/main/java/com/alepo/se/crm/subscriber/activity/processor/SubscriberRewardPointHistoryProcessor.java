@@ -75,9 +75,9 @@ public class SubscriberRewardPointHistoryProcessor extends RequestProcessorAbstr
         JSONArray rewardPointsArray = offerFeatures != null ? offerFeatures.optJSONArray("rewardPoints") : null;
         if (rewardPointsArray != null)
         {
-            LOGGER.debug("Parsing reward points for the subscriberIndex: " + ctx.getStringValue("subscriberIndex"));
             long subscriberIndex = Long.parseLong(ctx.getStringValue("subscriberIndex"));
             String operationCode = ctx.getOperationCode();
+            LOGGER.debug("Parsing reward points for the subscriberIndex: " + subscriberIndex);
             for (int i = 0; i < rewardPointsArray.length(); i++)
             {
                 JSONObject rewardPointObject = rewardPointsArray.optJSONObject(i);
