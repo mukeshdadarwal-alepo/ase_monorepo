@@ -4,12 +4,14 @@
 
 
 <%
+	final String EDIT_MODE = "edit";
     String mode = request.getParameter("CMD");
     TaxTypes resultSet = null;
 	TaxTypesExtended extended = null;
-    if (mode.equals("edit"))
+	String recId = "";
+    if (mode.equals(EDIT_MODE))
     {
-        String recId = (String) request.getParameter("recId");
+        recId = (String) request.getParameter("recId");
         resultSet = TaxTypesLocalServiceUtil.getTaxTypes(Long.parseLong(recId));
 		extended = TaxTypesExtendedLocalServiceUtil.findByTaxTypeIndex(Long.parseLong(recId));
     }
@@ -36,6 +38,14 @@
 
 	$(document).ready(function(){
 		diplayTaxSlabs();
+	    var taxIndex = "<%= recId %>";
+	    if(taxIndex > 0){
+			$('.tax').each(function() {
+		        if(parseFloat($(this).val()) <= 0.0) {
+		            $(this).val('');
+		        }
+		    });
+	    }
 	});
 
 	function diplayTaxSlabs() {
@@ -100,11 +110,11 @@
 		}
 	}
 
-	function validate() {
+	function validateTitles() {		
 		var title1 = $('#taxOneDesc').val();
 		var title2 = $('#taxTwoDesc').val();
 		var title3 = $('#taxThreeDesc').val();
-
+		
 		var result1 = isEquals(title1, title2);
 		var result2 = isEquals(title2, title3);
 		var result3 = isEquals(title1, title3);
@@ -276,7 +286,7 @@ function renderStringUrl(){
 								            </label>
 								          </alepo-core:div>
 								          <alepo-core:div class="col-md-6 pb-2">
-								            <alepo-core:input type="text" name="taxOneRate" min="0" max="100" value="${taxTypes.taxOneRate}" class="number greaterThanZero" /><b>(%)</b>
+								            <alepo-core:input type="text" name="taxOneRate" min="0" max="100" value="${taxTypes.taxOneRate}" class="number greaterThanZero tax" /><b>(%)</b>
 								          </alepo-core:div>
 								        </c:when>
 								      </c:choose>
@@ -378,7 +388,7 @@ function renderStringUrl(){
 												</label>
 											</alepo-core:div>
 											<alepo-core:div class="col-md-6 pb-2">
-												<alepo-core:input type="text" name="taxTwoRate" min="0" max="100" value="${taxTypes.taxTwoRate}" class="number greaterThanZero" /><b>(%)</b>
+												<alepo-core:input type="text" name="taxTwoRate" min="0" max="100" value="${taxTypes.taxTwoRate}" class="number greaterThanZero tax" /><b>(%)</b>
 											</alepo-core:div>
 										</c:when>
 									</c:choose>
@@ -480,7 +490,7 @@ function renderStringUrl(){
 							                    </label>
 							                </alepo-core:div>
 							                <alepo-core:div class="col-md-6 pb-2">
-							                    <alepo-core:input name="taxThreeRate" min="0" max="100" value="${taxTypes.taxThreeRate}" class="number greaterThanZero" /><b>(%)</b>
+							                    <alepo-core:input name="taxThreeRate" min="0" max="100" value="${taxTypes.taxThreeRate}" class="number greaterThanZero tax" /><b>(%)</b>
 							                </alepo-core:div>
 							            </c:when>
 							        </c:choose>
@@ -582,7 +592,7 @@ function renderStringUrl(){
 										</alepo-core:div>
 										<alepo-core:div class="col-md-6 pb-2">
 											<br/>
-											<alepo-core:input type="text" name="taxFourRate" min="0" max="100" value="${extended.taxFourRate}" class="number greaterThanZero" /><b>(%)
+											<alepo-core:input type="text" name="taxFourRate" min="0" max="100" value="${extended.taxFourRate}" class="number greaterThanZero tax" /><b>(%)
 										</b></alepo-core:div>
 									</c:when>
 								</c:choose>
@@ -684,7 +694,7 @@ function renderStringUrl(){
 											</label>
 										</alepo-core:div>
 										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input type="text" name="taxFiveRate" min="0" max="100" value="${extended.taxFiveRate}" class="number greaterThanZero" /><b>(%)
+											<alepo-core:input type="text" name="taxFiveRate" min="0" max="100" value="${extended.taxFiveRate}" class="number greaterThanZero tax" /><b>(%)
 										</b></alepo-core:div>
 									</c:when>
 								</c:choose>
@@ -787,7 +797,7 @@ function renderStringUrl(){
 											</label>
 										</alepo-core:div>
 										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input name="taxSixRate" min="0" max="100" value="${extended.taxSixRate}" class="number greaterThanZero" /><b>(%)
+											<alepo-core:input name="taxSixRate" min="0" max="100" value="${extended.taxSixRate}" class="number greaterThanZero tax" /><b>(%)
 										</b></alepo-core:div>
 									</c:when>
 								</c:choose>
@@ -892,7 +902,7 @@ function renderStringUrl(){
 										</alepo-core:div>
 										<alepo-core:div class="col-md-6 pb-2">
 											<br/>
-											<alepo-core:input type="text" name="taxSevenRate" min="0" max="100" value="${extended.taxSevenRate}" class="number greaterThanZero" /><b>(%)
+											<alepo-core:input type="text" name="taxSevenRate" min="0" max="100" value="${extended.taxSevenRate}" class="number greaterThanZero tax" /><b>(%)
 										</b></alepo-core:div>
 									</c:when>
 								</c:choose>
@@ -995,7 +1005,7 @@ function renderStringUrl(){
 											</label>
 										</alepo-core:div>
 										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input type="text" name="taxEightRate" min="0" max="100" value="${extended.taxEightRate}" class="number greaterThanZero" /><b>(%)
+											<alepo-core:input type="text" name="taxEightRate" min="0" max="100" value="${extended.taxEightRate}" class="number greaterThanZero tax" /><b>(%)
 										</b></alepo-core:div>
 									</c:when>	
 								</c:choose>
@@ -1096,7 +1106,7 @@ function renderStringUrl(){
 										</label>
 									</alepo-core:div>
 									<alepo-core:div class="col-md-6 pb-2">
-										<alepo-core:input name="taxNineRate" min="0" max="100" value="${extended.taxNineRate}" class="number greaterThanZero" /><b>(%)
+										<alepo-core:input name="taxNineRate" min="0" max="100" value="${extended.taxNineRate}" class="number greaterThanZero tax" /><b>(%)
 									</b></alepo-core:div>
 								</c:when>
 							</c:choose>
@@ -1200,7 +1210,7 @@ function renderStringUrl(){
 									</alepo-core:div>
 									<alepo-core:div class="col-md-6 pb-2">
 										<br/>
-										<alepo-core:input type="text" name="taxTenRate" min="0" max="100" value="${extended.taxTenRate}" class="number greaterThanZero" /><b>(%)
+										<alepo-core:input type="text" name="taxTenRate" min="0" max="100" value="${extended.taxTenRate}" class="number greaterThanZero tax" /><b>(%)
 									</b></alepo-core:div>
 								</c:when>
 							</c:choose>
@@ -1282,12 +1292,12 @@ function renderStringUrl(){
         <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
             <c:choose>
                 <c:when test="${param.CMD == 'form'}">
-                    <alepo-core:submit id="save-button" languageKey="Save" onClick="return validate()" dependson="save" />
+                    <alepo-core:submit id="save-button" languageKey="Save" onClick="return validateTitles()" dependson="save" />
                     <input name="reset-button" id="reset-button" type="reset" />
                     <alepo-core:button id="cancel-button" onclick="renderStringUrl();" languageKey="Cancel" dependson="cancel" />
                 </c:when>
                 <c:when test="${param.CMD == 'edit'}">
-                    <alepo-core:submit id="update-button" onClick="return validate()" languageKey="UPDATE" dependson="update" />
+                    <alepo-core:submit id="update-button" onClick="return validateTitles()" languageKey="UPDATE" dependson="update" />
                     <input name="reset-button" id="reset-button" type="reset" />
                     <c:choose>
 						<c:when test="${fromInventorySales == 'true'}">
