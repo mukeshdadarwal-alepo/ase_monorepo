@@ -56,7 +56,8 @@ public class GroovyConverter implements GroovyTokenTypes
 
 
     /**
-     * Parses the AST root node for a java class. The AST root node contains the following nodes: PACKAGE_DEF, IMPORT and CLASS_DEF.
+     * Parses the AST root node for a java class. The AST root node contains the following
+     * nodes: PACKAGE_DEF, IMPORT and CLASS_DEF.
      * 
      * @param t AST
      * @param tokenNames String[]
