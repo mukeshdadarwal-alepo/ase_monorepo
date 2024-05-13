@@ -80,6 +80,9 @@
 	    if(isNaN(gbData)) { gbData = 0;}
 	    if(isNaN(mbData)) { mbData = 0;}
 	    if(isNaN(kbData)) { kbData = 0;}
+	    if (gbData   < 10) {gbData   = "0" + gbData;}
+	    if (mbData   < 10) {mbData   = "0" + mbData;}
+	    if (kbData < 10) {kbData = "0" + kbData;}
 		
 	    var data = gbData+':'+mbData +':'+kbData ;
 	    return data + " (GB:MB:KB)";
