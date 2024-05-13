@@ -35,7 +35,7 @@
 // 		    }else if($(this).parent().attr('class').indexOf('refillByDynamicBalanceURL')>-1){
 // 		    	modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />','${refillByDynamicBalanceURL}', 600, 600);
 		    }else if($(this).parent().attr('class').indexOf('expiredBanks')>-1){
-		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','<%=showxpiredBanks%>', 900, 450);
+		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','<%=showExpiredBanks%>', 900, 450);
 	 		}else if($(this).parent().attr('class').indexOf('createStatementLink')>-1){
 	 			createStatementLink();
 	 		}else if($(this).parent().attr('class').indexOf('createValidityStatementLink')>-1){
