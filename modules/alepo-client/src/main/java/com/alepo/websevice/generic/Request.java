@@ -1,40 +1,34 @@
 /**
  * Request.java
  *
- * This file was auto-generated from WSDL
- * by the Apache Axis 1.4 Apr 22, 2006 (06:55:48 PDT) WSDL2Java emitter.
+ * This file was auto-generated from WSDL by the Apache Axis 1.4 Apr 22, 2006 (06:55:48
+ * PDT) WSDL2Java emitter.
  */
-
 package com.alepo.websevice.generic;
 
-public class Request  implements java.io.Serializable 
+public class Request implements java.io.Serializable
 {
+
     private com.alepo.websevice.generic.KeyParam[] keyParam;
-
     private java.lang.String salt;
-
     private java.lang.String sessionId;
-
     private java.lang.String subSystemId;
-
     private java.lang.String subSystemPassword;
 
-    public Request() 
+
+    public Request()
     {
     }
 
-    public Request(
-           com.alepo.websevice.generic.KeyParam[] keyParam,
-           java.lang.String salt,
-           java.lang.String sessionId,
-           java.lang.String subSystemId,
-           java.lang.String subSystemPassword) 
+
+    public Request(com.alepo.websevice.generic.KeyParam[] keyParam, java.lang.String salt, java.lang.String sessionId, java.lang.String subSystemId,
+            java.lang.String subSystemPassword)
     {
-           this.keyParam = keyParam;
-           this.salt = salt;
-           this.sessionId = sessionId;
-           this.subSystemId = subSystemId;
-           this.subSystemPassword = subSystemPassword;
+        this.keyParam = keyParam;
+        this.salt = salt;
+        this.sessionId = sessionId;
+        this.subSystemId = subSystemId;
+        this.subSystemPassword = subSystemPassword;
     }
 
 
@@ -43,7 +37,7 @@ public class Request  implements java.io.Serializable
      * 
      * @return keyParam
      */
-    public com.alepo.websevice.generic.KeyParam[] getKeyParam() 
+    public com.alepo.websevice.generic.KeyParam[] getKeyParam()
     {
         return keyParam;
     }
@@ -54,7 +48,7 @@ public class Request  implements java.io.Serializable
      * 
      * @param keyParam
      */
-    public void setKeyParam(com.alepo.websevice.generic.KeyParam[] keyParam) 
+    public void setKeyParam(com.alepo.websevice.generic.KeyParam[] keyParam)
     {
         this.keyParam = keyParam;
     }
@@ -65,7 +59,7 @@ public class Request  implements java.io.Serializable
      * 
      * @return salt
      */
-    public java.lang.String getSalt() 
+    public java.lang.String getSalt()
     {
         return salt;
     }
@@ -76,7 +70,7 @@ public class Request  implements java.io.Serializable
      * 
      * @param salt
      */
-    public void setSalt(java.lang.String salt) 
+    public void setSalt(java.lang.String salt)
     {
         this.salt = salt;
     }
@@ -87,7 +81,7 @@ public class Request  implements java.io.Serializable
      * 
      * @return sessionId
      */
-    public java.lang.String getSessionId() 
+    public java.lang.String getSessionId()
     {
         return sessionId;
     }
@@ -98,7 +92,7 @@ public class Request  implements java.io.Serializable
      * 
      * @param sessionId
      */
-    public void setSessionId(java.lang.String sessionId) 
+    public void setSessionId(java.lang.String sessionId)
     {
         this.sessionId = sessionId;
     }
@@ -109,7 +103,7 @@ public class Request  implements java.io.Serializable
      * 
      * @return subSystemId
      */
-    public java.lang.String getSubSystemId() 
+    public java.lang.String getSubSystemId()
     {
         return subSystemId;
     }
@@ -120,7 +114,7 @@ public class Request  implements java.io.Serializable
      * 
      * @param subSystemId
      */
-    public void setSubSystemId(java.lang.String subSystemId) 
+    public void setSubSystemId(java.lang.String subSystemId)
     {
         this.subSystemId = subSystemId;
     }
@@ -131,7 +125,7 @@ public class Request  implements java.io.Serializable
      * 
      * @return subSystemPassword
      */
-    public java.lang.String getSubSystemPassword() 
+    public java.lang.String getSubSystemPassword()
     {
         return subSystemPassword;
     }
@@ -142,86 +136,84 @@ public class Request  implements java.io.Serializable
      * 
      * @param subSystemPassword
      */
-    public void setSubSystemPassword(java.lang.String subSystemPassword) 
+    public void setSubSystemPassword(java.lang.String subSystemPassword)
     {
         this.subSystemPassword = subSystemPassword;
     }
 
     private java.lang.Object __equalsCalc = null;
-    public synchronized boolean equals(java.lang.Object obj) 
+
+
+    public synchronized boolean equals(java.lang.Object obj)
     {
-        if (!(obj instanceof Request)) 
+        if (!(obj instanceof Request))
         {
             return false;
         }
         Request other = (Request) obj;
-        if (obj == null) 
+        if (obj == null)
         {
             return false;
         }
-        if (this == obj) 
+        if (this == obj)
         {
             return true;
         }
-        if (__equalsCalc != null) 
+        if (__equalsCalc != null)
         {
             return (__equalsCalc == obj);
         }
         __equalsCalc = obj;
         boolean equals;
-        equals = true 
-                && ((this.keyParam == null && other.getKeyParam() == null) 
-                || (this.keyParam != null 
-                && java.util.Arrays.equals(this.keyParam, other.getKeyParam()))) 
-                && ((this.salt == null && other.getSalt() == null) 
-                || (this.salt != null 
-                && this.salt.equals(other.getSalt()))) 
-                && ((this.sessionId == null && other.getSessionId() == null) 
-                ||  (this.sessionId != null 
-                && this.sessionId.equals(other.getSessionId()))) 
-                &&((this.subSystemId == null && other.getSubSystemId() == null) 
-                ||  (this.subSystemId != null 
-                && this.subSystemId.equals(other.getSubSystemId()))) 
-                &&((this.subSystemPassword == null && other.getSubSystemPassword() == null) 
-                || (this.subSystemPassword != null 
-                && this.subSystemPassword.equals(other.getSubSystemPassword())));
+        equals = true
+                && ((this.keyParam == null && other.getKeyParam() == null)
+                        || (this.keyParam != null && java.util.Arrays.equals(this.keyParam, other.getKeyParam())))
+                && ((this.salt == null && other.getSalt() == null) || (this.salt != null && this.salt.equals(other.getSalt())))
+                && ((this.sessionId == null && other.getSessionId() == null)
+                        || (this.sessionId != null && this.sessionId.equals(other.getSessionId())))
+                && ((this.subSystemId == null && other.getSubSystemId() == null)
+                        || (this.subSystemId != null && this.subSystemId.equals(other.getSubSystemId())))
+                && ((this.subSystemPassword == null && other.getSubSystemPassword() == null)
+                        || (this.subSystemPassword != null && this.subSystemPassword.equals(other.getSubSystemPassword())));
         __equalsCalc = null;
         return equals;
     }
 
     private boolean __hashCodeCalc = false;
-    public synchronized int hashCode() 
+
+
+    public synchronized int hashCode()
     {
-        if (__hashCodeCalc) 
+        if (__hashCodeCalc)
         {
             return 0;
         }
         __hashCodeCalc = true;
         int hashCode = 1;
-        if (getKeyParam() != null) 
+        if (getKeyParam() != null)
         {
-            for (int i = 0; i < java.lang.reflect.Array.getLength(getKeyParam()); i++) 
+            for (int i = 0; i < java.lang.reflect.Array.getLength(getKeyParam()); i++)
             {
                 java.lang.Object obj = java.lang.reflect.Array.get(getKeyParam(), i);
-                if (obj != null && !obj.getClass().isArray()) 
+                if (obj != null && !obj.getClass().isArray())
                 {
                     hashCode += obj.hashCode();
                 }
             }
         }
-        if (getSalt() != null) 
+        if (getSalt() != null)
         {
             hashCode += getSalt().hashCode();
         }
-        if (getSessionId() != null) 
+        if (getSessionId() != null)
         {
             hashCode += getSessionId().hashCode();
         }
-        if (getSubSystemId() != null) 
+        if (getSubSystemId() != null)
         {
             hashCode += getSubSystemId().hashCode();
         }
-        if (getSubSystemPassword() != null) 
+        if (getSubSystemPassword() != null)
         {
             hashCode += getSubSystemPassword().hashCode();
         }
@@ -230,10 +222,8 @@ public class Request  implements java.io.Serializable
     }
 
     // Type metadata
-    private static org.apache.axis.description.TypeDesc typeDesc =
-        new org.apache.axis.description.TypeDesc(Request.class, true);
-
-    static 
+    private static org.apache.axis.description.TypeDesc typeDesc = new org.apache.axis.description.TypeDesc(Request.class, true);
+    static
     {
         typeDesc.setXmlType(new javax.xml.namespace.QName("http://generic.ase.product.alepo.com", "Request"));
         org.apache.axis.description.ElementDesc elemField = new org.apache.axis.description.ElementDesc();
@@ -268,38 +258,32 @@ public class Request  implements java.io.Serializable
         typeDesc.addFieldDesc(elemField);
     }
 
+
     /**
      * Returns the type metadata object.
      */
-    public static org.apache.axis.description.TypeDesc getTypeDesc() 
+    public static org.apache.axis.description.TypeDesc getTypeDesc()
     {
         return typeDesc;
     }
 
+
     /**
      * Returns the custom serializer.
      */
-    public static org.apache.axis.encoding.Serializer getSerializer(
-           java.lang.String mechType, 
-           java.lang.Class javaType,  
-           javax.xml.namespace.QName xmlType) 
+    public static org.apache.axis.encoding.Serializer getSerializer(java.lang.String mechType, java.lang.Class javaType,
+            javax.xml.namespace.QName xmlType)
     {
-        return 
-          new  org.apache.axis.encoding.ser.BeanSerializer(
-            javaType, xmlType, typeDesc);
+        return new org.apache.axis.encoding.ser.BeanSerializer(javaType, xmlType, typeDesc);
     }
+
 
     /**
      * Returns the custom de-serializer.
      */
-    public static org.apache.axis.encoding.Deserializer getDeserializer(
-           java.lang.String mechType, 
-           java.lang.Class javaType,  
-           javax.xml.namespace.QName xmlType) 
+    public static org.apache.axis.encoding.Deserializer getDeserializer(java.lang.String mechType, java.lang.Class javaType,
+            javax.xml.namespace.QName xmlType)
     {
-        return 
-          new  org.apache.axis.encoding.ser.BeanDeserializer(
-            javaType, xmlType, typeDesc);
+        return new org.apache.axis.encoding.ser.BeanDeserializer(javaType, xmlType, typeDesc);
     }
-
 }
