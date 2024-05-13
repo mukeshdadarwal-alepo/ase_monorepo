@@ -20,11 +20,12 @@ import java.lang.reflect.InvocationTargetException;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class ManageSubscriptionProcessor extends RequestProcessorAbstract
 {
 
-	public ManageSubscriptionProcessor() throws AlepoCustomException
+    public ManageSubscriptionProcessor() throws AlepoCustomException
     {
         super(null, false);
     }
@@ -60,7 +61,7 @@ public class ManageSubscriptionProcessor extends RequestProcessorAbstract
         response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         try
         {
-            processMandatoryCheck(ctx);          
+            processMandatoryCheck(ctx);
             ManageRateCutterRecordsUtil rateCutterUtil = ManageRateCutterRecordsUtil.getInstance(ctx);
             if (rateCutterUtil.isRateCutterRequest())
             {
@@ -113,7 +114,8 @@ public class ManageSubscriptionProcessor extends RequestProcessorAbstract
     private Subscriptions addNewSubscription(Subscriptions subscriptionFromRequest, DelegateContext ctx)
             throws SystemException, AlepoRollBackException
     {
-        subscriptionFromRequest.setSubscriptionIndex(CounterLocalServiceUtil.increment(Subscriptions.class.getName()));        
+        subscriptionFromRequest.setSubscriptionIndex(CounterLocalServiceUtil.increment(Subscriptions.class.getName()));
+        subscriptionFromRequest.setSubscriptionActive(1);
         return subscriptionFromRequest;
     }
 
@@ -143,7 +145,7 @@ public class ManageSubscriptionProcessor extends RequestProcessorAbstract
 
     private Subscriptions updateSubscriptionWithSubscriptionIndex(Subscriptions subscriptionFromRequest, DelegateContext ctx)
     {
-        if ((Long)subscriptionFromRequest.getSubscriptionIndex() != null && subscriptionFromRequest.getSubscriptionIndex() > 0)
+        if ((Long) subscriptionFromRequest.getSubscriptionIndex() != null && subscriptionFromRequest.getSubscriptionIndex() > 0)
         {
             try
             {
