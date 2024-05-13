@@ -3,7 +3,6 @@
  */
 package com.alepo.se.workflow.constants;
 
-
 /**
  * The class Operations is used instantiate a new operation.
  */

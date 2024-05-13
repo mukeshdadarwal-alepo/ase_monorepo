@@ -16,7 +16,6 @@ import java.util.Map;
 import java.util.Map.Entry;
 
 
-
 /**
  * The class DynamicQueryHelper is used to create the dynamic queries providing methods to
  * construct and execute those queries.

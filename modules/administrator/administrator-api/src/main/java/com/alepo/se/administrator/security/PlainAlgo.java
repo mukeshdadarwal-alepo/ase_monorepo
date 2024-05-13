@@ -3,7 +3,6 @@
  */
 package com.alepo.se.administrator.security;
 
-
 /**
  * The class PlainAlgo is used to instantiate, encrypt and decrypt the plain algo object.
  */

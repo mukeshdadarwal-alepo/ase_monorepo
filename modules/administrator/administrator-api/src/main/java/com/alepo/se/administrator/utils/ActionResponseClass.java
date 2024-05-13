@@ -10,7 +10,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 
-
 /**
  * The class ActionResponse represents the portlet response to an action request.
  */

@@ -12,7 +12,6 @@ import java.io.InputStream;
 import java.util.Properties;
 
 
-
 /**
  * The class CacheObjectProperties is used to manage the website performance issues.
  */
