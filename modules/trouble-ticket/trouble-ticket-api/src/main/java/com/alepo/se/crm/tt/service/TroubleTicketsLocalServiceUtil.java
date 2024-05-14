@@ -311,6 +311,12 @@ public class TroubleTicketsLocalServiceUtil {
 		return getService().getTroubleTicketsesCount();
 	}
 
+	/**
+	 * Updates the hierarchy type of an existing trouble ticket.
+	 *
+	 * @param troubleTicket The {@code TroubleTickets} object containing the updated hierarchy type information.
+	 * @return The updated {@code TroubleTickets} object after the hierarchy type has been modified.
+	 */
 	public static TroubleTickets updateTicketHierarchyType(
 		TroubleTickets troubleTicket) {
 

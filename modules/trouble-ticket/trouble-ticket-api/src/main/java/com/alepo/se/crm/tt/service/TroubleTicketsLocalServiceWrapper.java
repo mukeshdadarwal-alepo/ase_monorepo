@@ -341,6 +341,12 @@ public class TroubleTicketsLocalServiceWrapper
 		return _troubleTicketsLocalService.getTroubleTicketsesCount();
 	}
 
+	/**
+	 * Updates the hierarchy type of an existing trouble ticket.
+	 *
+	 * @param troubleTicket The {@code TroubleTickets} object containing the updated hierarchy type information.
+	 * @return The updated {@code TroubleTickets} object after the hierarchy type has been modified.
+	 */
 	@Override
 	public com.alepo.se.crm.tt.model.TroubleTickets updateTicketHierarchyType(
 		com.alepo.se.crm.tt.model.TroubleTickets troubleTicket) {
