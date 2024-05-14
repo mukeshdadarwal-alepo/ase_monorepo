@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.persistence;
 
 import com.alepo.se.crm.rc.model.ZoneRateNames;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the zone rate names service. This utility wraps <code>com.alepo.se.crm.rc.service.persistence.impl.ZoneRateNamesPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the zone rate names service. This utility wraps
+ * <code>com.alepo.se.crm.rc.service.persistence.impl.ZoneRateNamesPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,316 +43,373 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see ZoneRateNamesPersistence
  * @generated
  */
-public class ZoneRateNamesUtil {
+public class ZoneRateNamesUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(ZoneRateNames zoneRateNames) {
-		getPersistence().clearCache(zoneRateNames);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(ZoneRateNames zoneRateNames)
+    {
+        getPersistence().clearCache(zoneRateNames);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, ZoneRateNames> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<ZoneRateNames> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, ZoneRateNames> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<ZoneRateNames> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<ZoneRateNames> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<ZoneRateNames> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<ZoneRateNames> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<ZoneRateNames> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static ZoneRateNames update(ZoneRateNames zoneRateNames) {
-		return getPersistence().update(zoneRateNames);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<ZoneRateNames> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end,
+            OrderByComparator<ZoneRateNames> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static ZoneRateNames update(
-		ZoneRateNames zoneRateNames, ServiceContext serviceContext) {
 
-		return getPersistence().update(zoneRateNames, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static ZoneRateNames update(ZoneRateNames zoneRateNames)
+    {
+        return getPersistence().update(zoneRateNames);
+    }
 
-	/**
-	 * Returns the zone rate names where zoneRateName = &#63; or throws a <code>NoSuchZoneRateNamesException</code> if it could not be found.
-	 *
-	 * @param zoneRateName the zone rate name
-	 * @return the matching zone rate names
-	 * @throws NoSuchZoneRateNamesException if a matching zone rate names could not be found
-	 */
-	public static ZoneRateNames findByZoneRateName(String zoneRateName)
-		throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException {
 
-		return getPersistence().findByZoneRateName(zoneRateName);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static ZoneRateNames update(ZoneRateNames zoneRateNames, ServiceContext serviceContext)
+    {
+        return getPersistence().update(zoneRateNames, serviceContext);
+    }
 
-	/**
-	 * Returns the zone rate names where zoneRateName = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param zoneRateName the zone rate name
-	 * @return the matching zone rate names, or <code>null</code> if a matching zone rate names could not be found
-	 */
-	public static ZoneRateNames fetchByZoneRateName(String zoneRateName) {
-		return getPersistence().fetchByZoneRateName(zoneRateName);
-	}
 
-	/**
-	 * Returns the zone rate names where zoneRateName = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param zoneRateName the zone rate name
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching zone rate names, or <code>null</code> if a matching zone rate names could not be found
-	 */
-	public static ZoneRateNames fetchByZoneRateName(
-		String zoneRateName, boolean useFinderCache) {
+    /**
+     * Returns the zone rate names where zoneRateName = &#63; or throws a
+     * <code>NoSuchZoneRateNamesException</code> if it could not be found.
+     *
+     * @param zoneRateName the zone rate name
+     * @return the matching zone rate names
+     * @throws NoSuchZoneRateNamesException if a matching zone rate names could not be
+     *             found
+     */
+    public static ZoneRateNames findByZoneRateName(String zoneRateName) throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException
+    {
+        return getPersistence().findByZoneRateName(zoneRateName);
+    }
 
-		return getPersistence().fetchByZoneRateName(
-			zoneRateName, useFinderCache);
-	}
 
-	/**
-	 * Removes the zone rate names where zoneRateName = &#63; from the database.
-	 *
-	 * @param zoneRateName the zone rate name
-	 * @return the zone rate names that was removed
-	 */
-	public static ZoneRateNames removeByZoneRateName(String zoneRateName)
-		throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException {
+    /**
+     * Returns the zone rate names where zoneRateName = &#63; or returns <code>null</code>
+     * if it could not be found. Uses the finder cache.
+     *
+     * @param zoneRateName the zone rate name
+     * @return the matching zone rate names, or <code>null</code> if a matching zone rate
+     *         names could not be found
+     */
+    public static ZoneRateNames fetchByZoneRateName(String zoneRateName)
+    {
+        return getPersistence().fetchByZoneRateName(zoneRateName);
+    }
 
-		return getPersistence().removeByZoneRateName(zoneRateName);
-	}
 
-	/**
-	 * Returns the number of zone rate nameses where zoneRateName = &#63;.
-	 *
-	 * @param zoneRateName the zone rate name
-	 * @return the number of matching zone rate nameses
-	 */
-	public static int countByZoneRateName(String zoneRateName) {
-		return getPersistence().countByZoneRateName(zoneRateName);
-	}
+    /**
+     * Returns the zone rate names where zoneRateName = &#63; or returns <code>null</code>
+     * if it could not be found, optionally using the finder cache.
+     *
+     * @param zoneRateName the zone rate name
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching zone rate names, or <code>null</code> if a matching zone rate
+     *         names could not be found
+     */
+    public static ZoneRateNames fetchByZoneRateName(String zoneRateName, boolean useFinderCache)
+    {
+        return getPersistence().fetchByZoneRateName(zoneRateName, useFinderCache);
+    }
 
-	/**
-	 * Caches the zone rate names in the entity cache if it is enabled.
-	 *
-	 * @param zoneRateNames the zone rate names
-	 */
-	public static void cacheResult(ZoneRateNames zoneRateNames) {
-		getPersistence().cacheResult(zoneRateNames);
-	}
 
-	/**
-	 * Caches the zone rate nameses in the entity cache if it is enabled.
-	 *
-	 * @param zoneRateNameses the zone rate nameses
-	 */
-	public static void cacheResult(List<ZoneRateNames> zoneRateNameses) {
-		getPersistence().cacheResult(zoneRateNameses);
-	}
+    /**
+     * Removes the zone rate names where zoneRateName = &#63; from the database.
+     *
+     * @param zoneRateName the zone rate name
+     * @return the zone rate names that was removed
+     */
+    public static ZoneRateNames removeByZoneRateName(String zoneRateName) throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException
+    {
+        return getPersistence().removeByZoneRateName(zoneRateName);
+    }
 
-	/**
-	 * Creates a new zone rate names with the primary key. Does not add the zone rate names to the database.
-	 *
-	 * @param zoneRateID the primary key for the new zone rate names
-	 * @return the new zone rate names
-	 */
-	public static ZoneRateNames create(long zoneRateID) {
-		return getPersistence().create(zoneRateID);
-	}
 
-	/**
-	 * Removes the zone rate names with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param zoneRateID the primary key of the zone rate names
-	 * @return the zone rate names that was removed
-	 * @throws NoSuchZoneRateNamesException if a zone rate names with the primary key could not be found
-	 */
-	public static ZoneRateNames remove(long zoneRateID)
-		throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException {
+    /**
+     * Returns the number of zone rate nameses where zoneRateName = &#63;.
+     *
+     * @param zoneRateName the zone rate name
+     * @return the number of matching zone rate nameses
+     */
+    public static int countByZoneRateName(String zoneRateName)
+    {
+        return getPersistence().countByZoneRateName(zoneRateName);
+    }
 
-		return getPersistence().remove(zoneRateID);
-	}
 
-	public static ZoneRateNames updateImpl(ZoneRateNames zoneRateNames) {
-		return getPersistence().updateImpl(zoneRateNames);
-	}
+    /**
+     * Caches the zone rate names in the entity cache if it is enabled.
+     *
+     * @param zoneRateNames the zone rate names
+     */
+    public static void cacheResult(ZoneRateNames zoneRateNames)
+    {
+        getPersistence().cacheResult(zoneRateNames);
+    }
 
-	/**
-	 * Returns the zone rate names with the primary key or throws a <code>NoSuchZoneRateNamesException</code> if it could not be found.
-	 *
-	 * @param zoneRateID the primary key of the zone rate names
-	 * @return the zone rate names
-	 * @throws NoSuchZoneRateNamesException if a zone rate names with the primary key could not be found
-	 */
-	public static ZoneRateNames findByPrimaryKey(long zoneRateID)
-		throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException {
 
-		return getPersistence().findByPrimaryKey(zoneRateID);
-	}
+    /**
+     * Caches the zone rate nameses in the entity cache if it is enabled.
+     *
+     * @param zoneRateNameses the zone rate nameses
+     */
+    public static void cacheResult(List<ZoneRateNames> zoneRateNameses)
+    {
+        getPersistence().cacheResult(zoneRateNameses);
+    }
 
-	/**
-	 * Returns the zone rate names with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param zoneRateID the primary key of the zone rate names
-	 * @return the zone rate names, or <code>null</code> if a zone rate names with the primary key could not be found
-	 */
-	public static ZoneRateNames fetchByPrimaryKey(long zoneRateID) {
-		return getPersistence().fetchByPrimaryKey(zoneRateID);
-	}
 
-	/**
-	 * Returns all the zone rate nameses.
-	 *
-	 * @return the zone rate nameses
-	 */
-	public static List<ZoneRateNames> findAll() {
-		return getPersistence().findAll();
-	}
+    /**
+     * Creates a new zone rate names with the primary key. Does not add the zone rate
+     * names to the database.
+     *
+     * @param zoneRateID the primary key for the new zone rate names
+     * @return the new zone rate names
+     */
+    public static ZoneRateNames create(long zoneRateID)
+    {
+        return getPersistence().create(zoneRateID);
+    }
 
-	/**
-	 * Returns a range of all the zone rate nameses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ZoneRateNamesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of zone rate nameses
-	 * @param end the upper bound of the range of zone rate nameses (not inclusive)
-	 * @return the range of zone rate nameses
-	 */
-	public static List<ZoneRateNames> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the zone rate nameses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ZoneRateNamesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of zone rate nameses
-	 * @param end the upper bound of the range of zone rate nameses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of zone rate nameses
-	 */
-	public static List<ZoneRateNames> findAll(
-		int start, int end,
-		OrderByComparator<ZoneRateNames> orderByComparator) {
+    /**
+     * Removes the zone rate names with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param zoneRateID the primary key of the zone rate names
+     * @return the zone rate names that was removed
+     * @throws NoSuchZoneRateNamesException if a zone rate names with the primary key
+     *             could not be found
+     */
+    public static ZoneRateNames remove(long zoneRateID) throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException
+    {
+        return getPersistence().remove(zoneRateID);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the zone rate nameses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ZoneRateNamesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of zone rate nameses
-	 * @param end the upper bound of the range of zone rate nameses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of zone rate nameses
-	 */
-	public static List<ZoneRateNames> findAll(
-		int start, int end, OrderByComparator<ZoneRateNames> orderByComparator,
-		boolean useFinderCache) {
+    public static ZoneRateNames updateImpl(ZoneRateNames zoneRateNames)
+    {
+        return getPersistence().updateImpl(zoneRateNames);
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the zone rate nameses from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns the zone rate names with the primary key or throws a
+     * <code>NoSuchZoneRateNamesException</code> if it could not be found.
+     *
+     * @param zoneRateID the primary key of the zone rate names
+     * @return the zone rate names
+     * @throws NoSuchZoneRateNamesException if a zone rate names with the primary key
+     *             could not be found
+     */
+    public static ZoneRateNames findByPrimaryKey(long zoneRateID) throws com.alepo.se.crm.rc.exception.NoSuchZoneRateNamesException
+    {
+        return getPersistence().findByPrimaryKey(zoneRateID);
+    }
 
-	/**
-	 * Returns the number of zone rate nameses.
-	 *
-	 * @return the number of zone rate nameses
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static ZoneRateNamesPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns the zone rate names with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param zoneRateID the primary key of the zone rate names
+     * @return the zone rate names, or <code>null</code> if a zone rate names with the
+     *         primary key could not be found
+     */
+    public static ZoneRateNames fetchByPrimaryKey(long zoneRateID)
+    {
+        return getPersistence().fetchByPrimaryKey(zoneRateID);
+    }
 
-	private static ServiceTracker
-		<ZoneRateNamesPersistence, ZoneRateNamesPersistence> _serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(ZoneRateNamesPersistence.class);
+    /**
+     * Returns all the zone rate nameses.
+     *
+     * @return the zone rate nameses
+     */
+    public static List<ZoneRateNames> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-		ServiceTracker<ZoneRateNamesPersistence, ZoneRateNamesPersistence>
-			serviceTracker =
-				new ServiceTracker
-					<ZoneRateNamesPersistence, ZoneRateNamesPersistence>(
-						bundle.getBundleContext(),
-						ZoneRateNamesPersistence.class, null);
 
-		serviceTracker.open();
+    /**
+     * Returns a range of all the zone rate nameses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ZoneRateNamesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of zone rate nameses
+     * @param end the upper bound of the range of zone rate nameses (not inclusive)
+     * @return the range of zone rate nameses
+     */
+    public static List<ZoneRateNames> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Returns an ordered range of all the zone rate nameses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ZoneRateNamesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of zone rate nameses
+     * @param end the upper bound of the range of zone rate nameses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of zone rate nameses
+     */
+    public static List<ZoneRateNames> findAll(int start, int end, OrderByComparator<ZoneRateNames> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the zone rate nameses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ZoneRateNamesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of zone rate nameses
+     * @param end the upper bound of the range of zone rate nameses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of zone rate nameses
+     */
+    public static List<ZoneRateNames> findAll(int start, int end, OrderByComparator<ZoneRateNames> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Removes all the zone rate nameses from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of zone rate nameses.
+     *
+     * @return the number of zone rate nameses
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static ZoneRateNamesPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<ZoneRateNamesPersistence, ZoneRateNamesPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(ZoneRateNamesPersistence.class);
+        ServiceTracker<ZoneRateNamesPersistence, ZoneRateNamesPersistence> serviceTracker = new ServiceTracker<ZoneRateNamesPersistence, ZoneRateNamesPersistence>(
+                bundle.getBundleContext(), ZoneRateNamesPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

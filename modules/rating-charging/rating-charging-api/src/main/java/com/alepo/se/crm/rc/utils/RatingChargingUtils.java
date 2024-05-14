@@ -13,7 +13,6 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.List;
 
 
-
 /**
  * The class RatingChargingUtils converts the data and time into bytes and seconds
  * respectively and vice versa.

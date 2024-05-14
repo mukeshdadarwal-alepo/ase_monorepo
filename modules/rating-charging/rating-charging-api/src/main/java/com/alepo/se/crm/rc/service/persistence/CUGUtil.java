@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.persistence;
 
 import com.alepo.se.crm.rc.model.CUG;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the cug service. This utility wraps <code>com.alepo.se.crm.rc.service.persistence.impl.CUGPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the cug service. This utility wraps
+ * <code>com.alepo.se.crm.rc.service.persistence.impl.CUGPersistenceImpl</code> and
+ * provides direct access to the database for CRUD operations. This utility should only be
+ * used by the service layer, as it must operate within a transaction. Never access this
+ * utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,249 +43,301 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see CUGPersistence
  * @generated
  */
-public class CUGUtil {
+public class CUGUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(CUG cug) {
-		getPersistence().clearCache(cug);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(CUG cug)
+    {
+        getPersistence().clearCache(cug);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, CUG> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<CUG> findWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, CUG> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<CUG> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<CUG> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<CUG> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<CUG> orderByComparator) {
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<CUG> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static CUG update(CUG cug) {
-		return getPersistence().update(cug);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static CUG update(CUG cug, ServiceContext serviceContext) {
-		return getPersistence().update(cug, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<CUG> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<CUG> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * Caches the cug in the entity cache if it is enabled.
-	 *
-	 * @param cug the cug
-	 */
-	public static void cacheResult(CUG cug) {
-		getPersistence().cacheResult(cug);
-	}
 
-	/**
-	 * Caches the cugs in the entity cache if it is enabled.
-	 *
-	 * @param cugs the cugs
-	 */
-	public static void cacheResult(List<CUG> cugs) {
-		getPersistence().cacheResult(cugs);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static CUG update(CUG cug)
+    {
+        return getPersistence().update(cug);
+    }
 
-	/**
-	 * Creates a new cug with the primary key. Does not add the cug to the database.
-	 *
-	 * @param cugId the primary key for the new cug
-	 * @return the new cug
-	 */
-	public static CUG create(String cugId) {
-		return getPersistence().create(cugId);
-	}
 
-	/**
-	 * Removes the cug with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param cugId the primary key of the cug
-	 * @return the cug that was removed
-	 * @throws NoSuchCUGException if a cug with the primary key could not be found
-	 */
-	public static CUG remove(String cugId)
-		throws com.alepo.se.crm.rc.exception.NoSuchCUGException {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static CUG update(CUG cug, ServiceContext serviceContext)
+    {
+        return getPersistence().update(cug, serviceContext);
+    }
 
-		return getPersistence().remove(cugId);
-	}
 
-	public static CUG updateImpl(CUG cug) {
-		return getPersistence().updateImpl(cug);
-	}
+    /**
+     * Caches the cug in the entity cache if it is enabled.
+     *
+     * @param cug the cug
+     */
+    public static void cacheResult(CUG cug)
+    {
+        getPersistence().cacheResult(cug);
+    }
 
-	/**
-	 * Returns the cug with the primary key or throws a <code>NoSuchCUGException</code> if it could not be found.
-	 *
-	 * @param cugId the primary key of the cug
-	 * @return the cug
-	 * @throws NoSuchCUGException if a cug with the primary key could not be found
-	 */
-	public static CUG findByPrimaryKey(String cugId)
-		throws com.alepo.se.crm.rc.exception.NoSuchCUGException {
 
-		return getPersistence().findByPrimaryKey(cugId);
-	}
+    /**
+     * Caches the cugs in the entity cache if it is enabled.
+     *
+     * @param cugs the cugs
+     */
+    public static void cacheResult(List<CUG> cugs)
+    {
+        getPersistence().cacheResult(cugs);
+    }
 
-	/**
-	 * Returns the cug with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param cugId the primary key of the cug
-	 * @return the cug, or <code>null</code> if a cug with the primary key could not be found
-	 */
-	public static CUG fetchByPrimaryKey(String cugId) {
-		return getPersistence().fetchByPrimaryKey(cugId);
-	}
 
-	/**
-	 * Returns all the cugs.
-	 *
-	 * @return the cugs
-	 */
-	public static List<CUG> findAll() {
-		return getPersistence().findAll();
-	}
+    /**
+     * Creates a new cug with the primary key. Does not add the cug to the database.
+     *
+     * @param cugId the primary key for the new cug
+     * @return the new cug
+     */
+    public static CUG create(String cugId)
+    {
+        return getPersistence().create(cugId);
+    }
 
-	/**
-	 * Returns a range of all the cugs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CUGModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of cugs
-	 * @param end the upper bound of the range of cugs (not inclusive)
-	 * @return the range of cugs
-	 */
-	public static List<CUG> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the cugs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CUGModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of cugs
-	 * @param end the upper bound of the range of cugs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of cugs
-	 */
-	public static List<CUG> findAll(
-		int start, int end, OrderByComparator<CUG> orderByComparator) {
+    /**
+     * Removes the cug with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param cugId the primary key of the cug
+     * @return the cug that was removed
+     * @throws NoSuchCUGException if a cug with the primary key could not be found
+     */
+    public static CUG remove(String cugId) throws com.alepo.se.crm.rc.exception.NoSuchCUGException
+    {
+        return getPersistence().remove(cugId);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the cugs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CUGModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of cugs
-	 * @param end the upper bound of the range of cugs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of cugs
-	 */
-	public static List<CUG> findAll(
-		int start, int end, OrderByComparator<CUG> orderByComparator,
-		boolean useFinderCache) {
+    public static CUG updateImpl(CUG cug)
+    {
+        return getPersistence().updateImpl(cug);
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the cugs from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns the cug with the primary key or throws a <code>NoSuchCUGException</code> if
+     * it could not be found.
+     *
+     * @param cugId the primary key of the cug
+     * @return the cug
+     * @throws NoSuchCUGException if a cug with the primary key could not be found
+     */
+    public static CUG findByPrimaryKey(String cugId) throws com.alepo.se.crm.rc.exception.NoSuchCUGException
+    {
+        return getPersistence().findByPrimaryKey(cugId);
+    }
 
-	/**
-	 * Returns the number of cugs.
-	 *
-	 * @return the number of cugs
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static CUGPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns the cug with the primary key or returns <code>null</code> if it could not
+     * be found.
+     *
+     * @param cugId the primary key of the cug
+     * @return the cug, or <code>null</code> if a cug with the primary key could not be
+     *         found
+     */
+    public static CUG fetchByPrimaryKey(String cugId)
+    {
+        return getPersistence().fetchByPrimaryKey(cugId);
+    }
 
-	private static ServiceTracker<CUGPersistence, CUGPersistence>
-		_serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(CUGPersistence.class);
+    /**
+     * Returns all the cugs.
+     *
+     * @return the cugs
+     */
+    public static List<CUG> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-		ServiceTracker<CUGPersistence, CUGPersistence> serviceTracker =
-			new ServiceTracker<CUGPersistence, CUGPersistence>(
-				bundle.getBundleContext(), CUGPersistence.class, null);
 
-		serviceTracker.open();
+    /**
+     * Returns a range of all the cugs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CUGModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @return the range of cugs
+     */
+    public static List<CUG> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Returns an ordered range of all the cugs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CUGModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of cugs
+     */
+    public static List<CUG> findAll(int start, int end, OrderByComparator<CUG> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
+
+
+    /**
+     * Returns an ordered range of all the cugs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CUGModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of cugs
+     */
+    public static List<CUG> findAll(int start, int end, OrderByComparator<CUG> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Removes all the cugs from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of cugs.
+     *
+     * @return the number of cugs
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static CUGPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<CUGPersistence, CUGPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(CUGPersistence.class);
+        ServiceTracker<CUGPersistence, CUGPersistence> serviceTracker = new ServiceTracker<CUGPersistence, CUGPersistence>(bundle.getBundleContext(),
+                CUGPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

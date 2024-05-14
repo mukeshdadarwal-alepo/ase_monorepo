@@ -19,7 +19,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The class TieredTariffProcessor overrides add and update method to set conversion of
  * data into lowest unit.

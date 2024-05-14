@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service;
 
 import com.alepo.se.crm.rc.model.HolidayPolicy;
@@ -27,277 +24,332 @@ import java.io.Serializable;
 
 import java.util.List;
 
+
 /**
  * Provides the local service utility for HolidayPolicy. This utility wraps
- * <code>com.alepo.se.crm.rc.service.impl.HolidayPolicyLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.crm.rc.service.impl.HolidayPolicyLocalServiceImpl</code> and is an
+ * access point for service operations in application layer code running on the local
+ * server. Methods of this service will not have security checks based on the propagated
+ * JAAS credentials because this service can only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see HolidayPolicyLocalService
  * @generated
  */
-public class HolidayPolicyLocalServiceUtil {
+public class HolidayPolicyLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.rc.service.impl.HolidayPolicyLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.crm.rc.service.impl.HolidayPolicyLocalServiceImpl</code> and
+     * rerun ServiceBuilder to regenerate this class.
+     */
+    /**
+     * Adds the holiday policy to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect HolidayPolicyLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param holidayPolicy the holiday policy
+     * @return the holiday policy that was added
+     */
+    public static HolidayPolicy addHolidayPolicy(HolidayPolicy holidayPolicy)
+    {
+        return getService().addHolidayPolicy(holidayPolicy);
+    }
 
-	/**
-	 * Adds the holiday policy to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect HolidayPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param holidayPolicy the holiday policy
-	 * @return the holiday policy that was added
-	 */
-	public static HolidayPolicy addHolidayPolicy(HolidayPolicy holidayPolicy) {
-		return getService().addHolidayPolicy(holidayPolicy);
-	}
 
-	/**
-	 * Creates a new holiday policy with the primary key. Does not add the holiday policy to the database.
-	 *
-	 * @param holidayPolicyIndex the primary key for the new holiday policy
-	 * @return the new holiday policy
-	 */
-	public static HolidayPolicy createHolidayPolicy(long holidayPolicyIndex) {
-		return getService().createHolidayPolicy(holidayPolicyIndex);
-	}
+    /**
+     * Creates a new holiday policy with the primary key. Does not add the holiday policy
+     * to the database.
+     *
+     * @param holidayPolicyIndex the primary key for the new holiday policy
+     * @return the new holiday policy
+     */
+    public static HolidayPolicy createHolidayPolicy(long holidayPolicyIndex)
+    {
+        return getService().createHolidayPolicy(holidayPolicyIndex);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * Deletes the holiday policy from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect HolidayPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param holidayPolicy the holiday policy
-	 * @return the holiday policy that was removed
-	 * @throws SystemException
-	 */
-	public static HolidayPolicy deleteHolidayPolicy(HolidayPolicy holidayPolicy)
-		throws SystemException {
 
-		return getService().deleteHolidayPolicy(holidayPolicy);
-	}
+    /**
+     * Deletes the holiday policy from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect HolidayPolicyLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param holidayPolicy the holiday policy
+     * @return the holiday policy that was removed
+     * @throws SystemException
+     */
+    public static HolidayPolicy deleteHolidayPolicy(HolidayPolicy holidayPolicy) throws SystemException
+    {
+        return getService().deleteHolidayPolicy(holidayPolicy);
+    }
 
-	/**
-	 * Deletes the holiday policy with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect HolidayPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param holidayPolicyIndex the primary key of the holiday policy
-	 * @return the holiday policy that was removed
-	 * @throws PortalException if a holiday policy with the primary key could not be found
-	 */
-	public static HolidayPolicy deleteHolidayPolicy(long holidayPolicyIndex)
-		throws PortalException {
 
-		return getService().deleteHolidayPolicy(holidayPolicyIndex);
-	}
+    /**
+     * Deletes the holiday policy with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect HolidayPolicyLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param holidayPolicyIndex the primary key of the holiday policy
+     * @return the holiday policy that was removed
+     * @throws PortalException if a holiday policy with the primary key could not be found
+     */
+    public static HolidayPolicy deleteHolidayPolicy(long holidayPolicyIndex) throws PortalException
+    {
+        return getService().deleteHolidayPolicy(holidayPolicyIndex);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
 
-		return getService().deletePersistedModel(persistedModel);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.HolidayPolicyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.HolidayPolicyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.HolidayPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.HolidayPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	public static HolidayPolicy fetchHolidayPolicy(long holidayPolicyIndex) {
-		return getService().fetchHolidayPolicy(holidayPolicyIndex);
-	}
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-		return getService().getActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns a range of all the holiday policies.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.HolidayPolicyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of holiday policies
-	 * @param end the upper bound of the range of holiday policies (not inclusive)
-	 * @return the range of holiday policies
-	 */
-	public static List<HolidayPolicy> getHolidayPolicies(int start, int end) {
-		return getService().getHolidayPolicies(start, end);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-	/**
-	 * Returns the number of holiday policies.
-	 *
-	 * @return the number of holiday policies
-	 */
-	public static int getHolidayPoliciesCount() {
-		return getService().getHolidayPoliciesCount();
-	}
 
-	/**
-	 * Returns the holiday policy with the primary key.
-	 *
-	 * @param holidayPolicyIndex the primary key of the holiday policy
-	 * @return the holiday policy
-	 * @throws PortalException if a holiday policy with the primary key could not be found
-	 */
-	public static HolidayPolicy getHolidayPolicy(long holidayPolicyIndex)
-		throws PortalException {
+    public static HolidayPolicy fetchHolidayPolicy(long holidayPolicyIndex)
+    {
+        return getService().fetchHolidayPolicy(holidayPolicyIndex);
+    }
 
-		return getService().getHolidayPolicy(holidayPolicyIndex);
-	}
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns a range of all the holiday policies.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.HolidayPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of holiday policies
+     * @param end the upper bound of the range of holiday policies (not inclusive)
+     * @return the range of holiday policies
+     */
+    public static List<HolidayPolicy> getHolidayPolicies(int start, int end)
+    {
+        return getService().getHolidayPolicies(start, end);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Returns the number of holiday policies.
+     *
+     * @return the number of holiday policies
+     */
+    public static int getHolidayPoliciesCount()
+    {
+        return getService().getHolidayPoliciesCount();
+    }
 
-	/**
-	 * Updates the holiday policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect HolidayPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param holidayPolicy the holiday policy
-	 * @return the holiday policy that was updated
-	 */
-	public static HolidayPolicy updateHolidayPolicy(
-		HolidayPolicy holidayPolicy) {
 
-		return getService().updateHolidayPolicy(holidayPolicy);
-	}
+    /**
+     * Returns the holiday policy with the primary key.
+     *
+     * @param holidayPolicyIndex the primary key of the holiday policy
+     * @return the holiday policy
+     * @throws PortalException if a holiday policy with the primary key could not be found
+     */
+    public static HolidayPolicy getHolidayPolicy(long holidayPolicyIndex) throws PortalException
+    {
+        return getService().getHolidayPolicy(holidayPolicyIndex);
+    }
 
-	public static HolidayPolicyLocalService getService() {
-		return _service;
-	}
 
-	private static volatile HolidayPolicyLocalService _service;
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
+
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
+
+
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
+
+
+    /**
+     * Updates the holiday policy in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect HolidayPolicyLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param holidayPolicy the holiday policy
+     * @return the holiday policy that was updated
+     */
+    public static HolidayPolicy updateHolidayPolicy(HolidayPolicy holidayPolicy)
+    {
+        return getService().updateHolidayPolicy(holidayPolicy);
+    }
+
+
+    public static HolidayPolicyLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile HolidayPolicyLocalService _service;
 }

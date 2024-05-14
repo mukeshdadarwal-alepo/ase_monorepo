@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service;
 
 import com.alepo.se.crm.rc.model.RatePlan;
@@ -39,248 +36,299 @@ import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
- * Provides the local service interface for RatePlan. Methods of this
- * service will not have security checks based on the propagated JAAS
- * credentials because this service can only be accessed from within the same
- * VM.
+ * Provides the local service interface for RatePlan. Methods of this service will not
+ * have security checks based on the propagated JAAS credentials because this service can
+ * only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see RatePlanLocalServiceUtil
  * @generated
  */
 @ProviderType
-@Transactional(
-	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
-)
-public interface RatePlanLocalService
-	extends BaseLocalService, PersistedModelLocalService {
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+public interface RatePlanLocalService extends BaseLocalService, PersistedModelLocalService
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.crm.rc.service.impl.RatePlanLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the rate plan local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link RatePlanLocalServiceUtil} if injection and service tracking are not available.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this interface directly. Add custom service methods to
+     * <code>com.alepo.se.crm.rc.service.impl.RatePlanLocalServiceImpl</code> and rerun
+     * ServiceBuilder to automatically copy the method declarations to this interface.
+     * Consume the rate plan local service via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
+     * RatePlanLocalServiceUtil} if injection and service tracking are not available.
+     */
+    /**
+     * Adds the rate plan to the database. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect RatePlanLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param ratePlan the rate plan
+     * @return the rate plan that was added
+     * @throws SystemException
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public RatePlan addRatePlan(RatePlan ratePlan) throws SystemException;
 
-	/**
-	 * Adds the rate plan to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect RatePlanLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param ratePlan the rate plan
-	 * @return the rate plan that was added
-	 * @throws SystemException
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public RatePlan addRatePlan(RatePlan ratePlan) throws SystemException;
 
-	/**
-	 * @throws PortalException
-	 */
-	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
+    /**
+     * @throws PortalException
+     */
+    public PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
-	/**
-	 * Creates a new rate plan with the primary key. Does not add the rate plan to the database.
-	 *
-	 * @param ratePlanIndex the primary key for the new rate plan
-	 * @return the new rate plan
-	 */
-	@Transactional(enabled = false)
-	public RatePlan createRatePlan(long ratePlanIndex);
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
-		throws PortalException;
+    /**
+     * Creates a new rate plan with the primary key. Does not add the rate plan to the
+     * database.
+     *
+     * @param ratePlanIndex the primary key for the new rate plan
+     * @return the new rate plan
+     */
+    @Transactional(enabled = false)
+    public RatePlan createRatePlan(long ratePlanIndex);
 
-	/**
-	 * Deletes the rate plan with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect RatePlanLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param ratePlanIndex the primary key of the rate plan
-	 * @return the rate plan that was removed
-	 * @throws PortalException if a rate plan with the primary key could not be found
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public RatePlan deleteRatePlan(long ratePlanIndex) throws PortalException;
 
-	/**
-	 * Deletes the rate plan from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect RatePlanLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param ratePlan the rate plan
-	 * @return the rate plan that was removed
-	 * @throws SystemException
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public RatePlan deleteRatePlan(RatePlan ratePlan) throws SystemException;
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> T dslQuery(DSLQuery dslQuery);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public DynamicQuery dynamicQuery();
+    /**
+     * Deletes the rate plan with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect RatePlanLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param ratePlanIndex the primary key of the rate plan
+     * @return the rate plan that was removed
+     * @throws PortalException if a rate plan with the primary key could not be found
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public RatePlan deleteRatePlan(long ratePlanIndex) throws PortalException;
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.RatePlanModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end);
+    /**
+     * Deletes the rate plan from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect RatePlanLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param ratePlan the rate plan
+     * @return the rate plan that was removed
+     * @throws SystemException
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public RatePlan deleteRatePlan(RatePlan ratePlan) throws SystemException;
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.RatePlanModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator);
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(DynamicQuery dynamicQuery);
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> T dslQuery(DSLQuery dslQuery);
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(
-		DynamicQuery dynamicQuery, Projection projection);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public RatePlan fetchRatePlan(long ratePlanIndex);
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public DynamicQuery dynamicQuery();
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public ActionableDynamicQuery getActionableDynamicQuery();
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public String getOSGiServiceIdentifier();
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.RatePlanModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end);
 
-	/**
-	 * Returns the rate plan with the primary key.
-	 *
-	 * @param ratePlanIndex the primary key of the rate plan
-	 * @return the rate plan
-	 * @throws PortalException if a rate plan with the primary key could not be found
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public RatePlan getRatePlan(long ratePlanIndex) throws PortalException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public RatePlan getRatePlan(String name) throws SystemException;
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.RatePlanModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public RatePlan getRatePlanByNameAndIdentifiers(
-			Integer ratingGroupIdentifier, Integer serviceIdentifier)
-		throws SystemException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public List<RatePlan> getRatePlanByRatingGroupIdentifier(
-			int ratingGroupIdentifier)
-		throws SystemException;
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public List<RatePlan> getRatePlanByServiceIdentifier(int serviceIdentifier)
-		throws SystemException;
 
-	/**
-	 * Returns a range of all the rate plans.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.RatePlanModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of rate plans
-	 * @param end the upper bound of the range of rate plans (not inclusive)
-	 * @return the range of rate plans
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public List<RatePlan> getRatePlans(int start, int end);
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection);
 
-	/**
-	 * Returns the number of rate plans.
-	 *
-	 * @return the number of rate plans
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public int getRatePlansCount();
 
-	/**
-	 * Updates the rate plan in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect RatePlanLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param ratePlan the rate plan
-	 * @return the rate plan that was updated
-	 * @throws SystemException
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public RatePlan updateRatePlan(RatePlan ratePlan) throws SystemException;
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public RatePlan fetchRatePlan(long ratePlanIndex);
 
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public ActionableDynamicQuery getActionableDynamicQuery();
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+
+
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public String getOSGiServiceIdentifier();
+
+
+    /**
+     * @throws PortalException
+     */
+    @Override
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
+
+
+    /**
+     * Returns the rate plan with the primary key.
+     *
+     * @param ratePlanIndex the primary key of the rate plan
+     * @return the rate plan
+     * @throws PortalException if a rate plan with the primary key could not be found
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public RatePlan getRatePlan(long ratePlanIndex) throws PortalException;
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public RatePlan getRatePlan(String name) throws SystemException;
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public RatePlan getRatePlanByNameAndIdentifiers(Integer ratingGroupIdentifier, Integer serviceIdentifier) throws SystemException;
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<RatePlan> getRatePlanByRatingGroupIdentifier(int ratingGroupIdentifier) throws SystemException;
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<RatePlan> getRatePlanByServiceIdentifier(int serviceIdentifier) throws SystemException;
+
+
+    /**
+     * Returns a range of all the rate plans.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.RatePlanModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of rate plans
+     * @param end the upper bound of the range of rate plans (not inclusive)
+     * @return the range of rate plans
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<RatePlan> getRatePlans(int start, int end);
+
+
+    /**
+     * Returns the number of rate plans.
+     *
+     * @return the number of rate plans
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public int getRatePlansCount();
+
+
+    /**
+     * Updates the rate plan in the database or adds it if it does not yet exist. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect RatePlanLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param ratePlan the rate plan
+     * @return the rate plan that was updated
+     * @throws SystemException
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public RatePlan updateRatePlan(RatePlan ratePlan) throws SystemException;
 }

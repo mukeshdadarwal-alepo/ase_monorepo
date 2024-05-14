@@ -17,27 +17,24 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-
 enum BankCategory {
     Time, Wallet, DataVolume, RingTones, SMS, MMS, CallerTune, BonusPoints
 }
 
 
 /**
- * The class BankTypesHelper is used to identify and manage the different bank type operation. 
+ * The class BankTypesHelper is used to identify and manage the different bank type
+ * operation.
  */
 public class BankTypesHelper
 {
 
     /** The bank types helper. */
     private static BankTypesHelper bankTypesHelper;
-    
     /** The bank category map. */
     private Map<String, String> bankCategoryMap = ConfUtil.getInstance().getKeyValues("[BankCategory]", "admin.conf");
-    
     /** The new str. */
     private String newStr = "";
-    
     /** The _logger. */
     private static Log _logger = LogFactoryUtil.getLog(BankTypesHelper.class);
 
@@ -266,7 +263,8 @@ public class BankTypesHelper
         }
         return convertedValue;
     }
-    
+
+
     /**
      * Converts the small unit to big unit.
      *
@@ -353,13 +351,13 @@ public class BankTypesHelper
         {
             strMinutes = String.valueOf(minutes);
         }
-        if(second < 10)
+        if (second < 10)
         {
             strSecond = "0" + second;
         }
         else
         {
-            strSecond =  String.valueOf(second);
+            strSecond = String.valueOf(second);
         }
         String time = days + ":" + strHours + ":" + strMinutes + ":" + strSecond;
         return time;
@@ -438,8 +436,9 @@ public class BankTypesHelper
         long byteData = kbData + mbData + gbData;
         return byteData;
     }
-	
-	public String convertBanksDedcuted(String inputValue)
+
+
+    public String convertBanksDedcuted(String inputValue)
     {
         if (!StringUtils.isEmpty(inputValue))
         {

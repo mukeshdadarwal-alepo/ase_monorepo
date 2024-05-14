@@ -20,7 +20,6 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The class ActivateDeActivateBankProcessor extends request processor abstract class to
  * activate and/or de-activate the banks.
@@ -107,11 +106,11 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
         }
         if (deletedRecords == pKeys.length)
         {
-        	delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_DEACTIVATEBANK_SUCCESS);
+            delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_DEACTIVATEBANK_SUCCESS);
         }
         else
         {
-        	delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_DEACTIVATEBANK_FAILED);
+            delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_DEACTIVATEBANK_FAILED);
         }
         logger_.info(delegateResponse.printStatusInfo());
         logger_.info(StringUtils.join(errorMap.values(), StringPool.COMMA));
@@ -137,7 +136,7 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
         {
             try
             {
-            	boolean flag = BankTypesLocalServiceUtil.activateBanks(pkey);
+                boolean flag = BankTypesLocalServiceUtil.activateBanks(pkey);
                 if (flag)
                 {
                     deletedRecords++;
@@ -153,14 +152,13 @@ public class ActivateDeActivateBankProcessor extends RequestProcessorAbstract
                 errorMap.put(999, "ACTIVATEBANK_FAILED");
             }
         }
-        
         if (deletedRecords == pKeys.length)
         {
-        	delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_ACTIVATEBANK_SUCCESS);
+            delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_ACTIVATEBANK_SUCCESS);
         }
         else
         {
-        	delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_ACTIVATEBANK_FAILED);
+            delegateResponse.setStatusKey(ctx.getOperationCode(), RatingErrorKeys.KEY_ACTIVATEBANK_FAILED);
         }
         return delegateResponse;
     }

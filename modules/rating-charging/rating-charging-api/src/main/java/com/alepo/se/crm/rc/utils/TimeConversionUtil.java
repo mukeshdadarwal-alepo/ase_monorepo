@@ -8,7 +8,8 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * The class TimeConversionUtil converts time into different units. For example, hour into second or second into minute.
+ * The class TimeConversionUtil converts time into different units. For example, hour into
+ * second or second into minute.
  * 
  * 
  */
@@ -17,7 +18,6 @@ public final class TimeConversionUtil
 
     /** The convert data. */
     private static TimeConversionUtil convertData = new TimeConversionUtil();
-    
     /** The logger. */
     private final Log logger = LogFactoryUtil.getLog(TimeConversionUtil.class);
 

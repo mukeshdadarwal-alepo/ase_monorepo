@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.persistence.impl;
 
 import com.alepo.se.crm.rc.exception.NoSuchCUGException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the cug service.
  *
@@ -69,662 +67,681 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {CUGPersistence.class, BasePersistence.class})
-public class CUGPersistenceImpl
-	extends BasePersistenceImpl<CUG> implements CUGPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>CUGUtil</code> to access the cug persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		CUGImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public CUGPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("cugIndex", "CugIndex");
-		dbColumnNames.put("cugId", "CugId");
-		dbColumnNames.put("ratingIdentifier", "RatingIdentifier");
-		dbColumnNames.put("billingGroupId", "BillingGroupId");
-		dbColumnNames.put("cugDescription", "CugDescription");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(CUG.class);
-
-		setModelImplClass(CUGImpl.class);
-		setModelPKClass(String.class);
-
-		setTable(CUGTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the cug in the entity cache if it is enabled.
-	 *
-	 * @param cug the cug
-	 */
-	@Override
-	public void cacheResult(CUG cug) {
-		dummyEntityCache.putResult(CUGImpl.class, cug.getPrimaryKey(), cug);
-	}
-
-	/**
-	 * Caches the cugs in the entity cache if it is enabled.
-	 *
-	 * @param cugs the cugs
-	 */
-	@Override
-	public void cacheResult(List<CUG> cugs) {
-		for (CUG cug : cugs) {
-			if (dummyEntityCache.getResult(
-					CUGImpl.class, cug.getPrimaryKey()) == null) {
-
-				cacheResult(cug);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all cugs.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(CUGImpl.class);
-
-		dummyFinderCache.clearCache(CUGImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the cug.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(CUG cug) {
-		dummyEntityCache.removeResult(CUGImpl.class, cug);
-	}
-
-	@Override
-	public void clearCache(List<CUG> cugs) {
-		for (CUG cug : cugs) {
-			dummyEntityCache.removeResult(CUGImpl.class, cug);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(CUGImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(CUGImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new cug with the primary key. Does not add the cug to the database.
-	 *
-	 * @param cugId the primary key for the new cug
-	 * @return the new cug
-	 */
-	@Override
-	public CUG create(String cugId) {
-		CUG cug = new CUGImpl();
-
-		cug.setNew(true);
-		cug.setPrimaryKey(cugId);
-
-		return cug;
-	}
-
-	/**
-	 * Removes the cug with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param cugId the primary key of the cug
-	 * @return the cug that was removed
-	 * @throws NoSuchCUGException if a cug with the primary key could not be found
-	 */
-	@Override
-	public CUG remove(String cugId) throws NoSuchCUGException {
-		return remove((Serializable)cugId);
-	}
-
-	/**
-	 * Removes the cug with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the cug
-	 * @return the cug that was removed
-	 * @throws NoSuchCUGException if a cug with the primary key could not be found
-	 */
-	@Override
-	public CUG remove(Serializable primaryKey) throws NoSuchCUGException {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			CUG cug = (CUG)session.get(CUGImpl.class, primaryKey);
-
-			if (cug == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchCUGException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(cug);
-		}
-		catch (NoSuchCUGException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected CUG removeImpl(CUG cug) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(cug)) {
-				cug = (CUG)session.get(CUGImpl.class, cug.getPrimaryKeyObj());
-			}
-
-			if (cug != null) {
-				session.delete(cug);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (cug != null) {
-			clearCache(cug);
-		}
-
-		return cug;
-	}
-
-	@Override
-	public CUG updateImpl(CUG cug) {
-		boolean isNew = cug.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(cug);
-			}
-			else {
-				cug = (CUG)session.merge(cug);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(CUGImpl.class, cug, false, true);
-
-		if (isNew) {
-			cug.setNew(false);
-		}
-
-		cug.resetOriginalValues();
-
-		return cug;
-	}
-
-	/**
-	 * Returns the cug with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the cug
-	 * @return the cug
-	 * @throws NoSuchCUGException if a cug with the primary key could not be found
-	 */
-	@Override
-	public CUG findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchCUGException {
-
-		CUG cug = fetchByPrimaryKey(primaryKey);
-
-		if (cug == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchCUGException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return cug;
-	}
-
-	/**
-	 * Returns the cug with the primary key or throws a <code>NoSuchCUGException</code> if it could not be found.
-	 *
-	 * @param cugId the primary key of the cug
-	 * @return the cug
-	 * @throws NoSuchCUGException if a cug with the primary key could not be found
-	 */
-	@Override
-	public CUG findByPrimaryKey(String cugId) throws NoSuchCUGException {
-		return findByPrimaryKey((Serializable)cugId);
-	}
-
-	/**
-	 * Returns the cug with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param cugId the primary key of the cug
-	 * @return the cug, or <code>null</code> if a cug with the primary key could not be found
-	 */
-	@Override
-	public CUG fetchByPrimaryKey(String cugId) {
-		return fetchByPrimaryKey((Serializable)cugId);
-	}
-
-	/**
-	 * Returns all the cugs.
-	 *
-	 * @return the cugs
-	 */
-	@Override
-	public List<CUG> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the cugs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CUGModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of cugs
-	 * @param end the upper bound of the range of cugs (not inclusive)
-	 * @return the range of cugs
-	 */
-	@Override
-	public List<CUG> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the cugs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CUGModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of cugs
-	 * @param end the upper bound of the range of cugs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of cugs
-	 */
-	@Override
-	public List<CUG> findAll(
-		int start, int end, OrderByComparator<CUG> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the cugs.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>CUGModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of cugs
-	 * @param end the upper bound of the range of cugs (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of cugs
-	 */
-	@Override
-	public List<CUG> findAll(
-		int start, int end, OrderByComparator<CUG> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<CUG> list = null;
-
-		if (useFinderCache) {
-			list = (List<CUG>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_CUG);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_CUG;
-
-				sql = sql.concat(CUGModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<CUG>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the cugs from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (CUG cug : findAll()) {
-			remove(cug);
-		}
-	}
-
-	/**
-	 * Returns the number of cugs.
-	 *
-	 * @return the number of cugs
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_CUG);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "CugId";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_CUG;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return CUGModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the cug persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new CUGModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(CUGImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = ratingchargingPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_CUG = "SELECT cug FROM CUG cug";
-
-	private static final String _SQL_COUNT_CUG =
-		"SELECT COUNT(cug) FROM CUG cug";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "cug.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No CUG exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		CUGPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"cugIndex", "cugId", "ratingIdentifier", "billingGroupId",
-			"cugDescription"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class CUGModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			CUGModelImpl cugModelImpl = (CUGModelImpl)baseModel;
-
-			long columnBitmask = cugModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(cugModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |= cugModelImpl.getColumnBitmask(
-						columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(cugModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return CUGImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return CUGTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			CUGModelImpl cugModelImpl, String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] = cugModelImpl.getColumnOriginalValue(
-						columnName);
-				}
-				else {
-					arguments[i] = cugModelImpl.getColumnValue(columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class CUGPersistenceImpl extends BasePersistenceImpl<CUG> implements CUGPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use <code>CUGUtil</code> to
+     * access the cug persistence. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = CUGImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public CUGPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("cugIndex", "CugIndex");
+        dbColumnNames.put("cugId", "CugId");
+        dbColumnNames.put("ratingIdentifier", "RatingIdentifier");
+        dbColumnNames.put("billingGroupId", "BillingGroupId");
+        dbColumnNames.put("cugDescription", "CugDescription");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(CUG.class);
+        setModelImplClass(CUGImpl.class);
+        setModelPKClass(String.class);
+        setTable(CUGTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the cug in the entity cache if it is enabled.
+     *
+     * @param cug the cug
+     */
+    @Override
+    public void cacheResult(CUG cug)
+    {
+        dummyEntityCache.putResult(CUGImpl.class, cug.getPrimaryKey(), cug);
+    }
+
+
+    /**
+     * Caches the cugs in the entity cache if it is enabled.
+     *
+     * @param cugs the cugs
+     */
+    @Override
+    public void cacheResult(List<CUG> cugs)
+    {
+        for (CUG cug : cugs)
+        {
+            if (dummyEntityCache.getResult(CUGImpl.class, cug.getPrimaryKey()) == null)
+            {
+                cacheResult(cug);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all cugs.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(CUGImpl.class);
+        dummyFinderCache.clearCache(CUGImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the cug.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(CUG cug)
+    {
+        dummyEntityCache.removeResult(CUGImpl.class, cug);
+    }
+
+
+    @Override
+    public void clearCache(List<CUG> cugs)
+    {
+        for (CUG cug : cugs)
+        {
+            dummyEntityCache.removeResult(CUGImpl.class, cug);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(CUGImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(CUGImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new cug with the primary key. Does not add the cug to the database.
+     *
+     * @param cugId the primary key for the new cug
+     * @return the new cug
+     */
+    @Override
+    public CUG create(String cugId)
+    {
+        CUG cug = new CUGImpl();
+        cug.setNew(true);
+        cug.setPrimaryKey(cugId);
+        return cug;
+    }
+
+
+    /**
+     * Removes the cug with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param cugId the primary key of the cug
+     * @return the cug that was removed
+     * @throws NoSuchCUGException if a cug with the primary key could not be found
+     */
+    @Override
+    public CUG remove(String cugId) throws NoSuchCUGException
+    {
+        return remove((Serializable) cugId);
+    }
+
+
+    /**
+     * Removes the cug with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the cug
+     * @return the cug that was removed
+     * @throws NoSuchCUGException if a cug with the primary key could not be found
+     */
+    @Override
+    public CUG remove(Serializable primaryKey) throws NoSuchCUGException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            CUG cug = (CUG) session.get(CUGImpl.class, primaryKey);
+            if (cug == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchCUGException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(cug);
+        }
+        catch (NoSuchCUGException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected CUG removeImpl(CUG cug)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(cug))
+            {
+                cug = (CUG) session.get(CUGImpl.class, cug.getPrimaryKeyObj());
+            }
+            if (cug != null)
+            {
+                session.delete(cug);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (cug != null)
+        {
+            clearCache(cug);
+        }
+        return cug;
+    }
+
+
+    @Override
+    public CUG updateImpl(CUG cug)
+    {
+        boolean isNew = cug.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(cug);
+            }
+            else
+            {
+                cug = (CUG) session.merge(cug);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(CUGImpl.class, cug, false, true);
+        if (isNew)
+        {
+            cug.setNew(false);
+        }
+        cug.resetOriginalValues();
+        return cug;
+    }
+
+
+    /**
+     * Returns the cug with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the cug
+     * @return the cug
+     * @throws NoSuchCUGException if a cug with the primary key could not be found
+     */
+    @Override
+    public CUG findByPrimaryKey(Serializable primaryKey) throws NoSuchCUGException
+    {
+        CUG cug = fetchByPrimaryKey(primaryKey);
+        if (cug == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchCUGException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return cug;
+    }
+
+
+    /**
+     * Returns the cug with the primary key or throws a <code>NoSuchCUGException</code> if
+     * it could not be found.
+     *
+     * @param cugId the primary key of the cug
+     * @return the cug
+     * @throws NoSuchCUGException if a cug with the primary key could not be found
+     */
+    @Override
+    public CUG findByPrimaryKey(String cugId) throws NoSuchCUGException
+    {
+        return findByPrimaryKey((Serializable) cugId);
+    }
+
+
+    /**
+     * Returns the cug with the primary key or returns <code>null</code> if it could not
+     * be found.
+     *
+     * @param cugId the primary key of the cug
+     * @return the cug, or <code>null</code> if a cug with the primary key could not be
+     *         found
+     */
+    @Override
+    public CUG fetchByPrimaryKey(String cugId)
+    {
+        return fetchByPrimaryKey((Serializable) cugId);
+    }
+
+
+    /**
+     * Returns all the cugs.
+     *
+     * @return the cugs
+     */
+    @Override
+    public List<CUG> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the cugs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CUGModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @return the range of cugs
+     */
+    @Override
+    public List<CUG> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the cugs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CUGModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of cugs
+     */
+    @Override
+    public List<CUG> findAll(int start, int end, OrderByComparator<CUG> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the cugs.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>CUGModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of cugs
+     * @param end the upper bound of the range of cugs (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of cugs
+     */
+    @Override
+    public List<CUG> findAll(int start, int end, OrderByComparator<CUG> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<CUG> list = null;
+        if (useFinderCache)
+        {
+            list = (List<CUG>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_CUG);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_CUG;
+                sql = sql.concat(CUGModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<CUG>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the cugs from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (CUG cug : findAll())
+        {
+            remove(cug);
+        }
+    }
+
+
+    /**
+     * Returns the number of cugs.
+     *
+     * @return the number of cugs
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_CUG);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "CugId";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_CUG;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return CUGModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the cug persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new CUGModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(CUGImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = ratingchargingPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_CUG = "SELECT cug FROM CUG cug";
+    private static final String _SQL_COUNT_CUG = "SELECT COUNT(cug) FROM CUG cug";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "cug.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No CUG exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(CUGPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil
+            .fromArray(new String[]{"cugIndex", "cugId", "ratingIdentifier", "billingGroupId", "cugDescription"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class CUGModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            CUGModelImpl cugModelImpl = (CUGModelImpl) baseModel;
+            long columnBitmask = cugModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(cugModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= cugModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(cugModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return CUGImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return CUGTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(CUGModelImpl cugModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = cugModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = cugModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

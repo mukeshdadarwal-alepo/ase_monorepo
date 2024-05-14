@@ -29,7 +29,8 @@ import com.liferay.portal.kernel.util.GetterUtil;
 
 
 /**
- * The class CacheReloadClient is used to reload the cache client request while connecting to server via socket.
+ * The class CacheReloadClient is used to reload the cache client request while connecting
+ * to server via socket.
  */
 public final class CacheReloadClient
 {
@@ -100,7 +101,7 @@ public final class CacheReloadClient
     /**
      * Returns the server socket.
      *
-     * @param serverIP   the server ip
+     * @param serverIP the server ip
      * @param serverPort the server port
      * @return the server socket
      */
@@ -129,9 +130,9 @@ public final class CacheReloadClient
     /**
      * Returns the authenticator.
      *
-     * @param command            the command
-     * @param param              the param
-     * @param randomStr          the random str
+     * @param command the command
+     * @param param the param
+     * @param randomStr the random str
      * @param serverNotifySecret the server notify secret
      * @return the authenticator
      */
@@ -169,7 +170,7 @@ public final class CacheReloadClient
      * Sends the cache refresh request.
      *
      * @param command the command
-     * @param param   the param
+     * @param param the param
      * @return true, if successful
      */
     public boolean sendCacheRefreshRequest(String command, String param)
@@ -178,7 +179,7 @@ public final class CacheReloadClient
         try
         {
             List<ServerNode> targetServersList = ServerNodeLocalServiceUtil.getServerNodes(0, ServerNodeLocalServiceUtil.getServerNodesCount());
-            for (Iterator<ServerNode> iterator = targetServersList.iterator(); iterator.hasNext(); )
+            for (Iterator<ServerNode> iterator = targetServersList.iterator(); iterator.hasNext();)
             {
                 ServerNode targetServerVO = iterator.next();
                 String ip = String.valueOf(CommonUtils.getInstance().convertIpToString(targetServerVO.getServerIp()));
@@ -209,11 +210,11 @@ public final class CacheReloadClient
     /**
      * Sends the server socket request.
      *
-     * @param command      the command
-     * @param param        the param
-     * @param serverIP     the server ip
+     * @param command the command
+     * @param param the param
+     * @param serverIP the server ip
      * @param serverSecret the server secret
-     * @param port         the port
+     * @param port the port
      * @return true, if successful
      */
     public boolean sendRequest(String command, String param, String serverIP, String serverSecret, int port)
@@ -275,9 +276,9 @@ public final class CacheReloadClient
     /**
      * Sends the request.
      *
-     * @param command      the command
-     * @param param        the param
-     * @param serverIP     the server ip
+     * @param command the command
+     * @param param the param
+     * @param serverIP the server ip
      * @param serverSecret the server secret
      * @return true, if successful
      */
@@ -356,8 +357,9 @@ public final class CacheReloadClient
                 logger.info("response value pass for parsing:::" + new String(resSize, Charset.defaultCharset()).substring(0, resLength));
                 String[] resArray = parseResponse(new String(resSize, Charset.defaultCharset()).substring(0, resLength));
                 /*
-                 * The response status field. This parameter may have one of the following values: 0 = Success. 1 = Authentication failure. 2 =
-                 * Application reported failure.
+                 * The response status field. This parameter may have one of the following
+                 * values: 0 = Success. 1 = Authentication failure. 2 = Application
+                 * reported failure.
                  */
                 String responseStatus = resArray[0];
                 logger.info("Response status: " + responseStatus);
@@ -398,8 +400,8 @@ public final class CacheReloadClient
     /**
      * Prepares the message.
      *
-     * @param command              the command
-     * @param param                the param
+     * @param command the command
+     * @param param the param
      * @param paymentdNotifySecret the paymentd notify secret
      * @return the byte[]
      */
@@ -410,12 +412,14 @@ public final class CacheReloadClient
         // Generate the random string
         long randomStr = Calendar.getInstance().getTimeInMillis();
         /*
-         * Generate the authentication string. It is the MD5 digest of (command+parameter+random_str+shared-secret).
+         * Generate the authentication string. It is the MD5 digest of
+         * (command+parameter+random_str+shared-secret).
          */
         logger.info("Data send to authenticator: " + command + ":" + param + ":" + randomStr + ":" + accessCardTmplPath);
         String authenticationStr = getAuthenticator(command, param, randomStr, accessCardTmplPath);
         // Build the message
-        String mesStr = command + CharPool.SEMICOLON + param + CharPool.SEMICOLON + randomStr + CharPool.SEMICOLON + authenticationStr + REQUEST_CLIENT_SOCK_EOL;
+        String mesStr = command + CharPool.SEMICOLON + param + CharPool.SEMICOLON + randomStr + CharPool.SEMICOLON + authenticationStr
+                + REQUEST_CLIENT_SOCK_EOL;
         logger.info("Command sent to Server:--" + mesStr);
         // Convert String message into byte[]
         byte[] mesByte = mesStr.getBytes(Charset.defaultCharset());
