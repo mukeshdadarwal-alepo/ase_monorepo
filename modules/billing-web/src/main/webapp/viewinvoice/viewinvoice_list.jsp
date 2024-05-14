@@ -544,7 +544,7 @@ function openInvoicePopUp(billIndex, ele) {
         var str = '';
         str += '<div tabindex="0" style="position: relative; display: inline-block;" onclick="toggleDropdown(this);">';
         str += '<i id="invoiceActionmenu" class="fa-solid fa-bars"></i>';
-        str += '<ul style="list-style-type: none; margin: 0; padding: 0; position: absolute; display: none; background-color: #f9f9f9; min-width: 160px; box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);">';
+        str += '<ul  class ="context-menu">';
         str += '<li>';
         str += '<a href="javascript:;;" onclick="return openInvoicePopUp(' + index + ', this);"><liferay-ui:message key="VIEW_DOWNLOAD" /></a>';
         str += '</li>';
