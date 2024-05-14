@@ -209,7 +209,7 @@ public class PurgeDataAction extends GenericPortlet
         }
         catch (SystemException e)
         {
-            logger.error("Unable to insert deleted data in actionlog table.. "+e.getMessage());
+            logger.error("Unable to insert deleted data in actionlog table.. " + e.getMessage());
         }
     }
 }

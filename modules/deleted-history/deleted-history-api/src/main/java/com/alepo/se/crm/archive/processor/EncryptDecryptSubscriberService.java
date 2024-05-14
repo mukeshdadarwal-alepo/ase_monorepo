@@ -99,7 +99,7 @@ public class EncryptDecryptSubscriberService
         }
         catch (SystemException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
         }
     }
 
