@@ -17,6 +17,7 @@ import java.util.List;
 import org.apache.commons.lang.math.NumberUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateContractProcessor extends RequestProcessorAbstract
 {
@@ -65,7 +66,7 @@ public class ValidateContractProcessor extends RequestProcessorAbstract
         }
         catch (SystemException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_EXECUTE_QUERY);
         }
         return response;

@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.crm.pc.model.ParameterMapping;
@@ -25,99 +22,94 @@ import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
+
 /**
  * The cache model class for representing ParameterMapping in entity cache.
  *
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class ParameterMappingCacheModel
-	implements CacheModel<ParameterMapping>, Externalizable {
+public class ParameterMappingCacheModel implements CacheModel<ParameterMapping>, Externalizable
+{
 
-	@Override
-	public boolean equals(Object object) {
-		if (this == object) {
-			return true;
-		}
+    @Override
+    public boolean equals(Object object)
+    {
+        if (this == object)
+        {
+            return true;
+        }
+        if (!(object instanceof ParameterMappingCacheModel))
+        {
+            return false;
+        }
+        ParameterMappingCacheModel parameterMappingCacheModel = (ParameterMappingCacheModel) object;
+        if (parameterMappingIndex == parameterMappingCacheModel.parameterMappingIndex)
+        {
+            return true;
+        }
+        return false;
+    }
 
-		if (!(object instanceof ParameterMappingCacheModel)) {
-			return false;
-		}
 
-		ParameterMappingCacheModel parameterMappingCacheModel =
-			(ParameterMappingCacheModel)object;
+    @Override
+    public int hashCode()
+    {
+        return HashUtil.hash(0, parameterMappingIndex);
+    }
 
-		if (parameterMappingIndex ==
-				parameterMappingCacheModel.parameterMappingIndex) {
 
-			return true;
-		}
+    @Override
+    public String toString()
+    {
+        StringBundler sb = new StringBundler(9);
+        sb.append("{parameterMappingIndex=");
+        sb.append(parameterMappingIndex);
+        sb.append(", provisioningTargetIndex=");
+        sb.append(provisioningTargetIndex);
+        sb.append(", serviceParameterIndex=");
+        sb.append(serviceParameterIndex);
+        sb.append(", targetParameterIndex=");
+        sb.append(targetParameterIndex);
+        sb.append("}");
+        return sb.toString();
+    }
 
-		return false;
-	}
 
-	@Override
-	public int hashCode() {
-		return HashUtil.hash(0, parameterMappingIndex);
-	}
+    @Override
+    public ParameterMapping toEntityModel()
+    {
+        ParameterMappingImpl parameterMappingImpl = new ParameterMappingImpl();
+        parameterMappingImpl.setParameterMappingIndex(parameterMappingIndex);
+        parameterMappingImpl.setProvisioningTargetIndex(provisioningTargetIndex);
+        parameterMappingImpl.setServiceParameterIndex(serviceParameterIndex);
+        parameterMappingImpl.setTargetParameterIndex(targetParameterIndex);
+        parameterMappingImpl.resetOriginalValues();
+        return parameterMappingImpl;
+    }
 
-	@Override
-	public String toString() {
-		StringBundler sb = new StringBundler(9);
 
-		sb.append("{parameterMappingIndex=");
-		sb.append(parameterMappingIndex);
-		sb.append(", provisioningTargetIndex=");
-		sb.append(provisioningTargetIndex);
-		sb.append(", serviceParameterIndex=");
-		sb.append(serviceParameterIndex);
-		sb.append(", targetParameterIndex=");
-		sb.append(targetParameterIndex);
-		sb.append("}");
+    @Override
+    public void readExternal(ObjectInput objectInput) throws IOException
+    {
+        parameterMappingIndex = objectInput.readLong();
+        provisioningTargetIndex = objectInput.readLong();
+        serviceParameterIndex = objectInput.readLong();
+        targetParameterIndex = objectInput.readLong();
+    }
 
-		return sb.toString();
-	}
 
-	@Override
-	public ParameterMapping toEntityModel() {
-		ParameterMappingImpl parameterMappingImpl = new ParameterMappingImpl();
+    @Override
+    public void writeExternal(ObjectOutput objectOutput) throws IOException
+    {
+        objectOutput.writeLong(parameterMappingIndex);
+        objectOutput.writeLong(provisioningTargetIndex);
+        objectOutput.writeLong(serviceParameterIndex);
+        objectOutput.writeLong(targetParameterIndex);
+    }
 
-		parameterMappingImpl.setParameterMappingIndex(parameterMappingIndex);
-		parameterMappingImpl.setProvisioningTargetIndex(
-			provisioningTargetIndex);
-		parameterMappingImpl.setServiceParameterIndex(serviceParameterIndex);
-		parameterMappingImpl.setTargetParameterIndex(targetParameterIndex);
-
-		parameterMappingImpl.resetOriginalValues();
-
-		return parameterMappingImpl;
-	}
-
-	@Override
-	public void readExternal(ObjectInput objectInput) throws IOException {
-		parameterMappingIndex = objectInput.readLong();
-
-		provisioningTargetIndex = objectInput.readLong();
-
-		serviceParameterIndex = objectInput.readLong();
-
-		targetParameterIndex = objectInput.readLong();
-	}
-
-	@Override
-	public void writeExternal(ObjectOutput objectOutput) throws IOException {
-		objectOutput.writeLong(parameterMappingIndex);
-
-		objectOutput.writeLong(provisioningTargetIndex);
-
-		objectOutput.writeLong(serviceParameterIndex);
-
-		objectOutput.writeLong(targetParameterIndex);
-	}
-
-	public long parameterMappingIndex;
-	public long provisioningTargetIndex;
-	public long serviceParameterIndex;
-	public long targetParameterIndex;
-
+    public long parameterMappingIndex;
+    public long provisioningTargetIndex;
+    public long serviceParameterIndex;
+    public long targetParameterIndex;
 }

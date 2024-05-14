@@ -18,6 +18,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class CloneServiceOptionProcessor extends RequestProcessorAbstract
 {

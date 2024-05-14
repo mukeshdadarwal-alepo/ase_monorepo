@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link TaxTypesExtendedLocalService}.
@@ -23,331 +21,364 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see TaxTypesExtendedLocalService
  * @generated
  */
-public class TaxTypesExtendedLocalServiceWrapper
-	implements ServiceWrapper<TaxTypesExtendedLocalService>,
-			   TaxTypesExtendedLocalService {
+public class TaxTypesExtendedLocalServiceWrapper implements ServiceWrapper<TaxTypesExtendedLocalService>, TaxTypesExtendedLocalService
+{
 
-	public TaxTypesExtendedLocalServiceWrapper(
-		TaxTypesExtendedLocalService taxTypesExtendedLocalService) {
+    public TaxTypesExtendedLocalServiceWrapper(TaxTypesExtendedLocalService taxTypesExtendedLocalService)
+    {
+        _taxTypesExtendedLocalService = taxTypesExtendedLocalService;
+    }
 
-		_taxTypesExtendedLocalService = taxTypesExtendedLocalService;
-	}
 
-	/**
-	 * Adds the tax types extended to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TaxTypesExtendedLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param taxTypesExtended the tax types extended
-	 * @return the tax types extended that was added
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TaxTypesExtended addTaxTypesExtended(
-		com.alepo.se.crm.pc.model.TaxTypesExtended taxTypesExtended) {
+    /**
+     * Adds the tax types extended to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TaxTypesExtendedLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param taxTypesExtended the tax types extended
+     * @return the tax types extended that was added
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TaxTypesExtended addTaxTypesExtended(com.alepo.se.crm.pc.model.TaxTypesExtended taxTypesExtended)
+    {
+        return _taxTypesExtendedLocalService.addTaxTypesExtended(taxTypesExtended);
+    }
 
-		return _taxTypesExtendedLocalService.addTaxTypesExtended(
-			taxTypesExtended);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _taxTypesExtendedLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _taxTypesExtendedLocalService.createPersistedModel(
-			primaryKeyObj);
-	}
 
-	/**
-	 * Creates a new tax types extended with the primary key. Does not add the tax types extended to the database.
-	 *
-	 * @param taxTypeExtendedIndex the primary key for the new tax types extended
-	 * @return the new tax types extended
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TaxTypesExtended createTaxTypesExtended(
-		long taxTypeExtendedIndex) {
+    /**
+     * Creates a new tax types extended with the primary key. Does not add the tax types
+     * extended to the database.
+     *
+     * @param taxTypeExtendedIndex the primary key for the new tax types extended
+     * @return the new tax types extended
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TaxTypesExtended createTaxTypesExtended(long taxTypeExtendedIndex)
+    {
+        return _taxTypesExtendedLocalService.createTaxTypesExtended(taxTypeExtendedIndex);
+    }
 
-		return _taxTypesExtendedLocalService.createTaxTypesExtended(
-			taxTypeExtendedIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _taxTypesExtendedLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _taxTypesExtendedLocalService.deletePersistedModel(
-			persistedModel);
-	}
 
-	/**
-	 * Deletes the tax types extended with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TaxTypesExtendedLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param taxTypeExtendedIndex the primary key of the tax types extended
-	 * @return the tax types extended that was removed
-	 * @throws PortalException if a tax types extended with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TaxTypesExtended deleteTaxTypesExtended(
-			long taxTypeExtendedIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the tax types extended with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TaxTypesExtendedLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param taxTypeExtendedIndex the primary key of the tax types extended
+     * @return the tax types extended that was removed
+     * @throws PortalException if a tax types extended with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TaxTypesExtended deleteTaxTypesExtended(long taxTypeExtendedIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _taxTypesExtendedLocalService.deleteTaxTypesExtended(taxTypeExtendedIndex);
+    }
 
-		return _taxTypesExtendedLocalService.deleteTaxTypesExtended(
-			taxTypeExtendedIndex);
-	}
 
-	/**
-	 * Deletes the tax types extended from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TaxTypesExtendedLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param taxTypesExtended the tax types extended
-	 * @return the tax types extended that was removed
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TaxTypesExtended deleteTaxTypesExtended(
-		com.alepo.se.crm.pc.model.TaxTypesExtended taxTypesExtended) {
+    /**
+     * Deletes the tax types extended from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TaxTypesExtendedLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param taxTypesExtended the tax types extended
+     * @return the tax types extended that was removed
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TaxTypesExtended deleteTaxTypesExtended(com.alepo.se.crm.pc.model.TaxTypesExtended taxTypesExtended)
+    {
+        return _taxTypesExtendedLocalService.deleteTaxTypesExtended(taxTypesExtended);
+    }
 
-		return _taxTypesExtendedLocalService.deleteTaxTypesExtended(
-			taxTypesExtended);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _taxTypesExtendedLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _taxTypesExtendedLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _taxTypesExtendedLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _taxTypesExtendedLocalService.dynamicQuery();
+    }
 
-		return _taxTypesExtendedLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.TaxTypesExtendedModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _taxTypesExtendedLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _taxTypesExtendedLocalService.dynamicQuery(
-			dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.TaxTypesExtendedModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.TaxTypesExtendedModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _taxTypesExtendedLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _taxTypesExtendedLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.TaxTypesExtendedModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _taxTypesExtendedLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _taxTypesExtendedLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _taxTypesExtendedLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _taxTypesExtendedLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.pc.model.TaxTypesExtended fetchTaxTypesExtended(
-		long taxTypeExtendedIndex) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _taxTypesExtendedLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return _taxTypesExtendedLocalService.fetchTaxTypesExtended(
-			taxTypeExtendedIndex);
-	}
 
-	@Override
-	public com.alepo.se.crm.pc.model.TaxTypesExtended findByTaxTypeIndex(
-		long taxTypeIndex) {
+    @Override
+    public com.alepo.se.crm.pc.model.TaxTypesExtended fetchTaxTypesExtended(long taxTypeExtendedIndex)
+    {
+        return _taxTypesExtendedLocalService.fetchTaxTypesExtended(taxTypeExtendedIndex);
+    }
 
-		return _taxTypesExtendedLocalService.findByTaxTypeIndex(taxTypeIndex);
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    @Override
+    public com.alepo.se.crm.pc.model.TaxTypesExtended findByTaxTypeIndex(long taxTypeIndex)
+    {
+        return _taxTypesExtendedLocalService.findByTaxTypeIndex(taxTypeIndex);
+    }
 
-		return _taxTypesExtendedLocalService.getActionableDynamicQuery();
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-		getIndexableActionableDynamicQuery() {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _taxTypesExtendedLocalService.getActionableDynamicQuery();
+    }
 
-		return _taxTypesExtendedLocalService.
-			getIndexableActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _taxTypesExtendedLocalService.getOSGiServiceIdentifier();
-	}
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _taxTypesExtendedLocalService.getIndexableActionableDynamicQuery();
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _taxTypesExtendedLocalService.getPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _taxTypesExtendedLocalService.getOSGiServiceIdentifier();
+    }
 
-	/**
-	 * Returns the tax types extended with the primary key.
-	 *
-	 * @param taxTypeExtendedIndex the primary key of the tax types extended
-	 * @return the tax types extended
-	 * @throws PortalException if a tax types extended with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TaxTypesExtended getTaxTypesExtended(
-			long taxTypeExtendedIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _taxTypesExtendedLocalService.getTaxTypesExtended(
-			taxTypeExtendedIndex);
-	}
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _taxTypesExtendedLocalService.getPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * Returns a range of all the tax types extendeds.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.TaxTypesExtendedModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of tax types extendeds
-	 * @param end the upper bound of the range of tax types extendeds (not inclusive)
-	 * @return the range of tax types extendeds
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.pc.model.TaxTypesExtended>
-		getTaxTypesExtendeds(int start, int end) {
 
-		return _taxTypesExtendedLocalService.getTaxTypesExtendeds(start, end);
-	}
+    /**
+     * Returns the tax types extended with the primary key.
+     *
+     * @param taxTypeExtendedIndex the primary key of the tax types extended
+     * @return the tax types extended
+     * @throws PortalException if a tax types extended with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TaxTypesExtended getTaxTypesExtended(long taxTypeExtendedIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _taxTypesExtendedLocalService.getTaxTypesExtended(taxTypeExtendedIndex);
+    }
 
-	/**
-	 * Returns the number of tax types extendeds.
-	 *
-	 * @return the number of tax types extendeds
-	 */
-	@Override
-	public int getTaxTypesExtendedsCount() {
-		return _taxTypesExtendedLocalService.getTaxTypesExtendedsCount();
-	}
 
-	/**
-	 * Updates the tax types extended in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TaxTypesExtendedLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param taxTypesExtended the tax types extended
-	 * @return the tax types extended that was updated
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.TaxTypesExtended updateTaxTypesExtended(
-		com.alepo.se.crm.pc.model.TaxTypesExtended taxTypesExtended) {
+    /**
+     * Returns a range of all the tax types extendeds.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.TaxTypesExtendedModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of tax types extendeds
+     * @param end the upper bound of the range of tax types extendeds (not inclusive)
+     * @return the range of tax types extendeds
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.pc.model.TaxTypesExtended> getTaxTypesExtendeds(int start, int end)
+    {
+        return _taxTypesExtendedLocalService.getTaxTypesExtendeds(start, end);
+    }
 
-		return _taxTypesExtendedLocalService.updateTaxTypesExtended(
-			taxTypesExtended);
-	}
 
-	@Override
-	public TaxTypesExtendedLocalService getWrappedService() {
-		return _taxTypesExtendedLocalService;
-	}
+    /**
+     * Returns the number of tax types extendeds.
+     *
+     * @return the number of tax types extendeds
+     */
+    @Override
+    public int getTaxTypesExtendedsCount()
+    {
+        return _taxTypesExtendedLocalService.getTaxTypesExtendedsCount();
+    }
 
-	@Override
-	public void setWrappedService(
-		TaxTypesExtendedLocalService taxTypesExtendedLocalService) {
 
-		_taxTypesExtendedLocalService = taxTypesExtendedLocalService;
-	}
+    /**
+     * Updates the tax types extended in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TaxTypesExtendedLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param taxTypesExtended the tax types extended
+     * @return the tax types extended that was updated
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.TaxTypesExtended updateTaxTypesExtended(com.alepo.se.crm.pc.model.TaxTypesExtended taxTypesExtended)
+    {
+        return _taxTypesExtendedLocalService.updateTaxTypesExtended(taxTypesExtended);
+    }
 
-	private TaxTypesExtendedLocalService _taxTypesExtendedLocalService;
 
+    @Override
+    public TaxTypesExtendedLocalService getWrappedService()
+    {
+        return _taxTypesExtendedLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(TaxTypesExtendedLocalService taxTypesExtendedLocalService)
+    {
+        _taxTypesExtendedLocalService = taxTypesExtendedLocalService;
+    }
+
+    private TaxTypesExtendedLocalService _taxTypesExtendedLocalService;
 }

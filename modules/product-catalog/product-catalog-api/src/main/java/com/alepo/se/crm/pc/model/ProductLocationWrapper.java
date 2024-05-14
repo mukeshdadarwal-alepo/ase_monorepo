@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -19,6 +16,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -29,189 +27,213 @@ import java.util.Map;
  * @see ProductLocation
  * @generated
  */
-public class ProductLocationWrapper
-	extends BaseModelWrapper<ProductLocation>
-	implements ModelWrapper<ProductLocation>, ProductLocation {
+public class ProductLocationWrapper extends BaseModelWrapper<ProductLocation> implements ModelWrapper<ProductLocation>, ProductLocation
+{
 
-	public ProductLocationWrapper(ProductLocation productLocation) {
-		super(productLocation);
-	}
+    public ProductLocationWrapper(ProductLocation productLocation)
+    {
+        super(productLocation);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("productlocationindex", getProductlocationindex());
-		attributes.put("planIndex", getPlanIndex());
-		attributes.put("locationIndex", getLocationIndex());
-		attributes.put("affiliateIndex", getAffiliateIndex());
-		attributes.put("ppCardTemplateIndex", getPpCardTemplateIndex());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("productlocationindex", getProductlocationindex());
+        attributes.put("planIndex", getPlanIndex());
+        attributes.put("locationIndex", getLocationIndex());
+        attributes.put("affiliateIndex", getAffiliateIndex());
+        attributes.put("ppCardTemplateIndex", getPpCardTemplateIndex());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long productlocationindex = (Long)attributes.get(
-			"productlocationindex");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long productlocationindex = (Long) attributes.get("productlocationindex");
+        if (productlocationindex != null)
+        {
+            setProductlocationindex(productlocationindex);
+        }
+        Long planIndex = (Long) attributes.get("planIndex");
+        if (planIndex != null)
+        {
+            setPlanIndex(planIndex);
+        }
+        Integer locationIndex = (Integer) attributes.get("locationIndex");
+        if (locationIndex != null)
+        {
+            setLocationIndex(locationIndex);
+        }
+        Integer affiliateIndex = (Integer) attributes.get("affiliateIndex");
+        if (affiliateIndex != null)
+        {
+            setAffiliateIndex(affiliateIndex);
+        }
+        Long ppCardTemplateIndex = (Long) attributes.get("ppCardTemplateIndex");
+        if (ppCardTemplateIndex != null)
+        {
+            setPpCardTemplateIndex(ppCardTemplateIndex);
+        }
+    }
 
-		if (productlocationindex != null) {
-			setProductlocationindex(productlocationindex);
-		}
 
-		Long planIndex = (Long)attributes.get("planIndex");
+    /**
+     * Returns the affiliate index of this product location.
+     *
+     * @return the affiliate index of this product location
+     */
+    @Override
+    public int getAffiliateIndex()
+    {
+        return model.getAffiliateIndex();
+    }
 
-		if (planIndex != null) {
-			setPlanIndex(planIndex);
-		}
 
-		Integer locationIndex = (Integer)attributes.get("locationIndex");
+    /**
+     * Returns the location index of this product location.
+     *
+     * @return the location index of this product location
+     */
+    @Override
+    public int getLocationIndex()
+    {
+        return model.getLocationIndex();
+    }
 
-		if (locationIndex != null) {
-			setLocationIndex(locationIndex);
-		}
 
-		Integer affiliateIndex = (Integer)attributes.get("affiliateIndex");
+    /**
+     * Returns the plan index of this product location.
+     *
+     * @return the plan index of this product location
+     */
+    @Override
+    public Long getPlanIndex()
+    {
+        return model.getPlanIndex();
+    }
 
-		if (affiliateIndex != null) {
-			setAffiliateIndex(affiliateIndex);
-		}
 
-		Long ppCardTemplateIndex = (Long)attributes.get("ppCardTemplateIndex");
+    /**
+     * Returns the pp card template index of this product location.
+     *
+     * @return the pp card template index of this product location
+     */
+    @Override
+    public long getPpCardTemplateIndex()
+    {
+        return model.getPpCardTemplateIndex();
+    }
 
-		if (ppCardTemplateIndex != null) {
-			setPpCardTemplateIndex(ppCardTemplateIndex);
-		}
-	}
 
-	/**
-	 * Returns the affiliate index of this product location.
-	 *
-	 * @return the affiliate index of this product location
-	 */
-	@Override
-	public int getAffiliateIndex() {
-		return model.getAffiliateIndex();
-	}
+    /**
+     * Returns the primary key of this product location.
+     *
+     * @return the primary key of this product location
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-	/**
-	 * Returns the location index of this product location.
-	 *
-	 * @return the location index of this product location
-	 */
-	@Override
-	public int getLocationIndex() {
-		return model.getLocationIndex();
-	}
 
-	/**
-	 * Returns the plan index of this product location.
-	 *
-	 * @return the plan index of this product location
-	 */
-	@Override
-	public Long getPlanIndex() {
-		return model.getPlanIndex();
-	}
+    /**
+     * Returns the productlocationindex of this product location.
+     *
+     * @return the productlocationindex of this product location
+     */
+    @Override
+    public long getProductlocationindex()
+    {
+        return model.getProductlocationindex();
+    }
 
-	/**
-	 * Returns the pp card template index of this product location.
-	 *
-	 * @return the pp card template index of this product location
-	 */
-	@Override
-	public long getPpCardTemplateIndex() {
-		return model.getPpCardTemplateIndex();
-	}
 
-	/**
-	 * Returns the primary key of this product location.
-	 *
-	 * @return the primary key of this product location
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Returns the productlocationindex of this product location.
-	 *
-	 * @return the productlocationindex of this product location
-	 */
-	@Override
-	public long getProductlocationindex() {
-		return model.getProductlocationindex();
-	}
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
+    /**
+     * Sets the affiliate index of this product location.
+     *
+     * @param affiliateIndex the affiliate index of this product location
+     */
+    @Override
+    public void setAffiliateIndex(int affiliateIndex)
+    {
+        model.setAffiliateIndex(affiliateIndex);
+    }
 
-	/**
-	 * Sets the affiliate index of this product location.
-	 *
-	 * @param affiliateIndex the affiliate index of this product location
-	 */
-	@Override
-	public void setAffiliateIndex(int affiliateIndex) {
-		model.setAffiliateIndex(affiliateIndex);
-	}
 
-	/**
-	 * Sets the location index of this product location.
-	 *
-	 * @param locationIndex the location index of this product location
-	 */
-	@Override
-	public void setLocationIndex(int locationIndex) {
-		model.setLocationIndex(locationIndex);
-	}
+    /**
+     * Sets the location index of this product location.
+     *
+     * @param locationIndex the location index of this product location
+     */
+    @Override
+    public void setLocationIndex(int locationIndex)
+    {
+        model.setLocationIndex(locationIndex);
+    }
 
-	/**
-	 * Sets the plan index of this product location.
-	 *
-	 * @param planIndex the plan index of this product location
-	 */
-	@Override
-	public void setPlanIndex(Long planIndex) {
-		model.setPlanIndex(planIndex);
-	}
 
-	/**
-	 * Sets the pp card template index of this product location.
-	 *
-	 * @param ppCardTemplateIndex the pp card template index of this product location
-	 */
-	@Override
-	public void setPpCardTemplateIndex(long ppCardTemplateIndex) {
-		model.setPpCardTemplateIndex(ppCardTemplateIndex);
-	}
+    /**
+     * Sets the plan index of this product location.
+     *
+     * @param planIndex the plan index of this product location
+     */
+    @Override
+    public void setPlanIndex(Long planIndex)
+    {
+        model.setPlanIndex(planIndex);
+    }
 
-	/**
-	 * Sets the primary key of this product location.
-	 *
-	 * @param primaryKey the primary key of this product location
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
 
-	/**
-	 * Sets the productlocationindex of this product location.
-	 *
-	 * @param productlocationindex the productlocationindex of this product location
-	 */
-	@Override
-	public void setProductlocationindex(long productlocationindex) {
-		model.setProductlocationindex(productlocationindex);
-	}
+    /**
+     * Sets the pp card template index of this product location.
+     *
+     * @param ppCardTemplateIndex the pp card template index of this product location
+     */
+    @Override
+    public void setPpCardTemplateIndex(long ppCardTemplateIndex)
+    {
+        model.setPpCardTemplateIndex(ppCardTemplateIndex);
+    }
 
-	@Override
-	protected ProductLocationWrapper wrap(ProductLocation productLocation) {
-		return new ProductLocationWrapper(productLocation);
-	}
 
+    /**
+     * Sets the primary key of this product location.
+     *
+     * @param primaryKey the primary key of this product location
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
+
+
+    /**
+     * Sets the productlocationindex of this product location.
+     *
+     * @param productlocationindex the productlocationindex of this product location
+     */
+    @Override
+    public void setProductlocationindex(long productlocationindex)
+    {
+        model.setProductlocationindex(productlocationindex);
+    }
+
+
+    @Override
+    protected ProductLocationWrapper wrap(ProductLocation productLocation)
+    {
+        return new ProductLocationWrapper(productLocation);
+    }
 }

@@ -33,7 +33,6 @@ import org.springframework.util.CollectionUtils;
 import org.springframework.util.LinkedCaseInsensitiveMap;
 
 
-
 /**
  * The class GetPromotionalDetailsProcessor extends a request processor class which
  * fetches the discount policy information.

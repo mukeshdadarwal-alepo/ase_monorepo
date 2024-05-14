@@ -30,6 +30,7 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class ClonePlanProcessor extends RequestProcessorAbstract
 {
@@ -90,12 +91,12 @@ public class ClonePlanProcessor extends RequestProcessorAbstract
         }
         catch (AlepoRollBackException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_FAIL_TO_CLONE_PLAN, e.getMessage());
         }
         catch (AlepoCustomException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_PLAN_NAME_ALREADY_EXIST, e.getMessage());
         }
         catch (Exception e)

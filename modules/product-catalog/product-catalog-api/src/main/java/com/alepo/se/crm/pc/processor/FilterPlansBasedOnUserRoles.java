@@ -24,6 +24,7 @@ import java.util.StringTokenizer;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class FilterPlansBasedOnUserRoles extends RequestProcessorAbstract
 {

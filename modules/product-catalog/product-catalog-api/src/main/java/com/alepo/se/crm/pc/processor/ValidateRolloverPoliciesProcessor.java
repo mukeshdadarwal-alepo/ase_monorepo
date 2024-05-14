@@ -19,6 +19,7 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 import org.springframework.util.CollectionUtils;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
 {
@@ -67,7 +68,8 @@ public class ValidateRolloverPoliciesProcessor extends RequestProcessorAbstract
         RolloverPolicies rolloverpolicy = RolloverPoliciesLocalServiceUtil.findByRolloverPoliciesName(name);
         if (rolloverpolicy != null)
         {
-            if (!ctx.containsKey("rolloverpolicyindex") || rolloverpolicy.getRolloverPolicyIndex() != Long.parseLong(ctx.getStringValue("rolloverpolicyindex")))
+            if (!ctx.containsKey("rolloverpolicyindex")
+                    || rolloverpolicy.getRolloverPolicyIndex() != Long.parseLong(ctx.getStringValue("rolloverpolicyindex")))
             {
                 delegateResponse.setStatusKey(ctx.getOperationCode(), ProductCatalogErrorKeys.KEY_DUPLICATE_ROLLOVER_POLICY_NAME);
                 isSuccess = false;

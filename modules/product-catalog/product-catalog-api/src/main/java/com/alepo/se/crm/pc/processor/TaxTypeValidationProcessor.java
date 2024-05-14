@@ -84,11 +84,10 @@ public class TaxTypeValidationProcessor extends RequestProcessorAbstract
                 {
                     response.setStatusKey(operation, ProductCatalogErrorKeys.KEY_TAX_DESCRIPTION_NOT_UNIQUE);
                 }
-                //Added below condition if state is not set with default value.
+                // Added below condition if state is not set with default value.
                 if (!ctx.containsKey("state"))
                 {
-                	String state="Agrigento";
-                	
+                    String state = "Agrigento";
                     List<Region> regions = RegionServiceUtil.getRegions(true);
                     for (Region region : regions)
                     {
