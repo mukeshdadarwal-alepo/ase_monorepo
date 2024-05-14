@@ -42,18 +42,19 @@ public class FFMRestCallProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
-        if(ctx.containsKey("isFFMCall") && String.valueOf(ctx.getValue("isFFMCall")).equalsIgnoreCase("false"))
+        if (ctx.containsKey("isFFMCall") && String.valueOf(ctx.getValue("isFFMCall")).equalsIgnoreCase("false"))
         {
             logger_.info("Skipping FFM call ");
             return response;
-            
         }
         try
         {

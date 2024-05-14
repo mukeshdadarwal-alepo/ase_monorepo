@@ -6,7 +6,6 @@ package com.alepo.se.crm.provisioning.custom.model;
 import com.liferay.petra.string.StringPool;
 
 
-
 /**
  * The class ProvisioningTokens provides information on provisioning tokens.
  */
@@ -17,6 +16,7 @@ public class Tokens
     private String ratingTokens = StringPool.BLANK;
     /** The subscription tokens. */
     private String subscriptionTokens = StringPool.BLANK;
+
 
     public String getPriorityTokens()
     {
@@ -30,6 +30,7 @@ public class Tokens
     }
 
     private String priorityTokens = StringPool.BLANK;
+
 
     /**
      * Instantiates a new provisioning token.

@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.provisioning.service;
 
 import com.alepo.se.crm.provisioning.model.ProvisioningRetryLogs;
@@ -26,289 +23,337 @@ import java.io.Serializable;
 
 import java.util.List;
 
+
 /**
  * Provides the local service utility for ProvisioningRetryLogs. This utility wraps
- * <code>com.alepo.se.crm.provisioning.service.impl.ProvisioningRetryLogsLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.crm.provisioning.service.impl.ProvisioningRetryLogsLocalServiceImpl</code>
+ * and is an access point for service operations in application layer code running on the
+ * local server. Methods of this service will not have security checks based on the
+ * propagated JAAS credentials because this service can only be accessed from within the
+ * same VM.
  *
  * @author Brian Wing Shun Chan
  * @see ProvisioningRetryLogsLocalService
  * @generated
  */
-public class ProvisioningRetryLogsLocalServiceUtil {
+public class ProvisioningRetryLogsLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.provisioning.service.impl.ProvisioningRetryLogsLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.crm.provisioning.service.impl.
+     * ProvisioningRetryLogsLocalServiceImpl</code> and rerun ServiceBuilder to regenerate
+     * this class.
+     */
+    /**
+     * Adds the provisioning retry logs to the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ProvisioningRetryLogsLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param provisioningRetryLogs the provisioning retry logs
+     * @return the provisioning retry logs that was added
+     */
+    public static ProvisioningRetryLogs addProvisioningRetryLogs(ProvisioningRetryLogs provisioningRetryLogs)
+    {
+        return getService().addProvisioningRetryLogs(provisioningRetryLogs);
+    }
 
-	/**
-	 * Adds the provisioning retry logs to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningRetryLogsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningRetryLogs the provisioning retry logs
-	 * @return the provisioning retry logs that was added
-	 */
-	public static ProvisioningRetryLogs addProvisioningRetryLogs(
-		ProvisioningRetryLogs provisioningRetryLogs) {
 
-		return getService().addProvisioningRetryLogs(provisioningRetryLogs);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Creates a new provisioning retry logs with the primary key. Does not add the
+     * provisioning retry logs to the database.
+     *
+     * @param provisioningRetryLogIndex the primary key for the new provisioning retry
+     *            logs
+     * @return the new provisioning retry logs
+     */
+    public static ProvisioningRetryLogs createProvisioningRetryLogs(long provisioningRetryLogIndex)
+    {
+        return getService().createProvisioningRetryLogs(provisioningRetryLogIndex);
+    }
 
-	/**
-	 * Creates a new provisioning retry logs with the primary key. Does not add the provisioning retry logs to the database.
-	 *
-	 * @param provisioningRetryLogIndex the primary key for the new provisioning retry logs
-	 * @return the new provisioning retry logs
-	 */
-	public static ProvisioningRetryLogs createProvisioningRetryLogs(
-		long provisioningRetryLogIndex) {
 
-		return getService().createProvisioningRetryLogs(
-			provisioningRetryLogIndex);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
 
-		return getService().deletePersistedModel(persistedModel);
-	}
+    /**
+     * Deletes the provisioning retry logs with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ProvisioningRetryLogsLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param provisioningRetryLogIndex the primary key of the provisioning retry logs
+     * @return the provisioning retry logs that was removed
+     * @throws PortalException if a provisioning retry logs with the primary key could not
+     *             be found
+     */
+    public static ProvisioningRetryLogs deleteProvisioningRetryLogs(long provisioningRetryLogIndex) throws PortalException
+    {
+        return getService().deleteProvisioningRetryLogs(provisioningRetryLogIndex);
+    }
 
-	/**
-	 * Deletes the provisioning retry logs with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningRetryLogsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningRetryLogIndex the primary key of the provisioning retry logs
-	 * @return the provisioning retry logs that was removed
-	 * @throws PortalException if a provisioning retry logs with the primary key could not be found
-	 */
-	public static ProvisioningRetryLogs deleteProvisioningRetryLogs(
-			long provisioningRetryLogIndex)
-		throws PortalException {
 
-		return getService().deleteProvisioningRetryLogs(
-			provisioningRetryLogIndex);
-	}
+    /**
+     * Deletes the provisioning retry logs from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ProvisioningRetryLogsLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param provisioningRetryLogs the provisioning retry logs
+     * @return the provisioning retry logs that was removed
+     */
+    public static ProvisioningRetryLogs deleteProvisioningRetryLogs(ProvisioningRetryLogs provisioningRetryLogs)
+    {
+        return getService().deleteProvisioningRetryLogs(provisioningRetryLogs);
+    }
 
-	/**
-	 * Deletes the provisioning retry logs from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningRetryLogsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningRetryLogs the provisioning retry logs
-	 * @return the provisioning retry logs that was removed
-	 */
-	public static ProvisioningRetryLogs deleteProvisioningRetryLogs(
-		ProvisioningRetryLogs provisioningRetryLogs) {
 
-		return getService().deleteProvisioningRetryLogs(provisioningRetryLogs);
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningRetryLogsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningRetryLogsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningRetryLogsModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningRetryLogsModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-	public static ProvisioningRetryLogs fetchProvisioningRetryLogs(
-		long provisioningRetryLogIndex) {
 
-		return getService().fetchProvisioningRetryLogs(
-			provisioningRetryLogIndex);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
 
-		return getService().getActionableDynamicQuery();
-	}
+    public static ProvisioningRetryLogs fetchProvisioningRetryLogs(long provisioningRetryLogIndex)
+    {
+        return getService().fetchProvisioningRetryLogs(provisioningRetryLogIndex);
+    }
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Returns the provisioning retry logs with the primary key.
-	 *
-	 * @param provisioningRetryLogIndex the primary key of the provisioning retry logs
-	 * @return the provisioning retry logs
-	 * @throws PortalException if a provisioning retry logs with the primary key could not be found
-	 */
-	public static ProvisioningRetryLogs getProvisioningRetryLogs(
-			long provisioningRetryLogIndex)
-		throws PortalException {
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
 
-		return getService().getProvisioningRetryLogs(provisioningRetryLogIndex);
-	}
 
-	/**
-	 * Returns a range of all the provisioning retry logses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningRetryLogsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of provisioning retry logses
-	 * @param end the upper bound of the range of provisioning retry logses (not inclusive)
-	 * @return the range of provisioning retry logses
-	 */
-	public static List<ProvisioningRetryLogs> getProvisioningRetryLogses(
-		int start, int end) {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
 
-		return getService().getProvisioningRetryLogses(start, end);
-	}
 
-	/**
-	 * Returns the number of provisioning retry logses.
-	 *
-	 * @return the number of provisioning retry logses
-	 */
-	public static int getProvisioningRetryLogsesCount() {
-		return getService().getProvisioningRetryLogsesCount();
-	}
+    /**
+     * Returns the provisioning retry logs with the primary key.
+     *
+     * @param provisioningRetryLogIndex the primary key of the provisioning retry logs
+     * @return the provisioning retry logs
+     * @throws PortalException if a provisioning retry logs with the primary key could not
+     *             be found
+     */
+    public static ProvisioningRetryLogs getProvisioningRetryLogs(long provisioningRetryLogIndex) throws PortalException
+    {
+        return getService().getProvisioningRetryLogs(provisioningRetryLogIndex);
+    }
 
-	/**
-	 * Updates the provisioning retry logs in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningRetryLogsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningRetryLogs the provisioning retry logs
-	 * @return the provisioning retry logs that was updated
-	 */
-	public static ProvisioningRetryLogs updateProvisioningRetryLogs(
-		ProvisioningRetryLogs provisioningRetryLogs) {
 
-		return getService().updateProvisioningRetryLogs(provisioningRetryLogs);
-	}
+    /**
+     * Returns a range of all the provisioning retry logses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningRetryLogsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of provisioning retry logses
+     * @param end the upper bound of the range of provisioning retry logses (not
+     *            inclusive)
+     * @return the range of provisioning retry logses
+     */
+    public static List<ProvisioningRetryLogs> getProvisioningRetryLogses(int start, int end)
+    {
+        return getService().getProvisioningRetryLogses(start, end);
+    }
 
-	public static ProvisioningRetryLogsLocalService getService() {
-		return _service;
-	}
 
-	private static volatile ProvisioningRetryLogsLocalService _service;
+    /**
+     * Returns the number of provisioning retry logses.
+     *
+     * @return the number of provisioning retry logses
+     */
+    public static int getProvisioningRetryLogsesCount()
+    {
+        return getService().getProvisioningRetryLogsesCount();
+    }
 
+
+    /**
+     * Updates the provisioning retry logs in the database or adds it if it does not yet
+     * exist. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ProvisioningRetryLogsLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param provisioningRetryLogs the provisioning retry logs
+     * @return the provisioning retry logs that was updated
+     */
+    public static ProvisioningRetryLogs updateProvisioningRetryLogs(ProvisioningRetryLogs provisioningRetryLogs)
+    {
+        return getService().updateProvisioningRetryLogs(provisioningRetryLogs);
+    }
+
+
+    public static ProvisioningRetryLogsLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile ProvisioningRetryLogsLocalService _service;
 }

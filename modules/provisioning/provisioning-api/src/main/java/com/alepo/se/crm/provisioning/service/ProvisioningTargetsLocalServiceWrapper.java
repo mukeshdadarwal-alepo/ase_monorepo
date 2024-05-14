@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.provisioning.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link ProvisioningTargetsLocalService}.
@@ -23,401 +21,406 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see ProvisioningTargetsLocalService
  * @generated
  */
-public class ProvisioningTargetsLocalServiceWrapper
-	implements ProvisioningTargetsLocalService,
-			   ServiceWrapper<ProvisioningTargetsLocalService> {
+public class ProvisioningTargetsLocalServiceWrapper implements ProvisioningTargetsLocalService, ServiceWrapper<ProvisioningTargetsLocalService>
+{
 
-	public ProvisioningTargetsLocalServiceWrapper(
-		ProvisioningTargetsLocalService provisioningTargetsLocalService) {
+    public ProvisioningTargetsLocalServiceWrapper(ProvisioningTargetsLocalService provisioningTargetsLocalService)
+    {
+        _provisioningTargetsLocalService = provisioningTargetsLocalService;
+    }
 
-		_provisioningTargetsLocalService = provisioningTargetsLocalService;
-	}
 
-	/**
-	 * Adds the provisioning targets to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningTargetsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningTargets the provisioning targets
-	 * @return the provisioning targets that was added
-	 * @throws SystemException
-	 */
-	@Override
-	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-			addProvisioningTargets(
-				com.alepo.se.crm.provisioning.model.ProvisioningTargets
-					provisioningTargets)
-		throws com.liferay.portal.kernel.exception.SystemException {
+    /**
+     * Adds the provisioning targets to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ProvisioningTargetsLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param provisioningTargets the provisioning targets
+     * @return the provisioning targets that was added
+     * @throws SystemException
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.ProvisioningTargets addProvisioningTargets(
+            com.alepo.se.crm.provisioning.model.ProvisioningTargets provisioningTargets) throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _provisioningTargetsLocalService.addProvisioningTargets(provisioningTargets);
+    }
 
-		return _provisioningTargetsLocalService.addProvisioningTargets(
-			provisioningTargets);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _provisioningTargetsLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _provisioningTargetsLocalService.createPersistedModel(
-			primaryKeyObj);
-	}
 
-	/**
-	 * Creates a new provisioning targets with the primary key. Does not add the provisioning targets to the database.
-	 *
-	 * @param provisioningTargetIndex the primary key for the new provisioning targets
-	 * @return the new provisioning targets
-	 */
-	@Override
-	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-		createProvisioningTargets(long provisioningTargetIndex) {
+    /**
+     * Creates a new provisioning targets with the primary key. Does not add the
+     * provisioning targets to the database.
+     *
+     * @param provisioningTargetIndex the primary key for the new provisioning targets
+     * @return the new provisioning targets
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.ProvisioningTargets createProvisioningTargets(long provisioningTargetIndex)
+    {
+        return _provisioningTargetsLocalService.createProvisioningTargets(provisioningTargetIndex);
+    }
 
-		return _provisioningTargetsLocalService.createProvisioningTargets(
-			provisioningTargetIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _provisioningTargetsLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _provisioningTargetsLocalService.deletePersistedModel(
-			persistedModel);
-	}
 
-	/**
-	 * Deletes the provisioning targets with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningTargetsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningTargetIndex the primary key of the provisioning targets
-	 * @return the provisioning targets that was removed
-	 * @throws PortalException if a provisioning targets with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-			deleteProvisioningTargets(long provisioningTargetIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the provisioning targets with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ProvisioningTargetsLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param provisioningTargetIndex the primary key of the provisioning targets
+     * @return the provisioning targets that was removed
+     * @throws PortalException if a provisioning targets with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.ProvisioningTargets deleteProvisioningTargets(long provisioningTargetIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _provisioningTargetsLocalService.deleteProvisioningTargets(provisioningTargetIndex);
+    }
 
-		return _provisioningTargetsLocalService.deleteProvisioningTargets(
-			provisioningTargetIndex);
-	}
 
-	/**
-	 * Deletes the provisioning targets from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningTargetsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningTargets the provisioning targets
-	 * @return the provisioning targets that was removed
-	 * @throws SystemException
-	 */
-	@Override
-	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-			deleteProvisioningTargets(
-				com.alepo.se.crm.provisioning.model.ProvisioningTargets
-					provisioningTargets)
-		throws com.liferay.portal.kernel.exception.SystemException {
+    /**
+     * Deletes the provisioning targets from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ProvisioningTargetsLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param provisioningTargets the provisioning targets
+     * @return the provisioning targets that was removed
+     * @throws SystemException
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.ProvisioningTargets deleteProvisioningTargets(
+            com.alepo.se.crm.provisioning.model.ProvisioningTargets provisioningTargets) throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _provisioningTargetsLocalService.deleteProvisioningTargets(provisioningTargets);
+    }
 
-		return _provisioningTargetsLocalService.deleteProvisioningTargets(
-			provisioningTargets);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _provisioningTargetsLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _provisioningTargetsLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _provisioningTargetsLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _provisioningTargetsLocalService.dynamicQuery();
+    }
 
-		return _provisioningTargetsLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningTargetsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _provisioningTargetsLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _provisioningTargetsLocalService.dynamicQuery(
-			dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningTargetsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningTargetsModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _provisioningTargetsLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _provisioningTargetsLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningTargetsModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _provisioningTargetsLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _provisioningTargetsLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _provisioningTargetsLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _provisioningTargetsLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-		fetchProvisioningTargets(long provisioningTargetIndex) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _provisioningTargetsLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return _provisioningTargetsLocalService.fetchProvisioningTargets(
-			provisioningTargetIndex);
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    @Override
+    public com.alepo.se.crm.provisioning.model.ProvisioningTargets fetchProvisioningTargets(long provisioningTargetIndex)
+    {
+        return _provisioningTargetsLocalService.fetchProvisioningTargets(provisioningTargetIndex);
+    }
 
-		return _provisioningTargetsLocalService.getActionableDynamicQuery();
-	}
 
-	@Override
-	public java.util.List
-		<com.alepo.se.crm.provisioning.model.ProvisioningTargets>
-				getActiveProvisioningTargets()
-			throws ClassNotFoundException,
-				   com.liferay.portal.kernel.exception.SystemException,
-				   IllegalAccessException, IllegalArgumentException,
-				   java.lang.reflect.InvocationTargetException,
-				   NoSuchMethodException {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _provisioningTargetsLocalService.getActionableDynamicQuery();
+    }
 
-		return _provisioningTargetsLocalService.getActiveProvisioningTargets();
-	}
 
-	@Override
-	public java.util.List
-		<com.alepo.se.crm.provisioning.model.ProvisioningTargets>
-				getAsyncProvisioningTargets()
-			throws ClassNotFoundException,
-				   com.liferay.portal.kernel.exception.SystemException,
-				   IllegalAccessException, IllegalArgumentException,
-				   java.lang.reflect.InvocationTargetException,
-				   NoSuchMethodException {
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.ProvisioningTargets> getActiveProvisioningTargets()
+            throws ClassNotFoundException, com.liferay.portal.kernel.exception.SystemException, IllegalAccessException, IllegalArgumentException,
+            java.lang.reflect.InvocationTargetException, NoSuchMethodException
+    {
+        return _provisioningTargetsLocalService.getActiveProvisioningTargets();
+    }
 
-		return _provisioningTargetsLocalService.getAsyncProvisioningTargets();
-	}
 
-	@Override
-	public java.util.List
-		<com.alepo.se.crm.provisioning.model.ProvisioningTargets>
-				getInActiveProvisioningTargets()
-			throws ClassNotFoundException,
-				   com.liferay.portal.kernel.exception.SystemException,
-				   IllegalAccessException, IllegalArgumentException,
-				   java.lang.reflect.InvocationTargetException,
-				   NoSuchMethodException {
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.ProvisioningTargets> getAsyncProvisioningTargets()
+            throws ClassNotFoundException, com.liferay.portal.kernel.exception.SystemException, IllegalAccessException, IllegalArgumentException,
+            java.lang.reflect.InvocationTargetException, NoSuchMethodException
+    {
+        return _provisioningTargetsLocalService.getAsyncProvisioningTargets();
+    }
 
-		return _provisioningTargetsLocalService.
-			getInActiveProvisioningTargets();
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-		getIndexableActionableDynamicQuery() {
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.ProvisioningTargets> getInActiveProvisioningTargets()
+            throws ClassNotFoundException, com.liferay.portal.kernel.exception.SystemException, IllegalAccessException, IllegalArgumentException,
+            java.lang.reflect.InvocationTargetException, NoSuchMethodException
+    {
+        return _provisioningTargetsLocalService.getInActiveProvisioningTargets();
+    }
 
-		return _provisioningTargetsLocalService.
-			getIndexableActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _provisioningTargetsLocalService.getOSGiServiceIdentifier();
-	}
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _provisioningTargetsLocalService.getIndexableActionableDynamicQuery();
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _provisioningTargetsLocalService.getPersistedModel(
-			primaryKeyObj);
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _provisioningTargetsLocalService.getOSGiServiceIdentifier();
+    }
 
-	/**
-	 * Returns the provisioning targets with the primary key.
-	 *
-	 * @param provisioningTargetIndex the primary key of the provisioning targets
-	 * @return the provisioning targets
-	 * @throws PortalException if a provisioning targets with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-			getProvisioningTargets(long provisioningTargetIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _provisioningTargetsLocalService.getProvisioningTargets(
-			provisioningTargetIndex);
-	}
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _provisioningTargetsLocalService.getPersistedModel(primaryKeyObj);
+    }
 
-	@Override
-	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-			getProvisioningTargets(String provisioningTargetsName)
-		throws com.alepo.se.crm.provisioning.exception.
-			NoSuchProvisioningTargetsException,
-			   com.liferay.portal.kernel.exception.SystemException {
 
-		return _provisioningTargetsLocalService.getProvisioningTargets(
-			provisioningTargetsName);
-	}
+    /**
+     * Returns the provisioning targets with the primary key.
+     *
+     * @param provisioningTargetIndex the primary key of the provisioning targets
+     * @return the provisioning targets
+     * @throws PortalException if a provisioning targets with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.ProvisioningTargets getProvisioningTargets(long provisioningTargetIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _provisioningTargetsLocalService.getProvisioningTargets(provisioningTargetIndex);
+    }
 
-	/**
-	 * Returns a range of all the provisioning targetses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningTargetsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of provisioning targetses
-	 * @param end the upper bound of the range of provisioning targetses (not inclusive)
-	 * @return the range of provisioning targetses
-	 */
-	@Override
-	public java.util.List
-		<com.alepo.se.crm.provisioning.model.ProvisioningTargets>
-			getProvisioningTargetses(int start, int end) {
 
-		return _provisioningTargetsLocalService.getProvisioningTargetses(
-			start, end);
-	}
+    @Override
+    public com.alepo.se.crm.provisioning.model.ProvisioningTargets getProvisioningTargets(String provisioningTargetsName)
+            throws com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException, com.liferay.portal.kernel.exception.SystemException
+    {
+        return _provisioningTargetsLocalService.getProvisioningTargets(provisioningTargetsName);
+    }
 
-	/**
-	 * Returns the number of provisioning targetses.
-	 *
-	 * @return the number of provisioning targetses
-	 */
-	@Override
-	public int getProvisioningTargetsesCount() {
-		return _provisioningTargetsLocalService.getProvisioningTargetsesCount();
-	}
 
-	@Override
-	public java.util.List
-		<com.alepo.se.crm.provisioning.model.ProvisioningTargets>
-				getSyncProvisioningTargets()
-			throws ClassNotFoundException,
-				   com.liferay.portal.kernel.exception.SystemException,
-				   IllegalAccessException, IllegalArgumentException,
-				   java.lang.reflect.InvocationTargetException,
-				   NoSuchMethodException {
+    /**
+     * Returns a range of all the provisioning targetses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.provisioning.model.impl.ProvisioningTargetsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of provisioning targetses
+     * @param end the upper bound of the range of provisioning targetses (not inclusive)
+     * @return the range of provisioning targetses
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.ProvisioningTargets> getProvisioningTargetses(int start, int end)
+    {
+        return _provisioningTargetsLocalService.getProvisioningTargetses(start, end);
+    }
 
-		return _provisioningTargetsLocalService.getSyncProvisioningTargets();
-	}
 
-	/**
-	 * Updates the provisioning targets in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ProvisioningTargetsLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param provisioningTargets the provisioning targets
-	 * @return the provisioning targets that was updated
-	 */
-	@Override
-	public com.alepo.se.crm.provisioning.model.ProvisioningTargets
-		updateProvisioningTargets(
-			com.alepo.se.crm.provisioning.model.ProvisioningTargets
-				provisioningTargets) {
+    /**
+     * Returns the number of provisioning targetses.
+     *
+     * @return the number of provisioning targetses
+     */
+    @Override
+    public int getProvisioningTargetsesCount()
+    {
+        return _provisioningTargetsLocalService.getProvisioningTargetsesCount();
+    }
 
-		return _provisioningTargetsLocalService.updateProvisioningTargets(
-			provisioningTargets);
-	}
 
-	@Override
-	public ProvisioningTargetsLocalService getWrappedService() {
-		return _provisioningTargetsLocalService;
-	}
+    @Override
+    public java.util.List<com.alepo.se.crm.provisioning.model.ProvisioningTargets> getSyncProvisioningTargets()
+            throws ClassNotFoundException, com.liferay.portal.kernel.exception.SystemException, IllegalAccessException, IllegalArgumentException,
+            java.lang.reflect.InvocationTargetException, NoSuchMethodException
+    {
+        return _provisioningTargetsLocalService.getSyncProvisioningTargets();
+    }
 
-	@Override
-	public void setWrappedService(
-		ProvisioningTargetsLocalService provisioningTargetsLocalService) {
 
-		_provisioningTargetsLocalService = provisioningTargetsLocalService;
-	}
+    /**
+     * Updates the provisioning targets in the database or adds it if it does not yet
+     * exist. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ProvisioningTargetsLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param provisioningTargets the provisioning targets
+     * @return the provisioning targets that was updated
+     */
+    @Override
+    public com.alepo.se.crm.provisioning.model.ProvisioningTargets updateProvisioningTargets(
+            com.alepo.se.crm.provisioning.model.ProvisioningTargets provisioningTargets)
+    {
+        return _provisioningTargetsLocalService.updateProvisioningTargets(provisioningTargets);
+    }
 
-	private ProvisioningTargetsLocalService _provisioningTargetsLocalService;
 
+    @Override
+    public ProvisioningTargetsLocalService getWrappedService()
+    {
+        return _provisioningTargetsLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(ProvisioningTargetsLocalService provisioningTargetsLocalService)
+    {
+        _provisioningTargetsLocalService = provisioningTargetsLocalService;
+    }
+
+    private ProvisioningTargetsLocalService _provisioningTargetsLocalService;
 }
