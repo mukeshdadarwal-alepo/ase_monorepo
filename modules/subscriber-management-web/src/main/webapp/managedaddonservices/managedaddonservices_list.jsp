@@ -182,7 +182,7 @@
 		<%	if(currentState != SubscriberState.FINALIZED) { %>
 				if(oObj['purchaseOption'] != 4  && serviceStateMap.get(oObj['state']) != 'BLOCKED')
 				{
-					if(oObj.aData[19] != 0)
+					if(oObj['updateAllowed'] != 0)
 					{
 						actionString=actionString+'<li>';
 						actionString+= '<a href="javascript:;;" id="update-'+oObj['ServiceOptionIndex']+'" onclick="addParamToUpdateLink(\''+oObj['ServiceName']+'\',\''+oObj['serviceOptionName']+'\',\''+oObj['ServiceTransactionIndex']+'\');"><liferay-ui:message key="UPDATE_SERVICE" /></a>';
