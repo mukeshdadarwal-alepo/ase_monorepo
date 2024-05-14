@@ -7,7 +7,6 @@ import java.util.HashMap;
 import java.util.Map;
 
 
-
 /**
  * The class OTPIPBindingSettingsVO is used to bind the OTP IP settings by enabling the
  * OTP IP binding methods.

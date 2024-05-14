@@ -92,7 +92,7 @@ public class LarImportAction
             }
             catch (InterruptedException e)
             {
-                _logger.error("Error in processing guest file: "+e.getMessage());
+                _logger.error("Error in processing guest file: " + e.getMessage());
             }
             _logger.info("Calling importGuestFile ");
             importGuestFile(larFile);
@@ -212,7 +212,7 @@ public class LarImportAction
             }
             catch (InterruptedException e)
             {
-                _logger.error("Error in processing admin file: "+e.getMessage());
+                _logger.error("Error in processing admin file: " + e.getMessage());
             }
             _logger.info("Calling importAdminFile ");
             importAdminFile(adminLarFile);

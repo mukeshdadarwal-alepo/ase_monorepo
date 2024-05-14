@@ -21,7 +21,8 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * The class ButtonTagHandler extends support to create custom button tags and implements dynamic tag attributes to get the result.
+ * The class ButtonTagHandler extends support to create custom button tags and implements
+ * dynamic tag attributes to get the result.
  */
 @SuppressWarnings("serial")
 public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttributes
@@ -29,18 +30,17 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
 
     /** The dependson. */
     private String dependson;
-    
     /** The language key. */
     private String languageKey;
-    
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    
     /** The _logger. */
     private static Log _logger = LogFactoryUtil.getLog(ButtonTagHandler.class);
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doStartTag()
      */
     public int doStartTag()
@@ -49,7 +49,9 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doEndTag()
      */
     public int doEndTag()
@@ -86,12 +88,13 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
             }
             if (!StringUtils.isEmpty(str))
             {
-                out.println(
-                        "<input type='button' id="+getElementIdentifier()+" name='" + dependson + "'" + attributes.toString() + " " + fixedAttr + " value='" + value + "'  /> ");
+                out.println("<input type='button' id=" + getElementIdentifier() + " name='" + dependson + "'" + attributes.toString() + " "
+                        + fixedAttr + " value='" + value + "'  /> ");
             }
             else
             {
-                out.println("<input type='button' id="+getElementIdentifier()+" name='" + dependson + "'" + attributes.toString() + " " + fixedAttr + " value='" + value + "' /> ");
+                out.println("<input type='button' id=" + getElementIdentifier() + " name='" + dependson + "'" + attributes.toString() + " "
+                        + fixedAttr + " value='" + value + "' /> ");
             }
         }
         catch (Exception e)
@@ -169,8 +172,12 @@ public class ButtonTagHandler extends AlepoBodyTagSupport implements DynamicAttr
     }
 
 
-    /* (non-Javadoc)
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String, java.lang.String, java.lang.Object)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
+     * java.lang.String, java.lang.Object)
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

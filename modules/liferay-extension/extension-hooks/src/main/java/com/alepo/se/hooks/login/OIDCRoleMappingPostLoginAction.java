@@ -81,7 +81,7 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
         }
         catch (PortalException e)
         {
-            LOG.error("Error in processing guest file: "+e.getMessage());
+            LOG.error("Error in processing guest file: " + e.getMessage());
         }
     }
 

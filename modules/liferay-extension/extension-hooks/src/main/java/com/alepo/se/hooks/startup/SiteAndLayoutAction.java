@@ -176,7 +176,7 @@ public class SiteAndLayoutAction implements LifecycleAction
         }
         catch (SystemException e)
         {
-            _log.error("Error in managing layout: "+e.getMessage());
+            _log.error("Error in managing layout: " + e.getMessage());
         }
     }
 

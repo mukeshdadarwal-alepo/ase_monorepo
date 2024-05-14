@@ -81,8 +81,8 @@ public class LoginEventTracker implements LifecycleAction
                 _log.trace("Key: " + entry.getKey() + " Value:" + Arrays.asList(entry.getValue()));
             if (user != null)
             {
-                LoginTracker loginTracker = LoginTrackerLocalServiceUtil.createLoginTracker(
-                        CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
+                LoginTracker loginTracker = LoginTrackerLocalServiceUtil
+                        .createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
                 loginTracker.setHost(request.getRemoteAddr());
                 loginTracker.setUserId(user.getScreenName());
                 loginTracker.setEventDate(new Date());
@@ -163,7 +163,6 @@ public class LoginEventTracker implements LifecycleAction
             _log.error("Failed to get user on login event " + ex.getMessage());
         }
     }
-
 
     /**  */
     private static final Log _log = LogFactoryUtil.getLog(LoginEventTracker.class);

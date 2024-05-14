@@ -36,7 +36,8 @@ import org.osgi.service.component.annotations.Reference;
  * @author Vitaliy Koshelenko
  */
 @Component(
-        immediate = true, property = {"servlet-context-name=", "servlet-filter-name=Keycloak Login Filter", "url-pattern=/c/portal/login", "url-pattern=/web/guest/home"},
+        immediate = true, property = {"servlet-context-name=", "servlet-filter-name=Keycloak Login Filter", "url-pattern=/c/portal/login",
+                "url-pattern=/web/guest/home"},
         service = Filter.class)
 public class KeycloakLoginFilter implements Filter
 {
