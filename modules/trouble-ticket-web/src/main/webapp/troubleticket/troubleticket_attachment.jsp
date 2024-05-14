@@ -21,11 +21,11 @@
 			documentFile: true
 		});
 	 });
- function attachmentUploaded(data){
-	$('#alepo-ticketattachments-fm > .actions > .save-button').remove();
-	$('#alepo-ticketattachments-fm > .actions > .reset-button').remove();
-	oTableAttachments.draw(true);
- } 
+ 
+ 
+ function onSuccessExecute(){
+	 parent.oTableAttachments.draw(true);
+ }
 </script>
 
 <div class="container-fluid">
@@ -47,7 +47,7 @@
          </div>
          <div class="col-md-12 pb-2" >
             <div class="row">
-               <label><font color="green"><liferay-ui:message key="TROUBLETICKET_ALLOWED_FILES"/>&nbsp;<%=allowedFileExtensions%></font></label> 
+               <label><liferay-ui:message key="TROUBLETICKET_ALLOWED_FILES"/>&nbsp;<%=allowedFileExtensions%></label> 
             </div>
          </div>
       </div>
