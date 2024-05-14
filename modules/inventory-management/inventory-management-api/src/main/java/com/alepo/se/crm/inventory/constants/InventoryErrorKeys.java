@@ -5,8 +5,10 @@ package com.alepo.se.crm.inventory.constants;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
 
+
 /**
- * The class InventoryErrorKeys provides information on inventory error codes along with the error messages.
+ * The class InventoryErrorKeys provides information on inventory error codes along with
+ * the error messages.
  */
 public interface InventoryErrorKeys extends BasicErrorCodes
 {
@@ -75,7 +77,6 @@ public interface InventoryErrorKeys extends BasicErrorCodes
     public static final String KEY_AIRTIME_REVERSAL_TIME_EXCEEDED = "AIRTIME_REVERSAL_TIME_EXCEEDED";
     public static final String KEY_AIRTIME_REVERSAL_LIMIT_REACHED = "AIRTIME_REVERSAL_LIMIT_REACHED";
     public static final String KEY_AIRTIME_REVERSAL_INSUFFICIENT_AMOUNT = "AIRTIME_REVERSAL_INSUFFICIENT_AMOUNT";
-    
     public static final String KEY_AIRTIME_REVERSE_INDEX_NOT_PASSED = "AIRTIME_REVERSAL_INDEX_NOT_PASSED";
     public static final String KEY_AIRTIME_REVERSE_NOT_FOUND = "AIRTIME_REVERSAL_NOT_FOUND";
     public static final String KEY_FAILED_TO_CREATE_AIRTIME_REVERSE_INVOICE = "FAILED_TO_CREATE_AIRTIME_REVERSAL_INVOICE";

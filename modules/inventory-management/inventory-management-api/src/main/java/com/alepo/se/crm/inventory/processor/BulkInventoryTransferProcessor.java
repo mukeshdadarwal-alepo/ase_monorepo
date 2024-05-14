@@ -40,7 +40,6 @@ import java.util.Set;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The class InventoryTransferProcessor manages inventory transfer movement from one
  * location to another.
@@ -272,7 +271,7 @@ public class BulkInventoryTransferProcessor extends RequestProcessor
         }
         catch (Exception e)
         {
-            logger_.warn("Error occurred in transferring inventory in bulk: "+e.getMessage());
+            logger_.warn("Error occurred in transferring inventory in bulk: " + e.getMessage());
         }
         return response;
     }

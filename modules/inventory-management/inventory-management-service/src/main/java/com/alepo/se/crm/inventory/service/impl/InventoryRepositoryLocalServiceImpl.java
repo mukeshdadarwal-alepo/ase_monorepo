@@ -391,8 +391,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         }
         catch (PortalException e)
         {
-            logger.error("Error occurred in getting inventory status: "+e.getMessage());
-
+            logger.error("Error occurred in getting inventory status: " + e.getMessage());
         }
         int status = inventoryRepository.getStatus();
         Date releaseDate = inventoryRepository.getReleaseDate();

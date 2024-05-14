@@ -48,7 +48,8 @@ public class StockTransferPolicyProcessor extends RequestProcessorAbstract
         StockTransferPolicy stockTransferPolicy;
         try
         {
-            stockTransferPolicy = (StockTransferPolicy) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(StockTransferPolicy.class));
+            stockTransferPolicy = (StockTransferPolicy) UIHelper.getObject(ctx.getKeyparamMap(),
+                    UIHelper.returnEntityIMPL(StockTransferPolicy.class));
             if ("deleteStockTransferPolicy".equalsIgnoreCase(ctx.getOperationCode()))
             {
                 try

@@ -135,13 +135,15 @@ public class StockTransferPolicyLocalServiceImpl extends StockTransferPolicyLoca
         StockTransferPolicy policy = getStockTransferPolicyWithAffiliateIndex(affiliateIndex);
         return policy != null ? policy.isAllowOutsideHierarchy() : false;
     }
-    
+
+
     public boolean isAllowExternalToInternalTransfers(long affiliateIndex)
     {
         StockTransferPolicy policy = getStockTransferPolicyWithAffiliateIndex(affiliateIndex);
         return policy != null ? policy.isAllowExternalToInternalTransfers() : false;
     }
-    
+
+
     public boolean isAllowTransfersUpwardsInHierarchy(long affiliateIndex)
     {
         StockTransferPolicy policy = getStockTransferPolicyWithAffiliateIndex(affiliateIndex);

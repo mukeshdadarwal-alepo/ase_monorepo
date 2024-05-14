@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.service.persistence;
 
 import com.alepo.se.crm.inventory.model.SalesReturnDetail;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the sales return detail service. This utility wraps <code>com.alepo.se.crm.inventory.service.persistence.impl.SalesReturnDetailPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the sales return detail service. This utility wraps
+ * <code>com.alepo.se.crm.inventory.service.persistence.impl.SalesReturnDetailPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,339 +43,377 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see SalesReturnDetailPersistence
  * @generated
  */
-public class SalesReturnDetailUtil {
+public class SalesReturnDetailUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(SalesReturnDetail salesReturnDetail) {
-		getPersistence().clearCache(salesReturnDetail);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(SalesReturnDetail salesReturnDetail)
+    {
+        getPersistence().clearCache(salesReturnDetail);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, SalesReturnDetail> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<SalesReturnDetail> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, SalesReturnDetail> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<SalesReturnDetail> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<SalesReturnDetail> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<SalesReturnDetail> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<SalesReturnDetail> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<SalesReturnDetail> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static SalesReturnDetail update(
-		SalesReturnDetail salesReturnDetail) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<SalesReturnDetail> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end,
+            OrderByComparator<SalesReturnDetail> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return getPersistence().update(salesReturnDetail);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static SalesReturnDetail update(
-		SalesReturnDetail salesReturnDetail, ServiceContext serviceContext) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static SalesReturnDetail update(SalesReturnDetail salesReturnDetail)
+    {
+        return getPersistence().update(salesReturnDetail);
+    }
 
-		return getPersistence().update(salesReturnDetail, serviceContext);
-	}
 
-	/**
-	 * Returns the sales return detail where dispatchOrderItemIndex = &#63; or throws a <code>NoSuchSalesReturnDetailException</code> if it could not be found.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @return the matching sales return detail
-	 * @throws NoSuchSalesReturnDetailException if a matching sales return detail could not be found
-	 */
-	public static SalesReturnDetail findByDispatchOrderItemIndex(
-			long dispatchOrderItemIndex)
-		throws com.alepo.se.crm.inventory.exception.
-			NoSuchSalesReturnDetailException {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static SalesReturnDetail update(SalesReturnDetail salesReturnDetail, ServiceContext serviceContext)
+    {
+        return getPersistence().update(salesReturnDetail, serviceContext);
+    }
 
-		return getPersistence().findByDispatchOrderItemIndex(
-			dispatchOrderItemIndex);
-	}
 
-	/**
-	 * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns <code>null</code> if it could not be found. Uses the finder cache.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @return the matching sales return detail, or <code>null</code> if a matching sales return detail could not be found
-	 */
-	public static SalesReturnDetail fetchByDispatchOrderItemIndex(
-		long dispatchOrderItemIndex) {
+    /**
+     * Returns the sales return detail where dispatchOrderItemIndex = &#63; or throws a
+     * <code>NoSuchSalesReturnDetailException</code> if it could not be found.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @return the matching sales return detail
+     * @throws NoSuchSalesReturnDetailException if a matching sales return detail could
+     *             not be found
+     */
+    public static SalesReturnDetail findByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+            throws com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException
+    {
+        return getPersistence().findByDispatchOrderItemIndex(dispatchOrderItemIndex);
+    }
 
-		return getPersistence().fetchByDispatchOrderItemIndex(
-			dispatchOrderItemIndex);
-	}
 
-	/**
-	 * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns <code>null</code> if it could not be found, optionally using the finder cache.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the matching sales return detail, or <code>null</code> if a matching sales return detail could not be found
-	 */
-	public static SalesReturnDetail fetchByDispatchOrderItemIndex(
-		long dispatchOrderItemIndex, boolean useFinderCache) {
+    /**
+     * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns
+     * <code>null</code> if it could not be found. Uses the finder cache.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @return the matching sales return detail, or <code>null</code> if a matching sales
+     *         return detail could not be found
+     */
+    public static SalesReturnDetail fetchByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+    {
+        return getPersistence().fetchByDispatchOrderItemIndex(dispatchOrderItemIndex);
+    }
 
-		return getPersistence().fetchByDispatchOrderItemIndex(
-			dispatchOrderItemIndex, useFinderCache);
-	}
 
-	/**
-	 * Removes the sales return detail where dispatchOrderItemIndex = &#63; from the database.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @return the sales return detail that was removed
-	 */
-	public static SalesReturnDetail removeByDispatchOrderItemIndex(
-			long dispatchOrderItemIndex)
-		throws com.alepo.se.crm.inventory.exception.
-			NoSuchSalesReturnDetailException {
+    /**
+     * Returns the sales return detail where dispatchOrderItemIndex = &#63; or returns
+     * <code>null</code> if it could not be found, optionally using the finder cache.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @param useFinderCache whether to use the finder cache
+     * @return the matching sales return detail, or <code>null</code> if a matching sales
+     *         return detail could not be found
+     */
+    public static SalesReturnDetail fetchByDispatchOrderItemIndex(long dispatchOrderItemIndex, boolean useFinderCache)
+    {
+        return getPersistence().fetchByDispatchOrderItemIndex(dispatchOrderItemIndex, useFinderCache);
+    }
 
-		return getPersistence().removeByDispatchOrderItemIndex(
-			dispatchOrderItemIndex);
-	}
 
-	/**
-	 * Returns the number of sales return details where dispatchOrderItemIndex = &#63;.
-	 *
-	 * @param dispatchOrderItemIndex the dispatch order item index
-	 * @return the number of matching sales return details
-	 */
-	public static int countByDispatchOrderItemIndex(
-		long dispatchOrderItemIndex) {
+    /**
+     * Removes the sales return detail where dispatchOrderItemIndex = &#63; from the
+     * database.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @return the sales return detail that was removed
+     */
+    public static SalesReturnDetail removeByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+            throws com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException
+    {
+        return getPersistence().removeByDispatchOrderItemIndex(dispatchOrderItemIndex);
+    }
 
-		return getPersistence().countByDispatchOrderItemIndex(
-			dispatchOrderItemIndex);
-	}
 
-	/**
-	 * Caches the sales return detail in the entity cache if it is enabled.
-	 *
-	 * @param salesReturnDetail the sales return detail
-	 */
-	public static void cacheResult(SalesReturnDetail salesReturnDetail) {
-		getPersistence().cacheResult(salesReturnDetail);
-	}
+    /**
+     * Returns the number of sales return details where dispatchOrderItemIndex = &#63;.
+     *
+     * @param dispatchOrderItemIndex the dispatch order item index
+     * @return the number of matching sales return details
+     */
+    public static int countByDispatchOrderItemIndex(long dispatchOrderItemIndex)
+    {
+        return getPersistence().countByDispatchOrderItemIndex(dispatchOrderItemIndex);
+    }
 
-	/**
-	 * Caches the sales return details in the entity cache if it is enabled.
-	 *
-	 * @param salesReturnDetails the sales return details
-	 */
-	public static void cacheResult(List<SalesReturnDetail> salesReturnDetails) {
-		getPersistence().cacheResult(salesReturnDetails);
-	}
 
-	/**
-	 * Creates a new sales return detail with the primary key. Does not add the sales return detail to the database.
-	 *
-	 * @param returnDetailIndex the primary key for the new sales return detail
-	 * @return the new sales return detail
-	 */
-	public static SalesReturnDetail create(long returnDetailIndex) {
-		return getPersistence().create(returnDetailIndex);
-	}
+    /**
+     * Caches the sales return detail in the entity cache if it is enabled.
+     *
+     * @param salesReturnDetail the sales return detail
+     */
+    public static void cacheResult(SalesReturnDetail salesReturnDetail)
+    {
+        getPersistence().cacheResult(salesReturnDetail);
+    }
 
-	/**
-	 * Removes the sales return detail with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param returnDetailIndex the primary key of the sales return detail
-	 * @return the sales return detail that was removed
-	 * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary key could not be found
-	 */
-	public static SalesReturnDetail remove(long returnDetailIndex)
-		throws com.alepo.se.crm.inventory.exception.
-			NoSuchSalesReturnDetailException {
 
-		return getPersistence().remove(returnDetailIndex);
-	}
+    /**
+     * Caches the sales return details in the entity cache if it is enabled.
+     *
+     * @param salesReturnDetails the sales return details
+     */
+    public static void cacheResult(List<SalesReturnDetail> salesReturnDetails)
+    {
+        getPersistence().cacheResult(salesReturnDetails);
+    }
 
-	public static SalesReturnDetail updateImpl(
-		SalesReturnDetail salesReturnDetail) {
 
-		return getPersistence().updateImpl(salesReturnDetail);
-	}
+    /**
+     * Creates a new sales return detail with the primary key. Does not add the sales
+     * return detail to the database.
+     *
+     * @param returnDetailIndex the primary key for the new sales return detail
+     * @return the new sales return detail
+     */
+    public static SalesReturnDetail create(long returnDetailIndex)
+    {
+        return getPersistence().create(returnDetailIndex);
+    }
 
-	/**
-	 * Returns the sales return detail with the primary key or throws a <code>NoSuchSalesReturnDetailException</code> if it could not be found.
-	 *
-	 * @param returnDetailIndex the primary key of the sales return detail
-	 * @return the sales return detail
-	 * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary key could not be found
-	 */
-	public static SalesReturnDetail findByPrimaryKey(long returnDetailIndex)
-		throws com.alepo.se.crm.inventory.exception.
-			NoSuchSalesReturnDetailException {
 
-		return getPersistence().findByPrimaryKey(returnDetailIndex);
-	}
+    /**
+     * Removes the sales return detail with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param returnDetailIndex the primary key of the sales return detail
+     * @return the sales return detail that was removed
+     * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary
+     *             key could not be found
+     */
+    public static SalesReturnDetail remove(long returnDetailIndex) throws com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException
+    {
+        return getPersistence().remove(returnDetailIndex);
+    }
 
-	/**
-	 * Returns the sales return detail with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param returnDetailIndex the primary key of the sales return detail
-	 * @return the sales return detail, or <code>null</code> if a sales return detail with the primary key could not be found
-	 */
-	public static SalesReturnDetail fetchByPrimaryKey(long returnDetailIndex) {
-		return getPersistence().fetchByPrimaryKey(returnDetailIndex);
-	}
 
-	/**
-	 * Returns all the sales return details.
-	 *
-	 * @return the sales return details
-	 */
-	public static List<SalesReturnDetail> findAll() {
-		return getPersistence().findAll();
-	}
+    public static SalesReturnDetail updateImpl(SalesReturnDetail salesReturnDetail)
+    {
+        return getPersistence().updateImpl(salesReturnDetail);
+    }
 
-	/**
-	 * Returns a range of all the sales return details.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sales return details
-	 * @param end the upper bound of the range of sales return details (not inclusive)
-	 * @return the range of sales return details
-	 */
-	public static List<SalesReturnDetail> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the sales return details.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sales return details
-	 * @param end the upper bound of the range of sales return details (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of sales return details
-	 */
-	public static List<SalesReturnDetail> findAll(
-		int start, int end,
-		OrderByComparator<SalesReturnDetail> orderByComparator) {
+    /**
+     * Returns the sales return detail with the primary key or throws a
+     * <code>NoSuchSalesReturnDetailException</code> if it could not be found.
+     *
+     * @param returnDetailIndex the primary key of the sales return detail
+     * @return the sales return detail
+     * @throws NoSuchSalesReturnDetailException if a sales return detail with the primary
+     *             key could not be found
+     */
+    public static SalesReturnDetail findByPrimaryKey(long returnDetailIndex)
+            throws com.alepo.se.crm.inventory.exception.NoSuchSalesReturnDetailException
+    {
+        return getPersistence().findByPrimaryKey(returnDetailIndex);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the sales return details.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sales return details
-	 * @param end the upper bound of the range of sales return details (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of sales return details
-	 */
-	public static List<SalesReturnDetail> findAll(
-		int start, int end,
-		OrderByComparator<SalesReturnDetail> orderByComparator,
-		boolean useFinderCache) {
+    /**
+     * Returns the sales return detail with the primary key or returns <code>null</code>
+     * if it could not be found.
+     *
+     * @param returnDetailIndex the primary key of the sales return detail
+     * @return the sales return detail, or <code>null</code> if a sales return detail with
+     *         the primary key could not be found
+     */
+    public static SalesReturnDetail fetchByPrimaryKey(long returnDetailIndex)
+    {
+        return getPersistence().fetchByPrimaryKey(returnDetailIndex);
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the sales return details from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns all the sales return details.
+     *
+     * @return the sales return details
+     */
+    public static List<SalesReturnDetail> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-	/**
-	 * Returns the number of sales return details.
-	 *
-	 * @return the number of sales return details
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static SalesReturnDetailPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns a range of all the sales return details.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sales return details
+     * @param end the upper bound of the range of sales return details (not inclusive)
+     * @return the range of sales return details
+     */
+    public static List<SalesReturnDetail> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-	private static ServiceTracker
-		<SalesReturnDetailPersistence, SalesReturnDetailPersistence>
-			_serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(
-			SalesReturnDetailPersistence.class);
+    /**
+     * Returns an ordered range of all the sales return details.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sales return details
+     * @param end the upper bound of the range of sales return details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of sales return details
+     */
+    public static List<SalesReturnDetail> findAll(int start, int end, OrderByComparator<SalesReturnDetail> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
 
-		ServiceTracker
-			<SalesReturnDetailPersistence, SalesReturnDetailPersistence>
-				serviceTracker =
-					new ServiceTracker
-						<SalesReturnDetailPersistence,
-						 SalesReturnDetailPersistence>(
-							 bundle.getBundleContext(),
-							 SalesReturnDetailPersistence.class, null);
 
-		serviceTracker.open();
+    /**
+     * Returns an ordered range of all the sales return details.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SalesReturnDetailModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sales return details
+     * @param end the upper bound of the range of sales return details (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of sales return details
+     */
+    public static List<SalesReturnDetail> findAll(int start, int end, OrderByComparator<SalesReturnDetail> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Removes all the sales return details from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of sales return details.
+     *
+     * @return the number of sales return details
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static SalesReturnDetailPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<SalesReturnDetailPersistence, SalesReturnDetailPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(SalesReturnDetailPersistence.class);
+        ServiceTracker<SalesReturnDetailPersistence, SalesReturnDetailPersistence> serviceTracker = new ServiceTracker<SalesReturnDetailPersistence, SalesReturnDetailPersistence>(
+                bundle.getBundleContext(), SalesReturnDetailPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

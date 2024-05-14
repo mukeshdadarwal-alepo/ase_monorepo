@@ -38,8 +38,6 @@ import org.aspectj.lang.annotation.SuppressAjWarnings;
  * The class InventoryUpdateAdvice provides advice on update of the every Inventory Item.
  *
  */
-
-
 @Aspect
 @SuppressAjWarnings("adviceDidNotMatch")
 public class InventoryRepoHistoryAdvice
@@ -51,7 +49,9 @@ public class InventoryRepoHistoryAdvice
      */
     private static Log logger = LogFactoryUtil.getLog(InventoryRepoHistoryAdvice.class);
 
-    @AfterReturning(pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.updateInventoryRepository(..))")
+
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.updateInventoryRepository(..))")
     public void inventoryRepoHistoryAdvice(JoinPoint jp)
     {
         InventoryRepository inventoryRepository = (InventoryRepository) jp.getArgs()[0];
@@ -148,9 +148,9 @@ public class InventoryRepoHistoryAdvice
         }
     }
 
+
     @AfterReturning(
-    	    pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.addInventoryRepository(..))"
-    	)
+            pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.addInventoryRepository(..))")
     public void addInventoryRepoHistoryAdvice(JoinPoint jp)
     {
         String username = getUsername();
@@ -408,8 +408,10 @@ public class InventoryRepoHistoryAdvice
         }
         return operationName;
     }
-    
-    @AfterReturning(pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.deleteInventoryRepository(..))")
+
+
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.deleteInventoryRepository(..))")
     public void deleteInventoryRepoHistory(JoinPoint jp)
     {
         (new Thread(Thread.currentThread().getName() + " -InventoryRepoHistoryAdvice-ExecutorThread")

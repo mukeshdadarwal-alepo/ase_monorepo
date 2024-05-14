@@ -135,7 +135,7 @@ public class SalesOrderProcessor extends RequestProcessorAbstract
         {
             String affiliateName = AffiliatesLocalServiceUtil.getAffiliates(LiferayExtensionHelper.getLoggedInAffiliateIndex()).getAffiliateName();
             logger_.info("affiliateName" + affiliateName);
-            InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getRandomAvailableInventory((int)inventoryTypeIndex,
+            InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil.getRandomAvailableInventory((int) inventoryTypeIndex,
                     affiliateName, orderIndex);
             logger_.info("inventoryRepository" + inventoryRepository);
             if (inventoryRepository == null)

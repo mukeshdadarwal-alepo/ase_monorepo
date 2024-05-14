@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.model.impl;
 
 import com.alepo.se.crm.inventory.model.CustomQuery;
@@ -25,71 +22,75 @@ import java.io.IOException;
 import java.io.ObjectInput;
 import java.io.ObjectOutput;
 
+
 /**
  * The cache model class for representing CustomQuery in entity cache.
  *
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class CustomQueryCacheModel
-	implements CacheModel<CustomQuery>, Externalizable {
+public class CustomQueryCacheModel implements CacheModel<CustomQuery>, Externalizable
+{
 
-	@Override
-	public boolean equals(Object object) {
-		if (this == object) {
-			return true;
-		}
+    @Override
+    public boolean equals(Object object)
+    {
+        if (this == object)
+        {
+            return true;
+        }
+        if (!(object instanceof CustomQueryCacheModel))
+        {
+            return false;
+        }
+        CustomQueryCacheModel customQueryCacheModel = (CustomQueryCacheModel) object;
+        if (queryId == customQueryCacheModel.queryId)
+        {
+            return true;
+        }
+        return false;
+    }
 
-		if (!(object instanceof CustomQueryCacheModel)) {
-			return false;
-		}
 
-		CustomQueryCacheModel customQueryCacheModel =
-			(CustomQueryCacheModel)object;
+    @Override
+    public int hashCode()
+    {
+        return HashUtil.hash(0, queryId);
+    }
 
-		if (queryId == customQueryCacheModel.queryId) {
-			return true;
-		}
 
-		return false;
-	}
+    @Override
+    public String toString()
+    {
+        StringBundler sb = new StringBundler(3);
+        sb.append("{queryId=");
+        sb.append(queryId);
+        return sb.toString();
+    }
 
-	@Override
-	public int hashCode() {
-		return HashUtil.hash(0, queryId);
-	}
 
-	@Override
-	public String toString() {
-		StringBundler sb = new StringBundler(3);
+    @Override
+    public CustomQuery toEntityModel()
+    {
+        CustomQueryImpl customQueryImpl = new CustomQueryImpl();
+        customQueryImpl.setQueryId(queryId);
+        customQueryImpl.resetOriginalValues();
+        return customQueryImpl;
+    }
 
-		sb.append("{queryId=");
-		sb.append(queryId);
 
-		return sb.toString();
-	}
+    @Override
+    public void readExternal(ObjectInput objectInput) throws IOException
+    {
+        queryId = objectInput.readLong();
+    }
 
-	@Override
-	public CustomQuery toEntityModel() {
-		CustomQueryImpl customQueryImpl = new CustomQueryImpl();
 
-		customQueryImpl.setQueryId(queryId);
+    @Override
+    public void writeExternal(ObjectOutput objectOutput) throws IOException
+    {
+        objectOutput.writeLong(queryId);
+    }
 
-		customQueryImpl.resetOriginalValues();
-
-		return customQueryImpl;
-	}
-
-	@Override
-	public void readExternal(ObjectInput objectInput) throws IOException {
-		queryId = objectInput.readLong();
-	}
-
-	@Override
-	public void writeExternal(ObjectOutput objectOutput) throws IOException {
-		objectOutput.writeLong(queryId);
-	}
-
-	public long queryId;
-
+    public long queryId;
 }
