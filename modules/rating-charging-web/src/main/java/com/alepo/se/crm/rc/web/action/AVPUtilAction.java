@@ -35,7 +35,6 @@ import javax.portlet.PortletException;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class AVPUtilAction is used to manage the key value pair of PCRF.
  */
@@ -133,14 +132,10 @@ public class AVPUtilAction extends MVCPortlet
                 obj.put("statusText", systemException.getMessage());
             }
         }
-        /*if (StringUtils.isEmpty(forward))
-        {
-            setForward(req, ActionConstants.COMMON_NULL);
-        }
-        else
-        {
-            setForward(req, forward);
-        }*/
+        /*
+         * if (StringUtils.isEmpty(forward)) { setForward(req,
+         * ActionConstants.COMMON_NULL); } else { setForward(req, forward); }
+         */
         pw.write(obj.toString());
         pw.close();
     }
@@ -190,26 +185,18 @@ public class AVPUtilAction extends MVCPortlet
         obj.put("methods", methodNameArray);
         return obj;
     }
-
-
-    /* TODO:CRM FEATURE_CHECK render method test
-     * (non-Javadoc)
+    /*
+     * TODO:CRM FEATURE_CHECK render method test (non-Javadoc)
      * 
      * @see
      * com.liferay.portal.kernel.portlet.bridges.mvc.MVCPortlet#render(org.apache.struts.
      * action.ActionMapping, org.apache.struts.action.ActionForm,
      * javax.portlet.PortletConfig, javax.portlet.RenderRequest,
      * javax.portlet.RenderResponse)
-     
-    @Override
-    public ActionForward render(RenderRequest req, RenderResponse renderResponse) throws Exception
-    {
-        String cmd = req.getParameter("CMD");
-        if (!StringUtils.isEmpty(cmd))
-        {
-            return mapping.findForward("ase.avputil" + "." + cmd);
-        }
-        else
-            return mapping.findForward("ase.avputil" + ".view");
-    }*/
+     * 
+     * @Override public ActionForward render(RenderRequest req, RenderResponse
+     * renderResponse) throws Exception { String cmd = req.getParameter("CMD"); if
+     * (!StringUtils.isEmpty(cmd)) { return mapping.findForward("ase.avputil" + "." +
+     * cmd); } else return mapping.findForward("ase.avputil" + ".view"); }
+     */
 }
