@@ -421,9 +421,9 @@
 </script>
 
 
-<alepo-core:div id="block1" dependson="accountInformation"  class="card customer360card accountInformationCard">
+<alepo-core:div id="block1" dependson="accountInformation"  class="customer360card accountInformationCard">
 	
-	<div class="alepo-card-header rose-gradient-background  generic-text-color">
+	<div class="customer-card-header">
 			<h4 ><liferay-ui:message key="ACCOUNT_INFORMATION"/> </h4>	
 			<div id="accountInformationmenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu id="accountInformationmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
@@ -507,7 +507,7 @@
 			</liferay-ui:icon-menu>
 			</div>
 	</div>
-	<div class="alepo-card-body"> 
+	<div class="customer-card-body">
 		<alepo-core:div dependson="accountInformation">
 			<alepo-core:div class="row nowrap" dependson="subscriberId" id="block1_subscriberId">
 				<div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -937,8 +937,8 @@
 	</div>
 </alepo-core:div>
 
-<alepo-core:div id="block2" dependson="billingInformation"  class="card customer360card billingInformationCard">
-	<div class="alepo-card-header rose-gradient-background  generic-text-color">
+<alepo-core:div id="block2" dependson="billingInformation"  class="customer360card billingInformationCard">
+	<div class="customer-card-header">
 			<h4 ><liferay-ui:message key="BILLING_INFORMATION"/> </h4>	
 			<div id="billingmenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu id="billingmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">
@@ -986,7 +986,7 @@
 			</div>
 	</div>
 
-	<div class="alepo-card-body"> 
+	<div class="customer-card-body">
 		<alepo-core:div dependson="billingInformation">
 				<alepo-core:div class="row nowrap" id="block__PreferredCurrency" dependson="PreferredCurrency">
 					<div class="col-lg-6 col-md-6 col-xs-6">

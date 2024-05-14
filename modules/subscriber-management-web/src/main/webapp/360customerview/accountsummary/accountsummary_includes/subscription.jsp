@@ -114,8 +114,8 @@
 </script>
 <c:if test="${cusPojo.subscriber.contractIndex ne 0}">
 
-<alepo-core:div class="card customer360card contractCard" id="block5">
-		<div class="alepo-card-header rose-gradient-background ">
+<alepo-core:div class="customer360card contractCard" id="block5">
+		<div class="customer-card-header ">
 				<h4 ><liferay-ui:message key="CONTRACT"/> </h4>	
 				<div id="contractmenu" class="onclick-Menu" >
 				<liferay-ui:icon-menu id="contractmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
@@ -134,7 +134,7 @@
 				</div>
 		</div>
 
-		<div class="alepo-card-body">
+		<div class="customer-card-body">
 			<alepo-core:div dependson="contract">
 				<alepo-core:div class="row nowrap" dependson="contractName" id="block5_contractName">
 					<div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -173,8 +173,8 @@
 	</alepo-core:div>
 </c:if>
 
-<alepo-core:div class="card customer360card subscriptionCard" id="block3">
-	<div class="alepo-card-header rose-gradient-background ">
+<alepo-core:div class="customer360card subscriptionCard" id="block3">
+	<div class="customer-card-header ">
 			<h4 ><liferay-ui:message key="SUBSCRIPTION"/> </h4>	
 			<div id="subscriptionmenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu id="subscriptionmenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
@@ -206,7 +206,7 @@
 			</div>
 	</div>
 
-	<div class="alepo-card-body"> 
+	<div class="customer-card-body">
 		<alepo-core:div dependson="subscription">
 			<alepo-core:div class="row nowrap" dependson="planName" id="block3_planName">
 				<div class="col-lg-6 col-md-6 col-xs-6 ">
@@ -276,8 +276,8 @@
 	</div>
 </alepo-core:div>
 
-<alepo-core:div class="card customer360card usagebalanceCard" id="block4">
-	<div class="alepo-card-header rose-gradient-background ">
+<alepo-core:div class="customer360card usagebalanceCard" id="block4">
+	<div class="customer-card-header ">
 			<h4 ><liferay-ui:message key="USAGAE_BALANCE_SECTION"/> </h4>	
 			<div id="usagebalancemenu" class="onclick-Menu" >
 			<liferay-ui:icon-menu id="usagebalancemenu" cssClass="onclick-Menu" direction="left-side" icon="<%= StringPool.BLANK %>" markupView="lexicon" message="<%= StringPool.BLANK %>" showWhenSingleIcon="<%= true %>" showArrow="false" extended="false">	
@@ -317,7 +317,7 @@
 			</liferay-ui:icon-menu>
 			</div>	
 	</div>
-	<div class="alepo-card-body"> 
+	<div class="usage-card-body">
 		<alepo-core:div dependson="subscriptionBanks">
 			<c:if test="${bankChartEnabled}">
 				<%@ include file="subscriptionBanksChart.jsp"%>
