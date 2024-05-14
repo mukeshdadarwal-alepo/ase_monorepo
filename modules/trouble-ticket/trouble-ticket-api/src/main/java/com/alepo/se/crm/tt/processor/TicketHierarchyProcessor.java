@@ -12,7 +12,6 @@ import com.alepo.se.crm.tt.service.persistence.TicketHierarchyUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -31,6 +30,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.osgi.service.component.annotations.Component;
 import org.springframework.util.CollectionUtils;
 
 
@@ -137,6 +137,7 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
             {
                 masterticket.setHierarchyType(2);
             }
+            TroubleTicketsLocalServiceUtil.updateTicketHierarchyType(masterticket);
         }
         // if its a root then set root index and level as 0
         if (troubleTickets.getIsMbr())
@@ -164,6 +165,7 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
                 logger.error(e);
             }
         }
+        TroubleTicketsLocalServiceUtil.updateTicketHierarchyType(troubleTickets);
         return TicketHierarchyLocalServiceUtil.addTicketHierarchy(ticketHierarchy);
     }
 

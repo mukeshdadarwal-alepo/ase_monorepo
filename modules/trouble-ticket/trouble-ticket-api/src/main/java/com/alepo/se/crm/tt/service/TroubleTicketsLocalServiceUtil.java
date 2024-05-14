@@ -311,6 +311,12 @@ public class TroubleTicketsLocalServiceUtil {
 		return getService().getTroubleTicketsesCount();
 	}
 
+	public static TroubleTickets updateTicketHierarchyType(
+		TroubleTickets troubleTicket) {
+
+		return getService().updateTicketHierarchyType(troubleTicket);
+	}
+
 	/**
 	 * Updates the trouble tickets in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

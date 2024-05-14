@@ -309,8 +309,18 @@ public class TroubleTicketsLocalServiceImpl extends TroubleTicketsLocalServiceBa
         }
         return ticket;
     }
-
-
+    
+    /**
+    * Updates the hierarchy type of an existing trouble ticket.
+    *
+    * @param troubleTicket The {@code TroubleTickets} object containing the updated hierarchy type information.
+    * @return The updated {@code TroubleTickets} object after the hierarchy type has been modified.
+    */
+    public TroubleTickets updateTicketHierarchyType(TroubleTickets troubleTicket)
+    {
+        return super.updateTroubleTickets(troubleTicket);
+    }
+    
     public TroubleTicketsHistory getHistory(TroubleTickets troubleTicket)
     {
         TroubleTicketsHistory history = new TroubleTicketsHistoryImpl();

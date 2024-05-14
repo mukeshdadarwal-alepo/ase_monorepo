@@ -274,6 +274,9 @@ public interface TroubleTicketsLocalService
 	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
 	public int getTroubleTicketsesCount();
 
+	public TroubleTickets updateTicketHierarchyType(
+		TroubleTickets troubleTicket);
+
 	/**
 	 * Updates the trouble tickets in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *

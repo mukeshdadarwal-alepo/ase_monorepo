@@ -341,6 +341,14 @@ public class TroubleTicketsLocalServiceWrapper
 		return _troubleTicketsLocalService.getTroubleTicketsesCount();
 	}
 
+	@Override
+	public com.alepo.se.crm.tt.model.TroubleTickets updateTicketHierarchyType(
+		com.alepo.se.crm.tt.model.TroubleTickets troubleTicket) {
+
+		return _troubleTicketsLocalService.updateTicketHierarchyType(
+			troubleTicket);
+	}
+
 	/**
 	 * Updates the trouble tickets in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
 	 *
