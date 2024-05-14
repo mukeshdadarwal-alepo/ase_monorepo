@@ -79,7 +79,8 @@ public class InvoiceGeneratorThread extends Thread
         DelegateContext reportContext = new DelegateContext();
         reportContext.setOperationCode("generateBatchInvoice");
         reportContext.setValue("billIndex", bills.getBillIndex());
-        // moved design-file login to reports module since invoiceTemplate was not resolved here.
+        // moved design-file login to reports module since invoiceTemplate was not
+        // resolved here.
         reportContext.setValue("design-file", "fetchFromSubscriberBillingPolicy");
         reportContext.setValue("billSubscriberIndex", bills.getUserIndex());
         reportContext.setValue("vatPercentage", ConfUtil.getInstance().getKeyValue("Misc", "VatPercentage", "Message.properties"));
@@ -119,7 +120,7 @@ public class InvoiceGeneratorThread extends Thread
         }
         catch (ClassNotFoundException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
         }
         String[] billsFilter = new String[]{};
         logger.fatal("Executing Query  : " + queryStr);

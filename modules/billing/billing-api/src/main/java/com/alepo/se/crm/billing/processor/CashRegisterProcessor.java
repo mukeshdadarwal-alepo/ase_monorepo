@@ -15,7 +15,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * * The class CashRegisterProcessor instantiate a new CashRegister Processor and deletes
  * the CashRegisterProcessor.
