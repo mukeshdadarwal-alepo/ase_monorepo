@@ -164,7 +164,7 @@ public class TroubleTicketAction extends TroubleTicketUtilsAction
                 {
                     TicketAttachments file = TicketAttachmentsLocalServiceUtil.getTicketAttachments(attachmentIndex);
                     response1.setContentType("application/json");
-                    String fileLocation = System.getProperty("CATALINA_HOME") + File.separator + "temp" + File.separator;
+                    String fileLocation = System.getProperty("catalina.base") + File.separator + "temp" + File.separator;
                     String folderLocation = file.getAttachmentIndex() + "_" + PortalUtil.getUserId(actionRequest);
                     File destination = new File(fileLocation + File.separator + folderLocation);
                     if (!destination.exists())
