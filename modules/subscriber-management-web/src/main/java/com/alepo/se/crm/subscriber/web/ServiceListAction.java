@@ -25,7 +25,6 @@ import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
 
 
-
 /**
  * The class ServiceListAction extends an action to get the list of service options and
  * render it on JSPs.
