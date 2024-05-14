@@ -54,10 +54,11 @@ public class KeycloakConfigAction implements LifecycleAction
             createOpenIDConnectConfiguration();
             _logger.info("createOpenIDConnectConfiguration called successfully !");
         }
-        else {
-        	_logger.info("'alepo.keycloak.sso.enabled' is set to be false, will delete existing openID connect configuration ! ");
-        	deleteOpenIDConnectConfiguration();
-        	_logger.info("deleteOpenIDConnectConfiguration called successfully !");
+        else
+        {
+            _logger.info("'alepo.keycloak.sso.enabled' is set to be false, will delete existing openID connect configuration ! ");
+            deleteOpenIDConnectConfiguration();
+            _logger.info("deleteOpenIDConnectConfiguration called successfully !");
         }
     }
 
@@ -97,39 +98,46 @@ public class KeycloakConfigAction implements LifecycleAction
         }
     }
 
+
     public void deleteOpenIDConnectConfiguration()
     {
         try
         {
             String factoryPid = "com.liferay.portal.security.sso.openid.connect.internal.configuration.OpenIdConnectProviderConfiguration";
             Configuration configuration = returnFactoryConfiguration(factoryPid);
-            if(configuration != null) {
-            	configuration.delete();
-            	_logger.info("OpenID connect Configuration Deleted successfully !");
+            if (configuration != null)
+            {
+                configuration.delete();
+                _logger.info("OpenID connect Configuration Deleted successfully !");
             }
         }
-        catch (Exception e) {
-        	_logger.error(" ProviderException : " + e.getMessage());
-		}
+        catch (Exception e)
+        {
+            _logger.error(" ProviderException : " + e.getMessage());
+        }
     }
-    
+
+
     private Configuration returnFactoryConfiguration(String factoryPid)
     {
         Configuration configuration = null;
         try
         {
-        	Configuration[] listConfigurations = _configurationAdmin.listConfigurations("(service.factoryPid=" + factoryPid + ")");
-        	if (listConfigurations != null && listConfigurations.length > 0)
+            Configuration[] listConfigurations = _configurationAdmin.listConfigurations("(service.factoryPid=" + factoryPid + ")");
+            if (listConfigurations != null && listConfigurations.length > 0)
             {
                 configuration = listConfigurations[0];
                 _logger.info(" Checking existing configuration : " + configuration);
             }
         }
-        catch (Exception e) {
-        	 _logger.error(" Exception : " + e.getMessage());
-		}
+        catch (Exception e)
+        {
+            _logger.error(" Exception : " + e.getMessage());
+        }
         return configuration;
     }
+
+
     private Configuration createOrReturnFactoryConfiguration(String factoryPid)
     {
         Configuration configuration = null;
