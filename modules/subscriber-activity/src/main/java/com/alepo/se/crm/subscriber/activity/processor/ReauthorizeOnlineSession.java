@@ -29,7 +29,6 @@ import java.util.concurrent.ThreadFactory;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class ReauthorizeOnlineSession is used to reauthorize subscribers online sessions.
  */

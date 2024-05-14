@@ -38,7 +38,6 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
 
 
-
 /**
  * The class GiftCreditFacade allows to perform GiftCredit Operation.
  */

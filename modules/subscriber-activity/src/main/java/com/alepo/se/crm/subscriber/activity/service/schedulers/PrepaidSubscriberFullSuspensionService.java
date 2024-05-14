@@ -28,6 +28,7 @@ public class PrepaidSubscriberFullSuspensionService
     int threadCount;
     String queryId;
 
+
     public PrepaidSubscriberFullSuspensionService(int threadCount)
     {
         try
@@ -88,7 +89,8 @@ public class PrepaidSubscriberFullSuspensionService
         {
             for (int i = 0; i < maxCount; i += perThreadRecords)
             {
-                executor.execute(new SuspendPrepaidSubscriberServiceExecuter(i, perThreadRecords, schedulerRunOn, queryId,prepaidAccountFullSuspensionAfterDays));
+                executor.execute(new SuspendPrepaidSubscriberServiceExecuter(i, perThreadRecords, schedulerRunOn, queryId,
+                        prepaidAccountFullSuspensionAfterDays));
             }
         }
         executor.shutdown();

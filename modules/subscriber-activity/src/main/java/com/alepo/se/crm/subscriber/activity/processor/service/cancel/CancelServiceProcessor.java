@@ -18,7 +18,6 @@ import java.util.Arrays;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class CancelServiceProcessor is used to cancel the services associated with a
  * subscriber.

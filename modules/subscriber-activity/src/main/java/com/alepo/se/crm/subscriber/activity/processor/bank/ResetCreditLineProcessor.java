@@ -38,11 +38,10 @@ public class ResetCreditLineProcessor extends RequestProcessorAbstract
             }
             else
             {
-            	boolean skipResetCreditLine = GetterUtil.getBoolean((String) ctx.getValue("skipResetCreditLine"), false);
-            	logger_.info("request  skipResetCreditLine " + skipResetCreditLine);
-                ServiceBankFacade.getInstance().resetSubscriberBankCreditLine(Long.parseLong(statement), resetBy,skipResetCreditLine);
+                boolean skipResetCreditLine = GetterUtil.getBoolean((String) ctx.getValue("skipResetCreditLine"), false);
+                logger_.info("request  skipResetCreditLine " + skipResetCreditLine);
+                ServiceBankFacade.getInstance().resetSubscriberBankCreditLine(Long.parseLong(statement), resetBy, skipResetCreditLine);
             }
- 
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
         catch (PortalException e)

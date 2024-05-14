@@ -80,7 +80,7 @@ public class ListPCChannelListProcessor extends RequestProcessorAbstract
         }
         catch (SystemException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return response;
     }

@@ -62,9 +62,8 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
             JSONObject dataJSONObj = getPCOfferById(ctx);
             if (!ctx.containsKey("isDebitAffiliateWallet"))
             {
-                
                 boolean isCreditLineFeaturesConfigured = validateFeaturesJSONObject(dataJSONObj);
-                if(isCreditLineFeaturesConfigured)
+                if (isCreditLineFeaturesConfigured)
                 {
                     ctx.setValue("isCreditLineRecharge", true);
                 }
@@ -151,7 +150,7 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
      * @throws JSONException
      */
     private DelegateResponse doDebitOperation(DelegateContext ctx, JSONObject dataJSONObj, boolean isCreditLineFeaturesFound)
-            throws SystemException,PortalException,AlepoCustomException, JSONException
+            throws SystemException, PortalException, AlepoCustomException, JSONException
     {
         DelegateResponse response = new DelegateResponse();
         boolean skipPayment = false;
@@ -169,10 +168,10 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         List<BankInstances> walletBanks = subscriber.fetchWalletBanks();
         logger.info("walletBanks before " + walletBanks);
-        if (!walletBanks.isEmpty()) 
+        if (!walletBanks.isEmpty())
         {
-       	 	BankInstances bankInstances = walletBanks.get(0);
-       	 	double subscriberBalance = bankInstances.getBalance();
+            BankInstances bankInstances = walletBanks.get(0);
+            double subscriberBalance = bankInstances.getBalance();
             ctx.setValue("oldMainWalletBalance", String.valueOf(subscriberBalance));
         }
         if (offerPrice > 0 && skipPayment == false)
@@ -204,8 +203,8 @@ public class DebitBalanceBasedOnPCOfferProcessor extends RequestProcessorAbstrac
                 response = debitResponse;
         }
         else
-        {            
-                response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        {
+            response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }
         return response;
     }

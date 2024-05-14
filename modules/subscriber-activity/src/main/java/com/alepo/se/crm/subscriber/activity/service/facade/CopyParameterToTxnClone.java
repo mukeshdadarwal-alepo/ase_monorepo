@@ -32,7 +32,7 @@ public class CopyParameterToTxnClone
         {
             if (inputDataParams == null)
             {
-            	inputDataParams = java.util.Collections.emptyMap();
+                inputDataParams = java.util.Collections.emptyMap();
             }
             for (Map.Entry<String, ServiceParameters> entry : serviceParamMap.entrySet())
             {

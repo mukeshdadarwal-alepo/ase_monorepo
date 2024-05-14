@@ -130,7 +130,8 @@ public final class UpdatePostpaidSubscriberServices implements Runnable
 
 
     /**
-     * update the serviceTxn/update priorityToken for rateCutter Service and trigger provisioning
+     * update the serviceTxn/update priorityToken for rateCutter Service and trigger
+     * provisioning
      * 
      * @param servicesTxn
      */

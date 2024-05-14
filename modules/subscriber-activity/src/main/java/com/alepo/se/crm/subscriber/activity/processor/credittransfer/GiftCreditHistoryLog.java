@@ -11,10 +11,11 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.json.JSONException;
 import org.json.simple.parser.ParseException;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class GiftCreditHistoryLog extends RequestProcessorAbstract
 {
-  
+
     public GiftCreditHistoryLog(String configurationParam) throws AlepoCustomException
     {
         super(configurationParam, false);

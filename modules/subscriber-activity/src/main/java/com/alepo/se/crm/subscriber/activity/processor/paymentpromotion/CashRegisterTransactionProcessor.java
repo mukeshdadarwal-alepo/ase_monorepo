@@ -50,7 +50,9 @@ public class CashRegisterTransactionProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -82,7 +84,7 @@ public class CashRegisterTransactionProcessor extends RequestProcessorAbstract
                 cashRegister.setCurrentBalance(cashRegister.getCurrentBalance() + amount);
                 CashRegisterLocalServiceUtil.updateCashRegister(cashRegister);
                 CashRegisterLedgerLocalServiceUtil.logCashRegisterLedger(cashRegister.getPrimaryKey(), amount, transactionType, remarks,
-                        adjustmentType, user.getScreenName(), ctx.getOperationCode(), 0, 0, "",0d);
+                        adjustmentType, user.getScreenName(), ctx.getOperationCode(), 0, 0, "", 0d);
             }
             else
             {

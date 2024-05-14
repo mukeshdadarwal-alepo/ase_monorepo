@@ -27,8 +27,9 @@ import java.text.ParseException;
 
 
 /**
- * This processor freeze the subscriber active services. For Prepaid subscriber we will extend the service validity. For Postpaid subscriber we will
- * not extend the service validity.
+ * This processor freeze the subscriber active services. For Prepaid subscriber we will
+ * extend the service validity. For Postpaid subscriber we will not extend the service
+ * validity.
  * 
  * <pre>
  *     Freeze Service : BarringStatus = 1
@@ -57,7 +58,9 @@ public class FreezeServicesProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -83,13 +86,27 @@ public class FreezeServicesProcessor extends RequestProcessorAbstract
             if (subscriber.isPrepaid())
             {
                 long freezePeriod = DateUtil.daysBetween(freezeRequests.getStartFreezeDate(), freezeRequests.getEndFreezeDate());
-                serviceFacade.freezeServices(subscriber, freezeRequests, true);     // Prepaid subscriber we will extend the service validity.
+                serviceFacade.freezeServices(subscriber, freezeRequests, true);     // Prepaid
+                                                                                    // subscriber
+                                                                                    // we
+                                                                                    // will
+                                                                                    // extend
+                                                                                    // the
+                                                                                    // service
+                                                                                    // validity.
                 ctx.setValue("freezePeriod", freezePeriod);
                 logger.info("Freeze Period will be : " + freezePeriod);
             }
             else
             {
-                serviceFacade.freezeServices(subscriber, freezeRequests, false);    // Postpaid we do not extend the service validity.
+                serviceFacade.freezeServices(subscriber, freezeRequests, false);    // Postpaid
+                                                                                    // we
+                                                                                    // do
+                                                                                    // not
+                                                                                    // extend
+                                                                                    // the
+                                                                                    // service
+                                                                                    // validity.
             }
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
         }

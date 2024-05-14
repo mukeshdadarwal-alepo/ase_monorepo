@@ -58,7 +58,8 @@ public class InitiatePromotionalOfferListener implements DelegatePostOperationLi
         {
             logger.info("Calling InitiatePromotionalOfferListener");
             String requestId = UIHelper.getNonNullStringValue(MDC.get("RequestId"));
-            InitiatePromotionalOfferProcessor initPromoOffer = new InitiatePromotionalOfferProcessor(ctx, response, requestId, UserObjectThreadLocal.getObject());
+            InitiatePromotionalOfferProcessor initPromoOffer = new InitiatePromotionalOfferProcessor(ctx, response, requestId,
+                    UserObjectThreadLocal.getObject());
             executor.execute(initPromoOffer);
         }
     }

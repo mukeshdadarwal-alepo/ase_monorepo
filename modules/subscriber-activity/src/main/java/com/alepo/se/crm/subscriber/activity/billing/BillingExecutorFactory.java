@@ -12,9 +12,9 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
- * The class BillingExecutorFactory acts as a factory for creating billing executor objects.
+ * The class BillingExecutorFactory acts as a factory for creating billing executor
+ * objects.
  */
 public final class BillingExecutorFactory
 {
@@ -35,7 +35,6 @@ public final class BillingExecutorFactory
         /** The Constant INSTANCE. */
         private static final BillingExecutor INSTANCE = new BillingCommandLineExecutorImpl();
     }
-    
     /**
      * The Class BillingSoapSingletonHelper.
      */

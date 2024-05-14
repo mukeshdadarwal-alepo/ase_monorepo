@@ -20,9 +20,9 @@ import org.apache.axis.client.Stub;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
- * The class BillingServiceClient is used to communicate with web services and process the requests related to billing.
+ * The class BillingServiceClient is used to communicate with web services and process the
+ * requests related to billing.
  */
 public final class BillingServiceClient
 {
@@ -30,7 +30,6 @@ public final class BillingServiceClient
     /** The service instance. */
     private static BillingWebService serviceInstance = null;
     private static AlepoBillingWebServiceLocator locator = new AlepoBillingWebServiceLocator();
-    
     /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(BillingServiceClient.class);
 
@@ -49,7 +48,7 @@ public final class BillingServiceClient
      * @return the service instance
      */
     public static BillingWebService getServiceInstance()
-    {        
+    {
         String soapBillingUrl = getURLForSoapBilling();
         try
         {

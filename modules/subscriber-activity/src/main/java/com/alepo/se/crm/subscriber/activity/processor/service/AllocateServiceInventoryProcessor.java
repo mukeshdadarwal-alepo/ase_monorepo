@@ -16,7 +16,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
  * The class UpdateServiceProcessor is used to update the single or multiple services of a
  * subscriber.

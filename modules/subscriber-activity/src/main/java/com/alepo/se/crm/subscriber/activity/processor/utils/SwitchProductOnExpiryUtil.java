@@ -35,6 +35,7 @@ public class SwitchProductOnExpiryUtil
 
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
+
     public static SwitchProductOnExpiryUtil getInstance()
     {
         return new SwitchProductOnExpiryUtil();
@@ -51,7 +52,7 @@ public class SwitchProductOnExpiryUtil
      * @return
      * @throws PortalException
      * @throws SystemException
-     * @throws AlepoRollBackException 
+     * @throws AlepoRollBackException
      */
     public DelegateResponse checkForPurchaseService(long newProductIndex, Map<String, String> serviceOptionIndexMap, DelegateContext ctx)
             throws PortalException, SystemException, AlepoCustomException, AlepoRollBackException

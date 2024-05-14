@@ -15,7 +15,6 @@ import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
  * The class ApproveSubscriberProcessor is used to approve a new subscriber.
  */

@@ -33,7 +33,6 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class BankInstanceListFacade is used to validate and list all the bank instances of
  * a subscriber.
@@ -47,6 +46,7 @@ public class BankInstanceListFacade
     private final static String ROWMAP = "rowMap";
     private final static String VALIDITYDATE = "validitydate";
     private Map<String, String> constantsyMap = ConfUtil.getInstance().getKeyValues("[Constants]", "admin.conf");
+
 
     /**
      * Returns the bank instance list.

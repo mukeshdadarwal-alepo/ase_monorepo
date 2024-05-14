@@ -21,59 +21,76 @@ import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
 
+
 @Component(service = RequestProcessorAbstract.class)
-public class FetchSubscriberBySubscriptionIdentifierProcessor extends RequestProcessorAbstract {
+public class FetchSubscriberBySubscriptionIdentifierProcessor extends RequestProcessorAbstract
+{
 
-    protected final static Log logger = LogFactoryUtil
-            .getLog(FetchSubscriberBySubscriptionIdentifierProcessor.class.getName());
+    protected final static Log logger = LogFactoryUtil.getLog(FetchSubscriberBySubscriptionIdentifierProcessor.class.getName());
 
-    public FetchSubscriberBySubscriptionIdentifierProcessor() throws AlepoCustomException {
+
+    public FetchSubscriberBySubscriptionIdentifierProcessor() throws AlepoCustomException
+    {
         super(null, false);
     }
 
+
     @Override
-    protected DelegateResponse processRequest(DelegateContext ctx) {
+    protected DelegateResponse processRequest(DelegateContext ctx)
+    {
         DelegateResponse response = new DelegateResponse();
-        try {
+        try
+        {
             response = FetchSubscriberBySubscriptionIdentifier(ctx);
-        } catch (AlepoCustomException e) {
+        }
+        catch (AlepoCustomException e)
+        {
             response.setStatus(e);
-        } catch (PortalException | SystemException e) {
+        }
+        catch (PortalException | SystemException e)
+        {
             logger.error("Portal or system Exception occurred while fetching subscriber");
             response.setStatusKey(ctx.getOperationCode(), e.getMessage());
         }
         return response;
     }
 
+
     private DelegateResponse FetchSubscriberBySubscriptionIdentifier(DelegateContext ctx)
-            throws PortalException, SystemException, AlepoCustomException {
+            throws PortalException, SystemException, AlepoCustomException
+    {
         DelegateResponse response = new DelegateResponse();
         Subscriber source, destination;
         String gifterSubscriptionIdentifier = ctx.getStringValue("gifterSubscriptionIdentifier");
-        if (ctx.containsKey("gifteeSubscriptionIdentifier")) {
+        if (ctx.containsKey("gifteeSubscriptionIdentifier"))
+        {
             String gifteeSubscriptionIdentifier = ctx.getStringValue("gifteeSubscriptionIdentifier");
-            destination = getSubscriberByidentifierValue(gifteeSubscriptionIdentifier, "gifteeServiceIdentifierKey",
-                    "gifteeServiceIdentifierValue",
+            destination = getSubscriberByidentifierValue(gifteeSubscriptionIdentifier, "gifteeServiceIdentifierKey", "gifteeServiceIdentifierValue",
                     ctx);
             ctx.setValue("gifteeSubscriberId", destination.getSubscriberId());
             response.setValue("destSubscriberId", destination.getSubscriberId());
             checkActiveState(destination, "Giftee", ctx);
         }
-        if (StringUtils.isNotEmpty(gifterSubscriptionIdentifier)) {
-            source = getSubscriberByidentifierValue(gifterSubscriptionIdentifier, "gifterServiceIdentifierKey",
-                    "gifterServiceIdentifierValue", ctx);
+        if (StringUtils.isNotEmpty(gifterSubscriptionIdentifier))
+        {
+            source = getSubscriberByidentifierValue(gifterSubscriptionIdentifier, "gifterServiceIdentifierKey", "gifterServiceIdentifierValue", ctx);
             ctx.setValue("subscriberId", source.getSubscriberId());
             response.setValue("subscriberId", source.getSubscriberId());
             checkActiveState(source, "Gifter", ctx);
-        } else {
+        }
+        else
+        {
             Subscriber gifterSubscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("subscriberId"));
             List<SubscriptionIdentifier> gifterIdentifierList = SubscriptionIdentifierLocalServiceUtil
                     .getBySubscriberIndex(gifterSubscriber.getSubscriberIndex());
-            if (!gifterIdentifierList.isEmpty()) {
+            if (!gifterIdentifierList.isEmpty())
+            {
                 ctx.setValue("gifterServiceIdentifierKey", gifterIdentifierList.get(0).getIdentifierKey());
                 ctx.setValue("gifterServiceIdentifierValue", gifterIdentifierList.get(0).getIdentifierValue());
                 ctx.setValue("gifterSubscriptionIdentifier", gifterIdentifierList.get(0).getIdentifierValue());
-            } else {
+            }
+            else
+            {
                 logger.info("gifterServiceIdentifierKey and gifterServiceIdentifierValue not available");
             }
             logger.info("gifterServiceIdentifierKey and gifterServiceIdentifierValue not provided");
@@ -82,20 +99,24 @@ public class FetchSubscriberBySubscriptionIdentifierProcessor extends RequestPro
         return response;
     }
 
-    private Subscriber getSubscriberByidentifierValue(String gifteeSubscriptionIdentifier, String key, String value,
-            DelegateContext ctx)
-            throws PortalException, SystemException, AlepoCustomException {
+
+    private Subscriber getSubscriberByidentifierValue(String gifteeSubscriptionIdentifier, String key, String value, DelegateContext ctx)
+            throws PortalException, SystemException, AlepoCustomException
+    {
         SubscriptionIdentifier identifier = SubscriptionIdentifierLocalServiceUtil
                 .getSubscriptionIdentifierByIdentifierValue(gifteeSubscriptionIdentifier);
-        if (identifier != null) {
+        if (identifier != null)
+        {
             ctx.setValue(key, identifier.getIdentifierKey());
             ctx.setValue(value, identifier.getIdentifierValue());
             return SubscriberLocalServiceUtil.getSubscriber(identifier.getSubscriberIndex());
-        } else {
-            throw new AlepoCustomException(ctx.getOperationCode(),
-                    SubscriberActivityErrorKeys.KEY_INVALID_SERVICEIDENTIFIER);
+        }
+        else
+        {
+            throw new AlepoCustomException(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_INVALID_SERVICEIDENTIFIER);
         }
     }
+
 
     /**
      * throws exception if giftee/gifter are in any state except ACTIVE state.
@@ -105,15 +126,18 @@ public class FetchSubscriberBySubscriptionIdentifierProcessor extends RequestPro
      * @param ctx
      * @throws AlepoCustomException
      */
-    private static void checkActiveState(Subscriber subscriber, String userTypeKey, DelegateContext ctx)
-            throws AlepoCustomException {
-        try {
-            if (!subscriber.getState().equals(SubscriberState.ACTIVE)) {
-                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_OPERATION_ONLY_ALLOWED_IN_ACTIVE_STATE,
-                        userTypeKey,
+    private static void checkActiveState(Subscriber subscriber, String userTypeKey, DelegateContext ctx) throws AlepoCustomException
+    {
+        try
+        {
+            if (!subscriber.getState().equals(SubscriberState.ACTIVE))
+            {
+                throw new AlepoRollBackException(SubscriberActivityErrorKeys.KEY_OPERATION_ONLY_ALLOWED_IN_ACTIVE_STATE, userTypeKey,
                         subscriber.getState().name());
             }
-        } catch (AlepoRollBackException ae) {
+        }
+        catch (AlepoRollBackException ae)
+        {
             throw new AlepoCustomException(ctx.getOperationCode(), ae);
         }
     }

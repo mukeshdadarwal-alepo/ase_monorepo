@@ -23,13 +23,13 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
 
+
 @Component(immediate = true, service = DelegatePostOperationListener.class)
 public class ChatbotLogListener implements DelegatePostOperationListener
 {
 
     private static Log logger = LogFactoryUtil.getLog(ChatbotLogListener.class);
     private static ExecutorService executor = Executors.newFixedThreadPool(5, new AsyncThreadFactory());
-
     @Reference
     private DelegateHandlerService _delegateHandlerService;
 

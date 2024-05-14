@@ -46,7 +46,8 @@ import org.osgi.service.component.annotations.Component;
 /**
  * @author hussain.rana
  *
- *         Add / Deletes /Fetches subscriber notification preferences from subscriberNotificationPreferences Table
+ *         Add / Deletes /Fetches subscriber notification preferences from
+ *         subscriberNotificationPreferences Table
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SubNotificationPreferencesProcessor extends RequestProcessorAbstract
@@ -87,8 +88,8 @@ public class SubNotificationPreferencesProcessor extends RequestProcessorAbstrac
         if (!isInitialized)
             try
             {
-                promotionalNotificationCategory = ConfUtil.getInstance()
-                        .getKeyValue("NotificationPreferences", "PromotionalNotificationCategory", null);
+                promotionalNotificationCategory = ConfUtil.getInstance().getKeyValue("NotificationPreferences", "PromotionalNotificationCategory",
+                        null);
                 promotionalNotChannels = ConfUtil.getInstance().getKeyValue("NotificationPreferences", "promotionalNotificationChannels", null);
                 eventCategories = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "NotificationCategories");
                 ProvisioningTargets provisioningTargets = ProvisioningTargetsLocalServiceUtil.getProvisioningTargets("CampaignApp");

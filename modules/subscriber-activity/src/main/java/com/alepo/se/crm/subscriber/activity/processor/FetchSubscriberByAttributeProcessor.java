@@ -25,7 +25,6 @@ import java.util.StringTokenizer;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class FetchSubscriberProcessor extends a request processor class to fetch the
  * subscriber details.

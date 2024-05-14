@@ -16,7 +16,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-
 /**
  * The class CancelFixedValidityServiceProcessor extends the RequestProcessorAbstract
  * class to validate and cancel the fixed services of a subscriber.

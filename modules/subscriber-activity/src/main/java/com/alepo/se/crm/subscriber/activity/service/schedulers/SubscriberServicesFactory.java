@@ -17,6 +17,7 @@ public class SubscriberServicesFactory implements ThreadFactory
     /** The integer. */
     private final AtomicInteger integer = new AtomicInteger(1);
 
+
     /**
      * Instantiates a new invoice thread factory.
      */

@@ -98,7 +98,7 @@ public class RecurringGiftTransferProcessor extends RequestProcessorAbstract
         }
         catch (NumberFormatException | PortalException | SystemException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return response;
     }

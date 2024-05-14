@@ -31,7 +31,8 @@ public class PostAmountValidator extends RequestProcessorAbstract
 
 
     /**
-     * The class PostAmountValidator allows to manage the subscriptions for a user's account.
+     * The class PostAmountValidator allows to manage the subscriptions for a user's
+     * account.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

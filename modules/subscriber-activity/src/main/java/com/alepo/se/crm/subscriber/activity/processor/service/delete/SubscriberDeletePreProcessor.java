@@ -18,9 +18,9 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 
-
 /**
- * The class SubscriberDeletePreProcessor extends an request processor class to validate and cancel the services of a subscriber.
+ * The class SubscriberDeletePreProcessor extends an request processor class to validate
+ * and cancel the services of a subscriber.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriberDeletePreProcessor extends RequestProcessorAbstract
@@ -37,8 +37,12 @@ public class SubscriberDeletePreProcessor extends RequestProcessorAbstract
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

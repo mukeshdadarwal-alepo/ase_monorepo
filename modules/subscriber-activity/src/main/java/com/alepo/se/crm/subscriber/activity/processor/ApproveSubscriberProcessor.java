@@ -15,7 +15,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
  * The class ApproveSubscriberProcessor is used to approve a new subscriber.
  */

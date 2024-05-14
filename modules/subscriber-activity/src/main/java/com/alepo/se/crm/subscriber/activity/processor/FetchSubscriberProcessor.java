@@ -10,9 +10,9 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
- * The class FetchSubscriberProcessor extends a request processor class to fetch the subscriber details.  
+ * The class FetchSubscriberProcessor extends a request processor class to fetch the
+ * subscriber details.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriberProcessor extends RequestProcessorAbstract
@@ -29,13 +29,17 @@ public class FetchSubscriberProcessor extends RequestProcessorAbstract
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
-        return fetchSubscriberDetails(ctx); 
+        return fetchSubscriberDetails(ctx);
     }
 
 

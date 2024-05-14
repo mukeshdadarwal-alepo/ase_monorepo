@@ -21,7 +21,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
  * The Class DeleteSubscriberProcessor.
  */
@@ -61,16 +60,16 @@ public class DeleteSubscriberProcessor extends RequestProcessorAbstract
             }
             else
             {
-            	if (PipelineOperationsConstants.DELETESUBSCRIBER.equals(ctx.getOperationCode()))
-            	{
-            		subscriber.validateAndDecreaseReferralCount();
-            	}
-            	UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
+                if (PipelineOperationsConstants.DELETESUBSCRIBER.equals(ctx.getOperationCode()))
+                {
+                    subscriber.validateAndDecreaseReferralCount();
+                }
+                UserThreadObject userThreadObject = UserObjectThreadLocal.getObject();
                 SubscriberLocalServiceUtil.deleteAlepoUsers(subscriber.getSubscriberIndex(), false);
                 ActionLogLocalServiceUtil.addActionLog(userThreadObject.getUser().getScreenName(), 3, (Object) subscriber);
             }
-			PasswordHistoryManagementUtil.deleteSubscriberPasswordHistory(subscriber.getSubscriberIndex());
-			PinHistoryManagementUtil.deleteSubscriberPINHistory(subscriber.getSubscriberIndex());
+            PasswordHistoryManagementUtil.deleteSubscriberPasswordHistory(subscriber.getSubscriberIndex());
+            PinHistoryManagementUtil.deleteSubscriberPINHistory(subscriber.getSubscriberIndex());
         }
         catch (AlepoRollBackException e)
         {

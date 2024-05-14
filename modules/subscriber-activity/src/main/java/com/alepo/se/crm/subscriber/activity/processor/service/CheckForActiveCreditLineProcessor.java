@@ -54,10 +54,12 @@ public class CheckForActiveCreditLineProcessor extends RequestProcessorAbstract
         {
             logger_.error(e);
             response.setStatus(operation, e);
-        } catch (AlepoCustomException e) {
-        	logger_.error(e);
-        	response.setStatus(operation, e);
-		}
+        }
+        catch (AlepoCustomException e)
+        {
+            logger_.error(e);
+            response.setStatus(operation, e);
+        }
         return response;
     }
 }

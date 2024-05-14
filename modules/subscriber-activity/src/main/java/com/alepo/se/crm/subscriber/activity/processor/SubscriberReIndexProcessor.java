@@ -37,7 +37,9 @@ public class SubscriberReIndexProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -53,7 +55,7 @@ public class SubscriberReIndexProcessor extends RequestProcessorAbstract
         try
         {
             String[] recIds = primaryKeyIndexes.split(",");
-            //SubscriberLocalServiceUtil.reIndex(recIds);
+            // SubscriberLocalServiceUtil.reIndex(recIds);
         }
         catch (SystemException e)
         {

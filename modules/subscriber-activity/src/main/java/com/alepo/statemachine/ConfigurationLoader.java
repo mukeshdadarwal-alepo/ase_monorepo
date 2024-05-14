@@ -9,16 +9,15 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import java.util.Set;
 
 
-
 /**
- * The class ConfigurationLoader is used to initialize and load the state machine configurations.
+ * The class ConfigurationLoader is used to initialize and load the state machine
+ * configurations.
  */
 public class ConfigurationLoader
 {
 
     /** The state machine config beans. */
     private Set<StateMachineConfig> stateMachineConfigBeans;
-    
     /** The log_. */
     private static Log log_ = LogFactoryUtil.getLog(ConfigurationLoader.class);
 

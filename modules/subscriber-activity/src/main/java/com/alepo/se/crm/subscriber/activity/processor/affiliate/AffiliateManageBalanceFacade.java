@@ -60,9 +60,9 @@ public final class AffiliateManageBalanceFacade
         DelegateResponse response = DelegateResponse.createResponse();
         try
         {
-        	String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
-        	boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-        	
+            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                    "associateAffiliateWithPlan");
+            boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
             String ispName = PropsUtil.get("ServiceProviderName");
             String transferFrom = String.valueOf(ctx.getValue("transferFrom"));
             String transferTo = String.valueOf(ctx.getValue("transferTo"));
@@ -79,38 +79,36 @@ public final class AffiliateManageBalanceFacade
             double newUserPaymentBalance = 0;
             if (isAssociateAffiliateWithPlan)
             {
-            	oldUserPaymentBalance = subscriber.getUserPaymentBalance();
+                oldUserPaymentBalance = subscriber.getUserPaymentBalance();
             }
             else
             {
-            	oldUserPaymentBalance = transferToAffiliate.getUserPaymentBalance();
+                oldUserPaymentBalance = transferToAffiliate.getUserPaymentBalance();
             }
-            
             ctx.setValue("OLD_USERPAYMENTBALANCE", oldUserPaymentBalance);
             if (!transferTo.equalsIgnoreCase(ispName) && debitBalanceForPartnerType && inventoryCostTotal > 0)
             {
-            	if (isAssociateAffiliateWithPlan)
-            	{
-            		SubscriberLocalServiceUtil.debitFromUPB(subscriber, inventoryCostTotal);
-            		newUserPaymentBalance = subscriber.getUserPaymentBalance();
-            	}
-            	else
-            	{
-            		DecimalFormat df = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));
-                	double updatedUBP = transferToAffiliate.getUserPaymentBalance() - inventoryCostTotal;
-                	transferToAffiliate.setUserPaymentBalance(GetterUtil.getDouble(df.format(updatedUBP), 0));
-                	AffiliatesLocalServiceUtil.updateAffiliates(transferToAffiliate);
-                	newUserPaymentBalance = transferToAffiliate.getUserPaymentBalance();
-            	}
-            	logger_.info("The affiliate account id debited " + currencySymbol + " " + inventoryCostTotal);
+                if (isAssociateAffiliateWithPlan)
+                {
+                    SubscriberLocalServiceUtil.debitFromUPB(subscriber, inventoryCostTotal);
+                    newUserPaymentBalance = subscriber.getUserPaymentBalance();
+                }
+                else
+                {
+                    DecimalFormat df = new DecimalFormat(ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf").get("currencyFormat"));
+                    double updatedUBP = transferToAffiliate.getUserPaymentBalance() - inventoryCostTotal;
+                    transferToAffiliate.setUserPaymentBalance(GetterUtil.getDouble(df.format(updatedUBP), 0));
+                    AffiliatesLocalServiceUtil.updateAffiliates(transferToAffiliate);
+                    newUserPaymentBalance = transferToAffiliate.getUserPaymentBalance();
+                }
+                logger_.info("The affiliate account id debited " + currencySymbol + " " + inventoryCostTotal);
             }
             else
             {
-            	newUserPaymentBalance = oldUserPaymentBalance;
+                newUserPaymentBalance = oldUserPaymentBalance;
             }
             ctx.setValue("NEW_USERPAYMENTBALANCE", newUserPaymentBalance);
             response.setStatusKey(operation, InventoryErrorKeys.KEY_SUCCESS);
-            
         }
         catch (AlepoCustomException ex)
         {
@@ -135,9 +133,9 @@ public final class AffiliateManageBalanceFacade
         double currentBalance = 0d;
         try
         {
-        	String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "associateAffiliateWithPlan");
-        	boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
-        	
+            String associateAffiliateWithPlan = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc",
+                    "associateAffiliateWithPlan");
+            boolean isAssociateAffiliateWithPlan = GetterUtil.getBoolean(associateAffiliateWithPlan);
             String transferFrom = String.valueOf(ctx.getValue("transferFrom"));
             String transferTo = String.valueOf(ctx.getValue("transferTo"));
             String ispName = PropsUtil.get("ServiceProviderName");
@@ -150,11 +148,11 @@ public final class AffiliateManageBalanceFacade
                 subscriber = SubscriberLocalServiceUtil.getSubscriber(String.valueOf(ctx.getValue("subscriberId")));
                 if (isAssociateAffiliateWithPlan)
                 {
-                	currentBalance = subscriber.balanceWithMaxDebt();
+                    currentBalance = subscriber.balanceWithMaxDebt();
                 }
                 else
                 {
-                	currentBalance = transferToAffiliate.balanceWithMaxDebt();
+                    currentBalance = transferToAffiliate.balanceWithMaxDebt();
                 }
                 logger_.info("Affiliate current balance : " + currentBalance + " charge amount :+" + chargeAmount
                         + ", effective balance after deduction " + (currentBalance - chargeAmount));

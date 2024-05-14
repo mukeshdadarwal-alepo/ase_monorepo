@@ -13,7 +13,6 @@ import java.util.List;
 import java.util.Map;
 
 
-
 /**
  * The class CreditTransferListFacade is used to process credit transfer and list the
  * credit transfer history.
@@ -25,6 +24,7 @@ public class CreditTransferListFacade
     protected final Log logger_ = LogFactoryUtil.getLog(this.getClass());
     /** The Constant ROWMAP. */
     private final static String ROWMAP = "rowMap";
+
 
     /**
      * Returns the list of transfer history.

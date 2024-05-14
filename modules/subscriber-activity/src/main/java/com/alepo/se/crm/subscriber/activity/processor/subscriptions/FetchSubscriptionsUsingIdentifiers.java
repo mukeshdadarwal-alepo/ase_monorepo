@@ -13,8 +13,9 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The class FetchSubscriptionsUsingIdentifiers is used to fetch subscriptions using identifiers. 
- *   
+ * The class FetchSubscriptionsUsingIdentifiers is used to fetch subscriptions using
+ * identifiers.
+ * 
  */
 @Component(service = RequestProcessorAbstract.class)
 public class FetchSubscriptionsUsingIdentifiers extends RequestProcessorAbstract

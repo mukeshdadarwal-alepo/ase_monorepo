@@ -28,7 +28,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 
-
 /**
  * The class FinalizeSubscriberProcessor is used to finalize the subscriber's account.
  */

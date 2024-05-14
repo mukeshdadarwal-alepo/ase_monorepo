@@ -22,16 +22,17 @@ import org.apache.commons.lang.StringUtils;
 /**
  * @author PratikUpare
  *
- *         The class AutoTerminateContractFacade is used to auto terminate the subscriber contract when schduler runs.
+ *         The class AutoTerminateContractFacade is used to auto terminate the subscriber
+ *         contract when schduler runs.
  */
 public final class AutoTerminateContractFacade
 {
 
-	/** The _log. */
+    /** The _log. */
     private Log logger = LogFactoryUtil.getLog(this.getClass());
-
     private static AutoTerminateContractFacade autoTerminateContractFacade;
-    
+
+
     private AutoTerminateContractFacade()
     {
     }
@@ -44,10 +45,11 @@ public final class AutoTerminateContractFacade
      */
     public static AutoTerminateContractFacade getInstance()
     {
-    	if(autoTerminateContractFacade == null)
-    		autoTerminateContractFacade = new AutoTerminateContractFacade();
+        if (autoTerminateContractFacade == null)
+            autoTerminateContractFacade = new AutoTerminateContractFacade();
         return autoTerminateContractFacade;
     }
+
 
     public void performTerminateContract()
     {
@@ -64,27 +66,26 @@ public final class AutoTerminateContractFacade
                 String contractIndex = String.valueOf(string[1]);
                 logger.debug("user Id :" + userId);
                 logger.debug("contract index :" + contractIndex);
-                String tfFeeGLCode = getTerminateContractFeesList(userId,contractIndex);
+                String tfFeeGLCode = getTerminateContractFeesList(userId, contractIndex);
                 terminateContract(userId, tfFeeGLCode);
             }
-            
         }
         catch (AlepoRollBackException e)
         {
-        	logger.debug("Alepo Roll Back exception : " + e.getCause());
-        	logger.error(e);
+            logger.debug("Alepo Roll Back exception : " + e.getCause());
+            logger.error(e);
         }
         catch (SystemException e)
         {
             logger.error(e.getMessage());
         }
     }
-    
-   
-    private String getTerminateContractFeesList(String userId,String contractIndex) throws AlepoRollBackException
+
+
+    private String getTerminateContractFeesList(String userId, String contractIndex) throws AlepoRollBackException
     {
-    	String glCode = "";
-    	DelegateContext getTerminateContractFeesList = new DelegateContext();
+        String glCode = "";
+        DelegateContext getTerminateContractFeesList = new DelegateContext();
         getTerminateContractFeesList.setOperationCode("getTerminateContractFeesList");
         getTerminateContractFeesList.setValue("subscriberId", userId);
         getTerminateContractFeesList.setValue("contractIndex", contractIndex);
@@ -100,33 +101,34 @@ public final class AutoTerminateContractFacade
                 logger.error(e.getMessage());
             }
         }
-        else 
+        else
         {
             @SuppressWarnings("unchecked")
-			Map<String, String>[] feesListMap = (Map<String, String>[]) delegateResponse.getKeyparamMap().get("rowMap");
+            Map<String, String>[] feesListMap = (Map<String, String>[]) delegateResponse.getKeyparamMap().get("rowMap");
             if (delegateResponse.getKeyparamMap().containsKey("rowMap"))
             {
                 for (Map<String, String> feesList : feesListMap)
                 {
                     if (StringUtils.isNotBlank(feesList.get("glCode")))
                     {
-                    	glCode = feesList.get("glCode");
-                    	break;
+                        glCode = feesList.get("glCode");
+                        break;
                     }
                 }
             }
         }
-    	return glCode;
+        return glCode;
     }
-    
-    private void terminateContract(String userId,String tfFeeGLCode) throws AlepoRollBackException
+
+
+    private void terminateContract(String userId, String tfFeeGLCode) throws AlepoRollBackException
     {
-    	DelegateContext terminateContract = new DelegateContext();
-    	terminateContract.setOperationCode("terminateContract");
-    	terminateContract.setValue("subscriberId", userId);
-    	terminateContract.setValue("tfFeeGLCode-1-1", tfFeeGLCode);
-    	terminateContract.setValue("terminateFeesToBePaid", "0");
-    	terminateContract.setValue("remark", "Auto termination");
+        DelegateContext terminateContract = new DelegateContext();
+        terminateContract.setOperationCode("terminateContract");
+        terminateContract.setValue("subscriberId", userId);
+        terminateContract.setValue("tfFeeGLCode-1-1", tfFeeGLCode);
+        terminateContract.setValue("terminateFeesToBePaid", "0");
+        terminateContract.setValue("remark", "Auto termination");
         DelegateResponse response = DelegateHandler.getInstance().process(terminateContract);
         if (response.getStatusCode() != 0)
         {
@@ -139,7 +141,7 @@ public final class AutoTerminateContractFacade
                 logger.error(e.getMessage());
             }
         }
-        else 
+        else
         {
             logger.debug("terminate response  :" + response);
         }

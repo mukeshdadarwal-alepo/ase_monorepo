@@ -16,7 +16,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The class AddSubscriberService extends the request processor class to add services to
  * the subscriber's account.

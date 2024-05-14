@@ -17,6 +17,7 @@ import java.lang.reflect.InvocationTargetException;
 
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class SubscriptionsEntityProcessor extends RequestProcessorAbstract
 {

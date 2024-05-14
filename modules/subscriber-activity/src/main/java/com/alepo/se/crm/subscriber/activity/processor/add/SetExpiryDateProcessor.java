@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.add;
 
-
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.pc.model.BillingPolicy;
 import com.alepo.se.crm.pc.service.BillingPolicyLocalServiceUtil;
@@ -19,7 +18,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 import java.util.Date;
-
 
 
 /**

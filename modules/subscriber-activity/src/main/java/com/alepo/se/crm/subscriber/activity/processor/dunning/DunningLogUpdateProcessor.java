@@ -58,8 +58,8 @@ public class DunningLogUpdateProcessor extends RequestProcessorAbstract
         }
         try
         {
-            DynamicQuery query = DunningNotificationLogsLocalServiceUtil.dynamicQuery().add(
-                    PropertyFactoryUtil.forName("userIndex").eq(Integer.parseInt(userIndex)));
+            DynamicQuery query = DunningNotificationLogsLocalServiceUtil.dynamicQuery()
+                    .add(PropertyFactoryUtil.forName("userIndex").eq(Integer.parseInt(userIndex)));
             query.addOrder(PropertyFactoryUtil.forName("timeStamp").desc());
             List<Object> recordToUpdate = DunningNotificationLogsLocalServiceUtil.dynamicQuery(query);
             DunningNotificationLogs dunningLogObj = null;

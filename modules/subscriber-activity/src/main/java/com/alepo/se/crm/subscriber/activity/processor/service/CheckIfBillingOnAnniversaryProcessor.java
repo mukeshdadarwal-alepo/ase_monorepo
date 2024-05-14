@@ -51,11 +51,16 @@ public class CheckIfBillingOnAnniversaryProcessor extends RequestProcessorAbstra
             if (null != ctx.getValue(Subscriber.class.getName()))
             {
                 subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-                if((!subscriber.isPrepaid()) && (subscriber.getState().equals(SubscriberState.EXPIRED) || subscriber.getState().equals(SubscriberState.INACTIVE))){
+                if ((!subscriber.isPrepaid())
+                        && (subscriber.getState().equals(SubscriberState.EXPIRED) || subscriber.getState().equals(SubscriberState.INACTIVE)))
+                {
                     logger_.info("Subscriber is postpaid or expired or inactive, so allowed to perform Manual Renew");
-                }else{
+                }
+                else
+                {
                     logger_.info("Subscriber prepaid or active, so not allowed to perform Manual Renew");
-                    throw new AlepoRollBackException(SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE, "Active - Fixed Date Billing");
+                    throw new AlepoRollBackException(SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE,
+                            "Active - Fixed Date Billing");
                 }
             }
         }
@@ -66,11 +71,11 @@ public class CheckIfBillingOnAnniversaryProcessor extends RequestProcessorAbstra
         }
         catch (PortalException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         catch (SystemException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return response;
     }

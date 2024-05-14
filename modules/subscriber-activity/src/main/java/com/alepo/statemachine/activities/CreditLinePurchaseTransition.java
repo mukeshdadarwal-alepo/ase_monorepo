@@ -18,9 +18,9 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-
 /**
- * The class CreditLinePurchaseTransition is used to perform the purchase creditLine a subscriber.
+ * The class CreditLinePurchaseTransition is used to perform the purchase creditLine a
+ * subscriber.
  */
 public class CreditLinePurchaseTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
@@ -32,7 +32,8 @@ public class CreditLinePurchaseTransition implements TransitionAction<Subscriber
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.stateful.TransitionAction#process(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object,
+     * @see com.alepo.stateful.TransitionAction#process(java.lang.Object,
+     * java.lang.Object, java.lang.Object, java.lang.Object,
      * com.alepo.stateful.context.StateFullContext)
      */
     @Override

@@ -35,9 +35,10 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.simple.parser.ParseException;
 
+
 /**
- * The class GiftCreditHistoryFacade used to log subscriber's operation history and as well as 
- * log in CreditTransferHistory table
+ * The class GiftCreditHistoryFacade used to log subscriber's operation history and as
+ * well as log in CreditTransferHistory table
  */
 public class GiftCreditHistoryFacade
 {
@@ -86,34 +87,35 @@ public class GiftCreditHistoryFacade
      */
     private void loggiftCreditHistory(DelegateContext ctx) throws ParseException, JSONException, SystemException
     {
-    	String giftAllowance = null;
-    	JSONArray arrayObj = null;
-    	
-    	if(ctx.containsKey("giftAllowance"))
-    	{
-    		giftAllowance = (String) ctx.getValue("giftAllowance");
+        String giftAllowance = null;
+        JSONArray arrayObj = null;
+        if (ctx.containsKey("giftAllowance"))
+        {
+            giftAllowance = (String) ctx.getValue("giftAllowance");
             arrayObj = new JSONArray(giftAllowance);
-    	}else if(ctx.containsKey("gifterdataPasses"))
-    	{
-    		giftAllowance = (String) ctx.getValue("gifterdataPasses");
+        }
+        else if (ctx.containsKey("gifterdataPasses"))
+        {
+            giftAllowance = (String) ctx.getValue("gifterdataPasses");
             arrayObj = new JSONArray(giftAllowance);
-    	}
-        
-    	logger_.info("Allowance : " + giftAllowance + "arrayObj : " + arrayObj);
-    	
+        }
+        logger_.info("Allowance : " + giftAllowance + "arrayObj : " + arrayObj);
         for (int i = 0; i < arrayObj.length(); i++)
         {
             JSONObject oj = arrayObj.getJSONObject(i);
-            Float value = 0F ;
-            if(ctx.containsKey("giftAllowance") && oj.has("transactionValue"))	// for bank gifting
+            Float value = 0F;
+            if (ctx.containsKey("giftAllowance") && oj.has("transactionValue"))	// for
+                                                                               	// bank
+                                                                               	// gifting
             {
-            	value = Float.parseFloat(oj.get("transactionValue").toString());
-            	
-            }else if(ctx.containsKey("gifterdataPasses") && oj.has("TransferedBalance")) // for datapass gifting
-            {
-            	value = Float.parseFloat(oj.get("TransferedBalance").toString());
+                value = Float.parseFloat(oj.get("transactionValue").toString());
             }
-            
+            else if (ctx.containsKey("gifterdataPasses") && oj.has("TransferedBalance")) // for
+                                                                                         // datapass
+                                                                                         // gifting
+            {
+                value = Float.parseFloat(oj.get("TransferedBalance").toString());
+            }
             String BankName = oj.get("bankName").toString();
             try
             {
@@ -157,17 +159,14 @@ public class GiftCreditHistoryFacade
                 ctx.setValue("subscriberId", ctx.getValue("subscriberId"));
                 ctx.setValue("SubscriberIndex",
                         String.valueOf(SubscriberLocalServiceUtil.getSubscriber(ctx.getValue("subscriberId").toString()).getSubscriberIndex()));
-                
-                if(ctx.containsKey("giftAllowance"))
-            	{
-                	 ctx.setValue("GiftAllowance", convertBalance(String.valueOf(ctx.getValue("giftAllowance")), dataCommission,ctx));
-                	 
-            	}else if(ctx.containsKey("gifterdataPasses"))
-            	{
-            		 ctx.setValue("GiftAllowance", convertBalance(String.valueOf(ctx.getValue("gifterdataPasses")), dataCommission,ctx));
-            	}
-                
-               
+                if (ctx.containsKey("giftAllowance"))
+                {
+                    ctx.setValue("GiftAllowance", convertBalance(String.valueOf(ctx.getValue("giftAllowance")), dataCommission, ctx));
+                }
+                else if (ctx.containsKey("gifterdataPasses"))
+                {
+                    ctx.setValue("GiftAllowance", convertBalance(String.valueOf(ctx.getValue("gifterdataPasses")), dataCommission, ctx));
+                }
                 ctx.setValue("GiftOperationType", "Debit");
             }
             catch (NoSuchSubscriberException | SystemException e)
@@ -241,63 +240,53 @@ public class GiftCreditHistoryFacade
             double transferFee = GetterUtil.getDouble(String.valueOf(ctx.getValue("transferFee")));
             double dataCommission = GetterUtil.getDouble(String.valueOf(ctx.getValue("dataCommission")));
             String comments = String.valueOf(ctx.getValue("comments"));
-            
             long sourceSubscriberIndex = SubscriberLocalServiceUtil.getSubscriber(sourceSubscriberId).getSubscriberIndex();
             long destinationSubscriberIndex = SubscriberLocalServiceUtil.getSubscriber(destinationSubscriberId).getSubscriberIndex();
-            if(StringUtils.isBlank(ctx.getStringValue("gifterServiceIdentifierValue")))
+            if (StringUtils.isBlank(ctx.getStringValue("gifterServiceIdentifierValue")))
             {
-            	List<SubscriptionIdentifier> gifterIdentifierList = SubscriptionIdentifierLocalServiceUtil
+                List<SubscriptionIdentifier> gifterIdentifierList = SubscriptionIdentifierLocalServiceUtil
                         .getBySubscriberIndex(sourceSubscriberIndex);
-            	if (!gifterIdentifierList.isEmpty())
+                if (!gifterIdentifierList.isEmpty())
                 {
-            		gifterSubscriptionIdentifier = gifterIdentifierList.get(0).getIdentifierValue();
-            		 ctx.setValue("gifterServiceIdentifierValue", gifterSubscriptionIdentifier);
+                    gifterSubscriptionIdentifier = gifterIdentifierList.get(0).getIdentifierValue();
+                    ctx.setValue("gifterServiceIdentifierValue", gifterSubscriptionIdentifier);
                 }
-            	
             }
             else
             {
-            	gifterSubscriptionIdentifier = ctx.getStringValue("gifterServiceIdentifierValue");
+                gifterSubscriptionIdentifier = ctx.getStringValue("gifterServiceIdentifierValue");
             }
-           
-            if(StringUtils.isBlank(ctx.getStringValue("gifteeServiceIdentifierValue")))
+            if (StringUtils.isBlank(ctx.getStringValue("gifteeServiceIdentifierValue")))
             {
-            	List<SubscriptionIdentifier> gifterIdentifierList = SubscriptionIdentifierLocalServiceUtil
+                List<SubscriptionIdentifier> gifterIdentifierList = SubscriptionIdentifierLocalServiceUtil
                         .getBySubscriberIndex(destinationSubscriberIndex);
-            	if (!gifterIdentifierList.isEmpty())
+                if (!gifterIdentifierList.isEmpty())
                 {
-            		gifteeSubscriptionIdentifier = gifterIdentifierList.get(0).getIdentifierValue();
-            		 ctx.setValue("gifteeSubscriptionIdentifier", gifteeSubscriptionIdentifier);
+                    gifteeSubscriptionIdentifier = gifterIdentifierList.get(0).getIdentifierValue();
+                    ctx.setValue("gifteeSubscriptionIdentifier", gifteeSubscriptionIdentifier);
                 }
-            	
             }
             else
             {
-            	gifteeSubscriptionIdentifier = ctx.getStringValue("gifteeServiceIdentifierValue");;
+                gifteeSubscriptionIdentifier = ctx.getStringValue("gifteeServiceIdentifierValue");;
             }
-            
-            
-            logger_.info("gifteeSubscriptionIdentifier : "+gifteeSubscriptionIdentifier+"And gifterSubscriptionIdentifier : "+gifterSubscriptionIdentifier);
-           
+            logger_.info("gifteeSubscriptionIdentifier : " + gifteeSubscriptionIdentifier + "And gifterSubscriptionIdentifier : "
+                    + gifterSubscriptionIdentifier);
             StringBuilder remark = new StringBuilder();
             remark.append(bankType + " transferred from [");
             remark.append(sourceSubscriberId);
             remark.append("] to [");
             remark.append(destinationSubscriberId);
-            remark.append("]");            
-
+            remark.append("]");
             String remark1 = "";
-            if(StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
-            	remark1 = "Recurring";
-            else if(StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("0"))
-            	remark1 = "One Time";
-            
-            if(StringUtils.isNotEmpty(ctx.getStringValue("isParent")) && ctx.getStringValue("isParent").equals("1"))
-            	remark1 += " MBR";
-            
-            if(remark1 != "")         
-               	remark.append("["+remark1+"]");
-           
+            if (StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("1"))
+                remark1 = "Recurring";
+            else if (StringUtils.isNotEmpty(ctx.getStringValue("enableRecurring")) && ctx.getStringValue("enableRecurring").equals("0"))
+                remark1 = "One Time";
+            if (StringUtils.isNotEmpty(ctx.getStringValue("isParent")) && ctx.getStringValue("isParent").equals("1"))
+                remark1 += " MBR";
+            if (remark1 != "")
+                remark.append("[" + remark1 + "]");
             CreditTransferHistoryLocalServiceUtil.createTransferHistory(sourceSubscriberIndex, destinationSubscriberIndex, bankTypeIndex, value,
                     remark.toString(), comments, transferFee, dataCommission, gifterSubscriptionIdentifier, gifteeSubscriptionIdentifier);
             logger_.info("Credit transfer history logged for PCRF data gift credit");
@@ -318,7 +307,7 @@ public class GiftCreditHistoryFacade
     /**
      * @param jsonString
      * @param commission
-     * @param ctx 
+     * @param ctx
      * @return
      * @throws JSONException
      */
@@ -329,17 +318,19 @@ public class GiftCreditHistoryFacade
         for (int i = 0; i < arrayObj.length(); i++)
         {
             JSONObject oj = arrayObj.getJSONObject(i);
-            
-            Float value = 0F ;
-            if(ctx.containsKey("giftAllowance") && oj.has("transactionValue"))	// for bank gifting
+            Float value = 0F;
+            if (ctx.containsKey("giftAllowance") && oj.has("transactionValue"))	// for
+                                                                               	// bank
+                                                                               	// gifting
             {
-            	value = Float.parseFloat(oj.get("transactionValue").toString());
-            	
-            }else if(ctx.containsKey("gifterdataPasses") && oj.has("TransferedBalance")) // for datapass gifting
-            {
-            	value = Float.parseFloat(oj.get("TransferedBalance").toString());
+                value = Float.parseFloat(oj.get("transactionValue").toString());
             }
-
+            else if (ctx.containsKey("gifterdataPasses") && oj.has("TransferedBalance")) // for
+                                                                                         // datapass
+                                                                                         // gifting
+            {
+                value = Float.parseFloat(oj.get("TransferedBalance").toString());
+            }
             String BankName = oj.get("bankName").toString();
             try
             {

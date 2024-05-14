@@ -30,6 +30,7 @@ public class PurchaseContractProcessor extends RequestProcessorAbstract
 
     protected final static Log logger = LogFactoryUtil.getLog(PurchaseContractProcessor.class.getName());
 
+
     public PurchaseContractProcessor() throws Exception
     {
         super(null, false);
@@ -66,21 +67,18 @@ public class PurchaseContractProcessor extends RequestProcessorAbstract
                 }
             }
             Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("subscriberId"));
-            
             if (ctx.containsKey("remark") && ctx.getValue("remark") != null)
-                remark = ctx.getValue("remark").toString(); 
-              int tfFeeGLCode = (ctx.getValue("tfFeeGLCode-1-1") != null) ? GetterUtil.getInteger(ctx.getValue("tfFeeGLCode-1-1").toString()) : 0;
-              logger.info("ExecuteBilling ADHOCBILL method with 32 billingFunctionCode");
-              ctx.setValue("billingFunctionCode", "32");
-              ctx.setValue("GLCode", Integer.valueOf(tfFeeGLCode));
-              ctx.setValue("ChargeAmount", "0");
-              ctx.setValue("Remark", remark);
-              ctx.setValue("eventId", "CONTRACT_PURCHASE");
-              ctx.setValue("ADHOCBILL", "true");
-              ctx.setValue("contractIndex", ctx.getValue("contractIndex"));
-              response = BillingExecuteProcessor.executeBilling(BillingExecutionFactory.ADHOCBILL, ctx);
-            
-            
+                remark = ctx.getValue("remark").toString();
+            int tfFeeGLCode = (ctx.getValue("tfFeeGLCode-1-1") != null) ? GetterUtil.getInteger(ctx.getValue("tfFeeGLCode-1-1").toString()) : 0;
+            logger.info("ExecuteBilling ADHOCBILL method with 32 billingFunctionCode");
+            ctx.setValue("billingFunctionCode", "32");
+            ctx.setValue("GLCode", Integer.valueOf(tfFeeGLCode));
+            ctx.setValue("ChargeAmount", "0");
+            ctx.setValue("Remark", remark);
+            ctx.setValue("eventId", "CONTRACT_PURCHASE");
+            ctx.setValue("ADHOCBILL", "true");
+            ctx.setValue("contractIndex", ctx.getValue("contractIndex"));
+            response = BillingExecuteProcessor.executeBilling(BillingExecutionFactory.ADHOCBILL, ctx);
             if (subscriber.getContractIndex() == 0)
             {
                 subscriber.setContractIndex(GetterUtil.getLong(ctx.getStringValue("contractIndex")));
@@ -95,7 +93,7 @@ public class PurchaseContractProcessor extends RequestProcessorAbstract
         }
         catch (SystemException | NumberFormatException | PortalException | AlepoRollBackException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_ADD_CONTRACT);
         }
         return response;

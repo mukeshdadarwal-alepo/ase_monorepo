@@ -17,8 +17,8 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The class AllocateSingleServiceInventoryProcessor is used to update the single services of a
- * subscriber.
+ * The class AllocateSingleServiceInventoryProcessor is used to update the single services
+ * of a subscriber.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AllocateSingleServiceInventoryProcessor extends RequestProcessorAbstract

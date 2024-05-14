@@ -28,6 +28,7 @@ public class GenerateOTPProcessor extends RequestProcessorAbstract
 
     private static Log logger_ = LogFactoryUtil.getLog(GenerateOTPProcessor.class);
 
+
     /**
      * Instantiates a GenerateAndValidateOTP processor.
      * 

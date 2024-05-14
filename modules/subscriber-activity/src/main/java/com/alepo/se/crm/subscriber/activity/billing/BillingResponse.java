@@ -6,7 +6,6 @@ package com.alepo.se.crm.subscriber.activity.billing;
 import java.util.Map;
 
 
-
 /**
  * The class BillingResponse provides response about the subscriber's billing account.
  */
@@ -15,10 +14,8 @@ public class BillingResponse
 
     /** The status code. */
     private int statusCode;
-    
     /** The status message. */
     private String statusMessage;
-    
     /** The response. */
     private Map<String, String> response;
 

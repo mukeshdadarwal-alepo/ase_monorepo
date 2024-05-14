@@ -42,7 +42,6 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class ServiceBankFacade is used to perform operations associated with service banks
  * for a subscriber.
@@ -432,7 +431,7 @@ public final class ServiceBankFacade
         }
         catch (AlepoCustomException | AlepoRollBackException | PortalException e)
         {
-            logger.error("Error occurred in fetching credit line: "+e.getMessage());
+            logger.error("Error occurred in fetching credit line: " + e.getMessage());
         }
         return creditLineStatement;
     }

@@ -38,15 +38,15 @@ public class ExpireSubscriberRewardPoint extends RequestProcessorAbstract
         response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         try
         {
-            List<SubscriberRewardPoint> subscribersRewardPoints = SubscriberRewardPointLocalServiceUtil.getExpireRewardPoint(ContextHelperUtil
-                    .getContextDate());
+            List<SubscriberRewardPoint> subscribersRewardPoints = SubscriberRewardPointLocalServiceUtil
+                    .getExpireRewardPoint(ContextHelperUtil.getContextDate());
             for (SubscriberRewardPoint subscriberRewardPoint : subscribersRewardPoints)
             {
                 SubscriberRewardPointLocalServiceUtil.expireSubscriberRewardPoint(subscriberRewardPoint);
                 if (subscriberRewardPoint.getRewardPoint() != 0)
                 {
                     RewardPointsStatementLocalServiceUtil.createRewardPointHistory(subscriberRewardPoint.getRewardPoint(),
-                            subscriberRewardPoint.getSubscriberIndex(), "Expiring subscriber reward point", "Expired",null);
+                            subscriberRewardPoint.getSubscriberIndex(), "Expiring subscriber reward point", "Expired", null);
                 }
             }
         }

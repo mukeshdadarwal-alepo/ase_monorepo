@@ -3,7 +3,6 @@
  */
 package com.alepo.se.crm.subscriber.activity.processor.subscriber.tags;
 
-
 import com.alepo.se.crm.subscriber.activity.constants.SubscriberActivityErrorKeys;
 import com.alepo.se.crm.subscriber.model.SubscriberDetail;
 import com.alepo.se.crm.subscriber.service.SubscriberDetailLocalServiceUtil;
@@ -20,7 +19,6 @@ import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
 import org.apache.commons.lang.StringUtils;
-
 
 
 /**
@@ -60,19 +58,22 @@ public class UpdateSubscriberTagsProcessor extends RequestProcessorAbstract
             subscriberTags = subscriberDetail.getTags();
             if ("add".equalsIgnoreCase(ctx.getStringValue("tagaction")))
             {
-            	if(StringUtils.isBlank(subscriberTags)){
-            		subscriberTags += ctx.getStringValue("tags");
-            	} else {
-            		subscriberTags += "," + ctx.getStringValue("tags");
-            	}
+                if (StringUtils.isBlank(subscriberTags))
+                {
+                    subscriberTags += ctx.getStringValue("tags");
+                }
+                else
+                {
+                    subscriberTags += "," + ctx.getStringValue("tags");
+                }
             }
             else
             {
                 subscriberTags = ctx.getStringValue("tags");
             }
             subscriberTags = subscriberTags.replaceAll("[^,a-zA-Z0-9]", "");
-            //Validate if same tag is set multiple times
-        	validateTags(subscriberTags, response);
+            // Validate if same tag is set multiple times
+            validateTags(subscriberTags, response);
             subscriberDetail.setTags(subscriberTags);
             SubscriberDetailLocalServiceUtil.updateSubscriberDetail(subscriberDetail);
         }
@@ -83,14 +84,17 @@ public class UpdateSubscriberTagsProcessor extends RequestProcessorAbstract
         }
         return response;
     }
-    
-    private void validateTags(String tags, DelegateResponse response) {
-		logger_.info("Validating tags:" + tags);
-		Stream<String> stream = Stream.of(tags.split(","));
-		Set<String> items = new HashSet<>();
-		if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0) {
-			logger_.error("Same tag is set multiple times to the subscriber.");
-			response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
-		}
-	}
+
+
+    private void validateTags(String tags, DelegateResponse response)
+    {
+        logger_.info("Validating tags:" + tags);
+        Stream<String> stream = Stream.of(tags.split(","));
+        Set<String> items = new HashSet<>();
+        if (stream.filter(n -> !items.add(n)).collect(Collectors.toSet()).size() > 0)
+        {
+            logger_.error("Same tag is set multiple times to the subscriber.");
+            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_DUPLICATE_SUBSCRIBER_TAGS);
+        }
+    }
 }

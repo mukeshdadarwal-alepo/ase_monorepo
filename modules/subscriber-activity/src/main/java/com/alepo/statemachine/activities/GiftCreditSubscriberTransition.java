@@ -29,7 +29,6 @@ import java.util.Map.Entry;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class GiftCreditSubscriberTransition is used to perform the gift credit operation
  * for a subscriber.
@@ -136,7 +135,7 @@ public class GiftCreditSubscriberTransition implements TransitionAction<Subscrib
                 catch (AlepoRollBackException e)
                 {
                     logger_.debug("Fail to fatch bank Insatance :" + e.getErrorMessage());
-                    logger_.error("Error occurred: "+e.getMessage());
+                    logger_.error("Error occurred: " + e.getMessage());
                 }
             }
         }

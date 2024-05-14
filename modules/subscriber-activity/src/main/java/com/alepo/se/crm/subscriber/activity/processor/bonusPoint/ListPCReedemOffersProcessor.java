@@ -24,9 +24,11 @@ import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONObject;
 
+
 /**
- * The class ListPCReedemOffersProcessor lists redemption offers of product catalogue and converts the offer cost to equivalent reward points.
- *   
+ * The class ListPCReedemOffersProcessor lists redemption offers of product catalogue and
+ * converts the offer cost to equivalent reward points.
+ * 
  */
 public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
 {
@@ -74,7 +76,8 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
 
 
     /**
-     * Fetches the offer, validates and converts the price in point as per the reward policy.
+     * Fetches the offer, validates and converts the price in point as per the reward
+     * policy.
      * 
      * @param subscriber
      * @param operation
@@ -84,8 +87,8 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
      * @throws AlepoRollBackException
      * @throws JSONException
      */
-    public JSONArray validateAndConvertOfferPriceInPoint(Subscriber subscriber, String operation) throws AlepoCustomException, SystemException,
-            AlepoRollBackException, JSONException
+    public JSONArray validateAndConvertOfferPriceInPoint(Subscriber subscriber, String operation)
+            throws AlepoCustomException, SystemException, AlepoRollBackException, JSONException
     {
         ListOfferFacade facade = new ListOfferFacade(operation);
         JSONArray jsonArray = facade.listDataPassOffer(getConfigurationParamName());
@@ -107,7 +110,7 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
      * @param jsonArray
      * @return
      * @throws JSONException
-     * @throws SystemException 
+     * @throws SystemException
      */
     private List<Map<String, String>> createRowMap(JSONArray jsonArray, long planIndex, String tagsKeys) throws JSONException, SystemException
     {
@@ -154,9 +157,10 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
         logger_.debug(mapObj.size() + " Redeem offers found!");
         return mapObj;
     }
-    
-    private List<Map<String, String>> addOfferToParameterMap(List<Map<String, String>> mapObj, Map<String, String> parameterMap, JSONObject jsonObject)
-            throws JSONException
+
+
+    private List<Map<String, String>> addOfferToParameterMap(List<Map<String, String>> mapObj, Map<String, String> parameterMap,
+            JSONObject jsonObject) throws JSONException
     {
         parameterMap.put("offerId", jsonObject.getString("id"));
         parameterMap.put("name", jsonObject.getString("name"));
@@ -166,25 +170,26 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
         mapObj.add(parameterMap);
         return mapObj;
     }
-    
+
+
     private String getSubscriberPlansTokens(long planIndex)
     {
         String planTag = "";
         try
         {
             List<TagsAndTokens> tagsList = TagsAndTokensLocalServiceUtil.getTagsAndTokensListByPlan(planIndex);
-            
-            if(tagsList.size() > 0){
+            if (tagsList.size() > 0)
+            {
                 planTag = tagsList.toString();
             }
         }
         catch (NoSuchTagsAndTokensException e)
         {
-            logger_.warn("No such tags and tokens exist with given info: "+e.getMessage());
+            logger_.warn("No such tags and tokens exist with given info: " + e.getMessage());
         }
         catch (SystemException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return planTag;
     }
@@ -199,7 +204,4 @@ public class ListPCReedemOffersProcessor extends ListPCOfferProcessor
     {
         return new HashMap<String, String>();
     }
-
-
-    
 }

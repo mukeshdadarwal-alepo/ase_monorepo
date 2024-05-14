@@ -9,12 +9,14 @@ import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+
 @Deprecated
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAnonymousOTPProcessor extends RequestProcessorAbstract
 {
 
     private static Log logger_ = LogFactoryUtil.getLog(GenerateAnonymousOTPProcessor.class);
+
 
     /**
      * Instantiates a GenerateAndValidateOTP processor.
@@ -52,7 +54,6 @@ public class GenerateAnonymousOTPProcessor extends RequestProcessorAbstract
         try
         {
             String token = new GenerateOTPProcessor().generateOTP(ctx);
-            
             response.setValue("token", token);
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
             return response;

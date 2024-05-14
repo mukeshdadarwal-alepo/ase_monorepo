@@ -31,7 +31,8 @@ import org.apache.commons.lang.StringUtils;
 /**
  * @author KailasChougule
  *
- *         The class TerminateContractProcessor is used to terminate the subscriber contract.
+ *         The class TerminateContractProcessor is used to terminate the subscriber
+ *         contract.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class TerminateContractProcessor extends RequestProcessorAbstract
@@ -52,7 +53,9 @@ public class TerminateContractProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -82,9 +85,8 @@ public class TerminateContractProcessor extends RequestProcessorAbstract
                 }
                 if (ctx.containsKey("remark") && ctx.getValue("remark") != null)
                 {
-            		remark = ctx.getValue("remark").toString();
+                    remark = ctx.getValue("remark").toString();
                 }
-                
                 Subscriber subscriber_ = SubscriberLocalServiceUtil.getSubscriber(ctx.getValue("subscriberId").toString());
                 logger.info("ExecuteBilling ADHOCBILL method with 32 billingFunctionCode");
                 ctx.setValue("billingFunctionCode", "32");

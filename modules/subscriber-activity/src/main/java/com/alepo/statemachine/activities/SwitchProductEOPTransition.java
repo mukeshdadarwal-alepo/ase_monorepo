@@ -33,7 +33,7 @@ public class SwitchProductEOPTransition implements TransitionAction<Subscriber, 
     {
         SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
         SortedMap<String, Object> changedAttributes = new TreeMap<String, Object>();
-        String usersConfiguredNextPlanOnEOP=getPlanName(subscriber);
+        String usersConfiguredNextPlanOnEOP = getPlanName(subscriber);
         logger_.info("existing configured plan from switch in EOP " + usersConfiguredNextPlanOnEOP);
         if (!StringUtils.isBlank(usersConfiguredNextPlanOnEOP))
         {

@@ -20,9 +20,8 @@ import java.util.Date;
 import java.util.Map;
 
 
-
 /**
- * The class BatchBillingUtil handles all the transaction operations related to billing. 
+ * The class BatchBillingUtil handles all the transaction operations related to billing.
  */
 public class BatchBillingUtil
 {

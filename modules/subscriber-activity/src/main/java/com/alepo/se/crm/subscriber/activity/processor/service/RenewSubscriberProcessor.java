@@ -19,9 +19,9 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
- * The class RenewSubscriberProcessor extends a request processor class to renew the services associated with the subscriber. 
+ * The class RenewSubscriberProcessor extends a request processor class to renew the
+ * services associated with the subscriber.
  * 
  */
 @Component(service = RequestProcessorAbstract.class)

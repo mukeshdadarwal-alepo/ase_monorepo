@@ -19,7 +19,7 @@ import java.util.List;
 
 /**
  * The class PostCreditLineProcessor posts credit line for the given subscriber.
- *   
+ * 
  */
 @Component(service = RequestProcessorAbstract.class)
 public class PostCreditLineProcessor extends RequestProcessorAbstract

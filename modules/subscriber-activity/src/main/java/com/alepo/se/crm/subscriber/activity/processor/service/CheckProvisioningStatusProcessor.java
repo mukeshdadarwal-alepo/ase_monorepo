@@ -19,9 +19,9 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.List;
 
 
-
 /**
- * The class CheckProvisioningStatusProcessor allows to check the provisioning status for a subscriber.
+ * The class CheckProvisioningStatusProcessor allows to check the provisioning status for
+ * a subscriber.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
@@ -51,7 +51,9 @@ public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -59,10 +61,9 @@ public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
         DelegateResponse response = getNewResponseObject();
         Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
         try
-        {            
+        {
             if (getConfigurationParamName() != null)
             {
-                
                 checkProvStatusForCommand(getConfigurationParamName(), subscriber);
             }
             else
@@ -107,13 +108,13 @@ public class CheckProvisioningStatusProcessor extends RequestProcessorAbstract
     public void checkProvStatusForCommand(String provisioningCommand, Subscriber subscriber) throws SystemException, AlepoRollBackException
     {
         List<Object> provisioningParameters = CustomQueryLocalServiceUtil
-                .queryResultSet("SELECT PROVISIONINGTARGETINDEX  FROM provisioningtargets where ACTIVE=1", 50);        
+                .queryResultSet("SELECT PROVISIONINGTARGETINDEX  FROM provisioningtargets where ACTIVE=1", 50);
         String provisioningStatusQuery = SqlQueriesUtil.getInstance().getQuery("PROVISIONINGSTATUS.COMMAND");
         long subscriberIndex = subscriber.getSubscriberIndex();
         provisioningStatusQuery = provisioningStatusQuery.replace("@USERINDEX@", "" + subscriberIndex);
         provisioningStatusQuery = provisioningStatusQuery.replace("@PROVISIONINGCOMMAND@", provisioningCommand);
         logger_.info(provisioningStatusQuery);
-        List<Object> provisioningFailureLogs = CustomQueryLocalServiceUtil.queryResultSet(provisioningStatusQuery, provisioningParameters.size());        
+        List<Object> provisioningFailureLogs = CustomQueryLocalServiceUtil.queryResultSet(provisioningStatusQuery, provisioningParameters.size());
         for (Object object : provisioningFailureLogs)
         {
             Integer errorCode = (Integer) object;

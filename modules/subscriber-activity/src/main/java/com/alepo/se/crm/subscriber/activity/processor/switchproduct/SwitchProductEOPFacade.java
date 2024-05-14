@@ -31,6 +31,7 @@ public class SwitchProductEOPFacade
 
     private final Log logger_ = LogFactoryUtil.getLog(this.getClass());
 
+
     public static SwitchProductEOPFacade getInstance()
     {
         return new SwitchProductEOPFacade();

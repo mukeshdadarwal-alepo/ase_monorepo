@@ -10,9 +10,9 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
- * The class BankInstanceListPostProcessor extends a request processor class to list the bank instances.
+ * The class BankInstanceListPostProcessor extends a request processor class to list the
+ * bank instances.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class BankInstanceListPostProcessor extends RequestProcessorAbstract

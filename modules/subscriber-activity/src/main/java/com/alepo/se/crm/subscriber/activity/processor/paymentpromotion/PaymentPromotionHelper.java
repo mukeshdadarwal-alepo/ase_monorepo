@@ -119,7 +119,7 @@ public class PaymentPromotionHelper
             String type = String.valueOf(promotionType);
             if (type.equalsIgnoreCase("1"))
             {
-                typeBaseJSON = getCashbackBaseJSON(promotionDetail, amount);	
+                typeBaseJSON = getCashbackBaseJSON(promotionDetail, amount);
             }
             else if (type.equalsIgnoreCase("2"))
             {

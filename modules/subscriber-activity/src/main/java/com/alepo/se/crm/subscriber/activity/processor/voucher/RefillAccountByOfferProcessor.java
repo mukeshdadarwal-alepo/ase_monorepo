@@ -7,9 +7,9 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
- * The class RefillAccountByOfferProcessor is used to refill the subscriber's account by using offers.
+ * The class RefillAccountByOfferProcessor is used to refill the subscriber's account by
+ * using offers.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class RefillAccountByOfferProcessor extends RequestProcessorAbstract
