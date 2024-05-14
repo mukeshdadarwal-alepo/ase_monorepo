@@ -23,7 +23,6 @@ import org.apache.commons.lang.StringUtils;
 /**
  * The class CronBuilderAction is used to build and validate the cron expression.
  */
-
 public class CronBuilderPortlet extends GenericPortlet
 {
 

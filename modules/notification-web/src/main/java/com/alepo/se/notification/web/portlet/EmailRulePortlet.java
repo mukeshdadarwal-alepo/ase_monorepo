@@ -30,7 +30,6 @@ import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
 
-
 /**
  * The class EmailRuleAction is used to process the email rule as well as perform the
  * email rule operation.
@@ -347,39 +346,25 @@ public class EmailRulePortlet extends GenericCRUDPortlet
         JSONObject json = JSONFactoryUtil.createJSONObject();
         try
         {/*
-            String templateIndex = req.getParameter("templateIndex");
-            log.info("Template Index : " + templateIndex);
-            StringBuilder templateQuery = new StringBuilder();
-            String selectedFields = "*";
-            String tables = "";
-            String whereClauseFields = "";
-            //ExportTemplate expTemp;
-            //expTemp = ExportTemplateLocalServiceUtil.getExportTemplate(Long.parseLong(templateIndex));
-            templateQuery.append("Select ");
-            if (!StringUtils.isEmpty(expTemp.getSelectedFields()))
-            {
-                selectedFields = expTemp.getSelectedFields();
-                log.debug("Selected fileds : " + selectedFields);
-            }
-            templateQuery.append(selectedFields);
-            templateQuery.append(" from ");
-            if (!StringUtils.isEmpty(expTemp.getTplTables()))
-            {
-                tables = expTemp.getTplTables();
-                log.debug("Selected tables : " + tables);
-            }
-            templateQuery.append(tables);
-            if (!StringUtils.isEmpty(expTemp.getWhereClause()))
-            {
-                templateQuery.append(" where ");
-                whereClauseFields = expTemp.getWhereClause();
-                templateQuery.append(whereClauseFields);
-                log.debug("Where clause fields: " + whereClauseFields);
-            }
-            logger.debug("Query : " + templateIndex);
-            json.put("templateQuery", templateQuery.toString());
-            json.put(STATUS_CODE, NotificationErrorKeys.KEY_SUCCESS);
-            */
+          * String templateIndex = req.getParameter("templateIndex");
+          * log.info("Template Index : " + templateIndex); StringBuilder templateQuery =
+          * new StringBuilder(); String selectedFields = "*"; String tables = ""; String
+          * whereClauseFields = ""; //ExportTemplate expTemp; //expTemp =
+          * ExportTemplateLocalServiceUtil.getExportTemplate(Long.parseLong(templateIndex)
+          * ); templateQuery.append("Select "); if
+          * (!StringUtils.isEmpty(expTemp.getSelectedFields())) { selectedFields =
+          * expTemp.getSelectedFields(); log.debug("Selected fileds : " + selectedFields);
+          * } templateQuery.append(selectedFields); templateQuery.append(" from "); if
+          * (!StringUtils.isEmpty(expTemp.getTplTables())) { tables =
+          * expTemp.getTplTables(); log.debug("Selected tables : " + tables); }
+          * templateQuery.append(tables); if
+          * (!StringUtils.isEmpty(expTemp.getWhereClause())) {
+          * templateQuery.append(" where "); whereClauseFields = expTemp.getWhereClause();
+          * templateQuery.append(whereClauseFields); log.debug("Where clause fields: " +
+          * whereClauseFields); } logger.debug("Query : " + templateIndex);
+          * json.put("templateQuery", templateQuery.toString()); json.put(STATUS_CODE,
+          * NotificationErrorKeys.KEY_SUCCESS);
+          */
         }
         catch (RuntimeException e)
         {
