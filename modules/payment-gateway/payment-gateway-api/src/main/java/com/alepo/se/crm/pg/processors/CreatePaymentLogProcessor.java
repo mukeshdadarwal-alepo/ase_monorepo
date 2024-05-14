@@ -17,6 +17,7 @@ import java.util.Map.Entry;
 
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class CreatePaymentLogProcessor extends RequestProcessorAbstract
 {
@@ -37,7 +38,7 @@ public class CreatePaymentLogProcessor extends RequestProcessorAbstract
             Map<String, String> processedKeyParams = PaymentGatewayUtil.getInstance().decryptMap(ctx.getKeyparamMap());
             WebPaymentLogs paymentLog = PaymentGatewayUtil.getInstance().createPaymentLog(processedKeyParams);
             ctx.setValue("operationComment", paymentLog.getPostAmountMessage());
-            logger_.debug("Adding operation comment to log operations history:: "  + paymentLog.getPostAmountMessage());
+            logger_.debug("Adding operation comment to log operations history:: " + paymentLog.getPostAmountMessage());
             Map<String, Object> logData = UIHelper.getObjectPropertiesAsMap(paymentLog);
             for (Entry<String, Object> entry : logData.entrySet())
             {

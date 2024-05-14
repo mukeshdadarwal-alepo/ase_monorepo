@@ -1,23 +1,21 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pg.model;
 
 import java.io.Serializable;
 
 import java.util.ArrayList;
 import java.util.List;
+
 
 /**
  * This class is used by SOAP remote services.
@@ -27,116 +25,127 @@ import java.util.List;
  * @generated
  */
 @Deprecated
-public class WebPaymentRequestParamsSoap implements Serializable {
+public class WebPaymentRequestParamsSoap implements Serializable
+{
 
-	public static WebPaymentRequestParamsSoap toSoapModel(
-		WebPaymentRequestParams model) {
+    public static WebPaymentRequestParamsSoap toSoapModel(WebPaymentRequestParams model)
+    {
+        WebPaymentRequestParamsSoap soapModel = new WebPaymentRequestParamsSoap();
+        soapModel.setPaymentLogIndex(model.getPaymentLogIndex());
+        soapModel.setParameterIndex(model.getParameterIndex());
+        soapModel.setParameterName(model.getParameterName());
+        soapModel.setParameterValue(model.getParameterValue());
+        return soapModel;
+    }
 
-		WebPaymentRequestParamsSoap soapModel =
-			new WebPaymentRequestParamsSoap();
 
-		soapModel.setPaymentLogIndex(model.getPaymentLogIndex());
-		soapModel.setParameterIndex(model.getParameterIndex());
-		soapModel.setParameterName(model.getParameterName());
-		soapModel.setParameterValue(model.getParameterValue());
+    public static WebPaymentRequestParamsSoap[] toSoapModels(WebPaymentRequestParams[] models)
+    {
+        WebPaymentRequestParamsSoap[] soapModels = new WebPaymentRequestParamsSoap[models.length];
+        for (int i = 0; i < models.length; i++)
+        {
+            soapModels[i] = toSoapModel(models[i]);
+        }
+        return soapModels;
+    }
 
-		return soapModel;
-	}
 
-	public static WebPaymentRequestParamsSoap[] toSoapModels(
-		WebPaymentRequestParams[] models) {
+    public static WebPaymentRequestParamsSoap[][] toSoapModels(WebPaymentRequestParams[][] models)
+    {
+        WebPaymentRequestParamsSoap[][] soapModels = null;
+        if (models.length > 0)
+        {
+            soapModels = new WebPaymentRequestParamsSoap[models.length][models[0].length];
+        }
+        else
+        {
+            soapModels = new WebPaymentRequestParamsSoap[0][0];
+        }
+        for (int i = 0; i < models.length; i++)
+        {
+            soapModels[i] = toSoapModels(models[i]);
+        }
+        return soapModels;
+    }
 
-		WebPaymentRequestParamsSoap[] soapModels =
-			new WebPaymentRequestParamsSoap[models.length];
 
-		for (int i = 0; i < models.length; i++) {
-			soapModels[i] = toSoapModel(models[i]);
-		}
+    public static WebPaymentRequestParamsSoap[] toSoapModels(List<WebPaymentRequestParams> models)
+    {
+        List<WebPaymentRequestParamsSoap> soapModels = new ArrayList<WebPaymentRequestParamsSoap>(models.size());
+        for (WebPaymentRequestParams model : models)
+        {
+            soapModels.add(toSoapModel(model));
+        }
+        return soapModels.toArray(new WebPaymentRequestParamsSoap[soapModels.size()]);
+    }
 
-		return soapModels;
-	}
 
-	public static WebPaymentRequestParamsSoap[][] toSoapModels(
-		WebPaymentRequestParams[][] models) {
+    public WebPaymentRequestParamsSoap()
+    {
+    }
 
-		WebPaymentRequestParamsSoap[][] soapModels = null;
 
-		if (models.length > 0) {
-			soapModels =
-				new WebPaymentRequestParamsSoap
-					[models.length][models[0].length];
-		}
-		else {
-			soapModels = new WebPaymentRequestParamsSoap[0][0];
-		}
+    public long getPrimaryKey()
+    {
+        return _parameterIndex;
+    }
 
-		for (int i = 0; i < models.length; i++) {
-			soapModels[i] = toSoapModels(models[i]);
-		}
 
-		return soapModels;
-	}
+    public void setPrimaryKey(long pk)
+    {
+        setParameterIndex(pk);
+    }
 
-	public static WebPaymentRequestParamsSoap[] toSoapModels(
-		List<WebPaymentRequestParams> models) {
 
-		List<WebPaymentRequestParamsSoap> soapModels =
-			new ArrayList<WebPaymentRequestParamsSoap>(models.size());
+    public long getPaymentLogIndex()
+    {
+        return _paymentLogIndex;
+    }
 
-		for (WebPaymentRequestParams model : models) {
-			soapModels.add(toSoapModel(model));
-		}
 
-		return soapModels.toArray(
-			new WebPaymentRequestParamsSoap[soapModels.size()]);
-	}
+    public void setPaymentLogIndex(long paymentLogIndex)
+    {
+        _paymentLogIndex = paymentLogIndex;
+    }
 
-	public WebPaymentRequestParamsSoap() {
-	}
 
-	public long getPrimaryKey() {
-		return _parameterIndex;
-	}
+    public long getParameterIndex()
+    {
+        return _parameterIndex;
+    }
 
-	public void setPrimaryKey(long pk) {
-		setParameterIndex(pk);
-	}
 
-	public long getPaymentLogIndex() {
-		return _paymentLogIndex;
-	}
+    public void setParameterIndex(long parameterIndex)
+    {
+        _parameterIndex = parameterIndex;
+    }
 
-	public void setPaymentLogIndex(long paymentLogIndex) {
-		_paymentLogIndex = paymentLogIndex;
-	}
 
-	public long getParameterIndex() {
-		return _parameterIndex;
-	}
+    public String getParameterName()
+    {
+        return _parameterName;
+    }
 
-	public void setParameterIndex(long parameterIndex) {
-		_parameterIndex = parameterIndex;
-	}
 
-	public String getParameterName() {
-		return _parameterName;
-	}
+    public void setParameterName(String parameterName)
+    {
+        _parameterName = parameterName;
+    }
 
-	public void setParameterName(String parameterName) {
-		_parameterName = parameterName;
-	}
 
-	public String getParameterValue() {
-		return _parameterValue;
-	}
+    public String getParameterValue()
+    {
+        return _parameterValue;
+    }
 
-	public void setParameterValue(String parameterValue) {
-		_parameterValue = parameterValue;
-	}
 
-	private long _paymentLogIndex;
-	private long _parameterIndex;
-	private String _parameterName;
-	private String _parameterValue;
+    public void setParameterValue(String parameterValue)
+    {
+        _parameterValue = parameterValue;
+    }
 
+    private long _paymentLogIndex;
+    private long _parameterIndex;
+    private String _parameterName;
+    private String _parameterValue;
 }
