@@ -39,7 +39,7 @@ $(document).ready(function() {
 
 	function fnFormatDetails(row)
 	{
-	    var sOut = '<table id="tt-history-' + escape(row['historyDate']) + '" class="taglib-search-iterator width80">';
+	    var sOut = '<table id="tt-history-' + escape(row['historyDate']) + '" class="taglib-search-iterator width100">';
 	    	sOut +='<tbody>';
 	    	sOut +='<tr>';
 	    	sOut +='<td colspan="4">';

@@ -285,7 +285,7 @@
 			ticketHierarchyURL = ticketHierarchyURL.replace('ticketIndex', document.getElementById("masterTid").value);
 		else 
 			ticketHierarchyURL = ticketHierarchyURL.replace('ticketIndex', '<%=ticketObj.getTroubleTicketIndex()%>');
-	 	modalPopup('View Hierarchy', ticketHierarchyURL);	
+	 	modalPopup('View Hierarchy', ticketHierarchyURL, '400', '400');	
 	}
 
 	function showViewHierarchyForIndividualTicket(){
@@ -990,7 +990,7 @@
 					</div>
 					<div class="row float-right">
 						<label><a href="javascript:;;" onclick="$('#collapseTTAttachment').collapse('show');">(<liferay-ui:message key="VIEW_ATTACHMENTS"/>)</a>
-						<a href="javascript:;;" onclick="addAttachments();">(<liferay-ui:message key="ADD_ATTACHMENTS"/>)</a></label>
+						<a href="javascript:;;" onclick="addAttachments();oTableAttachments.draw(true);">(<liferay-ui:message key="ADD_ATTACHMENTS"/>)</a></label>
 					</div>
 			</div>
 			<div class="col-md-12">

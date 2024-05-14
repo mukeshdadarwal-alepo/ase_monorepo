@@ -50,6 +50,8 @@ jQuery(document).ready(function() {
 		%>
 });
 </script>
+
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
 	   table.affiliates.affiliateIndex,
@@ -67,3 +69,4 @@ jQuery(document).ready(function() {
 		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateIndex'] + "\',\'" + row['affiliateName'] +"\');\">" + row['affiliateName'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>
+</div>

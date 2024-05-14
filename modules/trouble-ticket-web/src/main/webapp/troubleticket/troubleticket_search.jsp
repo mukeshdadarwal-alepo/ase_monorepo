@@ -5,7 +5,6 @@
 	Map<String, String> severityMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTSeverity");
 	Map<String, String> statusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTStatus");
 	Map<String, String> ticketTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTType");
-
 %>
 
 <script type="text/javascript">
@@ -68,7 +67,7 @@ function showMoreSearchOptions(obj) {
 						   <%}%>
                         </select>
                      </div>
-                     <div class="col-md-4">
+                     <div class="col-md-4 pt-3">
                         <label><liferay-ui:message key="SEVERITY_CONFIGVALUE" /></label>
                         <br>
                         <select class="search form-control" name="table.SEVERITY.CONFIGVALUE" searchcondition="SEVERITY_CONFIGVALUE">
@@ -78,7 +77,7 @@ function showMoreSearchOptions(obj) {
 						   <%}%>
                         </select>
                      </div>
-                     <div class="col-md-4">
+                     <div class="col-md-4 pt-3">
                         <label><liferay-ui:message key="TROUBLETICKETS_CREATEDATE_FROM" /></label>
                         <br>
                         <div class="form-group search-date-group input-group">
@@ -88,7 +87,7 @@ function showMoreSearchOptions(obj) {
                            <input type="text" class="fromDate search sqlDate inp-bdr-rad" readonly="" name="table.TROUBLETICKETS.CREATEDATE" searchcondition="CREATEDATEFromCheck" size="11">
                         </div>
                      </div>
-                     <div class="col-md-4">
+                     <div class="col-md-4 pt-3">
                         <label><liferay-ui:message key="TROUBLETICKETS_CREATEDATE_TO" /></label>
                         <br>
                         <div class="form-group search-date-group input-group">
@@ -143,7 +142,7 @@ function showMoreSearchOptions(obj) {
 				 			<portlet:param name="openfrom" value= "searchFilter" />
 						</portlet:renderURL>
                         <button id="customer-assign-search" type="button" class="btn btn-outline-primary input-search-icon demo mt-4" onclick="modalPopup('<liferay-ui:message key="SELECT_RAISED_FOR"/>', '${raisedforUrl}','800','800','raisedPopup');">
-							<i class="fa-solid fa-magnifying-glass pt-2"></i>
+							<i class="fa-solid fa-magnifying-glass pt-3"></i>
 						</button>
                      </div>
                      <div class="col-md-4">
@@ -220,7 +219,7 @@ function showMoreSearchOptions(obj) {
 							<portlet:param name="openfrom" value= "searchFilter" />
 						</portlet:renderURL>
                         <button id="systemuser-assign-search" type="button" class="btn btn-outline-primary input-search-icon mt-4" onclick="modalPopup('<liferay-ui:message key="SELECT_ASSIGNTO"/>', '${systemUserUrl}','800','800','systemUserPopup');">
-							<i class="fa-solid fa-magnifying-glass pt-2"></i>
+							<i class="fa-solid fa-magnifying-glass pt-3"></i>
 						</button>
                      </div>
                      <div class="col-md-4">
@@ -233,7 +232,7 @@ function showMoreSearchOptions(obj) {
 							<portlet:param name="openfrom" value= "searchFilter" />
 						</portlet:renderURL>
                         <button id="affiliate-assign-search" type="button" class="btn btn-outline-primary input-search-icon demo mt-4" onclick="modalPopup('<liferay-ui:message key="SELECT_ASSIGNTO"/>', '${affiliateUrl}','800','800','affiliatePopup');">
-							<i class="fa-solid fa-magnifying-glass pt-2"></i>
+							<i class="fa-solid fa-magnifying-glass pt-3"></i>
 						</button> 
                      </div>
                      <div class="col-md-4">
