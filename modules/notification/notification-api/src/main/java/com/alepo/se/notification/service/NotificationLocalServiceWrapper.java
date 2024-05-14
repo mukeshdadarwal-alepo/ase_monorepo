@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.notification.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link NotificationLocalService}.
@@ -23,38 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see NotificationLocalService
  * @generated
  */
-public class NotificationLocalServiceWrapper
-	implements NotificationLocalService,
-			   ServiceWrapper<NotificationLocalService> {
+public class NotificationLocalServiceWrapper implements NotificationLocalService, ServiceWrapper<NotificationLocalService>
+{
 
-	public NotificationLocalServiceWrapper(
-		NotificationLocalService notificationLocalService) {
+    public NotificationLocalServiceWrapper(NotificationLocalService notificationLocalService)
+    {
+        _notificationLocalService = notificationLocalService;
+    }
 
-		_notificationLocalService = notificationLocalService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _notificationLocalService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _notificationLocalService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public NotificationLocalService getWrappedService() {
-		return _notificationLocalService;
-	}
 
-	@Override
-	public void setWrappedService(
-		NotificationLocalService notificationLocalService) {
+    @Override
+    public NotificationLocalService getWrappedService()
+    {
+        return _notificationLocalService;
+    }
 
-		_notificationLocalService = notificationLocalService;
-	}
 
-	private NotificationLocalService _notificationLocalService;
+    @Override
+    public void setWrappedService(NotificationLocalService notificationLocalService)
+    {
+        _notificationLocalService = notificationLocalService;
+    }
 
+    private NotificationLocalService _notificationLocalService;
 }

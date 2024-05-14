@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.notification.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link EventVariablesService}.
@@ -23,35 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see EventVariablesService
  * @generated
  */
-public class EventVariablesServiceWrapper
-	implements EventVariablesService, ServiceWrapper<EventVariablesService> {
+public class EventVariablesServiceWrapper implements EventVariablesService, ServiceWrapper<EventVariablesService>
+{
 
-	public EventVariablesServiceWrapper(
-		EventVariablesService eventVariablesService) {
+    public EventVariablesServiceWrapper(EventVariablesService eventVariablesService)
+    {
+        _eventVariablesService = eventVariablesService;
+    }
 
-		_eventVariablesService = eventVariablesService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _eventVariablesService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _eventVariablesService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public EventVariablesService getWrappedService() {
-		return _eventVariablesService;
-	}
 
-	@Override
-	public void setWrappedService(EventVariablesService eventVariablesService) {
-		_eventVariablesService = eventVariablesService;
-	}
+    @Override
+    public EventVariablesService getWrappedService()
+    {
+        return _eventVariablesService;
+    }
 
-	private EventVariablesService _eventVariablesService;
 
+    @Override
+    public void setWrappedService(EventVariablesService eventVariablesService)
+    {
+        _eventVariablesService = eventVariablesService;
+    }
+
+    private EventVariablesService _eventVariablesService;
 }
