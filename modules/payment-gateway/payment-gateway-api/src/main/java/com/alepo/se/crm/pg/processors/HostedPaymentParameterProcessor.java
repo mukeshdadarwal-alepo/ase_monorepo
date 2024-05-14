@@ -35,6 +35,7 @@ import java.util.TreeMap;
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class HostedPaymentParameterProcessor extends RequestProcessorAbstract
 {

@@ -2,6 +2,7 @@
  * Alepo Copyright
  */
 package com.alepo.se.crm.pg.util;
+
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
@@ -13,15 +14,19 @@ import javax.crypto.SecretKey;
 import javax.crypto.spec.SecretKeySpec;
 
 import org.apache.commons.codec.binary.Hex;
+
+
 public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
 {
+
     // private static Log _log = LogFactoryUtil.getLog(DES_Algo.class);
     private static final String UNICODE_FORMAT = "UTF-8";
-    private byte[] keyPart1 =
-    {0x61, 0x6c, 0x65, 0x70, 0x6f, 0x31, 0x32, 0x33};
+    private byte[] keyPart1 = {0x61, 0x6c, 0x65, 0x70, 0x6f, 0x31, 0x32, 0x33};
     private Cipher cipher;
     private SecretKey key;
     private static Log logger_ = LogFactoryUtil.getLog(PaymentGatewayDESDecrypter.class);
+
+
     public PaymentGatewayDESDecrypter(String encryptionKeyStr)
     {
         try
@@ -41,6 +46,8 @@ public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
             logger_.error(exception);
         }
     }
+
+
     public String encrypt(String plainText)
     {
         if (plainText == null || plainText.trim().length() == 0)
@@ -61,6 +68,8 @@ public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
             return plainText;
         }
     }
+
+
     public String decrypt(String encryptedString)
     {
         if (encryptedString == null || encryptedString.trim().length() == 0)
@@ -78,15 +87,16 @@ public class PaymentGatewayDESDecrypter implements PaymentGatewayEncoder
             return encryptedString;
         }
     }
+
+
     private byte[] getPasswordEncryptionKey(String userDefinedKey)
     {
         try
         {
             // _log.info("DESede.getPasswordEncryptionKey()=>"+userDefinedKey.length());
             // _log.info("keyPart1 =>"+new String(keyPart1));
-            byte[] key =
-            {0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
-                    0x20};
+            byte[] key = {0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20, 0x20,
+                    0x20, 0x20, 0x20, 0x20};
             byte[] keyPart2;
             if (userDefinedKey.length() > 16)
             {

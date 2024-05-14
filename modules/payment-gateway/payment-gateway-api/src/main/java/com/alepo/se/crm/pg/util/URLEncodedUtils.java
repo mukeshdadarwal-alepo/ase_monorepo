@@ -25,6 +25,7 @@
 // (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 // SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 package com.alepo.se.crm.pg.util;
+
 import java.net.URI;
 import java.nio.ByteBuffer;
 import java.nio.CharBuffer;
@@ -36,20 +37,23 @@ import java.util.Scanner;
 
 import org.apache.commons.httpclient.NameValuePair;
 
+
 public class URLEncodedUtils
 {
+
     private static final char QP_SEP_A = '&';
     private static final char QP_SEP_S = ';';
     private static final String NAME_VALUE_SEPARATOR = "=";
     /**
      * Query parameter separators.
      */
-    private static final char[] QP_SEPS = new char[]
-        {QP_SEP_A, QP_SEP_S};
+    private static final char[] QP_SEPS = new char[]{QP_SEP_A, QP_SEP_S};
     /**
      * Query parameter separator pattern.
      */
     private static final String QP_SEP_PATTERN = "[" + new String(QP_SEPS) + "]";
+
+
     /**
      * Returns a list of {@link NameValuePair NameValuePairs} as built from the URI's
      * query portion. For example, a URI of http://example.org/path/to/file?a=1&b=2&c=3
@@ -61,10 +65,8 @@ public class URLEncodedUtils
      * 
      * This API is currently used for testing.
      * 
-     * @param uri
-     *            URI to parse.
-     * @param charset
-     *            Charset name to use while parsing the query.
+     * @param uri URI to parse.
+     * @param charset Charset name to use while parsing the query.
      * @returns the list of {@link NameValuePair} as built from the URI's query portion.
      */
     public static List<NameValuePair> parse(final URI uri, final String charset)
@@ -79,24 +81,21 @@ public class URLEncodedUtils
         }
         return Collections.emptyList();
     }
+
+
     /**
      * Adds all parameters within the scanner to the list of <code>parameters</code> as
      * encoded by <code>encoding</code>. For example, a scanner containing the string
      * <code>a=1&b=2&c=3</code> would add the {@link NameValuePair NameValuePairs} a=1,
      * b=2, and c=3 to the list of parameters.
      * 
-     * @param parameters
-     *            List to add parameters.
-     * @param scanner
-     *            Input that contains the parameters to parse.
-     * @param parameterSepartorPattern
-     *            The pattern string for parameter separators via convention.
-     *            {@code "[&;]"}
-     * @param charset
-     *            Charset name to use while parsing the query.
+     * @param parameters List to add parameters.
+     * @param scanner Input that contains the parameters to parse.
+     * @param parameterSepartorPattern The pattern string for parameter separators via
+     *            convention. {@code "[&;]"}
+     * @param charset Charset name to use while parsing the query.
      */
-    public static void parse(final List<NameValuePair> parameters, final Scanner scanner,
-            final String parameterSepartorPattern, final String charset)
+    public static void parse(final List<NameValuePair> parameters, final Scanner scanner, final String parameterSepartorPattern, final String charset)
     {
         scanner.useDelimiter(parameterSepartorPattern);
         while (scanner.hasNext())
@@ -117,13 +116,13 @@ public class URLEncodedUtils
             parameters.add(new NameValuePair(name, value));
         }
     }
+
+
     /**
      * Decode/unescape the www-url-form-encoded content.
      * 
-     * @param content
-     *            The content to decode, will decode '+' as space.
-     * @param charset
-     *            The charset to use.
+     * @param content The content to decode, will decode '+' as space.
+     * @param charset The charset to use.
      * @returns the encoded string.
      */
     private static String decodeFormFields(final String content, final String charset)
@@ -134,16 +133,15 @@ public class URLEncodedUtils
         }
         return urlDecode(content, charset != null ? Charset.forName(charset) : Charset.forName("UTF-8"), true);
     }
+
+
     /**
      * Decode/unescape the portion of a URL to use with the query part.
      * {@code plusAsBlank} is true.
      * 
-     * @param content
-     *            The portion to decode.
-     * @param charset
-     *            The charset to use.
-     * @param plusAsBlank
-     *            if {@code true}, then convert '+' to space (e.g. for
+     * @param content The portion to decode.
+     * @param charset The charset to use.
+     * @param plusAsBlank if {@code true}, then convert '+' to space (e.g. for
      *            www-url-form-encoded content), or else leave as it is.
      * @returns the encoded string.
      */
