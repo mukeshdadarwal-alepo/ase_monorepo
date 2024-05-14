@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.persistence.impl;
 
 import com.alepo.se.crm.rc.exception.NoSuchHolidayPolicyException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the holiday policy service.
  *
@@ -69,679 +67,683 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {HolidayPolicyPersistence.class, BasePersistence.class})
-public class HolidayPolicyPersistenceImpl
-	extends BasePersistenceImpl<HolidayPolicy>
-	implements HolidayPolicyPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>HolidayPolicyUtil</code> to access the holiday policy persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		HolidayPolicyImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public HolidayPolicyPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("holidayPolicyIndex", "HolidayPolicyIndex");
-		dbColumnNames.put("holidayPolicyName", "HolidayPolicyName");
-		dbColumnNames.put("description", "Description");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(HolidayPolicy.class);
-
-		setModelImplClass(HolidayPolicyImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(HolidayPolicyTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the holiday policy in the entity cache if it is enabled.
-	 *
-	 * @param holidayPolicy the holiday policy
-	 */
-	@Override
-	public void cacheResult(HolidayPolicy holidayPolicy) {
-		dummyEntityCache.putResult(
-			HolidayPolicyImpl.class, holidayPolicy.getPrimaryKey(),
-			holidayPolicy);
-	}
-
-	/**
-	 * Caches the holiday policies in the entity cache if it is enabled.
-	 *
-	 * @param holidayPolicies the holiday policies
-	 */
-	@Override
-	public void cacheResult(List<HolidayPolicy> holidayPolicies) {
-		for (HolidayPolicy holidayPolicy : holidayPolicies) {
-			if (dummyEntityCache.getResult(
-					HolidayPolicyImpl.class, holidayPolicy.getPrimaryKey()) ==
-						null) {
-
-				cacheResult(holidayPolicy);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all holiday policies.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(HolidayPolicyImpl.class);
-
-		dummyFinderCache.clearCache(HolidayPolicyImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the holiday policy.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(HolidayPolicy holidayPolicy) {
-		dummyEntityCache.removeResult(HolidayPolicyImpl.class, holidayPolicy);
-	}
-
-	@Override
-	public void clearCache(List<HolidayPolicy> holidayPolicies) {
-		for (HolidayPolicy holidayPolicy : holidayPolicies) {
-			dummyEntityCache.removeResult(
-				HolidayPolicyImpl.class, holidayPolicy);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(HolidayPolicyImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(HolidayPolicyImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new holiday policy with the primary key. Does not add the holiday policy to the database.
-	 *
-	 * @param holidayPolicyIndex the primary key for the new holiday policy
-	 * @return the new holiday policy
-	 */
-	@Override
-	public HolidayPolicy create(long holidayPolicyIndex) {
-		HolidayPolicy holidayPolicy = new HolidayPolicyImpl();
-
-		holidayPolicy.setNew(true);
-		holidayPolicy.setPrimaryKey(holidayPolicyIndex);
-
-		return holidayPolicy;
-	}
-
-	/**
-	 * Removes the holiday policy with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param holidayPolicyIndex the primary key of the holiday policy
-	 * @return the holiday policy that was removed
-	 * @throws NoSuchHolidayPolicyException if a holiday policy with the primary key could not be found
-	 */
-	@Override
-	public HolidayPolicy remove(long holidayPolicyIndex)
-		throws NoSuchHolidayPolicyException {
-
-		return remove((Serializable)holidayPolicyIndex);
-	}
-
-	/**
-	 * Removes the holiday policy with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the holiday policy
-	 * @return the holiday policy that was removed
-	 * @throws NoSuchHolidayPolicyException if a holiday policy with the primary key could not be found
-	 */
-	@Override
-	public HolidayPolicy remove(Serializable primaryKey)
-		throws NoSuchHolidayPolicyException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			HolidayPolicy holidayPolicy = (HolidayPolicy)session.get(
-				HolidayPolicyImpl.class, primaryKey);
-
-			if (holidayPolicy == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchHolidayPolicyException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(holidayPolicy);
-		}
-		catch (NoSuchHolidayPolicyException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected HolidayPolicy removeImpl(HolidayPolicy holidayPolicy) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(holidayPolicy)) {
-				holidayPolicy = (HolidayPolicy)session.get(
-					HolidayPolicyImpl.class, holidayPolicy.getPrimaryKeyObj());
-			}
-
-			if (holidayPolicy != null) {
-				session.delete(holidayPolicy);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (holidayPolicy != null) {
-			clearCache(holidayPolicy);
-		}
-
-		return holidayPolicy;
-	}
-
-	@Override
-	public HolidayPolicy updateImpl(HolidayPolicy holidayPolicy) {
-		boolean isNew = holidayPolicy.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(holidayPolicy);
-			}
-			else {
-				holidayPolicy = (HolidayPolicy)session.merge(holidayPolicy);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			HolidayPolicyImpl.class, holidayPolicy, false, true);
-
-		if (isNew) {
-			holidayPolicy.setNew(false);
-		}
-
-		holidayPolicy.resetOriginalValues();
-
-		return holidayPolicy;
-	}
-
-	/**
-	 * Returns the holiday policy with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the holiday policy
-	 * @return the holiday policy
-	 * @throws NoSuchHolidayPolicyException if a holiday policy with the primary key could not be found
-	 */
-	@Override
-	public HolidayPolicy findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchHolidayPolicyException {
-
-		HolidayPolicy holidayPolicy = fetchByPrimaryKey(primaryKey);
-
-		if (holidayPolicy == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchHolidayPolicyException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return holidayPolicy;
-	}
-
-	/**
-	 * Returns the holiday policy with the primary key or throws a <code>NoSuchHolidayPolicyException</code> if it could not be found.
-	 *
-	 * @param holidayPolicyIndex the primary key of the holiday policy
-	 * @return the holiday policy
-	 * @throws NoSuchHolidayPolicyException if a holiday policy with the primary key could not be found
-	 */
-	@Override
-	public HolidayPolicy findByPrimaryKey(long holidayPolicyIndex)
-		throws NoSuchHolidayPolicyException {
-
-		return findByPrimaryKey((Serializable)holidayPolicyIndex);
-	}
-
-	/**
-	 * Returns the holiday policy with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param holidayPolicyIndex the primary key of the holiday policy
-	 * @return the holiday policy, or <code>null</code> if a holiday policy with the primary key could not be found
-	 */
-	@Override
-	public HolidayPolicy fetchByPrimaryKey(long holidayPolicyIndex) {
-		return fetchByPrimaryKey((Serializable)holidayPolicyIndex);
-	}
-
-	/**
-	 * Returns all the holiday policies.
-	 *
-	 * @return the holiday policies
-	 */
-	@Override
-	public List<HolidayPolicy> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the holiday policies.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>HolidayPolicyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of holiday policies
-	 * @param end the upper bound of the range of holiday policies (not inclusive)
-	 * @return the range of holiday policies
-	 */
-	@Override
-	public List<HolidayPolicy> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the holiday policies.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>HolidayPolicyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of holiday policies
-	 * @param end the upper bound of the range of holiday policies (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of holiday policies
-	 */
-	@Override
-	public List<HolidayPolicy> findAll(
-		int start, int end,
-		OrderByComparator<HolidayPolicy> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the holiday policies.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>HolidayPolicyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of holiday policies
-	 * @param end the upper bound of the range of holiday policies (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of holiday policies
-	 */
-	@Override
-	public List<HolidayPolicy> findAll(
-		int start, int end, OrderByComparator<HolidayPolicy> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<HolidayPolicy> list = null;
-
-		if (useFinderCache) {
-			list = (List<HolidayPolicy>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_HOLIDAYPOLICY);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_HOLIDAYPOLICY;
-
-				sql = sql.concat(HolidayPolicyModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<HolidayPolicy>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the holiday policies from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (HolidayPolicy holidayPolicy : findAll()) {
-			remove(holidayPolicy);
-		}
-	}
-
-	/**
-	 * Returns the number of holiday policies.
-	 *
-	 * @return the number of holiday policies
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_HOLIDAYPOLICY);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "HolidayPolicyIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_HOLIDAYPOLICY;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return HolidayPolicyModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the holiday policy persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new HolidayPolicyModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(HolidayPolicyImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = ratingchargingPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_HOLIDAYPOLICY =
-		"SELECT holidayPolicy FROM HolidayPolicy holidayPolicy";
-
-	private static final String _SQL_COUNT_HOLIDAYPOLICY =
-		"SELECT COUNT(holidayPolicy) FROM HolidayPolicy holidayPolicy";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "holidayPolicy.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No HolidayPolicy exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		HolidayPolicyPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"holidayPolicyIndex", "holidayPolicyName", "description"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class HolidayPolicyModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			HolidayPolicyModelImpl holidayPolicyModelImpl =
-				(HolidayPolicyModelImpl)baseModel;
-
-			long columnBitmask = holidayPolicyModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(holidayPolicyModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						holidayPolicyModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(holidayPolicyModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return HolidayPolicyImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return HolidayPolicyTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			HolidayPolicyModelImpl holidayPolicyModelImpl, String[] columnNames,
-			boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						holidayPolicyModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = holidayPolicyModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class HolidayPolicyPersistenceImpl extends BasePersistenceImpl<HolidayPolicy> implements HolidayPolicyPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>HolidayPolicyUtil</code> to access the holiday policy persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = HolidayPolicyImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public HolidayPolicyPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("holidayPolicyIndex", "HolidayPolicyIndex");
+        dbColumnNames.put("holidayPolicyName", "HolidayPolicyName");
+        dbColumnNames.put("description", "Description");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(HolidayPolicy.class);
+        setModelImplClass(HolidayPolicyImpl.class);
+        setModelPKClass(long.class);
+        setTable(HolidayPolicyTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the holiday policy in the entity cache if it is enabled.
+     *
+     * @param holidayPolicy the holiday policy
+     */
+    @Override
+    public void cacheResult(HolidayPolicy holidayPolicy)
+    {
+        dummyEntityCache.putResult(HolidayPolicyImpl.class, holidayPolicy.getPrimaryKey(), holidayPolicy);
+    }
+
+
+    /**
+     * Caches the holiday policies in the entity cache if it is enabled.
+     *
+     * @param holidayPolicies the holiday policies
+     */
+    @Override
+    public void cacheResult(List<HolidayPolicy> holidayPolicies)
+    {
+        for (HolidayPolicy holidayPolicy : holidayPolicies)
+        {
+            if (dummyEntityCache.getResult(HolidayPolicyImpl.class, holidayPolicy.getPrimaryKey()) == null)
+            {
+                cacheResult(holidayPolicy);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all holiday policies.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(HolidayPolicyImpl.class);
+        dummyFinderCache.clearCache(HolidayPolicyImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the holiday policy.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(HolidayPolicy holidayPolicy)
+    {
+        dummyEntityCache.removeResult(HolidayPolicyImpl.class, holidayPolicy);
+    }
+
+
+    @Override
+    public void clearCache(List<HolidayPolicy> holidayPolicies)
+    {
+        for (HolidayPolicy holidayPolicy : holidayPolicies)
+        {
+            dummyEntityCache.removeResult(HolidayPolicyImpl.class, holidayPolicy);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(HolidayPolicyImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(HolidayPolicyImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new holiday policy with the primary key. Does not add the holiday policy
+     * to the database.
+     *
+     * @param holidayPolicyIndex the primary key for the new holiday policy
+     * @return the new holiday policy
+     */
+    @Override
+    public HolidayPolicy create(long holidayPolicyIndex)
+    {
+        HolidayPolicy holidayPolicy = new HolidayPolicyImpl();
+        holidayPolicy.setNew(true);
+        holidayPolicy.setPrimaryKey(holidayPolicyIndex);
+        return holidayPolicy;
+    }
+
+
+    /**
+     * Removes the holiday policy with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param holidayPolicyIndex the primary key of the holiday policy
+     * @return the holiday policy that was removed
+     * @throws NoSuchHolidayPolicyException if a holiday policy with the primary key could
+     *             not be found
+     */
+    @Override
+    public HolidayPolicy remove(long holidayPolicyIndex) throws NoSuchHolidayPolicyException
+    {
+        return remove((Serializable) holidayPolicyIndex);
+    }
+
+
+    /**
+     * Removes the holiday policy with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the holiday policy
+     * @return the holiday policy that was removed
+     * @throws NoSuchHolidayPolicyException if a holiday policy with the primary key could
+     *             not be found
+     */
+    @Override
+    public HolidayPolicy remove(Serializable primaryKey) throws NoSuchHolidayPolicyException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            HolidayPolicy holidayPolicy = (HolidayPolicy) session.get(HolidayPolicyImpl.class, primaryKey);
+            if (holidayPolicy == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchHolidayPolicyException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(holidayPolicy);
+        }
+        catch (NoSuchHolidayPolicyException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected HolidayPolicy removeImpl(HolidayPolicy holidayPolicy)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(holidayPolicy))
+            {
+                holidayPolicy = (HolidayPolicy) session.get(HolidayPolicyImpl.class, holidayPolicy.getPrimaryKeyObj());
+            }
+            if (holidayPolicy != null)
+            {
+                session.delete(holidayPolicy);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (holidayPolicy != null)
+        {
+            clearCache(holidayPolicy);
+        }
+        return holidayPolicy;
+    }
+
+
+    @Override
+    public HolidayPolicy updateImpl(HolidayPolicy holidayPolicy)
+    {
+        boolean isNew = holidayPolicy.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(holidayPolicy);
+            }
+            else
+            {
+                holidayPolicy = (HolidayPolicy) session.merge(holidayPolicy);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(HolidayPolicyImpl.class, holidayPolicy, false, true);
+        if (isNew)
+        {
+            holidayPolicy.setNew(false);
+        }
+        holidayPolicy.resetOriginalValues();
+        return holidayPolicy;
+    }
+
+
+    /**
+     * Returns the holiday policy with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the holiday policy
+     * @return the holiday policy
+     * @throws NoSuchHolidayPolicyException if a holiday policy with the primary key could
+     *             not be found
+     */
+    @Override
+    public HolidayPolicy findByPrimaryKey(Serializable primaryKey) throws NoSuchHolidayPolicyException
+    {
+        HolidayPolicy holidayPolicy = fetchByPrimaryKey(primaryKey);
+        if (holidayPolicy == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchHolidayPolicyException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return holidayPolicy;
+    }
+
+
+    /**
+     * Returns the holiday policy with the primary key or throws a
+     * <code>NoSuchHolidayPolicyException</code> if it could not be found.
+     *
+     * @param holidayPolicyIndex the primary key of the holiday policy
+     * @return the holiday policy
+     * @throws NoSuchHolidayPolicyException if a holiday policy with the primary key could
+     *             not be found
+     */
+    @Override
+    public HolidayPolicy findByPrimaryKey(long holidayPolicyIndex) throws NoSuchHolidayPolicyException
+    {
+        return findByPrimaryKey((Serializable) holidayPolicyIndex);
+    }
+
+
+    /**
+     * Returns the holiday policy with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param holidayPolicyIndex the primary key of the holiday policy
+     * @return the holiday policy, or <code>null</code> if a holiday policy with the
+     *         primary key could not be found
+     */
+    @Override
+    public HolidayPolicy fetchByPrimaryKey(long holidayPolicyIndex)
+    {
+        return fetchByPrimaryKey((Serializable) holidayPolicyIndex);
+    }
+
+
+    /**
+     * Returns all the holiday policies.
+     *
+     * @return the holiday policies
+     */
+    @Override
+    public List<HolidayPolicy> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the holiday policies.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>HolidayPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of holiday policies
+     * @param end the upper bound of the range of holiday policies (not inclusive)
+     * @return the range of holiday policies
+     */
+    @Override
+    public List<HolidayPolicy> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the holiday policies.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>HolidayPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of holiday policies
+     * @param end the upper bound of the range of holiday policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of holiday policies
+     */
+    @Override
+    public List<HolidayPolicy> findAll(int start, int end, OrderByComparator<HolidayPolicy> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the holiday policies.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>HolidayPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of holiday policies
+     * @param end the upper bound of the range of holiday policies (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of holiday policies
+     */
+    @Override
+    public List<HolidayPolicy> findAll(int start, int end, OrderByComparator<HolidayPolicy> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<HolidayPolicy> list = null;
+        if (useFinderCache)
+        {
+            list = (List<HolidayPolicy>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_HOLIDAYPOLICY);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_HOLIDAYPOLICY;
+                sql = sql.concat(HolidayPolicyModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<HolidayPolicy>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the holiday policies from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (HolidayPolicy holidayPolicy : findAll())
+        {
+            remove(holidayPolicy);
+        }
+    }
+
+
+    /**
+     * Returns the number of holiday policies.
+     *
+     * @return the number of holiday policies
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_HOLIDAYPOLICY);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "HolidayPolicyIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_HOLIDAYPOLICY;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return HolidayPolicyModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the holiday policy persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new HolidayPolicyModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(HolidayPolicyImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = ratingchargingPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_HOLIDAYPOLICY = "SELECT holidayPolicy FROM HolidayPolicy holidayPolicy";
+    private static final String _SQL_COUNT_HOLIDAYPOLICY = "SELECT COUNT(holidayPolicy) FROM HolidayPolicy holidayPolicy";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "holidayPolicy.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No HolidayPolicy exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(HolidayPolicyPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"holidayPolicyIndex", "holidayPolicyName", "description"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class HolidayPolicyModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            HolidayPolicyModelImpl holidayPolicyModelImpl = (HolidayPolicyModelImpl) baseModel;
+            long columnBitmask = holidayPolicyModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(holidayPolicyModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= holidayPolicyModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(holidayPolicyModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return HolidayPolicyImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return HolidayPolicyTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(HolidayPolicyModelImpl holidayPolicyModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = holidayPolicyModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = holidayPolicyModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

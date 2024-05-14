@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -19,6 +16,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -29,390 +27,437 @@ import java.util.Map;
  * @see BankTypes
  * @generated
  */
-public class BankTypesWrapper
-	extends BaseModelWrapper<BankTypes>
-	implements BankTypes, ModelWrapper<BankTypes> {
+public class BankTypesWrapper extends BaseModelWrapper<BankTypes> implements BankTypes, ModelWrapper<BankTypes>
+{
 
-	public BankTypesWrapper(BankTypes bankTypes) {
-		super(bankTypes);
-	}
+    public BankTypesWrapper(BankTypes bankTypes)
+    {
+        super(bankTypes);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("bankTypeIndex", getBankTypeIndex());
-		attributes.put("bankName", getBankName());
-		attributes.put("bankDescription", getBankDescription());
-		attributes.put("bankCategory", getBankCategory());
-		attributes.put("serviceUnitType", getServiceUnitType());
-		attributes.put("isActive", getIsActive());
-		attributes.put("isSharedBank", isIsSharedBank());
-		attributes.put("creditLimitTokenLabel", getCreditLimitTokenLabel());
-		attributes.put("usageMonitorKey", getUsageMonitorKey());
-		attributes.put("glCodeForOverageUsage", getGlCodeForOverageUsage());
-		attributes.put("isExternalBank", getIsExternalBank());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("bankTypeIndex", getBankTypeIndex());
+        attributes.put("bankName", getBankName());
+        attributes.put("bankDescription", getBankDescription());
+        attributes.put("bankCategory", getBankCategory());
+        attributes.put("serviceUnitType", getServiceUnitType());
+        attributes.put("isActive", getIsActive());
+        attributes.put("isSharedBank", isIsSharedBank());
+        attributes.put("creditLimitTokenLabel", getCreditLimitTokenLabel());
+        attributes.put("usageMonitorKey", getUsageMonitorKey());
+        attributes.put("glCodeForOverageUsage", getGlCodeForOverageUsage());
+        attributes.put("isExternalBank", getIsExternalBank());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long bankTypeIndex = (Long)attributes.get("bankTypeIndex");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long bankTypeIndex = (Long) attributes.get("bankTypeIndex");
+        if (bankTypeIndex != null)
+        {
+            setBankTypeIndex(bankTypeIndex);
+        }
+        String bankName = (String) attributes.get("bankName");
+        if (bankName != null)
+        {
+            setBankName(bankName);
+        }
+        String bankDescription = (String) attributes.get("bankDescription");
+        if (bankDescription != null)
+        {
+            setBankDescription(bankDescription);
+        }
+        Integer bankCategory = (Integer) attributes.get("bankCategory");
+        if (bankCategory != null)
+        {
+            setBankCategory(bankCategory);
+        }
+        String serviceUnitType = (String) attributes.get("serviceUnitType");
+        if (serviceUnitType != null)
+        {
+            setServiceUnitType(serviceUnitType);
+        }
+        Integer isActive = (Integer) attributes.get("isActive");
+        if (isActive != null)
+        {
+            setIsActive(isActive);
+        }
+        Boolean isSharedBank = (Boolean) attributes.get("isSharedBank");
+        if (isSharedBank != null)
+        {
+            setIsSharedBank(isSharedBank);
+        }
+        String creditLimitTokenLabel = (String) attributes.get("creditLimitTokenLabel");
+        if (creditLimitTokenLabel != null)
+        {
+            setCreditLimitTokenLabel(creditLimitTokenLabel);
+        }
+        String usageMonitorKey = (String) attributes.get("usageMonitorKey");
+        if (usageMonitorKey != null)
+        {
+            setUsageMonitorKey(usageMonitorKey);
+        }
+        Integer glCodeForOverageUsage = (Integer) attributes.get("glCodeForOverageUsage");
+        if (glCodeForOverageUsage != null)
+        {
+            setGlCodeForOverageUsage(glCodeForOverageUsage);
+        }
+        Integer isExternalBank = (Integer) attributes.get("isExternalBank");
+        if (isExternalBank != null)
+        {
+            setIsExternalBank(isExternalBank);
+        }
+    }
 
-		if (bankTypeIndex != null) {
-			setBankTypeIndex(bankTypeIndex);
-		}
 
-		String bankName = (String)attributes.get("bankName");
+    /**
+     * Returns the bank category of this bank types.
+     *
+     * @return the bank category of this bank types
+     */
+    @Override
+    public int getBankCategory()
+    {
+        return model.getBankCategory();
+    }
 
-		if (bankName != null) {
-			setBankName(bankName);
-		}
 
-		String bankDescription = (String)attributes.get("bankDescription");
+    /**
+     * Returns the bank description of this bank types.
+     *
+     * @return the bank description of this bank types
+     */
+    @Override
+    public String getBankDescription()
+    {
+        return model.getBankDescription();
+    }
 
-		if (bankDescription != null) {
-			setBankDescription(bankDescription);
-		}
 
-		Integer bankCategory = (Integer)attributes.get("bankCategory");
+    /**
+     * Returns the bank name of this bank types.
+     *
+     * @return the bank name of this bank types
+     */
+    @Override
+    public String getBankName()
+    {
+        return model.getBankName();
+    }
 
-		if (bankCategory != null) {
-			setBankCategory(bankCategory);
-		}
 
-		String serviceUnitType = (String)attributes.get("serviceUnitType");
+    /**
+     * Returns the bank type index of this bank types.
+     *
+     * @return the bank type index of this bank types
+     */
+    @Override
+    public long getBankTypeIndex()
+    {
+        return model.getBankTypeIndex();
+    }
 
-		if (serviceUnitType != null) {
-			setServiceUnitType(serviceUnitType);
-		}
 
-		Integer isActive = (Integer)attributes.get("isActive");
+    /**
+     * Returns the credit limit token label of this bank types.
+     *
+     * @return the credit limit token label of this bank types
+     */
+    @Override
+    public String getCreditLimitTokenLabel()
+    {
+        return model.getCreditLimitTokenLabel();
+    }
 
-		if (isActive != null) {
-			setIsActive(isActive);
-		}
 
-		Boolean isSharedBank = (Boolean)attributes.get("isSharedBank");
+    /**
+     * Returns the gl code for overage usage of this bank types.
+     *
+     * @return the gl code for overage usage of this bank types
+     */
+    @Override
+    public int getGlCodeForOverageUsage()
+    {
+        return model.getGlCodeForOverageUsage();
+    }
 
-		if (isSharedBank != null) {
-			setIsSharedBank(isSharedBank);
-		}
 
-		String creditLimitTokenLabel = (String)attributes.get(
-			"creditLimitTokenLabel");
+    /**
+     * Returns the is active of this bank types.
+     *
+     * @return the is active of this bank types
+     */
+    @Override
+    public int getIsActive()
+    {
+        return model.getIsActive();
+    }
 
-		if (creditLimitTokenLabel != null) {
-			setCreditLimitTokenLabel(creditLimitTokenLabel);
-		}
 
-		String usageMonitorKey = (String)attributes.get("usageMonitorKey");
+    /**
+     * Returns the is external bank of this bank types.
+     *
+     * @return the is external bank of this bank types
+     */
+    @Override
+    public int getIsExternalBank()
+    {
+        return model.getIsExternalBank();
+    }
 
-		if (usageMonitorKey != null) {
-			setUsageMonitorKey(usageMonitorKey);
-		}
 
-		Integer glCodeForOverageUsage = (Integer)attributes.get(
-			"glCodeForOverageUsage");
+    /**
+     * Returns the is shared bank of this bank types.
+     *
+     * @return the is shared bank of this bank types
+     */
+    @Override
+    public boolean getIsSharedBank()
+    {
+        return model.getIsSharedBank();
+    }
 
-		if (glCodeForOverageUsage != null) {
-			setGlCodeForOverageUsage(glCodeForOverageUsage);
-		}
 
-		Integer isExternalBank = (Integer)attributes.get("isExternalBank");
+    /**
+     * Returns the primary key of this bank types.
+     *
+     * @return the primary key of this bank types
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-		if (isExternalBank != null) {
-			setIsExternalBank(isExternalBank);
-		}
-	}
 
-	/**
-	 * Returns the bank category of this bank types.
-	 *
-	 * @return the bank category of this bank types
-	 */
-	@Override
-	public int getBankCategory() {
-		return model.getBankCategory();
-	}
+    /**
+     * Returns the service unit type of this bank types.
+     *
+     * @return the service unit type of this bank types
+     */
+    @Override
+    public String getServiceUnitType()
+    {
+        return model.getServiceUnitType();
+    }
 
-	/**
-	 * Returns the bank description of this bank types.
-	 *
-	 * @return the bank description of this bank types
-	 */
-	@Override
-	public String getBankDescription() {
-		return model.getBankDescription();
-	}
 
-	/**
-	 * Returns the bank name of this bank types.
-	 *
-	 * @return the bank name of this bank types
-	 */
-	@Override
-	public String getBankName() {
-		return model.getBankName();
-	}
+    /**
+     * Returns the usage monitor key of this bank types.
+     *
+     * @return the usage monitor key of this bank types
+     */
+    @Override
+    public String getUsageMonitorKey()
+    {
+        return model.getUsageMonitorKey();
+    }
 
-	/**
-	 * Returns the bank type index of this bank types.
-	 *
-	 * @return the bank type index of this bank types
-	 */
-	@Override
-	public long getBankTypeIndex() {
-		return model.getBankTypeIndex();
-	}
 
-	/**
-	 * Returns the credit limit token label of this bank types.
-	 *
-	 * @return the credit limit token label of this bank types
-	 */
-	@Override
-	public String getCreditLimitTokenLabel() {
-		return model.getCreditLimitTokenLabel();
-	}
+    /**
+     * Checks whether the bank category is bonus bank or not.
+     *
+     * @return true, if is bonus bank
+     */
+    @Override
+    public boolean isBonusBank()
+    {
+        return model.isBonusBank();
+    }
 
-	/**
-	 * Returns the gl code for overage usage of this bank types.
-	 *
-	 * @return the gl code for overage usage of this bank types
-	 */
-	@Override
-	public int getGlCodeForOverageUsage() {
-		return model.getGlCodeForOverageUsage();
-	}
 
-	/**
-	 * Returns the is active of this bank types.
-	 *
-	 * @return the is active of this bank types
-	 */
-	@Override
-	public int getIsActive() {
-		return model.getIsActive();
-	}
+    /**
+     * Returns <code>true</code> if this bank types is is shared bank.
+     *
+     * @return <code>true</code> if this bank types is is shared bank; <code>false</code>
+     *         otherwise
+     */
+    @Override
+    public boolean isIsSharedBank()
+    {
+        return model.isIsSharedBank();
+    }
 
-	/**
-	 * Returns the is external bank of this bank types.
-	 *
-	 * @return the is external bank of this bank types
-	 */
-	@Override
-	public int getIsExternalBank() {
-		return model.getIsExternalBank();
-	}
 
-	/**
-	 * Returns the is shared bank of this bank types.
-	 *
-	 * @return the is shared bank of this bank types
-	 */
-	@Override
-	public boolean getIsSharedBank() {
-		return model.getIsSharedBank();
-	}
+    @Override
+    public boolean isMainWallet() throws com.liferay.portal.kernel.exception.PortalException, com.liferay.portal.kernel.exception.SystemException
+    {
+        return model.isMainWallet();
+    }
 
-	/**
-	 * Returns the primary key of this bank types.
-	 *
-	 * @return the primary key of this bank types
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
 
-	/**
-	 * Returns the service unit type of this bank types.
-	 *
-	 * @return the service unit type of this bank types
-	 */
-	@Override
-	public String getServiceUnitType() {
-		return model.getServiceUnitType();
-	}
+    /**
+     * Checks whether the bank category is wallet bank or not.
+     *
+     * @return true, if is wallet bank
+     */
+    @Override
+    public boolean isWalletBank()
+    {
+        return model.isWalletBank();
+    }
 
-	/**
-	 * Returns the usage monitor key of this bank types.
-	 *
-	 * @return the usage monitor key of this bank types
-	 */
-	@Override
-	public String getUsageMonitorKey() {
-		return model.getUsageMonitorKey();
-	}
 
-	/**
-	 * Checks whether the bank category is bonus bank or not.
-	 *
-	 * @return true, if is bonus bank
-	 */
-	@Override
-	public boolean isBonusBank() {
-		return model.isBonusBank();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Returns <code>true</code> if this bank types is is shared bank.
-	 *
-	 * @return <code>true</code> if this bank types is is shared bank; <code>false</code> otherwise
-	 */
-	@Override
-	public boolean isIsSharedBank() {
-		return model.isIsSharedBank();
-	}
 
-	@Override
-	public boolean isMainWallet()
-		throws com.liferay.portal.kernel.exception.PortalException,
-			   com.liferay.portal.kernel.exception.SystemException {
+    /**
+     * Sets the bank category of this bank types.
+     *
+     * @param bankCategory the bank category of this bank types
+     */
+    @Override
+    public void setBankCategory(int bankCategory)
+    {
+        model.setBankCategory(bankCategory);
+    }
 
-		return model.isMainWallet();
-	}
 
-	/**
-	 * Checks whether the bank category is wallet bank or not.
-	 *
-	 * @return true, if is wallet bank
-	 */
-	@Override
-	public boolean isWalletBank() {
-		return model.isWalletBank();
-	}
+    /**
+     * Sets the bank description of this bank types.
+     *
+     * @param bankDescription the bank description of this bank types
+     */
+    @Override
+    public void setBankDescription(String bankDescription)
+    {
+        model.setBankDescription(bankDescription);
+    }
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
 
-	/**
-	 * Sets the bank category of this bank types.
-	 *
-	 * @param bankCategory the bank category of this bank types
-	 */
-	@Override
-	public void setBankCategory(int bankCategory) {
-		model.setBankCategory(bankCategory);
-	}
+    /**
+     * Sets the bank name of this bank types.
+     *
+     * @param bankName the bank name of this bank types
+     */
+    @Override
+    public void setBankName(String bankName)
+    {
+        model.setBankName(bankName);
+    }
 
-	/**
-	 * Sets the bank description of this bank types.
-	 *
-	 * @param bankDescription the bank description of this bank types
-	 */
-	@Override
-	public void setBankDescription(String bankDescription) {
-		model.setBankDescription(bankDescription);
-	}
 
-	/**
-	 * Sets the bank name of this bank types.
-	 *
-	 * @param bankName the bank name of this bank types
-	 */
-	@Override
-	public void setBankName(String bankName) {
-		model.setBankName(bankName);
-	}
+    /**
+     * Sets the bank type index of this bank types.
+     *
+     * @param bankTypeIndex the bank type index of this bank types
+     */
+    @Override
+    public void setBankTypeIndex(long bankTypeIndex)
+    {
+        model.setBankTypeIndex(bankTypeIndex);
+    }
 
-	/**
-	 * Sets the bank type index of this bank types.
-	 *
-	 * @param bankTypeIndex the bank type index of this bank types
-	 */
-	@Override
-	public void setBankTypeIndex(long bankTypeIndex) {
-		model.setBankTypeIndex(bankTypeIndex);
-	}
 
-	/**
-	 * Sets the credit limit token label of this bank types.
-	 *
-	 * @param creditLimitTokenLabel the credit limit token label of this bank types
-	 */
-	@Override
-	public void setCreditLimitTokenLabel(String creditLimitTokenLabel) {
-		model.setCreditLimitTokenLabel(creditLimitTokenLabel);
-	}
+    /**
+     * Sets the credit limit token label of this bank types.
+     *
+     * @param creditLimitTokenLabel the credit limit token label of this bank types
+     */
+    @Override
+    public void setCreditLimitTokenLabel(String creditLimitTokenLabel)
+    {
+        model.setCreditLimitTokenLabel(creditLimitTokenLabel);
+    }
 
-	/**
-	 * Sets the gl code for overage usage of this bank types.
-	 *
-	 * @param glCodeForOverageUsage the gl code for overage usage of this bank types
-	 */
-	@Override
-	public void setGlCodeForOverageUsage(int glCodeForOverageUsage) {
-		model.setGlCodeForOverageUsage(glCodeForOverageUsage);
-	}
 
-	/**
-	 * Sets the is active of this bank types.
-	 *
-	 * @param isActive the is active of this bank types
-	 */
-	@Override
-	public void setIsActive(int isActive) {
-		model.setIsActive(isActive);
-	}
+    /**
+     * Sets the gl code for overage usage of this bank types.
+     *
+     * @param glCodeForOverageUsage the gl code for overage usage of this bank types
+     */
+    @Override
+    public void setGlCodeForOverageUsage(int glCodeForOverageUsage)
+    {
+        model.setGlCodeForOverageUsage(glCodeForOverageUsage);
+    }
 
-	/**
-	 * Sets the is external bank of this bank types.
-	 *
-	 * @param isExternalBank the is external bank of this bank types
-	 */
-	@Override
-	public void setIsExternalBank(int isExternalBank) {
-		model.setIsExternalBank(isExternalBank);
-	}
 
-	/**
-	 * Sets whether this bank types is is shared bank.
-	 *
-	 * @param isSharedBank the is shared bank of this bank types
-	 */
-	@Override
-	public void setIsSharedBank(boolean isSharedBank) {
-		model.setIsSharedBank(isSharedBank);
-	}
+    /**
+     * Sets the is active of this bank types.
+     *
+     * @param isActive the is active of this bank types
+     */
+    @Override
+    public void setIsActive(int isActive)
+    {
+        model.setIsActive(isActive);
+    }
 
-	/**
-	 * Sets the primary key of this bank types.
-	 *
-	 * @param primaryKey the primary key of this bank types
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
 
-	/**
-	 * Sets the service unit type of this bank types.
-	 *
-	 * @param serviceUnitType the service unit type of this bank types
-	 */
-	@Override
-	public void setServiceUnitType(String serviceUnitType) {
-		model.setServiceUnitType(serviceUnitType);
-	}
+    /**
+     * Sets the is external bank of this bank types.
+     *
+     * @param isExternalBank the is external bank of this bank types
+     */
+    @Override
+    public void setIsExternalBank(int isExternalBank)
+    {
+        model.setIsExternalBank(isExternalBank);
+    }
 
-	/**
-	 * Sets the usage monitor key of this bank types.
-	 *
-	 * @param usageMonitorKey the usage monitor key of this bank types
-	 */
-	@Override
-	public void setUsageMonitorKey(String usageMonitorKey) {
-		model.setUsageMonitorKey(usageMonitorKey);
-	}
 
-	@Override
-	protected BankTypesWrapper wrap(BankTypes bankTypes) {
-		return new BankTypesWrapper(bankTypes);
-	}
+    /**
+     * Sets whether this bank types is is shared bank.
+     *
+     * @param isSharedBank the is shared bank of this bank types
+     */
+    @Override
+    public void setIsSharedBank(boolean isSharedBank)
+    {
+        model.setIsSharedBank(isSharedBank);
+    }
 
+
+    /**
+     * Sets the primary key of this bank types.
+     *
+     * @param primaryKey the primary key of this bank types
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
+
+
+    /**
+     * Sets the service unit type of this bank types.
+     *
+     * @param serviceUnitType the service unit type of this bank types
+     */
+    @Override
+    public void setServiceUnitType(String serviceUnitType)
+    {
+        model.setServiceUnitType(serviceUnitType);
+    }
+
+
+    /**
+     * Sets the usage monitor key of this bank types.
+     *
+     * @param usageMonitorKey the usage monitor key of this bank types
+     */
+    @Override
+    public void setUsageMonitorKey(String usageMonitorKey)
+    {
+        model.setUsageMonitorKey(usageMonitorKey);
+    }
+
+
+    @Override
+    protected BankTypesWrapper wrap(BankTypes bankTypes)
+    {
+        return new BankTypesWrapper(bankTypes);
+    }
 }

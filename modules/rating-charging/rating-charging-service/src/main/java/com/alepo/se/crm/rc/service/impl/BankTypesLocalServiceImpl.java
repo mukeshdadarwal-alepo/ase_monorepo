@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -33,24 +30,27 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the bank types local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.rc.service.BankTypesLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.rc.service.BankTypesLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see BankTypesLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.rc.model.BankTypes",
-	service = AopService.class
-)
-public class BankTypesLocalServiceImpl extends BankTypesLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.rc.model.BankTypes", service = AopService.class)
+public class BankTypesLocalServiceImpl extends BankTypesLocalServiceBaseImpl
+{
 
     /** The Constant logger_. */
     private static final Log logger_ = LogFactoryUtil.getLog(BankTypesLocalServiceImpl.class);
@@ -59,7 +59,9 @@ public class BankTypesLocalServiceImpl extends BankTypesLocalServiceBaseImpl {
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.base.BankTypesLocalServiceBaseImpl#addBankTypes(com. alepo.product.ase.model.BankTypes)
+     * @see
+     * com.alepo.product.ase.service.base.BankTypesLocalServiceBaseImpl#addBankTypes(com.
+     * alepo.product.ase.model.BankTypes)
      */
     @Override
     public BankTypes addBankTypes(BankTypes bankTypes) throws SystemException
@@ -193,8 +195,9 @@ public class BankTypesLocalServiceImpl extends BankTypesLocalServiceBaseImpl {
 
 
     /**
-     * Checks the association of bank with Discount Policy, Rate Plan, Service Option and Credit Transfer Policy. If bank is not associated with any
-     * of these, it will not de-activate the bank.
+     * Checks the association of bank with Discount Policy, Rate Plan, Service Option and
+     * Credit Transfer Policy. If bank is not associated with any of these, it will not
+     * de-activate the bank.
      *
      * @param bankIndex the bank index
      * @return Delegate Response
@@ -254,10 +257,11 @@ public class BankTypesLocalServiceImpl extends BankTypesLocalServiceBaseImpl {
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.product.ase.service.BankTypesLocalService#findByBankTypesByCategory(int)
+     * @see
+     * com.alepo.product.ase.service.BankTypesLocalService#findByBankTypesByCategory(int)
      */
     public List<BankTypes> findByBankTypesByCategory(int bankCategory) throws PortalException, SystemException
     {
         return this.bankTypesPersistence.findByBankTypesByCategory(bankCategory);
     }
-}
+}

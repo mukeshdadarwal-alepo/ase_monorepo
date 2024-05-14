@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link CUGMembersService}.
@@ -23,33 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see CUGMembersService
  * @generated
  */
-public class CUGMembersServiceWrapper
-	implements CUGMembersService, ServiceWrapper<CUGMembersService> {
+public class CUGMembersServiceWrapper implements CUGMembersService, ServiceWrapper<CUGMembersService>
+{
 
-	public CUGMembersServiceWrapper(CUGMembersService cugMembersService) {
-		_cugMembersService = cugMembersService;
-	}
+    public CUGMembersServiceWrapper(CUGMembersService cugMembersService)
+    {
+        _cugMembersService = cugMembersService;
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _cugMembersService.getOSGiServiceIdentifier();
-	}
 
-	@Override
-	public CUGMembersService getWrappedService() {
-		return _cugMembersService;
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _cugMembersService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public void setWrappedService(CUGMembersService cugMembersService) {
-		_cugMembersService = cugMembersService;
-	}
 
-	private CUGMembersService _cugMembersService;
+    @Override
+    public CUGMembersService getWrappedService()
+    {
+        return _cugMembersService;
+    }
 
+
+    @Override
+    public void setWrappedService(CUGMembersService cugMembersService)
+    {
+        _cugMembersService = cugMembersService;
+    }
+
+    private CUGMembersService _cugMembersService;
 }

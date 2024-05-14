@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -32,27 +29,34 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the rate plan local service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.crm.rc.service.RatePlanLocalService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.crm.rc.service.RatePlanLocalService</code> interface.
  *
  * <p>
- * This is a local service. Methods of this service will not have security checks based on the propagated JAAS credentials because this service can only be accessed from within the same VM.
+ * This is a local service. Methods of this service will not have security checks based on
+ * the propagated JAAS credentials because this service can only be accessed from within
+ * the same VM.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see RatePlanLocalServiceBaseImpl
  */
-@Component(
-	property = "model.class.name=com.alepo.se.crm.rc.model.RatePlan",
-	service = AopService.class
-)
-public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
+@Component(property = "model.class.name=com.alepo.se.crm.rc.model.RatePlan", service = AopService.class)
+public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl
+{
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#addRatePlan(com.alepo.product.ase.model.RatePlan)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#addRatePlan(com.
+     * alepo.product.ase.model.RatePlan)
      */
     @Override
     public RatePlan addRatePlan(RatePlan ratePlan) throws SystemException
@@ -65,8 +69,12 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#updateRatePlan(com.alepo.product.ase.model.RatePlan)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#updateRatePlan(com.
+     * alepo.product.ase.model.RatePlan)
      */
     @Override
     public RatePlan updateRatePlan(RatePlan ratePlan) throws SystemException
@@ -78,8 +86,11 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.RatePlanLocalService#getRatePlan(java.lang.String)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.product.ase.service.RatePlanLocalService#getRatePlan(java.lang.String)
      */
     public RatePlan getRatePlan(String name) throws SystemException
     {
@@ -94,10 +105,14 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
             return null;
         }
     }
-    
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#deleteRatePlan(com.alepo.product.ase.model.RatePlan)
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.product.ase.service.base.RatePlanLocalServiceBaseImpl#deleteRatePlan(com.
+     * alepo.product.ase.model.RatePlan)
      */
     @Override
     public RatePlan deleteRatePlan(RatePlan ratePlan) throws SystemException
@@ -138,34 +153,45 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.RatePlanLocalService#getRatePlanByServiceIdentifier(int)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.product.ase.service.RatePlanLocalService#getRatePlanByServiceIdentifier(
+     * int)
      */
     public List<RatePlan> getRatePlanByServiceIdentifier(int serviceIdentifier) throws SystemException
     {
-        DynamicQuery query = RatePlanLocalServiceUtil.dynamicQuery().add(
-                PropertyFactoryUtil.forName("serviceIdentifier").eq(serviceIdentifier));
+        DynamicQuery query = RatePlanLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("serviceIdentifier").eq(serviceIdentifier));
         return (List) RatePlanLocalServiceUtil.dynamicQuery(query);
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.RatePlanLocalService#getRatePlanByRatingGroupIdentifier(int)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.RatePlanLocalService#
+     * getRatePlanByRatingGroupIdentifier(int)
      */
     public List<RatePlan> getRatePlanByRatingGroupIdentifier(int ratingGroupIdentifier) throws SystemException
     {
-        DynamicQuery query = RatePlanLocalServiceUtil.dynamicQuery().add(
-                PropertyFactoryUtil.forName("ratingGroupIdentifier").eq(ratingGroupIdentifier));
+        DynamicQuery query = RatePlanLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("ratingGroupIdentifier").eq(ratingGroupIdentifier));
         return (List) RatePlanLocalServiceUtil.dynamicQuery(query);
     }
 
-    /* (non-Javadoc)
-     * @see com.alepo.product.ase.service.RatePlanLocalService#getRatePlanByRatingGroupIdentifier(int)
+
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.product.ase.service.RatePlanLocalService#
+     * getRatePlanByRatingGroupIdentifier(int)
      */
     public RatePlan getRatePlanByNameAndIdentifiers(Integer ratingGroupIdentifier, Integer serviceIdentifier) throws SystemException
     {
-       return this.ratePlanPersistence.fetchByRatePlanByNameAndIdentifiers(ratingGroupIdentifier, serviceIdentifier);
+        return this.ratePlanPersistence.fetchByRatePlanByNameAndIdentifiers(ratingGroupIdentifier, serviceIdentifier);
     }
+
 
     /**
      * Processes the unique checks on tiered tariff policy.
@@ -225,4 +251,4 @@ public class RatePlanLocalServiceImpl extends RatePlanLocalServiceBaseImpl {
             throw new AlepoRollBackException(RatingErrorKeys.KEY_DUPLICATE_RATING_GROUP_IDENTIFIER_IN_TIEREDTARIFF_POLICY);
         }
     }
-}
+}

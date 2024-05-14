@@ -8,9 +8,9 @@ import com.alepo.se.crm.rc.model.ChargeableEvent;
 import java.util.Comparator;
 
 
-
 /**
- * The class ChargeableEventComparator instantiates a new chargeable event comparator and returns the priority comparator.
+ * The class ChargeableEventComparator instantiates a new chargeable event comparator and
+ * returns the priority comparator.
  *
  * @author alepo
  */

@@ -40,7 +40,6 @@ import javax.portlet.ActionRequest;
 import org.apache.commons.lang.StringEscapeUtils;
 
 
-
 /**
  * The class AVPUtil is used to manage the key value pair of PCRF.
  */
@@ -93,8 +92,8 @@ public final class AVPUtil
         List treeMap = new ArrayList<>();
         try
         {
-            DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
-                    .add(PropertyFactoryUtil.forName("parentAttributeId").eq(0L)).add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName));
+            DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("parentAttributeId").eq(0L))
+                    .add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName));
             List subAttributes = MessageAttributesLocalServiceUtil.dynamicQuery(query);
             Map childAttr = new HashMap();
             for (Object attr : subAttributes)
@@ -126,9 +125,8 @@ public final class AVPUtil
         List treeMap = new ArrayList<>();
         try
         {
-            DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
-                    .add(PropertyFactoryUtil.forName("parentAttributeId").eq(0L)).add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName))
-                    .add(PropertyFactoryUtil.forName("formId").eq(formId));
+            DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("parentAttributeId").eq(0L))
+                    .add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName)).add(PropertyFactoryUtil.forName("formId").eq(formId));
             List subAttributes = MessageAttributesLocalServiceUtil.dynamicQuery(query);
             Map childAttr = new HashMap();
             for (Object attr : subAttributes)
@@ -159,8 +157,8 @@ public final class AVPUtil
     private List getChildMap(String vendorName, long parentIndex) throws SystemException
     {
         List treeMap = new ArrayList<>();
-        DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("parentAttributeId").eq(parentIndex)).add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName));
+        DynamicQuery query = MessageAttributesLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("parentAttributeId").eq(parentIndex))
+                .add(PropertyFactoryUtil.forName(VENDORID).eq(vendorName));
         List subAttributes = MessageAttributesLocalServiceUtil.dynamicQuery(query);
         Map childAttr = new HashMap();
         for (Object attr : subAttributes)

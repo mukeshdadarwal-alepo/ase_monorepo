@@ -28,7 +28,6 @@ import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The class RatePlanPeriodProcessor is used to manage the rates and configurations for
  * specific time period (time of the day and/or time of the week).
@@ -71,7 +70,7 @@ public class RatePlanPeriodProcessor extends GenericEntityProcessor
         Double daysOfWeek = new Double(0.0);
         try
         {
-        	RatePlanPeriod entityImpl = (RatePlanPeriod) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
+            RatePlanPeriod entityImpl = (RatePlanPeriod) UIHelper.getObject(ctx.getKeyparamMap(), UIHelper.returnEntityIMPL(entity));
             if (StringUtils.isNotBlank(ctx.getStringValue("ratePlanIndex")))
             {
                 ratePlanIndex = ctx.getStringValue("ratePlanIndex");

@@ -47,7 +47,7 @@ public class RateReferenceTableSQLAjaxProcessor extends DataTableAjaxProcessor
      */
     public static synchronized RateReferenceTableSQLAjaxProcessor getInstance() throws Exception
     {
-    	return new RateReferenceTableSQLAjaxProcessor();
+        return new RateReferenceTableSQLAjaxProcessor();
     }
 
 
@@ -57,9 +57,10 @@ public class RateReferenceTableSQLAjaxProcessor extends DataTableAjaxProcessor
      * @see com.alepo.util.tools.ajax.SQLTableAjaxProcessor#buildQuery(javax.servlet.http.
      * HttpServletRequest, java.util.List, java.lang.String)
      */
-    public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest) throws AlepoCustomException
+    public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest)
+            throws AlepoCustomException
     {
-    	String resultQuery = query;
+        String resultQuery = query;
         String criteria = "1=1";
         resultQuery = resultQuery.replaceAll("WHERE_CLAUSE", criteria);
         resultQuery = resultQuery.replace("[TABLE]", getTableName(request));

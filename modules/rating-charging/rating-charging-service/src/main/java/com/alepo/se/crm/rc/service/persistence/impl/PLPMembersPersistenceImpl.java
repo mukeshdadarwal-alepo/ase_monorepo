@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service.persistence.impl;
 
 import com.alepo.se.crm.rc.exception.NoSuchPLPMembersException;
@@ -59,6 +56,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the plp members service.
  *
@@ -70,680 +68,692 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {PLPMembersPersistence.class, BasePersistence.class})
-public class PLPMembersPersistenceImpl
-	extends BasePersistenceImpl<PLPMembers> implements PLPMembersPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>PLPMembersUtil</code> to access the plp members persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		PLPMembersImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public PLPMembersPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("subscriptionIndex", "SubscriptionIndex");
-		dbColumnNames.put("plpMemberExpiry", "ExpiryDate");
-		dbColumnNames.put("serviceTransactionIndex", "ServiceTransactionIndex");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(PLPMembers.class);
-
-		setModelImplClass(PLPMembersImpl.class);
-		setModelPKClass(PLPMembersPK.class);
-
-		setTable(PLPMembersTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the plp members in the entity cache if it is enabled.
-	 *
-	 * @param plpMembers the plp members
-	 */
-	@Override
-	public void cacheResult(PLPMembers plpMembers) {
-		dummyEntityCache.putResult(
-			PLPMembersImpl.class, plpMembers.getPrimaryKey(), plpMembers);
-	}
-
-	/**
-	 * Caches the plp memberses in the entity cache if it is enabled.
-	 *
-	 * @param plpMemberses the plp memberses
-	 */
-	@Override
-	public void cacheResult(List<PLPMembers> plpMemberses) {
-		for (PLPMembers plpMembers : plpMemberses) {
-			if (dummyEntityCache.getResult(
-					PLPMembersImpl.class, plpMembers.getPrimaryKey()) == null) {
-
-				cacheResult(plpMembers);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all plp memberses.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(PLPMembersImpl.class);
-
-		dummyFinderCache.clearCache(PLPMembersImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the plp members.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(PLPMembers plpMembers) {
-		dummyEntityCache.removeResult(PLPMembersImpl.class, plpMembers);
-	}
-
-	@Override
-	public void clearCache(List<PLPMembers> plpMemberses) {
-		for (PLPMembers plpMembers : plpMemberses) {
-			dummyEntityCache.removeResult(PLPMembersImpl.class, plpMembers);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(PLPMembersImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(PLPMembersImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new plp members with the primary key. Does not add the plp members to the database.
-	 *
-	 * @param plpMembersPK the primary key for the new plp members
-	 * @return the new plp members
-	 */
-	@Override
-	public PLPMembers create(PLPMembersPK plpMembersPK) {
-		PLPMembers plpMembers = new PLPMembersImpl();
-
-		plpMembers.setNew(true);
-		plpMembers.setPrimaryKey(plpMembersPK);
-
-		return plpMembers;
-	}
-
-	/**
-	 * Removes the plp members with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param plpMembersPK the primary key of the plp members
-	 * @return the plp members that was removed
-	 * @throws NoSuchPLPMembersException if a plp members with the primary key could not be found
-	 */
-	@Override
-	public PLPMembers remove(PLPMembersPK plpMembersPK)
-		throws NoSuchPLPMembersException {
-
-		return remove((Serializable)plpMembersPK);
-	}
-
-	/**
-	 * Removes the plp members with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the plp members
-	 * @return the plp members that was removed
-	 * @throws NoSuchPLPMembersException if a plp members with the primary key could not be found
-	 */
-	@Override
-	public PLPMembers remove(Serializable primaryKey)
-		throws NoSuchPLPMembersException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			PLPMembers plpMembers = (PLPMembers)session.get(
-				PLPMembersImpl.class, primaryKey);
-
-			if (plpMembers == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchPLPMembersException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(plpMembers);
-		}
-		catch (NoSuchPLPMembersException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected PLPMembers removeImpl(PLPMembers plpMembers) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(plpMembers)) {
-				plpMembers = (PLPMembers)session.get(
-					PLPMembersImpl.class, plpMembers.getPrimaryKeyObj());
-			}
-
-			if (plpMembers != null) {
-				session.delete(plpMembers);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (plpMembers != null) {
-			clearCache(plpMembers);
-		}
-
-		return plpMembers;
-	}
-
-	@Override
-	public PLPMembers updateImpl(PLPMembers plpMembers) {
-		boolean isNew = plpMembers.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(plpMembers);
-			}
-			else {
-				plpMembers = (PLPMembers)session.merge(plpMembers);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			PLPMembersImpl.class, plpMembers, false, true);
-
-		if (isNew) {
-			plpMembers.setNew(false);
-		}
-
-		plpMembers.resetOriginalValues();
-
-		return plpMembers;
-	}
-
-	/**
-	 * Returns the plp members with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the plp members
-	 * @return the plp members
-	 * @throws NoSuchPLPMembersException if a plp members with the primary key could not be found
-	 */
-	@Override
-	public PLPMembers findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchPLPMembersException {
-
-		PLPMembers plpMembers = fetchByPrimaryKey(primaryKey);
-
-		if (plpMembers == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchPLPMembersException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return plpMembers;
-	}
-
-	/**
-	 * Returns the plp members with the primary key or throws a <code>NoSuchPLPMembersException</code> if it could not be found.
-	 *
-	 * @param plpMembersPK the primary key of the plp members
-	 * @return the plp members
-	 * @throws NoSuchPLPMembersException if a plp members with the primary key could not be found
-	 */
-	@Override
-	public PLPMembers findByPrimaryKey(PLPMembersPK plpMembersPK)
-		throws NoSuchPLPMembersException {
-
-		return findByPrimaryKey((Serializable)plpMembersPK);
-	}
-
-	/**
-	 * Returns the plp members with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param plpMembersPK the primary key of the plp members
-	 * @return the plp members, or <code>null</code> if a plp members with the primary key could not be found
-	 */
-	@Override
-	public PLPMembers fetchByPrimaryKey(PLPMembersPK plpMembersPK) {
-		return fetchByPrimaryKey((Serializable)plpMembersPK);
-	}
-
-	/**
-	 * Returns all the plp memberses.
-	 *
-	 * @return the plp memberses
-	 */
-	@Override
-	public List<PLPMembers> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the plp memberses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PLPMembersModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of plp memberses
-	 * @param end the upper bound of the range of plp memberses (not inclusive)
-	 * @return the range of plp memberses
-	 */
-	@Override
-	public List<PLPMembers> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the plp memberses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PLPMembersModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of plp memberses
-	 * @param end the upper bound of the range of plp memberses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of plp memberses
-	 */
-	@Override
-	public List<PLPMembers> findAll(
-		int start, int end, OrderByComparator<PLPMembers> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the plp memberses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>PLPMembersModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of plp memberses
-	 * @param end the upper bound of the range of plp memberses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of plp memberses
-	 */
-	@Override
-	public List<PLPMembers> findAll(
-		int start, int end, OrderByComparator<PLPMembers> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<PLPMembers> list = null;
-
-		if (useFinderCache) {
-			list = (List<PLPMembers>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_PLPMEMBERS);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_PLPMEMBERS;
-
-				sql = sql.concat(PLPMembersModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<PLPMembers>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the plp memberses from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (PLPMembers plpMembers : findAll()) {
-			remove(plpMembers);
-		}
-	}
-
-	/**
-	 * Returns the number of plp memberses.
-	 *
-	 * @return the number of plp memberses
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_PLPMEMBERS);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	public Set<String> getCompoundPKColumnNames() {
-		return _compoundPKColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "plpMembersPK";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_PLPMEMBERS;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return PLPMembersModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the plp members persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new PLPMembersModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(PLPMembersImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = ratingchargingPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_PLPMEMBERS =
-		"SELECT plpMembers FROM PLPMembers plpMembers";
-
-	private static final String _SQL_COUNT_PLPMEMBERS =
-		"SELECT COUNT(plpMembers) FROM PLPMembers plpMembers";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "plpMembers.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No PLPMembers exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		PLPMembersPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"subscriptionIndex", "plpMemberExpiry", "serviceTransactionIndex"
-		});
-	private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(
-		new String[] {"subscriptionIndex", "serviceTransactionIndex"});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class PLPMembersModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			PLPMembersModelImpl plpMembersModelImpl =
-				(PLPMembersModelImpl)baseModel;
-
-			long columnBitmask = plpMembersModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(plpMembersModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						plpMembersModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(plpMembersModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return PLPMembersImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return PLPMembersTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			PLPMembersModelImpl plpMembersModelImpl, String[] columnNames,
-			boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] = plpMembersModelImpl.getColumnOriginalValue(
-						columnName);
-				}
-				else {
-					arguments[i] = plpMembersModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class PLPMembersPersistenceImpl extends BasePersistenceImpl<PLPMembers> implements PLPMembersPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>PLPMembersUtil</code> to access the plp members persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = PLPMembersImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public PLPMembersPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("subscriptionIndex", "SubscriptionIndex");
+        dbColumnNames.put("plpMemberExpiry", "ExpiryDate");
+        dbColumnNames.put("serviceTransactionIndex", "ServiceTransactionIndex");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(PLPMembers.class);
+        setModelImplClass(PLPMembersImpl.class);
+        setModelPKClass(PLPMembersPK.class);
+        setTable(PLPMembersTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the plp members in the entity cache if it is enabled.
+     *
+     * @param plpMembers the plp members
+     */
+    @Override
+    public void cacheResult(PLPMembers plpMembers)
+    {
+        dummyEntityCache.putResult(PLPMembersImpl.class, plpMembers.getPrimaryKey(), plpMembers);
+    }
+
+
+    /**
+     * Caches the plp memberses in the entity cache if it is enabled.
+     *
+     * @param plpMemberses the plp memberses
+     */
+    @Override
+    public void cacheResult(List<PLPMembers> plpMemberses)
+    {
+        for (PLPMembers plpMembers : plpMemberses)
+        {
+            if (dummyEntityCache.getResult(PLPMembersImpl.class, plpMembers.getPrimaryKey()) == null)
+            {
+                cacheResult(plpMembers);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all plp memberses.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(PLPMembersImpl.class);
+        dummyFinderCache.clearCache(PLPMembersImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the plp members.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(PLPMembers plpMembers)
+    {
+        dummyEntityCache.removeResult(PLPMembersImpl.class, plpMembers);
+    }
+
+
+    @Override
+    public void clearCache(List<PLPMembers> plpMemberses)
+    {
+        for (PLPMembers plpMembers : plpMemberses)
+        {
+            dummyEntityCache.removeResult(PLPMembersImpl.class, plpMembers);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(PLPMembersImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(PLPMembersImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new plp members with the primary key. Does not add the plp members to the
+     * database.
+     *
+     * @param plpMembersPK the primary key for the new plp members
+     * @return the new plp members
+     */
+    @Override
+    public PLPMembers create(PLPMembersPK plpMembersPK)
+    {
+        PLPMembers plpMembers = new PLPMembersImpl();
+        plpMembers.setNew(true);
+        plpMembers.setPrimaryKey(plpMembersPK);
+        return plpMembers;
+    }
+
+
+    /**
+     * Removes the plp members with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param plpMembersPK the primary key of the plp members
+     * @return the plp members that was removed
+     * @throws NoSuchPLPMembersException if a plp members with the primary key could not
+     *             be found
+     */
+    @Override
+    public PLPMembers remove(PLPMembersPK plpMembersPK) throws NoSuchPLPMembersException
+    {
+        return remove((Serializable) plpMembersPK);
+    }
+
+
+    /**
+     * Removes the plp members with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the plp members
+     * @return the plp members that was removed
+     * @throws NoSuchPLPMembersException if a plp members with the primary key could not
+     *             be found
+     */
+    @Override
+    public PLPMembers remove(Serializable primaryKey) throws NoSuchPLPMembersException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            PLPMembers plpMembers = (PLPMembers) session.get(PLPMembersImpl.class, primaryKey);
+            if (plpMembers == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchPLPMembersException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(plpMembers);
+        }
+        catch (NoSuchPLPMembersException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected PLPMembers removeImpl(PLPMembers plpMembers)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(plpMembers))
+            {
+                plpMembers = (PLPMembers) session.get(PLPMembersImpl.class, plpMembers.getPrimaryKeyObj());
+            }
+            if (plpMembers != null)
+            {
+                session.delete(plpMembers);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (plpMembers != null)
+        {
+            clearCache(plpMembers);
+        }
+        return plpMembers;
+    }
+
+
+    @Override
+    public PLPMembers updateImpl(PLPMembers plpMembers)
+    {
+        boolean isNew = plpMembers.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(plpMembers);
+            }
+            else
+            {
+                plpMembers = (PLPMembers) session.merge(plpMembers);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(PLPMembersImpl.class, plpMembers, false, true);
+        if (isNew)
+        {
+            plpMembers.setNew(false);
+        }
+        plpMembers.resetOriginalValues();
+        return plpMembers;
+    }
+
+
+    /**
+     * Returns the plp members with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the plp members
+     * @return the plp members
+     * @throws NoSuchPLPMembersException if a plp members with the primary key could not
+     *             be found
+     */
+    @Override
+    public PLPMembers findByPrimaryKey(Serializable primaryKey) throws NoSuchPLPMembersException
+    {
+        PLPMembers plpMembers = fetchByPrimaryKey(primaryKey);
+        if (plpMembers == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchPLPMembersException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return plpMembers;
+    }
+
+
+    /**
+     * Returns the plp members with the primary key or throws a
+     * <code>NoSuchPLPMembersException</code> if it could not be found.
+     *
+     * @param plpMembersPK the primary key of the plp members
+     * @return the plp members
+     * @throws NoSuchPLPMembersException if a plp members with the primary key could not
+     *             be found
+     */
+    @Override
+    public PLPMembers findByPrimaryKey(PLPMembersPK plpMembersPK) throws NoSuchPLPMembersException
+    {
+        return findByPrimaryKey((Serializable) plpMembersPK);
+    }
+
+
+    /**
+     * Returns the plp members with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param plpMembersPK the primary key of the plp members
+     * @return the plp members, or <code>null</code> if a plp members with the primary key
+     *         could not be found
+     */
+    @Override
+    public PLPMembers fetchByPrimaryKey(PLPMembersPK plpMembersPK)
+    {
+        return fetchByPrimaryKey((Serializable) plpMembersPK);
+    }
+
+
+    /**
+     * Returns all the plp memberses.
+     *
+     * @return the plp memberses
+     */
+    @Override
+    public List<PLPMembers> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the plp memberses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PLPMembersModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of plp memberses
+     * @param end the upper bound of the range of plp memberses (not inclusive)
+     * @return the range of plp memberses
+     */
+    @Override
+    public List<PLPMembers> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the plp memberses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PLPMembersModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of plp memberses
+     * @param end the upper bound of the range of plp memberses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of plp memberses
+     */
+    @Override
+    public List<PLPMembers> findAll(int start, int end, OrderByComparator<PLPMembers> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the plp memberses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>PLPMembersModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of plp memberses
+     * @param end the upper bound of the range of plp memberses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of plp memberses
+     */
+    @Override
+    public List<PLPMembers> findAll(int start, int end, OrderByComparator<PLPMembers> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<PLPMembers> list = null;
+        if (useFinderCache)
+        {
+            list = (List<PLPMembers>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_PLPMEMBERS);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_PLPMEMBERS;
+                sql = sql.concat(PLPMembersModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<PLPMembers>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the plp memberses from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (PLPMembers plpMembers : findAll())
+        {
+            remove(plpMembers);
+        }
+    }
+
+
+    /**
+     * Returns the number of plp memberses.
+     *
+     * @return the number of plp memberses
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_PLPMEMBERS);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    public Set<String> getCompoundPKColumnNames()
+    {
+        return _compoundPKColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "plpMembersPK";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_PLPMEMBERS;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return PLPMembersModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the plp members persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new PLPMembersModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(PLPMembersImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = ratingchargingPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = ratingchargingPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_PLPMEMBERS = "SELECT plpMembers FROM PLPMembers plpMembers";
+    private static final String _SQL_COUNT_PLPMEMBERS = "SELECT COUNT(plpMembers) FROM PLPMembers plpMembers";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "plpMembers.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No PLPMembers exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(PLPMembersPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil
+            .fromArray(new String[]{"subscriptionIndex", "plpMemberExpiry", "serviceTransactionIndex"});
+    private static final Set<String> _compoundPKColumnNames = SetUtil.fromArray(new String[]{"subscriptionIndex", "serviceTransactionIndex"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class PLPMembersModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            PLPMembersModelImpl plpMembersModelImpl = (PLPMembersModelImpl) baseModel;
+            long columnBitmask = plpMembersModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(plpMembersModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= plpMembersModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(plpMembersModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return PLPMembersImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return PLPMembersTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(PLPMembersModelImpl plpMembersModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = plpMembersModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = plpMembersModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

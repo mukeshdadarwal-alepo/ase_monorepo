@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.rc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link TieredTariffPolicyLocalService}.
@@ -23,359 +21,386 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see TieredTariffPolicyLocalService
  * @generated
  */
-public class TieredTariffPolicyLocalServiceWrapper
-	implements ServiceWrapper<TieredTariffPolicyLocalService>,
-			   TieredTariffPolicyLocalService {
+public class TieredTariffPolicyLocalServiceWrapper implements ServiceWrapper<TieredTariffPolicyLocalService>, TieredTariffPolicyLocalService
+{
 
-	public TieredTariffPolicyLocalServiceWrapper(
-		TieredTariffPolicyLocalService tieredTariffPolicyLocalService) {
+    public TieredTariffPolicyLocalServiceWrapper(TieredTariffPolicyLocalService tieredTariffPolicyLocalService)
+    {
+        _tieredTariffPolicyLocalService = tieredTariffPolicyLocalService;
+    }
 
-		_tieredTariffPolicyLocalService = tieredTariffPolicyLocalService;
-	}
 
-	/**
-	 * Adds the tiered tariff policy to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TieredTariffPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param tieredTariffPolicy the tiered tariff policy
-	 * @return the tiered tariff policy that was added
-	 * @throws SystemException
-	 */
-	@Override
-	public com.alepo.se.crm.rc.model.TieredTariffPolicy addTieredTariffPolicy(
-			com.alepo.se.crm.rc.model.TieredTariffPolicy tieredTariffPolicy)
-		throws com.liferay.portal.kernel.exception.SystemException {
+    /**
+     * Adds the tiered tariff policy to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TieredTariffPolicyLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param tieredTariffPolicy the tiered tariff policy
+     * @return the tiered tariff policy that was added
+     * @throws SystemException
+     */
+    @Override
+    public com.alepo.se.crm.rc.model.TieredTariffPolicy addTieredTariffPolicy(com.alepo.se.crm.rc.model.TieredTariffPolicy tieredTariffPolicy)
+            throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _tieredTariffPolicyLocalService.addTieredTariffPolicy(tieredTariffPolicy);
+    }
 
-		return _tieredTariffPolicyLocalService.addTieredTariffPolicy(
-			tieredTariffPolicy);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tieredTariffPolicyLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _tieredTariffPolicyLocalService.createPersistedModel(
-			primaryKeyObj);
-	}
 
-	/**
-	 * Creates a new tiered tariff policy with the primary key. Does not add the tiered tariff policy to the database.
-	 *
-	 * @param tieredTariffPolicyIndex the primary key for the new tiered tariff policy
-	 * @return the new tiered tariff policy
-	 */
-	@Override
-	public com.alepo.se.crm.rc.model.TieredTariffPolicy
-		createTieredTariffPolicy(long tieredTariffPolicyIndex) {
+    /**
+     * Creates a new tiered tariff policy with the primary key. Does not add the tiered
+     * tariff policy to the database.
+     *
+     * @param tieredTariffPolicyIndex the primary key for the new tiered tariff policy
+     * @return the new tiered tariff policy
+     */
+    @Override
+    public com.alepo.se.crm.rc.model.TieredTariffPolicy createTieredTariffPolicy(long tieredTariffPolicyIndex)
+    {
+        return _tieredTariffPolicyLocalService.createTieredTariffPolicy(tieredTariffPolicyIndex);
+    }
 
-		return _tieredTariffPolicyLocalService.createTieredTariffPolicy(
-			tieredTariffPolicyIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tieredTariffPolicyLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _tieredTariffPolicyLocalService.deletePersistedModel(
-			persistedModel);
-	}
 
-	/**
-	 * Deletes the tiered tariff policy with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TieredTariffPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param tieredTariffPolicyIndex the primary key of the tiered tariff policy
-	 * @return the tiered tariff policy that was removed
-	 * @throws PortalException if a tiered tariff policy with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.rc.model.TieredTariffPolicy
-			deleteTieredTariffPolicy(long tieredTariffPolicyIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the tiered tariff policy with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TieredTariffPolicyLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param tieredTariffPolicyIndex the primary key of the tiered tariff policy
+     * @return the tiered tariff policy that was removed
+     * @throws PortalException if a tiered tariff policy with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.rc.model.TieredTariffPolicy deleteTieredTariffPolicy(long tieredTariffPolicyIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tieredTariffPolicyLocalService.deleteTieredTariffPolicy(tieredTariffPolicyIndex);
+    }
 
-		return _tieredTariffPolicyLocalService.deleteTieredTariffPolicy(
-			tieredTariffPolicyIndex);
-	}
 
-	/**
-	 * Deletes the tiered tariff policy from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TieredTariffPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param tieredTariffPolicy the tiered tariff policy
-	 * @return the tiered tariff policy that was removed
-	 * @throws SystemException
-	 */
-	@Override
-	public com.alepo.se.crm.rc.model.TieredTariffPolicy
-			deleteTieredTariffPolicy(
-				com.alepo.se.crm.rc.model.TieredTariffPolicy tieredTariffPolicy)
-		throws com.liferay.portal.kernel.exception.SystemException {
+    /**
+     * Deletes the tiered tariff policy from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TieredTariffPolicyLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param tieredTariffPolicy the tiered tariff policy
+     * @return the tiered tariff policy that was removed
+     * @throws SystemException
+     */
+    @Override
+    public com.alepo.se.crm.rc.model.TieredTariffPolicy deleteTieredTariffPolicy(com.alepo.se.crm.rc.model.TieredTariffPolicy tieredTariffPolicy)
+            throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _tieredTariffPolicyLocalService.deleteTieredTariffPolicy(tieredTariffPolicy);
+    }
 
-		return _tieredTariffPolicyLocalService.deleteTieredTariffPolicy(
-			tieredTariffPolicy);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _tieredTariffPolicyLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _tieredTariffPolicyLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _tieredTariffPolicyLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _tieredTariffPolicyLocalService.dynamicQuery();
+    }
 
-		return _tieredTariffPolicyLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.TieredTariffPolicyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _tieredTariffPolicyLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _tieredTariffPolicyLocalService.dynamicQuery(
-			dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.TieredTariffPolicyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.TieredTariffPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _tieredTariffPolicyLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _tieredTariffPolicyLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.TieredTariffPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _tieredTariffPolicyLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _tieredTariffPolicyLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _tieredTariffPolicyLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _tieredTariffPolicyLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.rc.model.TieredTariffPolicy fetchTieredTariffPolicy(
-		long tieredTariffPolicyIndex) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _tieredTariffPolicyLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return _tieredTariffPolicyLocalService.fetchTieredTariffPolicy(
-			tieredTariffPolicyIndex);
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    @Override
+    public com.alepo.se.crm.rc.model.TieredTariffPolicy fetchTieredTariffPolicy(long tieredTariffPolicyIndex)
+    {
+        return _tieredTariffPolicyLocalService.fetchTieredTariffPolicy(tieredTariffPolicyIndex);
+    }
 
-		return _tieredTariffPolicyLocalService.getActionableDynamicQuery();
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-		getIndexableActionableDynamicQuery() {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _tieredTariffPolicyLocalService.getActionableDynamicQuery();
+    }
 
-		return _tieredTariffPolicyLocalService.
-			getIndexableActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _tieredTariffPolicyLocalService.getOSGiServiceIdentifier();
-	}
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _tieredTariffPolicyLocalService.getIndexableActionableDynamicQuery();
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
 
-		return _tieredTariffPolicyLocalService.getPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _tieredTariffPolicyLocalService.getOSGiServiceIdentifier();
+    }
 
-	/**
-	 * Returns a range of all the tiered tariff policies.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.rc.model.impl.TieredTariffPolicyModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of tiered tariff policies
-	 * @param end the upper bound of the range of tiered tariff policies (not inclusive)
-	 * @return the range of tiered tariff policies
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.rc.model.TieredTariffPolicy>
-		getTieredTariffPolicies(int start, int end) {
 
-		return _tieredTariffPolicyLocalService.getTieredTariffPolicies(
-			start, end);
-	}
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tieredTariffPolicyLocalService.getPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * Returns the number of tiered tariff policies.
-	 *
-	 * @return the number of tiered tariff policies
-	 */
-	@Override
-	public int getTieredTariffPoliciesCount() {
-		return _tieredTariffPolicyLocalService.getTieredTariffPoliciesCount();
-	}
 
-	/**
-	 * Returns the tiered tariff policy with the primary key.
-	 *
-	 * @param tieredTariffPolicyIndex the primary key of the tiered tariff policy
-	 * @return the tiered tariff policy
-	 * @throws PortalException if a tiered tariff policy with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.rc.model.TieredTariffPolicy getTieredTariffPolicy(
-			long tieredTariffPolicyIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Returns a range of all the tiered tariff policies.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.rc.model.impl.TieredTariffPolicyModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of tiered tariff policies
+     * @param end the upper bound of the range of tiered tariff policies (not inclusive)
+     * @return the range of tiered tariff policies
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.rc.model.TieredTariffPolicy> getTieredTariffPolicies(int start, int end)
+    {
+        return _tieredTariffPolicyLocalService.getTieredTariffPolicies(start, end);
+    }
 
-		return _tieredTariffPolicyLocalService.getTieredTariffPolicy(
-			tieredTariffPolicyIndex);
-	}
 
-	@Override
-	public com.alepo.se.crm.rc.model.TieredTariffPolicy getTieredTariffPolicy(
-		String name) {
+    /**
+     * Returns the number of tiered tariff policies.
+     *
+     * @return the number of tiered tariff policies
+     */
+    @Override
+    public int getTieredTariffPoliciesCount()
+    {
+        return _tieredTariffPolicyLocalService.getTieredTariffPoliciesCount();
+    }
 
-		return _tieredTariffPolicyLocalService.getTieredTariffPolicy(name);
-	}
 
-	@Override
-	public java.util.List<com.alepo.se.crm.rc.model.TieredTariffPolicy>
-			getTieredTariffPolicyByRatingGroupIdentifier(
-				int ratingGroupIdentifier)
-		throws com.liferay.portal.kernel.exception.SystemException {
+    /**
+     * Returns the tiered tariff policy with the primary key.
+     *
+     * @param tieredTariffPolicyIndex the primary key of the tiered tariff policy
+     * @return the tiered tariff policy
+     * @throws PortalException if a tiered tariff policy with the primary key could not be
+     *             found
+     */
+    @Override
+    public com.alepo.se.crm.rc.model.TieredTariffPolicy getTieredTariffPolicy(long tieredTariffPolicyIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _tieredTariffPolicyLocalService.getTieredTariffPolicy(tieredTariffPolicyIndex);
+    }
 
-		return _tieredTariffPolicyLocalService.
-			getTieredTariffPolicyByRatingGroupIdentifier(ratingGroupIdentifier);
-	}
 
-	@Override
-	public java.util.List<com.alepo.se.crm.rc.model.TieredTariffPolicy>
-			getTieredTariffPolicyByServiceIdentifier(int serviceIdentifier)
-		throws com.liferay.portal.kernel.exception.SystemException {
+    @Override
+    public com.alepo.se.crm.rc.model.TieredTariffPolicy getTieredTariffPolicy(String name)
+    {
+        return _tieredTariffPolicyLocalService.getTieredTariffPolicy(name);
+    }
 
-		return _tieredTariffPolicyLocalService.
-			getTieredTariffPolicyByServiceIdentifier(serviceIdentifier);
-	}
 
-	/**
-	 * Updates the tiered tariff policy in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect TieredTariffPolicyLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param tieredTariffPolicy the tiered tariff policy
-	 * @return the tiered tariff policy that was updated
-	 * @throws SystemException
-	 */
-	@Override
-	public com.alepo.se.crm.rc.model.TieredTariffPolicy
-			updateTieredTariffPolicy(
-				com.alepo.se.crm.rc.model.TieredTariffPolicy tieredTariffPolicy)
-		throws com.liferay.portal.kernel.exception.SystemException {
+    @Override
+    public java.util.List<com.alepo.se.crm.rc.model.TieredTariffPolicy> getTieredTariffPolicyByRatingGroupIdentifier(int ratingGroupIdentifier)
+            throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _tieredTariffPolicyLocalService.getTieredTariffPolicyByRatingGroupIdentifier(ratingGroupIdentifier);
+    }
 
-		return _tieredTariffPolicyLocalService.updateTieredTariffPolicy(
-			tieredTariffPolicy);
-	}
 
-	@Override
-	public TieredTariffPolicyLocalService getWrappedService() {
-		return _tieredTariffPolicyLocalService;
-	}
+    @Override
+    public java.util.List<com.alepo.se.crm.rc.model.TieredTariffPolicy> getTieredTariffPolicyByServiceIdentifier(int serviceIdentifier)
+            throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _tieredTariffPolicyLocalService.getTieredTariffPolicyByServiceIdentifier(serviceIdentifier);
+    }
 
-	@Override
-	public void setWrappedService(
-		TieredTariffPolicyLocalService tieredTariffPolicyLocalService) {
 
-		_tieredTariffPolicyLocalService = tieredTariffPolicyLocalService;
-	}
+    /**
+     * Updates the tiered tariff policy in the database or adds it if it does not yet
+     * exist. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect TieredTariffPolicyLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param tieredTariffPolicy the tiered tariff policy
+     * @return the tiered tariff policy that was updated
+     * @throws SystemException
+     */
+    @Override
+    public com.alepo.se.crm.rc.model.TieredTariffPolicy updateTieredTariffPolicy(com.alepo.se.crm.rc.model.TieredTariffPolicy tieredTariffPolicy)
+            throws com.liferay.portal.kernel.exception.SystemException
+    {
+        return _tieredTariffPolicyLocalService.updateTieredTariffPolicy(tieredTariffPolicy);
+    }
 
-	private TieredTariffPolicyLocalService _tieredTariffPolicyLocalService;
 
+    @Override
+    public TieredTariffPolicyLocalService getWrappedService()
+    {
+        return _tieredTariffPolicyLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(TieredTariffPolicyLocalService tieredTariffPolicyLocalService)
+    {
+        _tieredTariffPolicyLocalService = tieredTariffPolicyLocalService;
+    }
+
+    private TieredTariffPolicyLocalService _tieredTariffPolicyLocalService;
 }
