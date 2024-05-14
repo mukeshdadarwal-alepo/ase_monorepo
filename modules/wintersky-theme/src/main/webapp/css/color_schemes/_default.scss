@@ -1473,6 +1473,10 @@ input.dateTime  {
     font-size: 25px !important;
 }
 
+.aleposewrapper .width100{
+    width: 100% !important;
+}
+
 .aleposewrapper .width80{
     width: 80% !important;
 }
@@ -2258,3 +2262,30 @@ table.dataTable.no-footer {
 .customer360card .dropdown.lfr-icon-menu.onclick-Menu a.component-action.direction-left-side.dropdown-toggle{
     color: var(--alepo-color1000) !important
 }
+
+#provisioningStatus_header{
+    font-weight:600;
+    color:var(--alepo-text-white) !important;
+    background-color:var(--color-400) !important;
+    border:#999 1px solid; 
+}
+#myTags
+{
+    overflow-y:auto;
+    max-height:2.7rem !important;
+    white-space: nowrap;
+    width:100%;
+}
+.dateimepicker-hour
+{
+ margin-left:33px;
+}
+ .context-menu
+ {
+ list-style-type: none;
+ margin: 0;
+ padding: 0;
+ display: none;
+ background-color: #f9f9f9;
+ box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+ }
