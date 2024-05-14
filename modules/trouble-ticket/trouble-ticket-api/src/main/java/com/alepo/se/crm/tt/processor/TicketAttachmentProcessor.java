@@ -37,10 +37,13 @@ import javax.xml.bind.DatatypeConverter;
 import org.apache.commons.io.FileUtils;
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class TicketAttachmentProcessor extends RequestProcessorAbstract
 {
+
     final protected static Log logger = LogFactoryUtil.getLog(TicketAttachmentProcessor.class);
+
 
     public TicketAttachmentProcessor() throws Exception
     {
@@ -217,7 +220,7 @@ public class TicketAttachmentProcessor extends RequestProcessorAbstract
         }
         catch (SystemException e)
         {
-            logger.warn("Error in checking duplicate file: "+e.getMessage());
+            logger.warn("Error in checking duplicate file: " + e.getMessage());
         }
     }
 

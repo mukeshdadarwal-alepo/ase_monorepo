@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.tt.service.persistence;
 
 import com.alepo.se.crm.tt.model.TroubleTicketsHistory;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the trouble tickets history service. This utility wraps <code>com.alepo.se.crm.tt.service.persistence.impl.TroubleTicketsHistoryPersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the trouble tickets history service. This utility wraps
+ * <code>com.alepo.se.crm.tt.service.persistence.impl.TroubleTicketsHistoryPersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,276 +43,313 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see TroubleTicketsHistoryPersistence
  * @generated
  */
-public class TroubleTicketsHistoryUtil {
+public class TroubleTicketsHistoryUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(TroubleTicketsHistory troubleTicketsHistory) {
-		getPersistence().clearCache(troubleTicketsHistory);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(TroubleTicketsHistory troubleTicketsHistory)
+    {
+        getPersistence().clearCache(troubleTicketsHistory);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, TroubleTicketsHistory> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<TroubleTicketsHistory> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, TroubleTicketsHistory> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<TroubleTicketsHistory> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<TroubleTicketsHistory> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<TroubleTicketsHistory> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<TroubleTicketsHistory> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<TroubleTicketsHistory> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static TroubleTicketsHistory update(
-		TroubleTicketsHistory troubleTicketsHistory) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<TroubleTicketsHistory> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end,
+            OrderByComparator<TroubleTicketsHistory> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return getPersistence().update(troubleTicketsHistory);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static TroubleTicketsHistory update(
-		TroubleTicketsHistory troubleTicketsHistory,
-		ServiceContext serviceContext) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static TroubleTicketsHistory update(TroubleTicketsHistory troubleTicketsHistory)
+    {
+        return getPersistence().update(troubleTicketsHistory);
+    }
 
-		return getPersistence().update(troubleTicketsHistory, serviceContext);
-	}
 
-	/**
-	 * Caches the trouble tickets history in the entity cache if it is enabled.
-	 *
-	 * @param troubleTicketsHistory the trouble tickets history
-	 */
-	public static void cacheResult(
-		TroubleTicketsHistory troubleTicketsHistory) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static TroubleTicketsHistory update(TroubleTicketsHistory troubleTicketsHistory, ServiceContext serviceContext)
+    {
+        return getPersistence().update(troubleTicketsHistory, serviceContext);
+    }
 
-		getPersistence().cacheResult(troubleTicketsHistory);
-	}
 
-	/**
-	 * Caches the trouble tickets histories in the entity cache if it is enabled.
-	 *
-	 * @param troubleTicketsHistories the trouble tickets histories
-	 */
-	public static void cacheResult(
-		List<TroubleTicketsHistory> troubleTicketsHistories) {
+    /**
+     * Caches the trouble tickets history in the entity cache if it is enabled.
+     *
+     * @param troubleTicketsHistory the trouble tickets history
+     */
+    public static void cacheResult(TroubleTicketsHistory troubleTicketsHistory)
+    {
+        getPersistence().cacheResult(troubleTicketsHistory);
+    }
 
-		getPersistence().cacheResult(troubleTicketsHistories);
-	}
 
-	/**
-	 * Creates a new trouble tickets history with the primary key. Does not add the trouble tickets history to the database.
-	 *
-	 * @param troubleTicketIndex the primary key for the new trouble tickets history
-	 * @return the new trouble tickets history
-	 */
-	public static TroubleTicketsHistory create(long troubleTicketIndex) {
-		return getPersistence().create(troubleTicketIndex);
-	}
+    /**
+     * Caches the trouble tickets histories in the entity cache if it is enabled.
+     *
+     * @param troubleTicketsHistories the trouble tickets histories
+     */
+    public static void cacheResult(List<TroubleTicketsHistory> troubleTicketsHistories)
+    {
+        getPersistence().cacheResult(troubleTicketsHistories);
+    }
 
-	/**
-	 * Removes the trouble tickets history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param troubleTicketIndex the primary key of the trouble tickets history
-	 * @return the trouble tickets history that was removed
-	 * @throws NoSuchTroubleTicketsHistoryException if a trouble tickets history with the primary key could not be found
-	 */
-	public static TroubleTicketsHistory remove(long troubleTicketIndex)
-		throws com.alepo.se.crm.tt.exception.
-			NoSuchTroubleTicketsHistoryException {
 
-		return getPersistence().remove(troubleTicketIndex);
-	}
+    /**
+     * Creates a new trouble tickets history with the primary key. Does not add the
+     * trouble tickets history to the database.
+     *
+     * @param troubleTicketIndex the primary key for the new trouble tickets history
+     * @return the new trouble tickets history
+     */
+    public static TroubleTicketsHistory create(long troubleTicketIndex)
+    {
+        return getPersistence().create(troubleTicketIndex);
+    }
 
-	public static TroubleTicketsHistory updateImpl(
-		TroubleTicketsHistory troubleTicketsHistory) {
 
-		return getPersistence().updateImpl(troubleTicketsHistory);
-	}
+    /**
+     * Removes the trouble tickets history with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param troubleTicketIndex the primary key of the trouble tickets history
+     * @return the trouble tickets history that was removed
+     * @throws NoSuchTroubleTicketsHistoryException if a trouble tickets history with the
+     *             primary key could not be found
+     */
+    public static TroubleTicketsHistory remove(long troubleTicketIndex) throws com.alepo.se.crm.tt.exception.NoSuchTroubleTicketsHistoryException
+    {
+        return getPersistence().remove(troubleTicketIndex);
+    }
 
-	/**
-	 * Returns the trouble tickets history with the primary key or throws a <code>NoSuchTroubleTicketsHistoryException</code> if it could not be found.
-	 *
-	 * @param troubleTicketIndex the primary key of the trouble tickets history
-	 * @return the trouble tickets history
-	 * @throws NoSuchTroubleTicketsHistoryException if a trouble tickets history with the primary key could not be found
-	 */
-	public static TroubleTicketsHistory findByPrimaryKey(
-			long troubleTicketIndex)
-		throws com.alepo.se.crm.tt.exception.
-			NoSuchTroubleTicketsHistoryException {
 
-		return getPersistence().findByPrimaryKey(troubleTicketIndex);
-	}
+    public static TroubleTicketsHistory updateImpl(TroubleTicketsHistory troubleTicketsHistory)
+    {
+        return getPersistence().updateImpl(troubleTicketsHistory);
+    }
 
-	/**
-	 * Returns the trouble tickets history with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param troubleTicketIndex the primary key of the trouble tickets history
-	 * @return the trouble tickets history, or <code>null</code> if a trouble tickets history with the primary key could not be found
-	 */
-	public static TroubleTicketsHistory fetchByPrimaryKey(
-		long troubleTicketIndex) {
 
-		return getPersistence().fetchByPrimaryKey(troubleTicketIndex);
-	}
+    /**
+     * Returns the trouble tickets history with the primary key or throws a
+     * <code>NoSuchTroubleTicketsHistoryException</code> if it could not be found.
+     *
+     * @param troubleTicketIndex the primary key of the trouble tickets history
+     * @return the trouble tickets history
+     * @throws NoSuchTroubleTicketsHistoryException if a trouble tickets history with the
+     *             primary key could not be found
+     */
+    public static TroubleTicketsHistory findByPrimaryKey(long troubleTicketIndex)
+            throws com.alepo.se.crm.tt.exception.NoSuchTroubleTicketsHistoryException
+    {
+        return getPersistence().findByPrimaryKey(troubleTicketIndex);
+    }
 
-	/**
-	 * Returns all the trouble tickets histories.
-	 *
-	 * @return the trouble tickets histories
-	 */
-	public static List<TroubleTicketsHistory> findAll() {
-		return getPersistence().findAll();
-	}
 
-	/**
-	 * Returns a range of all the trouble tickets histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>TroubleTicketsHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of trouble tickets histories
-	 * @param end the upper bound of the range of trouble tickets histories (not inclusive)
-	 * @return the range of trouble tickets histories
-	 */
-	public static List<TroubleTicketsHistory> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
+    /**
+     * Returns the trouble tickets history with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param troubleTicketIndex the primary key of the trouble tickets history
+     * @return the trouble tickets history, or <code>null</code> if a trouble tickets
+     *         history with the primary key could not be found
+     */
+    public static TroubleTicketsHistory fetchByPrimaryKey(long troubleTicketIndex)
+    {
+        return getPersistence().fetchByPrimaryKey(troubleTicketIndex);
+    }
 
-	/**
-	 * Returns an ordered range of all the trouble tickets histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>TroubleTicketsHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of trouble tickets histories
-	 * @param end the upper bound of the range of trouble tickets histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of trouble tickets histories
-	 */
-	public static List<TroubleTicketsHistory> findAll(
-		int start, int end,
-		OrderByComparator<TroubleTicketsHistory> orderByComparator) {
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
+    /**
+     * Returns all the trouble tickets histories.
+     *
+     * @return the trouble tickets histories
+     */
+    public static List<TroubleTicketsHistory> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-	/**
-	 * Returns an ordered range of all the trouble tickets histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>TroubleTicketsHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of trouble tickets histories
-	 * @param end the upper bound of the range of trouble tickets histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of trouble tickets histories
-	 */
-	public static List<TroubleTicketsHistory> findAll(
-		int start, int end,
-		OrderByComparator<TroubleTicketsHistory> orderByComparator,
-		boolean useFinderCache) {
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
+    /**
+     * Returns a range of all the trouble tickets histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of trouble tickets histories
+     * @param end the upper bound of the range of trouble tickets histories (not
+     *            inclusive)
+     * @return the range of trouble tickets histories
+     */
+    public static List<TroubleTicketsHistory> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-	/**
-	 * Removes all the trouble tickets histories from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
 
-	/**
-	 * Returns the number of trouble tickets histories.
-	 *
-	 * @return the number of trouble tickets histories
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
+    /**
+     * Returns an ordered range of all the trouble tickets histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of trouble tickets histories
+     * @param end the upper bound of the range of trouble tickets histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of trouble tickets histories
+     */
+    public static List<TroubleTicketsHistory> findAll(int start, int end, OrderByComparator<TroubleTicketsHistory> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
 
-	public static TroubleTicketsHistoryPersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
 
-	private static ServiceTracker
-		<TroubleTicketsHistoryPersistence, TroubleTicketsHistoryPersistence>
-			_serviceTracker;
+    /**
+     * Returns an ordered range of all the trouble tickets histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>TroubleTicketsHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of trouble tickets histories
+     * @param end the upper bound of the range of trouble tickets histories (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of trouble tickets histories
+     */
+    public static List<TroubleTicketsHistory> findAll(int start, int end, OrderByComparator<TroubleTicketsHistory> orderByComparator,
+            boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(
-			TroubleTicketsHistoryPersistence.class);
 
-		ServiceTracker
-			<TroubleTicketsHistoryPersistence, TroubleTicketsHistoryPersistence>
-				serviceTracker =
-					new ServiceTracker
-						<TroubleTicketsHistoryPersistence,
-						 TroubleTicketsHistoryPersistence>(
-							 bundle.getBundleContext(),
-							 TroubleTicketsHistoryPersistence.class, null);
+    /**
+     * Removes all the trouble tickets histories from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
 
-		serviceTracker.open();
 
-		_serviceTracker = serviceTracker;
-	}
+    /**
+     * Returns the number of trouble tickets histories.
+     *
+     * @return the number of trouble tickets histories
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
 
+
+    public static TroubleTicketsHistoryPersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<TroubleTicketsHistoryPersistence, TroubleTicketsHistoryPersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(TroubleTicketsHistoryPersistence.class);
+        ServiceTracker<TroubleTicketsHistoryPersistence, TroubleTicketsHistoryPersistence> serviceTracker = new ServiceTracker<TroubleTicketsHistoryPersistence, TroubleTicketsHistoryPersistence>(
+                bundle.getBundleContext(), TroubleTicketsHistoryPersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

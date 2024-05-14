@@ -1,4 +1,5 @@
 package com.alepo.se.crm.tt.processor;
+
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.tt.constants.TroubleTicketErrorKeys;
 import com.alepo.se.crm.tt.model.TroubleTickets;
@@ -16,13 +17,17 @@ import java.util.List;
 
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateChildTicketStatus extends RequestProcessorAbstract
 {
+
     public ValidateChildTicketStatus() throws AlepoCustomException
     {
         super(null, false);
     }
+
+
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
