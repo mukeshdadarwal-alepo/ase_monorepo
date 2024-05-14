@@ -252,7 +252,7 @@ public class CustomerViewAction extends GenericPortlet
             renderRequest.setAttribute("sInfo", sDetails);
             renderRequest.setAttribute("billingInfo", billingInfo);
         }
-        //TODO: resolve mapping.findformward
+        // TODO: resolve mapping.findformward
         if (customerPojo != null && customerPojo.getSubscriberDetail() != null
                 && checkIfValidAffiliate(renderRequest, customerPojo.getSubscriberDetail().getAffiliateIndex()))
         {
