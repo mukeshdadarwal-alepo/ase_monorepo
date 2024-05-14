@@ -108,7 +108,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         int endIndex = colorConfig.lastIndexOf("}");
         if (startIndex != -1 && endIndex != -1 && startIndex < endIndex)
         {
-            // Extract the content inside the curly braces, if curly braces are added in input
+            // Extract the content inside the curly braces, if curly braces are added in
+            // input
             colorConfig = colorConfig.substring(startIndex + 1, endIndex).trim();
         }
         String[] colorPairs = colorConfig.split(",");
@@ -225,8 +226,8 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     {
         try
         {
-            List<String> controlMenuRoleList = Arrays.asList(
-                    GetterUtil.get(PropsUtil.get("alepo.control.menu.admin.role"), "Administrator,Power User").split(","));
+            List<String> controlMenuRoleList = Arrays
+                    .asList(GetterUtil.get(PropsUtil.get("alepo.control.menu.admin.role"), "Administrator,Power User").split(","));
             long count = user.getRoles().stream().filter(role -> controlMenuRoleList.contains(role.getName())).count();
             return count > 0;
         }
@@ -249,7 +250,6 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
             return "";
         }
     }
-
 
     /** The Constant logger. */
     private static final Log LOGGER = LogFactoryUtil.getLog(AlepoTemplateContextContributor.class);
