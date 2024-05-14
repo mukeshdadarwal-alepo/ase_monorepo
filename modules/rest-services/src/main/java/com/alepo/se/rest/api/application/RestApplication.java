@@ -59,7 +59,6 @@ public class RestApplication extends Application
         Collections.<Object> singleton(this);
         Set<Object> singletons = new HashSet<Object>();
         singletons.add(this);
-        
         singletons.add(new SubscriberResource(this._restLocalService));
         singletons.add(new GenericResource(this._restLocalService));
         singletons.add(new ApplicationResource(this._restLocalService));
