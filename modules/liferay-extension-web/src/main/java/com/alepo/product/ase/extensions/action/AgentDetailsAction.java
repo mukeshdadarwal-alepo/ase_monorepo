@@ -81,7 +81,6 @@ import javax.servlet.http.HttpSession;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class AgentDetailsAction allows the system administrators and agents to perform
  * action (add, update, delete) on system users.
@@ -271,7 +270,7 @@ public class AgentDetailsAction extends GenericCRUDPortlet
                 }
                 else if (upe instanceof UserPasswordException.MustNotBeEqualToCurrent)
                 {
-                    throw new AlepoCustomException("",KEY_FAILED_TO_UPDATE_PASSWORD);
+                    throw new AlepoCustomException("", KEY_FAILED_TO_UPDATE_PASSWORD);
                 }
                 if (upe instanceof UserPasswordException.MustNotBeChangedYet)
                 {
