@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.batchjob.service.persistence.impl;
 
 import com.alepo.se.batchjob.exception.NoSuchBatchImportedRecordsException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the batch imported records service.
  *
@@ -68,703 +66,685 @@ import org.osgi.service.component.annotations.Reference;
  * @author Jitendra Jaware
  * @generated
  */
-@Component(
-	service = {BatchImportedRecordsPersistence.class, BasePersistence.class}
-)
-public class BatchImportedRecordsPersistenceImpl
-	extends BasePersistenceImpl<BatchImportedRecords>
-	implements BatchImportedRecordsPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>BatchImportedRecordsUtil</code> to access the batch imported records persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		BatchImportedRecordsImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public BatchImportedRecordsPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("errorCode", "ErrorCode");
-		dbColumnNames.put("errorMessage", "ErrorMessage");
-		dbColumnNames.put("recordData", "RecordData");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(BatchImportedRecords.class);
-
-		setModelImplClass(BatchImportedRecordsImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(BatchImportedRecordsTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the batch imported records in the entity cache if it is enabled.
-	 *
-	 * @param batchImportedRecords the batch imported records
-	 */
-	@Override
-	public void cacheResult(BatchImportedRecords batchImportedRecords) {
-		dummyEntityCache.putResult(
-			BatchImportedRecordsImpl.class,
-			batchImportedRecords.getPrimaryKey(), batchImportedRecords);
-	}
-
-	/**
-	 * Caches the batch imported recordses in the entity cache if it is enabled.
-	 *
-	 * @param batchImportedRecordses the batch imported recordses
-	 */
-	@Override
-	public void cacheResult(List<BatchImportedRecords> batchImportedRecordses) {
-		for (BatchImportedRecords batchImportedRecords :
-				batchImportedRecordses) {
-
-			if (dummyEntityCache.getResult(
-					BatchImportedRecordsImpl.class,
-					batchImportedRecords.getPrimaryKey()) == null) {
-
-				cacheResult(batchImportedRecords);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all batch imported recordses.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(BatchImportedRecordsImpl.class);
-
-		dummyFinderCache.clearCache(BatchImportedRecordsImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the batch imported records.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(BatchImportedRecords batchImportedRecords) {
-		dummyEntityCache.removeResult(
-			BatchImportedRecordsImpl.class, batchImportedRecords);
-	}
-
-	@Override
-	public void clearCache(List<BatchImportedRecords> batchImportedRecordses) {
-		for (BatchImportedRecords batchImportedRecords :
-				batchImportedRecordses) {
-
-			dummyEntityCache.removeResult(
-				BatchImportedRecordsImpl.class, batchImportedRecords);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(BatchImportedRecordsImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				BatchImportedRecordsImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new batch imported records with the primary key. Does not add the batch imported records to the database.
-	 *
-	 * @param recordIndex the primary key for the new batch imported records
-	 * @return the new batch imported records
-	 */
-	@Override
-	public BatchImportedRecords create(long recordIndex) {
-		BatchImportedRecords batchImportedRecords =
-			new BatchImportedRecordsImpl();
-
-		batchImportedRecords.setNew(true);
-		batchImportedRecords.setPrimaryKey(recordIndex);
-
-		return batchImportedRecords;
-	}
-
-	/**
-	 * Removes the batch imported records with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param recordIndex the primary key of the batch imported records
-	 * @return the batch imported records that was removed
-	 * @throws NoSuchBatchImportedRecordsException if a batch imported records with the primary key could not be found
-	 */
-	@Override
-	public BatchImportedRecords remove(long recordIndex)
-		throws NoSuchBatchImportedRecordsException {
-
-		return remove((Serializable)recordIndex);
-	}
-
-	/**
-	 * Removes the batch imported records with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the batch imported records
-	 * @return the batch imported records that was removed
-	 * @throws NoSuchBatchImportedRecordsException if a batch imported records with the primary key could not be found
-	 */
-	@Override
-	public BatchImportedRecords remove(Serializable primaryKey)
-		throws NoSuchBatchImportedRecordsException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			BatchImportedRecords batchImportedRecords =
-				(BatchImportedRecords)session.get(
-					BatchImportedRecordsImpl.class, primaryKey);
-
-			if (batchImportedRecords == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchBatchImportedRecordsException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(batchImportedRecords);
-		}
-		catch (NoSuchBatchImportedRecordsException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected BatchImportedRecords removeImpl(
-		BatchImportedRecords batchImportedRecords) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(batchImportedRecords)) {
-				batchImportedRecords = (BatchImportedRecords)session.get(
-					BatchImportedRecordsImpl.class,
-					batchImportedRecords.getPrimaryKeyObj());
-			}
-
-			if (batchImportedRecords != null) {
-				session.delete(batchImportedRecords);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (batchImportedRecords != null) {
-			clearCache(batchImportedRecords);
-		}
-
-		return batchImportedRecords;
-	}
-
-	@Override
-	public BatchImportedRecords updateImpl(
-		BatchImportedRecords batchImportedRecords) {
-
-		boolean isNew = batchImportedRecords.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(batchImportedRecords);
-			}
-			else {
-				batchImportedRecords = (BatchImportedRecords)session.merge(
-					batchImportedRecords);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			BatchImportedRecordsImpl.class, batchImportedRecords, false, true);
-
-		if (isNew) {
-			batchImportedRecords.setNew(false);
-		}
-
-		batchImportedRecords.resetOriginalValues();
-
-		return batchImportedRecords;
-	}
-
-	/**
-	 * Returns the batch imported records with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the batch imported records
-	 * @return the batch imported records
-	 * @throws NoSuchBatchImportedRecordsException if a batch imported records with the primary key could not be found
-	 */
-	@Override
-	public BatchImportedRecords findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchBatchImportedRecordsException {
-
-		BatchImportedRecords batchImportedRecords = fetchByPrimaryKey(
-			primaryKey);
-
-		if (batchImportedRecords == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchBatchImportedRecordsException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return batchImportedRecords;
-	}
-
-	/**
-	 * Returns the batch imported records with the primary key or throws a <code>NoSuchBatchImportedRecordsException</code> if it could not be found.
-	 *
-	 * @param recordIndex the primary key of the batch imported records
-	 * @return the batch imported records
-	 * @throws NoSuchBatchImportedRecordsException if a batch imported records with the primary key could not be found
-	 */
-	@Override
-	public BatchImportedRecords findByPrimaryKey(long recordIndex)
-		throws NoSuchBatchImportedRecordsException {
-
-		return findByPrimaryKey((Serializable)recordIndex);
-	}
-
-	/**
-	 * Returns the batch imported records with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param recordIndex the primary key of the batch imported records
-	 * @return the batch imported records, or <code>null</code> if a batch imported records with the primary key could not be found
-	 */
-	@Override
-	public BatchImportedRecords fetchByPrimaryKey(long recordIndex) {
-		return fetchByPrimaryKey((Serializable)recordIndex);
-	}
-
-	/**
-	 * Returns all the batch imported recordses.
-	 *
-	 * @return the batch imported recordses
-	 */
-	@Override
-	public List<BatchImportedRecords> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the batch imported recordses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BatchImportedRecordsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of batch imported recordses
-	 * @param end the upper bound of the range of batch imported recordses (not inclusive)
-	 * @return the range of batch imported recordses
-	 */
-	@Override
-	public List<BatchImportedRecords> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the batch imported recordses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BatchImportedRecordsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of batch imported recordses
-	 * @param end the upper bound of the range of batch imported recordses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of batch imported recordses
-	 */
-	@Override
-	public List<BatchImportedRecords> findAll(
-		int start, int end,
-		OrderByComparator<BatchImportedRecords> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the batch imported recordses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>BatchImportedRecordsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of batch imported recordses
-	 * @param end the upper bound of the range of batch imported recordses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of batch imported recordses
-	 */
-	@Override
-	public List<BatchImportedRecords> findAll(
-		int start, int end,
-		OrderByComparator<BatchImportedRecords> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<BatchImportedRecords> list = null;
-
-		if (useFinderCache) {
-			list = (List<BatchImportedRecords>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_BATCHIMPORTEDRECORDS);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_BATCHIMPORTEDRECORDS;
-
-				sql = sql.concat(BatchImportedRecordsModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<BatchImportedRecords>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the batch imported recordses from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (BatchImportedRecords batchImportedRecords : findAll()) {
-			remove(batchImportedRecords);
-		}
-	}
-
-	/**
-	 * Returns the number of batch imported recordses.
-	 *
-	 * @return the number of batch imported recordses
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(
-					_SQL_COUNT_BATCHIMPORTEDRECORDS);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "recordIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_BATCHIMPORTEDRECORDS;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return BatchImportedRecordsModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the batch imported records persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new BatchImportedRecordsModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(BatchImportedRecordsImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = importexportPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = importexportPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = importexportPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_BATCHIMPORTEDRECORDS =
-		"SELECT batchImportedRecords FROM BatchImportedRecords batchImportedRecords";
-
-	private static final String _SQL_COUNT_BATCHIMPORTEDRECORDS =
-		"SELECT COUNT(batchImportedRecords) FROM BatchImportedRecords batchImportedRecords";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS =
-		"batchImportedRecords.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No BatchImportedRecords exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		BatchImportedRecordsPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"errorCode", "errorMessage", "recordData"});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class BatchImportedRecordsModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			BatchImportedRecordsModelImpl batchImportedRecordsModelImpl =
-				(BatchImportedRecordsModelImpl)baseModel;
-
-			long columnBitmask =
-				batchImportedRecordsModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					batchImportedRecordsModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						batchImportedRecordsModelImpl.getColumnBitmask(
-							columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					batchImportedRecordsModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return BatchImportedRecordsImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return BatchImportedRecordsTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			BatchImportedRecordsModelImpl batchImportedRecordsModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						batchImportedRecordsModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = batchImportedRecordsModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {BatchImportedRecordsPersistence.class, BasePersistence.class})
+public class BatchImportedRecordsPersistenceImpl extends BasePersistenceImpl<BatchImportedRecords> implements BatchImportedRecordsPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>BatchImportedRecordsUtil</code> to access the batch imported records
+     * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
+     * this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = BatchImportedRecordsImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public BatchImportedRecordsPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("errorCode", "ErrorCode");
+        dbColumnNames.put("errorMessage", "ErrorMessage");
+        dbColumnNames.put("recordData", "RecordData");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(BatchImportedRecords.class);
+        setModelImplClass(BatchImportedRecordsImpl.class);
+        setModelPKClass(long.class);
+        setTable(BatchImportedRecordsTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the batch imported records in the entity cache if it is enabled.
+     *
+     * @param batchImportedRecords the batch imported records
+     */
+    @Override
+    public void cacheResult(BatchImportedRecords batchImportedRecords)
+    {
+        dummyEntityCache.putResult(BatchImportedRecordsImpl.class, batchImportedRecords.getPrimaryKey(), batchImportedRecords);
+    }
+
+
+    /**
+     * Caches the batch imported recordses in the entity cache if it is enabled.
+     *
+     * @param batchImportedRecordses the batch imported recordses
+     */
+    @Override
+    public void cacheResult(List<BatchImportedRecords> batchImportedRecordses)
+    {
+        for (BatchImportedRecords batchImportedRecords : batchImportedRecordses)
+        {
+            if (dummyEntityCache.getResult(BatchImportedRecordsImpl.class, batchImportedRecords.getPrimaryKey()) == null)
+            {
+                cacheResult(batchImportedRecords);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all batch imported recordses.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(BatchImportedRecordsImpl.class);
+        dummyFinderCache.clearCache(BatchImportedRecordsImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the batch imported records.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(BatchImportedRecords batchImportedRecords)
+    {
+        dummyEntityCache.removeResult(BatchImportedRecordsImpl.class, batchImportedRecords);
+    }
+
+
+    @Override
+    public void clearCache(List<BatchImportedRecords> batchImportedRecordses)
+    {
+        for (BatchImportedRecords batchImportedRecords : batchImportedRecordses)
+        {
+            dummyEntityCache.removeResult(BatchImportedRecordsImpl.class, batchImportedRecords);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(BatchImportedRecordsImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(BatchImportedRecordsImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new batch imported records with the primary key. Does not add the batch
+     * imported records to the database.
+     *
+     * @param recordIndex the primary key for the new batch imported records
+     * @return the new batch imported records
+     */
+    @Override
+    public BatchImportedRecords create(long recordIndex)
+    {
+        BatchImportedRecords batchImportedRecords = new BatchImportedRecordsImpl();
+        batchImportedRecords.setNew(true);
+        batchImportedRecords.setPrimaryKey(recordIndex);
+        return batchImportedRecords;
+    }
+
+
+    /**
+     * Removes the batch imported records with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param recordIndex the primary key of the batch imported records
+     * @return the batch imported records that was removed
+     * @throws NoSuchBatchImportedRecordsException if a batch imported records with the
+     *             primary key could not be found
+     */
+    @Override
+    public BatchImportedRecords remove(long recordIndex) throws NoSuchBatchImportedRecordsException
+    {
+        return remove((Serializable) recordIndex);
+    }
+
+
+    /**
+     * Removes the batch imported records with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the batch imported records
+     * @return the batch imported records that was removed
+     * @throws NoSuchBatchImportedRecordsException if a batch imported records with the
+     *             primary key could not be found
+     */
+    @Override
+    public BatchImportedRecords remove(Serializable primaryKey) throws NoSuchBatchImportedRecordsException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            BatchImportedRecords batchImportedRecords = (BatchImportedRecords) session.get(BatchImportedRecordsImpl.class, primaryKey);
+            if (batchImportedRecords == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchBatchImportedRecordsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(batchImportedRecords);
+        }
+        catch (NoSuchBatchImportedRecordsException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected BatchImportedRecords removeImpl(BatchImportedRecords batchImportedRecords)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(batchImportedRecords))
+            {
+                batchImportedRecords = (BatchImportedRecords) session.get(BatchImportedRecordsImpl.class, batchImportedRecords.getPrimaryKeyObj());
+            }
+            if (batchImportedRecords != null)
+            {
+                session.delete(batchImportedRecords);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (batchImportedRecords != null)
+        {
+            clearCache(batchImportedRecords);
+        }
+        return batchImportedRecords;
+    }
+
+
+    @Override
+    public BatchImportedRecords updateImpl(BatchImportedRecords batchImportedRecords)
+    {
+        boolean isNew = batchImportedRecords.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(batchImportedRecords);
+            }
+            else
+            {
+                batchImportedRecords = (BatchImportedRecords) session.merge(batchImportedRecords);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(BatchImportedRecordsImpl.class, batchImportedRecords, false, true);
+        if (isNew)
+        {
+            batchImportedRecords.setNew(false);
+        }
+        batchImportedRecords.resetOriginalValues();
+        return batchImportedRecords;
+    }
+
+
+    /**
+     * Returns the batch imported records with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the batch imported records
+     * @return the batch imported records
+     * @throws NoSuchBatchImportedRecordsException if a batch imported records with the
+     *             primary key could not be found
+     */
+    @Override
+    public BatchImportedRecords findByPrimaryKey(Serializable primaryKey) throws NoSuchBatchImportedRecordsException
+    {
+        BatchImportedRecords batchImportedRecords = fetchByPrimaryKey(primaryKey);
+        if (batchImportedRecords == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchBatchImportedRecordsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return batchImportedRecords;
+    }
+
+
+    /**
+     * Returns the batch imported records with the primary key or throws a
+     * <code>NoSuchBatchImportedRecordsException</code> if it could not be found.
+     *
+     * @param recordIndex the primary key of the batch imported records
+     * @return the batch imported records
+     * @throws NoSuchBatchImportedRecordsException if a batch imported records with the
+     *             primary key could not be found
+     */
+    @Override
+    public BatchImportedRecords findByPrimaryKey(long recordIndex) throws NoSuchBatchImportedRecordsException
+    {
+        return findByPrimaryKey((Serializable) recordIndex);
+    }
+
+
+    /**
+     * Returns the batch imported records with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param recordIndex the primary key of the batch imported records
+     * @return the batch imported records, or <code>null</code> if a batch imported
+     *         records with the primary key could not be found
+     */
+    @Override
+    public BatchImportedRecords fetchByPrimaryKey(long recordIndex)
+    {
+        return fetchByPrimaryKey((Serializable) recordIndex);
+    }
+
+
+    /**
+     * Returns all the batch imported recordses.
+     *
+     * @return the batch imported recordses
+     */
+    @Override
+    public List<BatchImportedRecords> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the batch imported recordses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BatchImportedRecordsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of batch imported recordses
+     * @param end the upper bound of the range of batch imported recordses (not inclusive)
+     * @return the range of batch imported recordses
+     */
+    @Override
+    public List<BatchImportedRecords> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the batch imported recordses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BatchImportedRecordsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of batch imported recordses
+     * @param end the upper bound of the range of batch imported recordses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of batch imported recordses
+     */
+    @Override
+    public List<BatchImportedRecords> findAll(int start, int end, OrderByComparator<BatchImportedRecords> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the batch imported recordses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>BatchImportedRecordsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of batch imported recordses
+     * @param end the upper bound of the range of batch imported recordses (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of batch imported recordses
+     */
+    @Override
+    public List<BatchImportedRecords> findAll(int start, int end, OrderByComparator<BatchImportedRecords> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<BatchImportedRecords> list = null;
+        if (useFinderCache)
+        {
+            list = (List<BatchImportedRecords>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_BATCHIMPORTEDRECORDS);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_BATCHIMPORTEDRECORDS;
+                sql = sql.concat(BatchImportedRecordsModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<BatchImportedRecords>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the batch imported recordses from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (BatchImportedRecords batchImportedRecords : findAll())
+        {
+            remove(batchImportedRecords);
+        }
+    }
+
+
+    /**
+     * Returns the number of batch imported recordses.
+     *
+     * @return the number of batch imported recordses
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_BATCHIMPORTEDRECORDS);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "recordIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_BATCHIMPORTEDRECORDS;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return BatchImportedRecordsModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the batch imported records persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class,
+                new BatchImportedRecordsModelArgumentsResolver(), new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(BatchImportedRecordsImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = importexportPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = importexportPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = importexportPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_BATCHIMPORTEDRECORDS = "SELECT batchImportedRecords FROM BatchImportedRecords batchImportedRecords";
+    private static final String _SQL_COUNT_BATCHIMPORTEDRECORDS = "SELECT COUNT(batchImportedRecords) FROM BatchImportedRecords batchImportedRecords";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "batchImportedRecords.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No BatchImportedRecords exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(BatchImportedRecordsPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"errorCode", "errorMessage", "recordData"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class BatchImportedRecordsModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            BatchImportedRecordsModelImpl batchImportedRecordsModelImpl = (BatchImportedRecordsModelImpl) baseModel;
+            long columnBitmask = batchImportedRecordsModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(batchImportedRecordsModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= batchImportedRecordsModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(batchImportedRecordsModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return BatchImportedRecordsImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return BatchImportedRecordsTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(BatchImportedRecordsModelImpl batchImportedRecordsModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = batchImportedRecordsModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = batchImportedRecordsModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }
