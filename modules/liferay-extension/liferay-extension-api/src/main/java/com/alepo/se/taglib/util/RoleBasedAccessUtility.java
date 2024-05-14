@@ -170,7 +170,7 @@ public final class RoleBasedAccessUtility
         }
         catch (PortalException e)
         {
-            logger.error("Error occurred in get role list: "+e.getMessage());
+            logger.error("Error occurred in get role list: " + e.getMessage());
         }
         return groupRelatedRoles;
     }

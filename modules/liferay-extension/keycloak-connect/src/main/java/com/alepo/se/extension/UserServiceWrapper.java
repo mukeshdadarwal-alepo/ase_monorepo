@@ -261,7 +261,8 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             throw e;
         }
     }
-    
+
+
     @Override
     public User updatePassword(long userId, String password1, String password2, boolean passwordReset)
             throws com.liferay.portal.kernel.exception.PortalException

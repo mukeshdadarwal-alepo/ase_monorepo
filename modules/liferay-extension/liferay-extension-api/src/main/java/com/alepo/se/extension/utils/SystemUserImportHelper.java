@@ -89,8 +89,8 @@ public class SystemUserImportHelper
                         {
                             logger.debug("In ELSE");
                             User u = UserLocalServiceUtil.getDefaultUser(CompanyThreadLocal.getCompanyId());
-                            LogWriterVO logWriterVO = UserImportUtil.getInstance()
-                                    .importUser(columnsNamesArray, data, u.getUserId(), CompanyThreadLocal.getCompanyId());
+                            LogWriterVO logWriterVO = UserImportUtil.getInstance().importUser(columnsNamesArray, data, u.getUserId(),
+                                    CompanyThreadLocal.getCompanyId());
                             listLogWriterVO.add(logWriterVO);
                             if (logWriterVO.getErrorCode().equals("0"))
                             {
@@ -129,13 +129,13 @@ public class SystemUserImportHelper
                         }
                         if (returnCode == 0)
                         {
-                            return new ActionResponseClass(99999, StringEscapeUtils.escapeHtml(
-                                    dataSize + " records are not imported. \n Please see " + complete_path + " for more detail."));
+                            return new ActionResponseClass(99999, StringEscapeUtils
+                                    .escapeHtml(dataSize + " records are not imported. \n Please see " + complete_path + " for more detail."));
                         }
                         else
                         {
-                            return new ActionResponseClass(99999, StringEscapeUtils.escapeHtml(
-                                    returnCode + " records successfully imported and " + (dataSize - returnCode) + " records not are imported. \n Please see " + complete_path + " for more detail."));
+                            return new ActionResponseClass(99999, StringEscapeUtils.escapeHtml(returnCode + " records successfully imported and "
+                                    + (dataSize - returnCode) + " records not are imported. \n Please see " + complete_path + " for more detail."));
                         }
                     }
                 }
@@ -180,7 +180,6 @@ public class SystemUserImportHelper
             return array;
         }
     }
-
 
     private static final Log logger = LogFactoryUtil.getLog(SystemUserImportHelper.class);
 }

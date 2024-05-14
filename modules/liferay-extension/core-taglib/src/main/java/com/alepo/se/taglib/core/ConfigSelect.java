@@ -31,21 +31,19 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
 
     /** The config group. */
     private String configGroup;
-    
     /** The sub system id. */
     private String subSystemId = "admin";
-    
     /** The defualt selected. */
     private String defualtSelected = "";
-    
     /** The tag attributes. */
     private Map<String, Object> tagAttributes = new HashMap<String, Object>();
-    
     /** The Constant _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(ConfigSelect.class);
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doStartTag()
      */
     public int doStartTag()
@@ -54,7 +52,9 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see javax.servlet.jsp.tagext.BodyTagSupport#doEndTag()
      */
     public int doEndTag()
@@ -159,8 +159,12 @@ public class ConfigSelect extends AlepoBodyTagSupport implements DynamicAttribut
     }
 
 
-    /* (non-Javadoc)
-     * @see javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String, java.lang.String, java.lang.Object)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * javax.servlet.jsp.tagext.DynamicAttributes#setDynamicAttribute(java.lang.String,
+     * java.lang.String, java.lang.Object)
      */
     @Override
     public void setDynamicAttribute(String arg0, String localName, Object value) throws JspException

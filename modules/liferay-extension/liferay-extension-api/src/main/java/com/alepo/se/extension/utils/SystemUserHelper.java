@@ -641,10 +641,12 @@ public class SystemUserHelper
         List<Address> addresses = getAddresses(dataMap);
         List<EmailAddress> emailAddresses = new ArrayList<EmailAddress>();
         List<Phone> phones = getPhones(dataMap);
-        for (Phone phone : phones) {
+        for (Phone phone : phones)
+        {
             String number = phone.getNumber();
-            if (!isValidPhoneNumber(number)) {
-            	throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_VALIDATE_PHONE_NUMBER, "Please enter a valid phone number.");
+            if (!isValidPhoneNumber(number))
+            {
+                throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_VALIDATE_PHONE_NUMBER, "Please enter a valid phone number.");
             }
         }
         List<Website> websites = new ArrayList<Website>();
@@ -731,10 +733,12 @@ public class SystemUserHelper
             user = actualUser;
             List<Address> addresses = updateAddresses(dataMap, user);
             List<Phone> phones = getPhones(dataMap);
-            for (Phone phone : phones) {
+            for (Phone phone : phones)
+            {
                 String number = phone.getNumber();
-                if (!isValidPhoneNumber(number)) {
-                	throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_VALIDATE_PHONE_NUMBER, "Please enter a valid phone number.");
+                if (!isValidPhoneNumber(number))
+                {
+                    throw new AlepoCustomException("", LiferayExtensionErrorKeys.KEY_VALIDATE_PHONE_NUMBER, "Please enter a valid phone number.");
                 }
             }
             SystemUserExtended extendedUserActual = SystemUserExtendedLocalServiceUtil.getSystemUserExtended(user.getUserId());
@@ -767,8 +771,10 @@ public class SystemUserHelper
             throw new AlepoCustomException("updateSystemUser", LiferayExtensionErrorKeys.KEY_FAILED, "Invalid entity");
         }
     }
-    
-    public static boolean isValidPhoneNumber(String number) {
+
+
+    public static boolean isValidPhoneNumber(String number)
+    {
         String regex = "[0-9]+";
         return number.matches(regex);
     }

@@ -63,8 +63,8 @@ public class LogoutEventTracker implements LifecycleAction
             User user = PortalUtil.getUser(request);
             if (user != null)
             {
-                LoginTracker loginTracker = LoginTrackerLocalServiceUtil.createLoginTracker(
-                        CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
+                LoginTracker loginTracker = LoginTrackerLocalServiceUtil
+                        .createLoginTracker(CounterLocalServiceUtil.increment(LoginTracker.class.getName()));
                 loginTracker.setHost(request.getRemoteAddr());
                 loginTracker.setUserId(user.getScreenName());
                 loginTracker.setEventDate(new Date());
@@ -100,7 +100,6 @@ public class LogoutEventTracker implements LifecycleAction
          * _log.trace(t); }
          */
     }
-
 
     private static final Log _log = LogFactoryUtil.getLog(LogoutEventTracker.class);
 }

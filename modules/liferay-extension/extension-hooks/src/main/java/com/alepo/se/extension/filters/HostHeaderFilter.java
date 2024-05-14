@@ -24,13 +24,13 @@ import java.util.stream.Collectors;
  */
 @Component(
         immediate = true, property = {//
-        "before-filter=Content Security Filter", //
-        "dispatcher=REQUEST",//
-        "dispatcher=FORWARD", //
-        "servlet-context-name=",//
-        "servlet-filter-name=Host Header Filter",//
-        "url-pattern=/*", //
-}, service = Filter.class)
+                "before-filter=Content Security Filter", //
+                "dispatcher=REQUEST",//
+                "dispatcher=FORWARD", //
+                "servlet-context-name=",//
+                "servlet-filter-name=Host Header Filter",//
+                "url-pattern=/*", //
+        }, service = Filter.class)
 public class HostHeaderFilter implements Filter
 {
 

@@ -1029,8 +1029,8 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 else if (i == linkColumnIndex && fnRenderString.equals(StringPool.BLANK) && isShowUpdateLink())
                 {
                     fnRenderString = ", \"render\": function (  data, type, row ) { return '<a href=\"#\" onclick=\"javascript:return " + portletId
-                            + "updateRecord(\\''+row['" + deleteItemColumnName + "']+'\\');\"><i class=\"fa-solid fa-pen pr-1\"></i> '+row['" + getColumnNameByIndex(linkColumnIndex)
-                            + "']+'</a>' }";
+                            + "updateRecord(\\''+row['" + deleteItemColumnName + "']+'\\');\"><i class=\"fa-solid fa-pen pr-1\"></i> '+row['"
+                            + getColumnNameByIndex(linkColumnIndex) + "']+'</a>' }";
                 }
                 else if (fnRenderString.equals(StringPool.BLANK) && columnNameKey.startsWith(dtConstant))
                 {
