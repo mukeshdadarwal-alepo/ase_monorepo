@@ -13,7 +13,6 @@ import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
 
-
 /**
  * The class SubscriberAction will be used to retrieve the list of subscriber and render
  * it on JSPs. It also converts the request parameters to API compatible parameters.

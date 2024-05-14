@@ -120,11 +120,11 @@ public class RevokeEOPAction extends GenericPortlet
             }
             catch (NoSuchOperationsEventException e)
             {
-                logger.error("No such operation event exist: "+e.getMessage());
+                logger.error("No such operation event exist: " + e.getMessage());
             }
             catch (AlepoCustomException | SystemException e)
             {
-                logger.error("Error occurred: "+e.getMessage());
+                logger.error("Error occurred: " + e.getMessage());
             }
             // return mapping.findForward("ase." + portletName + StringPool.PERIOD + cmd);
         }
