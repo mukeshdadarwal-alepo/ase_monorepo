@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.config.management.service.persistence.impl;
 
 import com.alepo.se.config.management.exception.NoSuchConfNodeException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the conf node service.
  *
@@ -69,664 +67,681 @@ import org.osgi.service.component.annotations.Reference;
  * @generated
  */
 @Component(service = {ConfNodePersistence.class, BasePersistence.class})
-public class ConfNodePersistenceImpl
-	extends BasePersistenceImpl<ConfNode> implements ConfNodePersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>ConfNodeUtil</code> to access the conf node persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		ConfNodeImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public ConfNodePersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("recId", "recid");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(ConfNode.class);
-
-		setModelImplClass(ConfNodeImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(ConfNodeTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the conf node in the entity cache if it is enabled.
-	 *
-	 * @param confNode the conf node
-	 */
-	@Override
-	public void cacheResult(ConfNode confNode) {
-		dummyEntityCache.putResult(
-			ConfNodeImpl.class, confNode.getPrimaryKey(), confNode);
-	}
-
-	/**
-	 * Caches the conf nodes in the entity cache if it is enabled.
-	 *
-	 * @param confNodes the conf nodes
-	 */
-	@Override
-	public void cacheResult(List<ConfNode> confNodes) {
-		for (ConfNode confNode : confNodes) {
-			if (dummyEntityCache.getResult(
-					ConfNodeImpl.class, confNode.getPrimaryKey()) == null) {
-
-				cacheResult(confNode);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all conf nodes.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(ConfNodeImpl.class);
-
-		dummyFinderCache.clearCache(ConfNodeImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the conf node.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(ConfNode confNode) {
-		dummyEntityCache.removeResult(ConfNodeImpl.class, confNode);
-	}
-
-	@Override
-	public void clearCache(List<ConfNode> confNodes) {
-		for (ConfNode confNode : confNodes) {
-			dummyEntityCache.removeResult(ConfNodeImpl.class, confNode);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(ConfNodeImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(ConfNodeImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new conf node with the primary key. Does not add the conf node to the database.
-	 *
-	 * @param recId the primary key for the new conf node
-	 * @return the new conf node
-	 */
-	@Override
-	public ConfNode create(long recId) {
-		ConfNode confNode = new ConfNodeImpl();
-
-		confNode.setNew(true);
-		confNode.setPrimaryKey(recId);
-
-		return confNode;
-	}
-
-	/**
-	 * Removes the conf node with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param recId the primary key of the conf node
-	 * @return the conf node that was removed
-	 * @throws NoSuchConfNodeException if a conf node with the primary key could not be found
-	 */
-	@Override
-	public ConfNode remove(long recId) throws NoSuchConfNodeException {
-		return remove((Serializable)recId);
-	}
-
-	/**
-	 * Removes the conf node with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the conf node
-	 * @return the conf node that was removed
-	 * @throws NoSuchConfNodeException if a conf node with the primary key could not be found
-	 */
-	@Override
-	public ConfNode remove(Serializable primaryKey)
-		throws NoSuchConfNodeException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			ConfNode confNode = (ConfNode)session.get(
-				ConfNodeImpl.class, primaryKey);
-
-			if (confNode == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchConfNodeException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(confNode);
-		}
-		catch (NoSuchConfNodeException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected ConfNode removeImpl(ConfNode confNode) {
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(confNode)) {
-				confNode = (ConfNode)session.get(
-					ConfNodeImpl.class, confNode.getPrimaryKeyObj());
-			}
-
-			if (confNode != null) {
-				session.delete(confNode);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (confNode != null) {
-			clearCache(confNode);
-		}
-
-		return confNode;
-	}
-
-	@Override
-	public ConfNode updateImpl(ConfNode confNode) {
-		boolean isNew = confNode.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(confNode);
-			}
-			else {
-				confNode = (ConfNode)session.merge(confNode);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(ConfNodeImpl.class, confNode, false, true);
-
-		if (isNew) {
-			confNode.setNew(false);
-		}
-
-		confNode.resetOriginalValues();
-
-		return confNode;
-	}
-
-	/**
-	 * Returns the conf node with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the conf node
-	 * @return the conf node
-	 * @throws NoSuchConfNodeException if a conf node with the primary key could not be found
-	 */
-	@Override
-	public ConfNode findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchConfNodeException {
-
-		ConfNode confNode = fetchByPrimaryKey(primaryKey);
-
-		if (confNode == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchConfNodeException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return confNode;
-	}
-
-	/**
-	 * Returns the conf node with the primary key or throws a <code>NoSuchConfNodeException</code> if it could not be found.
-	 *
-	 * @param recId the primary key of the conf node
-	 * @return the conf node
-	 * @throws NoSuchConfNodeException if a conf node with the primary key could not be found
-	 */
-	@Override
-	public ConfNode findByPrimaryKey(long recId)
-		throws NoSuchConfNodeException {
-
-		return findByPrimaryKey((Serializable)recId);
-	}
-
-	/**
-	 * Returns the conf node with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param recId the primary key of the conf node
-	 * @return the conf node, or <code>null</code> if a conf node with the primary key could not be found
-	 */
-	@Override
-	public ConfNode fetchByPrimaryKey(long recId) {
-		return fetchByPrimaryKey((Serializable)recId);
-	}
-
-	/**
-	 * Returns all the conf nodes.
-	 *
-	 * @return the conf nodes
-	 */
-	@Override
-	public List<ConfNode> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the conf nodes.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ConfNodeModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of conf nodes
-	 * @param end the upper bound of the range of conf nodes (not inclusive)
-	 * @return the range of conf nodes
-	 */
-	@Override
-	public List<ConfNode> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the conf nodes.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ConfNodeModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of conf nodes
-	 * @param end the upper bound of the range of conf nodes (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of conf nodes
-	 */
-	@Override
-	public List<ConfNode> findAll(
-		int start, int end, OrderByComparator<ConfNode> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the conf nodes.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ConfNodeModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of conf nodes
-	 * @param end the upper bound of the range of conf nodes (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of conf nodes
-	 */
-	@Override
-	public List<ConfNode> findAll(
-		int start, int end, OrderByComparator<ConfNode> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<ConfNode> list = null;
-
-		if (useFinderCache) {
-			list = (List<ConfNode>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_CONFNODE);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_CONFNODE;
-
-				sql = sql.concat(ConfNodeModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<ConfNode>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the conf nodes from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (ConfNode confNode : findAll()) {
-			remove(confNode);
-		}
-	}
-
-	/**
-	 * Returns the number of conf nodes.
-	 *
-	 * @return the number of conf nodes
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_CONFNODE);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "recid";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_CONFNODE;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return ConfNodeModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the conf node persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class, new ConfNodeModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(ConfNodeImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = asePersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = asePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = asePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_CONFNODE =
-		"SELECT confNode FROM ConfNode confNode";
-
-	private static final String _SQL_COUNT_CONFNODE =
-		"SELECT COUNT(confNode) FROM ConfNode confNode";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "confNode.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No ConfNode exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		ConfNodePersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"recId"});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class ConfNodeModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			ConfNodeModelImpl confNodeModelImpl = (ConfNodeModelImpl)baseModel;
-
-			long columnBitmask = confNodeModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(confNodeModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						confNodeModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(confNodeModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return ConfNodeImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return ConfNodeTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			ConfNodeModelImpl confNodeModelImpl, String[] columnNames,
-			boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] = confNodeModelImpl.getColumnOriginalValue(
-						columnName);
-				}
-				else {
-					arguments[i] = confNodeModelImpl.getColumnValue(columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+public class ConfNodePersistenceImpl extends BasePersistenceImpl<ConfNode> implements ConfNodePersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use <code>ConfNodeUtil</code>
+     * to access the conf node persistence. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = ConfNodeImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public ConfNodePersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("recId", "recid");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(ConfNode.class);
+        setModelImplClass(ConfNodeImpl.class);
+        setModelPKClass(long.class);
+        setTable(ConfNodeTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the conf node in the entity cache if it is enabled.
+     *
+     * @param confNode the conf node
+     */
+    @Override
+    public void cacheResult(ConfNode confNode)
+    {
+        dummyEntityCache.putResult(ConfNodeImpl.class, confNode.getPrimaryKey(), confNode);
+    }
+
+
+    /**
+     * Caches the conf nodes in the entity cache if it is enabled.
+     *
+     * @param confNodes the conf nodes
+     */
+    @Override
+    public void cacheResult(List<ConfNode> confNodes)
+    {
+        for (ConfNode confNode : confNodes)
+        {
+            if (dummyEntityCache.getResult(ConfNodeImpl.class, confNode.getPrimaryKey()) == null)
+            {
+                cacheResult(confNode);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all conf nodes.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(ConfNodeImpl.class);
+        dummyFinderCache.clearCache(ConfNodeImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the conf node.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(ConfNode confNode)
+    {
+        dummyEntityCache.removeResult(ConfNodeImpl.class, confNode);
+    }
+
+
+    @Override
+    public void clearCache(List<ConfNode> confNodes)
+    {
+        for (ConfNode confNode : confNodes)
+        {
+            dummyEntityCache.removeResult(ConfNodeImpl.class, confNode);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(ConfNodeImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(ConfNodeImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new conf node with the primary key. Does not add the conf node to the
+     * database.
+     *
+     * @param recId the primary key for the new conf node
+     * @return the new conf node
+     */
+    @Override
+    public ConfNode create(long recId)
+    {
+        ConfNode confNode = new ConfNodeImpl();
+        confNode.setNew(true);
+        confNode.setPrimaryKey(recId);
+        return confNode;
+    }
+
+
+    /**
+     * Removes the conf node with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param recId the primary key of the conf node
+     * @return the conf node that was removed
+     * @throws NoSuchConfNodeException if a conf node with the primary key could not be
+     *             found
+     */
+    @Override
+    public ConfNode remove(long recId) throws NoSuchConfNodeException
+    {
+        return remove((Serializable) recId);
+    }
+
+
+    /**
+     * Removes the conf node with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the conf node
+     * @return the conf node that was removed
+     * @throws NoSuchConfNodeException if a conf node with the primary key could not be
+     *             found
+     */
+    @Override
+    public ConfNode remove(Serializable primaryKey) throws NoSuchConfNodeException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            ConfNode confNode = (ConfNode) session.get(ConfNodeImpl.class, primaryKey);
+            if (confNode == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchConfNodeException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(confNode);
+        }
+        catch (NoSuchConfNodeException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected ConfNode removeImpl(ConfNode confNode)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(confNode))
+            {
+                confNode = (ConfNode) session.get(ConfNodeImpl.class, confNode.getPrimaryKeyObj());
+            }
+            if (confNode != null)
+            {
+                session.delete(confNode);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (confNode != null)
+        {
+            clearCache(confNode);
+        }
+        return confNode;
+    }
+
+
+    @Override
+    public ConfNode updateImpl(ConfNode confNode)
+    {
+        boolean isNew = confNode.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(confNode);
+            }
+            else
+            {
+                confNode = (ConfNode) session.merge(confNode);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(ConfNodeImpl.class, confNode, false, true);
+        if (isNew)
+        {
+            confNode.setNew(false);
+        }
+        confNode.resetOriginalValues();
+        return confNode;
+    }
+
+
+    /**
+     * Returns the conf node with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the conf node
+     * @return the conf node
+     * @throws NoSuchConfNodeException if a conf node with the primary key could not be
+     *             found
+     */
+    @Override
+    public ConfNode findByPrimaryKey(Serializable primaryKey) throws NoSuchConfNodeException
+    {
+        ConfNode confNode = fetchByPrimaryKey(primaryKey);
+        if (confNode == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchConfNodeException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return confNode;
+    }
+
+
+    /**
+     * Returns the conf node with the primary key or throws a
+     * <code>NoSuchConfNodeException</code> if it could not be found.
+     *
+     * @param recId the primary key of the conf node
+     * @return the conf node
+     * @throws NoSuchConfNodeException if a conf node with the primary key could not be
+     *             found
+     */
+    @Override
+    public ConfNode findByPrimaryKey(long recId) throws NoSuchConfNodeException
+    {
+        return findByPrimaryKey((Serializable) recId);
+    }
+
+
+    /**
+     * Returns the conf node with the primary key or returns <code>null</code> if it could
+     * not be found.
+     *
+     * @param recId the primary key of the conf node
+     * @return the conf node, or <code>null</code> if a conf node with the primary key
+     *         could not be found
+     */
+    @Override
+    public ConfNode fetchByPrimaryKey(long recId)
+    {
+        return fetchByPrimaryKey((Serializable) recId);
+    }
+
+
+    /**
+     * Returns all the conf nodes.
+     *
+     * @return the conf nodes
+     */
+    @Override
+    public List<ConfNode> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the conf nodes.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfNodeModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of conf nodes
+     * @param end the upper bound of the range of conf nodes (not inclusive)
+     * @return the range of conf nodes
+     */
+    @Override
+    public List<ConfNode> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the conf nodes.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfNodeModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of conf nodes
+     * @param end the upper bound of the range of conf nodes (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of conf nodes
+     */
+    @Override
+    public List<ConfNode> findAll(int start, int end, OrderByComparator<ConfNode> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the conf nodes.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfNodeModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of conf nodes
+     * @param end the upper bound of the range of conf nodes (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of conf nodes
+     */
+    @Override
+    public List<ConfNode> findAll(int start, int end, OrderByComparator<ConfNode> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<ConfNode> list = null;
+        if (useFinderCache)
+        {
+            list = (List<ConfNode>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_CONFNODE);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_CONFNODE;
+                sql = sql.concat(ConfNodeModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<ConfNode>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the conf nodes from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (ConfNode confNode : findAll())
+        {
+            remove(confNode);
+        }
+    }
+
+
+    /**
+     * Returns the number of conf nodes.
+     *
+     * @return the number of conf nodes
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_CONFNODE);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "recid";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_CONFNODE;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return ConfNodeModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the conf node persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new ConfNodeModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(ConfNodeImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = asePersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = asePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = asePersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_CONFNODE = "SELECT confNode FROM ConfNode confNode";
+    private static final String _SQL_COUNT_CONFNODE = "SELECT COUNT(confNode) FROM ConfNode confNode";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "confNode.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No ConfNode exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(ConfNodePersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"recId"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class ConfNodeModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            ConfNodeModelImpl confNodeModelImpl = (ConfNodeModelImpl) baseModel;
+            long columnBitmask = confNodeModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(confNodeModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= confNodeModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(confNodeModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return ConfNodeImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return ConfNodeTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(ConfNodeModelImpl confNodeModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = confNodeModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = confNodeModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.config.management.service.persistence;
 
 import com.alepo.se.config.management.model.ConfNodeType;
@@ -30,8 +27,13 @@ import org.osgi.framework.Bundle;
 import org.osgi.framework.FrameworkUtil;
 import org.osgi.util.tracker.ServiceTracker;
 
+
 /**
- * The persistence utility for the conf node type service. This utility wraps <code>com.alepo.se.config.management.service.persistence.impl.ConfNodeTypePersistenceImpl</code> and provides direct access to the database for CRUD operations. This utility should only be used by the service layer, as it must operate within a transaction. Never access this utility in a JSP, controller, model, or other front-end class.
+ * The persistence utility for the conf node type service. This utility wraps
+ * <code>com.alepo.se.config.management.service.persistence.impl.ConfNodeTypePersistenceImpl</code>
+ * and provides direct access to the database for CRUD operations. This utility should
+ * only be used by the service layer, as it must operate within a transaction. Never
+ * access this utility in a JSP, controller, model, or other front-end class.
  *
  * <p>
  * Caching information and settings can be found in <code>portal.properties</code>
@@ -41,258 +43,305 @@ import org.osgi.util.tracker.ServiceTracker;
  * @see ConfNodeTypePersistence
  * @generated
  */
-public class ConfNodeTypeUtil {
+public class ConfNodeTypeUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Modify <code>service.xml</code> and rerun
+     * ServiceBuilder to regenerate this class.
+     */
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
+     */
+    public static void clearCache()
+    {
+        getPersistence().clearCache();
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
-	 */
-	public static void clearCache() {
-		getPersistence().clearCache();
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static void clearCache(ConfNodeType confNodeType) {
-		getPersistence().clearCache(confNodeType);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static void clearCache(ConfNodeType confNodeType)
+    {
+        getPersistence().clearCache(confNodeType);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
-	 */
-	public static long countWithDynamicQuery(DynamicQuery dynamicQuery) {
-		return getPersistence().countWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
-	 */
-	public static Map<Serializable, ConfNodeType> fetchByPrimaryKeys(
-		Set<Serializable> primaryKeys) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#countWithDynamicQuery(DynamicQuery)
+     */
+    public static long countWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().countWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().fetchByPrimaryKeys(primaryKeys);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
-	 */
-	public static List<ConfNodeType> findWithDynamicQuery(
-		DynamicQuery dynamicQuery) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#fetchByPrimaryKeys(Set)
+     */
+    public static Map<Serializable, ConfNodeType> fetchByPrimaryKeys(Set<Serializable> primaryKeys)
+    {
+        return getPersistence().fetchByPrimaryKeys(primaryKeys);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int)
-	 */
-	public static List<ConfNodeType> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery)
+     */
+    public static List<ConfNodeType> findWithDynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery);
+    }
 
-		return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery, int, int, OrderByComparator)
-	 */
-	public static List<ConfNodeType> findWithDynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<ConfNodeType> orderByComparator) {
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int)
+     */
+    public static List<ConfNodeType> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getPersistence().findWithDynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
-	 */
-	public static ConfNodeType update(ConfNodeType confNodeType) {
-		return getPersistence().update(confNodeType);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#findWithDynamicQuery(DynamicQuery,
+     *      int, int, OrderByComparator)
+     */
+    public static List<ConfNodeType> findWithDynamicQuery(DynamicQuery dynamicQuery, int start, int end,
+            OrderByComparator<ConfNodeType> orderByComparator)
+    {
+        return getPersistence().findWithDynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel, ServiceContext)
-	 */
-	public static ConfNodeType update(
-		ConfNodeType confNodeType, ServiceContext serviceContext) {
 
-		return getPersistence().update(confNodeType, serviceContext);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel)
+     */
+    public static ConfNodeType update(ConfNodeType confNodeType)
+    {
+        return getPersistence().update(confNodeType);
+    }
 
-	/**
-	 * Caches the conf node type in the entity cache if it is enabled.
-	 *
-	 * @param confNodeType the conf node type
-	 */
-	public static void cacheResult(ConfNodeType confNodeType) {
-		getPersistence().cacheResult(confNodeType);
-	}
 
-	/**
-	 * Caches the conf node types in the entity cache if it is enabled.
-	 *
-	 * @param confNodeTypes the conf node types
-	 */
-	public static void cacheResult(List<ConfNodeType> confNodeTypes) {
-		getPersistence().cacheResult(confNodeTypes);
-	}
+    /**
+     * @see com.liferay.portal.kernel.service.persistence.BasePersistence#update(com.liferay.portal.kernel.model.BaseModel,
+     *      ServiceContext)
+     */
+    public static ConfNodeType update(ConfNodeType confNodeType, ServiceContext serviceContext)
+    {
+        return getPersistence().update(confNodeType, serviceContext);
+    }
 
-	/**
-	 * Creates a new conf node type with the primary key. Does not add the conf node type to the database.
-	 *
-	 * @param recId the primary key for the new conf node type
-	 * @return the new conf node type
-	 */
-	public static ConfNodeType create(long recId) {
-		return getPersistence().create(recId);
-	}
 
-	/**
-	 * Removes the conf node type with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param recId the primary key of the conf node type
-	 * @return the conf node type that was removed
-	 * @throws NoSuchConfNodeTypeException if a conf node type with the primary key could not be found
-	 */
-	public static ConfNodeType remove(long recId)
-		throws com.alepo.se.config.management.exception.
-			NoSuchConfNodeTypeException {
+    /**
+     * Caches the conf node type in the entity cache if it is enabled.
+     *
+     * @param confNodeType the conf node type
+     */
+    public static void cacheResult(ConfNodeType confNodeType)
+    {
+        getPersistence().cacheResult(confNodeType);
+    }
 
-		return getPersistence().remove(recId);
-	}
 
-	public static ConfNodeType updateImpl(ConfNodeType confNodeType) {
-		return getPersistence().updateImpl(confNodeType);
-	}
+    /**
+     * Caches the conf node types in the entity cache if it is enabled.
+     *
+     * @param confNodeTypes the conf node types
+     */
+    public static void cacheResult(List<ConfNodeType> confNodeTypes)
+    {
+        getPersistence().cacheResult(confNodeTypes);
+    }
 
-	/**
-	 * Returns the conf node type with the primary key or throws a <code>NoSuchConfNodeTypeException</code> if it could not be found.
-	 *
-	 * @param recId the primary key of the conf node type
-	 * @return the conf node type
-	 * @throws NoSuchConfNodeTypeException if a conf node type with the primary key could not be found
-	 */
-	public static ConfNodeType findByPrimaryKey(long recId)
-		throws com.alepo.se.config.management.exception.
-			NoSuchConfNodeTypeException {
 
-		return getPersistence().findByPrimaryKey(recId);
-	}
+    /**
+     * Creates a new conf node type with the primary key. Does not add the conf node type
+     * to the database.
+     *
+     * @param recId the primary key for the new conf node type
+     * @return the new conf node type
+     */
+    public static ConfNodeType create(long recId)
+    {
+        return getPersistence().create(recId);
+    }
 
-	/**
-	 * Returns the conf node type with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param recId the primary key of the conf node type
-	 * @return the conf node type, or <code>null</code> if a conf node type with the primary key could not be found
-	 */
-	public static ConfNodeType fetchByPrimaryKey(long recId) {
-		return getPersistence().fetchByPrimaryKey(recId);
-	}
 
-	/**
-	 * Returns all the conf node types.
-	 *
-	 * @return the conf node types
-	 */
-	public static List<ConfNodeType> findAll() {
-		return getPersistence().findAll();
-	}
+    /**
+     * Removes the conf node type with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * @param recId the primary key of the conf node type
+     * @return the conf node type that was removed
+     * @throws NoSuchConfNodeTypeException if a conf node type with the primary key could
+     *             not be found
+     */
+    public static ConfNodeType remove(long recId) throws com.alepo.se.config.management.exception.NoSuchConfNodeTypeException
+    {
+        return getPersistence().remove(recId);
+    }
 
-	/**
-	 * Returns a range of all the conf node types.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ConfNodeTypeModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of conf node types
-	 * @param end the upper bound of the range of conf node types (not inclusive)
-	 * @return the range of conf node types
-	 */
-	public static List<ConfNodeType> findAll(int start, int end) {
-		return getPersistence().findAll(start, end);
-	}
 
-	/**
-	 * Returns an ordered range of all the conf node types.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ConfNodeTypeModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of conf node types
-	 * @param end the upper bound of the range of conf node types (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of conf node types
-	 */
-	public static List<ConfNodeType> findAll(
-		int start, int end, OrderByComparator<ConfNodeType> orderByComparator) {
+    public static ConfNodeType updateImpl(ConfNodeType confNodeType)
+    {
+        return getPersistence().updateImpl(confNodeType);
+    }
 
-		return getPersistence().findAll(start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns an ordered range of all the conf node types.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>ConfNodeTypeModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of conf node types
-	 * @param end the upper bound of the range of conf node types (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of conf node types
-	 */
-	public static List<ConfNodeType> findAll(
-		int start, int end, OrderByComparator<ConfNodeType> orderByComparator,
-		boolean useFinderCache) {
+    /**
+     * Returns the conf node type with the primary key or throws a
+     * <code>NoSuchConfNodeTypeException</code> if it could not be found.
+     *
+     * @param recId the primary key of the conf node type
+     * @return the conf node type
+     * @throws NoSuchConfNodeTypeException if a conf node type with the primary key could
+     *             not be found
+     */
+    public static ConfNodeType findByPrimaryKey(long recId) throws com.alepo.se.config.management.exception.NoSuchConfNodeTypeException
+    {
+        return getPersistence().findByPrimaryKey(recId);
+    }
 
-		return getPersistence().findAll(
-			start, end, orderByComparator, useFinderCache);
-	}
 
-	/**
-	 * Removes all the conf node types from the database.
-	 */
-	public static void removeAll() {
-		getPersistence().removeAll();
-	}
+    /**
+     * Returns the conf node type with the primary key or returns <code>null</code> if it
+     * could not be found.
+     *
+     * @param recId the primary key of the conf node type
+     * @return the conf node type, or <code>null</code> if a conf node type with the
+     *         primary key could not be found
+     */
+    public static ConfNodeType fetchByPrimaryKey(long recId)
+    {
+        return getPersistence().fetchByPrimaryKey(recId);
+    }
 
-	/**
-	 * Returns the number of conf node types.
-	 *
-	 * @return the number of conf node types
-	 */
-	public static int countAll() {
-		return getPersistence().countAll();
-	}
 
-	public static ConfNodeTypePersistence getPersistence() {
-		return _serviceTracker.getService();
-	}
+    /**
+     * Returns all the conf node types.
+     *
+     * @return the conf node types
+     */
+    public static List<ConfNodeType> findAll()
+    {
+        return getPersistence().findAll();
+    }
 
-	private static ServiceTracker
-		<ConfNodeTypePersistence, ConfNodeTypePersistence> _serviceTracker;
 
-	static {
-		Bundle bundle = FrameworkUtil.getBundle(ConfNodeTypePersistence.class);
+    /**
+     * Returns a range of all the conf node types.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfNodeTypeModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of conf node types
+     * @param end the upper bound of the range of conf node types (not inclusive)
+     * @return the range of conf node types
+     */
+    public static List<ConfNodeType> findAll(int start, int end)
+    {
+        return getPersistence().findAll(start, end);
+    }
 
-		ServiceTracker<ConfNodeTypePersistence, ConfNodeTypePersistence>
-			serviceTracker =
-				new ServiceTracker
-					<ConfNodeTypePersistence, ConfNodeTypePersistence>(
-						bundle.getBundleContext(),
-						ConfNodeTypePersistence.class, null);
 
-		serviceTracker.open();
+    /**
+     * Returns an ordered range of all the conf node types.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfNodeTypeModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of conf node types
+     * @param end the upper bound of the range of conf node types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of conf node types
+     */
+    public static List<ConfNodeType> findAll(int start, int end, OrderByComparator<ConfNodeType> orderByComparator)
+    {
+        return getPersistence().findAll(start, end, orderByComparator);
+    }
 
-		_serviceTracker = serviceTracker;
-	}
 
+    /**
+     * Returns an ordered range of all the conf node types.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>ConfNodeTypeModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of conf node types
+     * @param end the upper bound of the range of conf node types (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of conf node types
+     */
+    public static List<ConfNodeType> findAll(int start, int end, OrderByComparator<ConfNodeType> orderByComparator, boolean useFinderCache)
+    {
+        return getPersistence().findAll(start, end, orderByComparator, useFinderCache);
+    }
+
+
+    /**
+     * Removes all the conf node types from the database.
+     */
+    public static void removeAll()
+    {
+        getPersistence().removeAll();
+    }
+
+
+    /**
+     * Returns the number of conf node types.
+     *
+     * @return the number of conf node types
+     */
+    public static int countAll()
+    {
+        return getPersistence().countAll();
+    }
+
+
+    public static ConfNodeTypePersistence getPersistence()
+    {
+        return _serviceTracker.getService();
+    }
+
+    private static ServiceTracker<ConfNodeTypePersistence, ConfNodeTypePersistence> _serviceTracker;
+    static
+    {
+        Bundle bundle = FrameworkUtil.getBundle(ConfNodeTypePersistence.class);
+        ServiceTracker<ConfNodeTypePersistence, ConfNodeTypePersistence> serviceTracker = new ServiceTracker<ConfNodeTypePersistence, ConfNodeTypePersistence>(
+                bundle.getBundleContext(), ConfNodeTypePersistence.class, null);
+        serviceTracker.open();
+        _serviceTracker = serviceTracker;
+    }
 }

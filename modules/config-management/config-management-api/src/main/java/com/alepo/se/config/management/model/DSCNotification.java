@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.config.management.model;
 
 import com.liferay.portal.kernel.annotation.ImplementationClassName;
@@ -20,42 +17,50 @@ import com.liferay.portal.kernel.util.Accessor;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
- * The extended model interface for the DSCNotification service. Represents a row in the &quot;dscnotifications&quot; database table, with each column mapped to a property of this class.
+ * The extended model interface for the DSCNotification service. Represents a row in the
+ * &quot;dscnotifications&quot; database table, with each column mapped to a property of
+ * this class.
  *
  * @author Brian Wing Shun Chan
  * @see DSCNotificationModel
  * @generated
  */
-@ImplementationClassName(
-	"com.alepo.se.config.management.model.impl.DSCNotificationImpl"
-)
+@ImplementationClassName("com.alepo.se.config.management.model.impl.DSCNotificationImpl")
 @ProviderType
-public interface DSCNotification extends DSCNotificationModel, PersistedModel {
+public interface DSCNotification extends DSCNotificationModel, PersistedModel
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this interface directly. Add methods to <code>com.alepo.se.config.management.model.impl.DSCNotificationImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface.
-	 */
-	public static final Accessor<DSCNotification, Long> REC_ID_ACCESSOR =
-		new Accessor<DSCNotification, Long>() {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this interface directly. Add methods to
+     * <code>com.alepo.se.config.management.model.impl.DSCNotificationImpl</code> and
+     * rerun ServiceBuilder to automatically copy the method declarations to this
+     * interface.
+     */
+    public static final Accessor<DSCNotification, Long> REC_ID_ACCESSOR = new Accessor<DSCNotification, Long>()
+    {
 
-			@Override
-			public Long get(DSCNotification dscNotification) {
-				return dscNotification.getRecId();
-			}
+        @Override
+        public Long get(DSCNotification dscNotification)
+        {
+            return dscNotification.getRecId();
+        }
 
-			@Override
-			public Class<Long> getAttributeClass() {
-				return Long.class;
-			}
 
-			@Override
-			public Class<DSCNotification> getTypeClass() {
-				return DSCNotification.class;
-			}
+        @Override
+        public Class<Long> getAttributeClass()
+        {
+            return Long.class;
+        }
 
-		};
 
+        @Override
+        public Class<DSCNotification> getTypeClass()
+        {
+            return DSCNotification.class;
+        }
+    };
 }
