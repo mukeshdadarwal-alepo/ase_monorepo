@@ -11,14 +11,13 @@ import java.util.Map;
  * The Enum AffiliateState.
  */
 public enum AffiliateState {
-    
     /** The active. */
     Active(0),
     /** The Inactive. */
     Inactive(1),
     /** The Unapproved. */
     Unapproved(2),
-	/** The Rejected. */
+    /** The Rejected. */
     Rejected(3);
 
     private static Map<Integer, AffiliateState> map = new HashMap<>();
@@ -58,13 +57,14 @@ public enum AffiliateState {
     {
         return _val;
     }
-    
+
+
     /**
      * Gets the int value.
      *
      * @return the int value
      */
-    public  static Map<Integer, AffiliateState> getAffiliateStateMap()
+    public static Map<Integer, AffiliateState> getAffiliateStateMap()
     {
         return map;
     }

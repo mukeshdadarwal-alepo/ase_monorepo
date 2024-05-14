@@ -23,95 +23,97 @@ import java.util.Date;
 import java.util.List;
 import java.util.Map;
 
+
 @Component(service = RequestProcessorAbstract.class)
-public class ProvideAffiliateAllowances extends RequestProcessorAbstract {
+public class ProvideAffiliateAllowances extends RequestProcessorAbstract
+{
 
-	private static Log logger = LogFactoryUtil.getLog(ProvideAffiliateAllowances.class);
-	
-	public ProvideAffiliateAllowances() throws AlepoCustomException {
-		super(null, false);
-	}
-	
-	@Override
-	public DelegateResponse processRequest(DelegateContext ctx) 
-	{
-		DelegateResponse response = DelegateResponse.createResponse();
-		String operation = ctx.getOperationCode();
-		response.setStatusKey(operation, ResellerErrorCode.KEY_SUCCESS);
-		
-		String affiliateIndex = String.valueOf(ctx.getValue("affiliateIndex"));
-		boolean isRoot = false; 
-		try 
-		{
-			AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(Long.valueOf(affiliateIndex));
-			isRoot = affiliateHierarchy.getIsRoot();
-		} 
-		catch (NumberFormatException | PortalException | SystemException e) 
-		{
-			logger.info("Error while fetching the affiliate hierarchy");
-			response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_FETCHING_HIERARCHY);
-			logger.error("Error occurred: "+e.getMessage());
-		}
-		
-		if (isRoot)
-		{
-			try 
-			{
-				Map<String, String> banksToProvide = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "AllowancesToRootAffiliateWithoutPlan");
-				for (Map.Entry<String,String> entry : banksToProvide.entrySet())
-				{
-					String bankTypeIndex = bankTypeIndexFromBankName(entry.getKey());
-					if(bankTypeIndex.length() == 0)
-					{
-						logger.info("Error while fetching banktypeindex, please pass correct bank name in system configurations or bank not configured.");
-						response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_FETCHING_BANKTYPEINDEX, entry.getKey());
-						return response;
-					}
-					String bankBalance = entry.getValue();
-					
-					long counter = CounterLocalServiceUtil.increment(AffiliateAllowances.class.getName());
-					AffiliateAllowances affiliateAllowance = AffiliateAllowancesLocalServiceUtil.createAffiliateAllowances(counter);
-					affiliateAllowance.setAffiliateIndex(Long.valueOf(affiliateIndex));
-					affiliateAllowance.setBankTypeIndex(Long.valueOf(bankTypeIndex));
-					affiliateAllowance.setBalance(Double.valueOf(bankBalance));
-					affiliateAllowance.setStartDate(new Date());
-					
-					AffiliateAllowancesLocalServiceUtil.addAffiliateAllowances(affiliateAllowance);				
-				}
-			} 
-			catch (SystemException e) 
-			{
-				logger.info("Error while providing the allowance");
-				response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_PROVIDING_ALLOWANCE);
-				logger.error("Error occurred: "+e.getMessage());
-			}
-		}
-		
-		return response;
-	}
-	
-	@SuppressWarnings({ "unchecked", "rawtypes" })
-	public String bankTypeIndexFromBankName (String bankName)
-	{
-		String bankTypeIndex = "";
-		String bankTypeQuery = "select banktypeindex from banktypes where bankname = '"+bankName+"'";
-		logger.info("Executing Query : "+bankTypeQuery);
-		try 
-		{	
-			List<Long> billIndexesList = (List) CustomQueryLocalServiceUtil.queryResultSet(bankTypeQuery, BankTypesLocalServiceUtil.getBankTypesesCount());
-			if (billIndexesList.size()>0)
-			{
-				bankTypeIndex = String.valueOf(billIndexesList.get(0));
-			}
-			logger.info(bankTypeIndex);
-		} 
-		catch (SystemException e) 
-		{
-			logger.info("Error while fetching the bank type index");
-			logger.error("Error occurred: "+e.getMessage());
-		}
-		return bankTypeIndex;
-	}
+    private static Log logger = LogFactoryUtil.getLog(ProvideAffiliateAllowances.class);
+
+
+    public ProvideAffiliateAllowances() throws AlepoCustomException
+    {
+        super(null, false);
+    }
+
+
+    @Override
+    public DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse response = DelegateResponse.createResponse();
+        String operation = ctx.getOperationCode();
+        response.setStatusKey(operation, ResellerErrorCode.KEY_SUCCESS);
+        String affiliateIndex = String.valueOf(ctx.getValue("affiliateIndex"));
+        boolean isRoot = false;
+        try
+        {
+            AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(Long.valueOf(affiliateIndex));
+            isRoot = affiliateHierarchy.getIsRoot();
+        }
+        catch (NumberFormatException | PortalException | SystemException e)
+        {
+            logger.info("Error while fetching the affiliate hierarchy");
+            response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_FETCHING_HIERARCHY);
+            logger.error("Error occurred: " + e.getMessage());
+        }
+        if (isRoot)
+        {
+            try
+            {
+                Map<String, String> banksToProvide = SystemConfigurationsLocalServiceUtil.getConfiguration("admin",
+                        "AllowancesToRootAffiliateWithoutPlan");
+                for (Map.Entry<String, String> entry : banksToProvide.entrySet())
+                {
+                    String bankTypeIndex = bankTypeIndexFromBankName(entry.getKey());
+                    if (bankTypeIndex.length() == 0)
+                    {
+                        logger.info(
+                                "Error while fetching banktypeindex, please pass correct bank name in system configurations or bank not configured.");
+                        response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_FETCHING_BANKTYPEINDEX, entry.getKey());
+                        return response;
+                    }
+                    String bankBalance = entry.getValue();
+                    long counter = CounterLocalServiceUtil.increment(AffiliateAllowances.class.getName());
+                    AffiliateAllowances affiliateAllowance = AffiliateAllowancesLocalServiceUtil.createAffiliateAllowances(counter);
+                    affiliateAllowance.setAffiliateIndex(Long.valueOf(affiliateIndex));
+                    affiliateAllowance.setBankTypeIndex(Long.valueOf(bankTypeIndex));
+                    affiliateAllowance.setBalance(Double.valueOf(bankBalance));
+                    affiliateAllowance.setStartDate(new Date());
+                    AffiliateAllowancesLocalServiceUtil.addAffiliateAllowances(affiliateAllowance);
+                }
+            }
+            catch (SystemException e)
+            {
+                logger.info("Error while providing the allowance");
+                response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_WHILE_PROVIDING_ALLOWANCE);
+                logger.error("Error occurred: " + e.getMessage());
+            }
+        }
+        return response;
+    }
+
+
+    @SuppressWarnings({"unchecked", "rawtypes"})
+    public String bankTypeIndexFromBankName(String bankName)
+    {
+        String bankTypeIndex = "";
+        String bankTypeQuery = "select banktypeindex from banktypes where bankname = '" + bankName + "'";
+        logger.info("Executing Query : " + bankTypeQuery);
+        try
+        {
+            List<Long> billIndexesList = (List) CustomQueryLocalServiceUtil.queryResultSet(bankTypeQuery,
+                    BankTypesLocalServiceUtil.getBankTypesesCount());
+            if (billIndexesList.size() > 0)
+            {
+                bankTypeIndex = String.valueOf(billIndexesList.get(0));
+            }
+            logger.info(bankTypeIndex);
+        }
+        catch (SystemException e)
+        {
+            logger.info("Error while fetching the bank type index");
+            logger.error("Error occurred: " + e.getMessage());
+        }
+        return bankTypeIndex;
+    }
 }
-
-

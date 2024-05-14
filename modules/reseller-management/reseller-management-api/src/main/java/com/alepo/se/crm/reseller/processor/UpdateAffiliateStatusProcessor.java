@@ -1,7 +1,5 @@
 package com.alepo.se.crm.reseller.processor;
 
-
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.crm.reseller.constants.ResellerErrorCode;
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -14,7 +12,8 @@ import com.liferay.portal.kernel.exception.SystemException;
 
 
 /**
- * The class UpdateAffiliateStatusProcessor manages inventory transfer movement from one location to another.
+ * The class UpdateAffiliateStatusProcessor manages inventory transfer movement from one
+ * location to another.
  */
 @SuppressWarnings("serial")
 @Component(service = RequestProcessorAbstract.class)
@@ -35,7 +34,9 @@ public class UpdateAffiliateStatusProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -74,22 +75,6 @@ public class UpdateAffiliateStatusProcessor extends RequestProcessorAbstract
             logger_.error(e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.KEY_FAILED_TO_UPDATE_AFFILIATE_STATUS, e.getMessage());
         }
-        
         return response;
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

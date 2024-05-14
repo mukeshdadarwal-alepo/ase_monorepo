@@ -1,6 +1,5 @@
 package com.alepo.se.crm.reseller.processor;
 
-
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.reseller.constants.AffiliateState;
@@ -30,7 +29,8 @@ public class AffiliateAllowedStateUtil
 
 
     /**
-     * Fetches affiliate and check if its current state is in one of the states passed in the context
+     * Fetches affiliate and check if its current state is in one of the states passed in
+     * the context
      * 
      * @param ctx
      * @param configurationParams
@@ -69,7 +69,8 @@ public class AffiliateAllowedStateUtil
 
 
     /**
-     * Fetches affiliate object based on the context 
+     * Fetches affiliate object based on the context
+     * 
      * @param ctx
      * @return Affiliates
      * @throws SystemException
@@ -93,7 +94,8 @@ public class AffiliateAllowedStateUtil
 
 
     /**
-     * This method checks if affiliate's current state matches with any 1 of allowed states.
+     * This method checks if affiliate's current state matches with any 1 of allowed
+     * states.
      * 
      * @param affiliate
      * @throws AlepoRollBackException

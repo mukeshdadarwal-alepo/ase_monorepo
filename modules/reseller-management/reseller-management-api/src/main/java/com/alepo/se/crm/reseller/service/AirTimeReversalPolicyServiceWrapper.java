@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.reseller.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link AirTimeReversalPolicyService}.
@@ -23,38 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see AirTimeReversalPolicyService
  * @generated
  */
-public class AirTimeReversalPolicyServiceWrapper
-	implements AirTimeReversalPolicyService,
-			   ServiceWrapper<AirTimeReversalPolicyService> {
+public class AirTimeReversalPolicyServiceWrapper implements AirTimeReversalPolicyService, ServiceWrapper<AirTimeReversalPolicyService>
+{
 
-	public AirTimeReversalPolicyServiceWrapper(
-		AirTimeReversalPolicyService airTimeReversalPolicyService) {
+    public AirTimeReversalPolicyServiceWrapper(AirTimeReversalPolicyService airTimeReversalPolicyService)
+    {
+        _airTimeReversalPolicyService = airTimeReversalPolicyService;
+    }
 
-		_airTimeReversalPolicyService = airTimeReversalPolicyService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _airTimeReversalPolicyService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _airTimeReversalPolicyService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public AirTimeReversalPolicyService getWrappedService() {
-		return _airTimeReversalPolicyService;
-	}
 
-	@Override
-	public void setWrappedService(
-		AirTimeReversalPolicyService airTimeReversalPolicyService) {
+    @Override
+    public AirTimeReversalPolicyService getWrappedService()
+    {
+        return _airTimeReversalPolicyService;
+    }
 
-		_airTimeReversalPolicyService = airTimeReversalPolicyService;
-	}
 
-	private AirTimeReversalPolicyService _airTimeReversalPolicyService;
+    @Override
+    public void setWrappedService(AirTimeReversalPolicyService airTimeReversalPolicyService)
+    {
+        _airTimeReversalPolicyService = airTimeReversalPolicyService;
+    }
 
+    private AirTimeReversalPolicyService _airTimeReversalPolicyService;
 }
