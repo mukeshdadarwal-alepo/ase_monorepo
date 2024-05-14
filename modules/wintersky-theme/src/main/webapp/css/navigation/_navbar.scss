@@ -26,7 +26,7 @@
 
 /**  Css for Navbar  */
 #navbar-wrapper .navbar-dark .navbar-nav .nav-link {
-    color: var(--nav-text-color) !important;
+    color:  var(--alepo-color950) !important;
     margin: 8px 10px 8px 10px !important;
 }
 
@@ -37,8 +37,8 @@
 
 
 #navbar-wrapper .nav-item.selected{
-    border-bottom: 2px solid var(--alepo-btn-primary-background-color);
-	background-color: var(--nav-selected-bgcolor) !important;
+    border-bottom: 2px solid var(--alepo-color500);
+	background-color: var(--alepo-color400) !important;
 }
 #navbar-wrapper .nav-item .dropdown-item{
     padding-top: 10px !important;
@@ -46,8 +46,8 @@
 }
 
 #navbar-wrapper .navbar-nav > li.nav-item:hover {
-    border-bottom: 2px solid var(--alepo-btn-primary-background-color);
-    background-color: var(--nav-dropdown-bgcolor) !important;
+    border-bottom: 2px solid var(--alepo-color500);
+    background-color: var(--alepo-color400) !important;
 }
 
 #navbar-wrapper .dropdown-item:focus {
@@ -62,12 +62,12 @@
     
 }
 #navbar-wrapper .dropdown-item {
-    color: var(--nav-text-color);
+    color:  var(--alepo-color950);
 }
 
 #navbar-wrapper .dropdown-menu > li a:hover,#navbar-wrapper .dropdown-menu > li.show {
-    background-color: var(--nav-dropdown-bgcolor) !important;
-    color: var(--nav-text-color);
+    background-color: var(--alepo-color400) !important;
+    color:  var(--alepo-color950);
 }
 #navbar-wrapper .navbar {
     padding: 0px !important;

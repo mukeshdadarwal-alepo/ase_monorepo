@@ -23,6 +23,19 @@
 	globalTimeFormat = "HH:mm:ss";
 	globalServerDateTime = null;
 	calendarDateFormat = "dd-M-yy";
+	alepoColor50 = '${alepoColor50}';
+	alepoColor100 = '${alepoColor100}';
+	alepoColor200 = '${alepoColor200}';
+	alepoColor300 = '${alepoColor300}';
+	alepoColor400 = '${alepoColor400}';
+	alepoColor500 = '${alepoColor500}';
+	alepoColor600 = '${alepoColor600}';
+	alepoColor700 = '${alepoColor700}';
+	alepoColor800 = '${alepoColor800}';
+	alepoColor900 = '${alepoColor900}';
+	alepoColor950 = '${alepoColor950}';
+	alepoColorWhite='#ffffff';
+	alepoColorBlack='#1b1e21';
 	<#if globalDateFormat??>
 		globalDateFormat = '${globalDateFormat}';
 		globalTimeFormat = '${globalTimeFormat}';
@@ -30,9 +43,78 @@
 		calendarDateFormat = '${calendarDateFormat}';
 	</#if>
 	$(document).ready(function(){
-	  $('[data-toggle="popover"]').popover();
+	  	$('[data-toggle="popover"]').popover();
+		var isDarkTheme = localStorage.getItem('darkTheme');
+		var useElement = $("#toggle-color").find("use");
+		if (isDarkTheme === 'true') {
+			useElement.attr("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
+			applyColor('moon'); // Apply dark theme
+		}else{
+			useElement.attr("href", "/o/wintersky-theme/images/clay/icons.svg#moon");
+			applyColor('sun');
+		}
+	function applyColor(colorTheme){
+			if(colorTheme==='moon')
+			{
+				$('body.default').addClass('moon').removeClass('sun');
+				$('.bg-whiteColor').css('background-color', 'var(--dark)');
+				$('.border-gray300Color').css('border-color', 'var(--gray-800)');
+				document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
+				document.documentElement.style.setProperty('--alepo-color900', alepoColor100);
+				document.documentElement.style.setProperty('--alepo-color800', alepoColor200);
+				document.documentElement.style.setProperty('--alepo-color700', alepoColor300);
+				document.documentElement.style.setProperty('--alepo-color600', alepoColor400);
+				document.documentElement.style.setProperty('--alepo-color500', alepoColor500);
+				document.documentElement.style.setProperty('--alepo-color400', alepoColor600);
+				document.documentElement.style.setProperty('--alepo-color300', alepoColor700);
+				document.documentElement.style.setProperty('--alepo-color200', alepoColor800);
+				document.documentElement.style.setProperty('--alepo-color100', alepoColor900);
+				document.documentElement.style.setProperty('--alepo-color50', alepoColor950);
+				document.documentElement.style.setProperty('--nav-text-color', '#fff');
+				document.documentElement.style.setProperty('--alepo-color-black',alepoColorWhite);
+				document.documentElement.style.setProperty('--alepo-color-white',alepoColorBlack);
+				document.documentElement.style.setProperty('--alepo-color0',alepoColorBlack);
+				document.documentElement.style.setProperty('--alepo-color1000',alepoColorWhite);
+			}else {
+				$('body.default').addClass('sun').removeClass('moon');
+				jQuery('.aleposewrapper .card').removeClass('bg-dark');
+				$('.bg-whiteColor').css('background-color', 'var(--white)');
+				$('.border-gray300Color').css('border-color', 'var(--gray-300)');
+				document.documentElement.style.setProperty('--alepo-color50', alepoColor50);
+				document.documentElement.style.setProperty('--alepo-color100', alepoColor100);
+				document.documentElement.style.setProperty('--alepo-color200', alepoColor200);
+				document.documentElement.style.setProperty('--alepo-color300', alepoColor300);
+				document.documentElement.style.setProperty('--alepo-color400', alepoColor400);
+				document.documentElement.style.setProperty('--alepo-color500', alepoColor500);
+				document.documentElement.style.setProperty('--alepo-color600', alepoColor600);
+				document.documentElement.style.setProperty('--alepo-color700', alepoColor700);
+				document.documentElement.style.setProperty('--alepo-color800', alepoColor800);
+				document.documentElement.style.setProperty('--alepo-color900', alepoColor900);
+				document.documentElement.style.setProperty('--alepo-color950', alepoColor950);
+				document.documentElement.style.setProperty('--alepo-color-black', alepoColorBlack);
+				document.documentElement.style.setProperty('--alepo-color-white',alepoColorWhite);
+				document.documentElement.style.setProperty('--alepo-background', alepoColor50);
+				document.documentElement.style.setProperty('--alepo-color0', alepoColorWhite);
+				document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
+			}
+		}
+
+		$("#toggle-color").click(function() {
+			var useElement = this.querySelector("use");
+			if (useElement.getAttribute("href") === "/o/wintersky-theme/images/clay/icons.svg#sun") {
+				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#moon"); // Change #moon to the appropriate icon name
+				localStorage.setItem('darkTheme', 'false');
+				applyColor('sun');
+			} else {
+				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
+				localStorage.setItem('darkTheme', 'true');
+				applyColor('moon');	
+			}
+		});
+
 	});
 </script>
+
 <div class="d-flex flex-column min-vh-100">
 	<#if show_control_menu>
         <@liferay.control_menu />
@@ -57,7 +139,10 @@
 							<div class="autofit-col autofit-col-expand">
 								
 							</div>
-							<div class="autofit-col pl-2 mr-2 vertical-bar lang_ht">
+							<div class="autofit-col pl-2 mr-2 lang_ht">
+								<a><svg class="lexicon-icon lexicon-icon-moon" role="presentation" id="toggle-color"><use href="/o/wintersky-theme/images/clay/icons.svg#moon"></use></svg></a>
+							</div>
+							<div class="autofit-col pl-2 mr-2 vertical-bar ">
 								<@liferay_portlet["runtime"]
 												defaultPreferences=default_preferences
 												portletProviderAction=portletProviderAction.VIEW
@@ -109,15 +194,15 @@
 
 		<#if show_footer>
 			<footer id="footer" role="contentinfo">
-				<div class="container">
+				<div class="container-fluid p-3">
 					<div class="row px-2">
-						<div class="col-md-5 text-center text-md-left">
+						<div class="col-3 text-center text-md-left">
 							<@liferay.language key="footer-copyright" />
 							<a class="footer-text-color" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external"><@liferay.language key="footer.company" /></a>&nbsp;<@liferay.language key="footer.year" />&nbsp;
 							| &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html" target="popup" 
   									onclick="window.open('/o/alepo-theme/html/agreement.html','popup','width=600,height=600'); return false;"><@liferay.language key="footer.company.agreement" /></a> 
 						</div>
-						<div class="col-md-7 text-center text-md-left">
+						<div class="col text-center text-md-left">
 						<marquee class="license_expiration_message"> ${license_expiration_message} </marquee>
 						</div>
 					</div>

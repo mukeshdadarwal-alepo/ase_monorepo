@@ -2,16 +2,16 @@
 /**
  * Clay 3.28.0
  *
- * SPDX-FileCopyrightText: © 2020 Liferay, Inc. <https://liferay.com>
- * SPDX-FileCopyrightText: © 2020 Contributors to the project Clay <https://github.com/liferay/clay/graphs/contributors>
+ * SPDX-FileCopyrightText: Â© 2020 Liferay, Inc. <https://liferay.com>
+ * SPDX-FileCopyrightText: Â© 2020 Contributors to the project Clay <https://github.com/liferay/clay/graphs/contributors>
  *
  * SPDX-License-Identifier: BSD-3-Clause
  */
 /**
  * Bootstrap v4.4.1
  *
- * SPDX-FileCopyrightText: © 2019 Twitter, Inc. <https://twitter.com>
- * SPDX-FileCopyrightText: © 2019 The Bootstrap Authors <https://getbootstrap.com/>
+ * SPDX-FileCopyrightText: Â© 2019 Twitter, Inc. <https://twitter.com>
+ * SPDX-FileCopyrightText: Â© 2019 The Bootstrap Authors <https://getbootstrap.com/>
  *
  * SPDX-License-Identifier: LicenseRef-MIT-Bootstrap
  */
@@ -48,7 +48,7 @@
 
 /* REUSE-Snippet-Begin
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: © 2016 Nicolas Gallagher and Jonathan Neal <https://github.com/necolas/normalize.css>
+ * SPDX-FileCopyrightText: Â© 2016 Nicolas Gallagher and Jonathan Neal <https://github.com/necolas/normalize.css>
  */
 *,
 *::before,
@@ -452,7 +452,7 @@ mark:before,
   font-size: 0.875rem;
 }
 .blockquote-footer::before {
-  content: "— ";
+  content: "â€”Â ";
 }
 
 b {
@@ -25383,7 +25383,7 @@ button.bg-dark:focus {
 }
 /* REUSE-Snippet-Begin
  * SPDX-License-Identifier: MIT
- * SPDX-Copyright: © 2012 Nicolas Gallagher <https://github.com/suitcss/components-flex-embed>
+ * SPDX-Copyright: Â© 2012 Nicolas Gallagher <https://github.com/suitcss/components-flex-embed>
  */
 .embed-responsive {
   display: block;
@@ -30630,7 +30630,7 @@ a.text-dark:hover, a.text-dark:focus {
 
 /* REUSE-Snippet-Begin
  * SPDX-License-Identifier: MIT
- * SPDX-FileCopyrightText: © 2018 HTML5 Boilerplate <https://github.com/h5bp/main.css>
+ * SPDX-FileCopyrightText: Â© 2018 HTML5 Boilerplate <https://github.com/h5bp/main.css>
  */
 @media print {
   *,
