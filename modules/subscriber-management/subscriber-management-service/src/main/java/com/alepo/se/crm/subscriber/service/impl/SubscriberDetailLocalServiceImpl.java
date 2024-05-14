@@ -257,8 +257,7 @@ public class SubscriberDetailLocalServiceImpl extends SubscriberDetailLocalServi
      * @see com.alepo.product.ase.service.SubscriberDetailLocalService#
      * addSubscriberDetailAsAffiliate(com.alepo.product.ase.model.SubscriberDetail)
      */
-    public SubscriberDetail addSubscriberDetailAsAffiliate(SubscriberDetail subscriberDetail)
-            throws PortalException, SystemException
+    public SubscriberDetail addSubscriberDetailAsAffiliate(SubscriberDetail subscriberDetail) throws PortalException, SystemException
     {
         // Subscriber subscriber =
         // SubscriberLocalServiceUtil.getSubscriber(subscriberDetail.getUserIndex());

@@ -15,6 +15,7 @@ import java.io.File;
 
 import org.apache.commons.lang.StringUtils;
 
+
 /**
  * The extended model implementation for the UserDocuments service. Represents a row in
  * the &quot;userdocuments&quot; database table, with each column mapped to a property of
@@ -31,8 +32,10 @@ import org.apache.commons.lang.StringUtils;
 public class UserDocumentsImpl extends UserDocumentsBaseImpl
 {
 
-    public String getFilePathForBrowserDisplay() {
-        if (!StringUtils.isEmpty(getFilePath())) {
+    public String getFilePathForBrowserDisplay()
+    {
+        if (!StringUtils.isEmpty(getFilePath()))
+        {
             return new File(getFilePath().replace("\\", "//")).getName();
         }
         return "";

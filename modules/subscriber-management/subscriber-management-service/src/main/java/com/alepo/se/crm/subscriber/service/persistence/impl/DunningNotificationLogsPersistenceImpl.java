@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service.persistence.impl;
 
 import com.alepo.se.crm.subscriber.exception.NoSuchDunningNotificationLogsException;
@@ -56,6 +53,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the dunning notification logs service.
  *
@@ -66,698 +64,680 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {DunningNotificationLogsPersistence.class, BasePersistence.class}
-)
-public class DunningNotificationLogsPersistenceImpl
-	extends BasePersistenceImpl<DunningNotificationLogs>
-	implements DunningNotificationLogsPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>DunningNotificationLogsUtil</code> to access the dunning notification logs persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		DunningNotificationLogsImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public DunningNotificationLogsPersistenceImpl() {
-		setModelClass(DunningNotificationLogs.class);
-
-		setModelImplClass(DunningNotificationLogsImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(DunningNotificationLogsTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the dunning notification logs in the entity cache if it is enabled.
-	 *
-	 * @param dunningNotificationLogs the dunning notification logs
-	 */
-	@Override
-	public void cacheResult(DunningNotificationLogs dunningNotificationLogs) {
-		dummyEntityCache.putResult(
-			DunningNotificationLogsImpl.class,
-			dunningNotificationLogs.getPrimaryKey(), dunningNotificationLogs);
-	}
-
-	/**
-	 * Caches the dunning notification logses in the entity cache if it is enabled.
-	 *
-	 * @param dunningNotificationLogses the dunning notification logses
-	 */
-	@Override
-	public void cacheResult(
-		List<DunningNotificationLogs> dunningNotificationLogses) {
-
-		for (DunningNotificationLogs dunningNotificationLogs :
-				dunningNotificationLogses) {
-
-			if (dummyEntityCache.getResult(
-					DunningNotificationLogsImpl.class,
-					dunningNotificationLogs.getPrimaryKey()) == null) {
-
-				cacheResult(dunningNotificationLogs);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all dunning notification logses.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(DunningNotificationLogsImpl.class);
-
-		dummyFinderCache.clearCache(DunningNotificationLogsImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the dunning notification logs.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(DunningNotificationLogs dunningNotificationLogs) {
-		dummyEntityCache.removeResult(
-			DunningNotificationLogsImpl.class, dunningNotificationLogs);
-	}
-
-	@Override
-	public void clearCache(
-		List<DunningNotificationLogs> dunningNotificationLogses) {
-
-		for (DunningNotificationLogs dunningNotificationLogs :
-				dunningNotificationLogses) {
-
-			dummyEntityCache.removeResult(
-				DunningNotificationLogsImpl.class, dunningNotificationLogs);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(DunningNotificationLogsImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				DunningNotificationLogsImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new dunning notification logs with the primary key. Does not add the dunning notification logs to the database.
-	 *
-	 * @param notificationLogIndex the primary key for the new dunning notification logs
-	 * @return the new dunning notification logs
-	 */
-	@Override
-	public DunningNotificationLogs create(long notificationLogIndex) {
-		DunningNotificationLogs dunningNotificationLogs =
-			new DunningNotificationLogsImpl();
-
-		dunningNotificationLogs.setNew(true);
-		dunningNotificationLogs.setPrimaryKey(notificationLogIndex);
-
-		return dunningNotificationLogs;
-	}
-
-	/**
-	 * Removes the dunning notification logs with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param notificationLogIndex the primary key of the dunning notification logs
-	 * @return the dunning notification logs that was removed
-	 * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with the primary key could not be found
-	 */
-	@Override
-	public DunningNotificationLogs remove(long notificationLogIndex)
-		throws NoSuchDunningNotificationLogsException {
-
-		return remove((Serializable)notificationLogIndex);
-	}
-
-	/**
-	 * Removes the dunning notification logs with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the dunning notification logs
-	 * @return the dunning notification logs that was removed
-	 * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with the primary key could not be found
-	 */
-	@Override
-	public DunningNotificationLogs remove(Serializable primaryKey)
-		throws NoSuchDunningNotificationLogsException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			DunningNotificationLogs dunningNotificationLogs =
-				(DunningNotificationLogs)session.get(
-					DunningNotificationLogsImpl.class, primaryKey);
-
-			if (dunningNotificationLogs == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchDunningNotificationLogsException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(dunningNotificationLogs);
-		}
-		catch (NoSuchDunningNotificationLogsException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected DunningNotificationLogs removeImpl(
-		DunningNotificationLogs dunningNotificationLogs) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(dunningNotificationLogs)) {
-				dunningNotificationLogs = (DunningNotificationLogs)session.get(
-					DunningNotificationLogsImpl.class,
-					dunningNotificationLogs.getPrimaryKeyObj());
-			}
-
-			if (dunningNotificationLogs != null) {
-				session.delete(dunningNotificationLogs);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (dunningNotificationLogs != null) {
-			clearCache(dunningNotificationLogs);
-		}
-
-		return dunningNotificationLogs;
-	}
-
-	@Override
-	public DunningNotificationLogs updateImpl(
-		DunningNotificationLogs dunningNotificationLogs) {
-
-		boolean isNew = dunningNotificationLogs.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(dunningNotificationLogs);
-			}
-			else {
-				dunningNotificationLogs =
-					(DunningNotificationLogs)session.merge(
-						dunningNotificationLogs);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			DunningNotificationLogsImpl.class, dunningNotificationLogs, false,
-			true);
-
-		if (isNew) {
-			dunningNotificationLogs.setNew(false);
-		}
-
-		dunningNotificationLogs.resetOriginalValues();
-
-		return dunningNotificationLogs;
-	}
-
-	/**
-	 * Returns the dunning notification logs with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the dunning notification logs
-	 * @return the dunning notification logs
-	 * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with the primary key could not be found
-	 */
-	@Override
-	public DunningNotificationLogs findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchDunningNotificationLogsException {
-
-		DunningNotificationLogs dunningNotificationLogs = fetchByPrimaryKey(
-			primaryKey);
-
-		if (dunningNotificationLogs == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchDunningNotificationLogsException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return dunningNotificationLogs;
-	}
-
-	/**
-	 * Returns the dunning notification logs with the primary key or throws a <code>NoSuchDunningNotificationLogsException</code> if it could not be found.
-	 *
-	 * @param notificationLogIndex the primary key of the dunning notification logs
-	 * @return the dunning notification logs
-	 * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with the primary key could not be found
-	 */
-	@Override
-	public DunningNotificationLogs findByPrimaryKey(long notificationLogIndex)
-		throws NoSuchDunningNotificationLogsException {
-
-		return findByPrimaryKey((Serializable)notificationLogIndex);
-	}
-
-	/**
-	 * Returns the dunning notification logs with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param notificationLogIndex the primary key of the dunning notification logs
-	 * @return the dunning notification logs, or <code>null</code> if a dunning notification logs with the primary key could not be found
-	 */
-	@Override
-	public DunningNotificationLogs fetchByPrimaryKey(
-		long notificationLogIndex) {
-
-		return fetchByPrimaryKey((Serializable)notificationLogIndex);
-	}
-
-	/**
-	 * Returns all the dunning notification logses.
-	 *
-	 * @return the dunning notification logses
-	 */
-	@Override
-	public List<DunningNotificationLogs> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the dunning notification logses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>DunningNotificationLogsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of dunning notification logses
-	 * @param end the upper bound of the range of dunning notification logses (not inclusive)
-	 * @return the range of dunning notification logses
-	 */
-	@Override
-	public List<DunningNotificationLogs> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the dunning notification logses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>DunningNotificationLogsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of dunning notification logses
-	 * @param end the upper bound of the range of dunning notification logses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of dunning notification logses
-	 */
-	@Override
-	public List<DunningNotificationLogs> findAll(
-		int start, int end,
-		OrderByComparator<DunningNotificationLogs> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the dunning notification logses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>DunningNotificationLogsModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of dunning notification logses
-	 * @param end the upper bound of the range of dunning notification logses (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of dunning notification logses
-	 */
-	@Override
-	public List<DunningNotificationLogs> findAll(
-		int start, int end,
-		OrderByComparator<DunningNotificationLogs> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<DunningNotificationLogs> list = null;
-
-		if (useFinderCache) {
-			list = (List<DunningNotificationLogs>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_DUNNINGNOTIFICATIONLOGS);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_DUNNINGNOTIFICATIONLOGS;
-
-				sql = sql.concat(
-					DunningNotificationLogsModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<DunningNotificationLogs>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the dunning notification logses from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (DunningNotificationLogs dunningNotificationLogs : findAll()) {
-			remove(dunningNotificationLogs);
-		}
-	}
-
-	/**
-	 * Returns the number of dunning notification logses.
-	 *
-	 * @return the number of dunning notification logses
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(
-					_SQL_COUNT_DUNNINGNOTIFICATIONLOGS);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "notificationLogIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_DUNNINGNOTIFICATIONLOGS;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return DunningNotificationLogsModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the dunning notification logs persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new DunningNotificationLogsModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(
-			DunningNotificationLogsImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_DUNNINGNOTIFICATIONLOGS =
-		"SELECT dunningNotificationLogs FROM DunningNotificationLogs dunningNotificationLogs";
-
-	private static final String _SQL_COUNT_DUNNINGNOTIFICATIONLOGS =
-		"SELECT COUNT(dunningNotificationLogs) FROM DunningNotificationLogs dunningNotificationLogs";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS =
-		"dunningNotificationLogs.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No DunningNotificationLogs exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		DunningNotificationLogsPersistenceImpl.class);
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class DunningNotificationLogsModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			DunningNotificationLogsModelImpl dunningNotificationLogsModelImpl =
-				(DunningNotificationLogsModelImpl)baseModel;
-
-			long columnBitmask =
-				dunningNotificationLogsModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					dunningNotificationLogsModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						dunningNotificationLogsModelImpl.getColumnBitmask(
-							columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					dunningNotificationLogsModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return DunningNotificationLogsImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return DunningNotificationLogsTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			DunningNotificationLogsModelImpl dunningNotificationLogsModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						dunningNotificationLogsModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] =
-						dunningNotificationLogsModelImpl.getColumnValue(
-							columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {DunningNotificationLogsPersistence.class, BasePersistence.class})
+public class DunningNotificationLogsPersistenceImpl extends BasePersistenceImpl<DunningNotificationLogs> implements DunningNotificationLogsPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>DunningNotificationLogsUtil</code> to access the dunning notification logs
+     * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
+     * this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = DunningNotificationLogsImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public DunningNotificationLogsPersistenceImpl()
+    {
+        setModelClass(DunningNotificationLogs.class);
+        setModelImplClass(DunningNotificationLogsImpl.class);
+        setModelPKClass(long.class);
+        setTable(DunningNotificationLogsTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the dunning notification logs in the entity cache if it is enabled.
+     *
+     * @param dunningNotificationLogs the dunning notification logs
+     */
+    @Override
+    public void cacheResult(DunningNotificationLogs dunningNotificationLogs)
+    {
+        dummyEntityCache.putResult(DunningNotificationLogsImpl.class, dunningNotificationLogs.getPrimaryKey(), dunningNotificationLogs);
+    }
+
+
+    /**
+     * Caches the dunning notification logses in the entity cache if it is enabled.
+     *
+     * @param dunningNotificationLogses the dunning notification logses
+     */
+    @Override
+    public void cacheResult(List<DunningNotificationLogs> dunningNotificationLogses)
+    {
+        for (DunningNotificationLogs dunningNotificationLogs : dunningNotificationLogses)
+        {
+            if (dummyEntityCache.getResult(DunningNotificationLogsImpl.class, dunningNotificationLogs.getPrimaryKey()) == null)
+            {
+                cacheResult(dunningNotificationLogs);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all dunning notification logses.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(DunningNotificationLogsImpl.class);
+        dummyFinderCache.clearCache(DunningNotificationLogsImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the dunning notification logs.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(DunningNotificationLogs dunningNotificationLogs)
+    {
+        dummyEntityCache.removeResult(DunningNotificationLogsImpl.class, dunningNotificationLogs);
+    }
+
+
+    @Override
+    public void clearCache(List<DunningNotificationLogs> dunningNotificationLogses)
+    {
+        for (DunningNotificationLogs dunningNotificationLogs : dunningNotificationLogses)
+        {
+            dummyEntityCache.removeResult(DunningNotificationLogsImpl.class, dunningNotificationLogs);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(DunningNotificationLogsImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(DunningNotificationLogsImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new dunning notification logs with the primary key. Does not add the
+     * dunning notification logs to the database.
+     *
+     * @param notificationLogIndex the primary key for the new dunning notification logs
+     * @return the new dunning notification logs
+     */
+    @Override
+    public DunningNotificationLogs create(long notificationLogIndex)
+    {
+        DunningNotificationLogs dunningNotificationLogs = new DunningNotificationLogsImpl();
+        dunningNotificationLogs.setNew(true);
+        dunningNotificationLogs.setPrimaryKey(notificationLogIndex);
+        return dunningNotificationLogs;
+    }
+
+
+    /**
+     * Removes the dunning notification logs with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param notificationLogIndex the primary key of the dunning notification logs
+     * @return the dunning notification logs that was removed
+     * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with
+     *             the primary key could not be found
+     */
+    @Override
+    public DunningNotificationLogs remove(long notificationLogIndex) throws NoSuchDunningNotificationLogsException
+    {
+        return remove((Serializable) notificationLogIndex);
+    }
+
+
+    /**
+     * Removes the dunning notification logs with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the dunning notification logs
+     * @return the dunning notification logs that was removed
+     * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with
+     *             the primary key could not be found
+     */
+    @Override
+    public DunningNotificationLogs remove(Serializable primaryKey) throws NoSuchDunningNotificationLogsException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            DunningNotificationLogs dunningNotificationLogs = (DunningNotificationLogs) session.get(DunningNotificationLogsImpl.class, primaryKey);
+            if (dunningNotificationLogs == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchDunningNotificationLogsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(dunningNotificationLogs);
+        }
+        catch (NoSuchDunningNotificationLogsException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected DunningNotificationLogs removeImpl(DunningNotificationLogs dunningNotificationLogs)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(dunningNotificationLogs))
+            {
+                dunningNotificationLogs = (DunningNotificationLogs) session.get(DunningNotificationLogsImpl.class,
+                        dunningNotificationLogs.getPrimaryKeyObj());
+            }
+            if (dunningNotificationLogs != null)
+            {
+                session.delete(dunningNotificationLogs);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (dunningNotificationLogs != null)
+        {
+            clearCache(dunningNotificationLogs);
+        }
+        return dunningNotificationLogs;
+    }
+
+
+    @Override
+    public DunningNotificationLogs updateImpl(DunningNotificationLogs dunningNotificationLogs)
+    {
+        boolean isNew = dunningNotificationLogs.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(dunningNotificationLogs);
+            }
+            else
+            {
+                dunningNotificationLogs = (DunningNotificationLogs) session.merge(dunningNotificationLogs);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(DunningNotificationLogsImpl.class, dunningNotificationLogs, false, true);
+        if (isNew)
+        {
+            dunningNotificationLogs.setNew(false);
+        }
+        dunningNotificationLogs.resetOriginalValues();
+        return dunningNotificationLogs;
+    }
+
+
+    /**
+     * Returns the dunning notification logs with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the dunning notification logs
+     * @return the dunning notification logs
+     * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with
+     *             the primary key could not be found
+     */
+    @Override
+    public DunningNotificationLogs findByPrimaryKey(Serializable primaryKey) throws NoSuchDunningNotificationLogsException
+    {
+        DunningNotificationLogs dunningNotificationLogs = fetchByPrimaryKey(primaryKey);
+        if (dunningNotificationLogs == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchDunningNotificationLogsException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return dunningNotificationLogs;
+    }
+
+
+    /**
+     * Returns the dunning notification logs with the primary key or throws a
+     * <code>NoSuchDunningNotificationLogsException</code> if it could not be found.
+     *
+     * @param notificationLogIndex the primary key of the dunning notification logs
+     * @return the dunning notification logs
+     * @throws NoSuchDunningNotificationLogsException if a dunning notification logs with
+     *             the primary key could not be found
+     */
+    @Override
+    public DunningNotificationLogs findByPrimaryKey(long notificationLogIndex) throws NoSuchDunningNotificationLogsException
+    {
+        return findByPrimaryKey((Serializable) notificationLogIndex);
+    }
+
+
+    /**
+     * Returns the dunning notification logs with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param notificationLogIndex the primary key of the dunning notification logs
+     * @return the dunning notification logs, or <code>null</code> if a dunning
+     *         notification logs with the primary key could not be found
+     */
+    @Override
+    public DunningNotificationLogs fetchByPrimaryKey(long notificationLogIndex)
+    {
+        return fetchByPrimaryKey((Serializable) notificationLogIndex);
+    }
+
+
+    /**
+     * Returns all the dunning notification logses.
+     *
+     * @return the dunning notification logses
+     */
+    @Override
+    public List<DunningNotificationLogs> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the dunning notification logses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>DunningNotificationLogsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of dunning notification logses
+     * @param end the upper bound of the range of dunning notification logses (not
+     *            inclusive)
+     * @return the range of dunning notification logses
+     */
+    @Override
+    public List<DunningNotificationLogs> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the dunning notification logses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>DunningNotificationLogsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of dunning notification logses
+     * @param end the upper bound of the range of dunning notification logses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of dunning notification logses
+     */
+    @Override
+    public List<DunningNotificationLogs> findAll(int start, int end, OrderByComparator<DunningNotificationLogs> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the dunning notification logses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from
+     * <code>DunningNotificationLogsModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of dunning notification logses
+     * @param end the upper bound of the range of dunning notification logses (not
+     *            inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of dunning notification logses
+     */
+    @Override
+    public List<DunningNotificationLogs> findAll(int start, int end, OrderByComparator<DunningNotificationLogs> orderByComparator,
+            boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<DunningNotificationLogs> list = null;
+        if (useFinderCache)
+        {
+            list = (List<DunningNotificationLogs>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_DUNNINGNOTIFICATIONLOGS);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_DUNNINGNOTIFICATIONLOGS;
+                sql = sql.concat(DunningNotificationLogsModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<DunningNotificationLogs>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the dunning notification logses from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (DunningNotificationLogs dunningNotificationLogs : findAll())
+        {
+            remove(dunningNotificationLogs);
+        }
+    }
+
+
+    /**
+     * Returns the number of dunning notification logses.
+     *
+     * @return the number of dunning notification logses
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_DUNNINGNOTIFICATIONLOGS);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "notificationLogIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_DUNNINGNOTIFICATIONLOGS;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return DunningNotificationLogsModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the dunning notification logs persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class,
+                new DunningNotificationLogsModelArgumentsResolver(), new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(DunningNotificationLogsImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = subscriberPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_DUNNINGNOTIFICATIONLOGS = "SELECT dunningNotificationLogs FROM DunningNotificationLogs dunningNotificationLogs";
+    private static final String _SQL_COUNT_DUNNINGNOTIFICATIONLOGS = "SELECT COUNT(dunningNotificationLogs) FROM DunningNotificationLogs dunningNotificationLogs";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "dunningNotificationLogs.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No DunningNotificationLogs exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(DunningNotificationLogsPersistenceImpl.class);
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class DunningNotificationLogsModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            DunningNotificationLogsModelImpl dunningNotificationLogsModelImpl = (DunningNotificationLogsModelImpl) baseModel;
+            long columnBitmask = dunningNotificationLogsModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(dunningNotificationLogsModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= dunningNotificationLogsModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(dunningNotificationLogsModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return DunningNotificationLogsImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return DunningNotificationLogsTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(DunningNotificationLogsModelImpl dunningNotificationLogsModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = dunningNotificationLogsModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = dunningNotificationLogsModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

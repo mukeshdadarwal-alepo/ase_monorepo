@@ -26,6 +26,8 @@ public class PlanServiceOptionHook // implements ImportExportHook
 {
 
     private static Log logger = LogFactoryUtil.getLog(PlanServiceOptionHook.class);
+
+
     @SuppressWarnings({"rawtypes", "unchecked"})
     public Map<String, Set<String>> process(String entity, List list, Map<String, Set<String>> map)
     {
@@ -70,7 +72,7 @@ public class PlanServiceOptionHook // implements ImportExportHook
         }
         catch (SystemException e)
         {
-            logger.warn("Error occurred: "+e.getMessage());
+            logger.warn("Error occurred: " + e.getMessage());
         }
         DynamicQuery dynamicQuery2 = RatePlanLocalServiceUtil.dynamicQuery();
         dynamicQuery2.add(PropertyFactoryUtil.forName("name").in(rateOrTieredNames.toArray()));
@@ -96,7 +98,7 @@ public class PlanServiceOptionHook // implements ImportExportHook
         }
         catch (SystemException e)
         {
-            logger.warn("Error occurred: "+e.getMessage());
+            logger.warn("Error occurred: " + e.getMessage());
         }
         DynamicQuery dynamicQuery3 = TieredTariffPolicyLocalServiceUtil.dynamicQuery();
         dynamicQuery3.add(PropertyFactoryUtil.forName("name").in(rateOrTieredNames.toArray()));
@@ -122,7 +124,7 @@ public class PlanServiceOptionHook // implements ImportExportHook
         }
         catch (SystemException e)
         {
-            logger.warn("Error occurred: "+e.getMessage());
+            logger.warn("Error occurred: " + e.getMessage());
         }
         return map;
     }

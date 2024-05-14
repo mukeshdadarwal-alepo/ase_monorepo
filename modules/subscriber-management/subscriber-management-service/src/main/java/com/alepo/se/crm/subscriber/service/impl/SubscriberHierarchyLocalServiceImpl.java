@@ -50,29 +50,45 @@ public class SubscriberHierarchyLocalServiceImpl extends SubscriberHierarchyLoca
 
     private final static Log logger = LogFactoryUtil.getLog(SubscriberHierarchyLocalServiceImpl.class);
 
-    public SubscriberHierarchy findBySubscriberIndex(long SubscriberIndex) {
-        try {
+
+    public SubscriberHierarchy findBySubscriberIndex(long SubscriberIndex)
+    {
+        try
+        {
             return this.subscriberHierarchyPersistence.findBySubscriberIndex(SubscriberIndex);
-        } catch (SystemException | NoSuchSubscriberHierarchyException e) {
+        }
+        catch (SystemException | NoSuchSubscriberHierarchyException e)
+        {
             return null;
         }
     }
 
-    public SubscriberHierarchy findBySubscriberId(String subscriberId) {
-        try {
+
+    public SubscriberHierarchy findBySubscriberId(String subscriberId)
+    {
+        try
+        {
             return this.subscriberHierarchyPersistence.findBySubscriberId(subscriberId);
-        } catch (SystemException | NoSuchSubscriberHierarchyException e) {
+        }
+        catch (SystemException | NoSuchSubscriberHierarchyException e)
+        {
             return null;
         }
     }
 
-    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex) throws SystemException {
-        try {
+
+    public List<SubscriberHierarchy> findByParentSubscriberIndex(long parentSubscriberIndex) throws SystemException
+    {
+        try
+        {
             return this.subscriberHierarchyPersistence.findByParentSubscriberIndex(parentSubscriberIndex);
-        } catch (SystemException e) {
+        }
+        catch (SystemException e)
+        {
             return null;
         }
     }
+
 
     /**
      * Method to get the subscriber hierarchy.
@@ -80,22 +96,26 @@ public class SubscriberHierarchyLocalServiceImpl extends SubscriberHierarchyLoca
      * @param subscriberIndex the subscriber index.
      * @return the map of level and {@link SubscriberHierarchy} object
      */
-    public Map<Integer, SubscriberHierarchy> getHierarchyForSubscriber(Long subscriberIndex) {
+    public Map<Integer, SubscriberHierarchy> getHierarchyForSubscriber(Long subscriberIndex)
+    {
         Map<Integer, SubscriberHierarchy> levelMap = new TreeMap<>();
         logger.info("Getting Hierarchy for Subscriber " + subscriberIndex);
-        try {
+        try
+        {
             SubscriberHierarchy hierarchy = getSubscriberHierarchy(subscriberIndex);
-            if (hierarchy == null) {
+            if (hierarchy == null)
+            {
                 logger.info("Subscriber Hierarchy not found for user.");
                 return levelMap;
             }
             int level = hierarchy.getLevel();
             levelMap.put(level, hierarchy);
             Long parentIndex = hierarchy.getParentSubscriberIndex();
-
-            while (parentIndex != 0) {
+            while (parentIndex != 0)
+            {
                 SubscriberHierarchy subHierarchy = getSubscriberHierarchy(parentIndex);
-                if (subHierarchy != null) {
+                if (subHierarchy != null)
+                {
                     parentIndex = subHierarchy.getParentSubscriberIndex();
                     levelMap.put(subHierarchy.getLevel(), subHierarchy);
                 }

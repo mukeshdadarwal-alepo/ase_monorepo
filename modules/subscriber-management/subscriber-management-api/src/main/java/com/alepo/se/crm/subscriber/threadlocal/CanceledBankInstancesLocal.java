@@ -17,6 +17,7 @@ public class CanceledBankInstancesLocal
     Map<Long, List<BankInstances>> _bankInstancesItems = new HashMap<>();
     private String _operationName = "";
 
+
     public Map<Long, List<BankInstances>> getBankInstancesItems()
     {
         _logger.debug("CanceledBankInstancesLocal getBankInstancesItems: " + this._bankInstancesItems);

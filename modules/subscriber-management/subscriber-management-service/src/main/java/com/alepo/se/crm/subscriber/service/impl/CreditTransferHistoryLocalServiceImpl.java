@@ -125,28 +125,32 @@ public class CreditTransferHistoryLocalServiceImpl extends CreditTransferHistory
         }
         return 0.0;
     }
-    
-    public double getTotalBalanceTransferredThisMonth(long sourceSubIndex, long bankTypeIndex, String startDate,
-            String endDate) throws SystemException {
-        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX ="
-                + sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex
-                + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
+
+
+    public double getTotalBalanceTransferredThisMonth(long sourceSubIndex, long bankTypeIndex, String startDate, String endDate)
+            throws SystemException
+    {
+        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX =" + sourceSubIndex
+                + " and BANKTYPEINDEX=" + bankTypeIndex + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
-        if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null) {
+        if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null)
+        {
             return (double) balanceObj.get(0);
         }
         return 0.0;
     }
-    
-    public double getTotalBalanceTransferredThisBillingCycle(long sourceSubIndex, long bankTypeIndex, String startDate,
-            String endDate) throws SystemException {
-        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX ="
-                + sourceSubIndex + " and BANKTYPEINDEX=" + bankTypeIndex
-                + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
+
+
+    public double getTotalBalanceTransferredThisBillingCycle(long sourceSubIndex, long bankTypeIndex, String startDate, String endDate)
+            throws SystemException
+    {
+        String query = "select sum(BALANCETRANSFERRED) from credittransferhistory where SOURCESUBSCRIBERINDEX =" + sourceSubIndex
+                + " and BANKTYPEINDEX=" + bankTypeIndex + " and (cast(TRANSACTIONDATE as date) between '" + startDate + "' and '" + endDate + "')";
         logger.info("query to execute: " + query);
         List<Object> balanceObj = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null);
-        if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null) {
+        if (balanceObj != null && balanceObj.size() > 0 && balanceObj.get(0) != null)
+        {
             return (double) balanceObj.get(0);
         }
         return 0.0;

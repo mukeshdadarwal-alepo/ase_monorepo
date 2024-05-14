@@ -13,6 +13,7 @@ package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.workflow.utils.AjaxHelper;
 
+
 /**
  * The extended model implementation for the SubscriberRewardPoint service. Represents a
  * row in the &quot;subscriberRewardPoints&quot; database table, with each column mapped

@@ -59,8 +59,8 @@ public class ServicesTransactionsUpdateHistoryLocalServiceImpl extends ServicesT
     public ServicesTransactionsUpdateHistory addServicesTransactionsUpdateHistory(ServicesTransactionsUpdateHistory servicesTransactionsUpdateHistory)
             throws SystemException
     {
-        ServicesTransactionsUpdateHistory addServicesTransactionsUpdateHistory = super
-                .addServicesTransactionsUpdateHistory(servicesTransactionsUpdateHistory);
+        ServicesTransactionsUpdateHistory addServicesTransactionsUpdateHistory = super.addServicesTransactionsUpdateHistory(
+                servicesTransactionsUpdateHistory);
         return getTransactionHistoryFromDB(addServicesTransactionsUpdateHistory);
     }
 

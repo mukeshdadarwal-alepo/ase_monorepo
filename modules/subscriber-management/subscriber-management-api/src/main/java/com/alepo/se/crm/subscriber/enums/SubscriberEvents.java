@@ -6,26 +6,23 @@ package com.alepo.se.crm.subscriber.enums;
 /**
  * The Enum SubscriberEvents.
  */
-public enum SubscriberEvents
-{
-    
+public enum SubscriberEvents {
     /** The postamount. */
-    POSTAMOUNT("Post Amount"), 
+    POSTAMOUNT("Post Amount"),
     /** The postamountwsrc. */
-    POSTAMOUNTWSRC("Post Amount"), 
- /** The adjustvalidity. */
-  EXTENDVALIDITY("Extend Validity"), 
- /** The adjustbank. */
- ADJUSTBANK("Adjust Bank"), 
- /** The suspendsubscriber. */
- SUSPENDSUBSCRIBER("Suspend Subscriber"), 
- /** The giftcredit. */
- GIFTCREDIT( "Gift Credit"),
- /** the switchProductEOP*/ 
- SWITCHPRODUCTEOP("switch product EOP"),
- /** The creditLinePurchase */
- CREDITLINEPURCHASE("creditLine Purchase");
-    
+    POSTAMOUNTWSRC("Post Amount"),
+    /** The adjustvalidity. */
+    EXTENDVALIDITY("Extend Validity"),
+    /** The adjustbank. */
+    ADJUSTBANK("Adjust Bank"),
+    /** The suspendsubscriber. */
+    SUSPENDSUBSCRIBER("Suspend Subscriber"),
+    /** The giftcredit. */
+    GIFTCREDIT("Gift Credit"),
+    /** the switchProductEOP */
+    SWITCHPRODUCTEOP("switch product EOP"),
+    /** The creditLinePurchase */
+    CREDITLINEPURCHASE("creditLine Purchase");
 
     /** The operation code. */
     private String operationCode;
@@ -42,7 +39,9 @@ public enum SubscriberEvents
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see java.lang.Enum#toString()
      */
     @Override

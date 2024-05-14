@@ -13,6 +13,7 @@ public class CanceledServiceOptionThreadLocal
     private static Log _logger = LogFactoryUtil.getLog(CanceledServiceOptionThreadLocal.class);
     private static ThreadLocal<CanceledServiceOptionLocal> _threadLocal = new ThreadLocal<>();
 
+
     public static Map<Long, List<Long>> getCanceledServiceOption()
     {
         if ((CanceledServiceOptionLocal) _threadLocal.get() != null)

@@ -60,8 +60,7 @@ public class FinancialTransactionsAdvice
      *
      */
     @AfterReturning(
-            pointcut = "within(com.alepo.se.crm.subscriber.service.impl.*) && execution(* com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl.updateSubscriberPaymentBalance(..))"
-    )
+            pointcut = "within(com.alepo.se.crm.subscriber.service.impl.*) && execution(* com.alepo.se.crm.subscriber.service.impl.SubscriberLocalServiceImpl.updateSubscriberPaymentBalance(..))")
     public void addFinancialTransactions(JoinPoint jp) throws AlepoRollBackException
     {
         if (jp.getArgs()[0] instanceof Subscriber)
@@ -98,8 +97,7 @@ public class FinancialTransactionsAdvice
      *
      */
     @AfterReturning(
-            pointcut = "within(com.alepo.se.crm.subscriber.service.impl.*) && (execution(* com.alepo.se.crm.subscriber.service.impl.BankInstancesLocalServiceImpl.debitWalletBalance(..)) || execution(* com.alepo.se.crm.subscriber.service.impl.UserBankLogLocalServiceImpl.addUserBankLog(..))) "
-    )
+            pointcut = "within(com.alepo.se.crm.subscriber.service.impl.*) && (execution(* com.alepo.se.crm.subscriber.service.impl.BankInstancesLocalServiceImpl.debitWalletBalance(..)) || execution(* com.alepo.se.crm.subscriber.service.impl.UserBankLogLocalServiceImpl.addUserBankLog(..))) ")
     public void addFinancialTransactionsForMainWallet(JoinPoint jp) throws AlepoRollBackException
     {
         double amount = 0d;
