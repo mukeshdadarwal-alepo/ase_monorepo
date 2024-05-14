@@ -9,6 +9,17 @@
 	function pushFunction(formId, data){
 			data['appFilter']= "table.rgt.gifterSubscriberIndex:<%=userIndex%>";
 	}
+	// This method moves the "Cancel" button to a new location on the screen
+	function moveCancelButton() {
+                var dataTableContainer = $('#oTableRecurringGiftTransfer-list');
+                var cancelButton = $('.cancel-button.float-right');
+                if (dataTableContainer && cancelButton) {
+                    dataTableContainer.append(cancelButton);
+                }
+        }
+    jQuery(document).ready(function() {
+           moveCancelButton();
+    });
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableRecurringGiftTransfer"	
@@ -37,7 +48,7 @@
 	</fnrender>
 	
 	<actionHTML>
-			<input type="button" class="cancel-button float-right" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
+			<input type="button" class="cancel-button float-right mr-4 mt-4" value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);">
 	</actionHTML>
 	
 </alepo-datatable:datatable>
