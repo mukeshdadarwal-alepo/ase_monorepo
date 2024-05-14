@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.Date;
 import java.util.List;
 
+
 /**
  * The class CMConfUpdateHelper provides helper to update the CM configuration request.
  *
@@ -28,10 +29,8 @@ public final class CMConfUpdateHelper extends Thread
 
     /** The instance. */
     private static CMConfUpdateHelper instance = new CMConfUpdateHelper();
-    
     /** The _log. */
     private static Log _log = LogFactoryUtil.getLog(CMConfUpdateHelper.class);
-    
     /** The factory. */
     CMProcessingFactory factory = CMProcessingFactory.getInstance();
 
@@ -55,7 +54,9 @@ public final class CMConfUpdateHelper extends Thread
     }
 
 
-    /* (non-Javadoc)
+    /*
+     * (non-Javadoc)
+     * 
      * @see java.lang.Thread#run()
      */
     @Override

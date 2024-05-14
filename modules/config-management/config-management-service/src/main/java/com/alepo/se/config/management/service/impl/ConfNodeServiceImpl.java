@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.config.management.service.impl;
 
 import com.alepo.se.config.management.service.base.ConfNodeServiceBaseImpl;
@@ -20,31 +17,31 @@ import com.liferay.portal.aop.AopService;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The implementation of the conf node remote service.
  *
  * <p>
- * All custom service methods should be put in this class. Whenever methods are added, rerun ServiceBuilder to copy their definitions into the <code>com.alepo.se.config.management.service.ConfNodeService</code> interface.
+ * All custom service methods should be put in this class. Whenever methods are added,
+ * rerun ServiceBuilder to copy their definitions into the
+ * <code>com.alepo.se.config.management.service.ConfNodeService</code> interface.
  *
  * <p>
- * This is a remote service. Methods of this service are expected to have security checks based on the propagated JAAS credentials because this service can be accessed remotely.
+ * This is a remote service. Methods of this service are expected to have security checks
+ * based on the propagated JAAS credentials because this service can be accessed remotely.
  * </p>
  *
  * @author Brian Wing Shun Chan
  * @see ConfNodeServiceBaseImpl
  */
-@Component(
-	property = {
-		"json.web.service.context.name=ase",
-		"json.web.service.context.path=ConfNode"
-	},
-	service = AopService.class
-)
-public class ConfNodeServiceImpl extends ConfNodeServiceBaseImpl {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never reference this class directly. Always use <code>com.alepo.se.config.management.service.ConfNodeServiceUtil</code> to access the conf node remote service.
-	 */
+@Component(property = {"json.web.service.context.name=ase", "json.web.service.context.path=ConfNode"}, service = AopService.class)
+public class ConfNodeServiceImpl extends ConfNodeServiceBaseImpl
+{
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Always use
+     * <code>com.alepo.se.config.management.service.ConfNodeServiceUtil</code> to access
+     * the conf node remote service.
+     */
 }
