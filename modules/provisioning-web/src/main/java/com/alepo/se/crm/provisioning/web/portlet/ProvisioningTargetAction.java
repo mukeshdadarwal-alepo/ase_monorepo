@@ -38,7 +38,6 @@ import javax.portlet.PortletURL;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class ProvisioningTargetAction processes a target action request and provides
  * information based on the input sent in the action request parameters.
