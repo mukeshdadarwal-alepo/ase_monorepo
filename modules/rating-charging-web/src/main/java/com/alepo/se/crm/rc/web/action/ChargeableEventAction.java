@@ -36,7 +36,6 @@ import javax.portlet.ActionRequest;
 import javax.portlet.PortletURL;
 
 
-
 /**
  * The class ChargeableEventAction extends a generic action to identify the exact
  * chargeable event to add, update or change.
