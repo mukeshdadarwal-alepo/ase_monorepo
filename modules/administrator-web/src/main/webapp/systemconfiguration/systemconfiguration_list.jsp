@@ -49,14 +49,13 @@
 	<%}	%>
 
 	var aoData = {};
-	function returnRenderURL(dataValue, displayValue)
-	{
-		var renderURL = '<%=editURL.toString()%>';
-		renderURL.replace("recId_value", dataValue);
-		var popup_url=renderURL.replace("recId_value", dataValue);
-		var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\',650,550,\'systemConfigPopup\')"';
-		return "<a href='javascript:;;' "+return_url +">"+ displayValue + "</a>";
-	}
+    function returnRenderURL(dataValue, displayValue) {
+        var renderURL = '<%=editURL.toString()%>';
+        renderURL = renderURL.replace("recId_value", dataValue);
+        var popup_url = renderURL;
+        var return_url = 'onclick="modalPopup(\'Update\',\'' + popup_url + '\',650,550,\'systemConfigPopup\')"';
+        return "<a href='javascript:;;' " + return_url + "><i class='fa-solid fa-pen'></i> " + displayValue + "</a>";
+    }
 	function returnCloneURL(dataValue, displayValue)
 	{
 		var renderURL = '<%=cloneURL.toString()%>';
