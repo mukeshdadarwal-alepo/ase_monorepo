@@ -30,7 +30,6 @@ import org.osgi.service.component.annotations.Component;
  * The class CalculateChargesForTransferProcessor manages inventory transfer operation
  * from one location to another.
  */
-
 @Component(service = RequestProcessorAbstract.class)
 public class CalculateChargesForTransferProcessor extends RequestProcessor
 {

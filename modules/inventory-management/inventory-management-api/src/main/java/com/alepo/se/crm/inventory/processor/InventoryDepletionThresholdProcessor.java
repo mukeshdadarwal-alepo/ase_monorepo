@@ -21,7 +21,6 @@ import org.osgi.service.component.annotations.Component;
  * InventoryDepletionThresholdProcessor.
  *
  */
-
 @Component(service = RequestProcessorAbstract.class)
 public class InventoryDepletionThresholdProcessor extends GenericEntityProcessor
 {

@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link DispatchOrderLocalService}.
@@ -23,317 +21,355 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see DispatchOrderLocalService
  * @generated
  */
-public class DispatchOrderLocalServiceWrapper
-	implements DispatchOrderLocalService,
-			   ServiceWrapper<DispatchOrderLocalService> {
+public class DispatchOrderLocalServiceWrapper implements DispatchOrderLocalService, ServiceWrapper<DispatchOrderLocalService>
+{
 
-	public DispatchOrderLocalServiceWrapper(
-		DispatchOrderLocalService dispatchOrderLocalService) {
+    public DispatchOrderLocalServiceWrapper(DispatchOrderLocalService dispatchOrderLocalService)
+    {
+        _dispatchOrderLocalService = dispatchOrderLocalService;
+    }
 
-		_dispatchOrderLocalService = dispatchOrderLocalService;
-	}
 
-	/**
-	 * Adds the dispatch order to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect DispatchOrderLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param dispatchOrder the dispatch order
-	 * @return the dispatch order that was added
-	 */
-	@Override
-	public com.alepo.se.crm.inventory.model.DispatchOrder addDispatchOrder(
-		com.alepo.se.crm.inventory.model.DispatchOrder dispatchOrder) {
+    /**
+     * Adds the dispatch order to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect DispatchOrderLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param dispatchOrder the dispatch order
+     * @return the dispatch order that was added
+     */
+    @Override
+    public com.alepo.se.crm.inventory.model.DispatchOrder addDispatchOrder(com.alepo.se.crm.inventory.model.DispatchOrder dispatchOrder)
+    {
+        return _dispatchOrderLocalService.addDispatchOrder(dispatchOrder);
+    }
 
-		return _dispatchOrderLocalService.addDispatchOrder(dispatchOrder);
-	}
 
-	/**
-	 * Creates a new dispatch order with the primary key. Does not add the dispatch order to the database.
-	 *
-	 * @param dispatchOrderIndex the primary key for the new dispatch order
-	 * @return the new dispatch order
-	 */
-	@Override
-	public com.alepo.se.crm.inventory.model.DispatchOrder createDispatchOrder(
-		long dispatchOrderIndex) {
+    /**
+     * Creates a new dispatch order with the primary key. Does not add the dispatch order
+     * to the database.
+     *
+     * @param dispatchOrderIndex the primary key for the new dispatch order
+     * @return the new dispatch order
+     */
+    @Override
+    public com.alepo.se.crm.inventory.model.DispatchOrder createDispatchOrder(long dispatchOrderIndex)
+    {
+        return _dispatchOrderLocalService.createDispatchOrder(dispatchOrderIndex);
+    }
 
-		return _dispatchOrderLocalService.createDispatchOrder(
-			dispatchOrderIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _dispatchOrderLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _dispatchOrderLocalService.createPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Deletes the dispatch order from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect DispatchOrderLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param dispatchOrder the dispatch order
-	 * @return the dispatch order that was removed
-	 */
-	@Override
-	public com.alepo.se.crm.inventory.model.DispatchOrder deleteDispatchOrder(
-		com.alepo.se.crm.inventory.model.DispatchOrder dispatchOrder) {
+    /**
+     * Deletes the dispatch order from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect DispatchOrderLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param dispatchOrder the dispatch order
+     * @return the dispatch order that was removed
+     */
+    @Override
+    public com.alepo.se.crm.inventory.model.DispatchOrder deleteDispatchOrder(com.alepo.se.crm.inventory.model.DispatchOrder dispatchOrder)
+    {
+        return _dispatchOrderLocalService.deleteDispatchOrder(dispatchOrder);
+    }
 
-		return _dispatchOrderLocalService.deleteDispatchOrder(dispatchOrder);
-	}
 
-	/**
-	 * Deletes the dispatch order with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect DispatchOrderLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param dispatchOrderIndex the primary key of the dispatch order
-	 * @return the dispatch order that was removed
-	 * @throws PortalException if a dispatch order with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.inventory.model.DispatchOrder deleteDispatchOrder(
-			long dispatchOrderIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the dispatch order with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect DispatchOrderLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param dispatchOrderIndex the primary key of the dispatch order
+     * @return the dispatch order that was removed
+     * @throws PortalException if a dispatch order with the primary key could not be found
+     */
+    @Override
+    public com.alepo.se.crm.inventory.model.DispatchOrder deleteDispatchOrder(long dispatchOrderIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _dispatchOrderLocalService.deleteDispatchOrder(dispatchOrderIndex);
+    }
 
-		return _dispatchOrderLocalService.deleteDispatchOrder(
-			dispatchOrderIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _dispatchOrderLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _dispatchOrderLocalService.deletePersistedModel(persistedModel);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _dispatchOrderLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _dispatchOrderLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _dispatchOrderLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _dispatchOrderLocalService.dynamicQuery();
+    }
 
-		return _dispatchOrderLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.DispatchOrderModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _dispatchOrderLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _dispatchOrderLocalService.dynamicQuery(
-			dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.DispatchOrderModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.DispatchOrderModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _dispatchOrderLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _dispatchOrderLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.DispatchOrderModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _dispatchOrderLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _dispatchOrderLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _dispatchOrderLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _dispatchOrderLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.inventory.model.DispatchOrder fetchDispatchOrder(
-		long dispatchOrderIndex) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _dispatchOrderLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return _dispatchOrderLocalService.fetchDispatchOrder(
-			dispatchOrderIndex);
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    @Override
+    public com.alepo.se.crm.inventory.model.DispatchOrder fetchDispatchOrder(long dispatchOrderIndex)
+    {
+        return _dispatchOrderLocalService.fetchDispatchOrder(dispatchOrderIndex);
+    }
 
-		return _dispatchOrderLocalService.getActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the dispatch order with the primary key.
-	 *
-	 * @param dispatchOrderIndex the primary key of the dispatch order
-	 * @return the dispatch order
-	 * @throws PortalException if a dispatch order with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.inventory.model.DispatchOrder getDispatchOrder(
-			long dispatchOrderIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _dispatchOrderLocalService.getActionableDynamicQuery();
+    }
 
-		return _dispatchOrderLocalService.getDispatchOrder(dispatchOrderIndex);
-	}
 
-	/**
-	 * Returns a range of all the dispatch orders.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.DispatchOrderModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of dispatch orders
-	 * @param end the upper bound of the range of dispatch orders (not inclusive)
-	 * @return the range of dispatch orders
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.inventory.model.DispatchOrder>
-		getDispatchOrders(int start, int end) {
+    /**
+     * Returns the dispatch order with the primary key.
+     *
+     * @param dispatchOrderIndex the primary key of the dispatch order
+     * @return the dispatch order
+     * @throws PortalException if a dispatch order with the primary key could not be found
+     */
+    @Override
+    public com.alepo.se.crm.inventory.model.DispatchOrder getDispatchOrder(long dispatchOrderIndex)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _dispatchOrderLocalService.getDispatchOrder(dispatchOrderIndex);
+    }
 
-		return _dispatchOrderLocalService.getDispatchOrders(start, end);
-	}
 
-	/**
-	 * Returns the number of dispatch orders.
-	 *
-	 * @return the number of dispatch orders
-	 */
-	@Override
-	public int getDispatchOrdersCount() {
-		return _dispatchOrderLocalService.getDispatchOrdersCount();
-	}
+    /**
+     * Returns a range of all the dispatch orders.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.DispatchOrderModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of dispatch orders
+     * @param end the upper bound of the range of dispatch orders (not inclusive)
+     * @return the range of dispatch orders
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.inventory.model.DispatchOrder> getDispatchOrders(int start, int end)
+    {
+        return _dispatchOrderLocalService.getDispatchOrders(start, end);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-		getIndexableActionableDynamicQuery() {
 
-		return _dispatchOrderLocalService.getIndexableActionableDynamicQuery();
-	}
+    /**
+     * Returns the number of dispatch orders.
+     *
+     * @return the number of dispatch orders
+     */
+    @Override
+    public int getDispatchOrdersCount()
+    {
+        return _dispatchOrderLocalService.getDispatchOrdersCount();
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _dispatchOrderLocalService.getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _dispatchOrderLocalService.getIndexableActionableDynamicQuery();
+    }
 
-		return _dispatchOrderLocalService.getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Updates the dispatch order in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect DispatchOrderLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param dispatchOrder the dispatch order
-	 * @return the dispatch order that was updated
-	 */
-	@Override
-	public com.alepo.se.crm.inventory.model.DispatchOrder updateDispatchOrder(
-		com.alepo.se.crm.inventory.model.DispatchOrder dispatchOrder) {
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _dispatchOrderLocalService.getOSGiServiceIdentifier();
+    }
 
-		return _dispatchOrderLocalService.updateDispatchOrder(dispatchOrder);
-	}
 
-	@Override
-	public DispatchOrderLocalService getWrappedService() {
-		return _dispatchOrderLocalService;
-	}
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _dispatchOrderLocalService.getPersistedModel(primaryKeyObj);
+    }
 
-	@Override
-	public void setWrappedService(
-		DispatchOrderLocalService dispatchOrderLocalService) {
 
-		_dispatchOrderLocalService = dispatchOrderLocalService;
-	}
+    /**
+     * Updates the dispatch order in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect DispatchOrderLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param dispatchOrder the dispatch order
+     * @return the dispatch order that was updated
+     */
+    @Override
+    public com.alepo.se.crm.inventory.model.DispatchOrder updateDispatchOrder(com.alepo.se.crm.inventory.model.DispatchOrder dispatchOrder)
+    {
+        return _dispatchOrderLocalService.updateDispatchOrder(dispatchOrder);
+    }
 
-	private DispatchOrderLocalService _dispatchOrderLocalService;
 
+    @Override
+    public DispatchOrderLocalService getWrappedService()
+    {
+        return _dispatchOrderLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(DispatchOrderLocalService dispatchOrderLocalService)
+    {
+        _dispatchOrderLocalService = dispatchOrderLocalService;
+    }
+
+    private DispatchOrderLocalService _dispatchOrderLocalService;
 }

@@ -24,6 +24,7 @@ import org.aspectj.lang.annotation.AfterReturning;
 import org.aspectj.lang.annotation.Aspect;
 import org.aspectj.lang.annotation.SuppressAjWarnings;
 
+
 /**
  * 
  * The class InventoryUpdateAdvice provides advice on update of the every Inventory Item.
@@ -40,7 +41,9 @@ public class InventoryUpdateAdvice
      */
     private static Log logger = LogFactoryUtil.getLog(InventoryUpdateAdvice.class);
 
-    @AfterReturning(pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.updateInventoryRepository(..))")
+
+    @AfterReturning(
+            pointcut = "within(com.alepo.se.crm.inventory.service.base.*) && execution(* com.alepo.se.crm.inventory.service.base.InventoryRepositoryLocalServiceBaseImpl.updateInventoryRepository(..))")
     public void inventoryDepletionAdvice(JoinPoint jp)
     {
         String afflilateName = StringPool.BLANK;

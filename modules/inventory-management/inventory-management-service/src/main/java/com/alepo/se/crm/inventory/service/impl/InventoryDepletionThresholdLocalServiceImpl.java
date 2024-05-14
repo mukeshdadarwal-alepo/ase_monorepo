@@ -90,7 +90,7 @@ public class InventoryDepletionThresholdLocalServiceImpl extends InventoryDeplet
     {
         Map<Long, Long> affliateInventoryTypeMap = new HashMap<Long, Long>();
         List<InventoryDepletionThreshold> inventoryDepletionThresholds = getByAffiliateIndex(affiliateIndex);
-        for (Iterator iterator = inventoryDepletionThresholds.iterator(); iterator.hasNext(); )
+        for (Iterator iterator = inventoryDepletionThresholds.iterator(); iterator.hasNext();)
         {
             InventoryDepletionThreshold inventoryDepletionThreshold = (InventoryDepletionThreshold) iterator.next();
             affliateInventoryTypeMap.put(inventoryDepletionThreshold.getInventoryTypeIndex(),

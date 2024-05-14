@@ -32,6 +32,8 @@ import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
+
+
 /**
  * 
  * This pipeline Processor will fetch Inventory details on the request of any parameter of
@@ -39,7 +41,6 @@ import org.osgi.service.component.annotations.Component;
  *
  *
  */
-
 @Component(service = RequestProcessorAbstract.class)
 public class InventoryRepositoryProcessor extends RequestProcessor
 {

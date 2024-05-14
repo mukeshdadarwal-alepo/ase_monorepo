@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.service.persistence;
 
 import com.alepo.se.crm.inventory.exception.NoSuchStockTransferHistoryException;
@@ -20,6 +17,7 @@ import com.alepo.se.crm.inventory.model.StockTransferHistory;
 import com.liferay.portal.kernel.service.persistence.BasePersistence;
 
 import org.osgi.annotation.versioning.ProviderType;
+
 
 /**
  * The persistence interface for the stock transfer history service.
@@ -33,279 +31,344 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-public interface StockTransferHistoryPersistence
-	extends BasePersistence<StockTransferHistory> {
+public interface StockTransferHistoryPersistence extends BasePersistence<StockTransferHistory>
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this interface directly. Always use {@link StockTransferHistoryUtil} to access the stock transfer history persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this interface directly. Always use {@link
+     * StockTransferHistoryUtil} to access the stock transfer history persistence. Modify
+     * <code>service.xml</code> and rerun ServiceBuilder to regenerate this interface.
+     */
+    /**
+     * Returns all the stock transfer histories where stockTransferId = &#63;.
+     *
+     * @param stockTransferId the stock transfer ID
+     * @return the matching stock transfer histories
+     */
+    public java.util.List<StockTransferHistory> findByStockTransferHistory(long stockTransferId);
 
-	/**
-	 * Returns all the stock transfer histories where stockTransferId = &#63;.
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 * @return the matching stock transfer histories
-	 */
-	public java.util.List<StockTransferHistory> findByStockTransferHistory(
-		long stockTransferId);
 
-	/**
-	 * Returns a range of all the stock transfer histories where stockTransferId = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 * @param start the lower bound of the range of stock transfer histories
-	 * @param end the upper bound of the range of stock transfer histories (not inclusive)
-	 * @return the range of matching stock transfer histories
-	 */
-	public java.util.List<StockTransferHistory> findByStockTransferHistory(
-		long stockTransferId, int start, int end);
+    /**
+     * Returns a range of all the stock transfer histories where stockTransferId = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param stockTransferId the stock transfer ID
+     * @param start the lower bound of the range of stock transfer histories
+     * @param end the upper bound of the range of stock transfer histories (not inclusive)
+     * @return the range of matching stock transfer histories
+     */
+    public java.util.List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, int start, int end);
 
-	/**
-	 * Returns an ordered range of all the stock transfer histories where stockTransferId = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 * @param start the lower bound of the range of stock transfer histories
-	 * @param end the upper bound of the range of stock transfer histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching stock transfer histories
-	 */
-	public java.util.List<StockTransferHistory> findByStockTransferHistory(
-		long stockTransferId, int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory>
-			orderByComparator);
 
-	/**
-	 * Returns an ordered range of all the stock transfer histories where stockTransferId = &#63;.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 * @param start the lower bound of the range of stock transfer histories
-	 * @param end the upper bound of the range of stock transfer histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of matching stock transfer histories
-	 */
-	public java.util.List<StockTransferHistory> findByStockTransferHistory(
-		long stockTransferId, int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory>
-			orderByComparator,
-		boolean useFinderCache);
+    /**
+     * Returns an ordered range of all the stock transfer histories where stockTransferId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param stockTransferId the stock transfer ID
+     * @param start the lower bound of the range of stock transfer histories
+     * @param end the upper bound of the range of stock transfer histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching stock transfer histories
+     */
+    public java.util.List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory> orderByComparator);
 
-	/**
-	 * Returns the first stock transfer history in the ordered set where stockTransferId = &#63;.
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching stock transfer history
-	 * @throws NoSuchStockTransferHistoryException if a matching stock transfer history could not be found
-	 */
-	public StockTransferHistory findByStockTransferHistory_First(
-			long stockTransferId,
-			com.liferay.portal.kernel.util.OrderByComparator
-				<StockTransferHistory> orderByComparator)
-		throws NoSuchStockTransferHistoryException;
 
-	/**
-	 * Returns the first stock transfer history in the ordered set where stockTransferId = &#63;.
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the first matching stock transfer history, or <code>null</code> if a matching stock transfer history could not be found
-	 */
-	public StockTransferHistory fetchByStockTransferHistory_First(
-		long stockTransferId,
-		com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory>
-			orderByComparator);
+    /**
+     * Returns an ordered range of all the stock transfer histories where stockTransferId
+     * = &#63;.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param stockTransferId the stock transfer ID
+     * @param start the lower bound of the range of stock transfer histories
+     * @param end the upper bound of the range of stock transfer histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of matching stock transfer histories
+     */
+    public java.util.List<StockTransferHistory> findByStockTransferHistory(long stockTransferId, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory> orderByComparator, boolean useFinderCache);
 
-	/**
-	 * Returns the last stock transfer history in the ordered set where stockTransferId = &#63;.
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching stock transfer history
-	 * @throws NoSuchStockTransferHistoryException if a matching stock transfer history could not be found
-	 */
-	public StockTransferHistory findByStockTransferHistory_Last(
-			long stockTransferId,
-			com.liferay.portal.kernel.util.OrderByComparator
-				<StockTransferHistory> orderByComparator)
-		throws NoSuchStockTransferHistoryException;
 
-	/**
-	 * Returns the last stock transfer history in the ordered set where stockTransferId = &#63;.
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the last matching stock transfer history, or <code>null</code> if a matching stock transfer history could not be found
-	 */
-	public StockTransferHistory fetchByStockTransferHistory_Last(
-		long stockTransferId,
-		com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory>
-			orderByComparator);
+    /**
+     * Returns the first stock transfer history in the ordered set where stockTransferId =
+     * &#63;.
+     *
+     * @param stockTransferId the stock transfer ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer history
+     * @throws NoSuchStockTransferHistoryException if a matching stock transfer history
+     *             could not be found
+     */
+    public StockTransferHistory findByStockTransferHistory_First(long stockTransferId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory> orderByComparator) throws NoSuchStockTransferHistoryException;
 
-	/**
-	 * Returns the stock transfer histories before and after the current stock transfer history in the ordered set where stockTransferId = &#63;.
-	 *
-	 * @param id the primary key of the current stock transfer history
-	 * @param stockTransferId the stock transfer ID
-	 * @param orderByComparator the comparator to order the set by (optionally <code>null</code>)
-	 * @return the previous, current, and next stock transfer history
-	 * @throws NoSuchStockTransferHistoryException if a stock transfer history with the primary key could not be found
-	 */
-	public StockTransferHistory[] findByStockTransferHistory_PrevAndNext(
-			long id, long stockTransferId,
-			com.liferay.portal.kernel.util.OrderByComparator
-				<StockTransferHistory> orderByComparator)
-		throws NoSuchStockTransferHistoryException;
 
-	/**
-	 * Removes all the stock transfer histories where stockTransferId = &#63; from the database.
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 */
-	public void removeByStockTransferHistory(long stockTransferId);
+    /**
+     * Returns the first stock transfer history in the ordered set where stockTransferId =
+     * &#63;.
+     *
+     * @param stockTransferId the stock transfer ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the first matching stock transfer history, or <code>null</code> if a
+     *         matching stock transfer history could not be found
+     */
+    public StockTransferHistory fetchByStockTransferHistory_First(long stockTransferId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory> orderByComparator);
 
-	/**
-	 * Returns the number of stock transfer histories where stockTransferId = &#63;.
-	 *
-	 * @param stockTransferId the stock transfer ID
-	 * @return the number of matching stock transfer histories
-	 */
-	public int countByStockTransferHistory(long stockTransferId);
 
-	/**
-	 * Caches the stock transfer history in the entity cache if it is enabled.
-	 *
-	 * @param stockTransferHistory the stock transfer history
-	 */
-	public void cacheResult(StockTransferHistory stockTransferHistory);
+    /**
+     * Returns the last stock transfer history in the ordered set where stockTransferId =
+     * &#63;.
+     *
+     * @param stockTransferId the stock transfer ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer history
+     * @throws NoSuchStockTransferHistoryException if a matching stock transfer history
+     *             could not be found
+     */
+    public StockTransferHistory findByStockTransferHistory_Last(long stockTransferId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory> orderByComparator) throws NoSuchStockTransferHistoryException;
 
-	/**
-	 * Caches the stock transfer histories in the entity cache if it is enabled.
-	 *
-	 * @param stockTransferHistories the stock transfer histories
-	 */
-	public void cacheResult(
-		java.util.List<StockTransferHistory> stockTransferHistories);
 
-	/**
-	 * Creates a new stock transfer history with the primary key. Does not add the stock transfer history to the database.
-	 *
-	 * @param id the primary key for the new stock transfer history
-	 * @return the new stock transfer history
-	 */
-	public StockTransferHistory create(long id);
+    /**
+     * Returns the last stock transfer history in the ordered set where stockTransferId =
+     * &#63;.
+     *
+     * @param stockTransferId the stock transfer ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the last matching stock transfer history, or <code>null</code> if a
+     *         matching stock transfer history could not be found
+     */
+    public StockTransferHistory fetchByStockTransferHistory_Last(long stockTransferId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory> orderByComparator);
 
-	/**
-	 * Removes the stock transfer history with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param id the primary key of the stock transfer history
-	 * @return the stock transfer history that was removed
-	 * @throws NoSuchStockTransferHistoryException if a stock transfer history with the primary key could not be found
-	 */
-	public StockTransferHistory remove(long id)
-		throws NoSuchStockTransferHistoryException;
 
-	public StockTransferHistory updateImpl(
-		StockTransferHistory stockTransferHistory);
+    /**
+     * Returns the stock transfer histories before and after the current stock transfer
+     * history in the ordered set where stockTransferId = &#63;.
+     *
+     * @param id the primary key of the current stock transfer history
+     * @param stockTransferId the stock transfer ID
+     * @param orderByComparator the comparator to order the set by (optionally
+     *            <code>null</code>)
+     * @return the previous, current, and next stock transfer history
+     * @throws NoSuchStockTransferHistoryException if a stock transfer history with the
+     *             primary key could not be found
+     */
+    public StockTransferHistory[] findByStockTransferHistory_PrevAndNext(long id, long stockTransferId,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory> orderByComparator) throws NoSuchStockTransferHistoryException;
 
-	/**
-	 * Returns the stock transfer history with the primary key or throws a <code>NoSuchStockTransferHistoryException</code> if it could not be found.
-	 *
-	 * @param id the primary key of the stock transfer history
-	 * @return the stock transfer history
-	 * @throws NoSuchStockTransferHistoryException if a stock transfer history with the primary key could not be found
-	 */
-	public StockTransferHistory findByPrimaryKey(long id)
-		throws NoSuchStockTransferHistoryException;
 
-	/**
-	 * Returns the stock transfer history with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param id the primary key of the stock transfer history
-	 * @return the stock transfer history, or <code>null</code> if a stock transfer history with the primary key could not be found
-	 */
-	public StockTransferHistory fetchByPrimaryKey(long id);
+    /**
+     * Removes all the stock transfer histories where stockTransferId = &#63; from the
+     * database.
+     *
+     * @param stockTransferId the stock transfer ID
+     */
+    public void removeByStockTransferHistory(long stockTransferId);
 
-	/**
-	 * Returns all the stock transfer histories.
-	 *
-	 * @return the stock transfer histories
-	 */
-	public java.util.List<StockTransferHistory> findAll();
 
-	/**
-	 * Returns a range of all the stock transfer histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of stock transfer histories
-	 * @param end the upper bound of the range of stock transfer histories (not inclusive)
-	 * @return the range of stock transfer histories
-	 */
-	public java.util.List<StockTransferHistory> findAll(int start, int end);
+    /**
+     * Returns the number of stock transfer histories where stockTransferId = &#63;.
+     *
+     * @param stockTransferId the stock transfer ID
+     * @return the number of matching stock transfer histories
+     */
+    public int countByStockTransferHistory(long stockTransferId);
 
-	/**
-	 * Returns an ordered range of all the stock transfer histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of stock transfer histories
-	 * @param end the upper bound of the range of stock transfer histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of stock transfer histories
-	 */
-	public java.util.List<StockTransferHistory> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory>
-			orderByComparator);
 
-	/**
-	 * Returns an ordered range of all the stock transfer histories.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of stock transfer histories
-	 * @param end the upper bound of the range of stock transfer histories (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of stock transfer histories
-	 */
-	public java.util.List<StockTransferHistory> findAll(
-		int start, int end,
-		com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory>
-			orderByComparator,
-		boolean useFinderCache);
+    /**
+     * Caches the stock transfer history in the entity cache if it is enabled.
+     *
+     * @param stockTransferHistory the stock transfer history
+     */
+    public void cacheResult(StockTransferHistory stockTransferHistory);
 
-	/**
-	 * Removes all the stock transfer histories from the database.
-	 */
-	public void removeAll();
 
-	/**
-	 * Returns the number of stock transfer histories.
-	 *
-	 * @return the number of stock transfer histories
-	 */
-	public int countAll();
+    /**
+     * Caches the stock transfer histories in the entity cache if it is enabled.
+     *
+     * @param stockTransferHistories the stock transfer histories
+     */
+    public void cacheResult(java.util.List<StockTransferHistory> stockTransferHistories);
 
+
+    /**
+     * Creates a new stock transfer history with the primary key. Does not add the stock
+     * transfer history to the database.
+     *
+     * @param id the primary key for the new stock transfer history
+     * @return the new stock transfer history
+     */
+    public StockTransferHistory create(long id);
+
+
+    /**
+     * Removes the stock transfer history with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param id the primary key of the stock transfer history
+     * @return the stock transfer history that was removed
+     * @throws NoSuchStockTransferHistoryException if a stock transfer history with the
+     *             primary key could not be found
+     */
+    public StockTransferHistory remove(long id) throws NoSuchStockTransferHistoryException;
+
+
+    public StockTransferHistory updateImpl(StockTransferHistory stockTransferHistory);
+
+
+    /**
+     * Returns the stock transfer history with the primary key or throws a
+     * <code>NoSuchStockTransferHistoryException</code> if it could not be found.
+     *
+     * @param id the primary key of the stock transfer history
+     * @return the stock transfer history
+     * @throws NoSuchStockTransferHistoryException if a stock transfer history with the
+     *             primary key could not be found
+     */
+    public StockTransferHistory findByPrimaryKey(long id) throws NoSuchStockTransferHistoryException;
+
+
+    /**
+     * Returns the stock transfer history with the primary key or returns
+     * <code>null</code> if it could not be found.
+     *
+     * @param id the primary key of the stock transfer history
+     * @return the stock transfer history, or <code>null</code> if a stock transfer
+     *         history with the primary key could not be found
+     */
+    public StockTransferHistory fetchByPrimaryKey(long id);
+
+
+    /**
+     * Returns all the stock transfer histories.
+     *
+     * @return the stock transfer histories
+     */
+    public java.util.List<StockTransferHistory> findAll();
+
+
+    /**
+     * Returns a range of all the stock transfer histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of stock transfer histories
+     * @param end the upper bound of the range of stock transfer histories (not inclusive)
+     * @return the range of stock transfer histories
+     */
+    public java.util.List<StockTransferHistory> findAll(int start, int end);
+
+
+    /**
+     * Returns an ordered range of all the stock transfer histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of stock transfer histories
+     * @param end the upper bound of the range of stock transfer histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of stock transfer histories
+     */
+    public java.util.List<StockTransferHistory> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory> orderByComparator);
+
+
+    /**
+     * Returns an ordered range of all the stock transfer histories.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>StockTransferHistoryModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of stock transfer histories
+     * @param end the upper bound of the range of stock transfer histories (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of stock transfer histories
+     */
+    public java.util.List<StockTransferHistory> findAll(int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<StockTransferHistory> orderByComparator, boolean useFinderCache);
+
+
+    /**
+     * Removes all the stock transfer histories from the database.
+     */
+    public void removeAll();
+
+
+    /**
+     * Returns the number of stock transfer histories.
+     *
+     * @return the number of stock transfer histories
+     */
+    public int countAll();
 }

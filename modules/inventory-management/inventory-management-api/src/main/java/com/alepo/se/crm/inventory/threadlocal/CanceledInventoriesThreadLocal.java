@@ -64,7 +64,8 @@ public class CanceledInventoriesThreadLocal
         }
         return threadLocal.get().removeInventoryItem(inventoryRepository);
     }
-    
+
+
     public static void reset()
     {
         logger.trace("Resetting the Thread Local object");

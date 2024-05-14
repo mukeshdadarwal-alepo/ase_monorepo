@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.inventory.service;
 
 import com.alepo.se.crm.inventory.model.SalesReturn;
@@ -26,272 +23,331 @@ import java.io.Serializable;
 
 import java.util.List;
 
+
 /**
  * Provides the local service utility for SalesReturn. This utility wraps
- * <code>com.alepo.se.crm.inventory.service.impl.SalesReturnLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.crm.inventory.service.impl.SalesReturnLocalServiceImpl</code> and is
+ * an access point for service operations in application layer code running on the local
+ * server. Methods of this service will not have security checks based on the propagated
+ * JAAS credentials because this service can only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see SalesReturnLocalService
  * @generated
  */
-public class SalesReturnLocalServiceUtil {
+public class SalesReturnLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.inventory.service.impl.SalesReturnLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.crm.inventory.service.impl.SalesReturnLocalServiceImpl</code>
+     * and rerun ServiceBuilder to regenerate this class.
+     */
+    /**
+     * Adds the sales return to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect SalesReturnLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param salesReturn the sales return
+     * @return the sales return that was added
+     */
+    public static SalesReturn addSalesReturn(SalesReturn salesReturn)
+    {
+        return getService().addSalesReturn(salesReturn);
+    }
 
-	/**
-	 * Adds the sales return to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect SalesReturnLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param salesReturn the sales return
-	 * @return the sales return that was added
-	 */
-	public static SalesReturn addSalesReturn(SalesReturn salesReturn) {
-		return getService().addSalesReturn(salesReturn);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Creates a new sales return with the primary key. Does not add the sales return to the database.
-	 *
-	 * @param returnIndex the primary key for the new sales return
-	 * @return the new sales return
-	 */
-	public static SalesReturn createSalesReturn(long returnIndex) {
-		return getService().createSalesReturn(returnIndex);
-	}
+    /**
+     * Creates a new sales return with the primary key. Does not add the sales return to
+     * the database.
+     *
+     * @param returnIndex the primary key for the new sales return
+     * @return the new sales return
+     */
+    public static SalesReturn createSalesReturn(long returnIndex)
+    {
+        return getService().createSalesReturn(returnIndex);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
 
-		return getService().deletePersistedModel(persistedModel);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-	/**
-	 * Deletes the sales return with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect SalesReturnLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param returnIndex the primary key of the sales return
-	 * @return the sales return that was removed
-	 * @throws PortalException if a sales return with the primary key could not be found
-	 */
-	public static SalesReturn deleteSalesReturn(long returnIndex)
-		throws PortalException {
 
-		return getService().deleteSalesReturn(returnIndex);
-	}
+    /**
+     * Deletes the sales return with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect SalesReturnLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param returnIndex the primary key of the sales return
+     * @return the sales return that was removed
+     * @throws PortalException if a sales return with the primary key could not be found
+     */
+    public static SalesReturn deleteSalesReturn(long returnIndex) throws PortalException
+    {
+        return getService().deleteSalesReturn(returnIndex);
+    }
 
-	/**
-	 * Deletes the sales return from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect SalesReturnLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param salesReturn the sales return
-	 * @return the sales return that was removed
-	 */
-	public static SalesReturn deleteSalesReturn(SalesReturn salesReturn) {
-		return getService().deleteSalesReturn(salesReturn);
-	}
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
+    /**
+     * Deletes the sales return from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect SalesReturnLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param salesReturn the sales return
+     * @return the sales return that was removed
+     */
+    public static SalesReturn deleteSalesReturn(SalesReturn salesReturn)
+    {
+        return getService().deleteSalesReturn(salesReturn);
+    }
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.SalesReturnModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.SalesReturnModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.SalesReturnModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
 
-	public static SalesReturn fetchSalesReturn(long returnIndex) {
-		return getService().fetchSalesReturn(returnIndex);
-	}
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.SalesReturnModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
 
-		return getService().getActionableDynamicQuery();
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
+    public static SalesReturn fetchSalesReturn(long returnIndex)
+    {
+        return getService().fetchSalesReturn(returnIndex);
+    }
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Returns the sales return with the primary key.
-	 *
-	 * @param returnIndex the primary key of the sales return
-	 * @return the sales return
-	 * @throws PortalException if a sales return with the primary key could not be found
-	 */
-	public static SalesReturn getSalesReturn(long returnIndex)
-		throws PortalException {
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-		return getService().getSalesReturn(returnIndex);
-	}
 
-	/**
-	 * Returns a range of all the sales returns.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.inventory.model.impl.SalesReturnModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of sales returns
-	 * @param end the upper bound of the range of sales returns (not inclusive)
-	 * @return the range of sales returns
-	 */
-	public static List<SalesReturn> getSalesReturns(int start, int end) {
-		return getService().getSalesReturns(start, end);
-	}
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
-	/**
-	 * Returns the number of sales returns.
-	 *
-	 * @return the number of sales returns
-	 */
-	public static int getSalesReturnsCount() {
-		return getService().getSalesReturnsCount();
-	}
 
-	/**
-	 * Updates the sales return in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect SalesReturnLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param salesReturn the sales return
-	 * @return the sales return that was updated
-	 */
-	public static SalesReturn updateSalesReturn(SalesReturn salesReturn) {
-		return getService().updateSalesReturn(salesReturn);
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
 
-	public static SalesReturnLocalService getService() {
-		return _service;
-	}
 
-	private static volatile SalesReturnLocalService _service;
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
 
+
+    /**
+     * Returns the sales return with the primary key.
+     *
+     * @param returnIndex the primary key of the sales return
+     * @return the sales return
+     * @throws PortalException if a sales return with the primary key could not be found
+     */
+    public static SalesReturn getSalesReturn(long returnIndex) throws PortalException
+    {
+        return getService().getSalesReturn(returnIndex);
+    }
+
+
+    /**
+     * Returns a range of all the sales returns.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.inventory.model.impl.SalesReturnModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of sales returns
+     * @param end the upper bound of the range of sales returns (not inclusive)
+     * @return the range of sales returns
+     */
+    public static List<SalesReturn> getSalesReturns(int start, int end)
+    {
+        return getService().getSalesReturns(start, end);
+    }
+
+
+    /**
+     * Returns the number of sales returns.
+     *
+     * @return the number of sales returns
+     */
+    public static int getSalesReturnsCount()
+    {
+        return getService().getSalesReturnsCount();
+    }
+
+
+    /**
+     * Updates the sales return in the database or adds it if it does not yet exist. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect SalesReturnLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param salesReturn the sales return
+     * @return the sales return that was updated
+     */
+    public static SalesReturn updateSalesReturn(SalesReturn salesReturn)
+    {
+        return getService().updateSalesReturn(salesReturn);
+    }
+
+
+    public static SalesReturnLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile SalesReturnLocalService _service;
 }

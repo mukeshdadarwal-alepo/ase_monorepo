@@ -22,6 +22,7 @@ import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 import java.util.ArrayList;
 import java.util.List;
 
+
 /**
  * The extended model implementation for the DispatchOrder service. Represents a row in
  * the &quot;DispatchOrder&quot; database table, with each column mapped to a property of
@@ -78,4 +79,4 @@ public class DispatchOrderImpl extends DispatchOrderBaseImpl
         }
         return screenName;
     }
-}
+}

@@ -40,11 +40,15 @@ import org.osgi.service.component.annotations.Component;
 public class AirtimeReversalsLocalServiceImpl extends AirtimeReversalsLocalServiceBaseImpl
 {
 
-	public AirtimeReversals fetchBydispatchOrderDetailIndex(long index) {
-		try {
-			return airtimeReversalsPersistence.fetchBydispatchOrderDetailIndex(index);
-		} catch (SystemException e) {
-			return null;
-		}
-	}
+    public AirtimeReversals fetchBydispatchOrderDetailIndex(long index)
+    {
+        try
+        {
+            return airtimeReversalsPersistence.fetchBydispatchOrderDetailIndex(index);
+        }
+        catch (SystemException e)
+        {
+            return null;
+        }
+    }
 }
