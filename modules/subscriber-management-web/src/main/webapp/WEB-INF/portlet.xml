@@ -587,7 +587,7 @@
     <portlet>
         <portlet-name>bankaccountdetails</portlet-name>
         <display-name>bankaccountdetails</display-name>
-        <portlet-class>com.alepo.se.administrator.portlet.GenericPortlet</portlet-class>
+        <portlet-class>com.alepo.se.crm.subscriber.web.SubscriberAccountExportAction</portlet-class>
         <init-param>
             <name>template-path</name>
             <value>/</value>
