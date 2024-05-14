@@ -20,7 +20,6 @@ import com.liferay.portal.kernel.exception.SystemException;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class DeleteGlobalSubscriberTagsProcessor is used to delete global subscriber tags
  * and update the subscriber tag information.
@@ -62,14 +61,12 @@ public class DeleteGlobalSubscriberTagsProcessor extends RequestProcessorAbstrac
             {
                 throw new AlepoCustomException(configKey, SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, "[tag/configKey/primaryKey]");
             }
-            
-			if (!context.getStringValue("tag").equalsIgnoreCase(StringPool.BLANK)
-					&& context.getStringValue("tag").split(",").length > 1) {
-				logger_.error("Multi tags not supported");
-				throw new AlepoCustomException(configKey, SubscriberActivityErrorKeys.KEY_INVALID_PARAMETER_VALUE,
-						"Only single tag allowed, comma seperated tags not supported", "tag");
-			}
-            
+            if (!context.getStringValue("tag").equalsIgnoreCase(StringPool.BLANK) && context.getStringValue("tag").split(",").length > 1)
+            {
+                logger_.error("Multi tags not supported");
+                throw new AlepoCustomException(configKey, SubscriberActivityErrorKeys.KEY_INVALID_PARAMETER_VALUE,
+                        "Only single tag allowed, comma seperated tags not supported", "tag");
+            }
             try
             {
                 SystemConfigurationsPK key = new SystemConfigurationsPK(1, "SubscriberTags", configKey);

@@ -26,7 +26,6 @@ import java.util.List;
 import java.util.Map;
 
 
-
 /**
  * The class ValidateTransferFacade is used to validate the transfer and check the
  * subscriber banks before allowing any transfer of balance to other subscriber banks.

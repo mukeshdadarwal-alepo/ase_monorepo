@@ -102,6 +102,7 @@ public class RefillFacade
         }
     }
 
+
     private void setDefaultValueInContex(DelegateContext ctx, RefillBank refillBank) throws AlepoRollBackException
     {
         refillBank.setBalance(GetterUtil.getDouble(ctx.getValue("balance", "0").toString()));

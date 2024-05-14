@@ -75,7 +75,7 @@ public final class GenerateDunningRecords
             {
                 subscriberData.createNewFile();
             }
-            thePrintWritter = new PrintWriter(new OutputStreamWriter(new FileOutputStream(subscriberData),"UTF-8"));
+            thePrintWritter = new PrintWriter(new OutputStreamWriter(new FileOutputStream(subscriberData), "UTF-8"));
             logger.fatal("Executing Querys from secondary DB : " + queryStr);
             @SuppressWarnings("unchecked")
             List<Object[]> extractedList = (List) CustomQueryLocalServiceUtil.queryResultSetFromSecondaryDB(queryStr, null, null, null, 0, 1000000);
@@ -134,13 +134,13 @@ public final class GenerateDunningRecords
             try
             {
                 Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
-                if(subscriber.getAccountStatus() != SubscriberState.DUNNING.getIntValue())
+                if (subscriber.getAccountStatus() != SubscriberState.DUNNING.getIntValue())
                 {
                     logger.debug("setting account status to dunning for subscriber:" + subscriberId);
                     DelegateContext setDunningStatus = new DelegateContext();
                     setDunningStatus.setOperationCode("setDunningStatus");
                     setDunningStatus.setValue("subscriberId", subscriberId);
-                    setDunningStatus.setValue("operationComment","CM_Import operation called.");
+                    setDunningStatus.setValue("operationComment", "CM_Import operation called.");
                     DelegateHandler.getInstance().process(setDunningStatus);
                 }
             }

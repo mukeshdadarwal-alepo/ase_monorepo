@@ -55,7 +55,7 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
         }
         catch (SystemException | AlepoRollBackException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         response = validateIfDriveAccountValidityExist(ctx);
         if (response.getStatusCode() != 0)
@@ -147,15 +147,16 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
         return response;
     }
 
+
     private DelegateResponse validateIfDriveAccountValidityExist(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         try
         {
-        	Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-        	boolean isDriveAccountValidityExist = false;
-        	String serviceIdentifier = "";
+            Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
+            boolean isDriveAccountValidityExist = false;
+            String serviceIdentifier = "";
             for (String identifier : ServicesTransactionsLocalServiceUtil.getAllowedServiceIdentifiers())
             {
                 if (ctx.containsKey(identifier) && ctx.getValue(identifier) != null)
@@ -168,13 +169,14 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
             }
             if (StringUtils.isNotBlank(serviceIdentifier))
             {
-                isDriveAccountValidityExist = ServicesTransactionsLocalServiceUtil.isDriveAccountValidityForCancelBlockedFreezeServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(),serviceIdentifier.toLowerCase(),
-                        (String) ctx.getValue(serviceIdentifier));
+                isDriveAccountValidityExist = ServicesTransactionsLocalServiceUtil
+                        .isDriveAccountValidityForCancelBlockedFreezeServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(),
+                                serviceIdentifier.toLowerCase(), (String) ctx.getValue(serviceIdentifier));
             }
             logger_.info(isDriveAccountValidityExist + " isDriveAccountValidityExist flag");
             if (isDriveAccountValidityExist)
             {
-            	response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_DRIVE_ACCOUNT_VALIDITY_EXISTS);
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_DRIVE_ACCOUNT_VALIDITY_EXISTS);
             }
         }
         catch (Exception e)
@@ -183,7 +185,8 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
         }
         return response;
     }
-    
+
+
     private double fetchAmount(String amountSTR, DelegateContext ctx)
     {
         logger_.debug(amountSTR);
@@ -200,7 +203,7 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
 
     private DelegateResponse validateMultipleCreditLinePurchase(CreditLineStatement _creditLineStatement, DelegateContext ctx)
     {
-		CreditLineStatement creditLineStatement = _creditLineStatement;
+        CreditLineStatement creditLineStatement = _creditLineStatement;
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         if (!ctx.containsKey("isCreditLineRecharge"))
@@ -228,7 +231,7 @@ public class GetCreditLineProcessor extends RequestProcessorAbstract
             }
             catch (Exception e)
             {
-                logger_.error("Error occurred: "+e.getMessage());
+                logger_.error("Error occurred: " + e.getMessage());
             }
         }
         return response;

@@ -25,8 +25,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+
 /**
- * The class ServiceConfigurationPostProcessor extends an request processor to process the service configurations for a subscriber.
+ * The class ServiceConfigurationPostProcessor extends an request processor to process the
+ * service configurations for a subscriber.
  * 
  */
 @Component(service = RequestProcessorAbstract.class)
@@ -34,6 +36,8 @@ public class PendingSetupFee extends RequestProcessorAbstract
 {
 
     private static int SETUP_FEE_CHARGE_TYPE = 11;
+
+
     /**
      * Instantiates a new service configuration post processor.
      * 
@@ -56,21 +60,22 @@ public class PendingSetupFee extends RequestProcessorAbstract
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
     {
-        DelegateResponse response = getNewResponseObject(); 
-        String subscriberId = ctx.getValue("subscriberId").toString();   
+        DelegateResponse response = getNewResponseObject();
+        String subscriberId = ctx.getValue("subscriberId").toString();
         List<Map<String, String>> mapObj = new ArrayList<Map<String, String>>();
         double balanceSetupFee = 0d;
         Map<String, String> parameterMap = new ConcurrentHashMap<String, String>();
         try
         {
-            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);  
-            List<ServicesTransactions> servicesTransactions = ServicesTransactionsLocalServiceUtil.getActiveServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
+            Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(subscriberId);
+            List<ServicesTransactions> servicesTransactions = ServicesTransactionsLocalServiceUtil
+                    .getActiveServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(), subscriber.getProductIndex());
             for (ServicesTransactions servicesTransaction : servicesTransactions)
             {
                 balanceSetupFee = 0d;
                 long ServiceOptionIndex = servicesTransaction.getServiceOptionIndex();
-                List<InstalmentCharge> instalmentCharge = InstalmentChargeLocalServiceUtil.getBalanceSetupFee(subscriber.getSubscriberIndex(), subscriber.getProductIndex(),
-                        ServiceOptionIndex, SETUP_FEE_CHARGE_TYPE);
+                List<InstalmentCharge> instalmentCharge = InstalmentChargeLocalServiceUtil.getBalanceSetupFee(subscriber.getSubscriberIndex(),
+                        subscriber.getProductIndex(), ServiceOptionIndex, SETUP_FEE_CHARGE_TYPE);
                 for (InstalmentCharge BalanceSetupFee : instalmentCharge)
                 {
                     if (BalanceSetupFee.getBilled() == 0)
@@ -79,29 +84,27 @@ public class PendingSetupFee extends RequestProcessorAbstract
                     }
                 }
                 ServiceOptions ServiceOptions = ServiceOptionsLocalServiceUtil.getServiceOptions(ServiceOptionIndex);
-                if(balanceSetupFee > 0d)
+                if (balanceSetupFee > 0d)
                 {
-                    parameterMap.put("serviceOptionName_"+ServiceOptions.getServiceOptionName(),String.valueOf(balanceSetupFee));
+                    parameterMap.put("serviceOptionName_" + ServiceOptions.getServiceOptionName(), String.valueOf(balanceSetupFee));
                 }
             }
             mapObj.add(parameterMap);
         }
         catch (NoSuchSubscriberException e)
         {
-            logger_.error("Error occurred no such subscriber exist with given info: "+e.getMessage());
+            logger_.error("Error occurred no such subscriber exist with given info: " + e.getMessage());
         }
         catch (SystemException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         catch (PortalException e)
         {
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
-
-       response.setValue("rowMap", mapObj.toArray(new Map[mapObj.size()]));           
-       response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
-       return response;
+        response.setValue("rowMap", mapObj.toArray(new Map[mapObj.size()]));
+        response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_SUCCESS);
+        return response;
     }
-
 }

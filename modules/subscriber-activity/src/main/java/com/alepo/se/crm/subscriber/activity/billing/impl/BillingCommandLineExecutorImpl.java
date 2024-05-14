@@ -19,15 +19,16 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
- * The class BillingCommandLineExecutorImpl contains the utility methods to perform the basic billing functions and execute them.
+ * The class BillingCommandLineExecutorImpl contains the utility methods to perform the
+ * basic billing functions and execute them.
  */
 public class BillingCommandLineExecutorImpl extends AbstractBillingExecutor
 {
 
     /** The bill location. */
     private static String billLocation = System.getenv("RBS_HOME") + "/rbsbill";
+
 
     /**
      * Instantiates a new billing command line executor impl.
@@ -167,8 +168,12 @@ public class BillingCommandLineExecutorImpl extends AbstractBillingExecutor
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.billing.AbstractBillingExecutor#executeBillingWithoutRefresh(java.lang.String, java.lang.String[])
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.billing.AbstractBillingExecutor#executeBillingWithoutRefresh(java.lang.
+     * String, java.lang.String[])
      */
     @Override
     protected BillingResponse executeBillingWithoutRefresh(String subscriberId, String[] runParams)

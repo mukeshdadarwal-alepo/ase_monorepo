@@ -16,7 +16,6 @@ import java.util.Collections;
 import java.util.Map;
 
 
-
 /**
  * The class BillingSoapExecutorImpl contains the utility methods which communicates with
  * web services and extends billing executor to perform billing operations.

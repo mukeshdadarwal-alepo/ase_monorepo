@@ -27,7 +27,6 @@ import org.osgi.service.component.annotations.Modified;
 import org.osgi.service.component.annotations.Reference;
 
 
-
 /**
  * The class OperationErrorHistoryListener receives operation error history events. The
  * class that is interested in processing a operation error history event implements this

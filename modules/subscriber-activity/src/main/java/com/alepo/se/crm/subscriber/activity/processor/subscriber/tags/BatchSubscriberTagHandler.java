@@ -26,6 +26,7 @@ public class BatchSubscriberTagHandler
     /** The thread count. */
     private static int threadCount = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("Invoicing", "InvoicingThread", ""), 5);
 
+
     private BatchSubscriberTagHandler()
     {
     }
@@ -128,6 +129,7 @@ public class BatchSubscriberTagHandler
 
         /** The integer. */
         private final AtomicInteger integer = new AtomicInteger(1);
+
 
         /**
          * Instantiates a new bluk tag update thread factory.

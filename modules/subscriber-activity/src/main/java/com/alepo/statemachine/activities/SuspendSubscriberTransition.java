@@ -11,9 +11,9 @@ import com.alepo.stateful.TransitionAction;
 import com.alepo.stateful.context.StateFullContext;
 
 
-
 /**
- * The class SuspendSubscriberTransition is used to perform the transition action to suspend the subscriber.
+ * The class SuspendSubscriberTransition is used to perform the transition action to
+ * suspend the subscriber.
  */
 public class SuspendSubscriberTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
@@ -29,8 +29,12 @@ public class SuspendSubscriberTransition implements TransitionAction<Subscriber,
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.stateful.TransitionAction#process(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object, com.alepo.stateful.context.StateFullContext)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see com.alepo.stateful.TransitionAction#process(java.lang.Object,
+     * java.lang.Object, java.lang.Object, java.lang.Object,
+     * com.alepo.stateful.context.StateFullContext)
      */
     @Override
     public void process(Subscriber subscriber, SubscriberState fromState, SubscriberState toState, SubscriberEvents event, StateFullContext context)

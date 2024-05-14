@@ -54,7 +54,7 @@ public class PurchaseServiceEOPProcessor extends RequestProcessorAbstract
         DelegateResponse response = getNewResponseObject();
         response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         try
-        {       
+        {
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             createServiceRequest(ctx, subscriber);
             ServiceFacade serviceFacade = ServiceFacade.getInstance(ctx.getOperationCode());
@@ -102,8 +102,7 @@ public class PurchaseServiceEOPProcessor extends RequestProcessorAbstract
     }
 
 
-    private String getParameterValue(ServiceParameters objServiceParameters, Subscriber subscriber) throws SystemException,
-            PortalException
+    private String getParameterValue(ServiceParameters objServiceParameters, Subscriber subscriber) throws SystemException, PortalException
     {
         String parameterValue = "";
         if (!StringUtils.isEmpty(objServiceParameters.getStoreValueIn()))

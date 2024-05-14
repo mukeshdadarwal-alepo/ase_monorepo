@@ -53,7 +53,9 @@ public class GetPaymentPromotionProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -76,7 +78,7 @@ public class GetPaymentPromotionProcessor extends RequestProcessorAbstract
                 {
                     double amount = GetterUtil.getDouble((String) ctx.getValue("amount"));
                     logger.info("Amount in Get promotion : " + amount);
-                    if(ctx.containsKey("transactionFee") && StringUtils.isNotBlank(ctx.getValue("transactionFee").toString()))
+                    if (ctx.containsKey("transactionFee") && StringUtils.isNotBlank(ctx.getValue("transactionFee").toString()))
                     {
                         double transactionFee = GetterUtil.getFloat(String.valueOf(ctx.getValue("transactionFee")));
                         logger.info("Transaction Fee in Get promotion : " + transactionFee);

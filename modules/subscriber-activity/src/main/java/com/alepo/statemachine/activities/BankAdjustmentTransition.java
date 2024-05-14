@@ -28,7 +28,6 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class BankAdjustmentTransition performs the bank adjustments i.e bank credit or
  * debit operations.
@@ -36,8 +35,9 @@ import org.apache.commons.lang.StringUtils;
 public class BankAdjustmentTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
 
-	private static final Log logger = LogFactoryUtil.getLog(BankAdjustmentTransition.class.getName());
-	
+    private static final Log logger = LogFactoryUtil.getLog(BankAdjustmentTransition.class.getName());
+
+
     /*
      * (non-Javadoc)
      * 
@@ -60,7 +60,7 @@ public class BankAdjustmentTransition implements TransitionAction<Subscriber, Su
             RefillFacade refillFacade = new RefillFacade();
             refillFacade.setAndValidateServiceIdentifier(ctx.getKeyparamMap(), refillBank);
             Map<String, String> serviceIdentifiers = ServicesTransactionsLocalServiceUtil.getServiceIdentifiers(subscriber);
-            logger.info("Service Identifiers of the Subscriber"+serviceIdentifiers);
+            logger.info("Service Identifiers of the Subscriber" + serviceIdentifiers);
             List<String> identifierList = Arrays.asList(serviceIdentifiers.get(refillBank.getServiceIdentifierName()).split(","));
             if (!(identifierList.contains(refillBank.getServiceIdentifierValue())))
             {

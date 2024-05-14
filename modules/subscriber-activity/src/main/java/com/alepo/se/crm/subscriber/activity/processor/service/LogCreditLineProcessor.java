@@ -54,10 +54,11 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
                         "AllowUpfrontRecovery");
                 IsAllowUpfrontRecoveryFlag = GetterUtil.getBoolean(allowUpfrontRecoveryFlag, false);
                 BankTypes banktype = BankTypesLocalServiceUtil.getBankTypes(bankInstance.getBankTypeIndex());
-                if (bankInstance.getValidityDate().after(ContextHelperUtil.getContextDate()) || (banktype.isWalletBank() && "UBP".equalsIgnoreCase(banktype.getCreditLimitTokenLabel())))
+                if (bankInstance.getValidityDate().after(ContextHelperUtil.getContextDate())
+                        || (banktype.isWalletBank() && "UBP".equalsIgnoreCase(banktype.getCreditLimitTokenLabel())))
                 {
-                	isMainWalletBalance = true;
-                	balance = bankInstance.getBalance();
+                    isMainWalletBalance = true;
+                    balance = bankInstance.getBalance();
                 }
             }
             catch (SystemException | AlepoRollBackException e)
@@ -74,7 +75,7 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
         {
             ctx.setValue("reset", true);
         }
-        if(!IsAllowUpfrontRecoveryFlag && isPrepaid)
+        if (!IsAllowUpfrontRecoveryFlag && isPrepaid)
         {
             logger_.info("feeRecovered will happen in next recharge : ");
             ctx.setValue("feeRecovered", false);
@@ -91,11 +92,12 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
         ctx.setValue("validity", diffDays + " Day(s)");
         if (isMainWalletBalance && ctx.containsKey("oldMainWalletBalance") && ctx.getValue("oldMainWalletBalance") != null)
         {
-                SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
-                originalAttributes.put("MAINWALLETBALANCE", ctx.getValue("oldMainWalletBalance"));
-                ctx.setValue("originalAttributes", originalAttributes);
-                ctx.setValue("MAINWALLETBALANCE", balance);
-            //double newBalance =  balance + GetterUtil.getDouble(ctx.getValue("creditLine").toString(), 0);
+            SortedMap<String, Object> originalAttributes = new TreeMap<String, Object>();
+            originalAttributes.put("MAINWALLETBALANCE", ctx.getValue("oldMainWalletBalance"));
+            ctx.setValue("originalAttributes", originalAttributes);
+            ctx.setValue("MAINWALLETBALANCE", balance);
+            // double newBalance = balance +
+            // GetterUtil.getDouble(ctx.getValue("creditLine").toString(), 0);
         }
         ctx.setValue("transactionId", MDCHelper.get("RequestId"));
         return super.processCreate(ctx, entity);

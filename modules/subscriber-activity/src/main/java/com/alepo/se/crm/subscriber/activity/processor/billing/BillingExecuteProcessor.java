@@ -22,7 +22,6 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class BillingExecuteProcessor executes the operation related to billing.
  * 
@@ -152,19 +151,19 @@ public class BillingExecuteProcessor extends RequestProcessorAbstract
         }
         catch (NoSuchSubscriberException e)
         {
-            logger.warn("No such subscriber exist with given info: "+e.getMessage());
+            logger.warn("No such subscriber exist with given info: " + e.getMessage());
             response.setValue(BasicErrorCodes.FAILURE_REASON_KEY, e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_FAILED, e.getMessage());
         }
         catch (SystemException e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
             response.setValue(BasicErrorCodes.FAILURE_REASON_KEY, e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_FAILED, e.getMessage());
         }
         catch (Exception e)
         {
-            logger.error("Error occurred: "+e.getMessage());
+            logger.error("Error occurred: " + e.getMessage());
             response.setValue(BasicErrorCodes.FAILURE_REASON_KEY, e.getMessage());
             response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_BILLING_COMMAND_FAILED, e.getMessage());
         }

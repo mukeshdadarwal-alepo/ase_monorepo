@@ -30,9 +30,9 @@ import java.util.List;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
- * The class ExtendValidityTransition is used to extend the service validity of a subscriber.
+ * The class ExtendValidityTransition is used to extend the service validity of a
+ * subscriber.
  */
 public class ExtendValidityTransition implements TransitionAction<Subscriber, SubscriberState, SubscriberEvents>
 {
@@ -249,7 +249,8 @@ public class ExtendValidityTransition implements TransitionAction<Subscriber, Su
         /*
          * (non-Javadoc)
          * 
-         * @see com.alepo.stateful.Guard#isStatisfied(java.lang.Object, java.lang.Object, java.lang.Object, java.lang.Object,
+         * @see com.alepo.stateful.Guard#isStatisfied(java.lang.Object, java.lang.Object,
+         * java.lang.Object, java.lang.Object,
          * com.alepo.stateful.context.StateFullContext)
          */
         @Override

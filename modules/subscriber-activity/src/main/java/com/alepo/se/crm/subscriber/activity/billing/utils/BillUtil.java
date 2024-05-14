@@ -23,7 +23,6 @@ import java.util.Map;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class BillUtil executes billing command line executor impl class to handle
  * operations related to billing.

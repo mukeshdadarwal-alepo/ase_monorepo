@@ -32,7 +32,6 @@ import java.util.Set;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class ListChannelFacade list the channels
  */

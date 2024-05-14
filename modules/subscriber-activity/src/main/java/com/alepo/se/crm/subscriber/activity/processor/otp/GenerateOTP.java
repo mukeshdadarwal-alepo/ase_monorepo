@@ -9,12 +9,14 @@ import org.osgi.service.component.annotations.Component;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 
+
 @Deprecated
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateOTP extends RequestProcessorAbstract
 {
 
     private static Log logger_ = LogFactoryUtil.getLog(GenerateOTP.class);
+
 
     /**
      * Instantiates a GenerateAndValidateOTP processor.

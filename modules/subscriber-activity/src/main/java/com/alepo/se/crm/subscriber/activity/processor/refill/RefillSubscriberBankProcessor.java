@@ -36,7 +36,7 @@ public class RefillSubscriberBankProcessor extends RequestProcessorAbstract
             RefillFacade refillFacade = new RefillFacade();
             RefillBank refillBank = new RefillBank();
             refillBank = refillFacade.validateBankRefill(ctx, refillBank);
-            long bankInstanceIndex = ServiceBankFacade.getInstance().refillSubsciberBank(refillBank,ctx);
+            long bankInstanceIndex = ServiceBankFacade.getInstance().refillSubsciberBank(refillBank, ctx);
             response.setValue("BankInstanceIndex", bankInstanceIndex);
         }
         catch (NoSuchBankTypesException nex)
@@ -64,7 +64,7 @@ public class RefillSubscriberBankProcessor extends RequestProcessorAbstract
         {
             logger_.error(e);
             response.setStatus(e);
-        }       
+        }
         return response;
     }
 }

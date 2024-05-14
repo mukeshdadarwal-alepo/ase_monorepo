@@ -31,7 +31,8 @@ public class UploadSubscriberDocumentProcessor extends RequestProcessorAbstract
 
 
     /**
-     * The class UploadSubscriberDocumentProcessor is used to upload and validate the user document based on certain criterias such as doc size, extension etc.
+     * The class UploadSubscriberDocumentProcessor is used to upload and validate the user
+     * document based on certain criterias such as doc size, extension etc.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -120,7 +121,7 @@ public class UploadSubscriberDocumentProcessor extends RequestProcessorAbstract
             {
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_INVALID_FILE_TYPE, extension);
                 return response;
-            }   
+            }
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
         }
         catch (Exception e)

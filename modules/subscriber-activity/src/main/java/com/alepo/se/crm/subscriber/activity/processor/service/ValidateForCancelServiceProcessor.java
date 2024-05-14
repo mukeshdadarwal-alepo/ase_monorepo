@@ -16,9 +16,9 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
- * The class ValidateForCancelServiceProcessor is used to validate and cancel the existing service option under the same service for a subscriber.
+ * The class ValidateForCancelServiceProcessor is used to validate and cancel the existing
+ * service option under the same service for a subscriber.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateForCancelServiceProcessor extends RequestProcessorAbstract

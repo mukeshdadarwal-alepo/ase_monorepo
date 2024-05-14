@@ -19,16 +19,17 @@ import java.util.List;
 /**
  * @author PratikUpare
  *
- *         The class DunningSubscriberActionFacade is used to finalize subscriber from CM if exists in dunning.
+ *         The class DunningSubscriberActionFacade is used to finalize subscriber from CM
+ *         if exists in dunning.
  */
 public final class DunningSubscriberActionFacade
 {
 
-	/** The _log. */
+    /** The _log. */
     private Log logger = LogFactoryUtil.getLog(this.getClass());
-
     private static DunningSubscriberActionFacade dunningSubscriberActionFacade;
-    
+
+
     private DunningSubscriberActionFacade()
     {
     }
@@ -41,10 +42,11 @@ public final class DunningSubscriberActionFacade
      */
     public static DunningSubscriberActionFacade getInstance()
     {
-    	if(dunningSubscriberActionFacade == null)
-    		dunningSubscriberActionFacade = new DunningSubscriberActionFacade();
+        if (dunningSubscriberActionFacade == null)
+            dunningSubscriberActionFacade = new DunningSubscriberActionFacade();
         return dunningSubscriberActionFacade;
     }
+
 
     public void performFinalize(int finalizedDateDifference)
     {
@@ -52,7 +54,7 @@ public final class DunningSubscriberActionFacade
         String queryStr = SqlQueriesUtil.getInstance().getQuery(queryId);
         try
         {
-        	queryStr = queryStr + " AND DATEDIFF(NOW(), u.accountStatusDate) = " + finalizedDateDifference;
+            queryStr = queryStr + " AND DATEDIFF(NOW(), u.accountStatusDate) = " + finalizedDateDifference;
             @SuppressWarnings("unchecked")
             List<Object[]> extractedList = (List) CustomQueryLocalServiceUtil.queryResultSet(queryStr, null, null, null, 1000000);
             logger.debug("subscribers count : " + extractedList.size());
@@ -62,29 +64,29 @@ public final class DunningSubscriberActionFacade
                 logger.debug("user Id :" + userId);
                 finalizeCMSubscriber(userId);
             }
-            
         }
         catch (SystemException e)
         {
             logger.error(e.getMessage());
         }
     }
-    
+
+
     private void finalizeCMSubscriber(String userId)
     {
-    	DelegateContext finalizeCM = new DelegateContext();
-    	finalizeCM.setOperationCode("finalizeCMSubscriber");
-    	finalizeCM.setValue("subscriberId", userId);
-    	finalizeCM.setValue("callMethod", "finalizeCMSubscriber");
-    	finalizeCM.setValue("operationComment", "Finalized");
+        DelegateContext finalizeCM = new DelegateContext();
+        finalizeCM.setOperationCode("finalizeCMSubscriber");
+        finalizeCM.setValue("subscriberId", userId);
+        finalizeCM.setValue("callMethod", "finalizeCMSubscriber");
+        finalizeCM.setValue("operationComment", "Finalized");
         DelegateResponse response = DelegateHandler.getInstance().process(finalizeCM);
         if (response.getStatusCode() != 0)
         {
-        	logger.debug("finalizeCMSubscriber error  :" + response.getKeyparamMap());
+            logger.debug("finalizeCMSubscriber error  :" + response.getKeyparamMap());
             SubscriberOperationsErrorHistoryUtil errorHistory = new SubscriberOperationsErrorHistoryUtil();
             errorHistory.writeErrorHistory(finalizeCM, response);
         }
-        else 
+        else
         {
             logger.debug("finalizeCMSubscriber response  :" + response);
         }

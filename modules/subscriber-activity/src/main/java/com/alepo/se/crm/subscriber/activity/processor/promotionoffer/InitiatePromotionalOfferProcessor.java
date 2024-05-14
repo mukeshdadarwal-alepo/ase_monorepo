@@ -66,7 +66,7 @@ public class InitiatePromotionalOfferProcessor implements Runnable
 
 
     public InitiatePromotionalOfferProcessor(DelegateContext context, DelegateResponse delegateResponse, String requestId,
-                                             UserThreadObject userThreadObject)
+            UserThreadObject userThreadObject)
     {
         this.ctx = context;
         this.requestId = requestId;
@@ -90,7 +90,9 @@ public class InitiatePromotionalOfferProcessor implements Runnable
         ctx.getKeyparamMap().putAll(context.getKeyparamMap());
         DelegateResponse response = new DelegateResponse();
         response.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_SUCCESS);
-        if (ctx.containsKey("offerId") && !ctx.getValue("offerId").equals(StringPoolExt.BLANK) && ((ctx.containsKey("promotionalCode") && !ctx.getValue("promotionalCode").equals(StringPoolExt.BLANK)) || (ctx.containsKey("promotioncode") && !ctx.getValue("promotioncode").equals(StringPoolExt.BLANK))))
+        if (ctx.containsKey("offerId") && !ctx.getValue("offerId").equals(StringPoolExt.BLANK)
+                && ((ctx.containsKey("promotionalCode") && !ctx.getValue("promotionalCode").equals(StringPoolExt.BLANK))
+                        || (ctx.containsKey("promotioncode") && !ctx.getValue("promotioncode").equals(StringPoolExt.BLANK))))
         {
             ctx.setValue("promotionType", "Promo Code");
             ctx.setValue("purchasedPlanOrService", ctx.getStringValue("ProductName"));
@@ -160,7 +162,7 @@ public class InitiatePromotionalOfferProcessor implements Runnable
         }
         catch (PortalException | SystemException | AlepoRollBackException e)
         {
-            logger.info("Error in getting subscriber indentifier: "+ e.getMessage());
+            logger.info("Error in getting subscriber indentifier: " + e.getMessage());
         }
         try
         {

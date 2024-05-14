@@ -7,6 +7,7 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class DataAdjustmentProcessor extends RequestProcessorAbstract
 {

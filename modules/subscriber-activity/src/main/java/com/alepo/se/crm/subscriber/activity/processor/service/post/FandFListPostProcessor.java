@@ -51,8 +51,8 @@ public class FandFListPostProcessor extends RequestProcessorAbstract
                     Map<String, String> tempMap = maps[i];
                     String msisdnColumn = tempMap.get("msisdnColumn");
                     String serviceTxnIndex = tempMap.get("ServiceTransactionIndex");
-                    ServicesTransactions serviceTxn = ServicesTransactionsLocalServiceUtil.getServicesTransactions(GetterUtil
-                            .getLong(serviceTxnIndex));
+                    ServicesTransactions serviceTxn = ServicesTransactionsLocalServiceUtil
+                            .getServicesTransactions(GetterUtil.getLong(serviceTxnIndex));
                     String plpMember = (String) UIHelper.invokeMethod(serviceTxn, msisdnColumn, true);
                     parameterMap.put("msisdn", plpMember);
                     parameterMap.put("ServiceTransactionIndex", serviceTxnIndex);

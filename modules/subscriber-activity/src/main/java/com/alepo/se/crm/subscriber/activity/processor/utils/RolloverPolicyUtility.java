@@ -80,7 +80,8 @@ public class RolloverPolicyUtility
         }
         // if (policy.getMaxBankLimit() > 0)
         // {
-        // return rolloverBalance > policy.getMaxBankLimit() ? policy.getMaxBankLimit() : rolloverBalance;
+        // return rolloverBalance > policy.getMaxBankLimit() ? policy.getMaxBankLimit() :
+        // rolloverBalance;
         // }
         logger.debug("rollover balance:" + rolloverBalance);
         return rolloverBalance;
@@ -129,8 +130,8 @@ public class RolloverPolicyUtility
         long serviceEndDate = calculatedEndDate != null
                 ? calculatedEndDate.getTime() / 1000
                 : ServicesTransactionsLocalServiceUtil.getServicesTransactions(serviceTransactionIndex).getEndDate().getTime() / 1000;
-        serviceEndDate = serviceEndDate -  currentTimeTotalSeconds;      
-        long bankValidity =  policy.getValidFor();
+        serviceEndDate = serviceEndDate - currentTimeTotalSeconds;
+        long bankValidity = policy.getValidFor();
         long bankValidityToApply = bankValidity > serviceEndDate ? serviceEndDate : bankValidity;
         logger.debug("bankValidity To Apply:" + bankValidityToApply);
         return bankValidityToApply;

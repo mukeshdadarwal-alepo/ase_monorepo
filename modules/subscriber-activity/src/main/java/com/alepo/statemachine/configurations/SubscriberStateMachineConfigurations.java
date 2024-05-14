@@ -25,7 +25,6 @@ import org.osgi.service.component.annotations.Activate;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The class SubscriberStateMachineConfigurations is used to create the varied state
  * machine configurations for a subscriber.

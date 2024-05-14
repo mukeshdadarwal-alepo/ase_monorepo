@@ -28,7 +28,8 @@ import org.json.JSONObject;
 /**
  * @author hussain.rana
  * 
- *         fetches promotional services on the basis of promotional tokens and provides monthly or daily allowances
+ *         fetches promotional services on the basis of promotional tokens and provides
+ *         monthly or daily allowances
  */
 public final class PrepaidSubscriberPromotionalAllowances
 {

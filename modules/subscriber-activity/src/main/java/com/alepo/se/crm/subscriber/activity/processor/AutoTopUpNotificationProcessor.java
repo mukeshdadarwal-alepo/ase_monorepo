@@ -24,63 +24,68 @@ import java.time.ZoneId;
 import java.util.Date;
 import java.util.List;
 
-public class AutoTopUpNotificationProcessor {
-	private static Log logger = LogFactoryUtil.getLog(AutoTopUpNotificationProcessor.class);
-	private static AutoTopUpNotificationProcessor autoTopUpNotificationProcessor;
-	private final String AUTOTOPUSER = "autotopupusers.list";
 
-	public static AutoTopUpNotificationProcessor getInstance() throws AlepoCustomException {
-		if (autoTopUpNotificationProcessor == null)
-			autoTopUpNotificationProcessor = new AutoTopUpNotificationProcessor();
-		return autoTopUpNotificationProcessor;
-	}
+public class AutoTopUpNotificationProcessor
+{
 
-	/**
-	 * @param noOfDaysBeforeAutoTopUp configure the no of days
-	 * send notification of users before auto top up
-	 */
-	public void sendNotificationToUserBeforeAutoTopUp(int noOfDaysBeforeAutoTopUp) {
-		Long daysBeforeAutoTopUp = Long.valueOf(noOfDaysBeforeAutoTopUp);
+    private static Log logger = LogFactoryUtil.getLog(AutoTopUpNotificationProcessor.class);
+    private static AutoTopUpNotificationProcessor autoTopUpNotificationProcessor;
+    private final String AUTOTOPUSER = "autotopupusers.list";
 
-		Date date = new Date();
-		LocalDateTime localDateTime = LocalDateTime.ofInstant(date.toInstant(), ZoneId.systemDefault()).plusDays(daysBeforeAutoTopUp);
-		SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd hh:mm:ss");
-		String currDate=sdf.format(date);
-		String autotopupDate=sdf.format(Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant()));
-		String query = SqlQueriesUtil.getInstance().getQuery(AUTOTOPUSER);
-		String whereClause = "NEXTUPCOMINGTOPUPDATE>=STR_TO_DATE('" + currDate
-				+ "','%Y-%m-%d %H:%i:%s') and NEXTUPCOMINGTOPUPDATE<=STR_TO_DATE('" + autotopupDate
-				+ "','%Y-%m-%d %H:%i:%s')";
-		query = query.replace("WHERE_CLAUSE", whereClause);
-		logger.info("Executing query : " + query);
-		try {
-			List<Object> usersIdList = (List) CustomQueryLocalServiceUtil.queryResultSet(query, 10000);
-			logger.info(" usersIdList : "+usersIdList);
-			for (Object userId : usersIdList) {
-				Long userIndex = Long.valueOf(userId.toString());
-				Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(userIndex + StringPool.BLANK));
-				if(subscriber.getAutoTopup()==2) {
-					DelegateContext ctx = new DelegateContext();
-					SubscriberDetail subscriberDetail=SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
-					ServiceOptionsLocalServiceUtil
-					.getServiceOptions(subscriber.getAutoTopAssociatedServiceOption()).getServiceOptionIndex();
-					ctx.setValue("username", subscriberDetail.getFirstName());
-					ctx.setValue("addon", subscriber.getAutoTopAssociatedServiceOption());
-					ctx.setValue("nextautotopupdate", subscriber.getNextUpcomingTopupDate());
-					ctx.setValue("email", subscriberDetail.getEmail());
-					ctx.setValue("mobile", subscriberDetail.getMobile());
-					ctx.setOperationCode("sendNotificationBeforeAutoTopup");
-					logger.info("-------sendNotificationBeforeAutoTopup------------");
-					DelegateResponse response = DelegateHandler.getInstance().process(ctx);
-					logger.debug("Response:" + response.getStatusCode() + ">>" + response.getStatusMessage());
-					
-				}
 
-			}
-		} catch (SystemException | PortalException e) {
-			logger.error("Error while excuting query : "+ e.getMessage());
-		}
-		
-	}
-	
+    public static AutoTopUpNotificationProcessor getInstance() throws AlepoCustomException
+    {
+        if (autoTopUpNotificationProcessor == null)
+            autoTopUpNotificationProcessor = new AutoTopUpNotificationProcessor();
+        return autoTopUpNotificationProcessor;
+    }
+
+
+    /**
+     * @param noOfDaysBeforeAutoTopUp configure the no of days send notification of users
+     *            before auto top up
+     */
+    public void sendNotificationToUserBeforeAutoTopUp(int noOfDaysBeforeAutoTopUp)
+    {
+        Long daysBeforeAutoTopUp = Long.valueOf(noOfDaysBeforeAutoTopUp);
+        Date date = new Date();
+        LocalDateTime localDateTime = LocalDateTime.ofInstant(date.toInstant(), ZoneId.systemDefault()).plusDays(daysBeforeAutoTopUp);
+        SimpleDateFormat sdf = new SimpleDateFormat("YYYY-MM-dd hh:mm:ss");
+        String currDate = sdf.format(date);
+        String autotopupDate = sdf.format(Date.from(localDateTime.atZone(ZoneId.systemDefault()).toInstant()));
+        String query = SqlQueriesUtil.getInstance().getQuery(AUTOTOPUSER);
+        String whereClause = "NEXTUPCOMINGTOPUPDATE>=STR_TO_DATE('" + currDate + "','%Y-%m-%d %H:%i:%s') and NEXTUPCOMINGTOPUPDATE<=STR_TO_DATE('"
+                + autotopupDate + "','%Y-%m-%d %H:%i:%s')";
+        query = query.replace("WHERE_CLAUSE", whereClause);
+        logger.info("Executing query : " + query);
+        try
+        {
+            List<Object> usersIdList = (List) CustomQueryLocalServiceUtil.queryResultSet(query, 10000);
+            logger.info(" usersIdList : " + usersIdList);
+            for (Object userId : usersIdList)
+            {
+                Long userIndex = Long.valueOf(userId.toString());
+                Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(userIndex + StringPool.BLANK));
+                if (subscriber.getAutoTopup() == 2)
+                {
+                    DelegateContext ctx = new DelegateContext();
+                    SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(subscriber.getSubscriberIndex());
+                    ServiceOptionsLocalServiceUtil.getServiceOptions(subscriber.getAutoTopAssociatedServiceOption()).getServiceOptionIndex();
+                    ctx.setValue("username", subscriberDetail.getFirstName());
+                    ctx.setValue("addon", subscriber.getAutoTopAssociatedServiceOption());
+                    ctx.setValue("nextautotopupdate", subscriber.getNextUpcomingTopupDate());
+                    ctx.setValue("email", subscriberDetail.getEmail());
+                    ctx.setValue("mobile", subscriberDetail.getMobile());
+                    ctx.setOperationCode("sendNotificationBeforeAutoTopup");
+                    logger.info("-------sendNotificationBeforeAutoTopup------------");
+                    DelegateResponse response = DelegateHandler.getInstance().process(ctx);
+                    logger.debug("Response:" + response.getStatusCode() + ">>" + response.getStatusMessage());
+                }
+            }
+        }
+        catch (SystemException | PortalException e)
+        {
+            logger.error("Error while excuting query : " + e.getMessage());
+        }
+    }
 }

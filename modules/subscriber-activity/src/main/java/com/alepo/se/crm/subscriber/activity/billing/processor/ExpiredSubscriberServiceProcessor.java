@@ -16,9 +16,9 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
- * The class ExpiredSubscriberServiceProcessor allows the processor to expire services associated with the subscriber.
+ * The class ExpiredSubscriberServiceProcessor allows the processor to expire services
+ * associated with the subscriber.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ExpiredSubscriberServiceProcessor extends RequestProcessorAbstract
@@ -35,8 +35,12 @@ public class ExpiredSubscriberServiceProcessor extends RequestProcessorAbstract
     }
 
 
-    /* (non-Javadoc)
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+    /*
+     * (non-Javadoc)
+     * 
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -55,7 +59,6 @@ public class ExpiredSubscriberServiceProcessor extends RequestProcessorAbstract
             {
                 logger_.error(se);
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_EXPIRE_SERVICE);
-                
             }
             catch (PortalException e)
             {

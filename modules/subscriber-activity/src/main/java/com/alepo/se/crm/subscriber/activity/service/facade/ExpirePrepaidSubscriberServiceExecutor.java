@@ -33,6 +33,7 @@ public class ExpirePrepaidSubscriberServiceExecutor implements Runnable
     private int offset;
     private String queryId;
 
+
     public ExpirePrepaidSubscriberServiceExecutor(int startIndex, int endIndex, Date schedulerRunOn, String queryId)
     {
         this.offset = startIndex;

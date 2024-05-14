@@ -43,7 +43,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.apache.commons.lang.StringUtils;
 
 
-
 /**
  * The class RollBackUtil rolls back the service transaction, bank, inventory, and
  * subscriber bank log operations.
@@ -103,9 +102,10 @@ public class RollBackUtil
                 {
                     Class returnEntityIMPL = UIHelper.returnEntityIMPL(Class.forName(entityClass));
                     logger.debug("Clearing cache registry for entity : " + returnEntityIMPL.getName());
-                    //TODO: resolve the compilation issue with proper impl
-                    //CustomEntityReloader
-                    //        .reloadEntitySession(new CustomEntity(returnEntityIMPL.getName(), "Update", UUID.randomUUID().toString(), 0L));
+                    // TODO: resolve the compilation issue with proper impl
+                    // CustomEntityReloader
+                    // .reloadEntitySession(new CustomEntity(returnEntityIMPL.getName(),
+                    // "Update", UUID.randomUUID().toString(), 0L));
                 }
                 catch (Exception e)
                 {
@@ -130,8 +130,9 @@ public class RollBackUtil
         if (ctx.containsKey("Old_InventoryRepositoryList") && ctx.containsKey("noteIndex") && ctx.containsKey("delete_deleteStockTransferItemList"))
         {
             List<InventoryRepository> iRepoList = (List<InventoryRepository>) ctx.getValue("Old_InventoryRepositoryList");
-            //TODO: resolve the compilation issue
-            //PortalUtil.runSQL("Delete from StockTransferItems where Noteindex= " + ctx.getStringValue("noteIndex"));
+            // TODO: resolve the compilation issue
+            // PortalUtil.runSQL("Delete from StockTransferItems where Noteindex= " +
+            // ctx.getStringValue("noteIndex"));
             logger.info("rollback called rollbackInventoryTransfer");
             for (int i = 0; i < iRepoList.size(); i++)
             {
@@ -262,8 +263,8 @@ public class RollBackUtil
     private void rollbackInventoryOperations(DelegateContext ctx, Long subscriberIndex) throws SystemException
     {
         Map<Long, InventoryRepository> oldInventoryMap = (Map) ctx.getValue("rollbackInventoryList");
-        DynamicQuery currentInventoryQuery = InventoryRepositoryLocalServiceUtil.dynamicQuery()
-                .add(PropertyFactoryUtil.forName("status").eq(1)).add(RestrictionsFactoryUtil.eq("userIndex", subscriberIndex));
+        DynamicQuery currentInventoryQuery = InventoryRepositoryLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("status").eq(1))
+                .add(RestrictionsFactoryUtil.eq("userIndex", subscriberIndex));
         List<InventoryRepository> currentInventoryList = (List) InventoryRepositoryLocalServiceUtil.dynamicQuery(currentInventoryQuery);
         logger.debug("old map of inventory ::" + oldInventoryMap);
         for (InventoryRepository invenRepository : currentInventoryList)

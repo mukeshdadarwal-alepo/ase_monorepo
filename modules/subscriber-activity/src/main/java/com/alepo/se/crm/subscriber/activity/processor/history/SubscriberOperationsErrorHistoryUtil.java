@@ -26,7 +26,6 @@ import org.apache.commons.lang.StringUtils;
 import org.apache.log4j.MDC;
 
 
-
 /**
  * The class SubscriberOperationsErrorHistoryUtil is used to read and write the error
  * history messages while performing an operation on the subscriber.

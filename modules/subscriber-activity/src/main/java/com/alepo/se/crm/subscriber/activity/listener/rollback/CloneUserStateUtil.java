@@ -30,11 +30,12 @@ import java.util.List;
 import java.util.Map;
 
 
-
 /**
- * The Class CloneUserStateUtil creates a copy of different user states i.e subscriber, subscriber detail, transaction, bank instance, bank mapping service transaction instance, inventory list and subscriber bank log list.
+ * The Class CloneUserStateUtil creates a copy of different user states i.e subscriber,
+ * subscriber detail, transaction, bank instance, bank mapping service transaction
+ * instance, inventory list and subscriber bank log list.
  */
-public class CloneUserStateUtil 
+public class CloneUserStateUtil
 {
 
     /** The logger. */
@@ -63,7 +64,7 @@ public class CloneUserStateUtil
         }
         catch (Exception e)
         {
-            logger.trace("Error in cloning the ctx For rollover ::" +e);
+            logger.trace("Error in cloning the ctx For rollover ::" + e);
         }
         logger.debug("CloneUserStateUtil.closeUserState() ------------------------------------------------------------- ends");
     }
@@ -83,8 +84,8 @@ public class CloneUserStateUtil
                 .add(RestrictionsFactoryUtil.eq("crmSystemId", String.valueOf(subscriber.getSubscriberIndex())))
                 .add(RestrictionsFactoryUtil.isNotNull("associatedServices")).add(RestrictionsFactoryUtil.ne("associatedServices", ""))
                 .setProjection(ProjectionFactoryUtil.property("bankInstanceIndex"));
-        DynamicQuery serviceTransactionsBankMappingQuery = ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery().add(
-                PropertyFactoryUtil.forName("bankInstanceIndex").in(queyTogetCurrentBank));
+        DynamicQuery serviceTransactionsBankMappingQuery = ServiceTransactionsBankMappingLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("bankInstanceIndex").in(queyTogetCurrentBank));
         List<ServiceTransactionsBankMapping> serviceTransactionsBankMappingList = (List) ServiceTransactionsBankMappingLocalServiceUtil
                 .dynamicQuery(serviceTransactionsBankMappingQuery);
         for (ServiceTransactionsBankMapping serviceTransactionsBankMapping : serviceTransactionsBankMappingList)
@@ -148,8 +149,8 @@ public class CloneUserStateUtil
     private Map<Long, ServicesTransactions> getMapOfServiceTransaction(Subscriber subscriber) throws SystemException
     {
         Map<Long, ServicesTransactions> rollbackTransaction = new HashMap<Long, ServicesTransactions>();
-        DynamicQuery queryToFecthTansactionsbeforeSwitchProduct = ServicesTransactionsLocalServiceUtil.dynamicQuery().add(
-                PropertyFactoryUtil.forName("userIndex").eq(subscriber.getSubscriberIndex()));
+        DynamicQuery queryToFecthTansactionsbeforeSwitchProduct = ServicesTransactionsLocalServiceUtil.dynamicQuery()
+                .add(PropertyFactoryUtil.forName("userIndex").eq(subscriber.getSubscriberIndex()));
         List<ServicesTransactions> listOfAssoctiatedServiceTansactions = (List) ServicesTransactionsLocalServiceUtil
                 .dynamicQuery(queryToFecthTansactionsbeforeSwitchProduct);
         for (ServicesTransactions associatedTansactions : listOfAssoctiatedServiceTansactions)

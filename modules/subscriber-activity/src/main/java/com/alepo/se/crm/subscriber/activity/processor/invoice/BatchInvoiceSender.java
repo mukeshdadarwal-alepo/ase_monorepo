@@ -36,6 +36,7 @@ public final class BatchInvoiceSender
     private static Log logger = LogFactoryUtil.getLog(BatchInvoiceSender.class);
     public static final long PAPER = 2;
 
+
     private BatchInvoiceSender()
     {
     }

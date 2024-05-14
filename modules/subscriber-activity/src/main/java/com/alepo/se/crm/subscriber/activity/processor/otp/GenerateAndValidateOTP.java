@@ -27,12 +27,14 @@ import java.time.LocalDateTime;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang.math.NumberUtils;
 
+
 @Deprecated
 @Component(service = RequestProcessorAbstract.class)
 public class GenerateAndValidateOTP extends RequestProcessorAbstract
 {
 
     private static Log logger_ = LogFactoryUtil.getLog(GenerateAndValidateOTP.class);
+
 
     /**
      * Instantiates a GenerateAndValidateOTP processor.
@@ -182,7 +184,7 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
                 catch (NumberFormatException | AlepoRollBackException e)
                 {
                     logger_.error("unable to update push notification on subscriber table");
-                    logger_.error("Error occurred: "+e.getMessage());
+                    logger_.error("Error occurred: " + e.getMessage());
                 }
             }
             ctx.setOperationCode("fetchSubscriber");
@@ -192,7 +194,7 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
         {
             logger_.info("Unable fetch Subscriber Details for given subscriberId");
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND, "Subscriber Not Found");
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return response;
     }
@@ -236,7 +238,7 @@ public class GenerateAndValidateOTP extends RequestProcessorAbstract
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            logger_.error("Error occurred: "+e.getMessage());
+            logger_.error("Error occurred: " + e.getMessage());
         }
         return response;
     }

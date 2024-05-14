@@ -42,8 +42,8 @@ public class SetBankBalanceToZeroProcessor extends RequestProcessorAbstract
         try
         {
             storeOldBankInstancesForRollover(ctx, servicesTransactionIndex);
-            ServiceBankFacade.getInstance().restServiceBankBalance(
-                    ServicesTransactionsLocalServiceUtil.getServicesTransactions(servicesTransactionIndex));
+            ServiceBankFacade.getInstance()
+                    .restServiceBankBalance(ServicesTransactionsLocalServiceUtil.getServicesTransactions(servicesTransactionIndex));
         }
         catch (PortalException e)
         {
@@ -64,8 +64,8 @@ public class SetBankBalanceToZeroProcessor extends RequestProcessorAbstract
     }
 
 
-    public void storeOldBankInstancesForRollover(DelegateContext ctx, long servicesTransactionIndex) throws PortalException, SystemException,
-            IllegalAccessException, InstantiationException, InvocationTargetException, NoSuchMethodException
+    public void storeOldBankInstancesForRollover(DelegateContext ctx, long servicesTransactionIndex)
+            throws PortalException, SystemException, IllegalAccessException, InstantiationException, InvocationTargetException, NoSuchMethodException
     {
         int serviceOptionIndex = ServicesTransactionsLocalServiceUtil.getServicesTransactions(servicesTransactionIndex).getServiceOptionIndex();
         List<Long> bankInstanceIndices = ServiceTransactionsBankMappingLocalServiceUtil.getBankInstanceIndices(servicesTransactionIndex);

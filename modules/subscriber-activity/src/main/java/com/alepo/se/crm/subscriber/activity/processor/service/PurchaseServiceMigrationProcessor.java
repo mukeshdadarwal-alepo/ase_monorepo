@@ -16,7 +16,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
  * The class AddSubscriberService extends the request processor class to add services to
  * the subscriber's account.

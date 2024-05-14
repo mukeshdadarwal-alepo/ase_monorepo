@@ -3,7 +3,6 @@
  */
 package com.alepo.statemachine;
 
-
 /**
  * This is the interface for StateMachineConfig.
  */

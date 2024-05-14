@@ -28,14 +28,15 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class GetServicePatameterValueProcessor extends an request processor to fetch the service parameter values.
+ * The class GetServicePatameterValueProcessor extends an request processor to fetch the
+ * service parameter values.
  */
 public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
 {
 
     /**
-	 * Instantiates a new service parameter value processor.
-	 *
+     * Instantiates a new service parameter value processor.
+     *
      * @param configurationParam
      * @param checkProperty
      * @throws AlepoCustomException
@@ -114,8 +115,8 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
             {
                 if (serviceParameterName.equalsIgnoreCase("subscriberId"))
                 {
-                    response.setValue(serviceParameterName, SubscriberLocalServiceUtil.getSubscriber(serviceTranList.get(0).getUserIndex())
-                            .getSubscriberId());
+                    response.setValue(serviceParameterName,
+                            SubscriberLocalServiceUtil.getSubscriber(serviceTranList.get(0).getUserIndex()).getSubscriberId());
                 }
                 else if (serviceParameterName.equalsIgnoreCase("subscriberIndex"))
                 {
@@ -129,7 +130,7 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
                     {
                         throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_RECORD_NOT_FOUND);
                     }
-                    logger_.info("Get Service transaction by using service identifier."+StringUtils.join(parameterValues, StringPool.COMMA));
+                    logger_.info("Get Service transaction by using service identifier." + StringUtils.join(parameterValues, StringPool.COMMA));
                     response.setValue(serviceParameterName, StringUtils.join(parameterValues, StringPool.COMMA));
                 }
                 response.setStatusKey(operation, AdminErrorCodes.KEY_SUCCESS);
@@ -162,8 +163,8 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
 
 
     /**
-	 * Processes the service transactions.
-	 *
+     * Processes the service transactions.
+     *
      * @param serviceParameterName
      * @param serviceTranList
      * @return
@@ -171,8 +172,8 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
      * @throws SystemException
      * @throws AlepoRollBackException
      */
-    private Set<String> processServiceTransaction(String serviceParameterName, List<ServicesTransactions> serviceTranList) throws PortalException,
-            SystemException, AlepoRollBackException
+    private Set<String> processServiceTransaction(String serviceParameterName, List<ServicesTransactions> serviceTranList)
+            throws PortalException, SystemException, AlepoRollBackException
     {
         Set<String> parameterValues = new HashSet<String>();
         for (ServicesTransactions serviceTans : serviceTranList)
@@ -196,8 +197,8 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
 
 
     /**
-	 * Returns the parameter value.
-	 *
+     * Returns the parameter value.
+     *
      * @param serviceParameterName
      * @param serviceFacade
      * @param parameterValues
@@ -212,8 +213,8 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
 
 
     /**
-	 * Returns the list of service transactions.
-	 *
+     * Returns the list of service transactions.
+     *
      * @param ctx
      * @param serviceFacade
      * @param subscriberIndex
@@ -250,7 +251,7 @@ public class GetServicePatameterValueProcessor extends RequestProcessorAbstract
         }
         else
         {
-        	//Fetch all other than canceled  servicesTransactions
+            // Fetch all other than canceled servicesTransactions
             serviceTranList = ServicesTransactionsLocalServiceUtil.getServiceTransactionsOfSubscriber(subscriber.getSubscriberIndex(),
                     subscriber.getPIndex());
             logger_.info("Get Service transaction by using Subscriber Index." + subscriber.getSubscriberIndex());

@@ -22,8 +22,9 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * CRM will only process one time freeze fee only in case of prepaid user or real time freeze request for postpaid user. For EOP freeze all charge
- * will be handled by billing only.
+ * CRM will only process one time freeze fee only in case of prepaid user or real time
+ * freeze request for postpaid user. For EOP freeze all charge will be handled by billing
+ * only.
  * 
  * @author KailasChougule
  *
@@ -35,7 +36,6 @@ public class ApplyFreezeProcessingFeeProcessor extends RequestProcessorAbstract
     private Log logger = LogFactoryUtil.getLog(ApplyFreezeProcessingFeeProcessor.class);
 
 
-    
     /**
      * @throws AlepoCustomException
      */
@@ -48,7 +48,9 @@ public class ApplyFreezeProcessingFeeProcessor extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -77,26 +79,24 @@ public class ApplyFreezeProcessingFeeProcessor extends RequestProcessorAbstract
                 applyProcessingFee(subscriber, oneTimeFreezeCharge);
             }
             /*
-             * This code is for Postpaid Freeze Now request.
-            else
-            {
-                logger.info("Apply Fixed one time fee for postpaid user.");
-                logger.debug("Fixed one time fee : " + oneTimeFreezeCharge);
-                DelegateContext chargeCtx = new DelegateContext();
-                int oneTimeFreezeGLCode = freezeAccountPolicy.getGlCodeForFixedFreezeFee();
-                chargeCtx.setValue("subscriberId", subscriber.getSubscriberId());
-                chargeCtx.setValue("GLCode", oneTimeFreezeGLCode);
-                chargeCtx.setValue("Charge", oneTimeFreezeCharge);
-                chargeCtx.setValue("Remarks", "One time freeze charge.");
-                chargeCtx.setOperationCode("postCharge");
-                response = DelegateHandler.getInstance().process(chargeCtx);
-                if (response.getStatusCode() != 0)
-                {
-                    logger.error("postCharge response code : " + response.getStatusCode());
-                    response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FAIL_TO_APPLY_FREEZE_CHARGE, subscriber.getSubscriberId());
-                }
-                logger.info("Post charge for postpaid user done.");
-            }*/
+             * This code is for Postpaid Freeze Now request. else {
+             * logger.info("Apply Fixed one time fee for postpaid user.");
+             * logger.debug("Fixed one time fee : " + oneTimeFreezeCharge);
+             * DelegateContext chargeCtx = new DelegateContext(); int oneTimeFreezeGLCode
+             * = freezeAccountPolicy.getGlCodeForFixedFreezeFee();
+             * chargeCtx.setValue("subscriberId", subscriber.getSubscriberId());
+             * chargeCtx.setValue("GLCode", oneTimeFreezeGLCode);
+             * chargeCtx.setValue("Charge", oneTimeFreezeCharge);
+             * chargeCtx.setValue("Remarks", "One time freeze charge.");
+             * chargeCtx.setOperationCode("postCharge"); response =
+             * DelegateHandler.getInstance().process(chargeCtx); if
+             * (response.getStatusCode() != 0) {
+             * logger.error("postCharge response code : " + response.getStatusCode());
+             * response.setStatusKey(operation,
+             * SubscriberActivityErrorKeys.KEY_FAIL_TO_APPLY_FREEZE_CHARGE,
+             * subscriber.getSubscriberId()); }
+             * logger.info("Post charge for postpaid user done."); }
+             */
         }
         catch (AlepoRollBackException e)
         {

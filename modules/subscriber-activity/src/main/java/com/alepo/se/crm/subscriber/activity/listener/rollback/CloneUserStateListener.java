@@ -19,7 +19,6 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Reference;
 
 
-
 /**
  * The class CloneUserStateListener receives clone user state events. The class that is
  * interested in processing a clone user state event implements this interface and the

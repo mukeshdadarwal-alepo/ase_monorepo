@@ -24,9 +24,9 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 
-
 /**
- * The class ProcessorForEachInvoice allows the request processor object to perform invoice operations.
+ * The class ProcessorForEachInvoice allows the request processor object to perform
+ * invoice operations.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ProcessorForEachInvoice extends RequestProcessorAbstract
@@ -46,7 +46,9 @@ public class ProcessorForEachInvoice extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -29,6 +29,7 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
 
     private static Log logger_ = LogFactoryUtil.getLog(ValidateOTPProcessor.class);
 
+
     /**
      * Instantiates a GenerateAndValidateOTP processor.
      * 
@@ -68,7 +69,7 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            logger_.error("Error occurred in validating OTP: "+e.getMessage());
+            logger_.error("Error occurred in validating OTP: " + e.getMessage());
         }
         return response;
     }
@@ -168,7 +169,7 @@ public class ValidateOTPProcessor extends RequestProcessorAbstract
         catch (Exception e)
         {
             response.setStatusKey(ctx.getOperationCode(), BasicErrorCodes.KEY_UNABLE_TO_VALIDATE_OTP, e.getMessage());
-            logger_.error("Error occurred in authenticating OTP: "+e.getMessage());
+            logger_.error("Error occurred in authenticating OTP: " + e.getMessage());
         }
         return response;
     }

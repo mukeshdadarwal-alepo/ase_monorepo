@@ -16,7 +16,6 @@ import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The class SubscriberActivityProcessor is used to perform activities on the subscriber's
  * account.
@@ -97,7 +96,8 @@ public class SubscriberActivityProcessor extends RequestProcessorAbstract
             }
             catch (RuntimeException ex)
             {
-                if (ex instanceof AlepoRollBackException){
+                if (ex instanceof AlepoRollBackException)
+                {
                     throw ex;
                 }
                 throw ex.getCause();

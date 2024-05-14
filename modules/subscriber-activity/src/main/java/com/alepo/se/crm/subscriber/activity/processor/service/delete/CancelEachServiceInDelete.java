@@ -20,9 +20,9 @@ import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
 
-
 /**
- * The class CancelEachServiceInDelete is used to cancel the existing services of a subscriber one by one. 
+ * The class CancelEachServiceInDelete is used to cancel the existing services of a
+ * subscriber one by one.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class CancelEachServiceInDelete extends RequestProcessorAbstract

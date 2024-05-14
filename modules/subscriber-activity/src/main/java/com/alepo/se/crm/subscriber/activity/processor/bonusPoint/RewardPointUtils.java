@@ -102,18 +102,19 @@ public class RewardPointUtils
     }
 
 
-    public static void setRewardPointAndMakeStatement(long rewardPoint, long subscriberIndex, String comments,List<Long> serviceOptionsidx) throws SystemException
+    public static void setRewardPointAndMakeStatement(long rewardPoint, long subscriberIndex, String comments, List<Long> serviceOptionsidx)
+            throws SystemException
     {
-        setRewardPointAndMakeStatement(rewardPoint, subscriberIndex, comments, 0,serviceOptionsidx);
+        setRewardPointAndMakeStatement(rewardPoint, subscriberIndex, comments, 0, serviceOptionsidx);
     }
 
 
-    public static void setRewardPointAndMakeStatement(long rewardPoint, long subscriberIndex, String comments, long paymentNumber,List<Long> serviceOptionsidx)
-            throws SystemException
+    public static void setRewardPointAndMakeStatement(long rewardPoint, long subscriberIndex, String comments, long paymentNumber,
+            List<Long> serviceOptionsidx) throws SystemException
     {
         if (rewardPoint != 0)
         {
-            SubscriberRewardPointLocalServiceUtil.addSubscriberRewardPoint(subscriberIndex, rewardPoint,serviceOptionsidx);
+            SubscriberRewardPointLocalServiceUtil.addSubscriberRewardPoint(subscriberIndex, rewardPoint, serviceOptionsidx);
             RewardPointsStatementLocalServiceUtil.createRewardPointHistory(rewardPoint, subscriberIndex, comments, "Earned", null, paymentNumber);
         }
     }

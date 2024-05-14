@@ -25,6 +25,7 @@ public class RollOverProcessor extends RequestProcessorAbstract
         super(null, false);
     }
 
+
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
@@ -43,11 +44,10 @@ public class RollOverProcessor extends RequestProcessorAbstract
                 BankInstances newBankInstances = BankInstancesLocalServiceUtil.getBankInstances(bankInstance.getBankInstanceIndex());
                 logger_.debug("Balance before rollover  -- " + newBankInstances.getBalance());
                 newBankInstances.setBalance(newBankInstances.getBalance() + rolledoverBalance);
-                UserBankLogLocalServiceUtil.addUserBankLog(newBankInstances.getCrmSystemId(), rolledoverBalance,
-                        newBankInstances.getBankTypeIndex(), "credit", "On Renewal rollover value");
+                UserBankLogLocalServiceUtil.addUserBankLog(newBankInstances.getCrmSystemId(), rolledoverBalance, newBankInstances.getBankTypeIndex(),
+                        "credit", "On Renewal rollover value");
                 BankInstancesLocalServiceUtil.updateBankInstances(newBankInstances);
-                //adding userBankLog
-               
+                // adding userBankLog
             }
         }
         catch (PortalException e)

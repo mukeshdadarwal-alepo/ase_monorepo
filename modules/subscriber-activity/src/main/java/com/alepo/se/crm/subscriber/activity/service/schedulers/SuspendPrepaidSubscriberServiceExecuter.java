@@ -35,6 +35,7 @@ public class SuspendPrepaidSubscriberServiceExecuter implements Runnable
     private int prepaidAccountFullSuspensionAfterDays;
     String subscriptionTypesForPartialSuspension = ConfUtil.getInstance().getKeyValue("Misc", "subscriptionTypesForPartialSuspension", "admin.conf");
 
+
     public SuspendPrepaidSubscriberServiceExecuter(int startIndex, int endIndex, Date schedulerRunOn, String queryId,
             int prepaidAccountFullSuspensionAfterDays)
     {

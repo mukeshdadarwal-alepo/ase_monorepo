@@ -26,7 +26,8 @@ import java.util.List;
 
 
 /**
- * This class validates the affiliate by using the Identifier also checks the affiliate state is equal to configured allowed state.
+ * This class validates the affiliate by using the Identifier also checks the affiliate
+ * state is equal to configured allowed state.
  * 
  * @author kailas.chougule
  *
@@ -34,7 +35,9 @@ import java.util.List;
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcessorAbstract
 {
+
     private final Log logger = LogFactoryUtil.getLog(ValidateAffiliateServiceIdentifierProcessor.class);
+
 
     public ValidateAffiliateServiceIdentifierProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -45,7 +48,9 @@ public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcesso
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo.delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -71,29 +76,31 @@ public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcesso
         }
         if (transferFrom != null && transferTo != null)
         {
-        	if (!StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()))
+            if (!StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()))
             {
-            	Integer fromPartnerType = transferFrom.getPartnerType();
-            	Integer toPartnerType = transferTo.getPartnerType();
-            	fromPartnerType = fromPartnerType != null ? fromPartnerType : 0;
-            	toPartnerType = toPartnerType != null ? toPartnerType : 0;
-            	if(fromPartnerType.intValue() == 3 && toPartnerType.intValue() == 1) {
+                Integer fromPartnerType = transferFrom.getPartnerType();
+                Integer toPartnerType = transferTo.getPartnerType();
+                fromPartnerType = fromPartnerType != null ? fromPartnerType : 0;
+                toPartnerType = toPartnerType != null ? toPartnerType : 0;
+                if (fromPartnerType.intValue() == 3 && toPartnerType.intValue() == 1)
+                {
                     response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_EXTERNAL_TO_INTERNAL);
                     return response;
-            	}
+                }
             }
-        	if (!StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
+            if (!StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
             {
-            	List<Affiliates> upwardAffiliateList = new ArrayList<>();
-           	 	upwardAffiliateList.addAll(AffiliateHierarchyLocalServiceUtil.getUpwardsAffiliateHierarchy(transferFrom.getAffiliateIndex()));
-           	 	for(Affiliates aff : upwardAffiliateList)
-           	 	{
-           	 		logger_.info(aff.getAffiliateIndex() + " aff upward list");
-                    if (aff.getAffiliateName().equals(transferTo.getAffiliateName())) {
+                List<Affiliates> upwardAffiliateList = new ArrayList<>();
+                upwardAffiliateList.addAll(AffiliateHierarchyLocalServiceUtil.getUpwardsAffiliateHierarchy(transferFrom.getAffiliateIndex()));
+                for (Affiliates aff : upwardAffiliateList)
+                {
+                    logger_.info(aff.getAffiliateIndex() + " aff upward list");
+                    if (aff.getAffiliateName().equals(transferTo.getAffiliateName()))
+                    {
                         response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_UPWARDS_IN_HIERARCHY);
                         return response;
                     }
-           	 	}
+                }
             }
             if (transferFrom.getAffiliateName().equals(transferTo.getAffiliateName()))
             {
@@ -103,7 +110,11 @@ public class ValidateAffiliateServiceIdentifierProcessor extends RequestProcesso
             {
                 try
                 {
-                    if (!AffiliatesLocalServiceUtil.getAllAffiliateMapByPartnerCategory(transferFrom.getAffiliateIndex(),StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()),transferFrom.getAffiliateIndex(),StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
+                    if (!AffiliatesLocalServiceUtil
+                            .getAllAffiliateMapByPartnerCategory(transferFrom.getAffiliateIndex(),
+                                    StockTransferPolicyLocalServiceUtil.isAllowExternalToInternalTransfers(transferFrom.getAffiliateIndex()),
+                                    transferFrom.getAffiliateIndex(),
+                                    StockTransferPolicyLocalServiceUtil.isAllowTransfersUpwardsInHierarchy(transferFrom.getAffiliateIndex()))
                             .containsKey((transferTo.getAffiliateName())))
                     {
                         response.setStatusKey(ctx.getOperationCode(), InventoryErrorKeys.KEY_CAN_NOT_TRANSFER_OUTSIDE_HIERARCHY);

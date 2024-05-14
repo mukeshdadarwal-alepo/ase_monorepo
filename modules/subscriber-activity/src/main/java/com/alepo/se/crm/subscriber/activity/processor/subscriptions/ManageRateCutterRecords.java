@@ -13,7 +13,8 @@ import com.liferay.portal.kernel.exception.SystemException;
 /**
  * @author hussain.rana
  *
- *         This processor is responsible to add/delete rateCutter records if addsubscription/deletesubscription/cancelservice is invoked
+ *         This processor is responsible to add/delete rateCutter records if
+ *         addsubscription/deletesubscription/cancelservice is invoked
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ManageRateCutterRecords extends RequestProcessorAbstract
@@ -31,7 +32,9 @@ public class ManageRateCutterRecords extends RequestProcessorAbstract
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo .delegate.handler.DelegateContext)
+     * @see
+     * com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com.alepo
+     * .delegate.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)

@@ -20,7 +20,7 @@ public class GetSubscriptionIdentifierProcessor extends RequestProcessorAbstract
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
     {
-        SubscriptionIdentifierFacade facade=new SubscriptionIdentifierFacade(ctx.getOperationCode());
+        SubscriptionIdentifierFacade facade = new SubscriptionIdentifierFacade(ctx.getOperationCode());
         return facade.getServiceIdentifier(ctx);
     }
 }

@@ -15,9 +15,9 @@ import java.util.Arrays;
 import java.util.List;
 
 
-
 /**
- * The class ValidateSubscriberStateProcessor allows to validate the existing subscriber's state.
+ * The class ValidateSubscriberStateProcessor allows to validate the existing subscriber's
+ * state.
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ValidateSubscriberStateProcessor extends RequestProcessorAbstract
@@ -44,8 +44,8 @@ public class ValidateSubscriberStateProcessor extends RequestProcessorAbstract
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
             if (allowedStaeList.contains(subscriber.getState().toString()))
             {
-                response.setStatusKey(operation, SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE, subscriber.getState()
-                        .toString());
+                response.setStatusKey(operation, SubscriberManagementErrorKeys.OPERATION_NOT_ALLOWED_IN_CURRENT_STATE,
+                        subscriber.getState().toString());
             }
             else
             {

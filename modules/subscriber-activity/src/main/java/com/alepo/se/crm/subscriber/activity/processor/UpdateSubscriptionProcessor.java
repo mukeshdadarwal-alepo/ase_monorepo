@@ -24,7 +24,6 @@ import com.liferay.portal.kernel.util.GetterUtil;
 import java.util.List;
 
 
-
 /**
  * The class UpdateSubscriptionProcessor is used to update the services associated with a
  * subscription of the subscriber. If the Subscription Type is not configured in the
