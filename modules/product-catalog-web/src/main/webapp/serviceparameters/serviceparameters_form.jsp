@@ -359,8 +359,8 @@ function setDefaultValue(defaultValue,eleID){
                         </label>
                      </alepo-core:div>
                      <alepo-core:div class="row">
-                       
-                           <alepo-core:select  name="dataSourceEntity" id="dataSourceEntity" style="width: 46%;">
+                           <alepo-core:div class="col-md-6 mr-0 pl-0 pr-0">
+                           <alepo-core:select  name="dataSourceEntity" id="dataSourceEntity">
                               <option value="">None</option>
                               <%
                                  while (serviceParamDataSourceIterator1.hasNext())
@@ -372,11 +372,12 @@ function setDefaultValue(defaultValue,eleID){
                                  }
                                  %>
                            </alepo-core:select>
-                        
-                        
-                           <alepo-core:select	 name="dataSourceColumn" id="dataSourceColumn" style="width: 45%;">
+                           </alepo-core:div>
+                           <alepo-core:div class="col-md-6 pl-0 pr-4">
+                             <alepo-core:select	 name="dataSourceColumn" id="dataSourceColumn">
                               <option value="">None</option>
                            </alepo-core:select>
+                           </alepo-core:div>
                            <input  type="hidden" name="<portlet:namespace/>storeValueIn" id="storeValueIn" value="${serviceParametersEntity.storeValueIn}"/>
                            <input  type="hidden" name="<portlet:namespace/>serviceTransactionColumn" id="serviceTransactionColumn" value="${serviceParametersEntity.serviceTransactionColumn}"/>
                         
