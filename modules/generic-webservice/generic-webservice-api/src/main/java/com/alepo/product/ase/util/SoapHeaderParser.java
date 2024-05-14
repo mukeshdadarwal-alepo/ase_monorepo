@@ -58,7 +58,7 @@ public class SoapHeaderParser extends BasicHandler
                 // TODO:
                 // ele.setProcessed(true);
             }
-            //authenticateUser(headerKeys);
+            // authenticateUser(headerKeys);
             addToSoapMessage(messageContext.getMessage().getSOAPBody(), headerKeys);
             messageContext.getMessage().saveChanges();
             if (LOGGER.isTraceEnabled())
