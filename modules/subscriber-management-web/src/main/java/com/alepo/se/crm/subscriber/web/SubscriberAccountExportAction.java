@@ -44,33 +44,19 @@ public class SubscriberAccountExportAction extends GenericPortlet
         {
         }
     }
-
-
-    //TODO: remove following method if not required 
+    // TODO: remove following method if not required
     /*
-    @Override
-    public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse)
-    {
-        String cmd = renderRequest.getParameter(StringPoolExt.CMD);
-        String portletName = config.getPortletName();
-        if (StringUtils.isEmpty(cmd))
-        {
-            Map<String, List<String>> entityFields = getEntityFields();
-            // return mapping.findForward("ase.bankaccountdetails.view");
-        }
-        else
-        {
-            // return super.renderSpecific(mapping, form, config, renderRequest,
-            // renderResponse);
-        }
-    }
-
-
-    private Map<String, List<String>> getEntityFields()
-    {
-        Map<String, List<String>> entityFields = new HashMap<String, List<String>>();
-        // Map<String, Method> getterMethods = AjaxHelper.getGetterMethods(Users.class);
-        // entityFields.put("Users", "");
-        return entityFields;
-    }*/
+     * @Override public void renderSpecific(RenderRequest renderRequest, RenderResponse
+     * renderResponse) { String cmd = renderRequest.getParameter(StringPoolExt.CMD);
+     * String portletName = config.getPortletName(); if (StringUtils.isEmpty(cmd)) {
+     * Map<String, List<String>> entityFields = getEntityFields(); // return
+     * mapping.findForward("ase.bankaccountdetails.view"); } else { // return
+     * super.renderSpecific(mapping, form, config, renderRequest, // renderResponse); } }
+     * 
+     * 
+     * private Map<String, List<String>> getEntityFields() { Map<String, List<String>>
+     * entityFields = new HashMap<String, List<String>>(); // Map<String, Method>
+     * getterMethods = AjaxHelper.getGetterMethods(Users.class); //
+     * entityFields.put("Users", ""); return entityFields; }
+     */
 }
