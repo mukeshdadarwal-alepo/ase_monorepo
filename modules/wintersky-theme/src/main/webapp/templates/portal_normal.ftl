@@ -57,7 +57,6 @@
 			if(colorTheme==='moon')
 			{
 				$('body.default').addClass('moon').removeClass('sun');
-				jQuery('.aleposewrapper .card').addClass('bg-dark');
 				$('.bg-whiteColor').css('background-color', 'var(--dark)');
 				$('.border-gray300Color').css('border-color', 'var(--gray-800)');
 				document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
