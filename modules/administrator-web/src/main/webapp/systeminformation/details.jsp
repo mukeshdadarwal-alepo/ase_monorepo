@@ -52,6 +52,18 @@
             long uCount = Long.parseLong(String.valueOf(obj.get(0)));
             totalCount = String.valueOf(uCount - affCount);
         }
+        else if (filter_clause.equalsIgnoreCase("newCustomers"))
+        {
+            List<Object> obj = CustomQueryLocalServiceUtil.queryResultSet("SELECT COUNT(users.userIndex) FROM users WHERE startDate >= CURDATE() - INTERVAL 30 DAY",null, null, null);
+            long uCount = Long.parseLong(String.valueOf(obj.get(0)));
+            totalCount = String.valueOf(uCount);
+        }
+        else if (filter_clause.equalsIgnoreCase("totalAffiliates"))
+        {
+            List<Object> affObj = CustomQueryLocalServiceUtil.queryResultSet("SELECT count(affiliateIndex) FROM affiliates", null, null, null);
+            long affCount = Long.parseLong(String.valueOf(affObj.get(0)));
+            totalCount = String.valueOf(affCount);
+        }
         else if (filter_clause.equalsIgnoreCase("ocsSessions"))
         {
             List<Object> obj1 = CustomQueryLocalServiceUtil.queryResultSet(
