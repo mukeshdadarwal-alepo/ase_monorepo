@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.report.birt.model;
 
 import com.liferay.petra.sql.dsl.Column;
@@ -21,6 +18,7 @@ import java.sql.Types;
 
 import java.util.Date;
 
+
 /**
  * The table class for the &quot;reports&quot; database table.
  *
@@ -28,29 +26,22 @@ import java.util.Date;
  * @see Reports
  * @generated
  */
-public class ReportsTable extends BaseTable<ReportsTable> {
+public class ReportsTable extends BaseTable<ReportsTable>
+{
 
-	public static final ReportsTable INSTANCE = new ReportsTable();
+    public static final ReportsTable INSTANCE = new ReportsTable();
+    public final Column<ReportsTable, Long> reportIndex = createColumn("ReportIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
+    public final Column<ReportsTable, String> reportLanguageKey = createColumn("ReportLanguageKey", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<ReportsTable, String> rptFileName = createColumn("RptFileName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<ReportsTable, String> tabLanguageKey = createColumn("TabLanguageKey", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<ReportsTable, Boolean> enabled = createColumn("Enabled", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+    public final Column<ReportsTable, String> iconPath = createColumn("IconPath", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
+    public final Column<ReportsTable, Date> lastUpdatedOn = createColumn("LastUpdatedOn", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
+    public final Column<ReportsTable, String> lastUpdatedBy = createColumn("LastUpdatedBy", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
-	public final Column<ReportsTable, Long> reportIndex = createColumn(
-		"ReportIndex", Long.class, Types.BIGINT, Column.FLAG_PRIMARY);
-	public final Column<ReportsTable, String> reportLanguageKey = createColumn(
-		"ReportLanguageKey", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<ReportsTable, String> rptFileName = createColumn(
-		"RptFileName", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<ReportsTable, String> tabLanguageKey = createColumn(
-		"TabLanguageKey", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<ReportsTable, Boolean> enabled = createColumn(
-		"Enabled", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
-	public final Column<ReportsTable, String> iconPath = createColumn(
-		"IconPath", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
-	public final Column<ReportsTable, Date> lastUpdatedOn = createColumn(
-		"LastUpdatedOn", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
-	public final Column<ReportsTable, String> lastUpdatedBy = createColumn(
-		"LastUpdatedBy", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
-	private ReportsTable() {
-		super("reports", ReportsTable::new);
-	}
-
+    private ReportsTable()
+    {
+        super("reports", ReportsTable::new);
+    }
 }
