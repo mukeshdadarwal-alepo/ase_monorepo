@@ -50,15 +50,17 @@ public class InventoryReturnAction extends GenericPortlet
         {
             getReturnOrderDetails(renderRequest);
             renderRequest.setAttribute("mvcPath", "/inventorysale/inventory_return.jsp");
-            //return mapping.findForward("ase.dispatchorder.return");
+            // return mapping.findForward("ase.dispatchorder.return");
         }
-        else {
-        	renderRequest.setAttribute("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
+        else
+        {
+            renderRequest.setAttribute("mvcPath", "/dispatchorder/dispatchorder_list.jsp");
         }
         super.renderSpecific(renderRequest, renderResponse);
-        //return mapping.findForward("ase.dispatchorder.view");
+        // return mapping.findForward("ase.dispatchorder.view");
     }
-    
+
+
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
     {
@@ -114,13 +116,16 @@ public class InventoryReturnAction extends GenericPortlet
             super.serveResource(actionRequest, actionResponse);
         }
     }
-    
+
+
     private String getDispatchOrderPath(Date dispatchDate, long dispatchIndex)
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");
         String date = df.format(dispatchDate);
         return "dispatchorder_" + date + "_" + dispatchIndex + "." + CommonUtils.getRPTFileExtension();
     }
+
+
     private String getSaleReturnOrderPath(Date dispatchDate, long dispatchIndex)
     {
         DateFormat df = new SimpleDateFormat("yyyyMMdd");

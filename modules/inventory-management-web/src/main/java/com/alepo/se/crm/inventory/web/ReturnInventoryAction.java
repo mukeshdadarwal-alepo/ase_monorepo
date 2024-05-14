@@ -31,9 +31,9 @@ public class ReturnInventoryAction extends GenericPortlet
         if ("return".equals(cmd))
         {
             getReturnOrderDetails(renderRequest);
-            //return mapping.findForward("ase.returninventory.return");
+            // return mapping.findForward("ase.returninventory.return");
         }
-        //return mapping.findForward("ase.returninventory.view");
+        // return mapping.findForward("ase.returninventory.view");
     }
 
 

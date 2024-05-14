@@ -30,7 +30,10 @@ import javax.portlet.*;
 
 public class DispatchInvoiceAction extends GenericPortlet
 {
+
     private static final Log log = LogFactoryUtil.getLog(DispatchInvoiceAction.class);
+
+
     /*
      * (non-Javadoc)
      * 
@@ -121,6 +124,7 @@ public class DispatchInvoiceAction extends GenericPortlet
         return super.processSpecific(actionRequest, url, entity);
     }
 
+
     public void renderSpecific(RenderRequest renderRequest, RenderResponse renderResponse) throws PortletException, IOException
     {
         log.trace("Opration name :" + renderRequest.getParameter(StringPoolExt.CMD));
@@ -129,11 +133,14 @@ public class DispatchInvoiceAction extends GenericPortlet
         {
             getReturnOrderDetails(renderRequest);
             renderRequest.setAttribute("mvcPath", "/returninventory/return.jsp");
-        }else {
+        }
+        else
+        {
             renderRequest.setAttribute("mvcPath", "/returninventory/returninventory_list.jsp");
         }
         super.renderSpecific(renderRequest, renderResponse);
     }
+
 
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException, PortletException
@@ -250,6 +257,7 @@ public class DispatchInvoiceAction extends GenericPortlet
         String date = df.format(dispatchDate);
         return "salereturn_" + date + "_" + dispatchIndex + "." + CommonUtils.getRPTFileExtension();
     }
+
 
     public void getReturnOrderDetails(RenderRequest renderRequest)
     {
