@@ -3,7 +3,6 @@
  */
 package com.alepo.se.notification.constants;
 
-
 /**
  * This is the EmailRuleStatusCodeInterface.
  * 

@@ -21,9 +21,8 @@ public class TriggerRequest implements Serializable
     @Override
     public String toString()
     {
-        return "TriggerRequest [eventName=" + eventName + ", isSync=" + isSync + ", eventNo=" + eventNo
-                + ", dataItems=" + Arrays.toString(dataItems) + ", priority=" + priority + ", timeToLive=" + timeToLive
-                + "]";
+        return "TriggerRequest [eventName=" + eventName + ", isSync=" + isSync + ", eventNo=" + eventNo + ", dataItems=" + Arrays.toString(dataItems)
+                + ", priority=" + priority + ", timeToLive=" + timeToLive + "]";
     }
 
 
@@ -188,8 +187,7 @@ public class TriggerRequest implements Serializable
             for (int i$ = 0; i$ < len$; i$++)
             {
                 DataItem item = arr$[i$];
-                sb.append((new StringBuilder()).append("<dataItem><key>").append(item.getKey())
-                        .append("</key><value><![CDATA[").toString());
+                sb.append((new StringBuilder()).append("<dataItem><key>").append(item.getKey()).append("</key><value><![CDATA[").toString());
                 sb.append(item.getValue());
                 sb.append("]]></value></dataItem>");
             }

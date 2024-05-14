@@ -25,8 +25,6 @@ public class MessageBusEventListenerNotification implements MessageBusEventListe
     {
         _log.info("**********Destination Removed***********" + destination.getName());
     }
-    
-    
 
     private static final Log _log = LogFactoryUtil.getLog(MessageBusEventListenerNotification.class);
 }

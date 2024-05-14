@@ -18,9 +18,8 @@ public class TriggerResponse implements Serializable
     @Override
     public String toString()
     {
-        return "TriggerResponse [eventNo=" + eventNo + ", notificationId=" + notificationId + ", statusCode="
-                + statusCode + ", statusMessage=" + statusMessage + ", responseDate=" + responseDate + ", dataItems="
-                + Arrays.toString(dataItems) + "]";
+        return "TriggerResponse [eventNo=" + eventNo + ", notificationId=" + notificationId + ", statusCode=" + statusCode + ", statusMessage="
+                + statusMessage + ", responseDate=" + responseDate + ", dataItems=" + Arrays.toString(dataItems) + "]";
     }
 
 

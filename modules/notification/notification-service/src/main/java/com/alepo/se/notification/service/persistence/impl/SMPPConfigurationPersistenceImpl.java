@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.notification.service.persistence.impl;
 
 import com.alepo.se.notification.exception.NoSuchSMPPConfigurationException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the smpp configuration service.
  *
@@ -68,690 +66,683 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {SMPPConfigurationPersistence.class, BasePersistence.class}
-)
-public class SMPPConfigurationPersistenceImpl
-	extends BasePersistenceImpl<SMPPConfiguration>
-	implements SMPPConfigurationPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>SMPPConfigurationUtil</code> to access the smpp configuration persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		SMPPConfigurationImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public SMPPConfigurationPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put("recId", "recid");
-		dbColumnNames.put("password", "password_");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(SMPPConfiguration.class);
-
-		setModelImplClass(SMPPConfigurationImpl.class);
-		setModelPKClass(int.class);
-
-		setTable(SMPPConfigurationTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the smpp configuration in the entity cache if it is enabled.
-	 *
-	 * @param smppConfiguration the smpp configuration
-	 */
-	@Override
-	public void cacheResult(SMPPConfiguration smppConfiguration) {
-		dummyEntityCache.putResult(
-			SMPPConfigurationImpl.class, smppConfiguration.getPrimaryKey(),
-			smppConfiguration);
-	}
-
-	/**
-	 * Caches the smpp configurations in the entity cache if it is enabled.
-	 *
-	 * @param smppConfigurations the smpp configurations
-	 */
-	@Override
-	public void cacheResult(List<SMPPConfiguration> smppConfigurations) {
-		for (SMPPConfiguration smppConfiguration : smppConfigurations) {
-			if (dummyEntityCache.getResult(
-					SMPPConfigurationImpl.class,
-					smppConfiguration.getPrimaryKey()) == null) {
-
-				cacheResult(smppConfiguration);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all smpp configurations.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		dummyEntityCache.clearCache(SMPPConfigurationImpl.class);
-
-		dummyFinderCache.clearCache(SMPPConfigurationImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the smpp configuration.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(SMPPConfiguration smppConfiguration) {
-		dummyEntityCache.removeResult(
-			SMPPConfigurationImpl.class, smppConfiguration);
-	}
-
-	@Override
-	public void clearCache(List<SMPPConfiguration> smppConfigurations) {
-		for (SMPPConfiguration smppConfiguration : smppConfigurations) {
-			dummyEntityCache.removeResult(
-				SMPPConfigurationImpl.class, smppConfiguration);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		dummyFinderCache.clearCache(SMPPConfigurationImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			dummyEntityCache.removeResult(
-				SMPPConfigurationImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new smpp configuration with the primary key. Does not add the smpp configuration to the database.
-	 *
-	 * @param recId the primary key for the new smpp configuration
-	 * @return the new smpp configuration
-	 */
-	@Override
-	public SMPPConfiguration create(int recId) {
-		SMPPConfiguration smppConfiguration = new SMPPConfigurationImpl();
-
-		smppConfiguration.setNew(true);
-		smppConfiguration.setPrimaryKey(recId);
-
-		return smppConfiguration;
-	}
-
-	/**
-	 * Removes the smpp configuration with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param recId the primary key of the smpp configuration
-	 * @return the smpp configuration that was removed
-	 * @throws NoSuchSMPPConfigurationException if a smpp configuration with the primary key could not be found
-	 */
-	@Override
-	public SMPPConfiguration remove(int recId)
-		throws NoSuchSMPPConfigurationException {
-
-		return remove((Serializable)recId);
-	}
-
-	/**
-	 * Removes the smpp configuration with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the smpp configuration
-	 * @return the smpp configuration that was removed
-	 * @throws NoSuchSMPPConfigurationException if a smpp configuration with the primary key could not be found
-	 */
-	@Override
-	public SMPPConfiguration remove(Serializable primaryKey)
-		throws NoSuchSMPPConfigurationException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			SMPPConfiguration smppConfiguration =
-				(SMPPConfiguration)session.get(
-					SMPPConfigurationImpl.class, primaryKey);
-
-			if (smppConfiguration == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchSMPPConfigurationException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(smppConfiguration);
-		}
-		catch (NoSuchSMPPConfigurationException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected SMPPConfiguration removeImpl(
-		SMPPConfiguration smppConfiguration) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(smppConfiguration)) {
-				smppConfiguration = (SMPPConfiguration)session.get(
-					SMPPConfigurationImpl.class,
-					smppConfiguration.getPrimaryKeyObj());
-			}
-
-			if (smppConfiguration != null) {
-				session.delete(smppConfiguration);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (smppConfiguration != null) {
-			clearCache(smppConfiguration);
-		}
-
-		return smppConfiguration;
-	}
-
-	@Override
-	public SMPPConfiguration updateImpl(SMPPConfiguration smppConfiguration) {
-		boolean isNew = smppConfiguration.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(smppConfiguration);
-			}
-			else {
-				smppConfiguration = (SMPPConfiguration)session.merge(
-					smppConfiguration);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		dummyEntityCache.putResult(
-			SMPPConfigurationImpl.class, smppConfiguration, false, true);
-
-		if (isNew) {
-			smppConfiguration.setNew(false);
-		}
-
-		smppConfiguration.resetOriginalValues();
-
-		return smppConfiguration;
-	}
-
-	/**
-	 * Returns the smpp configuration with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the smpp configuration
-	 * @return the smpp configuration
-	 * @throws NoSuchSMPPConfigurationException if a smpp configuration with the primary key could not be found
-	 */
-	@Override
-	public SMPPConfiguration findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchSMPPConfigurationException {
-
-		SMPPConfiguration smppConfiguration = fetchByPrimaryKey(primaryKey);
-
-		if (smppConfiguration == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchSMPPConfigurationException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return smppConfiguration;
-	}
-
-	/**
-	 * Returns the smpp configuration with the primary key or throws a <code>NoSuchSMPPConfigurationException</code> if it could not be found.
-	 *
-	 * @param recId the primary key of the smpp configuration
-	 * @return the smpp configuration
-	 * @throws NoSuchSMPPConfigurationException if a smpp configuration with the primary key could not be found
-	 */
-	@Override
-	public SMPPConfiguration findByPrimaryKey(int recId)
-		throws NoSuchSMPPConfigurationException {
-
-		return findByPrimaryKey((Serializable)recId);
-	}
-
-	/**
-	 * Returns the smpp configuration with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param recId the primary key of the smpp configuration
-	 * @return the smpp configuration, or <code>null</code> if a smpp configuration with the primary key could not be found
-	 */
-	@Override
-	public SMPPConfiguration fetchByPrimaryKey(int recId) {
-		return fetchByPrimaryKey((Serializable)recId);
-	}
-
-	/**
-	 * Returns all the smpp configurations.
-	 *
-	 * @return the smpp configurations
-	 */
-	@Override
-	public List<SMPPConfiguration> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the smpp configurations.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SMPPConfigurationModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of smpp configurations
-	 * @param end the upper bound of the range of smpp configurations (not inclusive)
-	 * @return the range of smpp configurations
-	 */
-	@Override
-	public List<SMPPConfiguration> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the smpp configurations.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SMPPConfigurationModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of smpp configurations
-	 * @param end the upper bound of the range of smpp configurations (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of smpp configurations
-	 */
-	@Override
-	public List<SMPPConfiguration> findAll(
-		int start, int end,
-		OrderByComparator<SMPPConfiguration> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the smpp configurations.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>SMPPConfigurationModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of smpp configurations
-	 * @param end the upper bound of the range of smpp configurations (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of smpp configurations
-	 */
-	@Override
-	public List<SMPPConfiguration> findAll(
-		int start, int end,
-		OrderByComparator<SMPPConfiguration> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<SMPPConfiguration> list = null;
-
-		if (useFinderCache) {
-			list = (List<SMPPConfiguration>)dummyFinderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_SMPPCONFIGURATION);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_SMPPCONFIGURATION;
-
-				sql = sql.concat(SMPPConfigurationModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<SMPPConfiguration>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					dummyFinderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the smpp configurations from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (SMPPConfiguration smppConfiguration : findAll()) {
-			remove(smppConfiguration);
-		}
-	}
-
-	/**
-	 * Returns the number of smpp configurations.
-	 *
-	 * @return the number of smpp configurations
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)dummyFinderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(_SQL_COUNT_SMPPCONFIGURATION);
-
-				count = (Long)query.uniqueResult();
-
-				dummyFinderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return dummyEntityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "recid";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_SMPPCONFIGURATION;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return SMPPConfigurationModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the smpp configuration persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new SMPPConfigurationModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		dummyEntityCache.removeCache(SMPPConfigurationImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = notificationPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = notificationPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = notificationPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	private static final String _SQL_SELECT_SMPPCONFIGURATION =
-		"SELECT smppConfiguration FROM SMPPConfiguration smppConfiguration";
-
-	private static final String _SQL_COUNT_SMPPCONFIGURATION =
-		"SELECT COUNT(smppConfiguration) FROM SMPPConfiguration smppConfiguration";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "smppConfiguration.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No SMPPConfiguration exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		SMPPConfigurationPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {"recId", "password"});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return dummyFinderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class SMPPConfigurationModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			SMPPConfigurationModelImpl smppConfigurationModelImpl =
-				(SMPPConfigurationModelImpl)baseModel;
-
-			long columnBitmask = smppConfigurationModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					smppConfigurationModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						smppConfigurationModelImpl.getColumnBitmask(columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					smppConfigurationModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return SMPPConfigurationImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return SMPPConfigurationTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			SMPPConfigurationModelImpl smppConfigurationModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						smppConfigurationModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = smppConfigurationModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {SMPPConfigurationPersistence.class, BasePersistence.class})
+public class SMPPConfigurationPersistenceImpl extends BasePersistenceImpl<SMPPConfiguration> implements SMPPConfigurationPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>SMPPConfigurationUtil</code> to access the smpp configuration persistence.
+     * Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = SMPPConfigurationImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public SMPPConfigurationPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("recId", "recid");
+        dbColumnNames.put("password", "password_");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(SMPPConfiguration.class);
+        setModelImplClass(SMPPConfigurationImpl.class);
+        setModelPKClass(int.class);
+        setTable(SMPPConfigurationTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the smpp configuration in the entity cache if it is enabled.
+     *
+     * @param smppConfiguration the smpp configuration
+     */
+    @Override
+    public void cacheResult(SMPPConfiguration smppConfiguration)
+    {
+        dummyEntityCache.putResult(SMPPConfigurationImpl.class, smppConfiguration.getPrimaryKey(), smppConfiguration);
+    }
+
+
+    /**
+     * Caches the smpp configurations in the entity cache if it is enabled.
+     *
+     * @param smppConfigurations the smpp configurations
+     */
+    @Override
+    public void cacheResult(List<SMPPConfiguration> smppConfigurations)
+    {
+        for (SMPPConfiguration smppConfiguration : smppConfigurations)
+        {
+            if (dummyEntityCache.getResult(SMPPConfigurationImpl.class, smppConfiguration.getPrimaryKey()) == null)
+            {
+                cacheResult(smppConfiguration);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all smpp configurations.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        dummyEntityCache.clearCache(SMPPConfigurationImpl.class);
+        dummyFinderCache.clearCache(SMPPConfigurationImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the smpp configuration.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(SMPPConfiguration smppConfiguration)
+    {
+        dummyEntityCache.removeResult(SMPPConfigurationImpl.class, smppConfiguration);
+    }
+
+
+    @Override
+    public void clearCache(List<SMPPConfiguration> smppConfigurations)
+    {
+        for (SMPPConfiguration smppConfiguration : smppConfigurations)
+        {
+            dummyEntityCache.removeResult(SMPPConfigurationImpl.class, smppConfiguration);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        dummyFinderCache.clearCache(SMPPConfigurationImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            dummyEntityCache.removeResult(SMPPConfigurationImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new smpp configuration with the primary key. Does not add the smpp
+     * configuration to the database.
+     *
+     * @param recId the primary key for the new smpp configuration
+     * @return the new smpp configuration
+     */
+    @Override
+    public SMPPConfiguration create(int recId)
+    {
+        SMPPConfiguration smppConfiguration = new SMPPConfigurationImpl();
+        smppConfiguration.setNew(true);
+        smppConfiguration.setPrimaryKey(recId);
+        return smppConfiguration;
+    }
+
+
+    /**
+     * Removes the smpp configuration with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param recId the primary key of the smpp configuration
+     * @return the smpp configuration that was removed
+     * @throws NoSuchSMPPConfigurationException if a smpp configuration with the primary
+     *             key could not be found
+     */
+    @Override
+    public SMPPConfiguration remove(int recId) throws NoSuchSMPPConfigurationException
+    {
+        return remove((Serializable) recId);
+    }
+
+
+    /**
+     * Removes the smpp configuration with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the smpp configuration
+     * @return the smpp configuration that was removed
+     * @throws NoSuchSMPPConfigurationException if a smpp configuration with the primary
+     *             key could not be found
+     */
+    @Override
+    public SMPPConfiguration remove(Serializable primaryKey) throws NoSuchSMPPConfigurationException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            SMPPConfiguration smppConfiguration = (SMPPConfiguration) session.get(SMPPConfigurationImpl.class, primaryKey);
+            if (smppConfiguration == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchSMPPConfigurationException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(smppConfiguration);
+        }
+        catch (NoSuchSMPPConfigurationException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected SMPPConfiguration removeImpl(SMPPConfiguration smppConfiguration)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(smppConfiguration))
+            {
+                smppConfiguration = (SMPPConfiguration) session.get(SMPPConfigurationImpl.class, smppConfiguration.getPrimaryKeyObj());
+            }
+            if (smppConfiguration != null)
+            {
+                session.delete(smppConfiguration);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (smppConfiguration != null)
+        {
+            clearCache(smppConfiguration);
+        }
+        return smppConfiguration;
+    }
+
+
+    @Override
+    public SMPPConfiguration updateImpl(SMPPConfiguration smppConfiguration)
+    {
+        boolean isNew = smppConfiguration.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(smppConfiguration);
+            }
+            else
+            {
+                smppConfiguration = (SMPPConfiguration) session.merge(smppConfiguration);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        dummyEntityCache.putResult(SMPPConfigurationImpl.class, smppConfiguration, false, true);
+        if (isNew)
+        {
+            smppConfiguration.setNew(false);
+        }
+        smppConfiguration.resetOriginalValues();
+        return smppConfiguration;
+    }
+
+
+    /**
+     * Returns the smpp configuration with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the smpp configuration
+     * @return the smpp configuration
+     * @throws NoSuchSMPPConfigurationException if a smpp configuration with the primary
+     *             key could not be found
+     */
+    @Override
+    public SMPPConfiguration findByPrimaryKey(Serializable primaryKey) throws NoSuchSMPPConfigurationException
+    {
+        SMPPConfiguration smppConfiguration = fetchByPrimaryKey(primaryKey);
+        if (smppConfiguration == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchSMPPConfigurationException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return smppConfiguration;
+    }
+
+
+    /**
+     * Returns the smpp configuration with the primary key or throws a
+     * <code>NoSuchSMPPConfigurationException</code> if it could not be found.
+     *
+     * @param recId the primary key of the smpp configuration
+     * @return the smpp configuration
+     * @throws NoSuchSMPPConfigurationException if a smpp configuration with the primary
+     *             key could not be found
+     */
+    @Override
+    public SMPPConfiguration findByPrimaryKey(int recId) throws NoSuchSMPPConfigurationException
+    {
+        return findByPrimaryKey((Serializable) recId);
+    }
+
+
+    /**
+     * Returns the smpp configuration with the primary key or returns <code>null</code> if
+     * it could not be found.
+     *
+     * @param recId the primary key of the smpp configuration
+     * @return the smpp configuration, or <code>null</code> if a smpp configuration with
+     *         the primary key could not be found
+     */
+    @Override
+    public SMPPConfiguration fetchByPrimaryKey(int recId)
+    {
+        return fetchByPrimaryKey((Serializable) recId);
+    }
+
+
+    /**
+     * Returns all the smpp configurations.
+     *
+     * @return the smpp configurations
+     */
+    @Override
+    public List<SMPPConfiguration> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the smpp configurations.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SMPPConfigurationModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of smpp configurations
+     * @param end the upper bound of the range of smpp configurations (not inclusive)
+     * @return the range of smpp configurations
+     */
+    @Override
+    public List<SMPPConfiguration> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the smpp configurations.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SMPPConfigurationModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of smpp configurations
+     * @param end the upper bound of the range of smpp configurations (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of smpp configurations
+     */
+    @Override
+    public List<SMPPConfiguration> findAll(int start, int end, OrderByComparator<SMPPConfiguration> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the smpp configurations.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>SMPPConfigurationModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of smpp configurations
+     * @param end the upper bound of the range of smpp configurations (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of smpp configurations
+     */
+    @Override
+    public List<SMPPConfiguration> findAll(int start, int end, OrderByComparator<SMPPConfiguration> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<SMPPConfiguration> list = null;
+        if (useFinderCache)
+        {
+            list = (List<SMPPConfiguration>) dummyFinderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_SMPPCONFIGURATION);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_SMPPCONFIGURATION;
+                sql = sql.concat(SMPPConfigurationModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<SMPPConfiguration>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    dummyFinderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the smpp configurations from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (SMPPConfiguration smppConfiguration : findAll())
+        {
+            remove(smppConfiguration);
+        }
+    }
+
+
+    /**
+     * Returns the number of smpp configurations.
+     *
+     * @return the number of smpp configurations
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) dummyFinderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_SMPPCONFIGURATION);
+                count = (Long) query.uniqueResult();
+                dummyFinderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return dummyEntityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "recid";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_SMPPCONFIGURATION;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return SMPPConfigurationModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the smpp configuration persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class, new SMPPConfigurationModelArgumentsResolver(),
+                new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        dummyEntityCache.removeCache(SMPPConfigurationImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = notificationPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = notificationPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = notificationPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    private static final String _SQL_SELECT_SMPPCONFIGURATION = "SELECT smppConfiguration FROM SMPPConfiguration smppConfiguration";
+    private static final String _SQL_COUNT_SMPPCONFIGURATION = "SELECT COUNT(smppConfiguration) FROM SMPPConfiguration smppConfiguration";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "smppConfiguration.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No SMPPConfiguration exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(SMPPConfigurationPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"recId", "password"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return dummyFinderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class SMPPConfigurationModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            SMPPConfigurationModelImpl smppConfigurationModelImpl = (SMPPConfigurationModelImpl) baseModel;
+            long columnBitmask = smppConfigurationModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(smppConfigurationModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= smppConfigurationModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(smppConfigurationModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return SMPPConfigurationImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return SMPPConfigurationTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(SMPPConfigurationModelImpl smppConfigurationModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = smppConfigurationModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = smppConfigurationModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

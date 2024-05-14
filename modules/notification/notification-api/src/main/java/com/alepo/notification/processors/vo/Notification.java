@@ -109,11 +109,11 @@ public abstract class Notification
      * @throws IllegalAccessException the illegal access exception
      * @throws InvocationTargetException the invocation target exception
      * @throws NoSuchMethodException the no such method exception
-     * @throws UnknownHostException 
+     * @throws UnknownHostException
      * @throws IllegalArgumentException the illegal argument exception
      */
-    protected void writeNotificationOperationHistory(long eventIndex, String emailDesc, String sendStatus)
-            throws SystemException, PortalException, ClassNotFoundException, IllegalAccessException, InvocationTargetException, NoSuchMethodException, UnknownHostException
+    protected void writeNotificationOperationHistory(long eventIndex, String emailDesc, String sendStatus) throws SystemException, PortalException,
+            ClassNotFoundException, IllegalAccessException, InvocationTargetException, NoSuchMethodException, UnknownHostException
     {
         String caller = "admin";
         if (resultMap.containsKey("INITIATOR"))
@@ -450,8 +450,10 @@ public abstract class Notification
             fetchEntityData(entities, "Services", "ServiceIndex", "com.alepo.se.crm.pc.model.Services");
             fetchEntityData(entities, "TroubleTickets", "troubleTicketIndex", "com.alepo.se.crm.tt.model.TroubleTickets");
             // TODO: CRM: Following is not yet handled
-            // fetchEntityData(entities, "SystemUser", "SystemUserIndex", "com.alepo.se.extension.model.SystemUserExtended");
-            // fetchEntityData(entities, "Agent", "AgentIndex", "com.alepo.se.extension.model.SystemUserExtended");
+            // fetchEntityData(entities, "SystemUser", "SystemUserIndex",
+            // "com.alepo.se.extension.model.SystemUserExtended");
+            // fetchEntityData(entities, "Agent", "AgentIndex",
+            // "com.alepo.se.extension.model.SystemUserExtended");
         }
         catch (ClassNotFoundException e)
         {
