@@ -621,8 +621,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
             {
                 query = TTStandardReplyLocalServiceUtil.dynamicQuery()
                         .add(PropertyFactoryUtil.forName("ttStandardReplyIndex")
-                                .in(TTReplyDeptLocalServiceUtil.dynamicQuery()
-                                        .add(PropertyFactoryUtil.forName("userGroupIndex").eq(userGroupIndex))
+                                .in(TTReplyDeptLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("userGroupIndex").eq(userGroupIndex))
                                         .setProjection(PropertyFactoryUtil.forName("ttStandardReplyIndex"))));
             }
             List<Object> automatedReply = TTStandardReplyLocalServiceUtil.dynamicQuery(query);
