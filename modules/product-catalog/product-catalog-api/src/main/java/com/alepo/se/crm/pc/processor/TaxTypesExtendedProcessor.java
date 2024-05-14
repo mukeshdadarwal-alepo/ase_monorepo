@@ -16,6 +16,7 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import org.osgi.service.component.annotations.Component;
 
+
 @Component(service = RequestProcessorAbstract.class)
 public class TaxTypesExtendedProcessor extends RequestProcessorAbstract
 {

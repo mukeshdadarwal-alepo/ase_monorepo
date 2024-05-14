@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.RolloverPolicies;
@@ -39,235 +36,287 @@ import java.util.List;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
- * Provides the local service interface for RolloverPolicies. Methods of this
- * service will not have security checks based on the propagated JAAS
- * credentials because this service can only be accessed from within the same
- * VM.
+ * Provides the local service interface for RolloverPolicies. Methods of this service will
+ * not have security checks based on the propagated JAAS credentials because this service
+ * can only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see RolloverPoliciesLocalServiceUtil
  * @generated
  */
 @ProviderType
-@Transactional(
-	isolation = Isolation.PORTAL,
-	rollbackFor = {PortalException.class, SystemException.class}
-)
-public interface RolloverPoliciesLocalService
-	extends BaseLocalService, PersistedModelLocalService {
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+public interface RolloverPoliciesLocalService extends BaseLocalService, PersistedModelLocalService
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this interface directly. Add custom service methods to <code>com.alepo.se.crm.pc.service.impl.RolloverPoliciesLocalServiceImpl</code> and rerun ServiceBuilder to automatically copy the method declarations to this interface. Consume the rollover policies local service via injection or a <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link RolloverPoliciesLocalServiceUtil} if injection and service tracking are not available.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this interface directly. Add custom service methods to
+     * <code>com.alepo.se.crm.pc.service.impl.RolloverPoliciesLocalServiceImpl</code> and
+     * rerun ServiceBuilder to automatically copy the method declarations to this
+     * interface. Consume the rollover policies local service via injection or a
+     * <code>org.osgi.util.tracker.ServiceTracker</code>. Use {@link
+     * RolloverPoliciesLocalServiceUtil} if injection and service tracking are not
+     * available.
+     */
+    /**
+     * Adds the rollover policies to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect RolloverPoliciesLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param rolloverPolicies the rollover policies
+     * @return the rollover policies that was added
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public RolloverPolicies addRolloverPolicies(RolloverPolicies rolloverPolicies);
 
-	/**
-	 * Adds the rollover policies to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect RolloverPoliciesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param rolloverPolicies the rollover policies
-	 * @return the rollover policies that was added
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public RolloverPolicies addRolloverPolicies(
-		RolloverPolicies rolloverPolicies);
 
-	/**
-	 * @throws PortalException
-	 */
-	public PersistedModel createPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
+    /**
+     * @throws PortalException
+     */
+    public PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException;
 
-	/**
-	 * Creates a new rollover policies with the primary key. Does not add the rollover policies to the database.
-	 *
-	 * @param rolloverPolicyIndex the primary key for the new rollover policies
-	 * @return the new rollover policies
-	 */
-	@Transactional(enabled = false)
-	public RolloverPolicies createRolloverPolicies(long rolloverPolicyIndex);
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public PersistedModel deletePersistedModel(PersistedModel persistedModel)
-		throws PortalException;
+    /**
+     * Creates a new rollover policies with the primary key. Does not add the rollover
+     * policies to the database.
+     *
+     * @param rolloverPolicyIndex the primary key for the new rollover policies
+     * @return the new rollover policies
+     */
+    @Transactional(enabled = false)
+    public RolloverPolicies createRolloverPolicies(long rolloverPolicyIndex);
 
-	/**
-	 * Deletes the rollover policies with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect RolloverPoliciesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param rolloverPolicyIndex the primary key of the rollover policies
-	 * @return the rollover policies that was removed
-	 * @throws PortalException if a rollover policies with the primary key could not be found
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public RolloverPolicies deleteRolloverPolicies(long rolloverPolicyIndex)
-		throws PortalException;
 
-	/**
-	 * Deletes the rollover policies from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect RolloverPoliciesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param rolloverPolicies the rollover policies
-	 * @return the rollover policies that was removed
-	 */
-	@Indexable(type = IndexableType.DELETE)
-	public RolloverPolicies deleteRolloverPolicies(
-		RolloverPolicies rolloverPolicies);
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException;
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> T dslQuery(DSLQuery dslQuery);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public DynamicQuery dynamicQuery();
+    /**
+     * Deletes the rollover policies with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect RolloverPoliciesLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param rolloverPolicyIndex the primary key of the rollover policies
+     * @return the rollover policies that was removed
+     * @throws PortalException if a rollover policies with the primary key could not be
+     *             found
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public RolloverPolicies deleteRolloverPolicies(long rolloverPolicyIndex) throws PortalException;
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.RolloverPoliciesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end);
+    /**
+     * Deletes the rollover policies from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect RolloverPoliciesLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param rolloverPolicies the rollover policies
+     * @return the rollover policies that was removed
+     */
+    @Indexable(type = IndexableType.DELETE)
+    public RolloverPolicies deleteRolloverPolicies(RolloverPolicies rolloverPolicies);
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.RolloverPoliciesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator);
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(DynamicQuery dynamicQuery);
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> T dslQuery(DSLQuery dslQuery);
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public long dynamicQueryCount(
-		DynamicQuery dynamicQuery, Projection projection);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public RolloverPolicies fetchRolloverPolicies(long rolloverPolicyIndex);
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public DynamicQuery dynamicQuery();
 
-	public RolloverPolicies findByRolloverPoliciesName(String name);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public ActionableDynamicQuery getActionableDynamicQuery();
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery);
 
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public String getOSGiServiceIdentifier();
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.RolloverPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end);
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException;
 
-	/**
-	 * Returns the rollover policies with the primary key.
-	 *
-	 * @param rolloverPolicyIndex the primary key of the rollover policies
-	 * @return the rollover policies
-	 * @throws PortalException if a rollover policies with the primary key could not be found
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public RolloverPolicies getRolloverPolicies(long rolloverPolicyIndex)
-		throws PortalException;
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.RolloverPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator);
 
-	/**
-	 * Returns a range of all the rollover policieses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.RolloverPoliciesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of rollover policieses
-	 * @param end the upper bound of the range of rollover policieses (not inclusive)
-	 * @return the range of rollover policieses
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public List<RolloverPolicies> getRolloverPolicieses(int start, int end);
 
-	/**
-	 * Returns the number of rollover policieses.
-	 *
-	 * @return the number of rollover policieses
-	 */
-	@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
-	public int getRolloverPoliciesesCount();
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery);
 
-	/**
-	 * Updates the rollover policies in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect RolloverPoliciesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param rolloverPolicies the rollover policies
-	 * @return the rollover policies that was updated
-	 */
-	@Indexable(type = IndexableType.REINDEX)
-	public RolloverPolicies updateRolloverPolicies(
-		RolloverPolicies rolloverPolicies);
 
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public long dynamicQueryCount(DynamicQuery dynamicQuery, Projection projection);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public RolloverPolicies fetchRolloverPolicies(long rolloverPolicyIndex);
+
+
+    public RolloverPolicies findByRolloverPoliciesName(String name);
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public ActionableDynamicQuery getActionableDynamicQuery();
+
+
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public IndexableActionableDynamicQuery getIndexableActionableDynamicQuery();
+
+
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public String getOSGiServiceIdentifier();
+
+
+    /**
+     * @throws PortalException
+     */
+    @Override
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException;
+
+
+    /**
+     * Returns the rollover policies with the primary key.
+     *
+     * @param rolloverPolicyIndex the primary key of the rollover policies
+     * @return the rollover policies
+     * @throws PortalException if a rollover policies with the primary key could not be
+     *             found
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public RolloverPolicies getRolloverPolicies(long rolloverPolicyIndex) throws PortalException;
+
+
+    /**
+     * Returns a range of all the rollover policieses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.RolloverPoliciesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of rollover policieses
+     * @param end the upper bound of the range of rollover policieses (not inclusive)
+     * @return the range of rollover policieses
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public List<RolloverPolicies> getRolloverPolicieses(int start, int end);
+
+
+    /**
+     * Returns the number of rollover policieses.
+     *
+     * @return the number of rollover policieses
+     */
+    @Transactional(propagation = Propagation.SUPPORTS, readOnly = true)
+    public int getRolloverPoliciesesCount();
+
+
+    /**
+     * Updates the rollover policies in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect RolloverPoliciesLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param rolloverPolicies the rollover policies
+     * @return the rollover policies that was updated
+     */
+    @Indexable(type = IndexableType.REINDEX)
+    public RolloverPolicies updateRolloverPolicies(RolloverPolicies rolloverPolicies);
 }

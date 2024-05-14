@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link FeesTypeLocalService}.
@@ -23,333 +21,381 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see FeesTypeLocalService
  * @generated
  */
-public class FeesTypeLocalServiceWrapper
-	implements FeesTypeLocalService, ServiceWrapper<FeesTypeLocalService> {
+public class FeesTypeLocalServiceWrapper implements FeesTypeLocalService, ServiceWrapper<FeesTypeLocalService>
+{
 
-	public FeesTypeLocalServiceWrapper(
-		FeesTypeLocalService feesTypeLocalService) {
+    public FeesTypeLocalServiceWrapper(FeesTypeLocalService feesTypeLocalService)
+    {
+        _feesTypeLocalService = feesTypeLocalService;
+    }
 
-		_feesTypeLocalService = feesTypeLocalService;
-	}
 
-	/**
-	 * Adds the fees type to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect FeesTypeLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param feesType the fees type
-	 * @return the fees type that was added
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.FeesType addFeesType(
-		com.alepo.se.crm.pc.model.FeesType feesType) {
+    /**
+     * Adds the fees type to the database. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect FeesTypeLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param feesType the fees type
+     * @return the fees type that was added
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.FeesType addFeesType(com.alepo.se.crm.pc.model.FeesType feesType)
+    {
+        return _feesTypeLocalService.addFeesType(feesType);
+    }
 
-		return _feesTypeLocalService.addFeesType(feesType);
-	}
 
-	/**
-	 * Creates a new fees type with the primary key. Does not add the fees type to the database.
-	 *
-	 * @param feeTypeIndex the primary key for the new fees type
-	 * @return the new fees type
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.FeesType createFeesType(
-		long feeTypeIndex) {
+    /**
+     * Creates a new fees type with the primary key. Does not add the fees type to the
+     * database.
+     *
+     * @param feeTypeIndex the primary key for the new fees type
+     * @return the new fees type
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.FeesType createFeesType(long feeTypeIndex)
+    {
+        return _feesTypeLocalService.createFeesType(feeTypeIndex);
+    }
 
-		return _feesTypeLocalService.createFeesType(feeTypeIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel createPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _feesTypeLocalService.createPersistedModel(primaryKeyObj);
+    }
 
-		return _feesTypeLocalService.createPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Deletes the fees type from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect FeesTypeLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param feesType the fees type
-	 * @return the fees type that was removed
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.FeesType deleteFeesType(
-		com.alepo.se.crm.pc.model.FeesType feesType) {
+    /**
+     * Deletes the fees type from the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect FeesTypeLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param feesType the fees type
+     * @return the fees type that was removed
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.FeesType deleteFeesType(com.alepo.se.crm.pc.model.FeesType feesType)
+    {
+        return _feesTypeLocalService.deleteFeesType(feesType);
+    }
 
-		return _feesTypeLocalService.deleteFeesType(feesType);
-	}
 
-	/**
-	 * Deletes the fees type with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect FeesTypeLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param feeTypeIndex the primary key of the fees type
-	 * @return the fees type that was removed
-	 * @throws PortalException if a fees type with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.FeesType deleteFeesType(long feeTypeIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Deletes the fees type with the primary key from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect FeesTypeLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param feeTypeIndex the primary key of the fees type
+     * @return the fees type that was removed
+     * @throws PortalException if a fees type with the primary key could not be found
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.FeesType deleteFeesType(long feeTypeIndex) throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _feesTypeLocalService.deleteFeesType(feeTypeIndex);
+    }
 
-		return _feesTypeLocalService.deleteFeesType(feeTypeIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(
-			com.liferay.portal.kernel.model.PersistedModel persistedModel)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel deletePersistedModel(com.liferay.portal.kernel.model.PersistedModel persistedModel)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _feesTypeLocalService.deletePersistedModel(persistedModel);
+    }
 
-		return _feesTypeLocalService.deletePersistedModel(persistedModel);
-	}
 
-	@Override
-	public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery) {
-		return _feesTypeLocalService.dslQuery(dslQuery);
-	}
+    @Override
+    public <T> T dslQuery(com.liferay.petra.sql.dsl.query.DSLQuery dslQuery)
+    {
+        return _feesTypeLocalService.dslQuery(dslQuery);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery() {
-		return _feesTypeLocalService.dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery()
+    {
+        return _feesTypeLocalService.dynamicQuery();
+    }
 
-		return _feesTypeLocalService.dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.FeesTypeModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _feesTypeLocalService.dynamicQuery(dynamicQuery);
+    }
 
-		return _feesTypeLocalService.dynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.FeesTypeModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	@Override
-	public <T> java.util.List<T> dynamicQuery(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start,
-		int end,
-		com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.FeesTypeModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end)
+    {
+        return _feesTypeLocalService.dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return _feesTypeLocalService.dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.FeesTypeModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    @Override
+    public <T> java.util.List<T> dynamicQuery(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery, int start, int end,
+            com.liferay.portal.kernel.util.OrderByComparator<T> orderByComparator)
+    {
+        return _feesTypeLocalService.dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return _feesTypeLocalService.dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	@Override
-	public long dynamicQueryCount(
-		com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery)
+    {
+        return _feesTypeLocalService.dynamicQueryCount(dynamicQuery);
+    }
 
-		return _feesTypeLocalService.dynamicQueryCount(
-			dynamicQuery, projection);
-	}
 
-	@Override
-	public com.alepo.se.crm.pc.model.FeesType fetchFeesType(long feeTypeIndex) {
-		return _feesTypeLocalService.fetchFeesType(feeTypeIndex);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    @Override
+    public long dynamicQueryCount(com.liferay.portal.kernel.dao.orm.DynamicQuery dynamicQuery,
+            com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return _feesTypeLocalService.dynamicQueryCount(dynamicQuery, projection);
+    }
 
-	/**
-	 * Finds FeesType by the fee category.
-	 *
-	 * @param category The category of the fee
-	 * @return A list of FeesType found for the given fee category, or null if not found
-	 or an error occurs
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.pc.model.FeesType> findByFeeCategory(
-		int category) {
 
-		return _feesTypeLocalService.findByFeeCategory(category);
-	}
+    @Override
+    public com.alepo.se.crm.pc.model.FeesType fetchFeesType(long feeTypeIndex)
+    {
+        return _feesTypeLocalService.fetchFeesType(feeTypeIndex);
+    }
 
-	@Override
-	public com.alepo.se.crm.pc.model.FeesType findByGLCode(int glCode) {
-		return _feesTypeLocalService.findByGLCode(glCode);
-	}
 
-	@Override
-	public com.alepo.se.crm.pc.model.FeesType findByName(String name)
-		throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException,
-			   com.liferay.portal.kernel.exception.SystemException {
+    /**
+     * Finds FeesType by the fee category.
+     *
+     * @param category The category of the fee
+     * @return A list of FeesType found for the given fee category, or null if not found
+     *         or an error occurs
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.pc.model.FeesType> findByFeeCategory(int category)
+    {
+        return _feesTypeLocalService.findByFeeCategory(category);
+    }
 
-		return _feesTypeLocalService.findByName(name);
-	}
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    @Override
+    public com.alepo.se.crm.pc.model.FeesType findByGLCode(int glCode)
+    {
+        return _feesTypeLocalService.findByGLCode(glCode);
+    }
 
-		return _feesTypeLocalService.getActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the fees type with the primary key.
-	 *
-	 * @param feeTypeIndex the primary key of the fees type
-	 * @return the fees type
-	 * @throws PortalException if a fees type with the primary key could not be found
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.FeesType getFeesType(long feeTypeIndex)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    @Override
+    public com.alepo.se.crm.pc.model.FeesType findByName(String name)
+            throws com.alepo.se.crm.pc.exception.NoSuchFeesTypeException, com.liferay.portal.kernel.exception.SystemException
+    {
+        return _feesTypeLocalService.findByName(name);
+    }
 
-		return _feesTypeLocalService.getFeesType(feeTypeIndex);
-	}
 
-	/**
-	 * Returns a range of all the fees types.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.FeesTypeModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of fees types
-	 * @param end the upper bound of the range of fees types (not inclusive)
-	 * @return the range of fees types
-	 */
-	@Override
-	public java.util.List<com.alepo.se.crm.pc.model.FeesType> getFeesTypes(
-		int start, int end) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return _feesTypeLocalService.getActionableDynamicQuery();
+    }
 
-		return _feesTypeLocalService.getFeesTypes(start, end);
-	}
 
-	/**
-	 * Returns the number of fees types.
-	 *
-	 * @return the number of fees types
-	 */
-	@Override
-	public int getFeesTypesCount() {
-		return _feesTypeLocalService.getFeesTypesCount();
-	}
+    /**
+     * Returns the fees type with the primary key.
+     *
+     * @param feeTypeIndex the primary key of the fees type
+     * @return the fees type
+     * @throws PortalException if a fees type with the primary key could not be found
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.FeesType getFeesType(long feeTypeIndex) throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _feesTypeLocalService.getFeesType(feeTypeIndex);
+    }
 
-	@Override
-	public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-		getIndexableActionableDynamicQuery() {
 
-		return _feesTypeLocalService.getIndexableActionableDynamicQuery();
-	}
+    /**
+     * Returns a range of all the fees types.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.FeesTypeModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of fees types
+     * @param end the upper bound of the range of fees types (not inclusive)
+     * @return the range of fees types
+     */
+    @Override
+    public java.util.List<com.alepo.se.crm.pc.model.FeesType> getFeesTypes(int start, int end)
+    {
+        return _feesTypeLocalService.getFeesTypes(start, end);
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _feesTypeLocalService.getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	@Override
-	public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(
-			java.io.Serializable primaryKeyObj)
-		throws com.liferay.portal.kernel.exception.PortalException {
+    /**
+     * Returns the number of fees types.
+     *
+     * @return the number of fees types
+     */
+    @Override
+    public int getFeesTypesCount()
+    {
+        return _feesTypeLocalService.getFeesTypesCount();
+    }
 
-		return _feesTypeLocalService.getPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Updates the fees type in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect FeesTypeLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param feesType the fees type
-	 * @return the fees type that was updated
-	 */
-	@Override
-	public com.alepo.se.crm.pc.model.FeesType updateFeesType(
-		com.alepo.se.crm.pc.model.FeesType feesType) {
+    @Override
+    public com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return _feesTypeLocalService.getIndexableActionableDynamicQuery();
+    }
 
-		return _feesTypeLocalService.updateFeesType(feesType);
-	}
 
-	@Override
-	public FeesTypeLocalService getWrappedService() {
-		return _feesTypeLocalService;
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _feesTypeLocalService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public void setWrappedService(FeesTypeLocalService feesTypeLocalService) {
-		_feesTypeLocalService = feesTypeLocalService;
-	}
 
-	private FeesTypeLocalService _feesTypeLocalService;
+    /**
+     * @throws PortalException
+     */
+    @Override
+    public com.liferay.portal.kernel.model.PersistedModel getPersistedModel(java.io.Serializable primaryKeyObj)
+            throws com.liferay.portal.kernel.exception.PortalException
+    {
+        return _feesTypeLocalService.getPersistedModel(primaryKeyObj);
+    }
 
+
+    /**
+     * Updates the fees type in the database or adds it if it does not yet exist. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect FeesTypeLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param feesType the fees type
+     * @return the fees type that was updated
+     */
+    @Override
+    public com.alepo.se.crm.pc.model.FeesType updateFeesType(com.alepo.se.crm.pc.model.FeesType feesType)
+    {
+        return _feesTypeLocalService.updateFeesType(feesType);
+    }
+
+
+    @Override
+    public FeesTypeLocalService getWrappedService()
+    {
+        return _feesTypeLocalService;
+    }
+
+
+    @Override
+    public void setWrappedService(FeesTypeLocalService feesTypeLocalService)
+    {
+        _feesTypeLocalService = feesTypeLocalService;
+    }
+
+    private FeesTypeLocalService _feesTypeLocalService;
 }

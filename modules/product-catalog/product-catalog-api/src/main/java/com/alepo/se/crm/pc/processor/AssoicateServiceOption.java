@@ -13,7 +13,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
-
 /**
  * The class AssociateServiceOption extends a generic entity processor class to associate
  * service options with the plan.

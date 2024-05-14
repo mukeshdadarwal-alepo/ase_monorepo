@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.pc.service;
 
 import com.alepo.se.crm.pc.model.ServiceAllowance;
@@ -27,370 +24,410 @@ import java.io.Serializable;
 
 import java.util.List;
 
+
 /**
  * Provides the local service utility for ServiceAllowance. This utility wraps
- * <code>com.alepo.se.crm.pc.service.impl.ServiceAllowanceLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.crm.pc.service.impl.ServiceAllowanceLocalServiceImpl</code> and is
+ * an access point for service operations in application layer code running on the local
+ * server. Methods of this service will not have security checks based on the propagated
+ * JAAS credentials because this service can only be accessed from within the same VM.
  *
  * @author Brian Wing Shun Chan
  * @see ServiceAllowanceLocalService
  * @generated
  */
-public class ServiceAllowanceLocalServiceUtil {
+public class ServiceAllowanceLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.pc.service.impl.ServiceAllowanceLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.crm.pc.service.impl.ServiceAllowanceLocalServiceImpl</code> and
+     * rerun ServiceBuilder to regenerate this class.
+     */
+    /**
+     * Adds the service allowance to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ServiceAllowanceLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param serviceAllowance the service allowance
+     * @return the service allowance that was added
+     * @throws SystemException
+     */
+    public static ServiceAllowance addServiceAllowance(ServiceAllowance serviceAllowance) throws SystemException
+    {
+        return getService().addServiceAllowance(serviceAllowance);
+    }
 
-	/**
-	 * Adds the service allowance to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ServiceAllowanceLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param serviceAllowance the service allowance
-	 * @return the service allowance that was added
-	 * @throws SystemException
-	 */
-	public static ServiceAllowance addServiceAllowance(
-			ServiceAllowance serviceAllowance)
-		throws SystemException {
 
-		return getService().addServiceAllowance(serviceAllowance);
-	}
+    public static void clearCache()
+    {
+        getService().clearCache();
+    }
 
-	public static void clearCache() {
-		getService().clearCache();
-	}
 
-	/**
-	 * clone existing serviceOption bank with update service Options
-	 */
-	public static void cloneServiceAllowance(
-			long oldServiceOptionIndex, long newServiceOptionIndex)
-		throws SystemException {
+    /**
+     * clone existing serviceOption bank with update service Options
+     */
+    public static void cloneServiceAllowance(long oldServiceOptionIndex, long newServiceOptionIndex) throws SystemException
+    {
+        getService().cloneServiceAllowance(oldServiceOptionIndex, newServiceOptionIndex);
+    }
 
-		getService().cloneServiceAllowance(
-			oldServiceOptionIndex, newServiceOptionIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
 
-	/**
-	 * Creates a new service allowance with the primary key. Does not add the service allowance to the database.
-	 *
-	 * @param ServiceAllowanceIndex the primary key for the new service allowance
-	 * @return the new service allowance
-	 */
-	public static ServiceAllowance createServiceAllowance(
-		long ServiceAllowanceIndex) {
+    /**
+     * Creates a new service allowance with the primary key. Does not add the service
+     * allowance to the database.
+     *
+     * @param ServiceAllowanceIndex the primary key for the new service allowance
+     * @return the new service allowance
+     */
+    public static ServiceAllowance createServiceAllowance(long ServiceAllowanceIndex)
+    {
+        return getService().createServiceAllowance(ServiceAllowanceIndex);
+    }
 
-		return getService().createServiceAllowance(ServiceAllowanceIndex);
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-		return getService().deletePersistedModel(persistedModel);
-	}
 
-	/**
-	 * Deletes the service allowance with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ServiceAllowanceLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param ServiceAllowanceIndex the primary key of the service allowance
-	 * @return the service allowance that was removed
-	 * @throws PortalException if a service allowance with the primary key could not be found
-	 */
-	public static ServiceAllowance deleteServiceAllowance(
-			long ServiceAllowanceIndex)
-		throws PortalException {
+    /**
+     * Deletes the service allowance with the primary key from the database. Also notifies
+     * the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ServiceAllowanceLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param ServiceAllowanceIndex the primary key of the service allowance
+     * @return the service allowance that was removed
+     * @throws PortalException if a service allowance with the primary key could not be
+     *             found
+     */
+    public static ServiceAllowance deleteServiceAllowance(long ServiceAllowanceIndex) throws PortalException
+    {
+        return getService().deleteServiceAllowance(ServiceAllowanceIndex);
+    }
 
-		return getService().deleteServiceAllowance(ServiceAllowanceIndex);
-	}
 
-	/**
-	 * Deletes the service allowance from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ServiceAllowanceLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param serviceAllowance the service allowance
-	 * @return the service allowance that was removed
-	 * @throws SystemException
-	 */
-	public static ServiceAllowance deleteServiceAllowance(
-			ServiceAllowance serviceAllowance)
-		throws SystemException {
+    /**
+     * Deletes the service allowance from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ServiceAllowanceLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param serviceAllowance the service allowance
+     * @return the service allowance that was removed
+     * @throws SystemException
+     */
+    public static ServiceAllowance deleteServiceAllowance(ServiceAllowance serviceAllowance) throws SystemException
+    {
+        return getService().deleteServiceAllowance(serviceAllowance);
+    }
 
-		return getService().deleteServiceAllowance(serviceAllowance);
-	}
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.ServiceAllowanceModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.ServiceAllowanceModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.ServiceAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.ServiceAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
 
-	public static ServiceAllowance fetchServiceAllowance(
-		long ServiceAllowanceIndex) {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-		return getService().fetchServiceAllowance(ServiceAllowanceIndex);
-	}
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-		return getService().getActionableDynamicQuery();
-	}
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
+    public static ServiceAllowance fetchServiceAllowance(long ServiceAllowanceIndex)
+    {
+        return getService().fetchServiceAllowance(ServiceAllowanceIndex);
+    }
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
-	/**
-	 * Returns the service allowance with the primary key.
-	 *
-	 * @param ServiceAllowanceIndex the primary key of the service allowance
-	 * @return the service allowance
-	 * @throws PortalException if a service allowance with the primary key could not be found
-	 */
-	public static ServiceAllowance getServiceAllowance(
-			long ServiceAllowanceIndex)
-		throws PortalException {
 
-		return getService().getServiceAllowance(ServiceAllowanceIndex);
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
 
-	/**
-	 * Returns a range of all the service allowances.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.pc.model.impl.ServiceAllowanceModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of service allowances
-	 * @param end the upper bound of the range of service allowances (not inclusive)
-	 * @return the range of service allowances
-	 */
-	public static List<ServiceAllowance> getServiceAllowances(
-		int start, int end) {
 
-		return getService().getServiceAllowances(start, end);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * Returns the number of service allowances.
-	 *
-	 * @return the number of service allowances
-	 */
-	public static int getServiceAllowancesCount() {
-		return getService().getServiceAllowancesCount();
-	}
 
-	/**
-	 * Returns the banks associated with service options based on bank type index. Only
-	 * one bank type can be associated with one service option.
-	 *
-	 * @param bankTyeIndex the bank tye index
-	 * @param serviceOptionIndex the service option index
-	 * @return the service bank
-	 * @throws SystemException the system exception
-	 */
-	public static ServiceAllowance getServiceBank(
-			Long bankTyeIndex, Long serviceOptionIndex)
-		throws SystemException {
+    /**
+     * Returns the service allowance with the primary key.
+     *
+     * @param ServiceAllowanceIndex the primary key of the service allowance
+     * @return the service allowance
+     * @throws PortalException if a service allowance with the primary key could not be
+     *             found
+     */
+    public static ServiceAllowance getServiceAllowance(long ServiceAllowanceIndex) throws PortalException
+    {
+        return getService().getServiceAllowance(ServiceAllowanceIndex);
+    }
 
-		return getService().getServiceBank(bankTyeIndex, serviceOptionIndex);
-	}
 
-	/**
-	 * Returns the list of banks associated with service options.
-	 *
-	 * @param serviceOptionIndex the service option index
-	 * @return the service option banks
-	 * @throws SystemException the system exception
-	 */
-	public static List<ServiceAllowance> getServiceOptionBanks(
-			long serviceOptionIndex)
-		throws SystemException {
+    /**
+     * Returns a range of all the service allowances.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.pc.model.impl.ServiceAllowanceModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of service allowances
+     * @param end the upper bound of the range of service allowances (not inclusive)
+     * @return the range of service allowances
+     */
+    public static List<ServiceAllowance> getServiceAllowances(int start, int end)
+    {
+        return getService().getServiceAllowances(start, end);
+    }
 
-		return getService().getServiceOptionBanks(serviceOptionIndex);
-	}
 
-	/**
-	 * Adds the service allowance for service option bank value accepted as
-	 * "bankTypeIndex:isUnlimited:bankCreditValue:bankCreditLimitValue:bankValidityValue:carryForwordBank"
-	 * .
-	 *
-	 * @param bankValue the bank value
-	 * @param serviceOptionIndex the service option index
-	 * @return the service allowance
-	 * @throws SystemException the system exception
-	 * @throws AlepoRollBackException the alepo roll back exception
-	 * @throws PortalException the portal exception
-	 */
-	public static ServiceAllowance serviceBankAdd(
-			String bankValue, Long serviceOptionIndex)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   PortalException, SystemException {
+    /**
+     * Returns the number of service allowances.
+     *
+     * @return the number of service allowances
+     */
+    public static int getServiceAllowancesCount()
+    {
+        return getService().getServiceAllowancesCount();
+    }
 
-		return getService().serviceBankAdd(bankValue, serviceOptionIndex);
-	}
 
-	/**
-	 * Deletes all the banks associated with service option.
-	 *
-	 * @param serviceOptionIndex the service option index
-	 * @throws SystemException the system exception
-	 */
-	public static void serviceBanksDelete(Long serviceOptionIndex)
-		throws SystemException {
+    /**
+     * Returns the banks associated with service options based on bank type index. Only
+     * one bank type can be associated with one service option.
+     *
+     * @param bankTyeIndex the bank tye index
+     * @param serviceOptionIndex the service option index
+     * @return the service bank
+     * @throws SystemException the system exception
+     */
+    public static ServiceAllowance getServiceBank(Long bankTyeIndex, Long serviceOptionIndex) throws SystemException
+    {
+        return getService().getServiceBank(bankTyeIndex, serviceOptionIndex);
+    }
 
-		getService().serviceBanksDelete(serviceOptionIndex);
-	}
 
-	/**
-	 * Updates the service allowance in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ServiceAllowanceLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param serviceAllowance the service allowance
-	 * @return the service allowance that was updated
-	 * @throws SystemException
-	 */
-	public static ServiceAllowance updateServiceAllowance(
-			ServiceAllowance serviceAllowance)
-		throws SystemException {
+    /**
+     * Returns the list of banks associated with service options.
+     *
+     * @param serviceOptionIndex the service option index
+     * @return the service option banks
+     * @throws SystemException the system exception
+     */
+    public static List<ServiceAllowance> getServiceOptionBanks(long serviceOptionIndex) throws SystemException
+    {
+        return getService().getServiceOptionBanks(serviceOptionIndex);
+    }
 
-		return getService().updateServiceAllowance(serviceAllowance);
-	}
 
-	public static ServiceAllowanceLocalService getService() {
-		return _service;
-	}
+    /**
+     * Adds the service allowance for service option bank value accepted as
+     * "bankTypeIndex:isUnlimited:bankCreditValue:bankCreditLimitValue:bankValidityValue:carryForwordBank"
+     * .
+     *
+     * @param bankValue the bank value
+     * @param serviceOptionIndex the service option index
+     * @return the service allowance
+     * @throws SystemException the system exception
+     * @throws AlepoRollBackException the alepo roll back exception
+     * @throws PortalException the portal exception
+     */
+    public static ServiceAllowance serviceBankAdd(String bankValue, Long serviceOptionIndex)
+            throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException
+    {
+        return getService().serviceBankAdd(bankValue, serviceOptionIndex);
+    }
 
-	private static volatile ServiceAllowanceLocalService _service;
 
+    /**
+     * Deletes all the banks associated with service option.
+     *
+     * @param serviceOptionIndex the service option index
+     * @throws SystemException the system exception
+     */
+    public static void serviceBanksDelete(Long serviceOptionIndex) throws SystemException
+    {
+        getService().serviceBanksDelete(serviceOptionIndex);
+    }
+
+
+    /**
+     * Updates the service allowance in the database or adds it if it does not yet exist.
+     * Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ServiceAllowanceLocalServiceImpl for overloaded
+     * versions of the method. If provided, use these entry points to the API, as the
+     * implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param serviceAllowance the service allowance
+     * @return the service allowance that was updated
+     * @throws SystemException
+     */
+    public static ServiceAllowance updateServiceAllowance(ServiceAllowance serviceAllowance) throws SystemException
+    {
+        return getService().updateServiceAllowance(serviceAllowance);
+    }
+
+
+    public static ServiceAllowanceLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile ServiceAllowanceLocalService _service;
 }
