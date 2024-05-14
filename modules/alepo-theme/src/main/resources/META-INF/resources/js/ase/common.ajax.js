@@ -29,6 +29,51 @@ function getSearchDateFormat(){
 	}
 	return searchDateFormat; 
 }
+
+function applyColor(colorTheme){
+    if(colorTheme==='moon')
+    {
+        $('body.default').addClass('moon').removeClass('sun');
+        $('.bg-whiteColor').css('background-color', 'var(--dark)');
+        $('.border-gray300Color').css('border-color', 'var(--gray-800)');
+        document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
+        document.documentElement.style.setProperty('--alepo-color900', alepoColor100);
+        document.documentElement.style.setProperty('--alepo-color800', alepoColor200);
+        document.documentElement.style.setProperty('--alepo-color700', alepoColor300);
+        document.documentElement.style.setProperty('--alepo-color600', alepoColor400);
+        document.documentElement.style.setProperty('--alepo-color500', alepoColor500);
+        document.documentElement.style.setProperty('--alepo-color400', alepoColor600);
+        document.documentElement.style.setProperty('--alepo-color300', alepoColor700);
+        document.documentElement.style.setProperty('--alepo-color200', alepoColor800);
+        document.documentElement.style.setProperty('--alepo-color100', alepoColor900);
+        document.documentElement.style.setProperty('--alepo-color50', alepoColor950);
+        document.documentElement.style.setProperty('--nav-text-color', '#fff');
+        document.documentElement.style.setProperty('--alepo-color-black',alepoColorWhite);
+        document.documentElement.style.setProperty('--alepo-color-white',alepoColorBlack);
+        document.documentElement.style.setProperty('--alepo-color0',alepoColorBlack);
+        document.documentElement.style.setProperty('--alepo-color1000',alepoColorWhite);
+    }else {
+        $('body.default').addClass('sun').removeClass('moon');
+        $('.bg-whiteColor').css('background-color', 'var(--white)');
+        $('.border-gray300Color').css('border-color', 'var(--gray-300)');
+        document.documentElement.style.setProperty('--alepo-color50', alepoColor50);
+        document.documentElement.style.setProperty('--alepo-color100', alepoColor100);
+        document.documentElement.style.setProperty('--alepo-color200', alepoColor200);
+        document.documentElement.style.setProperty('--alepo-color300', alepoColor300);
+        document.documentElement.style.setProperty('--alepo-color400', alepoColor400);
+        document.documentElement.style.setProperty('--alepo-color500', alepoColor500);
+        document.documentElement.style.setProperty('--alepo-color600', alepoColor600);
+        document.documentElement.style.setProperty('--alepo-color700', alepoColor700);
+        document.documentElement.style.setProperty('--alepo-color800', alepoColor800);
+        document.documentElement.style.setProperty('--alepo-color900', alepoColor900);
+        document.documentElement.style.setProperty('--alepo-color950', alepoColor950);
+        document.documentElement.style.setProperty('--alepo-color-black', alepoColorBlack);
+        document.documentElement.style.setProperty('--alepo-color-white',alepoColorWhite);
+        document.documentElement.style.setProperty('--alepo-background', alepoColor50);
+        document.documentElement.style.setProperty('--alepo-color0', alepoColorWhite);
+        document.documentElement.style.setProperty('--alepo-color1000',alepoColorBlack);
+    }
+}
 function getDisplayDateFormat(){
 	try {
 		displayDateFormat = new SimpleDateFormat(globalDateFormat);
