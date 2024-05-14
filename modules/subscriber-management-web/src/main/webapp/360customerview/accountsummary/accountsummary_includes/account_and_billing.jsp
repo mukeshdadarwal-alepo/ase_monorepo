@@ -191,7 +191,7 @@
 		    }else if($(this).parent().attr('class').indexOf('resetPassword')>-1){
 		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',500,350);
 		    }else if($(this).parent().attr('class').indexOf('sendSms')>-1){
-		    	modalPopup('<liferay-ui:message key="SEND_SMS" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',500,350);
+		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',500,350);
 		    }else if($(this).parent().attr('class').indexOf('viewPassword')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',400,280);
 		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
@@ -404,7 +404,7 @@
 			CurrrMap.set("<%=entry.getKey()%>","<%=entry.getValue()%>");
 		<%}
 	%>
-	var currSymbol = CurrrMap.get(<%= payment.getPaymentCurrency()%>);
+	var currSymbol = CurrrMap.get("<%= payment.getPaymentCurrency()%>");
 	if(typeof currSymbol !== 'undefined'){
 		document.getElementById('currencySymbolCls').innerHTML=currSymbol;
 	}
@@ -1264,7 +1264,7 @@
      						 	<c:if test="${cusPojo.subscriber.paymentType eq 1}">
 									<div class="col-lg-9 col-md-9 col-xs-9">
 									<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 450);">
-										<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square float-right mr-6 mt-1"></i>
+										<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square float-right mr-6 mt-2"></i>
 									</a>		
 									</div>
 								</c:if>
