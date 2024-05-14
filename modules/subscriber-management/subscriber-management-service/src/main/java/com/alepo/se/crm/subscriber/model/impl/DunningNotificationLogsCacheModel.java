@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.model.impl;
 
 import com.alepo.se.crm.subscriber.model.DunningNotificationLogs;
@@ -27,113 +24,107 @@ import java.io.ObjectOutput;
 
 import java.util.Date;
 
+
 /**
  * The cache model class for representing DunningNotificationLogs in entity cache.
  *
  * @author Brian Wing Shun Chan
  * @generated
  */
-public class DunningNotificationLogsCacheModel
-	implements CacheModel<DunningNotificationLogs>, Externalizable {
+public class DunningNotificationLogsCacheModel implements CacheModel<DunningNotificationLogs>, Externalizable
+{
 
-	@Override
-	public boolean equals(Object object) {
-		if (this == object) {
-			return true;
-		}
+    @Override
+    public boolean equals(Object object)
+    {
+        if (this == object)
+        {
+            return true;
+        }
+        if (!(object instanceof DunningNotificationLogsCacheModel))
+        {
+            return false;
+        }
+        DunningNotificationLogsCacheModel dunningNotificationLogsCacheModel = (DunningNotificationLogsCacheModel) object;
+        if (notificationLogIndex == dunningNotificationLogsCacheModel.notificationLogIndex)
+        {
+            return true;
+        }
+        return false;
+    }
 
-		if (!(object instanceof DunningNotificationLogsCacheModel)) {
-			return false;
-		}
 
-		DunningNotificationLogsCacheModel dunningNotificationLogsCacheModel =
-			(DunningNotificationLogsCacheModel)object;
+    @Override
+    public int hashCode()
+    {
+        return HashUtil.hash(0, notificationLogIndex);
+    }
 
-		if (notificationLogIndex ==
-				dunningNotificationLogsCacheModel.notificationLogIndex) {
 
-			return true;
-		}
+    @Override
+    public String toString()
+    {
+        StringBundler sb = new StringBundler(11);
+        sb.append("{notificationLogIndex=");
+        sb.append(notificationLogIndex);
+        sb.append(", userIndex=");
+        sb.append(userIndex);
+        sb.append(", hotLineStatus=");
+        sb.append(hotLineStatus);
+        sb.append(", timeStamp=");
+        sb.append(timeStamp);
+        sb.append(", isAcknowledged=");
+        sb.append(isAcknowledged);
+        sb.append("}");
+        return sb.toString();
+    }
 
-		return false;
-	}
 
-	@Override
-	public int hashCode() {
-		return HashUtil.hash(0, notificationLogIndex);
-	}
+    @Override
+    public DunningNotificationLogs toEntityModel()
+    {
+        DunningNotificationLogsImpl dunningNotificationLogsImpl = new DunningNotificationLogsImpl();
+        dunningNotificationLogsImpl.setNotificationLogIndex(notificationLogIndex);
+        dunningNotificationLogsImpl.setUserIndex(userIndex);
+        dunningNotificationLogsImpl.setHotLineStatus(hotLineStatus);
+        if (timeStamp == Long.MIN_VALUE)
+        {
+            dunningNotificationLogsImpl.setTimeStamp(null);
+        }
+        else
+        {
+            dunningNotificationLogsImpl.setTimeStamp(new Date(timeStamp));
+        }
+        dunningNotificationLogsImpl.setIsAcknowledged(isAcknowledged);
+        dunningNotificationLogsImpl.resetOriginalValues();
+        return dunningNotificationLogsImpl;
+    }
 
-	@Override
-	public String toString() {
-		StringBundler sb = new StringBundler(11);
 
-		sb.append("{notificationLogIndex=");
-		sb.append(notificationLogIndex);
-		sb.append(", userIndex=");
-		sb.append(userIndex);
-		sb.append(", hotLineStatus=");
-		sb.append(hotLineStatus);
-		sb.append(", timeStamp=");
-		sb.append(timeStamp);
-		sb.append(", isAcknowledged=");
-		sb.append(isAcknowledged);
-		sb.append("}");
+    @Override
+    public void readExternal(ObjectInput objectInput) throws IOException
+    {
+        notificationLogIndex = objectInput.readLong();
+        userIndex = objectInput.readInt();
+        hotLineStatus = objectInput.readInt();
+        timeStamp = objectInput.readLong();
+        isAcknowledged = objectInput.readInt();
+    }
 
-		return sb.toString();
-	}
 
-	@Override
-	public DunningNotificationLogs toEntityModel() {
-		DunningNotificationLogsImpl dunningNotificationLogsImpl =
-			new DunningNotificationLogsImpl();
+    @Override
+    public void writeExternal(ObjectOutput objectOutput) throws IOException
+    {
+        objectOutput.writeLong(notificationLogIndex);
+        objectOutput.writeInt(userIndex);
+        objectOutput.writeInt(hotLineStatus);
+        objectOutput.writeLong(timeStamp);
+        objectOutput.writeInt(isAcknowledged);
+    }
 
-		dunningNotificationLogsImpl.setNotificationLogIndex(
-			notificationLogIndex);
-		dunningNotificationLogsImpl.setUserIndex(userIndex);
-		dunningNotificationLogsImpl.setHotLineStatus(hotLineStatus);
-
-		if (timeStamp == Long.MIN_VALUE) {
-			dunningNotificationLogsImpl.setTimeStamp(null);
-		}
-		else {
-			dunningNotificationLogsImpl.setTimeStamp(new Date(timeStamp));
-		}
-
-		dunningNotificationLogsImpl.setIsAcknowledged(isAcknowledged);
-
-		dunningNotificationLogsImpl.resetOriginalValues();
-
-		return dunningNotificationLogsImpl;
-	}
-
-	@Override
-	public void readExternal(ObjectInput objectInput) throws IOException {
-		notificationLogIndex = objectInput.readLong();
-
-		userIndex = objectInput.readInt();
-
-		hotLineStatus = objectInput.readInt();
-		timeStamp = objectInput.readLong();
-
-		isAcknowledged = objectInput.readInt();
-	}
-
-	@Override
-	public void writeExternal(ObjectOutput objectOutput) throws IOException {
-		objectOutput.writeLong(notificationLogIndex);
-
-		objectOutput.writeInt(userIndex);
-
-		objectOutput.writeInt(hotLineStatus);
-		objectOutput.writeLong(timeStamp);
-
-		objectOutput.writeInt(isAcknowledged);
-	}
-
-	public long notificationLogIndex;
-	public int userIndex;
-	public int hotLineStatus;
-	public long timeStamp;
-	public int isAcknowledged;
-
+    public long notificationLogIndex;
+    public int userIndex;
+    public int hotLineStatus;
+    public long timeStamp;
+    public int isAcknowledged;
 }

@@ -5,16 +5,7 @@ package com.alepo.se.crm.subscriber.enums;
  *
  */
 public enum RenewalOptions {
-    
-    AUTO_RENEW_EVERY_CYCLE(1),
-    
-    RENEW_FOR_RECURRING_CYCLE_MORE_THAN_ONE(2),
-    
-    EXPIRES_AFTER_N_CYCLE(3),
-    
-    FIX_VALIDITY(4),
-    
-    PERPETUAL(5);
+    AUTO_RENEW_EVERY_CYCLE(1), RENEW_FOR_RECURRING_CYCLE_MORE_THAN_ONE(2), EXPIRES_AFTER_N_CYCLE(3), FIX_VALIDITY(4), PERPETUAL(5);
 
     /**
      * Gets the int value.

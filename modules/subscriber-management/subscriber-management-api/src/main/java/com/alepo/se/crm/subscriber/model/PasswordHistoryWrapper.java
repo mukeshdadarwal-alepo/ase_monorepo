@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -20,6 +17,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -30,172 +28,197 @@ import java.util.Map;
  * @see PasswordHistory
  * @generated
  */
-public class PasswordHistoryWrapper
-	extends BaseModelWrapper<PasswordHistory>
-	implements ModelWrapper<PasswordHistory>, PasswordHistory {
+public class PasswordHistoryWrapper extends BaseModelWrapper<PasswordHistory> implements ModelWrapper<PasswordHistory>, PasswordHistory
+{
 
-	public PasswordHistoryWrapper(PasswordHistory passwordHistory) {
-		super(passwordHistory);
-	}
+    public PasswordHistoryWrapper(PasswordHistory passwordHistory)
+    {
+        super(passwordHistory);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("passwordHistoryIndex", getPasswordHistoryIndex());
-		attributes.put("subscriberIndex", getSubscriberIndex());
-		attributes.put("password", getPassword());
-		attributes.put("updatedTimeStamp", getUpdatedTimeStamp());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("passwordHistoryIndex", getPasswordHistoryIndex());
+        attributes.put("subscriberIndex", getSubscriberIndex());
+        attributes.put("password", getPassword());
+        attributes.put("updatedTimeStamp", getUpdatedTimeStamp());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long passwordHistoryIndex = (Long)attributes.get(
-			"passwordHistoryIndex");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long passwordHistoryIndex = (Long) attributes.get("passwordHistoryIndex");
+        if (passwordHistoryIndex != null)
+        {
+            setPasswordHistoryIndex(passwordHistoryIndex);
+        }
+        Long subscriberIndex = (Long) attributes.get("subscriberIndex");
+        if (subscriberIndex != null)
+        {
+            setSubscriberIndex(subscriberIndex);
+        }
+        String password = (String) attributes.get("password");
+        if (password != null)
+        {
+            setPassword(password);
+        }
+        Date updatedTimeStamp = (Date) attributes.get("updatedTimeStamp");
+        if (updatedTimeStamp != null)
+        {
+            setUpdatedTimeStamp(updatedTimeStamp);
+        }
+    }
 
-		if (passwordHistoryIndex != null) {
-			setPasswordHistoryIndex(passwordHistoryIndex);
-		}
 
-		Long subscriberIndex = (Long)attributes.get("subscriberIndex");
+    @Override
+    public String decryptPassword(String password_)
+    {
+        return model.decryptPassword(password_);
+    }
 
-		if (subscriberIndex != null) {
-			setSubscriberIndex(subscriberIndex);
-		}
 
-		String password = (String)attributes.get("password");
+    @Override
+    public String enryptPassword(String password_)
+    {
+        return model.enryptPassword(password_);
+    }
 
-		if (password != null) {
-			setPassword(password);
-		}
 
-		Date updatedTimeStamp = (Date)attributes.get("updatedTimeStamp");
+    /**
+     * Returns the password of this password history.
+     *
+     * @return the password of this password history
+     */
+    @Override
+    public String getPassword()
+    {
+        return model.getPassword();
+    }
 
-		if (updatedTimeStamp != null) {
-			setUpdatedTimeStamp(updatedTimeStamp);
-		}
-	}
 
-	@Override
-	public String decryptPassword(String password_) {
-		return model.decryptPassword(password_);
-	}
+    /**
+     * Returns the password history index of this password history.
+     *
+     * @return the password history index of this password history
+     */
+    @Override
+    public long getPasswordHistoryIndex()
+    {
+        return model.getPasswordHistoryIndex();
+    }
 
-	@Override
-	public String enryptPassword(String password_) {
-		return model.enryptPassword(password_);
-	}
 
-	/**
-	 * Returns the password of this password history.
-	 *
-	 * @return the password of this password history
-	 */
-	@Override
-	public String getPassword() {
-		return model.getPassword();
-	}
+    /**
+     * Returns the primary key of this password history.
+     *
+     * @return the primary key of this password history
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-	/**
-	 * Returns the password history index of this password history.
-	 *
-	 * @return the password history index of this password history
-	 */
-	@Override
-	public long getPasswordHistoryIndex() {
-		return model.getPasswordHistoryIndex();
-	}
 
-	/**
-	 * Returns the primary key of this password history.
-	 *
-	 * @return the primary key of this password history
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    /**
+     * Returns the subscriber index of this password history.
+     *
+     * @return the subscriber index of this password history
+     */
+    @Override
+    public long getSubscriberIndex()
+    {
+        return model.getSubscriberIndex();
+    }
 
-	/**
-	 * Returns the subscriber index of this password history.
-	 *
-	 * @return the subscriber index of this password history
-	 */
-	@Override
-	public long getSubscriberIndex() {
-		return model.getSubscriberIndex();
-	}
 
-	/**
-	 * Returns the updated time stamp of this password history.
-	 *
-	 * @return the updated time stamp of this password history
-	 */
-	@Override
-	public Date getUpdatedTimeStamp() {
-		return model.getUpdatedTimeStamp();
-	}
+    /**
+     * Returns the updated time stamp of this password history.
+     *
+     * @return the updated time stamp of this password history
+     */
+    @Override
+    public Date getUpdatedTimeStamp()
+    {
+        return model.getUpdatedTimeStamp();
+    }
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
 
-	/**
-	 * Sets the password of this password history.
-	 *
-	 * @param password the password of this password history
-	 */
-	@Override
-	public void setPassword(String password) {
-		model.setPassword(password);
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Sets the password history index of this password history.
-	 *
-	 * @param passwordHistoryIndex the password history index of this password history
-	 */
-	@Override
-	public void setPasswordHistoryIndex(long passwordHistoryIndex) {
-		model.setPasswordHistoryIndex(passwordHistoryIndex);
-	}
 
-	/**
-	 * Sets the primary key of this password history.
-	 *
-	 * @param primaryKey the primary key of this password history
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
+    /**
+     * Sets the password of this password history.
+     *
+     * @param password the password of this password history
+     */
+    @Override
+    public void setPassword(String password)
+    {
+        model.setPassword(password);
+    }
 
-	/**
-	 * Sets the subscriber index of this password history.
-	 *
-	 * @param subscriberIndex the subscriber index of this password history
-	 */
-	@Override
-	public void setSubscriberIndex(long subscriberIndex) {
-		model.setSubscriberIndex(subscriberIndex);
-	}
 
-	/**
-	 * Sets the updated time stamp of this password history.
-	 *
-	 * @param updatedTimeStamp the updated time stamp of this password history
-	 */
-	@Override
-	public void setUpdatedTimeStamp(Date updatedTimeStamp) {
-		model.setUpdatedTimeStamp(updatedTimeStamp);
-	}
+    /**
+     * Sets the password history index of this password history.
+     *
+     * @param passwordHistoryIndex the password history index of this password history
+     */
+    @Override
+    public void setPasswordHistoryIndex(long passwordHistoryIndex)
+    {
+        model.setPasswordHistoryIndex(passwordHistoryIndex);
+    }
 
-	@Override
-	protected PasswordHistoryWrapper wrap(PasswordHistory passwordHistory) {
-		return new PasswordHistoryWrapper(passwordHistory);
-	}
 
+    /**
+     * Sets the primary key of this password history.
+     *
+     * @param primaryKey the primary key of this password history
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
+
+
+    /**
+     * Sets the subscriber index of this password history.
+     *
+     * @param subscriberIndex the subscriber index of this password history
+     */
+    @Override
+    public void setSubscriberIndex(long subscriberIndex)
+    {
+        model.setSubscriberIndex(subscriberIndex);
+    }
+
+
+    /**
+     * Sets the updated time stamp of this password history.
+     *
+     * @param updatedTimeStamp the updated time stamp of this password history
+     */
+    @Override
+    public void setUpdatedTimeStamp(Date updatedTimeStamp)
+    {
+        model.setUpdatedTimeStamp(updatedTimeStamp);
+    }
+
+
+    @Override
+    protected PasswordHistoryWrapper wrap(PasswordHistory passwordHistory)
+    {
+        return new PasswordHistoryWrapper(passwordHistory);
+    }
 }

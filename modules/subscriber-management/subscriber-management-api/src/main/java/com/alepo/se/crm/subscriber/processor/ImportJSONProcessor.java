@@ -16,7 +16,6 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 
-
 @Component(service = RequestProcessorAbstract.class)
 public class ImportJSONProcessor extends RequestProcessorAbstract
 {

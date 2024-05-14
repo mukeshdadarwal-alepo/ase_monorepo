@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.subscriber.service;
 
 import com.alepo.se.crm.subscriber.model.ServiceTransactionsBankMapping;
@@ -27,372 +24,403 @@ import java.io.Serializable;
 
 import java.util.List;
 
+
 /**
- * Provides the local service utility for ServiceTransactionsBankMapping. This utility wraps
- * <code>com.alepo.se.crm.subscriber.service.impl.ServiceTransactionsBankMappingLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * Provides the local service utility for ServiceTransactionsBankMapping. This utility
+ * wraps
+ * <code>com.alepo.se.crm.subscriber.service.impl.ServiceTransactionsBankMappingLocalServiceImpl</code>
+ * and is an access point for service operations in application layer code running on the
+ * local server. Methods of this service will not have security checks based on the
+ * propagated JAAS credentials because this service can only be accessed from within the
+ * same VM.
  *
  * @author Brian Wing Shun Chan
  * @see ServiceTransactionsBankMappingLocalService
  * @generated
  */
-public class ServiceTransactionsBankMappingLocalServiceUtil {
+public class ServiceTransactionsBankMappingLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.subscriber.service.impl.ServiceTransactionsBankMappingLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.crm.subscriber.service.impl.
+     * ServiceTransactionsBankMappingLocalServiceImpl</code> and rerun ServiceBuilder to
+     * regenerate this class.
+     */
+    /**
+     * Adds the service transactions bank mapping to the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ServiceTransactionsBankMappingLocalServiceImpl
+     * for overloaded versions of the method. If provided, use these entry points to the
+     * API, as the implementation logic may require the additional parameters defined
+     * there.
+     * </p>
+     *
+     * @param serviceTransactionsBankMapping the service transactions bank mapping
+     * @return the service transactions bank mapping that was added
+     */
+    public static ServiceTransactionsBankMapping addServiceTransactionsBankMapping(ServiceTransactionsBankMapping serviceTransactionsBankMapping)
+    {
+        return getService().addServiceTransactionsBankMapping(serviceTransactionsBankMapping);
+    }
 
-	/**
-	 * Adds the service transactions bank mapping to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ServiceTransactionsBankMappingLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param serviceTransactionsBankMapping the service transactions bank mapping
-	 * @return the service transactions bank mapping that was added
-	 */
-	public static ServiceTransactionsBankMapping
-		addServiceTransactionsBankMapping(
-			ServiceTransactionsBankMapping serviceTransactionsBankMapping) {
 
-		return getService().addServiceTransactionsBankMapping(
-			serviceTransactionsBankMapping);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
+    public static ServiceTransactionsBankMapping createServiceBankMapping(long serviceTransactionIndex, long bankInstancesIndex, long bankTypeIndex)
+            throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException
+    {
+        return getService().createServiceBankMapping(serviceTransactionIndex, bankInstancesIndex, bankTypeIndex);
+    }
 
-	public static ServiceTransactionsBankMapping createServiceBankMapping(
-			long serviceTransactionIndex, long bankInstancesIndex,
-			long bankTypeIndex)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   PortalException, SystemException {
 
-		return getService().createServiceBankMapping(
-			serviceTransactionIndex, bankInstancesIndex, bankTypeIndex);
-	}
+    public static void createServiceBankMappingForMigration(long serviceTransactionIndex, long bankInstancesIndex, long bankTypeIndex)
+            throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException
+    {
+        getService().createServiceBankMappingForMigration(serviceTransactionIndex, bankInstancesIndex, bankTypeIndex);
+    }
 
-	public static void createServiceBankMappingForMigration(
-			long serviceTransactionIndex, long bankInstancesIndex,
-			long bankTypeIndex)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   PortalException, SystemException {
 
-		getService().createServiceBankMappingForMigration(
-			serviceTransactionIndex, bankInstancesIndex, bankTypeIndex);
-	}
+    /**
+     * Creates a new service transactions bank mapping with the primary key. Does not add
+     * the service transactions bank mapping to the database.
+     *
+     * @param serviceTransactionBankIndex the primary key for the new service transactions
+     *            bank mapping
+     * @return the new service transactions bank mapping
+     */
+    public static ServiceTransactionsBankMapping createServiceTransactionsBankMapping(long serviceTransactionBankIndex)
+    {
+        return getService().createServiceTransactionsBankMapping(serviceTransactionBankIndex);
+    }
 
-	/**
-	 * Creates a new service transactions bank mapping with the primary key. Does not add the service transactions bank mapping to the database.
-	 *
-	 * @param serviceTransactionBankIndex the primary key for the new service transactions bank mapping
-	 * @return the new service transactions bank mapping
-	 */
-	public static ServiceTransactionsBankMapping
-		createServiceTransactionsBankMapping(long serviceTransactionBankIndex) {
 
-		return getService().createServiceTransactionsBankMapping(
-			serviceTransactionBankIndex);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
 
-		return getService().deletePersistedModel(persistedModel);
-	}
+    /**
+     * Deletes the service transactions bank mapping with the primary key from the
+     * database. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ServiceTransactionsBankMappingLocalServiceImpl
+     * for overloaded versions of the method. If provided, use these entry points to the
+     * API, as the implementation logic may require the additional parameters defined
+     * there.
+     * </p>
+     *
+     * @param serviceTransactionBankIndex the primary key of the service transactions bank
+     *            mapping
+     * @return the service transactions bank mapping that was removed
+     * @throws PortalException if a service transactions bank mapping with the primary key
+     *             could not be found
+     */
+    public static ServiceTransactionsBankMapping deleteServiceTransactionsBankMapping(long serviceTransactionBankIndex) throws PortalException
+    {
+        return getService().deleteServiceTransactionsBankMapping(serviceTransactionBankIndex);
+    }
 
-	/**
-	 * Deletes the service transactions bank mapping with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ServiceTransactionsBankMappingLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param serviceTransactionBankIndex the primary key of the service transactions bank mapping
-	 * @return the service transactions bank mapping that was removed
-	 * @throws PortalException if a service transactions bank mapping with the primary key could not be found
-	 */
-	public static ServiceTransactionsBankMapping
-			deleteServiceTransactionsBankMapping(
-				long serviceTransactionBankIndex)
-		throws PortalException {
 
-		return getService().deleteServiceTransactionsBankMapping(
-			serviceTransactionBankIndex);
-	}
+    /**
+     * Deletes the service transactions bank mapping from the database. Also notifies the
+     * appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ServiceTransactionsBankMappingLocalServiceImpl
+     * for overloaded versions of the method. If provided, use these entry points to the
+     * API, as the implementation logic may require the additional parameters defined
+     * there.
+     * </p>
+     *
+     * @param serviceTransactionsBankMapping the service transactions bank mapping
+     * @return the service transactions bank mapping that was removed
+     */
+    public static ServiceTransactionsBankMapping deleteServiceTransactionsBankMapping(ServiceTransactionsBankMapping serviceTransactionsBankMapping)
+    {
+        return getService().deleteServiceTransactionsBankMapping(serviceTransactionsBankMapping);
+    }
 
-	/**
-	 * Deletes the service transactions bank mapping from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ServiceTransactionsBankMappingLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param serviceTransactionsBankMapping the service transactions bank mapping
-	 * @return the service transactions bank mapping that was removed
-	 */
-	public static ServiceTransactionsBankMapping
-		deleteServiceTransactionsBankMapping(
-			ServiceTransactionsBankMapping serviceTransactionsBankMapping) {
 
-		return getService().deleteServiceTransactionsBankMapping(
-			serviceTransactionsBankMapping);
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.subscriber.model.impl.ServiceTransactionsBankMappingModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.subscriber.model.impl.ServiceTransactionsBankMappingModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.subscriber.model.impl.ServiceTransactionsBankMappingModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.subscriber.model.impl.ServiceTransactionsBankMappingModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-	public static ServiceTransactionsBankMapping
-		fetchServiceTransactionsBankMapping(long serviceTransactionBankIndex) {
 
-		return getService().fetchServiceTransactionsBankMapping(
-			serviceTransactionBankIndex);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-	public static List<ServiceTransactionsBankMapping>
-			findByServiceTransactionIndex(long serviceTransactionIndex)
-		throws PortalException, SystemException {
 
-		return getService().findByServiceTransactionIndex(
-			serviceTransactionIndex);
-	}
+    public static ServiceTransactionsBankMapping fetchServiceTransactionsBankMapping(long serviceTransactionBankIndex)
+    {
+        return getService().fetchServiceTransactionsBankMapping(serviceTransactionBankIndex);
+    }
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
 
-		return getService().getActionableDynamicQuery();
-	}
+    public static List<ServiceTransactionsBankMapping> findByServiceTransactionIndex(long serviceTransactionIndex)
+            throws PortalException, SystemException
+    {
+        return getService().findByServiceTransactionIndex(serviceTransactionIndex);
+    }
 
-	public static List<ServiceTransactionsBankMapping>
-			getAssociatedServiceTransactions(long bankInstanceIndex)
-		throws SystemException {
 
-		return getService().getAssociatedServiceTransactions(bankInstanceIndex);
-	}
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-	public static List<ServiceTransactionsBankMapping>
-			getAssoiceteServiceTransactions(long bankInstanceIndex)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   PortalException, SystemException {
 
-		return getService().getAssoiceteServiceTransactions(bankInstanceIndex);
-	}
+    public static List<ServiceTransactionsBankMapping> getAssociatedServiceTransactions(long bankInstanceIndex) throws SystemException
+    {
+        return getService().getAssociatedServiceTransactions(bankInstanceIndex);
+    }
 
-	public static List<Long> getBankInstanceIndices(
-			long serviceTransactionIndex)
-		throws SystemException {
 
-		return getService().getBankInstanceIndices(serviceTransactionIndex);
-	}
+    public static List<ServiceTransactionsBankMapping> getAssoiceteServiceTransactions(long bankInstanceIndex)
+            throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, PortalException, SystemException
+    {
+        return getService().getAssoiceteServiceTransactions(bankInstanceIndex);
+    }
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
+    public static List<Long> getBankInstanceIndices(long serviceTransactionIndex) throws SystemException
+    {
+        return getService().getBankInstanceIndices(serviceTransactionIndex);
+    }
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
 
-	public static ServiceTransactionsBankMapping getServiceBankMapping(
-			long bankInstancesIndex)
-		throws PortalException, SystemException {
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
 
-		return getService().getServiceBankMapping(bankInstancesIndex);
-	}
 
-	/**
-	 * Returns the service transactions bank mapping with the primary key.
-	 *
-	 * @param serviceTransactionBankIndex the primary key of the service transactions bank mapping
-	 * @return the service transactions bank mapping
-	 * @throws PortalException if a service transactions bank mapping with the primary key could not be found
-	 */
-	public static ServiceTransactionsBankMapping
-			getServiceTransactionsBankMapping(long serviceTransactionBankIndex)
-		throws PortalException {
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
 
-		return getService().getServiceTransactionsBankMapping(
-			serviceTransactionBankIndex);
-	}
 
-	/**
-	 * Returns a range of all the service transactions bank mappings.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.subscriber.model.impl.ServiceTransactionsBankMappingModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of service transactions bank mappings
-	 * @param end the upper bound of the range of service transactions bank mappings (not inclusive)
-	 * @return the range of service transactions bank mappings
-	 */
-	public static List<ServiceTransactionsBankMapping>
-		getServiceTransactionsBankMappings(int start, int end) {
+    public static ServiceTransactionsBankMapping getServiceBankMapping(long bankInstancesIndex) throws PortalException, SystemException
+    {
+        return getService().getServiceBankMapping(bankInstancesIndex);
+    }
 
-		return getService().getServiceTransactionsBankMappings(start, end);
-	}
 
-	/**
-	 * Returns the number of service transactions bank mappings.
-	 *
-	 * @return the number of service transactions bank mappings
-	 */
-	public static int getServiceTransactionsBankMappingsCount() {
-		return getService().getServiceTransactionsBankMappingsCount();
-	}
+    /**
+     * Returns the service transactions bank mapping with the primary key.
+     *
+     * @param serviceTransactionBankIndex the primary key of the service transactions bank
+     *            mapping
+     * @return the service transactions bank mapping
+     * @throws PortalException if a service transactions bank mapping with the primary key
+     *             could not be found
+     */
+    public static ServiceTransactionsBankMapping getServiceTransactionsBankMapping(long serviceTransactionBankIndex) throws PortalException
+    {
+        return getService().getServiceTransactionsBankMapping(serviceTransactionBankIndex);
+    }
 
-	public static boolean isBankAssociateWithOneService(long bankInstanceIndex)
-		throws PortalException, SystemException {
 
-		return getService().isBankAssociateWithOneService(bankInstanceIndex);
-	}
+    /**
+     * Returns a range of all the service transactions bank mappings.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.subscriber.model.impl.ServiceTransactionsBankMappingModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of service transactions bank mappings
+     * @param end the upper bound of the range of service transactions bank mappings (not
+     *            inclusive)
+     * @return the range of service transactions bank mappings
+     */
+    public static List<ServiceTransactionsBankMapping> getServiceTransactionsBankMappings(int start, int end)
+    {
+        return getService().getServiceTransactionsBankMappings(start, end);
+    }
 
-	public static ServiceTransactionsBankMapping refresh(
-			ServiceTransactionsBankMapping serviceTransactionsBankMapping)
-		throws com.alepo.se.administrator.custom.exception.
-			AlepoRollBackException,
-			   SystemException {
 
-		return getService().refresh(serviceTransactionsBankMapping);
-	}
+    /**
+     * Returns the number of service transactions bank mappings.
+     *
+     * @return the number of service transactions bank mappings
+     */
+    public static int getServiceTransactionsBankMappingsCount()
+    {
+        return getService().getServiceTransactionsBankMappingsCount();
+    }
 
-	/**
-	 * Updates the service transactions bank mapping in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect ServiceTransactionsBankMappingLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param serviceTransactionsBankMapping the service transactions bank mapping
-	 * @return the service transactions bank mapping that was updated
-	 */
-	public static ServiceTransactionsBankMapping
-		updateServiceTransactionsBankMapping(
-			ServiceTransactionsBankMapping serviceTransactionsBankMapping) {
 
-		return getService().updateServiceTransactionsBankMapping(
-			serviceTransactionsBankMapping);
-	}
+    public static boolean isBankAssociateWithOneService(long bankInstanceIndex) throws PortalException, SystemException
+    {
+        return getService().isBankAssociateWithOneService(bankInstanceIndex);
+    }
 
-	public static ServiceTransactionsBankMappingLocalService getService() {
-		return _service;
-	}
 
-	private static volatile ServiceTransactionsBankMappingLocalService _service;
+    public static ServiceTransactionsBankMapping refresh(ServiceTransactionsBankMapping serviceTransactionsBankMapping)
+            throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, SystemException
+    {
+        return getService().refresh(serviceTransactionsBankMapping);
+    }
 
+
+    /**
+     * Updates the service transactions bank mapping in the database or adds it if it does
+     * not yet exist. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect ServiceTransactionsBankMappingLocalServiceImpl
+     * for overloaded versions of the method. If provided, use these entry points to the
+     * API, as the implementation logic may require the additional parameters defined
+     * there.
+     * </p>
+     *
+     * @param serviceTransactionsBankMapping the service transactions bank mapping
+     * @return the service transactions bank mapping that was updated
+     */
+    public static ServiceTransactionsBankMapping updateServiceTransactionsBankMapping(ServiceTransactionsBankMapping serviceTransactionsBankMapping)
+    {
+        return getService().updateServiceTransactionsBankMapping(serviceTransactionsBankMapping);
+    }
+
+
+    public static ServiceTransactionsBankMappingLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile ServiceTransactionsBankMappingLocalService _service;
 }

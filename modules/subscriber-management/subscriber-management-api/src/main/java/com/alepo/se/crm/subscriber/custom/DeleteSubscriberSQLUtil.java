@@ -5,6 +5,7 @@ package com.alepo.se.crm.subscriber.custom;
 
 import org.osgi.annotation.versioning.ProviderType;
 
+
 /**
  * This is the interface for DeleteSubscriberSQLUtil Class.
  */

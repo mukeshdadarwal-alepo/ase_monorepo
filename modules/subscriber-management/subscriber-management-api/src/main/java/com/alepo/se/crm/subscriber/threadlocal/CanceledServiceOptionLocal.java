@@ -16,6 +16,7 @@ public class CanceledServiceOptionLocal
     Map<Long, List<Long>> serviceOptionIndices = new HashMap<>();
     private String _operationName = "";
 
+
     public Map<Long, List<Long>> getServiceOptionsIndices()
     {
         _logger.debug("CanceledServiceOptionLocal getServiceOptionIndices: " + this.serviceOptionIndices);

@@ -281,7 +281,8 @@ public final class ServiceRequestUtil
             {
                 if (GetterUtil.getLong(serviceTransactionIndex, 0) == 0)
                 {
-                    List<Object> transactions = ServicesTransactionsLocalServiceUtil.dynamicQuery(ServicesTransactionsLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.eq("userIndex", subscriber.getSubscriberIndex()))
+                    List<Object> transactions = ServicesTransactionsLocalServiceUtil.dynamicQuery(ServicesTransactionsLocalServiceUtil.dynamicQuery()
+                            .add(RestrictionsFactoryUtil.eq("userIndex", subscriber.getSubscriberIndex()))
                             .add(RestrictionsFactoryUtil.eq("serviceIndex", (int) service.getServiceIndex()))
                             .add(RestrictionsFactoryUtil.eq("serviceOptionIndex", (int) serviceOption.getServiceOptionIndex()))
                             .add(RestrictionsFactoryUtil.eq("state", ServiceState.ACTIVE.getIntValue())).add(RestrictionsFactoryUtil

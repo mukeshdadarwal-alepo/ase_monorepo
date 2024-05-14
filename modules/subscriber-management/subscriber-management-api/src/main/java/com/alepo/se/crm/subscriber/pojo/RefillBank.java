@@ -187,7 +187,7 @@ public class RefillBank
                 + ", validity=" + validity + ", subscriptionIndex=" + subscriptionIndex + ", crmSystemId=" + crmSystemId
                 + ", servicesTransactionIndex=" + servicesTransactionIndex + ", bankName=" + bankName + ", contexDate=" + contexDate
                 + ", maxValidity=" + maxValidity + ", serviceIdentifierName=" + serviceIdentifierName + ", serviceIdentifierValue="
-                + serviceIdentifierValue + ", features=" + features +  "]";
+                + serviceIdentifierValue + ", features=" + features + "]";
     }
 
 

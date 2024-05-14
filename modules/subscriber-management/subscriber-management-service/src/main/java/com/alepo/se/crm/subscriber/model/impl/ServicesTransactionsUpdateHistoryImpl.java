@@ -31,4 +31,4 @@ public class ServicesTransactionsUpdateHistoryImpl extends ServicesTransactionsU
     public ServicesTransactionsUpdateHistoryImpl()
     {
     }
-}
+}

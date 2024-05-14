@@ -26,6 +26,7 @@ public class BillingInfo
     private String discountPolicyIndices;
     private Bills bills;
 
+
     public BillingInfo(Subscriber subscriber)
     {
         this.subscriberIndex = subscriber.getSubscriberIndex();

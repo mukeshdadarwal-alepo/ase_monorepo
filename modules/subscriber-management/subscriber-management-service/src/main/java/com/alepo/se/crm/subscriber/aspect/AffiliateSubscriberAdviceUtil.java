@@ -66,7 +66,7 @@ public class AffiliateSubscriberAdviceUtil
                 BillingPolicy billingPolicy = BillingPolicyLocalServiceUtil.getBillingPolicy(affiliateSubscriber.getBillingPolicyIndex());
                 subscriber.setBillingPolicyIndex(affiliateSubscriber.getBillingPolicyIndex());
                 subscriber.setMaxDebt(billingPolicy.getMaxPaymentDebt());
-           	 	subscriber.setPIndex(affiliateSubscriber.getPlanIndex());
+                subscriber.setPIndex(affiliateSubscriber.getPlanIndex());
                 subscriberDetail.setAddress1(affiliateSubscriberDetail.get_address1());
                 subscriberDetail.setMobile(affiliateSubscriberDetail.get_mobile());
                 subscriberDetail.setEmail(affiliateSubscriberDetail.get_email());
@@ -142,7 +142,7 @@ public class AffiliateSubscriberAdviceUtil
             if (isAssociateAffiliateWithPlan)
             {
                 BeanUtils.copyProperties(affiliateSubscriber, actualSubscriber);
-				SubscriberLocalServiceUtil.updateAffiliateAsSubscriber(actualSubscriber);                
+                SubscriberLocalServiceUtil.updateAffiliateAsSubscriber(actualSubscriber);
                 subscriberDetail.setAddress1(affiliateSubscriberDetail.get_address1());
                 subscriberDetail.setMobile(affiliateSubscriberDetail.get_mobile());
                 subscriberDetail.setEmail(affiliateSubscriberDetail.get_email());
@@ -193,9 +193,10 @@ public class AffiliateSubscriberAdviceUtil
      * @param affiliate the affiliate
      * @throws AlepoRollBackException the alepo roll back exception
      */
-    //@AfterReturning(
-    //        pointcut = "execution(* com.alepo.se.crm.reseller.service.impl.AffiliatesLocalServiceImpl.deleteAffiliates(com.alepo.se.crm.reseller.model.Affiliates))",
-    //        returning = "affiliate")
+    // @AfterReturning(
+    // pointcut = "execution(*
+    // com.alepo.se.crm.reseller.service.impl.AffiliatesLocalServiceImpl.deleteAffiliates(com.alepo.se.crm.reseller.model.Affiliates))",
+    // returning = "affiliate")
     public static void deleteAffiliateSubscriber(Affiliates affiliate) throws AlepoRollBackException
     {
         LOGGER.info("Deleting Affiliate Subscriber of Subscriber Index" + affiliate.getUserIndex());
