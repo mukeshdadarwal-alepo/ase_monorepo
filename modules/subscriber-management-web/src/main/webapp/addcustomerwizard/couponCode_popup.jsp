@@ -56,7 +56,7 @@ function checkPromoCodeEligibility(planName,city,state,contract){
             }
             if(data.statusCode == 0 && data.additional && data.additional.res) {
                 var response = JSON.parse(data.additional.res);
-                $('#alepo-promotionalcouponcode-fm').before('<span class="response portlet-msg-success"> '+data.statusText+'</span>');
+                showSuccessAlert('alepo-promotionalcouponcode-fm',data.statusText);
                 parent.document.getElementById("promotionalCode").value = promoCode;
                 if(typeof response.offerName == "undefined") {
                     $('#offerDet').after('<tr id="offerDesc" style="color: green;"><td></td><td>Coupon code applied.</td></tr>');
@@ -70,9 +70,8 @@ function checkPromoCodeEligibility(planName,city,state,contract){
                 $("#remove").show();
                 $("#cancel-button").click();
             } else {
-                $('#alepo-promotionalcouponcode-fm').before('<span class="response portlet-msg-error"> '+data.statusText+'</span>');
+                showErrorAlert('#alepo-promotionalcouponcode-fm',data.statusText);
             }
-            $('.response').fadeOut(10000);
         });
     }
 
@@ -173,40 +172,30 @@ tr:nth-child(even) {
 	
 <form id="alepo-promotionalcouponcode-fm">
         		<div class="col-sm-12 pb-2">
-        			<div class="row px-4">
+        			<div class="row px-0 ml-3">
         			    <label for="couponCode"><alepo-core:message key="couponCode" dependson="couponCode" /></label>
         			</div>
-        			<div class="row px-4 pb-2">
+        			<div class="row px-0 ml-3 pb-2">
         				<alepo-core:input name="promoCode" maxlength="253" id="promoCode" class="width80"/>
                         <a href="javascript: void(0);" id="apply" style="color:#0080C0" onClick="checkEligibility()" class="p-2">Apply</a>
         			</div>
-       	        <div>
-    <div class="card">
-            <div class="alepo-list-header card-header list-header-padding bg-white border-bottom card-border-color">
-             <div class="row">
-              <div class="col-4 generic-text-color list-header-align">
-               Available Coupons
-              </div>
-             </div>
-            </div>
-            <div class="alepo-card-body card-body card-border-color">
-				<div style="display: ruby-base-container;" class="col-sm-12 pb-2 ">Show<select class="form-control" name="recordcontrol" id="recordcontrol" onchange="GetSelectedTextValue(this)">
-       								<option value="10">10</option>
-       								<option value="50">50</option>
-       								<option value="100">100</option>
-       								<option value="500">500</option>
-       								<option value="1000">1000</option>
-       								<option value="5000">5000</option>
-       			</select>
-       			 Entries
+    <div>
+              <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="COUPONCODES_LIST"/></h4>
+               
+				<div class="dataTables_length pt-2 px-3" id="recordcontrol_length">
+				<label>Show <select name="recordcontrol" class="form-control" id="recordcontrol" onchange="GetSelectedTextValue(this)">
+					<option value="10">10</option>
+					<option value="50">50</option>
+					<option value="100">100</option>
+					<option value="1000">1000</option>
+					<option value="5000">5000</option>
+				</select> entries</label>
 				</div>
 				<table id="gable"style="border: 2px solid #ddd;" class="w-100">
 					</tr>
 				</table>
-            </div>
             <alepo-core:div class="actions alepo-card-footer p-3 mx-2 d-flex flex-row-reverse row border-top pt-2">
                         <alepo-core:button id="cancel-button" languageKey="CANCEL" onclick="Liferay.Popup.close(this);"/>
             </alepo-core:div>
-    </div>
-
+	</div>
 </form>
