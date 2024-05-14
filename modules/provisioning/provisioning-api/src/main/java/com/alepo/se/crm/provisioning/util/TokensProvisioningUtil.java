@@ -27,7 +27,6 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 
-
 /**
  * The class TokensProvisioningUtil contains utility methods to manage the provisioning
  * tokens.

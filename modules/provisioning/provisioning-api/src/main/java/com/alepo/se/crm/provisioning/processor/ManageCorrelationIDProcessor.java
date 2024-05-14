@@ -22,7 +22,6 @@ import java.sql.SQLException;
 import org.osgi.service.component.annotations.Component;
 
 
-
 /**
  * The class ProvisioningExecuteProcessor executes the provisioning processor and
  * populates response for every action.

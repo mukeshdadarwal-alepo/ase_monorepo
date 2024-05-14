@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.provisioning.service.persistence.impl;
 
 import com.alepo.se.crm.provisioning.model.CorrelationIdsTable;
@@ -27,6 +24,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 import org.osgi.service.component.annotations.Component;
 
+
 /**
  * The arguments resolver class for retrieving value from CorrelationIds.
  *
@@ -34,87 +32,76 @@ import org.osgi.service.component.annotations.Component;
  * @generated
  */
 @Component(service = ArgumentsResolver.class)
-public class CorrelationIdsModelArgumentsResolver implements ArgumentsResolver {
+public class CorrelationIdsModelArgumentsResolver implements ArgumentsResolver
+{
 
-	@Override
-	public Object[] getArguments(
-		FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-		boolean original) {
+    @Override
+    public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+    {
+        String[] columnNames = finderPath.getColumnNames();
+        if ((columnNames == null) || (columnNames.length == 0))
+        {
+            if (baseModel.isNew())
+            {
+                return new Object[0];
+            }
+            return null;
+        }
+        CorrelationIdsModelImpl correlationIdsModelImpl = (CorrelationIdsModelImpl) baseModel;
+        long columnBitmask = correlationIdsModelImpl.getColumnBitmask();
+        if (!checkColumn || (columnBitmask == 0))
+        {
+            return _getValue(correlationIdsModelImpl, columnNames, original);
+        }
+        Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+        if (finderPathColumnBitmask == null)
+        {
+            finderPathColumnBitmask = 0L;
+            for (String columnName : columnNames)
+            {
+                finderPathColumnBitmask |= correlationIdsModelImpl.getColumnBitmask(columnName);
+            }
+            _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+        }
+        if ((columnBitmask & finderPathColumnBitmask) != 0)
+        {
+            return _getValue(correlationIdsModelImpl, columnNames, original);
+        }
+        return null;
+    }
 
-		String[] columnNames = finderPath.getColumnNames();
 
-		if ((columnNames == null) || (columnNames.length == 0)) {
-			if (baseModel.isNew()) {
-				return new Object[0];
-			}
+    @Override
+    public String getClassName()
+    {
+        return CorrelationIdsImpl.class.getName();
+    }
 
-			return null;
-		}
 
-		CorrelationIdsModelImpl correlationIdsModelImpl =
-			(CorrelationIdsModelImpl)baseModel;
+    @Override
+    public String getTableName()
+    {
+        return CorrelationIdsTable.INSTANCE.getTableName();
+    }
 
-		long columnBitmask = correlationIdsModelImpl.getColumnBitmask();
 
-		if (!checkColumn || (columnBitmask == 0)) {
-			return _getValue(correlationIdsModelImpl, columnNames, original);
-		}
+    private static Object[] _getValue(CorrelationIdsModelImpl correlationIdsModelImpl, String[] columnNames, boolean original)
+    {
+        Object[] arguments = new Object[columnNames.length];
+        for (int i = 0; i < arguments.length; i++)
+        {
+            String columnName = columnNames[i];
+            if (original)
+            {
+                arguments[i] = correlationIdsModelImpl.getColumnOriginalValue(columnName);
+            }
+            else
+            {
+                arguments[i] = correlationIdsModelImpl.getColumnValue(columnName);
+            }
+        }
+        return arguments;
+    }
 
-		Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-			finderPath);
-
-		if (finderPathColumnBitmask == null) {
-			finderPathColumnBitmask = 0L;
-
-			for (String columnName : columnNames) {
-				finderPathColumnBitmask |=
-					correlationIdsModelImpl.getColumnBitmask(columnName);
-			}
-
-			_finderPathColumnBitmasksCache.put(
-				finderPath, finderPathColumnBitmask);
-		}
-
-		if ((columnBitmask & finderPathColumnBitmask) != 0) {
-			return _getValue(correlationIdsModelImpl, columnNames, original);
-		}
-
-		return null;
-	}
-
-	@Override
-	public String getClassName() {
-		return CorrelationIdsImpl.class.getName();
-	}
-
-	@Override
-	public String getTableName() {
-		return CorrelationIdsTable.INSTANCE.getTableName();
-	}
-
-	private static Object[] _getValue(
-		CorrelationIdsModelImpl correlationIdsModelImpl, String[] columnNames,
-		boolean original) {
-
-		Object[] arguments = new Object[columnNames.length];
-
-		for (int i = 0; i < arguments.length; i++) {
-			String columnName = columnNames[i];
-
-			if (original) {
-				arguments[i] = correlationIdsModelImpl.getColumnOriginalValue(
-					columnName);
-			}
-			else {
-				arguments[i] = correlationIdsModelImpl.getColumnValue(
-					columnName);
-			}
-		}
-
-		return arguments;
-	}
-
-	private static final Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-		new ConcurrentHashMap<>();
-
+    private static final Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
 }
