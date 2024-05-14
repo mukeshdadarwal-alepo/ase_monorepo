@@ -9,6 +9,7 @@
 	Map<String, String> userCategory = ConfUtil.getInstance().getConfiguration("admin", "", "UserCategory");
 	Map<String, String> paramPreferredLanguage = ConfUtil.getInstance().getConfiguration("admin", "", "PreferredLanguage");
 	Map<String, String> userSubCategory = ConfUtil.getInstance().getConfiguration("admin","","UserSubCategory");
+	Map<String, String> userGenderMap = ConfUtil.getInstance().getConfiguration("admin","","UserGender");
 	String availableGlobalTags = ConfUtil.getInstance().getMapValuesAsCommaSeparatedString("admin", "", "SubscriberTags");
 	
 	String salutationName = ConfUtil.getInstance().getKeyValue("salutation", "salutationKeys", "Message.properties");
@@ -23,6 +24,7 @@
 	
 	request.setAttribute("userCategory", userCategory);
 	request.setAttribute("preferredLanguage", paramPreferredLanguage);
+	request.setAttribute("userGenderMap", userGenderMap);
 	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
 	String loggedInAffiliateId = "";
 	if(loggedInAffiliateIndex >0){
@@ -155,12 +157,12 @@
 				</alepo-core:select>
 		</alepo-core:div>
 		</alepo-core:div>
-		<alepo-core:div dependson="userSubCategory" class="col-md-6 pb-2">
+		<alepo-core:div dependson="userSubCategory" class="col-md-6 pb-2 pl-4">
 			<alepo-core:div class="row">
 				<label><alepo-core:message key="SUB_TYPE"/></label>
 			</alepo-core:div>
 			<alepo-core:div class="row">
-				<alepo-core:select class="alepo-customtag-element" name="userSubCategory" id="userSubCategory">
+				<alepo-core:select class="alepo-customtag-element w-100" name="userSubCategory" id="userSubCategory">
 					<option value=""><liferay-ui:message key="--None--"/></option>
 				</alepo-core:select>
 			</alepo-core:div>
@@ -269,6 +271,27 @@
 		<fieldset><legend><h4><alepo-core:message key="PERSONAL_INFORMATION"/></h4></legend>
 						<div class="taglib-search-iterator row px-4">
 							<alepo-core:div class="col-md-6 pb-2">
+    							<alepo-core:div class="row">
+        							<label>
+            							<alepo-core:message key="GENDER"/>
+        							</label>
+    							</alepo-core:div>
+    							<alepo-core:div class="row">
+        							<alepo-core:select name="Gender" id="Gender" class="form-control">
+            							<option value="0"><alepo-core:message key="--None--"/></option>
+            							<% if(userGenderMap != null) {
+                							Iterator<String> iterator = userGenderMap.keySet().iterator();
+                							while(iterator.hasNext()) {
+                    						String key = iterator.next();
+            							%>
+            								<option value="<%=key%>"><%= userGenderMap.get(key)%></option>
+            							<%    }
+            							}
+            							%>
+        							</alepo-core:select>
+    							</alepo-core:div>
+							</alepo-core:div>
+							<alepo-core:div class="col-md-6 pb-2">
 								<alepo-core:div class="row">
 									<label>
 										<alepo-core:message key="DATE_OF_BIRTH" /></label>
@@ -307,13 +330,13 @@
 											<portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
 											<portlet:param name="CMD" value="referreduser_popup" />
 									</portlet:renderURL>
-									<alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="mt-4 mx-2" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="700" popupheight="600" popupId="" />
+									<alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="mt-4 mx-2" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
 								</alepo-core:div>							
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2"	dependson="tags">
 								<alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
 								<alepo-core:div class="row" dependson="tags">	
-									<div>
+									<div class="scrollContainer">
 										<div class="tagContainer">
 											<div id="myTags" class="simple-tags autocomplete" ></div>
 										</div>

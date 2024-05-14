@@ -35,7 +35,7 @@
 // 		    }else if($(this).parent().attr('class').indexOf('refillByDynamicBalanceURL')>-1){
 // 		    	modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />','${refillByDynamicBalanceURL}', 600, 600);
 		    }else if($(this).parent().attr('class').indexOf('expiredBanks')>-1){
-		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','<%=showxpiredBanks%>', 900, 500);
+		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','<%=showExpiredBanks%>', 900, 450);
 	 		}else if($(this).parent().attr('class').indexOf('createStatementLink')>-1){
 	 			createStatementLink();
 	 		}else if($(this).parent().attr('class').indexOf('createValidityStatementLink')>-1){
@@ -45,7 +45,7 @@
 	 		}else if($(this).parent().attr('class').indexOf('manageSharing')>-1){
 		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','<%=manageSharingURL%>', 900, 600);
 	 		}else if($(this).parent().attr('class').indexOf('recurringGiftDetails')>-1){
-		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','<%=recurringGift%>', 900, 500);
+		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','<%=recurringGift%>', 900, 450);
 	 		}
 		 });
 		$(".bank-block").hide();
@@ -234,7 +234,7 @@
     					<c:forEach items="${sInfo.blocks}" var="block"> 
 							<option value="${block.indentifier}-${block.iType}">
 								<c:if test="${not empty block.indentifier }" > 
-									${block.indentifier} - {block.iType}
+									${block.indentifier} - ${block.iType}
 								</c:if> 
 							</option>
 						</c:forEach>

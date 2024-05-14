@@ -171,15 +171,15 @@ function activateSubmitButton(){
          <alepo-core:div class="col-md-12 pb-4 pt-2 px-0">
             <div class="row">
             <%if (request.getAttribute("mbrParentIndex") == null){%>
-            <div class="col-4">
+            <div class="col-4 d-flex">
                <input type="radio" class="mr-2" id="is_ind" name="<portlet:namespace/>isMBR" value="false"  
                   onclick="hideMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()==0)){%>checked="checked"<%}%>/><liferay-ui:message key="INDIVIDUAL_ACCOUNT"/>
             </div>
-            <div class="col-4">
+            <div class="col-4 d-flex">
                <input type="radio" class="mr-2" id="is_mbr" name="<portlet:namespace/>isMBR" value="true" 
                   onclick="hideOnlyMbrUserContainer();" <%if(userDetails.isIsMbr()){%>checked="checked"<%} %> <%if(childToParentFlag){%>disabled="disabled"<%} %>/><liferay-ui:message key="ROOT_ACCOUNT"/>
             </div>
-            <div class="col-4">
+            <div class="col-4 d-flex">
                <input type="radio" class="mr-2" id="is_not_mbr" <%if(userDetails.isIsMbr()){%>disabled="disabled"<%}%>
                   name="<portlet:namespace/>isMBR" value="false"																		
                   onclick="showMbrUserContainer();" <% if(!userDetails.isIsMbr() && (userDetails.getMbrUserIndex()!=0)){%>checked="checked"<%}%>/><liferay-ui:message key="CHILD_ACCOUNT" />

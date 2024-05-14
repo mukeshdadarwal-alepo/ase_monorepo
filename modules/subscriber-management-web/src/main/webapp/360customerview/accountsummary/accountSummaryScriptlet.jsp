@@ -454,11 +454,11 @@
 	viewPayments.setWindowState(LiferayWindowState.POP_UP);
 
 	// Show Expired Banks URL
-	PortletURL showxpiredBanks = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	showxpiredBanks.setParameter("mvcPath", "/360customerview/accountsummary/accountsummary_includes/expiredBanksList.jsp");
-	showxpiredBanks.setParameter("recId", String.valueOf(subscriberIndex));
-	showxpiredBanks.setParameter("CMD", "ShowExpiredBanks");
-	showxpiredBanks.setWindowState(LiferayWindowState.POP_UP);
+	PortletURL showExpiredBanks = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	showExpiredBanks.setParameter("mvcPath", "/360customerview/accountsummary/accountsummary_includes/expiredBanksList.jsp");
+	showExpiredBanks.setParameter("recId", String.valueOf(subscriberIndex));
+	showExpiredBanks.setParameter("CMD", "ShowExpiredBanks");
+	showExpiredBanks.setWindowState(LiferayWindowState.POP_UP);
 
 	// Recurring Gift URL
 	PortletURL recurringGift = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);

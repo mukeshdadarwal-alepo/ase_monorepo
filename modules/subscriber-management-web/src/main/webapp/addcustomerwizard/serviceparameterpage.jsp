@@ -333,7 +333,7 @@
 												id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 												class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
 								</td>
-								<% if(displayType!=3) { %>
+								<% if(StringUtils.isEmpty(stiValue)) { %>
 								<td>
 									<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
                                     onClick="showChannels('<%=packageName%>','<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>','<%=result%>');"

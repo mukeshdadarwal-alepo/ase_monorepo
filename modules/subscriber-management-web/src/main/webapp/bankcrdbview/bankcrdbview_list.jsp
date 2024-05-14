@@ -117,7 +117,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
     hidddenColumnsIndex="6,7,8"
     beforecallbackfunction="pushfunction"
     sortedColumnIndex="3"
-	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSerach="table.USERBANKLOG.CREATEDATE">
+	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSearch="table.USERBANKLOG.CREATEDATE">
 	
 	<searchColumnCriterias columnName="table.USERBANKLOG.TRANSACTIONVALUE">
             eq=Is,ge=Greater Than Equals,le=Less Than Equals

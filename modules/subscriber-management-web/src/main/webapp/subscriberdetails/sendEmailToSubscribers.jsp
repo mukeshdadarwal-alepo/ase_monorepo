@@ -229,8 +229,16 @@
 		$("input[name=searchColumns]").val(output['SEARCH_COLUMNS']);
 		$("input[name=searchValues]").val(output['SEARCH_VALUES'] );
 		$("input[name=searchConditions]").val(output['SEARCH_CONDITIONS']);
-	}
+	}	
 </script>
+<style>
+ textarea.form-control{
+		height:35px ;
+		overflow-y:auto;
+	}
+</style>
+
+
 <alepo-core:div class="card">
 	<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="CUSTOMER_DETAILS_EMAIL_COMPOSER"/></h4>
 	<form id="send-email-fm<%=formAppend%>" name="fm" enctype="multipart/form-data"
@@ -258,11 +266,11 @@
 			<%
 			    } else {
 			%>
-			<alepo-core:div class="col-md-12 pb-2">
-				<alepo-core:div class="row px-4">
+			<alepo-core:div class="col-md-12 pb-2 pl-4 pt-2">
+				<alepo-core:div class="row px-4 mr-1">
 					<label><liferay-ui:message key="CUSTOMER_DETAILS_EMAIL_TO_USER" /> <font color="red">*</font></label>
 					<br/>
-					<textarea style="width: 100%; height: 20px;" readOnly="readOnly" rows="2" cols="100"><%=selectUserIds%></textarea>
+					<textarea class="w-100" readOnly="readOnly" rows="1" cols="100"><%=selectUserIds%></textarea>
 					<input type="hidden" value="individualemail" name="type"/>
 				</alepo-core:div>
 			</alepo-core:div>
@@ -271,13 +279,12 @@
 			%>
 			<alepo-core:div class="col-md-12 pb-2">
 				<alepo-core:div class="row px-4">		
-					<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="col-md-6 pb-0 mt-2">
 						<label><liferay-ui:message key="FROM_ONE" /><font color="red">*</font></label>
-						<br/>
 					</alepo-core:div>
 				</alepo-core:div>				
-				<alepo-core:div class="row px-4">		
-				<alepo-core:div class="col-md-6 pb-2">		
+				<alepo-core:div class="row pl-4 pr-3 pb-2">
+				<alepo-core:div class="col-md-6 pb-2 pr-4">
 						 <select	name="from" id="fromSelect" style="max-width: 100%;" onchange="enableDisableOtherField(this.value);">
 						<%	Map<String, String> confMap1 = ConfUtil.getInstance().getKeyValues("EmailGroup", "rbs.conf");
 									Iterator<Map.Entry<String, String>> itr = confMap1.entrySet().iterator();
@@ -290,7 +297,7 @@
 						<option value="Other" selected="selected"><liferay-ui:message key="Default" /></option>
 				</select>
 			</alepo-core:div>
-				<alepo-core:div class="col-md-6 pb-2">
+				<alepo-core:div class="col-md-6 pb-2 pr-4">
 					<input type="text" name="other" id="toOneId" class="required" value="<%=emailId%>" />
 				</alepo-core:div>
 			</alepo-core:div>
@@ -324,7 +331,7 @@
 			    }
 			%>
 			<alepo-core:div class="col-md-12 pb-2">
-				<alepo-core:div class="row px-4"><label><liferay-ui:message
+				<alepo-core:div class="row px-4 pb-2"><label><liferay-ui:message
 							key="SUBJECT" /> <font color="red">*</font></label> <br /> <input
 					type="text" id="subject" 
 					name="subject" class="required" size="65" />

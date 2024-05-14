@@ -4,15 +4,10 @@
 package com.alepo.se.crm.subscriber.web;
 
 import com.alepo.se.administrator.conf.ConfUtil;
-import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.administrator.utils.ActionResponseClass;
-import com.alepo.se.crm.pc.constants.FeesTypeGLCodeConstant;
-import com.alepo.se.crm.pc.model.ServiceOptionContractFees;
+import com.alepo.se.crm.pc.constants.FeeCategoryConstants;
 import com.alepo.se.crm.pc.model.ServiceOptions;
-import com.alepo.se.crm.pc.model.ServiceOptionsFees;
 import com.alepo.se.crm.pc.model.ServiceParameters;
-import com.alepo.se.crm.pc.service.ServiceOptionContractFeesLocalServiceUtil;
-import com.alepo.se.crm.pc.service.ServiceOptionsFeesLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.subscriber.enums.ServiceState;
@@ -28,7 +23,6 @@ import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
-import com.liferay.portal.struts.model.ActionForward;
 
 import java.io.IOException;
 import java.text.DecimalFormat;
@@ -38,14 +32,13 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
+import javax.portlet.ActionRequest;
 import javax.portlet.PortletException;
+import javax.portlet.PortletURL;
 import javax.portlet.RenderRequest;
 import javax.portlet.RenderResponse;
-import javax.portlet.ActionRequest;
-import javax.portlet.PortletURL;
 
 import org.apache.commons.lang.StringUtils;
-
 
 
 /**
@@ -74,11 +67,11 @@ public class SubscriberRenderAction extends SubscriberAction
         super.renderSpecific(renderRequest, renderResponse);
     }
 
+
     public ActionResponseClass processSpecific(ActionRequest actionRequest, PortletURL url, Class<?> entity) throws Exception
     {
-        return super.processSpecific(actionRequest, url ,entity);
+        return super.processSpecific(actionRequest, url, entity);
     }
-
 
 
     private void renderServiceParameterPage(RenderRequest renderRequest, RenderResponse renderResponse)
@@ -254,39 +247,10 @@ public class SubscriberRenderAction extends SubscriberAction
         serviceOptionConf.setValidity("");
         serviceOptionConf.setEnableWebCancel("");
         // Setting fees
-        serviceOptionConf.setServiceOptionDeposit(getServiceOptionFeeByType(serviceOptionIndex, contractIndex, FeesTypeGLCodeConstant.DEPOSIT_FEE));
-        serviceOptionConf.setSetupFees(getServiceOptionFeeByType(serviceOptionIndex, contractIndex, FeesTypeGLCodeConstant.SERVICE_SETUP_FEE));
-        serviceOptionConf.setPeriodFees(getServiceOptionFeeByType(serviceOptionIndex, contractIndex, FeesTypeGLCodeConstant.SERVICE_PERIOD_FEE));
+        serviceOptionConf.setServiceOptionDeposit(tempMap.getOrDefault(FeeCategoryConstants.getNameForFeeCategory(3), ""));
+        serviceOptionConf.setSetupFees(tempMap.getOrDefault(FeeCategoryConstants.getNameForFeeCategory(2), ""));
+        serviceOptionConf.setPeriodFees(tempMap.getOrDefault(FeeCategoryConstants.getNameForFeeCategory(1), ""));
         return serviceOptionConf;
-    }
-
-
-    private float getServiceOptionFeeByType(long serviceOptionIndex, long contractIndex, int feeType)
-    {
-        float optionDeposit = 0;
-        try
-        {
-            ServiceOptionContractFees contractSpecificFee = null;
-            ServiceOptionsFees depositFee = ServiceOptionsFeesLocalServiceUtil.findByServiceOptionAndFeeTypeGLCode(new Long(serviceOptionIndex),
-                    feeType);
-            if (contractIndex != 0)
-            {
-                contractSpecificFee = ServiceOptionContractFeesLocalServiceUtil.findByContractSpecificFee(serviceOptionIndex, feeType, contractIndex);
-            }
-            if (contractSpecificFee != null)
-            {
-                optionDeposit = (float) contractSpecificFee.getFeeAmount();
-            }
-            else if (depositFee != null)
-            {
-                optionDeposit = (float) depositFee.getFeeAmount();
-            }
-        }
-        catch (SystemException e)
-        {
-            optionDeposit = 0;
-        }
-        return optionDeposit;
     }
 
 

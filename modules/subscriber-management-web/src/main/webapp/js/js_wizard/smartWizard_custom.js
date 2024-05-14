@@ -170,7 +170,7 @@ function onfailureExecute(data){
 			var serviceHtml='<style>.subscriptioninfo td {border: 1px solid #CCC;} ul li, ol ul li {list-style: disc;}</style>'+
 							'<br><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
 							'<caption><b>Plan : </b><p id="productName" style="display:inline;">'+productName+'</p></caption>'+
-                            '<tr style="background-color: #dddddd;"><td><label style="text-align: center;">Sr.No</label></td><td><label style="text-align: center;">Service</label></td><td><label style="text-align: center;">Service Option</label></td><td style="width:12%;"><label style="text-align: center;">Period<br>Fees ('+currency+')</label></td><td style="width:12%;"><label style="text-align: center;">Setup<br>Fees ('+currency+')'+
+                            '<tr style="background-color: #dddddd;"><td><label style="text-align: center;">Sr.No</label></td><td><label style="text-align: center;">Service</label></td><td><label style="text-align: center;">Service Option</label></td><td style="width:12%;"><label style="text-align: left; margin-left:35px;;">Period<br>Fees ('+currency+')</label></td><td style="width:12%;"><label style="text-align: center;">Setup<br>Fees ('+currency+')'+
                             '</label></td><td style="width:12%;"><label style="text-align: center;">Deposit<br>Fees ('+currency+')</label></td></tr>';
                             
             var counter = 1;                
@@ -180,12 +180,12 @@ function onfailureExecute(data){
 				var serviceName=$(this).attr('optionname').split('@')[0];
 				var optionName=$(this).attr('optionname').split('@')[1];
 				var serviceoptionindex=$(this).attr('counterval');
-				var periodfees = currencyFormater(document.getElementById("Actual_PeriodFee_"+serviceoptionindex).value,decimalPlaces);
-				var setupfees = currencyFormater(document.getElementById("Actual_SetupFee_"+serviceoptionindex).value,decimalPlaces);
-				var depositfees = currencyFormater(document.getElementById("Actual_DepositFee_"+serviceoptionindex).value,decimalPlaces);
-				totalPeriodFees+=parseFloat(periodfees);
-				totalSetupFees+=parseFloat(setupfees);
-				totalDepositFees+=parseFloat(depositfees);
+				var periodfeeName=document.getElementsByClassName("PeriodFee_"+serviceoptionindex);
+				var actual_periodfeeAmount=document.getElementsByClassName("Actual_PeriodFee_"+serviceoptionindex);
+				var setupfeeName=document.getElementsByClassName("SetupFee_"+serviceoptionindex);
+				var actual_setupfeeAmount=document.getElementsByClassName("Actual_SetupFee_"+serviceoptionindex);
+				var depositfeeName=document.getElementsByClassName("DepositFee_"+serviceoptionindex);
+				var actual_depositfeeAmount=document.getElementsByClassName("Actual_DepositFee_"+serviceoptionindex);
 					
 			    serviceHtml+='<tr><td style="text-align: center">'+counter+'</td><td><label style="text-align: left;">Name : </label><p id="serviceName_SOIndex_'+serviceoptionindex+'" style="display:inline;">'+serviceName+'<p><label style="text-align: left;">Parameters :</label></p>';
 			                 
@@ -195,9 +195,55 @@ function onfailureExecute(data){
 				serviceHtml+='<p id="parameterName_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'" style=display:inline;">'+$(this).val()+'</p> :<p id="parameterValue_SOIndex_'+serviceoptionindex+'_'+$(this).val()+'" style="display:inline;">'+$('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']').val()+'</p><br>';
 				}
 			});
-			    serviceHtml+='</td><td style="text-align: center" id="optionName_'+serviceoptionindex+'">'+optionName+'</td>'+
-                             '<td style="text-align: center" id="periodFee_'+serviceoptionindex+'">'+periodfees+'</td><td style="text-align: center" id="setupFee_'+serviceoptionindex+'">'+setupfees+'</td>'+
-                             '<td style="text-align: center" id="depositFee_'+serviceoptionindex+'">'+depositfees+'</td></tr>';
+			 serviceHtml+='</td><td style="text-align: center" id="optionName_'+serviceoptionindex+'">'+optionName+'</td><td style="text-align: center" id="periodFee_' + serviceoptionindex + '">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
+	           
+				var maxLength = Math.max(periodfeeName.length, actual_periodfeeAmount.length);
+					for (var i = 0; i < maxLength; i++) {
+							
+					    if (i < periodfeeName.length) {
+
+							serviceHtml += '<tr><td style="text-align: left">'+periodfeeName[i].value+'</td>';
+						} 
+							
+						if (i < actual_periodfeeAmount.length) {
+
+						  serviceHtml += '<td style ="vertical-align: top">'+ currencyFormater(actual_periodfeeAmount[i].value, decimalPlaces) +'</td></tr>';
+						  totalPeriodFees+=parseFloat(currencyFormater(actual_periodfeeAmount[i].value, decimalPlaces));
+						} 
+					}
+
+				serviceHtml+='</table></td><td style="text-align: center" id="setupFee_'+serviceoptionindex+'">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
+
+					 maxLength=Math.max(setupfeeName.length,  actual_setupfeeAmount.length);
+						for (var i = 0; i < maxLength; i++) {
+							
+							if (i < setupfeeName.length) {
+									serviceHtml += '<tr><td style="text-align: left">'+setupfeeName[i].value+'</td>';
+							 } 
+							if (i < actual_setupfeeAmount.length) {
+								    var actual_setupwaiveramount = document.getElementById(serviceName+"_SetupFeeWaiverAmount_"+setupfeeName[i].value)?.value ?? 0;						
+									var totalSetupAfterWaiverDeduction = actual_setupfeeAmount[i].value - actual_setupwaiveramount;
+									serviceHtml += '<td style ="vertical-align: top">'+ currencyFormater(totalSetupAfterWaiverDeduction, decimalPlaces) + '</td></tr>';	
+									totalSetupFees+=parseFloat(currencyFormater(totalSetupAfterWaiverDeduction, decimalPlaces));
+							 } 
+						}
+				serviceHtml+='</table></td><td style="text-align: center" id="depositFee_'+serviceoptionindex+'">'+'<style>.fee_border tr td {border:hidden;}</style>'+'<table class="fee_border">';
+
+					maxLength=Math.max(depositfeeName.length,  actual_depositfeeAmount.length);
+					    for (var i = 0; i < maxLength; i++) {
+							
+					        if (i < depositfeeName.length) {
+									serviceHtml += '<tr><td style="text-align: left">'+depositfeeName[i].value+ '</td>';
+							} 
+							
+							 if (i < actual_depositfeeAmount.length) {
+								    var actual_depositwaiveramount = document.getElementById(serviceName+"_DepositWaiverAmount_"+depositfeeName[i].value) ?.value ?? 0;
+									var totalDepositAfterWaiverDeduction = actual_depositfeeAmount[i].value - actual_depositwaiveramount;
+									serviceHtml += '<td style ="vertical-align: top">' + currencyFormater(totalDepositAfterWaiverDeduction, decimalPlaces)+'</td></tr>';
+									totalDepositFees+=parseFloat(currencyFormater(totalDepositAfterWaiverDeduction, decimalPlaces));
+								 } 
+							}
+						serviceHtml+='</table></td>';
                 counter++;         
 			    }
 			});

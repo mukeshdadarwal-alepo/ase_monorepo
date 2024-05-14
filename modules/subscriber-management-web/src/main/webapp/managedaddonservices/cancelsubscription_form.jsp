@@ -19,7 +19,7 @@
     String subscriptionType = ParamUtil.getString(request,"subscriptionType","");
     SubscriptionIdentifier subscriptionIdentifier=SubscriptionIdentifierLocalServiceUtil.getSubscriptionIdentifier(subscriptionIdentifierIndex);
     List<ServicesTransactions> serviceList=ServicesTransactionsLocalServiceUtil.getServiceTransactionsBySubscriptionIdentifierIndexAndState(subscriptionIdentifierIndex,0);
-    boolean omsFlag = subscriptionIdentifier.isExternalActivationRequired();
+    boolean omsFlag = subscriptionIdentifier.isExternalCancellationRequired();
     PortletURL cancelSubscriptionURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.ACTION_PHASE);
 	if(omsFlag)
 	{

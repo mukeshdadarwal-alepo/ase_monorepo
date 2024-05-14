@@ -67,7 +67,7 @@
 	<c:if test="${noOfOffers > 0}">
 		<input type="hidden" id="loggedInUserId" name="loggedInUserId" value="<%=sessionInstance.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER)%>"/>
 		<input type="hidden" id="identifier" name="" value=""/>
-		<div class="taglib-search-iterator row px-4">
+		<div class="taglib-search-iterator row pr-0 pl-4">
 							<alepo-core:div class="col-md-12 pb-2" dependson="subscriptionIdentifier">
 								<alepo-core:div class="row">
 										<label><alepo-core:message key="SELECT_SUBSCRIPTION" dependson="subscriptionIdentifier"/><font color="red">*</font></label>

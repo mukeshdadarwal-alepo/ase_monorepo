@@ -79,7 +79,7 @@ function getHierarchyListData(subscriberId, childUserId, firstName, lastName)
 					var classType = (hierarchy % 2) == 0 ? "odd" : "even"; 
 					
 					addTableData = addTableData.concat('<tr class="',classType,'">');
-					addTableData = addTableData.concat(addHierarchyRowData(hierarchyId.subscriberId, hierarchyId.userIndex, hierarchyId.firstName,hierarchyId.lastname));
+					addTableData = addTableData.concat(addHierarchyRowData(hierarchyId.subscriberId, hierarchyId.userIndex, hierarchyId.firstName,hierarchyId.lastName));
 					addTableData = addTableData.concat('</tr>');
 				}                                                     
 			}
@@ -104,7 +104,7 @@ function addHierarchyRowData(user_id, user_index, first_name, last_name)
     var userId = "".concat('<td>',user_id,'</td>');
     var firstName = "".concat('<td>',first_name,'</td>');
     var lastName = "".concat('<td>',last_name,'</td>');
-    var hierarchyLink = "".concat('<td><a href="javascript: void(0);"  style="color:#0080C0" class="editAccountType" onClick="modalPopup(',"'",'<liferay-ui:message key="VIEW_HIERARCHY" />',"', '",'<%=loadHierarchyUrl%>','&recId=',user_index,"');",'"><liferay-ui:message key="View" /></a></td>'); 
+    var hierarchyLink = "".concat('<td><a href="javascript: void(0);"  style="color:#0080C0" class="editAccountType" onClick="modalPopup(',"'",'<liferay-ui:message key="VIEW_HIERARCHY" />',"', '",'<%=loadHierarchyUrl%>','&recId=',user_index,"',400,300);",'"><liferay-ui:message key="View" /></a></td>'); 
     
 	return userId.concat(firstName, lastName, hierarchyLink);     
 }

@@ -94,76 +94,76 @@
 
 	<form id="addressdetails-fm" name="<portlet:namespace/>fm" action="<%= addressDetailsActionURL %>" method="POST" >
 		<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
-		<div class="taglib-search-iterator row px-4" style="padding-top: 25px">
+		<div class="taglib-search-iterator row px-4 pt-3">
 			<alepo-core:div class="col-md-6 pb-2">
-				<alepo-core:div class="row"><label for="address1" style="font-size:15px"><alepo-core:message key="BILLING_ADDRESS" /></label></alepo-core:div>		
-				<alepo-core:div class="row"></alepo-core:div>
-				<alepo-core:div class="row"><label for="address1"><alepo-core:message key="ADDRESS1" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row"><label for="address1"><alepo-core:message key="BILLING_ADDRESS" /></label></alepo-core:div>
+			    &nbsp;&nbsp;
+				<alepo-core:div class="row pt-2"><label for="address1"><alepo-core:message key="ADDRESS1" /></label></alepo-core:div>
+				<alepo-core:div class="row pb-2">
 					<alepo-core:input type="text" maxchars="255" id="address1" name="address1" value="${subscriberDetailOj.address1}"> </alepo-core:input>
 				</alepo-core:div>	
 				<alepo-core:div class="row"><label for="address2"><alepo-core:message key="ADDRESS2" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<alepo-core:input type="text" maxchars="255" id="address2" name="address2" value="${subscriberDetailOj.address2}"> </alepo-core:input>
 				</alepo-core:div>
 				<alepo-core:div class="row"><label for="city"><alepo-core:message key="CITY" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<alepo-core:input type="text" maxchars="180" id="city" name="city" value="${subscriberDetailOj.city}"> 
 					</alepo-core:input>			
 				</alepo-core:div>
 				<alepo-core:div class="row"><label for="zip"><alepo-core:message key="ZIP" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<alepo-core:input type="text" class="RegularExpression" expression="^[a-z A-Z 0-9]*$" maxchars="30" id="zip" name="zip" value="${subscriberDetailOj.zip}"> 
 					</alepo-core:input>	
 				</alepo-core:div>
 				<alepo-core:div class="row">
 					<label for="country"><alepo-core:message key="COUNTRY" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<select name="<portlet:namespace/>country" id="<portlet:namespace/>country">
 						<option value="">-- Select --</option>       
 					</select>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<label for="state"><alepo-core:message key="STATE" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+					<label for="state"><alepo-core:message key="ADDSTATE" /></label></alepo-core:div>
+				<alepo-core:div class="row pb-2">
 					<select id="<portlet:namespace/>state"  name="<portlet:namespace/>state"></select>
 				</alepo-core:div>
 			</alepo-core:div>
 			<alepo-core:div class="col-md-6 pb-2">	
 				<alepo-core:div class="row"><label for="address1" style="font-size:15px"><alepo-core:message key="SHIPPING_ADDRESS" /></label></alepo-core:div>					
 				<alepo-core:div class="row"></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<input type="checkbox" name="<portlet:namespace/>sameBillingAddress" value="false" id="sameBillingAddress" onchange="changeShippingAddress();"/>
 					<liferay-ui:message key="SAME_BILLING_ADDRESS" />
 				</alepo-core:div>
 				<alepo-core:div class="row"><label for="shippingaddress1"><alepo-core:message key="ADDRESS1" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<alepo-core:input type="text" maxchars="255" id="shippingaddress1" name="shippingaddress1" value="${subscriberDetailOj.shippingaddress1}"> </alepo-core:input>
 				</alepo-core:div>
 				<alepo-core:div class="row"><label for="shippingaddress2"><alepo-core:message key="ADDRESS2" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<alepo-core:input type="text" maxchars="255" id="shippingaddress2" name="shippingaddress2" value="${subscriberDetailOj.shippingaddress2}"> </alepo-core:input>
 				</alepo-core:div>
 				<alepo-core:div class="row"><label for="shippingcity"><alepo-core:message key="CITY" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<alepo-core:input type="text" maxchars="180" id="shippingcity" name="shippingcity" value="${subscriberDetailOj.shippingcity}"> 
 					</alepo-core:input>			
 				</alepo-core:div>
 				<alepo-core:div class="row"><label for="shippingzip"><alepo-core:message key="ZIP" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<alepo-core:input type="text" class="RegularExpression" expression="^[a-z A-Z 0-9]*$" maxchars="30" id="shippingzip" name="shippingzip" value="${subscriberDetailOj.shippingzip}"> 
 					</alepo-core:input>	
 				</alepo-core:div>
 				<alepo-core:div class="row">
 					<label for="shippingcountry"><alepo-core:message key="COUNTRY" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+				<alepo-core:div class="row pb-2">
 					<select name="<portlet:namespace/>shippingcountry" id="<portlet:namespace/>shippingcountry">
 						<option value="">-- Select --</option>       
 					</select>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<label for="shippingstate"><alepo-core:message key="STATE" /></label></alepo-core:div>
-				<alepo-core:div class="row">
+					<label for="shippingstate"><alepo-core:message key="ADDSTATE" /></label></alepo-core:div>
+				<alepo-core:div class="row pb-2">
 					<select id="<portlet:namespace/>shippingstate"  name="<portlet:namespace/>shippingstate"></select>
 				</alepo-core:div>
 			</alepo-core:div>

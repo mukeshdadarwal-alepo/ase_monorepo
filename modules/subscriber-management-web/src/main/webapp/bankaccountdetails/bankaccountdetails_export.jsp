@@ -2,13 +2,12 @@
 <%@ include file="../init.jsp"%>
 
 <%
-    String strutsPath = "/ase/bankaccountdetails_action";
             ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
-            downloadURL.setParameter("mvcPath", strutsPath);
             downloadURL.setParameter("CMD", "exportOperation");
             downloadURL.setParameter("ENTITY", SubscriberAccount.class.getName());
             downloadURL.setParameter("queryId", "SubscriberAccountExport");
 			
+//             String downloadRequest = themeDisplay.getURLPortal() + "/servlet/DownloadServlet?";
 			
 		    String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
 		    String[] accountTypeList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "AccountType").split(",");
@@ -47,7 +46,7 @@
 	var search;
 	
 	function downloadFile(fileName){
-		window.location='<%=downloadRequest%>'+fileName;
+		window.location='<%=downloadURL%>'+fileName;
 		return false;
 	}
 	
@@ -61,11 +60,11 @@
 		makeAjaxSubmit("exportCustomerAccount", true, true);
 		$("select[multiple]").each(function(){
 			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" multiselect");
+			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" w-100");
 		});
 		// Options displayed in comma-separated list	
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		
-		$('#exportCustomerAccount').removeClass('crudform');
 	});
 
 	function callSearch() {
@@ -81,13 +80,15 @@
  
 
 <div class="card">
-	<form id="exportCustomerAccount" action="<%=downloadURL%>" method="POST">
-		<div class="alepo-card-body">
-			<div class="row px-4 taglib-search-iterator">
+	<form id="exportCustomerAccount" action="<%=downloadURL%>" method="POST" >
+		<alepo-core:div class="alepo-card-body">
+			<alepo-core:div  class="row px-4 taglib-search-iterator">
 				<alepo-core:div class="col-md-6 pb-2">
 					<alepo-core:div dependson="sColumns" class="row">
 						<label><liferay-ui:message key="RESULTSET_COLUMNS" /><font color="red">*</font></label>  
-						<alepo-core:select name="sColumns"  id="sColumns" multiple="multiple"  class="required" >
+					</alepo-core:div>	
+					<alepo-core:div class="row">
+						<alepo-core:select name="sColumns"  id="sColumns" multiple="multiple"  class="required form-control" >
 							<option value="table.blogs.CF1" >Account Holder Name</option>
 							<option value="table.blogs.CF6" >Account Type</option>
 							<option value="table.blogs.CF3" >Bank Name</option>
@@ -98,121 +99,151 @@
 							<option value="table.u.userIndex" >User Index</option>
 						</alepo-core:select>
 					</alepo-core:div>
+				</alepo-core:div>
+				<alepo-core:div class="col-md-6 pb-2">	
 					<alepo-core:div  dependson="password" class="row">
 						<label><liferay-ui:message key="FILE_PASSWORD" /><font color="red">*</font></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">	
 						<input type="password" name="password" value="" class="required"/>
 					</alepo-core:div>
-				</alepo-core:div>
-			</div>	
-			<hr>
+				</alepo-core:div>	
+				
+			
 			<input type="hidden" name="searchColumns" value="" /> 
 			<input type="hidden" name="searchValues" value="" /> 
 			<input type="hidden" name="searchConditions" value="" />
-			<div class="row px-4 taglib-search-iterator">
+			
 				<alepo-core:div class="col-md-6 pb-2">
-					<alepo-core:div valign="top" class="row">
-						<div class="row px-4">
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div dependson="exportCustomerAccount_directDebitStatus" class="row">
-									<label><liferay-ui:message key="DIRECT_DEBIT_STATUS" /></label>
-									<br/>
-									<select id="CNF2" name="CNF2" style="display: none">
-										<option selected value="eq">Is</option>
-									</select> 
-									<select class="search CNF2" name="table.blogs.CNF2" searchCondition="CNF2">
-										<option value="">--Select--</option>
-										<c:forEach items="${directDebitStatusMap}" var="directDebitStatusEntry">
-											<option value="${directDebitStatusEntry.key}" <c:out value="${directDebitStatusEntry.key==0 ? 'selected' : ' '}" /> >${directDebitStatusEntry.value}</option>
-										</c:forEach>
-									</select>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div dependson="exportCustomerAccount_bankName" class="row">
-									<label><liferay-ui:message key="EXPORT_BANK_NAME" /></label>
-									<br/>
-									<select id="CF3" name="CF3" style="display: none">
-										<option selected value="eq">Is</option>
-									</select> 
-									<select class="search CF3" name="table.blogs.CF3" searchCondition="CF3" >
-										<option value="">--Select--</option>
-										<c:forEach items="${bankListForDirectDebitMap}" var="bankListForDirectDebitEntry">
-											<option value="${bankListForDirectDebitEntry.key}" >${bankListForDirectDebitEntry.value}</option>
-										</c:forEach>
-									</select>
-								</alepo-core:div>
-							</alepo-core:div>
-						</div>
+					<alepo-core:div dependson="exportCustomerAccount_directDebitStatus" class="row">
+						<label><liferay-ui:message key="DIRECT_DEBIT_STATUS" /></label>
 					</alepo-core:div>
-					<alepo-core:div valign="top" class="row">
-						<div class="row px-4 taglib-search-iterator">
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div dependson="exportCustomerAccount_accountType" class="row">
-									<label><liferay-ui:message key="EXPORT_ACCOUNT_TYPE" /></label>
-									<br />
-									<select id="CF6" name="CF6" style="display: none">
-										<option selected value="eq">Is</option>
-									</select> 
-									<select class="search CF6" name="table.blogs.CF6" searchCondition="CF6">
-										<option value="">--Select--</option>
-										<c:forEach items="${accountTypeForDirectDebitMap}" var="accountTypeForDirectDebitEntry">
-											<option value="${accountTypeForDirectDebitEntry.key}" >${accountTypeForDirectDebitEntry.value}</option>
-										</c:forEach>
-									</select>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div dependson="exportCustomerAccount_branchCode" class="row">
-									<label><liferay-ui:message key="BRANCH_CODE" /></label>
-									<br />
-									<alepo-core:select id="CF4" name="CF4">
-										<option value="eq">Is</option>
-										<option value="sw">StartsWith</option>
-										<option value="ew">EndsWith</option>
-										<option value="like">Contains</option>
-									</alepo-core:select> 
-									<input class="search CF4" type="text" size="16" name="table.blogs.CF4" searchCondition="CF4">
-								</alepo-core:div>
-							</alepo-core:div>
-						</div>
+					<alepo-core:div class="row">
+						<select id="CNF2" name="CNF2" style="display: none">
+							<option selected value="eq">Is</option>
+						</select> 
 					</alepo-core:div>
-					<alepo-core:div valign="top" class="row">
-						<div class="row px-4 taglib-search-iterator">
-							<alepo-core:div align="left" class="col-md-6 pb-2">
-								<alepo-core:div dependson="createDate" class="row">
-									<label><liferay-ui:message key="CREATE_DATE" /></label>
-									<br />
-									<alepo-core:select id="fromDateCheck" name="createDate" style="display: none;">
-										<option value="ge" selected="selected">Greater Than Equals</option>
-									</alepo-core:select>
-									<input type="text" class="fromDate sqlDate search" readonly="readonly" name="table.blogs.DF1" searchCondition="fromDateCheck" size="16">
-									<alepo-core:select id="toDateCheck" name="createDate" style="display: none;">
-										<option value="le" selected="selected">Less Than Equals</option>
-									</alepo-core:select>
-									<label><liferay-ui:message key="To" /> </label>
-									<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.blogs.DF1" searchCondition="toDateCheck" size="16">
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2">
-								<alepo-core:div dependson="modifyDate" class="row">
-									<label><liferay-ui:message key="LAST_MODIFY_DATE" /></label>
-									<br />
-									<alepo-core:select id="fromDateCheck" name="modifyDate" style="display: none;">
-										<option value="ge" selected="selected">Greater Than Equals</option>
-									</alepo-core:select>
-									<input type="text" class="fromDate sqlDate search" readonly="readonly" name="table.blogs.DF2" searchCondition="fromDateCheck" size="16">
-									<alepo-core:select id="toDateCheck" name="modifyDate" style="display: none;">
-										<option value="le" selected="selected">Less Than Equals</option>
-									</alepo-core:select>
-									<label><liferay-ui:message key="To" /></label>
-									<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.blogs.DF2" searchCondition="toDateCheck" size="16">
-								</alepo-core:div>
-							</alepo-core:div>
-						</div>
+					<alepo-core:div class="row">				
+						<select class="search CNF2" name="table.blogs.CNF2" searchCondition="CNF2">
+							<option value="">--Select--</option>
+							<c:forEach items="${directDebitStatusMap}" var="directDebitStatusEntry">
+							<option value="${directDebitStatusEntry.key}" <c:out value="${directDebitStatusEntry.key==0 ? 'selected' : ' '}" /> >${directDebitStatusEntry.value}</option>
+							</c:forEach>
+						</select>
 					</alepo-core:div>
 				</alepo-core:div>
-			</div>
-		</div>
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div dependson="exportCustomerAccount_bankName" class="row">
+						<label><liferay-ui:message key="EXPORT_BANK_NAME" /></label>
+					</alepo-core:div>
+					<alepo-core:div class="row">
+						<select id="CF3" name="CF3" style="display: none">
+							<option selected value="eq">Is</option>
+						</select> 
+					</alepo-core:div>				
+					<alepo-core:div class="row">					
+						<select class="search CF3" name="table.blogs.CF3" searchCondition="CF3" >
+							<option value="">--Select--</option>
+							<c:forEach items="${bankListForDirectDebitMap}" var="bankListForDirectDebitEntry">
+							<option value="${bankListForDirectDebitEntry.key}" >${bankListForDirectDebitEntry.value}</option>
+						</c:forEach>
+					</select>
+					</alepo-core:div>
+				</alepo-core:div>
+						
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div dependson="exportCustomerAccount_accountType" class="row">
+						<label><liferay-ui:message key="EXPORT_ACCOUNT_TYPE" /></label>
+					</alepo-core:div>	
+					<alepo-core:div class="row">
+						<select id="CF6" name="CF6" style="display: none">
+							<option selected value="eq">Is</option>
+						</select> 
+					</alepo-core:div>				
+					<alepo-core:div class="row">					
+						<select class="search CF6" name="table.blogs.CF6" searchCondition="CF6">
+							<option value="">--Select--</option>
+							<c:forEach items="${accountTypeForDirectDebitMap}" var="accountTypeForDirectDebitEntry">
+							<option value="${accountTypeForDirectDebitEntry.key}" >${accountTypeForDirectDebitEntry.value}</option>
+							</c:forEach>
+						</select>
+					</alepo-core:div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div dependson="exportCustomerAccount_branchCode" class="row">
+						<label><liferay-ui:message key="BRANCH_CODE" /></label>
+					</alepo-core:div>	
+					<alepo-core:div class="row px-0">
+						<alepo-core:div class="col-md-6 px-0">	
+							<alepo-core:select id="CF4" name="CF4">
+								<option value="eq">Is</option>
+								<option value="sw">StartsWith</option>
+								<option value="ew">EndsWith</option>
+								<option value="like">Contains</option>
+							</alepo-core:select> 
+						</alepo-core:div>
+						<alepo-core:div class="col-md-6 px-4">
+							<input class="search CF4" type="text" size="16" name="table.blogs.CF4" searchCondition="CF4">
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="row">
+					<alepo-core:div class="col-md-6 pb-2">
+						<alepo-core:div dependson="createDate" class="row">
+							<label><liferay-ui:message key="CREATE_DATE" /></label>
+						</alepo-core:div>
+						<alepo-core:div class="row">
+							<alepo-core:select id="fromDateCheck" name="createDate" style="display: none;">
+								<option value="ge" selected="selected">Greater Than Equals</option>
+							</alepo-core:select>
+							<input type="text" class="fromDate sqlDate search" readonly="readonly" name="table.blogs.DF1" searchCondition="fromDateCheck" size="16">
+							<alepo-core:select id="toDateCheck" name="createDate" style="display: none;">
+								<option value="le" selected="selected">Less Than Equals</option>
+							</alepo-core:select>
+						</alepo-core:div>
+					</alepo-core:div>
+					<alepo-core:div class="col-md-6 px-4">	
+						<alepo-core:div class="row">
+							<label><liferay-ui:message key="To" /> </label>
+						</alepo-core:div>
+						<alepo-core:div class="row mr-1">
+							<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.blogs.DF1" searchCondition="toDateCheck" size="16">
+						</alepo-core:div>
+					</alepo-core:div>
+					</alepo-core:div>
+				 </alepo-core:div>
+				 
+				<alepo-core:div class="col-md-6 pb-2">
+					<alepo-core:div class="row">
+						<alepo-core:div class="col-md-6 pb-2">	
+							<alepo-core:div dependson="modifyDate" class="row">
+								<label><liferay-ui:message key="LAST_MODIFY_DATE" /></label>
+							</alepo-core:div>
+							<alepo-core:div class="row">	
+								<alepo-core:select id="fromDateCheck" name="modifyDate" style="display: none;">
+									<option value="ge" selected="selected">Greater Than Equals</option>
+								</alepo-core:select>					
+								<input type="text" class="fromDate sqlDate search" readonly="readonly" name="table.blogs.DF2" searchCondition="fromDateCheck" size="16">
+								<alepo-core:select id="toDateCheck" name="modifyDate" style="display: none;">
+									<option value="le" selected="selected">Less Than Equals</option>
+								</alepo-core:select>
+							</alepo-core:div>	
+						</alepo-core:div>
+						<alepo-core:div class="col-md-6 px-4">	
+							<alepo-core:div class="row">
+								<label><liferay-ui:message key="To" /></label>
+							</alepo-core:div>
+							<alepo-core:div class="row mr-1">
+								<input type="text" class="toDate sqlDate search" readonly="readonly" name="table.blogs.DF2" searchCondition="toDateCheck" size="16">
+							</alepo-core:div>
+						</alepo-core:div>
+					</alepo-core:div>
+				</alepo-core:div>
+			</alepo-core:div>
+		</alepo-core:div>	
 		<div class="actions alepo-card-footer p-3 mx-2">
 			<input id="export-button" class="export-button" TYPE="submit" value="<liferay-ui:message key="EXPORT_BUTTON"/>"	onclick="callSearch();" />
 			<input class="reset-button" TYPE="button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('exportCustomerAccount');" />
