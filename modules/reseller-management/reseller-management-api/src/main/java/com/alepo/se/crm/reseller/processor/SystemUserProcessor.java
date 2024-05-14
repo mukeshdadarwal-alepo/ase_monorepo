@@ -322,7 +322,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
         catch (SystemException e)
         {
             response.setStatusKey(ctx.getOperationCode(), "Unable to set PIN", e.getMessage());
-            _logger.warn("Error occurred in setting system user pin: "+e.getMessage());
+            _logger.warn("Error occurred in setting system user pin: " + e.getMessage());
         }
         return response;
     }
@@ -360,7 +360,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
         }
         catch (SystemException e)
         {
-            _logger.error("Error occurred: "+e.getMessage());
+            _logger.error("Error occurred: " + e.getMessage());
         }
         if (!NumberUtils.isDigits(String.valueOf(ctx.getValue("PIN"))))
         {
@@ -386,7 +386,7 @@ public class SystemUserProcessor extends RequestProcessorAbstract
         }
         catch (Exception e)
         {
-            _logger.error("Error occurred: "+e.getMessage());
+            _logger.error("Error occurred: " + e.getMessage());
         }
         return null;
     }

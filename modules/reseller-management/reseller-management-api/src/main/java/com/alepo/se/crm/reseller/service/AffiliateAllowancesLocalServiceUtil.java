@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.reseller.service;
 
 import com.alepo.se.crm.reseller.model.AffiliateAllowances;
@@ -26,299 +23,346 @@ import java.io.Serializable;
 
 import java.util.List;
 
+
 /**
  * Provides the local service utility for AffiliateAllowances. This utility wraps
- * <code>com.alepo.se.crm.reseller.service.impl.AffiliateAllowancesLocalServiceImpl</code> and
- * is an access point for service operations in application layer code running
- * on the local server. Methods of this service will not have security checks
- * based on the propagated JAAS credentials because this service can only be
- * accessed from within the same VM.
+ * <code>com.alepo.se.crm.reseller.service.impl.AffiliateAllowancesLocalServiceImpl</code>
+ * and is an access point for service operations in application layer code running on the
+ * local server. Methods of this service will not have security checks based on the
+ * propagated JAAS credentials because this service can only be accessed from within the
+ * same VM.
  *
  * @author Brian Wing Shun Chan
  * @see AffiliateAllowancesLocalService
  * @generated
  */
-public class AffiliateAllowancesLocalServiceUtil {
+public class AffiliateAllowancesLocalServiceUtil
+{
 
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify this class directly. Add custom service methods to <code>com.alepo.se.crm.reseller.service.impl.AffiliateAllowancesLocalServiceImpl</code> and rerun ServiceBuilder to regenerate this class.
-	 */
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify this class directly. Add custom service methods to
+     * <code>com.alepo.se.crm.reseller.service.impl.AffiliateAllowancesLocalServiceImpl</
+     * code> and rerun ServiceBuilder to regenerate this class.
+     */
+    /**
+     * Adds the affiliate allowances to the database. Also notifies the appropriate model
+     * listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliateAllowancesLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliateAllowances the affiliate allowances
+     * @return the affiliate allowances that was added
+     */
+    public static AffiliateAllowances addAffiliateAllowances(AffiliateAllowances affiliateAllowances)
+    {
+        return getService().addAffiliateAllowances(affiliateAllowances);
+    }
 
-	/**
-	 * Adds the affiliate allowances to the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliateAllowancesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliateAllowances the affiliate allowances
-	 * @return the affiliate allowances that was added
-	 */
-	public static AffiliateAllowances addAffiliateAllowances(
-		AffiliateAllowances affiliateAllowances) {
 
-		return getService().addAffiliateAllowances(affiliateAllowances);
-	}
+    /**
+     * Creates a new affiliate allowances with the primary key. Does not add the affiliate
+     * allowances to the database.
+     *
+     * @param bankInstanceIndex the primary key for the new affiliate allowances
+     * @return the new affiliate allowances
+     */
+    public static AffiliateAllowances createAffiliateAllowances(long bankInstanceIndex)
+    {
+        return getService().createAffiliateAllowances(bankInstanceIndex);
+    }
 
-	/**
-	 * Creates a new affiliate allowances with the primary key. Does not add the affiliate allowances to the database.
-	 *
-	 * @param bankInstanceIndex the primary key for the new affiliate allowances
-	 * @return the new affiliate allowances
-	 */
-	public static AffiliateAllowances createAffiliateAllowances(
-		long bankInstanceIndex) {
 
-		return getService().createAffiliateAllowances(bankInstanceIndex);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel createPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().createPersistedModel(primaryKeyObj);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel createPersistedModel(
-			Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().createPersistedModel(primaryKeyObj);
-	}
+    /**
+     * Deletes the affiliate allowances from the database. Also notifies the appropriate
+     * model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliateAllowancesLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliateAllowances the affiliate allowances
+     * @return the affiliate allowances that was removed
+     */
+    public static AffiliateAllowances deleteAffiliateAllowances(AffiliateAllowances affiliateAllowances)
+    {
+        return getService().deleteAffiliateAllowances(affiliateAllowances);
+    }
 
-	/**
-	 * Deletes the affiliate allowances from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliateAllowancesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliateAllowances the affiliate allowances
-	 * @return the affiliate allowances that was removed
-	 */
-	public static AffiliateAllowances deleteAffiliateAllowances(
-		AffiliateAllowances affiliateAllowances) {
 
-		return getService().deleteAffiliateAllowances(affiliateAllowances);
-	}
+    /**
+     * Deletes the affiliate allowances with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliateAllowancesLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param bankInstanceIndex the primary key of the affiliate allowances
+     * @return the affiliate allowances that was removed
+     * @throws PortalException if a affiliate allowances with the primary key could not be
+     *             found
+     */
+    public static AffiliateAllowances deleteAffiliateAllowances(long bankInstanceIndex) throws PortalException
+    {
+        return getService().deleteAffiliateAllowances(bankInstanceIndex);
+    }
 
-	/**
-	 * Deletes the affiliate allowances with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliateAllowancesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param bankInstanceIndex the primary key of the affiliate allowances
-	 * @return the affiliate allowances that was removed
-	 * @throws PortalException if a affiliate allowances with the primary key could not be found
-	 */
-	public static AffiliateAllowances deleteAffiliateAllowances(
-			long bankInstanceIndex)
-		throws PortalException {
 
-		return getService().deleteAffiliateAllowances(bankInstanceIndex);
-	}
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel deletePersistedModel(PersistedModel persistedModel) throws PortalException
+    {
+        return getService().deletePersistedModel(persistedModel);
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel deletePersistedModel(
-			PersistedModel persistedModel)
-		throws PortalException {
 
-		return getService().deletePersistedModel(persistedModel);
-	}
+    public static <T> T dslQuery(DSLQuery dslQuery)
+    {
+        return getService().dslQuery(dslQuery);
+    }
 
-	public static <T> T dslQuery(DSLQuery dslQuery) {
-		return getService().dslQuery(dslQuery);
-	}
 
-	public static DynamicQuery dynamicQuery() {
-		return getService().dynamicQuery();
-	}
+    public static DynamicQuery dynamicQuery()
+    {
+        return getService().dynamicQuery();
+    }
 
-	/**
-	 * Performs a dynamic query on the database and returns the matching rows.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the matching rows
-	 */
-	public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery) {
-		return getService().dynamicQuery(dynamicQuery);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns a range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.reseller.model.impl.AffiliateAllowancesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @return the range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end) {
+    /**
+     * Performs a dynamic query on the database and returns the matching rows.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQuery(dynamicQuery);
+    }
 
-		return getService().dynamicQuery(dynamicQuery, start, end);
-	}
 
-	/**
-	 * Performs a dynamic query on the database and returns an ordered range of the matching rows.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.reseller.model.impl.AffiliateAllowancesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param start the lower bound of the range of model instances
-	 * @param end the upper bound of the range of model instances (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of matching rows
-	 */
-	public static <T> List<T> dynamicQuery(
-		DynamicQuery dynamicQuery, int start, int end,
-		OrderByComparator<T> orderByComparator) {
+    /**
+     * Performs a dynamic query on the database and returns a range of the matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.reseller.model.impl.AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @return the range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end);
+    }
 
-		return getService().dynamicQuery(
-			dynamicQuery, start, end, orderByComparator);
-	}
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(DynamicQuery dynamicQuery) {
-		return getService().dynamicQueryCount(dynamicQuery);
-	}
+    /**
+     * Performs a dynamic query on the database and returns an ordered range of the
+     * matching rows.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.reseller.model.impl.AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param dynamicQuery the dynamic query
+     * @param start the lower bound of the range of model instances
+     * @param end the upper bound of the range of model instances (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of matching rows
+     */
+    public static <T> List<T> dynamicQuery(DynamicQuery dynamicQuery, int start, int end, OrderByComparator<T> orderByComparator)
+    {
+        return getService().dynamicQuery(dynamicQuery, start, end, orderByComparator);
+    }
 
-	/**
-	 * Returns the number of rows matching the dynamic query.
-	 *
-	 * @param dynamicQuery the dynamic query
-	 * @param projection the projection to apply to the query
-	 * @return the number of rows matching the dynamic query
-	 */
-	public static long dynamicQueryCount(
-		DynamicQuery dynamicQuery,
-		com.liferay.portal.kernel.dao.orm.Projection projection) {
 
-		return getService().dynamicQueryCount(dynamicQuery, projection);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery)
+    {
+        return getService().dynamicQueryCount(dynamicQuery);
+    }
 
-	public static AffiliateAllowances fetchAffiliateAllowances(
-		long bankInstanceIndex) {
 
-		return getService().fetchAffiliateAllowances(bankInstanceIndex);
-	}
+    /**
+     * Returns the number of rows matching the dynamic query.
+     *
+     * @param dynamicQuery the dynamic query
+     * @param projection the projection to apply to the query
+     * @return the number of rows matching the dynamic query
+     */
+    public static long dynamicQueryCount(DynamicQuery dynamicQuery, com.liferay.portal.kernel.dao.orm.Projection projection)
+    {
+        return getService().dynamicQueryCount(dynamicQuery, projection);
+    }
 
-	public static AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(
-		long affiliateIndex, long bankTypeIndex) {
 
-		return getService().fetchByAffiliateIndexAndBankTypeIndex(
-			affiliateIndex, bankTypeIndex);
-	}
+    public static AffiliateAllowances fetchAffiliateAllowances(long bankInstanceIndex)
+    {
+        return getService().fetchAffiliateAllowances(bankInstanceIndex);
+    }
 
-	public static List<AffiliateAllowances> findByAffiliateIndex(
-		long affiliateIndex) {
 
-		return getService().findByAffiliateIndex(affiliateIndex);
-	}
+    public static AffiliateAllowances fetchByAffiliateIndexAndBankTypeIndex(long affiliateIndex, long bankTypeIndex)
+    {
+        return getService().fetchByAffiliateIndexAndBankTypeIndex(affiliateIndex, bankTypeIndex);
+    }
 
-	public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery
-		getActionableDynamicQuery() {
 
-		return getService().getActionableDynamicQuery();
-	}
+    public static List<AffiliateAllowances> findByAffiliateIndex(long affiliateIndex)
+    {
+        return getService().findByAffiliateIndex(affiliateIndex);
+    }
 
-	/**
-	 * Returns the affiliate allowances with the primary key.
-	 *
-	 * @param bankInstanceIndex the primary key of the affiliate allowances
-	 * @return the affiliate allowances
-	 * @throws PortalException if a affiliate allowances with the primary key could not be found
-	 */
-	public static AffiliateAllowances getAffiliateAllowances(
-			long bankInstanceIndex)
-		throws PortalException {
 
-		return getService().getAffiliateAllowances(bankInstanceIndex);
-	}
+    public static com.liferay.portal.kernel.dao.orm.ActionableDynamicQuery getActionableDynamicQuery()
+    {
+        return getService().getActionableDynamicQuery();
+    }
 
-	/**
-	 * Returns a range of all the affiliate allowanceses.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>com.alepo.se.crm.reseller.model.impl.AffiliateAllowancesModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of affiliate allowanceses
-	 * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
-	 * @return the range of affiliate allowanceses
-	 */
-	public static List<AffiliateAllowances> getAffiliateAllowanceses(
-		int start, int end) {
 
-		return getService().getAffiliateAllowanceses(start, end);
-	}
+    /**
+     * Returns the affiliate allowances with the primary key.
+     *
+     * @param bankInstanceIndex the primary key of the affiliate allowances
+     * @return the affiliate allowances
+     * @throws PortalException if a affiliate allowances with the primary key could not be
+     *             found
+     */
+    public static AffiliateAllowances getAffiliateAllowances(long bankInstanceIndex) throws PortalException
+    {
+        return getService().getAffiliateAllowances(bankInstanceIndex);
+    }
 
-	/**
-	 * Returns the number of affiliate allowanceses.
-	 *
-	 * @return the number of affiliate allowanceses
-	 */
-	public static int getAffiliateAllowancesesCount() {
-		return getService().getAffiliateAllowancesesCount();
-	}
 
-	public static
-		com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery
-			getIndexableActionableDynamicQuery() {
+    /**
+     * Returns a range of all the affiliate allowanceses.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>com.liferay.portal.kernel.dao.orm.QueryUtil#ALL_POS</code> will return the
+     * full result set. If <code>orderByComparator</code> is specified, then the query
+     * will include the given ORDER BY logic. If <code>orderByComparator</code> is absent,
+     * then the query will include the default ORDER BY logic from
+     * <code>com.alepo.se.crm.reseller.model.impl.AffiliateAllowancesModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of affiliate allowanceses
+     * @param end the upper bound of the range of affiliate allowanceses (not inclusive)
+     * @return the range of affiliate allowanceses
+     */
+    public static List<AffiliateAllowances> getAffiliateAllowanceses(int start, int end)
+    {
+        return getService().getAffiliateAllowanceses(start, end);
+    }
 
-		return getService().getIndexableActionableDynamicQuery();
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	public static String getOSGiServiceIdentifier() {
-		return getService().getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the number of affiliate allowanceses.
+     *
+     * @return the number of affiliate allowanceses
+     */
+    public static int getAffiliateAllowancesesCount()
+    {
+        return getService().getAffiliateAllowancesesCount();
+    }
 
-	/**
-	 * @throws PortalException
-	 */
-	public static PersistedModel getPersistedModel(Serializable primaryKeyObj)
-		throws PortalException {
 
-		return getService().getPersistedModel(primaryKeyObj);
-	}
+    public static com.liferay.portal.kernel.dao.orm.IndexableActionableDynamicQuery getIndexableActionableDynamicQuery()
+    {
+        return getService().getIndexableActionableDynamicQuery();
+    }
 
-	/**
-	 * Updates the affiliate allowances in the database or adds it if it does not yet exist. Also notifies the appropriate model listeners.
-	 *
-	 * <p>
-	 * <strong>Important:</strong> Inspect AffiliateAllowancesLocalServiceImpl for overloaded versions of the method. If provided, use these entry points to the API, as the implementation logic may require the additional parameters defined there.
-	 * </p>
-	 *
-	 * @param affiliateAllowances the affiliate allowances
-	 * @return the affiliate allowances that was updated
-	 */
-	public static AffiliateAllowances updateAffiliateAllowances(
-		AffiliateAllowances affiliateAllowances) {
 
-		return getService().updateAffiliateAllowances(affiliateAllowances);
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    public static String getOSGiServiceIdentifier()
+    {
+        return getService().getOSGiServiceIdentifier();
+    }
 
-	public static AffiliateAllowancesLocalService getService() {
-		return _service;
-	}
 
-	private static volatile AffiliateAllowancesLocalService _service;
+    /**
+     * @throws PortalException
+     */
+    public static PersistedModel getPersistedModel(Serializable primaryKeyObj) throws PortalException
+    {
+        return getService().getPersistedModel(primaryKeyObj);
+    }
 
+
+    /**
+     * Updates the affiliate allowances in the database or adds it if it does not yet
+     * exist. Also notifies the appropriate model listeners.
+     *
+     * <p>
+     * <strong>Important:</strong> Inspect AffiliateAllowancesLocalServiceImpl for
+     * overloaded versions of the method. If provided, use these entry points to the API,
+     * as the implementation logic may require the additional parameters defined there.
+     * </p>
+     *
+     * @param affiliateAllowances the affiliate allowances
+     * @return the affiliate allowances that was updated
+     */
+    public static AffiliateAllowances updateAffiliateAllowances(AffiliateAllowances affiliateAllowances)
+    {
+        return getService().updateAffiliateAllowances(affiliateAllowances);
+    }
+
+
+    public static AffiliateAllowancesLocalService getService()
+    {
+        return _service;
+    }
+
+    private static volatile AffiliateAllowancesLocalService _service;
 }

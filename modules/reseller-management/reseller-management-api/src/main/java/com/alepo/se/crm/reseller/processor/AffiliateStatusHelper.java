@@ -40,14 +40,11 @@ public class AffiliateStatusHelper
     private static Map<Integer, List<Integer>> allowedStateMap = new HashMap<>();
     static
     {
-        allowedStateMap.put(AffiliateState.Active.getIntValue(),
-                Arrays.asList(AffiliateState.Inactive.getIntValue()));
-        allowedStateMap.put(AffiliateState.Inactive.getIntValue(),
-                Arrays.asList(AffiliateState.Active.getIntValue()));
+        allowedStateMap.put(AffiliateState.Active.getIntValue(), Arrays.asList(AffiliateState.Inactive.getIntValue()));
+        allowedStateMap.put(AffiliateState.Inactive.getIntValue(), Arrays.asList(AffiliateState.Active.getIntValue()));
         allowedStateMap.put(AffiliateState.Unapproved.getIntValue(),
                 Arrays.asList(AffiliateState.Active.getIntValue(), AffiliateState.Rejected.getIntValue()));
-        allowedStateMap.put(AffiliateState.Rejected.getIntValue(),
-                Arrays.asList(AffiliateState.Unapproved.getIntValue()));
+        allowedStateMap.put(AffiliateState.Rejected.getIntValue(), Arrays.asList(AffiliateState.Unapproved.getIntValue()));
     }
 
 
@@ -64,7 +61,7 @@ public class AffiliateStatusHelper
      * 
      * @returns updated affiliates
      */
-    public void updateAffiliateStatus(DelegateContext ctx) throws SystemException,PortalException, AlepoCustomException
+    public void updateAffiliateStatus(DelegateContext ctx) throws SystemException, PortalException, AlepoCustomException
     {
         String accountStatus = ctx.getStringValue("accountStatus");
         String affiliateName = ctx.getStringValue("affiliateName");
@@ -76,43 +73,45 @@ public class AffiliateStatusHelper
             {
                 if (checkAllowedState(affiliates, accountStatus))
                 {
-                    if(affiliates.getAccountStatus() == AffiliateState.Active.getIntValue())
+                    if (affiliates.getAccountStatus() == AffiliateState.Active.getIntValue())
                     {
                         boolean isExistStatus = false;
-                        if(GetterUtil.getInteger(accountStatus) == AffiliateState.Inactive.getIntValue())
+                        if (GetterUtil.getInteger(accountStatus) == AffiliateState.Inactive.getIntValue())
                         {
-                            List<Integer> childStatesExist = Arrays.asList(AffiliateState.Unapproved.getIntValue(),AffiliateState.Active.getIntValue());
-                            isExistStatus = AffiliateHierarchyLocalServiceUtil.
-                                    checkChildAffiliateExistWithStatus(affiliates.getAffiliateIndex(),childStatesExist);
+                            List<Integer> childStatesExist = Arrays.asList(AffiliateState.Unapproved.getIntValue(),
+                                    AffiliateState.Active.getIntValue());
+                            isExistStatus = AffiliateHierarchyLocalServiceUtil.checkChildAffiliateExistWithStatus(affiliates.getAffiliateIndex(),
+                                    childStatesExist);
                         }
-                        if(isExistStatus)
-                            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_UNAPPROVED_CHILD_AFFILIATES_EXIST, affiliateName);
-                    } 
+                        if (isExistStatus)
+                            throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_UNAPPROVED_CHILD_AFFILIATES_EXIST,
+                                    affiliateName);
+                    }
                     affiliates.setAccountStatus(GetterUtil.getInteger(accountStatus));
                     updatedAffiliates = AffiliatesLocalServiceUtil.updateAffiliates(affiliates);
-                    
                     List<SystemUserExtended> listOfSystemUser = AffiliatesLocalServiceUtil.fetchSystemUserExtendedByAffiliateIndex(affiliates);
                     if (listOfSystemUser != null && !listOfSystemUser.isEmpty())
                     {
                         for (SystemUserExtended sysUser : listOfSystemUser)
                         {
                             int userActiveStatus = WorkflowConstants.STATUS_INACTIVE;
-                            if(GetterUtil.getInteger(accountStatus) == AffiliateState.Active.getIntValue())
+                            if (GetterUtil.getInteger(accountStatus) == AffiliateState.Active.getIntValue())
                             {
                                 userActiveStatus = WorkflowConstants.STATUS_APPROVED;
                             }
                             UserLocalServiceUtil.updateStatus(sysUser.getUserId(), userActiveStatus, new ServiceContext());
                         }
-                    }   
+                    }
                 }
                 else
                 {
-                    if(AffiliateState.getAffiliateStateMap().get(GetterUtil.getInteger(accountStatus)) == null)
+                    if (AffiliateState.getAffiliateStateMap().get(GetterUtil.getInteger(accountStatus)) == null)
                     {
                         throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_INVALID_ACCOUNT_STATUS);
                     }
                     throw new AlepoCustomException(ctx.getOperationCode(), ResellerErrorCode.KEY_ACCOUNT_STATUS_UPDATE_NOT_ALLOWED,
-                            AffiliateState.valueOf(affiliates.getAccountStatus()).toString(), AffiliateState.valueOf(GetterUtil.getInteger(accountStatus)).toString());
+                            AffiliateState.valueOf(affiliates.getAccountStatus()).toString(),
+                            AffiliateState.valueOf(GetterUtil.getInteger(accountStatus)).toString());
                 }
             }
             else

@@ -29,8 +29,9 @@ import org.json.JSONObject;
 /**
  * @author hussain.rana
  *
- *         AffiliateHierarchy extraction related operations are implemented in AffiliateHierarchyCollaborator which mostly involves string parsing of
- *         the hierarchy json data
+ *         AffiliateHierarchy extraction related operations are implemented in
+ *         AffiliateHierarchyCollaborator which mostly involves string parsing of the
+ *         hierarchy json data
  */
 public class AffiliateHierarchyCollaborator
 {
@@ -46,7 +47,8 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * takes hierarchy json as input removes hierarchy of immediate childs and returns the result
+     * takes hierarchy json as input removes hierarchy of immediate childs and returns the
+     * result
      * 
      * @param hierarchyData
      * @return
@@ -78,8 +80,9 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * wrapper caller for getChildsFromHierarchy, fetches hierarchy data of parent affiliate then removes given childs hierarchy data from it then
-     * proceed further to extract child
+     * wrapper caller for getChildsFromHierarchy, fetches hierarchy data of parent
+     * affiliate then removes given childs hierarchy data from it then proceed further to
+     * extract child
      * 
      * @param affiliateIndex
      * @return
@@ -105,7 +108,8 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * wrapper caller for getChildsFromHierarchy, fetches hierarchy data of the given affiliate and calls getChildsFromHierarchy
+     * wrapper caller for getChildsFromHierarchy, fetches hierarchy data of the given
+     * affiliate and calls getChildsFromHierarchy
      * 
      * @param affiliateIndex
      * @return
@@ -129,7 +133,8 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * returns comma separated affiliate indexes of all the active immediate childs , immediate parent ,Root parent of the given affiliate
+     * returns comma separated affiliate indexes of all the active immediate childs ,
+     * immediate parent ,Root parent of the given affiliate
      * 
      * @param affiliateIndex
      * @return
@@ -166,7 +171,8 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * derives comma separated affiliate index from child Hierarchy data with all its siblings and its hierarchy also
+     * derives comma separated affiliate index from child Hierarchy data with all its
+     * siblings and its hierarchy also
      * 
      * @param affiliateIndex
      * @return
@@ -313,7 +319,8 @@ public class AffiliateHierarchyCollaborator
 
 
     /**
-     * recursively go through all the childs of the provided hierarchy and returns String indexes
+     * recursively go through all the childs of the provided hierarchy and returns String
+     * indexes
      * 
      * @param childHierarchyData
      * @param childAffiliateIndexSet

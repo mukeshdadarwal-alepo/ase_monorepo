@@ -25,9 +25,10 @@ import java.util.List;
 
 import org.apache.commons.lang.StringUtils;
 
+
 /**
- * The class AffiliateHierarchyProcessor extends the generic entity processor to perform functional operations on stream of elements associated with
- * the type "affiliates".
+ * The class AffiliateHierarchyProcessor extends the generic entity processor to perform
+ * functional operations on stream of elements associated with the type "affiliates".
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
@@ -75,7 +76,7 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
         }
         else if (CMD.equalsIgnoreCase("ELIGIBLE"))
         {
-        	response = checkEligibleAffiliateHierarchy(ctx);
+            response = checkEligibleAffiliateHierarchy(ctx);
         }
         return response;
     }
@@ -114,7 +115,8 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
     private DelegateResponse getAffiliateHierarchy(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        // Long affiliateIndex = GetterUtil.getLong(ctx.getStringValue("affiliateIndex"), 0);
+        // Long affiliateIndex = GetterUtil.getLong(ctx.getStringValue("affiliateIndex"),
+        // 0);
         try
         {
             Long affiliateIndex = checkMandatoryParamter(ctx);
@@ -122,45 +124,42 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
             String childHierarchyData = AffiliateHierarchyLocalServiceUtil.getChildHierarchyData(affiliateIndex);
             childHierarchyData = AffiliateHierarchyCollaborator.getInstance().extractImmediateChildHierarchy(childHierarchyData);
             response.setValue("additional", childHierarchyData);
-            
-			try {
-				AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil
-						.getAffiliateHierarchy(affiliateIndex);
-
-				Long parentId = affiliateHierarchy.getParentAffiliateIndex();
-				Long rootId = affiliateHierarchy.getRootParent();
-
-				logger.info("Parent Id of affiliate "+parentId);
-				logger.info("Root Id of affiliate "+rootId);
-
-				if (parentId != 0) {
-					AffiliateHierarchy parentHierarchy = AffiliateHierarchyLocalServiceUtil
-							.getAffiliateHierarchy(parentId);
-					response.setValue("parentId", parentId);
-					response.setValue("parentName", parentHierarchy.getAffiliateName());
-					response.setValue("parentLevel", parentHierarchy.getLevel());
-				} else {
-					response.setValue("parentId", 0);
-					response.setValue("parentName", "");
-					response.setValue("parentLevel", "");
-				}
-
-				if (!(rootId.equals(affiliateIndex))) {
-					AffiliateHierarchy rootHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(rootId);
-					response.setValue("rootId", rootId);
-					response.setValue("rootName", rootHierarchy.getAffiliateName());
-				} else {
-					response.setValue("rootId", rootId);
-					response.setValue("rootName", "");
-				}
-
-			} catch (PortalException | SystemException e) {
-
-				response.setStatusKey(operation, ResellerErrorCode.KEY_FAILED_TO_GET_AFFILIATE_HIERARCHY);
-
-			}
-            
-            
+            try
+            {
+                AffiliateHierarchy affiliateHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(affiliateIndex);
+                Long parentId = affiliateHierarchy.getParentAffiliateIndex();
+                Long rootId = affiliateHierarchy.getRootParent();
+                logger.info("Parent Id of affiliate " + parentId);
+                logger.info("Root Id of affiliate " + rootId);
+                if (parentId != 0)
+                {
+                    AffiliateHierarchy parentHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(parentId);
+                    response.setValue("parentId", parentId);
+                    response.setValue("parentName", parentHierarchy.getAffiliateName());
+                    response.setValue("parentLevel", parentHierarchy.getLevel());
+                }
+                else
+                {
+                    response.setValue("parentId", 0);
+                    response.setValue("parentName", "");
+                    response.setValue("parentLevel", "");
+                }
+                if (!(rootId.equals(affiliateIndex)))
+                {
+                    AffiliateHierarchy rootHierarchy = AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchy(rootId);
+                    response.setValue("rootId", rootId);
+                    response.setValue("rootName", rootHierarchy.getAffiliateName());
+                }
+                else
+                {
+                    response.setValue("rootId", rootId);
+                    response.setValue("rootName", "");
+                }
+            }
+            catch (PortalException | SystemException e)
+            {
+                response.setStatusKey(operation, ResellerErrorCode.KEY_FAILED_TO_GET_AFFILIATE_HIERARCHY);
+            }
             response.setStatusKey(operation, ResellerErrorCode.KEY_SUCCESS);
         }
         catch (AlepoRollBackException | AlepoCustomException e)
@@ -276,58 +275,59 @@ public class AffiliateHierarchyProcessor extends RequestProcessorAbstract
         return response;
     }
 
-    @SuppressWarnings("unchecked")
-	private DelegateResponse checkEligibleAffiliateHierarchy(DelegateContext ctx) 
-    {
-		DelegateResponse response = DelegateResponse.createResponse();
-		response.setStatusKey(operation, ResellerErrorCode.KEY_SUCCESS);
 
-		//loggedInAffiliateId - affiliate name of the logged in affiliate
-		//eligibleAffiliateId - affiliate name of the affiliate which to check fall in same hierarchy or not
-		
-		final String LOGGED_IN = "loggedInAffiliateId";
-		final String ELIGIBLE = "eligibleAffiliateId";
-		
-		if (!(ctx.containsKey(LOGGED_IN) && ctx.containsKey(ELIGIBLE))) 
-		{
-			logger_.debug("One Or both affiliate Id missing");
-			response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_ONE_OR_BOTH_AFFILIATE_ID_MISSING);
-		} 
-		else 
-		{
-			Affiliates loggedInAffiliate = null;
-			Affiliates eligibleAffiliate = null;
-			List<Integer> eligibleIndexList = null;
-			try 
-			{
-				loggedInAffiliate = AffiliatesLocalServiceUtil.getAffiliates(ctx.getStringValue(LOGGED_IN));
-				eligibleAffiliate = AffiliatesLocalServiceUtil.getAffiliates(ctx.getStringValue(ELIGIBLE));
-				
-				if (null==loggedInAffiliate || null==eligibleAffiliate)
-				{
-					logger.info("Please pass correct Id for both the Affiliates");
-					response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_INVALID_ID_FOR_AFFILIATE);
-					return response;
-				}
-				String checkIndex = String.valueOf(loggedInAffiliate.getAffiliateIndex());
-				String checkEligibleAffiliateIndexQuery = "select affiliateIndex from affiliateHierarchy where PARENTAFFILIATEINDEX="+checkIndex+" or (ROOTPARENT="+checkIndex+" and PARENTAFFILIATEINDEX not in ("+checkIndex+",0))";
-				logger.info("Executing Query : " + checkEligibleAffiliateIndexQuery);
-				eligibleIndexList = (List) CustomQueryLocalServiceUtil.queryResultSet(checkEligibleAffiliateIndexQuery, AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchiesCount());
-				logger.info("List of Eligible Indexes : " + eligibleIndexList);
-			} 
-			catch (SystemException e) 
-			{
-				logger.info("Error while executing the query or fetching the data from DB");
-                logger.error("Error occurred: "+e.getMessage());
-			}
-			if (!(eligibleIndexList.contains(Integer.valueOf(String.valueOf(eligibleAffiliate.getAffiliateIndex()))))) 
-			{
-				logger.info("The Affiliate doesn't belong to the same hierarchy");
-				response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_NOT_IN_SAME_HIERARCHY);
-			}
-		}
-		return response;
-	}
+    @SuppressWarnings("unchecked")
+    private DelegateResponse checkEligibleAffiliateHierarchy(DelegateContext ctx)
+    {
+        DelegateResponse response = DelegateResponse.createResponse();
+        response.setStatusKey(operation, ResellerErrorCode.KEY_SUCCESS);
+        // loggedInAffiliateId - affiliate name of the logged in affiliate
+        // eligibleAffiliateId - affiliate name of the affiliate which to check fall in
+        // same hierarchy or not
+        final String LOGGED_IN = "loggedInAffiliateId";
+        final String ELIGIBLE = "eligibleAffiliateId";
+        if (!(ctx.containsKey(LOGGED_IN) && ctx.containsKey(ELIGIBLE)))
+        {
+            logger_.debug("One Or both affiliate Id missing");
+            response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_ONE_OR_BOTH_AFFILIATE_ID_MISSING);
+        }
+        else
+        {
+            Affiliates loggedInAffiliate = null;
+            Affiliates eligibleAffiliate = null;
+            List<Integer> eligibleIndexList = null;
+            try
+            {
+                loggedInAffiliate = AffiliatesLocalServiceUtil.getAffiliates(ctx.getStringValue(LOGGED_IN));
+                eligibleAffiliate = AffiliatesLocalServiceUtil.getAffiliates(ctx.getStringValue(ELIGIBLE));
+                if (null == loggedInAffiliate || null == eligibleAffiliate)
+                {
+                    logger.info("Please pass correct Id for both the Affiliates");
+                    response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_INVALID_ID_FOR_AFFILIATE);
+                    return response;
+                }
+                String checkIndex = String.valueOf(loggedInAffiliate.getAffiliateIndex());
+                String checkEligibleAffiliateIndexQuery = "select affiliateIndex from affiliateHierarchy where PARENTAFFILIATEINDEX=" + checkIndex
+                        + " or (ROOTPARENT=" + checkIndex + " and PARENTAFFILIATEINDEX not in (" + checkIndex + ",0))";
+                logger.info("Executing Query : " + checkEligibleAffiliateIndexQuery);
+                eligibleIndexList = (List) CustomQueryLocalServiceUtil.queryResultSet(checkEligibleAffiliateIndexQuery,
+                        AffiliateHierarchyLocalServiceUtil.getAffiliateHierarchiesCount());
+                logger.info("List of Eligible Indexes : " + eligibleIndexList);
+            }
+            catch (SystemException e)
+            {
+                logger.info("Error while executing the query or fetching the data from DB");
+                logger.error("Error occurred: " + e.getMessage());
+            }
+            if (!(eligibleIndexList.contains(Integer.valueOf(String.valueOf(eligibleAffiliate.getAffiliateIndex())))))
+            {
+                logger.info("The Affiliate doesn't belong to the same hierarchy");
+                response.setStatusKey(operation, ResellerErrorCode.KEY_ERROR_NOT_IN_SAME_HIERARCHY);
+            }
+        }
+        return response;
+    }
+
 
     private DelegateResponse createAffiliateHierarchy(DelegateContext ctx)
     {

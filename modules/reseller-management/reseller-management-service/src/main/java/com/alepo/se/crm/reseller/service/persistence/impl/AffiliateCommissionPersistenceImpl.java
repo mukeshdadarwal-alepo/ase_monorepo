@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.reseller.service.persistence.impl;
 
 import com.alepo.se.crm.reseller.exception.NoSuchAffiliateCommissionException;
@@ -58,6 +55,7 @@ import org.osgi.service.component.annotations.Component;
 import org.osgi.service.component.annotations.Deactivate;
 import org.osgi.service.component.annotations.Reference;
 
+
 /**
  * The persistence implementation for the affiliate commission service.
  *
@@ -68,711 +66,694 @@ import org.osgi.service.component.annotations.Reference;
  * @author Brian Wing Shun Chan
  * @generated
  */
-@Component(
-	service = {AffiliateCommissionPersistence.class, BasePersistence.class}
-)
-public class AffiliateCommissionPersistenceImpl
-	extends BasePersistenceImpl<AffiliateCommission>
-	implements AffiliateCommissionPersistence {
-
-	/*
-	 * NOTE FOR DEVELOPERS:
-	 *
-	 * Never modify or reference this class directly. Always use <code>AffiliateCommissionUtil</code> to access the affiliate commission persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate this class.
-	 */
-	public static final String FINDER_CLASS_NAME_ENTITY =
-		AffiliateCommissionImpl.class.getName();
-
-	public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List1";
-
-	public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION =
-		FINDER_CLASS_NAME_ENTITY + ".List2";
-
-	private FinderPath _finderPathWithPaginationFindAll;
-	private FinderPath _finderPathWithoutPaginationFindAll;
-	private FinderPath _finderPathCountAll;
-
-	public AffiliateCommissionPersistenceImpl() {
-		Map<String, String> dbColumnNames = new HashMap<String, String>();
-
-		dbColumnNames.put(
-			"affiliateCommissionIndex", "AffiliateCommissionIndex");
-		dbColumnNames.put("affiliateUserIndex", "AffiliateUserIndex");
-		dbColumnNames.put("billIndex", "BillIndex");
-		dbColumnNames.put("userIndex", "UserIndex");
-		dbColumnNames.put("commissionAmount", "CommissionAmount");
-		dbColumnNames.put("createDate", "CreateDate");
-		dbColumnNames.put("commissionPer", "CommissionPer");
-
-		setDBColumnNames(dbColumnNames);
-
-		setModelClass(AffiliateCommission.class);
-
-		setModelImplClass(AffiliateCommissionImpl.class);
-		setModelPKClass(long.class);
-
-		setTable(AffiliateCommissionTable.INSTANCE);
-	}
-
-	/**
-	 * Caches the affiliate commission in the entity cache if it is enabled.
-	 *
-	 * @param affiliateCommission the affiliate commission
-	 */
-	@Override
-	public void cacheResult(AffiliateCommission affiliateCommission) {
-		entityCache.putResult(
-			AffiliateCommissionImpl.class, affiliateCommission.getPrimaryKey(),
-			affiliateCommission);
-	}
-
-	/**
-	 * Caches the affiliate commissions in the entity cache if it is enabled.
-	 *
-	 * @param affiliateCommissions the affiliate commissions
-	 */
-	@Override
-	public void cacheResult(List<AffiliateCommission> affiliateCommissions) {
-		for (AffiliateCommission affiliateCommission : affiliateCommissions) {
-			if (entityCache.getResult(
-					AffiliateCommissionImpl.class,
-					affiliateCommission.getPrimaryKey()) == null) {
-
-				cacheResult(affiliateCommission);
-			}
-		}
-	}
-
-	/**
-	 * Clears the cache for all affiliate commissions.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache() {
-		entityCache.clearCache(AffiliateCommissionImpl.class);
-
-		finderCache.clearCache(AffiliateCommissionImpl.class);
-	}
-
-	/**
-	 * Clears the cache for the affiliate commission.
-	 *
-	 * <p>
-	 * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this method.
-	 * </p>
-	 */
-	@Override
-	public void clearCache(AffiliateCommission affiliateCommission) {
-		entityCache.removeResult(
-			AffiliateCommissionImpl.class, affiliateCommission);
-	}
-
-	@Override
-	public void clearCache(List<AffiliateCommission> affiliateCommissions) {
-		for (AffiliateCommission affiliateCommission : affiliateCommissions) {
-			entityCache.removeResult(
-				AffiliateCommissionImpl.class, affiliateCommission);
-		}
-	}
-
-	@Override
-	public void clearCache(Set<Serializable> primaryKeys) {
-		finderCache.clearCache(AffiliateCommissionImpl.class);
-
-		for (Serializable primaryKey : primaryKeys) {
-			entityCache.removeResult(AffiliateCommissionImpl.class, primaryKey);
-		}
-	}
-
-	/**
-	 * Creates a new affiliate commission with the primary key. Does not add the affiliate commission to the database.
-	 *
-	 * @param affiliateCommissionIndex the primary key for the new affiliate commission
-	 * @return the new affiliate commission
-	 */
-	@Override
-	public AffiliateCommission create(long affiliateCommissionIndex) {
-		AffiliateCommission affiliateCommission = new AffiliateCommissionImpl();
-
-		affiliateCommission.setNew(true);
-		affiliateCommission.setPrimaryKey(affiliateCommissionIndex);
-
-		return affiliateCommission;
-	}
-
-	/**
-	 * Removes the affiliate commission with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param affiliateCommissionIndex the primary key of the affiliate commission
-	 * @return the affiliate commission that was removed
-	 * @throws NoSuchAffiliateCommissionException if a affiliate commission with the primary key could not be found
-	 */
-	@Override
-	public AffiliateCommission remove(long affiliateCommissionIndex)
-		throws NoSuchAffiliateCommissionException {
-
-		return remove((Serializable)affiliateCommissionIndex);
-	}
-
-	/**
-	 * Removes the affiliate commission with the primary key from the database. Also notifies the appropriate model listeners.
-	 *
-	 * @param primaryKey the primary key of the affiliate commission
-	 * @return the affiliate commission that was removed
-	 * @throws NoSuchAffiliateCommissionException if a affiliate commission with the primary key could not be found
-	 */
-	@Override
-	public AffiliateCommission remove(Serializable primaryKey)
-		throws NoSuchAffiliateCommissionException {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			AffiliateCommission affiliateCommission =
-				(AffiliateCommission)session.get(
-					AffiliateCommissionImpl.class, primaryKey);
-
-			if (affiliateCommission == null) {
-				if (_log.isDebugEnabled()) {
-					_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-				}
-
-				throw new NoSuchAffiliateCommissionException(
-					_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			return remove(affiliateCommission);
-		}
-		catch (NoSuchAffiliateCommissionException noSuchEntityException) {
-			throw noSuchEntityException;
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-	}
-
-	@Override
-	protected AffiliateCommission removeImpl(
-		AffiliateCommission affiliateCommission) {
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (!session.contains(affiliateCommission)) {
-				affiliateCommission = (AffiliateCommission)session.get(
-					AffiliateCommissionImpl.class,
-					affiliateCommission.getPrimaryKeyObj());
-			}
-
-			if (affiliateCommission != null) {
-				session.delete(affiliateCommission);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		if (affiliateCommission != null) {
-			clearCache(affiliateCommission);
-		}
-
-		return affiliateCommission;
-	}
-
-	@Override
-	public AffiliateCommission updateImpl(
-		AffiliateCommission affiliateCommission) {
-
-		boolean isNew = affiliateCommission.isNew();
-
-		Session session = null;
-
-		try {
-			session = openSession();
-
-			if (isNew) {
-				session.save(affiliateCommission);
-			}
-			else {
-				affiliateCommission = (AffiliateCommission)session.merge(
-					affiliateCommission);
-			}
-		}
-		catch (Exception exception) {
-			throw processException(exception);
-		}
-		finally {
-			closeSession(session);
-		}
-
-		entityCache.putResult(
-			AffiliateCommissionImpl.class, affiliateCommission, false, true);
-
-		if (isNew) {
-			affiliateCommission.setNew(false);
-		}
-
-		affiliateCommission.resetOriginalValues();
-
-		return affiliateCommission;
-	}
-
-	/**
-	 * Returns the affiliate commission with the primary key or throws a <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could not be found.
-	 *
-	 * @param primaryKey the primary key of the affiliate commission
-	 * @return the affiliate commission
-	 * @throws NoSuchAffiliateCommissionException if a affiliate commission with the primary key could not be found
-	 */
-	@Override
-	public AffiliateCommission findByPrimaryKey(Serializable primaryKey)
-		throws NoSuchAffiliateCommissionException {
-
-		AffiliateCommission affiliateCommission = fetchByPrimaryKey(primaryKey);
-
-		if (affiliateCommission == null) {
-			if (_log.isDebugEnabled()) {
-				_log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-			}
-
-			throw new NoSuchAffiliateCommissionException(
-				_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
-		}
-
-		return affiliateCommission;
-	}
-
-	/**
-	 * Returns the affiliate commission with the primary key or throws a <code>NoSuchAffiliateCommissionException</code> if it could not be found.
-	 *
-	 * @param affiliateCommissionIndex the primary key of the affiliate commission
-	 * @return the affiliate commission
-	 * @throws NoSuchAffiliateCommissionException if a affiliate commission with the primary key could not be found
-	 */
-	@Override
-	public AffiliateCommission findByPrimaryKey(long affiliateCommissionIndex)
-		throws NoSuchAffiliateCommissionException {
-
-		return findByPrimaryKey((Serializable)affiliateCommissionIndex);
-	}
-
-	/**
-	 * Returns the affiliate commission with the primary key or returns <code>null</code> if it could not be found.
-	 *
-	 * @param affiliateCommissionIndex the primary key of the affiliate commission
-	 * @return the affiliate commission, or <code>null</code> if a affiliate commission with the primary key could not be found
-	 */
-	@Override
-	public AffiliateCommission fetchByPrimaryKey(
-		long affiliateCommissionIndex) {
-
-		return fetchByPrimaryKey((Serializable)affiliateCommissionIndex);
-	}
-
-	/**
-	 * Returns all the affiliate commissions.
-	 *
-	 * @return the affiliate commissions
-	 */
-	@Override
-	public List<AffiliateCommission> findAll() {
-		return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
-	}
-
-	/**
-	 * Returns a range of all the affiliate commissions.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of affiliate commissions
-	 * @param end the upper bound of the range of affiliate commissions (not inclusive)
-	 * @return the range of affiliate commissions
-	 */
-	@Override
-	public List<AffiliateCommission> findAll(int start, int end) {
-		return findAll(start, end, null);
-	}
-
-	/**
-	 * Returns an ordered range of all the affiliate commissions.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of affiliate commissions
-	 * @param end the upper bound of the range of affiliate commissions (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @return the ordered range of affiliate commissions
-	 */
-	@Override
-	public List<AffiliateCommission> findAll(
-		int start, int end,
-		OrderByComparator<AffiliateCommission> orderByComparator) {
-
-		return findAll(start, end, orderByComparator, true);
-	}
-
-	/**
-	 * Returns an ordered range of all the affiliate commissions.
-	 *
-	 * <p>
-	 * Useful when paginating results. Returns a maximum of <code>end - start</code> instances. <code>start</code> and <code>end</code> are not primary keys, they are indexes in the result set. Thus, <code>0</code> refers to the first result in the set. Setting both <code>start</code> and <code>end</code> to <code>QueryUtil#ALL_POS</code> will return the full result set. If <code>orderByComparator</code> is specified, then the query will include the given ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
-	 * </p>
-	 *
-	 * @param start the lower bound of the range of affiliate commissions
-	 * @param end the upper bound of the range of affiliate commissions (not inclusive)
-	 * @param orderByComparator the comparator to order the results by (optionally <code>null</code>)
-	 * @param useFinderCache whether to use the finder cache
-	 * @return the ordered range of affiliate commissions
-	 */
-	@Override
-	public List<AffiliateCommission> findAll(
-		int start, int end,
-		OrderByComparator<AffiliateCommission> orderByComparator,
-		boolean useFinderCache) {
-
-		FinderPath finderPath = null;
-		Object[] finderArgs = null;
-
-		if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) &&
-			(orderByComparator == null)) {
-
-			if (useFinderCache) {
-				finderPath = _finderPathWithoutPaginationFindAll;
-				finderArgs = FINDER_ARGS_EMPTY;
-			}
-		}
-		else if (useFinderCache) {
-			finderPath = _finderPathWithPaginationFindAll;
-			finderArgs = new Object[] {start, end, orderByComparator};
-		}
-
-		List<AffiliateCommission> list = null;
-
-		if (useFinderCache) {
-			list = (List<AffiliateCommission>)finderCache.getResult(
-				finderPath, finderArgs);
-		}
-
-		if (list == null) {
-			StringBundler sb = null;
-			String sql = null;
-
-			if (orderByComparator != null) {
-				sb = new StringBundler(
-					2 + (orderByComparator.getOrderByFields().length * 2));
-
-				sb.append(_SQL_SELECT_AFFILIATECOMMISSION);
-
-				appendOrderByComparator(
-					sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
-
-				sql = sb.toString();
-			}
-			else {
-				sql = _SQL_SELECT_AFFILIATECOMMISSION;
-
-				sql = sql.concat(AffiliateCommissionModelImpl.ORDER_BY_JPQL);
-			}
-
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(sql);
-
-				list = (List<AffiliateCommission>)QueryUtil.list(
-					query, getDialect(), start, end);
-
-				cacheResult(list);
-
-				if (useFinderCache) {
-					finderCache.putResult(finderPath, finderArgs, list);
-				}
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return list;
-	}
-
-	/**
-	 * Removes all the affiliate commissions from the database.
-	 *
-	 */
-	@Override
-	public void removeAll() {
-		for (AffiliateCommission affiliateCommission : findAll()) {
-			remove(affiliateCommission);
-		}
-	}
-
-	/**
-	 * Returns the number of affiliate commissions.
-	 *
-	 * @return the number of affiliate commissions
-	 */
-	@Override
-	public int countAll() {
-		Long count = (Long)finderCache.getResult(
-			_finderPathCountAll, FINDER_ARGS_EMPTY);
-
-		if (count == null) {
-			Session session = null;
-
-			try {
-				session = openSession();
-
-				Query query = session.createQuery(
-					_SQL_COUNT_AFFILIATECOMMISSION);
-
-				count = (Long)query.uniqueResult();
-
-				finderCache.putResult(
-					_finderPathCountAll, FINDER_ARGS_EMPTY, count);
-			}
-			catch (Exception exception) {
-				throw processException(exception);
-			}
-			finally {
-				closeSession(session);
-			}
-		}
-
-		return count.intValue();
-	}
-
-	@Override
-	public Set<String> getBadColumnNames() {
-		return _badColumnNames;
-	}
-
-	@Override
-	protected EntityCache getEntityCache() {
-		return entityCache;
-	}
-
-	@Override
-	protected String getPKDBName() {
-		return "AffiliateCommissionIndex";
-	}
-
-	@Override
-	protected String getSelectSQL() {
-		return _SQL_SELECT_AFFILIATECOMMISSION;
-	}
-
-	@Override
-	protected Map<String, Integer> getTableColumnsMap() {
-		return AffiliateCommissionModelImpl.TABLE_COLUMNS_MAP;
-	}
-
-	/**
-	 * Initializes the affiliate commission persistence.
-	 */
-	@Activate
-	public void activate(BundleContext bundleContext) {
-		_bundleContext = bundleContext;
-
-		_argumentsResolverServiceRegistration = _bundleContext.registerService(
-			ArgumentsResolver.class,
-			new AffiliateCommissionModelArgumentsResolver(),
-			new HashMapDictionary<>());
-
-		_finderPathWithPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathWithoutPaginationFindAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0],
-			new String[0], true);
-
-		_finderPathCountAll = new FinderPath(
-			FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll",
-			new String[0], new String[0], false);
-	}
-
-	@Deactivate
-	public void deactivate() {
-		entityCache.removeCache(AffiliateCommissionImpl.class.getName());
-
-		_argumentsResolverServiceRegistration.unregister();
-	}
-
-	@Override
-	@Reference(
-		target = resellermanagementPersistenceConstants.SERVICE_CONFIGURATION_FILTER,
-		unbind = "-"
-	)
-	public void setConfiguration(Configuration configuration) {
-	}
-
-	@Override
-	@Reference(
-		target = resellermanagementPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setDataSource(DataSource dataSource) {
-		super.setDataSource(dataSource);
-	}
-
-	@Override
-	@Reference(
-		target = resellermanagementPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER,
-		unbind = "-"
-	)
-	public void setSessionFactory(SessionFactory sessionFactory) {
-		super.setSessionFactory(sessionFactory);
-	}
-
-	private BundleContext _bundleContext;
-
-	@Reference
-	protected EntityCache entityCache;
-
-	@Reference
-	protected FinderCache finderCache;
-
-	private static final String _SQL_SELECT_AFFILIATECOMMISSION =
-		"SELECT affiliateCommission FROM AffiliateCommission affiliateCommission";
-
-	private static final String _SQL_COUNT_AFFILIATECOMMISSION =
-		"SELECT COUNT(affiliateCommission) FROM AffiliateCommission affiliateCommission";
-
-	private static final String _ORDER_BY_ENTITY_ALIAS = "affiliateCommission.";
-
-	private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY =
-		"No AffiliateCommission exists with the primary key ";
-
-	private static final Log _log = LogFactoryUtil.getLog(
-		AffiliateCommissionPersistenceImpl.class);
-
-	private static final Set<String> _badColumnNames = SetUtil.fromArray(
-		new String[] {
-			"affiliateCommissionIndex", "affiliateUserIndex", "billIndex",
-			"userIndex", "commissionAmount", "createDate", "commissionPer"
-		});
-
-	@Override
-	protected FinderCache getFinderCache() {
-		return finderCache;
-	}
-
-	private ServiceRegistration<ArgumentsResolver>
-		_argumentsResolverServiceRegistration;
-
-	private static class AffiliateCommissionModelArgumentsResolver
-		implements ArgumentsResolver {
-
-		@Override
-		public Object[] getArguments(
-			FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn,
-			boolean original) {
-
-			String[] columnNames = finderPath.getColumnNames();
-
-			if ((columnNames == null) || (columnNames.length == 0)) {
-				if (baseModel.isNew()) {
-					return FINDER_ARGS_EMPTY;
-				}
-
-				return null;
-			}
-
-			AffiliateCommissionModelImpl affiliateCommissionModelImpl =
-				(AffiliateCommissionModelImpl)baseModel;
-
-			long columnBitmask =
-				affiliateCommissionModelImpl.getColumnBitmask();
-
-			if (!checkColumn || (columnBitmask == 0)) {
-				return _getValue(
-					affiliateCommissionModelImpl, columnNames, original);
-			}
-
-			Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(
-				finderPath);
-
-			if (finderPathColumnBitmask == null) {
-				finderPathColumnBitmask = 0L;
-
-				for (String columnName : columnNames) {
-					finderPathColumnBitmask |=
-						affiliateCommissionModelImpl.getColumnBitmask(
-							columnName);
-				}
-
-				_finderPathColumnBitmasksCache.put(
-					finderPath, finderPathColumnBitmask);
-			}
-
-			if ((columnBitmask & finderPathColumnBitmask) != 0) {
-				return _getValue(
-					affiliateCommissionModelImpl, columnNames, original);
-			}
-
-			return null;
-		}
-
-		@Override
-		public String getClassName() {
-			return AffiliateCommissionImpl.class.getName();
-		}
-
-		@Override
-		public String getTableName() {
-			return AffiliateCommissionTable.INSTANCE.getTableName();
-		}
-
-		private Object[] _getValue(
-			AffiliateCommissionModelImpl affiliateCommissionModelImpl,
-			String[] columnNames, boolean original) {
-
-			Object[] arguments = new Object[columnNames.length];
-
-			for (int i = 0; i < arguments.length; i++) {
-				String columnName = columnNames[i];
-
-				if (original) {
-					arguments[i] =
-						affiliateCommissionModelImpl.getColumnOriginalValue(
-							columnName);
-				}
-				else {
-					arguments[i] = affiliateCommissionModelImpl.getColumnValue(
-						columnName);
-				}
-			}
-
-			return arguments;
-		}
-
-		private static Map<FinderPath, Long> _finderPathColumnBitmasksCache =
-			new ConcurrentHashMap<>();
-
-	}
-
+@Component(service = {AffiliateCommissionPersistence.class, BasePersistence.class})
+public class AffiliateCommissionPersistenceImpl extends BasePersistenceImpl<AffiliateCommission> implements AffiliateCommissionPersistence
+{
+
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never modify or reference this class directly. Always use
+     * <code>AffiliateCommissionUtil</code> to access the affiliate commission
+     * persistence. Modify <code>service.xml</code> and rerun ServiceBuilder to regenerate
+     * this class.
+     */
+    public static final String FINDER_CLASS_NAME_ENTITY = AffiliateCommissionImpl.class.getName();
+    public static final String FINDER_CLASS_NAME_LIST_WITH_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List1";
+    public static final String FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION = FINDER_CLASS_NAME_ENTITY + ".List2";
+    private FinderPath _finderPathWithPaginationFindAll;
+    private FinderPath _finderPathWithoutPaginationFindAll;
+    private FinderPath _finderPathCountAll;
+
+
+    public AffiliateCommissionPersistenceImpl()
+    {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("affiliateCommissionIndex", "AffiliateCommissionIndex");
+        dbColumnNames.put("affiliateUserIndex", "AffiliateUserIndex");
+        dbColumnNames.put("billIndex", "BillIndex");
+        dbColumnNames.put("userIndex", "UserIndex");
+        dbColumnNames.put("commissionAmount", "CommissionAmount");
+        dbColumnNames.put("createDate", "CreateDate");
+        dbColumnNames.put("commissionPer", "CommissionPer");
+        setDBColumnNames(dbColumnNames);
+        setModelClass(AffiliateCommission.class);
+        setModelImplClass(AffiliateCommissionImpl.class);
+        setModelPKClass(long.class);
+        setTable(AffiliateCommissionTable.INSTANCE);
+    }
+
+
+    /**
+     * Caches the affiliate commission in the entity cache if it is enabled.
+     *
+     * @param affiliateCommission the affiliate commission
+     */
+    @Override
+    public void cacheResult(AffiliateCommission affiliateCommission)
+    {
+        entityCache.putResult(AffiliateCommissionImpl.class, affiliateCommission.getPrimaryKey(), affiliateCommission);
+    }
+
+
+    /**
+     * Caches the affiliate commissions in the entity cache if it is enabled.
+     *
+     * @param affiliateCommissions the affiliate commissions
+     */
+    @Override
+    public void cacheResult(List<AffiliateCommission> affiliateCommissions)
+    {
+        for (AffiliateCommission affiliateCommission : affiliateCommissions)
+        {
+            if (entityCache.getResult(AffiliateCommissionImpl.class, affiliateCommission.getPrimaryKey()) == null)
+            {
+                cacheResult(affiliateCommission);
+            }
+        }
+    }
+
+
+    /**
+     * Clears the cache for all affiliate commissions.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache()
+    {
+        entityCache.clearCache(AffiliateCommissionImpl.class);
+        finderCache.clearCache(AffiliateCommissionImpl.class);
+    }
+
+
+    /**
+     * Clears the cache for the affiliate commission.
+     *
+     * <p>
+     * The <code>EntityCache</code> and <code>FinderCache</code> are both cleared by this
+     * method.
+     * </p>
+     */
+    @Override
+    public void clearCache(AffiliateCommission affiliateCommission)
+    {
+        entityCache.removeResult(AffiliateCommissionImpl.class, affiliateCommission);
+    }
+
+
+    @Override
+    public void clearCache(List<AffiliateCommission> affiliateCommissions)
+    {
+        for (AffiliateCommission affiliateCommission : affiliateCommissions)
+        {
+            entityCache.removeResult(AffiliateCommissionImpl.class, affiliateCommission);
+        }
+    }
+
+
+    @Override
+    public void clearCache(Set<Serializable> primaryKeys)
+    {
+        finderCache.clearCache(AffiliateCommissionImpl.class);
+        for (Serializable primaryKey : primaryKeys)
+        {
+            entityCache.removeResult(AffiliateCommissionImpl.class, primaryKey);
+        }
+    }
+
+
+    /**
+     * Creates a new affiliate commission with the primary key. Does not add the affiliate
+     * commission to the database.
+     *
+     * @param affiliateCommissionIndex the primary key for the new affiliate commission
+     * @return the new affiliate commission
+     */
+    @Override
+    public AffiliateCommission create(long affiliateCommissionIndex)
+    {
+        AffiliateCommission affiliateCommission = new AffiliateCommissionImpl();
+        affiliateCommission.setNew(true);
+        affiliateCommission.setPrimaryKey(affiliateCommissionIndex);
+        return affiliateCommission;
+    }
+
+
+    /**
+     * Removes the affiliate commission with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param affiliateCommissionIndex the primary key of the affiliate commission
+     * @return the affiliate commission that was removed
+     * @throws NoSuchAffiliateCommissionException if a affiliate commission with the
+     *             primary key could not be found
+     */
+    @Override
+    public AffiliateCommission remove(long affiliateCommissionIndex) throws NoSuchAffiliateCommissionException
+    {
+        return remove((Serializable) affiliateCommissionIndex);
+    }
+
+
+    /**
+     * Removes the affiliate commission with the primary key from the database. Also
+     * notifies the appropriate model listeners.
+     *
+     * @param primaryKey the primary key of the affiliate commission
+     * @return the affiliate commission that was removed
+     * @throws NoSuchAffiliateCommissionException if a affiliate commission with the
+     *             primary key could not be found
+     */
+    @Override
+    public AffiliateCommission remove(Serializable primaryKey) throws NoSuchAffiliateCommissionException
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            AffiliateCommission affiliateCommission = (AffiliateCommission) session.get(AffiliateCommissionImpl.class, primaryKey);
+            if (affiliateCommission == null)
+            {
+                if (_log.isDebugEnabled())
+                {
+                    _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+                }
+                throw new NoSuchAffiliateCommissionException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            return remove(affiliateCommission);
+        }
+        catch (NoSuchAffiliateCommissionException noSuchEntityException)
+        {
+            throw noSuchEntityException;
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+    }
+
+
+    @Override
+    protected AffiliateCommission removeImpl(AffiliateCommission affiliateCommission)
+    {
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (!session.contains(affiliateCommission))
+            {
+                affiliateCommission = (AffiliateCommission) session.get(AffiliateCommissionImpl.class, affiliateCommission.getPrimaryKeyObj());
+            }
+            if (affiliateCommission != null)
+            {
+                session.delete(affiliateCommission);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        if (affiliateCommission != null)
+        {
+            clearCache(affiliateCommission);
+        }
+        return affiliateCommission;
+    }
+
+
+    @Override
+    public AffiliateCommission updateImpl(AffiliateCommission affiliateCommission)
+    {
+        boolean isNew = affiliateCommission.isNew();
+        Session session = null;
+        try
+        {
+            session = openSession();
+            if (isNew)
+            {
+                session.save(affiliateCommission);
+            }
+            else
+            {
+                affiliateCommission = (AffiliateCommission) session.merge(affiliateCommission);
+            }
+        }
+        catch (Exception exception)
+        {
+            throw processException(exception);
+        }
+        finally
+        {
+            closeSession(session);
+        }
+        entityCache.putResult(AffiliateCommissionImpl.class, affiliateCommission, false, true);
+        if (isNew)
+        {
+            affiliateCommission.setNew(false);
+        }
+        affiliateCommission.resetOriginalValues();
+        return affiliateCommission;
+    }
+
+
+    /**
+     * Returns the affiliate commission with the primary key or throws a
+     * <code>com.liferay.portal.kernel.exception.NoSuchModelException</code> if it could
+     * not be found.
+     *
+     * @param primaryKey the primary key of the affiliate commission
+     * @return the affiliate commission
+     * @throws NoSuchAffiliateCommissionException if a affiliate commission with the
+     *             primary key could not be found
+     */
+    @Override
+    public AffiliateCommission findByPrimaryKey(Serializable primaryKey) throws NoSuchAffiliateCommissionException
+    {
+        AffiliateCommission affiliateCommission = fetchByPrimaryKey(primaryKey);
+        if (affiliateCommission == null)
+        {
+            if (_log.isDebugEnabled())
+            {
+                _log.debug(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+            }
+            throw new NoSuchAffiliateCommissionException(_NO_SUCH_ENTITY_WITH_PRIMARY_KEY + primaryKey);
+        }
+        return affiliateCommission;
+    }
+
+
+    /**
+     * Returns the affiliate commission with the primary key or throws a
+     * <code>NoSuchAffiliateCommissionException</code> if it could not be found.
+     *
+     * @param affiliateCommissionIndex the primary key of the affiliate commission
+     * @return the affiliate commission
+     * @throws NoSuchAffiliateCommissionException if a affiliate commission with the
+     *             primary key could not be found
+     */
+    @Override
+    public AffiliateCommission findByPrimaryKey(long affiliateCommissionIndex) throws NoSuchAffiliateCommissionException
+    {
+        return findByPrimaryKey((Serializable) affiliateCommissionIndex);
+    }
+
+
+    /**
+     * Returns the affiliate commission with the primary key or returns <code>null</code>
+     * if it could not be found.
+     *
+     * @param affiliateCommissionIndex the primary key of the affiliate commission
+     * @return the affiliate commission, or <code>null</code> if a affiliate commission
+     *         with the primary key could not be found
+     */
+    @Override
+    public AffiliateCommission fetchByPrimaryKey(long affiliateCommissionIndex)
+    {
+        return fetchByPrimaryKey((Serializable) affiliateCommissionIndex);
+    }
+
+
+    /**
+     * Returns all the affiliate commissions.
+     *
+     * @return the affiliate commissions
+     */
+    @Override
+    public List<AffiliateCommission> findAll()
+    {
+        return findAll(QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+    }
+
+
+    /**
+     * Returns a range of all the affiliate commissions.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of affiliate commissions
+     * @param end the upper bound of the range of affiliate commissions (not inclusive)
+     * @return the range of affiliate commissions
+     */
+    @Override
+    public List<AffiliateCommission> findAll(int start, int end)
+    {
+        return findAll(start, end, null);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate commissions.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of affiliate commissions
+     * @param end the upper bound of the range of affiliate commissions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @return the ordered range of affiliate commissions
+     */
+    @Override
+    public List<AffiliateCommission> findAll(int start, int end, OrderByComparator<AffiliateCommission> orderByComparator)
+    {
+        return findAll(start, end, orderByComparator, true);
+    }
+
+
+    /**
+     * Returns an ordered range of all the affiliate commissions.
+     *
+     * <p>
+     * Useful when paginating results. Returns a maximum of <code>end - start</code>
+     * instances. <code>start</code> and <code>end</code> are not primary keys, they are
+     * indexes in the result set. Thus, <code>0</code> refers to the first result in the
+     * set. Setting both <code>start</code> and <code>end</code> to
+     * <code>QueryUtil#ALL_POS</code> will return the full result set. If
+     * <code>orderByComparator</code> is specified, then the query will include the given
+     * ORDER BY logic. If <code>orderByComparator</code> is absent, then the query will
+     * include the default ORDER BY logic from <code>AffiliateCommissionModelImpl</code>.
+     * </p>
+     *
+     * @param start the lower bound of the range of affiliate commissions
+     * @param end the upper bound of the range of affiliate commissions (not inclusive)
+     * @param orderByComparator the comparator to order the results by (optionally
+     *            <code>null</code>)
+     * @param useFinderCache whether to use the finder cache
+     * @return the ordered range of affiliate commissions
+     */
+    @Override
+    public List<AffiliateCommission> findAll(int start, int end, OrderByComparator<AffiliateCommission> orderByComparator, boolean useFinderCache)
+    {
+        FinderPath finderPath = null;
+        Object[] finderArgs = null;
+        if ((start == QueryUtil.ALL_POS) && (end == QueryUtil.ALL_POS) && (orderByComparator == null))
+        {
+            if (useFinderCache)
+            {
+                finderPath = _finderPathWithoutPaginationFindAll;
+                finderArgs = FINDER_ARGS_EMPTY;
+            }
+        }
+        else if (useFinderCache)
+        {
+            finderPath = _finderPathWithPaginationFindAll;
+            finderArgs = new Object[]{start, end, orderByComparator};
+        }
+        List<AffiliateCommission> list = null;
+        if (useFinderCache)
+        {
+            list = (List<AffiliateCommission>) finderCache.getResult(finderPath, finderArgs);
+        }
+        if (list == null)
+        {
+            StringBundler sb = null;
+            String sql = null;
+            if (orderByComparator != null)
+            {
+                sb = new StringBundler(2 + (orderByComparator.getOrderByFields().length * 2));
+                sb.append(_SQL_SELECT_AFFILIATECOMMISSION);
+                appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
+                sql = sb.toString();
+            }
+            else
+            {
+                sql = _SQL_SELECT_AFFILIATECOMMISSION;
+                sql = sql.concat(AffiliateCommissionModelImpl.ORDER_BY_JPQL);
+            }
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(sql);
+                list = (List<AffiliateCommission>) QueryUtil.list(query, getDialect(), start, end);
+                cacheResult(list);
+                if (useFinderCache)
+                {
+                    finderCache.putResult(finderPath, finderArgs, list);
+                }
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return list;
+    }
+
+
+    /**
+     * Removes all the affiliate commissions from the database.
+     *
+     */
+    @Override
+    public void removeAll()
+    {
+        for (AffiliateCommission affiliateCommission : findAll())
+        {
+            remove(affiliateCommission);
+        }
+    }
+
+
+    /**
+     * Returns the number of affiliate commissions.
+     *
+     * @return the number of affiliate commissions
+     */
+    @Override
+    public int countAll()
+    {
+        Long count = (Long) finderCache.getResult(_finderPathCountAll, FINDER_ARGS_EMPTY);
+        if (count == null)
+        {
+            Session session = null;
+            try
+            {
+                session = openSession();
+                Query query = session.createQuery(_SQL_COUNT_AFFILIATECOMMISSION);
+                count = (Long) query.uniqueResult();
+                finderCache.putResult(_finderPathCountAll, FINDER_ARGS_EMPTY, count);
+            }
+            catch (Exception exception)
+            {
+                throw processException(exception);
+            }
+            finally
+            {
+                closeSession(session);
+            }
+        }
+        return count.intValue();
+    }
+
+
+    @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
+    protected EntityCache getEntityCache()
+    {
+        return entityCache;
+    }
+
+
+    @Override
+    protected String getPKDBName()
+    {
+        return "AffiliateCommissionIndex";
+    }
+
+
+    @Override
+    protected String getSelectSQL()
+    {
+        return _SQL_SELECT_AFFILIATECOMMISSION;
+    }
+
+
+    @Override
+    protected Map<String, Integer> getTableColumnsMap()
+    {
+        return AffiliateCommissionModelImpl.TABLE_COLUMNS_MAP;
+    }
+
+
+    /**
+     * Initializes the affiliate commission persistence.
+     */
+    @Activate
+    public void activate(BundleContext bundleContext)
+    {
+        _bundleContext = bundleContext;
+        _argumentsResolverServiceRegistration = _bundleContext.registerService(ArgumentsResolver.class,
+                new AffiliateCommissionModelArgumentsResolver(), new HashMapDictionary<>());
+        _finderPathWithPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findAll", new String[0], new String[0], true);
+        _finderPathWithoutPaginationFindAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "findAll", new String[0], new String[0],
+                true);
+        _finderPathCountAll = new FinderPath(FINDER_CLASS_NAME_LIST_WITHOUT_PAGINATION, "countAll", new String[0], new String[0], false);
+    }
+
+
+    @Deactivate
+    public void deactivate()
+    {
+        entityCache.removeCache(AffiliateCommissionImpl.class.getName());
+        _argumentsResolverServiceRegistration.unregister();
+    }
+
+
+    @Override
+    @Reference(target = resellermanagementPersistenceConstants.SERVICE_CONFIGURATION_FILTER, unbind = "-")
+    public void setConfiguration(Configuration configuration)
+    {
+    }
+
+
+    @Override
+    @Reference(target = resellermanagementPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setDataSource(DataSource dataSource)
+    {
+        super.setDataSource(dataSource);
+    }
+
+
+    @Override
+    @Reference(target = resellermanagementPersistenceConstants.ORIGIN_BUNDLE_SYMBOLIC_NAME_FILTER, unbind = "-")
+    public void setSessionFactory(SessionFactory sessionFactory)
+    {
+        super.setSessionFactory(sessionFactory);
+    }
+
+    private BundleContext _bundleContext;
+    @Reference
+    protected EntityCache entityCache;
+    @Reference
+    protected FinderCache finderCache;
+    private static final String _SQL_SELECT_AFFILIATECOMMISSION = "SELECT affiliateCommission FROM AffiliateCommission affiliateCommission";
+    private static final String _SQL_COUNT_AFFILIATECOMMISSION = "SELECT COUNT(affiliateCommission) FROM AffiliateCommission affiliateCommission";
+    private static final String _ORDER_BY_ENTITY_ALIAS = "affiliateCommission.";
+    private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No AffiliateCommission exists with the primary key ";
+    private static final Log _log = LogFactoryUtil.getLog(AffiliateCommissionPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"affiliateCommissionIndex", "affiliateUserIndex", "billIndex",
+            "userIndex", "commissionAmount", "createDate", "commissionPer"});
+
+
+    @Override
+    protected FinderCache getFinderCache()
+    {
+        return finderCache;
+    }
+
+    private ServiceRegistration<ArgumentsResolver> _argumentsResolverServiceRegistration;
+
+    private static class AffiliateCommissionModelArgumentsResolver implements ArgumentsResolver
+    {
+
+        @Override
+        public Object[] getArguments(FinderPath finderPath, BaseModel<?> baseModel, boolean checkColumn, boolean original)
+        {
+            String[] columnNames = finderPath.getColumnNames();
+            if ((columnNames == null) || (columnNames.length == 0))
+            {
+                if (baseModel.isNew())
+                {
+                    return FINDER_ARGS_EMPTY;
+                }
+                return null;
+            }
+            AffiliateCommissionModelImpl affiliateCommissionModelImpl = (AffiliateCommissionModelImpl) baseModel;
+            long columnBitmask = affiliateCommissionModelImpl.getColumnBitmask();
+            if (!checkColumn || (columnBitmask == 0))
+            {
+                return _getValue(affiliateCommissionModelImpl, columnNames, original);
+            }
+            Long finderPathColumnBitmask = _finderPathColumnBitmasksCache.get(finderPath);
+            if (finderPathColumnBitmask == null)
+            {
+                finderPathColumnBitmask = 0L;
+                for (String columnName : columnNames)
+                {
+                    finderPathColumnBitmask |= affiliateCommissionModelImpl.getColumnBitmask(columnName);
+                }
+                _finderPathColumnBitmasksCache.put(finderPath, finderPathColumnBitmask);
+            }
+            if ((columnBitmask & finderPathColumnBitmask) != 0)
+            {
+                return _getValue(affiliateCommissionModelImpl, columnNames, original);
+            }
+            return null;
+        }
+
+
+        @Override
+        public String getClassName()
+        {
+            return AffiliateCommissionImpl.class.getName();
+        }
+
+
+        @Override
+        public String getTableName()
+        {
+            return AffiliateCommissionTable.INSTANCE.getTableName();
+        }
+
+
+        private Object[] _getValue(AffiliateCommissionModelImpl affiliateCommissionModelImpl, String[] columnNames, boolean original)
+        {
+            Object[] arguments = new Object[columnNames.length];
+            for (int i = 0; i < arguments.length; i++)
+            {
+                String columnName = columnNames[i];
+                if (original)
+                {
+                    arguments[i] = affiliateCommissionModelImpl.getColumnOriginalValue(columnName);
+                }
+                else
+                {
+                    arguments[i] = affiliateCommissionModelImpl.getColumnValue(columnName);
+                }
+            }
+            return arguments;
+        }
+
+        private static Map<FinderPath, Long> _finderPathColumnBitmasksCache = new ConcurrentHashMap<>();
+    }
 }

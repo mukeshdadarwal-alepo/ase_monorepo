@@ -28,8 +28,7 @@ public class ResellerAdviceHelper
         try
         {
             Class<?> clazz = Class.forName("com.alepo.se.crm.subscriber.aspect.AffiliateSubscriberAdviceUtil");
-            Method method = clazz.getMethod("addSubscriberAffiliate", Affiliates.class, AffiliateSubscriber.class,
-                    AffiliateSubscriberDetail.class);
+            Method method = clazz.getMethod("addSubscriberAffiliate", Affiliates.class, AffiliateSubscriber.class, AffiliateSubscriberDetail.class);
             method.invoke(null, affiliate, affiliateSubscriber, affiliateSubscriberDetail);
         }
         catch (ClassNotFoundException | NoSuchMethodException | SecurityException | IllegalAccessException | IllegalArgumentException

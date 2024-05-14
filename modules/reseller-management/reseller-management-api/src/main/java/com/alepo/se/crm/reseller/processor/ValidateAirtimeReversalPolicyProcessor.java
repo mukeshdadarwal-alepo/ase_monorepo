@@ -15,39 +15,43 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.List;
 
+
 @Component(service = RequestProcessorAbstract.class)
-public class ValidateAirtimeReversalPolicyProcessor extends RequestProcessorAbstract {
+public class ValidateAirtimeReversalPolicyProcessor extends RequestProcessorAbstract
+{
 
-	private static Log logger = LogFactoryUtil.getLog(ValidateAirtimeReversalPolicyProcessor.class);
-	private final String associated_Affiliate = "AssociatedAffiliate";
-	
-	public ValidateAirtimeReversalPolicyProcessor()
-			throws AlepoCustomException {
-		super(null, false);
-		
-	}
-	@Override
-	public DelegateResponse processRequest(DelegateContext ctx) {
-		DelegateResponse delegateResponse = new DelegateResponse();
-		String primaryKey = ctx.getStringValue("primaryKey");
-		delegateResponse.setStatusKey(ctx.getOperationCode(), AdminErrorCodes.KEY_SUCCESS);
-		try {
+    private static Log logger = LogFactoryUtil.getLog(ValidateAirtimeReversalPolicyProcessor.class);
+    private final String associated_Affiliate = "AssociatedAffiliate";
 
-			String query = SqlQueriesUtil.getInstance().getQuery(associated_Affiliate);
-			query = query.replace("SELECT_CLAUSE", "AFFILIATEINDEX");
-			query = query.replace("WHERE_CLAUSE", "airtimereversalpolicyindex=" + primaryKey);
-			logger.info("Executing query:" + query);
-			List<Object> affiliateCount = CustomQueryLocalServiceUtil.queryResultSet(query, 1);
-			if (affiliateCount.size() >= 1) {
-				delegateResponse.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.AFFILIATE_LINKED);
-			}
-		} catch (SystemException e) {
-			logger.error("Error occured while deleting Airtime Reversal Policy" + e.getMessage());
-		}
 
-		return delegateResponse;
-	}
+    public ValidateAirtimeReversalPolicyProcessor() throws AlepoCustomException
+    {
+        super(null, false);
+    }
 
+
+    @Override
+    public DelegateResponse processRequest(DelegateContext ctx)
+    {
+        DelegateResponse delegateResponse = new DelegateResponse();
+        String primaryKey = ctx.getStringValue("primaryKey");
+        delegateResponse.setStatusKey(ctx.getOperationCode(), AdminErrorCodes.KEY_SUCCESS);
+        try
+        {
+            String query = SqlQueriesUtil.getInstance().getQuery(associated_Affiliate);
+            query = query.replace("SELECT_CLAUSE", "AFFILIATEINDEX");
+            query = query.replace("WHERE_CLAUSE", "airtimereversalpolicyindex=" + primaryKey);
+            logger.info("Executing query:" + query);
+            List<Object> affiliateCount = CustomQueryLocalServiceUtil.queryResultSet(query, 1);
+            if (affiliateCount.size() >= 1)
+            {
+                delegateResponse.setStatusKey(ctx.getOperationCode(), ResellerErrorCode.AFFILIATE_LINKED);
+            }
+        }
+        catch (SystemException e)
+        {
+            logger.error("Error occured while deleting Airtime Reversal Policy" + e.getMessage());
+        }
+        return delegateResponse;
+    }
 }
-
-

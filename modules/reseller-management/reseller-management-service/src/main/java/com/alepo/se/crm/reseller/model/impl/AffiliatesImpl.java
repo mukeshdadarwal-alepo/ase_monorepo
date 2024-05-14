@@ -19,6 +19,7 @@ import com.liferay.portal.kernel.exception.SystemException;
 import java.util.ArrayList;
 import java.util.List;
 
+
 /**
  * The extended model implementation for the Affiliates service. Represents a row in the
  * &quot;affiliates&quot; database table, with each column mapped to a property of this
@@ -35,17 +36,18 @@ import java.util.List;
 public class AffiliatesImpl extends AffiliatesBaseImpl
 {
 
-    public AffiliatesImpl() 
+    public AffiliatesImpl()
     {
     }
 
-    public List<AffiliateAllowances> fetchAllWalletBanks() throws PortalException, SystemException 
+
+    public List<AffiliateAllowances> fetchAllWalletBanks() throws PortalException, SystemException
     {
         List<AffiliateAllowances> walletBanks = new ArrayList<AffiliateAllowances>();
         List<AffiliateAllowances> banks = affiliateAllBanks();
-        for (AffiliateAllowances instance : banks) 
+        for (AffiliateAllowances instance : banks)
         {
-            if (instance.isWalletBank()) 
+            if (instance.isWalletBank())
             {
                 walletBanks.add(instance);
             }
@@ -53,14 +55,15 @@ public class AffiliatesImpl extends AffiliatesBaseImpl
         return walletBanks;
     }
 
-    public List<AffiliateAllowances> affiliateAllBanks() throws PortalException, SystemException 
+
+    public List<AffiliateAllowances> affiliateAllBanks() throws PortalException, SystemException
     {
         return AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(getAffiliateIndex());
     }
-    
+
+
     public double balanceWithMaxDebt() throws PortalException, SystemException
     {
         return getCreditLimit() + getUserPaymentBalance();
     }
-
 }

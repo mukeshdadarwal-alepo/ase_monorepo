@@ -517,8 +517,8 @@ public class AffiliateSubscriber
     {
         this._customNumField5 = _customNumField5;
     }
-    
-    
+
+
     /**
      * Gets the _billingPolicyIndex.
      * 

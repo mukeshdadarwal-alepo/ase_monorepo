@@ -11,259 +11,177 @@ import java.util.Date;
  */
 public class AffiliateSubscriberDetail
 {
-    
+
     /** The _user index. */
     private Long _userIndex;
-    
     /** The _first name. */
     private String _firstName;
-    
     /** The _middle name. */
     private String _middleName;
-    
     /** The _last name. */
     private String _lastName;
-    
     /** The _company. */
     private String _company;
-    
     /** The _address1. */
     private String _address1;
-    
     /** The _address2. */
     private String _address2;
-    
     /** The _city. */
     private String _city;
-    
     /** The _state. */
     private String _state;
-    
     /** The _country. */
     private String _country;
-    
     /** The _zip. */
     private String _zip;
-    
     /** The _phone home. */
     private String _phoneHome;
-    
     /** The _phone work. */
     private String _phoneWork;
-    
     /** The _phone fax. */
     private String _phoneFax;
-    
     /** The _email. */
     private String _email;
-    
     /** The _create date. */
     private Date _createDate;
-    
     /** The _last modify. */
     private Date _lastModify;
-    
     /** The _new user. */
     private Integer _newUser;
-    
     /** The _last charge. */
     private float _lastCharge;
-    
     /** The _total charge. */
     private float _totalCharge;
-    
     /** The _tax type. */
     private int _taxType;
-    
     /** The _credit card type. */
     private int _creditCardType;
-    
     /** The _encrypted credit card number. */
     private String _encryptedCreditCardNumber;
-    
     /** The _cc encryption method. */
     private int _ccEncryptionMethod;
-    
     /** The _credit expiration. */
     private int _creditExpiration;
-    
     /** The _credit holder name. */
     private String _creditHolderName;
-    
     /** The _credit holder address. */
     private String _creditHolderAddress;
-    
     /** The _credit holder city. */
     private String _creditHolderCity;
-    
     /** The _credit holder state. */
     private String _creditHolderState;
-    
     /** The _credit holder country. */
     private String _creditHolderCountry;
-    
     /** The _credit holder city zip. */
     private String _creditHolderCityZip;
-    
     /** The _custom info1. */
     private String _customInfo1;
-    
     /** The _custom info2. */
     private String _customInfo2;
-    
     /** The _custom info3. */
     private String _customInfo3;
-    
     /** The _custom info4. */
     private String _customInfo4;
-    
     /** The _custom info5. */
     private String _customInfo5;
-    
     /** The _custom info6. */
     private String _customInfo6;
-    
     /** The _custom info7. */
     private String _customInfo7;
-    
     /** The _custom info8. */
     private String _customInfo8;
-    
     /** The _custom info9. */
     private String _customInfo9;
-    
     /** The _custom info10. */
     private String _customInfo10;
-    
     /** The _custom info11. */
     private String _customInfo11;
-    
     /** The _custom info12. */
     private String _customInfo12;
-    
     /** The _custom info13. */
     private String _customInfo13;
-    
     /** The _custom info14. */
     private String _customInfo14;
-    
     /** The _custom info15. */
     private String _customInfo15;
-    
     /** The _custom info16. */
     private String _customInfo16;
-    
     /** The _custom info17. */
     private String _customInfo17;
-    
     /** The _custom info18. */
     private String _customInfo18;
-    
     /** The _custom info19. */
     private String _customInfo19;
-    
     /** The _custom info20. */
     private String _customInfo20;
-    
     /** The _custom info21. */
     private String _customInfo21;
-    
     /** The _custom info22. */
     private String _customInfo22;
-    
     /** The _custom info23. */
     private String _customInfo23;
-    
     /** The _custom info24. */
     private String _customInfo24;
-    
     /** The _custom info25. */
     private String _customInfo25;
-    
     /** The _custom info26. */
     private String _customInfo26;
-    
     /** The _custom info27. */
     private String _customInfo27;
-    
     /** The _custom info28. */
     private String _customInfo28;
-    
     /** The _custom info29. */
     private String _customInfo29;
-    
     /** The _custom info30. */
     private String _customInfo30;
-    
     /** The _comments. */
     private String _comments;
-    
     /** The _on expire action. */
     private int _onExpireAction;
-    
     /** The _new user bill. */
     private int _newUserBill;
-    
     /** The _mbr user index. */
     private int _mbrUserIndex;
-    
     /** The _is mbr. */
     private boolean _isMbr;
-    
     /** The _affiliate index. */
     private int _affiliateIndex;
-    
     /** The _payment method. */
     private int _paymentMethod;
-    
     /** The _bank name. */
     private String _bankName;
-    
     /** The _bank address. */
     private String _bankAddress;
-    
     /** The _bank account name. */
     private String _bankAccountName;
-    
     /** The _bank account number. */
     private String _bankAccountNumber;
-    
     /** The _transfer currency type. */
     private String _transferCurrencyType;
-    
     /** The _new product index. */
     private int _newProductIndex;
-    
     /** The _language. */
     private String _language;
-    
     /** The _preferred currency. */
     private String _preferredCurrency;
-    
     /** The _user category. */
     private String _userCategory;
-    
     /** The _user identification no. */
     private String _userIdentificationNo;
-    
     /** The _mobile. */
     private String _mobile;
-    
     /** The _security question. */
     private String _securityQuestion;
-    
     /** The _security answer. */
     private String _securityAnswer;
-    
     /** The _fax home. */
     private String _faxHome;
-    
     /** The _salutation. */
     private String _salutation;
-    
     /** The _date of birth. */
     private Date _dateOfBirth;
-    
+
+
     /**
      * Gets the _user index.
      *
@@ -273,7 +191,8 @@ public class AffiliateSubscriberDetail
     {
         return _userIndex;
     }
-    
+
+
     /**
      * Sets the _user index.
      *
@@ -283,7 +202,8 @@ public class AffiliateSubscriberDetail
     {
         this._userIndex = _userIndex;
     }
-    
+
+
     /**
      * Gets the _first name.
      *
@@ -293,7 +213,8 @@ public class AffiliateSubscriberDetail
     {
         return _firstName;
     }
-    
+
+
     /**
      * Sets the _first name.
      *
@@ -303,7 +224,8 @@ public class AffiliateSubscriberDetail
     {
         this._firstName = _firstName;
     }
-    
+
+
     /**
      * Gets the _middle name.
      *
@@ -313,7 +235,8 @@ public class AffiliateSubscriberDetail
     {
         return _middleName;
     }
-    
+
+
     /**
      * Sets the _middle name.
      *
@@ -323,7 +246,8 @@ public class AffiliateSubscriberDetail
     {
         this._middleName = _middleName;
     }
-    
+
+
     /**
      * Gets the _last name.
      *
@@ -333,7 +257,8 @@ public class AffiliateSubscriberDetail
     {
         return _lastName;
     }
-    
+
+
     /**
      * Sets the _last name.
      *
@@ -343,7 +268,8 @@ public class AffiliateSubscriberDetail
     {
         this._lastName = _lastName;
     }
-    
+
+
     /**
      * Gets the _company.
      *
@@ -353,7 +279,8 @@ public class AffiliateSubscriberDetail
     {
         return _company;
     }
-    
+
+
     /**
      * Sets the _company.
      *
@@ -363,7 +290,8 @@ public class AffiliateSubscriberDetail
     {
         this._company = _company;
     }
-    
+
+
     /**
      * Gets the _address1.
      *
@@ -373,7 +301,8 @@ public class AffiliateSubscriberDetail
     {
         return _address1;
     }
-    
+
+
     /**
      * Sets the _address1.
      *
@@ -383,7 +312,8 @@ public class AffiliateSubscriberDetail
     {
         this._address1 = _address1;
     }
-    
+
+
     /**
      * Gets the _address2.
      *
@@ -393,7 +323,8 @@ public class AffiliateSubscriberDetail
     {
         return _address2;
     }
-    
+
+
     /**
      * Sets the _address2.
      *
@@ -403,7 +334,8 @@ public class AffiliateSubscriberDetail
     {
         this._address2 = _address2;
     }
-    
+
+
     /**
      * Gets the _city.
      *
@@ -413,7 +345,8 @@ public class AffiliateSubscriberDetail
     {
         return _city;
     }
-    
+
+
     /**
      * Sets the _city.
      *
@@ -423,7 +356,8 @@ public class AffiliateSubscriberDetail
     {
         this._city = _city;
     }
-    
+
+
     /**
      * Gets the _state.
      *
@@ -433,7 +367,8 @@ public class AffiliateSubscriberDetail
     {
         return _state;
     }
-    
+
+
     /**
      * Sets the _state.
      *
@@ -443,7 +378,8 @@ public class AffiliateSubscriberDetail
     {
         this._state = _state;
     }
-    
+
+
     /**
      * Gets the _country.
      *
@@ -453,7 +389,8 @@ public class AffiliateSubscriberDetail
     {
         return _country;
     }
-    
+
+
     /**
      * Sets the _country.
      *
@@ -463,7 +400,8 @@ public class AffiliateSubscriberDetail
     {
         this._country = _country;
     }
-    
+
+
     /**
      * Gets the _zip.
      *
@@ -473,7 +411,8 @@ public class AffiliateSubscriberDetail
     {
         return _zip;
     }
-    
+
+
     /**
      * Sets the _zip.
      *
@@ -483,7 +422,8 @@ public class AffiliateSubscriberDetail
     {
         this._zip = _zip;
     }
-    
+
+
     /**
      * Gets the _phone home.
      *
@@ -493,7 +433,8 @@ public class AffiliateSubscriberDetail
     {
         return _phoneHome;
     }
-    
+
+
     /**
      * Sets the _phone home.
      *
@@ -503,7 +444,8 @@ public class AffiliateSubscriberDetail
     {
         this._phoneHome = _phoneHome;
     }
-    
+
+
     /**
      * Gets the _phone work.
      *
@@ -513,7 +455,8 @@ public class AffiliateSubscriberDetail
     {
         return _phoneWork;
     }
-    
+
+
     /**
      * Sets the _phone work.
      *
@@ -523,7 +466,8 @@ public class AffiliateSubscriberDetail
     {
         this._phoneWork = _phoneWork;
     }
-    
+
+
     /**
      * Gets the _phone fax.
      *
@@ -533,7 +477,8 @@ public class AffiliateSubscriberDetail
     {
         return _phoneFax;
     }
-    
+
+
     /**
      * Sets the _phone fax.
      *
@@ -543,7 +488,8 @@ public class AffiliateSubscriberDetail
     {
         this._phoneFax = _phoneFax;
     }
-    
+
+
     /**
      * Gets the _email.
      *
@@ -553,7 +499,8 @@ public class AffiliateSubscriberDetail
     {
         return _email;
     }
-    
+
+
     /**
      * Sets the _email.
      *
@@ -563,7 +510,8 @@ public class AffiliateSubscriberDetail
     {
         this._email = _email;
     }
-    
+
+
     /**
      * Gets the _create date.
      *
@@ -573,7 +521,8 @@ public class AffiliateSubscriberDetail
     {
         return _createDate;
     }
-    
+
+
     /**
      * Sets the _create date.
      *
@@ -583,7 +532,8 @@ public class AffiliateSubscriberDetail
     {
         this._createDate = _createDate;
     }
-    
+
+
     /**
      * Gets the _last modify.
      *
@@ -593,7 +543,8 @@ public class AffiliateSubscriberDetail
     {
         return _lastModify;
     }
-    
+
+
     /**
      * Sets the _last modify.
      *
@@ -603,7 +554,8 @@ public class AffiliateSubscriberDetail
     {
         this._lastModify = _lastModify;
     }
-    
+
+
     /**
      * Gets the _new user.
      *
@@ -613,7 +565,8 @@ public class AffiliateSubscriberDetail
     {
         return _newUser;
     }
-    
+
+
     /**
      * Sets the _new user.
      *
@@ -623,7 +576,8 @@ public class AffiliateSubscriberDetail
     {
         this._newUser = _newUser;
     }
-    
+
+
     /**
      * Gets the _last charge.
      *
@@ -633,7 +587,8 @@ public class AffiliateSubscriberDetail
     {
         return _lastCharge;
     }
-    
+
+
     /**
      * Sets the _last charge.
      *
@@ -643,7 +598,8 @@ public class AffiliateSubscriberDetail
     {
         this._lastCharge = _lastCharge;
     }
-    
+
+
     /**
      * Gets the _total charge.
      *
@@ -653,7 +609,8 @@ public class AffiliateSubscriberDetail
     {
         return _totalCharge;
     }
-    
+
+
     /**
      * Sets the _total charge.
      *
@@ -663,7 +620,8 @@ public class AffiliateSubscriberDetail
     {
         this._totalCharge = _totalCharge;
     }
-    
+
+
     /**
      * Gets the _tax type.
      *
@@ -673,7 +631,8 @@ public class AffiliateSubscriberDetail
     {
         return _taxType;
     }
-    
+
+
     /**
      * Sets the _tax type.
      *
@@ -683,7 +642,8 @@ public class AffiliateSubscriberDetail
     {
         this._taxType = _taxType;
     }
-    
+
+
     /**
      * Gets the _credit card type.
      *
@@ -693,7 +653,8 @@ public class AffiliateSubscriberDetail
     {
         return _creditCardType;
     }
-    
+
+
     /**
      * Sets the _credit card type.
      *
@@ -703,7 +664,8 @@ public class AffiliateSubscriberDetail
     {
         this._creditCardType = _creditCardType;
     }
-    
+
+
     /**
      * Gets the _encrypted credit card number.
      *
@@ -713,7 +675,8 @@ public class AffiliateSubscriberDetail
     {
         return _encryptedCreditCardNumber;
     }
-    
+
+
     /**
      * Sets the _encrypted credit card number.
      *
@@ -723,7 +686,8 @@ public class AffiliateSubscriberDetail
     {
         this._encryptedCreditCardNumber = _encryptedCreditCardNumber;
     }
-    
+
+
     /**
      * Gets the _cc encryption method.
      *
@@ -733,7 +697,8 @@ public class AffiliateSubscriberDetail
     {
         return _ccEncryptionMethod;
     }
-    
+
+
     /**
      * Sets the _cc encryption method.
      *
@@ -743,7 +708,8 @@ public class AffiliateSubscriberDetail
     {
         this._ccEncryptionMethod = _ccEncryptionMethod;
     }
-    
+
+
     /**
      * Gets the _credit expiration.
      *
@@ -753,7 +719,8 @@ public class AffiliateSubscriberDetail
     {
         return _creditExpiration;
     }
-    
+
+
     /**
      * Sets the _credit expiration.
      *
@@ -763,7 +730,8 @@ public class AffiliateSubscriberDetail
     {
         this._creditExpiration = _creditExpiration;
     }
-    
+
+
     /**
      * Gets the _credit holder name.
      *
@@ -773,7 +741,8 @@ public class AffiliateSubscriberDetail
     {
         return _creditHolderName;
     }
-    
+
+
     /**
      * Sets the _credit holder name.
      *
@@ -783,7 +752,8 @@ public class AffiliateSubscriberDetail
     {
         this._creditHolderName = _creditHolderName;
     }
-    
+
+
     /**
      * Gets the _credit holder address.
      *
@@ -793,7 +763,8 @@ public class AffiliateSubscriberDetail
     {
         return _creditHolderAddress;
     }
-    
+
+
     /**
      * Sets the _credit holder address.
      *
@@ -803,7 +774,8 @@ public class AffiliateSubscriberDetail
     {
         this._creditHolderAddress = _creditHolderAddress;
     }
-    
+
+
     /**
      * Gets the _credit holder city.
      *
@@ -813,7 +785,8 @@ public class AffiliateSubscriberDetail
     {
         return _creditHolderCity;
     }
-    
+
+
     /**
      * Sets the _credit holder city.
      *
@@ -823,7 +796,8 @@ public class AffiliateSubscriberDetail
     {
         this._creditHolderCity = _creditHolderCity;
     }
-    
+
+
     /**
      * Gets the _credit holder state.
      *
@@ -833,7 +807,8 @@ public class AffiliateSubscriberDetail
     {
         return _creditHolderState;
     }
-    
+
+
     /**
      * Sets the _credit holder state.
      *
@@ -843,7 +818,8 @@ public class AffiliateSubscriberDetail
     {
         this._creditHolderState = _creditHolderState;
     }
-    
+
+
     /**
      * Gets the _credit holder country.
      *
@@ -853,7 +829,8 @@ public class AffiliateSubscriberDetail
     {
         return _creditHolderCountry;
     }
-    
+
+
     /**
      * Sets the _credit holder country.
      *
@@ -863,7 +840,8 @@ public class AffiliateSubscriberDetail
     {
         this._creditHolderCountry = _creditHolderCountry;
     }
-    
+
+
     /**
      * Gets the _credit holder city zip.
      *
@@ -873,7 +851,8 @@ public class AffiliateSubscriberDetail
     {
         return _creditHolderCityZip;
     }
-    
+
+
     /**
      * Sets the _credit holder city zip.
      *
@@ -883,7 +862,8 @@ public class AffiliateSubscriberDetail
     {
         this._creditHolderCityZip = _creditHolderCityZip;
     }
-    
+
+
     /**
      * Gets the _custom info1.
      *
@@ -893,7 +873,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo1;
     }
-    
+
+
     /**
      * Sets the _custom info1.
      *
@@ -903,7 +884,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo1 = _customInfo1;
     }
-    
+
+
     /**
      * Gets the _custom info2.
      *
@@ -913,7 +895,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo2;
     }
-    
+
+
     /**
      * Sets the _custom info2.
      *
@@ -923,7 +906,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo2 = _customInfo2;
     }
-    
+
+
     /**
      * Gets the _custom info3.
      *
@@ -933,7 +917,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo3;
     }
-    
+
+
     /**
      * Sets the _custom info3.
      *
@@ -943,7 +928,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo3 = _customInfo3;
     }
-    
+
+
     /**
      * Gets the _custom info4.
      *
@@ -953,7 +939,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo4;
     }
-    
+
+
     /**
      * Sets the _custom info4.
      *
@@ -963,7 +950,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo4 = _customInfo4;
     }
-    
+
+
     /**
      * Gets the _custom info5.
      *
@@ -973,7 +961,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo5;
     }
-    
+
+
     /**
      * Sets the _custom info5.
      *
@@ -983,7 +972,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo5 = _customInfo5;
     }
-    
+
+
     /**
      * Gets the _custom info6.
      *
@@ -993,7 +983,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo6;
     }
-    
+
+
     /**
      * Sets the _custom info6.
      *
@@ -1003,7 +994,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo6 = _customInfo6;
     }
-    
+
+
     /**
      * Gets the _custom info7.
      *
@@ -1013,7 +1005,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo7;
     }
-    
+
+
     /**
      * Sets the _custom info7.
      *
@@ -1023,7 +1016,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo7 = _customInfo7;
     }
-    
+
+
     /**
      * Gets the _custom info8.
      *
@@ -1033,7 +1027,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo8;
     }
-    
+
+
     /**
      * Sets the _custom info8.
      *
@@ -1043,7 +1038,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo8 = _customInfo8;
     }
-    
+
+
     /**
      * Gets the _custom info9.
      *
@@ -1053,7 +1049,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo9;
     }
-    
+
+
     /**
      * Sets the _custom info9.
      *
@@ -1063,7 +1060,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo9 = _customInfo9;
     }
-    
+
+
     /**
      * Gets the _custom info10.
      *
@@ -1073,7 +1071,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo10;
     }
-    
+
+
     /**
      * Sets the _custom info10.
      *
@@ -1083,7 +1082,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo10 = _customInfo10;
     }
-    
+
+
     /**
      * Gets the _custom info11.
      *
@@ -1093,7 +1093,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo11;
     }
-    
+
+
     /**
      * Sets the _custom info11.
      *
@@ -1103,7 +1104,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo11 = _customInfo11;
     }
-    
+
+
     /**
      * Gets the _custom info12.
      *
@@ -1113,7 +1115,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo12;
     }
-    
+
+
     /**
      * Sets the _custom info12.
      *
@@ -1123,7 +1126,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo12 = _customInfo12;
     }
-    
+
+
     /**
      * Gets the _custom info13.
      *
@@ -1133,7 +1137,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo13;
     }
-    
+
+
     /**
      * Sets the _custom info13.
      *
@@ -1143,7 +1148,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo13 = _customInfo13;
     }
-    
+
+
     /**
      * Gets the _custom info14.
      *
@@ -1153,7 +1159,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo14;
     }
-    
+
+
     /**
      * Sets the _custom info14.
      *
@@ -1163,7 +1170,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo14 = _customInfo14;
     }
-    
+
+
     /**
      * Gets the _custom info15.
      *
@@ -1173,7 +1181,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo15;
     }
-    
+
+
     /**
      * Sets the _custom info15.
      *
@@ -1183,7 +1192,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo15 = _customInfo15;
     }
-    
+
+
     /**
      * Gets the _custom info16.
      *
@@ -1193,7 +1203,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo16;
     }
-    
+
+
     /**
      * Sets the _custom info16.
      *
@@ -1203,7 +1214,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo16 = _customInfo16;
     }
-    
+
+
     /**
      * Gets the _custom info17.
      *
@@ -1213,7 +1225,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo17;
     }
-    
+
+
     /**
      * Sets the _custom info17.
      *
@@ -1223,7 +1236,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo17 = _customInfo17;
     }
-    
+
+
     /**
      * Gets the _custom info18.
      *
@@ -1233,7 +1247,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo18;
     }
-    
+
+
     /**
      * Sets the _custom info18.
      *
@@ -1243,7 +1258,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo18 = _customInfo18;
     }
-    
+
+
     /**
      * Gets the _custom info19.
      *
@@ -1253,7 +1269,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo19;
     }
-    
+
+
     /**
      * Sets the _custom info19.
      *
@@ -1263,7 +1280,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo19 = _customInfo19;
     }
-    
+
+
     /**
      * Gets the _custom info20.
      *
@@ -1273,7 +1291,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo20;
     }
-    
+
+
     /**
      * Sets the _custom info20.
      *
@@ -1283,7 +1302,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo20 = _customInfo20;
     }
-    
+
+
     /**
      * Gets the _custom info21.
      *
@@ -1293,7 +1313,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo21;
     }
-    
+
+
     /**
      * Sets the _custom info21.
      *
@@ -1303,7 +1324,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo21 = _customInfo21;
     }
-    
+
+
     /**
      * Gets the _custom info22.
      *
@@ -1313,7 +1335,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo22;
     }
-    
+
+
     /**
      * Sets the _custom info22.
      *
@@ -1323,7 +1346,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo22 = _customInfo22;
     }
-    
+
+
     /**
      * Gets the _custom info23.
      *
@@ -1333,7 +1357,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo23;
     }
-    
+
+
     /**
      * Sets the _custom info23.
      *
@@ -1343,7 +1368,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo23 = _customInfo23;
     }
-    
+
+
     /**
      * Gets the _custom info24.
      *
@@ -1353,7 +1379,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo24;
     }
-    
+
+
     /**
      * Sets the _custom info24.
      *
@@ -1363,7 +1390,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo24 = _customInfo24;
     }
-    
+
+
     /**
      * Gets the _custom info25.
      *
@@ -1373,7 +1401,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo25;
     }
-    
+
+
     /**
      * Sets the _custom info25.
      *
@@ -1383,7 +1412,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo25 = _customInfo25;
     }
-    
+
+
     /**
      * Gets the _custom info26.
      *
@@ -1393,7 +1423,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo26;
     }
-    
+
+
     /**
      * Sets the _custom info26.
      *
@@ -1403,7 +1434,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo26 = _customInfo26;
     }
-    
+
+
     /**
      * Gets the _custom info27.
      *
@@ -1413,7 +1445,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo27;
     }
-    
+
+
     /**
      * Sets the _custom info27.
      *
@@ -1423,7 +1456,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo27 = _customInfo27;
     }
-    
+
+
     /**
      * Gets the _custom info28.
      *
@@ -1433,7 +1467,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo28;
     }
-    
+
+
     /**
      * Sets the _custom info28.
      *
@@ -1443,7 +1478,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo28 = _customInfo28;
     }
-    
+
+
     /**
      * Gets the _custom info29.
      *
@@ -1453,7 +1489,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo29;
     }
-    
+
+
     /**
      * Sets the _custom info29.
      *
@@ -1463,7 +1500,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo29 = _customInfo29;
     }
-    
+
+
     /**
      * Gets the _custom info30.
      *
@@ -1473,7 +1511,8 @@ public class AffiliateSubscriberDetail
     {
         return _customInfo30;
     }
-    
+
+
     /**
      * Sets the _custom info30.
      *
@@ -1483,7 +1522,8 @@ public class AffiliateSubscriberDetail
     {
         this._customInfo30 = _customInfo30;
     }
-    
+
+
     /**
      * Gets the _comments.
      *
@@ -1493,7 +1533,8 @@ public class AffiliateSubscriberDetail
     {
         return _comments;
     }
-    
+
+
     /**
      * Sets the _comments.
      *
@@ -1503,7 +1544,8 @@ public class AffiliateSubscriberDetail
     {
         this._comments = _comments;
     }
-    
+
+
     /**
      * Gets the _on expire action.
      *
@@ -1513,7 +1555,8 @@ public class AffiliateSubscriberDetail
     {
         return _onExpireAction;
     }
-    
+
+
     /**
      * Sets the _on expire action.
      *
@@ -1523,7 +1566,8 @@ public class AffiliateSubscriberDetail
     {
         this._onExpireAction = _onExpireAction;
     }
-    
+
+
     /**
      * Gets the _new user bill.
      *
@@ -1533,7 +1577,8 @@ public class AffiliateSubscriberDetail
     {
         return _newUserBill;
     }
-    
+
+
     /**
      * Sets the _new user bill.
      *
@@ -1543,7 +1588,8 @@ public class AffiliateSubscriberDetail
     {
         this._newUserBill = _newUserBill;
     }
-    
+
+
     /**
      * Gets the _mbr user index.
      *
@@ -1553,7 +1599,8 @@ public class AffiliateSubscriberDetail
     {
         return _mbrUserIndex;
     }
-    
+
+
     /**
      * Sets the _mbr user index.
      *
@@ -1563,7 +1610,8 @@ public class AffiliateSubscriberDetail
     {
         this._mbrUserIndex = _mbrUserIndex;
     }
-    
+
+
     /**
      * Checks if is _is mbr.
      *
@@ -1573,7 +1621,8 @@ public class AffiliateSubscriberDetail
     {
         return _isMbr;
     }
-    
+
+
     /**
      * Sets the _is mbr.
      *
@@ -1583,7 +1632,8 @@ public class AffiliateSubscriberDetail
     {
         this._isMbr = _isMbr;
     }
-    
+
+
     /**
      * Gets the _affiliate index.
      *
@@ -1593,7 +1643,8 @@ public class AffiliateSubscriberDetail
     {
         return _affiliateIndex;
     }
-    
+
+
     /**
      * Sets the _affiliate index.
      *
@@ -1603,7 +1654,8 @@ public class AffiliateSubscriberDetail
     {
         this._affiliateIndex = _affiliateIndex;
     }
-    
+
+
     /**
      * Gets the _payment method.
      *
@@ -1613,7 +1665,8 @@ public class AffiliateSubscriberDetail
     {
         return _paymentMethod;
     }
-    
+
+
     /**
      * Sets the _payment method.
      *
@@ -1623,7 +1676,8 @@ public class AffiliateSubscriberDetail
     {
         this._paymentMethod = _paymentMethod;
     }
-    
+
+
     /**
      * Gets the _bank name.
      *
@@ -1633,7 +1687,8 @@ public class AffiliateSubscriberDetail
     {
         return _bankName;
     }
-    
+
+
     /**
      * Sets the _bank name.
      *
@@ -1643,7 +1698,8 @@ public class AffiliateSubscriberDetail
     {
         this._bankName = _bankName;
     }
-    
+
+
     /**
      * Gets the _bank address.
      *
@@ -1653,7 +1709,8 @@ public class AffiliateSubscriberDetail
     {
         return _bankAddress;
     }
-    
+
+
     /**
      * Sets the _bank address.
      *
@@ -1663,7 +1720,8 @@ public class AffiliateSubscriberDetail
     {
         this._bankAddress = _bankAddress;
     }
-    
+
+
     /**
      * Gets the _bank account name.
      *
@@ -1673,7 +1731,8 @@ public class AffiliateSubscriberDetail
     {
         return _bankAccountName;
     }
-    
+
+
     /**
      * Sets the _bank account name.
      *
@@ -1683,7 +1742,8 @@ public class AffiliateSubscriberDetail
     {
         this._bankAccountName = _bankAccountName;
     }
-    
+
+
     /**
      * Gets the _bank account number.
      *
@@ -1693,7 +1753,8 @@ public class AffiliateSubscriberDetail
     {
         return _bankAccountNumber;
     }
-    
+
+
     /**
      * Sets the _bank account number.
      *
@@ -1703,7 +1764,8 @@ public class AffiliateSubscriberDetail
     {
         this._bankAccountNumber = _bankAccountNumber;
     }
-    
+
+
     /**
      * Gets the _transfer currency type.
      *
@@ -1713,7 +1775,8 @@ public class AffiliateSubscriberDetail
     {
         return _transferCurrencyType;
     }
-    
+
+
     /**
      * Sets the _transfer currency type.
      *
@@ -1723,7 +1786,8 @@ public class AffiliateSubscriberDetail
     {
         this._transferCurrencyType = _transferCurrencyType;
     }
-    
+
+
     /**
      * Gets the _new product index.
      *
@@ -1733,7 +1797,8 @@ public class AffiliateSubscriberDetail
     {
         return _newProductIndex;
     }
-    
+
+
     /**
      * Sets the _new product index.
      *
@@ -1743,7 +1808,8 @@ public class AffiliateSubscriberDetail
     {
         this._newProductIndex = _newProductIndex;
     }
-    
+
+
     /**
      * Gets the _language.
      *
@@ -1753,7 +1819,8 @@ public class AffiliateSubscriberDetail
     {
         return _language;
     }
-    
+
+
     /**
      * Sets the _language.
      *
@@ -1763,7 +1830,8 @@ public class AffiliateSubscriberDetail
     {
         this._language = _language;
     }
-    
+
+
     /**
      * Gets the _preferred currency.
      *
@@ -1773,7 +1841,8 @@ public class AffiliateSubscriberDetail
     {
         return _preferredCurrency;
     }
-    
+
+
     /**
      * Sets the _preferred currency.
      *
@@ -1783,7 +1852,8 @@ public class AffiliateSubscriberDetail
     {
         this._preferredCurrency = _preferredCurrency;
     }
-    
+
+
     /**
      * Gets the _user category.
      *
@@ -1793,7 +1863,8 @@ public class AffiliateSubscriberDetail
     {
         return _userCategory;
     }
-    
+
+
     /**
      * Sets the _user category.
      *
@@ -1803,7 +1874,8 @@ public class AffiliateSubscriberDetail
     {
         this._userCategory = _userCategory;
     }
-    
+
+
     /**
      * Gets the _user identification no.
      *
@@ -1813,7 +1885,8 @@ public class AffiliateSubscriberDetail
     {
         return _userIdentificationNo;
     }
-    
+
+
     /**
      * Sets the _user identification no.
      *
@@ -1823,7 +1896,8 @@ public class AffiliateSubscriberDetail
     {
         this._userIdentificationNo = _userIdentificationNo;
     }
-    
+
+
     /**
      * Gets the _mobile.
      *
@@ -1833,7 +1907,8 @@ public class AffiliateSubscriberDetail
     {
         return _mobile;
     }
-    
+
+
     /**
      * Sets the _mobile.
      *
@@ -1843,7 +1918,8 @@ public class AffiliateSubscriberDetail
     {
         this._mobile = _mobile;
     }
-    
+
+
     /**
      * Gets the _security question.
      *
@@ -1853,7 +1929,8 @@ public class AffiliateSubscriberDetail
     {
         return _securityQuestion;
     }
-    
+
+
     /**
      * Sets the _security question.
      *
@@ -1863,7 +1940,8 @@ public class AffiliateSubscriberDetail
     {
         this._securityQuestion = _securityQuestion;
     }
-    
+
+
     /**
      * Gets the _security answer.
      *
@@ -1873,7 +1951,8 @@ public class AffiliateSubscriberDetail
     {
         return _securityAnswer;
     }
-    
+
+
     /**
      * Sets the _security answer.
      *
@@ -1883,7 +1962,8 @@ public class AffiliateSubscriberDetail
     {
         this._securityAnswer = _securityAnswer;
     }
-    
+
+
     /**
      * Gets the _fax home.
      *
@@ -1893,7 +1973,8 @@ public class AffiliateSubscriberDetail
     {
         return _faxHome;
     }
-    
+
+
     /**
      * Sets the _fax home.
      *
@@ -1903,7 +1984,8 @@ public class AffiliateSubscriberDetail
     {
         this._faxHome = _faxHome;
     }
-    
+
+
     /**
      * Gets the _salutation.
      *
@@ -1913,7 +1995,8 @@ public class AffiliateSubscriberDetail
     {
         return _salutation;
     }
-    
+
+
     /**
      * Sets the _salutation.
      *
@@ -1923,7 +2006,8 @@ public class AffiliateSubscriberDetail
     {
         this._salutation = _salutation;
     }
-    
+
+
     /**
      * Gets the _date of birth.
      *
@@ -1933,7 +2017,8 @@ public class AffiliateSubscriberDetail
     {
         return _dateOfBirth;
     }
-    
+
+
     /**
      * Sets the _date of birth.
      *
@@ -1943,7 +2028,8 @@ public class AffiliateSubscriberDetail
     {
         this._dateOfBirth = _dateOfBirth;
     }
-    
+
+
     /**
      * Gets the _user fields update for.
      *
@@ -1953,7 +2039,8 @@ public class AffiliateSubscriberDetail
     {
         return _userFieldsUpdateFor;
     }
-    
+
+
     /**
      * Sets the _user fields update for.
      *
@@ -1963,7 +2050,8 @@ public class AffiliateSubscriberDetail
     {
         this._userFieldsUpdateFor = _userFieldsUpdateFor;
     }
-    
+
+
     /**
      * Gets the _lastselfcarelogin.
      *
@@ -1973,7 +2061,8 @@ public class AffiliateSubscriberDetail
     {
         return _lastselfcarelogin;
     }
-    
+
+
     /**
      * Sets the _lastselfcarelogin.
      *
@@ -1983,7 +2072,8 @@ public class AffiliateSubscriberDetail
     {
         this._lastselfcarelogin = _lastselfcarelogin;
     }
-    
+
+
     /**
      * Gets the _payment responsible.
      *
@@ -1993,7 +2083,8 @@ public class AffiliateSubscriberDetail
     {
         return _paymentResponsible;
     }
-    
+
+
     /**
      * Sets the _payment responsible.
      *
@@ -2003,7 +2094,8 @@ public class AffiliateSubscriberDetail
     {
         this._paymentResponsible = _paymentResponsible;
     }
-    
+
+
     /**
      * Gets the _custom date1.
      *
@@ -2013,7 +2105,8 @@ public class AffiliateSubscriberDetail
     {
         return _customDate1;
     }
-    
+
+
     /**
      * Sets the _custom date1.
      *
@@ -2023,7 +2116,8 @@ public class AffiliateSubscriberDetail
     {
         this._customDate1 = _customDate1;
     }
-    
+
+
     /**
      * Gets the _custom date2.
      *
@@ -2033,7 +2127,8 @@ public class AffiliateSubscriberDetail
     {
         return _customDate2;
     }
-    
+
+
     /**
      * Sets the _custom date2.
      *
@@ -2043,7 +2138,8 @@ public class AffiliateSubscriberDetail
     {
         this._customDate2 = _customDate2;
     }
-    
+
+
     /**
      * Gets the _custom date3.
      *
@@ -2053,7 +2149,8 @@ public class AffiliateSubscriberDetail
     {
         return _customDate3;
     }
-    
+
+
     /**
      * Sets the _custom date3.
      *
@@ -2063,7 +2160,8 @@ public class AffiliateSubscriberDetail
     {
         this._customDate3 = _customDate3;
     }
-    
+
+
     /**
      * Gets the _custom date4.
      *
@@ -2073,7 +2171,8 @@ public class AffiliateSubscriberDetail
     {
         return _customDate4;
     }
-    
+
+
     /**
      * Sets the _custom date4.
      *
@@ -2083,7 +2182,8 @@ public class AffiliateSubscriberDetail
     {
         this._customDate4 = _customDate4;
     }
-    
+
+
     /**
      * Gets the _custom date5.
      *
@@ -2093,7 +2193,8 @@ public class AffiliateSubscriberDetail
     {
         return _customDate5;
     }
-    
+
+
     /**
      * Sets the _custom date5.
      *
@@ -2103,30 +2204,21 @@ public class AffiliateSubscriberDetail
     {
         this._customDate5 = _customDate5;
     }
-    
+
     /** The _user fields update for. */
     private String _userFieldsUpdateFor;
-    
     /** The _lastselfcarelogin. */
     private Date _lastselfcarelogin;
-    
     /** The _payment responsible. */
     private Integer _paymentResponsible;
-    
     /** The _custom date1. */
     private Date _customDate1;
-    
     /** The _custom date2. */
     private Date _customDate2;
-    
     /** The _custom date3. */
     private Date _customDate3;
-    
     /** The _custom date4. */
     private Date _customDate4;
-    
     /** The _custom date5. */
     private Date _customDate5;
-
-    
 }

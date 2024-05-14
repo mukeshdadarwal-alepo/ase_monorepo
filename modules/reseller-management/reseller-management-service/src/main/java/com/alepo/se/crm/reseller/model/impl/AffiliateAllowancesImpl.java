@@ -16,6 +16,7 @@ import com.alepo.se.crm.rc.service.BankTypesLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
 
+
 /**
  * The extended model implementation for the AffiliateAllowances service. Represents a row
  * in the &quot;affiliateAllowances&quot; database table, with each column mapped to a
@@ -30,17 +31,20 @@ import com.liferay.portal.kernel.exception.SystemException;
  * @author Brian Wing Shun Chan
  */
 public class AffiliateAllowancesImpl extends AffiliateAllowancesBaseImpl
-{   
-    public AffiliateAllowancesImpl() 
+{
+
+    public AffiliateAllowancesImpl()
     {
-    }   
-    
+    }
+
+
     public boolean isWalletBank() throws PortalException, SystemException
     {
         BankTypes bankTypes = BankTypesLocalServiceUtil.getBankTypes(getBankTypeIndex());
         return bankTypes.isWalletBank();
     }
-    
+
+
     public String getBankName() throws PortalException, SystemException
     {
         BankTypes bankTypes = BankTypesLocalServiceUtil.getBankTypes(getBankTypeIndex());

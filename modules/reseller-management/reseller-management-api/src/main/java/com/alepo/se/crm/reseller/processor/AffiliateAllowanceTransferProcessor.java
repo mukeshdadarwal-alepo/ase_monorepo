@@ -24,8 +24,10 @@ import java.util.stream.Collectors;
 
 import org.apache.commons.lang.StringUtils;
 
+
 /**
- * The class AffiliateAllowanceTransferProcessor is used to transfer the Airtime wallet from Affiliate to Affiliate
+ * The class AffiliateAllowanceTransferProcessor is used to transfer the Airtime wallet
+ * from Affiliate to Affiliate
  */
 @Component(service = RequestProcessorAbstract.class)
 public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstract
@@ -35,6 +37,7 @@ public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstrac
     {
         super(null, false);
     }
+
 
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -60,12 +63,12 @@ public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstrac
                 response.setStatusKey(operation, ResellerErrorCode.KEY_AFFILIATE_NOT_FOUND, destinationAffiliateId);
                 return response;
             }
-            
-            List<AffiliateAllowances> sourceAffiliateBankList = AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(sourceAffiliate.getAffiliateIndex());
-        	List<AffiliateAllowances> destinationAffiliateBankList = AffiliateAllowancesLocalServiceUtil.findByAffiliateIndex(destAffiliate.getAffiliateIndex());
-        	
-        	AffiliateAllowances sourceWalletBank = null;
-        	AffiliateAllowances destinationWalletBank = null;
+            List<AffiliateAllowances> sourceAffiliateBankList = AffiliateAllowancesLocalServiceUtil
+                    .findByAffiliateIndex(sourceAffiliate.getAffiliateIndex());
+            List<AffiliateAllowances> destinationAffiliateBankList = AffiliateAllowancesLocalServiceUtil
+                    .findByAffiliateIndex(destAffiliate.getAffiliateIndex());
+            AffiliateAllowances sourceWalletBank = null;
+            AffiliateAllowances destinationWalletBank = null;
             if (sourceAffiliateBankList != null)
             {
                 List<AffiliateAllowances> sourceFilteredBankList = sourceAffiliateBankList.stream().filter(affiliateBank -> {
@@ -88,7 +91,6 @@ public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstrac
             {
                 sourceWalletBank = sourceAffiliateBankList != null && !sourceAffiliateBankList.isEmpty() ? sourceAffiliateBankList.get(0) : null;
             }
-            
             List<AffiliateAllowances> destinationFilteredBankList = null;
             if (destinationAffiliateBankList != null)
             {
@@ -106,23 +108,21 @@ public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstrac
                         return false;
                     }
                 }).collect(Collectors.toList());
-                destinationWalletBank = destinationFilteredBankList != null && !destinationFilteredBankList.isEmpty() ? destinationFilteredBankList.get(0) : null;
+                destinationWalletBank = destinationFilteredBankList != null && !destinationFilteredBankList.isEmpty()
+                        ? destinationFilteredBankList.get(0)
+                        : null;
             }
-   
-            if (destinationFilteredBankList.isEmpty() || destinationFilteredBankList==null)
+            if (destinationFilteredBankList.isEmpty() || destinationFilteredBankList == null)
             {
-            	BankTypes bankType = BankTypesLocalServiceUtil.getBankType(sourceBankName);
-            	
-            	long counter = CounterLocalServiceUtil.increment(AffiliateAllowances.class.getName());
-				AffiliateAllowances affiliateAllowance = AffiliateAllowancesLocalServiceUtil.createAffiliateAllowances(counter);
-				affiliateAllowance.setAffiliateIndex(destAffiliate.getAffiliateIndex());
-				affiliateAllowance.setBankTypeIndex(bankType.getBankTypeIndex());
-				affiliateAllowance.setStartDate(new Date());
-				AffiliateAllowancesLocalServiceUtil.addAffiliateAllowances(affiliateAllowance);	
-				
-				destinationWalletBank = affiliateAllowance;
+                BankTypes bankType = BankTypesLocalServiceUtil.getBankType(sourceBankName);
+                long counter = CounterLocalServiceUtil.increment(AffiliateAllowances.class.getName());
+                AffiliateAllowances affiliateAllowance = AffiliateAllowancesLocalServiceUtil.createAffiliateAllowances(counter);
+                affiliateAllowance.setAffiliateIndex(destAffiliate.getAffiliateIndex());
+                affiliateAllowance.setBankTypeIndex(bankType.getBankTypeIndex());
+                affiliateAllowance.setStartDate(new Date());
+                AffiliateAllowancesLocalServiceUtil.addAffiliateAllowances(affiliateAllowance);
+                destinationWalletBank = affiliateAllowance;
             }
-           
             if (sourceWalletBank == null || destinationWalletBank == null || validateBanks(sourceWalletBank, destinationWalletBank))
             {
                 response.setStatusKey(operation, ResellerErrorCode.KEY_AFFILIATE_AIRTIME_BANK_NOT_FOUND,
@@ -136,7 +136,8 @@ public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstrac
             }
             if (destinationWalletBank.getIsUnlimitedBank())
             {
-                response.setStatusKey(operation, ResellerErrorCode.KEY_AFFILIATE_AIRTIME_BANKS_CANNOT_BE_USED, sourceBankName, destinationAffiliateId);
+                response.setStatusKey(operation, ResellerErrorCode.KEY_AFFILIATE_AIRTIME_BANKS_CANNOT_BE_USED, sourceBankName,
+                        destinationAffiliateId);
                 return response;
             }
             if (sourceWalletBank.getBalance() < transactionValue)
@@ -162,9 +163,9 @@ public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstrac
         }
         return response;
     }
-    
-    public void adjustAllowance(AffiliateAllowances affiliateBank, String transactionType, double _transactionValue)
-            throws SystemException
+
+
+    public void adjustAllowance(AffiliateAllowances affiliateBank, String transactionType, double _transactionValue) throws SystemException
     {
         double transactionValue = _transactionValue;
         if (transactionValue != 0f)
@@ -174,11 +175,11 @@ public class AffiliateAllowanceTransferProcessor extends RequestProcessorAbstrac
                 transactionValue = transactionValue * (-1);
             }
             double updatedBalance = (new BigDecimal(affiliateBank.getBalance()).add(new BigDecimal(transactionValue))).doubleValue();
-   
             affiliateBank.setBalance(updatedBalance);
             AffiliateAllowancesLocalServiceUtil.updateAffiliateAllowances(affiliateBank);
         }
     }
+
 
     private boolean validateBanks(AffiliateAllowances sourceWalletBank, AffiliateAllowances destinationWalletBank)
     {
