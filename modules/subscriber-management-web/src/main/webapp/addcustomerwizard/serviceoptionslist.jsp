@@ -166,7 +166,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
             Map<String, List<ServiceOptionConf>> serviceOptionListMap = (Map<String, List<ServiceOptionConf>>) request.getAttribute("serviceOptionListMap");
             for(Map.Entry entry:serviceOptionListMap.entrySet()){
                 String title=String.valueOf(entry.getKey());
-                title=StringUtils.isEmpty(title)?"ACCOUNT LEVEL":title;
+                title=StringUtils.isEmpty(title)?"":title;
                 %>
                   <liferay-ui:panel id='<%=title %>' title='<%=title %>'>
                     <table width='100%' class='table serviceTable'>
@@ -297,12 +297,12 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="padding:3px"></td>
+                                            
                                             <td style="padding:3px">
                                                 <%if(isShowable("SetupFeeWaiverAmount") || isSupervisorRoleAssigned) { 
                                                     if(serviceOptionConf.getSetupFees() != "" && "1".equals(serviceOptionConf.getSetupFeeInstalmentPeriod())){ %>
                                                         <input type="text" placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" 
-                                                            name="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" class="SetupFeeWaiverAmount number" style="width: 80px;" oninput="validateDecimalInput(event)"
+                                                            name="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" class="SetupFeeWaiverAmount number" style="width: 110px;" oninput="validateDecimalInput(event)"
                                                             <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
                                                                 readonly="readonly"
                                                             <% } %> />               
@@ -333,12 +333,12 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td style="padding:3px"></td>
+                                            
                                             <td style="padding:3px">
                                                 <%if(isShowable("DepositWaiverAmount") || isSupervisorRoleAssigned) { 
                                                     if(serviceOptionConf.getServiceOptionDeposit() != ""){ %>
                                                     <input type="text" placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" 
-                                                            id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" style="width: 80px"
+                                                            id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" style="width: 110px"
                                                             name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" class="waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
                                                             <% if (getReadonly("DepositWaiverAmount") != "") { %>
                                                                 readonly="readonly"
@@ -349,7 +349,9 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                         </tr>
                                         <%}%>
                                     </table>
-                                </td>   
+                                </td> 
+                                <td style="width:5%">
+                                </td>     
                             </tr>
                         </tbody>    
                         <%
