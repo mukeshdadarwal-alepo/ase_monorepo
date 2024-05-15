@@ -1287,7 +1287,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
         // + getLanguageValue("SHOW_SEARCH") + "\" onClick=\"showSearch('#%s','#%s');\"
         // />", searchFormId, formId);
         // }
-        out.append(String.format("<div class=\"col actions list-button-padding\">%s %s %s %s %s %s</div></div></div><div class=\"alepo-card-body\">",
+        out.append(String.format("<div class=\"col actions list-button-padding\">%s %s %s %s %s %s</div></div></div><div class=\"alepo-list-body\">",
                 addButtonHTML, searchButtonHTML, importButtonHTML, exportButtonHTML, deleteButtonHTML, GetterUtil.getString(actionHTML)));
         // table processing
         String tableId = tableIdentifier + "-table";
