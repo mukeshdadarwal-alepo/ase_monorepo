@@ -86,7 +86,7 @@ public class ImportExecutor implements Runnable
         {
             CompanyThreadLocal.setCompanyId(userThreadObject.getUser().getCompanyId());
             UserObjectThreadLocal.setObject(userThreadObject);
-            String IsOperationLimitNotConsider =  GetterUtil.getString(ConfUtil.get("SkipLimitRestrictionForBatchImport"), "true");
+            String IsOperationLimitNotConsider = GetterUtil.getString(ConfUtil.get("SkipLimitRestrictionForBatchImport"), "true");
             DelegateContext ctx = new DelegateContext(StringPoolExt.SOURCE_IMPORT);
             ctx.setOperationCode(command_);
             List<String> importHeader = importProcessor_.getImportHeader();
@@ -100,9 +100,10 @@ public class ImportExecutor implements Runnable
                 // call Method
                 ctx = prepareContext(importHeader, value, ctx, index);
             }
-            if(IsOperationLimitNotConsider.equals("true")){
-                ctx.setValue("skipOperationLimitCheck",true);
-            }    
+            if (IsOperationLimitNotConsider.equals("true"))
+            {
+                ctx.setValue("skipOperationLimitCheck", true);
+            }
             DelegateResponse response = DelegateHandler.getInstance().process(ctx);
             if (response.isSucceeded())
             {

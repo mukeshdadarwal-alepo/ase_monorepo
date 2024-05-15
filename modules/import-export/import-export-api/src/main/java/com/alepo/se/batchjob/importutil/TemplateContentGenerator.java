@@ -148,7 +148,7 @@ public class TemplateContentGenerator
             Field[] fields = entity.getFields();
             for (int j = 0; j < fields.length; j++)
             {
-            	if (fields[j].get(null) == (i))
+                if (fields[j].get(null) == (i))
                 {
                     dataType = fields[j].getName();
                 }
