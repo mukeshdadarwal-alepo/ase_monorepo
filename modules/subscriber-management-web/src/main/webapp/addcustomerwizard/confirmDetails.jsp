@@ -9,11 +9,11 @@
             <alepo-core:div class="container-fluid">
                 <alepo-core:div class="row">
                     <alepo-core:div class="col-md-6 content-tab">
-                        <alepo-core:div  class="card  addcustomercard">
-                            <div class="alepo-card-header rose-gradient-background generic-text-color">
+                        <alepo-core:div  class="customer360card mb-3">
+                            <div class="customer-card-header ">
                                 <label><alepo-core:message key="CUSTOMER_INFORMATION" /></label>
                             </div>
-                            <div class="alepo-card-body">
+                            <div class="customer-card-body">
                                 <alepo-core:div class="row px-4">
                                     <alepo-core:div class="col-md-6 pb-2">
                                         <label><liferay-ui:message key="Customer name"/></label>
@@ -140,11 +140,11 @@
                                 </alepo-core:div>
                             </div>
                         </alepo-core:div>
-                        <alepo-core:div  class="card addcustomercard">
-                            <div class="alepo-card-header rose-gradient-background generic-text-color">
+                        <alepo-core:div  class="customer360card mb-3">
+                            <div class="customer-card-header ">
                                 <label><alepo-core:message key="ACCOUNT_INFORMATION" /></label>
                             </div>
-                            <div class="alepo-card-body">
+                            <div class="customer-card-body">
                                 <alepo-core:div class="row px-4">
                                     <alepo-core:div class="col-md-6 pb-2">
                                         <label ><liferay-ui:message key="USER_I_D" /> </label>
@@ -184,7 +184,7 @@
                                     <alepo-core:div class="col-md-6">
                                         <span class="paymentMethod"></span>
                                     </alepo-core:div>
-                                </alepo-core:div>`
+                                </alepo-core:div>
                                 <alepo-core:div class="row px-4">
                                     <alepo-core:div class="col-md-6 pb-2">
                                         <label for="gracePeriodDays"><liferay-ui:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label>
@@ -237,11 +237,11 @@
                         </alepo-core:div>
                     </alepo-core:div>
                     <alepo-core:div class="col-md-6 content-tab">
-                        <alepo-core:div  class="card addcustomercard">
-                            <div class="alepo-card-header rose-gradient-background generic-text-color">
+                        <alepo-core:div  class="customer360card mb-3">
+                            <div class="customer-card-header ">
                                 <label><alepo-core:message key="SUBSCRIPTION_INFORMATION" /></label>
                             </div>
-                            <div class="alepo-card-body">
+                            <div class="list-card-body">
                                 <div id="serviceview"></div>
                             </div>
                         </alepo-core:div>

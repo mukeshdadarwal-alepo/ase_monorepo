@@ -28,14 +28,8 @@ hr{
 			</a>
 		</div>
 	</alepo-core:div>
-
-	<alepo-core:div class="row qk-row" dependson="sendSms">
-		<div class="col-lg-12">
-			<hr>
-		</div>
-	</alepo-core:div>
 	
-	<alepo-core:div class="row" dependson="sendSms">
+	<alepo-core:div class="row qk-row" dependson="sendSms">
 		<div class="col-lg-12">
 			<a href="javascript:;;"  class="quickLinkSendSms" id="quickLinkSendSmsURL" 
 			onClick="modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',420,350); return false;">

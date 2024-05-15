@@ -67,13 +67,13 @@ font-weight: normal;
 <link href="<%=ctxPath %>/360customerview/css/custom.css?t=<%=currentTime %>" rel="stylesheet">
 <alepo-core:div id="block7" dependson="provisioningStatus"  class="customer360card offerreports">
 
-	<div class="prov-card-header">
+	<div class="customer-card-header">
 		<h4>&nbsp;<liferay-ui:message key="PROVISIONING_STATUS"/></h4>
 		<div id="" class="onclick-Menu" >
-			<a href="javascript: modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',850,580);" >Details</a>
+			<a href="javascript: modalPopup('<liferay-ui:message key="PROVISIONING_STATUS" />', '<%=provisioninglogsURL.toString()%>',850,580);" ><i class="fa-solid fa-arrow-up-right-from-square pr-2"></i></a>
 		</div>	
 	</div>
-	<div class="customer-card-body">
+	<div class="prov-card-body">
 
 		<alepo-core:div dependson="provisioningStatus">
 			<alepo-core:div class="row nowrap" id="provisioningStatus_table" dependson="PreferredCurrency">
