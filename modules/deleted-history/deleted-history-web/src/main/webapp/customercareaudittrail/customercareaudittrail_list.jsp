@@ -10,7 +10,7 @@ List<OperationsEvent> operationEventList = OperationsEventLocalServiceUtil.getOp
 
 for (OperationsEvent operationEvent : operationEventList) 
 {
-    if (!operationEvent.getIsCommentable() && operationsEventsSet.contains(operationEvent.getCommandName())) 
+    if (!operationEvent.getIsCommentable() && !operationsEventsSet.contains(operationEvent.getCommandName())) 
 	{
         operationEventMap.put(String.valueOf(operationEvent.getOperationsEventIndex()), operationEvent.getDisplayEventName() + " [" + operationEvent.getCommandName() + "]");
     }
