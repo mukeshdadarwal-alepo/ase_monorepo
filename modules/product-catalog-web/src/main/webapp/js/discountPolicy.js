@@ -245,8 +245,9 @@ function loadDescription()
 	var offerId=$("#promotionOfferId").val();
 	if(offerId != "")
 	{
-		$('.offerDescription').html(offerDec[offerId]);
-		document.getElementById("offerdetails").value = offerDetails[offerId];
+        $('.offerDescription').html(offerDec[offerId]);
+        $('.screenHelp').css("display","");
+        document.getElementById("offerdetails").value = offerDetails[offerId];
 	} else {
 		$('.offerDescription').html(' ');
 		document.getElementById("offerdetails").value = ' ';
