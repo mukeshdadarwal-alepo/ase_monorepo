@@ -296,6 +296,9 @@ body {
     min-height: 40px;
     background: var(--alepo-background-white);
 }
+.moon #alepo-tabs .ui-widget-header {
+  border-bottom: 2px solid var(--alepo-dark300);
+}
 
 
 #alepo-tabs .ui-state-default a,#alepo-tabs .ui-state-default a:link,#alepo-tabs .ui-state-default a:visited,#alepo-tabs a.ui-button,#alepo-tabs a:link.ui-button,#alepo-tabs a:visited.ui-button,#alepo-tabs .ui-button {
@@ -527,13 +530,18 @@ body {
     align-items: center;
     min-height: 40px;
 }
-.alepo-card-body.card-body{
+.alepo-list-body.card-body{
 	padding-top: 16px;
     padding-right: 0rem !important;
     padding-bottom: 4px;
     padding-left: 0rem !important;
 }
-
+.alepo-card-body.card-body{
+	padding-top: 16px;
+    padding-right: 24px;
+    padding-bottom: 4px;
+    padding-left: 24px;
+}
 
 .alepo-card-header .accordion-toggle:after {
     /* symbol for "opening" accordion panels */
@@ -1411,7 +1419,7 @@ input.dateTime  {
 
 .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
     background-color: var(--alepo-color0)  !important;
-    color: #848484 !important;
+    color: var(--alepo-color1000) !important;
     padding-bottom: 20px !important;
     padding-top: 20px !important;
     font-weight: 500 !important;
@@ -2291,3 +2299,170 @@ body, #wrapper {
     margin-right: 61px !important;
  }
  
+
+.moon thead th {
+    background-color: var(--alepo-dark300);
+}
+
+.moon #ui-datepicker-div .ui-widget-header {
+          border: 1px solid var(--alepo-dark300);
+          background: var(--alepo-dark300);
+          color: #333;
+          font-weight: bold;
+      }
+.moon .ui-datepicker-calendar .ui-state-default,.moon .ui-datepicker-calendar .ui-widget-content .ui-state-default,.moon .ui-datepicker-calendar .ui-widget-header .ui-state-default,.moon .ui-datepicker-calendar .ui-button,.moon .ui-datepicker-calendar html .ui-button.ui-state-disabled:hover,.moon .ui-datepicker-calendar html .ui-button.ui-state-disabled:active {
+  color: var(--alepo-color1000);
+}
+
+.moon .ui-datepicker-calendar .ui-state-hover,.moon .ui-datepicker-calendar .ui-widget-content .ui-state-hover,.moon .ui-datepicker-calendar .ui-widget-header .ui-state-hover,.moon .ui-datepicker-calendar .ui-state-focus,.moon .ui-datepicker-calendar .ui-widget-content .ui-state-focus,.moon .ui-datepicker-calendar .ui-widget-header .ui-state-focus,.moon .ui-datepicker-calendar .ui-button:hover,.moon .ui-datepicker-calendar .ui-button:focus {
+    color: var(--alepo-color1000);
+}
+
+.moon .ui-datepicker-calendar .ui-state-highlight,.moon .ui-datepicker-calendar .ui-widget-content .ui-state-highlight,.moon .ui-datepicker-calendar .ui-widget-header .ui-state-highlight {
+    color: var(--alepo-color600);
+}
+
+.moon .ui-datepicker-buttonpane .ui-state-default,.moon .ui-datepicker-buttonpane .ui-widget-content .ui-state-default,.moon .ui-datepicker-buttonpane .ui-widget-header .ui-state-default,.moon .ui-datepicker-buttonpane .ui-button, .moon .ui-datepicker-buttonpane html .ui-button.ui-state-disabled:hover,.moon .ui-datepicker-buttonpane html .ui-button.ui-state-disabled:active {
+    color: var(--alepo-color1000);
+}
+.moon .aleposewrapper #alepo-liferay-tabs .lfr-nav.mb-3.mb-lg-4.nav.nav-underline {
+      background-color: var(--alepo-dark500) !important;
+  }
+
+.moon .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
+  background-color: var(--alepo-dark500) !important;
+}
+
+.moon .aleposewrapper #alepo-liferay-tabs {
+    background-color: var(--alepo-dark500) !important;
+}
+
+.moon .aleposewrapper #alepo-liferay-tabs .nav.nav-underline {
+    border-bottom: 2px solid var(--alepo-dark100) !important;
+}
+
+.form-control {
+    color: var(--alepo-color1000);
+}
+
+.moon .multiSelectOptions LABEL.hover {
+    background: var(--alepo-dark100) !important;
+}
+
+.moon .multiSelectOptions LABEL.selectAll {
+    border-bottom: dotted 1px var(--alepo-dark300) !important;
+}
+
+.moon .multiSelectOptions, .multiSelectConfirmation {
+    background-color: var(--alepo-dark300);
+    border: solid 1px var(--alepo-dark200);
+}
+
+.moon .sw>.tab-content {
+  background-color: var(--alepo-dark500) !important;
+}
+
+.moon .sw-theme-arrows {
+  border: 1px solid var(--alepo-dark100) !important;
+}
+
+.moon .aleposewrapper fieldset, .notificationwrapper fieldset {
+    border: 2px solid var(--alepo-color100);
+}
+
+.moon .affiliatetree ul.ztree {
+  background: var(--alepo-dark500) !important;
+}
+
+body.moon  .seperator {
+      background: transparent !important;
+}
+
+
+.moon .sw-theme-arrows>.nav .nav-link.default {
+  background-color: var(--alepo-dark200) !important;
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.default::after {
+    border-left-color: var(--alepo-dark200);
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.error {
+    border-color: var(--alepo-color100) !important;
+    background: linear-gradient(to left, var(--alepo-color100), var(--alepo-color100)) !important;
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.error::after ,.moon .sw-theme-arrows>.nav .nav-link.default.error::after {
+    border-left-color: var(--alepo-color100) !important;
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.done::after ,.moon .sw-theme-arrows>.nav .nav-link.default.done::after {
+    border-left-color: var(--alepo-color700) !important;
+}
+.moon .chosen-container .chosen-drop {
+    border: 1px solid var(--alepo-dark100) !important;
+    background: var(--alepo-dark100) !important;
+}
+
+.moon .chosen-container .chosen-results li.highlighted {
+    background-color: var(--alepo-dark300) !important;
+    background-image: linear-gradient( var(--alepo-dark200) 20%, var(--alepo-dark300) 90%) !important;
+}
+
+.moon .chosen-container-multi .chosen-choices {
+  background-color: var(--alepo-dark500) !important;
+  background-image: linear-gradient(var(--alepo-dark100) 1%, var(--alepo-dark100) 15%) !important;
+}
+
+.moon .chosen-container-multi .chosen-choices li.search-choice {
+  background-color: var(--alepo-dark400) !important;
+  background-image: linear-gradient(var(--alepo-color100) 20%, var(--alepo-color100) 50%, var(--alepo-color100) 52%, var(--alepo-color100) 100%) !important;
+  color: var(--alepo-color1000) !important;
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.active::after {
+  border-left-color: var(--alepo-color500) !important;
+}
+
+.chosen-container-active .chosen-choices {
+    border: 1.5px solid var(--alepo-color200) !important;
+}
+
+.chosen-container-multi .chosen-choices {
+    border: 1.5px solid var(--alepo-color200) !important;
+}
+
+.moon .bg-bodyBgColor{
+    background-color: var(--alepo-dark500) !important;
+}
+
+.moon .table {
+  color: var(--alepo-color1000);
+}
+
+.moon .table tbody td,.moon .table tbody th {
+    background-color: var(--alepo-dark500);
+}
+
+.moon .table td {
+    border-color: var(--alepo-dark100);
+}
+
+.moon .table tbody + tbody {
+    border-top: 0.125rem solid var(--alepo-dark100);
+}
+label.error {
+    color: #da1414 !important;
+}
+
+.moon .panel-secondary {
+    border-color: var(--alepo-color100);
+}
+
+.moon .table-bordered td,.moon .table-bordered th {
+  border: 0.0625rem solid var(--alepo-color100);
+}
+
+.moon .table thead td,.moon .table thead th {
+    border-bottom: 1px solid var(--alepo-dark500);
+}
