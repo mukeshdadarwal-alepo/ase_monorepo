@@ -30,7 +30,7 @@ public class TemplateContentGenerator
 {
 
     private static Log logger = LogFactoryUtil.getLog(TemplateContentGenerator.class);
-    private static Map<String, String> entityClassMap_ = new HashMap<String, String>();
+    private static Map<String, Class<?>> entityClassMap_ = new HashMap<String, Class<?>>();
 
 
     public static String parseColumnList(String tableName, List<String> columnList) throws Exception
@@ -64,7 +64,7 @@ public class TemplateContentGenerator
         List<String> tablesList = new ArrayList<String>();
         try
         {
-            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
+            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.ilike("value", "com.alepo.se.%.model.%"))
                     .setProjection(ProjectionFactoryUtil.property("value"));
             List<Object> entityList = (List) ClassNameLocalServiceUtil.dynamicQuery(dynamicQuery);
             for (Object entity : entityList)
@@ -72,12 +72,13 @@ public class TemplateContentGenerator
                 try
                 {
                     String entitySimpleName = entity.toString().substring(entity.toString().lastIndexOf(".") + 1, entity.toString().length());
-                    Class<?> entityClass = Class.forName("com.alepo.aaa.ems.server.model.impl." + entitySimpleName + "ModelImpl");
+                    String entityPackageName = entity.toString().substring(0,entity.toString().lastIndexOf("."));
+                    Class<?> entityClass = Class.forName(entityPackageName+".impl." + entitySimpleName + "ModelImpl");
                     Field tableColumnField = entityClass.getDeclaredField("TABLE_NAME");
                     tableColumnField.setAccessible(true);
                     String tableName = (String) tableColumnField.get(null);
                     tablesList.add(tableName);
-                    entityClassMap_.put(tableName, entitySimpleName);
+                    entityClassMap_.put(tableName, entityClass);
                 }
                 catch (ClassNotFoundException ce)
                 {
@@ -99,7 +100,7 @@ public class TemplateContentGenerator
         List<String> tablesList = new ArrayList<String>();
         try
         {
-            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.ilike("value", "%aaa.ems.server.model%"))
+            DynamicQuery dynamicQuery = ClassNameLocalServiceUtil.dynamicQuery().add(RestrictionsFactoryUtil.ilike("value", "com.alepo.se.%.model.%"))
                     .setProjection(ProjectionFactoryUtil.property("value"));
             List<Object> entityList = (List) ClassNameLocalServiceUtil.dynamicQuery(dynamicQuery);
             for (Object entity : entityList)
@@ -199,7 +200,7 @@ public class TemplateContentGenerator
     public static Map<String, String> columnNameList(String tableName) throws Exception
     {
         Map<String, String> columnMap = new HashMap<String, String>();
-        Class<?> entity = Class.forName("com.alepo.aaa.ems.server.model.impl." + entityClassMap_.get(tableName) + "ModelImpl");
+        Class<?> entity = entityClassMap_.get(tableName);
         Field tableColumnField = entity.getDeclaredField("TABLE_COLUMNS");
         tableColumnField.setAccessible(true);
         Object[][] rows = (Object[][]) tableColumnField.get(null);
