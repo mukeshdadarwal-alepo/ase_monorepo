@@ -63,7 +63,6 @@ var subscriberTagsArray = subscriberTags.split(",");
 	 }
  }
 %>
-const tags = new Tags('#myTags', subscriberTagsArray,availableGlobalTagsArray,'tags');
 
 jQuery(document).ready(function() {
 	var val="${subscriberDetailOj.userCategory}";
@@ -102,6 +101,9 @@ jQuery(document).ready(function() {
 	$('#middleName').val("<%=subscriberDetailOj.getMiddleName()%>");
 	$('#lastName').val("<%=subscriberDetailOj.getLastName()%>");
 	makeAjaxSubmit('personneldetails-fm', false, true);
+	Tags('#myTags', subscriberTagsArray,availableGlobalTagsArray,'tags');
+
+
 }); 
 
 function populateSubType(field){
@@ -166,7 +168,7 @@ function dobValidate()
 
 </script>
 
-<form id="personneldetails-fm" name="<portlet:namespace/>fm" action="<%= personnelDetailsActionURL %>" method="POST">
+<form id="personneldetails-fm" name="<portlet:namespace/>fm" action="<%= personnelDetailsActionURL %>" method="POST" class="crudform">
 	<input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=subscriberOj.getSubscriberIndex()%>" />
 	<div class="taglib-search-iterator row px-4">
 		<alepo-core:div class="col-md-6 pb-2">

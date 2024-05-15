@@ -404,7 +404,7 @@
 			CurrrMap.set("<%=entry.getKey()%>","<%=entry.getValue()%>");
 		<%}
 	%>
-	var currSymbol = CurrrMap.get("<%= payment.getPaymentCurrency()%>");
+	var currSymbol = CurrrMap.get(<%= payment.getPaymentCurrency()%>);
 	if(typeof currSymbol !== 'undefined'){
 		document.getElementById('currencySymbolCls').innerHTML=currSymbol;
 	}
