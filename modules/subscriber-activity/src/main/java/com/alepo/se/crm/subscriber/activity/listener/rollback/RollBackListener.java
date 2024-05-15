@@ -64,7 +64,7 @@ public class RollBackListener implements DelegatePostOperationListener
     @Override
     public void processResponse(DelegateContext ctx, DelegateResponse response)
     {
-        if (response.isSucceeded())
+        if (!response.isSucceeded())
         {
             try
             {
