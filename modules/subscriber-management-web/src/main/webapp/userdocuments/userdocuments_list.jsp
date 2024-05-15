@@ -157,7 +157,7 @@
         <searchColumnValues columnName="table.ud.verificationStatus">
             <%=SearchCriteriasHelper.getCriteriaByMap(userDocumentsVerificationStatus, true) %>
         </searchColumnValues>
-        <searchColumnCriterias columnName="table.ud.verificationStatus">
+        <searchColumnCriterias columnName="table.ud.verificationStatus" class="mb-2 pb-2">
         </searchColumnCriterias>
         <searchFieldHTML columnName="table.ud.documentType">
         	<select class="search form-control" name="table.ud.documentType" searchcondition="UD_DOCUMENTTYPE">
