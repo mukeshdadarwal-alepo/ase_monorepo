@@ -82,6 +82,7 @@ function valueInputControlChange(thisVal){
 		$('#validationRadioGroup').css('display','none');
 		$('input[type="radio"][name="validation"]').removeAttr('checked');
 		$('#maskValidation').css('display','');
+		$('input[type="checkbox"][value="mask"]').attr('checked','true');
 		$('#displayTypeFieldSet').css('display','');
 		$('#validationFieldset').css('display','');
 		$('#defaultValueTD').css('display','');
