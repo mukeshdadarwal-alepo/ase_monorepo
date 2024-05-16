@@ -82,7 +82,10 @@
 <script type="text/javascript">
 jQuery(document).ready(function() {
  	makeAjaxSubmit('alepo-freezeunfreeze-fm', true, true);
- 	
+ 	$('#alepo-freezeunfreeze-fm').submit(function() {
+ 	    var selectedDate = $('#fromDate').val();
+ 	    $('#fromDate_Field').val(selectedDate);
+ 	  });
  	$( ".datePicker" ).datepicker({
 		showButtonPanel: true,
 		changeMonth: true,
@@ -94,7 +97,7 @@ jQuery(document).ready(function() {
         	 if(selectedDate != '') {
         		 $(this).val(getDisplayDateFormat().format(new Date(selectedDate + " 00:00:00")));
             	$("#"+$(this).attr("id")+"_Field").val(getSearchDateFormat().format(new Date(selectedDate)));
-				if("toDate" == $(this).attr("id"))
+				if("toDate" == $(this).attr("id") ||"fromDate" == $(this).attr("id") )
 				{
 					var today = new Date();
 					hour = today.getHours();
@@ -150,11 +153,15 @@ jQuery(document).ready(function() {
 								<alepo-core:div class="row">
 									<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FROMDATE" dependson="startFreezeDate"/></label>&nbsp;&nbsp;
 									<%if(subscriber.isPrepaid()){%>
-										<alepo-core:input name="startFreezeDate1" id="fromDate" readonly="readonly" value="<%=currentDate %>"/>
+										<alepo-core:input name="startFreezeDate" id="fromDate" readonly="readonly" class="datepicker"/>
 									<%}else{%>
 										<label id="fromDateField" ><%=currentDate %></label>
 									<%}%>
-									<input type="hidden" name="<portlet:namespace/>startFreezeDate" id="fromDate_Field" readonly="readonly" value="<%=currentDate %> 00:00:00"/>
+									<%if(subscriber.isPrepaid()){%>
+										<input type="hidden" name="<portlet:namespace/>startFreezeDate" id="fromDate_Field" readonly="readonly" class="datePicker"/>
+									<%}else{%>
+										<input type="hidden" name="<portlet:namespace/>startFreezeDate" id="fromDate_Field" readonly="readonly" value="<%=currentDate %> 00:00:00"/>
+									<%}%>
 								</alepo-core:div>
 							</alepo-core:div>
 							
