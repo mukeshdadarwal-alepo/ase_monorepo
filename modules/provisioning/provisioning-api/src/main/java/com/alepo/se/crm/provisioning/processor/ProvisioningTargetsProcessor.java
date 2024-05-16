@@ -227,6 +227,7 @@ public class ProvisioningTargetsProcessor extends GenericEntityProcessor
         DelegateResponse response = getNewResponseObject();
         try
         {
+            ProvisioningTargetsLocalServiceUtil.clearCache();
             ProvisioningTargets provisioningTargetsObj = ProvisioningTargetsLocalServiceUtil
                     .getProvisioningTargets(ctx.getValue("provisioningTargetName").toString());
             String operation = getOperationCommand();
