@@ -361,6 +361,20 @@ public class TroubleTicketsLocalServiceUtil
 
 
     /**
+     * Updates the hierarchy type of an existing trouble ticket.
+     *
+     * @param troubleTicket The {@code TroubleTickets} object containing the updated
+     *            hierarchy type information.
+     * @return The updated {@code TroubleTickets} object after the hierarchy type has been
+     *         modified.
+     */
+    public static TroubleTickets updateTicketHierarchyType(TroubleTickets troubleTicket)
+    {
+        return getService().updateTicketHierarchyType(troubleTicket);
+    }
+
+
+    /**
      * Updates the trouble tickets in the database or adds it if it does not yet exist.
      * Also notifies the appropriate model listeners.
      *

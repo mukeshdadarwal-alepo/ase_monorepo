@@ -12,7 +12,6 @@ import com.alepo.se.crm.tt.service.persistence.TicketHierarchyUtil;
 import com.alepo.se.workflow.handler.DelegateContext;
 import com.alepo.se.workflow.handler.DelegateResponse;
 import com.alepo.se.workflow.processor.base.RequestProcessorAbstract;
-import org.osgi.service.component.annotations.Component;
 import com.alepo.se.workflow.utils.SqlQueriesUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
@@ -31,6 +30,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
+import org.osgi.service.component.annotations.Component;
 import org.springframework.util.CollectionUtils;
 
 
@@ -44,6 +44,9 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
     private static final String CREATE_TICKET_HIERARCHY = "CREATEHIERARCHY";
     private static final String UPDATE_HIERARCHY = "UPDATEHIERARCHY";
     private static final String BULK_UPDATE_HIERARCHY = "BULKUPDATEHIERARCHY";
+    private static final Integer INDIVIDUAL_TYPE = 0;
+    private static final Integer MASTER_TYPE = 1;
+    private static final Integer CHILD_TYPE = 2;
 
 
     public TicketHierarchyProcessor() throws AlepoCustomException
@@ -123,20 +126,24 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
         ticketHierarchy.setIsRoot(troubleTickets.getIsMbr() ? 1 : 0);
         if (null == troubleTickets.getMasterTicketId() || troubleTickets.getMasterTicketId() == 0)
         {
-            troubleTickets.setHierarchyType(0);
+            // setting hierarchy type as Individual Tickets
+            troubleTickets.setHierarchyType(INDIVIDUAL_TYPE);
         }
         else if (null != troubleTickets.getMasterTicketId() && troubleTickets.getMasterTicketId() != 0)
-        {
-            troubleTickets.setHierarchyType(2);
+        {   
+            // setting hierarchy type as Child Tickets
+            troubleTickets.setHierarchyType(CHILD_TYPE);
             TroubleTickets masterticket = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTickets.getMasterTicketId());
             if (masterticket.getMasterTicketId() == 0)
             {
-                masterticket.setHierarchyType(1);
+                // setting hierarchy type as Master Tickets
+                masterticket.setHierarchyType(MASTER_TYPE);
             }
             else
             {
-                masterticket.setHierarchyType(2);
+                masterticket.setHierarchyType(CHILD_TYPE);
             }
+            TroubleTicketsLocalServiceUtil.updateTicketHierarchyType(masterticket);
         }
         // if its a root then set root index and level as 0
         if (troubleTickets.getIsMbr())
@@ -164,6 +171,7 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
                 logger.error(e);
             }
         }
+        TroubleTicketsLocalServiceUtil.updateTicketHierarchyType(troubleTickets);
         return TicketHierarchyLocalServiceUtil.addTicketHierarchy(ticketHierarchy);
     }
 

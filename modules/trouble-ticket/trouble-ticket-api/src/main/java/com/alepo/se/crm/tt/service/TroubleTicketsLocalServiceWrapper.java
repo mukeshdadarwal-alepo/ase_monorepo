@@ -378,6 +378,21 @@ public class TroubleTicketsLocalServiceWrapper implements ServiceWrapper<Trouble
 
 
     /**
+     * Updates the hierarchy type of an existing trouble ticket.
+     *
+     * @param troubleTicket The {@code TroubleTickets} object containing the updated
+     *            hierarchy type information.
+     * @return The updated {@code TroubleTickets} object after the hierarchy type has been
+     *         modified.
+     */
+    @Override
+    public com.alepo.se.crm.tt.model.TroubleTickets updateTicketHierarchyType(com.alepo.se.crm.tt.model.TroubleTickets troubleTicket)
+    {
+        return _troubleTicketsLocalService.updateTicketHierarchyType(troubleTicket);
+    }
+
+
+    /**
      * Updates the trouble tickets in the database or adds it if it does not yet exist.
      * Also notifies the appropriate model listeners.
      *
