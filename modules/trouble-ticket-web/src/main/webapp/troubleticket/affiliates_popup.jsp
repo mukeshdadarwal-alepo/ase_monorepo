@@ -36,7 +36,7 @@ jQuery(document).ready(function() {
 	 requestFrom="<%=requestFrom%>";
 	    <%		   
 	    	if (loggedInAffiliateIndex > 0) {
-				appFilter.add("table.affiliates.affiliateIndex:com.alepo.product.ase.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
+				appFilter.add("table.affiliates.affiliateIndex:com.alepo.se.crm.reseller.processor.AffiliateHierarchyCollaborator@extractChilds@"+loggedInAffiliateIndex+":customFilter$in");
 			 	pushVariables ="appFilter="+appFilter;			
 				 if(requestFrom.equalsIgnoreCase("assginedTo")){
 					 appFilter.add("table.affiliates.affiliateIndex:" + affiliates+":in");
@@ -50,6 +50,8 @@ jQuery(document).ready(function() {
 		%>
 });
 </script>
+
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableAffiliates"
 	datatableColumns="
 	   table.affiliates.affiliateIndex,
@@ -67,3 +69,4 @@ jQuery(document).ready(function() {
 		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateIndex'] + "\',\'" + row['affiliateName'] +"\');\">" + row['affiliateName'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>
+</div>

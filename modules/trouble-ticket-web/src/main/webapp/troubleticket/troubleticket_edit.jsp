@@ -90,20 +90,22 @@
     boolean fromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("from360")),false);
 	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
     
-	  String selectedTab = "EXTERNAL_NOTES";
-	   if(!isShowable("externalnotes"))
-	   {selectedTab = "INTERNAL_NOTES";}
-	   String userId = "";
-		
-		try
-		{
-		    Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber((long) ticketObj.getSubscriberIndex());
-		    userId = subscriber.getSubscriberId();
-		    Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates((long) ticketObj.getAffiliateIndex());
-		    affiliateName = affiliate.getAffiliateName();
-		}
-		catch (Exception e)
-		{}
+	String selectedTab = "EXTERNAL_NOTES";
+	if(!isShowable("externalnotes"))
+	{
+	    selectedTab = "INTERNAL_NOTES";
+	}
+	   
+   	String userId = "";
+	try
+	{
+	    Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber((long) ticketObj.getSubscriberIndex());
+	    userId = subscriber.getSubscriberId();
+	    Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates((long) ticketObj.getAffiliateIndex());
+	    affiliateName = affiliate.getAffiliateName();
+	}
+	catch (Exception e)
+	{}
 %>
 
 <script type="text/javascript">
@@ -113,39 +115,44 @@
 	var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
 	
 	jQuery(document).ready(function() {
-		  var externalNotesVisibility =	document.getElementById("EXTERNAL_NOTES").style.display;
-	 	  var internalNotesVisibility = document.getElementById("INTERNAL_NOTES").style.display;
-		  if(externalNotesVisibility == "none")
-		  {
-      	  $("li.first").css("display","none");
-			}
-		 if(internalNotesVisibility == "none")
-		  { $("li.last").css("display","none");}
-	      if(externalNotesVisibility == "none" && internalNotesVisibility == "none")
-		  {
-			  $(".ui-tabs").css("display","none");
-		  }
+	  	var externalNotesVisibility =	document.getElementById("EXTERNAL_NOTES").style.display;
+ 	 	var internalNotesVisibility = document.getElementById("INTERNAL_NOTES").style.display;
+	  	if(externalNotesVisibility == "none")
+	  	{
+     	  	$("li.first").css("display","none");
+	  	}
+	 	if(internalNotesVisibility == "none")
+	  	{ 
+		 	$("li.last").css("display","none");
+	  	}
+      	if(externalNotesVisibility == "none" && internalNotesVisibility == "none")
+	  	{
+		  	$(".ui-tabs").css("display","none");
+	  	}
 		var troubleTicketIndex = $('[name=<portlet:namespace/>troubleTicketIndex]').val();
-		jQuery( "#accordion" ).accordion({header: 'h5',autoHeight: false});
 		makeAjaxSubmit('alepo-troubleticket-fm', false, true);
 		setUserDetails(troubleTicketPlid);
-			$('#alepo-troubleticket-fm').find('input, textarea, button, select').attr('disabled','disabled');
-			$('.attachments').find('textarea, select').attr('disabled','disabled');
-			$('.lockButton').css('visibility','');
-			$('.lockButton').removeAttr('disabled');
-			$('.cancel-button').removeAttr('disabled');
+		$('#alepo-troubleticket-fm').find('input, textarea, button, select').attr('disabled','disabled');
+		$('.attachments').find('textarea, select').attr('disabled','disabled');
+		$('.lockButton').css('visibility','');
+		$('.lockButton').removeAttr('disabled');
+		$('.cancel-button').removeAttr('disabled');
 		setCategory(troubleTicketPlid,'<%=ticketObj.getTroubleTicketType()%>','<%=ticketObj.getTtCategoryIndex()%>','<%=TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategory(ticketObj.getTtCategoryIndex()).getTtCategoryName()%>','<%=ticketObj.getRaisedFor()%>');
-  			JSONObject = setSubcategory(troubleTicketPlid,true,'<%=ticketObj.getTtCategoryIndex()%>','<%=ticketObj.getAdditionalDetails()%>','<%=ticketObj.getRaisedFor()%>');
+  		JSONObject = setSubcategory(troubleTicketPlid,true,'<%=ticketObj.getTtCategoryIndex()%>','<%=ticketObj.getAdditionalDetails()%>','<%=ticketObj.getRaisedFor()%>');
+  		
 		$('[name=<portlet:namespace/>ttCategoryIndex]').change(function (){
-				JSONObject = setSubcategory(troubleTicketPlid,true,$('[name=<portlet:namespace/>ttCategoryIndex]').val(),null,'<%=ticketObj.getRaisedFor()%>');
-				$('[name=<portlet:namespace/>userGroupIndex]').removeAttr('disabled');
+			JSONObject = setSubcategory(troubleTicketPlid,true,$('[name=<portlet:namespace/>ttCategoryIndex]').val(),null,'<%=ticketObj.getRaisedFor()%>');
+			$('[name=<portlet:namespace/>userGroupIndex]').removeAttr('disabled');
 		});
+		
 		$('[name=<portlet:namespace/>ttSubCategoryIndex]').change(function(){
-				subcategoryOnChange(troubleTicketPlid,JSONObject,true,JSONObject,'<%=ticketObj.getAdditionalDetails()%>','<%=ticketObj.getTtSubCategoryIndex()%>');
+			subcategoryOnChange(troubleTicketPlid,JSONObject,true,JSONObject,'<%=ticketObj.getAdditionalDetails()%>','<%=ticketObj.getTtSubCategoryIndex()%>');
 		});
+		
 		$('[name=<portlet:namespace/>userGroupIndex]').change(function(){
 			getMembers(troubleTicketPlid, JSONObject);
 		});
+		
 		$('#selectInternal').change(function(){
 			var currentText = "";
 			if ($('#appendInternal').is(':checked')){
@@ -167,38 +174,30 @@
 		
 		$("#showHierarchy").click(function () {
 			  if ($(this).is(":checked")) {
-			    if (
-			      "" != document.getElementById("masterTid").value &&
-			      document.getElementById("masterTid").value >= 0
-			    ) {
+				if ($("#masterTid").val() !== '' && $("#masterTid").val() !== '0') {
 			    	$("#uniqueId").show();
 			    } else {
 			    	$("#uniqueId").hide();
 			    }
-			  } else {
-			    if (
-			      "" != document.getElementById("masterTid").value &&
-			      document.getElementById("masterTid").value >= 0
-			    ) {
-			    	$("#uniqueId").hide();
-			    } else {
-			    	$("#uniqueId").show();
-			    }
+			  }
+			  else {
+			    $("#uniqueId").hide();
 			  }
 		});
 		
 		$('#makeIndividualTicket').click(function(){
-
 		    if($(this).is(':checked')){
 		        //disable the submit button.
-		        $('#search-button').attr("disabled", true);
+		        $('#search-masterTicket').attr("disabled", true);
 		        $("#uniqueId").hide();
-				document.getElementById("masterTid").value="0";
+		        if ($("#showHierarchy").is(':checked')) {
+		            $("#showHierarchy").prop('checked', false);
+		        }
+		        $('#masterTid').val('0');
 		    } else{
 		        //If it is not checked, Enable the button.
-		        $('#search-button').attr("disabled", false);
-				document.getElementById("masterTid").value="";
-
+		        $('#search-masterTicket').attr("disabled", false);
+		        $('#masterTid').val('');
 		    }
 		});
 		
@@ -210,7 +209,6 @@
 		var userindex360="<%=userIdFrom%>";
 		
 	    	if(userId360!="" && userId360 !='null'){
-			
 	    		$(".demo").hide();
 				$("[name=<portlet:namespace/>subscriberIndex]").val(userindex360);
 	    	}else{
@@ -222,7 +220,7 @@
 	
 	function showdata(){
 		 $('.tooltiptext').remove();
-		   var index = $("select[name=_troubleticket_WAR_troubleticket_ttCategoryIndex]").val();
+		  var index = $("select[name=_troubleticket_WAR_troubleticket_ttCategoryIndex]").val();
           var dataToshow =  Dept_Map.get(index);
 		  deptInfoTooltip=dataToshow;
 		 
@@ -245,8 +243,7 @@
 		        String currentTime = String.valueOf(System.currentTimeMillis()); %>
 		        url = '<%=pUsersURL%>' +
 		            '&userIndex=' + userindex360 +
-		            '&_' + '<%=pName%>' +
-		            '_recId=' + userindex360 +
+		            '&recId=' + userindex360 +
 		            '&userId=' +userId360+
 		            '&refreshTime=<%=currentTime%>';
 			}	
@@ -262,11 +259,9 @@
 	        afPUsersURL.setWindowState(WindowState.NORMAL);
 	        afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
 	        afPUsersURL.setParameter("CMD", "form");
-	        
 	        %>
 	        url = "<%=afPUsersURL%>&recId="+affiliateIndex+"&affiliateName="+affiliateName;
 	        }  
-	        
 		}
 		else
 		{
@@ -285,12 +280,12 @@
 	
 	function showHierarchy()
 	{
-	 var ticketHierarchyURL='<%=ticketHierarchyURL%>';
+	 	var ticketHierarchyURL='<%=ticketHierarchyURL%>';
 		if(document.getElementById("masterTid").value != "0")
 			ticketHierarchyURL = ticketHierarchyURL.replace('ticketIndex', document.getElementById("masterTid").value);
 		else 
-		ticketHierarchyURL = ticketHierarchyURL.replace('ticketIndex', '<%=ticketObj.getTroubleTicketIndex()%>');
-	 modalPopup('View Hierarchy', ticketHierarchyURL);	
+			ticketHierarchyURL = ticketHierarchyURL.replace('ticketIndex', '<%=ticketObj.getTroubleTicketIndex()%>');
+	 	modalPopup('View Hierarchy', ticketHierarchyURL, '400', '400');	
 	}
 
 	function showViewHierarchyForIndividualTicket(){
@@ -325,9 +320,9 @@
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		
-			var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
-			var categoryIndex= $('[name=<portlet:namespace/>ttCategoryIndex]').val()
-			var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
+		var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
+		var categoryIndex= $('[name=<portlet:namespace/>ttCategoryIndex]').val()
+		var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
 	   <%if(ticketObj.getRaisedFor().equals("Customer")){%>
 		 $(".affilaiteSelection").css("display","none");
 		 $(".leadSelection").hide();
@@ -341,21 +336,8 @@
 			$(".raisedForSelction").attr("disabled","true");
 		<%}%>
 			
-		  
 		makeAjaxSubmit('alepo-troubleticket-fm', false, true);
 		
-		$('.customfieldstable td').each(function(){
-			$(this).removeAttr("width");
-		});
-		$('.customfieldstable label').each(function () { 
-			$(this).parents("tr:first").attr("width","53%");
-			$(this).parents("td:first").attr("width","26%");
-			
-		});
-		$('.customfieldstable table').each(function () { 
-			$(this).parents("td:first").attr("width","50%");
-			
-		});
 		$('[name=<portlet:namespace/>raisedFor]').change(function(){
 			var selectedValue =$(this).val();
 			var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
@@ -370,8 +352,6 @@
 				$('[name=<portlet:namespace/>mobile]').val("");
 				$(".leadSelection").hide();
 				setCategory(troubleTicketPlid,ttType,null,null,selectedValue);
-				
-			   
 			}else if(selectedValue=="Customer"){
 				$("#user-search").show();
 				$(".customerSelection").show();
@@ -390,30 +370,28 @@
 
 			var selectedValue =$(this).val();
 			if(selectedValue=="Affiliate"){
-					$('[name=<portlet:namespace/>userGroupIndex]').empty();
-					$('[name=<portlet:namespace/>userGroupIndex]').val(0);
-					$("[name=<portlet:namespace/>ticketOwner]").empty();
-
+				$('[name=<portlet:namespace/>userGroupIndex]').empty();
+				$('[name=<portlet:namespace/>userGroupIndex]').val(0);
+				$("[name=<portlet:namespace/>ticketOwner]").empty();
 				$('[name=<portlet:namespace/>userGroupIndex]').val(0);
 				$('[name=<portlet:namespace/>userGroupIndex] option:not(:selected)').attr('disabled', true);
-			    	$('[name=<portlet:namespace/>assignedAffiliateName]').attr("readOnly",false)
-			    	$('#affiliate-assign-search').show();
-			    	$('[name=<portlet:namespace/>assignedAffiliateName]').addClass("required");
-			    	$('[name=<portlet:namespace/>userGroupIndex]').removeClass("required");
-			    
+		    	$('[name=<portlet:namespace/>assignedAffiliateName]').attr("readOnly",false)
+		    	$('#affiliate-assign-search').show();
+		    	$('[name=<portlet:namespace/>assignedAffiliateName]').addClass("required");
+		    	$('[name=<portlet:namespace/>userGroupIndex]').removeClass("required");
+				$('[name=<portlet:namespace/>userGroupIndex]').prop("disabled", true);
+            	$('[name=<portlet:namespace/>assignedAffiliateName]').prop("disabled", false);
 			}else{
-
-					$("[name=<portlet:namespace/>ticketOwner]").empty();
-					JSONObject=setSubcategory(troubleTicketPlid,true,categoryIndex,null,"Customer");
-				
+				$("[name=<portlet:namespace/>ticketOwner]").empty();
+				JSONObject=setSubcategory(troubleTicketPlid,true,categoryIndex,null,"Customer");
 				$('[name=<portlet:namespace/>userGroupIndex] option:not(:selected)').attr('disabled', false);	
 				$('[name=<portlet:namespace/>userGroupIndex]').addClass("required");
 				$('[name=<portlet:namespace/>assignedAffiliateName]').removeClass("required");
 				$('#affiliate-assign-search').hide();
 				$('[name=<portlet:namespace/>assignedAffiliateName]').val("");
-				$('[name=<portlet:namespace/>assignedAffiliateName]').attr("readOnly",true)
+				$('[name=<portlet:namespace/>assignedAffiliateName]').prop("disabled", true);
+				$('[name=<portlet:namespace/>userGroupIndex]').prop("disabled", false);
 				$('[name=<portlet:namespace/>assignedAffiliateIndex]').val("");
-				
 			}
 		})
 		
@@ -431,7 +409,7 @@
 		
 		showViewHierarchyForIndividualTicket();
 	   
-	  $("#uniqueId").hide();
+	  	$("#uniqueId").hide();
 	});
 	
 	function viewConfirmationPopup(){
@@ -445,7 +423,6 @@
 	}
 	
 	function subAdditonalFields(){	
-	
 		var updateChild = $('[name=<portlet:namespace/>updateChild]').val();
 		if(updateChild == "true") {
 			$('[name=<portlet:namespace/>updateChildrenStatus]').val("1");
@@ -501,6 +478,21 @@
 			$('[name="<portlet:namespace/>userGroupIndex"]').append($('<option>', {value: 0,text: 'None',selected: true}));
 		}
 	}
+
+	function enableDisableFields()
+	{
+		if ($("#makeIndividualTicket").is(':checked')) {
+			$('#search-masterTicket').prop('disabled', true);
+		}
+
+		<% if(ticketObj.getUserGroupIndex()!=0){%>
+			$('[name=<portlet:namespace/>assignedAffiliateName]').prop("disabled", true);
+			$('#affiliate-assign-search').hide();
+		<%}
+		else if(ticketObj.getAssignedAffiliateIndex()!=0){%>
+			$('[name=<portlet:namespace/>userGroupIndex]').prop("disabled", true);
+		<%}%>
+	}
 	
 </script>
 <%for(int i=0;i<categoryList.size();i++){
@@ -514,7 +506,6 @@
 		 Object[] columns = (Object[]) item;
 		 keySet.add(String.valueOf(columns[0]));
 	 }   
-										
 %>									
 <script type="text/javascript">								
 	 Dept_Map.set('<%=category.getTtCategoryIndex()%>','<%=keySet%>');
@@ -532,163 +523,158 @@
  	<input type="hidden" name="<portlet:namespace/>ticketDueDateSecond" value="<%=createDate.getTime()%>" />
       <div class="alepo-card-body border-bottom card-border-color">
          <div class="row px-4">
-			<div <%=getDisplay("acquireLockButton")%> class="col-md-6 pb-2 px-0">
-				<div class="row">
-					<input type="button" class="lockButton btn btn-primary" value="<liferay-ui:message key="ACQUIRE_LOCK_BUTTON" />"  onclick="getLockStatus('<%=lockDetailsURL%>')">
+			<div class="col-md-12 pb-2" <%=getDisplay("acquireLockButton")%>>
+            	<div class="row">
+               		<input type="button" class="lockButton btn btn-primary" value="<liferay-ui:message key="ACQUIRE_LOCK_BUTTON" />"  onclick="getLockStatus('<%=lockDetailsURL%>')">
+            	</div>
+         	</div>
+			<div class="col-6">
+				<div class="row pb-2" <%=getDisplay("ticketType")%>>
+					<div class="col-3">
+						<label><liferay-ui:message key="TROUBLE_TICKET_TYPE" /></label>
+					</div>
+					<div class="col-9">
+						<%=ticketObj.getTroubleTicketType()%>
+						<input type="hidden" name="<portlet:namespace/>troubleTicketType" value="<%=ticketObj.getTroubleTicketType()%>">
+					</div>
 				</div>
-			</div>
-			<div class="col-md-6 pb-2"></div>
-			<div <%=getDisplay("ticketType")%> class="col-md-6 pb-2">
-               	<div class="row">
-					<label><liferay-ui:message key="TROUBLE_TICKET_TYPE" /></label>
-					<%=ticketObj.getTroubleTicketType()%>
-					<input type="hidden" name="<portlet:namespace/>troubleTicketType" value="<%=ticketObj.getTroubleTicketType()%>">
-               	</div>
-            </div>
-			<div <%=getDisplay("ticketNumber")%> class="col-md-6 pb-2">
-               	<div class="row">
-					<label><liferay-ui:message key="TROUBLETICKETS_TROUBLETICKETINDEX" /><%=getRequiredFont("ticketNumber")%></label>
-					<%=ticketObj.getTroubleTicketIndex()%>
-					<a href="#" class="ml-2" onclick="$('#collapseTTHistory').collapse('show');">View History</a>
-					<%if(recId>0 && showTTServiceOrder){%>
+				<div class="row pb-2" <%=getDisplay("ticketNumber")%>>
+					<div class="col-3">
+						<label><liferay-ui:message key="TROUBLETICKETS_TROUBLETICKETINDEX" /><%=getRequiredFont("ticketNumber")%></label>
+					</div>
+					<div class="col-9">
+						<%=ticketObj.getTroubleTicketIndex()%>
+						<a href="#" class="ml-2" onclick="$('#collapseTTHistory').collapse('show');">View History</a>
+						<%if(recId>0 && showTTServiceOrder){%>
 						/
-					<a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/>','<%=ttServiceOrderURL%>', '800', '500');"><liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/></a>
-					<%}%>
-               	</div>
-            </div>
-			<div <%=getDisplay("creator")%> class="col-md-6 pb-2">
-               	<div class="row">
-					<label><liferay-ui:message key="TROUBLETICKETS_CREATEDBY" /><%=getRequiredFont("creator")%></label>
-					<%=ticketObj.getCreatedBy()%>
-               	</div>
-            </div>
-			<div <%=getDisplay("createDate")%> class="col-md-6 pb-2">
-               	<div class="row">
-					<label><liferay-ui:message key="TROUBLETICKETS_CREATEDATE" /></label>
-					<%=AjaxHelper.formatDate(ticketObj.getCreateDate())%>
-               	</div>
-            </div>
-			<div <%=getDisplay("lastStatusUpdateTime")%> class="col-md-6 pb-2">
-               	<div class="row">
-					<label><liferay-ui:message key="ROUBLETICKETS_LASTMODIFY" /></label>
-					<%=(ticketObj.getLastStatusUpdateTime() == null) ? "--" : AjaxHelper.formatDate(ticketObj.getLastStatusUpdateTime())%>
-               	</div>
-            </div>
+						<a href="javascript: void(0);" onClick="modalPopup('<liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/>','<%=ttServiceOrderURL%>', '800', '500');"><liferay-ui:message key="VIEW_TT_WORKFLOW_STATUS"/></a>
+						<%}%>
+					</div>
+				</div>
+				<div class="row pb-2" <%=getDisplay("creator")%>>
+					<div class="col-3">
+						<label><liferay-ui:message key="TROUBLETICKETS_CREATEDATE" /></label>
+					</div>
+					<div class="col-9">
+						<%=AjaxHelper.formatDate(ticketObj.getCreateDate())%>
+					</div>
+				</div>
 			<%if(ticketObj.getRaisedFor().equalsIgnoreCase("Customer")){ %>
-				<div <%=getDisplay("customerUid")%> class="col-md-6 pb-2 customerSelection">
-					<div class="row">
+				<div class="row pb-2 customerSelection" <%=getDisplay("customerUid")%>>
+					<div class="col-3">
 						<label><liferay-ui:message key="CUSTOMERS_USERID" /></label>
 					</div>
-					<div class="row">
+					<div class="col-9">
 						<%if(userId360!=null){%><%=userId360%><%}else{%><%=userId%><%}%>
 					</div>
 				</div>
-				<%}else if(ticketObj.getRaisedFor().equalsIgnoreCase("Affiliate")) {%>
-				<div <%=getDisplay("affiliateUid")%> class="col-md-6 pb-2 affilaiteSelection">
-					<div class="row">
+			<%}else if(ticketObj.getRaisedFor().equalsIgnoreCase("Affiliate")) {%>
+				<div class="row pb-2 affilaiteSelection" <%=getDisplay("affiliateUid")%>>
+					<div class="col-3">
 						<label><liferay-ui:message key="TT_AFFILIATE_NAME" /><%=getRequiredFont("affiliateUid")%></label>
 					</div>
-					<div class="row">
+					<div class="col-9">
 						<%=ticketObj.getAffiliateIndex()!=0?AffiliatesLocalServiceUtil.getAffiliates((long) ticketObj.getAffiliateIndex()).getAffiliateName():""%>
 					</div>
 				</div>
-				<% }else{%>
-				<div <%=getDisplay("leadUid")%> class="col-md-6 pb-2 leadSelection">
-					<div class="row">
+			<% }else{%>
+				<div class="row pb-2 leadSelection" <%=getDisplay("leadUid")%>>
+					<div class="col-3">
 						<label><liferay-ui:message key="TT_LEAD_MOBILE" /><%=getRequiredFont("leadUid")%></label>
 					</div>
-					<div class="row">
+					<div class="col-9">
 						<%=ticketObj.getMobile()%>
 					</div>
-				</div>		
+				</div>
 			<%}%>
-			<div <%=getDisplay("masterTicketId")%> class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="MASTER_TICKET_ID" /><%=getRequiredFont("masterTicketId")%></label>
+			<%if(escalationLevel > 0) {%>
+				<div class="row pb-2" <%=getDisplay("escalationLevel")%>>
+					<div class="col-3">
+						<label><liferay-ui:message key="ESCALATION_LEVEL" /><%=getRequiredFont("escalationLevel")%></label>
+					</div>
+					<div class="col-9">
+						<label style="font-weight:BOLD;color:RED;"><%=String.valueOf(escalationLevel)%></label>
+					</div>
 				</div>
-				<div class="row">
-					<input id="masterTid" type="text" name="<portlet:namespace/>masterTicketId" readonly="readonly"
-						value="<%=(ticketObj.getMasterTicketId() == null) ? "" : ticketObj.getMasterTicketId()%>" class="<%=getRequiredClass("masterTicketId")%>" <%=getDisabled("masterTicketId")%>>
-					<button id="search-masterTicket" type="button" onClick="clearcheckbox(); modalPopup('<liferay-ui:message key="OPEN_TICKETS" />',
-					'<%=selectMasterTicketURL%>','1200','800','masterTidPopup');" class="btn btn-outline-primary input-search-icon mt-4 mr-4">
-							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
-					</button>
-				</div>
-			</div>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<input type=checkbox id="showHierarchy" value=1/>
-					<alepo-core:message key="SHOW_HIERARCHY"/>
-					<a id="uniqueId" class="ml-2" onClick="javascript:showHierarchy();"><liferay-ui:message key="VIEW_HIERARCHY" /></a> 
-				</div>
-			</div>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<input type=checkbox id="makeIndividualTicket" value =1 />
-					<alepo-core:message key="INDIVIDUAL_TICKET" />
-				</div>
-			</div>
-			<%if(escalationLevel > 0) {%>	
-			<div <%=getDisplay("escalationLevel")%> class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="ESCALATION_LEVEL" /><%=getRequiredFont("escalationLevel")%></label>
-					<label style="font-weight:BOLD;color:RED;font-size:14px;text-align:left;"><%=String.valueOf(escalationLevel)%></label>
-				</div>
-			</div>
 			<%}%>
+			</div>
+			<div class="col-6">
+				<div class="row pb-2" <%=getDisplay("createDate")%>>
+					<div class="col-3">
+						<label><liferay-ui:message key="TROUBLETICKETS_CREATEDBY" /><%=getRequiredFont("creator")%></label>
+					</div>
+					<div class="col-9">
+						<%=ticketObj.getCreatedBy()%>
+					</div>
+				</div>
+				<div class="row pb-2" <%=getDisplay("lastStatusUpdateTime")%>>
+					<div class="col-3">
+						<label><liferay-ui:message key="ROUBLETICKETS_LASTMODIFY" /></label>
+					</div>
+					<div class="col-9">
+						<%=(ticketObj.getLastStatusUpdateTime() == null) ? "--" : AjaxHelper.formatDate(ticketObj.getLastStatusUpdateTime())%>
+					</div>
+				</div>
+				<div class="row pb-2" <%=getDisplay("masterTicketId")%>>
+					<div class="col-3 pt-2">
+						<label><liferay-ui:message key="MASTER_TICKET_ID" /><%=getRequiredFont("masterTicketId")%></label>
+					</div>
+					<div class="col-9">
+						<input id="masterTid" type="text" name="<portlet:namespace/>masterTicketId" readonly="readonly"
+							value="<%=(ticketObj.getMasterTicketId() == null) ? "" : ticketObj.getMasterTicketId()%>" class="<%=getRequiredClass("masterTicketId")%>" <%=getDisabled("masterTicketId")%>>
+						<button id="search-masterTicket" type="button" onClick="clearcheckbox(); modalPopup('<liferay-ui:message key="OPEN_TICKETS" />',
+						'<%=selectMasterTicketURL%>','1200','800','masterTidPopup');" class="btn btn-outline-primary input-search-icon mt-1 mr-3">
+						<i class="fa-solid fa-magnifying-glass pt-0 pr-3"></i>
+					    </button>
+					</div>
+				</div>
+				<div class="row pb-2">
+					<div class="col-3">
+						<input type=checkbox id="showHierarchy" value=1/>
+						<alepo-core:message key="SHOW_HIERARCHY"/>
+					</div>
+					<div class="col-3">
+						<a id="uniqueId" class="ml-2" onClick="javascript:showHierarchy();"><liferay-ui:message key="VIEW_HIERARCHY" /></a>
+					</div>
+					
+				</div>
+				<div class="row pb-2">
+					<div class="col-12">
+						<input type=checkbox id="makeIndividualTicket" value =1 />
+						<alepo-core:message key="INDIVIDUAL_TICKET" />
+					</div>
+				</div>
+			</div>
 			<div class="col-md-12">
 				<div class="row">
 					<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"><label><liferay-ui:message key="TICKET_DETAILS" /></label></a>
 				</div>
 			</div>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="CATEGORY_TTCATEGORYNAME" /></label>
-					<%String categoryName_ = TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategory(ticketObj.getTtCategoryIndex()).getTtCategoryName(); %>
-					<%=categoryName_%>
+			<div class="col-6">
+				<div class="row pb-2">
+					<div class="col-3">
+						<label><liferay-ui:message key="CATEGORY_TTCATEGORYNAME" /></label>
+					</div>
+					<div class="col-9">
+						<%String categoryName_ = TroubleTicketCategoryLocalServiceUtil.getTroubleTicketCategory(ticketObj.getTtCategoryIndex()).getTtCategoryName(); %>
+						<%=categoryName_%>
+					</div>
 				</div>
-			</div>
-			<% if(ticketObj.getUserGroupIndex()!=0) {%>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="DEPARTMENT_NAME" /></label>
-					<%long depIndex = ticketObj.getUserGroupIndex();
-					String name = UserGroupLocalServiceUtil.getUserGroup(depIndex).getName(); %>
-					<%=name %>
+				<div class="row pb-2">
+					<div class="col-3">
+						<label><liferay-ui:message key="SUBCATEGORY_TTSUBCATEGORYNAME" /></label>	
+					</div>
+					<div class="col-9">
+						<%long subcatIndex = ticketObj.getTtSubCategoryIndex();
+						String subCatName = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(subcatIndex).getTtSubcategoryName();%>
+						<%=subCatName %>
+					</div>
 				</div>
-			</div>
-			<%}else{ %>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="AFFILIATE_NAME" /></label></td>
-					<%long affIndex = ticketObj.getAssignedAffiliateIndex();
-					String name = affIndex!=0?AffiliatesLocalServiceUtil.getAffiliates(affIndex).getAffiliateName():""; %>
-					<%=name %>
-				</div>
-			</div>
-			<%}%>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="SUBCATEGORY_TTSUBCATEGORYNAME" /></label>
-					<%	long subcatIndex = ticketObj.getTtSubCategoryIndex();
-					String subCatName = TroubleTicketSubcategoryLocalServiceUtil.getTroubleTicketSubcategory(subcatIndex).getTtSubcategoryName();%>
-					<%=subCatName %>
-				</div>
-            </div>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="ASSIGNEDUSER_SCREENNAME" /></label>
-					<%String ticketOwnerName = "Unassigned";
-					if( !(ticketObj.getTicketOwner().equals("0"))&& !StringUtils.isEmpty(ticketObj.getTicketOwner())){
-					User ticketOwnerUser = UserLocalServiceUtil.getUser(Long.parseLong(ticketObj.getTicketOwner()));
-					ticketOwnerName = ticketOwnerUser.getScreenName();
-					}%>
-					<%=ticketOwnerName %>
-				</div>
-            </div>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="PRIORITY_CONFIGVALUE" /></label>
+				<div class="row pb-2">
+					<div class="col-3">
+						<label><liferay-ui:message key="PRIORITY_CONFIGVALUE" /></label>	
+					</div>
+					<div class="col-9">
 					<%
 						Map<String, String> priorityMap1 = ConfUtil.getInstance().getKeyValues("[TTpriority]", "Message.properties");
 						Set<Map.Entry<String, String>> priorityValues1 = priorityMap1.entrySet();
@@ -697,36 +683,19 @@
 						{
 							Map.Entry<String, String> priorityEntry1 = priorityIterator1.next();
 							if(priorityEntry1.getKey().equals(ticketObj.getPriority()+"")){
-					%>
-					<%=priorityEntry1.getValue()%>
-					<%
+						%>
+						<%=priorityEntry1.getValue()%>
+						<%
 						}}
-					%>
+						%>
+					</div>
 				</div>
-            </div>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="STATUS_CONFIGVALUE" /></label>
-					<%
-						Map<String, String> statusMap1 = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.properties");
-						Set<Map.Entry<String, String>> statusValues1 = statusMap1.entrySet();
-						Iterator<Map.Entry<String, String>> statusIterator1 = statusValues1.iterator();
-						while (statusIterator1.hasNext())
-						{
-							Map.Entry<String, String> statusEntry1 = statusIterator1.next();
-							if(Integer.parseInt(statusEntry1.getKey())==ticketObj.getStatus()){
-					%>
-					<%=statusEntry1.getValue()%>
-					
-					<%
-						}}
-					%>
-				</div>
-			</div>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="SEVERITY_CONFIGVALUE" /></label>
-					<%
+				<div class="row pb-2">
+					<div class="col-3">
+						<label><liferay-ui:message key="SEVERITY_CONFIGVALUE" /></label>	
+					</div>
+					<div class="col-9">
+						<%
 						Map<String, String> severityMap1 = ConfUtil.getInstance().getKeyValues("[TTSeverity]", "Message.properties");
 						Set<Map.Entry<String, String>> severityValues1 = severityMap1.entrySet();
 						Iterator<Map.Entry<String, String>> severityIterator1 = severityValues1.iterator();
@@ -734,30 +703,91 @@
 						{
 							Map.Entry<String, String> severityEntry1 = severityIterator1.next();
 							if(ticketObj.getSeverity().equals(severityEntry1.getKey())){
-					%>
-					<%=severityEntry1.getValue()%>
-					<%
-						}}
-					%>
-				</div>
+							%>
+							<%=severityEntry1.getValue()%>
+							<%
+							}}
+							%>
+					</div>
+				 </div>
 			</div>
-			<div class="col-md-6 pb-2">
-				<div class="row">
-					<label><liferay-ui:message key="TROUBLETICKETS_TICKETDUEDATE" /></label>
-					<%=AjaxHelper.formatDate(ticketObj.getTicketDueDate() )%>
+			<div class="col-6">
+			<% if(ticketObj.getUserGroupIndex()!=0) {%>
+				<div class="row pb-2">
+					<div class="col-3">
+						<label><liferay-ui:message key="DEPARTMENT_NAME" /></label>
+					</div>
+					<div class="col-9">
+						<%long depIndex = ticketObj.getUserGroupIndex();
+						String name = UserGroupLocalServiceUtil.getUserGroup(depIndex).getName(); %>
+						<%=name %>
+					</div>
 				</div>
-            </div>
+			<%}else{ %>
+				<div class="row pb-2">
+					<div class="col-3">
+						<label><liferay-ui:message key="AFFILIATE_NAME" /></label></td>
+					</div>
+					<div class="col-9">
+						<%long affIndex = ticketObj.getAssignedAffiliateIndex();
+						String name = affIndex!=0?AffiliatesLocalServiceUtil.getAffiliates(affIndex).getAffiliateName():""; %>
+						<%=name %>
+					</div>
+				</div>
+			<%}%>
+				<div class="row pb-2">
+					<div class="col-3">
+						<label><liferay-ui:message key="ASSIGNEDUSER_SCREENNAME" /></label>	
+					</div>
+					<div class="col-9">
+						<%String ticketOwnerName = "Unassigned";
+						if( !(ticketObj.getTicketOwner().equals("0"))&& !StringUtils.isEmpty(ticketObj.getTicketOwner())){
+							User ticketOwnerUser = UserLocalServiceUtil.getUser(Long.parseLong(ticketObj.getTicketOwner()));
+							ticketOwnerName = ticketOwnerUser.getScreenName();
+						}%>
+						<%=ticketOwnerName %>
+					</div>
+				</div>
+				<div class="row pb-2">
+					<div class="col-3">
+						<label><liferay-ui:message key="STATUS_CONFIGVALUE" /></label>	
+					</div>
+					<div class="col-9">
+						<%
+						Map<String, String> statusMap1 = ConfUtil.getInstance().getKeyValues("[TTStatus]", "Message.properties");
+						Set<Map.Entry<String, String>> statusValues1 = statusMap1.entrySet();
+						Iterator<Map.Entry<String, String>> statusIterator1 = statusValues1.iterator();
+						while (statusIterator1.hasNext())
+						{
+							Map.Entry<String, String> statusEntry1 = statusIterator1.next();
+							if(Integer.parseInt(statusEntry1.getKey())==ticketObj.getStatus()){
+						%>
+						<%=statusEntry1.getValue()%>
+						<%
+						}}
+						%>
+					</div>
+				</div>
+				<div class="row pb-2">
+					<div class="col-3">
+						<label><liferay-ui:message key="TROUBLETICKETS_TICKETDUEDATE" /></label>	
+					</div>
+					<div class="col-9">
+						<%=AjaxHelper.formatDate(ticketObj.getTicketDueDate() )%>
+					</div>
+				</div>	
+			</div>
 			<div class="col-md-12 pb-2">
 				<div class="row">
 					<hr class="line-seperator"><a class="seperator"  href="javascript: return false;"><label><liferay-ui:message key="ISSUE_SUMMARY" /></label></a>
 				</div>
             </div>
-			<div <%=getDisplay("synopsis")%> class="col-md-6 pb-2">
+            <div <%=getDisplay("synopsis")%> class="col-md-6 pb-2">
 				<div class="row">
 					<label><liferay-ui:message key="SYNOPSIS" /><%=getRequiredFont("synopsis")%></label>
 				</div>
 				<div class="row">
-					<input name="<portlet:namespace/>synopsis" style="width: 80%;" type="text" maxchars="255" value="<%=ticketObj.getSynopsis()%>" class="<%=getRequiredClass("synopsis")%>" <%=getDisabled("synopsis")%>/>
+					<input name="<portlet:namespace/>synopsis" type="text" maxchars="255" value="<%=ticketObj.getSynopsis()%>" class="<%=getRequiredClass("synopsis")%>" <%=getDisabled("synopsis")%>/>
 				</div>
             </div>
 			<div <%=getDisplay("problemDescription")%> class="col-md-6 pb-2">
@@ -765,7 +795,7 @@
 					<label><liferay-ui:message key="PROBLEM_DESCRIPTION" /><%=getRequiredFont("problemDescription")%></label>
 				</div>
 				<div class="row">
-					<textarea name="<portlet:namespace/>problemDescription" style="width: 80%;height: 120px" maxchars="3500" class="<%=getRequiredClass("problemDescription")%>" <%=getDisabled("problemDescription")%>><%=ticketObj.getProblemDescription()%></textarea>
+					<textarea name="<portlet:namespace/>problemDescription" maxchars="3500" class="<%=getRequiredClass("problemDescription")%>" <%=getDisabled("problemDescription")%>><%=ticketObj.getProblemDescription()%></textarea>
 				</div>
             </div>
 			<div class="col-md-12 pb-2">
@@ -842,7 +872,7 @@
 			<div class="col-md-6 pt-4">
 				<div class="row">
 					<label class="mr-3"><liferay-ui:message key="TICKET_BELONG_TO"/></label>
-					<input <%=getDisplay("department")%> type="radio" class="mr-1 name="<portlet:namespace/>assignedTo" <%=ticketObj.getUserGroupIndex()!=0 ? "checked=checked" : "" %> value="Department">
+					<input <%=getDisplay("department")%> type="radio" class="mr-1" name="<portlet:namespace/>assignedTo" <%=ticketObj.getUserGroupIndex()!=0 ? "checked=checked" : "" %> value="Department">
 					<div <%=getDisplay("department")%> class="mr-3"><liferay-ui:message key="Department"/></div>
 					<input <%=getDisplay("affiliates")%> type="radio" class="mr-1" name="<portlet:namespace/>assignedTo"  <%= ticketObj.getAssignedAffiliateIndex()!=0 ? "checked=checked" : "" %> value="Affiliate">
 					<div <%=getDisplay("affiliates")%> class="mr-3"><liferay-ui:message key="Affiliate"/></div>
@@ -926,7 +956,7 @@
             						</div>
             						<div class="col-md-12 pb-2">
                							<div class="row">
-               								<textarea name="<portlet:namespace/>externalComments" value=""><%=ticketObj.getExternalComments()%></textarea>
+               								<textarea name="<portlet:namespace/>externalComments" class="width100" value=""><%=ticketObj.getExternalComments()%></textarea>
                							</div>
             						</div>
          						</div>
@@ -950,7 +980,7 @@
             						</div>
             						<div class="col-md-12 pb-2">
                							<div class="row">
-               								<textarea name="<portlet:namespace/>externalComments" value=""><%=ticketObj.getExternalComments()%></textarea>
+											<textarea name="<portlet:namespace/>internalComments" class="width100" value=""><%=ticketObj.getInternalComments()%></textarea>	
                							</div>
             						</div>
          						</div>
@@ -960,7 +990,7 @@
 					</div>
 					<div class="row float-right">
 						<label><a href="javascript:;;" onclick="$('#collapseTTAttachment').collapse('show');">(<liferay-ui:message key="VIEW_ATTACHMENTS"/>)</a>
-						<a href="javascript:;;" onclick="addAttachments();">(<liferay-ui:message key="ADD_ATTACHMENTS"/>)</a></label>
+						<a href="javascript:;;" onclick="addAttachments();oTableAttachments.draw(true);">(<liferay-ui:message key="ADD_ATTACHMENTS"/>)</a></label>
 					</div>
 			</div>
 			<div class="col-md-12">
@@ -987,8 +1017,8 @@
          	<div class="col-md-12 px-0">
          		<customfields:customfields entity="TroubleTickets" recordId="<%=String.valueOf(ticketObj.getTroubleTicketIndex())%>" />
          	</div>
-         </div>
-      </div>
+		</div>
+     </div>
       <div class="actions alepo-card-footer p-3 mx-2">
 	  	<%if(isShowable("update")){ %>
 		    <input class="save-button"  type="submit" onclick="subAdditonalFields()" value="<liferay-ui:message key="UPDATE" />">

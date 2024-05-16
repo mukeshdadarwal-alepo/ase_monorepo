@@ -435,7 +435,7 @@ public class TroubleTicketUtilsAction extends GenericCRUDPortlet
         try
         {
             DynamicQuery dynamicQuery = InventoryRepositoryLocalServiceUtil.dynamicQuery()
-                    .add(PropertyFactoryUtil.forName("userIndex").eq(Integer.parseInt(userIndex)));
+                    .add(PropertyFactoryUtil.forName("userIndex").eq(Long.parseLong(userIndex)));
             List<Object> inventoryList = InventoryRepositoryLocalServiceUtil.dynamicQuery(dynamicQuery);
             StringBuffer inventories = new StringBuffer();
             for (Object inventory : inventoryList)

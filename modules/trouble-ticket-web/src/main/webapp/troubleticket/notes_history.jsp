@@ -6,43 +6,43 @@ DynamicQuery ticketHistory = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(
 	add(PropertyFactoryUtil.forName("troubleTicketIndex").eq(troubleTicketIndex));
 List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(ticketHistory);
 %>
-<FIELDSET>
-	<div style="max-height:500px;overflow-y:auto;margin-bottom:10px;padding-right: 25px;">
-	<table class="taglib-search-iterator" style="width:700px;">
+
+<div class="container-fluid">
+	<div class="row px-4">
 	<% 
-		boolean available = false;
-		for(Object ticketHistoryObj : ticketHistoryList){
-			        TroubleTicketsHistory troubleTicketobj = (TroubleTicketsHistory)ticketHistoryObj;
-		            String comments = troubleTicketobj.getExternalComments();
-		            if (noteType.equalsIgnoreCase("internalComments")){
-		                comments = troubleTicketobj.getInternalComments();
-		            }
-		            if (!StringUtils.isEmpty(comments.trim())){
-		                available = true;
+	boolean available = false;
+	for(Object ticketHistoryObj : ticketHistoryList){
+				TroubleTicketsHistory troubleTicketobj = (TroubleTicketsHistory)ticketHistoryObj;
+				String comments = troubleTicketobj.getExternalComments();
+				if (noteType.equalsIgnoreCase("internalComments")){
+					comments = troubleTicketobj.getInternalComments();
+				}
+				if (!StringUtils.isEmpty(comments.trim())){
+					available = true;
+%>
+				<div class="col-md-12 pb-2" >
+					<div class="row">
+						<label><%=troubleTicketobj.getUpdatedBy() %>&nbsp;-&nbsp;<%=AjaxHelper.formatDate(troubleTicketobj.getLastModify()) %></label>
+					</div>
+					<div class="row">
+						<hr class="line-seperator">
+					</div>
+					<div class="row">
+						<span style="word-break:break-all;"><%=comments %></span>
+					</div>
+				</div>
+			<%}
+		}
+		if (!available){
 	%>
-		<tr>
-			<td>
-		        <label><%=troubleTicketobj.getUpdatedBy() %>&nbsp;-&nbsp;<%=AjaxHelper.formatDate(troubleTicketobj.getLastModify()) %></label>
-				<hr/>
-				<span style="word-break:break-all;"><%=comments %></span>
-				<br/>
-			</td>
-		</tr>
-	<%
-			        }
-	}
-	if (!available){
-	%>
-		<tr>
-			<td>
-		        <span class="response portlet-msg-error"><liferay-ui:message key="NO_DATA_AVAILABLE_IN_TABLE"/></span>
-			</td>
-		</tr>
+		<div class="col-md-12 pb-2" >
+			<div class="row">
+				<span class="response portlet-msg-error"><liferay-ui:message key="NO_DATA_AVAILABLE_IN_TABLE"/></span>
+			</div>
+		</div>
 	<%} %>
-	</table>
 	</div>
-	<br/>
-	<hr/>
-	<br/>
-	<input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL'/>" onclick="Liferay.Popup.close(this);"/>
-</FIELDSET>
+	<div class="actions alepo-card-footer p-3 mx-2"> 
+		<input class="cancel-button" type="button" value="<liferay-ui:message key='CANCEL'/>" onclick="Liferay.Popup.close(this);"/>
+	</div>
+ </div>

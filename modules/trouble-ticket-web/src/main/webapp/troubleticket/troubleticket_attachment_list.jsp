@@ -5,7 +5,8 @@
 	actionURL.setParameter("ENTITY", TicketAttachments.class.getName());
 	String ticketIndex = request.getParameter("recId");
 	
-	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+	ResourceURL downloadURL = PortletURLFactoryUtil.create(portletRequest, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE, Copy.NONE);
 	downloadURL.setParameter("CMD", "downloadFile");
 	
 	String pushVariables = "appFilter=table.ticketattachments.ticketIndex:" + ParamUtil.getString(request, "recId");
@@ -33,8 +34,8 @@ $(document).ready(function() {
 });
 
 function attachmentDetails(row){
-       var sOut = '<table>';
-	   sOut += '<tr><td><liferay-ui:message key="DESCRIPTION" />: </td><td>'+row['description']+'</td></tr>';
+       var sOut = '<table class="width100">';
+	   sOut += '<tr style="width:8%"><td><liferay-ui:message key="DESCRIPTION" />: </td><td>'+row['description']+'</td></tr>';
 	   sOut += '</table>';	
 	   return sOut;
 }
@@ -63,6 +64,7 @@ function attachmentDetails(row){
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	queryId="ticket.attachments"
 	addVisible="false"
+	deleteVisible="false"
 	pushVariables="<%=pushVariables%>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	hidddenColumnsIndex="1,3"
@@ -82,7 +84,7 @@ function attachmentDetails(row){
 	<actionHTML> 
 		<input class="add-button" type="Button" value="<liferay-ui:message key="ADD_ATTACHMENTS"/>" onclick="addAttachments()" />
 	<%if(!isAffiliateloggedIn){%>
-		<input class="delete-button" type="Button" value="<liferay-ui:message key="DELETE_ATTACHMENTS"/>" onClick="javascript: confirmAndDeleteMultiple('<%=actionURL.toString()%>',oTableAttachments)" />
+		<input class="delete-button oTableAttachments_delete-button" type="Button" value="<liferay-ui:message key="DELETE_ATTACHMENTS"/>" onClick="javascript: confirmAndDeleteMultiple('<%=actionURL.toString()%>',oTableAttachments)" style="display: none;"/>
 	<%}%>
 	</actionHTML>
 </alepo-datatable:datatable>
