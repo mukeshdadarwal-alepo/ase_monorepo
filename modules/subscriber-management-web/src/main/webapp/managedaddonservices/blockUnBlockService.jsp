@@ -45,12 +45,12 @@
 	<div class="taglib-search-iterator row px-4">
 			<div class="col-md-6 pb-2">
 				<div class="row"><label><liferay-ui:message key="SERVICE_NAME" /></label>
-				<b> <%=serviceName%> </b>
+				<b> : <%=serviceName%> </b>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2">
 				<div class="row"><label><liferay-ui:message key="Service Option Name" /></label>
-				<b> <%=serviceOptionName%> </b>
+				<b> : <%=serviceOptionName%> </b>
 					<input type="hidden" name="serviceOptionName" value="<%=serviceOptionName%>"> 
 					<input type="hidden" name="serviceTransactionIndex" value="<%=serviceTransactionIndex%>">	
 				</div>		

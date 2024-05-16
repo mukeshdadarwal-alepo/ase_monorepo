@@ -169,7 +169,7 @@ function setAffiliateSearchFor(affiliateNames) {
 		 			<option value="" >None</option>
 				</select>
 			</div>
-			<div class="col-5 pt-7">			
+			<div class="col-5 pt-4 pl-1">
 				<input id="affiliate-assign-search" class="search-button demo" type="button" value="<liferay-ui:message key="SELECT_AFFILIATE_APPROVE"/>"
 				 onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
 				 <portlet:param name="mvcPath" value="/autoapprove/affiliates_popup.jsp" />

@@ -147,11 +147,9 @@
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
-						<alepo-core:div class="row">
+						<alepo-core:div class="row pt-4 mt-1">
 							<label> <liferay-ui:message key="TRANSACTION_TYPE" /> <font color="red">*</font></label>
-						</alepo-core:div>		
-						<alepo-core:div class="row">
-							<alepo-core:div id="transactionType" class="row pt-2">
+							<alepo-core:div id="transactionType" class="row pl-2">
 							<alepo-core:div class="col-md-1 pb-2">
 								<input type="radio" id="credittransaction" dependson="credit" checked="checked" name="transactionType" class="credit"  value="Credit"/>
 							</alepo-core:div>
@@ -165,7 +163,7 @@
 								<label><alepo-core:message key="DEBIT"/></label>
 							</alepo-core:div>	
 							</alepo-core:div>
-							<span id="transType"> </span>					
+							<span id="transType" class="pl-2"> </span>					
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
