@@ -106,6 +106,8 @@
 	}
 	catch (Exception e)
 	{}
+	
+	String assignedAffiliateName = ticketObj.getAssignedAffiliateIndex() !=0 ? AffiliatesLocalServiceUtil.getAffiliates(ticketObj.getAssignedAffiliateIndex()).getAffiliateName():"";
 %>
 
 <script type="text/javascript">
@@ -219,12 +221,14 @@
 	});
 	
 	function showdata(){
-		 $('.tooltiptext').remove();
-		  var index = $("select[name=_troubleticket_WAR_troubleticket_ttCategoryIndex]").val();
-          var dataToshow =  Dept_Map.get(index);
-		  deptInfoTooltip=dataToshow;
-		 
-		  $('.tooltip').append("<span class='tooltiptext'>"+dataToshow+"</span>");
+		$('.tooltiptextTT').remove();
+	    var index = $("select[name=_troubleticket_WAR_troubleticket_ttCategoryIndex]").val();
+	    deptInfoTooltip='null';
+		if(Dept_Map.has(index))
+		{
+			deptInfoTooltip = Dept_Map.get(index);
+		}
+		$('.tooltipTT').append("<span class='tooltiptextTT'>" + deptInfoTooltip + "</span>");
 	}
 	
 	function redirectToPage() {	
@@ -372,17 +376,15 @@
 			if(selectedValue=="Affiliate"){
 				$('[name=<portlet:namespace/>userGroupIndex]').empty();
 				$('[name=<portlet:namespace/>userGroupIndex]').val(0);
-				$("[name=<portlet:namespace/>ticketOwner]").empty();
-				$('[name=<portlet:namespace/>userGroupIndex]').val(0);
 				$('[name=<portlet:namespace/>userGroupIndex] option:not(:selected)').attr('disabled', true);
-		    	$('[name=<portlet:namespace/>assignedAffiliateName]').attr("readOnly",false)
 		    	$('#affiliate-assign-search').show();
 		    	$('[name=<portlet:namespace/>assignedAffiliateName]').addClass("required");
 		    	$('[name=<portlet:namespace/>userGroupIndex]').removeClass("required");
 				$('[name=<portlet:namespace/>userGroupIndex]').prop("disabled", true);
             	$('[name=<portlet:namespace/>assignedAffiliateName]').prop("disabled", false);
+            	$('[name=<portlet:namespace/>assignedAffiliateName]').val("<%=assignedAffiliateName%>");
+            	$('[name=<portlet:namespace/>assignedAffiliateIndex]').val("<%=ticketObj.getAssignedAffiliateIndex()%>");
 			}else{
-				$("[name=<portlet:namespace/>ticketOwner]").empty();
 				JSONObject=setSubcategory(troubleTicketPlid,true,categoryIndex,null,"Customer");
 				$('[name=<portlet:namespace/>userGroupIndex] option:not(:selected)').attr('disabled', false);	
 				$('[name=<portlet:namespace/>userGroupIndex]').addClass("required");
@@ -477,6 +479,9 @@
 		if($('[name=<portlet:namespace/>userGroupIndex]').val()==null){
 			$('[name="<portlet:namespace/>userGroupIndex"]').append($('<option>', {value: 0,text: 'None',selected: true}));
 		}
+		// removing disabled attribute from following fields to pass them as parameters in action request
+		$('[name=<portlet:namespace/>assignedAffiliateName]').prop("disabled", false);
+		$('[name=<portlet:namespace/>userGroupIndex]').prop("disabled", false);
 	}
 
 	function enableDisableFields()
@@ -511,6 +516,8 @@
 	 Dept_Map.set('<%=category.getTtCategoryIndex()%>','<%=keySet%>');
 </script>
 <%} %>
+
+<link href="<%=ctxPath %>/css/custom.css?t=<%=System.currentTimeMillis() %>" rel="stylesheet">
 
    <form id="alepo-troubleticket-fm" name="<portlet:namespace/>fm" action="<%=actionURL%>" method="POST"  class="crudform">
 	<input type="hidden" name="<portlet:namespace/>troubleTicketIndex" value="<%=ticketObj.getTroubleTicketIndex()%>"/>
@@ -815,6 +822,13 @@
 					</div>
 				</div>
             </div>
+            <div class="col-md-6 pt-4" >
+           		<div class="row">
+              		<div class="tooltipTT" onmouseover="showdata(this);"><liferay-ui:message key="_DEPARTMENT" />
+				 		<span class="tooltiptextTT"></span>
+					</div>
+           		</div>
+         	</div>
 			<div <%=getDisplay("ttSubCategoryIndex")%> class="col-md-6 pb-2">
 				<div class="row">
 					<label><liferay-ui:message key="SUBCATEGORY_TTSUBCATEGORYNAME" /><font style="color:red">*</font></label>
@@ -891,7 +905,7 @@
 					<label><liferay-ui:message key="AFFILIATE" /><%=getRequiredFont("affiliates")%></label>
 				</div>
 				<div class="row">
-					<input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="<%= ticketObj.getAssignedAffiliateIndex() !=0 ? AffiliatesLocalServiceUtil.getAffiliates(ticketObj.getAssignedAffiliateIndex()).getAffiliateName():""%>">
+					<input name="<portlet:namespace/>assignedAffiliateName"  readonly type="text" class="" value="<%=assignedAffiliateName%>">
 					<button id="affiliate-assign-search" type="button" <%=getDisabled("affiliates")%> 
                			onClick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=selectAffiliateURL%>','800','800','affiliatePopup');" 
                			class="demo btn btn-outline-primary input-search-icon mt-4 mr-4">

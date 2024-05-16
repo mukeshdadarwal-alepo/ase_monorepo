@@ -196,7 +196,6 @@ jQuery(document).ready(function() {
         var selectedValue = $(this).val();
         if (selectedValue == "Affiliate") {
             $('[name=<portlet:namespace/>userGroupIndex]').empty();
-
             $('[name=<portlet:namespace/>userGroupIndex]').val(0);
             $('[name=<portlet:namespace/>userGroupIndex] option:not(:selected)').attr('disabled', true);
             $('#affiliate-assign-search').show();
@@ -332,6 +331,9 @@ function subAdditonalFields() {
             selected: true
         }));
     }
+    // removing disabled attribute from following fields to pass them as parameters in action request
+	$('[name=<portlet:namespace/>assignedAffiliateName]').prop("disabled", false);
+	$('[name=<portlet:namespace/>userGroupIndex]').prop("disabled", false);
 }
 
 function setUser(userIndex, userId){
@@ -587,7 +589,7 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                			<label><liferay-ui:message key="AFFILIATE" /><%=getRequiredFont("affiliates")%></label>
                		</div>
                		<div class="row">
-               			<input name="<portlet:namespace/>assignedAffiliateName"  type="text" class="" value="">
+               			<input name="<portlet:namespace/>assignedAffiliateName"  readonly type="text" class="" value="">
                			<button id="affiliate-assign-search" type="button" <%=getDisabled("affiliates")%> 
                			onClick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=selectAffiliateURL%>','800','800','affiliatePopup');" 
                			class="btn btn-outline-primary input-search-icon mt-4 mr-4">
