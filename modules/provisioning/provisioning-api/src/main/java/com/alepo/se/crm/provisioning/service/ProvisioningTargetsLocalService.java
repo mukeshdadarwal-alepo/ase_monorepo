@@ -12,6 +12,7 @@
 package com.alepo.se.crm.provisioning.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 
@@ -51,7 +52,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface ProvisioningTargetsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 

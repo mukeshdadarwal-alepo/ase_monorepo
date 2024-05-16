@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.provisioning.service.base;
 
+import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalService;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetParametersLocalServiceUtil;

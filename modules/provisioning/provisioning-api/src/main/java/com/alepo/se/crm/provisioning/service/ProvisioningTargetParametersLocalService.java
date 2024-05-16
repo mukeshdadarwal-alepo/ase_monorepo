@@ -12,6 +12,7 @@
 package com.alepo.se.crm.provisioning.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
+import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters;
 
 import com.liferay.petra.sql.dsl.query.DSLQuery;
@@ -49,7 +50,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
 public interface ProvisioningTargetParametersLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
