@@ -103,15 +103,15 @@ function showConfirm() {
     var productName = productNameElement.value;
     $('.productName').html(productName);
 
-    var customFieldsHtml = '<alepo-core:div class="col-md-6 content-tab"><alepo-core:div  class="card addcustomercard"><div class="alepo-card-header rose-gradient-background generic-text-color card-header card-header-padding bg-white border-bottom card-border-color"><label>Additional Details</label></div><div class="alepo-card-body card-body card-border-color">';
+    var customFieldsHtml = '<div class="content-tab"><div  class="customer360card"><div class="customer-card-header "><label>Additional Details</label></div><div class="customer-card-body">';
     $("[name^='CUSTOMINFO']","#step-4").each(function () {
         if ($.trim($(this).val()) != "") {
             console.log("$(this).val() : " + $(this).val());
             $("#customInfo").css("display", "block");
-            customFieldsHtml += '<alepo-core:div class="row px-4"><alepo-core:div class="col-md-6 pb-2"><label>' + ($(this).parent().prev().html()) + '</label></alepo-core:div><alepo-core:div class="col-md-6" >' + $(this).val() + '</alepo-core:div></alepo-core:div>';
+            customFieldsHtml += '<div class="row px-4"><div class="col-md-6 pb-2"><label>' + ($(this).parent().prev().html()) + '</label></div><div class="col-md-6" >' + $(this).val() + '</div></div>';
         }
     });
-    customFieldsHtml += '</div></alepo-core:div></alepo-core:div>';
+    customFieldsHtml += '</div></div></div>';
 
     $("#customInfo").html(customFieldsHtml);
     var currency = document.getElementById("currency").value;
@@ -204,11 +204,11 @@ function showConfirm() {
     			totalDepositFees = currencyFormater(totalDepositFees,decimalPlaces);
     			serviceHtml+='<tr><td></td><td style="text-align: center"><label style="text-align:center;">Total</label></td><td></td><td style="text-align: center" id="totalPeriodFee">'+totalPeriodFees+'</td>'+
     			'<td style="text-align: center" id="totalSetupFee">'+totalSetupFees+'</td><td style="text-align: center" id="totalDepositFee">'+totalDepositFees+'</td></tr></table></div>';
-    			serviceHtml+='<br><div class="my-1 py-1">'+
+    			serviceHtml+='<br><div class="my-1 px-2">'+
                              '<br><label style="text-align: left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Note :</label>'+
                              '<ul><li>Displayed payable amount is exclusive of discounts, taxes and proration.</li>'+
                              '<li>One time charges will be invoiced only for first period.</li></ul> </div>'+
-                             '<div class="col my-2">'+
+                             '<div class="col my-2 px-4 pb-4">'+
                              '<br><table style="width:100%;"><tr><td style="width:75%;text-align:right;">Monthly Recurring charges ('+currency+') :</td><td style="text-align:center;" id="monthlyRecurringCharges">'+totalPeriodFees+'</td></tr>'+
                              '<tr><td style="text-align:right;">One Time Charges ('+currency+') :</td><td style="text-align:center;" id="totalOneTimeCharges">'+currencyFormater(parseFloat(totalSetupFees)+parseFloat(totalDepositFees),decimalPlaces)+'</td></tr>'+
                              '<tr><td colspan="2"><hr></td></tr>'+

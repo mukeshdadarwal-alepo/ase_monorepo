@@ -302,7 +302,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                                 <%if(isShowable("SetupFeeWaiverAmount") || isSupervisorRoleAssigned) { 
                                                     if(serviceOptionConf.getSetupFees() != "" && "1".equals(serviceOptionConf.getSetupFeeInstalmentPeriod())){ %>
                                                         <input type="text" placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" 
-                                                            name="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" class="SetupFeeWaiverAmount number" style="width: 80px;" oninput="validateDecimalInput(event)"
+                                                            name="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" class="SetupFeeWaiverAmount form-control number" style="width: 80px;" oninput="validateDecimalInput(event)"
                                                             <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
                                                                 readonly="readonly"
                                                             <% } %> />               
@@ -339,7 +339,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                                     if(serviceOptionConf.getServiceOptionDeposit() != ""){ %>
                                                     <input type="text" placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" 
                                                             id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" style="width: 80px"
-                                                            name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" class="waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                                            name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" class="waiverDepositAmount form-control number" size="12px" oninput="validateDecimalInput(event)"
                                                             <% if (getReadonly("DepositWaiverAmount") != "") { %>
                                                                 readonly="readonly"
                                                             <% } %> />
