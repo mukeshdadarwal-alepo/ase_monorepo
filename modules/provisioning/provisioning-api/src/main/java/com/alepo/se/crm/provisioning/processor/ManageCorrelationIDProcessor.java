@@ -81,8 +81,8 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
             }
             else
             {
+                // setNew false since sometimes it was trying to create new record
                 correlationIds.setNew(false);
-                correlationIds.setCachedModel(false);
                 CorrelationIdsLocalServiceUtil.updateCorrelationIds(correlationIds);
             }
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);
