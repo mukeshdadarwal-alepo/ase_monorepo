@@ -8,11 +8,11 @@
         <div class="row px-4">
             <input type="hidden" name="<portlet:namespace/>userIndex" value="<%=usersHistoryObject.getUserIndex()%>" />
         </div>
-        <div class="row px-4">
+        <div class="row px-4 ml-4">
         	<alepo-core:div class="col-md-6 pb-2">
         	
         		<alepo-core:div class="row nowrap">
-        			<div class="col-lg-6 col-md-6 col-xs-6">
+        			<div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                     	<label>
                         	<liferay-ui:message key="REFFERAL_COUNT" />
                         </label>
@@ -22,7 +22,7 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                         	<liferay-ui:message key="REFERRED_BY_USER" />
                         </label>
@@ -32,7 +32,7 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                                 <liferay-ui:message key="FIRST_NAME" />
                         </label>
@@ -42,7 +42,7 @@
                     </div>
                 </alepo-core:div>    
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                     	<label>
                     		<liferay-ui:message key="MIDDLE_NAME" />
                         </label>
@@ -52,7 +52,7 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                	<div class="col-lg-6 col-md-6 col-xs-6">
+                	<div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                 		<label>
                 			<liferay-ui:message key="LAST_NAME" />
                         </label>
@@ -66,7 +66,7 @@
     		<alepo-core:div class="col-md-6 pb-2">
     		
             	<alepo-core:div class="row nowrap">
-                	<div class="col-lg-6 col-md-6 col-xs-6">
+                	<div class="col-lg-4 col-md-4 col-xs-4">
                     	<label>
                     		<liferay-ui:message key="COMPANY_NAME" />
                     	</label>
@@ -76,43 +76,27 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                         	<liferay-ui:message key="LANGUAGE" />
                         </label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6">
-                        <select name="<portlet:namespace/>language" class="<%=getRequiredClass("language")%>" <%=getDisabled("language")%>>
-                            <% String[] locales = PropsValues.LOCALES;
-                               String optionIdpi1 = userDetailsHistoryObject.getLanguage();
-                               for (String loc : locales) { %>
-                               <option <%=(optionIdpi1.equalsIgnoreCase(LocaleUtil.fromLanguageId(loc).getDisplayLanguage())) ? "selected" : ""%> value="<%=LocaleUtil.fromLanguageId(loc).getDisplayLanguage()%>"><%=LocaleUtil.fromLanguageId(loc).getDisplayLanguage()%></option>
-                            <% } %>
-                        </select>
+                        <input type="text" name="<portlet:namespace/>language" value="<%=userDetailsHistoryObject.getLanguage()%>" readonly = "readonly"/>
                     </div>
                </alepo-core:div>
                <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                         	<liferay-ui:message key="PREFERRED_CURRENCY" />
                         </label>
                     </div>
                     <div class="col-lg-6 col-md-6 col-xs-6">
-                        <select name="<portlet:namespace/>preferredCurrency" class="<%=getRequiredClass("preferredCurrency")%>" <%=getDisabled("preferredCurrency")%>>
-                            <% Map<String, String> PreferredCurrencyOptions = new LinkedHashMap<String, String>(); 
-                               String LocalCurrencyName = ConfUtil.getInstance().getKeyValue("[Constants]", "CurrencyName", "rbs.conf"); 
-                               String ForeignCurrencyName = ConfUtil.getInstance().getKeyValue("[Constants]", "ForeignCurrencyName", "rbs.conf");
-                               PreferredCurrencyOptions.put(LocalCurrencyName, LocalCurrencyName); 
-                               PreferredCurrencyOptions.put(ForeignCurrencyName, ForeignCurrencyName); 
-                               String optionIdpi2 = userDetailsHistoryObject.getPreferredCurrency(); 
-                               for (String option : PreferredCurrencyOptions.keySet()) { %>
-                                   <option <%=(optionIdpi2.equalsIgnoreCase(option)) ? "selected" : ""%> value="<%=option%>"><%=PreferredCurrencyOptions.get(option)%></option>
-                            <% } %>
-                        </select>
+                        <input type="text" name="<portlet:namespace/>preferredCurrency" value="<%=userDetailsHistoryObject.getPreferredCurrency()%>" readonly = "readonly"/>
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                         	<liferay-ui:message key="NATIONALID_PASSPORT" />
                         </label>

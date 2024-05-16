@@ -65,7 +65,6 @@ function prepareBalanceForDisplay(bankCategory, balance, isUnlimited)
             </div>
         </div>
         <br>
-        <br>
         <alepo-datatable:datatable tableIdentifier="oTableBankInstancesHistory"
             datatableColumns="
                 table.BankInstancesHistory.BankInstanceIndex,

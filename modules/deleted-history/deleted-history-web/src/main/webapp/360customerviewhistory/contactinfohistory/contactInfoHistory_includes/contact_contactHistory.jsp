@@ -6,11 +6,11 @@
     </div>
     <div class="alepo-card-body">
         <input type="hidden" name="<portlet:namespace/>userIndex" value="<%=usersHistoryObject.getUserIndex()%>" />
-        <div class="row px-4">
+        <div class="row px-4 ml-4">
             <alepo-core:div class="col-md-6 pb-2">
             
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                             <liferay-ui:message key="PHONE_HOME" />
                         </label>
@@ -20,7 +20,7 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                             <liferay-ui:message key="PHONE_WORK" />
                         </label>
@@ -30,7 +30,7 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                             <liferay-ui:message key="PHONE_FAX" />
                         </label>
@@ -40,7 +40,7 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                             <liferay-ui:message key="FAX_HOME" />
                         </label>
@@ -54,7 +54,7 @@
             <alepo-core:div class="col-md-6 pb-2">
             
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                             <liferay-ui:message key="EMAIL" />
                         </label>
@@ -64,7 +64,7 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                             <liferay-ui:message key="CUSTOM_INFO5" />
                         </label>
@@ -74,7 +74,7 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                             <liferay-ui:message key="CUSTOM_INFO6" />
                         </label>
@@ -84,7 +84,7 @@
                     </div>
                 </alepo-core:div>
                 <alepo-core:div class="row nowrap">
-                    <div class="col-lg-6 col-md-6 col-xs-6">
+                    <div class="col-lg-4 col-md-4 col-xs-4 mt-2">
                         <label>
                             <liferay-ui:message key="CUSTOMER_DETAILS_MOBILE" />
                         </label>
