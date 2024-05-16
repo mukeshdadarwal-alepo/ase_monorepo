@@ -46,7 +46,7 @@ function getPlanContractList(planName){
 
 function showConfirm() {
     var serviceHtml='<table class="taglib-search-iterator" width="100%" style="white-space: nowrap;">'+
-    '<tr><td width="25%" style="width:25%">&nbsp;</td>'+
+    '<tr>'+
     '<td width="25%" style="padding-left: 8px;width=25%"><label>Plan</label></td>'+
     '<td width="25%" style="width:25%"><span class="productName">'+$('#productName').val()+'</span></td>'+
     '<td width="25%" style="width:25%">&nbsp;</td></tr>';
@@ -68,8 +68,8 @@ function showConfirm() {
                 
                 //console.log('parameterName name',$(this).val() , ' displayType : ',$(this).attr('displayType'));
                 if($(this).attr('displayType')!=4){
-                    serviceHtml+='<tr><td>&nbsp;</td>'+
-                                    '<td style="text-align:right;">'+$(this).val()+' </td>'+
+                    serviceHtml+='<tr>'+
+                                    '<td style="text-align:left;">'+$(this).val()+' </td>'+
                                     '<td>'+$('[name=parameterValue_'+optionElementName+'_'+$(this).val()+']').val() +'</td>'+
                                     '<td>&nbsp;</td></tr>';
                 }
