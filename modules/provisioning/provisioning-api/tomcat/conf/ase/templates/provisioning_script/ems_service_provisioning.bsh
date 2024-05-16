@@ -19,7 +19,7 @@ VOLUME_USAGE_IGNORE_LIST.add("billing_forEachCancel_PEDSWITCH");
 def accountStatus="0";
 def HOOK_OPERATION="";
 
-SERVICE_TRANSACTION_INDEX = provisioningParam.get("SERVICE_TRANSACTION_INDEX");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
 SERVICESTATE = provisioningParam.get("SERVICESTATE");
 SUBSCRIBERSTATE=provisioningParam.get("SUBSCRIBERSTATE");
 client.addParameter("TRANSACTIONID",provisioningParam.get("transactionId"));

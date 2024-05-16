@@ -47,7 +47,7 @@ logger.info("========AAG Provisioning: IN ========");
 org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
 logger.info("=============================================================="+provisioningParam.get("transactionId"));
 logger.info("Provisioning Script");
-SERVICE_TRANSACTION_INDEX = provisioningParam.get("SERVICE_TRANSACTION_INDEX");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
 //AMLE-367:Amara | During Bulk Import operation, offer name fetched for one subscriber was provisioned for another subscriber
 //synchronized block added to resolve this issue.
 synchronized (this) 

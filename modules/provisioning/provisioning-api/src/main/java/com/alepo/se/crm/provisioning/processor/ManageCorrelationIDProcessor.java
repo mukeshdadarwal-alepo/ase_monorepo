@@ -81,7 +81,8 @@ public class ManageCorrelationIDProcessor extends RequestProcessor
             }
             else
             {
-                // TODO:CRM - to be tested
+                // setNew false since sometimes it was trying to create new record
+                correlationIds.setNew(false);
                 CorrelationIdsLocalServiceUtil.updateCorrelationIds(correlationIds);
             }
             response.setStatusKey(operation, ProvisioningErrorKeys.KEY_SUCCESS);

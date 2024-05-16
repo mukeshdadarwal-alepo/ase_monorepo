@@ -23,7 +23,7 @@ DelegateContext plpContext = new DelegateContext();
 plpContext.getKeyparamMap().putAll(provisioningParam);
 //
 ctx.getKeyparamMap().putAll(provisioningParam);
-SERVICE_TRANSACTION_INDEX = provisioningParam.get("SERVICE_TRANSACTION_INDEX");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
 SERVICESTATE = provisioningParam.get("SERVICESTATE");
 SUBSCRIBERSTATE = provisioningParam.get("SUBSCRIBERSTATE");
 SUBSCRIPTIONINDEX = provisioningParam.get("EXTERNAL_SYSTEM_IDENTIFIER");
@@ -67,7 +67,7 @@ else
 		if(plpContext.containsKey("PLPMEMBER"))
 		{   
 			plpContext.setValue("subscriberId",provisioningParam.get("CRM_CORRELATION_INDEX"));	
-			plpContext.setValue("serviceTransactionIndex",provisioningParam.get("SERVICE_TRANSACTION_INDEX"));	
+			plpContext.setValue("serviceTransactionIndex",provisioningParam.get("serviceTransactionIndex"));	
 			if(HOOK_OPERATION.equalsIgnoreCase("add"))
 			{ 
 				plpContext.setOperationCode("addPlpMember");

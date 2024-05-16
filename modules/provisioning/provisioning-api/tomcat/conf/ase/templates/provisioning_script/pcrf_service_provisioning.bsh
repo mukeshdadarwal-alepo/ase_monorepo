@@ -53,7 +53,7 @@ org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
 logger.info("=============================================================="+provisioningParam.get("transactionId"));
 logger.info("Provisioning Script");
 
-SERVICE_TRANSACTION_INDEX = provisioningParam.get("SERVICE_TRANSACTION_INDEX");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
 SERVICESTATE = provisioningParam.get("SERVICESTATE");
 SUBSCRIBERSTATE = provisioningParam.get("SUBSCRIBERSTATE");
 pcrfclient.addParameter("TRANSACTIONID",provisioningParam.get("transactionId"));
