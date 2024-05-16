@@ -21,7 +21,9 @@ create table ProvisioningRetryLogs (
 	provisioningLogIndex LONG,
 	command VARCHAR(75) null,
 	dateOfProvisioning DATE null,
-	retriedByUser LONG
+	retriedByUser LONG,
+	ErrorMessage VARCHAR(75) null,
+	ErrorCode VARCHAR(75) null
 );
 
 create table ProvisioningTargetParameters (

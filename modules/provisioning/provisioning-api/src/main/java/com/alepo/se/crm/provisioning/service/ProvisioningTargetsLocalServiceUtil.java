@@ -68,6 +68,12 @@ public class ProvisioningTargetsLocalServiceUtil
     }
 
 
+    public static void clearCache()
+    {
+        getService().clearCache();
+    }
+
+
     /**
      * @throws PortalException
      */
@@ -379,8 +385,11 @@ public class ProvisioningTargetsLocalServiceUtil
      *
      * @param provisioningTargets the provisioning targets
      * @return the provisioning targets that was updated
+     * @throws AlepoRollBackException
+     * @throws SystemException
      */
     public static ProvisioningTargets updateProvisioningTargets(ProvisioningTargets provisioningTargets)
+            throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, SystemException
     {
         return getService().updateProvisioningTargets(provisioningTargets);
     }

@@ -40,6 +40,8 @@
 		<field name="command" type="String" />
 		<field name="dateOfProvisioning" type="Date" />
 		<field name="retriedByUser" type="long" />
+		<field name="errorMessage" type="String" />
+		<field name="errorCode" type="String" />
 	</model>
 	<model name="com.alepo.se.crm.provisioning.model.ProvisioningTargetParameters">
 		<field name="targetParameterIndex" type="long" />

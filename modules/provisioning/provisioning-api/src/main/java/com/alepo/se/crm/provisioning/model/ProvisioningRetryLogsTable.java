@@ -39,6 +39,9 @@ public class ProvisioningRetryLogsTable extends BaseTable<ProvisioningRetryLogsT
             Column.FLAG_DEFAULT);
     public final Column<ProvisioningRetryLogsTable, Long> retriedByUser = createColumn("retriedByUser", Long.class, Types.BIGINT,
             Column.FLAG_DEFAULT);
+    public final Column<ProvisioningRetryLogsTable, String> errorMessage = createColumn("ErrorMessage", String.class, Types.VARCHAR,
+            Column.FLAG_DEFAULT);
+    public final Column<ProvisioningRetryLogsTable, String> errorCode = createColumn("ErrorCode", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);
 
 
     private ProvisioningRetryLogsTable()

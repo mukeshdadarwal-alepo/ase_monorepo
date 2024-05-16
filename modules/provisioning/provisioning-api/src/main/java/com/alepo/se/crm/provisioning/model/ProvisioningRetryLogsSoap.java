@@ -38,6 +38,8 @@ public class ProvisioningRetryLogsSoap implements Serializable
         soapModel.setCommand(model.getCommand());
         soapModel.setDateOfProvisioning(model.getDateOfProvisioning());
         soapModel.setRetriedByUser(model.getRetriedByUser());
+        soapModel.setErrorMessage(model.getErrorMessage());
+        soapModel.setErrorCode(model.getErrorCode());
         return soapModel;
     }
 
@@ -159,9 +161,35 @@ public class ProvisioningRetryLogsSoap implements Serializable
         _retriedByUser = retriedByUser;
     }
 
+
+    public String getErrorMessage()
+    {
+        return _errorMessage;
+    }
+
+
+    public void setErrorMessage(String errorMessage)
+    {
+        _errorMessage = errorMessage;
+    }
+
+
+    public String getErrorCode()
+    {
+        return _errorCode;
+    }
+
+
+    public void setErrorCode(String errorCode)
+    {
+        _errorCode = errorCode;
+    }
+
     private long _provisioningRetryLogIndex;
     private long _provisioningLogIndex;
     private String _command;
     private Date _dateOfProvisioning;
     private long _retriedByUser;
+    private String _errorMessage;
+    private String _errorCode;
 }

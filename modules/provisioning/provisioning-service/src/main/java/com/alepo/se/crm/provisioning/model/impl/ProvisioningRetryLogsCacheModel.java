@@ -64,7 +64,7 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(11);
+        StringBundler sb = new StringBundler(15);
         sb.append("{provisioningRetryLogIndex=");
         sb.append(provisioningRetryLogIndex);
         sb.append(", provisioningLogIndex=");
@@ -75,6 +75,10 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
         sb.append(dateOfProvisioning);
         sb.append(", retriedByUser=");
         sb.append(retriedByUser);
+        sb.append(", errorMessage=");
+        sb.append(errorMessage);
+        sb.append(", errorCode=");
+        sb.append(errorCode);
         sb.append("}");
         return sb.toString();
     }
@@ -103,6 +107,22 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
             provisioningRetryLogsImpl.setDateOfProvisioning(new Date(dateOfProvisioning));
         }
         provisioningRetryLogsImpl.setRetriedByUser(retriedByUser);
+        if (errorMessage == null)
+        {
+            provisioningRetryLogsImpl.setErrorMessage("");
+        }
+        else
+        {
+            provisioningRetryLogsImpl.setErrorMessage(errorMessage);
+        }
+        if (errorCode == null)
+        {
+            provisioningRetryLogsImpl.setErrorCode("");
+        }
+        else
+        {
+            provisioningRetryLogsImpl.setErrorCode(errorCode);
+        }
         provisioningRetryLogsImpl.resetOriginalValues();
         return provisioningRetryLogsImpl;
     }
@@ -116,6 +136,8 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
         command = objectInput.readUTF();
         dateOfProvisioning = objectInput.readLong();
         retriedByUser = objectInput.readLong();
+        errorMessage = objectInput.readUTF();
+        errorCode = objectInput.readUTF();
     }
 
 
@@ -134,6 +156,22 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
         }
         objectOutput.writeLong(dateOfProvisioning);
         objectOutput.writeLong(retriedByUser);
+        if (errorMessage == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(errorMessage);
+        }
+        if (errorCode == null)
+        {
+            objectOutput.writeUTF("");
+        }
+        else
+        {
+            objectOutput.writeUTF(errorCode);
+        }
     }
 
     public long provisioningRetryLogIndex;
@@ -141,4 +179,6 @@ public class ProvisioningRetryLogsCacheModel implements CacheModel<ProvisioningR
     public String command;
     public long dateOfProvisioning;
     public long retriedByUser;
+    public String errorMessage;
+    public String errorCode;
 }

@@ -11,8 +11,6 @@
  */
 package com.alepo.se.crm.provisioning.service;
 
-import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningLogsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningLogs;
 
@@ -51,7 +49,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface ProvisioningLogsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 

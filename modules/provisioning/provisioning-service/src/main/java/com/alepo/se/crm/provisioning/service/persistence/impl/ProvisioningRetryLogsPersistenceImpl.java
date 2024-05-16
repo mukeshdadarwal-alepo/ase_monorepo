@@ -36,9 +36,11 @@ import com.liferay.portal.kernel.service.persistence.BasePersistence;
 import com.liferay.portal.kernel.service.persistence.impl.BasePersistenceImpl;
 import com.liferay.portal.kernel.util.HashMapDictionary;
 import com.liferay.portal.kernel.util.OrderByComparator;
+import com.liferay.portal.kernel.util.SetUtil;
 
 import java.io.Serializable;
 
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -86,6 +88,10 @@ public class ProvisioningRetryLogsPersistenceImpl extends BasePersistenceImpl<Pr
 
     public ProvisioningRetryLogsPersistenceImpl()
     {
+        Map<String, String> dbColumnNames = new HashMap<String, String>();
+        dbColumnNames.put("errorMessage", "ErrorMessage");
+        dbColumnNames.put("errorCode", "ErrorCode");
+        setDBColumnNames(dbColumnNames);
         setModelClass(ProvisioningRetryLogs.class);
         setModelImplClass(ProvisioningRetryLogsImpl.class);
         setModelPKClass(long.class);
@@ -578,6 +584,13 @@ public class ProvisioningRetryLogsPersistenceImpl extends BasePersistenceImpl<Pr
 
 
     @Override
+    public Set<String> getBadColumnNames()
+    {
+        return _badColumnNames;
+    }
+
+
+    @Override
     protected EntityCache getEntityCache()
     {
         return dummyEntityCache;
@@ -657,6 +670,7 @@ public class ProvisioningRetryLogsPersistenceImpl extends BasePersistenceImpl<Pr
     private static final String _ORDER_BY_ENTITY_ALIAS = "provisioningRetryLogs.";
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No ProvisioningRetryLogs exists with the primary key ";
     private static final Log _log = LogFactoryUtil.getLog(ProvisioningRetryLogsPersistenceImpl.class);
+    private static final Set<String> _badColumnNames = SetUtil.fromArray(new String[]{"errorMessage", "errorCode"});
 
 
     @Override

@@ -12,7 +12,6 @@
 package com.alepo.se.crm.provisioning.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
-import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.exception.NoSuchProvisioningTargetsException;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 
@@ -52,7 +51,7 @@ import org.osgi.annotation.versioning.ProviderType;
  * @generated
  */
 @ProviderType
-@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class, AlepoRollBackException.class})
+@Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public interface ProvisioningTargetsLocalService extends BaseLocalService, PersistedModelLocalService
 {
 
@@ -84,6 +83,9 @@ public interface ProvisioningTargetsLocalService extends BaseLocalService, Persi
      */
     @Indexable(type = IndexableType.REINDEX)
     public ProvisioningTargets addProvisioningTargets(ProvisioningTargets provisioningTargets) throws SystemException;
+
+
+    public void clearCache();
 
 
     /**
@@ -345,7 +347,9 @@ public interface ProvisioningTargetsLocalService extends BaseLocalService, Persi
      *
      * @param provisioningTargets the provisioning targets
      * @return the provisioning targets that was updated
+     * @throws AlepoRollBackException
+     * @throws SystemException
      */
     @Indexable(type = IndexableType.REINDEX)
-    public ProvisioningTargets updateProvisioningTargets(ProvisioningTargets provisioningTargets);
+    public ProvisioningTargets updateProvisioningTargets(ProvisioningTargets provisioningTargets) throws AlepoRollBackException, SystemException;
 }

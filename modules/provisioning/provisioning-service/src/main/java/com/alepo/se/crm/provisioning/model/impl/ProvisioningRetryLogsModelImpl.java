@@ -73,7 +73,8 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
      */
     public static final String TABLE_NAME = "ProvisioningRetryLogs";
     public static final Object[][] TABLE_COLUMNS = {{"provisioningRetryLogIndex", Types.BIGINT}, {"provisioningLogIndex", Types.BIGINT},
-            {"command", Types.VARCHAR}, {"dateOfProvisioning", Types.TIMESTAMP}, {"retriedByUser", Types.BIGINT}};
+            {"command", Types.VARCHAR}, {"dateOfProvisioning", Types.TIMESTAMP}, {"retriedByUser", Types.BIGINT}, {"ErrorMessage", Types.VARCHAR},
+            {"ErrorCode", Types.VARCHAR}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -82,8 +83,10 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
         TABLE_COLUMNS_MAP.put("command", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("dateOfProvisioning", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("retriedByUser", Types.BIGINT);
+        TABLE_COLUMNS_MAP.put("ErrorMessage", Types.VARCHAR);
+        TABLE_COLUMNS_MAP.put("ErrorCode", Types.VARCHAR);
     }
-    public static final String TABLE_SQL_CREATE = "create table ProvisioningRetryLogs (provisioningRetryLogIndex LONG not null primary key,provisioningLogIndex LONG,command VARCHAR(75) null,dateOfProvisioning DATE null,retriedByUser LONG)";
+    public static final String TABLE_SQL_CREATE = "create table ProvisioningRetryLogs (provisioningRetryLogIndex LONG not null primary key,provisioningLogIndex LONG,command VARCHAR(75) null,dateOfProvisioning DATE null,retriedByUser LONG,ErrorMessage VARCHAR(75) null,ErrorCode VARCHAR(75) null)";
     public static final String TABLE_SQL_DROP = "drop table ProvisioningRetryLogs";
     public static final String ORDER_BY_JPQL = " ORDER BY provisioningRetryLogs.provisioningRetryLogIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY ProvisioningRetryLogs.provisioningRetryLogIndex ASC";
@@ -135,6 +138,8 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
         model.setCommand(soapModel.getCommand());
         model.setDateOfProvisioning(soapModel.getDateOfProvisioning());
         model.setRetriedByUser(soapModel.getRetriedByUser());
+        model.setErrorMessage(soapModel.getErrorMessage());
+        model.setErrorCode(soapModel.getErrorCode());
         return model;
     }
 
@@ -293,6 +298,10 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
         attributeSetterBiConsumers.put("dateOfProvisioning", (BiConsumer<ProvisioningRetryLogs, Date>) ProvisioningRetryLogs::setDateOfProvisioning);
         attributeGetterFunctions.put("retriedByUser", ProvisioningRetryLogs::getRetriedByUser);
         attributeSetterBiConsumers.put("retriedByUser", (BiConsumer<ProvisioningRetryLogs, Long>) ProvisioningRetryLogs::setRetriedByUser);
+        attributeGetterFunctions.put("errorMessage", ProvisioningRetryLogs::getErrorMessage);
+        attributeSetterBiConsumers.put("errorMessage", (BiConsumer<ProvisioningRetryLogs, String>) ProvisioningRetryLogs::setErrorMessage);
+        attributeGetterFunctions.put("errorCode", ProvisioningRetryLogs::getErrorCode);
+        attributeSetterBiConsumers.put("errorCode", (BiConsumer<ProvisioningRetryLogs, String>) ProvisioningRetryLogs::setErrorCode);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
@@ -400,6 +409,58 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
     }
 
 
+    @JSON
+    @Override
+    public String getErrorMessage()
+    {
+        if (_errorMessage == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _errorMessage;
+        }
+    }
+
+
+    @Override
+    public void setErrorMessage(String errorMessage)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _errorMessage = errorMessage;
+    }
+
+
+    @JSON
+    @Override
+    public String getErrorCode()
+    {
+        if (_errorCode == null)
+        {
+            return "";
+        }
+        else
+        {
+            return _errorCode;
+        }
+    }
+
+
+    @Override
+    public void setErrorCode(String errorCode)
+    {
+        if (_columnOriginalValues == Collections.EMPTY_MAP)
+        {
+            _setColumnOriginalValues();
+        }
+        _errorCode = errorCode;
+    }
+
+
     public long getColumnBitmask()
     {
         if (_columnBitmask > 0)
@@ -457,6 +518,8 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
         provisioningRetryLogsImpl.setCommand(getCommand());
         provisioningRetryLogsImpl.setDateOfProvisioning(getDateOfProvisioning());
         provisioningRetryLogsImpl.setRetriedByUser(getRetriedByUser());
+        provisioningRetryLogsImpl.setErrorMessage(getErrorMessage());
+        provisioningRetryLogsImpl.setErrorCode(getErrorCode());
         provisioningRetryLogsImpl.resetOriginalValues();
         return provisioningRetryLogsImpl;
     }
@@ -564,6 +627,18 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
             provisioningRetryLogsCacheModel.dateOfProvisioning = Long.MIN_VALUE;
         }
         provisioningRetryLogsCacheModel.retriedByUser = getRetriedByUser();
+        provisioningRetryLogsCacheModel.errorMessage = getErrorMessage();
+        String errorMessage = provisioningRetryLogsCacheModel.errorMessage;
+        if ((errorMessage != null) && (errorMessage.length() == 0))
+        {
+            provisioningRetryLogsCacheModel.errorMessage = null;
+        }
+        provisioningRetryLogsCacheModel.errorCode = getErrorCode();
+        String errorCode = provisioningRetryLogsCacheModel.errorCode;
+        if ((errorCode != null) && (errorCode.length() == 0))
+        {
+            provisioningRetryLogsCacheModel.errorCode = null;
+        }
         return provisioningRetryLogsCacheModel;
     }
 
@@ -625,10 +700,13 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
     private String _command;
     private Date _dateOfProvisioning;
     private long _retriedByUser;
+    private String _errorMessage;
+    private String _errorCode;
 
 
     public <T> T getColumnValue(String columnName)
     {
+        columnName = _attributeNames.getOrDefault(columnName, columnName);
         Function<ProvisioningRetryLogs, Object> function = _attributeGetterFunctions.get(columnName);
         if (function == null)
         {
@@ -660,8 +738,18 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
         _columnOriginalValues.put("command", _command);
         _columnOriginalValues.put("dateOfProvisioning", _dateOfProvisioning);
         _columnOriginalValues.put("retriedByUser", _retriedByUser);
+        _columnOriginalValues.put("ErrorMessage", _errorMessage);
+        _columnOriginalValues.put("ErrorCode", _errorCode);
     }
 
+    private static final Map<String, String> _attributeNames;
+    static
+    {
+        Map<String, String> attributeNames = new HashMap<>();
+        attributeNames.put("ErrorMessage", "errorMessage");
+        attributeNames.put("ErrorCode", "errorCode");
+        _attributeNames = Collections.unmodifiableMap(attributeNames);
+    }
     private transient Map<String, Object> _columnOriginalValues;
 
 
@@ -679,6 +767,8 @@ public class ProvisioningRetryLogsModelImpl extends BaseModelImpl<ProvisioningRe
         columnBitmasks.put("command", 4L);
         columnBitmasks.put("dateOfProvisioning", 8L);
         columnBitmasks.put("retriedByUser", 16L);
+        columnBitmasks.put("ErrorMessage", 32L);
+        columnBitmasks.put("ErrorCode", 64L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }
     private long _columnBitmask;
