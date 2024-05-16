@@ -14,7 +14,7 @@ def accountStatus="0";
 org.apache.log4j.MDC.put("RequestId",provisioningParam.get("transactionId"));
 logger.info("=============================================================="+provisioningParam.get("transactionId"));
 logger.info("Provisioning Script");
-SERVICE_TRANSACTION_INDEX = provisioningParam.get("SERVICE_TRANSACTION_INDEX");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
 SUBSCRIBERSTATE=provisioningParam.get("SUBSCRIBERSTATE");
 
 client.addAllParameter(provisioningParam);

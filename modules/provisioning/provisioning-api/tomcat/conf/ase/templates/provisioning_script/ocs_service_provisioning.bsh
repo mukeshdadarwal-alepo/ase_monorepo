@@ -24,7 +24,7 @@ logger.info("PROVISIONING_HOOK"+provisioningParam.get("PROVISIONING_HOOK"));
 
 DelegateContext ctx = new DelegateContext();
 ctx.getKeyparamMap().putAll(provisioningParam);
-SERVICE_TRANSACTION_INDEX = provisioningParam.get("SERVICE_TRANSACTION_INDEX");
+SERVICE_TRANSACTION_INDEX = provisioningParam.get("serviceTransactionIndex");
 SERVICESTATE = provisioningParam.get("SERVICESTATE");
 SUBSCRIBERSTATE = provisioningParam.get("SUBSCRIBERSTATE");
 ctx.setValue("parentAccountId", provisioningParam.get("MBR_CORRELATION_ID"));
