@@ -2,6 +2,7 @@
  * 
  */
 package com.alepo.se.crm.tt.processor;
+
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.service.CustomQueryLocalServiceUtil;
@@ -34,6 +35,8 @@ import java.util.Map;
 
 import org.apache.commons.lang.StringUtils;
 import org.osgi.service.component.annotations.Component;
+
+
 /**
  * @author alepo
  *
@@ -41,7 +44,10 @@ import org.osgi.service.component.annotations.Component;
 @Component(service = RequestProcessorAbstract.class)
 public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbstract
 {
+
     private static Log logger = LogFactoryUtil.getLog(TroubleTicketSubCategoryDetailProcessor.class);
+
+
     /**
      * @throws AlepoCustomException
      */
@@ -49,10 +55,14 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
     {
         super(null, false);
     }
+
+
     /*
      * (non-Javadoc)
      * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.alepo.se.workflow.handler.DelegateContext)
+     * @see
+     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
+     * alepo.se.workflow.handler.DelegateContext)
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -122,6 +132,8 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
         }
         return response;
     }
+
+
     private JSONObject getUserRoles(Object jsonObject) throws NumberFormatException, SystemException
     {
         JSONObject json = JSONFactoryUtil.createJSONObject();
@@ -144,6 +156,8 @@ public class TroubleTicketSubCategoryDetailProcessor extends RequestProcessorAbs
         }
         return json;
     }
+
+
     private JSONObject getSelectedDepartmentMember(List<String> departmentIndexList)
     {
         List<String> newList = new ArrayList<String>(new HashSet<String>(departmentIndexList));

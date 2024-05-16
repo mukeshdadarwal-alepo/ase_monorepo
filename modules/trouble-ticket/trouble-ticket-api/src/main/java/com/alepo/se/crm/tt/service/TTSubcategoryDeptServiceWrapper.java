@@ -1,20 +1,18 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.tt.service;
 
 import com.liferay.portal.kernel.service.ServiceWrapper;
+
 
 /**
  * Provides a wrapper for {@link TTSubcategoryDeptService}.
@@ -23,38 +21,39 @@ import com.liferay.portal.kernel.service.ServiceWrapper;
  * @see TTSubcategoryDeptService
  * @generated
  */
-public class TTSubcategoryDeptServiceWrapper
-	implements ServiceWrapper<TTSubcategoryDeptService>,
-			   TTSubcategoryDeptService {
+public class TTSubcategoryDeptServiceWrapper implements ServiceWrapper<TTSubcategoryDeptService>, TTSubcategoryDeptService
+{
 
-	public TTSubcategoryDeptServiceWrapper(
-		TTSubcategoryDeptService ttSubcategoryDeptService) {
+    public TTSubcategoryDeptServiceWrapper(TTSubcategoryDeptService ttSubcategoryDeptService)
+    {
+        _ttSubcategoryDeptService = ttSubcategoryDeptService;
+    }
 
-		_ttSubcategoryDeptService = ttSubcategoryDeptService;
-	}
 
-	/**
-	 * Returns the OSGi service identifier.
-	 *
-	 * @return the OSGi service identifier
-	 */
-	@Override
-	public String getOSGiServiceIdentifier() {
-		return _ttSubcategoryDeptService.getOSGiServiceIdentifier();
-	}
+    /**
+     * Returns the OSGi service identifier.
+     *
+     * @return the OSGi service identifier
+     */
+    @Override
+    public String getOSGiServiceIdentifier()
+    {
+        return _ttSubcategoryDeptService.getOSGiServiceIdentifier();
+    }
 
-	@Override
-	public TTSubcategoryDeptService getWrappedService() {
-		return _ttSubcategoryDeptService;
-	}
 
-	@Override
-	public void setWrappedService(
-		TTSubcategoryDeptService ttSubcategoryDeptService) {
+    @Override
+    public TTSubcategoryDeptService getWrappedService()
+    {
+        return _ttSubcategoryDeptService;
+    }
 
-		_ttSubcategoryDeptService = ttSubcategoryDeptService;
-	}
 
-	private TTSubcategoryDeptService _ttSubcategoryDeptService;
+    @Override
+    public void setWrappedService(TTSubcategoryDeptService ttSubcategoryDeptService)
+    {
+        _ttSubcategoryDeptService = ttSubcategoryDeptService;
+    }
 
+    private TTSubcategoryDeptService _ttSubcategoryDeptService;
 }

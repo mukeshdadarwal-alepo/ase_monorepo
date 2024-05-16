@@ -1,17 +1,14 @@
 /**
  * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
  *
- * This library is free software; you can redistribute it and/or modify it under
- * the terms of the GNU Lesser General Public License as published by the Free
- * Software Foundation; either version 2.1 of the License, or (at your option)
- * any later version.
+ * This library is free software; you can redistribute it and/or modify it under the terms
+ * of the GNU Lesser General Public License as published by the Free Software Foundation;
+ * either version 2.1 of the License, or (at your option) any later version.
  *
- * This library is distributed in the hope that it will be useful, but WITHOUT
- * ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS
- * FOR A PARTICULAR PURPOSE. See the GNU Lesser General Public License for more
- * details.
+ * This library is distributed in the hope that it will be useful, but WITHOUT ANY
+ * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+ * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
  */
-
 package com.alepo.se.crm.tt.model;
 
 import com.liferay.portal.kernel.model.ModelWrapper;
@@ -19,6 +16,7 @@ import com.liferay.portal.kernel.model.wrapper.BaseModelWrapper;
 
 import java.util.HashMap;
 import java.util.Map;
+
 
 /**
  * <p>
@@ -29,135 +27,153 @@ import java.util.Map;
  * @see TTReplyDept
  * @generated
  */
-public class TTReplyDeptWrapper
-	extends BaseModelWrapper<TTReplyDept>
-	implements ModelWrapper<TTReplyDept>, TTReplyDept {
+public class TTReplyDeptWrapper extends BaseModelWrapper<TTReplyDept> implements ModelWrapper<TTReplyDept>, TTReplyDept
+{
 
-	public TTReplyDeptWrapper(TTReplyDept ttReplyDept) {
-		super(ttReplyDept);
-	}
+    public TTReplyDeptWrapper(TTReplyDept ttReplyDept)
+    {
+        super(ttReplyDept);
+    }
 
-	@Override
-	public Map<String, Object> getModelAttributes() {
-		Map<String, Object> attributes = new HashMap<String, Object>();
 
-		attributes.put("ttReplyDeptIndex", getTtReplyDeptIndex());
-		attributes.put("ttStandardReplyIndex", getTtStandardReplyIndex());
-		attributes.put("userGroupIndex", getUserGroupIndex());
+    @Override
+    public Map<String, Object> getModelAttributes()
+    {
+        Map<String, Object> attributes = new HashMap<String, Object>();
+        attributes.put("ttReplyDeptIndex", getTtReplyDeptIndex());
+        attributes.put("ttStandardReplyIndex", getTtStandardReplyIndex());
+        attributes.put("userGroupIndex", getUserGroupIndex());
+        return attributes;
+    }
 
-		return attributes;
-	}
 
-	@Override
-	public void setModelAttributes(Map<String, Object> attributes) {
-		Long ttReplyDeptIndex = (Long)attributes.get("ttReplyDeptIndex");
+    @Override
+    public void setModelAttributes(Map<String, Object> attributes)
+    {
+        Long ttReplyDeptIndex = (Long) attributes.get("ttReplyDeptIndex");
+        if (ttReplyDeptIndex != null)
+        {
+            setTtReplyDeptIndex(ttReplyDeptIndex);
+        }
+        Long ttStandardReplyIndex = (Long) attributes.get("ttStandardReplyIndex");
+        if (ttStandardReplyIndex != null)
+        {
+            setTtStandardReplyIndex(ttStandardReplyIndex);
+        }
+        Long userGroupIndex = (Long) attributes.get("userGroupIndex");
+        if (userGroupIndex != null)
+        {
+            setUserGroupIndex(userGroupIndex);
+        }
+    }
 
-		if (ttReplyDeptIndex != null) {
-			setTtReplyDeptIndex(ttReplyDeptIndex);
-		}
 
-		Long ttStandardReplyIndex = (Long)attributes.get(
-			"ttStandardReplyIndex");
+    /**
+     * Returns the primary key of this tt reply dept.
+     *
+     * @return the primary key of this tt reply dept
+     */
+    @Override
+    public long getPrimaryKey()
+    {
+        return model.getPrimaryKey();
+    }
 
-		if (ttStandardReplyIndex != null) {
-			setTtStandardReplyIndex(ttStandardReplyIndex);
-		}
 
-		Long userGroupIndex = (Long)attributes.get("userGroupIndex");
+    /**
+     * Returns the tt reply dept index of this tt reply dept.
+     *
+     * @return the tt reply dept index of this tt reply dept
+     */
+    @Override
+    public long getTtReplyDeptIndex()
+    {
+        return model.getTtReplyDeptIndex();
+    }
 
-		if (userGroupIndex != null) {
-			setUserGroupIndex(userGroupIndex);
-		}
-	}
 
-	/**
-	 * Returns the primary key of this tt reply dept.
-	 *
-	 * @return the primary key of this tt reply dept
-	 */
-	@Override
-	public long getPrimaryKey() {
-		return model.getPrimaryKey();
-	}
+    /**
+     * Returns the tt standard reply index of this tt reply dept.
+     *
+     * @return the tt standard reply index of this tt reply dept
+     */
+    @Override
+    public long getTtStandardReplyIndex()
+    {
+        return model.getTtStandardReplyIndex();
+    }
 
-	/**
-	 * Returns the tt reply dept index of this tt reply dept.
-	 *
-	 * @return the tt reply dept index of this tt reply dept
-	 */
-	@Override
-	public long getTtReplyDeptIndex() {
-		return model.getTtReplyDeptIndex();
-	}
 
-	/**
-	 * Returns the tt standard reply index of this tt reply dept.
-	 *
-	 * @return the tt standard reply index of this tt reply dept
-	 */
-	@Override
-	public long getTtStandardReplyIndex() {
-		return model.getTtStandardReplyIndex();
-	}
+    /**
+     * Returns the user group index of this tt reply dept.
+     *
+     * @return the user group index of this tt reply dept
+     */
+    @Override
+    public long getUserGroupIndex()
+    {
+        return model.getUserGroupIndex();
+    }
 
-	/**
-	 * Returns the user group index of this tt reply dept.
-	 *
-	 * @return the user group index of this tt reply dept
-	 */
-	@Override
-	public long getUserGroupIndex() {
-		return model.getUserGroupIndex();
-	}
 
-	@Override
-	public void persist() {
-		model.persist();
-	}
+    @Override
+    public void persist()
+    {
+        model.persist();
+    }
 
-	/**
-	 * Sets the primary key of this tt reply dept.
-	 *
-	 * @param primaryKey the primary key of this tt reply dept
-	 */
-	@Override
-	public void setPrimaryKey(long primaryKey) {
-		model.setPrimaryKey(primaryKey);
-	}
 
-	/**
-	 * Sets the tt reply dept index of this tt reply dept.
-	 *
-	 * @param ttReplyDeptIndex the tt reply dept index of this tt reply dept
-	 */
-	@Override
-	public void setTtReplyDeptIndex(long ttReplyDeptIndex) {
-		model.setTtReplyDeptIndex(ttReplyDeptIndex);
-	}
+    /**
+     * Sets the primary key of this tt reply dept.
+     *
+     * @param primaryKey the primary key of this tt reply dept
+     */
+    @Override
+    public void setPrimaryKey(long primaryKey)
+    {
+        model.setPrimaryKey(primaryKey);
+    }
 
-	/**
-	 * Sets the tt standard reply index of this tt reply dept.
-	 *
-	 * @param ttStandardReplyIndex the tt standard reply index of this tt reply dept
-	 */
-	@Override
-	public void setTtStandardReplyIndex(long ttStandardReplyIndex) {
-		model.setTtStandardReplyIndex(ttStandardReplyIndex);
-	}
 
-	/**
-	 * Sets the user group index of this tt reply dept.
-	 *
-	 * @param userGroupIndex the user group index of this tt reply dept
-	 */
-	@Override
-	public void setUserGroupIndex(long userGroupIndex) {
-		model.setUserGroupIndex(userGroupIndex);
-	}
+    /**
+     * Sets the tt reply dept index of this tt reply dept.
+     *
+     * @param ttReplyDeptIndex the tt reply dept index of this tt reply dept
+     */
+    @Override
+    public void setTtReplyDeptIndex(long ttReplyDeptIndex)
+    {
+        model.setTtReplyDeptIndex(ttReplyDeptIndex);
+    }
 
-	@Override
-	protected TTReplyDeptWrapper wrap(TTReplyDept ttReplyDept) {
-		return new TTReplyDeptWrapper(ttReplyDept);
-	}
 
+    /**
+     * Sets the tt standard reply index of this tt reply dept.
+     *
+     * @param ttStandardReplyIndex the tt standard reply index of this tt reply dept
+     */
+    @Override
+    public void setTtStandardReplyIndex(long ttStandardReplyIndex)
+    {
+        model.setTtStandardReplyIndex(ttStandardReplyIndex);
+    }
+
+
+    /**
+     * Sets the user group index of this tt reply dept.
+     *
+     * @param userGroupIndex the user group index of this tt reply dept
+     */
+    @Override
+    public void setUserGroupIndex(long userGroupIndex)
+    {
+        model.setUserGroupIndex(userGroupIndex);
+    }
+
+
+    @Override
+    protected TTReplyDeptWrapper wrap(TTReplyDept ttReplyDept)
+    {
+        return new TTReplyDeptWrapper(ttReplyDept);
+    }
 }

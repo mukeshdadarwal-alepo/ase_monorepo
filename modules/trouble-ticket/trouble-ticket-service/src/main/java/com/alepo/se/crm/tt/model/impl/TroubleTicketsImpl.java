@@ -16,6 +16,7 @@ import com.alepo.se.crm.tt.service.TroubleTicketCategoryLocalServiceUtil;
 import com.alepo.se.crm.tt.service.TroubleTicketSubcategoryLocalServiceUtil;
 import com.liferay.portal.kernel.service.UserGroupLocalServiceUtil;
 
+
 /**
  * The extended model implementation for the TroubleTickets service. Represents a row in
  * the &quot;troubletickets&quot; database table, with each column mapped to a property of
