@@ -255,6 +255,14 @@ public class TemplateHelper
 							&& ((columns[i].equalsIgnoreCase("NasIP")))) {
 						stringValue = TemplateContentGenerator.handleNASExport(stringValue, columns[i]);
 					}
+                    if (queryType == CUSTOM_QUERY && (tableName.equalsIgnoreCase("Add AAAServers") || tableName.equalsIgnoreCase("Update AAAServers"))
+							&& ((columns[i].equalsIgnoreCase("IP")))) {
+						stringValue = TemplateContentGenerator.handleAAAServersExport(stringValue, columns[i]);
+					}
+                    if (queryType == CUSTOM_QUERY && (tableName.equalsIgnoreCase("Add IpPool") || tableName.equalsIgnoreCase("Update IpPool"))
+							&& ((columns[i].equalsIgnoreCase("StartIp")) || (columns[i].equalsIgnoreCase("EndIp")) || (columns[i].equalsIgnoreCase("DefaultGateway")))) {
+						stringValue = TemplateContentGenerator.handleIpPoolsExport(stringValue, columns[i]);
+					}
                     forCommaIssue.add(stringValue);
                     i++;
                 }

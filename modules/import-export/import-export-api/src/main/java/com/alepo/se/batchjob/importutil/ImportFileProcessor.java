@@ -13,6 +13,7 @@ import com.alepo.se.workflow.handler.DelegateResponse;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.alepo.se.administrator.conf.ConfUtil;
+import com.alepo.se.administrator.utils.CommonUtils;
 
 import java.io.BufferedReader;
 import java.io.DataInputStream;
@@ -98,6 +99,7 @@ public class ImportFileProcessor implements Runnable
         int overridePosition = -1;
         statusExecutor.scheduleAtFixedRate(statusReporter_, 10, 5, TimeUnit.SECONDS);
         logger_.info("Import Executor Initialized with [" + importData.getNumberOfThreads() + "] threads. Also statusExecutor Initialized");
+        List<Integer> ipColumnsIndices = new ArrayList<>();
         try
         {
             BatchImportLogs batchImportLogObj = importData.getBatchImportLogObj();
@@ -120,16 +122,21 @@ public class ImportFileProcessor implements Runnable
                         if (first)
                         {
                             first = false;
+                            int index = 0;
                             String[] columns = line.split("\\|", -1);
                             for (String str : columns)
                             {
                                 String item = str.replace("@", "").trim();
+                                if ("StartIp".equalsIgnoreCase(item) || "EndIp".equalsIgnoreCase(item) || "Ip".equalsIgnoreCase(item) || "DefaultGateway".equalsIgnoreCase(item)) {
+                                    ipColumnsIndices.add(index); 
+                                }
                                 if (isOverrideAllowed && item.equals(keyToOverride[0]))
                                 {
                                     logger_.info("Import override match found at " + templateDataList_.size());
                                     overridePosition = templateDataList_.size();
                                 }
                                 templateDataList_.add(item);
+                                index++;
                             }
                             if (isOverrideAllowed && overridePosition == -1)
                             {
@@ -161,6 +168,11 @@ public class ImportFileProcessor implements Runnable
                                 if (templateDataList_.size() != columns.length)
                                 {
                                     throw new Exception("Template column size does not match with template data size.");
+                                }
+                                if (!ipColumnsIndices.isEmpty()) {
+                                    for (Integer columnIndex : ipColumnsIndices) {
+                                        columns[columnIndex] = convertIpAddressToLong(columns[columnIndex]);
+                                    }
                                 }
                                 Runnable execturorThread = new ImportExecutor(columns, importData.getCommandName(), this, this.userThreadObject);
                                 importExecutor.execute(execturorThread);
@@ -363,4 +375,14 @@ public class ImportFileProcessor implements Runnable
 			logger_.error(e);
 		}
 	}
+
+    private String convertIpAddressToLong(String ipAddress) {
+        try {
+            String longIPAddressValue = String.valueOf(CommonUtils.getInstance().convertIpIntoLong(ipAddress));
+            return longIPAddressValue;
+        } catch (Exception e) {
+            logger_.error("Failed to convert IP address to long: " + e.getMessage());
+            return null;
+        }
+    }
 }

@@ -441,4 +441,20 @@ public class TemplateContentGenerator
 		}
 		return stringValue;
 	}
+
+	public static String handleAAAServersExport(String stringValue, String column) {
+		if (column.equalsIgnoreCase("Ip")) {
+			long ipAddress = Long.parseLong(stringValue);
+			stringValue = CommonUtils.getInstance().convertIpToString(ipAddress);
+		}
+		return stringValue;
+	}
+
+    public static String handleIpPoolsExport(String stringValue, String column) {
+		if (column.equalsIgnoreCase("StartIP") || column.equalsIgnoreCase("EndIp") || column.equalsIgnoreCase("DefaultGateway")) {
+			long ipAddress = Long.parseLong(stringValue);
+			stringValue = CommonUtils.getInstance().convertIpToString(ipAddress);
+		}
+		return stringValue;
+	}
 }
