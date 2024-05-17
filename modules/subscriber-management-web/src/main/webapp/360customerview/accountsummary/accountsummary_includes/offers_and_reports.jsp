@@ -117,19 +117,4 @@ font-weight: normal;
 		</alepo-core:div>
 	</div>
 </alepo-core:div>
-<style>
-	#provisioningStatus_header{
-    font-weight:600;
-    color:var(--alepo-text-white) !important;
-    background-color: var(--alepo-color400) !important;
-    border:var(--alepo-color400) 1px solid !important;
-	}
-	#provisioningStatus_body{
-		border:var(--alepo-color400) 1px solid !important;
-	}
 
-	#provisioningStatus_table{
-        padding: 0px 0px !important;
-    }
-
-</style>
