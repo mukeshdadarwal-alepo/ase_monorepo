@@ -6,9 +6,7 @@
             downloadURL.setParameter("CMD", "exportOperation");
             downloadURL.setParameter("ENTITY", SubscriberAccount.class.getName());
             downloadURL.setParameter("queryId", "SubscriberAccountExport");
-			
-//             String downloadRequest = themeDisplay.getURLPortal() + "/servlet/DownloadServlet?";
-			
+				
 		    String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
 		    String[] accountTypeList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "AccountType").split(",");
 		    String[] bankNameList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "BankName").split(",");
@@ -60,7 +58,6 @@
 		makeAjaxSubmit("exportCustomerAccount", true, true);
 		$("select[multiple]").each(function(){
 			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" multiselect");
-			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" w-100");
 		});
 		// Options displayed in comma-separated list	
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
