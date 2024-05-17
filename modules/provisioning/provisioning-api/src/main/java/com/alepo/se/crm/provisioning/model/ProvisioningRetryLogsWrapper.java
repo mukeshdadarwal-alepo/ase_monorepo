@@ -49,6 +49,8 @@ public class ProvisioningRetryLogsWrapper extends BaseModelWrapper<ProvisioningR
         attributes.put("command", getCommand());
         attributes.put("dateOfProvisioning", getDateOfProvisioning());
         attributes.put("retriedByUser", getRetriedByUser());
+        attributes.put("errorMessage", getErrorMessage());
+        attributes.put("errorCode", getErrorCode());
         return attributes;
     }
 
@@ -81,6 +83,16 @@ public class ProvisioningRetryLogsWrapper extends BaseModelWrapper<ProvisioningR
         {
             setRetriedByUser(retriedByUser);
         }
+        String errorMessage = (String) attributes.get("errorMessage");
+        if (errorMessage != null)
+        {
+            setErrorMessage(errorMessage);
+        }
+        String errorCode = (String) attributes.get("errorCode");
+        if (errorCode != null)
+        {
+            setErrorCode(errorCode);
+        }
     }
 
 
@@ -105,6 +117,30 @@ public class ProvisioningRetryLogsWrapper extends BaseModelWrapper<ProvisioningR
     public Date getDateOfProvisioning()
     {
         return model.getDateOfProvisioning();
+    }
+
+
+    /**
+     * Returns the error code of this provisioning retry logs.
+     *
+     * @return the error code of this provisioning retry logs
+     */
+    @Override
+    public String getErrorCode()
+    {
+        return model.getErrorCode();
+    }
+
+
+    /**
+     * Returns the error message of this provisioning retry logs.
+     *
+     * @return the error message of this provisioning retry logs
+     */
+    @Override
+    public String getErrorMessage()
+    {
+        return model.getErrorMessage();
     }
 
 
@@ -184,6 +220,30 @@ public class ProvisioningRetryLogsWrapper extends BaseModelWrapper<ProvisioningR
     public void setDateOfProvisioning(Date dateOfProvisioning)
     {
         model.setDateOfProvisioning(dateOfProvisioning);
+    }
+
+
+    /**
+     * Sets the error code of this provisioning retry logs.
+     *
+     * @param errorCode the error code of this provisioning retry logs
+     */
+    @Override
+    public void setErrorCode(String errorCode)
+    {
+        model.setErrorCode(errorCode);
+    }
+
+
+    /**
+     * Sets the error message of this provisioning retry logs.
+     *
+     * @param errorMessage the error message of this provisioning retry logs
+     */
+    @Override
+    public void setErrorMessage(String errorMessage)
+    {
+        model.setErrorMessage(errorMessage);
     }
 
 

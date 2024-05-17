@@ -144,4 +144,38 @@ public interface ProvisioningRetryLogsModel extends BaseModel<ProvisioningRetryL
      * @param retriedByUser the retried by user of this provisioning retry logs
      */
     public void setRetriedByUser(long retriedByUser);
+
+
+    /**
+     * Returns the error message of this provisioning retry logs.
+     *
+     * @return the error message of this provisioning retry logs
+     */
+    @AutoEscape
+    public String getErrorMessage();
+
+
+    /**
+     * Sets the error message of this provisioning retry logs.
+     *
+     * @param errorMessage the error message of this provisioning retry logs
+     */
+    public void setErrorMessage(String errorMessage);
+
+
+    /**
+     * Returns the error code of this provisioning retry logs.
+     *
+     * @return the error code of this provisioning retry logs
+     */
+    @AutoEscape
+    public String getErrorCode();
+
+
+    /**
+     * Sets the error code of this provisioning retry logs.
+     *
+     * @param errorCode the error code of this provisioning retry logs
+     */
+    public void setErrorCode(String errorCode);
 }

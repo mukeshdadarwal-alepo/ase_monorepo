@@ -86,6 +86,9 @@ public interface ProvisioningTargetsLocalService extends BaseLocalService, Persi
     public ProvisioningTargets addProvisioningTargets(ProvisioningTargets provisioningTargets) throws SystemException;
 
 
+    public void clearCache();
+
+
     /**
      * @throws PortalException
      */
@@ -345,7 +348,9 @@ public interface ProvisioningTargetsLocalService extends BaseLocalService, Persi
      *
      * @param provisioningTargets the provisioning targets
      * @return the provisioning targets that was updated
+     * @throws AlepoRollBackException
+     * @throws SystemException
      */
     @Indexable(type = IndexableType.REINDEX)
-    public ProvisioningTargets updateProvisioningTargets(ProvisioningTargets provisioningTargets);
+    public ProvisioningTargets updateProvisioningTargets(ProvisioningTargets provisioningTargets) throws AlepoRollBackException, SystemException;
 }

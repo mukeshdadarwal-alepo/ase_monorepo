@@ -11,6 +11,7 @@
  */
 package com.alepo.se.crm.provisioning.service.base;
 
+import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
 import com.alepo.se.crm.provisioning.exception.*;
 import com.alepo.se.crm.provisioning.model.ProvisioningTargets;
 import com.alepo.se.crm.provisioning.service.ProvisioningTargetsLocalService;
@@ -424,10 +425,12 @@ public abstract class ProvisioningTargetsLocalServiceBaseImpl extends BaseLocalS
      *
      * @param provisioningTargets the provisioning targets
      * @return the provisioning targets that was updated
+     * @throws AlepoRollBackException
+     * @throws SystemException
      */
     @Indexable(type = IndexableType.REINDEX)
     @Override
-    public ProvisioningTargets updateProvisioningTargets(ProvisioningTargets provisioningTargets)
+    public ProvisioningTargets updateProvisioningTargets(ProvisioningTargets provisioningTargets) throws AlepoRollBackException, SystemException
     {
         return provisioningTargetsPersistence.update(provisioningTargets);
     }

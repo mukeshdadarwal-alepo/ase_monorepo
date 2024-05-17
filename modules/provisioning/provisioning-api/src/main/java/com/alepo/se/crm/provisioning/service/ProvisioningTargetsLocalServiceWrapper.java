@@ -52,6 +52,13 @@ public class ProvisioningTargetsLocalServiceWrapper implements ProvisioningTarge
     }
 
 
+    @Override
+    public void clearCache()
+    {
+        _provisioningTargetsLocalService.clearCache();
+    }
+
+
     /**
      * @throws PortalException
      */
@@ -400,10 +407,13 @@ public class ProvisioningTargetsLocalServiceWrapper implements ProvisioningTarge
      *
      * @param provisioningTargets the provisioning targets
      * @return the provisioning targets that was updated
+     * @throws AlepoRollBackException
+     * @throws SystemException
      */
     @Override
     public com.alepo.se.crm.provisioning.model.ProvisioningTargets updateProvisioningTargets(
             com.alepo.se.crm.provisioning.model.ProvisioningTargets provisioningTargets)
+            throws com.alepo.se.administrator.custom.exception.AlepoRollBackException, com.liferay.portal.kernel.exception.SystemException
     {
         return _provisioningTargetsLocalService.updateProvisioningTargets(provisioningTargets);
     }
