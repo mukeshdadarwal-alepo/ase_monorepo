@@ -229,11 +229,11 @@
 
 
 								<fnrender columnIndex="5"> 
-									return '<a href="javascript:;;" onclick=getEditUrl("'+row['serviceIndex']+'") >'+row['serviceName']+'</a>';
+									return '<a href="javascript:;;" onclick=getEditUrl("'+row['serviceIndex']+'") ><i class="fa-solid fa-pen pr-1"></i>'+row['serviceName']+'</a>';
 								</fnrender>	
 						
 								<fnrender columnIndex="7"> 
-									return '<div id="'+row['planserviceoptionindex']+'" class="idHolder" >'+'<a href="javascript:;;" onclick=getEditUrl1("'+row['serviceOptionIndex']+'","'+row['serviceIndex']+'")>'+(row['serviceoptionname'])+'</a></div>';
+									return '<div id="'+row['planserviceoptionindex']+'" class="idHolder" >'+'<a href="javascript:;;" onclick=getEditUrl1("'+row['serviceOptionIndex']+'","'+row['serviceIndex']+'")><i class="fa-solid fa-pen pr-1"></i>'+(row['serviceoptionname'])+'</a></div>';
 								</fnrender>	
 						
 					
