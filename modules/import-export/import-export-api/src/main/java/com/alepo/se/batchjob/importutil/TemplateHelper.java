@@ -244,25 +244,7 @@ public class TemplateHelper
                 for (Object object : values)
                 {
                     String stringValue = String.valueOf(object);
-
-					if (queryType == CUSTOM_QUERY && tableName.equalsIgnoreCase("Add/Update Group")
-							&& ((columns[i].equalsIgnoreCase("AllowedAccessTypes"))
-									|| (columns[i].toLowerCase().contains("customnumfield"))
-									|| (columns[i].equalsIgnoreCase("RemoteIp")))) {
-						stringValue = TemplateContentGenerator.handleGroupsExport(stringValue, columns[i]);
-					}
-					if (queryType == CUSTOM_QUERY && tableName.equalsIgnoreCase("Add/Update NAS")
-							&& ((columns[i].equalsIgnoreCase("NasIP")))) {
-						stringValue = TemplateContentGenerator.handleNASExport(stringValue, columns[i]);
-					}
-                    if (queryType == CUSTOM_QUERY && (tableName.equalsIgnoreCase("Add AAAServers") || tableName.equalsIgnoreCase("Update AAAServers"))
-							&& ((columns[i].equalsIgnoreCase("IP")))) {
-						stringValue = TemplateContentGenerator.handleAAAServersExport(stringValue, columns[i]);
-					}
-                    if (queryType == CUSTOM_QUERY && (tableName.equalsIgnoreCase("Add IpPool") || tableName.equalsIgnoreCase("Update IpPool"))
-							&& ((columns[i].equalsIgnoreCase("StartIp")) || (columns[i].equalsIgnoreCase("EndIp")) || (columns[i].equalsIgnoreCase("DefaultGateway")))) {
-						stringValue = TemplateContentGenerator.handleIpPoolsExport(stringValue, columns[i]);
-					}
+                    stringValue = getExportValue(queryType, tableName, columns[i], stringValue);
                     forCommaIssue.add(stringValue);
                     i++;
                 }
@@ -281,4 +263,54 @@ public class TemplateHelper
         }
         return returnList;
     }
+
+	private static String getExportValue(int queryType, String tableName, String column, String value) {
+		if (queryType == CUSTOM_QUERY) {
+			switch (tableName) {
+			case "Add/Update Group":
+				return formatGroupData(column, value);
+			case "Add/Update NAS":
+				return formatNasData(column, value);
+			case "Add AAAServers":
+			case "Update AAAServers":
+				return formatAAAServerData(column, value);
+			case "Add IpPool":
+			case "Update IpPool":
+				return formatIpPoolData(column, value);
+			default:
+				break;
+			}
+		}
+		return value;
+	}
+
+	private static String formatGroupData(String column, String value) {
+		if (column.equalsIgnoreCase("AllowedAccessTypes") || column.toLowerCase().contains("customnumfield")
+				|| column.equalsIgnoreCase("RemoteIp")) {
+			return TemplateContentGenerator.handleGroupsExport(value, column);
+		}
+		return value;
+	}
+
+	private static String formatNasData(String column, String value) {
+		if (column.equalsIgnoreCase("NasIP")) {
+			return TemplateContentGenerator.handleNASExport(value, column);
+		}
+		return value;
+	}
+
+	private static String formatAAAServerData(String column, String value) {
+		if (column.equalsIgnoreCase("IP")) {
+			return TemplateContentGenerator.handleAAAServersExport(value, column);
+		}
+		return value;
+	}
+
+	private static String formatIpPoolData(String column, String value) {
+		if (column.equalsIgnoreCase("StartIp") || column.equalsIgnoreCase("EndIp")
+				|| column.equalsIgnoreCase("DefaultGateway")) {
+			return TemplateContentGenerator.handleIpPoolsExport(value, column);
+		}
+		return value;
+	}
 }

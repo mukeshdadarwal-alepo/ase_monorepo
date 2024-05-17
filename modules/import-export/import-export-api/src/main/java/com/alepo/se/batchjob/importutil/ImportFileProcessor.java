@@ -353,8 +353,7 @@ public class ImportFileProcessor implements Runnable
 	 * delegate handlers to process any additional tasks or operations required
 	 * after the main import process is completed successfully.
 	 *
-	 * @param importData
-	 *            contains the metadata related to the import job
+	 * @param importData contains the metadata related to the import job
 	 */
 	private void triggerPostImportOperation(BatchImportData importData) {
 
@@ -376,13 +375,21 @@ public class ImportFileProcessor implements Runnable
 		}
 	}
 
-    private String convertIpAddressToLong(String ipAddress) {
-        try {
-            String longIPAddressValue = String.valueOf(CommonUtils.getInstance().convertIpIntoLong(ipAddress));
-            return longIPAddressValue;
-        } catch (Exception e) {
-            logger_.error("Failed to convert IP address to long: " + e.getMessage());
-            return null;
-        }
-    }
+	/**
+	 * Converts an IP address from its string representation to a long value.
+	 * 
+	 * @param ipAddress The IP address in string format that needs to be converted.
+	 * @return The string representation of the long value of the IP address, or
+	 *         null if the conversion fails.
+	 * @throws Exception if there is an error during the conversion process.
+	 */
+	private String convertIpAddressToLong(String ipAddress) {
+		try {
+			String longIPAddressValue = String.valueOf(CommonUtils.getInstance().convertIpIntoLong(ipAddress));
+			return longIPAddressValue;
+		} catch (Exception e) {
+			logger_.error("Failed to convert IP address to long: " + e.getMessage());
+			return null;
+		}
+	}
 }
