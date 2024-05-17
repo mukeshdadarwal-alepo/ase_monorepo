@@ -931,7 +931,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-primary:not(.alert-btn):not(.dropdown-item) {
-    color: var(--alepo-btn-primary-color);
+    color: var(--alepo-offwhite);
     border-color: var(--alepo-btn-primary-border-color);
     background-color: var(--alepo-btn-primary-border-color);
 }
@@ -948,7 +948,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link.active {
-    color: var(--alepo-color800) !important;
+    color: var(--alepo-color950) !important;
 }
 
 .aleposewrapper .lfr-nav.nav.nav-underline{
@@ -1040,7 +1040,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 .login-container .login{
     font-size: 30px;
     font-weight: 600;
-    color: #0c0c0c;
+    color: var(--alepo-color1000);
 }
 
 //Pagination color change button Primary CSS
@@ -1332,7 +1332,7 @@ input.dateTime  {
     padding: 30px;
 }
 .prov-card-body{
-    padding: 12px;
+   padding: 0px 12px;
 }
 
 .customer360card > .customer-card-header {
@@ -1356,7 +1356,7 @@ input.dateTime  {
 }
 
 .aleposewrapper .nav.nav-underline {
-    border-bottom: 1px inset var(--alepo-color500) !important;
+    border-bottom: none !important;
 }
 .aleposewrapper .nav-underline .nav-link {
     color: var(--alepo-background-white) !important;
@@ -1410,30 +1410,30 @@ input.dateTime  {
 /***************************************************************************/
 
 .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link.active {
-    border-bottom:  4px solid var(--alepo-color500);
-    color: var(--alepo-color500) !important;
-    padding-bottom: 20px !important;
-    padding-top: 20px !important;
+    color: var(--alepo-color0) !important;
+    background-color: var(--alepo-color500) !important;
+    padding: 12px 10px 14px 10px !important;
     font-weight: 500 !important;
 }
 
 .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
-    background-color: var(--alepo-color0)  !important;
+    background-color: var(--alepo-color100)  !important;
     color: var(--alepo-color1000) !important;
-    padding-bottom: 20px !important;
-    padding-top: 20px !important;
+    border-radius: 8px 8px 0px 0px;
+    margin: 5px 0px 0px 3px;
+    font-size : 0.75rem !important;
+    padding: 13px !important;
     font-weight: 500 !important;
 }
 
 .aleposewrapper #alepo-liferay-tabs .lfr-nav.mb-3.mb-lg-4.nav.nav-underline {
-    background-color: var(--alepo-color0)  !important;
-    margin-left: 20px !important;
-    margin-right: 20px !important;
+    background-color: var(--alepo-color50)  !important;
 }
 
 .aleposewrapper #alepo-liferay-tabs .nav.nav-underline {
-    padding-bottom: 10px;
-    border-bottom: 2px solid #efefef !important;
+    margin-bottom: 10px !important;
+    padding-top: 5px;
+    padding-left: 5px;
 }
 
 .aleposewrapper  #alepo-liferay-tabs .nav-underline .nav-link:focus {
@@ -1572,7 +1572,7 @@ label {
 }
 
 .form-control {
-    height: 2.2rem !important;
+    height: 2rem !important;
     font-size: 0.75rem !important;
     font-weight: 400 !important;
     padding-bottom: 0.41rem !important;
@@ -1627,7 +1627,7 @@ table.dataTable thead th, table.dataTable thead td {
 }
 
 .navbar-classic .nav-link {
-  font-size: 1.1rem !important;
+  font-size: 1rem !important;
   font-weight: 500 !important;
 }
 
@@ -1699,13 +1699,13 @@ background: var(--alepo-color900);
 }
 
 label.color-white{
-    color: var(--alepo-text-white);
+    color: var(--alepo-color950);
 }
 
 .alpservicetablewrapper table tr th {
-    background-color: var(--alepo-color400) !important;
+    background-color: var(--alepo-color300) !important;
     overflow-x: auto;
-    color: var(--alepo-btn-primary-color) !important;
+    color: var(--alepo-color950) !important;
 }
 
 .panel-toggle .title-text{
@@ -1748,11 +1748,10 @@ table.dataTable tbody tr{
     box-shadow: 0 4px 8px rgba(0,0,0,0.1); /* Shadow for depth */
     color: white; /* White text */
     margin: 5px; /* Space between cards */
-    padding: 20px; /* Padding inside card */
+    padding: 15px 10px 10px 15px; /* Padding inside card */
     text-align: center; /* Center the text */
-    min-height: 230px;
+    min-height: 180px;
     max-height: 240px;
-    border: 1.5px solid var(--alepo-color600);
 }
 @media (max-width: 1399px) {
     .data-card {
@@ -1762,15 +1761,14 @@ table.dataTable tbody tr{
 
 .moon .data-card {
     background: linear-gradient(to bottom right,var(--alepo-color400), var(--alepo-color0)) !important;
-    border: 1.5px solid var(--alepo-color100) !important;
 }
 
 .card-title {
-    font-size: 20px;
-    margin-bottom: 10px;
+    font-size: 16px;
+    margin-bottom: 1px;
     color: var(--alepo-color900);
     text-align: left;
-    min-height: 60px;
+    min-height: 50px;
 }
 
 .card-value {
@@ -2118,7 +2116,7 @@ table.dataTable.no-footer {
  }
 
  .user-profile-card{
-     background-color: var(--alepo-color500);
+     background-color: var(--alepo-color100);
      border-radius: 15px;
  }
 
@@ -2135,11 +2133,11 @@ table.dataTable.no-footer {
  }
 .profile-name{
     text-align: left;
-    border-right: 1px solid var(--alepo-color400);
+    border-right: 1px solid var(--alepo-color200);
     height: 50%;
     margin-top: 15px;
     label{
-            color: var(--alepo-color0);
+            color: var(--alepo-color900);
             text-align: left;
             font-size: 18px !important;
             display: flex;
@@ -2151,9 +2149,8 @@ table.dataTable.no-footer {
         font-size: 12px !important;
         margin-top: 15px;
         padding-top: 5px;
-        color: var(--alepo-color0);
-        font-weight: 200;
-        border-right: 1px solid var(--alepo-color400);
+        font-weight: 500;
+        border-right: 1px solid var(--alepo-color200);
         height: 50%;
         display: flex;
         justify-content: center;
@@ -2163,31 +2160,26 @@ table.dataTable.no-footer {
     margin-top: 20px;
     a{
         font-size: 12px;
-        color: var(--alepo-color0) !important;
     }
 }
 
-.profile-text-sms{
-    color:var(--alepo-color0) ;
-}
 .profile-text{
-    color: var(--alepo-color0);
     padding-left: 10px !important;
 }
 
 
-.icon-color{
+.white-icon-color{
     color: var(--alepo-color0) !important;
 }
 
 .profile-btn {
     padding-top: 15px;
-    border-left: 0.5px solid var(--alepo-color100);
+    border-left: 0.5px solid var(--alepo-color50);
     cursor: pointer;
 }
 
 .profile-btn:hover {
-        background-color: var(--alepo-color400);
+        background-color: var(--alepo-color200);
 }
 
 .profile-icon{
@@ -2218,6 +2210,10 @@ table.dataTable.no-footer {
     border-radius: none;
 }
 
+.ui-widget.ui-widget-content {
+    border: none;
+}
+
 .usagebalanceCard #usage-tabs .ui-state-default,.usagebalanceCard #usage-tabs .ui-widget-content .ui-state-default,.usagebalanceCard #usage-tabs.ui-widget-header .ui-state-default,.usagebalanceCard #usage-tabs .ui-button, html .ui-button.ui-state-disabled:hover,.usagebalanceCard #usage-tabs html .ui-button.ui-state-disabled:active {
     border: none !important;
     background: var(--alepo-color0) !important;
@@ -2240,7 +2236,7 @@ table.dataTable.no-footer {
 }
 
 #alepo-tabs .ui-state-default a, #alepo-tabs .ui-state-default a:link, #alepo-tabs .ui-state-default a:visited, #alepo-tabs a.ui-button, #alepo-tabs a:link.ui-button, #alepo-tabs a:visited.ui-button, #alepo-tabs .ui-button {
-    color: var(--alepo-color1000) !important;
+    color: var(--alepo-color1000) ;
     border-radius: 8px 8px 0 0;
 }
 
@@ -2261,6 +2257,10 @@ table.dataTable.no-footer {
     color: var(--alepo-color1000);
 }
 .customer360card .dropdown.lfr-icon-menu.onclick-Menu a.component-action.direction-left-side.dropdown-toggle{
+    color: var(--alepo-color600) !important
+}
+
+.moon .customer360card .dropdown.lfr-icon-menu.onclick-Menu a.component-action.direction-left-side.dropdown-toggle{
     color: var(--alepo-color1000) !important
 }
 
@@ -2292,13 +2292,9 @@ table.dataTable.no-footer {
  }
 
 body, #wrapper {
+    color : var(--alepo-color1000);
     background-color: var(--alepo-dark100);
 }
- .sw-theme-arrows>.nav .nav-link{
-    padding: 2px !important;
-    margin-right: 61px !important;
- }
- 
 
 .moon thead th {
     background-color: var(--alepo-dark300);
@@ -2325,21 +2321,7 @@ body, #wrapper {
 .moon .ui-datepicker-buttonpane .ui-state-default,.moon .ui-datepicker-buttonpane .ui-widget-content .ui-state-default,.moon .ui-datepicker-buttonpane .ui-widget-header .ui-state-default,.moon .ui-datepicker-buttonpane .ui-button, .moon .ui-datepicker-buttonpane html .ui-button.ui-state-disabled:hover,.moon .ui-datepicker-buttonpane html .ui-button.ui-state-disabled:active {
     color: var(--alepo-color1000);
 }
-.moon .aleposewrapper #alepo-liferay-tabs .lfr-nav.mb-3.mb-lg-4.nav.nav-underline {
-      background-color: var(--alepo-dark500) !important;
-  }
 
-.moon .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link {
-  background-color: var(--alepo-dark500) !important;
-}
-
-.moon .aleposewrapper #alepo-liferay-tabs {
-    background-color: var(--alepo-dark500) !important;
-}
-
-.moon .aleposewrapper #alepo-liferay-tabs .nav.nav-underline {
-    border-bottom: 2px solid var(--alepo-dark100) !important;
-}
 
 .form-control {
     color: var(--alepo-color1000);
@@ -2389,7 +2371,7 @@ body.moon  .seperator {
 
 .moon .sw-theme-arrows>.nav .nav-link.error {
     border-color: var(--alepo-color100) !important;
-    background: linear-gradient(to left, var(--alepo-color100), var(--alepo-color100)) !important;
+    background: var(--alepo-color100) !important;
 }
 
 .moon .sw-theme-arrows>.nav .nav-link.error::after ,.moon .sw-theme-arrows>.nav .nav-link.default.error::after {
@@ -2465,4 +2447,38 @@ label.error {
 
 .moon .table thead td,.moon .table thead th {
     border-bottom: 1px solid var(--alepo-dark500);
+}
+
+.treeview ul {
+    background-color: transparent !important;
+}
+
+.moon .ui-datepicker select.ui-datepicker-month,.moon .ui-datepicker select.ui-datepicker-year,.moon .dateimepicker-hour ,.moon .dateimepicker-minuts ,.moon .dateimepicker-second {
+    background-color: var(--alepo-dark500);
+    color: var(--alepo-color1000);
+}
+.nav-link {
+  display: block;
+    padding-bottom: 0.350rem;
+    padding-top: 0.350rem;
+    position: relative;
+}
+
+#provisioningStatus_header{
+    font-weight:600;
+    color:var(--alepo-text-white) !important;
+    background-color: var(--alepo-color400) !important;
+    border:var(--alepo-color400) 1px solid !important;
+}
+#provisioningStatus_body{
+    border:none;
+}
+
+#provisioningStatus_table{
+    padding: 0px 0px !important;
+}
+
+
+body hr:before {
+    background: linear-gradient(to right, transparent, var(--alepo-color800), transparent);
 }

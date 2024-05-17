@@ -151,7 +151,7 @@
 			<footer id="footer" role="contentinfo">
 				<div class="container-fluid p-3">
 					<div class="row px-2">
-						<div class="col-3 text-center text-md-left">
+						<div class="col-4 text-center text-md-left">
 							<@liferay.language key="footer-copyright" />
 							<a class="footer-text-color" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external"><@liferay.language key="footer.company" /></a>&nbsp;<@liferay.language key="footer.year" />&nbsp;
 							| &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html" target="popup" 
