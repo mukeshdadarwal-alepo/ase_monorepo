@@ -30,6 +30,7 @@ public class TemplateHelper
     private static Log logger = LogFactoryUtil.getLog(TemplateHelper.class);
     private static final int BUILD_QUERY = 0;
 	private static final int CUSTOM_QUERY = 1;
+    private static final int CSV_FORMAT = 0;
 
     public static void tplWriter(String fileName, List<String> writingContent)
     {
@@ -162,7 +163,7 @@ public class TemplateHelper
             String[] columns = TemplateContentGenerator.shredDataType(columnList, false).split("\\,", -1);
             String[][] valuesArray = new String[columns.length][fileData.size()];
             int j = 0;
-            Map<String, String[]> allDataValues = TemplateContentGenerator.parseInsertableData(columnList, fileData, 0);
+            Map<String, String[]> allDataValues = TemplateContentGenerator.parseInsertableData(columnList, fileData, CSV_FORMAT);
             String[] dataRow = allDataValues.get("validDataValues");
             for (int k = 0; k < dataRow.length; k++)
             {
@@ -205,7 +206,7 @@ public class TemplateHelper
 
     public static List<String> exportData(String tableName, String columnList, String whereclause) throws Exception, SystemException
     {
-        return exportData(tableName, columnList, whereclause, 0, 10000, 0);
+        return exportData(tableName, columnList, whereclause, 0, 10000, BUILD_QUERY);
     }
 
 
