@@ -220,8 +220,8 @@ public class TemplateHelper
 			buildQuery = buildQuery(tableName, columnList, whereclause);
 		} else if (queryType == CUSTOM_QUERY) {
 			buildQuery = SqlQueriesUtil.getInstance().getQuery(tableName) + " where " + whereclause;
-            String baseQuery = "SELECT %s FROM (%s) as subquery";
-            buildQuery = String.format(baseQuery, columnList, buildQuery);
+			String baseQuery = "SELECT %s FROM (%s) as subquery";
+			buildQuery = String.format(baseQuery, columnList, buildQuery);
 		}
 
 		List<Object> exportData = new ArrayList<Object>();
@@ -232,8 +232,7 @@ public class TemplateHelper
 			return returnList;
 		}
 		String[] columns = columnList.split(",");
-        String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter",
-                            "admin.conf");
+		String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf");
         for (Iterator iterator = exportData.iterator(); iterator.hasNext();)
         {
             Object valueString = (Object) iterator.next();
@@ -241,13 +240,13 @@ public class TemplateHelper
             if (valueString.getClass().isArray())
             {
                 Object[] values = (Object[]) valueString;
-                int i = 0;
+                int index = 0;
                 for (Object object : values)
                 {
                     String stringValue = String.valueOf(object);
-                    stringValue = getExportValue(queryType, tableName, columns[i], stringValue);
+                    stringValue = getExportValue(queryType, tableName, columns[index], stringValue);
                     forCommaIssue.add(stringValue);
-                    i++;
+                    index++;
                 }
 				if (queryType == BUILD_QUERY) {
                     returnList.add(StringUtils.join(forCommaIssue, ","));

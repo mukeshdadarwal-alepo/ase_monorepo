@@ -232,8 +232,7 @@ public class TemplateContentGenerator
 
 			if (outputFormat == TXT_FORMAT) {
 				_columnData = _data.split("\\" + delimiter, -1);
-			}
-			else {
+			} else {
 				_columnData = _data.split("\\,", -1);
 			}
 
@@ -339,8 +338,7 @@ public class TemplateContentGenerator
 				if (i != columns.length - 1) {
 					if (outputFormat == TXT_FORMAT) {
 						returnValuesString.append(delimiter);
-					}
-					else if (outputFormat == CSV_FORMAT) {
+					} else if (outputFormat == CSV_FORMAT) {
 						returnValuesString.append(",");
 					}
 				}

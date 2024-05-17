@@ -96,8 +96,7 @@ public class ImportExecutor implements Runnable
                 String value = importData_[index];
 				if (value.equals("null")) {
 					value = "";
-				}
-				else {
+				} else {
 					value = value.trim();
 				}
                 // call Method
@@ -105,7 +104,7 @@ public class ImportExecutor implements Runnable
             }
 			if (!ctx.containsKey("apiversion")) {
 				ctx.setValue("apiversion", "12.0");
-            }
+			}
             if(IsOperationLimitNotConsider.equals("true")){
                 ctx.setValue("skipOperationLimitCheck",true);
 			}    

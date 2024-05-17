@@ -113,8 +113,7 @@ public class ImportFileProcessor implements Runnable
                 boolean first = true;
                 BufferedReader br = new BufferedReader(new InputStreamReader(dataInputStream, Charset.defaultCharset()));
                 String line = null;
-                String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter",
-                            "admin.conf");
+				String delimiter = ConfUtil.getInstance().getKeyValue("[ImportTemplates]", "Delimiter", "admin.conf");
                 while ((line = br.readLine()) != null)
                 {
                     if (!isCancelled())
@@ -127,9 +126,10 @@ public class ImportFileProcessor implements Runnable
                             for (String str : columns)
                             {
                                 String item = str.replace("@", "").trim();
-                                if ("StartIp".equalsIgnoreCase(item) || "EndIp".equalsIgnoreCase(item) || "Ip".equalsIgnoreCase(item) || "DefaultGateway".equalsIgnoreCase(item)) {
-                                    ipColumnsIndices.add(index); 
-                                }
+								if ("StartIp".equalsIgnoreCase(item) || "EndIp".equalsIgnoreCase(item)
+										|| "Ip".equalsIgnoreCase(item) || "DefaultGateway".equalsIgnoreCase(item)) {
+									ipColumnsIndices.add(index);
+								}
                                 if (isOverrideAllowed && item.equals(keyToOverride[0]))
                                 {
                                     logger_.info("Import override match found at " + templateDataList_.size());
@@ -169,11 +169,11 @@ public class ImportFileProcessor implements Runnable
                                 {
                                     throw new Exception("Template column size does not match with template data size.");
                                 }
-                                if (!ipColumnsIndices.isEmpty()) {
-                                    for (Integer columnIndex : ipColumnsIndices) {
-                                        columns[columnIndex] = convertIpAddressToLong(columns[columnIndex]);
-                                    }
-                                }
+								if (!ipColumnsIndices.isEmpty()) {
+									for (Integer columnIndex : ipColumnsIndices) {
+										columns[columnIndex] = convertIpAddressToLong(columns[columnIndex]);
+									}
+								}
                                 Runnable execturorThread = new ImportExecutor(columns, importData.getCommandName(), this, this.userThreadObject);
                                 importExecutor.execute(execturorThread);
                             }
