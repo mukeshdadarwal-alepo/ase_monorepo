@@ -217,12 +217,13 @@
 			var userId360= $('[name=<portlet:namespace/>customerName]').val();
 			if(userindex360 != null && userId360 != null)
 			{
-				<% String pName = "customerview_WAR_subscribermanagement";
-				long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
-		        PortletURL pUsersURL = new PortletURLImpl(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
-		        pUsersURL.setWindowState(WindowState.NORMAL);
-		        pUsersURL.setParameter("mvcPath", "/ase/customerview_action");
-		        pUsersURL.setParameter("CMD", "view");
+		        <% String pName = "customerview_WAR_subscribermanagement";
+	            long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
+	            PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
+	            pUsersURL.setWindowState(WindowState.NORMAL);
+	            pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
+	            pUsersURL.setParameter("CMD", "view");
+	            
 		        String currentTime = String.valueOf(System.currentTimeMillis()); %>
 		        url = '<%=pUsersURL%>' +
 		            '&userIndex=' + userindex360 +
@@ -237,13 +238,13 @@
 			var affiliateName= $('[name=<portlet:namespace/>affiliateName]').val();
 			if(userindex360 != null && userId360 != null)
 			{
-			<% String apName = "affiliates_WAR_resellermanagement";
-			long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
-	        PortletURL afPUsersURL = new PortletURLImpl(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
-	        afPUsersURL.setWindowState(WindowState.NORMAL);
-	        afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
-	        afPUsersURL.setParameter("CMD", "form");
-	        %>
+	        <% String apName = "affiliates_WAR_resellermanagement";
+            long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
+            PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
+            afPUsersURL.setWindowState(WindowState.NORMAL);
+            afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
+            afPUsersURL.setParameter("CMD", "form");
+            %>
 	        url = "<%=afPUsersURL%>&recId="+affiliateIndex+"&affiliateName="+affiliateName;
 	        }  
 		}

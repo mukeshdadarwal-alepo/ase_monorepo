@@ -80,7 +80,7 @@ jQuery(document).ready(function() {
     setUserDetails(troubleTicketPlid);
 
     var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
-    var userId360 = <%=userId360%> ;
+    var userId360 = "<%=userId360%>" ;
     var fromAffiliate360 = <%=fromAffiliate360%> ;
     if (userId360 == null && !fromAffiliate360) {
         var tRaisedFor = "Customer";
@@ -128,7 +128,8 @@ $().ready(function() {
 
 jQuery(document).ready(function() {
     var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
-    var categoryIndex = $('[name=<portlet:namespace/>ttCategoryIndex]').val()
+    var categoryIndex = $('[name=<portlet:namespace/>ttCategoryIndex]').val();
+    var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
     $(".subcategoryaddtionals").hide();
     $('[name=<portlet:namespace/>raisedFor]').val("Customer");
     $(".affilaiteSelection").css("display", "none");
@@ -269,9 +270,8 @@ function redirectToPage() {
             long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
             PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
             afPUsersURL.setWindowState(WindowState.NORMAL);
-            afPUsersURL.setParameter("mvcPath", "/ase/affiliates_view");
+            afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
             afPUsersURL.setParameter("CMD", "form");
-
             %>
             url = "<%=afPUsersURL%>&recId=" + affiliateIndex + "&affiliateName=" + affiliateName;
         }

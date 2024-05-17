@@ -13,6 +13,7 @@
 	PortletURL searchURL = PortletURLFactoryUtil.create(request, pName, plidVal, PortletRequest.RENDER_PHASE);
 	searchURL.setParameter("mvcPath", "/troubleticket/view.jsp");
 	searchURL.setParameter("CMD", "view");
+	searchURL.setParameter("fromTicketSummary", "true");
 	searchURL.setWindowState(LiferayWindowState.NORMAL);
 	
 	Map<String, String> ticketTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTType");
