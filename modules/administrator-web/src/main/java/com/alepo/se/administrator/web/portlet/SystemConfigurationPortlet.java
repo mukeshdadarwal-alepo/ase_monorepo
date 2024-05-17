@@ -70,11 +70,13 @@ public class SystemConfigurationPortlet extends GenericPortlet
                     systemConfigurationsPK.setConfigGroup(configGroup[i]);
                     systemConfigurationsPK.setConfigKey(configKey[i]);
                     SystemConfigurations config = SystemConfigurationsLocalServiceUtil.getSystemConfigurations(systemConfigurationsPK);
-                    if (!configValue[i].equals(config.getConfigValue()))
+                    if (configValue[i] != null)
                     {
-                        config.setConfigValue(configValue[i]);
-                        logger.debug("Updating SystemConfiguration: " + config);
-                        SystemConfigurationsLocalServiceUtil.updateSystemConfigurations(config);
+                        if (!configValue[i].equals(config.getConfigValue()))
+                        {
+                            config.setConfigValue(configValue[i]);
+                            SystemConfigurationsLocalServiceUtil.updateSystemConfigurations(config);
+                        }
                     }
                     // For Handling Menu Hide/Show
                     if ("EDRMENU".equalsIgnoreCase(configGroup[i]))
