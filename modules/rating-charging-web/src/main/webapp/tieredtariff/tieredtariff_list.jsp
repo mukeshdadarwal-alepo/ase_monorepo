@@ -65,7 +65,7 @@
 		renderURL = renderURL +'&recordId=' +tieredTariffPolicyIndex;
 		renderURL = renderURL.replace("recId_value", recId);
 		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'680\',\'550\')"';
-		return "<a href='javascript:;;' "+return_url +">"+ tier+ "</a>";
+		return "<a href='javascript:;;' "+return_url +"><i class='fa-solid fa-pen pr-1'></i>"+ tier+ "</a>";
 	}
    
 	function addRecIdtoUrl()
