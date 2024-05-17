@@ -50,6 +50,7 @@
 <%@page import="com.alepo.se.crm.reseller.model.*"%>
 <%@page import="com.alepo.se.crm.subscriber.service.*"%>
 <%@page import="com.liferay.portal.kernel.model.UserGroup"%>
+<%@page import="com.liferay.petra.string.StringPool"%>
 
 <%@ include file="init_RoleBasedAccess.jsp" %>
 <%

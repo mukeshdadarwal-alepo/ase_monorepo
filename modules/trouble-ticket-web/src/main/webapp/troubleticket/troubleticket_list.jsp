@@ -5,6 +5,7 @@
 <%
 	boolean fromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("isFromCust360")),false);
 	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
+	boolean fromTicketSummary = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromTicketSummary")),false);
 	cleanResourceURL.setParameter("BLOCK_MODE", "true");
 	if(!fromCust360) {
 		if(UserLocalServiceUtil.hasRoleUser(user.getCompanyId(), "Ticket Owner", user.getUserId(), true)) {
@@ -88,6 +89,9 @@
 	bulkModifyUrls.setParameter("CMD", "bulkmodify");
 	bulkModifyUrls.setParameter("mvcPath", "/troubleticket/bulkmodifyticket.jsp");
 	bulkModifyUrls.setWindowState(WindowState.NORMAL);
+
+	String assignedDeptName = GetterUtil.getString(request.getParameter("department"), StringPool.BLANK);
+	String assignedAffName = GetterUtil.getString(request.getParameter("assignedaffiliateindex"), StringPool.BLANK);
 %>
 
 <script type="text/javascript">
@@ -108,17 +112,23 @@
 	 		var fromAffiliate360="<%=fromAffiliate360%>";		 	
 			url = url+"&fromAffiliate360="+fromAffiliate360;
 		<%}%>
-	return '<a href="#" onClick="location.href=\''+url+'\'">'+dataValue+'</a>';
+	return '<a href="'+url+'">'+dataValue+'</a>';
 	
 	}
 
 	jQuery(document).ready(function() {
-    var  fromCustomer360=<%=fromCust360%>;
-	$("select[name='table.STATUS.CONFIGKEY']").append('<option value="99">Overdue</option>');
+		var fromCustomer360=<%=fromCust360%>;
+		var fromTicketSummary=<%=fromTicketSummary%>;
+		$("select[name='table.STATUS.CONFIGKEY']").append('<option value="99">Overdue</option>');
 		if(fromCustomer360)
 		{
 			$("[name='table.RAISEDFOR']").val("<%=customerId%>");
 			$("[name='table.CUSTOMERS.USERID']").val("<%=customerId%>");
+		}
+		if(fromTicketSummary)
+		{
+			$("[name='table.DEPARTMENT.NAME']").val("<%=assignedDeptName%>");
+			$("[name='table.ASSGINEDAFFILIATES.AFFILIATENAME']").val("<%=assignedAffName%>");
 		}
 		$("label[for=advanceSearch]").css('display', 'none');
 	});
@@ -283,7 +293,7 @@
 	<%if(currentState != SubscriberState.FINALIZED){ %>
 		<input <%=getDisplay("addTicket")%> class="add-button" type="Button" value="<liferay-ui:message key="ADD_TICKET"/>" onClick="addTicket();" />
 	<%}%>
-		<input <%=getDisplay("bulkModify")%> type="button" class="lockbutton oTroubleTicket_delete-button" id="bulkmodify-button-button" value="<liferay-ui:message key="BULK_MODIFY" />"  onclick="return bulkModify();" style="display:none">
+		<input <%=getDisplay("bulkModify")%> type="button" class="oTroubleTicket_delete-button btn btn-primary" id="bulkmodify-button" value="<liferay-ui:message key="BULK_MODIFY" />"  onclick="return bulkModify();" style="display:none">
 	</actionHTML>
 	
 </alepo-datatable:datatable>
