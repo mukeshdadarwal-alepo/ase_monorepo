@@ -220,7 +220,7 @@ function changeUrlToExport(){
 						class="<%=getRequiredClass("queryId")%>"
 						<%=getDisabled("queryId")%>>
 						<%
-							DynamicQuery query = DynamicQueryFactoryUtil.forClass(SqlQuery.class).add(PropertyFactoryUtil.forName("exportEnabled").eq(true));
+							DynamicQuery query = SqlQueryLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("exportEnabled").eq(true));
 							List<SqlQuery> sqlQueryList = SqlQueryLocalServiceUtil.dynamicQuery(query);
 					
 							for (Object obj : sqlQueryList)
