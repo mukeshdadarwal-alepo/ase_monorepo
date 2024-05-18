@@ -26,7 +26,7 @@ if(jQuery) (function($){
 		$(this).removeAttr("disabled");
 		    var html = '<input type="text" readonly="readonly" '+disabled+' class="multiSelect" id="'+$(select).attr('name')+'_display" value="" style="cursor: default;" />';
         html += '<div class="multiSelectOptions" style="position: absolute; z-index: 900; display: none;">';
-        html += '<div style="background:#ffffff;padding:2px;margin-bottom: 1px;"><input type="text" class="searchcontainer" style="height:34px;width: 100% !important;" /> </div>';
+        html += '<div style="padding:2px;margin-bottom: 1px;"><input type="text" class="searchcontainer" style="height:34px;width: 100% !important;" /> </div>';
         if( o.selectAll ) html += '<label class="selectAll"><input type="checkbox" class="selectAll" />' + o.selectAllText + '</label>';
         var selectedValues = "";
         $(select).find('OPTION').each( function() {
