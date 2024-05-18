@@ -127,7 +127,7 @@
 									 ;
 							});
 						}else{
-							html += '<tr style="text-align:center"> <td> No Banks </td> </tr>';
+							html += '<tr style="text-align:center"> <td><label> No Banks </label></td> </tr>';
 							nobanks = true;
 						}
 
@@ -142,14 +142,6 @@
 								$('#walletbankssection').append(html);
 
 							}
-							if(nobanks){
-								$("#accor1").hide();
-								$('#walletbankssection').hide();
-							}else{
-								$("#accor1").show();
-								$('#walletbankssection').show();
-
-							}
 						}
 						if(bankCategory == 'Time'){
 							if($('#timebankssection tr').length > 0){
@@ -159,14 +151,6 @@
 								$("#datavolumebankssection tr").remove();
 								$("#smsbankssection tr").remove();
 								$('#timebankssection').append(html);
-							}
-							if(nobanks){
-								$("#accor2").hide();
-								$('#timebankssection').hide();
-							}else{
-								$("#accor2").show();
-								$('#timebankssection').show();
-
 							}
 						}
 						if(bankCategory == 'Data Volume'){
@@ -179,14 +163,6 @@
 								$('#datavolumebankssection').append(html);
 
 							}
-							if(nobanks){
-								$("#accor3").hide();
-								$('#datavolumebankssection').hide();
-							}else{
-								$("#accor3").show();
-								$('#datavolumebankssection').show();
-
-							}
 						}
 						if(bankCategory == 'SMS'){
 							if($('#smsbankssection tr').length > 0){
@@ -196,14 +172,6 @@
 								$("#walletbankssection tr").remove();
 								$("#datavolumebankssection tr").remove();
 								$('#smsbankssection').append(html);
-
-							}
-							if(nobanks){
-								$("#accor4").hide();
-								$('#smsbankssection').hide();
-							}else{
-								$("#accor4").show();
-								$('#smsbankssection').show();
 
 							}
 						}
@@ -248,23 +216,52 @@
 	}
 
 </script>
-<form id="banksfrm"  name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
-	<div >
-	<a href="javascript:void(0)"> <div class="accordian1" id="accor1" onClick="getBanksByCategory('Wallet');"> <b><liferay-ui:message key="WALLET_BANK_ACCORDIAN"/> </b> </div> </a>
-		<table class="alepo-block1" id="walletbankssection" width="100%"></table>
-	<a href="javascript:void(0)"> <div class="accordian1" id="accor2" onClick="getBanksByCategory('Time');" > <b> <liferay-ui:message key="TIME_BANK_ACCORDIAN"/>	</b></div> </a>
-		<table class="alepo-block1" id="timebankssection" width="100%"> </table>
-	<a href="javascript:void(0)"> <div class="accordian1" id="accor3" onClick="getBanksByCategory('Data Volume');" ><b>  <liferay-ui:message key="DATA_BANK_ACCORDIAN"/>  </b>	</div> </a>
-		<table class="alepo-block1" id="datavolumebankssection" width="100%"> </table>
-	<a href="javascript:void(0)"><div class="accordian1" id="accor4" onClick="getBanksByCategory('SMS');" > <b> <liferay-ui:message key="SMS_BANK_ACCORDIAN"/> </b> </div> </a>
-		<table class="alepo-block1" id="smsbankssection" width="100%"> </table>
-	 <table>
-		<tr>
-			<td > <input type="hidden" name="subscriptionIdentifierForBanks" class="subscriptionIdentifierForBanks" /> </td>
-			<td > <input type="hidden" name="bankCategory" class="bankCategory"/> </td>
-		</tr>
-	</table>
-	<input type="submit" style="display: none;" class="save1-button"/>
-</div>
-</form>
+<form id="banksfrm" name="<portlet:namespace/>fm" action="<%=actionURL2 %>" method="POST">
+  <div id="usage-tab" class="container-fluid px-0 alepo-bootstrap-tab">
+    <ul class="nav nav-tabs">
+      <li class="nav-item">
+        <a class="nav-link active" data-toggle="tab" href="#tab1" id="accor1" onClick="getBanksByCategory('Wallet');">
+          <i class="fa-solid fa-wallet pr-2"></i> <b><liferay-ui:message key="WALLET_BANK_ACCORDIAN"/></b>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#tab2" id="accor2" onClick="getBanksByCategory('Time');">
+          <i class="fa-solid fa-phone-volume pr-2"></i> <b><liferay-ui:message key="TIME_BANK_ACCORDIAN"/></b>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#tab3" id="accor3" onClick="getBanksByCategory('Data Volume');">
+          <i class="fa-solid fa-globe pr-2"></i> <b><liferay-ui:message key="DATA_BANK_ACCORDIAN"/></b>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" data-toggle="tab" href="#tab4" id="accor4" onClick="getBanksByCategory('SMS');">
+          <i class="fa-solid fa-comment-sms pr-2"></i> <b><liferay-ui:message key="SMS_BANK_ACCORDIAN"/></b>
+        </a>
+      </li>
+    </ul>
 
+    <div class="tab-content">
+      <div class="tab-pane fade show active" id="tab1">
+        <table class="alepo-block1" id="walletbankssection" width="100%"></table>
+      </div>
+      <div class="tab-pane fade" id="tab2">
+        <table class="alepo-block1" id="timebankssection" width="100%"></table>
+      </div>
+      <div class="tab-pane fade" id="tab3">
+        <table class="alepo-block1" id="datavolumebankssection" width="100%"></table>
+      </div>
+      <div class="tab-pane fade" id="tab4">
+        <table class="alepo-block1" id="smsbankssection" width="100%"></table>
+      </div>
+    </div>
+
+    <table>
+      <tr>
+        <td><input type="hidden" name="subscriptionIdentifierForBanks" class="subscriptionIdentifierForBanks" /></td>
+        <td><input type="hidden" name="bankCategory" class="bankCategory"/></td>
+      </tr>
+    </table>
+    <input type="submit" style="display: none;" class="save1-button"/>
+  </div>
+</form>
