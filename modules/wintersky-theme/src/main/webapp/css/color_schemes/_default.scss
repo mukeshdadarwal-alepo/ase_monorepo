@@ -2133,7 +2133,7 @@ table.dataTable.no-footer {
  }
 .profile-name{
     text-align: left;
-    border-right: 1px solid var(--alepo-color200);
+    border-right: 1px solid var(--alepo-color300);
     height: 50%;
     margin-top: 15px;
     label{
@@ -2150,7 +2150,8 @@ table.dataTable.no-footer {
         margin-top: 15px;
         padding-top: 5px;
         font-weight: 500;
-        border-right: 1px solid var(--alepo-color200);
+        color: var(--alepo-color950);
+        border-right: 1px solid var(--alepo-color300);
         height: 50%;
         display: flex;
         justify-content: center;
@@ -2236,7 +2237,7 @@ table.dataTable.no-footer {
 }
 
 #alepo-tabs .ui-state-default a, #alepo-tabs .ui-state-default a:link, #alepo-tabs .ui-state-default a:visited, #alepo-tabs a.ui-button, #alepo-tabs a:link.ui-button, #alepo-tabs a:visited.ui-button, #alepo-tabs .ui-button {
-    color: var(--alepo-color1000) ;
+    color: var(--alepo-color950) ;
     border-radius: 8px 8px 0 0;
 }
 
@@ -2482,3 +2483,32 @@ label.error {
 body hr:before {
     background: linear-gradient(to right, transparent, var(--alepo-color800), transparent);
 }
+
+.alepo-bootstrap-tab .nav-tabs {
+  border-bottom: 0.5px solid var(--alepo-color200);
+}
+
+.alepo-bootstrap-tab .nav-tabs .nav-link:focus {
+    box-shadow: none;
+}
+
+.alepo-bootstrap-tab .nav-tabs .nav-link {
+    padding: 15px !important;
+}
+
+.alepo-bootstrap-tab .nav-tabs .nav-link.active {
+     border-bottom: 2px solid var(--alepo-color400);
+}
+
+.alepo-bootstrap-tab .nav-tabs + .tab-content .tab-pane {
+    padding: 1rem;
+}
+
+.moon .alepo-bootstrap-tab .nav-tabs .nav-link.active {
+    background-color: var(--alepo-dark200);
+}
+
+.moon .alepo-bootstrap-tab .nav-tabs + .tab-content .tab-pane {
+    background-color: var(--alepo-dark200);
+}
+
