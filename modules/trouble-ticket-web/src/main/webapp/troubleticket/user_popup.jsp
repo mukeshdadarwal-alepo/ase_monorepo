@@ -46,7 +46,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	hidddenColumnsIndex="0,2,3,4" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + row['userId'] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + "<i class=\"fa-solid fa-pen pr-1\"></i>" +  row['userId'] + "</a>";
 	</fnrender>
 	<fnrender columnIndex="5">
 	  return  row['firstName'] + " " + row['lastName'];

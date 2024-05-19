@@ -14,7 +14,7 @@
 	{
 		var url = "<%=troubleTicketURL%>";
 		url = url.replace("recIdVal", dataValue);
-		return '<a href="#" onClick="location.href=\''+url+'\'">'+dataValue+'</a>';
+		return '<a href="#" onClick="location.href=\''+url+'\'"><i class="fa-solid fa-pen pr-1"></i>'+dataValue+'</a>';
 	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableReleasedTroubleTicketsReport" 

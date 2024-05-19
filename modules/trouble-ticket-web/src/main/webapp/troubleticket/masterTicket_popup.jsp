@@ -97,7 +97,7 @@
 	</searchColumnValues>
 
 	<fnrender columnIndex="0"> 
-		return "<a href=\"#\" onclick=\"setMasterTicket(\'"+ row['TROUBLETICKETINDEX'] +"\');\">" + row['TROUBLETICKETINDEX'] + "</a>";
+		return "<a href=\"#\" onclick=\"setMasterTicket(\'"+ row['TROUBLETICKETINDEX'] +"\');\">" + "<i class=\"fa-solid fa-pen pr-1\"></i>" + row['TROUBLETICKETINDEX'] + "</a>";
 	</fnrender>
 	
 </alepo-datatable:datatable>
