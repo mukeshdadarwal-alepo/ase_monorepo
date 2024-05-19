@@ -49,7 +49,7 @@
 	}
 	
     function onSuccessExecute(data) {
-		showSuccessAlert('exportCustomerAccount',"Request Processed Successfully");
+		showSuccessAlert('exportCustomerAccount','<liferay-ui:message key="SUCCESSMSG" />');
 		//$('#exportCustomerAccount').before('<span class="response portlet-msg-success">Request Processed Successfully.<a href="#" onclick="return downloadFile(\''+data.additional.fileName+'\')">Download</a></span>');
     }
 	
