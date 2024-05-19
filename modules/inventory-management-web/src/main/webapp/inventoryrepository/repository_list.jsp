@@ -355,7 +355,7 @@ $(document).ready(function() {
 					'_recId=' + userIndex + 
 					'&userId=' + userId + 
 					'&refreshTime=<%=currentTime%>';
-		return '<a href="' + url + '">' + userId + '</a>'
+		return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + userId + '</a>'
 	}
 	
 	
@@ -529,7 +529,7 @@ $(document).ready(function() {
         		+"-"+row['location']+"' onClick='"+ "" + "checkAllRevInventory(reverseStatusMap);' />";
     	</fnrender>
 		<fnrender columnIndex="1">
-        	return  '<a href="javascript:;;" onclick="return createLink('+row['inventoryrepositoryindex']+')">' + row['inventoryitem'] + '</a>';
+        	return  '<a href="javascript:;;" onclick="return createLink('+row['inventoryrepositoryindex']+')"><i class="fa-solid fa-pen pr-1"></i>' + row['inventoryitem'] + '</a>';
     	</fnrender>
     	<fnrender columnIndex="2">
         	return renderURL(row['userid'],row['userIndex']) ;

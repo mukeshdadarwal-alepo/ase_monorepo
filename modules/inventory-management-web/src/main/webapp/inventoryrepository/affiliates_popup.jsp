@@ -33,6 +33,6 @@ jQuery(document).ready(function() {
 	updateMvcPath="" 
 	hidddenColumnsIndex="0" addVisible="false" >
 	<fnrender columnIndex="1"> 
-		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateIndex'] + "\',\'" + row['affiliateName'] +"\');\">" + row['affiliateName'] + "</a>";
+		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateIndex'] + "\',\'" + row['affiliateName'] +"\');\"><i class='fa-solid fa-pen pr-1'></i>" + row['affiliateName'] + "</a>";
 	</fnrender>
 </alepo-datatable:datatable>
