@@ -25,9 +25,9 @@
 	
 	function createCustomerUpdateLink(index, applyLimitFor) {
 		if(applyLimitFor === '1') {
-			return '<a href="javascript: ;;" onClick="editOperationLimitPopup('+ index +');"> Customer </a>';
+			return '<a href="javascript: ;;" onClick="editOperationLimitPopup('+ index +');"><i class="fa-solid fa-pen pr-1"></i> Customer </a>';
 		} else {
-			return '<a href="javascript: ;;" onClick="editOperationLimitPopup('+ index +');"> System User </a>';
+			return '<a href="javascript: ;;" onClick="editOperationLimitPopup('+ index +');"><i class="fa-solid fa-pen pr-1"></i> System User </a>';
 		}
 	}
 	

@@ -114,7 +114,7 @@
 		}
 	%>
 		var url = '<%=editURL%>' + '&<%=plns%>' + 'p_u_i_d=' + id;
-		return '<a href="' + url + '">' + display + '</a>';
+		return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + display + '</a>';
 	}
 	//TODO: Column "PhoneNumbers" is removed from table as fnRender calls the below function but queryId
 	//"liferayextension.systemusersphonenumbers" is removed from CRM database
