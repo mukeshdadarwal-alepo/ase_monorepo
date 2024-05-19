@@ -298,6 +298,7 @@ public class SwitchProductFacade
                 }
                 updatedChangedAttributes.putAll(serviceRequest.getInputDataParameters());
                 ServiceBankFacade.getInstance().allocatedServiceBank(serviceTransaction, serviceOption);
+                ServicesTransactionsLocalServiceUtil.updateServicesTransactions(serviceTransaction);
             }
             ctx.setValue("changedAttributes", updatedChangedAttributes);
             long bonusPoints = RewardPointUtils.getRewardPoint(ctx);
