@@ -55,7 +55,7 @@ var searchConditions='';
 								{"sName" : "variableName"  , "aTargets": [0],"bVisible": false},
 								{"sName" : "variableName"  , "aTargets": [1],
 									"fnRender": function ( oObj ) {
-										var link ='<a href=\'#\' onclick=\'return editVariable("'+oObj.aData[0]+'")\' >'+oObj.aData[0]+'</a>';
+										var link ='<a href=\'#\' onclick=\'return editVariable("'+oObj.aData[0]+'")\' ><i class="fa-solid fa-pen pr-1"></i>'+oObj.aData[0]+'</a>';
 										return link;
 									}},
 								{"sName" : "executeScript"  , "aTargets": [2],"bVisible": false},

@@ -132,7 +132,7 @@ if (!Array.prototype.reduce)
 	hidddenColumnsIndex="1">
 	
 	<fnrender columnIndex="2">
-		var link ='<a href=\'#\' onclick=\'return editVariable("'+row['EVENTTYPEID']+'")\' >'+row['TYPENAME']+'</a>';
+		var link ='<a href=\'#\' onclick=\'return editVariable("'+row['EVENTTYPEID']+'")\' ><i class="fa-solid fa-pen pr-1"></i>'+row['TYPENAME']+'</a>';
 		return link;
 	</fnrender>
 	<fnrender columnIndex="3">

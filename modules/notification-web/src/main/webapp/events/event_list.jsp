@@ -265,7 +265,7 @@ var titleLength = '';
 	</searchColumnValues>
 	
 	<fnrender columnIndex="0"> 
-			return '<a href=\'#\' onclick=\'return editEvent("'+row['eventname']+'")\' >'+row['eventname']+'</a>';
+			return '<a href=\'#\' onclick=\'return editEvent("'+row['eventname']+'")\' ><i class="fa-solid fa-pen pr-1"></i>'+row['eventname']+'</a>';
  	</fnrender>
  	
  	<fnrender columnIndex="3">
