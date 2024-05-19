@@ -27,7 +27,7 @@ String currentTime = String.valueOf(System.currentTimeMillis());
 					'_recId=' + userIndex +
 					'&userId=' + userId +
 					'&refreshTime=<%=currentTime%>';
-		return '<a href="' + url + '">' + userId + '</a>'
+		return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + userId + '</a>'
 	}
 	
 	function renderType(type) {
