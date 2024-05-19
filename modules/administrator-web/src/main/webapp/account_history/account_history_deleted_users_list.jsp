@@ -126,8 +126,6 @@ $(document).ready(function()
 	<searchColumnValues columnName="table.DeletedOperationsHistory.OperationsEventIndex">
         <%=SearchCriteriasHelper.getCriteriaByMap(operationEventMap, true)%>
 	</searchColumnValues>
-	<searchColumnCriterias columnName="table.UsersHistory.UserId" readOnly="true">
-    </searchColumnCriterias>
 	<fnrender columnIndex="2">
 		return returnRenderURL(row['EventLogIndex'],row['UpdateSummary']) ;
 	</fnrender>
