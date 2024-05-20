@@ -35,13 +35,14 @@
 	creditLineUsageURL.setParameter("callMethod", "getCreditLineData");
 	
 	PortletURL dataAdjustmentURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-    	dataAdjustmentURL.setParameter("mvcPath", "/bankcrdb/bankcrdb_view.jsp");
+		dataAdjustmentURL.setParameter("mvcPath", "/bankcrdb/dataadjustform.jsp");
     	dataAdjustmentURL.setParameter("CMD", "dataadjustform");
     	dataAdjustmentURL.setParameter("subscriberId", subscriberId);
     	dataAdjustmentURL.setParameter("accumulatorType", "accumulatorTypeValue");
     	dataAdjustmentURL.setParameter("passId", "passIdValue");
     	dataAdjustmentURL.setParameter("passName", "passNameValue");
     	dataAdjustmentURL.setParameter("remainder", "remainderValue");
+    	dataAdjustmentURL.setWindowState(LiferayWindowState.POP_UP);
     
    	String dataByteConversion = SystemConfigurationsLocalServiceUtil.get("dataByteConversion", "1024");
 %>	
@@ -62,7 +63,7 @@
 		url=url.replace('passIdValue',dataPassId);
 		url=url.replace('passNameValue',passName);
 		url=url.replace('remainderValue',remainder);
-		modalPopup('<liferay-ui:message key="POST_BANK_CR_DB" />', url);
+		modalPopup('<liferay-ui:message key="POST_BANK_CR_DB" />', url,350,450);
 		return url;
 	}
 	var monthChart;

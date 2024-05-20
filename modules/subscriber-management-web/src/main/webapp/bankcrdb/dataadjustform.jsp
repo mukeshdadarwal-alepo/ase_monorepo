@@ -73,51 +73,56 @@ td b {
 }
 </style>
 
-<fieldset>
-	<legend>
-		<liferay-ui:message key="DATA_ADJUSTMENT"/> 
-	</legend>
-	
-     <div class="card">
+<div class="container-fluid">
     <form id="alepo-dataadjust-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
-        <div class="alepo-card-body">
             <div class="row px-4 taglib-search-iterator">
-                <alepo-core:div class="col-md-6 pb-2">
-                    <alepo-core:div class="row">
-                        <label><liferay-ui:message key="USER_ID" /></label>
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <b><%=subscriberId%></b>
-                        <input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=subscriberId %>" />
-                    </alepo-core:div>
+            	<alepo-core:div class="col-md-6 pb-2">
+	                <alepo-core:div class="row">
+	                    <alepo-core:div class="col-4 px-0">
+	                        <label><liferay-ui:message key="USER_ID" /></label>
+	                    </alepo-core:div>
+	                    <alepo-core:div class="col-8">
+	                        <b><%=subscriberId%></b>
+	                        <input type="hidden" name="<portlet:namespace/>subscriberId" value="<%=subscriberId %>" />
+	                    </alepo-core:div>
+	                </alepo-core:div>
                 </alepo-core:div>
                 <% if(accumulatorType.equalsIgnoreCase("datapass")){%>
                 <alepo-core:div class="col-md-6 pb-2">
-                    <alepo-core:div class="row">
-                        <label><liferay-ui:message key="PASS_NAME" /></label>
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <input type="hidden" name="passId" value="<%=passId %>" />
-                        <b><%=passName %></b>	    
+                	<alepo-core:div class="row">
+	                    <alepo-core:div class="col-4 px-0">
+	                        <label><liferay-ui:message key="PASS_NAME" /></label>
+	                    </alepo-core:div>
+	                    <alepo-core:div class="col-8">
+	                        <input type="hidden" name="passId" value="<%=passId %>" />
+	                        <b><%=passName %></b>	    
+	                    </alepo-core:div>
                     </alepo-core:div>
                 </alepo-core:div>
                 <%	}else{%>
                 <alepo-core:div class="col-md-6 pb-2">
-                    <alepo-core:div class="row">
-                        <label><liferay-ui:message key="ASSET_NAME" /></label>
-                    </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <input type="hidden" name="accumulatorType" value="<%=accumulatorType%>" />
-                        <b for="bankName"><%=assetName %></b>	    
+                	<alepo-core:div class="row">
+	                    <alepo-core:div class="col-4 px-0">
+	                        <label><liferay-ui:message key="ASSET_NAME" /></label>
+	                    </alepo-core:div>
+	                    <alepo-core:div class="col-8">
+	                        <input type="hidden" name="accumulatorType" value="<%=accumulatorType%>" />
+	                        <b for="bankName"><%=assetName %></b>	    
+	                    </alepo-core:div>
                     </alepo-core:div>
                 </alepo-core:div>
                 <% }%>
                 <alepo-core:div class="col-md-6 pb-2">
                     <alepo-core:div class="row"><label><liferay-ui:message key="TRANSACTION_TYPE"/></label></alepo-core:div>
-                    <alepo-core:div class="row">
-                        <b><liferay-ui:message key="CREDIT"/>&nbsp;&nbsp;<alepo-core:radio checked="checked" value="Credit" name="transactionType" ></alepo-core:radio>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-                        <liferay-ui:message key="DEBIT"/>&nbsp;&nbsp;<alepo-core:radio value="Debit" name="transactionType" ></alepo-core:radio>
-                        </b>
+                    <alepo-core:div class="row pb-2">
+                    	<alepo-core:div class="col-4">
+                       		<div class="row"><alepo-core:radio checked="checked" value="Credit" name="transactionType" ></alepo-core:radio>
+								<div class="px-2"><liferay-ui:message key="CREDIT"/></div></div>
+                       	</alepo-core:div>
+                       	<alepo-core:div class="col-9">
+                       		<div class="row"><alepo-core:radio value="Debit" name="transactionType" ></alepo-core:radio>
+								<div class="px-2"><liferay-ui:message key="DEBIT"/></div></div>
+                       	</alepo-core:div>
                     </alepo-core:div>
                 </alepo-core:div>
                 <alepo-core:div class="col-md-6 pb-2">
@@ -138,14 +143,10 @@ td b {
                     </alepo-core:div>
                 </alepo-core:div>
             </div>
-	    <br/>
-	    <hr/>
-	    <br/>
-        </div>
+
 	    <div class="actions alepo-card-footer p-3 mx-2">
 		    <input id="update-button" class="update-button" type="submit" onclick="return onChangeBigUnitToSmallUnit()" value="<liferay-ui:message key="UPDATE" />" />
 		    <input id="cancel-button" class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);" />
 	    </div>
     </form>
     </div>
-</fieldset>
