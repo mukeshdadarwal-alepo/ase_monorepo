@@ -13,15 +13,11 @@
 	logger.info("inventoryRepositoryTableIdentifier : "+inventoryRepositoryTableIdentifier);
 	Map<String, String[]> result = new HashMap<String, String[]>();
 	int resultCount = 0;
-	String[] deleteItem =null;
-	if(request.getParameter("isQuantityBasedTransfer") != null)
+	String[] deleteItem = new String[] {};
+	if(request.getParameter("deleteItem") != null)
 	{
-		 deleteItem = request.getParameter("deleteItem").split(",");
+	    deleteItem = request.getParameter("deleteItem").split(",");  
 	}
-	else
-	{
-		 deleteItem = request.getParameterValues("deleteItem");
-	}	
 	logger.info("deleteItem : "+Arrays.toString(deleteItem) );
 	
 	actionURL.setParameter("CMD","inventoryTransfer"); 
