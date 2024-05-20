@@ -112,7 +112,7 @@
 	 		var fromAffiliate360="<%=fromAffiliate360%>";		 	
 			url = url+"&fromAffiliate360="+fromAffiliate360;
 		<%}%>
-	return '<a href="'+url+'">'+dataValue+'</a>';
+	return '<a href="'+url+'"><i class="fa-solid fa-pen pr-1"></i>'+dataValue+'</a>';
 	
 	}
 
