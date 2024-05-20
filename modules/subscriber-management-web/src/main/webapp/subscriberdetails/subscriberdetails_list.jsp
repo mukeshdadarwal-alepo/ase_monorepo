@@ -287,7 +287,7 @@ $(document).ready(function() {
 		if(withoutAnchor != null){
 			return url;
 		}			
-		return '<a href="' + url + '">' + userId + '</a>'
+		return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + userId + '</a>'
 	}
 
 	

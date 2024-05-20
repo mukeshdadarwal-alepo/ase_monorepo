@@ -105,7 +105,7 @@ table.display thead th {
 											subscriebr.getSubscriberIndex() + "&currentTime=" + System.currentTimeMillis();
 						%>
 						<tr class="">
-							<td><a href="<%=url.toString() %> "><%=subscriebr.getSubscriberId()%></a></td>
+							<td><a href="<%=url.toString() %> "><i class="fa-solid fa-pen pr-1"></i><%=subscriebr.getSubscriberId()%></a></td>
 							<td><%=subscriebrDetail.getFirstName() + " " + subscriebrDetail.getLastName()%></td>
 							<td><%=usersMap.get(userStr) %></td>
 						</tr>
