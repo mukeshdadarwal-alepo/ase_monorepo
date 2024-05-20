@@ -792,12 +792,12 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
             // inventory is not yet allocated
             if (StringUtils.isEmpty(inputData))
             {
-                String[] boundledInventory = defaultValue.replace("<", "").replace(">", "").split(":");
-                if (boundledInventory.length > 2 && inputDataParam.containsKey(boundledInventory[1]))
+                String[] bundledInventory = defaultValue.replace("<", "").replace(">", "").split(":");
+                if (bundledInventory.length > 2 && inputDataParam.containsKey(bundledInventory[1]))
                 {
                     InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil
-                            .getInventoryRepository(inputDataParam.get(boundledInventory[1]));
-                    inputData = (String) UIHelper.getValue(inventoryRepository, boundledInventory[2]);
+                            .getInventoryRepository(inputDataParam.get(bundledInventory[1]));
+                    inputData = (String) UIHelper.getValue(inventoryRepository, bundledInventory[2]);
                 }
             }
         }
