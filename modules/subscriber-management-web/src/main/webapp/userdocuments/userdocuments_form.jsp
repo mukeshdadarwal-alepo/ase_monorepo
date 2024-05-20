@@ -70,7 +70,7 @@
 		$.validator.addMethod("documentFile", function(value, element) {
 			var param1 = '<%=extensionsToValidate%>'.replace(/,/g, '|');
 			return this.optional(element) || value.match(new RegExp("(.(" + param1 + "))$", "i"));				
-	 }, "Incorect file type");
+	 }, "Incorrect file type");
 	jQuery.validator.addClassRules("documentFile", {
 		documentFile: true
 	});
