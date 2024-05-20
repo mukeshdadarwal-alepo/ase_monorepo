@@ -328,6 +328,10 @@
 		} else if (updateChild == "0") {
 			$('[name=<portlet:namespace/>status]').val(''); 
 		}
+
+		// removing disabled attribute from following fields to pass them as parameters in action request
+		$('[name=<portlet:namespace/>assignedAffiliateName]').prop("disabled", false);
+		$('[name=<portlet:namespace/>userGroupIndex]').prop("disabled", false);
 	}
 	function onSuccessExecute(data) {
 		redirectToPage();
