@@ -36,7 +36,7 @@ function returnRenderURL(paymentMethod, promotionIndex)
 {
 	var url='<%=renderURL%>';
 
-	return '<a href="' + url.replace("RECORD_ID",promotionIndex) + '">' + jsPaymentMethodMap.get(paymentMethod) + '</a>'
+	return '<a href="' + url.replace("RECORD_ID",promotionIndex) + '"><i class="fa-solid fa-pen pr-1"></i>' + jsPaymentMethodMap.get(paymentMethod) + '</a>'
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="PaymentPromotionPolicy"	

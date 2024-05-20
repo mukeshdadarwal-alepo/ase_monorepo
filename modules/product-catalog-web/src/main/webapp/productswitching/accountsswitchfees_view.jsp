@@ -24,7 +24,7 @@ function getCurrentPlanUrl(currentPlanName,recId)
 {
 	var url = '<%=currentPlanUrl%>'; 
 	url = url + "&recId=" + recId;
-	return '<a href="' + url + '">' + currentPlanName + '</a>';
+	return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + currentPlanName + '</a>';
 }
 
 

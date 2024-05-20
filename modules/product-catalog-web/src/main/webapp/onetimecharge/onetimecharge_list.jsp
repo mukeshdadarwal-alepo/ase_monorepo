@@ -46,6 +46,6 @@
 	aaSorting="[[ 2, 'asc' ]]">  
 	<fnrender columnIndex="2"> 
 		     var url = returnRenderURL(row['CHARGEPOLICYINDEX']);
-			return '<a href="'+ url +'">' + row['CHARGEPOLICYNAME'] +'<a>';
+			return '<a href="'+ url +'"><i class="fa-solid fa-pen pr-1"></i>' + row['CHARGEPOLICYNAME'] +'<a>';
  	</fnrender>
 </alepo-datatable:datatable> 

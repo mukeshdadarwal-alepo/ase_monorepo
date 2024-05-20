@@ -81,7 +81,7 @@
 	</searchColumnValues>
 	
 	<fnrender columnIndex="2"> 
-        return '<a href="javascript:;;"  onclick=getUrl("'+row['serviceIndex']+'","update") >'+row['serviceName']+'</a>';
+        return '<a href="javascript:;;"  onclick=getUrl("'+row['serviceIndex']+'","update") ><i class="fa-solid fa-pen pr-1"></i>'+row['serviceName']+'</a>';
     </fnrender>	
 	
 	<fnrender columnIndex="5"> 
