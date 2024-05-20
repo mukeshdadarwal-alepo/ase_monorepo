@@ -87,7 +87,7 @@
 	usePostMethod="true">
 	
 	<fnrender columnIndex="2">
- 		return '<a href="javascript: ;;" onclick="createURL(' + row['chargeableEventIndex'] + ');">' + row['EventName'] + '</a>';
+ 		return '<a href="javascript: ;;" onclick="createURL(' + row['chargeableEventIndex'] + ');"><i class="fa-solid fa-pen pr-1"></i>' + row['EventName'] + '</a>';
  	</fnrender>
 	<fnrender columnIndex="4">
  		return getDefaultValue(applicationInterface.get(row['ApplicationInterface@i2']));
