@@ -350,7 +350,7 @@ function openAddButton(){
 function editURL(row){
 	var popupURL = '<%=addtrace%>';
 		popupURL = popupURL+'&recId='+row['recId'];
-	return '<a href="#" onclick="return modalPopup( \'Update Trace Logs\',\''+popupURL+'\' , 550 , 300)">'+row['attributeName']+' </a>';
+	return '<a href="#" onclick="return modalPopup( \'Update Trace Logs\',\''+popupURL+'\' , 550 , 300)"><i class="fa-solid fa-pen pr-1"></i>'+row['attributeName']+' </a>';
 }
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableTraceConfigurationsList"
