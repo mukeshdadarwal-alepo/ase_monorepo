@@ -69,6 +69,6 @@
 	queryId="exportTemplate.list"
 	showUpdateLink = "true">			
 	<fnrender columnIndex="2">
-		return '<a href="javascript: ;;" onclick="createURL(' + row['templateIndex'] + ');">' + row['templateName'] + '</a>';	
+		return '<a href="javascript: ;;" onclick="createURL(' + row['templateIndex'] + ');"><i class="fa-solid fa-pen pr-1"></i>' + row['templateName'] + '</a>';	
 	</fnrender>
 </alepo-datatable:datatable>
