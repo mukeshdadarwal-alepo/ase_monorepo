@@ -71,7 +71,7 @@
             <br/>
             <br/>  
             <%if(currentState != SubscriberState.FINALIZED){%>    
-                <input class="update-button" style="float: right;" type="Button" onClick="validateAndPopup('contactdetails-fm','Update Contact Details', '<%=openPup.toString() %>');"  value="<alepo-core:message key='UPDATE'/>">    
+                <input class="update-button" style="float: right;" type="Button" onClick="validateAndPopup('contactdetails-fm','Update Contact Details', '<%=openPup.toString() %>',450,270);"  value="<alepo-core:message key='UPDATE'/>">
              <%}%>      
             <input type="hidden" name="<portlet:namespace/>operationComment" id="operationComment2" />
         </div>

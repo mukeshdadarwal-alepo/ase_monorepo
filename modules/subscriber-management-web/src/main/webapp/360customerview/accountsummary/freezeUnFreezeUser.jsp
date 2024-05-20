@@ -186,7 +186,7 @@ jQuery(document).ready(function() {
 							
 							<alepo-core:div class="col-md-12 pb-2 px-0" dependson="freezeFeePerBillingCycle">
 								<alepo-core:div class="row px-3">
-										<label class="pl-1"><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
+										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
 									<alepo-core:div class="ml-6 pl-2">
 										<label id="freezeFeePerBillingCycle" for="freezeFeePerBillingCycle" >${currencySymbol} ${freezeFeePerBillingCycle}</label>
 									</alepo-core:div>
