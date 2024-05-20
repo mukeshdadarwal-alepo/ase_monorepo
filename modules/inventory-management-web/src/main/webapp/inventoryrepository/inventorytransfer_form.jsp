@@ -11,8 +11,6 @@
 	Log logger=LogFactoryUtil.getLog("inventorytransfer_form.jsp");
 	String inventoryRepositoryTableIdentifier = request.getParameter("inventoryTableIdentifier");
 	logger.info("inventoryRepositoryTableIdentifier : "+inventoryRepositoryTableIdentifier);
-	Map<String, String[]> result = new HashMap<String, String[]>();
-	int resultCount = 0;
 	String[] deleteItem = new String[] {};
 	if(request.getParameter("deleteItem") != null)
 	{
