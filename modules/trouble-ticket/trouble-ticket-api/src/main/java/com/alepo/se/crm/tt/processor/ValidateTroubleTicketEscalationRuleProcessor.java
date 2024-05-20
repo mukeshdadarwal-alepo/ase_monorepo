@@ -115,7 +115,7 @@ public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcess
                     {
                         if (escalationJob.getTroubleTicketIndex() > 0)
                         {
-                            TroubleTickets ticket = TroubleTicketsLocalServiceUtil.getTroubleTickets(EF.getTroubleTicketIndex());
+                            TroubleTickets ticket = TroubleTicketsLocalServiceUtil.getTroubleTickets(escalationJob.getTroubleTicketIndex());
                             if (ticket != null && (2 != ticket.getStatus() || 99 != ticket.getStatus()))
                             {
                                 response.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_FAIL_TO_DELETE_ESCALATION_RULE);
