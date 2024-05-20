@@ -49,6 +49,6 @@ function getEditUrl(pKey)
 	deleteCMD="deleteUserGroups"
 	deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="2">
-	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['userGroupId']+'") >'+row['name']+'</a>';
+	return '<a href="javascript: ;;" onclick=getEditUrl("'+row['userGroupId']+'") ><i class="fa-solid fa-pen pr-1"></i>'+row['name']+'</a>';
 	</fnrender>
 </alepo-datatable:datatable>	
