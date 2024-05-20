@@ -49,10 +49,6 @@
 			url: '<%=getTicketHierarchy.toString()%>',
 			dataType: 'json',
 			data: {'troubleTicketIndex':'<%=ticketIndex%>'},
-			beforeSend: function()
-			{
-				//console.log('beforeSend:');
-			},
 			success: function(data)
 			{
       			var zNodes = jQuery.parseJSON(data.additional.additional);
@@ -77,7 +73,6 @@
 		});	
 	}
 	function showTickets(event, treeId, treeNode) {
-		console.log(treeNode.tId + ", " + treeNode.name);
 	    var url = '<%=viewTicketURL%>' + 
 				'&recId=' + treeNode.name +  
 				'&refreshTime=<%=millis%>';
