@@ -109,11 +109,11 @@ public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcess
                 {
                     DynamicQuery query = EscalationJobLocalServiceUtil.dynamicQuery()
                             .add(PropertyFactoryUtil.forName("troubleTicketEscalationRuleIndex").eq(primaryKey));
-                    List<EscalationJob> escalationJobList = (List) EscalationJobLocalServiceUtil.dynamicQuery(query);
+                    List<EscalationJob> escalationJobList = EscalationJobLocalServiceUtil.dynamicQuery(query);
                     logger.info("escalationJobList size : " + escalationJobList.size());
-                    for (EscalationJob EF : escalationJobList)
+                    for (EscalationJob escalationJob : escalationJobList)
                     {
-                        if (EF.getTroubleTicketIndex() > 0)
+                        if (escalationJob.getTroubleTicketIndex() > 0)
                         {
                             TroubleTickets ticket = TroubleTicketsLocalServiceUtil.getTroubleTickets(EF.getTroubleTicketIndex());
                             if (ticket != null && (2 != ticket.getStatus() || 99 != ticket.getStatus()))
