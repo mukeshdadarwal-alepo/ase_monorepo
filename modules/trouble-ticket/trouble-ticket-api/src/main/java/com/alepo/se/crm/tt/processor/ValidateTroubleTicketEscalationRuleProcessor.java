@@ -102,13 +102,13 @@ public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcess
         logger.info(" primaryKey : " + ctx.getStringValue("primaryKey"));
         if (ctx.containsKey("primaryKey") && !StringUtils.isBlank(ctx.getStringValue("primaryKey")))
         {
-            Long pK = Long.parseLong(ctx.getStringValue("primaryKey"));
+            Long primaryKey = Long.parseLong(ctx.getStringValue("primaryKey"));
             try
             {
-                if (pK > 0)
+                if (primaryKey > 0)
                 {
                     DynamicQuery query = EscalationJobLocalServiceUtil.dynamicQuery()
-                            .add(PropertyFactoryUtil.forName("troubleTicketEscalationRuleIndex").eq(pK));
+                            .add(PropertyFactoryUtil.forName("troubleTicketEscalationRuleIndex").eq(primaryKey));
                     List<EscalationJob> EscalationJobList = (List) EscalationJobLocalServiceUtil.dynamicQuery(query);
                     logger.info("EscalationJobList size : " + EscalationJobList.size());
                     for (EscalationJob EF : EscalationJobList)
