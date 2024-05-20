@@ -195,7 +195,7 @@
 	{
 		<%if(isShowable("bankadjust") ) { %>
 		adjustmentForAffiliateURL +='<a href="javascript: void(0);" class="bank_adjust_for_affiliate" '
-		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '", "450", "490");\'>Allowance</a>';
+		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '", "450", "490");\'>+<i class="fa-solid fa-pen pr-1">+Allowance</a>';
 		<% } %>
 	}
 	else
