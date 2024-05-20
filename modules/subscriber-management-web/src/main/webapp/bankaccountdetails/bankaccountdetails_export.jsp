@@ -6,9 +6,7 @@
             downloadURL.setParameter("CMD", "exportOperation");
             downloadURL.setParameter("ENTITY", SubscriberAccount.class.getName());
             downloadURL.setParameter("queryId", "SubscriberAccountExport");
-			
-//             String downloadRequest = themeDisplay.getURLPortal() + "/servlet/DownloadServlet?";
-			
+				
 		    String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
 		    String[] accountTypeList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "AccountType").split(",");
 		    String[] bankNameList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "BankName").split(",");
@@ -46,26 +44,43 @@
 	var search;
 	
 	function downloadFile(fileName){
-		window.location='<%=downloadURL%>'+fileName;
+        window.location = '<%=downloadURL.toString()%>' + fileName;
 		return false;
 	}
 	
-	function onSuccessExecute(data){
-		console.log('onSuccessExecute',data);
-		$('.portlet-msg-success').remove();
-		$('#exportCustomerAccount').before('<span class="response portlet-msg-success">Request Processed Successfully.<a href="#" onclick="return downloadFile(\''+data.additional.fileName+'\')">Download</a></span>');
-	}
+    function onSuccessExecute(data) {
+		showSuccessAlert('exportCustomerAccount','<liferay-ui:message key="SUCCESSMSG" />');
+		//$('#exportCustomerAccount').before('<span class="response portlet-msg-success">Request Processed Successfully.<a href="#" onclick="return downloadFile(\''+data.additional.fileName+'\')">Download</a></span>');
+    }
 	
-	jQuery(document).ready(function() {
-		makeAjaxSubmit("exportCustomerAccount", true, true);
-		$("select[multiple]").each(function(){
+	jQuery(document).ready(function($) {
+        $("#exportCustomerAccount").submit(function(e){
+            e.preventDefault(); 
+
+            var formData = new FormData(this);
+
+            $.ajax({
+                url: this.action,
+                method: "POST",
+                data: formData,
+                processData: false,
+                contentType: false,
+                success : function(data) {
+                	onSuccessExecute(data);
+                },
+                error: function(error){
+                    console.error("An error occurred during the submission: ", error);
+                }
+            });
+        });
+        
+        $("select[multiple]").each(function(){
 			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" multiselect");
-			$("[name="+$(this).attr("name")+"_hidden]").attr("class",$(this).attr("class")+" w-100");
 		});
 		// Options displayed in comma-separated list	
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 		
-	});
+    });
 
 	function callSearch() {
 		search = getSearchCriteria('exportCustomerAccount');
@@ -80,7 +95,7 @@
  
 
 <div class="card">
-	<form id="exportCustomerAccount" action="<%=downloadURL%>" method="POST" >
+	<form id="exportCustomerAccount" class="crudform" action="<%=downloadURL%>" method="POST" >
 		<alepo-core:div class="alepo-card-body">
 			<alepo-core:div  class="row px-4 taglib-search-iterator">
 				<alepo-core:div class="col-md-6 pb-2">
