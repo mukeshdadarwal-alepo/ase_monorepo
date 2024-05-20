@@ -285,6 +285,7 @@ public final class ServiceFacade
                     ctx.setValue("changedAttributes", changedAttributes);
                 }
             }
+            ServicesTransactionsLocalServiceUtil.updateServicesTransactions(serviceTransaction);
             purchasedTxns.add(serviceTransaction);
         }
         if (ctx.getOperationCode().equalsIgnoreCase(PURCHASE_SERVICE)
@@ -479,16 +480,7 @@ public final class ServiceFacade
         {
             logger.debug("Processing option fee with fee type index: " + optionFee.getFeeTypeIndex());
             JSONObject fee = JSONFactoryUtil.createJSONObject();
-            FeesType feeType = null;
-            try
-            {
-                feeType = FeesTypeLocalServiceUtil.getFeesType(optionFee.getFeeTypeIndex());
-            }
-            catch (PortalException e)
-            {
-                logger.error("Error retrieving fee type: " + e.getMessage());
-                logger.debug("Skipping fee type index: " + optionFee.getFeeTypeIndex());
-            }
+            FeesType feeType = fetchFeesType(optionFee.getFeeTypeIndex());
             // If fee type is null, continue to the next iteration
             if (feeType == null)
             {
@@ -551,17 +543,7 @@ public final class ServiceFacade
         for (ServiceOptionsFees optionFee : setUpServiceOptionsFeesList)
         {
             logger.debug("Processing option fee with fee type index: " + optionFee.getFeeTypeIndex());
-            // Initialize variables
-            FeesType feeType = null;
-            try
-            {
-                feeType = FeesTypeLocalServiceUtil.getFeesType(optionFee.getFeeTypeIndex());
-            }
-            catch (PortalException e)
-            {
-                logger.error("Error retrieving fee type: " + e.getMessage());
-                logger.debug("Skipping fee type index: " + optionFee.getFeeTypeIndex());
-            }
+            FeesType feeType = fetchFeesType(optionFee.getFeeTypeIndex());
             // If fee type is null, continue to the next iteration
             if (feeType == null)
             {
@@ -588,12 +570,35 @@ public final class ServiceFacade
         // If no setup fee waiver fees are applicable, return an empty string
         if (setUpWaiverFeeArray.length() == 0)
         {
-            logger.info("No waiver fees added to the array.");
+            logger.info("No setup waiver fees found.");
             return "";
         }
         logger.debug("Set up Waiver fees processed successfully.");
         // Return set up waiver fees as a JSON string
         return setUpWaiverFeeArray.toString();
+    }
+
+
+    /**
+     * Retrieves a FeesType object using the provided index from the local service
+     * utility. If there is no FeesType found or an error occurs, it logs the error and
+     * returns null.
+     *
+     * @param feeTypeIndex The index of the FeesType to retrieve.
+     * @return A FeesType object if found, otherwise null.
+     */
+    private FeesType fetchFeesType(long feeTypeIndex)
+    {
+        FeesType feesType = null;
+        try
+        {
+            feesType = FeesTypeLocalServiceUtil.getFeesType(feeTypeIndex);
+        }
+        catch (PortalException e)
+        {
+            logger.error("Error retrieving fees type for the fee type index - " + feeTypeIndex + " : " + e.getMessage());
+        }
+        return feesType;
     }
 
 
