@@ -61,6 +61,6 @@
 		</fnrender>
 		<fnrender columnIndex="2"> 
 		     var url = returnRenderURL(row['airtimeReversalPolicyIndex']);
-			 return '<a href="'+ url +'"><i class="fa-solid fa-pen pr-1"></i>' + row['policyName'] +'<a>';
+			 return '<a href="'+ url +'"><i class="fa-solid fa-pen pr-1"></i>' + row['policyName'] +'</a>';
  		</fnrender> 
 </alepo-datatable:datatable> 
