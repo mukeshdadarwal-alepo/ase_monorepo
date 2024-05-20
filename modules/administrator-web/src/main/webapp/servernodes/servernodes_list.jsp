@@ -47,6 +47,6 @@
 		<%= SearchCriteriasHelper.getCriteriaByMap(serverNameMap, true) %>
 	</searchColumnValues>
 	<fnrender columnIndex="2">
-		return  '<a href="javascript:;;" onclick="return createURL('+row['ip']+')">' + row['serverName'] + '</a>';
+		return  '<a href="javascript:;;" onclick="return createURL('+row['ip']+')"><i class="fa-solid fa-pen pr-1"></i>' + row['serverName'] + '</a>';
 	</fnrender>
 </alepo-datatable:datatable>

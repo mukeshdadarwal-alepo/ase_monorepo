@@ -78,12 +78,12 @@ function returnRenderURL(dataId,textValue)
 	renderURL.replace("recId_value", dataId);
 	var popup_url=renderURL.replace("recId_value", dataId);
 	var return_url = 'onclick="modalPopup(\'View Text\',\'' + popup_url + '\' ,500, 380)"';
-	//return "<div style='max-width:100px; word-wrap: break-word;'><a href='javascript:;;' "+return_url +">"+ textValue + "</a></div>";
+	//return "<div style='max-width:100px; word-wrap: break-word;'><a href='javascript:;;' "+return_url +"><i class='fa-solid fa-pen pr-1'></i>"+ textValue + "</a></div>";
 
 	if(textValue.length>100)
 	{
 		var firstPart = textValue.substring(0, 10);
-		return '<div style="max-width:300px; word-wrap: break-word;" title="' + textValue + '"><a href="javascript:;;"' + return_url + '>' + firstPart + '</a></div>';
+		return '<div style="max-width:300px; word-wrap: break-word;" title="' + textValue + '"><a href="javascript:;;"' + return_url + '><i class="fa-solid fa-pen pr-1"></i>' + firstPart + '</a></div>';
 	}
 	else
 	{
