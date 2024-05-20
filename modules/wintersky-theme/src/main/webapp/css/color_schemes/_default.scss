@@ -1426,6 +1426,14 @@ input.dateTime  {
     font-weight: 500 !important;
 }
 
+.aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link:hover {
+    color: var(--alepo-color500) !important
+}
+
+.aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link.active:hover {
+    color: var(--alepo-color0) !important;
+}
+
 .aleposewrapper #alepo-liferay-tabs .lfr-nav.mb-3.mb-lg-4.nav.nav-underline {
     background-color: var(--alepo-color50)  !important;
 }
@@ -2164,10 +2172,14 @@ table.dataTable.no-footer {
     }
 }
 
-.profile-text{
+.profile-text-sms{
     padding-left: 10px !important;
+    color: var(--alepo-color900);
 }
 
+.profile-text-sms{
+    color: var(--alepo-color900);
+}
 
 .white-icon-color{
     color: var(--alepo-color0) !important;
@@ -2213,6 +2225,10 @@ table.dataTable.no-footer {
 
 .ui-widget.ui-widget-content {
     border: none;
+}
+
+#alepo-tabs.ui-widget.ui-widget-content {
+    border: none !important;
 }
 
 .usagebalanceCard #usage-tabs .ui-state-default,.usagebalanceCard #usage-tabs .ui-widget-content .ui-state-default,.usagebalanceCard #usage-tabs.ui-widget-header .ui-state-default,.usagebalanceCard #usage-tabs .ui-button, html .ui-button.ui-state-disabled:hover,.usagebalanceCard #usage-tabs html .ui-button.ui-state-disabled:active {
@@ -2511,4 +2527,3 @@ body hr:before {
 .moon .alepo-bootstrap-tab .nav-tabs + .tab-content .tab-pane {
     background-color: var(--alepo-dark200);
 }
-
