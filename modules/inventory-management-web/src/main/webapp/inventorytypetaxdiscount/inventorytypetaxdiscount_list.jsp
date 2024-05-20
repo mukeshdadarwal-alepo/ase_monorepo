@@ -128,7 +128,7 @@ function returnRenderURL(dataValue,policyName)
         %>
         var url='<%=url%>';
         url = url.replace('dataValue', dataValue);
-		return '<a name="inventorytypetaxdiscount" href="javascript:displayPage(\'' + url + '\',\'inventorytypetaxdiscount-content-panel\');">' + policyName + '</a>';
+		return '<a name="inventorytypetaxdiscount" href="javascript:displayPage(\'' + url + '\',\'inventorytypetaxdiscount-content-panel\');"><i class="fa-solid fa-pen pr-1"></i>' + policyName + '</a>';
 	}
 	
 </script>
