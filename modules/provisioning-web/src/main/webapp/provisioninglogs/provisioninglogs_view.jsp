@@ -261,7 +261,7 @@
         if(row['errorCode'] == 0){
             return '<div style="width:320px;word-wrap:break-word">'+row['command']+'</div>';
         }
-        return '<a href="#" onclick="return editURL(\''+row['provisioningLogIndex']+'\',\''+ row['dateOfProvisioning'] +'\',\''+ row['userIndex'] +'\')"><div style="width:320px;word-wrap:break-word">'+row['command'] + '</div></a>';
+        return '<a href="#" onclick="return editURL(\''+row['provisioningLogIndex']+'\',\''+ row['dateOfProvisioning'] +'\',\''+ row['userIndex'] +'\')"><i class="fa-solid fa-pen pr-1"></i><div style="width:320px;word-wrap:break-word">'+row['command'] + '</div></a>';
     </fnrender>
     <fnrender columnIndex="9">
         return toDateTimeFormat(row['lastProvisionedDate']);
