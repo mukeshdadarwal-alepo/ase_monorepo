@@ -74,7 +74,7 @@
     confirmStatusURL.setParameter("mvcPath", "/troubleticket/confirm_child_statusUpdate_popup.jsp");
     confirmStatusURL.setParameter("CMD", "confirmationpopup");
     confirmStatusURL.setParameter("popupMode", "true");
-    confirmStatusURL.setParameter("mbrTickets", "recId.toString()");
+    confirmStatusURL.setParameter("mbrTickets", recId.toString());
     confirmStatusURL.setParameter("updateChild", "[name=_troubleticket_WAR_troubleticket_updateChild]");
     confirmStatusURL.setWindowState(LiferayWindowState.POP_UP);
 
@@ -420,7 +420,7 @@
 		var tCount = <%=tCount%>;
 		var url = "<%=confirmStatusURL%>";
 		if(orgStatus != -1 && orgStatus != curStatus && tCount > 0) {
-			modalPopup('Update Ticket Status',url);
+			modalPopup('UPDATE_TICKET_STATUS',url, '500', '200');
 		}
 	}
 	
@@ -780,7 +780,7 @@
 						<label><liferay-ui:message key="TROUBLETICKETS_TICKETDUEDATE" /></label>	
 					</div>
 					<div class="col-9">
-						<%=AjaxHelper.formatDate(ticketObj.getTicketDueDate() )%>
+						<span id="dueDateLabel"><%=AjaxHelper.formatDate(ticketObj.getTicketDueDate() )%></span>
 					</div>
 				</div>	
 			</div>

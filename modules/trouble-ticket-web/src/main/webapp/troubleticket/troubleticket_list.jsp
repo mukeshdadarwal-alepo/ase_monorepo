@@ -185,8 +185,7 @@
 				}
 	        }
 		}
-		
-		var bulkModifyUrls = "<%=bulkModifyUrls%>"+"&ticketIndex"+ticketIndex;
+		var bulkModifyUrls = "<%=bulkModifyUrls%>"+"&ticketIndex="+ticketIndex;
 		<%if(fromCust360){%>
 			bulkModifyUrls=bulkModifyUrls+"&from360="+"<%=fromCust360%>"+"&userID="+"<%=_userId%>"+"&recId="+"<%=_userIndex%>";
 		<%}%>
@@ -261,7 +260,8 @@
 	hidddenColumnsIndex="9,10,12,13,14,15,16,17,20" 
 	pushVariables="ADD_NO_SELECT=ADD_NO_SELECT"
 	dataColumnToAddDefaultDateSearch="table.TROUBLETICKETS.LASTMODIFY"
-	usePostMethod="true">
+	usePostMethod="true"
+	deleteKeyColumnIndex="2">
 
 	<%if(currentState != SubscriberState.FINALIZED){%>
 	<fnrender columnIndex="2"> 
