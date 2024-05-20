@@ -102,20 +102,20 @@ public class ValidateTroubleTicketEscalationRuleProcessor extends RequestProcess
         logger.info(" primaryKey : " + ctx.getStringValue("primaryKey"));
         if (ctx.containsKey("primaryKey") && !StringUtils.isBlank(ctx.getStringValue("primaryKey")))
         {
-            Long pK = Long.parseLong(ctx.getStringValue("primaryKey"));
+            Long primaryKey = Long.parseLong(ctx.getStringValue("primaryKey"));
             try
             {
-                if (pK > 0)
+                if (primaryKey > 0)
                 {
-                    DynamicQuery query = DynamicQueryFactoryUtil.forClass(EscalationJob.class)
-                            .add(PropertyFactoryUtil.forName("troubleTicketEscalationRuleIndex").eq(pK));
-                    List<EscalationJob> EscalationJobList = (List) EscalationJobLocalServiceUtil.dynamicQuery(query);
-                    logger.info("EscalationJobList size : " + EscalationJobList.size());
-                    for (EscalationJob EF : EscalationJobList)
+                    DynamicQuery query = EscalationJobLocalServiceUtil.dynamicQuery()
+                            .add(PropertyFactoryUtil.forName("troubleTicketEscalationRuleIndex").eq(primaryKey));
+                    List<EscalationJob> escalationJobList = EscalationJobLocalServiceUtil.dynamicQuery(query);
+                    logger.info("escalationJobList size : " + escalationJobList.size());
+                    for (EscalationJob escalationJob : escalationJobList)
                     {
-                        if (EF.getTroubleTicketIndex() > 0)
+                        if (escalationJob.getTroubleTicketIndex() > 0)
                         {
-                            TroubleTickets ticket = TroubleTicketsLocalServiceUtil.getTroubleTickets(EF.getTroubleTicketIndex());
+                            TroubleTickets ticket = TroubleTicketsLocalServiceUtil.getTroubleTickets(escalationJob.getTroubleTicketIndex());
                             if (ticket != null && (2 != ticket.getStatus() || 99 != ticket.getStatus()))
                             {
                                 response.setStatusKey(ctx.getOperationCode(), TroubleTicketErrorKeys.KEY_FAIL_TO_DELETE_ESCALATION_RULE);
