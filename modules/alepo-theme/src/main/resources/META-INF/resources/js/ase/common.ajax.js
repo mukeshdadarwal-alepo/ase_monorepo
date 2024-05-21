@@ -34,6 +34,7 @@ function applyColor(colorTheme){
     if(colorTheme==='moon')
     {
         $('body.default').addClass('moon').removeClass('sun');
+        $('#adminLogo').attr('src', '/o/wintersky-theme/images/logo/logo-dark.png');
         $('.bg-whiteColor').css('background-color', 'var(--dark)');
         $('.border-gray300Color').css('border-color', 'var(--gray-800)');
         document.documentElement.style.setProperty('--alepo-color950', alepoColor50);
@@ -55,6 +56,7 @@ function applyColor(colorTheme){
     }else {
         $('body.default').addClass('sun').removeClass('moon');
         $('.bg-whiteColor').css('background-color', 'var(--white)');
+        $('#adminLogo').attr('src', '/o/wintersky-theme/images/logo/logo-light.png');
         $('.border-gray300Color').css('border-color', 'var(--gray-300)');
         document.documentElement.style.setProperty('--alepo-color50', alepoColor50);
         document.documentElement.style.setProperty('--alepo-color100', alepoColor100);
