@@ -722,7 +722,7 @@ function onSuccessExecute(data){
 						<Select name="<portlet:namespace/>queryId" class="required">
 							<option value="">None</option>
 							<%
-								DynamicQuery query = DynamicQueryFactoryUtil.forClass(SqlQuery.class).add(PropertyFactoryUtil.forName("exportEnabled").eq(true));
+								DynamicQuery query = SqlQueryLocalServiceUtil.dynamicQuery().add(PropertyFactoryUtil.forName("exportEnabled").eq(true));
 								List<SqlQuery> sqlQueryList = SqlQueryLocalServiceUtil.dynamicQuery(query);
 						
 								for (Object obj : sqlQueryList)
