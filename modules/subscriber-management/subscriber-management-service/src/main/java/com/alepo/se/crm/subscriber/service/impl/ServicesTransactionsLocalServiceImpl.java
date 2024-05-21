@@ -788,6 +788,18 @@ public class ServicesTransactionsLocalServiceImpl extends ServicesTransactionsLo
         {
             logger.info("processing boundel Inventory" + inputData);
             inputData = InventoryRepositoryLocalServiceUtil.procesBoundelInventory(defaultValue, subscriber.getSubscriberIndex());
+            // Handle dependent inventory allocation for bundled items when the main
+            // inventory is not yet allocated
+            if (StringUtils.isEmpty(inputData))
+            {
+                String[] bundledInventory = defaultValue.replace("<", "").replace(">", "").split(":");
+                if (bundledInventory.length > 2 && inputDataParam.containsKey(bundledInventory[1]))
+                {
+                    InventoryRepository inventoryRepository = InventoryRepositoryLocalServiceUtil
+                            .getInventoryRepository(inputDataParam.get(bundledInventory[1]));
+                    inputData = (String) UIHelper.getValue(inventoryRepository, bundledInventory[2]);
+                }
+            }
         }
         if (StringUtils.isEmpty(inputData) && StringUtils.isNotEmpty(defaultValue) && !defaultValue.startsWith("<INV"))
         {
