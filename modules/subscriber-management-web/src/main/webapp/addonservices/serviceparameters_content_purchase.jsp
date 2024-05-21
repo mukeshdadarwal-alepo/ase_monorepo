@@ -52,13 +52,10 @@
 										}
 										%>								
 									<tr style="display:<%=displayType.equals("4")?"none":"" %>">
-									<td width="10%"></td>
-									
 										<td width="25%">
 										<label style="vertical-align:middle; text-align:center;"> <%=parameterName%>  </label> 									
 											<input type="hidden"  name="<portlet:namespace/>serviceParameterName" value="<%=parameterName%>"> </td>
-										<td width="10%"></td>
-										<td width="25%" style="white-space: normal;">							
+										<td width="50%" style="white-space: normal;">
 										<%		
 										//logger.info("valueInputControl is======="+valueInputControl);
 										if(valueInputControl.equals("1") && keyValueMap.get("isIdentifierForAddon").equalsIgnoreCase("true")){										
@@ -173,10 +170,14 @@
 												counter++;						
 												url.setParameter("counter", counter+"");%>							
 												<%if(!inventorytypeIndex.equals("0")){%>
-													<table><tr><td>
-													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>">
-													<button type="button" class="btn btn-outline-primary input-search-icon mt-4"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass"></i></button>
-													</td></tr></table>
+													<table>
+													    <tr>
+													        <td>
+													            <input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>">
+													            <button type="button" class="btn"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass"></i></button>
+													        </td>
+													    </tr>
+													</table>
 												<%}else{%>								
 													<input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %> maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="width: 240px;" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'> 
 												<%} %>		
@@ -229,7 +230,6 @@
 											<%
 										    }%>									
 										</td>
-									<td width="25%"></td>
 								</tr>
 									<%}
 								}%>
