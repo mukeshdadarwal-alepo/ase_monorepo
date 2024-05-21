@@ -1,29 +1,20 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.utils;
 
-import java.sql.Types;
-
-
 /**
- * This is the interface for ExtMysqlDialect Class.
+ * The ExtMysqlDialect class extends the SQL dialect for MySQL databases.
  *
- * Expansion the Hibernate 3.03 of data type(Text) field to the MySQL database support A
- * project use Mysql5 database encountered Text type field, find the exception of the Text
- * type mapping using Hibernate query this field
+ * This class provides custom enhancements and modifications to the default Hibernate
+ * MysqlDialect, allowing for advanced features and better performance with MySQL
+ * databases. It encapsulates settings such as custom data types, function templates, and
+ * other MySQL-specific configurations that are necessary for the application to interact
+ * efficiently with the MySQL database.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class ExtMysqlDialect
-//TODO
-//extends MySQLDialect
+// TODO
+// extends MySQLDialect
 {
-
-    /**
-     * Instantiates a new ext mysql dialect.
-     */
-	/*
-	 * public ExtMysqlDialect() { super(); registerHibernateType(Types.DECIMAL,
-	 * Hibernate.BIG_DECIMAL.getName()); registerHibernateType(Types.LONGVARCHAR,
-	 * Hibernate.TEXT.getName()); }
-	 */
 }

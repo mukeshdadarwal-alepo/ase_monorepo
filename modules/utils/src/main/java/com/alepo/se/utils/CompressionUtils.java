@@ -1,7 +1,7 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.utils;
+
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -9,23 +9,28 @@ import java.util.zip.DataFormatException;
 import java.util.zip.Deflater;
 import java.util.zip.Inflater;
 
-import com.liferay.portal.kernel.log.Log;
-import com.liferay.portal.kernel.log.LogFactoryUtil;
-
 
 /**
- * The class CompressionUtils provides utility methods which can be used for the purpose
- * of data compression.
+ * The CompressionUtils class provides static utility methods for compressing and
+ * decompressing data. These methods are commonly used for handling data that needs to be
+ * efficiently stored or transmitted.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class CompressionUtils
 {
 
-    /** The Constant LOG. */
     private static final Log LOG = LogFactoryUtil.getLog(CompressionUtils.class);
 
 
     /**
-     * Instantiates a new compression utils.
+     * Private constructor to prevent instantiation of the utility class. Utility classes
+     * should not have public constructors, as they are a collection of static methods and
+     * fields.
+     *
+     * @AIGeneratedComment.
      */
     private CompressionUtils()
     {
@@ -33,11 +38,12 @@ public final class CompressionUtils
 
 
     /**
-     * Compresses the data.
+     * Compresses a byte array using the deflate algorithm. This method is useful for
+     * reducing the size of data for storage or transmission purposes.
      *
-     * @param data the data
-     * @return the byte[]
-     * @throws IOException Signals that an I/O exception has occurred.
+     * @param data The byte array to be compressed.
+     * @return The resulting compressed byte array.
+     * @throws IOException If an I/O error occurs during compression. @AIGeneratedComment.
      */
     public static byte[] compress(byte[] data) throws IOException
     {
@@ -62,12 +68,15 @@ public final class CompressionUtils
 
 
     /**
-     * Decompresses the data.
+     * Decompresses a byte array that was previously compressed using the deflate
+     * algorithm. This method is typically used to decompress data that has been
+     * transmitted or stored in a compressed format to save space.
      *
-     * @param data the data
-     * @return the byte[]
-     * @throws IOException Signals that an I/O exception has occurred.
-     * @throws DataFormatException the data format exception
+     * @param data The compressed byte array to be decompressed.
+     * @return The decompressed byte array.
+     * @throws IOException If an I/O error occurs while decompressing.
+     * @throws DataFormatException If the compressed data format is invalid or
+     *             corrupt. @AIGeneratedComment.
      */
     public static byte[] decompress(byte[] data) throws IOException, DataFormatException
     {

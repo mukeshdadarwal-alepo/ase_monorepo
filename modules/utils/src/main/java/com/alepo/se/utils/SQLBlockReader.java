@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.utils;
 
 import com.liferay.portal.kernel.log.Log;
@@ -21,43 +18,40 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class SQLBlockReader is used as a access point to read a SQL block.
- * 
+ * The SQLBlockReader class is responsible for reading SQL blocks from an input source and
+ * processing them into a Properties object. It handles the parsing of SQL script files,
+ * identifying separate blocks, handling comments, and resolving any placeholders or
+ * substitutions. This class is typically used to read and process SQL scripts for
+ * execution in a database environment.
  *
- * @SuppressWarnings(PMD.TooManyMethods)
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class SQLBlockReader
 {
 
-    /** The reader. */
     private final LineNumberReader fReader;
-    /** The config file name. */
     private final String fConfigFileName;
-    /** The is reading block body. */
     private boolean fIsReadingBlockBody;
-    /** The is reading constants. */
     private boolean fIsReadingConstants;
-    /** The key. */
     private String fKey;
-    /** The block start line number. */
     private int fBlockStartLineNumber;
-    /** The constants. */
     private final Properties fConstants;
-    /** The Constant KEY_NAME_PATTERN. */
     private static final Pattern KEY_NAME_PATTERN = Pattern.compile("(?:[a-zA-Z_]+(?:\\d)*\\.)?(?:[a-zA-Z_]+(?:\\d)*)");
-    /** The Constant SUBSTITUTION_PATTERN. */
     private static final Pattern SUBSTITUTION_PATTERN = Pattern.compile("(?:\\$\\{)([a-zA-Z_]+(?:\\d)*)(?:\\})");
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(SQLBlockReader.class);
-    /** The Constant NEW_LINE. */
     private static final String NEW_LINE = System.getProperty("line.separator");
 
 
     /**
-     * Instantiates a new SQL block reader based on input stream and string.
+     * Constructs a new SQLBlockReader with an InputStream and a reference string. This
+     * constructor allows for reading from a provided InputStream, using the reference
+     * string for logging or identification purposes.
      *
-     * @param inputstream the inputstream
-     * @param stringRef the s
+     * @param inputstream The InputStream from which to read the SQL blocks.
+     * @param stringRef The reference string for this reader
+     *            instance. @AIGeneratedComment.
      */
     public SQLBlockReader(InputStream inputstream, String stringRef)
     {
@@ -68,9 +62,12 @@ public final class SQLBlockReader
 
 
     /**
-     * Instantiates a new SQL block reader based on string.
+     * Constructs a new SQLBlockReader with a reference to a file or resource. This
+     * constructor initializes the reader with a reference that can be used to locate and
+     * process the input.
      *
-     * @param stringRef the s
+     * @param stringRef The reference to the file or resource to be
+     *            read. @AIGeneratedComment.
      */
     public SQLBlockReader(String stringRef)
     {
@@ -81,10 +78,13 @@ public final class SQLBlockReader
 
 
     /**
-     * Reads and returns the properties.
+     * Reads and processes the input stream into a set of properties. This method is the
+     * main entry point for converting an input stream into a structured Properties
+     * object.
      *
-     * @return the properties
-     * @throws IOException Signals that an I/O exception has occurred.
+     * @return The processed properties.
+     * @throws IOException If an I/O error occurs during reading the input
+     *             stream. @AIGeneratedComment.
      */
     public Properties read() throws IOException
     {
@@ -121,9 +121,10 @@ public final class SQLBlockReader
 
 
     /**
-     * Closes the reader.
+     * Closes the LineNumberReader resource. This method ensures that the reader resource
+     * is properly closed to avoid resource leaks.
      *
-     * @param lineNumberReader the line number reader
+     * @param lineNumberReader The LineNumberReader to be closed. @AIGeneratedComment.
      */
     private void closeReader(LineNumberReader lineNumberReader)
     {
@@ -139,10 +140,12 @@ public final class SQLBlockReader
 
 
     /**
-     * Checks whether the parameter is ignorable.
+     * Determines if the given string should be ignored during processing. This method is
+     * used to filter out lines that should not be considered for further processing, such
+     * as comments or empty lines.
      *
-     * @param stringRef the s
-     * @return true, if is ignorable
+     * @param stringRef The string to be evaluated.
+     * @return true if the string is ignorable, false otherwise. @AIGeneratedComment.
      */
     private boolean isIgnorable(String stringRef)
     {
@@ -160,9 +163,12 @@ public final class SQLBlockReader
 
 
     /**
-     * Checks the value in block.
+     * Determines if the current processing context is within a block. This method is used
+     * to maintain state during text processing, indicating whether the parser is inside a
+     * block of text.
      *
-     * @return true, if is in block
+     * @return true if currently processing within a block, false
+     *         otherwise. @AIGeneratedComment.
      */
     private boolean isInBlock()
     {
@@ -171,10 +177,11 @@ public final class SQLBlockReader
 
 
     /**
-     * Checks whether the value is comment.
+     * Checks if the given string is a comment line. This method is used to determine if a
+     * line of text should be ignored during processing because it is a comment.
      *
-     * @param stringRef the s
-     * @return true, if is comment
+     * @param stringRef The string to be checked.
+     * @return true if the string is a comment, false otherwise. @AIGeneratedComment.
      */
     private boolean isComment(String stringRef)
     {
@@ -183,9 +190,10 @@ public final class SQLBlockReader
 
 
     /**
-     * Starts the block.
+     * Initiates the processing of a new block of text. This method is called when the
+     * start of a new block is identified, setting up any necessary state or storage.
      *
-     * @param stringRef the s
+     * @param stringRef The identifier for the new block. @AIGeneratedComment.
      */
     private void startBlock(String stringRef)
     {
@@ -205,10 +213,12 @@ public final class SQLBlockReader
 
 
     /**
-     * Returns the block name.
+     * Extracts the block name from the given string. This method is used to identify the
+     * name of a block from a line of text, which might be used for processing or
+     * categorization.
      *
-     * @param stringRef the s
-     * @return the block name
+     * @param stringRef The string containing the block name.
+     * @return The extracted block name. @AIGeneratedComment.
      */
     private String getBlockName(String stringRef)
     {
@@ -228,10 +238,11 @@ public final class SQLBlockReader
 
 
     /**
-     * Verifies the key name.
+     * Verifies and returns a valid key name from the provided string. This method might
+     * perform checks to ensure that the key name adheres to certain formatting rules.
      *
-     * @param stringRef the s
-     * @return the string
+     * @param stringRef The string to be verified as a key name.
+     * @return The verified key name. @AIGeneratedComment.
      */
     private String verifiedKeyName(String stringRef)
     {
@@ -250,10 +261,12 @@ public final class SQLBlockReader
 
 
     /**
-     * Checks the parameter is in the end of block.
+     * Determines if the given string signifies the end of a block of text. This method is
+     * used to identify the termination point of a text block during processing.
      *
-     * @param stringRef the s
-     * @return true, if is end of block
+     * @param stringRef The string to be checked.
+     * @return true if the string represents the end of a block, false
+     *         otherwise. @AIGeneratedComment.
      */
     private boolean isEndOfBlock(String stringRef)
     {
@@ -262,10 +275,11 @@ public final class SQLBlockReader
 
 
     /**
-     * Adds the line.
+     * Adds a single line of text to the provided StringBuilder. This method is a utility
+     * function used throughout the class to build up text content incrementally.
      *
-     * @param builder the builder
-     * @param stringRef the s
+     * @param builder The StringBuilder to which the line will be added.
+     * @param stringRef The line of text to add. @AIGeneratedComment.
      */
     private void addLine(StringBuilder builder, String stringRef)
     {
@@ -281,10 +295,11 @@ public final class SQLBlockReader
 
 
     /**
-     * Adds the value to block body.
+     * Appends a line of text to the current block body being constructed. This method is
+     * used while building up the content of a block before it is processed or outputted.
      *
-     * @param fileBlockString the file block string
-     * @param stringRef the s
+     * @param fileBlockString The StringBuilder representing the current block body.
+     * @param stringRef The line of text to be appended. @AIGeneratedComment.
      */
     private void addToBlockBody(StringBuilder fileBlockString, String stringRef)
     {
@@ -294,9 +309,11 @@ public final class SQLBlockReader
 
 
     /**
-     * Adds the constant.
+     * Adds a constant value to a collection or storage mechanism within the class. This
+     * method is intended to store constants that are used throughout the processing of
+     * the blocks.
      *
-     * @param stringRef the s
+     * @param stringRef The constant to be added. @AIGeneratedComment.
      */
     private void addConstant(String stringRef)
     {
@@ -318,11 +335,13 @@ public final class SQLBlockReader
 
 
     /**
-     * Adds the value to result.
+     * Adds a processed string to the result map with a corresponding key. This method is
+     * used to store the results of processing, associating them with unique keys for
+     * later retrieval.
      *
-     * @param stringRef the s
-     * @param stringRef1 the s1
-     * @param stringMap the map
+     * @param stringRef The key under which the result is stored.
+     * @param stringRef1 The processed string to be added to the result.
+     * @param stringMap The map that stores the results. @AIGeneratedComment.
      */
     private void addToResult(String stringRef, String stringRef1, Map stringMap)
     {
@@ -336,10 +355,13 @@ public final class SQLBlockReader
 
 
     /**
-     * Ends the block.
+     * Marks the end of a block of text and processes any final adjustments. This method
+     * might be used to append any closing statements or perform cleanup after a block has
+     * been processed.
      *
-     * @param fileBlockString the file block string
-     * @param properties the properties
+     * @param fileBlockString The StringBuilder containing the block of text.
+     * @param properties The properties that might influence the block's
+     *            ending. @AIGeneratedComment.
      */
     private void endBlock(StringBuilder fileBlockString, Properties properties)
     {
@@ -355,11 +377,13 @@ public final class SQLBlockReader
 
 
     /**
-     * Resolves the substitutions.
+     * Resolves any substitutions in the provided string using the given properties. This
+     * method replaces placeholders in the stringRef with actual values from the
+     * properties.
      *
-     * @param stringRef the s
-     * @param properties the properties
-     * @return the string
+     * @param stringRef The string with potential placeholders.
+     * @param properties The properties with substitution values.
+     * @return The string after substitutions have been applied. @AIGeneratedComment.
      */
     private String resolveAnySubstitutions(String stringRef, Properties properties)
     {
@@ -375,11 +399,12 @@ public final class SQLBlockReader
 
 
     /**
-     * Gets the replacement.
+     * Retrieves the replacement string for a given match found in the text. This method
+     * uses the provided properties to resolve the replacement string for a regex match.
      *
-     * @param matcher the matcher
-     * @param properties the properties
-     * @return the replacement
+     * @param matcher The regex matcher containing the current match.
+     * @param properties The properties containing replacement values.
+     * @return The replacement string. @AIGeneratedComment.
      */
     private String getReplacement(Matcher matcher, Properties properties)
     {
@@ -404,9 +429,10 @@ public final class SQLBlockReader
 
 
     /**
-     * Reports the line number.
+     * Reports the current line number being processed. This method is used for logging
+     * and error reporting to help identify the location of issues in the source file.
      *
-     * @return the string
+     * @return The current line number as a string. @AIGeneratedComment.
      */
     private String reportLineNumber()
     {
@@ -416,9 +442,11 @@ public final class SQLBlockReader
 
 
     /**
-     * Reports the block starting with line number.
+     * Provides the starting line number of the current block being processed. This method
+     * is used for reporting and debugging purposes to indicate where a block of code
+     * starts in a file.
      *
-     * @return the string
+     * @return The starting line number as a string. @AIGeneratedComment.
      */
     private String reportBlockStartLineNumber()
     {
@@ -428,10 +456,12 @@ public final class SQLBlockReader
 
 
     /**
-     * Returns the quote.
+     * Converts the given object to a string and surrounds it with quotes. This is
+     * typically used for formatting output for logging or debugging purposes.
      *
-     * @param object the obj
-     * @return the string
+     * @param object The object to be quoted.
+     * @return A string representation of the object enclosed in
+     *         quotes. @AIGeneratedComment.
      */
     public static String quote(Object object)
     {
@@ -453,10 +483,12 @@ public final class SQLBlockReader
 
 
     /**
-     * Returns the text containing content.
+     * Determines if the provided string has actual text content. This method checks for
+     * non-null, non-empty strings that are not just whitespace.
      *
-     * @param stringRef the s
-     * @return true, if successful
+     * @param stringRef The string to be evaluated.
+     * @return true if the string has content, false if it's null, empty, or only
+     *         whitespace. @AIGeneratedComment.
      */
     public static boolean textHasContent(String stringRef)
     {
@@ -465,11 +497,13 @@ public final class SQLBlockReader
 
 
     /**
-     * Returns the value if it matches the pattern.
+     * Checks if the given string matches the pattern provided. This method is a utility
+     * function to simplify regex pattern matching.
      *
-     * @param pattern the pattern
-     * @param stringRef the s
-     * @return true, if successful
+     * @param pattern The compiled regex pattern.
+     * @param stringRef The string to be checked against the pattern.
+     * @return true if the string matches the pattern, false
+     *         otherwise. @AIGeneratedComment.
      */
     public static boolean matches(Pattern pattern, String stringRef)
     {
