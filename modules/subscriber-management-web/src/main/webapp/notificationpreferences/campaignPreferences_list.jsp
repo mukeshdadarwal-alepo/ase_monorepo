@@ -19,6 +19,11 @@ var subscriberIndex = '<%=subscriberIndex%>';
 var updatePreferencesURL = '<%=updatePreferencesURL%>';
 var category='';
 jQuery(document).ready(function() {
+	var parentEle = $("#oTableCampaignPreferences-table .results-header input[name=check]").parent();
+	 var checkALLSlider = '<label class="switch mb-3">';
+	 checkALLSlider += '<input type="checkbox" name="check" onclick="toggleAll(this,\'Campaign\');">';
+	 checkALLSlider += '<div class="slider round"></div></label>';
+	 parentEle.html(checkALLSlider);
 	 validateSelectAllC('Campaign');	 
 });
 
@@ -101,13 +106,25 @@ function UpdateMauticNotificationPreferences()
 				},				
 			}); 
 	}
+	function toggleNotification(checkbox) {
+        var isChecked = checkbox.checked;
+        var isNotificationEnabled = isChecked ? 'true' : 'false';
+        checkbox.setAttribute('isNotificationEnabled', isNotificationEnabled);
+    }
+	function toggleAll(obj,elementName) {
+	    var isChecked = $('input[name=check]').prop('checked');
+		$('input[type=checkbox][name="' + elementName + '_deleteItem"]').prop('checked', isChecked).each(function() {
+			console.log('Name attribute value:', $(this).attr('name'));
+			toggleNotification(this);
+		});
+	}
 	
 </script>
 
 
  <alepo-datatable:datatable tableIdentifier="oTableCampaignPreferences"
 	datatableColumns="
-	channel.preferences,
+	checkbox,
 	channel.name"
 	entityClass="<%=SubscriberNotificationPreferences.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
@@ -115,13 +132,15 @@ function UpdateMauticNotificationPreferences()
 	languageKeyPrefix="UserNotificationPreferences"
 	addVisible="false"  deleteVisible="false" >
 	<fnrender columnIndex="0">
-		if(row['preferences'] === true) 
+		if(row['checkbox'] === true) 
 		{													
 			return '<label class="switch">
-			<input type="checkbox" name="Campaign_deleteItem"  onclick="checkAllRev(this,\'Campaign\');toggleNotification(this);" isNotificationEnabled="true" checked value='+row['name']+' category="'+category+'" ><div class="slider round"></div></label>';
+			<input type="checkbox" name="Campaign_deleteItem"  onclick="checkAllRev(this,\'Campaign\');toggleNotification(this);" isNotificationEnabled="true" checked value='+row['name']+' category="'+category+'" >
+			<div class="slider round"></div></label>';
 		}else{
 			return '<label class="switch">
-			<input type="checkbox" name="Campaign_deleteItem" onclick="checkAllRev(this,\'Campaign\');toggleNotification(this);" isNotificationEnabled="false" value='+row['name']+' category="'+category+'" ><div class="slider round"></div></label>';
+			<input type="checkbox" name="Campaign_deleteItem" onclick="checkAllRev(this,\'Campaign\');toggleNotification(this);" isNotificationEnabled="false" value='+row['name']+' category="'+category+'" >
+			<div class="slider round"></div></label>';
 		}	
 	</fnrender>
 </alepo-datatable:datatable>

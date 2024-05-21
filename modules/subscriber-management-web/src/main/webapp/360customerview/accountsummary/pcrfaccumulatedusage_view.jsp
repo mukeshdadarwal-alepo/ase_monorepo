@@ -63,7 +63,7 @@
 		url=url.replace('passIdValue',dataPassId);
 		url=url.replace('passNameValue',passName);
 		url=url.replace('remainderValue',remainder);
-		modalPopup('<liferay-ui:message key="POST_BANK_CR_DB" />', url,350,450);
+		modalPopup('<liferay-ui:message key="POST_BANK_CR_DB" />', url,'350','450');
 		return url;
 	}
 	var monthChart;
