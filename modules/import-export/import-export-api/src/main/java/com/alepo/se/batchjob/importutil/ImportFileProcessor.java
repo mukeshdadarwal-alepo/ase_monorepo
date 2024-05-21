@@ -171,7 +171,7 @@ public class ImportFileProcessor implements Runnable
                                 }
 								if (!ipColumnsIndices.isEmpty()) {
 									for (Integer columnIndex : ipColumnsIndices) {
-										columns[columnIndex] = convertIpAddressToLong(columns[columnIndex]);
+										columns[columnIndex] = convertIpAddressToInt(columns[columnIndex]);
 									}
 								}
                                 Runnable execturorThread = new ImportExecutor(columns, importData.getCommandName(), this, this.userThreadObject);
@@ -383,10 +383,10 @@ public class ImportFileProcessor implements Runnable
 	 *         null if the conversion fails.
 	 * @throws Exception if there is an error during the conversion process.
 	 */
-	private String convertIpAddressToLong(String ipAddress) {
+	private String convertIpAddressToInt(String ipAddress) {
 		try {
-			String longIPAddressValue = String.valueOf(CommonUtils.getInstance().convertIpIntoLong(ipAddress));
-			return longIPAddressValue;
+			String iPAddressValueInt = String.valueOf(CommonUtils.getInstance().convertStringIntoInt(ipAddress));
+			return iPAddressValueInt;
 		} catch (Exception e) {
 			logger_.error("Failed to convert IP address to long: " + e.getMessage());
 			return null;
