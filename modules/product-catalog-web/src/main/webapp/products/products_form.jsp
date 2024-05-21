@@ -390,27 +390,24 @@
 							</alepo-core:div>
 						<% 	if (mode.equals("form") || mode.equals("360")) { %>
 								<alepo-core:div dependson="productAffiliates" class="row">
-									<input readonly="readonly" id="checkAffiliateNames" type="text" value="All" class="width80"/>
-										<button id="affiliate-assign-search" type="button" onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>',700, 600, 'affiliatesPopup');" class="btn btn-outline-primary">
-											<i class="fa-solid fa-magnifying-glass"></i>
-										</button>
-										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>					
+									<input readonly="readonly" id="checkAffiliateNames" type="text" value="All">
+										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5" style="contain:inline-size;"><i class="fa-solid fa-magnifying-glass"></i></button>
+									</input>
+										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>
 								</alepo-core:div>
 						<%	} else { %>
 								<alepo-core:div dependson="productAffiliates" class="row">
 									
 								<%	if(affiliateList.size() == 1 && affiliateList.get(0) == 0) { %>
-										<input readonly="readonly" id="checkAffiliateNames" type="text" value="All"  class="width80"/>
-										<button id="affiliate-assign-search" type="button" onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>',700, 600, 'affiliatesPopup');" class="btn btn-outline-primary">
-											<i class="fa-solid fa-magnifying-glass"></i>
-										</button>
+										<input readonly="readonly" id="checkAffiliateNames" type="text" value="All">
+										    <button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5" style="contain:inline-size;"><i class="fa-solid fa-magnifying-glass"></i></button>
+									    </input>
 										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>														
 								<%}
 								 else { %>
-								 <input readonly="readonly" id="checkAffiliateNames" type="text" value="<%=affiliateNames%>"  class="width80"/>
-										<button id="affiliate-assign-search" type="button" onclick="javascript:modalPopup('Select Affiliate','<%=affListURL%>',700, 600, 'affiliatesPopup');" class="btn btn-outline-primary">
-											<i class="fa-solid fa-magnifying-glass"></i>
-										</button>
+								 <input readonly="readonly" id="checkAffiliateNames" type="text" value="<%=affiliateNames%>">
+										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5" style="contain:inline-size;"><i class="fa-solid fa-magnifying-glass"></i></button>
+									</input>
 										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="<%=affiliateIndexes%>"/>					
 										
 								<% }
