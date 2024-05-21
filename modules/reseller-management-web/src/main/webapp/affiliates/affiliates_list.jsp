@@ -140,7 +140,7 @@ function onSuccessExecute(data){
 	 </searchColumnValues>
 	
 	<fnrender columnIndex="2"> 
-		return '<a href="<%=addURL.toString()%>&recId='+row['affiliateIndex']+'&affiliateName='+row['affiliateName']+'&userIndex='+row['userIndex']+'">'+row['affiliateName']+'</a>';
+		return '<a href="<%=addURL.toString()%>&recId='+row['affiliateIndex']+'&affiliateName='+row['affiliateName']+'&userIndex='+row['userIndex']+'"><i class="fa-solid fa-pen pr-1"></i>'+row['affiliateName']+'</a>';
 	</fnrender>
 	<fnrender columnIndex="8"> 
 		var state = toCamelCase(affiliateStatesMap.get(row['accountStatus']));
