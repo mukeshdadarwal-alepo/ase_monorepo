@@ -82,7 +82,6 @@
                 </alepo-core:div>
         	</div>
         <br>
-        <br>
         <div class="actions alepo-card-footer pt-3 mr-0 pr-0">
            <%if(recordId == 0L){%>
 				<alepo-core:submit id="save-button"  languageKey="SAVE" class="add-button" dependson="save-publicholidays-button"/>

@@ -64,7 +64,7 @@
 		var tieredTariffPolicyIndex = document.getElementById('tieredTariffPolicyIndex').value;
 		renderURL = renderURL +'&recordId=' +tieredTariffPolicyIndex;
 		renderURL = renderURL.replace("recId_value", recId);
-		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'680\',\'550\')"';
+		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="DETAILS"/>\',\'' + renderURL + '\',\'450\',\'450\')"';
 		return "<a href='javascript:;;' "+return_url +"><i class='fa-solid fa-pen pr-1'></i>"+ tier+ "</a>";
 	}
    
@@ -73,7 +73,7 @@
 		var tieredTariffPolicyIndex = document.getElementById('tieredTariffPolicyIndex').value;
 		var url = "<%= addURL %>";
 		url = url +'&recordId=' +tieredTariffPolicyIndex;
-		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'680','550');
+		modalPopup('<liferay-ui:message key="ADD_TIER"/>',url,'450','450');
 	}
 	
 	function getAppFilterForTieredTariff(formId, data){
