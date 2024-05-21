@@ -54,7 +54,7 @@
 		});
 	});
 </script>
-<div class="container-fluid container-fluid-max-xl">
+<div class="container-fluid">
 <alepo-datatable:datatable tableIdentifier="oTableLoginTrackers"
 	datatableColumns="
 		table.LOGINTRACKER.LOGINTRACKERINDEX,
