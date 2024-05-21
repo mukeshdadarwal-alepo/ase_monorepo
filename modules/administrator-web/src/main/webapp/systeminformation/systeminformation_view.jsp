@@ -28,7 +28,7 @@
 		 getActiveUsersCount();
 		 getNasConfigured();
 		 getAffiliatesCount();
-		 getNewCustomersCount();
+		 //getNewCustomersCount();
 	});
 
 	function getUsersCount(){
@@ -306,7 +306,7 @@
             </div>
         </alepo-core:div>
 
-        <alepo-core:div dependson="totalNewCustomers" class="col px-1">
+        <!-- <alepo-core:div dependson="totalNewCustomers" class="col px-1">
             <div class="data-card">
                 <div class="card-title"><liferay-ui:message key="NEW_CUSTOMERS" /></div>
                 <div class="card-info">
@@ -318,7 +318,7 @@
                    </a>
                 </div>
             </div>
-        </alepo-core:div>
+        </alepo-core:div> -->
     </div>
 </div>
 
