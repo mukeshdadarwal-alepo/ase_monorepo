@@ -5,7 +5,6 @@
 	String chargeableEventIndex = request.getParameter("recId");
 	ChargeableEvent objChargeableEvent = null;
 	if (chargeableEventIndex != null)
-	if (chargeableEventIndex != null)
     {
        objChargeableEvent = ChargeableEventLocalServiceUtil.getChargeableEvent(new Long(chargeableEventIndex));
     }
