@@ -41,12 +41,12 @@ function callSearch()
 	<jsp:include page="subscriberdetails_search.jsp" />
 </alepo-core:div>
 
-<alepo-core:div class="card">
+<alepo-core:div>
 <alepo-core:div id="alepo-liferay-tabs">
 <liferay-ui:tabs names="<%=nameString %>" refresh="false">
 	<liferay-ui:section>
 		<alepo-core:div class="row px-3">
-			<alepo-core:div class="col-md-12 pb-2">
+			<alepo-core:div class="col-md-12 px-0 pb-2">
 				<jsp:include page="/subscriberdetails/subscriberdetails_list.jsp" />
 			</alepo-core:div>
 		</alepo-core:div>

@@ -330,7 +330,7 @@
 											<portlet:param name="mvcPath" value="/addcustomerwizard/referredByUser_popup.jsp" />
 											<portlet:param name="CMD" value="referreduser_popup" />
 									</portlet:renderURL>
-									<alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="mt-4 mx-2" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
+									<alepo-core:buttonsearch id="referredByUserId" readOnly="readonly" buttonId="affiliate-TRANSFERTO-search" buttonName="searchReferingUser" buttonClass="mt-4 mx-4" name="referredByUserId" popuptitle="REFERRED_BY_USER" modalurl="<%=referredByUrl.toString()%>" popupwidth="900" popupheight="600" popupId="" />
 								</alepo-core:div>							
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2"	dependson="tags">
@@ -353,7 +353,7 @@
 											<portlet:param name="mvcPath" value="/addcustomerwizard/affiliate_popup.jsp" />
 											<portlet:param name="CMD" value="affiliate_popup" />
 									</portlet:renderURL>
-									<button type="button" name="searchActiveAffiliates" onclick="var acWindow = modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>','<%=affiliateByUrl%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-2"><i class="fa-solid fa-magnifying-glass"></i></button>
+									<button type="button" name="searchActiveAffiliates" onclick="var acWindow = modalPopup('<liferay-ui:message key="AFFILIATE_ACTIVE_USERS"/>','<%=affiliateByUrl%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-4"><i class="fa-solid fa-magnifying-glass"></i></button>
 								<%}%>	
 								</alepo-core:div>							
 							</alepo-core:div>

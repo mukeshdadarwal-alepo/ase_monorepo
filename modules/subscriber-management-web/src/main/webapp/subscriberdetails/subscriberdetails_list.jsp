@@ -728,7 +728,7 @@ $(document).ready(function() {
 		<fnrender columnIndex="7">
 		    return toDateTimeFormat(row['lastModify']);
 		</fnrender>
-		
+
     	
 
 		<actionHTML>

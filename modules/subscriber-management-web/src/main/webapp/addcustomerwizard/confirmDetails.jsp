@@ -11,7 +11,7 @@
                     <alepo-core:div class="col-md-6 content-tab">
                         <alepo-core:div  class="customer360card mb-3">
                             <div class="customer-card-header ">
-                                <label><alepo-core:message key="CUSTOMER_INFORMATION" /></label>
+                                <h4><alepo-core:message key="CUSTOMER_INFORMATION" /></h4>
                             </div>
                             <div class="customer-card-body">
                                 <alepo-core:div class="row px-4">
@@ -142,7 +142,7 @@
                         </alepo-core:div>
                         <alepo-core:div  class="customer360card mb-3">
                             <div class="customer-card-header ">
-                                <label><alepo-core:message key="ACCOUNT_INFORMATION" /></label>
+                                <h4><alepo-core:message key="ACCOUNT_INFORMATION" /></h4>
                             </div>
                             <div class="customer-card-body">
                                 <alepo-core:div class="row px-4">
@@ -239,7 +239,7 @@
                     <alepo-core:div class="col-md-6 content-tab">
                         <alepo-core:div  class="customer360card mb-3">
                             <div class="customer-card-header ">
-                                <label><alepo-core:message key="SUBSCRIPTION_INFORMATION" /></label>
+                                <h4><alepo-core:message key="SUBSCRIPTION_INFORMATION" /></h4>
                             </div>
                             <div class="list-card-body">
                                 <div id="serviceview"></div>
