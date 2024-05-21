@@ -322,7 +322,7 @@
 								<label><alepo-core:message key="PRODUCTS_START_DATE"/></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:input type="text" name="startDate" readonly="readonly"  id="startDate"  class="dateTime notPastDate" value="<%=sd%>"></alepo-core:input> 
+								<alepo-core:input type="text" name="startDate" readonly  id="startDate"  class="dateTime notPastDate" value="<%=sd%>"></alepo-core:input> 
 							</alepo-core:div>
 						</alepo-core:div>
 						<alepo-core:div dependson="endDate" class="col-md-6 pb-2">
@@ -330,7 +330,7 @@
 								<label><alepo-core:message key="PRODUCTS_END_DATE"/></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:input type="text" name="endDate"  readonly="readonly" id="endDate"  class="dateTime notPastDate" value="<%=ed%>"></alepo-core:input> 
+								<alepo-core:input type="text" name="endDate"  readonly id="endDate"  class="dateTime notPastDate" value="<%=ed%>"></alepo-core:input> 
 							</alepo-core:div>
 						</alepo-core:div>
 					</alepo-core:div>
@@ -390,21 +390,21 @@
 							</alepo-core:div>
 						<% 	if (mode.equals("form") || mode.equals("360")) { %>
 								<alepo-core:div dependson="productAffiliates" class="row">
-									<input readonly="readonly" id="checkAffiliateNames" type="text" value="All">
-										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5" style="contain:inline-size;"><i class="fa-solid fa-magnifying-glass"></i></button>
+									<input readonly id="checkAffiliateNames" type="text" value="All">
+										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5 searchBtn" ><i class="fa-solid fa-magnifying-glass"></i></button>
 										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>
 								</alepo-core:div>
 						<%	} else { %>
 								<alepo-core:div dependson="productAffiliates" class="row">
 									
 								<%	if(affiliateList.size() == 1 && affiliateList.get(0) == 0) { %>
-										<input readonly="readonly" id="checkAffiliateNames" type="text" value="All">
-										    <button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5" style="contain:inline-size;"><i class="fa-solid fa-magnifying-glass"></i></button>
+										<input readonly id="checkAffiliateNames" type="text" value="All">
+										    <button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5 searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
 										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>														
 								<%}
 								 else { %>
-								 <input readonly="readonly" id="checkAffiliateNames" type="text" value="<%=affiliateNames%>">
-										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5" style="contain:inline-size;"><i class="fa-solid fa-magnifying-glass"></i></button>
+								 <input readonly id="checkAffiliateNames" type="text" value="<%=affiliateNames%>">
+										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5 searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
 										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="<%=affiliateIndexes%>"/>					
 								<% }
 							    %>
@@ -483,5 +483,9 @@
 	
 	.crudform .daysLabel label {
 		display: inline;
+	}
+
+	.searchBtn{
+		contain:inline-size;
 	}
 </style>
