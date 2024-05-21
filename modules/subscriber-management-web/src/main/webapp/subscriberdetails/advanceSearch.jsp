@@ -213,7 +213,7 @@
 												<option value="like" >Contains</option>
 											</select>
 										</alepo-core:div>	
-											<select class="search customer-search-select" name="table.users.userActive" searchCondition="userActive" >
+											<select class="search customer-search-select select-full-width" name="table.users.userActive" searchCondition="userActive" >
 												<option value="" >Both</option>
 												<option value="1" >Active</option>
 												<option value="0" >Inactive</option>
@@ -266,7 +266,7 @@
 												<option value="like" >Contains</option>
 											</select>
 										</alepo-core:div>	
-											<select class="search customer-search-select" name="table.users.accountStatus" searchCondition="accountStatus" >
+											<select class="search customer-search-select select-full-width" name="table.users.accountStatus" searchCondition="accountStatus" >
 												<option value="" >All</option>
 												<option value="6" >Blocked</option>
 												<option value="8" >Freeze</option>
@@ -319,7 +319,7 @@
 												<option value="eq" >Is</option>								
 											</select>
 										</alepo-core:div>	
-											<select class="search customer-search-select" name="table.billingpolicies.ISPREPAID" searchCondition="useManualExpiration" >
+											<select class="search customer-search-select select-full-width" name="table.billingpolicies.ISPREPAID" searchCondition="useManualExpiration" >
 												<option value="" >Both</option>
 												<option value="1" >Prepaid</option>
 												<option value="0" >Postpaid</option>
@@ -338,7 +338,7 @@
 												<option value="eq" >Is</option>
 											</select>
 										</alepo-core:div>							
-											<select class="search customer-search-select" name="table.userDetails.userCategory"  searchCondition="userCategory">
+											<select class="search customer-search-select select-full-width" name="table.userDetails.userCategory"  searchCondition="userCategory">
 											<option value="" selected="selected">All</option>
 											<%
 												Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin","", "UserCategory");
@@ -365,7 +365,7 @@
 												<option value="eq" >Is</option>								
 											</select>
 										</alepo-core:div>	
-											<select id="isMBR" class="search customer-search-select" name="table.userhierarchy.isroot" searchCondition="isroot" >
+											<select id="isMBR" class="search customer-search-select select-full-width" name="table.userhierarchy.isroot" searchCondition="isroot" >
 												<option value="" >Both</option>
 												<option value="1" >Root</option>
 												<option value="0" >Child</option>
@@ -428,7 +428,7 @@
 							</alepo-core:div>
 							<alepo-core:div class="row">	
 								<input type="hidden" id="checkAccountIndex" value="in" / >
-								<select class="search" name="table.users.BILLINGPOLICYINDEX" size='6' style="min-width: 250px; max-width: 250px" searchCondition="checkAccountIndex" multiple="multiple">
+								<select class="search select-full-width" name="table.users.BILLINGPOLICYINDEX" size='6' style="min-width: 250px; max-width: 250px" searchCondition="checkAccountIndex" multiple="multiple">
 									<option value="" selected="selected">All</option>
 									<%
 		
@@ -735,7 +735,7 @@
 																<option value="like">Contains</option>
 															</select>
 														</alepo-core:div>	
-														<select class="search" name="table.userDetails.creditCardType" style="width: 140px" searchCondition="creditCardTypeCheck" />
+														<select class="search select-full-width" name="table.userDetails.creditCardType" style="width: 140px" searchCondition="creditCardTypeCheck" />
 															<option value="" selected="selected">All</option>
 															
 														</select>
