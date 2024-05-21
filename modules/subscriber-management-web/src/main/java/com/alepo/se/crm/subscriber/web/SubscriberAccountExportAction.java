@@ -4,12 +4,17 @@ import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.administrator.portlet.GenericPortlet;
 import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.json.JSONFactoryUtil;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
 import com.liferay.portal.struts.model.ActionForward;
 
 import java.io.File;
 import java.io.IOException;
+import java.io.PrintWriter;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +30,8 @@ import org.apache.commons.lang.StringUtils;
 public class SubscriberAccountExportAction extends GenericPortlet
 {
 
+    static String ASE_HOME = System.getProperty("catalina.base");
+    static SimpleDateFormat format = new SimpleDateFormat("ddMMyyyy_HHmmssSSS");
     @Override
     public void serveResource(ResourceRequest actionRequest, ResourceResponse actionResponse) throws IOException
     {
@@ -33,30 +40,26 @@ public class SubscriberAccountExportAction extends GenericPortlet
         {
             if ("exportOperation".equalsIgnoreCase(CMD))
             {
+               
                 File exportFile = SubscriberAccountExportHelper.performExportOperation(actionRequest);
                 String password = GetterUtil.getString(actionRequest.getParameter("password"), "");
                 String fileName = SubscriberAccountExportHelper.createZip(exportFile, password).getString("fileName");
-                // actionResponseClass.setAdditionalAttributes(additionalInfo);
-                super.downloadFile(actionResponse, fileName);
+                actionResponse.setContentType("application/json");
+                JSONObject jsonResponse = JSONFactoryUtil.createJSONObject();
+                jsonResponse.put("exportedFileName", fileName);
+                PrintWriter writer = actionResponse.getWriter();
+                writer.print(jsonResponse.toString());
+                actionRequest.setAttribute("exportedFileName", fileName);               
             }
+            else if("downloadFile".equalsIgnoreCase(CMD))
+            {
+                String fileNameRe=actionRequest.getParameter("fileName");
+                File file =new File(ASE_HOME + File.separator + "Exportdata" + File.separator + fileNameRe);
+                super.downloadFile(actionResponse, file.getAbsolutePath());
+            }   
         }
         catch (AlepoCustomException e)
         {
         }
     }
-    // TODO: remove following method if not required
-    /*
-     * @Override public void renderSpecific(RenderRequest renderRequest, RenderResponse
-     * renderResponse) { String cmd = renderRequest.getParameter(StringPoolExt.CMD);
-     * String portletName = config.getPortletName(); if (StringUtils.isEmpty(cmd)) {
-     * Map<String, List<String>> entityFields = getEntityFields(); // return
-     * mapping.findForward("ase.bankaccountdetails.view"); } else { // return
-     * super.renderSpecific(mapping, form, config, renderRequest, // renderResponse); } }
-     * 
-     * 
-     * private Map<String, List<String>> getEntityFields() { Map<String, List<String>>
-     * entityFields = new HashMap<String, List<String>>(); // Map<String, Method>
-     * getterMethods = AjaxHelper.getGetterMethods(Users.class); //
-     * entityFields.put("Users", ""); return entityFields; }
-     */
 }
