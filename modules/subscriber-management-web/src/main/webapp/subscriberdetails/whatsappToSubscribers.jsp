@@ -75,7 +75,7 @@
 			 <input type="SUBMIT" class="sms-button" value="<liferay-ui:message key="SEND"/>" />
 		</div>
 		<%}else{%>
-        	   <span class="response portlet-msg-error"><liferay-ui:message key="WHATSAPP_NO_NOT_FOUND" /></span>
+        	   <span class="response portlet-msg-error ml-3 w-87"><liferay-ui:message key="WHATSAPP_NO_NOT_FOUND" /></span>
         <%}%>
 			 
 		<input type="hidden" name="RECEPIENTS" value="<%=mobileNoString%>" /> 
