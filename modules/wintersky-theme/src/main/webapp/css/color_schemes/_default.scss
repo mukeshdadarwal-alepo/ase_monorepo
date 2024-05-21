@@ -2310,6 +2310,8 @@ table.dataTable.no-footer {
 
 body, #wrapper {
     color : var(--alepo-color1000);
+}
+body.moon,.moon #wrapper{
     background-color: var(--alepo-dark100);
 }
 
