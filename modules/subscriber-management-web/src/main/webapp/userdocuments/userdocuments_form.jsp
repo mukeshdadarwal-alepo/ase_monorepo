@@ -31,6 +31,12 @@
 		allowedImageExtensions = GetterUtil.getString(userDocumentsConfig.get("allowedImageExtensions"));
 	}
 	
+	String extensionsToValidate = allowedFileExtensions;
+	if(uploadPhoto != null)
+	{
+	    extensionsToValidate = allowedImageExtensions;
+	}
+	
 	Subscriber mainUser = SubscriberLocalServiceUtil.getSubscriber(GetterUtil.getLong(request.getParameter("recId")));
 	SubscriberDetail mainUserDetails = SubscriberDetailLocalServiceUtil.getSubscriberDetail(GetterUtil.getLong(request.getParameter("recId")));
 	Map<String,String> mbrUserMap = new HashMap<String,String>();
@@ -53,7 +59,7 @@
 	if(StringUtils.isNotEmpty(user360)){
 		isUser360 = true;
 		actionURL.setParameter("subscriberIndex", mainUser.getSubscriberIndex()+"");	
-	}
+	}	
    
 %>
 
@@ -61,10 +67,10 @@
  jQuery(document).ready(function() {
 	 	$(".imagefiles").hide();
 	 	makeAjaxSubmit("alepo-userdocuments-fm",true,true);
-		$.validator.addMethod("documentFile", function(value, element) {					
-			var param1 = '<%=allowedFileExtensions%>'.replace(/,/g, '|');
+		$.validator.addMethod("documentFile", function(value, element) {
+			var param1 = '<%=extensionsToValidate%>'.replace(/,/g, '|');
 			return this.optional(element) || value.match(new RegExp("(.(" + param1 + "))$", "i"));				
-	 }, "<br />Incorect file type");
+	 },'<liferay-ui:message key="INCORRECT_FILE_TYPE"/>');
 	jQuery.validator.addClassRules("documentFile", {
 		documentFile: true
 	});
@@ -168,30 +174,35 @@
 										<%} %>										
 									</alepo-core:div>
 							</alepo-core:div>
-							<alepo-core:div class="col-md-6 pb-2 pt-2" dependson="subscriberIndex">		
-									<alepo-core:div class="row">
-										<label><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
-									</alepo-core:div>
-									<alepo-core:div class="row">
-									  <%if(!isUser360){%>
-										<select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">
-											<option value="<%=mainUser.getSubscriberIndex()%>"><%=mainUser.getSubscriberId()%></option>
-											<%
-											if(mbrUserMap!=null){
-												Iterator<String> iter = mbrUserMap.keySet().iterator();
-												while(iter.hasNext()){
-												    String key = iter.next();
-											%>
-												<option value="<%= key%>"><%= mbrUserMap.get(key)%></option>
-											<%	}
-											}
-											%>
-										</select>
-									  <%}else{%>
-										  <label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
-										 <%}%>	
-									</alepo-core:div>
+							<%if(!isUser360){%>
+							<alepo-core:div class="col-md-6 pb-2" dependson="subscriberIndex">
+								<alepo-core:div class="row">
+							      <label><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
+							   </alepo-core:div>
+							   <alepo-core:div class="row">
+							      <select class="alepo-customtag-element" name="subscriberIndex"  id="subscriberIndex">
+							         <option value="<%=mainUser.getSubscriberIndex()%>"><%=mainUser.getSubscriberId()%></option>
+							         <%
+							            if(mbrUserMap!=null){
+							            	Iterator<String> iter = mbrUserMap.keySet().iterator();
+							            	while(iter.hasNext()){
+							            		String key = iter.next();
+							            %>
+							         <option value="<%= key%>"><%= mbrUserMap.get(key)%></option>
+							         <%	}
+							            }
+							            %>
+							      </select>
+							   </alepo-core:div>
 							</alepo-core:div>
+							<%}else{%>
+							<alepo-core:div class="col-md-6 pt-4" dependson="subscriberIndex">
+							   <alepo-core:div class="row">
+							      <label class="mr-3"><alepo-core:message key="USERDOCUMENTS_USERID" dependson="subscriberIndex"/></label>
+							      <label id="subscriberIndexlabel" ><%=mainUser.getSubscriberId()%></label>
+							   </alepo-core:div>
+							</alepo-core:div>
+							<%}%>
 							<alepo-core:div class="col-md-6 pb-2" dependson="dataFile">		
 								<alepo-core:div class="row">
 									<label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="dataFile"/> <font color="red">*</font></label>
