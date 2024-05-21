@@ -6,6 +6,9 @@
             downloadURL.setParameter("CMD", "exportOperation");
             downloadURL.setParameter("ENTITY", SubscriberAccount.class.getName());
             downloadURL.setParameter("queryId", "SubscriberAccountExport");
+            
+            ResourceURL downloadZipURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
+            downloadZipURL.setParameter("CMD", "downloadFile");
 				
 		    String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
 		    String[] accountTypeList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "AccountType").split(",");
@@ -35,23 +38,20 @@
 		    
 			request.setAttribute("directDebitStatusMap",statusMap);
 			request.setAttribute("accountTypeForDirectDebitMap",accountTypeMap);
-			request.setAttribute("bankListForDirectDebitMap",bankMap);
-			
-
-			
+			request.setAttribute("bankListForDirectDebitMap",bankMap);	
 %>
 <script type="text/javascript">
 	var search;
 	
 	function downloadFile(fileName){
-        window.location = '<%=downloadURL.toString()%>' + fileName;
+		window.location = '<%=downloadZipURL%>'+'&fileName='+fileName;
 		return false;
 	}
 	
-    function onSuccessExecute(data) {
-		showSuccessAlert('exportCustomerAccount','<liferay-ui:message key="SUCCESSMSG" />');
-		//$('#exportCustomerAccount').before('<span class="response portlet-msg-success">Request Processed Successfully.<a href="#" onclick="return downloadFile(\''+data.additional.fileName+'\')">Download</a></span>');
-    }
+	function onSuccessExecute(data) {
+	    var message = '<a href="#" onclick="downloadFile(\'' + data.exportedFileName + '\')">Download</a>';
+	    showSuccessAlert('exportCustomerAccount','<liferay-ui:message key="SUCCESSMSG" />'+' '+ message);
+	}
 	
 	jQuery(document).ready(function($) {
         $("#exportCustomerAccount").submit(function(e){

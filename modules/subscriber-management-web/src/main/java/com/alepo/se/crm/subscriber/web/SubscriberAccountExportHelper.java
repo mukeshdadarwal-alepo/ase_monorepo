@@ -199,7 +199,7 @@ public class SubscriberAccountExportHelper extends SQLTableAjaxProcessor
             parameters.setEncryptionMethod(Zip4jConstants.ENC_METHOD_STANDARD);
             parameters.setPassword(password);
             zipFile.addFiles(filesToAdd, parameters);
-            additionalInfo.put("fileName", zipFile.getFile().getAbsolutePath());
+            additionalInfo.put("fileName", zipFile.getFile().getName());
             // Deleting the source file.
             exportFile.deleteOnExit();
         }
