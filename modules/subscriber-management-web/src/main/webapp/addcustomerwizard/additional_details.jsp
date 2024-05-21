@@ -19,7 +19,7 @@ $(document).ready(function() {
 	   $('.tab-content').removeAttr('style');
 	   $('.tab-content').attr('style', 'height: auto');
   });
-   $('#showLessDivSubscriber').on('click', function() {
+   $('#showMoreDivSubscriber').on('click', function() {
 	   $('.tab-content').removeAttr('style');
 	   $('.tab-content').attr('style', 'height: auto');
   });

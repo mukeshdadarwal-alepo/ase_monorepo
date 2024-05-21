@@ -103,7 +103,7 @@ function showConfirm() {
     var productName = productNameElement.value;
     $('.productName').html(productName);
 
-    var customFieldsHtml = '<div class="content-tab"><div  class="customer360card"><div class="customer-card-header "><label>Additional Details</label></div><div class="customer-card-body">';
+    var customFieldsHtml = '<div class="content-tab"><div  class="customer360card"><div class="customer-card-header "><h4>Additional Details</h4></div><div class="customer-card-body">';
     $("[name^='CUSTOMINFO']","#step-4").each(function () {
         if ($.trim($(this).val()) != "") {
             console.log("$(this).val() : " + $(this).val());
@@ -121,8 +121,8 @@ function showConfirm() {
    	var decimalPlaces = document.getElementById("decimalPlaces").value;
     var serviceHtml='<style>.subscriptioninfo td {border: 1px solid #CCC;} .note ul li, .note ol ul li {list-style: disc;}</style>'+
     							'<div class=""><table class="subscriptioninfo" style="width:100%;border-collapse: collapse;" name="subscriptionInfoTable">'+
-    							'<caption><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
-                                '<tr class="bg-400"><th><label style="text-align: center;" class="color-white">Sr.No</label></th><th><label style="text-align: center;" class="color-white">Service</label></th><th><label style="text-align: center;" class="color-white" >Service Option</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Period<br>Fees ('+currency+')</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Setup<br>Fees ('+currency+')'+
+    							'<caption class="px-5"><b>Plan : </b><p id="productName" class="productName" style="display:inline;">'+productName+'</p></caption>'+
+                                '<tr class="bg-300"><th><label style="text-align: center;" class="color-white">Sr.No</label></th><th><label style="text-align: center;" class="color-white">Service</label></th><th><label style="text-align: center;" class="color-white" >Service Option</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Period<br>Fees ('+currency+')</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Setup<br>Fees ('+currency+')'+
                                 '</label></th><th style="width:12%;"><label style="text-align: center;" class="color-white">Deposit<br>Fees ('+currency+')</label></th></tr>';
 
                 var counter = 1;
@@ -204,11 +204,11 @@ function showConfirm() {
     			totalDepositFees = currencyFormater(totalDepositFees,decimalPlaces);
     			serviceHtml+='<tr><td></td><td style="text-align: center"><label style="text-align:center;">Total</label></td><td></td><td style="text-align: center" id="totalPeriodFee">'+totalPeriodFees+'</td>'+
     			'<td style="text-align: center" id="totalSetupFee">'+totalSetupFees+'</td><td style="text-align: center" id="totalDepositFee">'+totalDepositFees+'</td></tr></table></div>';
-    			serviceHtml+='<br><div class="my-1 px-2">'+
+    			serviceHtml+='<br><div class="my-1 px-4">'+
                              '<br><label style="text-align: left">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Note :</label>'+
                              '<ul><li>Displayed payable amount is exclusive of discounts, taxes and proration.</li>'+
                              '<li>One time charges will be invoiced only for first period.</li></ul> </div>'+
-                             '<div class="col my-2 px-4 pb-4">'+
+                             '<div class="col my-2 px-5 pb-4">'+
                              '<br><table style="width:100%;"><tr><td style="width:75%;text-align:right;">Monthly Recurring charges ('+currency+') :</td><td style="text-align:center;" id="monthlyRecurringCharges">'+totalPeriodFees+'</td></tr>'+
                              '<tr><td style="text-align:right;">One Time Charges ('+currency+') :</td><td style="text-align:center;" id="totalOneTimeCharges">'+currencyFormater(parseFloat(totalSetupFees)+parseFloat(totalDepositFees),decimalPlaces)+'</td></tr>'+
                              '<tr><td colspan="2"><hr></td></tr>'+

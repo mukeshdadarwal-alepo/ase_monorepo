@@ -21,6 +21,7 @@ request.setAttribute("dir", dir);
 
 <style>
 .profile-pic{
+    padding: 10px;
 	width:65px;
 	height:65px; 
 	border-radius: 100px;
