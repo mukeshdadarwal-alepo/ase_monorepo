@@ -17,7 +17,7 @@
 
 <script>
     jQuery(document).ready(function(){
-    	jQuery( "#tabs" ).tabs({
+    	jQuery( "#alepo-tabs" ).tabs({
 			cache: true,
 			ajaxOptions: {
 				error: function( xhr, status, index, anchor ) {
@@ -33,7 +33,7 @@
 <div class="card">
   	<div class="alepo-card-body">
 		<div class="row px-4">
-			<div id="tabs" class="col-md-12 pb-2">
+			<div id="alepo-tabs" class="col-md-12 pb-2">
 			<ul>
 				<%	
 				for (Map.Entry<Long, ImportFileProcessor> entry : runningJobs.entrySet())
