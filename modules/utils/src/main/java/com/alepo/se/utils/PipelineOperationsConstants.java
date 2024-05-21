@@ -1,5 +1,15 @@
 package com.alepo.se.utils;
 
+/**
+ * The PipelineOperationsConstants class serves as a repository for constants used
+ * throughout the pipeline processing. It defines a centralized place to manage values
+ * that are used in multiple places within the pipeline operations, ensuring consistency
+ * and ease of maintenance.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class PipelineOperationsConstants
 {
 

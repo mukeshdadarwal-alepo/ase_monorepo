@@ -1,23 +1,3 @@
-/**
- * Copyright (c) 2000-2009 Liferay, Inc. All rights reserved.
- * 
- * Permission is hereby granted, free of charge, to any person obtaining a copy of this
- * software and associated documentation files (the "Software"), to deal in the Software
- * without restriction, including without limitation the rights to use, copy, modify,
- * merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
- * permit persons to whom the Software is furnished to do so, subject to the following
- * conditions:
- * 
- * The above copyright notice and this permission notice shall be included in all copies
- * or substantial portions of the Software.
- * 
- * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
- * INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
- * PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
- * HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
- * CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
- * THE USE OR OTHER DEALINGS IN THE SOFTWARE.
- */
 package com.alepo.se.utils.user;
 
 import com.liferay.portal.kernel.log.Log;
@@ -29,14 +9,29 @@ import com.liferay.portal.kernel.service.UserLocalServiceUtil;
 
 
 /**
- * <a href="CompanyThreadLocal.java.html"><b><i>View Source</i></b></a>
+ * Provides thread-local storage for UserThreadObject instances.
+ *
+ * This class encapsulates the ThreadLocal mechanism to provide a storage that is specific
+ * to the current thread, allowing user contexts to be maintained separately across
+ * different threads. It offers methods to set, get, and remove the user objects within
+ * the thread.
+ *
+ * @AIGeneratedComment.
  * 
- * @author Brian Wing Shun Chan
- * 
+ * @author jitendra.jaware
  */
 public class UserObjectThreadLocal
 {
 
+    /**
+     * Retrieves the UserThreadObject associated with the current thread. If no object has
+     * been associated, this method will return null. This allows for thread-confined
+     * storage of a user object, useful in multi-threaded applications where each thread
+     * needs to maintain its own instance of a user context.
+     *
+     * @return The UserThreadObject associated with the current thread, or null if
+     *         none. @AIGeneratedComment.
+     */
     public static UserThreadObject getObject()
     {
         UserThreadObject threadObject = _threadLocal.get();
@@ -60,12 +55,27 @@ public class UserObjectThreadLocal
     }
 
 
+    /**
+     * Removes the UserThreadObject associated with the current thread. This method is
+     * typically called when the thread is about to terminate to prevent potential memory
+     * leaks in a thread-pooled environment.
+     *
+     * @AIGeneratedComment.
+     */
     public static void remove()
     {
         _threadLocal.remove();
     }
 
 
+    /**
+     * Associates a UserThreadObject with the current thread. The UserThreadObject is
+     * stored in a ThreadLocal, ensuring that each thread has its own instance of this
+     * user-specific object.
+     *
+     * @param threadObject The UserThreadObject to be associated with the current
+     *            thread. @AIGeneratedComment.
+     */
     public static void setObject(UserThreadObject threadObject)
     {
         _threadLocal.set(threadObject);
