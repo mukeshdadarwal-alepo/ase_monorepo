@@ -57,10 +57,12 @@
 		$("#toggle-color").click(function() {
 			var useElement = this.querySelector("use");
 			if (useElement.getAttribute("href") === "/o/wintersky-theme/images/clay/icons.svg#sun") {
+				$('#adminLogo').attr('src', '/o/wintersky-theme/images/logo/logo-light.png');
 				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#moon"); // Change #moon to the appropriate icon name
 				localStorage.setItem('darkTheme', 'false');
 				applyColor('sun');
 			} else {
+				$('#adminLogo').attr('src', '/o/wintersky-theme/images/logo/logo-dark.png');
 				useElement.setAttribute("href", "/o/wintersky-theme/images/clay/icons.svg#sun");
 				localStorage.setItem('darkTheme', 'true');
 				applyColor('moon');	
@@ -82,7 +84,7 @@
 					<div class="container-fluid user-personal-bar nav_ht">
 						<div class="align-items-center autofit-row">
 							<a class="${logo_css_class} align-items-center d-md-inline-flex d-sm-none d-none logo-md" href="${themeDisplay.getPortalURL()}/group/admin" title="<@liferay.language_format arguments="" key="go-to-x" />">
-								<img alt="${logo_description}" class="mr-2" height="40" src="${site_logo}" />
+								<img id="adminLogo" alt="${logo_description}" class="mr-2" height="40" src="/o/wintersky-theme/images/logo/logo-light.png" />
 
 								<#if show_site_name>
 									<h2 class="font-weight-bold h2 mb-0 text-dark" role="heading" aria-level="1">${site_name}</h2>
@@ -151,7 +153,7 @@
 			<footer id="footer" role="contentinfo">
 				<div class="container-fluid p-3">
 					<div class="row px-2">
-						<div class="col-3 text-center text-md-left">
+						<div class="col-4 text-center text-md-left">
 							<@liferay.language key="footer-copyright" />
 							<a class="footer-text-color" target="_blank" href="<@liferay.language key="footer.company.url" />" rel="external"><@liferay.language key="footer.company" /></a>&nbsp;<@liferay.language key="footer.year" />&nbsp;
 							| &nbsp;<a class="footer-text-color" href="/o/alepo-theme/html/agreement.html" target="popup" 
