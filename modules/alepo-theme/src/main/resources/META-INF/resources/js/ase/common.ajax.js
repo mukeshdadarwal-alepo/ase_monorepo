@@ -397,7 +397,7 @@ function showSuccessAlert(formId, statusText, toastTime) {
 		title: 'Success:',
 		message: statusText,
 		toastProps: {
-			autoClose: toastTime || 5000,
+			autoClose: toastTime || 10000,
 		},
 		type: 'success',
 	});
