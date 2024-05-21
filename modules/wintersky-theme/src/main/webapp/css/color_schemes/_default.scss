@@ -1449,7 +1449,7 @@ input.dateTime  {
 }
 
 .aleposewrapper  #alepo-liferay-tabs .nav-underline .nav-item .nav-link.active:after {
-    background-color: var(--alepo-background-white)  !important;
+   background-color: transparent !important;
 }
 
 .aleposewrapper #alepo-liferay-tabs a:hover, .notificationwrapper a:hover, .login-container a:hover {
@@ -2172,7 +2172,7 @@ table.dataTable.no-footer {
     }
 }
 
-.profile-text-sms{
+.profile-text{
     padding-left: 10px !important;
     color: var(--alepo-color900);
 }
@@ -2361,10 +2361,6 @@ body, #wrapper {
   background-color: var(--alepo-dark500) !important;
 }
 
-.moon .sw-theme-arrows {
-  border: 1px solid var(--alepo-dark100) !important;
-}
-
 .moon .aleposewrapper fieldset, .notificationwrapper fieldset {
     border: 2px solid var(--alepo-color100);
 }
@@ -2377,27 +2373,6 @@ body.moon  .seperator {
       background: transparent !important;
 }
 
-
-.moon .sw-theme-arrows>.nav .nav-link.default {
-  background-color: var(--alepo-dark200) !important;
-}
-
-.moon .sw-theme-arrows>.nav .nav-link.default::after {
-    border-left-color: var(--alepo-dark200);
-}
-
-.moon .sw-theme-arrows>.nav .nav-link.error {
-    border-color: var(--alepo-color100) !important;
-    background: var(--alepo-color100) !important;
-}
-
-.moon .sw-theme-arrows>.nav .nav-link.error::after ,.moon .sw-theme-arrows>.nav .nav-link.default.error::after {
-    border-left-color: var(--alepo-color100) !important;
-}
-
-.moon .sw-theme-arrows>.nav .nav-link.done::after ,.moon .sw-theme-arrows>.nav .nav-link.default.done::after {
-    border-left-color: var(--alepo-color700) !important;
-}
 .moon .chosen-container .chosen-drop {
     border: 1px solid var(--alepo-dark100) !important;
     background: var(--alepo-dark100) !important;
@@ -2417,10 +2392,6 @@ body.moon  .seperator {
   background-color: var(--alepo-dark400) !important;
   background-image: linear-gradient(var(--alepo-color100) 20%, var(--alepo-color100) 50%, var(--alepo-color100) 52%, var(--alepo-color100) 100%) !important;
   color: var(--alepo-color1000) !important;
-}
-
-.moon .sw-theme-arrows>.nav .nav-link.active::after {
-  border-left-color: var(--alepo-color500) !important;
 }
 
 .chosen-container-active .chosen-choices {
@@ -2527,3 +2498,54 @@ body hr:before {
 .moon .alepo-bootstrap-tab .nav-tabs + .tab-content .tab-pane {
     background-color: var(--alepo-dark200);
 }
+
+.alepo-bootstrap-tab .nav-tabs .nav-link:active {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+.select-full-width{
+    min-width: 50%;
+    max-width: 100%;
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.default {
+  background-color: var(--alepo-dark100);
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.default.active {
+    border-color: var(--alepo-color600);
+    background: var(--alepo-color600);
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.default::after {
+    border-left-color: var(--alepo-dark100);
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.error {
+  color: var(--alepo-color1000) !important;
+  border-color: var(--alepo-color100);
+  background: var(--alepo-color100);
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.error::after {
+  border-left-color: var(--alepo-color100);
+}
+
+.moon .sw-theme-arrows {
+    border: 1px solid var(--alepo-dark400);
+}
+
+.moon .sw-theme-arrows > .nav .nav-link.default.active::after {
+  border-left-color: var(--alepo-color600);
+}
+
+.moon .sw-theme-arrows>.nav .nav-link.default.done {
+      border-color: var(--alepo-color500);
+      background: var(--alepo-color500);
+      cursor: pointer;
+  }
+
+ .moon  .sw-theme-arrows>.nav .nav-link.default.done::after {
+      border-left-color: var(--alepo-color500);
+  }
