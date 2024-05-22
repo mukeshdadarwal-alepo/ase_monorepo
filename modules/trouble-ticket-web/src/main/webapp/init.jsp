@@ -25,6 +25,7 @@
 <%@page import="javax.portlet.PortletRequest"%>
 <!-- Java Dependancies -->
 <%@page import="java.util.*"%>
+<%@page import="java.text.*"%>
 <%@page import="java.util.concurrent.ConcurrentHashMap"%>
 <!-- 3rd Party Dependancies -->
 <%@page import="org.apache.commons.lang.*"%>
