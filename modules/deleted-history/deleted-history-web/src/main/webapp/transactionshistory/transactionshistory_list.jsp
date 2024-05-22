@@ -30,7 +30,7 @@
 	languageKeyPrefix="DELETEDUSERFINANCIALTRANSACTIONSHISTORY"
 	entityClass="<%=SubscriberHistory.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
-	hidddenColumnsIndex="5"
+	hiddenColumnsIndex="5"
 	addVisible="false"
 	deleteVisible="false" 
 	showUpdateLink="false" 

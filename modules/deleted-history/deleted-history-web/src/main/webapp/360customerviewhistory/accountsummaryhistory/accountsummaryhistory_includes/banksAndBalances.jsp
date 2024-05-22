@@ -81,7 +81,7 @@ function prepareBalanceForDisplay(bankCategory, balance, isUnlimited)
             processorClass="<%= DataTableAjaxProcessor.class.getName() %>"
             sAjaxSource="<%=cleanResourceURL.toString() %>"
             sDom='<"alptabletop"l>r<"alptablewrapper"t>ip<"alptablebottom">'
-            hidddenColumnsIndex="0,3,7"
+            hiddenColumnsIndex="0,3,7"
             aaSorting="[[ 1, 'asc']]"
             sortedColumnIndex=""
             pushVariables="<%=pushVariables%>"

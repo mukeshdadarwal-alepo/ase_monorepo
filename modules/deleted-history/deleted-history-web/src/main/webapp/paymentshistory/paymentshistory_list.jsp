@@ -26,7 +26,7 @@
     languageKeyPrefix="DELETEDUSERPAYMENTSHISTORY"
     entityClass="<%=SubscriberHistory.class.getName()%>"
     processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
-    hidddenColumnsIndex="0,5,6,9"
+    hiddenColumnsIndex="0,5,6,9"
     aaSorting="[[ 1, 'asc']]"
     sortedColumnIndex="0,1,2,3,4,5,6,7,8,9"
     addVisible="false"

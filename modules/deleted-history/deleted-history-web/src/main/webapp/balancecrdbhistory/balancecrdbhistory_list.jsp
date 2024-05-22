@@ -41,7 +41,7 @@
     languageKeyPrefix="BalanceCrDbHistory"
     entityClass="<%=Subscriber.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
-    hidddenColumnsIndex="6,7,8,9,10"
+    hiddenColumnsIndex="6,7,8,9,10"
 	sortedColumnIndex="0,1,2,3,4,10"
 	addVisible="false">
 	
