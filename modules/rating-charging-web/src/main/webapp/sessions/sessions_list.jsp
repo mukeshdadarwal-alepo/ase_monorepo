@@ -254,7 +254,7 @@ $(document).ready(function() {
 		table.sessions.destinationHost,
 		table.sessions.originRealm,
 		table.sessions.destinationRealm,
-		table.sessions.framedIpAddress,
+		[ip]table.sessions.framedIpAddress,
 		[d]table.sessions.startDateTime,
 		[d]table.sessions.lastUpdateTime"
 	queryId="parentsessions.list" 	

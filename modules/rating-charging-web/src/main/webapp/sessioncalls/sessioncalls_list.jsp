@@ -194,7 +194,7 @@ $(document).ready(function() {
 		table.a.ALEPOEDRID,
 		table.a.PARENTSESSIONID,
 		null"
-	searchColumns="table.a.subscriberId,table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime"
+	searchColumns="table.users.userId,table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	queryId="EDR.DETAILSLIST"
 	usePostMethod="true"	
@@ -210,7 +210,7 @@ $(document).ready(function() {
 	deleteVisible="false"
 	beforecallbackfunction="userFilter">
 	
-	<searchColumnCriterias columnName="table.a.subscriberId">
+	<searchColumnCriterias columnName="table.users.userId">
             eq=Is
     </searchColumnCriterias>
 	
