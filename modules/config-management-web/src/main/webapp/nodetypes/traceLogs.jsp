@@ -369,7 +369,7 @@ function editURL(row){
 	queryId="TraceConfigurations.list"
 	languageKeyPrefix="NODETYPES_TRACE_LOGS"
 	entityClass="<%=TraceConfigurations.class.getName() %>"
-	hidddenColumnsIndex="5,7,8"
+	hiddenColumnsIndex="5,7,8"
 	addVisible="false"
 	addMvcPath="/nodetypes/addtrace.jsp"
 	updateMvcPath="/nodetypes/addtrace.jsp"
