@@ -17,9 +17,10 @@ List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(quer
 	<% 
 	boolean available = false;
 	String comments = StringPool.BLANK;
+	SimpleDateFormat dateFormat = new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT);
 	for(Object ticketHistory : ticketHistoryList){
 	    Object[] ticketHistoryObj=(Object[])ticketHistory;
-				Date lastModifyDate = new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).parse(String.valueOf(ticketHistoryObj[3]));
+				Date lastModifyDate = dateFormat.parse(String.valueOf(ticketHistoryObj[3]));
 				if (noteType.equalsIgnoreCase("internalComments")){
 					comments = String.valueOf(ticketHistoryObj[0]);
 				}
