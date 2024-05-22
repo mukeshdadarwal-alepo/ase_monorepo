@@ -1,28 +1,37 @@
 <%@ include file="../init.jsp" %>
+<%@page import="com.alepo.se.crm.tt.service.CustomQueryLocalServiceUtil"%>
 <%
 Long troubleTicketIndex = Long.parseLong(request.getParameter("recId"));
 String noteType = request.getParameter("noteType");
-DynamicQuery ticketHistory = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery().
+/*DynamicQuery ticketHistory = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery().
 	add(PropertyFactoryUtil.forName("troubleTicketIndex").eq(troubleTicketIndex));
-List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(ticketHistory);
+List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(ticketHistory);*/
+
+String query = "SELECT INTERNALCOMMENTS,EXTERNALCOMMENTS,OPERATOR,LASTMODIFY FROM troubleticketshistory where TROUBLETICKETINDEX = " + troubleTicketIndex;
+List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, 9999);
+
 %>
 
 <div class="container-fluid">
 	<div class="row px-4">
 	<% 
 	boolean available = false;
-	for(Object ticketHistoryObj : ticketHistoryList){
-				TroubleTicketsHistory troubleTicketobj = (TroubleTicketsHistory)ticketHistoryObj;
-				String comments = troubleTicketobj.getExternalComments();
+	String comments = StringPool.BLANK;
+	for(Object ticketHistory : ticketHistoryList){
+	    Object[] ticketHistoryObj=(Object[])ticketHistory;
+				Date lastModifyDate = new SimpleDateFormat(AjaxHelper.DATABASE_DATE_FORMAT).parse(String.valueOf(ticketHistoryObj[3]));
 				if (noteType.equalsIgnoreCase("internalComments")){
-					comments = troubleTicketobj.getInternalComments();
+					comments = String.valueOf(ticketHistoryObj[0]);
+				}
+				else{
+				    comments = String.valueOf(ticketHistoryObj[1]);
 				}
 				if (!StringUtils.isEmpty(comments.trim())){
 					available = true;
 %>
 				<div class="col-md-12 pb-2" >
 					<div class="row">
-						<label><%=troubleTicketobj.getUpdatedBy() %>&nbsp;-&nbsp;<%=AjaxHelper.formatDate(troubleTicketobj.getLastModify()) %></label>
+						<label><%=String.valueOf(ticketHistoryObj[2]) %>&nbsp;-&nbsp;<%=AjaxHelper.formatDate(lastModifyDate)%></label>
 					</div>
 					<div class="row">
 						<hr class="line-seperator">
