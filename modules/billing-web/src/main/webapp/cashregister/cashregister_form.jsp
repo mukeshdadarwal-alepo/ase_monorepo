@@ -131,7 +131,7 @@
 		}
 	});
 	function withDrawMoneyPopup(index){
-		modalPopup('<liferay-ui:message key="CD_WITHDRAW" />','${withdrawURL}&cashRegisterIndex=' + index + '',400,580);
+		modalPopup('<liferay-ui:message key="CD_WITHDRAW" />','${withdrawURL}&cashRegisterIndex=' + index + '',400,550);
 	}
 	function clockInOut(){
 		console.log('test');
