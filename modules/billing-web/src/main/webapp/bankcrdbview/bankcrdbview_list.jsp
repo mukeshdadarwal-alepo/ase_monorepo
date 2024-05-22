@@ -64,7 +64,7 @@
     addVisible="false"
 	entityClass="<%=UserBankLog.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="6,7,8"
+    hiddenColumnsIndex="6,7,8"
     sortedColumnIndex="3"
 	aaSorting="[[ 3, 'asc' ]]" 
 	beforecallbackfunction="pushfunction" 

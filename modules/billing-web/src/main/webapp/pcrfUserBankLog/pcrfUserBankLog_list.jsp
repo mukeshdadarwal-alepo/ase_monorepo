@@ -21,7 +21,7 @@
     addVisible="false"
 	entityClass="<%=UserBankLog.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"	
-    hidddenColumnsIndex="4"
+    hiddenColumnsIndex="4"
 	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSearch="table.USERBANKLOG.CREATEDATE">
 	
 	<searchColumnCriterias columnName="table.USERBANKLOG.TRANSACTIONVALUE">

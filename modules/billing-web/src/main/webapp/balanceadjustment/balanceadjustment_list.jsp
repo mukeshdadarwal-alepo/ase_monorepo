@@ -56,7 +56,7 @@
 		 processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	     addMvcPath="/balanceadjustment/balanceadjustment_form.jsp"
 	     updateMvcPath="/balanceadjustment/balanceadjustment_form.jsp" 
-   		 hidddenColumnsIndex="5,6,7,8,9" 
+   		 hiddenColumnsIndex="5,6,7,8,9" 
    		 addVisible="true" 
    		 defaultDate="1"
    		 sortedColumnIndex="1"

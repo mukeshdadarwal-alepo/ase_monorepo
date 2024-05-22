@@ -292,7 +292,7 @@
 	languageKeyPrefix="PaymentLogs"
 	entityClass="<%= Payments.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,26"
+	hiddenColumnsIndex="5,10,11,12,14,15,16,17,18,19,20,21,22,23,24,26"
 	sortedColumnIndex="1"
 	addVisible="false"
 	deleteVisible="false"

@@ -18,7 +18,7 @@
 		languageKeyPrefix="PAYMENTALLOCATION" 
 		entityClass="<%=PaymentAllocation.class.getName() %>"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 
-		hidddenColumnsIndex="0,5" 
+		hiddenColumnsIndex="0,5" 
 		addVisible="false" 
 		defaultDate="1" 
 		dataColumnToAddDefaultDateSearch="">

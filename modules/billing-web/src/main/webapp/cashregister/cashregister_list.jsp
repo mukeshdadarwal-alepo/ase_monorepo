@@ -84,7 +84,7 @@
 	table.CD.STATUS,
 	assign"
 	queryId="CASHREGISTER.LIST" 
-	hidddenColumnsIndex="1" 
+	hiddenColumnsIndex="1" 
 	languageKeyPrefix="CASHREGISTER"
 	sortedColumnIndex="1"
 	aaSorting='[[ 1, "asc" ]]'
