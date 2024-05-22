@@ -56,10 +56,10 @@ try{
                     </div>
                     <div class="panel-footer">
                         <div class="row nowrap ">
-                            <div class="col-lg-5 col-md-5 col-xs-5 nowrap">
+                            <div class="col-lg-9 col-md-9 col-xs-9 nowrap">
                                 <br><input type="hidden" value="1" id="<%=inventoryType.getInventoryTypeIndex() %>_qty"/>
                             </div>
-                            <div class="col-lg-7 col-md-7 col-xs-7 nowrap">
+                            <div class="col-lg-3 col-md-3 col-xs-3 nowrap">
                                 <button class="btn btn-outline-primary" id="<%=inventoryType.getInventoryTypeIndex() %>_addbutton" onclick="return addOrderToCart('<%=inventoryType.getInventoryTypeIndex() %>',this, '<%=inventoryTypes %>','<%=inventoryRepository.getSerialNumber()%>')">
 									<span><i style="font-size:10pt" class="fa fa-shopping-cart" aria-hidden="true"></i> &nbsp; <liferay-ui:message key="ADD_TO_CART" /> </span></button>
                             </div>

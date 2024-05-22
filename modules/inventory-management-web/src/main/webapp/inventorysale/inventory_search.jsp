@@ -2,11 +2,13 @@
     
 renderURL.setParameter("mvcPath", "/inventorysale/search_result.jsp");
 renderURL.setParameter("CMD", "view");
+renderURL.setWindowState(LiferayWindowState.POP_UP);
 %>
 <script type="text/javascript">
     var affiliateName='<%=affiliateName%>';
     $(document).ready(function() {
     	var ele = $('#search-button');
+    	var res=$('#searchresult');
         $('#search-button').click(function() {
         	var downloading;
             var serialNumber=$('#serialNumber').val();
@@ -14,10 +16,8 @@ renderURL.setParameter("CMD", "view");
             var inventoryType = $('#inventoryTypeID').val();
             var url = '<%=renderURL%>';
             if(serialNumber==''){
-                console.log('inside serialNumber blank check:');
                 if (tagName ==='' && inventoryType === '')
                 {
-                    console.log('inside tagName , inventoryType blank check:');
                     $('.alepotag').css("display","block");
                     $('.alepopanel').css("display","block");
                 }
@@ -39,12 +39,12 @@ renderURL.setParameter("CMD", "view");
                     success: function(data)
                     {
                         console.log('success');
-                        ele.html(data);
+                        res.html(data);
                     },
                     error: function(data)
                     {
                         console.log('error');
-                        ele.html('Error occurred!');
+                        res.html('Error occurred!');
                     }
                 });
             }
@@ -66,7 +66,6 @@ renderURL.setParameter("CMD", "view");
             }
             else if(tagName==='' && inventoryType!='')
             {
-                console.log('inside tagName  blank ,inventoryType not  blank check:');
                 $('.alepotag').css("display","none");
                 $('.alepopanel').css("display","none");
                 var selector = 'div[name*="'+inventoryType+'"]';
@@ -147,11 +146,14 @@ renderURL.setParameter("CMD", "view");
                                 <input class="search-btn" type="button" id="search-button" value="Search" />
                                 <input class="reset-button" type="button" value="Reset">
                             </div>
-                            <div class="col-lg-4 col-md-4 col-xs-4" id="searchresult">
-                            </div>
+                            
                         </div>
                     </div>
                 </div>
             </div>
         </div>
+    </div>
+    <div>
+	    <div id="searchresult">
+	 	</div>
     </div>
