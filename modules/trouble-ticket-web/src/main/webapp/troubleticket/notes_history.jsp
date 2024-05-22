@@ -1,5 +1,5 @@
 <%@ include file="../init.jsp" %>
-<%@page import="com.alepo.se.crm.tt.service.CustomQueryLocalServiceUtil"%>
+<%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%
 Long troubleTicketIndex = Long.parseLong(request.getParameter("recId"));
 String noteType = request.getParameter("noteType");
@@ -8,7 +8,7 @@ String noteType = request.getParameter("noteType");
 List<Object> ticketHistoryList = TroubleTicketsHistoryLocalServiceUtil.dynamicQuery(ticketHistory);*/
 
 String query = "SELECT INTERNALCOMMENTS,EXTERNALCOMMENTS,OPERATOR,LASTMODIFY FROM troubleticketshistory where TROUBLETICKETINDEX = " + troubleTicketIndex;
-List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(query, null, null, null, 0, 9999);
+List<Object> ticketHistoryList = CustomQueryLocalServiceUtil.queryResultSet(query, 9999);
 
 %>
 
