@@ -27,7 +27,6 @@
 		border:#999 1px solid;
 	}
 	#ServiceViewer{
-     padding-right: 5em !important;
      padding-top: 1em !important;
 	}
 </style>
@@ -45,7 +44,6 @@
 				<div id="service-renderer alptablewrapper">
 					<table class="taglib-search-iterator">
 						<tr class='header'>
-							<th></th>
 							<th>Services</th>
 							<th>Period Fee</th>
 							<th>Setup Fee</th>
@@ -225,14 +223,14 @@
 			</div>
 </div>
     </div>
-    <div class="row">
-        <div class="col-md-12 p-3">
+    <div>
+        <div class="col-md-12 pt-3">
             <div class="row">
                 <label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
             </div>
             <div class="row comments">
                 <textarea
-				name="<portlet:namespace/>operationComment" class="required"
+				name="<portlet:namespace/>operationComment" class="required w-100"
 				maxchars="750"></textarea>
             </div>
         </div>

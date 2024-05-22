@@ -178,7 +178,7 @@ $("input[name=searchCouponCodes]").show();
 											<portlet:param name="mvcPath" value="/addcustomerwizard/couponCode_popup.jsp" />
 											<portlet:param name="CMD" value="couponCode_popup" />
 									</portlet:renderURL>
-									<alepo-core:buttonsearch id="promotionalCode" inputValue="" readOnly="readonly" buttonName="searchCouponCodes" buttonClass="mt-4 mr-5" iconClass="pr-2 pt-1" name="promotionalCode" popuptitle="APPLY_COUPON_CODE" modalurl='<%=couponCodeByUrl%>' popupwidth="700" popupheight="600" popupId="" />
+									<alepo-core:buttonsearch id="promotionalCode" inputValue="" readOnly="readonly" buttonName="searchCouponCodes" buttonClass="mt-4 mr-4" iconClass="pr-2 pt-1" name="promotionalCode" popuptitle="APPLY_COUPON_CODE" modalurl='<%=couponCodeByUrl%>' popupwidth="700" popupheight="600" popupId="" />
 									<a href="javascript: void(0);" id="remove" onClick="removeOfferDetails()">&nbsp;Remove&nbsp;</a>	
 							</alepo-core:div>							
 							</alepo-core:div>
@@ -207,7 +207,7 @@ $("input[name=searchCouponCodes]").show();
 									<portlet:param name="mvcPath" value="/addcustomerwizard/user_popup.jsp" />
 									<portlet:param name="CMD" value="parent_popup" />
 								</portlet:renderURL>
-								<button type="button" name="search" class="btn btn-outline-primary input-search-icon mt-4" onclick="var acWindow = modalPopup('<liferay-ui:message key="PARENT_USER"/>','<%=mbrSearchUrl%>',700, 600); acWindow.focus();"><i class="fa-solid fa-magnifying-glass"></i></button>
+								<alepo-core:buttonsearch  id="userSearch" inputValue="" readOnly="readonly" buttonName="searchUser" buttonClass="mt-4 mr-4" iconClass="pr-2 pt-1" name="searchUser" popuptitle="PARENT_USER" modalurl='<%=mbrSearchUrl%>' popupwidth="700" popupheight="600" popupId=""/>
 						</alepo-core:div>
 					</alepo-core:div>
 					<alepo-core:div id="paymentResponsibleContainer" class="col-md-6 pb-2 pt-4 px-0">
