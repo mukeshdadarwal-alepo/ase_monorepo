@@ -322,7 +322,7 @@
 								<label><alepo-core:message key="PRODUCTS_START_DATE"/></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:input type="text" name="startDate" readonly  id="startDate"  class="dateTime notPastDate" value="<%=sd%>"></alepo-core:input> 
+								<alepo-core:input type="text" name="startDate" readonly="readonly"  id="startDate"  class="dateTime notPastDate" value="<%=sd%>"></alepo-core:input>
 							</alepo-core:div>
 						</alepo-core:div>
 						<alepo-core:div dependson="endDate" class="col-md-6 pb-2">
@@ -330,7 +330,7 @@
 								<label><alepo-core:message key="PRODUCTS_END_DATE"/></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:input type="text" name="endDate"  readonly id="endDate"  class="dateTime notPastDate" value="<%=ed%>"></alepo-core:input> 
+								<alepo-core:input type="text" name="endDate"  readonly="readonly" id="endDate"  class="dateTime notPastDate" value="<%=ed%>"></alepo-core:input>
 							</alepo-core:div>
 						</alepo-core:div>
 					</alepo-core:div>
