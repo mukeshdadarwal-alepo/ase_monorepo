@@ -99,7 +99,7 @@ var transferTypeMap = new Map();
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addVisible="false"
 	deleteVisible="false"
-	hidddenColumnsIndex="1,3,4">
+	hiddenColumnsIndex="1,3,4">
 	
   <fnrender columnIndex="2">
     return transferTypeMap.get(row['TRANSFERTYPE']);

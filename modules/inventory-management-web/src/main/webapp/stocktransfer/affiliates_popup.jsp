@@ -102,7 +102,7 @@ function checkDeleteAll(obj) {
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	pushVariables="<%=pushVariables%>"
-	hidddenColumnsIndex="2" addVisible="false"  deleteVisible="false" aaSorting="[[2,'asc']]">	
+	hiddenColumnsIndex="2" addVisible="false"  deleteVisible="false" aaSorting="[[2,'asc']]">	
 	<fnrender columnIndex="0"> 	    	    
 		if(affNamesMap[row['affiliateName']] != undefined){
 		 return '<input type="checkbox" name="deleteItem" checked onclick="checkAffiliate(this);" value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	

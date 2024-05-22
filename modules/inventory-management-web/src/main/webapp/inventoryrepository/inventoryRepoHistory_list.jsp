@@ -66,7 +66,7 @@ function renderStatus(inveRepoQuranTime,releasedOn,status)
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath="" 
-	hidddenColumnsIndex="0,4,6,10,11,12" addVisible="false" >
+	hiddenColumnsIndex="0,4,6,10,11,12" addVisible="false" >
 	<fnrender columnIndex="3"> 
 		if(row['fromLocationType'] && row['fromLocationType']!=''){
 			return row['fromLocation'] +" ("+row['fromLocationType']+")";
