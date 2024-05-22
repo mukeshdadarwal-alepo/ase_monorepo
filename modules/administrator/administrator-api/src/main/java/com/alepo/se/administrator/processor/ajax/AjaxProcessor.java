@@ -43,7 +43,7 @@ public abstract class AjaxProcessor
     /** The method map_. */
     protected Map<String, Method> methodMap_;
     /** The s columns_. */
-    protected List<String> sColumns_;
+    protected List<String> sColumns_ = new ArrayList<>();
     /** The request_. */
     protected HttpServletRequest request_;
     /** The model class_. */
@@ -89,7 +89,10 @@ public abstract class AjaxProcessor
                 logger.debug(buff);
             }
             String sColumnList = request_.getParameter("sColumns");
-            sColumns_ = Arrays.asList(sColumnList.split(","));
+            if (sColumnList != null)
+            {
+                sColumns_ = Arrays.asList(sColumnList.split(","));
+            }
             logger.debug("sCoumns=" + sColumns_);
         }
         catch (Exception e)
