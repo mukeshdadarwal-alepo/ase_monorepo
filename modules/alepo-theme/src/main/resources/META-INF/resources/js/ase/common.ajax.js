@@ -1088,6 +1088,7 @@ function loadCustomFileds(entityName, recordId, divIdToPopulate){
 }
 
 function displayPage(url, divToReplace, extendSuccessAction, actionDiv){
+	checkUserLoggedStatus();
 	if ( typeof(divToReplace) !="undefined"){
 		divToReplace = "#" + divToReplace;
 	}
@@ -1308,6 +1309,36 @@ function getQueryParameters() {
   
   return queryParams;
 }
+
+// Function to Destroy and Recreate datePicker
+function datepickerDestroyandRecreate(){
+	 $('input.datepicker').datepicker('destroy').datepicker();
+    $('#ui-datepicker-div').remove();
+    $('.datepicker').datepicker(event,ui);
+}
+
+// Function to add minutes to DateTime
+function addMinutesToDateTime(dateTimeString, minutesToAdd) {
+    // Create a Date object directly from the input string
+    const dateTime = new Date(dateTimeString);
+
+    // Add the minutes
+    dateTime.setMinutes(dateTime.getMinutes() + minutesToAdd);
+
+    // Format the date and time to "Month Day, Year HH:mm:ss"
+    const formattedDateTime = dateTime.toLocaleString('en-US', {
+        month: 'long',
+        day: 'numeric',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    });
+
+    return formattedDateTime;
+}
+
 function checkUserLoggedStatus(){
 	Liferay.Service(
 			  '/user/get-current-user',
