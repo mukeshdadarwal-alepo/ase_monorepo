@@ -125,8 +125,8 @@
  	</fnrender>
  	
  	<actionHTML>
-	    <input class="view-button float-right"  type="Button" value="<liferay-ui:message key="VIEW_LUA_FILE"/>"  onClick="javascript:modalPopup('<liferay-ui:message key="VIEW_LUA" />','<%=viewURL.toString()%>','700','700');"  /> 		
-    	<input id="changepriority-button" class="update-button float-right" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>" onClick="javascript:modalPopup('<liferay-ui:message key="CHANGE_PRIORITY" />','<%=changePriorityURL %>','650','650');" />
+	    <input class="view-button float-right"  type="Button" value="<liferay-ui:message key="VIEW_LUA_FILE"/>"  onClick="javascript:modalPopup('<liferay-ui:message key="VIEW_LUA" />','<%=viewURL.toString()%>','750','600');"  />
+    	<input id="changepriority-button" class="update-button float-right" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>" onClick="javascript:modalPopup('<liferay-ui:message key="CHANGE_PRIORITY" />','<%=changePriorityURL %>','620','300');" />
     	<input id="add-button" type="Button" class="float-right" value="<liferay-ui:message key="CHARGEABLEEVENT_ADD_EVENTCHANGE"/>" onClick="location.href='<%=addURL.toString()%>'" />
     </actionHTML>
 		

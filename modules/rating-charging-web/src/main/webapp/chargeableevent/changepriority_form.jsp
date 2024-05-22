@@ -68,7 +68,7 @@
 <div class="container-fluid">
 <form id="changePriority" name="<portlet:namespace/>changePriority" action="<%= actionURL1 %>" method="POST">
 		<alepo-core:div class="row">	
-		<div class="col-md-12"style="height: 450px;">
+		<div class="col-md-12">
 			<alepo-core:div class="taglib-search-iterator" style="text-align: center; width: 100%;" >
 						<ul id="sortable">
 							<%
