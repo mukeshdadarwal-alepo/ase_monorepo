@@ -102,7 +102,7 @@ public class DataTableTagAttributes extends BodyTagSupport
     /** The language key prefix. */
     protected String languageKeyPrefix;
     /** The hiddden columns index. */
-    protected String hidddenColumnsIndex;
+    protected String hiddenColumnsIndex;
     /** The sorted column index. */
     protected String sortedColumnIndex;
     /** The s taglib table. */
@@ -644,9 +644,9 @@ public class DataTableTagAttributes extends BodyTagSupport
      *
      * @return the hidden columns index
      */
-    public String getHidddenColumnsIndex()
+    public String getHiddenColumnsIndex()
     {
-        return hidddenColumnsIndex;
+        return hiddenColumnsIndex;
     }
 
 
@@ -666,9 +666,9 @@ public class DataTableTagAttributes extends BodyTagSupport
      *
      * @param hiddenColumnsIndex the new hidden columns index
      */
-    public void setHidddenColumnsIndex(String hidddenColumnsIndex)
+    public void setHiddenColumnsIndex(String hiddenColumnsIndex)
     {
-        this.hidddenColumnsIndex = hidddenColumnsIndex;
+        this.hiddenColumnsIndex = hiddenColumnsIndex;
     }
 
 
@@ -1128,8 +1128,8 @@ public class DataTableTagAttributes extends BodyTagSupport
                 + ", processorClass=" + processorClass + ", datatableColumns=" + datatableColumns + ", queryId=" + queryId + ", searchColumns="
                 + searchColumns + ", tableIdentifier=" + tableIdentifier + ", strutsPath=" + strutsPath + ", addVisible=" + addVisible
                 + ", deleteVisible=" + deleteVisible + ", searchVisible=" + searchVisible + ", addCMD=" + addCMD + ", deleteCMD=" + deleteCMD
-                + ", updateCMD=" + updateCMD + ", entityClass=" + entityClass + ", languageKeyPrefix=" + languageKeyPrefix + ", hidddenColumnsIndex="
-                + hidddenColumnsIndex + ", sortedColumnIndex=" + sortedColumnIndex + ", sTaglibTable=" + sTaglibTable + ", searchColumnCount="
+                + ", updateCMD=" + updateCMD + ", entityClass=" + entityClass + ", languageKeyPrefix=" + languageKeyPrefix + ", hiddenColumnsIndex="
+                + hiddenColumnsIndex + ", sortedColumnIndex=" + sortedColumnIndex + ", sTaglibTable=" + sTaglibTable + ", searchColumnCount="
                 + searchColumnCount + ", beforecallbackfunction=" + beforecallbackfunction + ", pushVariables=" + pushVariables + ", defaultDate="
                 + defaultDate + ", dataColumnToAddDefaultDateSearch=" + dataColumnToAddDefaultDateSearch + ", addUpdateWithPopup="
                 + addUpdateWithPopup + ", showUpdateLink=" + showUpdateLink + ", autoAlignDates=" + autoAlignDates + "]";
