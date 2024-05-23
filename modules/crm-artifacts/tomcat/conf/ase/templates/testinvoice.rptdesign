@@ -189,7 +189,7 @@
                 <structure>
                     <property name="name">billingParam</property>
                     <property name="paramName">billIndex</property>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                     <property name="position">1</property>
                     <property name="isInput">true</property>
                     <property name="isOutput">false</property>
@@ -293,7 +293,7 @@ where
                 <structure>
                     <property name="name">billingParam</property>
                     <property name="paramName">billIndex</property>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                     <property name="position">1</property>
                     <property name="isInput">true</property>
                     <property name="isOutput">false</property>
@@ -361,7 +361,7 @@ where
                 <structure>
                     <property name="name">param_1</property>
                     <property name="paramName">billIndex</property>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                     <property name="position">1</property>
                     <property name="isInput">true</property>
                     <property name="isOutput">false</property>
@@ -457,7 +457,7 @@ where
                     <structure>
                         <property name="position">18</property>
                         <property name="name">BILLINDEX</property>
-                        <property name="dataType">integer</property>
+                        <property name="dataType">string</property>
                     </structure>
                     <structure>
                         <property name="position">19</property>
@@ -574,7 +574,7 @@ where
                     <property name="position">18</property>
                     <property name="name">BILLINDEX</property>
                     <property name="nativeName">BILLINDEX</property>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                 </structure>
                 <structure>
                     <property name="position">19</property>
@@ -724,7 +724,7 @@ AND BT.BANKCATEGORY = 1;]]></xml-property>
                 <structure>
                     <property name="name">param_1</property>
                     <property name="paramName">billIndex</property>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                     <property name="position">1</property>
                     <property name="isInput">true</property>
                     <property name="isOutput">false</property>
@@ -740,7 +740,7 @@ AND BT.BANKCATEGORY = 1;]]></xml-property>
                     <structure>
                         <property name="position">2</property>
                         <property name="name">BILLINDEX</property>
-                        <property name="dataType">integer</property>
+                        <property name="dataType">string</property>
                     </structure>
                     <structure>
                         <property name="position">3</property>
@@ -766,7 +766,7 @@ AND BT.BANKCATEGORY = 1;]]></xml-property>
                     <property name="position">2</property>
                     <property name="name">BILLINDEX</property>
                     <property name="nativeName">BILLINDEX</property>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                 </structure>
                 <structure>
                     <property name="position">3</property>
@@ -794,7 +794,7 @@ where billindex=?]]></xml-property>
                 <structure>
                     <property name="name">param_1</property>
                     <property name="paramName">billIndex</property>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                     <property name="position">1</property>
                     <property name="isInput">true</property>
                     <property name="isOutput">false</property>
@@ -1999,7 +1999,7 @@ b.BILLINDEX = ?;
                     <property name="name">BILLINDEX</property>
                     <text-property name="displayName">BILLINDEX</text-property>
                     <expression name="expression" type="javascript">dataSetRow["BILLINDEX"]</expression>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                 </structure>
                 <structure>
                     <property name="name">TOTAL</property>
@@ -5443,7 +5443,7 @@ b.BILLINDEX = ?;
                     <property name="name">BILLINDEX</property>
                     <text-property name="displayName">BILLINDEX</text-property>
                     <expression name="expression" type="javascript">dataSetRow["BILLINDEX"]</expression>
-                    <property name="dataType">integer</property>
+                    <property name="dataType">string</property>
                 </structure>
                 <structure>
                     <property name="name">FOREIGNCURRENCYTOTAL</property>
