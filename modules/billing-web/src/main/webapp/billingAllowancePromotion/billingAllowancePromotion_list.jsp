@@ -18,7 +18,7 @@
 	languageKeyPrefix="BILLINGALLOWANCEPROMOTION"
 	entityClass="<%=BillingAllowancePromotion.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0"  
+	hiddenColumnsIndex="0"  
 	addVisible="false" 
 	deleteVisible="false"
 	sortedColumnIndex="1"

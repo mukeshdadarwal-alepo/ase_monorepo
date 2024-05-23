@@ -11,7 +11,7 @@
 <%
 	
 	RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
-	String hidddenColumnsIndex="0";
+	String hiddenColumnsIndex="0";
 	String searchColumns="";
 	
 	    if(!rbaUtility.hasRole("POS Agent", user.getUserId()) &&  !rbaUtility.hasRole("POS Admin", user.getUserId())){
@@ -44,7 +44,7 @@ function pushfunction(form, data){
 	searchColumns="<%=searchColumns %>"		
 	queryId="CASHREGISTERAUDIT.LIST" 
 	beforecallbackfunction="pushfunction"
-	hidddenColumnsIndex="0,6,7,9" 
+	hiddenColumnsIndex="0,6,7,9" 
 	sortedColumnIndex="1"
 	aaSorting="[[1,'asc']]"
 	usePostMethod="true"

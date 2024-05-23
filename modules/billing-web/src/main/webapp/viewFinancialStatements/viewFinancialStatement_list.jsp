@@ -21,7 +21,7 @@
 	languageKeyPrefix="FINANCIALTRANSACTIONS"
 	entityClass="<%=FinancialTransactions.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0,6"
+	hiddenColumnsIndex="0,6"
 	addVisible="false"
 	aaSorting="[[ 1, 'asc' ]]"
 	deleteVisible="false" showUpdateLink="false" addUpdateWithPopup="false">

@@ -38,7 +38,7 @@
 		queryId="BillingStatistics.list" 
 		entityClass="<%=BillingStatistics.class.getName()%>"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    	hidddenColumnsIndex="0"
+    	hiddenColumnsIndex="0"
 		deleteVisible="false" 
 		addVisible="false"	
 		languageKeyPrefix="BILLINGSTATISTICS"

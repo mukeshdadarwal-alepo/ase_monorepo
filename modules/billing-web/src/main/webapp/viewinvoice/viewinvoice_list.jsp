@@ -626,7 +626,7 @@ function openInvoicePopUp(billIndex, ele) {
 	entityClass="<%= Bills.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="1,6,8,10,13,17"
+	hiddenColumnsIndex="1,6,8,10,13,17"
 	sortedColumnIndex="1,2,4,5,7,12,17" 
 	aaSorting="[[ 10, 'desc' ]]" 
 	addVisible="false"

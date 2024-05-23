@@ -14,7 +14,7 @@
 	Long cashRegisterIndex = ParamUtil.getLong(request, "cashRegisterIndex");
 	RoleBasedAccessUtility rbaUtility=RoleBasedAccessUtility.getInstance();
 	Map<String,String> adminRoleMap =SystemConfigurationsLocalServiceUtil.getConfiguration("admin","PartnerTypeRoleMap");
-	String hidddenColumnsIndex="0";
+	String hiddenColumnsIndex="0";
 	String pushVariables="appFilter=1:1,";
 	String searchColumns="";
 	boolean isAffiliateParentRole = false;
@@ -46,9 +46,9 @@
 			
 	if(isAffiliateParentRole){
 	    searchColumns+="table.CD.CASHREGISTERID,";
-		 hidddenColumnsIndex="0";
+		 hiddenColumnsIndex="0";
 	}else if(isAffiliateChildRole){
-	    hidddenColumnsIndex="0,1,4";
+	    hiddenColumnsIndex="0,1,4";
 		pushVariables+=",table.CD.ASSIGNEDTO:"+user.getScreenName();
 	}
 	
@@ -95,7 +95,7 @@
 		table.CR.remarks"
 	searchColumns="<%=searchColumns %>"		
 	queryId="CASHREGISTERLEDGER.LIST"
-	hidddenColumnsIndex="0,5,8" 
+	hiddenColumnsIndex="0,5,8" 
 	sortedColumnIndex="0"
     aaSorting='[[ 8, "desc" ]]'
 	languageKeyPrefix="CASHREGISTERLEDGER"
