@@ -178,7 +178,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	entityClass="<%=User.class.getName()%>"
 	beforecallbackfunction="pushfunction"
-	hidddenColumnsIndex="1,4,5,6,8"
+	hiddenColumnsIndex="1,4,5,6,8"
 	sortedColumnIndex="2,3"
 	addVisible="false"
 	deleteKeyColumnIndex="1"

@@ -71,7 +71,7 @@
 	updateMvcPath="" 
 	pushVariables="<%=pushVariables%>"
 	aaSorting="[[ 2, \"asc\" ]]"
-	hidddenColumnsIndex="2" 
+	hiddenColumnsIndex="2" 
 	 addVisible="false" >
 	<fnrender columnIndex="0"> 
 		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['affiliateName@Name'] + "\');\">" + row['affiliateName@Name'] + "</a>";
