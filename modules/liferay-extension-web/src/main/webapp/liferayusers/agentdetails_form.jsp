@@ -1,13 +1,7 @@
 <%@page import="com.liferay.portal.kernel.security.auth.CompanyThreadLocal"%>
 <%@page import="com.alepo.se.extension.service.SystemUserExtendedLocalServiceUtil"%>
 <%@page import="com.liferay.portal.kernel.util.PortalUtil"%>
-<%@page import="com.liferay.portlet.usergroupsadmin.search.UserGroupDisplayTerms"%>
-<%@page import="com.liferay.portlet.usersadmin.search.GroupSearchTerms"%>
-<%@page import="com.liferay.portlet.usergroupsadmin.search.UserGroupSearch"%>
-<%@page import="com.liferay.portlet.usersadmin.search.GroupSearch"%>
-<%@page import="com.liferay.portal.kernel.dao.search.SearchContainer"%>
 <%@page import="com.liferay.portal.kernel.portlet.LiferayWindowState"%>
-<%@page import="com.liferay.portal.model.impl.ListTypeImpl"%>
 <%@page import="com.liferay.portal.kernel.util.LocaleUtil"%>
 <%@page import="com.liferay.portal.kernel.util.GetterUtil"%>
 <%@page import="com.liferay.portal.kernel.portlet.PortletURLFactoryUtil"%>
@@ -17,19 +11,9 @@
 <%@page import="org.apache.commons.lang.StringUtils"%>
 <%@page import="com.alepo.se.taglib.util.RoleBasedAccessUtility"%>
 <%@page import="com.alepo.se.extension.model.SystemUserExtended"%>
-<%@page import="com.alepo.se.extension.constants.RoleBasedAccessConstants"%>
 <%@page import="com.alepo.se.administrator.utils.CommonUtils"%>
 <%@page import="com.alepo.se.administrator.service.SystemConfigurationsLocalServiceUtil"%>
-<%@page import="com.liferay.portal.kernel.model.Role"%>
-<%@page import="com.liferay.portal.kernel.model.Contact"%>
-<%@page import="com.liferay.portal.kernel.model.Address"%>
-<%@page import="com.liferay.portal.kernel.model.Phone"%>
-<%@page import="com.liferay.portal.kernel.model.Group"%>
-<%@page import="com.liferay.portal.kernel.model.UserGroup"%>
-<%@page import="com.liferay.portal.kernel.model.Address"%>
-<%@page import="com.liferay.portal.kernel.model.PasswordPolicy"%>
-<%@page import="com.liferay.portal.kernel.model.ListType"%>
-<%@page import="com.liferay.portal.kernel.model.User" %>
+<%@page import="com.liferay.portal.kernel.model.*"%>
 <%@page import="com.alepo.se.taglib.util.LiferayExtensionHelper" %>
 <%@ include file="../init.jsp" %>
 
