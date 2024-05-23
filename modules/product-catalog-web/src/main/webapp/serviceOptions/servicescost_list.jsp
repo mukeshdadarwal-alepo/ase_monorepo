@@ -150,7 +150,7 @@
     languageKeyPrefix="serviceOptions"
     entityClass="<%=ServiceOptions.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="1,2,6,10,11,12,13,14,15,16,17,18"
+    hiddenColumnsIndex="1,2,6,10,11,12,13,14,15,16,17,18"
 	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	addVisible="false">
 	<actionHTML>

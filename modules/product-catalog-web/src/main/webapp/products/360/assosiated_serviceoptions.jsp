@@ -212,7 +212,7 @@
 								entityClass="<%=ServiceOptions.class.getName() %>"
 								processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 								sAjaxSource="<%=cleanResourceURL.toString() %>"
-								hidddenColumnsIndex="1,2,3,4,6,8"
+								hiddenColumnsIndex="1,2,3,4,6,8"
 								beforecallbackfunction="pushfunction"
 								addVisible="false">
 								

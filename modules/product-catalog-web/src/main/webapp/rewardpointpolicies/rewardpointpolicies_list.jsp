@@ -19,7 +19,7 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	addMvcPath="/rewardpointpolicies/rewardpointpolicies_form.jsp"
 	updateMvcPath="/rewardpointpolicies/rewardpointpolicies_edit.jsp" 		
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
 	deleteCMD="deleteRewardPointPolicies" 

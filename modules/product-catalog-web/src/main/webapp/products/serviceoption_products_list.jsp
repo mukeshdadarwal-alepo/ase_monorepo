@@ -126,7 +126,7 @@ function getAccountName(accountIndex)
 			entityClass="<%=Plan.class.getName() %>"
 			processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 			beforecallbackfunction="pushnew"
-			hidddenColumnsIndex="1,3,4"
+			hiddenColumnsIndex="1,3,4"
 			addVisible="false"
 			sortedColumnIndex="2"
 			aaSorting="[[2,'asc']]"

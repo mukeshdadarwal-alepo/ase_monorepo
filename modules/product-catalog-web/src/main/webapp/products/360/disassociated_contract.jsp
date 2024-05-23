@@ -72,7 +72,7 @@
 	languageKeyPrefix="PlanContractMapping"
 	entityClass="<%=PlanContractMapping.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="availableContract"
 	addVisible="false">

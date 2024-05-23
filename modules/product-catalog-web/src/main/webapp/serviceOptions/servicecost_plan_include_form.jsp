@@ -197,7 +197,7 @@ function testpushnew(formId, data){
 			processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 			sAjaxSource="<%=cleanResourceURL.toString() %>"
 			beforecallbackfunction="testpushnew"
-			hidddenColumnsIndex="1,2"
+			hiddenColumnsIndex="1,2"
 			sortedColumnIndex="2"
 			aaSorting="[[2,'asc']]"
 			addVisible="false">

@@ -214,7 +214,7 @@ $(document).ready(function() {
 
 	queryId="SERVICEPARAM.LIST"
 	deleteVisible="false"
-	hidddenColumnsIndex="0"
+	hiddenColumnsIndex="0"
     languageKeyPrefix="ServiceParameters"
     entityClass="<%=ServiceParameters.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
