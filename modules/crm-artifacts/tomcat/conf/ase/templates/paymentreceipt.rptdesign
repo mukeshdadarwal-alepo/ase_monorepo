@@ -1705,7 +1705,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                 <cell id="2897">
                     <label id="268">
                         <property name="newHandlerOnEachEvent">false</property>
-                        <property name="fontFamily">"Arial"</property>
+                        <property name="fontFamily">sans-serif</property>
                         <property name="fontSize">16pt</property>
                         <property name="fontWeight">bold</property>
                         <property name="textUnderline">underline</property>
@@ -1861,7 +1861,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                         <property name="colSpan">2</property>
                         <property name="rowSpan">1</property>
                         <data id="3244">
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontWeight">normal</property>
                             <property name="marginLeft">3pt</property>
                             <property name="textAlign">left</property>
@@ -2067,7 +2067,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                             <property name="backgroundPositionX">0%</property>
                             <property name="backgroundPositionY">0%</property>
                             <property name="backgroundRepeat">repeat</property>
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontSize">10pt</property>
                             <property name="fontWeight">normal</property>
                             <property name="fontStyle">normal</property>
@@ -2434,7 +2434,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                             <property name="backgroundPositionX">0%</property>
                             <property name="backgroundPositionY">0%</property>
                             <property name="backgroundRepeat">repeat</property>
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontSize">10pt</property>
                             <property name="fontWeight">normal</property>
                             <property name="fontStyle">normal</property>
@@ -2804,7 +2804,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                             <property name="backgroundPositionX">0%</property>
                             <property name="backgroundPositionY">0%</property>
                             <property name="backgroundRepeat">repeat</property>
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontSize">10pt</property>
                             <property name="fontWeight">normal</property>
                             <property name="fontStyle">normal</property>
@@ -3174,7 +3174,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                             <property name="backgroundPositionX">0%</property>
                             <property name="backgroundPositionY">0%</property>
                             <property name="backgroundRepeat">repeat</property>
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontSize">10pt</property>
                             <property name="fontWeight">normal</property>
                             <property name="fontStyle">normal</property>
@@ -3547,7 +3547,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                             <property name="backgroundPositionX">0%</property>
                             <property name="backgroundPositionY">0%</property>
                             <property name="backgroundRepeat">repeat</property>
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontSize">10pt</property>
                             <property name="fontWeight">normal</property>
                             <property name="fontStyle">normal</property>
@@ -3600,7 +3600,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                             <property name="backgroundPositionX">0%</property>
                             <property name="backgroundPositionY">0%</property>
                             <property name="backgroundRepeat">repeat</property>
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontSize">10pt</property>
                             <property name="fontWeight">normal</property>
                             <property name="fontStyle">normal</property>
@@ -4031,7 +4031,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                             <property name="backgroundPositionX">0%</property>
                             <property name="backgroundPositionY">0%</property>
                             <property name="backgroundRepeat">repeat</property>
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontSize">10pt</property>
                             <property name="fontWeight">normal</property>
                             <property name="fontStyle">normal</property>
@@ -4084,7 +4084,7 @@ select p.paymentNumber,concat('Payment made in advance for upcoming ',COUNT(pa.P
                             <property name="backgroundPositionX">0%</property>
                             <property name="backgroundPositionY">0%</property>
                             <property name="backgroundRepeat">repeat</property>
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontSize">10pt</property>
                             <property name="fontWeight">normal</property>
                             <property name="fontStyle">normal</property>
@@ -5745,7 +5745,7 @@ parseFloat(reportContext.getPersistentGlobalVariable("LessTotal"))</expression>
                             <property name="backgroundPositionX">0%</property>
                             <property name="backgroundPositionY">0%</property>
                             <property name="backgroundRepeat">repeat</property>
-                            <property name="fontFamily">"Arial"</property>
+                            <property name="fontFamily">sans-serif</property>
                             <property name="fontSize">10pt</property>
                             <property name="fontWeight">normal</property>
                             <property name="fontStyle">normal</property>
