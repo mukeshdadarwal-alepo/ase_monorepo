@@ -30,7 +30,7 @@
     languageKeyPrefix="BankCrDbHistory"
     entityClass="<%=SubscriberHistory.class.getName()%>"
     processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
-    hidddenColumnsIndex="6,7,8"
+    hiddenColumnsIndex="6,7,8"
     addVisible="false">	
 	
 	<searchColumnCriterias columnName="table.BankTypes.BankName">      

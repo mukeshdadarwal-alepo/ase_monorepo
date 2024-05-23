@@ -41,7 +41,7 @@ function createRenderURL(userId, userIndex)
 	languageKeyPrefix="DELETEDUSERHISTORY"
 	entityClass=""
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="3,4,5,7,11"
+	hiddenColumnsIndex="3,4,5,7,11"
 	aaSorting="[[ 7, 'asc']]"
 	sortedColumnIndex="0,1,3,4,5,6,10"
 	pushVariables="<%=pushVariables%>"

@@ -55,7 +55,7 @@
 	languageKeyPrefix="DELETEDUSERSUBSCRIPTIONSHISTORY"
 	entityClass="<%=SubscriberHistory.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="2,7,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31"
+	hiddenColumnsIndex="2,7,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31"
 	aaSorting="[[ 1, 'asc']]"
 	sortedColumnIndex="0,1,2,3,4,5,6"
 	sPaginationType="full_numbers"

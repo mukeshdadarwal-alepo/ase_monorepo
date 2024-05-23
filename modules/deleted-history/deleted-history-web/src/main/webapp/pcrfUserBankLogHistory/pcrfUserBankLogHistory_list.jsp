@@ -36,7 +36,7 @@
 	addVisible="false"
 	entityClass="<%=SubscriberHistory.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
-    hidddenColumnsIndex="5"
+    hiddenColumnsIndex="5"
 	sortedColumnIndex="0,1,2,4"
 	aaSorting="[[ 3, 'asc' ]]" 
 	defaultDate="1" 
