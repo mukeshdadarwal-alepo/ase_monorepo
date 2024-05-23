@@ -33,7 +33,7 @@
 	entityClass="<%=ProvisioningTargets.class.getName()%>" 		
 	addVisible="true" 
 	aaSorting="[[ 3, 'asc' ]]"
-	hidddenColumnsIndex="1,8"
+	hiddenColumnsIndex="1,8"
 	deleteKeyColumnIndex="1"
 	addMvcPath="/provisioningtargets/provisioningtargets_form.jsp"
 	addUpdateWithPopup="false">

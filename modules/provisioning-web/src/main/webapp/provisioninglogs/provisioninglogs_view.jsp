@@ -231,7 +231,7 @@
 	languageKeyPrefix="PROVISIONING"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=ProvisioningLogs.class.getName()%>"
-	hidddenColumnsIndex="0,1,5,6,7,11,12,13,15"
+	hiddenColumnsIndex="0,1,5,6,7,11,12,13,15"
 	sortedColumnIndex="0,1,2,3,4,5,6,7,8,9,10,14"
 	addVisible="false"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
