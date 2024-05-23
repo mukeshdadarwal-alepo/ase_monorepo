@@ -133,9 +133,9 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                 columnDataMap.put(text, searchColumnLanguage);
             }
             // hidden column index set
-            if (Validator.isNotNull(getHidddenColumnsIndex()))
+            if (Validator.isNotNull(getHiddenColumnsIndex()))
             {
-                CollectionUtils.addAll(hiddenColumns, StringUtils.split(getHidddenColumnsIndex(), ","));
+                CollectionUtils.addAll(hiddenColumns, StringUtils.split(getHiddenColumnsIndex(), ","));
             }
             if (Validator.isNotNull(getSortedColumnIndex()))
             {
