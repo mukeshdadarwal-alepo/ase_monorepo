@@ -129,7 +129,7 @@ if (!Array.prototype.reduce)
 	sortedColumnIndex="1,2,3"
 	aaSorting="[[ 2, 'asc' ]]"
 	entityClass="<%=EventType.class.getName()%>"
-	hidddenColumnsIndex="1">
+	hiddenColumnsIndex="1">
 	
 	<fnrender columnIndex="2">
 		var link ='<a href=\'#\' onclick=\'return editVariable("'+row['EVENTTYPEID']+'")\' ><i class="fa-solid fa-pen pr-1"></i>'+row['TYPENAME']+'</a>';
