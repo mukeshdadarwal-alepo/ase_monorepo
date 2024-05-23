@@ -67,7 +67,7 @@ function attachmentDetails(row){
 	deleteVisible="false"
 	pushVariables="<%=pushVariables%>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="1,3"
+	hiddenColumnsIndex="1,3"
 	sortedColumnIndex="2,3,4,5,6"
 	deleteKeyColumnIndex="1">
 

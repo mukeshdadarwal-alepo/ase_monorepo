@@ -31,7 +31,7 @@
 	linkColumnIndex="2"
 	deleteCMD="deleteReply"
 	addVisible="true" 
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	popupWidthHeight = "450,500">
 	<fnrender columnIndex="3"> 

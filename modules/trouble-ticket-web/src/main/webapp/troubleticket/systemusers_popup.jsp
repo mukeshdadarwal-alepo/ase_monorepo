@@ -37,7 +37,7 @@ jQuery(document).ready(function() {
 	languageKeyPrefix="SYSTEMUSERS"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0,2" addVisible="false" >
+	hiddenColumnsIndex="0,2" addVisible="false" >
 	<fnrender columnIndex="1"> 
 		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['USERID'] + "\',\'" + row['SCREENNAME'] +"\');\">" + "<i class=\"fa-solid fa-pen pr-1\"></i>" +  row['SCREENNAME'] + "</a>";
 	</fnrender>

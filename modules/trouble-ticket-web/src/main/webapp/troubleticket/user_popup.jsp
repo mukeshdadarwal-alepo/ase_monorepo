@@ -44,7 +44,7 @@
 	languageKeyPrefix="USERS"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0,2,3,4" addVisible="false" >
+	hiddenColumnsIndex="0,2,3,4" addVisible="false" >
 	<fnrender columnIndex="1"> 
 		return "<a href=\"javascript:;;\" onclick=\"returnJavascript(\'"+ row['userIndex'] + "\',\'" + row['userId'] +"\');\">" + "<i class=\"fa-solid fa-pen pr-1\"></i>" +  row['userId'] + "</a>";
 	</fnrender>

@@ -27,7 +27,7 @@ Map<String, String> priorityMap = SystemConfigurationsLocalServiceUtil.getConfig
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath="/troubleticketcategory/troubleticketsubcategory_form.jsp"
 	deleteCMD="deleteSubCategory"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	popupWidthHeight = "1000,700">
 	<searchColumnValues columnName="table.a.ttsubcategoryPriority">
