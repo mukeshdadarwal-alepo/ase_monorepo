@@ -62,7 +62,7 @@
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		sAjaxSource="<%=cleanResourceURL.toString() %>"
 		addMvcPath="/rollover/rollover_form.jsp"
-		hidddenColumnsIndex="1"
+		hiddenColumnsIndex="1"
 		deleteKeyColumnIndex="1"
 		deleteVisible="true" 
 		addVisible="true"

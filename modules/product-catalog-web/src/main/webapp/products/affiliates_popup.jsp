@@ -58,7 +58,7 @@ function addNoSelect(formId, data)
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	beforecallbackfunction="addNoSelect"
-	hidddenColumnsIndex="2" addVisible="false"  deleteVisible="false" aaSorting="[[0,'asc']]">	
+	hiddenColumnsIndex="2" addVisible="false"  deleteVisible="false" aaSorting="[[0,'asc']]">	
 	<fnrender columnIndex="0"> 
 	  if(affNames.includes(row['affiliateName'])){
 		 return '<input type="checkbox" name="deleteItem" checked value="'+row['affiliateIndex']+'" affiliateName="'+row['affiliateName']+'">'	

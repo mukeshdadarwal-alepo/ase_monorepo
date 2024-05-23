@@ -101,7 +101,7 @@
 	languageKeyPrefix="CreditTransferLimits"	
 	beforecallbackfunction="getPolicyIndex" 
 	showUpdateLink="false" 
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	sortedColumnIndex="1"
 	addVisible="false" 
 	deleteVisible="true" 

@@ -96,7 +96,7 @@
 	entityClass="<%=ServiceOptions.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="1,2"
+	hiddenColumnsIndex="1,2"
 	sortedColumnIndex="2"
 	aaSorting="[[2,'asc']]"
 	addVisible="false" >

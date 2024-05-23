@@ -64,7 +64,7 @@
     languageKeyPrefix="services"
     entityClass="<%=Services.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="1,3"
+    hiddenColumnsIndex="1,3"
 	addVisible="false"
 	deleteKeyColumnIndex="1"
 	sortedColumnIndex="1,2"

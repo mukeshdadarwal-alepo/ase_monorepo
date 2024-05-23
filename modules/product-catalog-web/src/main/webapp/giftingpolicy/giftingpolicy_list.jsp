@@ -95,7 +95,7 @@ function getGifterPlanUrl(gifterPlan,recId)
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	linkColumnIndex="3"
 	updateCMD="updateGiftingPolicy"
-	hidddenColumnsIndex="1,2"
+	hiddenColumnsIndex="1,2"
 	deleteKeyColumnIndex="1"
 	addVisible="false" deleteVisible="true" addUpdateWithPopup="false">
 	<fnrender columnIndex="3">

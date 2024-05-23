@@ -61,7 +61,7 @@ function returnRenderURL(paymentMethod, promotionIndex)
 	linkColumnIndex="2"
 	deleteKeyColumnIndex="1"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	addUpdateWithPopup="false">
 	
 	 <fnrender columnIndex="2">

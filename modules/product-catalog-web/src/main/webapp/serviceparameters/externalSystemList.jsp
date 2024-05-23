@@ -36,7 +36,7 @@
 	sAjaxSource="<%=url.toString() %>"
 	sortedColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
-	hidddenColumnsIndex="1,2"
+	hiddenColumnsIndex="1,2"
 	addVisible="false"
 	deleteVisible="false">
 	

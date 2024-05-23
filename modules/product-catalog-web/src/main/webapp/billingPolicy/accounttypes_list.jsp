@@ -85,7 +85,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath="/billingPolicy/accounttypes_form.jsp"
 	updateMvcPath="/billingPolicy/accounttypes_form.jsp" 		
-	hidddenColumnsIndex="1,5" 
+	hiddenColumnsIndex="1,5" 
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
 	addVisible="true" 

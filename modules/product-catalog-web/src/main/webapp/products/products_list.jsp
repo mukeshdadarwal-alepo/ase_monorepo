@@ -209,7 +209,7 @@ getSearchCriteria = planSearchCriteria;
     entityClass="<%=Plan.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	updateMvcPath="/products/products_form.jsp"
-    hidddenColumnsIndex="1,7,10"
+    hiddenColumnsIndex="1,7,10"
 	sortedColumnIndex="1,2,4,11"
 	addVisible="false" addUpdateWithPopup="false">	
 		

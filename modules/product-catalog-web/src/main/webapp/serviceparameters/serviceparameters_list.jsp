@@ -180,7 +180,7 @@ $(document).ready(function() {
 			languageKeyPrefix="serviceparameters"
 			entityClass="<%=ServiceParameters.class.getName() %>"
 			processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-			hidddenColumnsIndex="1,3,6,9"
+			hiddenColumnsIndex="1,3,6,9"
 			addVisible="false"
 			sAjaxSource="<%=cleanResourceURL.toString() %>">
 	

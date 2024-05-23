@@ -30,7 +30,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath="/freezeaccount/freezeaccount_form.jsp"
 	updateMvcPath="/freezeaccount/freezeaccount_form.jsp"
-	hidddenColumnsIndex="0,2,8,9,10" addVisible="true" deleteVisible="false"
+	hiddenColumnsIndex="0,2,8,9,10" addVisible="true" deleteVisible="false"
 	showUpdateLink="true" addUpdateWithPopup="false"
 	sortedColumnIndex="1"
 	aaSorting="[[1,'asc']]">

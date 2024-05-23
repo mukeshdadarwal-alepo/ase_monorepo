@@ -126,7 +126,7 @@
                                     entityClass="<%=PlanContractMapping.class.getName() %>"
                                     processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
                                     sAjaxSource="<%=cleanResourceURL.toString() %>"
-                                    hidddenColumnsIndex="1"
+                                    hiddenColumnsIndex="1"
                                     beforecallbackfunction="associatedContract"
                                     addVisible="false">
                                     <actionHTML>
