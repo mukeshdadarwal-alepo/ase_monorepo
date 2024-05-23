@@ -23,7 +23,7 @@
 	languageKeyPrefix="CREDITTRANSFERHISTORY"
 	entityClass="<%=CreditTransferHistory.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0" 
+	hiddenColumnsIndex="0" 
 	addVisible="false" 
 	sortedColumnIndex="7"
 	aaSorting="[[ 7, 'desc' ]]"

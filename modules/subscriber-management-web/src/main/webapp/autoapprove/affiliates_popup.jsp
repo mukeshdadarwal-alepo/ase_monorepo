@@ -52,7 +52,7 @@ jQuery(document).ready(function() {
 	languageKeyPrefix="AFFILIATES"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1" addVisible="false" deleteVisible="false">
+	hiddenColumnsIndex="1" addVisible="false" deleteVisible="false">
 	
 	<fnrender columnIndex="0"> 
 		var checkBox = '<input type="checkbox" name="addItems" value="'+ row['affiliateIndex'] +'='+ row['affiliateName'] + '" onClick="checkAllRev(this);" />';

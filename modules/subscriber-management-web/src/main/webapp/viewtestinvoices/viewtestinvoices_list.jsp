@@ -217,7 +217,7 @@ function loadDataTable(row){
 		table.users.userId,
 		table.billTestTarget.billTestTargetName,
 		[d]table.bills.CreateDate"
-	hidddenColumnsIndex="0,5,6,9,10,11,12,14"
+	hiddenColumnsIndex="0,5,6,9,10,11,12,14"
 	queryId="viewtestinvoices.list" languageKeyPrefix="InvoiceList"
 	entityClass="<%= Bills.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"

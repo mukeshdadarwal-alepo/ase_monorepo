@@ -63,7 +63,7 @@
 		entityClass="<%=ServicesTransactions.class.getName()%>"
 		languageKeyPrefix="EXPIRED_SERVICES"
 		sortedColumnIndex="0,2,4,5,6,8,11,12" 
-		hidddenColumnsIndex="1,3,9,10" 
+		hiddenColumnsIndex="1,3,9,10" 
 		deleteVisible="false" 
 		deleteKeyColumnIndex="8"
 		addVisible="false" 

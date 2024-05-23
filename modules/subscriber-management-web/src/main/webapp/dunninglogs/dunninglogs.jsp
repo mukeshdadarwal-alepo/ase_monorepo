@@ -18,7 +18,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath=""
-	hidddenColumnsIndex="0" 
+	hiddenColumnsIndex="0" 
 	addVisible="false"
 	defaultDate="1"
 	dataColumnToAddDefaultDateSearch="table.dunning.timeStamp"

@@ -36,7 +36,7 @@ jQuery(document).ready(function() {
 	entityClass="<%=BankTypes.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="2,6" 
+	hiddenColumnsIndex="2,6" 
 	sortedColumnIndex="0,1,2,3,5,6"
 	aaSorting="[[ 4, 'desc' ]]"
 	addVisible="false"

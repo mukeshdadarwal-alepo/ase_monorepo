@@ -39,7 +39,7 @@
 	addMvcPath=""
 	updateMvcPath=""
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="0,2,3"
+    hiddenColumnsIndex="0,2,3"
 	addVisible="false"
 	beforecallbackfunction="pushAffiliateIndex"
 	sortedColumnIndex="1"

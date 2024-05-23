@@ -36,7 +36,7 @@ jQuery(document).ready(function() {
 	addVisible="true" 
 	showUpdateLink="true" 
 	addUpdateWithPopup="false"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	addMvcPath="/billtesttarget/billtesttargetcustomer_list.jsp"
 	updateMvcPath="/billtesttarget/billtesttarget_edit.jsp"
 	linkColumnIndex="2"

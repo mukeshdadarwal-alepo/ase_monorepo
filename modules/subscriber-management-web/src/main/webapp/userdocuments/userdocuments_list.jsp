@@ -140,7 +140,7 @@
 		sAjaxSource="<%=cleanResourceURL.toString() %>"
 		languageKeyPrefix="USERDOCUMENTS"
 		aaSorting="[[ 1, 'asc' ]]"
-		hidddenColumnsIndex="1,2,8,9,10,11,12,13"
+		hiddenColumnsIndex="1,2,8,9,10,11,12,13"
 		deleteVisible="false"
 		deleteKeyColumnIndex="1"
 		addVisible="false"

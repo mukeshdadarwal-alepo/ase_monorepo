@@ -35,7 +35,7 @@
     languageKeyPrefix="AFFILIATES"
     entityClass="<%=Subscriber.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="0"
+    hiddenColumnsIndex="0"
     aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"
 	sAjaxSource="<%=cleanResourceURL.toString() %>">

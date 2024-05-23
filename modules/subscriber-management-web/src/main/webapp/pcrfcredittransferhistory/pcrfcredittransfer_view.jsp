@@ -29,7 +29,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath=""
 	updateMvcPath=""
-	hidddenColumnsIndex="0" 
+	hiddenColumnsIndex="0" 
 	addVisible="false" 
 	aaSorting="[[ 6, \"desc\" ]]"
 	defaultDate="1"

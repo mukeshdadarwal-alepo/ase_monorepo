@@ -60,6 +60,6 @@ function getBackUrl()
 	aaSorting="[[ 2, 'asc' ]]"
 	deleteVisible="true"
 	deleteCMD="DeleteSubscribersFromTestBIllTarget"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1">
 </alepo-datatable:datatable>

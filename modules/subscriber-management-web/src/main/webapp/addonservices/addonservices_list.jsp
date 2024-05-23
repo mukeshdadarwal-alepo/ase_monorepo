@@ -70,7 +70,7 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>" 
 	addMvcPath=""
 	updateMvcPath="" 
-	hidddenColumnsIndex="0,2,4,6,8" addVisible="false" deleteVisible="false">
+	hiddenColumnsIndex="0,2,4,6,8" addVisible="false" deleteVisible="false">
 	<fnrender columnIndex="8">
 		return  ((row['purchaseCount']==1) ? "Yes" :"No"); 
 	</fnrender>

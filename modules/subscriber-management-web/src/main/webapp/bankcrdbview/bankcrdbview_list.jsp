@@ -114,7 +114,7 @@ String fieldsetInfo = layout.getTypeSettingsProperties().getProperty("meta-keywo
 	entityClass="<%=UserBankLog.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-    hidddenColumnsIndex="6,7,8"
+    hiddenColumnsIndex="6,7,8"
     beforecallbackfunction="pushfunction"
     sortedColumnIndex="3"
 	aaSorting="[[ 3, 'asc' ]]" defaultDate="1" dataColumnToAddDefaultDateSearch="table.USERBANKLOG.CREATEDATE">

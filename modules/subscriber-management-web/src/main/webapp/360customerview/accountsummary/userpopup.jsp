@@ -71,7 +71,7 @@
 	languageKeyPrefix="USERS"
 	entityClass="<%=Subscriber.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0,2,3,4,6"
+	hiddenColumnsIndex="0,2,3,4,6"
 	addVisible="false"
 	beforecallbackfunction="getQueryID"
 	sortedColumnIndex="1"
