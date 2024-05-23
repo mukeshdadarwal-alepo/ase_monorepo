@@ -146,7 +146,7 @@
 	entityClass="<%=ZoneRates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 	
 	deleteKeyColumnIndex="1"	
-	hidddenColumnsIndex="1" 
+	hiddenColumnsIndex="1" 
 	deleteVisible="false"
 	addVisible="false">
 	<searchColumnCriterias columnName="table.zonerates.blockNumberPrefix">

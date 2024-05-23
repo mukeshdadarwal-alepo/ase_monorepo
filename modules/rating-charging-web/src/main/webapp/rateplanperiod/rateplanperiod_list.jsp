@@ -144,7 +144,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getRatePlanId"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
 	addVisible="false" 	

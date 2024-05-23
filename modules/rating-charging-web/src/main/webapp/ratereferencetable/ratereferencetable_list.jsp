@@ -27,7 +27,7 @@
 	languageKeyPrefix="RATE_REFERENCE_TABLE"
 	entityClass="<%=RateReferenceTables.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	addVisible="false"
 	sortedColumnIndex="1"
