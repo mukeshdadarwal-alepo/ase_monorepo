@@ -80,7 +80,7 @@
 	entityClass="<%=AirtimeTransferHistory.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="0" 
+	hiddenColumnsIndex="0" 
 	addVisible="false" 
 	aaSorting="[[ 12, \"asc\" ]]"
 	defaultDate="1"

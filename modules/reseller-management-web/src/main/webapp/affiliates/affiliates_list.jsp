@@ -121,7 +121,7 @@ function onSuccessExecute(data){
 	deleteKeyColumnIndex="2"
 	aaSorting="[[ 1, 'asc' ]]"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="1,6,10" addVisible="false" deleteCMD="deleteAffiliates" >
+	hiddenColumnsIndex="1,6,10" addVisible="false" deleteCMD="deleteAffiliates" >
 	
 	<searchColumnCriterias columnName="table.s.configkey">            
 	</searchColumnCriterias>

@@ -153,7 +153,7 @@ $(document).ready(function() {
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	deleteKeyColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
-	hidddenColumnsIndex="1,2,8,9,10,11,12,13"
+	hiddenColumnsIndex="1,2,8,9,10,11,12,13"
 	beforecallbackfunction="userFilter"
 	addVisible="false"
 	usePostMethod="true"

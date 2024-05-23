@@ -42,7 +42,7 @@
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		sAjaxSource="<%=cleanResourceURL.toString() %>"
 		addMvcPath="/airtimeReversalPolicy/airtimeReversalPolicy_form.jsp"
-    	hidddenColumnsIndex="1,4,5,6,7" 
+    	hiddenColumnsIndex="1,4,5,6,7" 
 		deleteVisible="true" 
 		addVisible="true"	
 		languageKeyPrefix="AIRTIMEREVERSALPOLICY"
