@@ -44,7 +44,7 @@
 	languageKeyPrefix="USERS"
 	entityClass="<%=Affiliates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0,2,3,4"
+	hiddenColumnsIndex="0,2,3,4"
 	addVisible="false"
 	sAjaxSource="<%=cleanResourceURL.toString() %>">
 	<fnrender columnIndex="1"> 
