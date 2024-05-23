@@ -172,7 +172,7 @@
 			</div>
 			<div class="row" dependson="tags">
 				<div class="scrollContainer">
-					<div class="tagContainer">
+					<div class="tagContainer w-100">
 						<div id="myTags" class="simple-tags autocomplete"><%=tags%></div>
 					</div>
 				</div>

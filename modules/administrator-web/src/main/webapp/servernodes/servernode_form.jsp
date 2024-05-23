@@ -30,10 +30,9 @@ PortletURL renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPo
 %>
 
    <form id="<%=mode%>_alepo-servernodes-fm" name="<portlet:namespace/>fm" action="<%=createURL%>"	method="POST">
-       <div class="card">
            <h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="SERVERNODES_INFORMATION"/></h4>
            <alepo-core:div class="alepo-card-body">
-               <div class="row px-4">
+               <div class="row px-2">
                    <div class="col-md-6 pb-2">
                        <label><liferay-ui:message key="SERVERNODES_SERVERNAME"/><font color="red">*</font></label>
                        <input type="text" size="30" name="<portlet:namespace/>serverName" class="required" maxlength="180" value="<%=GetterUtil.getString(record.getServerName()) %>">
@@ -43,7 +42,7 @@ PortletURL renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPo
                        <input type="password" size="30" name="<portlet:namespace/>secret" id="nasSecretId<%=mode%>" value="<%=GetterUtil.getString(record.getSecret()) %>" class="required">
                    </div>
                </div>
-               <div class="row px-4">
+               <div class="row px-2">
                    <div class="col-md-6 pb-2">
                        <label><liferay-ui:message key="SERVERNODES_IP"/><font color="red">*</font></label>
                        <input type="text" size="30" name="<portlet:namespace/>dummyip" <%=record.getPort()!=0? " readonly=readonly ":"" %> value="<%=record.getPort()==0?"":String.valueOf(CommonUtils.getInstance().convertIpToString(record.getServerIp())) %>" class="ipAddress required">
@@ -55,7 +54,7 @@ PortletURL renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPo
                        <input type="password" size="30" value="<%=GetterUtil.getString(record.getSecret()) %>" name="<portlet:namespace/>nasConfirmSecret" id="nasConfirmSecretId<%=mode%>" equalTo="#nasSecretId<%=mode%>" class="required">
                    </div>
                </div>
-               <div class="row px-4">
+               <div class="row px-2">
                    <div class="col-md-6 pb-2">
                        <label><liferay-ui:message key="SERVERNODES_PORT"/><font color="red">*</font></label>
                        <input type="text" size="30" name="<portlet:namespace/>port" class="required digits" maxlength="10" value="<%=record.getPort()==0?"":record.getPort() %>">
@@ -70,7 +69,6 @@ PortletURL renderEdit = PortletURLFactoryUtil.create(request, themeDisplay.getPo
                <input id="cancel-button" type="button" value="Cancel" onClick="Liferay.Popup.close(this)">
                <%} %>
            </div>
-       </div>
    </form>
 
 <script type="text/javascript">
