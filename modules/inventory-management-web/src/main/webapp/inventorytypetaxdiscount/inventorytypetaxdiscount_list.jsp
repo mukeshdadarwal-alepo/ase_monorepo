@@ -152,7 +152,7 @@ function returnRenderURL(dataValue,policyName)
 		updateMvcPath="/inventorytypetaxdiscount/inventorytypetaxdiscount_form.jsp"
 		deleteCMD="deleteInventoryPolicy"
 		languageKeyPrefix="INVENTORYTYPESTAXDISCOUNT" 
-		hidddenColumnsIndex="1,5,6,7"
+		hiddenColumnsIndex="1,5,6,7"
 		deleteVisible="true" 
 		addVisible="<%=invSalesConfigAddButton%>"
 		showUpdateLink="true"

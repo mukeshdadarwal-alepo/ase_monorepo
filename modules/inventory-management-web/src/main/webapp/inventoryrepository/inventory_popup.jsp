@@ -379,7 +379,7 @@
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		languageKeyPrefix="INVENTORY_REPOSITORY"
 		sortedColumnIndex="0,2,3,4,5,6,7,8" 
-		hidddenColumnsIndex="0,4,5,6,7,8,9" 
+		hiddenColumnsIndex="0,4,5,6,7,8,9" 
 		deleteVisible="false" 
 		addVisible="false" 
 		showUpdateLink="false" 

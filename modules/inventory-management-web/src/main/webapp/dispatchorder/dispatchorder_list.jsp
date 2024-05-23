@@ -62,7 +62,7 @@ function goToReturn(dispatchOrderIndex){
 		pushVariables="<%=pushVariables%>"
 		processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 		entityClass="<%=DispatchOrder.class.getName()%>"
-		hidddenColumnsIndex="3,4,5,6,7,10" 
+		hiddenColumnsIndex="3,4,5,6,7,10" 
 		deleteVisible="false" 
 		addVisible="false" 
 		addUpdateWithPopup="false">

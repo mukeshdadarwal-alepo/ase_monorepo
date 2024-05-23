@@ -163,7 +163,7 @@ function deleteAirtimeReversalPolicy(element){
   addVisible="false"
   deleteVisible="false"
   beforecallbackfunction="replaceValues"
-  hidddenColumnsIndex="0,4">
+  hiddenColumnsIndex="0,4">
 
   <fnrender columnIndex="5"> 
 	if(row['affiliateIndex'] === '0')

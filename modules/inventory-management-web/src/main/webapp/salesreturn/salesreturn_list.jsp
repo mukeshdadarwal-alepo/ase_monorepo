@@ -53,7 +53,7 @@ function downloadReciept(returnIndex){
 		languageKeyPrefix="INVENTORYSALESRETURN"
 		pushVariables="<%=pushVariables%>"
 		entityClass="" 
-		hidddenColumnsIndex="1,7" 
+		hiddenColumnsIndex="1,7" 
 		deleteVisible="false" 
 		addVisible="false" 
 		addUpdateWithPopup="false">

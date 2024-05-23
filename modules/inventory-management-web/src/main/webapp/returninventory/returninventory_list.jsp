@@ -305,7 +305,7 @@ function goToReturn(){
 		pushVariables="<%=pushVariables%>"
 		entityClass=""
         processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-		hidddenColumnsIndex="6,7,8,11"
+		hiddenColumnsIndex="6,7,8,11"
 		deleteVisible="false"
 		addVisible="false"
 		addUpdateWithPopup="false">
