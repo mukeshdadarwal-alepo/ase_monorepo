@@ -355,7 +355,11 @@ $(document).ready(function() {
 					'_recId=' + userIndex + 
 					'&userId=' + userId + 
 					'&refreshTime=<%=currentTime%>';
+        if(userId)
+        {
 		return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + userId + '</a>'
+		}
+		return '<a href="' + url + '">'+ userId + '</a>'
 	}
 	
 	
