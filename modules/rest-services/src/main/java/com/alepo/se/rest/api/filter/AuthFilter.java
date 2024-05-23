@@ -12,7 +12,7 @@ import javax.ws.rs.container.ContainerRequestContext;
 import javax.ws.rs.core.Response;
 
 
-interface AuthFilter
+public interface AuthFilter
 {
 
     default public void authenticate(ContainerRequestContext requestContext, List<String> authorization, String authScheme)

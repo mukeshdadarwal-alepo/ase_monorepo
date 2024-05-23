@@ -1,6 +1,6 @@
 package com.alepo.se.rest.api.filter;
 
-interface AuthConstants
+public interface AuthConstants
 {
 
     String AUTHORIZATION_PROPERTY = "Authorization";
