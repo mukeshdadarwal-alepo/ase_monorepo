@@ -73,7 +73,7 @@ public class LiferayAuthFilter implements AuthFilter
         }
         catch (RuntimeException | PortalException e)
         {
-            e.printStackTrace();
+            _log.error(e.getMessage());
             requestContext.abortWith(AuthFilter.getAuthError(BasicErrorCodes.KEY_AUTHENTICATION_FAILURE));
             return;
         }
