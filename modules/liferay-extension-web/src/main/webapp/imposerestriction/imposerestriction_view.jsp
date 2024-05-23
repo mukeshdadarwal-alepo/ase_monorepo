@@ -19,7 +19,7 @@
 	languageKeyPrefix="OPERATIONEVENT"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=OperationsEvent.class.getName()%>"
-	hidddenColumnsIndex="0,3,4" 
+	hiddenColumnsIndex="0,3,4" 
 	addVisible="false" 
 	addMvcPath="/imposerestriction/imposerestriction_form.jsp"
 	updateMvcPath="/imposerestriction/imposerestriction_form.jsp"

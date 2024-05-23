@@ -39,7 +39,7 @@ function getEditUrl(pKey)
 	languageKeyPrefix= "USERGROUPLIST"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=UserGroup.class.getName()%>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	sortedColumnIndex="2"
 	addVisible="true"
 	addMvcPath="/usergroup/usergroup_form.jsp?renderAjaxForm=false"

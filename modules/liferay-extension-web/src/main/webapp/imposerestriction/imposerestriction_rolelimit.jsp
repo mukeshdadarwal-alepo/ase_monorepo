@@ -84,7 +84,7 @@
 	languageKeyPrefix="OperationLimits"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="${entityClassName}"
-	hidddenColumnsIndex="1,2,3,6" 
+	hiddenColumnsIndex="1,2,3,6" 
 	addVisible="false" 
 	deleteVisible="true"
 	deleteCMD="deleteRoleLimit"

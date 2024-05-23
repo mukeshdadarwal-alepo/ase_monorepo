@@ -58,7 +58,7 @@ function getEditUrl(pKey)
 	languageKeyPrefix= "APPLICATION_ROLE"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=RoleMapping.class.getName()%>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	sortedColumnIndex="2,3"
 	addVisible="true"
 	deleteKeyColumnIndex="1"

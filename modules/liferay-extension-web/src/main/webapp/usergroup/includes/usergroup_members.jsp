@@ -30,7 +30,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 	sAjaxSource="<%=cleanResourceURL.toString()%>"
 	entityClass="<%=UserGroup.class.getName()%>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	sortedColumnIndex="2"
 	deleteKeyColumnIndex="1"
 	addVisible="false"
