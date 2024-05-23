@@ -65,7 +65,7 @@
 	languageKeyPrefix="PAYMENT_GATEWAY"
 	addUpdateWithPopup="false"
 	aaSorting="[[ 6, 'desc' ]]"	
-	hidddenColumnsIndex="1,6,9,10,12,14"
+	hiddenColumnsIndex="1,6,9,10,12,14"
 	entityClass="<%=WebPaymentLogs.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"

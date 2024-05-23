@@ -17,7 +17,7 @@
 	languageKeyPrefix="PAYMENT_GATEWAY"
 	addUpdateWithPopup="false"
 	aaSorting="[[ 1, 'desc' ]]"	
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteCMD = "deletedependentcheck"
 	entityClass="<%=PaymentGatewayConfig.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
