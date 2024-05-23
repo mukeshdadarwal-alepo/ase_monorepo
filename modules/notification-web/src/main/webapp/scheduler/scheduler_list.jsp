@@ -113,7 +113,7 @@
 	queryId="notification.event_list" 
 	languageKeyPrefix="EVENT"
 	sortedColumnIndex="1,2"
-	hidddenColumnsIndex="1" 
+	hiddenColumnsIndex="1" 
 	aaSorting="[[ 1, 'asc' ]]"
 	deleteKeyColumnIndex="1"
 	processorClass="<%=SchedulerAjaxProcessor.class.getName()%>"

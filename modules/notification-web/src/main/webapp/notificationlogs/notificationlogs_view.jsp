@@ -42,7 +42,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=NotificationObj.class.getName() %>"
 	queryId="notification.logs_list"
-	hidddenColumnsIndex="4,7"
+	hiddenColumnsIndex="4,7"
 	addVisible="false"
 	deleteVisible="true"
 	deleteKeyColumnIndex="1"
