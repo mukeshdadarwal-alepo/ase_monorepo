@@ -46,7 +46,7 @@ function addSubscriberTags(){
 	languageKeyPrefix="BANKTYPES"
 	addMvcPath="/subscribertags/subscribertags_form.jsp"
 	entityClass="<%=SystemConfigurations.class.getName()%>"
-	hidddenColumnsIndex="0,1,4" 
+	hiddenColumnsIndex="0,1,4" 
 	addVisible="true" 
 	addUpdateWithPopup="true"
 	popupWidthHeight = "450,410">

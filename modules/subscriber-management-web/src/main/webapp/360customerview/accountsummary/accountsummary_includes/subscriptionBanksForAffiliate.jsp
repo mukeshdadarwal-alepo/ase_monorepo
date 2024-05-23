@@ -76,7 +76,7 @@
     languageKeyPrefix="AFFILIATEALLOWANCES"
     entityClass="<%=BankInstances.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="0,1,3,8,9"
+    hiddenColumnsIndex="0,1,3,8,9"
 	addVisible="false"
 	deleteVisible="false">
 	<fnrender columnIndex="2"> 
@@ -138,7 +138,7 @@
  languageKeyPrefix="AFFILIATEALLOWANCES"
  entityClass="<%=AffiliateAllowances.class.getName() %>"
  processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
- hidddenColumnsIndex="0,2,5,6,7"
+ hiddenColumnsIndex="0,2,5,6,7"
  addVisible="false"
  aaSorting="[[ 1, 'asc' ]]"
  deleteVisible="false">

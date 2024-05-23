@@ -136,7 +136,7 @@ function setAffiliateSearchFor(affiliateNames) {
     languageKeyPrefix="ApproveAccounts"
     entityClass="<%=Subscriber.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="1,4"
+    hiddenColumnsIndex="1,4"
 	addVisible="false"
 	deleteKeyColumnIndex="1">
 

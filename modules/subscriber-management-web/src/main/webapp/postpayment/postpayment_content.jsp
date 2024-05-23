@@ -82,7 +82,7 @@
 	entityClass="<%= Bills.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	sortedColumnIndex="0"
 	aaSorting="[[ 0, 'asc' ]]" 
 	addVisible="false"

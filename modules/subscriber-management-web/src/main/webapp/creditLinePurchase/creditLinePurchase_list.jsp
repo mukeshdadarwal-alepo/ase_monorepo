@@ -99,7 +99,7 @@ jQuery(document).ready(function() {
     entityClass="<%=CreditLineStatement.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-    hidddenColumnsIndex="0,1,7,3,12"
+    hiddenColumnsIndex="0,1,7,3,12"
 	addVisible="false" deleteVisible="false">	
 	
 	<actionHTML>

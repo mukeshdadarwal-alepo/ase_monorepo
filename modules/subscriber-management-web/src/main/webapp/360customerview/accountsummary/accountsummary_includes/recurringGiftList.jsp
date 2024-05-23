@@ -34,7 +34,7 @@
 	entityClass="<%=BankTypes.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="4" 
+	hiddenColumnsIndex="4" 
 	sortedColumnIndex="0,1,2,3"
 	aaSorting="[[ 0, 'desc' ]]"
 	addVisible="false"

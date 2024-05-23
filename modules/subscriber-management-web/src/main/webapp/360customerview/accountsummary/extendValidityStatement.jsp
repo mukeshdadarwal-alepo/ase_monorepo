@@ -61,7 +61,7 @@ if (request.getParameter("userId") != null && !request.getParameter("userId").eq
 	languageKeyPrefix="USERACCUMULATEDAYS" 
 	entityClass="<%= UserAccumulateDays.class.getName()  %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="0,6,7,9,10" 
+	hiddenColumnsIndex="0,6,7,9,10" 
 	addVisible="false" 
 	defaultDate="1"
 	beforecallbackfunction="pushfunction" 

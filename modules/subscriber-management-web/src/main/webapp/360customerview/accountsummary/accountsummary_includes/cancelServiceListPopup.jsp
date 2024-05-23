@@ -37,7 +37,7 @@
 		languageKeyPrefix="CANCEL_SERVICES"
 		entityClass="<%=ServicesTransactions.class.getName()%>"
 		sortedColumnIndex="0,2,4,5,6,8,9" 
-		hidddenColumnsIndex="1,3,7" 
+		hiddenColumnsIndex="1,3,7" 
 		deleteVisible="false"
 		addVisible="false" 
 		showUpdateLink="false" 

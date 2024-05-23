@@ -120,7 +120,7 @@ var subscriberIndex = '';
 	queryId="<%=queryToProcess%>"
 	pushVariables="<%=pushVariables%>"
 	languageKeyPrefix="UserNotificationPreferences"
-	hidddenColumnsIndex="1,3,4" addVisible="false"  deleteVisible="false" >
+	hiddenColumnsIndex="1,3,4" addVisible="false"  deleteVisible="false" >
 	<searchColumnCriterias columnName="table.event.displayName">
 	 eq=Is,like=Contains
 	</searchColumnCriterias>

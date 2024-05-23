@@ -45,7 +45,7 @@
     languageKeyPrefix=""
     entityClass="<%=BankInstances.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-    hidddenColumnsIndex="0,1,3,8,9"
+    hiddenColumnsIndex="0,1,3,8,9"
 	addVisible="false"
 	deleteVisible="false"
 	sortedColumnIndex="1"

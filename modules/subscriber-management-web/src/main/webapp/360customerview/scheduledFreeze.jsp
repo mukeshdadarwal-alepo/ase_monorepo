@@ -59,7 +59,7 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	addMvcPath=""
 	updateMvcPath=""
-	hidddenColumnsIndex="0,5" addVisible="false" deleteVisible="false"
+	hiddenColumnsIndex="0,5" addVisible="false" deleteVisible="false"
 	showUpdateLink="false" addUpdateWithPopup="false"
 	beforecallbackfunction="userFilter">
 	<fnrender columnIndex="1"> 

@@ -341,7 +341,7 @@
 	usePostMethod="true"
 	sortedColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
-	hidddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19,20" 
+	hiddenColumnsIndex="1,3,5,7,8,14,15,16,17,18,19,20" 
 	addVisible="false" 
 	deleteVisible="false" 
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
