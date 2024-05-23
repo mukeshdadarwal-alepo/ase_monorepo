@@ -82,7 +82,7 @@ jQuery(document).ready(function() {
     var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
     var userId360 = "<%=userId360%>" ;
     var fromAffiliate360 = <%=fromAffiliate360%> ;
-    if (userId360 == null && !fromAffiliate360) {
+    if (userId360 == "null" && !fromAffiliate360) {
         var tRaisedFor = "Customer";
         setCategory(troubleTicketPlid, ttType, null, null, tRaisedFor);
     } 
