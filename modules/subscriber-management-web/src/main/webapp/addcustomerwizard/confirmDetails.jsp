@@ -155,22 +155,6 @@
                                 </alepo-core:div>
                                 <alepo-core:div class="row px-4">
                                     <alepo-core:div class="col-md-6 pb-2">
-                                        <label><liferay-ui:message key="PASSWORD"/></label>
-                                    </alepo-core:div>
-                                    <alepo-core:div class="col-md-6">
-                                        <span class="password"></span>
-                                    </alepo-core:div>
-                                </alepo-core:div>
-                                <alepo-core:div class="row px-4">
-                                    <alepo-core:div class="col-md-6 pb-2">
-                                        <label ><liferay-ui:message key="CONFIRM_PASSWORD" /> </label>
-                                    </alepo-core:div>
-                                    <alepo-core:div class="col-md-6">
-                                        <span class="confirmpassword"></span>
-                                    </alepo-core:div>
-                                </alepo-core:div>
-                                <alepo-core:div class="row px-4">
-                                    <alepo-core:div class="col-md-6 pb-2">
                                         <label><liferay-ui:message key="PREFERRED_CURRENCY"/></label>
                                     </alepo-core:div>
                                     <alepo-core:div class="col-md-6">
