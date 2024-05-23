@@ -257,7 +257,7 @@
 	queryId="TROUBLETICKETS_LIST"
 	addVisible="false"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
-	hidddenColumnsIndex="9,10,12,13,14,15,16,17,20" 
+	hiddenColumnsIndex="9,10,12,13,14,15,16,17,20" 
 	pushVariables="ADD_NO_SELECT=ADD_NO_SELECT"
 	dataColumnToAddDefaultDateSearch="table.TROUBLETICKETS.LASTMODIFY"
 	usePostMethod="true"

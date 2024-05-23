@@ -90,7 +90,7 @@
 	entityClass="<%=TroubleTicketSubcategory.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addMvcPath="/troubleticketcategory/troubleticketcategory_form.jsp"
-	hidddenColumnsIndex="1,3,4,6,8,9"
+	hiddenColumnsIndex="1,3,4,6,8,9"
 	deleteKeyColumnIndex="1"
 	popupWidthHeight = "450,500">
 	<searchColumnCriterias columnName="table.B.TTType">
