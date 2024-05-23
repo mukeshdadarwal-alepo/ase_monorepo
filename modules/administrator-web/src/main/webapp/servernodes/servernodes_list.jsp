@@ -36,7 +36,7 @@
 						   languageKeyPrefix="SERVERNODE_CONFIG"
 						   entityClass="<%=ServerNode.class.getName()%>"
 						   processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-						   hidddenColumnsIndex="1"
+						   hiddenColumnsIndex="1"
 						   deleteKeyColumnIndex="1"
 						   addVisible="false"
 						   aaSorting="[[4,'asc']]"

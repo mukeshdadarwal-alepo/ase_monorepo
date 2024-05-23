@@ -161,7 +161,7 @@
 	languageKeyPrefix="SYSTEM_CONFIGURATION"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=SystemConfigurations.class.getName()%>"
-	hidddenColumnsIndex="2,5,6,7,8"
+	hiddenColumnsIndex="2,5,6,7,8"
 	sortedColumnIndex="2,3,8" 
 	addVisible="true"
 	addMvcPath="/systemconfiguration/systemconfiguration_form.jsp"

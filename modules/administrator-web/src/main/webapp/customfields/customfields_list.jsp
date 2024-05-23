@@ -57,7 +57,7 @@
 	languageKeyPrefix="CUSTOMFIELDS"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	entityClass="<%=CustomFieldsEntity.class.getName()%>"
-	hidddenColumnsIndex="0"
+	hiddenColumnsIndex="0"
 	sortedColumnIndex="0,1,2,3" 
 	aaSorting="[[ 0, 'asc' ],[ 1, 'asc' ]]"
 	addVisible="false"
