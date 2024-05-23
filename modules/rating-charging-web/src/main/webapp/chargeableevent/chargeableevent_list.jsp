@@ -76,7 +76,7 @@
 	languageKeyPrefix="CHARGEABLEEVENT"
 	entityClass="<%=ChargeableEvent.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1,3,6,7,10,11,12,16"
+	hiddenColumnsIndex="1,3,6,7,10,11,12,16"
 	sortedColumnIndex="2,6,8"
 	aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"

@@ -263,7 +263,7 @@ $(document).ready(function() {
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	usePostMethod="true"
 	deleteCMD="deleteOnlineSession"
-	hidddenColumnsIndex="2,12,13,14,15.16,17,19,20" 
+	hiddenColumnsIndex="2,12,13,14,15.16,17,19,20" 
 	sortedColumnIndex="4,8,9"
 	deleteKeyColumnIndex="1"
 	defaultDate="0"

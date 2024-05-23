@@ -98,7 +98,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getAppFilterForTieredTariff"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"
 	deleteVisible="true"

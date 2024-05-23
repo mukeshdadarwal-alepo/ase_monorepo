@@ -57,7 +57,7 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getHolidayPolicyIndex"	
 	deleteCMD="deletePublicHolidays"
-	hidddenColumnsIndex="1,4"
+	hiddenColumnsIndex="1,4"
 	deleteKeyColumnIndex="1"
 	addVisible="false"
 	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false" >	

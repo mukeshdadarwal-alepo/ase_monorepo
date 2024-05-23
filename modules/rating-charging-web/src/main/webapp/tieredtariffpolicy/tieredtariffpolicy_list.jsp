@@ -56,7 +56,7 @@
 	entityClass="<%=TieredTariffPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	beforecallbackfunction="getAppFilterForTieredTariffPolicy"
-	hidddenColumnsIndex="1,5,6,7,8"
+	hiddenColumnsIndex="1,5,6,7,8"
 	sortedColumnIndex="2,3"
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"

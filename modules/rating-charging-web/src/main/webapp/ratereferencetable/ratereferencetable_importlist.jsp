@@ -29,7 +29,7 @@ function getTableName(formId, data)
 	queryId="RATEREFERENCETABLE_IMPORT.LIST"
 	entityClass="<%=RateReferenceTables.class.getName()%>"
 	processorClass="<%=RateReferenceTableSQLAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	sortedColumnIndex="1"
 	aaSorting="[[ 1, 'asc' ]]"

@@ -125,7 +125,7 @@
 	entityClass="<%=ZoneRates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>" 		
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"	
 	deleteVisible="false"
