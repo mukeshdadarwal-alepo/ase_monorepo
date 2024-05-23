@@ -21,7 +21,7 @@ import javax.ws.rs.container.ContainerRequestContext;
 public class LiferayAuthFilter implements AuthFilter
 {
 
-    Log logger = LogFactoryUtil.getLog(LiferayAuthFilter.class.getName());
+    private Log _log = LogFactoryUtil.getLog(LiferayAuthFilter.class.getName());
 
 
     @Override
@@ -37,7 +37,7 @@ public class LiferayAuthFilter implements AuthFilter
     {
         try
         {
-            logger.error(" Initiate authenticateForBasic - authenticateForBasic : ");
+            _log.error(" Initiate authenticateForBasic - authenticateForBasic : ");
             // Get encoded username and password
             final String encodedUserPassword = authorization.get(0).replaceFirst(AuthConstants.BASIC_AUTHENTICATION_SCHEME + " ", "");
             // Decode username and password

@@ -21,7 +21,7 @@ import javax.ws.rs.container.ContainerRequestContext;
 public class KeycloakAuthFilter implements AuthFilter
 {
 
-    Log logger = LogFactoryUtil.getLog(KeycloakAuthFilter.class.getName());
+    private Log _log = LogFactoryUtil.getLog(KeycloakAuthFilter.class.getName());
 
 
     @Override
@@ -29,10 +29,10 @@ public class KeycloakAuthFilter implements AuthFilter
     {
         try
         {
-            logger.error(" Initiate bearerAuthentication : ");
+            _log.error(" Initiate bearerAuthentication : ");
             final String accessToken = authorization.get(0).replaceFirst(AuthConstants.BEARER_AUTHENTICATION_SCHEME + " ", "");
             String screenName = KeycloakUtil.getInstance().authenticateBearerToken(accessToken);
-            logger.error(" Received accessToken for user  : " + screenName);
+            _log.error(" Received accessToken for user  : " + screenName);
             //
             User user = UserLocalServiceUtil.fetchUserByScreenName(CompanyThreadLocal.getCompanyId(), screenName);
             if (!user.isActive())
@@ -61,7 +61,7 @@ public class KeycloakAuthFilter implements AuthFilter
     {
         try
         {
-            logger.error(" Initiate basicAuthentication : ");
+            _log.error(" Initiate basicAuthentication : ");
             // Get encoded username and password
             final String encodedUserPassword = authorization.get(0).replaceFirst(AuthConstants.BASIC_AUTHENTICATION_SCHEME + " ", "");
             // Decode username and password
