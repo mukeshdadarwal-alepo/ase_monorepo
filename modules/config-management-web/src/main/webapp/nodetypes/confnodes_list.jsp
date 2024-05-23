@@ -62,7 +62,7 @@ function confNodesListPushfunction(formId, data){
 	queryId="ConfNodes.list"
 	languageKeyPrefix="NODETYPES_FOLDERPATH"
 	entityClass="<%=ConfNode.class.getName() %>"
-	hidddenColumnsIndex="0"
+	hiddenColumnsIndex="0"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	addVisible="false"
 	deleteVisible="false" showUpdateLink="false" 

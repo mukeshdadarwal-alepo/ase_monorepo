@@ -172,7 +172,7 @@ function pushfunction(formId, data){
 	queryId="ConfNodes.list"
 	languageKeyPrefix="NODETYPES_NODELIST"
 	entityClass="<%=ConfNode.class.getName() %>"
-	hidddenColumnsIndex="0"
+	hiddenColumnsIndex="0"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	deleteVisible="false" showUpdateLink="false" 
