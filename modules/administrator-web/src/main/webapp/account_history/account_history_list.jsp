@@ -156,7 +156,7 @@ function userFilter(formId, data)
 	searchColumns="<%=searchColumns%>"
 	queryId="<%=queryId%>" 	
 	languageKeyPrefix="ACCOUNT_HISTORY"
-	hidddenColumnsIndex="<%=hiddenColumnIndex%>"
+	hiddenColumnsIndex="<%=hiddenColumnIndex%>"
 	entityClass="<%=OperationsHistory.class.getName()%>"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"

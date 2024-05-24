@@ -85,7 +85,7 @@ $(document).ready(function()
 	queryId="failure_operations_hisotry.list" 	
 	languageKeyPrefix="OPERATIONSERRORHISTORYLIST"
 	entityClass="<%=OperationsHistory.class.getName()%>"
-	hidddenColumnsIndex="4,7,8,10"
+	hiddenColumnsIndex="4,7,8,10"
 	sortedColumnIndex="0,1,4,5,6,9" 
 	aaSorting="[[ 9, 'desc' ]]"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"

@@ -109,7 +109,7 @@ $(document).ready(function()
 		[d]table.DeletedOperationsHistory.EventDate"
 	queryId="accounthistory_deleted.list" 	
 	languageKeyPrefix="DELETED_ACCOUNT_HISTORY"
-	hidddenColumnsIndex="2,4,7,8,10,11"
+	hiddenColumnsIndex="2,4,7,8,10,11"
 	entityClass="<%=OperationsHistory.class.getName()%>"
 	addVisible="false"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"

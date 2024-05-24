@@ -71,7 +71,7 @@ jQuery(document).ready(function() {
 		queryId="auditTrail.list" 	
 		languageKeyPrefix="AUDITTRAIL_AHDITTRAIL"
 		entityClass=""
-		hidddenColumnsIndex="0"
+		hiddenColumnsIndex="0"
 		sortedColumnIndex="0,1,2,4,5,6"
 		aaSorting="[[ 1, 'desc' ]]" 
 		addVisible="false" 
