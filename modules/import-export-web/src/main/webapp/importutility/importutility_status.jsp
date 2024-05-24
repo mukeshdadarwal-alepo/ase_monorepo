@@ -129,7 +129,7 @@ function pushfunction(form, data){
    sAjaxSource="<%=cleanResourceURL.toString() %>"
    processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
    queryId="importlogs.recordslist"
-   hidddenColumnsIndex="0"
+   hiddenColumnsIndex="0"
    sortedColumnIndex="1"
    aaSorting="[[1,'asc']]">
    <fnrender columnIndex="2">
