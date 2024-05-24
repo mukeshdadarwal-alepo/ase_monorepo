@@ -40,6 +40,7 @@
 		modalPopup('Update Custom Field',url,'850','580');
 	}
 
+
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableCustomFields"	
 	datatableColumns="
@@ -68,6 +69,21 @@
 	<searchColumnCriterias columnName="table.customFieldsEntity.entityName">
             [hidden]eq=Equals
     </searchColumnCriterias>
+    <searchColumnCriterias columnName="table.customFieldsEntity.required">
+     </searchColumnCriterias>
+    <searchColumnCriterias columnName="table.customFieldsEntity.enabled">
+    </searchColumnCriterias>
+    <searchColumnValues columnName="table.customFieldsEntity.required">
+     =All,1=Yes,0=No
+    </searchColumnValues>
+     <searchColumnValues columnName="table.customFieldsEntity.enabled">
+       =All,1=Yes,0=No
+     </searchColumnValues>
+     <searchColumnCriterias columnName="table.customFieldsEntity.fieldtype">
+     </searchColumnCriterias>
+     <searchColumnValues columnName="table.customFieldsEntity.fieldtype">
+          =All,text=Text Field,textarea=TextArea,select=Dropdown,date=Date & Time
+     </searchColumnValues>
 	<fnrender columnIndex="1">
 		return '<a href="javascript:;;" onclick="return editURL('+"'"+row['entityName']+','+row['fieldName']+"'"+')"><i class="fa-solid fa-pen pr-1"></i>'+row['fieldName']+'</a>';
 	</fnrender>

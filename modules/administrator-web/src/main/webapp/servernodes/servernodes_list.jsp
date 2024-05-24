@@ -17,7 +17,7 @@
 	function createURL(recordId){
 		var url = '<%=renderURL%>' + '&' + '<%=plns%>' + 'recId='+ recordId;
 		console.log('<%=renderURL%>', '<%=plns%>', recordId, url)
-		modalPopup('Details', url,550,650);
+		modalPopup('Details', url,500,650);
 	}
 	function onSuccessExecute(data){
 		window['<%=serverNodesTableIdentifier%>'].draw(true)
@@ -43,6 +43,8 @@
 						   linkColumnIndex="2"
 						   deleteCMD="deleteServerNodes"
 						   deleteVisible="true" showUpdateLink="true" addUpdateWithPopup="false">
+    <searchColumnCriterias columnName="table.servernodes.serverName">
+    </searchColumnCriterias>
 	<searchColumnValues columnName="table.servernodes.serverName">
 		<%= SearchCriteriasHelper.getCriteriaByMap(serverNameMap, true) %>
 	</searchColumnValues>
