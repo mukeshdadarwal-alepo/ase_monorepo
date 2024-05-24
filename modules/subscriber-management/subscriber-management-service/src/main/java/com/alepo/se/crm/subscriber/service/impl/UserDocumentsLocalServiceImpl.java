@@ -100,7 +100,7 @@ public class UserDocumentsLocalServiceImpl extends UserDocumentsLocalServiceBase
     {
         userDocuments.setNew(false);
         userDocuments.setLastModifiedDate(new Date());
-        return userDocumentsPersistence.update(userDocuments);
+        return super.updateUserDocuments(userDocuments);
     }
 
 
