@@ -91,7 +91,7 @@
         <%if(identifierMap.size()>0){ %>
 		<div class="col-md-10" >
 		<%} else {%>
-		div class="col-md-12" >
+		<div class="col-md-12" >
 		<%} %>
 			<alepo-core:div class="container-fluid">
 			    <alepo-core:div id="subscriberdservice" class="col-md-12 pb-2" >
