@@ -83,6 +83,7 @@ public class AlepoRESTClient
             }
             else
             {
+                // TODO: need to handle bearer token case in more optimal way
                 String accessToken = getBearerToken();
                 if (accessToken != null)
                 {
