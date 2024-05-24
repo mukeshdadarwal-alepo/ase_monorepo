@@ -152,11 +152,10 @@
         							</td>
         						</tr>
         						<tr>
-        						<td width='25%'></td>
-									<td width='25%'>			
+									<td>
 										<%if(isShowable("SetupFeeWaiverAmount") && isSetupFeeWaiverRequired){%>		   
 											<input type="text" placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionName%>_SetupFeeWaiverAmount_<%=feeName%>" 
-											name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="SetupFeeWaiverAmount number" style="width:85px;" oninput="validateDecimalInput(event)" 
+											name="<%=serviceName%>_SetupFeeWaiverAmount_<%=feeName%>" class="SetupFeeWaiverAmount number" style="width:120px;" oninput="validateDecimalInput(event)"
 											<% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
 												readonly="readonly"
 											<% } %>/>									
@@ -195,11 +194,10 @@
         							</td>
         						</tr>
         						<tr>
-        						<td width='25%'></td>
-									<td width='25%'>			
+									<td>
 										<%if(isShowable("DepositWaiverAmount") && feeAmount > 0){%>		   
 											<input type="text" placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" id="<%=serviceOptionName%>_DepositWaiverAmount_<%=feeName%>" 
-											name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="DepositWaiverAmount number" style="width:85px;" oninput="validateDecimalInput(event)"
+											name="<%=serviceName%>_DepositWaiverAmount_<%=feeName%>" class="DepositWaiverAmount number" style="width:120px;" oninput="validateDecimalInput(event)"
 											<% if (getReadonly("DepositWaiverAmount") != "") {%> 
 												readonly="readonly" 
 											<%}%>
@@ -274,6 +272,7 @@
 	getChannelListURL.setParameter("mvcPath", "/serviceparameters/externalSystemList.jsp");
 	getChannelListURL.setParameter("CMD", "channellist");
 %>
+
 <script type="text/javascript">
 			function openExternalPopup(eleID){
 				var externalProcessor='listAccessProfileTemplate';
