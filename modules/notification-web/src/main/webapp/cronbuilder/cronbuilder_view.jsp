@@ -30,13 +30,13 @@
 					<div class="container-fluid">
 					<div class="col-sm-9">
 						<div class="row">
-							<div class="col-sm-2">
+							<div class="col-sm-2 mt-2 pt-1">
 								Every
 							</div>
 							<div class="col-sm-8">
 								<input value="1" name="perminutes" class="digits required" min="1" max="60" type="text">
 							</div>
-							<div class="col-sm-2">
+							<div class="col-sm-2 mt-2 pt-1">
 								minute(s)
 							</div>
 						</div>
@@ -49,20 +49,20 @@
 				<form method="POST" class="cronform">
 					<div class="container-fluid">
 						<div class="row">
-								<div class="col-sm-2">
-									<input name="hourradio" value="1" checked="checked" type="radio">
+								<div class="col-sm-2 d-flex mt-2">
+									<input name="hourradio" value="1" checked="checked" type="radio" class="mr-2">
 									<label>Every</label>
 								</div>
 								<div class="col-sm-8">
 									<input value="1" name="everyhours" class="hourradio1 digits" min="1" max="24" type="text"> 
 								</div>
-								<div class="col-sm-2">
+								<div class="col-sm-2 mt-2 pt-1">
 									<label>hour(s)</label>
 								</div>		
 						</div>
 						<div class="row">
-							<div class="col-sm-12">
-									<input name="hourradio" value="2" type="radio">
+							<div class="col-sm-12 d-flex mt-1">
+									<input name="hourradio" value="2" type="radio" class="mr-2">
 								<label>	At</label>
 							</div>	
 							<div class="col-sm-6">
@@ -99,8 +99,8 @@
 			    <form method="POST" class="cronform">
 			        <div class="container-fluid">
 			            <div class="row">
-			                <div class="col-sm-2">
-			                    <input id="id6b" name="dailyradio" value="1" checked="checked" class="form-check-input" type="radio">
+			                <div class="col-sm-2 d-flex">
+			                    <input id="id6b" name="dailyradio" value="1" checked="checked" class="form-check-input mt-2 pt-1 mr-2" type="radio">
 			                    <label class="form-check-label" for="id6b">Every</label>
 			                </div>
 			                <div class="col-sm-8">
@@ -111,8 +111,8 @@
 			                </div>
 			            </div>
 			            <div class="row">
-			                <div class="col-sm-6">
-			                    <input id="id6d" name="dailyradio" value="2" class="form-check-input" type="radio">
+			                <div class="col-sm-6 d-flex">
+			                    <input id="id6d" name="dailyradio" value="2" class="form-check-input mt-2 pt-1 mr-2" type="radio">
 			                    <label class="form-check-label" for="id6d">Every Week Day</label>
 			                    <br>
 			                    <br>
