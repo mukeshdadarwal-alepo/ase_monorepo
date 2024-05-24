@@ -50,7 +50,7 @@
 		return '<a href="javascript: ;;" onClick="withDrawMoneyPopup('+ index +');">'+balance+'</a>';		
 	}
 	function withDrawMoneyPopup(index){
-		modalPopup('<liferay-ui:message key="CD_ADD_WITHDRAW" />','${withdrawURL}&cashRegisterIndex=' + index + '',400,580);
+		modalPopup('<liferay-ui:message key="CD_ADD_WITHDRAW" />','${withdrawURL}&cashRegisterIndex=' + index + '',400,550);
 	}
 	jQuery(document).ready(function() {
 		<%if(rbaUtility.hasRole("POS Agent", user.getUserId())){

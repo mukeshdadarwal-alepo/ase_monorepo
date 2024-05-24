@@ -30,7 +30,7 @@
 </script>
 <alepo-core:div class="container-fluid">
 <form id="cashRegister-withdraw-fm" name="cashRegister-withdraw-fm"	action="${actionURL}" method="POST">
-		<alepo-core:div class="taglib-search-iterator row px-4">
+		<alepo-core:div class="taglib-search-iterator row pl-4 pr-0">
 			<alepo-core:div dependson="cashRegisterId" class="col-md-6 pb-2">
 				<alepo-core:div class="row">
 						<alepo-core:span class="cashRegisterId">
@@ -115,7 +115,7 @@
 			</alepo-core:div>
 		</alepo-core:div>
 
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:div class="actions alepo-card-footer p-3 ml-4">
 			<alepo-core:submit id="update-button" class="submitbutton" languageKey='SUBMIT' dependson="withdraw" />
 			<alepo-core:button class="cancel-button" languageKey="CANCEL" onClick="popupClose(this);" />
 		</alepo-core:div>
