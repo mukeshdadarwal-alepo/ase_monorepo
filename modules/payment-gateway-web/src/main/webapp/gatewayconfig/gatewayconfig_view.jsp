@@ -30,9 +30,13 @@
 	deleteKeyColumnIndex="1"
 	deleteVisible="true"
 	showUpdateLink = "true">
+	<searchColumnCriterias columnName="table.PaymentGatewayConfig.isEnabled">
+    </searchColumnCriterias>
 	<searchColumnValues columnName="table.PaymentGatewayConfig.isEnabled">
 		=All,1=Yes,0=No
-	</searchColumnValues>	
+	</searchColumnValues>
+	<searchColumnCriterias columnName="table.PaymentGatewayConfig.gatewayType">
+    </searchColumnCriterias>
 	<searchColumnValues columnName="table.PaymentGatewayConfig.gatewayType">
 		=All,1=Hosted,2=Server-To-Server
 	</searchColumnValues>
