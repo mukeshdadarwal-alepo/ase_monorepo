@@ -662,7 +662,7 @@ public abstract class SqlTableProcessor extends RequestProcessorAbstract
             }
             else if (key.contains("[b]"))
             {
-                return String.valueOf(GetterUtil.getBoolean(value));
+                return String.valueOf(GetterUtil.getBoolean(String.valueOf(value)));
             }
             else if (String.valueOf(value).startsWith("$"))
             {
