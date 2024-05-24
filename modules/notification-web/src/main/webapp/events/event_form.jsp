@@ -274,7 +274,7 @@
 					<label><span class="fromLable"><liferay-ui:message key="FROM"/></span></label>
 				</div>
 				<div class="row">
-					<input type="text" id="fromText" name="<portlet:namespace/>sentfrom">
+					<input type="text" id="fromText" class="email" name="<portlet:namespace/>sentfrom">
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" id="subjectField" style="width: 92% !important;" >
@@ -289,7 +289,7 @@
 				<div class="row">
 					<label><span class="contentsLable"><liferay-ui:message key="CONTENTS"/></span></label>
 				</div>
-				<div class="row">
+				<div class="row mr-4">
 					<textarea name="<portlet:namespace/>contents" id="contents" class=""   cols="50" rows="5" ></textarea>
 				</div>
 			</div>
@@ -328,7 +328,7 @@
 					<label><span class="custom1Field"><liferay-ui:message key="CUSTOMFIELD1"/></span></label>
 				</div>
 				<div class="row">
-					<input type="text" id="custom1" name="<portlet:namespace/>custom1" >
+					<input type="text" id="custom1" name="<portlet:namespace/>custom1" class="email" >
 				</div>
 			</div>
 			<div class="col-md-12 pb-2" id="custom2Field"  >
