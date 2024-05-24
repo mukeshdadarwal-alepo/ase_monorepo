@@ -138,6 +138,11 @@
 	    return returnVal;
 	}
 </script>
+<style>
+ #targetParameterTable{
+ border-bottom: 1px solid #111 !important;
+ }
+</style>
 <alepo-core:div class="card">
 	<alepo-core:div class="card-body">
 	    <form id="target-system-fm" name="<portlet:namespace/>fm" action="${actionURL}" method="POST">
@@ -213,7 +218,7 @@
 			        <alepo-core:div class="row" dependson="dateFormat">
 			            <label>
 			            	<liferay-ui:icon-help message="dateFormat-help" />
-			                <alepo-core:message key="p_dateFormat" /><liferay-ui:icon-help message="dateFormat-help" />
+			                <alepo-core:message key="p_dateFormat" />
 			            </label>
 			        </alepo-core:div>
 			        <alepo-core:div class="row" dependson="dateFormat">
