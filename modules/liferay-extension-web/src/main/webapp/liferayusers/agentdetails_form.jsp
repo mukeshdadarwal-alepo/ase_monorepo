@@ -307,26 +307,21 @@
 			</div>
 			<div class="col-md-6 pb-2 myaccount roleIdWrapper">
 				<div class="row">
-					<label>
-                           <alepo-core:message key="SYSUSERLIFERAYROLEID" />
-                           <font color="red">*</font>
-                        </label>
+					<label><alepo-core:message key="SYSUSERLIFERAYROLEID" /><font color="red">*</font></label>
 				</div>
-				<div class="row">
-					<div class="roleIdWrapper input-group" style="max-width: 93%;">
-                           <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
-	                              <%	for (String roleName : applicationRoleMap.keySet()) 
-	                                 {	
-	                                 	String selected = "";
-	                                 	if(userRoleSet.contains(applicationRoleMap.get(roleName)))
-	                                 	{
-	                                 		selected = "selected = selected";
-	                                 	}
-	                                 %>
-	                              	<option value="<%=applicationRoleMap.get(roleName) %>" <%=selected %>><%=roleName %></option>
-	                              <%	} %>
-                           </select>
-                        </div>
+				<div class="row roleIdWrapper">
+                   <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
+                       <%	for (String roleName : applicationRoleMap.keySet()) 
+                          {	
+                          	String selected = "";
+                          	if(userRoleSet.contains(applicationRoleMap.get(roleName)))
+                          	{
+                          		selected = "selected = selected";
+                          	}
+                          %>
+                       	<option value="<%=applicationRoleMap.get(roleName) %>" <%=selected %>><%=roleName %></option>
+                       <%	} %>
+                   </select>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" dependson="firstName">
