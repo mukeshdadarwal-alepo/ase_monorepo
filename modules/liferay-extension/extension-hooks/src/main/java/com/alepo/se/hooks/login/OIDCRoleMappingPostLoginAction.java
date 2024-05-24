@@ -69,6 +69,7 @@ public class OIDCRoleMappingPostLoginAction implements LifecycleAction
             return;
         }
         String accessToken = openIdConnectSession.getAccessTokenValue();
+        httpSession.setAttribute("accessToken", accessToken);
         LOG.debug("OIDC Access token: {}", accessToken);
         try
         {
