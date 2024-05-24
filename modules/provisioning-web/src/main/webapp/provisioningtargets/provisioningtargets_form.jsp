@@ -120,6 +120,7 @@
 			"sDom": '',
 			"bSort": false
 		});
+		$("#targetParameterTable").attr("style", "border-bottom: 1px solid #111 !important;");
 	});
 	function onSuccessExecute(data)
 	{
@@ -213,7 +214,7 @@
 			        <alepo-core:div class="row" dependson="dateFormat">
 			            <label>
 			            	<liferay-ui:icon-help message="dateFormat-help" />
-			                <alepo-core:message key="p_dateFormat" /><liferay-ui:icon-help message="dateFormat-help" />
+			                <alepo-core:message key="p_dateFormat" />
 			            </label>
 			        </alepo-core:div>
 			        <alepo-core:div class="row" dependson="dateFormat">
