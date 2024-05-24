@@ -142,7 +142,7 @@
  #targetParameterTable{
  border-bottom: 1px solid #111 !important;
  }
-<style>
+</style>
 <alepo-core:div class="card">
 	<alepo-core:div class="card-body">
 	    <form id="target-system-fm" name="<portlet:namespace/>fm" action="${actionURL}" method="POST">
