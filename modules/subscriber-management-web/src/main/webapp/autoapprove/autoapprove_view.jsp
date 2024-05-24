@@ -160,16 +160,16 @@ function setAffiliateSearchFor(affiliateNames) {
 	
 	<searchFieldHTML columnName="table.affiliates.affiliateIndex@affiliates_affiliateName">
 		<div class="row">
-			<div class="col-7">
+			<div class="col-8">
 				<input type="hidden" id="userIndex" value="eq"/>
 				<input type="hidden" class="search" name="table.userDetails.affiliateIndex" searchCondition="affiliateIndex" />
 				<select id="transferFromCheck"  style="display:none;"><option value="in">In</option></select>
-				<select class="search" multiple="multiple" name="table.affiliates.affiliateIndex" searchcondition="transferFromCheck" style="max-width:256px;width:225px;" id="affiliateNames" onchange="changeAffiliate(this);">
+				<select class="search" multiple="multiple" name="table.affiliates.affiliateIndex" searchcondition="transferFromCheck" id="affiliateNames" onchange="changeAffiliate(this);">
 		 			<option value="" >All</option>
 		 			<option value="" >None</option>
 				</select>
 			</div>
-			<div class="col-5 pt-4 pl-1">
+			<div class="col-4 pt-2 pl-2">
 				<input id="affiliate-assign-search" class="search-button demo" type="button" value="<liferay-ui:message key="SELECT_AFFILIATE_APPROVE"/>"
 				 onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE"/>', '<portlet:renderURL	windowState="<%= LiferayWindowState.POP_UP.toString() %>">
 				 <portlet:param name="mvcPath" value="/autoapprove/affiliates_popup.jsp" />
