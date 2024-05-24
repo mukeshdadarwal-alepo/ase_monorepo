@@ -36,7 +36,6 @@
 		=All,1=Yes,0=No
 	</searchColumnValues>
 	<searchColumnCriterias columnName="table.PaymentGatewayConfig.gatewayType">
-        [hidden]
     </searchColumnCriterias>
 	<searchColumnValues columnName="table.PaymentGatewayConfig.gatewayType">
 		=All,1=Hosted,2=Server-To-Server
