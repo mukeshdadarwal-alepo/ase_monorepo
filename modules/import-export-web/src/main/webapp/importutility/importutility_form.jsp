@@ -117,7 +117,7 @@
                 <% }} %>                           
               </select>
               
-              <a href="#" onclick="return showTemplate();" class="importOperations" style="display:none">View Template</a>
+              <a href="#" onclick="return showTemplate();" class="importOperations" style="display:none" title="<liferay-ui:message key="VIEW_TEMPLATE_DISCLAIMER"/>" data-toggle="popover" data-trigger="hover" data-placement="right">View Template</a>
             </div>
           </div>
           <div class="row px-4 pb-2">
