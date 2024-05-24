@@ -307,26 +307,21 @@
 			</div>
 			<div class="col-md-6 pb-2 myaccount roleIdWrapper">
 				<div class="row">
-					<label>
-                           <alepo-core:message key="SYSUSERLIFERAYROLEID" />
-                           <font color="red">*</font>
-                        </label>
+					<label><alepo-core:message key="SYSUSERLIFERAYROLEID" /><font color="red">*</font></label>
 				</div>
-				<div class="row">
-					<div class="roleIdWrapper input-group" id="roleIdWrapperElement" style="max-width: 93%;">
-                           <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple" required>					
-	                              <%	for (String roleName : applicationRoleMap.keySet()) 
-	                                 {	
-	                                 	String selected = "";
-	                                 	if(userRoleSet.contains(applicationRoleMap.get(roleName)))
-	                                 	{
-	                                 		selected = "selected = selected";
-	                                 	}
-	                                 %>
-	                              	<option value="<%=applicationRoleMap.get(roleName) %>" <%=selected %>><%=roleName %></option>
-	                              <%	} %>
-                           </select>
-                      </div>
+				<div class="row roleIdWrapper">
+                   <select name="<portlet:namespace/>liferayRoleId" class="required mulsel-ht" id="liferayRoleId" multiple="multiple">					
+                       <%	for (String roleName : applicationRoleMap.keySet()) 
+                          {	
+                          	String selected = "";
+                          	if(userRoleSet.contains(applicationRoleMap.get(roleName)))
+                          	{
+                          		selected = "selected = selected";
+                          	}
+                          %>
+                       	<option value="<%=applicationRoleMap.get(roleName) %>" <%=selected %>><%=roleName %></option>
+                       <%	} %>
+                   </select>
 				</div>
 			</div>
 			<div class="col-md-6 pb-2" dependson="firstName">
@@ -703,7 +698,6 @@
 
 <script type="text/javascript">
 var isAffiliateLoggedIn='<%=isAffiliateLoggedIn %>';
-var isMessageDisplayed = false;
 function resetFormLater(){
 	setTimeout(function(){
 		try{	    	
@@ -849,37 +843,7 @@ function resetFormLater(){
 				$("[name=<portlet:namespace/>ipBindingToIdField]").val("");
 			}
 	}
-	function isBoxesChecked(){
-	    return $('#roleIdWrapperElement input[type="checkbox"]').is(":checked");
-	}
-	function updateLabel(){
-			let isChecked = isBoxesChecked();
-			var divWrapper = $("#roleIdWrapperElement");
-		    var inputWrapper = $("#_liferayusers_WAR_liferayextension_liferayRoleId_display");
-		    if (!isChecked) {
-		        if (!isMessageDisplayed) {
-		          var requiredMessage = divWrapper.next("label");
-		          if (requiredMessage.length) {
-		            requiredMessage.remove();
-		          }
-		          requiredMessage = $("<label/>", {
-		            text: "This field is required",
-		            style: "color: #da1414; font-weight: 600; margin-top: 0.25rem;"
-		          });
-		          divWrapper.after(requiredMessage);
-		          inputWrapper.focus();
-		          inputWrapper[0].scrollIntoView({ behavior: "smooth", block: "center" });
-		          isMessageDisplayed = true;
-		        }
-		      } else {
-		        var requiredMessage = divWrapper.next("label");
-		        if (requiredMessage.length) {
-		          requiredMessage.remove();
-		        }
-		        isMessageDisplayed = false;
-		      }
-			return isChecked;
-		}
+	
 	 function saveCustomerForm(){
 		//update values of multiselect	
 	 
@@ -919,8 +883,7 @@ function resetFormLater(){
 		}
 		$("[name=<portlet:namespace/>phonesIndexes]").val(phoneIndexes);
 		
-		$('#roleIdWrapperElement input[type="checkbox"]').change(updateLabel);
-		 return updateLabel();
+		 return true;
 	 }
 
   	function onSuccessExecute(data)
