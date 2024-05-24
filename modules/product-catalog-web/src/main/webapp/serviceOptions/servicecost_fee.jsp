@@ -379,7 +379,7 @@
 	
 	function showTemplate(){
 	   	var referencetable = $('#itemList').val();
-	   	modalPopup('<liferay-ui:message key="REFERENCE_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable);
+	   	modalPopup('<liferay-ui:message key="REFERENCE_TEMPLATE"/>','<%=renderURL2%>&referencetable='+referencetable,400,400);
 	   	return false;
 	}
 		function alphabeticSort(a, b) {    
