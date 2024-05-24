@@ -104,7 +104,14 @@
 			<%=SearchCriteriasHelper.getCriteriaByMap(priorityMap, true) %>
 	</searchColumnValues>
 	<fnrender columnIndex="2"> 
-		return '<a href="javascript:;;" onclick="updateQueryType('+row['TTSUBCATEGORYINDEX']+')"><i class="fa-solid fa-pen pr-1"></i>'+row['TTSUBCATEGORYNAME']+'</a>';
+		if(row['TTSUBCATEGORYNAME'] !== '')
+		{
+			return '<a href="javascript:;;" onclick="updateQueryType('+row['TTSUBCATEGORYINDEX']+')"><i class="fa-solid fa-pen pr-1"></i>'+row['TTSUBCATEGORYNAME']+'</a>';
+		}
+		else
+		{
+			return '';
+		}
 	</fnrender>
 	<fnrender columnIndex="8">
 	  	return '<div style= "word-wrap: break-word; width: 100px">'+row['TTCATEGORYDESCRIPTION']+'</div>';
