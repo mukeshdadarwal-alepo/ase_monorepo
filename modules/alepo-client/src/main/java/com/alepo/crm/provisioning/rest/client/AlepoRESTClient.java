@@ -1,13 +1,13 @@
 package com.alepo.crm.provisioning.rest.client;
 
-import com.alepo.crm.provisioning.client.threadlocal.TokenObjectThreadLocal;
-import com.alepo.crm.provisioning.client.threadlocal.TokenThreadObject;
 import com.alepo.websevice.generic.KeyParam;
 import com.liferay.portal.kernel.json.JSONArray;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.liferay.portal.kernel.service.ServiceContext;
+import com.liferay.portal.kernel.service.ServiceContextThreadLocal;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.util.PropsUtil;
 
@@ -36,6 +36,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import javax.ws.rs.core.MediaType;
 
 import org.apache.commons.lang.StringUtils;
@@ -81,10 +83,11 @@ public class AlepoRESTClient
             }
             else
             {
-                TokenThreadObject tokenThreadObject = TokenObjectThreadLocal.getObject();
-                if (tokenThreadObject != null)
+                // TODO: need to handle bearer token case in more optimal way
+                String accessToken = getBearerToken();
+                if (accessToken != null)
                 {
-                    authorizationHeader = "Bearer " + tokenThreadObject.getAccessTokenResponse().getToken();
+                    authorizationHeader = "Bearer " + accessToken;
                 }
                 else
                 {
@@ -100,6 +103,29 @@ public class AlepoRESTClient
         {
             logger.error("Error constructing : " + e);
         }
+    }
+
+
+    private String getBearerToken()
+    {
+        ServiceContext serviceContext = ServiceContextThreadLocal.getServiceContext();
+        if (serviceContext != null)
+        {
+            HttpServletRequest request = serviceContext.getRequest();
+            if (request != null)
+            {
+                HttpSession session = request.getSession(false);
+                if (session != null)
+                {
+                    String accessToken = (String) session.getAttribute("accessToken");
+                    if (accessToken != null)
+                    {
+                        return accessToken;
+                    }
+                }
+            }
+        }
+        return null;
     }
 
 
