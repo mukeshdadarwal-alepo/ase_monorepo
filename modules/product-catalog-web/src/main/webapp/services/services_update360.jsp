@@ -11,14 +11,21 @@
 	//backToServiceListURL.setParameter("mvcPath","/services/services_list.jsp");
 	backToServiceListURL.setParameter("CMD", "list");
 	backToServiceListURL.setParameter("recId", recId);
-	backToServiceListURL.setParameter("commingFromService", "back");
+	
+	boolean cloneSuccessful = GetterUtil.getBoolean(request.getParameter("cloneSuccessful"),false);
   %>    
 
  <label id="servicetab">Service: <%=service_Name%></label>
 <script>
+	
+	jQuery(document).ready(function() {	
+		if(<%=cloneSuccessful%>)
+		{
+			showSuccessAlert('', '<liferay-ui:message key="SERVICE_OPTION_CLONE_SUCCESS"/>');
+		}
+	});
    function getBackUrl(serviceIndex)
 	{
-	   
 		var url="<%= backToServiceListURL %>";
 		url=url.replace('recId',serviceIndex);
 		

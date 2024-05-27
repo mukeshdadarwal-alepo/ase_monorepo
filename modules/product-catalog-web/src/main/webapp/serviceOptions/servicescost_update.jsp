@@ -42,7 +42,9 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 	backURL.setParameter("mvcPath","/services/services_update360.jsp");
 	backURL.setParameter("CMD", "update360");
 	backURL.setParameter("recId", serviceOptions.getServiceIndex()+"");
-	backURL.setParameter("commingFromServiceOption", "back");
+	if(mode.equals("clone")){
+	    backURL.setParameter("cloneSuccessful", "true"); 
+	}
 	
 	PortletURL serviceOptionFormURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	serviceOptionFormURL.setParameter("mvcPath","/serviceOptions/servicecost_include_form.jsp");
@@ -101,23 +103,27 @@ Log logger=LogFactoryUtil.getLog(ServiceOptions.class.getName());
 
 jQuery(document).ready(function() 
 {	
-	   makeAjaxSubmit('alepo-servicecost-fm', false, true);
-	   
+	<%if(mode.equals("clone")){%>
+		makeAjaxSubmit('alepo-servicecost-fm', false, true, false, false, true);
+	<%}
+	else{%>
+	    makeAjaxSubmit('alepo-servicecost-fm', false, true);
+	<%}
+	%>
 });
+
 function getBackUrl(serviceIndex)
 {
-	   
-		var url="<%= backURL %>";
-		
-		window.location=url;
-		return url;
+	var url="<%= backURL %>";
+	window.location=url;
+	return url;
 }
 
 function onSuccessExecute(data)	{
 	<%if(mode.equals("clone")){%>
 		location.href='<%=backURL.toString()%>'
 	<%}%>
-	}	
+}	
 
 
 </script>
