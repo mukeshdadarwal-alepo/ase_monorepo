@@ -27,6 +27,7 @@
     makeAjaxSubmit('alepo-affiliate-status-fm', false, true);
     });
 	function onSuccessExecute(data){
+		parent.showSuccessAlert('',  data.statusText);
 		Liferay.Popup.close(this);
 	}
 	
