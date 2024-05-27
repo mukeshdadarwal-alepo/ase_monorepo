@@ -2,6 +2,11 @@
 <%@ include file="../js/portlet_js.jsp" %>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%
+	boolean fromUser360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromUser360")),false);
+	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
+	long affiliateIndex = ParamUtil.getLong(request, "affiliateIndex");
+	long userIndexFrom360 = ParamUtil.getLong(request, "userIndexFrom360");
+	
 	List<String> tickets = null;	
 	StringJoiner mbrTickets = new StringJoiner(",");
 	if(request.getParameter("ticketIndex") != null)
@@ -23,8 +28,11 @@
 		}
 	}
     
-    boolean fromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("from360")),false);
-	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
+	String selectedTab = "EXTERNAL_NOTES";
+	if(!isShowable("externalnotes")) {
+		selectedTab = "INTERNAL_NOTES";
+	}
+	String troubleTicketCategoryApplicableFor = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "TroubleTicketCategoryApplicableFor");
 	
 	Map<String, String> disallowedStatusMap = ConfUtil.getInstance().getKeyValues("[TTBulkModifyDisallowedStatus]", "Message.properties");
 	String disallowedStatus = disallowedStatusMap.get("TTBulkModifyDisallowedStatus");
@@ -36,13 +44,8 @@
     
 	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
 	createURL.setWindowState(WindowState.NORMAL);
+	createURL.setParameter("mvcPath", "/troubleticket/view.jsp");
 	createURL.setParameter("CMD","view");
-	
-	String selectedTab = "EXTERNAL_NOTES";
-	if(!isShowable("externalnotes")) {
-		selectedTab = "INTERNAL_NOTES";
-	}
-	String troubleTicketCategoryApplicableFor = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Misc", "TroubleTicketCategoryApplicableFor");
 	
 	PortletURL selectMasterTicketURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -71,6 +74,23 @@
     confirmStatusURL.setParameter("mbrTickets", mbrTickets.toString());
     confirmStatusURL.setParameter("updateChild", "[name=_troubleticket_WAR_troubleticket_updateChild]");
     confirmStatusURL.setWindowState(LiferayWindowState.POP_UP);
+    
+	String pName = "customerview_WAR_subscribermanagement";
+    long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, pName);
+    PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
+    pUsersURL.setWindowState(WindowState.NORMAL);
+    pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
+    pUsersURL.setParameter("CMD", "view");
+    pUsersURL.setParameter("recId", String.valueOf(userIndexFrom360));
+    pUsersURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
+   
+    String apName = "affiliates_WAR_resellermanagement";
+    long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, apName);
+    PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
+    afPUsersURL.setWindowState(WindowState.NORMAL);
+    afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
+    afPUsersURL.setParameter("CMD", "form");
+    afPUsersURL.setParameter("recId", String.valueOf(affiliateIndex));
 %>
 <script type="text/javascript">
 	var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
@@ -234,48 +254,14 @@
 	}
 	function redirectToPage() {
 		var url = "";
-		if(<%=fromCust360%>)
-		{
-			var userindex360 = $('[name=<portlet:namespace/>subscriberIndex]').val();
-			var userId360= $('[name=<portlet:namespace/>customerName]').val();
-			if(userindex360 != null && userId360 != null)
-			{
-		        <% String pName = "customerview_WAR_subscribermanagement";
-	            long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
-	            PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
-	            pUsersURL.setWindowState(WindowState.NORMAL);
-	            pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
-	            pUsersURL.setParameter("CMD", "view");
-	            
-		        String currentTime = String.valueOf(System.currentTimeMillis()); %>
-		        url = '<%=pUsersURL%>' +
-		            '&userIndex=' + userindex360 +
-		            '&_' + '<%=pName%>' +
-		            '_recId=' + userindex360 +
-		            '&userId=' +userId360+
-		            '&refreshTime=<%=currentTime%>';
-			}	
-		}
-		else if(<%=fromAffiliate360%>){
-			var affiliateIndex = $('[name=<portlet:namespace/>affiliateIndex]').val();
-			var affiliateName= $('[name=<portlet:namespace/>affiliateName]').val();
-			if(userindex360 != null && userId360 != null)
-			{
-	        <% String apName = "affiliates_WAR_resellermanagement";
-            long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
-            PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
-            afPUsersURL.setWindowState(WindowState.NORMAL);
-            afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
-            afPUsersURL.setParameter("CMD", "form");
-            %>
-	        url = "<%=afPUsersURL%>&recId="+affiliateIndex+"&affiliateName="+affiliateName;
-	        }  
-		}
-		else
-		{
-	        url = '<%=createURL%>';	
-		}	
-		return location.href=url
+	    if (<%=fromUser360%>) {
+	       url = '<%=pUsersURL%>';
+	    } else if (<%=fromAffiliate360%>) {
+	       url = '<%=afPUsersURL%>';
+	    } else {
+	       url = '<%=createURL%>';
+	    }
+	    return location.href = url;
 	}
 	function viewConfirmationPopup(){
 		var curStatus = $('[name=<portlet:namespace/>status]').val();
