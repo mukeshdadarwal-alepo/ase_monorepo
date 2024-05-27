@@ -155,6 +155,10 @@
 		padding: 3px 3px;
 		width: 70px;
 	}
+	.col-width
+	{
+	 width : 30%;
+	}
 </style>
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 
@@ -727,7 +731,7 @@
 				"		<select id='optionFeeType-" + feesChildren + "' name='optionFeeType-" + feesChildren + "' class='optionFeeType form-control'>" +
 				"		</select>" +
 				"	</td>" +
-				"	<td width='30%'>" +
+				"	<td class='col-width'>" +
 				"    <div class='d-flex'>"+
 				"		<input type='text' placeholder='$column name' value='' id='optionFeePriceColumn-" + feesChildren + "' name='optionFeePriceColumn-" + feesChildren + "' class='optionFeePriceColumn form-control'/>" +
 				"		&nbsp;<span class='mt-2 pl-1'>X</span>" +
