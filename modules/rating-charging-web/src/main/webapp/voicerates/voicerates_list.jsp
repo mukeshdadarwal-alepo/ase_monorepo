@@ -53,7 +53,7 @@
 	{
 		var url = '<%=addURLVoiceRateName%>'; 
 		url = url + "&recId=" + zoneRateId;
-		return '<a href="' + url + '">' + zoneRateName + '</a>';
+		return '<a href="' + url + '"><i class="fa-solid fa-pen pr-1"></i>' + zoneRateName + '</a>';
 	}
 	
 	function getZonerateEditUrl(pKey, zonerateId)
@@ -146,7 +146,7 @@
 	entityClass="<%=ZoneRates.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>" 	
 	deleteKeyColumnIndex="1"	
-	hidddenColumnsIndex="1" 
+	hiddenColumnsIndex="1" 
 	deleteVisible="false"
 	addVisible="false">
 	<searchColumnCriterias columnName="table.zonerates.blockNumberPrefix">
@@ -158,7 +158,7 @@
 		return getZoneRateNameEditUrl(row['zonerateId'], row['zoneRateName']);
 	</fnrender>
 	<fnrender columnIndex="3"> 
-		return "<a onclick=\"getZonerateEditUrl(\'"+ row['numberPrefix'] + "\',\'" + row['zonerateId'] +"\');\">" + row['numberPrefix'] + "</a>";
+		return "<a onclick=\"getZonerateEditUrl(\'"+ row['numberPrefix'] + "\',\'" + row['zonerateId'] +"\');\">" + "<i class=\"fa-solid fa-pen pr-1\"></i>" + row['numberPrefix'] + "</a>";
 	</fnrender>
 	<fnrender columnIndex="10"> 
 		return showStatus(row['blockNumberPrefix']);

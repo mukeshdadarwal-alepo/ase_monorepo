@@ -76,7 +76,7 @@
 	languageKeyPrefix="CHARGEABLEEVENT"
 	entityClass="<%=ChargeableEvent.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1,3,6,7,10,11,12,16"
+	hiddenColumnsIndex="1,3,6,7,10,11,12,16"
 	sortedColumnIndex="2,6,8"
 	aaSorting="[[ 1, 'asc' ]]"
 	addVisible="false"
@@ -87,7 +87,7 @@
 	usePostMethod="true">
 	
 	<fnrender columnIndex="2">
- 		return '<a href="javascript: ;;" onclick="createURL(' + row['chargeableEventIndex'] + ');">' + row['EventName'] + '</a>';
+ 		return '<a href="javascript: ;;" onclick="createURL(' + row['chargeableEventIndex'] + ');"><i class="fa-solid fa-pen pr-1"></i>' + row['EventName'] + '</a>';
  	</fnrender>
 	<fnrender columnIndex="4">
  		return getDefaultValue(applicationInterface.get(row['ApplicationInterface@i2']));
@@ -125,8 +125,8 @@
  	</fnrender>
  	
  	<actionHTML>
-	    <input class="view-button float-right"  type="Button" value="<liferay-ui:message key="VIEW_LUA_FILE"/>"  onClick="javascript:modalPopup('<liferay-ui:message key="VIEW_LUA" />','<%=viewURL.toString()%>','700','700');"  /> 		
-    	<input id="changepriority-button" class="update-button float-right" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>" onClick="javascript:modalPopup('<liferay-ui:message key="CHANGE_PRIORITY" />','<%=changePriorityURL %>','650','650');" />
+	    <input class="view-button float-right"  type="Button" value="<liferay-ui:message key="VIEW_LUA_FILE"/>"  onClick="javascript:modalPopup('<liferay-ui:message key="VIEW_LUA" />','<%=viewURL.toString()%>','750','600');"  />
+    	<input id="changepriority-button" class="update-button float-right" type="Button" value="<liferay-ui:message key="CHARGEABLEEVENT_CHANGE_PRIORITY"/>" onClick="javascript:modalPopup('<liferay-ui:message key="CHANGE_PRIORITY" />','<%=changePriorityURL %>','620','300');" />
     	<input id="add-button" type="Button" class="float-right" value="<liferay-ui:message key="CHARGEABLEEVENT_ADD_EVENTCHANGE"/>" onClick="location.href='<%=addURL.toString()%>'" />
     </actionHTML>
 		

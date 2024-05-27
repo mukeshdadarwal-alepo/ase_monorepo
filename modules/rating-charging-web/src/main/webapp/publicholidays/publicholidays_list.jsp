@@ -26,7 +26,7 @@
 		URL = URL +'&recId=' +recId ;
 		URL = URL +'&recordId=' +holidayPolicyIndex;
 		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="PUBLIC_HOLIDAYS_INFORMATION"/>\',\'' + URL + '\',\'380\',\'380\')"';
-		return "<a href='javascript:;;' "+return_url +">"+ holidayTitle+ "</a>";
+		return "<a href='javascript:;;' "+return_url +"><i class='fa-solid fa-pen pr-1'></i>"+ holidayTitle+ "</a>";
 	}
 	
 	function addPublicHolidays()
@@ -57,7 +57,7 @@
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getHolidayPolicyIndex"	
 	deleteCMD="deletePublicHolidays"
-	hidddenColumnsIndex="1,4"
+	hiddenColumnsIndex="1,4"
 	deleteKeyColumnIndex="1"
 	addVisible="false"
 	deleteVisible="true" showUpdateLink="false" addUpdateWithPopup="false" >	

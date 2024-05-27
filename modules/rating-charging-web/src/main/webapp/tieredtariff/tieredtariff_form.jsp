@@ -105,7 +105,7 @@
 									</c:forEach>
 								</alepo-core:select>
 						</alepo-core:div>
-							<input type="text" name="tier" value="${tier}" class="tier digits required" size="9" style="margin-right: 2em;"/>					
+							<input type="text" name="tier" value="${tier}" class="tier digits mr-3 required" size="9"/>
 					</alepo-core:div>
 				</alepo-core:div>
 			</alepo-core:div>

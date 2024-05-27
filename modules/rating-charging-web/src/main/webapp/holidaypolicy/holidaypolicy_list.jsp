@@ -24,7 +24,7 @@
 	languageKeyPrefix="HOLIDAYPOLICY"
 	entityClass="<%=HolidayPolicy.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	addVisible="true"
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"

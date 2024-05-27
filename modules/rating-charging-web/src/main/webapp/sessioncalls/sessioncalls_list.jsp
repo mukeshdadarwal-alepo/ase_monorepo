@@ -194,7 +194,7 @@ $(document).ready(function() {
 		table.a.ALEPOEDRID,
 		table.a.PARENTSESSIONID,
 		null"
-	searchColumns="table.a.subscriberId,table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime"
+	searchColumns="table.users.userId,table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	queryId="EDR.DETAILSLIST"
 	usePostMethod="true"	
@@ -202,7 +202,7 @@ $(document).ready(function() {
 	defaultDate="0"
 	dateRangeRestriction="<%=dateRestrictionString%>"
 	addVisible="false"
-	hidddenColumnsIndex="7,8,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"
+	hiddenColumnsIndex="7,8,11,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40"
 	sortedColumnIndex="4,5,8,10"
 	aaSorting="[[ 4, 'desc' ]]"
 	processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
@@ -210,7 +210,7 @@ $(document).ready(function() {
 	deleteVisible="false"
 	beforecallbackfunction="userFilter">
 	
-	<searchColumnCriterias columnName="table.a.subscriberId">
+	<searchColumnCriterias columnName="table.users.userId">
             eq=Is
     </searchColumnCriterias>
 	

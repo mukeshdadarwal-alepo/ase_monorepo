@@ -91,7 +91,7 @@
 				url = url+ '&' + 'View_mode=' + 'readonly';
 		<%	} %>
 		var return_url = 'onclick="modalPopup(\'<liferay-ui:message key="RATE_PLAN_PERIOD"/>\',\'' + url + '\',\'1000\',\'1000\')"';
-		return "<a href='javascript:;;' "+return_url +">"+ sb+ "</a>";
+		return "<a href='javascript:;;' "+return_url +"><i class='fa-solid fa-pen pr-1'></i>"+ sb+ "</a>";
 	}
 
 	function showTime(time)
@@ -144,7 +144,7 @@
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	beforecallbackfunction="getRatePlanId"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
 	addVisible="false" 	

@@ -27,7 +27,7 @@
 	languageKeyPrefix="RATE_REFERENCE_TABLE"
 	entityClass="<%=RateReferenceTables.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1"
+	hiddenColumnsIndex="1"
 	deleteKeyColumnIndex="1"
 	addVisible="false"
 	sortedColumnIndex="1"
@@ -35,7 +35,7 @@
 	deleteVisible="false" showUpdateLink="false">
 	
 	<fnrender columnIndex="4">	
-		 return '<a href="'+addImportLink(row['rateReferenceTableIndex'])+'">Import</a>';
+		 return '<a href="'+addImportLink(row['rateReferenceTableIndex'])+'"><i class="fa-solid fa-pen pr-1"></i>Import</a>';
 	</fnrender>
 	
  	<actionHTML>

@@ -42,7 +42,7 @@
 	
 }
 </style>
-<pre style="width: 600px; height: 500px;">
+<pre>
 <%=builder.toString()%>
 </pre>
 <hr/>

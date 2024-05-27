@@ -37,7 +37,7 @@
 	addVisible="false"
 	languageKeyPrefix="SUBSCRIPTION_BANKS"
 	beforecallbackfunction="pushfunction"
-	hidddenColumnsIndex="0,2"
+	hiddenColumnsIndex="0,2"
 	sortedColumnIndex="1"
 	aaSorting="[[1,'asc']]">
 	

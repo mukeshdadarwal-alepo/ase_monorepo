@@ -47,7 +47,7 @@
 	languageKeyPrefix="RATEPLAN"
 	entityClass="<%=RatePlan.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1" 
+	hiddenColumnsIndex="1" 
 	deleteKeyColumnIndex="1"
 	linkColumnIndex="2"
 	addVisible="true"

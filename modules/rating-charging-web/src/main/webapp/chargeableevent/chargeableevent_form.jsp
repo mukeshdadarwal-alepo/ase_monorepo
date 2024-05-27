@@ -205,18 +205,18 @@
 			$( "#alepo-tabs" ).tabs();
 		});
 	</script>
-	<div id="alepo-tabs" style="width: 100%; height: 450px;">
+	<div id="alepo-tabs" class="w-100">
 		<ul class="tabs-select">
 			<li><a href="#alepo-tabs-1">Generated Script</a></li>
 			<li><a href="#alepo-tabs-2">Modified Script</a></li>
 		</ul>
 		<div id="alepo-tabs-1" style="clear: both;">
-			<textarea id="policyGeneratedScriptTextArea" readonly name="policyGeneratedScriptTextArea" cols="5" rows="2" style="width: 350px; height: 200px;" class="focus" value=""></textarea>
+			<textarea id="policyGeneratedScriptTextArea" readonly name="policyGeneratedScriptTextArea" cols="5" rows="2"  class="focus" value=""></textarea>
 		</div>
 		<div id="alepo-tabs-2" style="clear: both;">
-			<textarea id="policyModifiedScriptTextArea" name="policyModifiedScriptTextArea" cols="5" rows="2" style="width: 450px; height: 200px;" class="focus" value=""></textarea>	
+			<textarea id="policyModifiedScriptTextArea" name="policyModifiedScriptTextArea" cols="5" rows="2" class="focus" value=""></textarea>
 		</div>
-		<div class="float-right mr-3 dialogbutton">
+		<div class="float-right mr-3 dialogbutton mt-2">
 			<input type="button" class="update-button btn btn-outline-primary"  id="update-button-script" onclick="closeDialog()" value="<liferay-ui:message key="UPDATE"/>"/>
 			<input type="button" class="btn btn-outline-secondary" onclick="closeDialog()" value="Cancel" id="cancel-button" />
 		</div>

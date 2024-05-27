@@ -33,7 +33,7 @@ function isBankActive(row)
 	languageKeyPrefix="BANKTYPES"
 	entityClass="<%=BankTypes.class.getName()%>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
-	hidddenColumnsIndex="1,8,9,10"
+	hiddenColumnsIndex="1,8,9,10"
 	deleteKeyColumnIndex="1" 
 	addVisible="true"
 	linkColumnIndex="2"

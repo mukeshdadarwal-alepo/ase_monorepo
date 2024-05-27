@@ -22,7 +22,7 @@ jQuery(document).ready(function()
 
 	function showTemplate(){
 	   	var templateId = "addContentRate";
-	   	modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&templateName='+templateId, '600', '400');
+	   	modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>','<%=renderURL2%>&templateName='+templateId, '850', '500');
 	   	return false;
 	   }
 	
