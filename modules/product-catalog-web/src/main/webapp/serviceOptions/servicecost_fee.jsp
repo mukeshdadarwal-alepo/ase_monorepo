@@ -155,6 +155,10 @@
 		padding: 3px 3px;
 		width: 70px;
 	}
+	.col-width
+	{
+	 width : 30%;
+	}
 </style>
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
 
@@ -727,22 +731,22 @@
 				"		<select id='optionFeeType-" + feesChildren + "' name='optionFeeType-" + feesChildren + "' class='optionFeeType form-control'>" +
 				"		</select>" +
 				"	</td>" +
-				"	<td>" +
-				"    <div>"+
+				"	<td class='col-width'>" +
+				"    <div class='d-flex'>"+
 				"		<input type='text' placeholder='$column name' value='' id='optionFeePriceColumn-" + feesChildren + "' name='optionFeePriceColumn-" + feesChildren + "' class='optionFeePriceColumn form-control'/>" +
-				"		&nbsp;<span>X</span>" +
+				"		&nbsp;<span class='mt-2 pl-1'>X</span>" +
 				"    </div>"+
 				"	</td>" +
 				"	<td>" +
-				"    <div>"+
+				"    <div class='d-flex'>"+
 				"		<input type='text' value='0.0' id='optionFeeMultiplier-" + feesChildren + "' name='optionFeeMultiplier-" + feesChildren + "' class='optionFeeMultiplier form-control' oninput='validateDecimalInput(event)'/>" +
 				"		&nbsp;" +
 				"    </div>"+
 				"	</td>" +
 				"	<td>" +
-				"    <div>"+
+				"    <div class='d-flex'>"+
 				"		<input type='text' value='0' id='optionFeeAmount-" + feesChildren + "' name='optionFeeAmount-" + feesChildren + "' class='optionFeeAmount number' oninput='validateDecimalInput(event)'/>" +
-				"		&nbsp;<span id='currencyName' class='currencyName'></span>" +
+				"		&nbsp;<span id='currencyName' class='currencyName mt-2'></span>" +
 				"      </div>"+
 				"	</td>" +
 				"	<td>" +
