@@ -89,6 +89,6 @@ if (isExternalLicenseServer) {
 		</div>
 	</div>
 	<div id="actions alepo-card-footer pt-3 mr-0 pr-0 d-flex flex-row-reverse row border-top pt-2">
-		<input class="cancel-button" TYPE="button" value="<liferay-ui:message key="CLOSE"/>" onclick="closePopup();"/>
+		<input class="cancel-button float-right" TYPE="button" value="<liferay-ui:message key="CLOSE"/>" onclick="closePopup();"/>
 	</div>
 </div>
