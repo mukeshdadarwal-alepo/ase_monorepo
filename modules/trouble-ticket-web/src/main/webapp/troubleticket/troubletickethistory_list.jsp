@@ -104,7 +104,7 @@ $(document).ready(function() {
 		table.TROUBLETICKETS.externalComments,		
 		details"
 	languageKeyPrefix="TROUBLETICKET_HISTORY"
-	aaSorting="[[ 1, 'desc' ]]"
+	aaSorting="[[ 0, 'desc' ]]"
 	entityClass="<%=TroubleTickets.class.getName() %>"
 	processorClass="<%=DataTableAjaxProcessor.class.getName() %>"
 	queryId="TROUBLETICKETS_HISTORY_LIST"

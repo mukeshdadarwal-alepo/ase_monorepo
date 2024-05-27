@@ -5,29 +5,56 @@
 
 <%
     Long recId = ParamUtil.getLong(request, "recId");
-	String affiliateName=ParamUtil.getString(request, "affiliateName");
+	boolean fromUser360 = ParamUtil.getBoolean(request, "fromUser360");
+	boolean fromAffiliate360 = ParamUtil.getBoolean(request, "fromAffiliate360");
+	long affiliateIndex = ParamUtil.getLong(request, "affiliateIndex");
+	long userIndexFrom360 = ParamUtil.getLong(request, "userIndexFrom360");
 	
 	TroubleTickets ticketObj = TroubleTicketsLocalServiceUtil.getTroubleTickets(recId);
     request.setAttribute(TroubleTickets.class.getName(), ticketObj);
-    actionURL.setParameter("CMD", "updateTroubleTicket");
-    actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
+   
     Date createDate = ticketObj.getCreateDate();
     int escalationLevel = AppliedEscalationRuleLocalServiceUtil.getAppliedEscalationRuleCount(ticketObj.getTroubleTicketIndex());
     int orgStatus = ticketObj.getStatus();
 	
 	String ticketCountQuery = SqlQueriesUtil.getInstance().getQuery("troubleticket.list");
-	ticketCountQuery = ticketCountQuery.replace("SELECT_CLAUSE", "count(*)");
-	String whereClause = "MASTERTICKETID = " + recId;
-	ticketCountQuery = ticketCountQuery.replace("WHERE_CLAUSE", whereClause);
+	ticketCountQuery = ticketCountQuery.replace("SELECT_CLAUSE", "count(*)").replace("WHERE_CLAUSE", "MASTERTICKETID = " + recId);
 	List<Object> ticketCount = (List) CustomQueryLocalServiceUtil.queryResultSet(ticketCountQuery, 0, 10);
 	String countString = String.valueOf(ticketCount.get(0));
 	Integer tCount = Integer.valueOf(countString);
 	
-	com.liferay.portal.kernel.dao.orm.Order defaultOrderCategory = OrderFactoryUtil.asc("ttCategoryIndex");
+	Order defaultOrderCategory = OrderFactoryUtil.asc("ttCategoryIndex");
 	List<Object> categoryList = TroubleTicketCategoryLocalServiceUtil.dynamicQuery(TroubleTicketCategoryLocalServiceUtil.dynamicQuery().addOrder(defaultOrderCategory));
+	
+	Boolean showTTServiceOrder = GetterUtil.getBoolean(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems","IsServiceOrderShowable"), true);
+	
+	String selectedTab = "EXTERNAL_NOTES";
+	if(!isShowable("externalnotes"))
+	{
+	    selectedTab = "INTERNAL_NOTES";
+	}
+	
+   	String userId = StringUtils.EMPTY;
+   	String affiliateName = StringUtils.EMPTY;
+   	
+   	if(ticketObj.getSubscriberIndex() != 0)
+   	{
+   		Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber((long) ticketObj.getSubscriberIndex());
+	    userId = subscriber.getSubscriberId();
+   	}
+   	if(ticketObj.getAffiliateIndex() != 0)
+   	{
+   		Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates((long) ticketObj.getAffiliateIndex());
+	    affiliateName = affiliate.getAffiliateName();
+   	}
+	
+	String assignedAffiliateName = ticketObj.getAssignedAffiliateIndex() !=0 ? AffiliatesLocalServiceUtil.getAffiliates(ticketObj.getAssignedAffiliateIndex()).getAffiliateName():"";
 	
     long troubleTicketPlidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
 	
+    actionURL.setParameter("CMD", "updateTroubleTicket");
+    actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
+    
     PortletURL ticketHierarchyURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     ticketHierarchyURL.setParameter("mvcPath","/troubleticket/ticketHierarchy.jsp");
@@ -40,14 +67,6 @@
  	lockDetailsURL.setParameter("CMD","getLockDetails");
 	lockDetailsURL.setParameter("troubleTicketIndex",recId+"");
 	lockDetailsURL.setParameter("entity",TroubleTickets.class.getName());
-	
-	String userIdFrom=request.getParameter("userID");
-	
-	String userId360=null;
-	if( userIdFrom !=null && !userIdFrom.equals("")){
-		Subscriber user360 = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIdFrom));
-		 userId360=user360.getSubscriberId();
-	}
 	
 	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -85,29 +104,22 @@
 	ttServiceOrderURL.setParameter("CMD", "ttServiceOrder");
 	ttServiceOrderURL.setParameter("recId", String.valueOf(recId));
 	
-	Boolean showTTServiceOrder = GetterUtil.getBoolean(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "ExternalSystems","IsServiceOrderShowable"), true);
-	
-    boolean fromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("from360")),false);
-	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
-    
-	String selectedTab = "EXTERNAL_NOTES";
-	if(!isShowable("externalnotes"))
-	{
-	    selectedTab = "INTERNAL_NOTES";
-	}
-	   
-   	String userId = "";
-	try
-	{
-	    Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber((long) ticketObj.getSubscriberIndex());
-	    userId = subscriber.getSubscriberId();
-	    Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates((long) ticketObj.getAffiliateIndex());
-	    affiliateName = affiliate.getAffiliateName();
-	}
-	catch (Exception e)
-	{}
-	
-	String assignedAffiliateName = ticketObj.getAssignedAffiliateIndex() !=0 ? AffiliatesLocalServiceUtil.getAffiliates(ticketObj.getAssignedAffiliateIndex()).getAffiliateName():"";
+	String pName = "customerview_WAR_subscribermanagement";
+    long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, pName);
+    PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
+    pUsersURL.setWindowState(WindowState.NORMAL);
+    pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
+    pUsersURL.setParameter("CMD", "view");
+    pUsersURL.setParameter("recId", String.valueOf(userIndexFrom360));
+    pUsersURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
+   
+    String apName = "affiliates_WAR_resellermanagement";
+    long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, apName);
+    PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
+    afPUsersURL.setWindowState(WindowState.NORMAL);
+    afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
+    afPUsersURL.setParameter("CMD", "form");
+    afPUsersURL.setParameter("recId", String.valueOf(affiliateIndex));
 %>
 
 <script type="text/javascript">
@@ -206,23 +218,18 @@
 	});
 	
 	$().ready(function(){
-		var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
-		var userId360="<%=userId360%>";
-		var userindex360="<%=userIdFrom%>";
-		
-	    	if(userId360!="" && userId360 !='null'){
-	    		$(".demo").hide();
-				$("[name=<portlet:namespace/>subscriberIndex]").val(userindex360);
-	    	}else{
-	    		$(".demo").show();
-	    		$("#usersInfo").hide();
-	    	}
-	    	setUserDetails(troubleTicketPlid);
+		if(<%=fromUser360%>){
+    		$(".demo").hide();
+			$("[name=<portlet:namespace/>subscriberIndex]").val("<%=userIndexFrom360%>");
+	    }else{
+	    	$(".demo").show();
+	    }
+	    setUserDetails(troubleTicketPlid);
 	});
 	
 	function showdata(){
 		$('.tooltiptextTT').remove();
-	    var index = $("select[name=_troubleticket_WAR_troubleticket_ttCategoryIndex]").val();
+	    var index = $("select[name='<portlet:namespace/>ttCategoryIndex']").val();
 	    deptInfoTooltip='null';
 		if(Dept_Map.has(index))
 		{
@@ -233,45 +240,16 @@
 	
 	function redirectToPage() {	
 		var url = "";
-		if(<%=fromCust360%>)
-		{
-			var userindex360 = $('[name=<portlet:namespace/>subscriberIndex]').val();
-			if(userindex360 != null && userId360 != null)
-			{
-				<% String pName = "customerview_WAR_subscribermanagement";
-				long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
-		        PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
-		        pUsersURL.setWindowState(WindowState.NORMAL);
-		        pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
-		        pUsersURL.setParameter("CMD", "view");
-		        String currentTime = String.valueOf(System.currentTimeMillis()); %>
-		        url = '<%=pUsersURL%>' +
-		            '&userIndex=' + userindex360 +
-		            '&recId=' + userindex360 +
-		            '&userId=' +userId360+
-		            '&refreshTime=<%=currentTime%>';
-			}	
+		if(<%=fromUser360%>){
+			url = '<%=pUsersURL%>';
 		}
 		else if(<%=fromAffiliate360%>){
-			var affiliateIndex = $('[name=<portlet:namespace/>affiliateIndex]').val();
-			var affiliateName= $('[name=<portlet:namespace/>affiliateName]').val();
-			if(userindex360 != null && userId360 != null)
-			{
-			<% String apName = "affiliates_WAR_resellermanagement";
-			long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
-	        PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
-	        afPUsersURL.setWindowState(WindowState.NORMAL);
-	        afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
-	        afPUsersURL.setParameter("CMD", "form");
-	        %>
-	        url = "<%=afPUsersURL%>&recId="+affiliateIndex+"&affiliateName="+affiliateName;
-	        }  
+			url = '<%=afPUsersURL%>';
 		}
-		else
-		{
-	        url = '<%=createURL%>';	
+		else{
+	        url = '<%=createURL%>';
 		}	
-		return location.href=url
+		return location.href=url;
 	}
 	
 	function onSuccessExecute(data)
@@ -324,7 +302,6 @@
 <script type="text/javascript">
 	jQuery(document).ready(function() {
 		
-		var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
 		var categoryIndex= $('[name=<portlet:namespace/>ttCategoryIndex]').val()
 		var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
 	   <%if(ticketObj.getRaisedFor().equals("Customer")){%>
@@ -344,7 +321,6 @@
 		
 		$('[name=<portlet:namespace/>raisedFor]').change(function(){
 			var selectedValue =$(this).val();
-			var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
 			var categoryIndex= $('[name=<portlet:namespace/>ttCategoryIndex]').val()
 			var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
 			JSONObject = setSubcategory(troubleTicketPlid,true,categoryIndex,null,selectedValue);
@@ -572,7 +548,7 @@
 						<label><liferay-ui:message key="CUSTOMERS_USERID" /></label>
 					</div>
 					<div class="col-9">
-						<%if(userId360!=null){%><%=userId360%><%}else{%><%=userId%><%}%>
+						<%=userId%>
 					</div>
 				</div>
 			<%}else if(ticketObj.getRaisedFor().equalsIgnoreCase("Affiliate")) {%>
@@ -581,7 +557,7 @@
 						<label><liferay-ui:message key="TT_AFFILIATE_NAME" /><%=getRequiredFont("affiliateUid")%></label>
 					</div>
 					<div class="col-9">
-						<%=ticketObj.getAffiliateIndex()!=0?AffiliatesLocalServiceUtil.getAffiliates((long) ticketObj.getAffiliateIndex()).getAffiliateName():""%>
+						<%=affiliateName%>
 					</div>
 				</div>
 			<% }else{%>

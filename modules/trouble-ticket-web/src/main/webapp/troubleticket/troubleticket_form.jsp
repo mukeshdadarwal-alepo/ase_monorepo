@@ -3,17 +3,37 @@
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 
 <%
-	long userIndex = ParamUtil.getLong(request, "userIndex");
-	long affiliateIndex = ParamUtil.getInteger(request, "affiliateIndex");
-	String affiliateName = ParamUtil.getString(request, "affiliateName");
+	boolean fromUser360 = ParamUtil.getBoolean(request, "fromUser360");
+	boolean fromAffiliate360 = ParamUtil.getBoolean(request, "fromAffiliate360");
+	long affiliateIndex = ParamUtil.getLong(request, "affiliateIndex");
+	long userIndexFrom360 = ParamUtil.getLong(request, "userIndexFrom360");
+
 	int orgStatus = -1;
-	actionURL.setParameter("CMD", "addTroubleTicket");
-	actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
-	//
-	com.liferay.portal.kernel.dao.orm.Order defaultOrderCategory = OrderFactoryUtil.asc("ttCategoryIndex");
+
+	Order defaultOrderCategory = OrderFactoryUtil.asc("ttCategoryIndex");
 	List <Object> categoryList = TroubleTicketCategoryLocalServiceUtil.dynamicQuery(TroubleTicketCategoryLocalServiceUtil.dynamicQuery().addOrder(defaultOrderCategory));
 	
 	long troubleTicketPlidVal = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "troubleticket_WAR_troubleticket");
+	
+	String userId360 = StringUtils.EMPTY;
+	String affiliateName = StringUtils.EMPTY;
+	if (userIndexFrom360 != 0) {
+		Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(userIndexFrom360);
+		userId360 = subscriber.getSubscriberId();
+	}
+	if (affiliateIndex != 0) {
+		Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);
+	    affiliateName = affiliate.getAffiliateName();
+	}
+	
+	actionURL.setParameter("CMD", "addTroubleTicket");
+	actionURL.setParameter("ENTITY", TroubleTickets.class.getName());
+	
+	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
+	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
+	createURL.setParameter("mvcPath", "/troubleticket/view.jsp");
+	createURL.setParameter("CMD", "view");
+	createURL.setWindowState(WindowState.NORMAL);
 	
 	PortletURL renderCustomerURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
@@ -28,31 +48,6 @@
 	renderAffiliateURL.setParameter("CMD", "affiliates");
 	renderAffiliateURL.setWindowState(LiferayWindowState.POP_UP);
 	
-	String userIdFrom=request.getParameter("userID");
-	String userId360 = null;
-	if (userIdFrom != null && !userIdFrom.equals("")) {
-	  Subscriber user360 = SubscriberLocalServiceUtil.getSubscriber(Long.parseLong(userIdFrom));
-	  userId360 = user360.getSubscriberId();
-	}
-	
-	PortletURL createURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
-	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
-	createURL.setParameter("mvcPath", "/troubleticket/view.jsp");
-	createURL.setParameter("CMD", "view");
-	createURL.setWindowState(WindowState.NORMAL);
-	
-	boolean fromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("from360")),false);
-	boolean fromAffiliate360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("fromAffiliate360")),false);
-	
-	String userId = "";
-	
-	try {
-	  Subscriber subscriber = SubscriberLocalServiceUtil.getSubscriber(userIndex);
-	  userId = subscriber.getSubscriberId();
-	  Affiliates affiliate = AffiliatesLocalServiceUtil.getAffiliates(affiliateIndex);
-	  affiliateName = affiliate.getAffiliateName();
-	} catch (Exception e) {}
-	
     PortletURL selectMasterTicketURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), 
 	        themeDisplay.getPlid(), PortletRequest.RENDER_PHASE);
     selectMasterTicketURL.setParameter("mvcPath", "/troubleticket/masterTicket_popup.jsp");
@@ -66,6 +61,23 @@
     selectAffiliateURL.setParameter("CMD", "affiliates");
     selectAffiliateURL.setParameter("openfrom", "assginedTo");
     selectAffiliateURL.setWindowState(LiferayWindowState.POP_UP);
+    
+   	String pName = "customerview_WAR_subscribermanagement";
+    long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, pName);
+    PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
+    pUsersURL.setWindowState(WindowState.NORMAL);
+    pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
+    pUsersURL.setParameter("CMD", "view");
+    pUsersURL.setParameter("recId", String.valueOf(userIndexFrom360));
+    pUsersURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
+   
+    String apName = "affiliates_WAR_resellermanagement";
+    long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, apName);
+    PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
+    afPUsersURL.setWindowState(WindowState.NORMAL);
+    afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
+    afPUsersURL.setParameter("CMD", "form");
+    afPUsersURL.setParameter("recId", String.valueOf(affiliateIndex));
 %>
 
 <script type="text/javascript">
@@ -73,6 +85,8 @@ var Dept_Map = new Map();
 var deptInfoTooltip = "";
 var JSONObject = null;
 var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
+var fromUser360 = <%=fromUser360%> ;
+var fromAffiliate360 = <%=fromAffiliate360%> ;
 
 jQuery(document).ready(function() {
 
@@ -80,9 +94,7 @@ jQuery(document).ready(function() {
     setUserDetails(troubleTicketPlid);
 
     var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
-    var userId360 = "<%=userId360%>" ;
-    var fromAffiliate360 = <%=fromAffiliate360%> ;
-    if (userId360 == "null" && !fromAffiliate360) {
+    if (!fromUser360 && !fromAffiliate360) {
         var tRaisedFor = "Customer";
         setCategory(troubleTicketPlid, ttType, null, null, tRaisedFor);
     } 
@@ -112,22 +124,16 @@ jQuery(document).ready(function() {
 });
 
 $().ready(function() {
-    var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
-    var userId360 = "<%=userId360%>";
-    var userindex360 = "<%=userIdFrom%>";
-
-    if (userId360 != "" && userId360 != 'null') {
-
-        $(".demo").hide();
-        $("[name=<portlet:namespace/>subscriberIndex]").val(userindex360);
-    } else {
-        $(".demo").show();
-    }
-    setUserDetails(troubleTicketPlid);
+    if(fromUser360){
+		$(".demo").hide();
+		$("[name=<portlet:namespace/>subscriberIndex]").val("<%=userIndexFrom360%>");
+	}else{
+		$(".demo").show();
+	}
+	setUserDetails(troubleTicketPlid);
 });
 
 jQuery(document).ready(function() {
-    var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
     var categoryIndex = $('[name=<portlet:namespace/>ttCategoryIndex]').val();
     var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
     $(".subcategoryaddtionals").hide();
@@ -151,7 +157,7 @@ jQuery(document).ready(function() {
     <%
     } %>
     <%
-    if (userId360 != null) {
+    if (fromUser360) {
         %>
         $(".raisedForSelction").css("display", "none");
         $('[name=<portlet:namespace/>raisedFor]').val("Customer");
@@ -160,11 +166,8 @@ jQuery(document).ready(function() {
         <%
     } %>
 
-    makeAjaxSubmit('alepo-troubleticket-fm', false, true);
-
     $('[name=<portlet:namespace/>raisedFor]').change(function() {
         var selectedValue = $(this).val();
-        var troubleTicketPlid = '<%=troubleTicketPlidVal%>';
         var categoryIndex = $('[name=<portlet:namespace/>ttCategoryIndex]').val()
         var ttType = $('[name=<portlet:namespace/>troubleTicketType]').val();
         JSONObject = setSubcategory(troubleTicketPlid, true, categoryIndex, null, selectedValue);
@@ -243,47 +246,19 @@ function showdata() {
 
 function redirectToPage() {
     var url = "";
-    if (<%=fromCust360%>) {
-        var userindex360 = $('[name=<portlet:namespace/>subscriberIndex]').val();
-        var userId360 = $('[name=<portlet:namespace/>customerName]').val();
-        if (userindex360 != null && userId360 != null) {
-            <% String pName = "customerview_WAR_subscribermanagement";
-            long plidValcustomerview = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "customerview_WAR_subscribermanagement");
-
-            PortletURL pUsersURL = PortletURLFactoryUtil.create(request, pName, plidValcustomerview, PortletRequest.RENDER_PHASE);
-            pUsersURL.setWindowState(WindowState.NORMAL);
-            pUsersURL.setParameter("mvcPath", "/360customerview/customer_view.jsp");
-            pUsersURL.setParameter("CMD", "view");
-            String currentTime = String.valueOf(System.currentTimeMillis()); %>
-            url = '<%=pUsersURL%>' +
-                '&userIndex=' + userindex360 +
-                '&_' + '<%=pName%>' +
-                '_recId=' + userindex360 +
-                '&userId=' + userId360 +
-                '&refreshTime=<%=currentTime%>';
-        }
+    if (<%=fromUser360%>) {
+       url = '<%=pUsersURL%>';
     } else if (<%=fromAffiliate360%>) {
-        var affiliateIndex = $('[name=<portlet:namespace/>affiliateIndex]').val();
-        var affiliateName = $('[name=<portlet:namespace/>affiliateName]').val();
-        if (userindex360 != null && userId360 != null) {
-            <% String apName = "affiliates_WAR_resellermanagement";
-            long plidValaffilaiteView = LayoutLocalServiceUtil.getDefaultPlid(layout.getGroupId(), true, "affiliates_WAR_resellermanagement");
-            PortletURL afPUsersURL = PortletURLFactoryUtil.create(request, apName, plidValaffilaiteView, PortletRequest.RENDER_PHASE);
-            afPUsersURL.setWindowState(WindowState.NORMAL);
-            afPUsersURL.setParameter("mvcPath", "/affiliates/affiliates_form.jsp");
-            afPUsersURL.setParameter("CMD", "form");
-            %>
-            url = "<%=afPUsersURL%>&recId=" + affiliateIndex + "&affiliateName=" + affiliateName;
-        }
-
+       url = '<%=afPUsersURL%>';
     } else {
-        url = '<%=createURL%>';
+       url = '<%=createURL%>';
     }
-    return location.href = url
+    return location.href = url;
 }
 
 function onSuccessExecute(data) {
-    if (data.statusText && data.statusText === "Attachment uploaded successfully") {} else {
+    if (data.statusText && data.statusText === "Attachment uploaded successfully") {} 
+    else {
         redirectToPage();
     }
 }
@@ -434,11 +409,11 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                			<label><liferay-ui:message key="CUSTOMERS_USERID" /><%=getRequiredFont("customerUid")%></label>
                		</div>
                		<div class="row">
-               			<input name="<portlet:namespace/>customerName"  type="text" class="<%=getRequiredClass("customerUid")%>" value=<%if(userId360!=null){%>"<%=userId360%>"<%}else{%>"<%=userId%>"<%}%>>						
+               			<input name="<portlet:namespace/>customerName"  type="text" class="<%=getRequiredClass("customerUid")%>" value="<%=userId360%>">						
                         <button id="user-search" type="button" onclick="getUserList('customer','<%=renderCustomerURL %>');" class="btn btn-outline-primary input-search-icon demo mt-4 mr-4">
 							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
 						</button>
-                        <input type="hidden" name="<portlet:namespace/>subscriberIndex" value=<%if(userId360!=null){%>"<%=userIndex%>"<%}else{%>"<%=userIndex%>"<%}%>>
+                        <input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=userIndexFrom360%>">
                		</div>
             	</div>
             	<div <%=getDisplay("affiliateUid")%> class="col-md-6 pb-2 affilaiteSelection">
