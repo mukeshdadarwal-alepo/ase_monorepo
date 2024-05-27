@@ -53,8 +53,8 @@
 										%>								
 									<tr style="display:<%=displayType.equals("4")?"none":"" %>">
 										<td width="25%">
-										<label style="vertical-align:middle; text-align:center;"> <%=parameterName%>  </label> 									
-											<input type="hidden"  name="<portlet:namespace/>serviceParameterName" value="<%=parameterName%>"> </td>
+										<label style="vertical-align:middle; text-align:center;"> <%=parameterName%>  </label>
+										 <input type="hidden"  name="<portlet:namespace/>serviceParameterName" value="<%=parameterName%>"> </td>
 										<td width="50%" style="white-space: normal;">
 										<%		
 										//logger.info("valueInputControl is======="+valueInputControl);
@@ -174,7 +174,7 @@
 													    <tr>
 													        <td>
 													            <input type="<%=keyValueMap.get("validation").contains("mask")?"password":"text" %>" <%=displayType.equals("3")?"readonly":"" %>  maxlength="<%= keyValueMap.get("maxLength") %>" id="outputDataId<%=counter%>" style="" name="<portlet:namespace/>serviceTransactionColumn<%=parameterName%>" value="<%=stiValue%>">
-													            <button type="button" class="btn"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass"></i></button>
+													            <button type="button" class="btn btn-outline-primary input-search-icon mt-10"  onclick="modalPopup('<liferay-ui:message key="SELECT_INVENTORY_"/>', '<%=url.toString()%>',800,600,'listsPopup');" optionval='<%=serviceName+"-"+keyValueMap.get("parameterName") %>'><i class="fa-solid fa-magnifying-glass custom-icon mt-3"></i></button>
 													        </td>
 													    </tr>
 													</table>
@@ -233,4 +233,13 @@
 								</tr>
 									<%}
 								}%>
-</table>								
+</table>
+<style>
+.custom-icon
+{
+ margin-right:38rem !important;
+}
+</style>
+
+
+
