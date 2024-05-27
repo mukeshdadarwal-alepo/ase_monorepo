@@ -83,7 +83,7 @@ function returnRenderURL(dataId,textValue)
 	if(textValue.length>100)
 	{
 		var firstPart = textValue.substring(0, 10);
-		return '<div style="max-width:300px; word-wrap: break-word;" title="' + textValue + '"><a href="javascript:;;"' + return_url + '><i class="fa-solid fa-pen pr-1"></i>' + firstPart + '</a></div>';
+		return '<div style="max-width:300px; word-wrap: break-word;" title="' + textValue + '"><a href="javascript:;;"' + return_url + '><i class="fa-solid fa-pen pr-1"></i>' + firstPart +"]"+ '</a></div>';
 	}
 	else
 	{
