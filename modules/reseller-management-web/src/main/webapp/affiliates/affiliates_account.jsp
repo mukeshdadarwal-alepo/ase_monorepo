@@ -399,7 +399,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                     <%}%>
                     <button id="parent-affiliate-assign" type="button" class="btn btn-outline-primary input-search-icon mt-3 mx-4" value="&nbsp;"
                     onclick="javascript:modalPopup('<liferay-ui:message key="SELECT_PARENT_AFFILIATE"/>','<%=parentAffiliateRenderURL%>',700,800);">
-					<i class="fa-solid fa-magnifying-glass pt-3"></i></button>
+					<i class="fa-solid fa-magnifying-glass pt-3 pr-2"></i></button>
                 </alepo-core:div>
             </alepo-core:div>
 			<%}else{%>
