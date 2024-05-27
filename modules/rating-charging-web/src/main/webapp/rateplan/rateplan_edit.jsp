@@ -411,6 +411,11 @@
 	});
 	
 </script>
+<style>
+.wunit{
+    width:15%;
+}
+</style>
 <div class="card">
 	<form id="alepo-rateplan-updatefm" name="<portlet:namespace/>updatefm" action="${actionURL}" method="POST">
 		<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="RATEPLAN"/></h4>
@@ -502,7 +507,7 @@
 						</alepo-core:div>
 						<div class="row input-group">
 							<alepo-core:input type="text" name="quota" value="${convertedQuota}" id="quotaValue" maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quota"/>
-							<div class="input-group-postpend">							
+							<div class="input-group-postpend wunit">
 								<alepo-core:select name="quotaUnit" id="quotaUnitId" class="quotaUnitUpdate  w-100">
 									<% if (serviceUnitType.equals("Time")) { %>
 										<option <%= (qunit == 0 ) ? "selected" : "" %> value="0">Hour </option>
@@ -525,7 +530,7 @@
 						</alepo-core:div>
 						<div class="row input-group">
 							<alepo-core:input type="text" name="quotaThreshold" value="${convertedQuotaThreshold}" id="quotaThresholdValue" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quotaThreshold"/>
-							<div class="input-group-postpend">	
+							<div class="input-group-postpend wunit">
 								<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId" class="quotaUnitUpdate  w-100">
 									<% if (serviceUnitType.equals("Time")) { %>
 										<option <%= (qtunit == 0 ) ? "selected" : "" %> value="0">Hour </option>
@@ -796,6 +801,7 @@
 								</alepo-core:div>
 								<alepo-core:div class="row" dependson="redirectAddress">
 									<label for="redirectAddress"><alepo-core:message key="RATEPLAN_REDIRECTADDRESS"/></label>
+									<br>
 									<input type="text" name="<portlet:namespace/>redirectAddress" value="${ratePlan.redirectAddress}" maxchars="255" class="redirectAddressUpdate">
 								</alepo-core:div>
 							</alepo-core:div>

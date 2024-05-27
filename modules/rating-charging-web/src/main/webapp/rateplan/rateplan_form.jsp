@@ -312,6 +312,11 @@
     })
 });
 </script>
+<style>
+.wunit{
+    width:15%;
+}
+</style>
 
 <div class="card">	
        <form id="alepo-rateplan-fm" name="fm" action="${actionURL}" method="POST" >
@@ -394,7 +399,7 @@
 								</div>
 								<div class="row input-group">
 									<alepo-core:input type="text" name="quota" value ="0" id="quotaValue"  maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quota"/>
-									<div class="input-group-postpend">
+									<div class="input-group-postpend wunit">
 										<alepo-core:select name="quotaUnit" id="quotaUnitId"  class="quotaUnitForm w-100"> 
 										</alepo-core:select>
 									</div>
@@ -406,7 +411,7 @@
 								</div>
 								<div class="row input-group">
 									<alepo-core:input type="text" name="quotaThreshold" value ="0" id="quotaThresholdValue"  maxchars="20" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" dependson="quotaThreshold" />
-									<div class="input-group-postpend">
+									<div class="input-group-postpend wunit">
 										<alepo-core:select name="quotaThresholdUnit" id="quotaThresholdUnitId"  class="quotaUnitForm w-100"> 
 										</alepo-core:select>
 									</div>
@@ -420,7 +425,7 @@
 						<legend>
 							<h4><alepo-core:message key="RATEPLAN_NONTIMEBASED"/></h4>
 						</legend>
-						<div class="row px-4">
+						<div class="row px-4 pl-8">
                     <alepo-core:div dependson="usageSectionCode" class="col-md-6 pb-2">
                         <div class="row">
                             <label><alepo-core:message key="RATEPLAN_USAGESECTIONCODE" /></label>
@@ -447,7 +452,7 @@
                      <alepo-core:div  class="col-md-2 pb-2">
                         <div class="row pt-4">
                             <input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
-							<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
+							<input id="add-button" type="button" value="<liferay-ui:message key="ADD_SELECTED" />&nbsp;&gt;&gt;" class="btn-add w-50" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
                         </div>
                         <div class="row pt-4">
                             <input  type="button" value="&lt;&lt;&nbsp;<liferay-ui:message key="REMOVE_DATA" />" class="btn-remove delete-button" to="<portlet:namespace/>banksToDeduct" from="<portlet:namespace/>fieldList">
@@ -491,9 +496,9 @@
 						    <label><input type="checkbox" id="enablePulseRating" onchange="javascript:callEnablePluseRating()"/><alepo-core:message key="ENABLE_PULSE_RATING" /></label>
                         </div>
                         <div class="row">
-                           <alepo-core:span><b>${currencySymbol}&nbsp; </b></alepo-core:span>
+                           <alepo-core:span class="pt-2"><b>${currencySymbol}&nbsp; </b></alepo-core:span>
                            <input id="rate" type="text" name="rate" style="width: 100px;" class="ratePlanRateAdd number">
-							<b>/</b>
+							<b class="pt-2">/</b>
 							<input id="pulseUnit" type="text" style="width: 100px;" class="number"  value="1">
 							<input type="hidden" name="<portlet:namespace/>pulseUnit" class="pulseUnit number" value="1">
 							<select name="<portlet:namespace/>rateDisplayUnit" style="width: 120px;" id="rateDisplayUnit" class="ratePlanRatedisplayunitAdd quotaUnitForm1"> 
@@ -511,7 +516,7 @@
                     </alepo-core:div>
                     <alepo-core:div class="col-md-8 pb-2 showhidecallratesedit" dependson="zoneRateID" >
                         <div class="row">
-                            <alepo-core:select name="zoneRateID"  id="zoneRateID" style="width: 170px;" onChange="hideView(this.value)" class="ratePlanCallrateAdd">
+                            <alepo-core:select name="zoneRateID"  id="zoneRateID" style="width: 170px;" onChange="hideView(this.value)" class="ratePlanCallrateAdd ml-3">
 								<option value="0">None</option>
 								<c:forEach items="${listZoneRateNames}" var="zoneRateNames">
 									<option value="${zoneRateNames.zoneRateID}">${zoneRateNames.zoneRateName}</option>

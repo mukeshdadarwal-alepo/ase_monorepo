@@ -125,7 +125,7 @@
                             </label>
                         </div>
                         <div class="row">
-                            <alepo-core:input name="perMinFeeFirstUnit"  class="RegularExpression" expression="^\d*\.?([0-9]+)?$" maxlength="18" /> ${currencySymbol}
+                            <alepo-core:input name="perMinFeeFirstUnit"  class="RegularExpression" expression="^\d*\.?([0-9]+)?$" maxlength="18" /> <b class="pt-2">${currencySymbol}</b>
                         </div>
                     </alepo-core:div>
                     <alepo-core:div dependson="perMinFeeNextUnit" class="col-md-6 pb-2">
@@ -135,7 +135,7 @@
                             </label>
                         </div>
                         <div class="row">
-                             <alepo-core:input type="text" name="perMinFeeNextUnit" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" /> ${currencySymbol} 
+                             <alepo-core:input type="text" name="perMinFeeNextUnit" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" /> <b class="pt-2">${currencySymbol} </b>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="countryCode" class="col-md-6 pb-2">
@@ -165,7 +165,7 @@
                             </label>
                         </div>
                         <div class="row">
-                            <alepo-core:input class="RegularExpression" expression="^\d*\.?([0-9]+)?$" name="connectFee"/>${currencySymbol}
+                            <alepo-core:input class="RegularExpression" expression="^\d*\.?([0-9]+)?$" name="connectFee"/><b class="pt-2">${currencySymbol}</b>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="blockNumberPrefix" class="col-md-6 pb-2">
@@ -197,10 +197,10 @@
                      <alepo-core:div class="col-md-2 pb-2">
                         <div class="row pt-4">
                             <input type="hidden" name="defaultValue" id="defaultValue"/><input type="hidden" name="dataTypes" id="dataTypes"/><br/>
-					   <input type="button" id="add-button" value="&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&nbsp;&nbsp;&nbsp;&gt;&gt;" class="btn-add pt-4" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+					   <input type="button" id="add-button" value="&nbsp;&nbsp;&nbsp;<liferay-ui:message key="ADD_SELECTED" />&gt;&gt;" class="btn-add pt-4 w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
                         </div>
                         <div class="row pt-4">
-                            <input type="button" value="&lt;&lt;<liferay-ui:message key="REMOVE_DATA"/>" class="btn-remove delete-button pt-4" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
+                            <input type="button" value="&lt;&lt;<liferay-ui:message key="REMOVE_DATA"/>" class="btn-remove delete-button pt-4 w-50" to="<portlet:namespace/>destinationBanks" from="<portlet:namespace/>fieldList">
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="destinationBanks"  class="col-md-4 pb-2">
