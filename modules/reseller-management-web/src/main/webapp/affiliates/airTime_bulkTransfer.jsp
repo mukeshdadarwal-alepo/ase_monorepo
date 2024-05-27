@@ -67,7 +67,7 @@ jQuery(document).ready(function() {
 
 	
 function showTemplate(){
-					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>', '<%=templateURL%>&templateName=AirTimeTransfer',500,600);
+					modalPopup('<liferay-ui:message key="BATCHIMPORT_TEMPLATE"/>', '<%=templateURL%>&templateName=AirTimeTransfer',600,480);
 					return false;
 }
 function viewStatusInfo(entityData){	
