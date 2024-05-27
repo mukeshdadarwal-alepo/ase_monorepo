@@ -110,3 +110,10 @@ if ((entriesCount == 0) && portletName.equals(AnnouncementsPortletKeys.ALERTS) &
 		);
 	}
 </aui:script>
+<script type="text/javascript">
+$(function () {
+    if ($('#p_p_id_com_liferay_announcements_web_portlet_AnnouncementsPortlet_').length > 0) {
+    	$('#p_p_id_com_liferay_announcements_web_portlet_AnnouncementsPortlet_').find('.lexicon-icon-pencil').hide();
+    }
+})
+</script>
