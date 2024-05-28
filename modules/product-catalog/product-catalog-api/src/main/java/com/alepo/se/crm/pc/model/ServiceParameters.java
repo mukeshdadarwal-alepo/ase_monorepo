@@ -71,4 +71,7 @@ public interface ServiceParameters extends PersistedModel, ServiceParametersMode
 
 
     public boolean isIdentifierForAddon();
+
+
+    public boolean isIdentifierForAddon(int serviceOptionIndex);
 }
