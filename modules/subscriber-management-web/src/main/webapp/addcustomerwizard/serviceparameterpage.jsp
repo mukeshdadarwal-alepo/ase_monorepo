@@ -155,9 +155,7 @@
 			  	</td>
 			  	<td width="5%"></td>
 			  	<td width="25%" style="padding-left: 0px">
-			  		<%		
-			  		if(valueInputControl==1 && serviceParameter.isIdentifierForAddon()){
-					%>
+			  		<%if(valueInputControl==1 && serviceParameter.isIdentifierForAddon(serviceOptionIndex)){%>
 						<select name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>" style="width: 208px"
 								id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 								class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control' >
