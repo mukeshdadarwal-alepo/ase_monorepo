@@ -265,15 +265,24 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
 
     @Override
     public User updatePassword(long userId, String password1, String password2, boolean passwordReset)
-            throws com.liferay.portal.kernel.exception.PortalException
-    {
-        try
-        {
+            throws com.liferay.portal.kernel.exception.PortalException {
+        try {
             _logger.trace("UserServiceWrapper.updatePassword ");
             User user = UserLocalServiceUtil.getUser(userId);
-            KeycloakUtil.getInstance().changePassword(user, password1, false);
-            user = super.updatePassword(userId, password1, password2, passwordReset);
-            //
+            
+            boolean keycloakPasswordChanged = false;
+            try {
+                KeycloakUtil.getInstance().changePassword(user, password1, false);
+                keycloakPasswordChanged = true;
+            } catch (Exception e) {
+                _logger.error("Failed to change password in Keycloak", e);
+                throw new PortalException("Failed to change password in Keycloak: " + e.getMessage());
+            }
+            
+            if (keycloakPasswordChanged) {
+                user = super.updatePassword(userId, password1, password2, passwordReset);
+            }
+            
             AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
             threadObect.add(Map.of(2, user));
             Map<String, String> dummyMap = new HashMap<String, String>();
@@ -281,14 +290,12 @@ public class UserServiceWrapper extends UserLocalServiceWrapper
             Runnable thread = new AuditTrailAsyncDBWriterThread(threadObect.getList(), "updatePassword", MDCHelper.get("RequestId"), dummyMap,
                     UserObjectThreadLocal.getObject(), dummyList, dummyList, dummyList);
             executor.execute(thread);
+            
             return user;
-        }
-        catch (PortalException e)
-        {
+        } catch (PortalException e) {
             throw e;
         }
     }
-
 
     @Override
     public User deleteUser(long userId) throws com.liferay.portal.kernel.exception.PortalException
