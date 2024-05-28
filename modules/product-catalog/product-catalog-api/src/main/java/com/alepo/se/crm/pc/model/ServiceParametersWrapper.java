@@ -454,6 +454,13 @@ public class ServiceParametersWrapper extends BaseModelWrapper<ServiceParameters
     }
 
 
+    @Override
+    public boolean isIdentifierForAddon(int serviceOptionIndex)
+    {
+        return model.isIdentifierForAddon(serviceOptionIndex);
+    }
+
+
     /**
      * Returns <code>true</code> if this service parameters is service identifier.
      *

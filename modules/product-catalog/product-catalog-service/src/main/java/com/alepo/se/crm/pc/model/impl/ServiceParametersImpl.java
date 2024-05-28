@@ -13,11 +13,15 @@ package com.alepo.se.crm.pc.model.impl;
 
 import com.alepo.se.administrator.security.EncoderAlgo;
 import com.alepo.se.administrator.security.EncoderFactory;
+import com.alepo.se.crm.pc.model.ServiceOptions;
 import com.alepo.se.crm.pc.model.Services;
+import com.alepo.se.crm.pc.service.ServiceOptionsLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServiceParametersLocalServiceUtil;
 import com.alepo.se.crm.pc.service.ServicesLocalServiceUtil;
 import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.log.Log;
+import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -42,6 +46,7 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl
 
     /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
+    private static final Log logger = LogFactoryUtil.getLog(ServiceParametersImpl.class);
 
 
     /**
@@ -79,8 +84,8 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl
     /*
      * Sets the default value.
      * 
-     * @see
-     * com.alepo.product.ase.model.ServiceParameters#setDefaultValue(java.lang.String)
+     * @see com.alepo.product.ase.model.ServiceParameters#setDefaultValue(java.lang.
+     * String)
      */
     public void setDefaultValue(String value_)
     {
@@ -114,6 +119,8 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl
         {
             Services service = ServicesLocalServiceUtil.getServices((long) this.getServiceIndex());
             List<Services> servicesList = ServicesLocalServiceUtil.getServicesBySubscriptionType(service.getSubscriptionType());
+            // if the subscription type is empty then it would return all the services
+            // list with empty subscription type, which is logically incorrect
             Set<String> identifierParameterSet = new LinkedHashSet<>();
             for (Services service1 : servicesList)
             {
@@ -124,6 +131,31 @@ public class ServiceParametersImpl extends ServiceParametersBaseImpl
         }
         catch (PortalException | SystemException e)
         {
+        }
+        return isIdentifierForAddon;
+    }
+
+
+    public boolean isIdentifierForAddon(int serviceOptionIndex)
+    {
+        logger.debug("Verifying whether the Identifier is For Addon service option with service Option Index: " + serviceOptionIndex);
+        boolean isIdentifierForAddon = false;
+        try
+        {
+            ServiceOptions serviceOption = ServiceOptionsLocalServiceUtil.getServiceOptions(serviceOptionIndex);
+            if (serviceOption.getPurchaseOption() != 0)
+            {
+                logger.debug("Service option has a non-compulsory purchase option. Checking if it is a service identifier.");
+                isIdentifierForAddon = this.isServiceIdentifier();
+            }
+            else
+            {
+                logger.debug("Service option has a compulsory with plan purchase option.");
+            }
+        }
+        catch (PortalException e)
+        {
+            logger.warn("Failed to get the service option for the service option index " + serviceOptionIndex + ": " + e.getMessage());
         }
         return isIdentifierForAddon;
     }
