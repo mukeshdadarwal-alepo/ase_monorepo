@@ -317,18 +317,16 @@ public class ProvisioningUtil
     public void entityWiseMapProcessing(String targetParameterName, String defaultValue, String dbStoreEntity, String dbStoreColumn,
             Map<String, Object> entityMap, Map<String, String> provisioningParameterMap, boolean postListenerCall, Map<String, Object> objectAsMap)
     {
-        // TODO: old service txn parameters to be considered
-        boolean addOldServiceTransactionParsing = provisioningParameterMap.containsKey(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX);
+        boolean addOldServiceTransactionParsing = provisioningParameterMap.containsKey(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX)
+                && Integer.valueOf(provisioningParameterMap.get(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX)) > 0;
         // In case post operation parsing the parameterValue will be replaced by
         // dbStoreEntity.dbStoreColumn.defaultValue
         // The placeholders are removed from defaultValue.
         String parameterValue = "@@TO_BE_REPLACED:" + dbStoreEntity + "." + dbStoreColumn + "." + (defaultValue.contains("<") ? "" : defaultValue);
-        // 1. Creating placeholder entry in the map with blank value, in case preParsing
-        // is
-        // disabled.
-        // 2. In case the call is from postListener the parsing should be done anyway,
-        // in
-        // this case control will come here only when the pre-parsing is disabled .
+        // - Creating placeholder entry in the map with blank value, in case preParsing
+        // is disabled.
+        // - In case the call is from postListener the parsing should be done anyway,
+        // in this case control will come here only when the pre-parsing is disabled .
         if (shouldPreParseTransformServiceParameter() ^ postListenerCall)
         {
             if (addOldServiceTransactionParsing && dbStoreEntity.equalsIgnoreCase("ServicesTransactions"))
@@ -489,17 +487,16 @@ public class ProvisioningUtil
         {
             List<String> list = getDataStoreEntities(serviceParametersList);
             ServicesTransactions servicesTransactions = (ServicesTransactions) entityMap.get(ServicesTransactions.class.getSimpleName());
-            //
             if (list.contains("SubscriberDetail"))
             {
                 SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(servicesTransactions.getUserIndex());
                 entityMap.put(SubscriberDetail.class.getSimpleName(), subscriberDetail);
             }
-            //
             if (list.contains("Tokens"))
             {
                 Tokens tokens = TokensProvisioningUtil.getTokens(this.provisioningTargets.getProvisioningTargetIndex(), servicesTransactions);
                 entityMap.put(Tokens.class.getSimpleName(), tokens);
+                logger.debug("Added the following tokens to the entity Map - " + tokens);
             }
             if (servicesTransactions.getLastHistoryIndex() > 0)
             {
@@ -507,10 +504,9 @@ public class ProvisioningUtil
                         String.valueOf(servicesTransactions.getLastHistoryIndex()));
                 ServicesTransactionsUpdateHistory servicesTransactionsHistory = ServicesTransactionsUpdateHistoryLocalServiceUtil
                         .getServicesTransactionsUpdateHistory(servicesTransactions.getLastHistoryIndex());
-                entityMap.put("OLD_" + ServicesTransactions.class.getSimpleName(), servicesTransactionsHistory);
-                //
-                Tokens tokens = TokensProvisioningUtil.getTokens(this.provisioningTargets.getProvisioningTargetIndex(), servicesTransactionsHistory);
-                entityMap.put("OLD_" + Tokens.class.getSimpleName(), tokens);
+                Tokens oldTokens = TokensProvisioningUtil.getTokens(this.provisioningTargets.getProvisioningTargetIndex(),
+                        servicesTransactionsHistory);
+                entityMap.put("OLD_" + Tokens.class.getSimpleName(), oldTokens);
             }
         }
         catch (PortalException | SystemException e)
