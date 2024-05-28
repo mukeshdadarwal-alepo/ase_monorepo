@@ -58,19 +58,34 @@ public class DatatableUtil
 
     public static String getCountQuery(String resultQuery)
     {
-        // Compile a regular expression to match "select column1, column2 from"
-        Pattern pattern = Pattern.compile("select(.*?)from ", Pattern.CASE_INSENSITIVE);
-        String modifiedQuery = resultQuery;
-        // Use a Matcher to find the first occurrence of the regular expression
-        Matcher matcher = pattern.matcher(resultQuery.replace("\n", ""));
-        if (matcher.find())
+        // Normalize the query string by replacing newline and carriage return
+        resultQuery = resultQuery.replace("\n", " ").replace("\r", " ");
+        // Pattern to match the SELECT clause up to the FROM clause.
+        Pattern selectClausePattern = Pattern.compile("select(.*?)from ", Pattern.CASE_INSENSITIVE);
+        Matcher selectClauseMatcher = selectClausePattern.matcher(resultQuery);
+        if (selectClauseMatcher.find())
         {
-            // Replace the matched substring with "select count(*) from"
-            modifiedQuery = matcher.replaceFirst("select count(*) from ");
-            // Output the modified query string
-            System.out.println("Modified query: " + modifiedQuery);
+            // Pattern to match the GROUP BY clause and optional subsequent clauses.
+            Pattern groupByPattern = Pattern.compile("group\\s+by(.*?)(order by|having|limit|$)", Pattern.CASE_INSENSITIVE);
+            Matcher groupByMatcher = groupByPattern.matcher(resultQuery);
+            if (groupByMatcher.find())
+            {
+                // Extract the columns listed in the GROUP BY clause.
+                String groupByColumns = groupByMatcher.group(1).trim();
+                // Construct the count query by replacing the SELECT clause with COUNT(DISTINCT columns) and keeping the rest of the query.
+                String countQuery = resultQuery.substring(0, selectClauseMatcher.start(1)) + " COUNT(DISTINCT " + groupByColumns + ") "
+                        + resultQuery.substring(selectClauseMatcher.end(1));
+                // Remove the GROUP BY clause from the count query.
+                countQuery = countQuery.replaceFirst("(?i)group\\s+by.*?(order by|having|where|limit|$)", "$1").trim();
+                return countQuery;
+            }
+            else
+            {
+                // If no GROUP BY clause is found, replace the SELECT clause with COUNT(*).
+                return selectClauseMatcher.replaceFirst("select count(*) from ");
+            }
         }
-        return modifiedQuery;
+        return resultQuery;
     }
 
 
