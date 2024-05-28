@@ -14,7 +14,7 @@ public interface FilterConfiguration
 
     @Meta.AD(
             description = "Content-Security-Policy",
-            deflt = "default-src 'self';connect-src * data: blob: filesystem:;style-src 'self' data: 'unsafe-inline';img-src 'self' https://www.datatables.net data:;frame-src 'self' data:;font-src 'self' https://fonts.gstatic.com data:;media-src * data: blob: filesystem:;script-src 'self' 'unsafe-inline' 'unsafe-eval'; object-src 'self'",
+            deflt = "default-src 'self';connect-src * data: blob: filesystem:;style-src 'self' data: 'unsafe-inline';img-src 'self' https://www.datatables.net data:;frame-src * data:;font-src 'self' https://fonts.gstatic.com data:;media-src * data: blob: filesystem:;script-src 'self' 'unsafe-inline' 'unsafe-eval'; object-src 'self'",
             required = false)
     public String contentSecurityPolicy();
 

@@ -24,7 +24,7 @@ public class TableauConfigurationFactory
             configuration.setInternetProtocol(GetterUtil.getString(configMap.get("internetProtocol"), "http"));
             configuration.setServerIP(GetterUtil.getString(configMap.get("serverIP")));
             configuration.setServerPort(GetterUtil.getString(configMap.get("serverPort")));
-            configuration.setServerPort(GetterUtil.getString(configMap.get("serverUserName")));
+            configuration.setServerUserName(GetterUtil.getString(configMap.get("serverUserName")));
             _log.debug("Tableau configuration loaded...");
         }
         else
