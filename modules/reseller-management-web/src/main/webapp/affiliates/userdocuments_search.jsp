@@ -160,7 +160,7 @@ jQuery(document).ready(function() {
                                     <input type="text" class="toDate search sqlDate" readonly="readonly" name="table.ud.createdDate" searchCondition="toDateOfUseCheck" >
                                 </alepo-core:div>
                             </alepo-core:div>
-                            <alepo-core:div class="col-md-4 pb-2 px-4">
+                            <alepo-core:div class="col-md-4 pb-2 px-4 pt-3">
                                 <alepo-core:div class="row">
                                     <label><liferay-ui:message key="USERDOCUMENTS_MODIFIEDDATE"/></label>
                                     <br/>
