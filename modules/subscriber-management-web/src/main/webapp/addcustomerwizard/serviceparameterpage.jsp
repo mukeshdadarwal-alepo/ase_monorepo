@@ -271,7 +271,7 @@
 												class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
 										<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button" 
 										onClick="renderURLInv('<%=bundledInventoryParameter %>', '<%=serviceOptionIndex %>', '<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>', '<%=serviceParameter.getInventoryTypeIndex() %>','<%=serviceOptionElementName%>')" 
-										class="btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
+										class="btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-3"></i></button>
 									</td>
 								</tr>
 							</table>
