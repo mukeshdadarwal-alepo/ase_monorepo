@@ -3,6 +3,8 @@
  */
 package com.alepo.se.notification.utils;
 
+import static com.liferay.petra.string.StringPool.COMMA;
+
 import com.alepo.notification.processors.vo.SchedulerRequestNotification;
 import com.alepo.se.administrator.conf.ConfUtil;
 import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
@@ -10,6 +12,7 @@ import com.alepo.se.administrator.datatable.list.DataTableColumnSpecs;
 import com.alepo.se.administrator.datatable.list.DataTableRequest;
 import com.alepo.se.administrator.datatable.list.PaginationCriteria;
 import com.alepo.se.notification.processors.factory.NotificationSchedulerFactory;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -24,6 +27,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.TreeMap;
+import java.util.function.Predicate;
 import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
@@ -44,6 +48,8 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
     protected Map<String, Method> methodMap_;
     /** The request_. */
     protected HttpServletRequest request_;
+    private String searchValue;
+    private String searchCondition;
 
 
     protected SchedulerAjaxProcessor() throws Exception
@@ -70,6 +76,10 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
     {
         JSONObject result = new JSONObject();
         request_ = request;
+        String searchValues = ParamUtil.getString(request, "searchValues");
+        String searchConditions = ParamUtil.getString(request, "searchConditions");
+        searchValue = Arrays.asList(searchValues.split(COMMA)).get(0);
+        searchCondition = Arrays.asList(searchConditions.split(COMMA)).get(0);
         DataTableRequest dataTableRequest = new DataTableRequest(request);
         PaginationCriteria pagination = dataTableRequest.getPaginationRequest();
         try
@@ -164,16 +174,46 @@ public class SchedulerAjaxProcessor extends DataTableAjaxProcessor
         List<SchedulerRequestNotification> items = new ArrayList<>();
         try
         {
-            String aValues = ParamUtil.getString(request_, "sSearch");
-            List<String> searchValues = Arrays.asList(aValues.split(","));
             List<SchedulerRequestNotification> scheduledEvents = NotificationSchedulerFactory.getInstance().getScheduledEvents();
-            items.addAll(scheduledEvents);
+            if (StringUtils.isEmpty(searchValue))
+            {
+                items.addAll(scheduledEvents);
+            }
+            else
+            {
+                Predicate<String> filter = getFilterPredicate();
+                for (SchedulerRequestNotification scheduledEvent : scheduledEvents)
+                {
+                    if (filter.test(scheduledEvent.getEventId()))
+                    {
+                        items.add(scheduledEvent);
+                    }
+                }
+            }
         }
         catch (IllegalArgumentException e)
         {
             logger.fatal(e.getMessage());
         }
         return items;
+    }
+
+
+    private Predicate<String> getFilterPredicate()
+    {
+        if (searchCondition.equals(StringPoolExt.EQ))
+        {
+            return eventId -> searchValue.equalsIgnoreCase(eventId);
+        }
+        else if (searchCondition.equals(StringPoolExt.NE))
+        {
+            return eventId -> !searchValue.equalsIgnoreCase(eventId);
+        }
+        else if (searchCondition.equals(StringPoolExt.LIKE))
+        {
+            return eventId -> eventId.toLowerCase().contains(searchValue.toLowerCase());
+        }
+        return scheduledEvent -> true;
     }
 
 
