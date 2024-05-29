@@ -17,6 +17,7 @@
 .CodeMirror-scroll {
   overflow-y: hidden;
   overflow-x: auto;
+  height: 200px;
 }
 .CodeMirror-lines pre:first-child{
 	color:red !important;
