@@ -2,6 +2,7 @@ package com.alepo.se.extension.keycloak;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.extension.model.SystemUserExtended;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.model.Role;
 import com.liferay.portal.kernel.model.User;
 
@@ -36,7 +37,7 @@ public interface KeycloakService
     void deleteUser(User userObj);
 
 
-    void changePassword(User user, String password1, boolean passwordReset);
+    void changePassword(User user, String password1, boolean passwordReset) throws PortalException;
 
 
     void updateUserStatus(User user, boolean status);

@@ -7,6 +7,7 @@ import com.alepo.se.security.EncryptDecrypt;
 import com.alepo.se.utils.constants.BasicErrorCodes;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.liferay.petra.string.StringPool;
+import com.liferay.portal.kernel.exception.PortalException;
 import com.liferay.portal.kernel.json.JSONException;
 import com.liferay.portal.kernel.json.JSONFactoryUtil;
 import com.liferay.portal.kernel.json.JSONObject;
@@ -202,32 +203,32 @@ public class KeycloakImpl implements KeycloakService
         }
     }
 
-
     @Override
-    public void changePassword(User userObj, String password, boolean passwordReset)
-    {
-        if (isSSOEnabled)
-        {
-            try
-            {
+    public void changePassword(User userObj, String password, boolean passwordReset) throws PortalException {
+        if (isSSOEnabled) {
+            try {
+
                 CredentialRepresentation credential = new CredentialRepresentation();
                 credential.setType(CredentialRepresentation.PASSWORD);
                 credential.setValue(password);
                 credential.setTemporary(passwordReset);
+
                 List<UserRepresentation> userResource = getKeycloak().realm(getClientRealm()).users().search(userObj.getScreenName(), "", "",
                         userObj.getEmailAddress(), 0, 1);
-                if (!userResource.isEmpty())
-                {
+
+                if (!userResource.isEmpty()) {
                     UserRepresentation user = userResource.get(0);
                     getKeycloak().realm(getClientRealm()).users().get(user.getId()).resetPassword(credential);
                 }
+
                 _log.debug("Keycloak call executed successfully - User Password Updated");
-            }
-            catch (Exception ex)
-            {
+            } catch (Exception ex) {
                 _log.error(ex);
-                _log.error("Error while changing keycloak user password :" + ex.getMessage());
+                _log.error("Error while changing keycloak user password: " + ex.getMessage());
                 _log.trace(ex);
+                
+                // Throw a PortalException to propagate the error
+                throw new PortalException("Failed to change password in Keycloak: " + ex.getMessage(), ex);
             }
         }
     }
