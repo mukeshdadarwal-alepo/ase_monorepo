@@ -167,26 +167,18 @@ public final class OperationsHistoryHelper
      */
     public int getTodaysFixedOperationCount(OperationsEvent operationsEvent, DelegateContext ctx, int APPLY_FOR)
     {
-        try
-        {
-            Calendar calDay = Calendar.getInstance();
-            // Clearing time fields for the start of the day.
-            calDay.set(Calendar.HOUR_OF_DAY, 0);
-            calDay.set(Calendar.MINUTE, 0);
-            calDay.set(Calendar.SECOND, 0);
-            Date startRange = calDay.getTime();
-            // Setting time fields for the end of the day.
-            calDay.set(Calendar.HOUR_OF_DAY, 23);
-            calDay.set(Calendar.MINUTE, 59);
-            calDay.set(Calendar.SECOND, 59);
-            Date endRange = calDay.getTime();
-            return (Integer) getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
-        }
-        catch (Exception e)
-        {
-            logger.error(e);
-        }
-        return 0;
+        Calendar calDay = Calendar.getInstance();
+        // Clearing time fields for the start of the day.
+        calDay.set(Calendar.HOUR_OF_DAY, 0);
+        calDay.set(Calendar.MINUTE, 0);
+        calDay.set(Calendar.SECOND, 0);
+        Date startRange = calDay.getTime();
+        // Setting time fields for the end of the day.
+        calDay.set(Calendar.HOUR_OF_DAY, 23);
+        calDay.set(Calendar.MINUTE, 59);
+        calDay.set(Calendar.SECOND, 59);
+        Date endRange = calDay.getTime();
+        return (Integer) getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
     }
 
 
