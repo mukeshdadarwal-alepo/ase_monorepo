@@ -762,6 +762,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 .notificationwrapper .crudform input[type="text"] , .notificationwrapper .crudform input[type="password"] , .notificationwrapper .crudform select{
 	height: 34px;
     min-height: 34px;
+    border-radius: 8px;
 }
 
 .aleposewrapper .crudform select , .notificationwrapper .crudform select{
@@ -804,6 +805,7 @@ select.valid:focus, input.valid:focus, textarea.valid:focus, input[type="file"].
 select.form-control:not([multiple]) {
     background-image: url("/o/alepo-theme/images/ase/chevron-down-outline.svg") !important;
     background-size: 0.8em 0.8em !important;
+    border-radius: 8px;
 }
 
 //Search first part css
@@ -815,6 +817,7 @@ select.form-control:not([multiple]) {
     border-bottom-right-radius: 0px;
     background-color: var(--alepo-inpgrp-color) !important;
     border-right: 0px !important;
+    border-top-right-radius: 0px;
 }
 
 //Search second part css
@@ -1236,7 +1239,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 	padding-inline-end: 0.75em;
 	padding-block-end: 0.625em;
 	min-inline-size: min-content;
-	border-radius: 0px;
+	border-radius: 8px;
 }
 
 .aleposewrapper legend , .notificationwrapper legend {
@@ -2149,7 +2152,7 @@ table.dataTable.no-footer {
             text-align: left;
             font-size: 18px !important;
             display: flex;
-            justify-content: center;
+            justify-content: left;
     }
 }
 
@@ -2554,3 +2557,65 @@ body hr:before {
 .w-87{
         width:87%;
     }
+.multiSelect {
+    border-radius: 8px !important;
+}
+
+textarea.form-control, textarea.form-control-plaintext, .form-control.form-control-textarea {
+    border-radius: 8px;
+}
+
+.td-wrapper {
+    text-align: left;
+    padding-left: 3px;
+    padding-bottom: 3px;
+}
+
+.prepend-left {
+    margin:0;
+    border-top-left-radius: 00px !important;
+    border-bottom-left-radius: 0px !important;
+
+}
+
+.append-right {
+    margin:0;
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
+}
+
+.input-group-text.input-group-left {
+    border-top-left-radius: 8px;
+    border-bottom-left-radius: 8px;
+    border-top-right-radius: 0px;
+    border-bottom-right-radius: 0px;
+    margin-top: 2px;
+    padding: 0.25rem 0.7rem 0.40rem 0.7rem;
+    margin-bottom: 0px;
+    height: 34px;
+    font-size: 0.85rem;
+    background-color: var(--alepo-color200);
+    color: var(--alepo-color950);
+    border-color: var(--alepo-color300);
+    border-right: none;
+}
+
+.input-group-text.input-group-right{
+    border-top-left-radius: 0px;
+    border-bottom-left-radius: 0px;
+    border-top-right-radius: 8px;
+    border-bottom-right-radius: 8px;
+    margin-top: 2px;
+    padding: 0.25rem 0.7rem 0.41rem 0.7rem;
+    margin-bottom: 0px;
+    height: 34px;
+    font-size: 0.85rem;
+    color: var(--alepo-color950);
+    background-color: var(--alepo-color200);
+    border-color: var(--alepo-color300);
+    border-left: none;
+}
+
+.pr-10px{
+padding-right: 10px !important;
+}
