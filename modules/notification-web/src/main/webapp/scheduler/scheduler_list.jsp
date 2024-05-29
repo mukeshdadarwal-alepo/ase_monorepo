@@ -95,8 +95,6 @@
 			}
 		});
 	}
-
-	//TODO : Add SearchFilter for Event Name - Refer delta between v11.3.5 and v11.3.6.10
 </script>
 
 <alepo-datatable:datatable tableIdentifier="oTableScheduler"
@@ -110,6 +108,7 @@
 	lastFireDate,
 	nextFireDate,
 	state"
+	searchColumns="eventId"
 	queryId="notification.event_list" 
 	languageKeyPrefix="EVENT"
 	sortedColumnIndex="1,2"
@@ -121,6 +120,10 @@
 	addVisible="false"
 	entityClass="<%=Event.class.getName()%>"
 	showSearchColumnPreferences="false">
+	
+	<searchColumnCriterias columnName="eventId">
+		like=Contains,eq=Equals,ne=Not Equals
+	</searchColumnCriterias>
 	
 	<fnrender columnIndex="8">
 		var link ='';
