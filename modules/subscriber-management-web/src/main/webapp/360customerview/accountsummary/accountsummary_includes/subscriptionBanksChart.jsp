@@ -83,9 +83,9 @@
 									}
 									else{
 										<%if(isShowable("bankadjust")) { %>
-										html += '<td> Adjust '
-											 + '<a href="javascript: void(0);"    class="bank_adjust" '
-											 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "<%=bankAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '", 450, 490);\'>Allowance</a> '
+										html += '<td> '
+											 + '<a href="javascript: void(0);"    class="bank_adjust float-right" '
+											 + ' onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "<%=bankAdjustURL%>&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+data.bankInstanceIndex + '", 450, 490);\'>Adjust Allowance</a> '
 											 + '</td>';
 										<%}%>
 									}
