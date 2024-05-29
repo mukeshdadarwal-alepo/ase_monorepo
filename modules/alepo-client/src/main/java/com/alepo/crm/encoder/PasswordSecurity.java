@@ -19,19 +19,36 @@ import org.apache.commons.codec.binary.Hex;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The PasswordSecurity class provides encryption and decryption functionalities for
+ * securing sensitive data such as passwords. This class encapsulates the logic for
+ * password encryption key generation, data encryption, and decryption, ensuring that
+ * sensitive data is handled securely.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class PasswordSecurity
 {
 
     private static Log logger = LogFactoryUtil.getLog(PasswordSecurity.class);
-    /**
-     * @param args
-     */
     private String encodeType;
     private static final String UNICODE_FORMAT = "UTF-8";
     private byte[] keyPart1 = {0x61, 0x6c, 0x65, 0x70, 0x6f, 0x31, 0x32, 0x33};
     private SecretKey secretKey;
 
 
+    /**
+     * Constructs a new PasswordSecurity instance with the specified encoding type and a
+     * secondary key. This constructor initializes the encryption and decryption
+     * mechanisms based on the provided parameters.
+     *
+     * @param encodeType The type of encoding algorithm to be used for password security
+     *            operations.
+     * @param secondaryKey A secondary key used in conjunction with the main key for
+     *            enhanced security. @AIGeneratedComment.
+     */
     public PasswordSecurity(String encodeType, String secondaryKey)
     {
         this.encodeType = encodeType;
@@ -48,6 +65,14 @@ public class PasswordSecurity
     }
 
 
+    /**
+     * The entry point of the application, which initializes the PasswordSecurity system
+     * with provided arguments. This static method parses command-line arguments and sets
+     * up the necessary configuration for the password security operations.
+     *
+     * @param args Command-line arguments, expected to contain options and parameters for
+     *            the application's operation. @AIGeneratedComment.
+     */
     public static void main(String[] args)
     {
         try
@@ -109,6 +134,17 @@ public class PasswordSecurity
     }
 
 
+    /**
+     * Initiates the process of securing the contents of the input file by encrypting it
+     * and writing the encrypted data to the output file. This method serves as an entry
+     * point to the encryption workflow, handling file operations and invoking encryption
+     * methods.
+     *
+     * @param inputFile The path to the file containing plaintext data to be encrypted.
+     * @param outputFile The path to the file where the encrypted data should be saved.
+     * @throws IOException If there is an issue with file reading or
+     *             writing. @AIGeneratedComment.
+     */
     public void start(String inputFile, String outputFile)
     {
         BufferedReader br = null;
@@ -170,6 +206,16 @@ public class PasswordSecurity
     }
 
 
+    /**
+     * Generates a password encryption key based on the user-defined key provided. This
+     * method is used internally to create a consistent encryption key from potentially
+     * variable user input.
+     *
+     * @param userDefinedKey The key input by the user which is transformed into a
+     *            fixed-size encryption key.
+     * @return A byte array representing the encryption key to be used in encrypting or
+     *         decrypting operations. @AIGeneratedComment.
+     */
     private byte[] getPasswordEncryptionKey(String userDefinedKey)
     {
         try
@@ -196,6 +242,16 @@ public class PasswordSecurity
     }
 
 
+    /**
+     * Encrypts the provided plaintext string using the application's encryption
+     * algorithm. This method is used to secure sensitive information before storing or
+     * transmitting it.
+     *
+     * @param plainText The string containing sensitive data that needs to be encrypted.
+     * @return An encrypted string that can only be decrypted with the correct key.
+     * @throws EncryptionException If encryption fails due to an invalid key or algorithm
+     *             error. @AIGeneratedComment.
+     */
     public String encrypt(String plainText)
     {
         if (plainText == null || plainText.trim().length() == 0)
@@ -215,6 +271,17 @@ public class PasswordSecurity
     }
 
 
+    /**
+     * Decrypts the provided encrypted string using the application's decryption
+     * algorithm. This method is intended to reverse the encryption process applied to
+     * sensitive data.
+     *
+     * @param encryptedString The string that has been previously encrypted and now needs
+     *            to be decrypted.
+     * @return The original plaintext string after decryption.
+     * @throws EncryptionException If decryption fails due to an invalid format or key
+     *             error. @AIGeneratedComment.
+     */
     private String decrypt(String encryptedString)
     {
         if (encryptedString == null || encryptedString.trim().length() == 0)

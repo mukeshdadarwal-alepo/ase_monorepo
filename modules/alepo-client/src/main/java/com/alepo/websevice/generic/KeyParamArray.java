@@ -1,22 +1,43 @@
-/**
- * KeyParamArray.java
- *
- * This file was auto-generated from WSDL by the Apache Axis 1.4 Apr 22, 2006 (06:55:48
- * PDT) WSDL2Java emitter.
- */
 package com.alepo.websevice.generic;
 
+/**
+ * The KeyParamArray class serves as a serializable container for key-parameter pairs. It
+ * is designed to hold an array of keys and their corresponding parameters, allowing for
+ * easy transmission over streams that require serialization, such as when sending objects
+ * over a network or storing them in files. This class is particularly useful in scenarios
+ * where key-value data needs to be bundled together and manipulated as a single
+ * serializable entity.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class KeyParamArray implements java.io.Serializable
 {
 
     private com.alepo.websevice.generic.KeyParam[] keyParam;
 
 
+    /**
+     * Constructs a new, empty KeyParamArray instance. This default constructor creates an
+     * instance without any initial key parameters, allowing for subsequent addition of
+     * key-value pairs.
+     *
+     * @AIGeneratedComment.
+     */
     public KeyParamArray()
     {
     }
 
 
+    /**
+     * Constructs a new KeyParamArray instance with the specified array of KeyParam
+     * objects. This constructor initializes the instance with key parameters that
+     * represent key-value pairs.
+     *
+     * @param keyParam The array of KeyParam objects to initialize the instance
+     *            with. @AIGeneratedComment.
+     */
     public KeyParamArray(com.alepo.websevice.generic.KeyParam[] keyParam)
     {
         this.keyParam = keyParam;
@@ -24,9 +45,12 @@ public class KeyParamArray implements java.io.Serializable
 
 
     /**
-     * Returns the key parameter value for this key parameter array.
-     * 
-     * @return keyParam
+     * Retrieves the array of KeyParam objects associated with this instance. This method
+     * provides access to the key parameters stored within this instance, typically for
+     * the purpose of data retrieval or processing.
+     *
+     * @return An array of KeyParam objects that contain key-value pair
+     *         data. @AIGeneratedComment.
      */
     public com.alepo.websevice.generic.KeyParam[] getKeyParam()
     {
@@ -35,9 +59,11 @@ public class KeyParamArray implements java.io.Serializable
 
 
     /**
-     * Sets the key parameter value for this key parameter array.
-     * 
-     * @param keyParam
+     * Sets the array of KeyParam objects for this instance. This method allows the
+     * modification of the key parameters associated with this instance, effectively
+     * updating the data structure that stores the key-value pairs.
+     *
+     * @param keyParam The array of KeyParam objects to set. @AIGeneratedComment.
      */
     public void setKeyParam(com.alepo.websevice.generic.KeyParam[] keyParam)
     {
@@ -47,6 +73,14 @@ public class KeyParamArray implements java.io.Serializable
     private java.lang.Object __equalsCalc = null;
 
 
+    /**
+     * Compares this instance with the specified object for equality. The comparison is
+     * performed in a synchronized manner to ensure thread safety during the comparison.
+     *
+     * @param obj The object to be compared with this instance.
+     * @return true if the specified object is equal to this instance; false
+     *         otherwise. @AIGeneratedComment.
+     */
     public synchronized boolean equals(java.lang.Object obj)
     {
         if (!(obj instanceof KeyParamArray))
@@ -77,6 +111,13 @@ public class KeyParamArray implements java.io.Serializable
     private boolean __hashCodeCalc = false;
 
 
+    /**
+     * Computes and returns the hash code for this instance. The hash code is calculated
+     * in a synchronized manner to ensure thread safety when the object is accessed by
+     * multiple threads.
+     *
+     * @return The hash code of this instance. @AIGeneratedComment.
+     */
     public synchronized int hashCode()
     {
         if (__hashCodeCalc)
@@ -100,6 +141,13 @@ public class KeyParamArray implements java.io.Serializable
         return hashCode;
     }
 
+    /**
+     * Initializes a static TypeDesc object for the KeyParamArray class with default
+     * settings. This static member holds schema information for the KeyParamArray class
+     * used in serialization and deserialization processes.
+     *
+     * @AIGeneratedComment.
+     */
     // Type metadata
     private static org.apache.axis.description.TypeDesc typeDesc = new org.apache.axis.description.TypeDesc(KeyParamArray.class, true);
     static
@@ -115,7 +163,13 @@ public class KeyParamArray implements java.io.Serializable
 
 
     /**
-     * Returns the type metadata object.
+     * Provides access to the TypeDesc object that describes the schema for the associated
+     * Java class. The TypeDesc object contains metadata about the class, such as XML
+     * schema information, which is used by the serialization and deserialization
+     * mechanisms.
+     *
+     * @return The TypeDesc object for the class that contains schema
+     *         details. @AIGeneratedComment.
      */
     public static org.apache.axis.description.TypeDesc getTypeDesc()
     {
@@ -124,7 +178,15 @@ public class KeyParamArray implements java.io.Serializable
 
 
     /**
-     * Returns the custom serializer.
+     * Retrieves a serializer for the specified mechanism type, Java type, and XML type.
+     * This method is utilized within SOAP to acquire a serializer capable of converting
+     * Java objects to XML according to the specified XML schema definition.
+     *
+     * @param mechType The serialization mechanism type.
+     * @param javaType The Java class that the serializer will convert to XML.
+     * @param xmlType The QName of the XML schema type that the serializer will handle.
+     * @return An instance of Serializer that can be used to serialize Java objects into
+     *         XML content. @AIGeneratedComment.
      */
     public static org.apache.axis.encoding.Serializer getSerializer(java.lang.String mechType, java.lang.Class javaType,
             javax.xml.namespace.QName xmlType)
@@ -134,7 +196,15 @@ public class KeyParamArray implements java.io.Serializable
 
 
     /**
-     * Returns the custom de-serializer.
+     * Retrieves a deserializer for the specified mechanism type, Java type, and XML type.
+     * This method is used in the context of SOAP to obtain a deserializer that can
+     * convert from XML to Java objects according to the specified XML schema definition.
+     *
+     * @param mechType The deserialization mechanism type.
+     * @param javaType The Java class that the deserializer needs to produce.
+     * @param xmlType The QName of the XML schema type that the deserializer will handle.
+     * @return An instance of Deserializer that can be used to deserialize XML content
+     *         into Java objects. @AIGeneratedComment.
      */
     public static org.apache.axis.encoding.Deserializer getDeserializer(java.lang.String mechType, java.lang.Class javaType,
             javax.xml.namespace.QName xmlType)
