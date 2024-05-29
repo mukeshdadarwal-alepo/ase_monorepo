@@ -170,15 +170,17 @@ public final class OperationsHistoryHelper
         try
         {
             Calendar calDay = Calendar.getInstance();
-            Date date = calDay.getTime();
-            SimpleDateFormat simpleDateFormat = new SimpleDateFormat(CONFIG_DATE_FORMAT);
-            String startdate = simpleDateFormat.format(date);
-            Date startRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(startdate + " 00:00:00 ");
-            Date endRange = new SimpleDateFormat(GetterUtil.getString(ConfUtil.get("admin.date.format")) + StringPool.SPACE
-                    + GetterUtil.getString(ConfUtil.get("admin.time.format")).trim()).parse(startdate + " 23:59:59 ");
-            Object object = getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
-            return ((Integer) object);
+            // Clearing time fields for the start of the day.
+            calDay.set(Calendar.HOUR_OF_DAY, 0);
+            calDay.set(Calendar.MINUTE, 0);
+            calDay.set(Calendar.SECOND, 0);
+            Date startRange = calDay.getTime();
+            // Setting time fields for the end of the day.
+            calDay.set(Calendar.HOUR_OF_DAY, 23);
+            calDay.set(Calendar.MINUTE, 59);
+            calDay.set(Calendar.SECOND, 59);
+            Date endRange = calDay.getTime();
+            return (Integer) getCountOnDateRange(startRange, endRange, operationsEvent, ctx, APPLY_FOR);
         }
         catch (Exception e)
         {
@@ -554,7 +556,7 @@ public final class OperationsHistoryHelper
             try
             {
                 List list = (List) DynamicQueryHelper.getListByColumnFilter("subscriberId", ctx.getValue("subscriberId"),
-                        Class.forName("com.alepo.se.administrator.model.Subscriber"));
+                        Class.forName("com.alepo.se.crm.subscriber.model.Subscriber"));
                 if (list != null && !list.isEmpty())
                 {
                     Object users = list.get(0);
