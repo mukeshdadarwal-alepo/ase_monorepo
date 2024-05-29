@@ -101,8 +101,8 @@ function extendVisibility(e, dt, node, config, tableId, portletId, plid, userId,
 				var column = aoColumns[i];
 				if(column.sName){
 					var visibleCheck = column.bVisible ? 'checked': '';
-					var searchableCheck = (mergedColumns.includes(column.sName) || column.sName.indexOf('group_concat') >0 ) ? 'checked': '';
-					var disableSearchCheck = (searchColumns.includes(column.sName) || column.sName.indexOf('group_concat') >0)  ? 'disabled': '';
+					var searchableCheck = (mergedColumns.toLowerCase().includes(column.sName.toLowerCase()) || column.sName.toLowerCase().indexOf('group_concat') > 0) ? 'checked' : '';
+                    var disableSearchCheck = (searchColumns.toLowerCase().includes(column.sName.toLowerCase()) || column.sName.toLowerCase().indexOf('group_concat') > 0) ? 'disabled' : '';
 					if((column.sName).indexOf("table.") == -1){
 						disableSearchCheck = 'disabled';
 						searchableCheck = '';
