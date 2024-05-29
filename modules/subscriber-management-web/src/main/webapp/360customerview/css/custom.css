@@ -416,27 +416,29 @@ font-weight: normal;
 }
 
 #block4 .progressbarsone1{
-	position: relative;  
-	text-align: right;
-	height: 25px;    
+    position: relative;
+    text-align: right;
+    height: 25px;
+    border: 2px;
     border-style: solid;
-    border-color: var(--alepo-color500);
-    color: var(--alepo-text-white);
-	font-weight: bold;
-	background-color: var(--alepo-color600);
-	padding-right: 20px;
-	line-height: 18px;
+    border-color: var(--alepo-color400);
+    color: var(--alepo-color1000);
+    font-weight: bold;
+    background-color: var(--alepo-color200);
+    padding-right: 20px;
+    line-height: 18px;
 }
 
 #block4 .progressbarsone2 {
     position: relative;
     text-align: right;
     height: 25px;
+    border: 2px;
     border-style: solid;
     border-color: var(--alepo-color400);
-    color: var(--alepo-text-white);
+    color: var(--alepo-color1000);
     font-weight: bold;
-    background-color: var(--alepo-color300);
+    background-color: var(--alepo-color200);
     padding-right: 20px;
     line-height: 18px;
 }

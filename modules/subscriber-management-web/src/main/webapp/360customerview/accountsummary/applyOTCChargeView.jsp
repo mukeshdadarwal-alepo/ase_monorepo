@@ -113,9 +113,12 @@
                             <label><alepo-core:message key="OTC_charge" dependson="charge" /><font color="red">*</font></label>
                         </alepo-core:span>
                     </alepo-core:div>
-                    <alepo-core:div class="row">
-                        <div class="pt-2"><%=currencySymbol%></div><input id="charge" Onchange="CalculateTax()" type="text" class="required" name="Charge"></input>
-                    </alepo-core:div>
+                    <div class="input-group row mb-3">
+                          <div class="input-group-prepend">
+                            <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                          </div>
+                          <input id="charge" Onchange="CalculateTax()" type="text" class="required mx-0 prepend-left" name="Charge">
+                    </div>
                 </alepo-core:div>
                 <span id="chargeRow"></span>
 

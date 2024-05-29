@@ -51,9 +51,9 @@ request.setAttribute("dir", dir);
                         <%} %>
                     </div>
                     <div class="col-md-10 row">
-                        <div class="col-4 profile-name"><label>${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}</label></div>
-                        <div class="col-md-2 profile-number">${cusPojo.subscriberDetail.mobile}</div>
-                        <div class="col-md-4 profile-email"><a href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="Send Email" />', '${sendMailUrl}&CMD=sendemail','800','800');">${cusPojo.subscriberDetail.email}</a></div>
+                        <div class="col-auto profile-name"><label>${cusPojo.subscriberDetail.firstName} ${cusPojo.subscriberDetail.lastName}</label></div>
+                        <div class="col-auto profile-number">${cusPojo.subscriberDetail.mobile}</div>
+                        <div class="col-auto profile-email"><a href="javascript:;;" onClick="modalPopup('<liferay-ui:message key="Send Email" />', '${sendMailUrl}&CMD=sendemail','800','800');">${cusPojo.subscriberDetail.email}</a></div>
                     </div>
                 </div>
             </div>
