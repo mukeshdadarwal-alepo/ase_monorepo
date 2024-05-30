@@ -125,10 +125,8 @@ jQuery(document).ready(function() {
 
 $().ready(function() {
     if(fromUser360){
-		$(".demo").hide();
 		$("[name=<portlet:namespace/>subscriberIndex]").val("<%=userIndexFrom360%>");
-	}else{
-		$(".demo").show();
+		$("[name=<portlet:namespace/>customerName]").attr('readonly', true);
 	}
 	setUserDetails(troubleTicketPlid);
 });
@@ -152,6 +150,7 @@ jQuery(document).ready(function() {
         $("#affiliate-search").hide();
         $('[name=<portlet:namespace/>raisedFor]').val("Affiliate");
         $('[name=<portlet:namespace/>ttCategoryIndex]').empty();
+        $("[name=<portlet:namespace/>affiliateName]").attr('readonly', true);
         setCategory(troubleTicketPlid, ttType, null, null, $('[name=<portlet:namespace/>raisedFor]').val());
         setSubcategory(troubleTicketPlid, true, categoryIndex, null, $('[name=<portlet:namespace/>raisedFor]').val()); 
     <%
@@ -161,6 +160,7 @@ jQuery(document).ready(function() {
         %>
         $(".raisedForSelction").css("display", "none");
         $('[name=<portlet:namespace/>raisedFor]').val("Customer");
+        $("#user-search").hide();
         setCategory(troubleTicketPlid, ttType, null, null, $('[name=<portlet:namespace/>raisedFor]').val());
         setSubcategory(troubleTicketPlid, true, categoryIndex, null, $('[name=<portlet:namespace/>raisedFor]').val()); 
         <%
@@ -410,7 +410,7 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                		</div>
                		<div class="row">
                			<input name="<portlet:namespace/>customerName"  type="text" class="<%=getRequiredClass("customerUid")%>" value="<%=userId360%>">						
-                        <button id="user-search" type="button" onclick="getUserList('customer','<%=renderCustomerURL %>');" class="btn btn-outline-primary input-search-icon demo mt-4 mr-4">
+                        <button id="user-search" type="button" onclick="getUserList('customer','<%=renderCustomerURL %>');" class="btn btn-outline-primary input-search-icon mt-4 mr-4">
 							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
 						</button>
                         <input type="hidden" name="<portlet:namespace/>subscriberIndex" value="<%=userIndexFrom360%>">
@@ -422,7 +422,7 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                		</div>
                		<div class="row">
                			<input name="<portlet:namespace/>affiliateName"  type="text" class="<%=getRequiredClass("affiliateUid")%>" value="<%=affiliateName%>">						
-                        <button id="affiliate-search" type="button" onclick="getUserList('affiliate','<%=renderAffiliateURL %>');" class="btn btn-outline-primary input-search-icon demo mt-4 mr-4">
+                        <button id="affiliate-search" type="button" onclick="getUserList('affiliate','<%=renderAffiliateURL %>');" class="btn btn-outline-primary input-search-icon mt-4 mr-4">
 							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
 						</button>
                         <input type="hidden" name="<portlet:namespace/>affiliateIndex" value="<%=affiliateIndex%>">
@@ -568,7 +568,7 @@ function setAssignedAffiliate(affiliateIndex, affiliateName){
                			<button id="affiliate-assign-search" type="button" <%=getDisabled("affiliates")%> 
                			onClick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=selectAffiliateURL%>','800','800','affiliatePopup');" 
                			class="btn btn-outline-primary input-search-icon mt-4 mr-4">
-							<i class="fa-solid fa-magnifying-glass demo pt-1 pr-3"></i>
+							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
 						</button>
                			<input type="hidden" name="<portlet:namespace/>assignedAffiliateIndex" value="">
                		</div>

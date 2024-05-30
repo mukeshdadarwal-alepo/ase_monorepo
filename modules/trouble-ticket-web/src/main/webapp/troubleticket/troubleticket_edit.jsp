@@ -219,10 +219,7 @@
 	
 	$().ready(function(){
 		if(<%=fromUser360%>){
-    		$(".demo").hide();
 			$("[name=<portlet:namespace/>subscriberIndex]").val("<%=userIndexFrom360%>");
-	    }else{
-	    	$(".demo").show();
 	    }
 	    setUserDetails(troubleTicketPlid);
 	});
@@ -884,8 +881,8 @@
 					<input name="<portlet:namespace/>assignedAffiliateName"  readonly type="text" class="" value="<%=assignedAffiliateName%>">
 					<button id="affiliate-assign-search" type="button" <%=getDisabled("affiliates")%> 
                			onClick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=selectAffiliateURL%>','800','800','affiliatePopup');" 
-               			class="demo btn btn-outline-primary input-search-icon mt-4 mr-4">
-							<i class="fa-solid fa-magnifying-glass demo pt-1 pr-3"></i>
+               			class="btn btn-outline-primary input-search-icon mt-4 mr-4">
+							<i class="fa-solid fa-magnifying-glass pt-1 pr-3"></i>
 					</button>
 						
 					<input type="hidden" name="<portlet:namespace/>assignedAffiliateIndex" value="<%=ticketObj.getAssignedAffiliateIndex()%>">
