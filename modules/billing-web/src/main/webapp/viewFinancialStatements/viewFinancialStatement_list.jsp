@@ -1,7 +1,11 @@
 <%@ include file="../init.jsp" %>
 <%@page import="com.alepo.se.crm.subscriber.model.FinancialTransactions" %>
 
-
+<%
+	Map<String, String> constantsMap = ConfUtil.getInstance().getKeyValues("[Constants]", "rbs.conf");
+	String currencySymbol = constantsMap.get("CurrencySymbol");
+	String currencyPattern = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat");
+%>
 <alepo-datatable:datatable tableIdentifier="oTableFinancialTransactions"	
 	datatableColumns="
 		table.financialtransactions.reference,
@@ -11,8 +15,8 @@
 		table.financialtransactions.REMARK,
 		table.financialtransactions.TransType,
 		table.financialtransactions.userIndex,
-		[cf]table.financialtransactions.Total,
-		[cf]table.financialtransactions.Balance"
+		table.financialtransactions.Total,
+		table.financialtransactions.Balance"
 	searchColumns="
 		table.users.userId,
 	    table.financialtransactions.TransType,
@@ -40,7 +44,13 @@
      		return "Credit";
      	}
     </fnrender>
-
+    
+    <fnrender columnIndex="7">
+    	return '<%=currencySymbol%>' +' '+ currencyFormater(row["Total"], '<%=currencyPattern%>');
+	</fnrender>
+	<fnrender columnIndex="8">
+    	return '<%=currencySymbol%>' +' '+ currencyFormater(row["Balance"], '<%=currencyPattern%>');
+	</fnrender>
 </alepo-datatable:datatable>
 
 <script>
