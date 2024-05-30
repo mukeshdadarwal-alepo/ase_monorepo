@@ -20,7 +20,13 @@
 	
 	var tinymceid = 'contents';
 	jQuery(document).ready(function() {		
-
+		$('#eventtype').on('change', function() {
+		    if ($(this).val() === '1') {
+		      $('#fromText').addClass('email');
+		    } else {
+		      $('#fromText').removeClass('email');
+		    }
+		  });
 		if($("#eventtype option:selected").attr("htmlEnable")==1){	        
 			mode = "exact";
 
