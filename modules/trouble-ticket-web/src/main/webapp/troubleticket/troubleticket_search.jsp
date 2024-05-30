@@ -5,6 +5,8 @@
 	Map<String, String> severityMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTSeverity");
 	Map<String, String> statusMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTStatus");
 	Map<String, String> ticketTypeMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin","TTType");
+	
+	boolean fromUser360 = ParamUtil.getBoolean(request, "isFromCust360");
 %>
 
 <script type="text/javascript">
@@ -25,6 +27,15 @@ function showMoreSearchOptions(obj) {
     } else {
         content.style.display = "none";
     }
+}
+
+function overrideReset(datatableName, formId){
+	resetForm(formId);
+	<%if(fromUser360){%>
+		$("[name='table.RAISEDFOR']").val("<%=request.getParameter("userId")%>");
+		$("[name='table.CUSTOMERS.USERID']").val("<%=request.getParameter("userId")%>"); 
+	<%}%>
+	call_ajax_search(datatableName);
 }
 </script>
 
@@ -248,17 +259,17 @@ function showMoreSearchOptions(obj) {
                      <div class="col-md-4">
                         <label><liferay-ui:message key="TROUBLETICKETS_hierarchyType" /></label>
                         <br>
-                        <select class="search form-control" name="table.TROUBLETICKETS.hierarchyType" searchcondition="hierarchyType">
-                           <option value="">All</option>
-                           <option value="0">Individual Tickets</option>
-                           <option value="1">Master Tickets</option>
-                           <option value="2">Child Tickets</option>
-                        </select>
+                           <select class="search form-control" name="table.TROUBLETICKETS.hierarchyType" searchcondition="hierarchyType">
+                              <option value="">All</option>
+                              <option value="0">Individual Tickets</option>
+                              <option value="1">Master Tickets</option>
+                              <option value="2">Child Tickets</option>
+                           </select>
                      </div>
                   </div>
                   <div class="alepo-card-footer px-3 pt-3 d-flex flex-row-reverse row border-top pt-2">
                      <input id="search-button" class="search-button btn btn-primary" type="submit" value="Search" onclick="oTroubleTicket.draw(true);return false;"> 
-                     <input class="reset-button btn btn-outline-secondary" type="button" value="Reset" onclick="doReset(oTroubleTicket,&quot;oTroubleTicket-search&quot;);">
+                     <input class="reset-button btn btn-outline-secondary" type="button" value="Reset" onclick="overrideReset(oTroubleTicket,'oTroubleTicket-search');">
                   </div>
                </div>
             </form>
