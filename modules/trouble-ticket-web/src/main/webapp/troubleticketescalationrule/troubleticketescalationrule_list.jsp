@@ -44,7 +44,7 @@ linkColumnIndex="2">
 	}
 </fnrender>
 <fnrender columnIndex="6">
-	return row['assignedTo@ASSIGNED_TO']=="Affiliate"?'NA':row['screenName'];
+	return row['assignedTo']=="Affiliate"?'NA':row['screenName'];
 </fnrender>
 <fnrender columnIndex="8">
 	if(row['active'] == '1') 
@@ -67,11 +67,11 @@ linkColumnIndex="2">
 	}
 	else 
 	{
-		return row['assignedTo@ASSIGNED_TO']=="Affiliate"?'NA':"";
+		return row['assignedTo']=="Affiliate"?'NA':"";
 	}
 </fnrender>
 <fnrender columnIndex="4">
-		return row['assignedTo@ASSIGNED_TO']=="1"?"Affiliate":"Department";
+		return row['assignedTo']=="1"?"Affiliate":"Department";
 </fnrender>
 <searchColumnValues columnName="table.escalationRule.categoryIndex">
      	<%=SearchCriteriasHelper.getCriteriaByList(ttCategoryList, "ttCategoryIndex", "ttCategoryName") %>
