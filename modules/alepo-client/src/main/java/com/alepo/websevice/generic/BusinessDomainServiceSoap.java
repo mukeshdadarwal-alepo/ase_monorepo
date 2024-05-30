@@ -1,11 +1,17 @@
-/**
- * BusinessDomainServiceSoap.java
- *
- * This file was auto-generated from WSDL by the Apache Axis 1.4 Apr 22, 2006 (06:55:48
- * PDT) WSDL2Java emitter.
- */
 package com.alepo.websevice.generic;
 
+/**
+ * The BusinessDomainServiceSoap interface defines the remote service methods that clients
+ * can invoke via RMI (Remote Method Invocation) to perform business operations within a
+ * specific domain.
+ *
+ * This interface specifies the contract for services related to a business domain,
+ * allowing different clients to interact with the application's core functionalities
+ * remotely. Implementing classes are expected to provide concrete behavior for these
+ * service methods.
+ *
+ * @AIGeneratedComment.
+ */
 public interface BusinessDomainServiceSoap extends java.rmi.Remote
 {
 

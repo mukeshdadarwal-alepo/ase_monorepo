@@ -1,18 +1,50 @@
-/**
- * Portlet_ase_BusinessDomainServiceSoapBindingStub.java
- *
- * This file was auto-generated from WSDL by the Apache Axis 1.4 Apr 22, 2006 (06:55:48
- * PDT) WSDL2Java emitter.
- */
 package com.alepo.websevice.generic;
 
+/**
+ * The Portlet_ase_BusinessDomainServiceSoapBindingStub class is a client-side
+ * representation of a SOAP stub for the ASE Business Domain Service.
+ *
+ * This class extends the functionality of the Apache Axis client stub to provide business
+ * domain services within a portlet environment. It manages the serialization and
+ * deserialization of requests and responses and handles the communication with the web
+ * service endpoint.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class Portlet_ase_BusinessDomainServiceSoapBindingStub extends org.apache.axis.client.Stub
         implements
             com.alepo.websevice.generic.BusinessDomainServiceSoap
 {
 
+    /**
+     * A cache for class objects used in serialization. This vector stores Class objects
+     * that are used to serialize data types in web service requests.
+     * 
+     * @AIGeneratedComment.
+     */
+    /**
+     * A cache for QName objects used in serialization. This vector holds QName instances
+     * that are associated with the data types used in the service's request serialization
+     * process.
+     * 
+     * @AIGeneratedComment.
+     */
     private java.util.Vector cachedSerClasses = new java.util.Vector();
+    /**
+     * A cache for serialization factories. This vector stores factories that are used
+     * during the serialization process of web service requests.
+     * 
+     * @AIGeneratedComment.
+     */
     private java.util.Vector cachedSerQNames = new java.util.Vector();
+    /**
+     * A cache for deserialization factories. This vector stores factories that are used
+     * during the deserialization process of web service responses.
+     * 
+     * @AIGeneratedComment.
+     */
     private java.util.Vector cachedSerFactories = new java.util.Vector();
     private java.util.Vector cachedDeserFactories = new java.util.Vector();
     static org.apache.axis.description.OperationDesc[] operations;
@@ -23,6 +55,14 @@ public class Portlet_ase_BusinessDomainServiceSoapBindingStub extends org.apache
     }
 
 
+    /**
+     * Initializes the operation descriptors for the first operation. This method is part
+     * of the service's internal setup and is typically called during service
+     * initialization. It populates the service's internal structures with metadata about
+     * the operation.
+     * 
+     * @AIGeneratedComment.
+     */
     private static void _initOperationDesc1()
     {
         org.apache.axis.description.OperationDesc oper;
@@ -203,6 +243,16 @@ public class Portlet_ase_BusinessDomainServiceSoapBindingStub extends org.apache
     }
 
 
+    /**
+     * The method ASE_BusinessService processes a generic web service request and performs
+     * the specified operation. It serves as an entry point for the business domain
+     * service, handling the request based on the operation parameter.
+     * 
+     * @param request The generic request object containing necessary data for processing.
+     * @param operation The operation to be performed on the request.
+     * @return The response object encapsulating the result of the business
+     *         operation. @AIGeneratedComment.
+     */
     public com.alepo.websevice.generic.Response ASE_BusinessService(com.alepo.websevice.generic.Request request, java.lang.String operation)
             throws java.rmi.RemoteException
     {

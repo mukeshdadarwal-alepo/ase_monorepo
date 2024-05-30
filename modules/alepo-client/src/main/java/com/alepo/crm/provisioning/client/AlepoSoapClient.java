@@ -17,6 +17,18 @@ import java.util.stream.Collectors;
 import org.apache.axis.AxisFault;
 
 
+/**
+ * The AlepoSoapClient class, provides functionality to create and send SOAP requests to
+ * an Alepo service.
+ *
+ * This class encapsulates the details of constructing SOAP requests, setting parameters,
+ * handling authentication, and parsing the SOAP responses. It is designed to simplify the
+ * interaction with Alepo's SOAP-based web services.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class AlepoSoapClient
 {
 
@@ -26,6 +38,15 @@ public class AlepoSoapClient
     private Log logger = LogFactoryUtil.getLog(AlepoSoapClient.class);
 
 
+    /**
+     * The constructor for AlepoSoapClient, initializes a new instance with the provided
+     * user credentials. These credentials are used for authenticating SOAP requests made
+     * by this client.
+     * 
+     * @param userId The user identifier to be used for authentication.
+     * @param password The password associated with the userId for
+     *            authentication. @AIGeneratedComment.
+     */
     public AlepoSoapClient(String userId, String password)
     {
         keyparams_ = new ArrayList<KeyParam>();
@@ -34,6 +55,17 @@ public class AlepoSoapClient
     }
 
 
+    /**
+     * The method commit, sends a SOAP request to the specified URL with the given command
+     * and returns the SOAP response. It constructs the request using the parameters
+     * previously set by addParameter or addAllParameter methods. This method is typically
+     * called after all necessary parameters have been added to the client.
+     * 
+     * @param url The endpoint URL to which the SOAP request is to be sent.
+     * @param command The SOAP command to be executed on the remote service.
+     * @return The SoapResponse object containing the response from the
+     *         server. @AIGeneratedComment.
+     */
     public SoapResponse commit(String url, String command)
     {
         try
@@ -66,6 +98,14 @@ public class AlepoSoapClient
     }
 
 
+    /**
+     * The method log, provides a centralized logging mechanism for the AlepoSoapClient
+     * class. It is used internally to log information, warnings, and errors during the
+     * SOAP request handling process.
+     * 
+     * @param obj The object containing the information to be logged. This could be a
+     *            message, exception, or any other relevant data. @AIGeneratedComment.
+     */
     private void log(Object obj)
     {
         StringBuffer buff = new StringBuffer(
@@ -102,6 +142,15 @@ public class AlepoSoapClient
     }
 
 
+    /**
+     * The method addParameter, stores a single key-value pair to be used as a parameter
+     * in the SOAP request. If the key already exists, the value is updated with the new
+     * value provided.
+     * 
+     * @param key The parameter key to add to the SOAP request.
+     * @param value The value associated with the key to add to the SOAP
+     *            request. @AIGeneratedComment.
+     */
     public void addParameter(String key, String value)
     {
         KeyParam keyParam = new KeyParam(key, value);
@@ -109,6 +158,15 @@ public class AlepoSoapClient
     }
 
 
+    /**
+     * The method addAllParameter, adds all the key-value pairs from the provided map to
+     * the internal parameter storage used for the SOAP request. This is useful when
+     * multiple parameters need to be set at once. Existing parameters with the same keys
+     * will be overwritten.
+     * 
+     * @param map The map containing key-value pairs to add to the SOAP request
+     *            parameters. @AIGeneratedComment.
+     */
     public void addAllParameter(Map<String, String> map)
     {
         List<KeyParam> list = map.entrySet().stream().map(mapper -> {
