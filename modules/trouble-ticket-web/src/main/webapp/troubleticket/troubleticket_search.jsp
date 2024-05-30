@@ -259,12 +259,12 @@ function overrideReset(datatableName, formId){
                      <div class="col-md-4">
                         <label><liferay-ui:message key="TROUBLETICKETS_hierarchyType" /></label>
                         <br>
-                           <select class="search form-control" name="table.TROUBLETICKETS.hierarchyType" searchcondition="hierarchyType">
-                              <option value="">All</option>
-                              <option value="0">Individual Tickets</option>
-                              <option value="1">Master Tickets</option>
-                              <option value="2">Child Tickets</option>
-                           </select>
+                        <select class="search form-control" name="table.TROUBLETICKETS.hierarchyType" searchcondition="hierarchyType">
+                           <option value="">All</option>
+                           <option value="0">Individual Tickets</option>
+                           <option value="1">Master Tickets</option>
+                           <option value="2">Child Tickets</option>
+                        </select>
                      </div>
                   </div>
                   <div class="alepo-card-footer px-3 pt-3 d-flex flex-row-reverse row border-top pt-2">
