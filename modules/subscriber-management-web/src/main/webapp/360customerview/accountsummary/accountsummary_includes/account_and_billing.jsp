@@ -240,21 +240,25 @@
 		{
 			$("#paymentType").val(0);
 			$("#paymentType").removeAttr('checked');
+			$("#EnableDirectDebit").hide();
 		}
 		else
 		{
 			$("#paymentType").val(1);
 			$("#paymentType").attr('checked', 'checked');
+			$("#EnableDirectDebit").show();
 		}
 		
 		$('#paymentType').change(function(){
 			if ($('#paymentType').is(':checked'))
 			{
 				$("#paymentType").val(1);
+				$("#EnableDirectDebit").show();
 			}
 			else
 			{
 				$("#paymentType").val(0);
+				$("#EnableDirectDebit").hide();
 			}
 		});
 		
@@ -290,10 +294,12 @@
 		if ($('#paymentType').is(':checked'))
 		{
 			$("#paymentType").val(1);
+			$("#EnableDirectDebit").show();
 		}
 		else
 		{
 			$("#paymentType").val(0);
+			$("#EnableDirectDebit").hide();
 		}
 
 		var paymentType = $("input[name='paymentType']").val();
@@ -316,7 +322,6 @@
 				else
 				{			
 				}
-				onSuccessReloadFunction(data);
 			},
 			error: function(data)
 			{				
@@ -356,7 +361,6 @@
 				else
 				{					
 				}
-				onSuccessReloadFunction(data);
 			},
 			error: function(data)
 			{				
@@ -1260,14 +1264,12 @@
 									<div class="slider round"></div>
 								</label>
     						</div>
-    						<div class="col">
-     						 	<c:if test="${cusPojo.subscriber.paymentType eq 1}">
+    						<div class="col" id="EnableDirectDebit">
 									<div class="col-lg-9 col-md-9 col-xs-9">
 									<a href="javascript: void(0);" class="accountInformationChange" onclick="modalPopup('<liferay-ui:message key="BANK_ACCOUNT_DETAILS"/>', '${openPageUrl}&CMD=bankAccountDetails&mvcPath=/360customerview/accountsummary/accountsummary_includes/bankAccountDetails.jsp', 700, 450);">
 										<i id="block2_accountInformationChange" class="fa-solid fa-pen-to-square float-right mr-2 mt-2"></i>
 									</a>		
 									</div>
-								</c:if>
    						 	</div>
   						</div>
 					</div>
