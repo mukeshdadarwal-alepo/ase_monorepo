@@ -277,7 +277,6 @@ session.setAttribute("compulsoryServiceOptionmap", compulsoryServiceOptionmap);
 	}
 	#ServiceViewer table tr.header{
 		font-weight:bold;
-		background:#eee;
 		border:#999 1px solid; 
 	}
 	#ServiceViewer table tr.header td,#ServiceViewer table tr.header th{
