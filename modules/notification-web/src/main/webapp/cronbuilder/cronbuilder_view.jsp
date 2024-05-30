@@ -13,7 +13,6 @@
 
 
 <div style="min-width:700px;background:#FFF">
-<fieldset>	
 		<div id="messageBox"></div>
 		<div id="alepo-tabs">
 		  <ul>
@@ -431,15 +430,13 @@
 				</form>
 			</div>	
 		</div>
-		<br />
 		<form id="cron-fm" onsuccess="onSuccessExecuteCron" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
 		<input type="hidden" name="<portlet:namespace/>cronExpression" value="" />
-		<div class="actions">
+		<div class="actions px-3">
 			<input type="submit" class="save-button" value="Generate Cron Expression" onclick="return triggerGenerateExpression();" />
 		</div>
 		</form>
-</fieldset>
-<div class="resultDiv" style="display:none">
+<div class="resultDiv px-3" style="display:none">
     <fieldset>
         <legend>Result</legend>
         <div class="row">
@@ -480,7 +477,6 @@
 </div>
 
 <% 	if(popupMode) { %>
-	<hr>
 	<% 	if(!StringUtils.isEmpty(assignField)){ %>
 			<input type="button" value="Select and Close" class="add-button float-right" id="select_and_savebut" style="display:none;" onClick="assingValueToParentField();closePopup('cronDialog');">
 	<% 	} %>
