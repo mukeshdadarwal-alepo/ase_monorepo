@@ -387,7 +387,7 @@
 <div id="service-renderer" class="portal-add-content alpservicetablewrapper">
 <liferay-ui:panel-container id="panel-manage-container">
 <% 	if (delegateResponse.getStatusCode() == 0) { %>
-	<table width='100%' class='taglib-search-iterator table-bordered'>
+	<table width='100%' class='taglib-search-iterator'>
 		<tr class='header'>
 			<th width="5%"></th>
 			<th width="50%"><liferay-ui:message key="SERVICES"/></th>
