@@ -8,7 +8,8 @@
 	actionURL.setParameter("mvcPath", "/events/event_view.jsp");
 	//actionURL.setParameter("CMD", "process");	
 	
-	 String[] eventTypesSupported = GetterUtil.getString(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported"), "") .split(",");
+	String[] eventTypesSupported = GetterUtil.getString(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","eventTypesSupported"), "") .split(",");
+	String enableNotificationPreferences=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences");
 %>
 <script type="text/javascript">
 	// Ajax function for duplicacy check
@@ -193,9 +194,10 @@
 			$('#'+tinymceid).val(tinyMCE.get(tinymceid).getContent());
 		}
 		
-		if ($("input[name=<portlet:namespace/>displayName]").val() === '') {
+		<%if(!(enableNotificationPreferences.equals("1"))){%>
 			$("input[name=<portlet:namespace/>displayName]").val($("input[name=<portlet:namespace/>eventname]").val());
-	      }
+		<%}%>
+		
 	}
 	
 	function setDisplayForNotPreferences(displayProp)
@@ -237,7 +239,7 @@
 				</div>
 			</div>
 			<%
-		if("1".equals(SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin","NotificationPreferences","EnableNotificationPreferences")))
+		if(enableNotificationPreferences.equals("1"))
 		{
 		%>
 			<div class="col-md-6 pb-2" id="isUpdatableByCustomer" style="display:none;" >
