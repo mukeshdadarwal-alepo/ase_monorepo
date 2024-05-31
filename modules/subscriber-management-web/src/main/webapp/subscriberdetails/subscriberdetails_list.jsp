@@ -441,7 +441,7 @@ $(document).ready(function() {
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= smsUrl %>' + '&' + '<%=plns%>' + 'userIndex=' + userIndex + '&' + 'isFromCustomerList=true'+ '&' + 'isMultipleSelected='+ isMultipleSelected;
 		    //var w = window.open(url, '','height=250,width=300,toolbar=0,resizable=0,scrollbars=1'); 
-		    modalPopup('Send SMS', url, 400, 465);
+		    modalPopup('Send SMS', url, 450, 500);
 		    //w.focus();
 		}		
 	}
