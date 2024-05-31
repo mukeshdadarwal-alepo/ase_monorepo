@@ -4,37 +4,25 @@
 <%
 	Map<String, String> subscriptionTypes = ConfUtil.getInstance().getConfiguration("admin","", "SubscriptionTypes");
     Map<String, String> eventTypes = ConfUtil.getInstance().getConfiguration("admin","", "EventTypes");
-	boolean isFromCust360 = GetterUtil.getBoolean(GetterUtil.getString(request.getParameter("isFromCust360")),false);
-	String userId="",searchColumns="";
-	if( request.getParameter("userId")!=null &&  !request.getParameter("userId").equals("")){
-		userId = request.getParameter("userId");		
-	}
-    
+	boolean isFromCust360 = ParamUtil.getBoolean(request, "isFromCust360");
+	String userId = ParamUtil.getString(request, "userId");
+	
     String sessionListDays="10";
     if(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "")!=null && !StringUtils.isEmpty(ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", ""))){
         sessionListDays=ConfUtil.getInstance().getKeyValue("SECONDARY_DATA_SOURCE", "sessionListDays", "");
     }
 	String dateRestrictionString = "table.a.StartTime:"+sessionListDays;
+	
+	String searchColumns = "table.a.subscriberId,table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime";
+	if(isFromCust360)
+	{
+	    searchColumns = "table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime";
+	}
 %>
+
 <script type="text/javascript">
 
 $(document).ready(function() {
-	if(document.getElementsByName("table.a.subscriberId")[0] !== undefined){
-		if(<%=isFromCust360%>)
-		{
-			document.getElementsByName("table.a.subscriberId")[0].setAttribute('value', '<%=userId%>');
-		}
-	}
-	if(document.getElementsByName("table.users.userId")[0] !== undefined){
-		if(<%=isFromCust360%>)
-		{
-			document.getElementsByName("table.users.userId")[0].setAttribute('readonly', true);
-		}
-		else
-		{
-			document.getElementsByName("table.users.userId")[0].setAttribute('readonly', false);
-		}
-	}
 	// Add event listener for opening and closing details
 	$('#oTableAccountingSummaryLog-table tbody').on('click', 'td.dt-control', function() {
 		var tr = $(this).closest('tr');
@@ -194,7 +182,7 @@ $(document).ready(function() {
 		table.a.ALEPOEDRID,
 		table.a.PARENTSESSIONID,
 		null"
-	searchColumns="table.users.userId,table.a.SubscriptionIdentifier,table.a.SubscriptionType,table.a.EventType,[d]table.a.StartTime"
+	searchColumns="<%=searchColumns %>"
 	sAjaxSource="<%=cleanResourceURL.toString() %>"
 	queryId="EDR.DETAILSLIST"
 	usePostMethod="true"	
