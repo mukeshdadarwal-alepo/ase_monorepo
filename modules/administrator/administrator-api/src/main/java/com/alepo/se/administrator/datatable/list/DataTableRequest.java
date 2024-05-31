@@ -5,13 +5,15 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 import java.util.ArrayList;
 import java.util.Enumeration;
-import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import javax.servlet.http.HttpServletRequest;
+
+import org.apache.commons.lang.StringUtils;
 
 
 public class DataTableRequest
@@ -140,6 +142,18 @@ public class DataTableRequest
         this.maxParamsToCheck = maxParamsToCheck;
     }
 
+
+    public void setColumnOrdering(Map<String, String> columnOrdering)
+    {
+        this.columnOrdering = columnOrdering;
+    }
+
+
+    public Map<String, String> getColumnOrdering()
+    {
+        return columnOrdering;
+    }
+
     /** The unique id. */
     private String uniqueId;
     /** The draw. */
@@ -160,6 +174,8 @@ public class DataTableRequest
     private boolean isGlobalSearch;
     /** The max params to check. */
     private int maxParamsToCheck = 0;
+    /** The linkedHashMap for ordering. */
+    private Map<String, String> columnOrdering;
 
 
     /**
@@ -196,6 +212,7 @@ public class DataTableRequest
             }
             maxParamsToCheck = getNumberOfColumns(request);
             Map<Integer, String> mapOfSortOrder = getSortableColumnsIndex(request, maxParamsToCheck);
+            Map<String, String> mapOfColumnOrdering = createColumnOrdering(request, mapOfSortOrder);
             for (int i = 0; i < maxParamsToCheck; i++)
             {
                 if (null != request.getParameter("columns[" + i + "][data]")
@@ -213,6 +230,10 @@ public class DataTableRequest
             if (!DatatableUtil.isObjectEmpty(columns))
             {
                 this.setColumns(columns);
+            }
+            if (!DatatableUtil.isObjectEmpty(mapOfColumnOrdering))
+            {
+                this.setColumnOrdering(mapOfColumnOrdering);
             }
         }
     }
@@ -239,7 +260,7 @@ public class DataTableRequest
 
     private Map<Integer, String> getSortableColumnsIndex(HttpServletRequest request, int maxParamsToCheck)
     {
-        Map<Integer, String> mapOfSorts = new HashMap<>();
+        Map<Integer, String> mapOfSorts = new LinkedHashMap<>();
         for (int i = 0; i < maxParamsToCheck; i++)
         {
             if (null != request.getParameter("order[" + i + "][column]") && !"null".equalsIgnoreCase(request.getParameter("order[" + i + "][column]"))
@@ -253,6 +274,21 @@ public class DataTableRequest
         }
         return mapOfSorts;
     }
+    
+    private Map<String, String> createColumnOrdering(HttpServletRequest request, Map<Integer, String> mapOfSortOrder)
+    {
+        String columnName = StringUtils.EMPTY;
+        Map<String, String> mapOfColumnOrdering = new LinkedHashMap<>();
+        for (Map.Entry<Integer, String> entry : mapOfSortOrder.entrySet()) {
+            Integer key = entry.getKey();
+            String value = entry.getValue();
+            columnName = request.getParameter("columns[" + key + "][name]");
+            mapOfColumnOrdering.put(columnName, value);
+        }
+        return mapOfColumnOrdering;
+    }
+    
+    
 
 
     /**
