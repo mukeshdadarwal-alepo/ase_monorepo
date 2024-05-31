@@ -820,9 +820,10 @@ JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"
 [addCurrencyExchangeRates][This operation is used to update CUG]
 JavaProcessor@|@com.alepo.se.workflow.processor.base.GenericEntityProcessor@|@{"entityClass":"com.alepo.se.crm.billing.model.CurrencyExchangeRates","command":"ADD"}
 
-[setForfinalizeSubscriberEOP][This operation call set subscriber to finalized at end of period.]
+[setForfinalizeSubscriberEOP][This operation is called to set subscriber to finalized state at the end of period.]
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FetchSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.ValidateSubscriberStateProcessor@|@EXPIRED,BLOCKED,UNAPPROVED
+JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.FinalizeSubscriberProcessor@|@
 JavaProcessor@|@com.alepo.se.workflow.processor.base.DefaultValueProcessor@|@{"onExpireaction":"2"}
 JavaProcessor@|@com.alepo.se.crm.subscriber.activity.processor.UpdateSubscriberProcessor@|@
 
