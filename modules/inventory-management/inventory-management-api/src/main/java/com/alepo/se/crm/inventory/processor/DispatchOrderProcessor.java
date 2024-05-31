@@ -330,13 +330,10 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
             dispatchOrderDetail.setItemTotal(itemTotal);
             dispatchOrderDetail.setQuantity(salesOrderDetail.getQuantity());
             dispatchOrderDetail.setTaxTypeIndex(salesOrderDetail.getTaxTypeIndex());
-            InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(salesOrderDetail.getInventoryTypeIndex());
-            if (inventoryType.getSubcategory() == 5)
-            {
-                dispatchOrderDetail.setIsReturned(true);
-            }
+            dispatchOrderDetail.setIsReturned(false);
             dispatchOrderDetail.setSerialNumber(inventoryRepository.getSerialNumber());
             DispatchOrderDetail detail = DispatchOrderDetailLocalServiceUtil.addDispatchOrderDetail(dispatchOrderDetail);
+            InventoryType inventoryType = InventoryTypeLocalServiceUtil.getInventoryType(salesOrderDetail.getInventoryTypeIndex());
             if (inventoryType.getSubcategory() == 5)
             {
                 ctx.setValue("dispatchOrderDetailIndex", String.valueOf(detail.getDispatchOrderDetailIndex()));
