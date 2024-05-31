@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.administrator.service.impl;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -26,36 +15,44 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The implementation of the operations event local service.
+ * The OperationsEventLocalServiceImpl class provides a concrete implementation of the
+ * OperationsEventLocalService interface. This class is responsible for managing
+ * operations events within the system, including CRUD operations and any business logic
+ * associated with these events. It acts as a service layer between the application and
+ * the data access layer, ensuring that business rules are enforced and data integrity is
+ * maintained.
  *
- * <p>
- * All custom service methods should be put in this class. Whenever methods are added,
- * rerun ServiceBuilder to copy their definitions into the
- * <code>com.alepo.product.ase.service.OperationsEventLocalService</code> interface.
- *
- * <p>
- * This is a local service. Methods of this service will not have security checks based on
- * the propagated JAAS credentials because this service can only be accessed from within
- * the same VM.
- * </p>
- *
- * @author Brian Wing Shun Chan
- * @see OperationsEventLocalServiceBaseImpl
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(property = "model.class.name=com.alepo.se.administrator.model.OperationsEvent", service = AopService.class)
 public class OperationsEventLocalServiceImpl extends OperationsEventLocalServiceBaseImpl
 {
+    /*
+     * NOTE FOR DEVELOPERS:
+     *
+     * Never reference this class directly. Use
+     * <code>com.alepo.se.administrator.service.OperationsEventLocalService</code> via
+     * injection or a <code>org.osgi.util.tracker.ServiceTracker</code> or use
+     * <code>com.alepo.se.administrator.service.OperationsEventLocalServiceUtil</code>.
+     */
 
     private static final Log logger = LogFactoryUtil.getLog(OperationsEventLocalServiceImpl.class);
 
 
     /**
-     * Returns the operation event object based on the command name (operation name).
+     * Retrieves an OperationsEvent object based on a given command name. This method is
+     * used to fetch the details of an operations event, such as the event's operation
+     * code, associated entity classes, and fields to update, based on the command name.
      *
-     * @param commandName the command name
-     * @return the operations event
-     * @throws NoSuchOperationsEventException the no such operations event exception
-     * @throws SystemException the system exception
+     * @param commandName The name of the command for which to retrieve the
+     *            OperationsEvent.
+     * @return The OperationsEvent object corresponding to the given command name.
+     * @throws NoSuchOperationsEventException If no OperationsEvent is found for the given
+     *             command name.
+     * @throws SystemException If there is a system-level error accessing the
+     *             data. @AIGeneratedComment.
      */
     public OperationsEvent getOperationsEvent(String commandName) throws NoSuchOperationsEventException, SystemException
     {
@@ -64,12 +61,18 @@ public class OperationsEventLocalServiceImpl extends OperationsEventLocalService
 
 
     /**
-     * Fetches the fields to update according to the operation name.
+     * Retrieves a string representing the fields that need to be updated for a given
+     * operation code. This method is typically used to determine which fields of an
+     * entity need to be changed as part of an operation.
      *
-     * @param operationCode the operation code
-     * @return String
-     * @throws NoSuchOperationsEventException the no such operations event exception
-     * @throws SystemException the system exception
+     * @param operationCode The code representing the operation for which to fetch the
+     *            fields to update.
+     * @return A string representing the fields to be updated, or an empty string if no
+     *         updates are necessary.
+     * @throws NoSuchOperationsEventException If the operation code provided does not
+     *             correspond to any known operation.
+     * @throws SystemException If there is a system-level error retrieving the
+     *             information. @AIGeneratedComment.
      */
     public String getFieldsToUpdate(String operationCode) throws NoSuchOperationsEventException, SystemException
     {
@@ -79,13 +82,18 @@ public class OperationsEventLocalServiceImpl extends OperationsEventLocalService
 
 
     /**
-     * Returns the entity classes.
+     * Retrieves a comma-separated string of entity classes associated with a given
+     * operation code. This method is used to understand which entities are impacted by a
+     * particular operation.
      *
-     * @param operationCode the operation code
-     * @return the entity classes
-     * @throws NoSuchOperationsEventException the no such operations event exception
-     * @throws SystemException the system exception
-     * @throws AlepoRollBackException the alepo roll back exception
+     * @param operationCode The code representing the operation for which to fetch
+     *            associated entity classes.
+     * @return A string containing a comma-separated list of entity class names.
+     * @throws NoSuchOperationsEventException If the operation code provided does not
+     *             correspond to any known operation.
+     * @throws SystemException If there is a system-level error accessing the data.
+     * @throws AlepoRollBackException If a rollback occurs due to a transaction
+     *             failure. @AIGeneratedComment.
      */
     public String getEntityClasses(String operationCode) throws NoSuchOperationsEventException, SystemException, AlepoRollBackException
     {
@@ -99,6 +107,17 @@ public class OperationsEventLocalServiceImpl extends OperationsEventLocalService
     }
 
 
+    /**
+     * Updates an existing OperationsEvent record in the system. This method takes an
+     * OperationsEvent object as a parameter and attempts to update the corresponding
+     * record in the data store. If the update is successful, the updated OperationsEvent
+     * object is returned.
+     *
+     * @param operationsEvent The OperationsEvent object containing the updated fields.
+     * @return The updated OperationsEvent object reflecting the changes made.
+     * @throws SystemException If there is a system-level error preventing the update
+     *             operation. @AIGeneratedComment.
+     */
     @Override
     public OperationsEvent updateOperationsEvent(OperationsEvent operationsEvent) throws SystemException
     {
