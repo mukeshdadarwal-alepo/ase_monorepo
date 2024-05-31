@@ -24,8 +24,10 @@
 		$('#eventtype').on('change', function() {
 		    if ($(this).val() === '1') {
 		      $('#fromText').addClass('email');
+		      $('#custom1').addClass('email');
 		    } else {
 		      $('#fromText').removeClass('email');
+		      $('#custom1').removeClass('email');
 		    }
 		  });
 		if($("#eventtype option:selected").attr("htmlEnable")==1){	        
