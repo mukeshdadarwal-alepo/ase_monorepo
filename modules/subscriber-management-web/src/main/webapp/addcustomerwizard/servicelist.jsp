@@ -384,7 +384,8 @@
 		}
 		
 	</script>
-<div id="service-renderer">
+<div id="service-renderer" class="portal-add-content alpservicetablewrapper">
+<liferay-ui:panel-container id="panel-manage-container">
 <% 	if (delegateResponse.getStatusCode() == 0) { %>
 	<table width='100%' class='taglib-search-iterator'>
 		<tr class='header'>
@@ -499,7 +500,7 @@
 									</td>	
 									<td width='15%'>
 									</td>
-									<td width='15%'
+									<td width='15%'>
 									</td>
 									<td width='15%'>
 									</td>
@@ -928,7 +929,6 @@
 													<% 	if(isShowable("SetupFeeWaiverAmount") && feeAmount > 0) { %>
 														
 														
-																<td></td>
 														<% 	if(isServicePurchased) {
 																if(StringUtils.isNotEmpty(alreadyPurchasedSetupWaiver) &&  alreadyPurchasedSetupWaiver!=null) {
 														%>
@@ -975,7 +975,6 @@
 													</tr>
 													<tr>
 														<% 	if(isShowable("DepositWaiverAmount") && feeAmount > 0) { %>
-															<td></td>
 														<% 	if(isServicePurchased) {
 																if(StringUtils.isNotEmpty(alreadyPurchasedDepositWaiver) && alreadyPurchasedDepositWaiver!=null) {
 														%>
@@ -1569,6 +1568,7 @@
 			</tr>
 		</table>
 <% 	} %>
+</liferay-ui:panel-container>
 </div>
 </html>
 <script type="text/javascript">
