@@ -72,7 +72,7 @@ public class RateReferenceTableSQLAjaxProcessor extends DataTableAjaxProcessor
         }
         criteria = advancedCriteria;
         criteria = getFilterCriteria(request, columns, criteria);
-        String orderBy = addColumnOrdering(request, columns, dataTableRequest);
+        String orderBy = addColumnOrdering(dataTableRequest);
         resultQuery = resultQuery.replaceAll("1[\\s]*=[\\s]*1", Matcher.quoteReplacement(criteria));
         if (!StringUtils.isEmpty(orderBy))
         {
