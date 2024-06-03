@@ -92,6 +92,7 @@
 	addMvcPath="/troubleticketcategory/troubleticketcategory_form.jsp"
 	hiddenColumnsIndex="1,3,4,6,8,9"
 	deleteKeyColumnIndex="1"
+	aaSorting="[[ 3, 'asc' ],[ 2, 'asc' ]]"
 	popupWidthHeight = "450,500">
 	<searchColumnCriterias columnName="table.B.TTType">
 	</searchColumnCriterias>
