@@ -83,7 +83,7 @@
                   <input id="cancel-button" type="button" class="cancel" onclick="redirectToDelSubcscriber()" value="<liferay-ui:message key="BACK" />" />
                 <%}%>
        		  	  <% if(batchImportStatusObj.getStatus() == 1){ %>
-       		  			 <span id="import_in_progress_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><span class="processing" style="display:inline;padding:0 200px 0 0">&nbsp;</span></span>
+       		  			 <span id="import_in_progress_<%=batchImportStatusObj.getBatchImportLogIndex() %>"><span class="processing" style="display:inline;padding:0 200px 0 0"><i class="fa fa-spinner fa-spin"></i></span></span>
        		  	 	 <% } %>  
       </div>
 </div>
