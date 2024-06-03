@@ -136,6 +136,6 @@
 		smsUrl.setWindowState(LiferayWindowState.POP_UP);
 		%>
 		var url = '<%=smsUrl %>' + '&_' + '<%=smsName%>' + '_userIndex=' + '<%=recId%>' + '&' + 'isFromCustomerList=true';
-		modalPopup('<liferay-ui:message key="SEND_SMS" />', url,'450','500');
+		modalPopup('<liferay-ui:message key="SEND_SMS" />', url,'450','490');
 	}
 </script>

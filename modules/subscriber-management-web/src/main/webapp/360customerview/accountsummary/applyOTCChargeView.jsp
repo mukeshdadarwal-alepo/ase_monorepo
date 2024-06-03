@@ -98,7 +98,7 @@
                         </alepo-core:span>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <alepo-core:select Onchange="CalculateCharge()" class="alepo-customtag-element required" name="ChargePolicyName" id="chargeType">
+                        <alepo-core:select Onchange="CalculateCharge()" class=" w-100 alepo-customtag-element required" name="ChargePolicyName" id="chargeType">
                             <option value="">--Select ChargeType--</option>
                             <c:forEach items="${ChargeListMap}" var="Charge">
                                 <option value="${Charge.key}">${Charge.key}</option>
@@ -117,7 +117,7 @@
                           <div class="input-group-prepend">
                             <span class="input-group-text input-group-left"><%=currencySymbol%></span>
                           </div>
-                          <input id="charge" Onchange="CalculateTax()" type="text" class="required mx-0 prepend-left" name="Charge">
+                          <input id="charge" Onchange="CalculateTax()" type="text" class="required mx-0 mr-2 prepend-left" name="Charge">
                     </div>
                 </alepo-core:div>
                 <span id="chargeRow"></span>
@@ -149,7 +149,7 @@
                         </alepo-core:span>
                     </alepo-core:div>
                     <alepo-core:div class="row">
-                        <textarea id="chargeRemark" name="Remarks" class="required mr-3" maxchars="750"></textarea>
+                        <textarea id="chargeRemark" name="Remarks" class="required mr-3 w-100" maxchars="750"></textarea>
                     </alepo-core:div>
                 </alepo-core:div>
             </div>

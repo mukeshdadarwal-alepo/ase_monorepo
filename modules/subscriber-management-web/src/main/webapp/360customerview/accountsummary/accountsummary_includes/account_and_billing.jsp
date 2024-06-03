@@ -187,21 +187,21 @@
 		    event.preventDefault();
 		    // Add your desired functionality here
 		    if($(this).parent().attr('class').indexOf('changePassword')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',510,520);
+		    	modalPopup('<liferay-ui:message key="CHANGE" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/changepassword.jsp',490,480);
 		    }else if($(this).parent().attr('class').indexOf('resetPassword')>-1){
-		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',400,230);
+		    	modalPopup('<liferay-ui:message key="RESET_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,225);
 		    }else if($(this).parent().attr('class').indexOf('sendSms')>-1){
-		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',400,230);
+		    	modalPopup('<liferay-ui:message key="SEND_SMS_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/accountsummary_includes/confirmsms.jsp',380,225);
 		    }else if($(this).parent().attr('class').indexOf('viewPassword')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',400,250);
+		    	modalPopup('<liferay-ui:message key="VIEW_PASSWORD" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/viewpassword.jsp',330,220);
 		    }else if($(this).parent().attr('class').indexOf('unBlock')>-1){
-		    	confirmUnBlockDialog("UnBlock",300,250);
+		    	confirmUnBlockDialog("UnBlock",300,200);
 		    }else if($(this).parent().attr('class').indexOf('block')>-1){
-		    	confirmBlockDialog("Block",300,250);
+		    	confirmBlockDialog("Block",300,200);
 		    }else if($(this).parent().attr('class').indexOf('unFreeze')>-1){
 		    	confirmUnFreezeDialog("Unfreeze",450,350);
 		    }else if($(this).parent().attr('class').indexOf('freeze')>-1){
-		    	confirmFreezeDialog("Freeze",450,480);
+		    	confirmFreezeDialog("Freeze",450,350);
 		    }else if($(this).parent().attr('class').indexOf('finalizeUserEop')>-1){
 		    	modalPopup('<liferay-ui:message key="FINALISEUSER_EOP" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/finalizeUser.jsp&endPeriod=true',550,230);
 		    }else if($(this).parent().attr('class').indexOf('finalize')>-1){
@@ -226,13 +226,13 @@
 		    }else if($(this).parent().attr('class').indexOf('viewPayment')>-1){
 		    	modalPopup('<liferay-ui:message key="VIEW_PAYMENTS" />','<%=viewPaymentURL%>',1100,800);
 		    }else if($(this).parent().attr('class').indexOf('viewTransactions')>-1){
-		    	modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />','<%=viewTransactionsURL%>',1100,800);
+		    	modalPopup('<liferay-ui:message key="VIEW_TRANSACTIONS" />','<%=viewTransactionsURL%>',1100,750);
 		    }else if($(this).parent().attr('class').indexOf('balanceAdjustment')>-1){
-		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','<%=balanceAdjustment%>',600,550);
+		    	modalPopup('<liferay-ui:message key="MANUAL_BILLING_INFORMATION" />','<%=balanceAdjustment%>',550,480);
 		    }else if($(this).parent().attr('class').indexOf('raiseOTCCharges')>-1){
-		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',550,500);
+		    	modalPopup('<liferay-ui:message key="raiseOTCCharges" />','<%=applyOTCChargeView%>',500,440);
 		    }else if($(this).parent().attr('class').indexOf('viewOTCCharges')>-1){
-		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','<%=listOTCCharges%>',1000,800);
+		    	modalPopup('<liferay-ui:message key="viewOTCCharges" />','<%=listOTCCharges%>',1000,670);
 		    }else if($(this).parent().attr('class').indexOf('generatePerformaInvoice')>-1){
 		    	modalPopup('<liferay-ui:message key="PROFORMA_INVOICE" />','<%=generateProformaInvoiceUrl%>',700,450);
 		    }   
@@ -692,7 +692,7 @@
 							${cusPojo.subscriber.expiryDateString}
 							<%--<%=subscriber.getExpiryDate() %>--%>
 						</alepo-core:td>
-						<a href="javascript: void(0);"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '<%=revokeFinalizeUrl%>&CMD=revokeFinalisation&endPeriod=true', 400, 300);">
+						<a href="javascript: void(0);"  id="finalizeUserEndOfPeriodURL" onClick="modalPopup('<liferay-ui:message key="REVOKE_FINAL" />', '<%=revokeFinalizeUrl%>&CMD=revokeFinalisation&endPeriod=true', 400, 260);">
 							Revoke
 						</a> 
 					</alepo-core:tr>
