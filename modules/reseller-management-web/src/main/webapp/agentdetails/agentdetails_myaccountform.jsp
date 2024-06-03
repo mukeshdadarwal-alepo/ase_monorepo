@@ -225,7 +225,7 @@
                         </label>
                      </alepo-core:div>
                      <alepo-core:div class="row">
-                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>', '<%=renderURL %>');return false;">
+                        <a href="#" style="font-weight:bold;" onclick="modalPopup('<liferay-ui:message key="SYSUSERCHANGEPASSWORD"/>', '<%=renderURL %>','450','300');return false;">
                           	<alepo-core:message key="SYSUSERCHANGEPASSWORD_LINK"/>
                         </a>
                      </alepo-core:div>
