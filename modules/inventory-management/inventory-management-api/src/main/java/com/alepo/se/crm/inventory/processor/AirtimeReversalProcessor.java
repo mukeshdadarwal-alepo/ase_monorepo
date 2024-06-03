@@ -96,8 +96,9 @@ public class AirtimeReversalProcessor extends RequestProcessor
             AirtimeReversals ar = AirtimeReversalsLocalServiceUtil.fetchBydispatchOrderDetailIndex(dispatchItemIndex);
             if (ar != null)
             {
-                logger.error("Airtime already reversed");
+                logger.debug("Airtime for the dispatch order detail index " + dispatchItemIndex + " is already reversed");
                 delegateResponse.setStatusKey(ctx.getOperationCode(), AdminErrorCodes.KEY_OBJECT_NOT_FOUND, "Selected airtime is already reversed");
+                return;
             }
             long dispatchOrderIndex = dipatchOrderDetails.getDispatchOrderIndex();
             DispatchOrder dispatchOrder = DispatchOrderLocalServiceUtil.getDispatchOrder(dispatchOrderIndex);
