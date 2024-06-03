@@ -42,7 +42,7 @@
                         <input type="hidden" name="subscriberId" value="<%=userId%>"/>
 					</c:when>
 					<c:otherwise>
-                        <alepo-core:input name="subscriberId" class="userIndex" />
+                        <alepo-core:input name="subscriberId" class="userIndex w-100" />
 					</c:otherwise>
 				  </c:choose>
                 </alepo-core:div>
@@ -54,7 +54,7 @@
                     </label>
                 </alepo-core:div>
                 <alepo-core:div class="row">
-                    <alepo-core:select  class="alepo-customtag-element" name="transactionType">
+                    <alepo-core:select  class=" w-100 alepo-customtag-element" name="transactionType">
                         <option value="Credit">Credit</option>
                         <option value="Debit">Debit</option>
                     </alepo-core:select>
@@ -67,7 +67,7 @@
                     </label>
                 </alepo-core:div>
                 <alepo-core:div class="row">
-                    <alepo-core:input type="text" name="amount" class="number required" oninput="validateDecimalInput(event)"/>
+                    <alepo-core:input type="text" name="amount" class=" w-100 number required" oninput="validateDecimalInput(event)"/>
                 </alepo-core:div>
             </alepo-core:div>
             <alepo-core:div class="col-md-6 pb-2">
@@ -77,7 +77,7 @@
                     </label>
                 </alepo-core:div>
                 <alepo-core:div class="row">
-                    <alepo-core:select name="glCode" class="chargeGlCode	alepo-customtag-element">
+                    <alepo-core:select name="glCode" class=" w-100 chargeGlCode	alepo-customtag-element">
                      <c:set var="creditGLCode" scope="request" value="503"/>
                     	 <c:forEach var="glCode" items="${GLCodes}">
                         	 <option value="${glCode.key}"  <c:out value="${glCode.key  == creditGLCode ? 'selected' : ' '}" />>${glCode.value}</option>
@@ -89,11 +89,11 @@
                 <alepo-core:div class="row"><label><alepo-core:message key="Comments"/><font color="red">*</font></label>
                 </alepo-core:div>
                 <alepo-core:div class="row">
-                <textarea name="description" class="required"  maxchars="750"></textarea>
+                <textarea name="description" class=" w-100 required"  maxchars="750"></textarea>
                 </alepo-core:div>
             </alepo-core:div>
         </div>
-        <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+        <alepo-core:div class="actions alepo-card-footer p-2 mx-2">
             <alepo-core:submit class="save-button" value="Save" languageKey="Save" />
             <input name="reset-button" id="reset-button" type="reset" value='Reset' />
             <alepo-core:button id="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Liferay.Popup.close(this);" />
