@@ -7,7 +7,7 @@
 		$('.subscriptionCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('changeProduct')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','<%=changePlanURL%>',600,600);
+		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','<%=changePlanURL%>',800,600);
 		    }else if($(this).parent().attr('class').indexOf('changePlanEOP')>-1){
 		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','<%=changeEOP_URL%>', 600, 600);
 		    }else if($(this).parent().attr('class').indexOf('manualRenewal')>-1){
