@@ -50,36 +50,31 @@ public class FinalizeSubscriberProcessor extends RequestProcessorAbstract
     public DelegateResponse processRequest(DelegateContext ctx)
     {
         DelegateResponse response = getNewResponseObject();
-        response.setStatusKey(operation, BasicErrorCodes.KEY_SUCCESS);
         String userIndex = (String) ctx.getValue("subscriberIndex");
         logger_.debug("subscriber Index for Finalize operation ::" + userIndex);
         try
         {
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            if (subscriber.getType() == SubscriberType.CYCLIC)
+            boolean isCyclic = subscriber.getType() == SubscriberType.CYCLIC;
+            if (operation.equals(PipelineOperationsConstants.SETFORFINALIZESUBSCRIBEREOP))
             {
-                SubscriberDetail subscriberDetails = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
-                varifySubscriberChildState(subscriberDetails);
-                ServiceFacade serviceFacade = ServiceFacade.getInstance(ctx.getOperationCode());
-                serviceFacade.finalizeSubscriberServices(ctx, subscriber);
-                SubscriberLocalServiceUtil.finalizedSubscriber(subscriber);
-                if (PipelineOperationsConstants.FINALIZESUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()))
-                {
-                    subscriber.validateAndDecreaseReferralCount();
-                }
-                SubscriberDetailLocalServiceUtil.resetOnExpirationAction(subscriber.getSubscriberIndex());
+                response.setStatusKey(operation,
+                        isCyclic
+                                ? SubscriberActivityErrorKeys.KEY_SUCCESS
+                                : SubscriberActivityErrorKeys.KEY_FINALIZED_OPERATION_NOT_ALLOWED_NON_CYCLIC_SUBSCRIBER);
+                return response;
+            }
+            if (isCyclic)
+            {
+                executeCyclicSubscriberOperations(ctx, subscriber);
+                response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_SUCCESS);
             }
             else
             {
                 response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_FINALIZED_OPERATION_NOT_ALLOWED_NON_CYCLIC_SUBSCRIBER);
             }
         }
-        catch (PortalException e)
-        {
-            logger_.error(e);
-            response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
-        }
-        catch (SystemException e)
+        catch (PortalException | SystemException e)
         {
             logger_.error(e);
             response.setStatusKey(operation, SubscriberActivityErrorKeys.KEY_PRINTMESSAGE, e.getMessage());
@@ -95,6 +90,22 @@ public class FinalizeSubscriberProcessor extends RequestProcessorAbstract
             logger_.error(e);
         }
         return response;
+    }
+
+
+    private void executeCyclicSubscriberOperations(DelegateContext ctx, Subscriber subscriber)
+            throws PortalException, SystemException, AlepoCustomException
+    {
+        SubscriberDetail subscriberDetails = (SubscriberDetail) ctx.getValue(SubscriberDetail.class.getName());
+        varifySubscriberChildState(subscriberDetails);
+        ServiceFacade serviceFacade = ServiceFacade.getInstance(ctx.getOperationCode());
+        serviceFacade.finalizeSubscriberServices(ctx, subscriber);
+        SubscriberLocalServiceUtil.finalizedSubscriber(subscriber);
+        if (PipelineOperationsConstants.FINALIZESUBSCRIBER.equalsIgnoreCase(ctx.getOperationCode()))
+        {
+            subscriber.validateAndDecreaseReferralCount();
+        }
+        SubscriberDetailLocalServiceUtil.resetOnExpirationAction(subscriber.getSubscriberIndex());
     }
 
 
