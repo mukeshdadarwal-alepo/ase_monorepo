@@ -79,7 +79,7 @@ function htmlDecode(input){
 		</div>
 	</div>
 	<br>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-4">
+	<div class="actions alepo-card-footer pt-2 mr-0 pr-4">
 		 <input type="submit" class="save-button" value=<liferay-ui:message key="IMPORT_RECORDS"/> />    
          <input type="button" class="cancel-button" value=<liferay-ui:message key="CANCEL"/> onclick="Liferay.Popup.close(this);"/>
 	</div>
