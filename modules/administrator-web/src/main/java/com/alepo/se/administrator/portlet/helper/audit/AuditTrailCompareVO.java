@@ -1,32 +1,33 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.portlet.helper.audit;
 
 import java.io.Serializable;
 
 
 /**
- * The class AuditTrailCompareVO compares the audit trial to view the operation name and
- * action time details of every submission.
+ * The AuditTrailCompareVO class is a value object that represents the audit trail of an
+ * operation. It encapsulates the details of an audit trail record such as the operation
+ * name, the user who performed it, and the time the action was taken. This class
+ * implements Serializable to allow audit trail records to be easily transmitted or
+ * stored.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class AuditTrailCompareVO implements Serializable
 {
 
-    /** The Constant serialVersionUID. */
     private static final long serialVersionUID = 1L;
-    /** The operation name. */
     private String operationName;
-    /** The performed by. */
     private String performedBy;
-    /** The action time. */
     private String actionTime;
 
 
     /**
-     * Returns the operation name.
+     * Retrieves the name of the operation that was performed from the audit trail. This
+     * can be used to identify the type of action that was taken.
      *
-     * @return the operation name
+     * @return The name of the operation performed. @AIGeneratedComment.
      */
     public String getOperationName()
     {
@@ -35,9 +36,10 @@ public class AuditTrailCompareVO implements Serializable
 
 
     /**
-     * Sets the operation name.
+     * Sets the name of the operation that was performed in the audit trail. This is used
+     * to describe the action that took place.
      *
-     * @param operationName the new operation name
+     * @param operationName The name of the operation performed. @AIGeneratedComment.
      */
     public void setOperationName(String operationName)
     {
@@ -46,9 +48,10 @@ public class AuditTrailCompareVO implements Serializable
 
 
     /**
-     * Returns the performed by.
+     * Retrieves the identifier of the user who performed the action in the audit trail.
+     * This can be used for accountability and tracking purposes.
      *
-     * @return the performed by
+     * @return The identifier of the user who performed the action. @AIGeneratedComment.
      */
     public String getPerformedBy()
     {
@@ -57,9 +60,11 @@ public class AuditTrailCompareVO implements Serializable
 
 
     /**
-     * Sets the performed by.
+     * Sets the identifier of the user who performed the action in the audit trail. This
+     * is used to track which user made changes or performed an operation.
      *
-     * @param performedBy the new performed by
+     * @param performedBy The identifier of the user who performed the
+     *            action. @AIGeneratedComment.
      */
     public void setPerformedBy(String performedBy)
     {
@@ -68,9 +73,10 @@ public class AuditTrailCompareVO implements Serializable
 
 
     /**
-     * Returns the action time.
+     * Retrieves the action time from the audit trail record. The action time is the
+     * timestamp when the action was performed.
      *
-     * @return the action time
+     * @return The action time of the audit trail record as a String. @AIGeneratedComment.
      */
     public String getActionTime()
     {
@@ -79,9 +85,11 @@ public class AuditTrailCompareVO implements Serializable
 
 
     /**
-     * Sets the action time.
+     * Sets the action time for the audit trail record. The action time is the timestamp
+     * when the action occurred.
      *
-     * @param actionTime the new action time
+     * @param actionTime The timestamp of the action in String
+     *            format. @AIGeneratedComment.
      */
     public void setActionTime(String actionTime)
     {

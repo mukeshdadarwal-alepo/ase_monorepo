@@ -35,20 +35,34 @@ import javax.portlet.RenderResponse;
 
 
 /**
+ * The SystemConfigurationPortlet class represents a portlet that is used to manage system
+ * configurations. It extends the GenericPortlet class and provides specific functionality
+ * for viewing and updating system settings through the portlet interface. This class
+ * handles the lifecycle of portlet requests and renders the appropriate views for
+ * configuration management.
+ * 
+ * @AIGeneratedComment.
+ * 
  * @author jitendra.jaware
  */
 public class SystemConfigurationPortlet extends GenericPortlet
 {
 
-    /** The Constant logger. */
     protected final static Log logger = LogFactoryUtil.getLog(SystemConfigurationPortlet.class);
 
 
-    /*
-     * Processes the specific action request.
+    /**
+     * Processes a specific action request for an entity and returns a response
+     * encapsulated in an ActionResponseClass. This method deals with custom action
+     * requests, handling them according to the business logic defined for the entity.
      * 
-     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
-     * javax.portlet.PortletURL, java.lang.Class)
+     * @param req The action request object with details about the client's request.
+     * @param url The portlet URL to which the response should be directed.
+     * @param entity The class of the entity associated with the action request.
+     * @return An instance of ActionResponseClass containing the outcome of the action
+     *         processing.
+     * @throws AlepoCustomException If a custom exception occurs during the action
+     *             processing. @AIGeneratedComment.
      */
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws AlepoCustomException
     {
@@ -107,6 +121,15 @@ public class SystemConfigurationPortlet extends GenericPortlet
     }
 
 
+    /**
+     * Updates the layout configuration based on the provided system configuration
+     * parameters. This method applies new layout settings to the system, potentially
+     * altering the user interface and user experience based on the given configurations.
+     * 
+     * @param config The system configurations containing the new layout parameters.
+     * @throws AlepoCustomException If an error occurs during the update
+     *             process. @AIGeneratedComment.
+     */
     private void updateLayout(SystemConfigurations config) throws AlepoCustomException
     {
         if ("AAAEnabled".equalsIgnoreCase(config.getConfigKey()))
@@ -127,6 +150,18 @@ public class SystemConfigurationPortlet extends GenericPortlet
     }
 
 
+    /**
+     * Updates the visibility of a menu item based on the provided friendly URL. This
+     * method toggles the visibility of a specific menu item in the navigation, allowing
+     * for dynamic changes to the user interface based on the application state or user
+     * permissions.
+     * 
+     * @param friendlyURL The friendly URL of the menu item to be updated.
+     * @param visibility The desired visibility state of the menu item (true for visible,
+     *            false for hidden).
+     * @throws AlepoCustomException If an error occurs while updating the menu
+     *             visibility. @AIGeneratedComment.
+     */
     private void updateMenuVisibility(String friendlyURL, boolean visibility) throws AlepoCustomException
     {
         try
@@ -149,12 +184,17 @@ public class SystemConfigurationPortlet extends GenericPortlet
 
 
     /**
-     * Processes the delete request.
-     *
-     * @param req the req
-     * @param entity the entity
-     * @return the action response class
-     * @throws AlepoCustomException the alepo custom exception
+     * Processes the deletion of an entity from the database. This method is responsible
+     * for handling the deletion request and ensuring the entity is removed. If the
+     * process encounters issues, it throws a custom exception to be handled by the
+     * caller.
+     * 
+     * @param req The action request object with information about the delete action.
+     * @param entity The class of the entity that is to be deleted.
+     * @return An instance of ActionResponseClass containing the result of the deletion
+     *         process.
+     * @throws AlepoCustomException If a custom exception occurs during
+     *             processing. @AIGeneratedComment.
      */
     public ActionResponseClass processDelete(ActionRequest req, Class<?> entity) throws AlepoCustomException
     {
@@ -187,6 +227,18 @@ public class SystemConfigurationPortlet extends GenericPortlet
     }
 
 
+    /**
+     * Handles the rendering of portlet content specific to the current portlet mode and
+     * user selections. This method is called within the portlet lifecycle to generate the
+     * HTML content of the portlet.
+     * 
+     * @param request The render request object containing the client's request
+     *            information.
+     * @param response The render response object used to define the output for the
+     *            client.
+     * @throws IOException If an input or output exception occurs.
+     * @throws PortletException If a portlet processing error occurs. @AIGeneratedComment.
+     */
     @Override
     public void renderSpecific(RenderRequest request, RenderResponse response) throws IOException, PortletException
     {
