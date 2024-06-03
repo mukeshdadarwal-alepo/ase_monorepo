@@ -1,87 +1,74 @@
-
-
-
 <%@ include file="../init.jsp"%>
-
-
 
 <%
 	RoleBasedAccessUtility rbaUtility = RoleBasedAccessUtility.getInstance();
 	String pushVariables="ADD_NO_SELECT=ADD_NO_SELECT";
 	long loggedInAffiliateIndex = LiferayExtensionHelper.getLoggedInAffiliateIndex();
-	if (loggedInAffiliateIndex > 0) {
+	if (loggedInAffiliateIndex > 0) 
+	{
 		pushVariables += "#appFilter=table.dor.affiliateIndex:" + loggedInAffiliateIndex;
 	}
-
     renderURL.setParameter("mvcPath", "/airtimereversal/airtimereversal.jsp");
     renderURL.setParameter("CMD", "return");
 	renderURL.setParameter("dispatchOrderItem","replaceDispatchOrderItem");
     renderURL.setWindowState(LiferayWindowState.POP_UP);
 %>
-<style type="text/css">
 
-</style>
 <script type="text/javascript">
 	var orderItem = "";
 	
-	function displayPopup() {
-		var url = returnRenderURL(orderItem);
-		console.log(url);
-		modalPopup('Reverse Airtime', url);
+	$(document).ready(function() {
+		$('#oTableDispatchOrder-table').on('click', 'td.dt-control', function() {
+			var tr = $(this).closest('tr');
+			var row = oTableDispatchOrder.row(tr);
+			if (row.child.isShown()) {
+				row.child.hide();
+				tr.removeClass('shown');
+			} else {
+				row.child(getTable(row.data())).show();
+				tr.addClass('shown');
+				loadDataTable(row.data());
+			}
+		});
+		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
+	});
+	
+	function displayPopup() 
+	{
+		var renderURL='<%=renderURL.toString()%>';
+		renderURL = renderURL.replace('replaceDispatchOrderItem', orderItem);
+		modalPopup('Reverse Airtime', renderURL);
 	}
 
-	function returnRenderURL(recId){
-		console.log(recId);
-		var renderURL='<%=renderURL%>';
-		renderURL = renderURL.replace('replaceDispatchOrderItem', recId);
-		return renderURL;
-	}
-    
-	function details(dispatchOrderIndex) {
-		var img = document.getElementById("img-" + dispatchOrderIndex);
-		var nTr = img.parentNode.parentNode;
-		
-		if (img.src.match('plus')){
-			img.src = "/wintersky-theme/images/ase/minus.png";
-			var aData = oTableDispatchOrder.fnGetData(nTr);
-			oTableDispatchOrder.fnOpen(nTr, getTable(dispatchOrderIndex), 'details');
-			loadDataTable(dispatchOrderIndex,"");
-		}
-		else if (img.src.match('minus')) {
-			/* This row is already open - close it */
-			img.src = "/wintersky-theme/images/ase/plus.png";
-			oTableDispatchOrder.fnClose(nTr);
-			var aData = oTableDispatchOrder.fnGetData(nTr);
-		} 
-	}
-	function getTable(dispatchOrderIndex) {
+	function getTable(row) 
+	{
         var str = "";
-        str = str + "<table id='alepo-dispatch-order-table-" + dispatchOrderIndex + "' class='display' >";
+        str = str + "<table id='alepo-dispatch-order-table-" + row['dispatchorderindex'] + "' class='display' >";
         str = str + "<thead>";
-        str = str + "	<tr class='portlet-section-header results-header'>";
+        str = str + "<tr class='portlet-section-header results-header'>";
         str = str + "<th>";
-        str = str + "<liferay-ui:message key="SR_NO" />";
+        str = str + "<liferay-ui:message key='SR_NO' />";
         str = str + "</th>";
         str = str + "<th>";
-        str = str + "<liferay-ui:message key="DISPATCHORDERINDEX" />";
+        str = str + "<liferay-ui:message key='DISPATCHORDERINDEX' />";
         str = str + "</th>";
         str = str + "<th>";
-        str = str + "<liferay-ui:message key="INVENTORYITEM" />";
+        str = str + "<liferay-ui:message key='INVENTORYITEM' />";
         str = str + "</th>";
 		str = str + "<th>";
-        str = str + "<liferay-ui:message key="INVENTORYTYPENAME" />";
+        str = str + "<liferay-ui:message key='INVENTORYTYPENAME' />";
         str = str + "</th>";
         str = str + "<th>";	
-        str = str + "<liferay-ui:message key="SERIALNUMBER" />";
+        str = str + "<liferay-ui:message key='SERIALNUMBER' />";
         str = str + "</th>";
         str = str + "<th>";
-        str = str + "<liferay-ui:message key="COST" />";
+        str = str + "<liferay-ui:message key='COST' />";
         str = str + "</th>";
 		str = str + "<th>";
-        str = str + "<liferay-ui:message key="ISRETURNED" />";
+        str = str + "<liferay-ui:message key='ISRETURNED' />";
         str = str + "</th>";
 		str = str + "<th>";
-        str = str + "<liferay-ui:message key="ACTION" />";
+        str = str + "<liferay-ui:message key='ACTION' />";
         str = str + "</th>";
         str = str + "</tr>";
         str = str + "</thead>";
@@ -93,98 +80,132 @@
         str = str + "</table>";
         return str;
     }
-	function loadDataTable(dispatchOrderIndex,checked) {
-        var oTableChildMbrUsers;
-        var searchColumnsChild = '';
-        var searchValuesChild = '';
-        var searchConditionsChild = '';
-        //code to start data Table
-		//console.log("checking " + checked + " **" +dispatchOrderIndex);
-        TableToolsInit.sSwfPath = swfPath;
-        TableToolsInit.oFeatures.bPrint = false;
-        TableToolsInit.oFeatures.bCopy = false;
-        TableToolsInit.oFeatures.bXls = false;
-        oTableChildMbrUsers = jQuery('#alepo-dispatch-order-table-' + dispatchOrderIndex + '').dataTable({
-            "bProcessing": true,
-            "bServerSide": true,
-            "sAjaxSource": serverProcessingPath,
-            "fnServerData": function(sSource, aoData, fnCallback) {
-                aoData.push({
-                    "name": "processorType",
-                    "value": '<%=SQLTableAjaxProcessor.class.getName()%>'
-                }, {
-                    "name": "queryId",
-                    "value": "airtimereversal.list.child"
-                }, {
-                    "name": "appFilter",
-                    "value": 'table.do.dispatchorderindex:' + dispatchOrderIndex
-                }, {
-                    "name": "ADD_NO_SELECT",
-                    "value": "ADD_NO_SELECT"
-                });
-                jQuery.getJSON(sSource, aoData, function(json) {
-                    fnCallback(json);
-                });
+	
+	function loadDataTable(row) 
+	{
+        jQuery('#alepo-dispatch-order-table-' + row['dispatchorderindex']).DataTable({
+            'processing': true,
+            'serverSide': true,
+            'colReorder': true,
+            'pagingType': 'full_numbers',
+            'dom': '<"alptabletop">r<"alptablewrapper"t>ip<"alptablebottom">',
+            'autoWidth': false,
+            'sTaglibTable': 'true',
+            'ajax': 
+            {
+                'url': '<%=cleanResourceURL.toString()%>',
+                'type': 'POST',
+                'data': function(data,callback) 
+                {
+                    data['processorType'] = 'com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor';
+                    data['queryId'] = 'airtimereversal.list.child';
+                    data['appFilter'] = 'table.do.dispatchorderindex:' + row['dispatchorderindex'];
+                    data['ADD_NO_SELECT'] = 'ADD_NO_SELECT';
+                    return data;
+                }
             },
-            "sPaginationType": "full_numbers",
-            "sDom": 'rRt',
-            "iDisplayLength": 1000,
-            "bAutoWidth": false,
-            "aaSorting": [[3, "asc"]],
-            "aoColumnDefs": [{
-                "sName": "table.dod.dispatchorderdetailindex",
-                "bVisible": true,
-                "bSortable": false,
-                "aTargets": [0]
-            }, {
-                "sName": "table.do.dispatchorderindex",
-                "bVisible": false,
-                "bSortable": false,
-                "aTargets": [1]
-				
-            }, {
-                "sName": "table.ir.inventoryitem",
-                "bVisible": true,
-                "bSortable": true,
-                "aTargets": [2]
-            },{
-                "sName": "table.it.inventorytypename",
-                "bVisible": true,
-                "bSortable": true,
-                "aTargets": [3]
-            }, {
-                "sName": "table.dod.serialnumber",
-                "bVisible": false,
-                "bSortable": false,
-                "aTargets": [4]
-            }, {
-                "sName": "table.dod.cost",
-                "bVisible": true,
-                "bSortable": false,
-                "aTargets": [5],
-				"fnRender": function ( oObj ) {
-		               return currencyFormater(row[5],'<%=currencyPattern%>');
-				}	
-            }
-			, {
-                "sName": "table.dod.isreturned",
-                "bVisible": false,
-                "bSortable": false,
-                "aTargets": [6]
-            }
-			,  {
-                "sName": "action",
-                "bVisible": true,
-                "bSortable": false,
-                "aTargets": [7],
-				"fnRender": function(oObj)
-				{
-					orderItem = row[0];
-					return '<a style="cursor:pointer" onClick="displayPopup();">' + "Reverse" +'<a>';
-				}
-            }]
+            'drawCallback': function(settings) 
+            {
+                var api = this.api();
+            },
+            'columnDefs': [
+            	{
+                    'targets': 0,
+                    'visible': true,
+                    'orderable': false
+                },
+                {
+                    'targets': 1,
+                    'visible': false,
+                    'orderable': false
+                },
+                {
+                    'targets': 2,
+                    'visible': true,
+                    'orderable': true
+                },
+                {
+                    'targets': 3,
+                    'visible': true,
+                    'orderable': true
+                },
+                {
+                    'targets': 4,
+                    'visible': false,
+                    'orderable': false
+                },
+                {
+                    'targets': 5,
+                    'visible': true,
+                    'orderable': false
+                },
+                {
+                    'targets': 6,
+                    'visible': true,
+                    'orderable': false
+                },
+                {
+                    'targets': 7,
+                    'visible': true,
+                    'orderable': false
+                }
+            ],
+            'columns': [
+	            {
+                    'data': 'dispatchorderdetailindex',
+                    'name': 'table.dod.dispatchorderdetailindex',
+                    'title': '<liferay-ui:message key="DISPATCHORDERDETAILINDEX" />'
+                },
+                {
+                    'data': 'dispatchorderindex',
+                    'name': 'table.do.dispatchorderindex',
+                    'title': '<liferay-ui:message key="DISPATCHORDERINDEX" />'
+                },
+                {
+                    'data': 'inventoryitem',
+                    'name': 'table.ir.inventoryitem',
+                    'title': '<liferay-ui:message key="INVENTORYITEM" />'
+                },
+                {
+                    'data': 'inventorytypename',
+                    'name': 'table.it.inventorytypename',
+                    'title': '<liferay-ui:message key="INVENTORYTYPENAME" />'
+                },
+                {
+                    'data': 'serialnumber',
+                    'name': 'table.dod.serialnumber',
+                    'title': '<liferay-ui:message key="SERIALNUMBER" />'
+                },
+                {
+                    'data': 'cost',
+                    'name': 'table.dod.cost',
+                    'title': '<liferay-ui:message key="COST" />',
+                    'render': function (data, type, row) 
+                    {
+                    	return currencyFormater(row['cost'],'<%=currencyPattern%>');
+                    }
+                },
+                {
+                    'data': 'isreturned',
+                    'name': 'table.dod.isreturned',
+                    'title': '<liferay-ui:message key="ISRETURNED" />',
+                    'render': function (data, type, row) 
+                    {
+                    	return row['isreturned'] == 0 ? "No" : "Yes";
+                    }
+                },
+                {
+                	'data': 'action',
+                	'name': 'action',
+                	'title': '<liferay-ui:message key="ACTION" />',
+                	'render': function (data, type, row)
+                	{
+                		orderItem = row['dispatchorderdetailindex'];
+                		return '<a style="cursor:pointer" onClick="displayPopup();">' + "Reverse" +'<a>';
+                	}
+                }
+            ]
         });
-        // code end to populate dataTable
     }
 </script>
 
@@ -214,12 +235,13 @@
 		queryId="returnInventory.list"
 		aaSorting="[[ 9, 'desc' ]]" 
 		languageKeyPrefix="AIRTIMEREVERSAL"
+		sAjaxSource="<%=cleanResourceURL.toString() %>"
 		pushVariables="<%=pushVariables%>"
 		entityClass="" 
 		processorClass="<%=DataTableAjaxProcessor.class.getName()%>"
 		hiddenColumnsIndex="5,6,7,10" 
 		deleteVisible="false" 
 		addVisible="false" 
+		usePostMethod="true"
         addUpdateWithPopup="false">
-        
 </alepo-datatable:datatable>
