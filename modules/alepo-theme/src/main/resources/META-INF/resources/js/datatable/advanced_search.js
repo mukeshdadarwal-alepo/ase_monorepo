@@ -1,7 +1,7 @@
 function doSearch(datatableName, formId){
 	var actionHTML;
 	actionHTML = $('.actions', '#' + formId).html();
-	$('.actions', '#' + formId).html('<span class="processing">&nbsp;</span>');
+	$('.actions', '#' + formId).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 	getSearchCriteria(formId)
 	call_ajax_search(datatableName);
 	$('.actions', '#' + formId).html(actionHTML);
