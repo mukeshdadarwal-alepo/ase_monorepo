@@ -71,7 +71,7 @@
 					$('.response').remove();
 					if($('#deleteusers-customer-fm').valid()){
 						actionHTML = $('#deleteusers-customer-fm').find('.actions').html();
-						$('#deleteusers-customer-fm').find('.actions').html('<span class="processing">&nbsp;</span>');
+						$('#deleteusers-customer-fm').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 						return true;
 					}
 					return false;

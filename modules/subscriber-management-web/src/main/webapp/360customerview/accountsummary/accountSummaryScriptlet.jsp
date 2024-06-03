@@ -18,7 +18,6 @@
 <%@page import="com.alepo.se.workflow.handler.*"%>
 <%@page import="java.text.*"%>
 <%@page import="java.util.*"%>
-<%@page import="com.alepo.se.crm.subscriber.activity.processor.*"%>
 <%@page import="com.alepo.se.crm.billing.service.PaymentAllocationLocalServiceUtil"%>
 <%
 

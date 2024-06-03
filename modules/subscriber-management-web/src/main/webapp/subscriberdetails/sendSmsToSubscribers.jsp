@@ -72,7 +72,7 @@ $(document).ready(function(){
 				$('.response').remove();		
 				if($('#sms_fm<%=formAppend%>').valid()){	
 					actionHTML = $('#sms_fm<%=formAppend%> .actions').html();
-					$('#sms_fm<%=formAppend%> .actions').html('<span class="processing">&nbsp;</span>');
+					$('#sms_fm<%=formAppend%> .actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 					return true;				
 				}
 				return false;

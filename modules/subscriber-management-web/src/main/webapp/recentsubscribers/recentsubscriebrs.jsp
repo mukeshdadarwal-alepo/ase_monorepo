@@ -64,7 +64,7 @@ table.display thead th {
               </div>
              </div>
             </div>
-            <div class="alepo-card-body card-body card-border-color">
+            <div class="alepo-card-body px-0 card-body card-border-color">
              <div id="oTableRecentUsers-table_wrapper" class="dataTables_wrapper no-footer"><div class="alptabletop">
              <div class="dataTables_length" id="oTableRecentUsers-table_length"><label>Show <select name="oTableRecentUsers-table_length" aria-controls="oTableRecentUsers-table" class="form-control"><option value="10">10</option><option value="50">50</option><option value="100">100</option><option value="1000">1000</option><option value="5000">5000</option></select> entries</label></div>
              
@@ -77,9 +77,9 @@ table.display thead th {
 					<thead>
 						<tr class="portlet-section-header results-header">
 
-							<th><liferay-ui:message key="USER_ID" /></th>
-							<th><liferay-ui:message key="USER_NAME" /></th>
-							<th><liferay-ui:message key="LAST_VISIT_TIME" /></th>
+							<th class="font-weight-bold"><liferay-ui:message key="USER_ID" /></th>
+							<th class="font-weight-bold"><liferay-ui:message key="USER_NAME" /></th>
+							<th class="font-weight-bold"><liferay-ui:message key="LAST_VISIT_TIME" /></th>
 
 						</tr>
 					</thead>
@@ -104,7 +104,7 @@ table.display thead th {
 									subscriebr.getSubscriberId() + "&userIndex=" + 
 											subscriebr.getSubscriberIndex() + "&currentTime=" + System.currentTimeMillis();
 						%>
-						<tr class="">
+						<tr class="<%= index % 2 == 0 ? "even" : "odd" %>">
 							<td><a href="<%=url.toString() %> "><i class="fa-solid fa-pen pr-1"></i><%=subscriebr.getSubscriberId()%></a></td>
 							<td><%=subscriebrDetail.getFirstName() + " " + subscriebrDetail.getLastName()%></td>
 							<td><%=usersMap.get(userStr) %></td>

@@ -102,7 +102,7 @@
 					$('.response').remove();				
 					if($('#send-email-fm<%=formAppend%>').valid()){
 						actionHTML = $('#send-email-fm<%=formAppend%>  .actions').html();
-						$('#send-email-fm<%=formAppend%> .actions').html('<span class="processing">&nbsp;</span>');
+						$('#send-email-fm<%=formAppend%> .actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 						return true;				
 					}
 					return false;
