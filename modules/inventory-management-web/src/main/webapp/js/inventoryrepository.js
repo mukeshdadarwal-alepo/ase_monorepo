@@ -248,7 +248,7 @@ function confirmDelRecordsInventory(param, url, oTable, resultId)
 						beforeSend: function(){
 							$('.response').remove();
 							actionHTML = $(boundary).find('.actions').html();
-							$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');
+							$(boundary).find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 							return true;
 						},
 						success:    function(data) {
