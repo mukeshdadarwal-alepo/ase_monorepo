@@ -52,6 +52,7 @@
 <%@page import="com.alepo.stateful.context.StateFullContext"%>
 <%@page import="com.alepo.se.crm.pc.model.*"%>
 <%@page import="com.alepo.se.workflow.handler.*"%>
+<%@page import="com.alepo.se.crm.subscriber.activity.processor.voucher.ListOfferFacade"%>
 <%@page import="com.alepo.se.administrator.service.CustomQueryLocalServiceUtil"%>
 <%@page import="com.alepo.se.administrator.utils.*"%>
 <%@ include file="init_RoleBasedAccess.jsp" %>
