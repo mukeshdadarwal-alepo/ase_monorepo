@@ -156,7 +156,7 @@ function Enabletrace(param,data, url, oTable, resultId, message, type,elementNam
 						beforeSend: function(){
 							$('.response').remove();
 							actionHTML = $(boundary).find('.actions').html();
-							$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');
+							$(boundary).find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 							
 							return true;
 						},
@@ -263,7 +263,7 @@ function Disabletrace(param,data, url, oTable, resultId, message, type,elementNa
 						beforeSend: function(){
 							$('.response').remove();
 							actionHTML = $(boundary).find('.actions').html();
-							$(boundary).find('.actions').html('<span class="processing">&nbsp;</span>');
+							$(boundary).find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 							
 							return true;
 						},
