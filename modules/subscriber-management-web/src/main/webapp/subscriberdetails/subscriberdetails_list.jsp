@@ -510,7 +510,7 @@ $(document).ready(function() {
 			}
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= whatsappUrl %>' + '&' + 'userIndexes=' + userIndex + '&' + 'isFromCustomerList=true';		    
-			modalPopup('Send WhatsApp', url,'450','330');
+			modalPopup('Send WhatsApp', url,'450','300');
 		    
 	}
 	
@@ -648,7 +648,7 @@ $(document).ready(function() {
 			}
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= subscribertagsURL %>' + '&' + 'userIndexes=' + userIndex + '&' + 'isFromCustomerList=true';		    
-			modalPopup('Update Subscriber Tags', url,'450','455');
+			modalPopup('Update Subscriber Tags', url,'450','400');
 		    
 	}
 

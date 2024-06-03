@@ -730,7 +730,7 @@
 		<%}%>
 	}
 	
-	function confirmFreezeDialog(ele, _width=450, _height=400) {
+	function confirmFreezeDialog(ele, _width=430, _height=365) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="FREEZE_CONFIRM_MSG" />')) {
 	<%		}	%>
