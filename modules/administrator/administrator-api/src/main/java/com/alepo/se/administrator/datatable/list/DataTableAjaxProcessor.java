@@ -11,6 +11,7 @@ import com.alepo.se.workflow.utils.context.QueryContextImpl;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.dao.db.DBManagerUtil;
 import com.liferay.portal.kernel.dao.db.DBType;
+import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.DateUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.ParamUtil;
@@ -20,6 +21,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.stream.Collectors;
 
@@ -28,8 +30,6 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.lang.StringUtils;
 import org.json.JSONArray;
 import org.json.JSONObject;
-
-import com.liferay.portal.kernel.exception.SystemException;
 
 
 public class DataTableAjaxProcessor extends TableAjaxProcessor
@@ -221,7 +221,7 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
         }
         criteria = advancedCriteria;
         criteria = getFilterCriteria(request, columns, criteria);
-        String orderBy = addColumnOrdering(request, columns, dataTableRequest);
+        String orderBy = addColumnOrdering(dataTableRequest);
         resultQuery = resultQuery.replaceAll("1[\\s]*=[\\s]*1", Matcher.quoteReplacement(criteria));
         if (!StringUtils.isEmpty(orderBy))
         {
@@ -239,18 +239,17 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
      * @param dataTableRequest
      * @return the string
      */
-    protected String addColumnOrdering(HttpServletRequest request, List<String> sColumns, DataTableRequest dataTableRequest)
+    protected String addColumnOrdering(DataTableRequest dataTableRequest)
     {
         String orderBy = StringPool.BLANK;
-        List<DataTableColumnSpecs> sortableColumnList = dataTableRequest.getColumns().stream()
-                .filter(column -> (StringUtils.isNotEmpty(column.getSortDir()))).collect(Collectors.toList());
-        for (int i = 0; i < sortableColumnList.size(); i++)
+        Map<String, String> mapOfOrdering = dataTableRequest.getColumnOrdering();
+        for (Map.Entry<String, String> entry : mapOfOrdering.entrySet())
         {
-            logger.trace("DataTableRequest Columns : " + dataTableRequest.getOrder());
-            String column = sortableColumnList.get(i).getName();
-            String sSortDir = sortableColumnList.get(i).getSortDir();
+            String column = entry.getKey();
+            String sSortDir = entry.getValue();
             orderBy = getOrderBy(column, sSortDir, orderBy);
         }
+        mapOfOrdering.clear();
         return orderBy;
     }
 
