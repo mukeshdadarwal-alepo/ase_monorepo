@@ -796,7 +796,7 @@
 								</alepo-core:div>
 								<alepo-core:div class="row" dependson="redirectAddress">
 									<label for="redirectAddress"><alepo-core:message key="RATEPLAN_REDIRECTADDRESS"/></label>
-									<br>
+									<br/>
 									<input type="text" name="<portlet:namespace/>redirectAddress" value="${ratePlan.redirectAddress}" maxchars="255" class="redirectAddressUpdate">
 								</alepo-core:div>
 							</alepo-core:div>
