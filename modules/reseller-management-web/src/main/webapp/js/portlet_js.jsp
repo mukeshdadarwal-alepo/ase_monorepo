@@ -80,7 +80,7 @@
 						}
 						var actionHTML;
 						actionHTML = $('.actions').html();								
-						$('.actions').html('<span class="processing">&nbsp;</span>');
+						$('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 						 $.ajax({
 							url:  url,
 							type: 'POST',
