@@ -411,11 +411,6 @@
 	});
 	
 </script>
-<style>
-.wunit{
-    width:15%;
-}
-</style>
 <div class="card">
 	<form id="alepo-rateplan-updatefm" name="<portlet:namespace/>updatefm" action="${actionURL}" method="POST">
 		<h4 class="alepo-card-header generic-text-color"> <alepo-core:message key="RATEPLAN"/></h4>

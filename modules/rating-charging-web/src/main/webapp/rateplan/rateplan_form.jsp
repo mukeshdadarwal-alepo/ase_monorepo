@@ -312,11 +312,6 @@
     })
 });
 </script>
-<style>
-.wunit{
-    width:15%;
-}
-</style>
 
 <div class="card">	
        <form id="alepo-rateplan-fm" name="fm" action="${actionURL}" method="POST" >
