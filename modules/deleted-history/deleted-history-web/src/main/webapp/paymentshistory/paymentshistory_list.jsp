@@ -21,7 +21,7 @@
     	[d]table.PaymentsHistory.HistoryDate,
     	table.PaymentsHistory.PaymentNumber,
     	[d]table.PaymentsHistory.CreateDate,
-    	table.UserCategory.ConfigValue"
+    	table.UserDetailsHistory.userCategory"
     queryId="deletedhistory.paymentshistory.user"
     languageKeyPrefix="DELETEDUSERPAYMENTSHISTORY"
     entityClass="<%=SubscriberHistory.class.getName()%>"
@@ -44,7 +44,7 @@
 	</searchColumnCriterias>
 	<searchColumnCriterias columnName="table.UserCategory.ConfigValue">
 	</searchColumnCriterias>
-	<searchColumnValues columnName="table.UserCategory.ConfigValue">
+	<searchColumnValues columnName="table.UserDetailsHistory.userCategory">
     	<%=SearchCriteriasHelper.getCriteriaByMap(userCategoryMap, true)%>
     </searchColumnValues>
     
