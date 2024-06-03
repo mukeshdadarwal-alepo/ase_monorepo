@@ -135,7 +135,6 @@ function viewStatusInfo(entityData){
                     </alepo-core:div>
                 </alepo-core:div>
                 <br/>
-                <span id="processing">&nbsp;</span>
                 <div class="actions alepo-card-footer p-3 mx-2">
                     <input id="bulk-transfer-submit" type="submit" class="submitbutton btn btn-primary"
                         value="&#8644 <liferay-ui:message key="INVENTORY_REPOSITORY_BUTTON_TRANSFER" />">

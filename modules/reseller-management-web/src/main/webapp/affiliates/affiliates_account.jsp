@@ -634,7 +634,7 @@ postPaymentURL.setParameter("associateAffiliateWithPlan",associateAffiliateWithP
                 <alepo-core:div class="row">
                     <label style="width:40%"><alepo-core:message key="AIRTIME_Wallet" /></label>
                    <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="AIRTIME_TRANSFER"/>', '<%=airTimeTransferRenderURL %>',550,460,'airtimeTransferPopup');  return false;"><alepo-core:message key="AIRTIME_TRANSFER"/></a>
-				   / <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', '<%=bulkTransfer %>',700,400);  return false;"><alepo-core:message key="WALLET_BULK_TRANSFER"/></a>
+				   / <a href="javascript: ;;" onClick="modalPopup('<liferay-ui:message key="WALLET_BULK_TRANSFER"/>', '<%=bulkTransfer %>',700,440);  return false;"><alepo-core:message key="WALLET_BULK_TRANSFER"/></a>
 				</alepo-core:div>
             </alepo-core:div>
 			<% } %>
