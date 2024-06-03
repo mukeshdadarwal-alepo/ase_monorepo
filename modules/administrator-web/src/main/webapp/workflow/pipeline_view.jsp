@@ -237,7 +237,7 @@
 	
 	<div id="loading-div-background">
 		<div id="loading-div" class="ui-corner-all">
-			<span class="processing">&nbsp;</span><br>PROCESSING. PLEASE
+			<span class="processing"><i class="fa fa-spinner fa-spin"></i></span><br>PROCESSING. PLEASE
 			WAIT...
 		</div>
 	</div>
