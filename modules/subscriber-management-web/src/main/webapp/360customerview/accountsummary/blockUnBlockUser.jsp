@@ -42,7 +42,7 @@
 							<label><liferay-ui:message key="Comments" /><font color="red">*</font></label>
 						</alepo-core:div>
 						<alepo-core:div class="row">
-							<textarea name="<portlet:namespace/>operationComment" class="required" maxchars="750"></textarea>
+							<textarea name="<portlet:namespace/>operationComment" class=" w-100 required" maxchars="750"></textarea>
 						</alepo-core:div>
 					</alepo-core:div>
 	</alepo-core:div>

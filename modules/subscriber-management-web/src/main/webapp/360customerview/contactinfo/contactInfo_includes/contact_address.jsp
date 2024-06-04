@@ -171,7 +171,7 @@
 		</div>
 		<div class="actions alepo-card-footer p-3 mx-2">
 			<%if(currentState != SubscriberState.FINALIZED){%>	
-				<input class="update-button" style="float: right;" type="Button" onClick="validateAndPopup('addressdetails-fm','Update Address Details', '<%=openUpdatePup.toString() %>',450,270);"  value="<alepo-core:message key='UPDATE'/>">
+				<input class="update-button" style="float: right;" type="Button" onClick="validateAndPopup('addressdetails-fm','Update Address Details', '<%=openUpdatePup.toString() %>',450,300);"  value="<alepo-core:message key='UPDATE'/>">
 			<%}%>	
 			<input type="hidden" name="<portlet:namespace/>operationComment" id="operationComment2" />	
 		</div>		

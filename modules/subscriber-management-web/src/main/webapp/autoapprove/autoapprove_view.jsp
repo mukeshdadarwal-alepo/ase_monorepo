@@ -175,7 +175,7 @@ function setAffiliateSearchFor(affiliateNames) {
 				 <portlet:param name="mvcPath" value="/autoapprove/affiliates_popup.jsp" />
 				 <portlet:param name="CMD" value="affiliates" />
 				 <portlet:param name="openfrom" value= "searchFilter" />
-				</portlet:renderURL>', 700, 600, 'affiliatesPopup');">
+				</portlet:renderURL>', 850, 600, 'affiliatesPopup');">
 			</div>		
 		</div>	
     </searchFieldHTML>	

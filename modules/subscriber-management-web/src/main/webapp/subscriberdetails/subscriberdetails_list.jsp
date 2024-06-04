@@ -441,7 +441,7 @@ $(document).ready(function() {
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= smsUrl %>' + '&' + '<%=plns%>' + 'userIndex=' + userIndex + '&' + 'isFromCustomerList=true'+ '&' + 'isMultipleSelected='+ isMultipleSelected;
 		    //var w = window.open(url, '','height=250,width=300,toolbar=0,resizable=0,scrollbars=1'); 
-		    modalPopup('Send SMS', url, 400, 465);
+		    modalPopup('Send SMS', url, 450, 500);
 		    //w.focus();
 		}		
 	}
@@ -510,7 +510,7 @@ $(document).ready(function() {
 			}
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= whatsappUrl %>' + '&' + 'userIndexes=' + userIndex + '&' + 'isFromCustomerList=true';		    
-			modalPopup('Send WhatsApp', url,'450','330');
+			modalPopup('Send WhatsApp', url,'450','300');
 		    
 	}
 	
@@ -648,7 +648,7 @@ $(document).ready(function() {
 			}
 			userIndex = selectedUsers.substring(1,selectedUsers.length);
 			var url = '<%= subscribertagsURL %>' + '&' + 'userIndexes=' + userIndex + '&' + 'isFromCustomerList=true';		    
-			modalPopup('Update Subscriber Tags', url,'450','455');
+			modalPopup('Update Subscriber Tags', url,'450','400');
 		    
 	}
 

@@ -201,7 +201,7 @@
                         </div>
                     </div>
                 </div>
-            <div class="actions alepo-card-footer p-3 mx-2">
+            <div class="actions alepo-card-footer p-2 mx-2">
                 <input id="update-button" class="update-button" type="submit" onclick="return chkValidity()" value="<liferay-ui:message key="UPDATE" />" />
                 <input id="cancel-button" class="cancel-button" type="button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);" />
             </div>

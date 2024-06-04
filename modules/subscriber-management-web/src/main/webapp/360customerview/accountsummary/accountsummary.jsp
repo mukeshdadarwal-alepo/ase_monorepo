@@ -8,7 +8,7 @@
 
 <script type="text/javascript">
 function openDeletePopupLink() {
-	modalPopup('Delete User', '<%=openDeletePopup.toString() %>','450','340');
+	modalPopup('Delete User', '<%=openDeletePopup.toString() %>','440','310');
 }
 </script>
 <form id="alepo-acountSummary-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">

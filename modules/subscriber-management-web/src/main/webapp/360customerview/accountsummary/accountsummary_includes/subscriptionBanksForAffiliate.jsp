@@ -173,7 +173,7 @@
 		var identifierValue = '<%=identifierVal%>';
 	<%if(isShowable("bankadjust") ) { %>
 		adjustmentValidityURL +='<a href="javascript: void(0);" class="bank_adjust" '
-		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL}&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+bankInstanceIndex + '", "450", "490");\'><i class="fa-solid fa-pen pr-1"></i>Allowance</a>';
+		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB" />", "${bankAdjustURL}&disableDebit=true&identifierName='+identifierName+'&identifierValue='+identifierValue+'&bankInstanceIndex='+bankInstanceIndex + '", "450", "470");\'><i class="fa-solid fa-pen pr-1"></i>Allowance</a>';
 	<% } %>
 	<% if(isShowable("bankadjust") && isShowable("validityadjust")) { %>
 		adjustmentValidityURL+=' | ';
@@ -195,7 +195,7 @@
 	{
 		<%if(isShowable("bankadjust") ) { %>
 		adjustmentForAffiliateURL +='<a href="javascript: void(0);" class="bank_adjust_for_affiliate" '
-		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '", "450", "490");\'><i class="fa-solid fa-pen pr-1"></i>Allowance</a>';
+		+'onclick=\'modalPopup("<liferay-ui:message key="POST_BANK_CR_DB_AFF" />", "${bankAdjustForAffiliateURL }&disableDebit=true&bankInstanceIndex='+bankInstanceIndex + '", "450", "410");\'><i class="fa-solid fa-pen pr-1"></i>Allowance</a>';
 		<% } %>
 	}
 	else

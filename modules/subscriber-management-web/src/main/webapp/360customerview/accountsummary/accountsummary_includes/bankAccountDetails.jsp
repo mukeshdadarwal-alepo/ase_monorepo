@@ -123,7 +123,7 @@
 					<label><alepo-core:message key="ACCOUNT_HOLDERS_NAME" dependson="accountHoldersName"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<alepo-core:input name="accountHoldersName" id="accountHoldersName" maxchars="255" size="39" value="<%=subscriberAccount.getAccountHoldersName()%>" class="required"/>
+					<alepo-core:input name="accountHoldersName" id="accountHoldersName" maxchars="255" size="39" value="<%=subscriberAccount.getAccountHoldersName()%>" class=" w-100 required"/>
 					<input type="hidden" name="accountIndex" id="accountIndex" maxchars="255" size="39" value="<%= subscriberAccount.getAccountIndex()%>" class="" />
 				</alepo-core:div>
 			</alepo-core:div>
@@ -132,7 +132,7 @@
 					<label><alepo-core:message key="DIRECT_DEBIT_STATUS" dependson="status"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<alepo-core:select name="status" id="status" onchange="onChangeStatus();">
+					<alepo-core:select name="status" id="status" onchange="onChangeStatus();" class="w-100">
 						<c:forEach items='<%=statusMap %>' var="statusEntry">
 							<option value="${statusEntry.key}" <c:out value="${statusIndex == statusEntry.key? 'selected':''}"   />>${statusEntry.value}</option>				
 						</c:forEach>
@@ -144,7 +144,7 @@
 					<label><alepo-core:message key="ACCOUNT_NUMBER" dependson="accountNumber"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<alepo-core:input name="accountNumber" id="accountNumber" maxchars="255" size="39" value="<%=subscriberAccount.getAccountNumber()%>" class="required" />
+					<alepo-core:input name="accountNumber" id="accountNumber" maxchars="255" size="39" value="<%=subscriberAccount.getAccountNumber()%>" class=" w-100 required" />
 				</alepo-core:div>
 			</alepo-core:div>
 			<alepo-core:div dependson="accountType" class="col-md-6 pb-2">
@@ -152,7 +152,7 @@
 					<label><alepo-core:message key="BANK_ACCOUNT_TYPE" dependson="accountType"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">				
-					<alepo-core:select name="accountType" id="accountType" onchange="">
+					<alepo-core:select name="accountType" id="accountType" onchange="" class="w-100">
 						<option value="">--Select--</option>
 						<c:forEach items='<%= accountTypeMap%>' var="accountTypeEntry">
 							<option value="${accountTypeEntry.key}" <c:out value="${accountType == accountTypeEntry.key? 'selected':''}"   />>${accountTypeEntry.value}</option>				
@@ -165,7 +165,7 @@
 					<label><alepo-core:message key="BANKNAME" dependson="bankName"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">				
-					<alepo-core:select name="bankName" id="bankName" onchange="">
+					<alepo-core:select name="bankName" id="bankName" onchange="" class="w-100">
 						<option value="">--Select--</option>
 						<c:forEach items='<%=bankMap %>' var="banksEntry">		
 							<option value="${banksEntry.key}" <c:out value="${bank == banksEntry.key? 'selected':''}"   />>${banksEntry.value}</option>				
@@ -178,7 +178,7 @@
 					<label><alepo-core:message key="BRANCH_CODE" dependson="branchCode"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<alepo-core:input name="branchCode" id="branchCode" maxchars="255" size="39" value="<%= subscriberAccount.getBranchCode()%>" class="required" />
+					<alepo-core:input name="branchCode" id="branchCode" maxchars="255" size="39" value="<%= subscriberAccount.getBranchCode()%>" class=" w-100 required" />
 				</alepo-core:div>
 			</alepo-core:div>
 			<alepo-core:div dependson="branchAddress" class="col-md-6 pb-2">
@@ -186,7 +186,7 @@
 					<label><alepo-core:message key="BRANCH_ADDRESS" dependson="branchAddress"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">
-					<alepo-core:textarea name="branchAddress" class="" maxlength="512" dependson="branchAddress" maxchars="512" cols="10" rows="1"><%=subscriberAccount.getBranchAddress()%></alepo-core:textarea>	
+					<alepo-core:textarea name="branchAddress" class="w-100" maxlength="512" dependson="branchAddress" maxchars="512" cols="15" rows="1" ><%=subscriberAccount.getBranchAddress()%></alepo-core:textarea>
 				</alepo-core:div>
 			</alepo-core:div>
 			<alepo-core:div dependson="directDebitAfterDays" class="col-md-6 pb-2">
@@ -194,7 +194,7 @@
 					<label><alepo-core:message key="DIRECT_DEBIT_AFTER_DAYS" dependson="directDebitAfterDays"/></label>
 				</alepo-core:div>
 				<alepo-core:div class="row">				
-					<alepo-core:input name="directDebitDays" id="directDebitDays" maxchars="255" size="39" value="<%=subscriberAccount.getDirectDebitDays()%>" class="required" />
+					<alepo-core:input name="directDebitDays" id="directDebitDays" maxchars="255" size="39" value="<%=subscriberAccount.getDirectDebitDays()%>" class=" w-100 required" />
 					<alepo-core:span dependson="directDebitAfterDays">
 					 <alepo-core:message key="DAYS_OF_INVOICE_GENERATION" />
 					</alepo-core:span>
