@@ -1174,7 +1174,7 @@ function displayPage(url, divToReplace, extendSuccessAction, actionDiv){
 		beforeSend: function()
 		{
 			actionHTML = $(actionDiv).find('.actions').html();
-			$(actionDiv).find('.actions').html('<span class="processing ml-8">&nbsp;</span>');
+			$(actionDiv).find('.actions').html('<span class="processing ml-8"><i class="fa fa-spinner fa-spin"></i></span>');
 			$('.response').remove();
 			return true;
 		},
