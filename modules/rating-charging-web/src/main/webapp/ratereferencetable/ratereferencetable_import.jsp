@@ -114,7 +114,7 @@ jQuery(document).ready(function()
 					<label><alepo-core:message key="DATA_FILE" /> (Only *.txt file)</label>		
 				</alepo-core:div>
 				<alepo-core:div class="col-md-3">
-					<input type="file" id="dataFile" name="<portlet:namespace/>existingDataFile" onclick="chkFile2()" size="50" class="newFile importNewTable" />
+					<input type="file" id="dataFile" name="<portlet:namespace/>existingDataFile" onclick="chkFile2()" size="50" class="newFile importNewTable" /><br/>
 					  <a href="#" onclick="return showTemplate();" class="importOperations" >View Template</a>
 				</alepo-core:div>
 			</alepo-core:div>
