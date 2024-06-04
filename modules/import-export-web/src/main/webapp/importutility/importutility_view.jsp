@@ -95,7 +95,7 @@ $ = jQuery = oldJQuery;
 			beforeSend: function(){
 				$('.response').remove();
 				actionHTMLCancel = $('#statusFieldset_'+importLogIndex).find('.actions').html();
-				$('#statusFieldset_'+importLogIndex).find('.actions').html('<span class="processing">&nbsp;</span>');
+				$('#statusFieldset_'+importLogIndex).find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 				return true;
 			}, 	
 			success: function(data) {

@@ -40,7 +40,7 @@
    
    function viewStatusInfo(entityData){	
 	   $("#importStatusDiv").show();
-	    $("#importStatusDiv").html('<span class="processing">&nbsp;</span>');
+	    $("#importStatusDiv").html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 		displayPage('<%=renderURL3%>&fromimport=true&recId='+entityData.BatchImportLogIndex, 'importStatusDiv', 'viewStatusDummy','uploadContentsDiv');
    }
    function viewStatusDummy(data){}
