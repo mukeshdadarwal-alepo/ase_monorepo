@@ -182,12 +182,14 @@
 				"						<select id='feeType-" + children + "-1' class='feeType form-control' style='width: 300px;' >" +
 				"						</select>" +
 				"					</td>" +
-				"					<td>" +
-				"						<input type='text' value='0' id='feeAmount-" + children + "-1' class='feeAmount number form-control' style='width: 300px;'/>" +
-				"					</td>" +
-				"					<td>" +
-				"						<span class='currencyName'></span>" +
-				"					</td>" +				
+                "                    <td>" +
+                "                       <div class='input-group'>" +
+                "                           <div class='input-group-prepend'>" +
+                "                           <span class='input-group-text input-group-left'><span class='currencyName'></span></span>" +
+                "                           </div>" +
+                "                           <input type='text' value='0' id='feeAmount-" + children + "-1' class='feeAmount mx-0 prepend-left number form-control' style='width: 300px;'/>" +
+                "                       </div>" +
+                "                   </td>" +
 				"					<td>" +
 				"                       <i class='fa-solid fa-square-plus' id='buttonAddNewFee-" + children + "-1' name='addFeesRow' onclick='addNewFeesRow(this)'></i>"+
 				"					</td>" +
@@ -240,12 +242,14 @@
 				"		<select id='feeType-" + amountTable + "-" + feeAmountChildren + "' class='feeType form-control' style='width: 300px;' >" +
 				"		</select>" +
 				"	</td>" +
-				"	<td>" +
-				"		<input type='text' value='0' id='feeAmount-" + amountTable + "-" + feeAmountChildren + "' class='feeAmount number form-control' style='width: 300px;'/>" +
-				"	</td>" + 
-				"	<td>" +
-				"		<span class='currencyName'></span>" +
-				"	</td>" + 				
+                "   <td>" +
+                "     <div class='input-group'>" +
+                "       <div class='input-group-prepend'>" +
+                "         <span class='input-group-text input-group-left'><span class='currencyName'></span></span>" +
+                "       </div>" +
+                "       <input type='text' value='0' id='feeAmount-" + amountTable + "-" + feeAmountChildren + "' class='feeAmount mx-0 prepend-left number form-control' style='width: 300px;'/>" +
+                "     </div>" +
+                "   </td>" +
 				"	<td>" +
 				"       <i class='fa-solid fa-square-plus' id='buttonAddNewFee-" + amountTable + "-" + feeAmountChildren + "' name='addFeesRow' onclick='addNewFeesRow(this)'></i>"+
 				"	</td>" +

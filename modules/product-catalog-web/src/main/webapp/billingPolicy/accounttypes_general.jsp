@@ -106,9 +106,12 @@ jQuery(document).ready(function() {
 					<alepo-core:div class="row">
 						<label><liferay-ui:message key="AUTO_DELETE_DAYS" /></label>
 					</alepo-core:div>
-					<alepo-core:div class="row">
-						<alepo-core:input type="text" min="0" class="digits" name="autoDeleteDays" style="width: 90% !important;" value="${accountType.autoDeleteDays}"></alepo-core:input><label><liferay-ui:message key="DAYS" /></label>
-					</alepo-core:div>
+					<div class="input-group row mb-3 pr-4">
+                          <div class="input-group-prepend">
+                            <span class="input-group-text input-group-left"><liferay-ui:message key="DAYS" /></span>
+                          </div>
+                            <alepo-core:input type="text" min="0" class="digits mx-0 prepend-left" name="autoDeleteDays" value="${accountType.autoDeleteDays}"></alepo-core:input>
+                    </div>
 				</alepo-core:div>
 			
 				<alepo-core:div class="col-sm-6 pb-2" dependson="gracePeriodDays">

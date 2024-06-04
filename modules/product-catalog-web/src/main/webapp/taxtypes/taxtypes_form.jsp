@@ -275,9 +275,12 @@ function renderStringUrl(){
 								              <alepo-core:message key="TAX_RATE" dependson="taxOneRate" />
 								            </label>
 								          </alepo-core:div>
-								          <alepo-core:div class="col-md-6 pb-2">
-								            <alepo-core:input type="text" name="taxOneRate" min="0" max="100" class="number greaterThanZero" /><b>(%)</b>
-								          </alepo-core:div>
+								          <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                                <div class="input-group-prepend">
+                                                  <span class="input-group-text input-group-left">(%)</span>
+                                                </div>
+                                                 <alepo-core:input type="text" name="taxOneRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero" />
+                                          </div>
 								        </c:when>
 								        <c:when test="${param.CMD == 'edit'}">
 								          <alepo-core:div class="col-md-6 pb-2">
@@ -285,9 +288,12 @@ function renderStringUrl(){
 								              <alepo-core:message key="TAX_RATE" dependson="taxOneRate" />
 								            </label>
 								          </alepo-core:div>
-								          <alepo-core:div class="col-md-6 pb-2">
-								            <alepo-core:input type="text" name="taxOneRate" min="0" max="100" value="${taxTypes.taxOneRate}" class="number greaterThanZero tax" /><b>(%)</b>
-								          </alepo-core:div>
+								          <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input type="text" name="taxOneRate" min="0" max="100" value="${taxTypes.taxOneRate}" class="number greaterThanZero mx-0 prepend-left tax" />
+                                           </div>
 								        </c:when>
 								      </c:choose>
 							</alepo-core:div>
@@ -377,9 +383,12 @@ function renderStringUrl(){
 													<alepo-core:message key="TAX_RATE" dependson="taxTwoRate" />
 												</label>
 											</alepo-core:div>
-											<alepo-core:div class="col-md-6 pb-2" >
-												<alepo-core:input type="text" name="taxTwoRate" class="number greaterThanZero" min="0" max="100" /><b>(%)</b>
-											</alepo-core:div>
+											<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input type="text" name="taxTwoRate" class="number mx-0 prepend-left greaterThanZero" min="0" max="100" />
+                                           </div>
 										</c:when>
 										<c:when test="${param.CMD == 'edit'}">
 											<alepo-core:div class="col-md-6 pb-2" >
@@ -387,9 +396,12 @@ function renderStringUrl(){
 													<alepo-core:message key="TAX_RATE" dependson="taxTwoRate" />
 												</label>
 											</alepo-core:div>
-											<alepo-core:div class="col-md-6 pb-2">
-												<alepo-core:input type="text" name="taxTwoRate" min="0" max="100" value="${taxTypes.taxTwoRate}" class="number greaterThanZero tax" /><b>(%)</b>
-											</alepo-core:div>
+											<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input type="text" name="taxTwoRate" min="0" max="100" value="${taxTypes.taxTwoRate}" class="number  mx-0 prepend-left greaterThanZero tax" />
+                                           </div>
 										</c:when>
 									</c:choose>
 								</alepo-core:div>
@@ -479,9 +491,12 @@ function renderStringUrl(){
 							                        <alepo-core:message key="TAX_RATE" dependson="taxThreeRate" />
 							                    </label>
 							                </alepo-core:div>
-							                <alepo-core:div class="col-md-6 pb-2">
-							                    <alepo-core:input type="text" name="taxThreeRate" min="0" max="100" class="number greaterThanZero" /><b>(%)</b>
-							                </alepo-core:div>
+							                <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input type="text" name="taxThreeRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero greaterThanZero" />
+                                           </div>
 							            </c:when>
 							            <c:when test="${param.CMD == 'edit'}">
 							                <alepo-core:div class="col-md-6 pb-2">
@@ -489,9 +504,12 @@ function renderStringUrl(){
 							                        <alepo-core:message key="TAX_RATE" dependson="taxThreeRate" />
 							                    </label>
 							                </alepo-core:div>
-							                <alepo-core:div class="col-md-6 pb-2">
-							                    <alepo-core:input name="taxThreeRate" min="0" max="100" value="${taxTypes.taxThreeRate}" class="number greaterThanZero tax" /><b>(%)</b>
-							                </alepo-core:div>
+							                <div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                              <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                              </div>
+                                              <alepo-core:input name="taxThreeRate" min="0" max="100" value="${taxTypes.taxThreeRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                           </div>
 							            </c:when>
 							        </c:choose>
 							    </alepo-core:div>
@@ -580,9 +598,13 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxFourRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input type="text" name="taxFourRate" min="0" max="100" class="number greaterThanZero" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                          <div class="input-group-prepend">
+                                            <span class="input-group-text input-group-left">(%)</span>
+                                          </div>
+                                          <alepo-core:input type="text" name="taxFourRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero" />
+                                       </div>
+
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
 										<alepo-core:div class="col-md-6 pb-2">
@@ -590,10 +612,12 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxFourRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<br/>
-											<alepo-core:input type="text" name="taxFourRate" min="0" max="100" value="${extended.taxFourRate}" class="number greaterThanZero tax" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                            </div>
+                                            <alepo-core:input type="text" name="taxFourRate" min="0" max="100" value="${extended.taxFourRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                        </div>
 									</c:when>
 								</c:choose>
 							</alepo-core:div>
@@ -683,9 +707,12 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxFiveRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input type="text" name="taxFiveRate" class="number greaterThanZero" min="0" max="100" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                           <div class="input-group-prepend">
+                                               <span class="input-group-text input-group-left">(%)</span>
+                                           </div>
+                                           <alepo-core:input type="text" name="taxFiveRate" class="number mx-0 prepend-left greaterThanZero" min="0" max="100" />
+                                        </div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
 										<alepo-core:div class="col-md-6 pb-2">
@@ -693,9 +720,12 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxFiveRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input type="text" name="taxFiveRate" min="0" max="100" value="${extended.taxFiveRate}" class="number greaterThanZero tax" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                            </div>
+                                            <alepo-core:input type="text" name="taxFiveRate" min="0" max="100" value="${extended.taxFiveRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                        </div>
 									</c:when>
 								</c:choose>
 							</alepo-core:div>
@@ -786,9 +816,12 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxSixRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input type="text" name="taxSixRate" min="0" max="100" class="number greaterThanZero" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text input-group-left">(%)</span>
+                                            </div>
+                                            <alepo-core:input type="text" name="taxSixRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero" />
+                                        </div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
 										<alepo-core:div class="col-md-6 pb-2">
@@ -796,9 +829,12 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxSixRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input name="taxSixRate" min="0" max="100" value="${extended.taxSixRate}" class="number greaterThanZero tax" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                           <div class="input-group-prepend">
+                                               <span class="input-group-text input-group-left">(%)</span>
+                                           </div>
+                                           <alepo-core:input name="taxSixRate" min="0" max="100" value="${extended.taxSixRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                        </div>
 									</c:when>
 								</c:choose>
 							</alepo-core:div>
@@ -890,9 +926,12 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxSevenRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input type="text" name="taxSevenRate" min="0" max="100" class="number greaterThanZero" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3">
+                                          <div class="input-group-prepend">
+                                            <span class="input-group-text input-group-left">(%)</span>
+                                          </div>
+                                          <alepo-core:input type="text" name="taxSevenRate" min="0" max="100" class="number mx-0 prepend-left greaterThanZero" />
+                                        </div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
 										<alepo-core:div class="col-md-6 pb-2">
@@ -900,10 +939,12 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxSevenRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<br/>
-											<alepo-core:input type="text" name="taxSevenRate" min="0" max="100" value="${extended.taxSevenRate}" class="number greaterThanZero tax" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3">
+                                            <div class="input-group-prepend">
+                                              <span class="input-group-text input-group-left">(%)</span>
+                                            </div>
+                                            <alepo-core:input type="text" name="taxSevenRate" min="0" max="100" value="${extended.taxSevenRate}" class="number mx-0 prepend-left greaterThanZero tax" />
+                                        </div>
 									</c:when>
 								</c:choose>
 							</alepo-core:div>
@@ -994,9 +1035,12 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxEightRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input type="text" name="taxEightRate" class="number greaterThanZero" min="0" max="100" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                          <div class="input-group-prepend">
+                                            <span class="input-group-text input-group-left">(%)</span>
+                                          </div>
+                                          <alepo-core:input type="text" name="taxEightRate" class="number greaterThanZero mx-0 prepend-left" min="0" max="100" />
+                                        </div>
 									</c:when>
 									<c:when test="${param.CMD == 'edit'}">
 										<alepo-core:div class="col-md-6 pb-2">
@@ -1004,9 +1048,12 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_RATE" dependson="taxEightRate" />
 											</label>
 										</alepo-core:div>
-										<alepo-core:div class="col-md-6 pb-2">
-											<alepo-core:input type="text" name="taxEightRate" min="0" max="100" value="${extended.taxEightRate}" class="number greaterThanZero tax" /><b>(%)
-										</b></alepo-core:div>
+										<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                          <div class="input-group-prepend">
+                                            <span class="input-group-text input-group-left">(%)</span>
+                                          </div>
+                                          <alepo-core:input type="text" name="taxEightRate" min="0" max="100" value="${extended.taxEightRate}" class="number greaterThanZero tax mx-0 prepend-left" />
+                                        </div>
 									</c:when>	
 								</c:choose>
 							</alepo-core:div>
@@ -1095,9 +1142,12 @@ function renderStringUrl(){
 											<alepo-core:message key="TAX_RATE" dependson="taxNineRate" />
 										</label>
 									</alepo-core:div>
-									<alepo-core:div class="col-md-6 pb-2">
-										<alepo-core:input type="text" name="taxNineRate" min="0" max="100" class="number greaterThanZero" /><b>(%)
-									</b></alepo-core:div>
+									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left">(%)</span>
+                                      </div>
+                                      <alepo-core:input type="text" name="taxNineRate" min="0" max="100" class="number greaterThanZero mx-0 prepend-left" />
+                                    </div>
 								</c:when>
 								<c:when test="${param.CMD == 'edit'}">
 									<alepo-core:div class="col-md-6 pb-2">
@@ -1105,9 +1155,12 @@ function renderStringUrl(){
 											<alepo-core:message key="TAX_RATE" dependson="taxNineRate" />
 										</label>
 									</alepo-core:div>
-									<alepo-core:div class="col-md-6 pb-2">
-										<alepo-core:input name="taxNineRate" min="0" max="100" value="${extended.taxNineRate}" class="number greaterThanZero tax" /><b>(%)
-									</b></alepo-core:div>
+									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left">(%)</span>
+                                      </div>
+                                      <alepo-core:input name="taxNineRate" min="0" max="100" value="${extended.taxNineRate}" class="number greaterThanZero tax mx-0 prepend-left" />
+                                    </div>
 								</c:when>
 							</c:choose>
 						</alepo-core:div>
@@ -1198,9 +1251,12 @@ function renderStringUrl(){
 											<alepo-core:message key="TAX_RATE" dependson="taxTenRate" />
 										</label>
 									</alepo-core:div>
-									<alepo-core:div class="col-md-6 pb-2">
-										<alepo-core:input type="text" name="taxTenRate" min="0" max="100" class="number greaterThanZero" /><b>(%)
-									</b></alepo-core:div>
+									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left">(%)</span>
+                                      </div>
+                                      <alepo-core:input type="text" name="taxTenRate" min="0" max="100" class="number greaterThanZero mx-0 prepend-left" />
+                                    </div>
 								</c:when>
 								<c:when test="${param.CMD == 'edit'}">
 									<alepo-core:div class="col-md-6 pb-2">
@@ -1208,10 +1264,12 @@ function renderStringUrl(){
 											<alepo-core:message key="TAX_RATE" dependson="taxTenRate" />
 										</label>
 									</alepo-core:div>
-									<alepo-core:div class="col-md-6 pb-2">
-										<br/>
-										<alepo-core:input type="text" name="taxTenRate" min="0" max="100" value="${extended.taxTenRate}" class="number greaterThanZero tax" /><b>(%)
-									</b></alepo-core:div>
+									<div class="input-group col-md-6 pb-2 mb-3 pr-4">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left">(%)</span>
+                                      </div>
+                                      <alepo-core:input type="text" name="taxTenRate" min="0" max="100" value="${extended.taxTenRate}" class="number greaterThanZero tax mx-0 prepend-left" />
+                                    </div>
 								</c:when>
 							</c:choose>
 						</alepo-core:div>

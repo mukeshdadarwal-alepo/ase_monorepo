@@ -80,9 +80,12 @@
 								<alepo-core:div class="row">
 									<label><alepo-core:message key="SWITCH_CHARGE" dependson="charge"/></label>
 								</alepo-core:div>
-								<alepo-core:div class="row">
-									<alepo-core:input type="text" class="number" maxlength="9"  name="charge" value="${accountSwitchfees.charge}"/><b class="pt-2"><%=currencySymbol%>&nbsp;</b>
-								</alepo-core:div>
+								<div class="input-group row mb-3">
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                                      </div>
+                                       <alepo-core:input type="text" class="number mx-0 prepend-left" maxlength="9"  name="charge" value="${accountSwitchfees.charge}"/>
+                                </div>
 							</alepo-core:div>
 							<alepo-core:div class="col-md-6 pb-2" dependson="switchGlCode">
 								<alepo-core:div class="row">

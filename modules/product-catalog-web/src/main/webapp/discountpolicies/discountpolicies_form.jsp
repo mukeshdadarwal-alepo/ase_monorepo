@@ -207,12 +207,12 @@ $("#reset-button").click(function(){
 				                <alepo-core:message key="MIN_REFERRAL_REVENUE" />
 				            </label>
 				        </alepo-core:div>
-				        <alepo-core:div class="input-group row mb-3 pr-4">
-                          <alepo-core:input id="minReferralRevenue" type="text" name="minReferralRevenue" class="digits mx-0 append-right"/>
-                          <div class="input-group-append">
-                            <span class="input-group-text input-group-right"><%=currencySymbol%></span>
-                          </div>
-                        </alepo-core:div>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                              </div>
+                             <alepo-core:input id="minReferralRevenue" type="text" name="minReferralRevenue" class="digits mx-0 prepend-leftt"/>
+                        </div>
 				    </alepo-core:div>
 				    
 				    <alepo-core:div class="col-md-6 pb-2 ignoreInvoiceTotal" dependson="ignoreInvoiceTotal">
@@ -230,12 +230,12 @@ $("#reset-button").click(function(){
 				                <alepo-core:message key="DOLLAR_PERCENT_DISCOUNT" />
 				            </label>
 				        </alepo-core:div>
-				        <alepo-core:div class="input-group row mb-3 pr-4">
-                          <alepo-core:input type="text" id="percentDiscount" name="percentDiscount" min="0" max="100" class="number mx-0 append-right" />
-                          <div class="input-group-append">
-                            <span class="input-group-text input-group-right">(%)</span>
-                          </div>
-                        </alepo-core:div>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">(%)</span>
+                              </div>
+                             <alepo-core:input type="text" id="percentDiscount" name="percentDiscount" min="0" max="100" class="number mx-0 prepend-left" />
+                        </div>
 				    </alepo-core:div>
 				    
 				    <alepo-core:div class="col-md-6 pb-2" dependson="fixedDiscount">
@@ -244,12 +244,12 @@ $("#reset-button").click(function(){
 				                    <alepo-core:message key="DOLLAR_FIXED_DISCOUNT" />
 				                </label>
 				            </alepo-core:div>
-				            <alepo-core:div class="input-group row mb-3 pr-4">
-                              <alepo-core:input id="dollarFixedDiscount" type="text" name="fixedDiscount" class="number mx-0 append-right" />
-                              <div class="input-group-append">
-                                <span class="input-group-text input-group-right"><%=currencySymbol%></span>
-                              </div>
-                            </alepo-core:div>
+                            <div class="input-group row mb-3 pr-4">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                                  </div>
+                                  <alepo-core:input id="dollarFixedDiscount" type="text" name="fixedDiscount" class="number mx-0 prepend-left" />
+                            </div>
 				    </alepo-core:div>
 				    
 				    <alepo-core:div class="col-md-6 pb-2" dependson="creditGlCode">
@@ -295,12 +295,12 @@ $("#reset-button").click(function(){
 		                            <alepo-core:message key="CAPPING_AMOUNT_DISCOUNT_POLICIES" />
 		                        </label>
 		                    </alepo-core:div>
-		                    <alepo-core:div class="input-group row mb-3 pr-4">
-                              <alepo-core:input id="cap" name="cap" type="text" min="0" oninput="validate(this)" class="number mx-0 append-right"/>
-                              <div class="input-group-append">
-                                <span class="input-group-text input-group-right"><%=currencySymbol%></span>
-                              </div>
-                            </alepo-core:div>
+                            <div class="input-group row mb-3 pr-4">
+                                  <div class="input-group-prepend">
+                                    <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                                  </div>
+                                   <alepo-core:input id="cap" name="cap" type="text" min="0" oninput="validate(this)" class="number mx-0 prepend-left"/>
+                            </div>
 		             </alepo-core:div>
 
 				</alepo-core:div>

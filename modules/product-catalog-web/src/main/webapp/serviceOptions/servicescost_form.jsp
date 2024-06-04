@@ -379,12 +379,12 @@ function Close()
 												</alepo-core:div>
 											</alepo-core:div>
 											<alepo-core:div class="col-sm-9 pb-2">
-												<alepo-core:div class="row">
-													<alepo-core:div class="col-sm-12 pb-2">
-														<alepo-core:input id="recurringFeeCycle" size="10" name="recurringFeeCycle" class="recurringFeeCycle digits" />
-														<b><alepo-core:message key="SERVICECOST_RECURRING_FEE_CYCLE" /></b>
-													</alepo-core:div>
-												</alepo-core:div>
+												<div class="input-group row mb-3" >
+                                                      <div class="input-group-prepend">
+                                                        <span class="input-group-text input-group-left"><alepo-core:message key="SERVICECOST_RECURRING_FEE_CYCLE" /></span>
+                                                      </div>
+                                                      <alepo-core:input id="recurringFeeCycle" size="10" name="recurringFeeCycle" class="recurringFeeCycle mx-0 prepend-left digits" />
+                                                </div>
 											</alepo-core:div>
 									</alepo-core:div>
 									
@@ -396,12 +396,12 @@ function Close()
 											</alepo-core:div>
 										</alepo-core:div>
 										<alepo-core:div class="col-sm-9 pb-2">
-												<alepo-core:div class="row">
-													<alepo-core:div class="col-sm-12 pb-2">		
-														<alepo-core:input id="validityDays" size="10" name="validityDays" class="validityDays digits" />
-														<b><alepo-core:message key="DAYS" /></b>
-													</alepo-core:div>
-												</alepo-core:div>
+												<div class="input-group row mb-3" >
+                                                      <div class="input-group-prepend">
+                                                        <span class="input-group-text input-group-left"><alepo-core:message key="DAYS" /></span>
+                                                      </div>
+                                                      <alepo-core:input id="validityDays" size="10" name="validityDays" class="validityDays mx-0 prepend-left digits" />
+                                                </div>
 										</alepo-core:div>				
 									</alepo-core:div>
 									
@@ -410,12 +410,12 @@ function Close()
 											<alepo-core:div class="services-radio"><b><alepo-core:message key="OR" /></b></alepo-core:div>
 									</alepo-core:div>	
 									<alepo-core:div class="col-sm-9">
-												<alepo-core:div class="row">
-													<alepo-core:div class="col-sm-12 pb-2">		
-														<alepo-core:input id="validityHours" size="10" name="validityHours" class="validityHours digits" />
-														<b><alepo-core:message key="HOURS" /></b>
-													</alepo-core:div>
-												</alepo-core:div>			
+												<div class="input-group row mb-3" >
+                                                      <div class="input-group-prepend">
+                                                        <span class="input-group-text input-group-left"><alepo-core:message key="HOURS" /></span>
+                                                      </div>
+                                                      <alepo-core:input id="validityHours" size="10" name="validityHours" class="validityHours mx-0 prepend-left digits" />
+                                                </div>
 									</alepo-core:div>
 									</alepo-core:div>
 									
@@ -424,12 +424,12 @@ function Close()
 											<alepo-core:div class="services-radio"><b><alepo-core:message key="OR" /></b></alepo-core:div>
 										</alepo-core:div>
 										<alepo-core:div class="col-sm-9 pb-2">
-												<alepo-core:div class="row">
-													<alepo-core:div class="col-sm-12 pb-2">		
-														<alepo-core:input id="expiresAfterCycles" size="10" name="expiresAfterCycles" class="expiresAfterCycles digits" />
-														<b><alepo-core:message key="SERVICECOST_RECURRING_FEE_CYCLE" /></b>
-													</alepo-core:div>
-												</alepo-core:div>		
+												<div class="input-group row mb-3" >
+                                                      <div class="input-group-prepend">
+                                                        <span class="input-group-text input-group-left"><alepo-core:message key="SERVICECOST_RECURRING_FEE_CYCLE" /></span>
+                                                      </div>
+                                                      <alepo-core:input id="expiresAfterCycles" size="10" name="expiresAfterCycles" class="expiresAfterCycles mx-0 prepend-left digits" />
+                                                </div>
 										</alepo-core:div>
 									</alepo-core:div>
 									
@@ -457,8 +457,15 @@ function Close()
 										<alepo-core:div class="row">
 												 <alepo-core:check name="cancelAllowed" checked="false"/><label class="pt-1"><alepo-core:message key="ALLOWED_CANCEL"/></label>
 											  <label class="pt-1"><alepo-core:message key="AFTER"/></label> &nbsp; 
-											  <alepo-core:input name="cancelAllowedAfterDays" value="0" readOnly="readOnly" style="margin-left:3px;width:50%" class="digits"/>
-											  <label class="pt-1"><alepo-core:message key="DAYS" /></label>	
+										
+											<div class="input-group mb-3" >
+												<alepo-core:check name="cancelAllowed" checked="false"/><label class="pt-1"><alepo-core:message key="ALLOWED_CANCEL"/></label>
+												<label><alepo-core:message key="AFTER"/></label>
+												<div class="input-group-prepend">
+													<span class="input-group-text input-group-left"><alepo-core:message key="DAYS" /></span>
+												</div>
+												<alepo-core:input name="cancelAllowedAfterDays" value="0" readOnly="readOnly"  class="digits mx-0 prepend-left"/>
+											</div>
 										</alepo-core:div>
 										
 									  </alepo-core:div>
