@@ -70,7 +70,7 @@ function fillCartDetailsForm(orderIndex){
 		beforeSend: function()
 		{
 			downloading = $(ele).html();
-			$(ele).html('<span class="processing">&nbsp;</span>');
+			$(ele).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 		},
 		success: function(data)
 		{
@@ -105,7 +105,7 @@ function removeItem(salesOrderIndex,salesOrderDetailIndex,deleteOrder){
 		beforeSend: function()
 		{
 			downloading = $(ele).html();
-			$(ele).html('<span class="processing">&nbsp;</span>');
+			$(ele).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 		},
 		success: function(data)
 		{
@@ -239,7 +239,7 @@ function placeOrder(){
 			downloading = $(ele).html();
 			$('.addbutton').css('display','none');
 			//$('#responselabel').remove();
-			$(ele).html('<span class="processing">&nbsp;</span>');
+			$(ele).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 		},
 		success: function(data)
 		{
@@ -356,7 +356,7 @@ function processRefund(ele){
 			{
 				downloading = $(ele).html();
 				//$('#responselabel').remove();
-				$(ele).html('<span class="processing">&nbsp;</span>');
+				$(ele).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 			},
 			success: function(data)
 			{

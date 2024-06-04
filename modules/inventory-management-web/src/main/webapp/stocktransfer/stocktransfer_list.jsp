@@ -229,7 +229,7 @@ function sendStockNoteMail(noteIndex,ele){
 		data: {'noteIndex':noteIndex, 'userId' : '<%=user.getScreenName()%>'},
 		beforeSend: function(){
 			downloading = $(ele).html();
-			$(ele).html('<span class="processing">&nbsp;</span>');
+			$(ele).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 		},
 		success: function(data)
 		{
@@ -300,7 +300,7 @@ function sendStockNoteMail(noteIndex,ele){
 				data: {'destInventoryStatus':destInventoryStatus},
 				beforeSend: function(){
 					downloading = $(ele).html();
-					$(ele).html('<span class="processing">&nbsp;</span>');
+					$(ele).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 					$('.portlet-msg-error').remove();
 					$('.portlet-msg-success').remove();
 				},
