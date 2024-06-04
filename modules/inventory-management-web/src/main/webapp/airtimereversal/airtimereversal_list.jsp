@@ -37,7 +37,7 @@
 	{
 		var renderURL='<%=renderURL.toString()%>';
 		renderURL = renderURL.replace('replaceDispatchOrderItem', orderItem);
-		modalPopup('Reverse Airtime', renderURL);
+		modalPopup('Reverse Airtime', renderURL,'450','210');
 	}
 
 	function getTable(row) 

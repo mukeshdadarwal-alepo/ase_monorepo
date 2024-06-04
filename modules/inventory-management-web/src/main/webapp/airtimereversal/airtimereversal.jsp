@@ -40,7 +40,6 @@ $(document).ready(function(){
 				data: {'dispatchItemIndex':dispatchItemIndex,'remarks':remarks},
 				beforeSend: function()
 				{
-					console.log('Before send');
 				},
 				success: function(data)
 				{
@@ -50,19 +49,17 @@ $(document).ready(function(){
 							console.log('Code 0');
 							oTableDispatchOrder.draw(true);
 							
-							$('#oTableDispatchOrder-list').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');						
+							showSuccessAlert('#oTableDispatchOrder-list',data.statusText);
 							$('.cancel-button').click();
 					}
 					else{
-						console.log('Code NOT 0');
-						$('#return-inventory-fm').before('<span class="response portlet-msg-error"> '+ data.statusText +' </span>');
+						showErrorAlert("#return-inventory-fm",data.statusText);
 					}
 					
 				},
 				error: function(data)
 				{
-					console.log('Error');
-					$('#return-inventory-fm').before('<span class="response portlet-msg-error"> Unknown Error </span>');
+					showErrorAlert("#return-inventory-fm","Unknown error");
 				}
 			});
 		}
@@ -72,19 +69,10 @@ $(document).ready(function(){
 		return false;
 	}
 </script>
-<link href="<%=ctxPath %>/inventorysale/bower_components/bootstrap/dist/css/bootstrap.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/bower_components/font-awesome/css/font-awesome.min.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/bower_components/alepo/css/accountsummary.css?t=<%=timeStamp %>" rel="stylesheet">
 <link href="<%=ctxPath %>/inventorysale/css/sales.css?t=<%=timeStamp %>" rel="stylesheet">
 
-<style>
-.taglib-search-iterator th{
-	padding: 5px
-}
-.flipbox{
-	padding:0px 0px 20px 20px;
-}
-</style>
 <%
 try{
 	String affiliateName="";
@@ -95,30 +83,22 @@ try{
 	}
 %>
 
-
-         <div class="card">
-<form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >	
-	<h4 class="alepo-card-header generic-text-color">
-		<div class="alepo-card-body">
-			<hr>
-			<div class="taglib-search-iterator row px-4">
-				<div class="col-md-6 pb-2">
-					<div class="row"><label>Comments (Max 750 Characters)<font color="red">*</font></label></div>
-				</div>
-				<div class="col-md-6 pb-2">
-					<div class="row"><textarea name="remark" id="remark"  maxchars="750" class="required" required></textarea></div>
-					<div class="row"><input type="hidden" id="dispatchDetailsId" name="dispatchDetailsId" maxlength="255" value="<%=data%>" class="required"/></div>
-				</div>
-			</div>
-			
-			<hr>
-
-			<div class="actions alepo-card-footer p-3 mx-2">
-				<alepo-core:submit id="update-button"class="update-button" languageKey="Confirm" onClick="return processRefund();" />
-				<alepo-core:button id="cancel-button" class="cancel-button" languageKey="Cancel" dependson="cancel" onclick="Liferay.Popup.close(this);" />
-			</div>
-		</div>
-	</h4>
+<div class="container-fluid">
+<form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >
+			<alepo-core:div class="taglib-search-iterator row px-2">
+			 <alepo-core:div class="col-md-12 pb-2">
+               <alepo-core:div class="row"><label><alepo-core:message key="Comments"/><font color="red">*</font></label>
+               </alepo-core:div>
+             <alepo-core:div class="row">
+              <textarea  class="w-100 required"  maxchars="750"></textarea>
+               <alepo-core:div class="row"><input type="hidden" id="dispatchDetailsId" name="dispatchDetailsId" maxlength="255" value="<%=data%>" class="required"/></alepo-core:div>
+             </alepo-core:div>
+             </alepo-core:div>
+             </alepo-core:div>
+			<div class="actions alepo-card-footer p-2 mx-2">
+                  <alepo-core:submit id="update-button" onclick="return processRefund();" class="submitbutton" languageKey="Confirm"/>
+                  <alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/>
+            </div>
 </form>
 </div>
 
