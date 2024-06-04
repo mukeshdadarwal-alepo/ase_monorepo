@@ -945,7 +945,7 @@ public class InventoryRepositoryLocalServiceImpl extends InventoryRepositoryLoca
         {
             throw new AlepoRollBackException("releaseReserveInventory", InventoryErrorKeys.KEY_INVENTORY_NOT_RESERVED_FOR_SUBSCRIBER);
         }
-        if (inventoryToRelease.getReservedCapacity() < 0)
+        if (inventoryToRelease.getReservedCapacity() <= 0)
         {
             throw new AlepoRollBackException("releaseReserveInventory", InventoryErrorKeys.KEY_INVENTORY_NOT_RESERVED);
         }
