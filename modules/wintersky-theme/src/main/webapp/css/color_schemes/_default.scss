@@ -88,6 +88,12 @@ body {
   background-color: var(--alepo-color500);
 }
 
+ .moon .aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item), .moon .notificationwrapper .btn-primary:not(.alert-btn):not(.dropdown-item) , .moon .login-container .btn-primary:not(.alert-btn):not(.dropdown-item) {
+  color: var(--alepo-offwhite);
+  border-color: var(--alepo-color300);
+  background-color: var(--alepo-color300);
+}
+
 .aleposewrapper .btn-primary:not(.alert-btn):not(.dropdown-item):hover, .notificationwrapper .btn-primary:not(.alert-btn):not(.dropdown-item):hover ,  .login-container .btn-primary:not(.alert-btn):not(.dropdown-item):hover{
   color: var(--alepo-btn-primary-hover-color);
   border-color: var(--alepo-btn-primary-hover-background-color);
@@ -176,7 +182,7 @@ body {
 .notificationwrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):focus,.notificationwrapper .btn-outline-secondary:not(.alert-btn):not(.dropdown-item).focus ,
 .login-container .btn-outline-secondary:not(.alert-btn):not(.dropdown-item):focus,.login-container .btn-outline-secondary:not(.alert-btn):not(.dropdown-item).focus
 {
-  color: var(--alepo-btn-outline-secondary-hover-color);
+  color: var(--alepo-text-white);
   border-color: var(--alepo-btn-outline-secondary-hover-border-color);
   background-color: var(--alepo-btn-outline-secondary-hover-background-color);
 }
@@ -245,15 +251,25 @@ body {
   border-color: var(--alepo-btn-outline-primary-border-color);
 }
  //Button Outline Danger css
-
-
 .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) ,.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) , .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item) {
+  color: var(--alepo-offwhite);
+  border-color: var(--alepo-btn-outline-primary-border-color);
+  background-color: var(--alepo-color600);
+}
+
+.moon .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) ,.moon .notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item) ,.moon .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item) {
   color: var(--alepo-offwhite);
   border-color: var(--alepo-btn-outline-primary-border-color);
   background-color: var(--alepo-color300);
 }
 .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover ,.notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover ,
 .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover {
+  color: var(--alepo-offwhite);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var(--alepo-color700);
+}
+.moon .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover ,.moon .notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover ,
+.moon .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):hover {
   color: var(--alepo-btn-outline-primary-hover-color);
   border-color: var(--alepo-btn-outline-primary-hover-border-color);
   background-color: var( --alepo-btn-outline-primary-hover-background-color);
@@ -268,6 +284,13 @@ body {
 .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):active , .notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):active ,
 .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):active {
   color: var(--alepo-btn-outline-primary-hover-color);
+  color: var(--alepo-offwhite);
+  border-color: var(--alepo-btn-outline-primary-hover-border-color);
+  background-color: var(--alepo-color700);
+}
+.moon .aleposewrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):active ,.moon .notificationwrapper .btn-outline-danger:not(.alert-btn):not(.dropdown-item):active ,
+.moon .login-container .btn-outline-danger:not(.alert-btn):not(.dropdown-item):active {
+  color: var(--alepo-offwhite);
   border-color: var(--alepo-btn-outline-primary-hover-border-color);
   background-color: var( --alepo-btn-outline-primary-hover-background-color);
 }
@@ -306,6 +329,10 @@ body {
     border-radius: 8px 8px 0 0;
 }
 
+.moon #alepo-tabs .ui-state-default a,.moon #alepo-tabs .ui-state-default a:link, .moon #alepo-tabs .ui-state-default a:visited,.moon #alepo-tabs a.ui-button,#alepo-tabs a:link.ui-button,.moon #alepo-tabs a:visited.ui-button,.moon #alepo-tabs .ui-button {
+    color: var(--alepo-color1000 ) !important;
+    border-radius: 8px 8px 0 0;
+}
 
 #alepo-tabs .ui-state-hover a,#alepo-tabs .ui-state-hover a:hover,#alepo-tabs .ui-state-hover a:link,#alepo-tabs .ui-state-hover a:visited,#alepo-tabs .ui-state-focus a,#alepo-tabs .ui-state-focus a:hover,#alepo-tabs .ui-state-focus a:link,#alepo-tabs .ui-state-focus a:visited,#alepo-tabs a.ui-button:hover,#alepo-tabs a.ui-button:focus {
     color: var(--alepo-color500) !important;
@@ -462,10 +489,6 @@ body {
 }
 
 // Tabs related code ends here //
-
-.mulsel-ht{
-	height: 130px !important;
-}
 
 .mulsel-ht-70 {
     height: 70px !important;
@@ -683,12 +706,20 @@ label{
 	background-color: var(--alepo-color50) ;
 }
 
-tr.odd td ,tr.even td {
+ tr.even td {
     background-color: var(--alepo-color100) !important;
 }
 
-.moon tr.odd td ,.moon tr.even td {
-   background-color: var(--alepo-dark400) !important;
+tr.odd td{
+    background-color: var(--alepo-color50) !important;
+}
+
+.moon tr.odd td  {
+   background-color: var(--alepo-dark300) !important;
+}
+
+.moon tr.even td {
+   background-color: var(--alepo-dark200) !important;
 }
 
 .even td{
@@ -717,11 +748,11 @@ table.dataTable thead th {
 }
 
 table.dataTable.display tbody tr.odd>.sorting_1, table.dataTable.order-column.stripe tbody tr.odd>.sorting_1 {
-    background-color: var(--alepo-color100) !important;
+    background-color: var(--alepo-color50) !important;
 }
 
 .moon table.dataTable.display tbody tr.odd>.sorting_1,.moon table.dataTable.order-column.stripe tbody tr.odd>.sorting_1 {
-    background-color: var(--alepo-dark400) !important;
+    background-color: var(--alepo-dark300) !important;
 }
 
 table.dataTable.display tbody tr.odd:hover>.sorting_1, table.dataTable.order-column.stripe tbody tr.odd:hover>.sorting_1 {
@@ -758,6 +789,11 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
     color: var(--alepo-color1000);
 }
 
+.aleposewrapper .crudform textarea:focus, .aleposewrapper .crudform input[type="text"]:focus , .aleposewrapper .crudform input[type="number"]:focus, .aleposewrapper .crudform input[type="password"]:focus , .aleposewrapper .crudform select:focus ,
+.notificationwrapper .crudform textarea:focus, .notificationwrapper .crudform input[type="text"]:focus , .notificationwrapper .crudform input[type="number"]:focus , .notificationwrapper .crudform input[type="password"]:focus , .notificationwrapper .crudform select:focus{
+    box-shadow: 0 0 5px var(--alepo-color400);
+}
+
 .aleposewrapper .crudform input[type="text"] , .aleposewrapper .crudform input[type="password"] , .aleposewrapper .crudform select ,
 .notificationwrapper .crudform input[type="text"] , .notificationwrapper .crudform input[type="password"] , .notificationwrapper .crudform select{
 	height: 34px;
@@ -775,6 +811,13 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 	width: 96% !important;  //TODO : Adjust according to window size
 }
 
+.w-96{
+    width: 96% !important;
+}
+.mh-90pixel{
+    min-height: 90px;
+}
+
 .dataTables_length label{
 	align-items: center;
 }
@@ -788,7 +831,7 @@ table.dataTable.hover tbody tr:hover, table.dataTable.display tbody tr:hover {
 .form-control:focus, .form-control.focus {
     background-color: var(--alepo-btn-primary-color);
     border-color: var(--alepo-color300) !important;
-    box-shadow: none;
+    box-shadow: 0 0 5px var(--alepo-color400);
     color: var(--alepo-color1000);
     outline: 0;
 }
@@ -893,7 +936,7 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-link{
-	padding: 20px !important;
+	padding: 12px 10px 12px 10px !important;
 	color: var(--alepo-color1000) !important;
 }
 
@@ -919,14 +962,20 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-secondary:not(.alert-btn):not(.dropdown-item):active {
     color: var(--alepo-background-white);
+    border-color: var(--alepo-color500);
+    background-color: var(--alepo-color500);
+}
+
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-secondary:not(.alert-btn):not(.dropdown-item) {
+    color: var(--alepo-offwhite);
     border-color: var(--alepo-color600);
     background-color: var(--alepo-color600);
 }
 
-#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-secondary:not(.alert-btn):not(.dropdown-item) {
-    color: var(--alepo-color500);
-    border-color: var(--alepo-color500);
-    background-color: var(--alepo-background-white);
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-secondary:not(.alert-btn):not(.dropdown-item):hover {
+    color: var(--alepo-offwhite);
+    border-color: var(--alepo-color600);
+    background-color: var(--alepo-color600);
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn:active:focus, .btn.active:focus {
@@ -935,8 +984,8 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-primary:not(.alert-btn):not(.dropdown-item) {
     color: var(--alepo-offwhite);
-    border-color: var(--alepo-btn-primary-border-color);
-    background-color: var(--alepo-btn-primary-border-color);
+    border-color: var(--alepo-color500);
+    background-color: var(--alepo-color500);
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-primary:not(.alert-btn):not(.dropdown-item):active {
@@ -945,18 +994,59 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
     background-color: var(--alepo-color600);
 }
 
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .btn-primary:not(.alert-btn):not(.dropdown-item):hover {
+    color: var(--alepo-color50);
+    border-color: var(--alepo-color600);
+    background-color: var(--alepo-color600);
+}
+
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .lfr-nav.nav.nav-underline{
     border-bottom: 2px solid var(--alepo-color0);
-    background-color: var(--alepo-color100);
+    background-color: var(--alepo-color50);
 }
 
 #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link.active {
+    border-radius: 8px 8px 0px 0px;
+    background-color: var(--alepo-color500);
     color: var(--alepo-color950) !important;
+}
+
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .lfr-nav{
+    padding: 5px 5px 0px 5px;
+        background-color: var(--alepo-color50);
+}
+
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-item {
+    word-wrap: break-word;
+    border-radius: 8px 8px 0px 0px;
+    background-color: var(--alepo-color100);
+    margin: 2px;
+}
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link {
+    font-weight: 500;
+}
+
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav {
+    font-size: 0.75rem;
+}
+.sun #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-underline .nav-link.active {
+    border-radius: 8px 8px 0px 0px;
+    background-color: var(--alepo-color500);
+    color: var(--alepo-color0) !important;
+}
+
+#portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-link:hover {
+    color: var(--alepo-color500) !important;
+}
+
+.moon #portlet_com_liferay_announcements_web_portlet_AnnouncementsPortlet .nav-link:hover {
+    color: var(--alepo-color1000) !important;
 }
 
 .aleposewrapper .lfr-nav.nav.nav-underline{
     border-bottom: 2px solid #f3f3f3;
 }
+
 
 .aleposewrapper .nav-underline .nav-link.active {
     color: var(--alepo-color500) !important;
@@ -1221,6 +1311,10 @@ table.dataTable.row-border tbody tr:first-child th, table.dataTable.row-border t
     padding-left: 15px;
 }
 
+.moon .pb-3 .container-fluid {
+	background-color: var(--alepo-color50);
+}
+
 /***************************************************************************/
 /**               Generic CSS for all color schems                         */
 /***************************************************************************/
@@ -1335,7 +1429,7 @@ input.dateTime  {
     padding: 30px;
 }
 .prov-card-body{
-   padding: 0px 12px;
+   padding: 15px 20px;
 }
 
 .customer360card > .customer-card-header {
@@ -1521,6 +1615,8 @@ input.dateTime  {
 
 .aleposewrapper .customer-search-input-group {
     min-width: 7em !important;
+    border-top-right-radius: 0px !important;
+    border-bottom-right-radius: 0px !important;
 }
 
 .aleposewrapper .customer-search-select{
@@ -1876,7 +1972,7 @@ select.form-control{
 }
 
 select.valid, input.valid, textarea.valid, input[type="file"].valid {
-    color: var(--alepo-color1000) !important;
+    color: var(--alepo-color1000);
 }
 
 .dataTables_wrapper .dataTables_length, .dataTables_wrapper .dataTables_filter, .dataTables_wrapper .dataTables_info, .dataTables_wrapper .dataTables_paginate {
@@ -2106,7 +2202,6 @@ table.dataTable.no-footer {
 
  .quicklink {
      border-radius: 15px;
-     min-height: 755px;
      box-shadow: 0px 0px 5px 1px var(--alepo-color100);
  }
 
@@ -2289,6 +2384,10 @@ table.dataTable.no-footer {
     color:var(--alepo-text-white) !important;
     background-color:var(--color-400) !important;
     border:#999 1px solid; 
+}
+
+.moon #provisioningStatus_header{
+    color:var(--alepo-color1000) !important;
 }
 #myTags
 {
@@ -2559,6 +2658,7 @@ body hr:before {
     }
 .multiSelect {
     border-radius: 8px !important;
+    width: 92% !important;
 }
 
 textarea.form-control, textarea.form-control-plaintext, .form-control.form-control-textarea {
@@ -2618,4 +2718,50 @@ textarea.form-control, textarea.form-control-plaintext, .form-control.form-contr
 
 .pr-10px{
 padding-right: 10px !important;
+}
+
+.moon .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link.active {
+    color: var(--alepo-color1000) !important
+}
+
+.moon .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link.active:hover {
+      color: var(--alepo-color950) !important;
+  }
+
+  .moon #alepo-tabs .ui-state-hover a, .moon #alepo-tabs .ui-state-hover a:hover,.moon  #alepo-tabs .ui-state-hover a:link,.moon  #alepo-tabs .ui-state-hover a:visited,.moon #alepo-tabs .ui-state-focus a,.moon #alepo-tabs .ui-state-focus a:hover,.moon #alepo-tabs .ui-state-focus a:link,.moon #alepo-tabs .ui-state-focus a:visited,.moon #alepo-tabs a.ui-button:hover,.moon #alepo-tabs a.ui-button:focus {
+      color: var(--alepo-color950) !important;
+  }
+
+    .moon .aleposewrapper #alepo-liferay-tabs .nav-underline .nav-link:hover {
+      color: var(--alepo-color950) !important;
+  }
+
+
+  .alepo-bootstrap-tab .tab-pane.fade{
+    min-height: 55px;
+  }
+
+.fa.fa-spinner.fa-spin{
+    font-size : 35px;
+    color: var(--alepo-color900);
+}
+
+.sun .btn.btn-primary.valid{
+    color: var(--alepo-offwhite) !important;
+}
+
+.moon .portal-popup.dialog-iframe-popup .columns-max{
+    background-color: var(--alepo-dark300);
+}
+
+.bdr-none{
+    border:none !important;
+}
+
+.simple-tags:focus {
+    box-shadow: 0 0 5px var(--alepo-color400);
+}
+
+.moon .accordion-toggle.generic-text-color{
+    color: var(--alepo-color1000) !important;
 }
