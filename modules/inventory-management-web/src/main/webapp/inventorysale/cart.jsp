@@ -186,7 +186,7 @@
                 <input type="hidden" value="<%=orderIndex %>" id="orderIndex" name="orderIndex"/>
                 <div style="margin: 1px;">
                     <div class="panel cart">
-                        <div  class="panel-title">
+                        <div  class="panel-title card-header">
                             <%=LanguageUtil.get(locale_, "CART") %>
                         </div>
                         <div  class="panel-body " >
@@ -316,8 +316,8 @@
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <label style="margin-top: 6px;" class="selectpaymentdiv"><%=LanguageUtil.get(locale_, "TOTAL") %> :<span id="carttotal"><%=currencyName%><%=nFormat.format(orderTotal) %></span></label>
                                         </div>
-                                        <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <button class="btn btn-outline-primary selectpaymentdiv" id="selectpaymentbtn" onclick="return goToPayment();"><span class="mx-5"><%=LanguageUtil.get(locale_, "CONTINUE") %></span></button>
+                                        <div class="col-lg-6 col-md-6 col-xs-6 pl-1 nowrap">
+                                            <button class="btn btn-primary selectpaymentdiv" id="selectpaymentbtn" onclick="return goToPayment();"><span class="mx-5"><%=LanguageUtil.get(locale_, "CONTINUE") %></span></button>
                                         </div>
 
                                     </div>
@@ -327,7 +327,7 @@
                     </div>
 
                     <div class="panel makePayment">
-                        <div class="panel-title">
+                        <div class="panel-title card-header">
                             <%=LanguageUtil.get(locale_, "MAKE_PAYMENT") %>
                         </div>
                         <div class="panel-body">
@@ -336,7 +336,7 @@
                                     <label><%=LanguageUtil.get(locale_, "TOTAL") %></label>
                                 </div>
                                 <div class="col-lg-3 col-md-3 col-xs-3 nowrap">
-                                    <span><%=currencyName%><%=nFormat.format(orderTotal) %></span>
+                                    <%=currencyName%><span><%=nFormat.format(orderTotal) %></span>
                                 </div>
                             </div>
                             <div class="row nowrap">
@@ -357,24 +357,24 @@
                                 <div class='col-lg-12 col-md-12 col-xs-12 py-2 nowrap'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCash" name="paymentMethodCash" value="0" checked> <%=LanguageUtil.get(locale_, "CASH") %></span> </div>
                                 <div id='PaymentsCash'>
                                     <div class="row ">
-                                        <div class="col-lg-6 col-md-6 col-xs-6 pl-5 nowrap">
+                                        <div class="col-lg-6 col-md-6 col-xs-6 pl-5 nowrap pt-1">
                                             <%=LanguageUtil.get(locale_, "AMOUNT_PAID") %>
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <span><%=currencyName%></span>><input class="textbox form-control disp-inline number width-80" type="text" name="CashGiven" id="CashGiven" value="<%=nFormat.format(orderTotal) %>">
+                                            <span><%=currencyName%></span><input class="textbox form-control disp-inline number width-80" type="text" name="CashGiven" id="CashGiven" value="<%=nFormat.format(orderTotal) %>">
                                             <input class="textbox" type="hidden" name="CashReturn" id="CashReturn" value="0">
                                             <input class="textbox" type="hidden" name="total" id="total" value="<%=orderTotal %>">
 
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="col-lg-6 col-md-6 col-xs-6 pl-5 nowrap">
+                                        <div class="col-lg-6 col-md-6 col-xs-6 pl-5 nowrap pt-1">
                                             <%=LanguageUtil.get(locale_, "CHANGE_RETURN") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
                                             <div id="return">
-                                                <div id="amt">
-                                                    <%=currencyName%>0</div>
+                                                <div id="amt" class="row pt-1">
+                                                    <%=currencyName%><div class="px-2">0</div></div>
                                             </div>
                                         </div>
                                     </div>
@@ -386,7 +386,7 @@
                                 <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCheque" name="paymentMethodCheque" value="4"> <%=LanguageUtil.get(locale_, "CHEQUE") %></span> </div>
                                 <div id='PaymentsCheque'>
                                     <div class="row ">
-                                        <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
+                                        <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5 pt-1">
                                             <%=LanguageUtil.get(locale_, "AMOUNT_PAID") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
@@ -398,7 +398,7 @@
                                             <%=LanguageUtil.get(locale_, "CHEQUE_NUMBER") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <div id="ChequeNumberDiv"><input class="textbox form-control disp-inline width-80 number" style="margin-left: 14px;" type="text" name="ChequeNumber" id="ChequeNumber"></div>
+                                            <div id="ChequeNumberDiv"><input class="textbox form-control disp-inline width-80 number" style="margin-left: 13px;" type="text" name="ChequeNumber" id="ChequeNumber"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -410,7 +410,7 @@
                                 <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodCredit" name="paymentMethodCredit" value="1"> <%=LanguageUtil.get(locale_, "CREDIT_CARD") %> </span> </div>
                                 <div id='PaymentsCredit'>
                                     <div class="row ">
-                                        <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
+                                        <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5 pt-1">
                                             <%=LanguageUtil.get(locale_, "AMOUNT_PAID") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
@@ -422,7 +422,7 @@
                                             <%=LanguageUtil.get(locale_, "CARD_NUMBER_LAST_4_DIGITS") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <div id="CreditNumberDiv"><input class="textbox form-control width-80 number" style="margin-left: 14px;" type="text" name="CreditNumber" id="CreditNumber"></div>
+                                            <div id="CreditNumberDiv"><input class="textbox form-control width-80 number" style="margin-left: 13px;" type="text" name="CreditNumber" id="CreditNumber"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -434,7 +434,7 @@
                                 <div class='col-lg-12 col-md-12 col-xs-12 nowrap py-2'><span class="paymentMethod-radio"><input type="checkbox" id="paymentMethodDebit" name="paymentMethodDebit" value="2"> <%=LanguageUtil.get(locale_, "DEBIT_CARD") %> </span> </div>
                                 <div id='PaymentsDebit'>
                                     <div class="row ">
-                                        <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5">
+                                        <div class="col-lg-6 col-md-6 col-xs-6 nowrap pl-5 pt-1">
                                             <%=LanguageUtil.get(locale_, "AMOUNT_PAID") %>
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
@@ -446,7 +446,7 @@
                                             <%=LanguageUtil.get(locale_, "CARD_NUMBER_LAST_4_DIGITS") %>:
                                         </div>
                                         <div class="col-lg-6 col-md-6 col-xs-6 nowrap">
-                                            <div id="DebitNumberDiv"><input class="textbox form-control width-80 number" style="margin-left: 14px;" type="text" name="DebitNumber" id="DebitNumber"></div>
+                                            <div id="DebitNumberDiv"><input class="textbox form-control width-80 number" style="margin-left: 13px;" type="text" name="DebitNumber" id="DebitNumber"></div>
                                         </div>
                                     </div>
                                 </div>
@@ -481,7 +481,7 @@
                             </div>
                             <div class='row'>
                                 <div class='col-lg-6 col-md-6 col-xs-6 nowrap pl-5'><%=LanguageUtil.get(locale_, "REMARK") %></div>
-                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap'><textarea name="remark" id="remark"></textarea></div>
+                                <div class='col-lg-6 col-md-6 col-xs-6 nowrap'><textarea name="remark" id="remark" class="form-control"></textarea></div>
                             </div>
                             <div class='row'>
                                 <div class='col-lg-12 col-md-12 col-xs-12 nowrap' id="response"></div>
@@ -489,7 +489,7 @@
                         </div>
                         <div class="panel-footer">
                             <div class="row flex flex-row-reverse">
-                                	<button class="btn btn-outline-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class=""><%=LanguageUtil.get(locale_, "MAKE_PAYMENT") %></span></button>
+                                	<button class="btn btn-primary" id="makepaymentbtn" onclick="return placeOrder();"><span class=""><%=LanguageUtil.get(locale_, "MAKE_PAYMENT") %></span></button>
                                     <button class="btn btn-outline-primary" onclick="return goBackToCart();"><span class=""><%=LanguageUtil.get(locale_, "ARROW_BACK") %></span></button>
                             </div>
                         </div>

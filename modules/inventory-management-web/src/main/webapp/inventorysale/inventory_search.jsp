@@ -146,14 +146,12 @@ renderURL.setWindowState(LiferayWindowState.POP_UP);
                                 <input class="search-btn" type="button" id="search-button" value="Search" />
                                 <input class="reset-button" type="button" value="Reset">
                             </div>
-                            
+						    <div id="searchresult">
+						 	</div>
                         </div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
-    <div>
-	    <div id="searchresult">
-	 	</div>
-    </div>
+    

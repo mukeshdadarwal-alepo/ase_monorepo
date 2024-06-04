@@ -62,11 +62,11 @@ try{
 
 <form id="inventory-sales-fm" name="<portlet:namespace/>fm" action='<%=actionURL %>' method="POST">
 		<div class="row px-4">
-			<div class="col-lg-7 col-md-7 col-xs-7">
+			<div class="col-lg-8 col-md-8 col-xs-8">
 				<jsp:directive.include file="inventory_search.jsp" />
 				<jsp:directive.include file="inventory_list.jsp" />
 			</div>
-			<div id="cartDetails" class="col-lg-5 col-md-5 col-xs-5">
+			<div id="cartDetails" class="col-lg-4 col-md-4 col-xs-4">
 				<jsp:directive.include file="cart.jsp" />
 			</div>
 		</div>
