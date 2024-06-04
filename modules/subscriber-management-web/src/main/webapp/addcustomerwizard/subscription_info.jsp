@@ -241,7 +241,12 @@ $("input[name=searchCouponCodes]").show();
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2">
 						<alepo-core:div class="row"><label><alepo-core:message key="GRACE_PERIOD_DAYS_ACCOUNT" /></label></alepo-core:div>
-						<alepo-core:div class="row"><alepo-core:input maxlength="6" class="digits" name="gracePeriodDays" /><b class="pt-2"> days</b> </alepo-core:div>
+						<div class="input-group row  pr-3 mb-3">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">Days</span>
+                              </div>
+                               <alepo-core:input maxlength="6" class="mx-0 prepend-left digits" name="gracePeriodDays" />
+                        </div>
 					</alepo-core:div>
 					<alepo-core:div class="col-md-6 pb-2" dependson="invoicePreference" >
 						<alepo-core:div class="row">
