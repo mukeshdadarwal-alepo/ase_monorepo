@@ -29,7 +29,7 @@
 				$('.response').remove();   			
 				if($('#postquickPayment').valid() && checkCurrency(true)){
 					actionHTML = $('#postquickPayment').find('.actions').html();
-					$('#postquickPayment').find('.actions').html('<span class="processing">&nbsp;</span>');
+					$('#postquickPayment').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 					return true;
 				} 
 				return false;

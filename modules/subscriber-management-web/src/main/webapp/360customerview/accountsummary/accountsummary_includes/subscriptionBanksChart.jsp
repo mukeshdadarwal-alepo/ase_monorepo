@@ -14,7 +14,7 @@
 			var category = categories[i];
 			getBanksByCategory(category);
 		}
-		$("#accor1").click();		
+		getBanksByCategory('Wallet');
 	});
 	
 	function getBanksByCategory(bankCategory){		
@@ -30,7 +30,7 @@
 				"data": {},
 				beforeSend: function(){
 					actionHTML = $('#banksfrm').find('.actions').html();
-					$('#banksfrm').find('.actions').html('<span class="processing">&nbsp;</span>');
+					$('#banksfrm').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 					return true;
 
 

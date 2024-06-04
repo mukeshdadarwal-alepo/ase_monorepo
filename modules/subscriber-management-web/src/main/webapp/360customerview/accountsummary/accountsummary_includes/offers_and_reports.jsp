@@ -102,11 +102,11 @@ font-weight: normal;
 						<div class="col-lg-6 col-md-6 col-xs-6"><%=operationName %></div>
 
 							<%if(errorCode==0 ){%>
-								<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/success.png"><span class="tooltiptext"><liferay-ui:message key="SUCCESS-PROVISIONING"/></span></div>
+								<div class="tooltip px-4"><i class="fa-solid fa-circle-check"></i><span class="tooltiptext"><liferay-ui:message key="SUCCESS-PROVISIONING"/></span></div>
 							<%}else if(errorCode == -1){%>
-								<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/alert.png"><span class="tooltiptext"><liferay-ui:message key="IN_PROGRESS"/></span></div>
+								<div class="tooltip px-4"><i class="fa-solid fa-triangle-exclamation"></i><liferay-ui:message key="IN_PROGRESS"/></span></div>
 							<%}else{%>
-								<div class="tooltip px-4"><img src="/o/wintersky-theme/images/messages/error.png"><span class="tooltiptext"><liferay-ui:message key="FAILED-PROVISIONING"/></span></div>
+								<div class="tooltip px-4"><i class="fa-solid fa-circle-exclamation"></i><span class="tooltiptext"><liferay-ui:message key="FAILED-PROVISIONING"/></span></div>
 							<%} %>
 						<%
 					 }

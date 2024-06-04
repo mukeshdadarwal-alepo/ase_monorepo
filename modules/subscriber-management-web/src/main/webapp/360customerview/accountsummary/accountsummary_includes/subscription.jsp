@@ -92,7 +92,7 @@
                 'subscriberIndex':${cusPojo.subscriber.subscriberIndex},
             },
             beforeSend: function() {
-                $('#subscriptionBanksTabular').html('<span class="processing">&nbsp;</span>');
+                $('#subscriptionBanksTabular').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
             },
             success: function(data) {
                 $('#subscriptionBanksTabular').html(data);

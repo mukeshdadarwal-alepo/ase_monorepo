@@ -16,7 +16,7 @@ jQuery(document).ready(function() {
 				$('.response').remove();				
 				if($('#quickUserSearch').valid()){					
 					actionHTML = $('#quickUserSearch').find('.actions').html();
-					$('#quickUserSearch').find('.actions').html('<span class="processing">&nbsp;</span>');
+					$('#quickUserSearch').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 					return true;					
 				}				
 				return false;			
