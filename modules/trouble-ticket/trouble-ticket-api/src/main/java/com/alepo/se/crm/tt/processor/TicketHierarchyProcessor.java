@@ -130,7 +130,7 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
             troubleTickets.setHierarchyType(INDIVIDUAL_TYPE);
         }
         else if (null != troubleTickets.getMasterTicketId() && troubleTickets.getMasterTicketId() != 0)
-        {   
+        {
             // setting hierarchy type as Child Tickets
             troubleTickets.setHierarchyType(CHILD_TYPE);
             TroubleTickets masterticket = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTickets.getMasterTicketId());
@@ -498,9 +498,9 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
             {
                 if (troubleTickets.getMasterTicketId() != 0)
                 {
-                    troubleTickets.setHierarchyType(2);
+                    troubleTickets.setHierarchyType(CHILD_TYPE);
                     TroubleTickets masterticket = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTickets.getMasterTicketId());
-                    masterticket.setHierarchyType(1);
+                    masterticket.setHierarchyType(MASTER_TYPE);
                 }
             }
             if (troubleTickets.getHierarchyType() == 2)
@@ -510,12 +510,13 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
                     TroubleTickets masterticket = TroubleTicketsLocalServiceUtil.getTroubleTickets(troubleTickets.getMasterTicketId());
                     if (masterticket.getMasterTicketId() == 0)
                     {
-                        masterticket.setHierarchyType(1);
+                        masterticket.setHierarchyType(MASTER_TYPE);
                     }
                     else
                     {
-                        masterticket.setHierarchyType(2);
+                        masterticket.setHierarchyType(CHILD_TYPE);
                     }
+                    TroubleTicketsLocalServiceUtil.updateTicketHierarchyType(masterticket);
                 }
                 else if (troubleTickets.getMasterTicketId() == 0)
                 {
@@ -526,14 +527,15 @@ public class TicketHierarchyProcessor extends RequestProcessorAbstract
                     logger.info("There are " + checkChildCount + "child under " + troubleTickets.getTroubleTicketIndex());
                     if (checkChildCount == 0)
                     {
-                        troubleTickets.setHierarchyType(0);
+                        troubleTickets.setHierarchyType(INDIVIDUAL_TYPE);
                     }
                     else if (checkChildCount > 0)
                     {
-                        troubleTickets.setHierarchyType(1);
+                        troubleTickets.setHierarchyType(MASTER_TYPE);
                     }
                 }
             }
+            TroubleTicketsLocalServiceUtil.updateTicketHierarchyType(troubleTickets);
         }
         catch (PortalException | SystemException e)
         {
