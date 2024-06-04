@@ -25,6 +25,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.StringJoiner;
 import java.util.TreeMap;
 
 import org.apache.commons.collections.MapUtils;
@@ -40,6 +41,10 @@ public class FetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
 
     private final static Log LOGGER = LogFactoryUtil.getLog(FetchSubscriberInHierarchyProcessor.class);
     private final static String GET_USERID = "GETUSERIDS";
+    private final static String CHILD_SUBSCRIBER_ID = "childSubscriberId";
+    private final static String FIRST_NAME = "firstName";
+    private final static String LAST_NAME = "lastName";
+    private final static String SUBSCRIBER_ID = "subscriberId";
 
 
     public FetchSubscriberInHierarchyProcessor() throws AlepoCustomException
@@ -62,13 +67,13 @@ public class FetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
     {
         Set<String> subscriberIdList = new HashSet<>();
         Set<String> loggedInSubscriberChildList = new HashSet<>();
-        if (ctx.containsKey("subscriberId"))
+        if (ctx.containsKey(SUBSCRIBER_ID))
         {
             try
             {
-                long loggedInSubscriberIndex = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue("subscriberId")).getSubscriberIndex();
+                long loggedInSubscriberIndex = SubscriberLocalServiceUtil.getSubscriber(ctx.getStringValue(SUBSCRIBER_ID)).getSubscriberIndex();
                 loggedInSubscriberChildList = getAllChildrensInHierarchy(loggedInSubscriberIndex);
-                loggedInSubscriberChildList.add(ctx.getStringValue("subscriberId"));
+                loggedInSubscriberChildList.add(ctx.getStringValue(SUBSCRIBER_ID));
                 LOGGER.info(" All Child Subscriber Id List in the Hierarchy :: " + loggedInSubscriberChildList);
             }
             catch (NoSuchSubscriberException | SystemException e)
@@ -80,26 +85,27 @@ public class FetchSubscriberInHierarchyProcessor extends RequestProcessorAbstrac
         }
         else
         {
-            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, "");
+            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, SUBSCRIBER_ID);
             return;
         }
         String query = SqlQueriesUtil.getInstance().getQuery(GET_USERID);
         StringBuilder whereClause = new StringBuilder();
-        if (ctx.containsKey("childSubscriberId") && !StringUtils.isBlank(ctx.getStringValue("childSubscriberId")))
+        if (ctx.containsKey(CHILD_SUBSCRIBER_ID) && !StringUtils.isBlank(ctx.getStringValue(CHILD_SUBSCRIBER_ID)))
         {
-            whereClause.append(" and " + "users.USERID='" + ctx.getStringValue("childSubscriberId") + "'");
+            whereClause.append(" and " + "users.USERID='" + ctx.getStringValue(CHILD_SUBSCRIBER_ID) + "'");
         }
-        if (ctx.containsKey("firstName") && !StringUtils.isBlank(ctx.getStringValue("firstName")))
+        if (ctx.containsKey(FIRST_NAME) && !StringUtils.isBlank(ctx.getStringValue(FIRST_NAME)))
         {
-            whereClause.append(" and " + "userdetails.FIRSTNAME='" + ctx.getStringValue("firstName") + "'");
+            whereClause.append(" and " + "userdetails.FIRSTNAME='" + ctx.getStringValue(FIRST_NAME) + "'");
         }
-        if (ctx.containsKey("lastName") && !StringUtils.isBlank(ctx.getStringValue("lastName")))
+        if (ctx.containsKey(LAST_NAME) && !StringUtils.isBlank(ctx.getStringValue(LAST_NAME)))
         {
-            whereClause.append(" and " + "userdetails.LASTNAME='" + ctx.getStringValue("lastName") + "'");
+            whereClause.append(" and " + "userdetails.LASTNAME='" + ctx.getStringValue(LAST_NAME) + "'");
         }
         if (whereClause.length() == 0)
         {
-            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING, "");
+            delegateResponse.setStatusKey(ctx.getOperationCode(), SubscriberActivityErrorKeys.KEY_MANDATORY_PARAMETER_MISSING,
+                    new StringJoiner("/").add(CHILD_SUBSCRIBER_ID).add(FIRST_NAME).add(LAST_NAME).toString());
             return;
         }
         else
