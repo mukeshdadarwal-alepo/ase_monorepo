@@ -88,11 +88,11 @@
 	datatableColumns="
 		checkbox,
 		table.cdtl.CREDITTRANSFERLIMITINDEX,
-		table.bnkt.BANKNAME@GIFTER_BANK,		
-		table.s.configvalue@LIMIT_TYPE,
+		table.bnkt.BANKNAME,
+		table.s.configvalue,
 		Unit,
-		table.cdtl.MINIMUMTRANSACTIONVALUE@MIN_TRANSACTION_VALUE,
-		table.cdtl.MAXIMUMTRANSACTIONVALUE@MAX_TRANSACTION_VALUE"
+		table.cdtl.MINIMUMTRANSACTIONVALUE,
+		table.cdtl.MAXIMUMTRANSACTIONVALUE"
 	queryId="CREDITTRANSFERLIMITS.LIST"	
 	deleteCMD="deleteCreditTransferLimits"
 	entityClass="<%=CreditTransferLimits.class.getName()%>"
@@ -109,13 +109,13 @@
 	addUpdateWithPopup="false">	
 	<fnrender columnIndex="2"> 		
 		var CREDITTRANSFERLIMITINDEX = row['CREDITTRANSFERLIMITINDEX'];		
-		return updateLink(CREDITTRANSFERLIMITINDEX,row['BANKNAME@GIFTER_BANK']);
+		return updateLink(CREDITTRANSFERLIMITINDEX,row['BANKNAME']);
 	</fnrender>
 	<fnrender columnIndex="4"> 		
 		return getUnits(row['CREDITTRANSFERLIMITINDEX']);
 	</fnrender>
 	<fnrender columnIndex="5"> 		
-		return row['MINIMUMTRANSACTIONVALUE@MIN_TRANSACTION_VALUE'] == 0.0?'NA':row['MINIMUMTRANSACTIONVALUE@MIN_TRANSACTION_VALUE']
+		return row['MINIMUMTRANSACTIONVALUE'] == 0.0?'NA':row['MINIMUMTRANSACTIONVALUE']
 	</fnrender>
 	<actionHTML>
     	<alepo-core:button id="add-button" class="add-button float-right" languageKey="CreditTransferLimits_ADD" onClick="CreditTransferLimits_addRecord();"/>
