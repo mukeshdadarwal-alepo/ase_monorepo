@@ -15,8 +15,6 @@ hr{
 	margin-block-end: 0.5em !important;
 }
 </style>
-<alepo-core:div class="">
-<div class="quicklink">
   <div class="quicklink-header">
     <liferay-ui:message key="QUICK_ACTIONS" />
   </div>
@@ -199,5 +197,3 @@ hr{
 			</a>
 		</div>
 	</alepo-core:div>
-</div>
-</alepo-core:div>

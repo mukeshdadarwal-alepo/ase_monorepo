@@ -137,7 +137,7 @@
 		        }
 		        else {
 		        	var panelId = ui.tab.attr("aria-controls");
-		        	$('#'+panelId).html('<span class="processing">&nbsp;</span>');
+		        	$('#'+panelId).html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 		        }
 			},
 			load: function(event, ui) {
