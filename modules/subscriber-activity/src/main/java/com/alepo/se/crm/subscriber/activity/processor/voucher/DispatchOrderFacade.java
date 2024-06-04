@@ -198,7 +198,7 @@ public class DispatchOrderFacade
         dispatchOrderDetail.setTaxTotal(taxTotal);
         dispatchOrderDetail.setItemTotal(itemCostTotal);
         dispatchOrderDetail.setQuantity(quantity);
-        dispatchOrderDetail.setIsReturned(true);
+        dispatchOrderDetail.setIsReturned(false);
         dispatchOrderDetail.setSerialNumber(inventoryRepository.getSerialNumber());
         logger_.info("dispatchOrderDetail..." + dispatchOrderDetail.toString());
         DispatchOrderDetailLocalServiceUtil.addDispatchOrderDetail(dispatchOrderDetail);
