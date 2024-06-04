@@ -111,17 +111,19 @@
 				                <label><alepo-core:message key="FREEZEACCOUNTPOLICY_MAXFREEZEPERIOD" dependson="maxFreezePeriod"/></label>
 				            </alepo-core:span>
 				        </alepo-core:div>
-				        <alepo-core:div class="row">
-				                <c:choose>
-				                    <c:when test="${recordId!=0}">
-				                        <alepo-core:input name="maxFreezePeriod" size="39" value="${freezeAccountPolicy.maxFreezePeriod}" class="digits"/>
-				                    </c:when>
-				                    <c:otherwise>
-				                        <alepo-core:input name="maxFreezePeriod" size="39" class="digits" />
-				                    </c:otherwise>
-				                </c:choose>
-				                <alepo-core:span><b>&nbsp;<liferay-ui:message key="Days" /> </b></alepo-core:span>
-				        </alepo-core:div>
+				        <div class="input-group row mb-3" >
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><liferay-ui:message key="Days" /></span>
+                              </div>
+                                <c:choose>
+                                    <c:when test="${recordId!=0}">
+                                        <alepo-core:input name="maxFreezePeriod" size="39" value="${freezeAccountPolicy.maxFreezePeriod}" class="digits mx-0 prepend-left"/>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <alepo-core:input name="maxFreezePeriod" size="39" class="digits mx-0 prepend-left" />
+                                    </c:otherwise>
+                                </c:choose>
+                        </div>
 				    </alepo-core:div>
 				    
 				    <alepo-core:div class="col-md-6 pb-2" dependson="maxTimesInYear">
@@ -148,17 +150,19 @@
 				                <label><alepo-core:message key="FREEZEACCOUNTPOLICY_MININTERVAL" dependson="minInterval"/></label>
 				            </alepo-core:span>
 				        </alepo-core:div>
-				        <alepo-core:div class="row">
-				                <c:choose>
-				                    <c:when test="${recordId!=0}">
-				                        <alepo-core:input name="minInterval" size="39" value="${freezeAccountPolicy.minInterval}" class="digits" />
-				                    </c:when>
-				                    <c:otherwise>
-				                        <alepo-core:input name="minInterval" size="39" class="digits" />
-				                    </c:otherwise>
-				                </c:choose>
-				                <alepo-core:span><b>&nbsp;<liferay-ui:message key="Days" /> </b></alepo-core:span>
-				        </alepo-core:div>
+				        <div class="input-group row mb-3" >
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><liferay-ui:message key="Days" /></span>
+                              </div>
+                                <c:choose>
+                                    <c:when test="${recordId!=0}">
+                                        <alepo-core:input name="minInterval" size="39" value="${freezeAccountPolicy.minInterval}" class="digits mx-0 prepend-left" />
+                                    </c:when>
+                                    <c:otherwise>
+                                        <alepo-core:input name="minInterval" size="39" class="digits mx-0 prepend-left" />
+                                    </c:otherwise>
+                                </c:choose>
+                        </div>
 				    </alepo-core:div>
 				    
 				    <alepo-core:div class="col-md-6 pb-2" dependson="glCode">
@@ -194,17 +198,19 @@
 								<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FREEZEFEEPERBILLINGCYCLE" dependson="freezeFeePerBillingCycle"/></label>
 							</alepo-core:span>
 						</alepo-core:div>
-						<alepo-core:div class="row">
-							<c:choose>
-								<c:when test="${recordId!=0}">
-									<alepo-core:input name="freezeFeePerBillingCycle" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" size="39" value="${freezeAccountPolicy.freezeFeePerBillingCycle}"/>
-								</c:when>
-								<c:otherwise>
-									<alepo-core:input name="freezeFeePerBillingCycle" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" size="39"/>
-								</c:otherwise>
-							</c:choose>
-							<alepo-core:span class="pt-2">&nbsp;${currencySymbol}</alepo-core:span>
-						</alepo-core:div>
+						<div class="input-group row mb-3" >
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">${currencySymbol}</span>
+                              </div>
+                              <c:choose>
+                                <c:when test="${recordId!=0}">
+                                    <alepo-core:input name="freezeFeePerBillingCycle" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" size="39" value="${freezeAccountPolicy.freezeFeePerBillingCycle}"/>
+                                </c:when>
+                                <c:otherwise>
+                                    <alepo-core:input name="freezeFeePerBillingCycle" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" size="39"/>
+                                </c:otherwise>
+                            </c:choose>
+                        </div>
 					</alepo-core:div>
 					
 					<alepo-core:div class="col-md-6 pb-2" dependson="fixedFreezeFee">
@@ -213,17 +219,19 @@
 										<label><alepo-core:message key="FREEZEACCOUNTPOLICY_FIXEDFREEZEFEE" dependson="fixedFreezeFee"/></label>
 									</alepo-core:span>
 								</alepo-core:div>
-								<alepo-core:div class="row">
-									<c:choose>
-										<c:when test="${recordId!=0}">
-											<alepo-core:input name="fixedFreezeFee" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" size="39" value="${freezeAccountPolicy.fixedFreezeFee}"/>
-										</c:when>
-										<c:otherwise>
-											<alepo-core:input name="fixedFreezeFee" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" size="39"/>
-										</c:otherwise>
-									</c:choose>
-									<alepo-core:span  class="pt-2">&nbsp;${currencySymbol}</alepo-core:span>
-								</alepo-core:div>
+								<div class="input-group row mb-3" >
+                                      <div class="input-group-prepend">
+                                        <span class="input-group-text input-group-left">${currencySymbol}</span>
+                                      </div>
+                                      <c:choose>
+                                        <c:when test="${recordId!=0}">
+                                            <alepo-core:input name="fixedFreezeFee" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" size="39" value="${freezeAccountPolicy.fixedFreezeFee}"/>
+                                        </c:when>
+                                        <c:otherwise>
+                                            <alepo-core:input name="fixedFreezeFee" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" size="39"/>
+                                        </c:otherwise>
+                                    </c:choose>
+                                </div>
 					</alepo-core:div>
 					
 					<alepo-core:div class="col-md-6 pb-2" dependson="glCodeForFixedFreezeFee">

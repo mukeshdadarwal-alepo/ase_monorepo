@@ -80,9 +80,12 @@
 		                            <alepo-core:message key="chargepolicy_CHARGE" /><font color="red">*</font></label>
 		                        </label>
 		                    </alepo-core:div>
-		                    <alepo-core:div class="row">
-		                        <alepo-core:input id="charge" type="text" class="number required" name="charge" value="${oneTimeCharge.charge}" /><b class="pt-2"><%=currencySymbol%></b>
-		                    </alepo-core:div>
+		                    <div class="input-group row mb-3 pr-4">
+                                    <div class="input-group-prepend">
+                                      <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                                    </div>
+                                     <alepo-core:input id="charge" type="text" class="number mx-0 prepend-left required" name="charge" value="${oneTimeCharge.charge}" />
+                             </div>
 		                </alepo-core:div>
 		                
 		                <alepo-core:div dependson="GlCode" class="col-md-6 pb-2">

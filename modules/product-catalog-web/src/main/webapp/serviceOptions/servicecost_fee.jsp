@@ -744,10 +744,12 @@
 				"    </div>"+
 				"	</td>" +
 				"	<td>" +
-				"    <div class='d-flex'>"+
-				"		<input type='text' value='0' id='optionFeeAmount-" + feesChildren + "' name='optionFeeAmount-" + feesChildren + "' class='optionFeeAmount number' oninput='validateDecimalInput(event)'/>" +
-				"		&nbsp;<span id='currencyName' class='currencyName mt-2'></span>" +
-				"      </div>"+
+                "    <div class='input-group'>"+
+                "      <div class='input-group-prepend'>"+
+                "        <span class='input-group-text input-group-left'><span id='currencyName' class='currencyName'></span></span>"+
+                "      </div>"+
+                "      <input type='text' value='0' id='optionFeeAmount-" + feesChildren + "' name='optionFeeAmount-" + feesChildren + "' class='optionFeeAmount mx-0 prepend-left form-control number' oninput='validateDecimalInput(event)'/>"+
+                "    </div>"+
 				"	</td>" +
 				"	<td>" +
 				"	<i class='fa-solid fa-circle-plus' id='buttonAddNewOptionFee-" + feesChildren + "' name='addFeesOptionRow' onclick='addNewOptionFeesRow(this)'></i>"+

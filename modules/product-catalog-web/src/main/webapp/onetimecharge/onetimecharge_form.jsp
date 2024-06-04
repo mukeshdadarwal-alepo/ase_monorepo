@@ -91,9 +91,12 @@
 		                       <alepo-core:message key="chargepolicy_CHARGE" /><font color="red">*</font>
 		                  </label>
 		              </alepo-core:div>
-		              <alepo-core:div class="row">
-		                    <alepo-core:input id="charge" type="text" name="charge" class="number required"/><b class="pt-2"><%=currencySymbol%></b>
-		              </alepo-core:div>
+		              <div class="input-group row mb-3 pr-4">
+                            <div class="input-group-prepend">
+                              <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                            </div>
+                             <alepo-core:input id="charge" type="text" name="charge" class="number  mx-0 prepend-left required"/>
+                      </div>
 		    </alepo-core:div>
 		    
 		     <alepo-core:div dependson="GlCode" class="col-md-6 pb-2">

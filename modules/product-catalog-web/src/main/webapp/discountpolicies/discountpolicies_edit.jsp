@@ -174,12 +174,12 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="MIN_REFERRAL_REVENUE"/></label>
 						</alepo-core:div>
-						<alepo-core:div class="input-group row mb-3 pr-4">
-                          <alepo-core:input type="text" id="minReferralRevenue" name="minReferralRevenue" class="digits mx-0 append-right" value="${discountPolicies.minReferralRevenue}" />
-                          <div class="input-group-append">
-                            <span class="input-group-text input-group-right"><%=currencySymbol%></span>
-                          </div>
-                        </alepo-core:div>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                  <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                              </div>
+                              <alepo-core:input type="text" id="minReferralRevenue" name="minReferralRevenue" class="digits mx-0 prepend-left" value="${discountPolicies.minReferralRevenue}" />
+                        </div>
 				</alepo-core:div>
 				
 				<alepo-core:div class="col-md-6 pb-2 ignoreInvoiceTotaledit" dependson="ignoreInvoiceTotal">
@@ -193,24 +193,24 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="DOLLAR_PERCENT_DISCOUNT"/></label>
 						</alepo-core:div>
-						<alepo-core:div class="input-group row mb-3 pr-4">
-                          <alepo-core:input type="text" id="percentDiscount" name="percentDiscount" class="number mx-0 append-right" min="0" max="100" value="${discountPolicies.percentDiscount}" />
-                          <div class="input-group-append">
-                            <span class="input-group-text input-group-right">(%)</span>
-                          </div>
-                        </alepo-core:div>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">(%)</span>
+                              </div>
+                              <alepo-core:input type="text" id="percentDiscount" name="percentDiscount" class="number mx-0 prepend-left" min="0" max="100" value="${discountPolicies.percentDiscount}" />
+                        </div>
 				</alepo-core:div>
 				
 				<alepo-core:div class="col-md-6 pb-2" dependson="fixedDiscount">
 						<alepo-core:div class="row">
 							<label><alepo-core:message key="DOLLAR_FIXED_DISCOUNT"/></label>
 						</alepo-core:div>
-						<alepo-core:div class="input-group row mb-3 pr-4">
-                          <alepo-core:input type="text" id="dollarFixedDiscount" name="fixedDiscount" class="number mx-0 append-right" value="${discountPolicies.fixedDiscount}" />
-                          <div class="input-group-append">
-                            <span class="input-group-text input-group-right"><%=currencySymbol%></span>
-                          </div>
-                        </alepo-core:div>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><%=currencySymbol%></span>
+                              </div>
+                              <alepo-core:input type="text" id="dollarFixedDiscount" name="fixedDiscount" class="number mx-0 prepend-left" value="${discountPolicies.fixedDiscount}" />
+                        </div>
 				</alepo-core:div>
 				
 				<alepo-core:div class="col-md-6 pb-2" dependson="creditGlCode">
