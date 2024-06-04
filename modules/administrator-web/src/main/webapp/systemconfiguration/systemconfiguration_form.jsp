@@ -143,7 +143,7 @@
 				<label>	<liferay-ui:message key="CONGURATION_VALUE"/><font color="red">*</font></label>
 			</div>
 			<div class="row">
-				<textarea name="<portlet:namespace/>configValue"><%=configValue %></textarea>
+				<textarea class="mh-90pixel" name="<portlet:namespace/>configValue"><%=configValue %></textarea>
 			</div>
 		</div>
 		<div class="col-sm-6 pb-2">
@@ -184,7 +184,7 @@
 				<label>	<liferay-ui:message key="CONGURATION_DESCRIPTION"/></label>
 			</div>
 			<div class="row" >
-				<textarea class="mulsel-ht" name="<portlet:namespace/>description"><%=description %> </textarea>
+				<textarea class="w-96" name="<portlet:namespace/>description"><%=description %> </textarea>
 			</div>
 		</div>
 	</div>
@@ -205,7 +205,7 @@
 		<input type="submit" class="save-button" value="<liferay-ui:message key="CLONE"/>" >
 		<input type="reset" class="reset-button" value="<liferay-ui:message key="RESET"/>" onclick="resetForm('alepo-systemconfiguration-form');">
 		<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="closePopup();"/>
-		<br/><br/><font color="black">Note: Please select different Sub System Id to Clone.</font>
+		<br/><br/><font>Note: Please select different Sub System Id to Clone.</font>
 		<%}%>
 	</div>
 </form>
