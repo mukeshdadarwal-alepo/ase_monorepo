@@ -459,7 +459,7 @@ public class DataTableTag extends DataTableTagAttributes implements TagInf
                     out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/>", searchColumnName,
                             getLanguageValue(searchColumnLanguage + "_FROM")));
                     out.append(String.format(
-                            "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate inp-bdr-rad\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\"></div></div>",
+                            "<div class=\"form-group search-date-group search-field-group input-group\"> <select id=\"%s\" style=\"display: none;\"><option value=\"ge\">Greater Than Equals</option></select> <input type=\"text\" class=\"fromDate search sqlDate inp-bdr-rad\" readonly=\"readonly\" name=\"%s\" searchCondition=\"%s\" size=\"20\"></div></div>",
                             searchColumnFromId, searchColumnName, searchColumnFromId));
                     out.append(String.format("<div class=\"col-md-4\"><label for='%s'>%s</label><br/>"
                             + "<div class=\"form-group search-date-group input-group\"> <select id=\"%s\" style=\"display: none;\">"
