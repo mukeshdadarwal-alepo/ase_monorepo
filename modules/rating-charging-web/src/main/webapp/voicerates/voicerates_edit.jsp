@@ -126,8 +126,11 @@
 								<alepo-core:message key="ZONERATE_PER_MIN_FEE_FIRST_UNIT" />
 							</label>
                         </div>
-                        <div class="row">
-                            <alepo-core:input name="perMinFeeFirstUnit" value="<%=zoneRates.getPerMinFeeFirstUnit()%>" class="RegularExpression" expression="^\d*\.?([0-9]+)?$"  /> <b class="pt-2"><c:out value="${currencySymbol}"/></b>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><c:out value="${currencySymbol}"/></span>
+                              </div>
+                               <alepo-core:input name="perMinFeeFirstUnit" value="<%=zoneRates.getPerMinFeeFirstUnit()%>" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$"  />
                         </div>
                     </alepo-core:div>
                     <alepo-core:div dependson="perMinFeeNextUnit" class="col-sm-6 pb-2">
@@ -136,8 +139,11 @@
 								<alepo-core:message key="ZONERATE_PER_MIN_FEE_NEXT_UNIT" />
 							</label>
                         </div>
-                        <div class="row">
-                             <alepo-core:input name="perMinFeeNextUnit" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" value="<%=zoneRates.getPerMinFeeNextUnit()%>" /><b class="pt-2"><c:out value="${currencySymbol}"/></b>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><c:out value="${currencySymbol}"/></span>
+                              </div>
+                                <alepo-core:input name="perMinFeeNextUnit" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" value="<%=zoneRates.getPerMinFeeNextUnit()%>" />
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="countryCode" class="col-sm-6 pb-2">
@@ -166,8 +172,11 @@
 								<alepo-core:message key="ZONERATE_CONNECT_FEE" />
 							</label>
                         </div>
-                        <div class="row">
-                           <alepo-core:input name="connectFee"  class="RegularExpression" expression="^\d*\.?([0-9]+)?$" value="<%=(zoneRates.getConnectFee())%>"/> <b class="pt-2"><c:out value="${currencySymbol}"/></b>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left"><c:out value="${currencySymbol}"/></span>
+                              </div>
+                                <alepo-core:input name="connectFee"  class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" value="<%=(zoneRates.getConnectFee())%>"/>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="blockNumberPrefix" class="col-sm-6 pb-2">

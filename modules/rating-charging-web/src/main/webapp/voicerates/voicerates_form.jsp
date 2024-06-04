@@ -124,8 +124,11 @@
                                 <alepo-core:message key="ZONERATE_PER_MIN_FEE_FIRST_UNIT" />
                             </label>
                         </div>
-                        <div class="row">
-                            <alepo-core:input name="perMinFeeFirstUnit"  class="RegularExpression" expression="^\d*\.?([0-9]+)?$" maxlength="18" /> <b class="pt-2">${currencySymbol}</b>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">${currencySymbol}</span>
+                              </div>
+                               <alepo-core:input name="perMinFeeFirstUnit"  class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" maxlength="18" />
                         </div>
                     </alepo-core:div>
                     <alepo-core:div dependson="perMinFeeNextUnit" class="col-md-6 pb-2">
@@ -134,8 +137,11 @@
                                 <alepo-core:message key="ZONERATE_PER_MIN_FEE_NEXT_UNIT" />
                             </label>
                         </div>
-                        <div class="row">
-                             <alepo-core:input type="text" name="perMinFeeNextUnit" class="RegularExpression" expression="^\d*\.?([0-9]+)?$" /> <b class="pt-2">${currencySymbol} </b>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">${currencySymbol}</span>
+                              </div>
+                              <alepo-core:input type="text" name="perMinFeeNextUnit" class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" />
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="countryCode" class="col-md-6 pb-2">
@@ -164,8 +170,11 @@
                                 <alepo-core:message key="ZONERATE_CONNECT_FEE"/>
                             </label>
                         </div>
-                        <div class="row">
-                            <alepo-core:input class="RegularExpression" expression="^\d*\.?([0-9]+)?$" name="connectFee"/><b class="pt-2">${currencySymbol}</b>
+                        <div class="input-group row mb-3 pr-4">
+                              <div class="input-group-prepend">
+                                <span class="input-group-text input-group-left">${currencySymbol}</span>
+                              </div>
+                                <alepo-core:input class="RegularExpression mx-0 prepend-left" expression="^\d*\.?([0-9]+)?$" name="connectFee"/>
                         </div>
                     </alepo-core:div>
                      <alepo-core:div dependson="blockNumberPrefix" class="col-md-6 pb-2">
