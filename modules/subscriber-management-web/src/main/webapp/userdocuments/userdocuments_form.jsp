@@ -90,7 +90,6 @@
  }); 
  
  function onSuccessExecute(data){		
-		$('#reload-account-summary').click();
 		$('.save-button').hide();
 	}
   
