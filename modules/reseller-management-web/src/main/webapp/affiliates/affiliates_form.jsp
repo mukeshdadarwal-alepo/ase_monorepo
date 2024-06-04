@@ -143,6 +143,10 @@
 </script>
 <style type="text/css">		
 @import "<%=ctxPath%>/css_wizard/wizard_custom.css?<%=currentTime%>";
+
+.ui-tabs .ui-tabs-panel {
+    padding: 1em 0em !important;
+}
 </style>
 
 <%if(affiliates.getAffiliateIndex()==0){%>
