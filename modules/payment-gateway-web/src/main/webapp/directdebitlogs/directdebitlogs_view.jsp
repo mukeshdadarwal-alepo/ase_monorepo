@@ -81,7 +81,7 @@
 		[multiselect]<%=paymentStatusCodes %>
 	</searchColumnValues>
 	<searchColumnValues columnName="table.WebPaymentLogs.postAmountStatusCode">
-		=All,0=Success,0=Failed
+		=All,0=Success,1=Failed
 	</searchColumnValues>
 	<searchColumnCriterias columnName="table.WebPaymentLogs.postAmountStatusCode">
 		[hidden]eq=Equals,ne=Equals
