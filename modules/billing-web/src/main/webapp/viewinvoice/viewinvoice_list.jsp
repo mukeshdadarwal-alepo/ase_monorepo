@@ -176,7 +176,7 @@ function sendEmail(billIndex, ele) {
        var finalUrl;
        for (var i = 0; i < parsedBillsJsonArray.length; i++) {
            var bill = parsedBillsJsonArray[i];
-           if(bill.billIndex === billIndex){
+           if(parseInt(bill.billIndex) == billIndex){
                selectedBill = bill;
                if (selectedBill.Isactive) {
                    finalUrl='<%=sendEmailURL%>'+'&templateName=invoice.rptdesign'+
@@ -240,7 +240,7 @@ function openInvoicePopUp(billIndex, ele) {
     var finalUrl;
     for (var i = 0; i < parsedBillsJsonArray.length; i++) {
         var bill = parsedBillsJsonArray[i];
-        if(bill.billIndex === billIndex){
+        if(parseInt(bill.billIndex) == billIndex){
             selectedBill = bill;
             if (selectedBill.Isactive) {
                 console.log("select bill is active");
