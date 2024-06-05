@@ -68,7 +68,13 @@ jQuery(document).ready(function() {
 	<%}%>	
 });
 </script>
-
+<style>
+.portlet-body{
+    overflow: scroll;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+</style>
      
          <alepo-datatable:datatable tableIdentifier="oTableCreditLine"
 	datatableColumns="

@@ -99,10 +99,10 @@
 											html += '<div class="progressbarsone2">' +  totalWithUnit + '</div>' ;
 										}
 										else if(usedPercentage <= 20){
-											html += '<div class="progressbarsone1">' +  '<div class="mybar" style="width:75%">' + totalWithUnit + '</div>' + usageWithUnit +      '</div>' ;
+											html += '<div class="progressbarsone1">' +  '<div class="mybar text-nowrap" style="width:75%">' + totalWithUnit + '</div>' + usageWithUnit +      '</div>' ;
 										}
 										else{
-											html += '<div class="progressbarsone1">' +  '<div class="mybar" style="width: ' + total + '%">' + totalWithUnit + '</div>' + usageWithUnit + '</div>' ;
+											html += '<div class="progressbarsone1">' +  '<div class="mybar text-nowrap" style="width: ' + total + '%">' + totalWithUnit + '</div>' + usageWithUnit + '</div>' ;
 										}
 										html += '<div style="text-align:right;margin-top:4px;" class="banks-info"> ' +  validityDate + '</div>'
 									}
@@ -176,7 +176,7 @@
 							}
 						}
 
-						$('#banksfrm').parent('<fieldset>').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
+						$('#banksfrm').before('<span class="response portlet-msg-success"> '+ data.statusText +' </span>');
 						$('#banksfrm').find('.actions').html(actionHTML);
 					}
 					else
@@ -187,7 +187,7 @@
 				},
 				error: function(data)
 				{
-					$('#banksfrm').parent('<fieldset>').before('<span class="response portlet-msg-error"> Unkown Error </span>');
+					$('#banksfrm').before('<span class="response portlet-msg-error"> Unkown Error </span>');
 					$('#banksfrm').find('.actions').html(actionHTML);
 					if($('#banksfrm').parents('.ui-dialog-container').length == 0){
 						var top = $('.response').position().top;
