@@ -9,6 +9,7 @@ import com.alepo.se.workflow.handler.listener.DelegatePostOperationListener;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
+import com.alepo.se.crm.subscriber.activity.processor.promotionoffer.InitiatePromotionalOfferProcessor;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
