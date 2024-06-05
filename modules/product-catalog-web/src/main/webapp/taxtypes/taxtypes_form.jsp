@@ -782,7 +782,7 @@ function renderStringUrl(){
 												<alepo-core:message key="TAX_TITLE" />
 											</label>
 										</alepo-core:div>
-										<<alepo-core:div class="col-md-6 pb-2">
+										<alepo-core:div class="col-md-6 pb-2">
 											<alepo-core:input type="text" id="taxFiveDesc" name="taxFiveDesc" maxlength="512" value="${extended.taxFiveDesc}"/>
 										</alepo-core:div>
 									</c:when>
