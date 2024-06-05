@@ -57,7 +57,7 @@ function ShowNewAccountType()
 function disableProrateFirstPeriod()
 {
 	$("#prorateFirstPeriod").attr('disabled','disabled');
-	$('#prorateFirstPeriod').removeAttr('checked');
+	$("#prorateFirstPeriod").prop("checked", false);
 	$('[name=_accounttypes_WAR_ocsbusinessconfig_billRelativeFirstPeriod]').val("false");
 }
 	
@@ -83,8 +83,8 @@ function resetNoCycleRelatedData(cycleDuration)
   	}
   	document.getElementById("cyclicandbonuses").style.visibility = 'visible'; 
   	$('#cyclicandbonuses').removeAttr('style');
-  	$("#isPrepaid").removeAttr("checked");
-  	$('[name=_BillingPolicy_WAR_productcatalog_isPrepaid]').val(0);
+  	$('#isPrepaid').prop('checked', false);
+  	$("[name='<portlet:namespace/>isPrepaid']").val(0);
   	$("[name=isPrepaid]").val("false");
 }
  
@@ -130,14 +130,14 @@ function ShowBillingDate(i)
 		resetBillDateOptions("billDateNoneId");
             
 		//No Cycle implies Prepaid is mandatory
-		$("#isPrepaid").attr("checked","checked");
-		$('[name=_BillingPolicy_WAR_productcatalog_isPrepaid]').val(1);
+		$("#isPrepaid").prop('checked', true);
+		$("[name='<portlet:namespace/>isPrepaid']").val(1);
 		$("[name=isPrepaid]").val('true');
       
 		//No Cycle implies Bill in advance is mandatory
-		$("#isBillInAdvance").attr("checked","checked");
+		$("#isBillInAdvance").prop('checked', true);
 		$("#isBillInAdvance").attr("disabled","disabled");
-		$("[name=_BillingPolicy_WAR_productcatalog_isBillInAdvance]").val(true);
+		$("[name='<portlet:namespace/>isBillInAdvance']").val(true);
       
 		//No Cycle implies No Prorate first period applicable
 		disableProrateFirstPeriod();
@@ -280,29 +280,25 @@ jQuery(document).ready(function()
 	$("#isPrepaid").change(function() {
  		updateCycleDateAndAnniversaryData(-1);
 		if($(this).is(":checked")){
-			$("#billNoCycleId").attr("checked","checked");
-			
+			$('#billNoCycleId').prop('checked', true);
 			resetBillDateOptions("billDateNoneId");
 			showBillingCycleLabel(0,"billDateNoneId");
-      
-			//$('[name=isBillInAdvance]').val(false);
-			// $('[name=prorateFirstPeriod]').val(false);
-                      $('#prorateFirstPeriod').removeAttr('checked'); 
-                       $('#prorateFirstPeriod').attr('disabled','disabled');
+            $('#prorateFirstPeriod').prop('checked', false);
+            $('#prorateFirstPeriod').attr('disabled','disabled');
 			$('[name=_accounttypes_WAR_ocsbusinessconfig_billRelativeFirstPeriod]').val("false");		
 			//$('#cyclicandbonuses').hide();
 			$('[name=isPrepaid]').val(true);
-			$("#isBillInAdvance").attr("checked","checked");
+			$('#isBillInAdvance').prop('checked', true);
 			$("#isBillInAdvance").attr("disabled","disabled");
-			$("[name=_BillingPolicy_WAR_productcatalog_isBillInAdvance]").val(true);
+			$("[name='<portlet:namespace/>isBillInAdvance']").val(true);
 			
 		}
 		else{
-			$("#isBillInAdvance").removeAttr("checked");
+			$('#isBillInAdvance').prop('checked', false);
 			$("#isBillInAdvance").removeAttr("disabled");
-			$("[name=_BillingPolicy_WAR_productcatalog_isBillInAdvance]").val(false);
-			$("#billNoCycleId").removeAttr("checked");
-			$('#accountPeriodDaily').attr('checked','checked');
+			$("[name='<portlet:namespace/>isBillInAdvance']").val(false);
+			$('#billNoCycleId').prop('checked', false);
+			$('#accountPeriodDaily').prop('checked', true);
 			$('[name=isPrepaid]').val(false);
 			//$('#cyclicandbonuses').removeAttr('style');
 			//$('#isBillInAdvance').removeAttr("checked");
@@ -310,7 +306,7 @@ jQuery(document).ready(function()
 	});
 	$("#billNoCycleId").change(function() {
 		if($(this).is(":checked"))
-			$("#isPrepaid").attr("checked","checked");
+			$('#isPrepaid').prop('checked', true);
 	});
 	
 	ShowBillingDate($("[name=cycleDuration]:checked"));	
