@@ -90,14 +90,14 @@ try{
                <alepo-core:div class="row"><label><alepo-core:message key="Comments"/><font color="red">*</font></label>
                </alepo-core:div>
              <alepo-core:div class="row">
-              <textarea  class="w-100 required"  maxchars="750"></textarea>
+              <textarea name="remark" id="remark"  class="w-100 required"  maxchars="750"></textarea>
                <alepo-core:div class="row"><input type="hidden" id="dispatchDetailsId" name="dispatchDetailsId" maxlength="255" value="<%=data%>" class="required"/></alepo-core:div>
              </alepo-core:div>
              </alepo-core:div>
              </alepo-core:div>
 			<div class="actions alepo-card-footer p-2 mx-2">
-                  <alepo-core:submit id="update-button" onclick="return processRefund();" class="submitbutton" languageKey="Confirm"/>
-                  <alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/>
+                  <alepo-core:submit id="update-button" onclick="return processRefund();" class="update-button" languageKey="Confirm"/>
+                  <alepo-core:button class="cancel-button" id="cancel-button" dependson="cancel" languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/>
             </div>
 </form>
 </div>
