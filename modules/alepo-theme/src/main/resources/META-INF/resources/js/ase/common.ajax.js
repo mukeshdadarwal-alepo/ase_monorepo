@@ -405,6 +405,16 @@ function showSuccessAlert(formId, statusText, toastTime) {
 	});
 	
 }
+function showSuccessAlertMessageDisappear(formId, statusText, toastTime, disableAutoClose) {
+	Liferay.Util.openToast({
+		title: 'Success:',
+		message: statusText,
+		toastProps: {
+			autoClose: disableAutoClose ? false : (toastTime || 10000),
+		},
+		type: 'success',
+	});
+}
 /**
  * 
  * @param formId - it is expected with jquery #  
