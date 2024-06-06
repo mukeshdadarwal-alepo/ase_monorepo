@@ -240,7 +240,7 @@
 					var sendEmail = '<a href="#" style="float:right;" onclick="send_Email('+ data.additional.paymentNumber +',this)"><liferay-ui:message key="SEND_EMAIL" /></a>';
 					transactionTypeChange();
 					clearAndHidePromotionDiv();
-					showSuccessAlert('alepo-postpayments-fm', message + sendEmail, 10000);
+					showSuccessAlertMessageDisappear('alepo-postpayments-fm', message + sendEmail,10000,true);
 					if(typeof data.additional.paymentPromotionType !== 'undefined')
 					{
 						var paymentPromotionType = data.additional.paymentPromotionType;
@@ -361,7 +361,9 @@
 		}
 		return true;
 	}
-	
+	function onSuccessExecute(data){
+		parent.$('#reload-account-summary').click();
+	}	
 	function addBanks(Op,Src,Dst,Cdt) 
 	{
 		if(document.getElementById("paymentMethod").value=="4")
