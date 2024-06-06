@@ -137,7 +137,7 @@
 		url=url.replace("serviceName",encodeURIComponent(serviceName));
 		url=url.replace("serviceOptionName",encodeURIComponent(serviceOptionName));
 		url=url.replace("SERVICETRANSACTION_INDEX",stIndex);
-		modalPopup('Update Services',url,"500","400");
+		modalPopup('Update Services',url,"500","300");
 		return url;
 	}
 	
@@ -160,11 +160,11 @@
 		url=url.replace("SERVICEOPTION_INDEX",serviceOptionIndex);
 		if(cmd == 'block'){			
 			url=url.replace("modecmd","block");
-			modalPopup('Block Service',url,"500","400");
+			modalPopup('Block Service',url,"500","270");
 		}
 		else if(cmd == 'unblock'){
 			url=url.replace("modecmd","unblock");
-			modalPopup('Unblock Service',url,"500","400");
+			modalPopup('Unblock Service',url,"500","270");
 		}
 	}
 	

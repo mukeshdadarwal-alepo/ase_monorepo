@@ -71,7 +71,7 @@
 					$('.response').remove();
 					if($('#deleteusers-customer-fm').valid()){
 						actionHTML = $('#deleteusers-customer-fm').find('.actions').html();
-						$('#deleteusers-customer-fm').find('.actions').html('<span class="processing">&nbsp;</span>');
+						$('#deleteusers-customer-fm').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 						return true;
 					}
 					return false;
@@ -126,7 +126,7 @@
 			<alepo-core:div dependson="tags" class="col-md-6 pb-2">
 				<alepo-core:div class="row"><label><alepo-core:message key="SUBSCRIBER_TAGS" dependson="tags"/></label></alepo-core:div>
 				<alepo-core:div dependson="tags" class="row">	
-					<div class="scrollContainer">
+					<div class="scrollContainer w-100">
 						<div class="tagContainer">
 							<div id="myTags" class="simple-tags autocomplete"></div>
 						</div>
@@ -154,7 +154,7 @@
 			   </alepo-core:div>
 		  </alepo-core:div>
 		</div>
-		<div class="actions alepo-card-footer p-3 mx-2">
+		<div class="actions alepo-card-footer p-2 mx-2">
 			<alepo-core:button id="delete-button"  class="delete-button" languageKey="UPDATE"  onClick="javascript:submitForm();" />
 			<alepo-core:button class="cancel-button" languageKey="Cancel" onclick="Liferay.Popup.close(this);"/>
 		</div>

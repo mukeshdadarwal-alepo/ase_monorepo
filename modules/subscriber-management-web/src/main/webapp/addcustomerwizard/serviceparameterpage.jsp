@@ -149,12 +149,12 @@
 		%>
 			  	
 			  <tr style="display:<%=displayType==4?"none":"" %>">
-			  	<td width="25%">
+			  	<td class="bdr-none" width="25%">
 			  		<label><%=parameterName%></label>
 			  		<input type="hidden" name="parameterName_<%=serviceOptionElementName %>" value="<%=parameterName%>" displayType="<%=displayType %>">
 			  	</td>
-			  	<td width="5%"></td>
-			  	<td width="25%" style="padding-left: 0px">
+			  	<td class="bdr-none" width="5%"></td>
+			  	<td class="bdr-none" width="25%" style="padding-left: 0px">
 			  		<%if(valueInputControl==1 && serviceParameter.isIdentifierForAddon(serviceOptionIndex)){%>
 						<select name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>" style="width: 208px"
 								id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
@@ -261,9 +261,6 @@
 							
 						%>
 						
-							<table style="border:none"> 
-								<tr>
-									<td style="padding-left: 0px">
 										<input 	type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %>  
 												maxlength="50" style="width: 200px;" value="<%=""%>"
 												name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>" 
@@ -271,50 +268,38 @@
 												class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
 										<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button" 
 										onClick="renderURLInv('<%=bundledInventoryParameter %>', '<%=serviceOptionIndex %>', '<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>', '<%=serviceParameter.getInventoryTypeIndex() %>','<%=serviceOptionElementName%>')" 
-										class="btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-3"></i></button>
-									</td>
-								</tr>
-							</table>
+										class="btn btn-outline-primary input-search-icon mr-4"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
 						<%}else{%>								
 							<input 	type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %> 
-									maxlength="50" style="width: 170px;" value="<%=stiValue%>"
+									maxlength="50" value="<%=stiValue%>"
 									name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 									id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 									class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'/>
 						<%} %>		
 					<%
 				    }else if(valueInputControl==11 && "listAccessprofiletemplate".equalsIgnoreCase(externalProcessor) ){
-						%>	
-							<table style="border:none"><tr>
-								<td>						
+						%>
+
 									<input	type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %> 
-											maxlength="50" style="width: 120px;" value="<%=stiValue%>"
+											maxlength="50" value="<%=stiValue%>"
 								 			name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 								 			id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 								 			class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'>
 									<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
                                     onclick="openExternalPopup('<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>');"
-                                    class="search-button btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
-								</td>
-							</tr></table>
+                                    class="search-button btn btn-outline-primary input-search-icon mr-4"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
 					<%
 				    
 					}else if(valueInputControl==11 && "CUGLIst".equalsIgnoreCase(externalProcessor) ){
-						%>	
-						<table style="border:none">
-							<tr>
-								<td>						
+						%>
 									<input 	type="<%=validation.contains("mask")?"password":"text" %>" <%=displayType==3?"readonly":"" %> 
-											maxlength="50" style="width: 120px;" value="<%=stiValue%>" 
+											maxlength="50" value="<%=stiValue%>"
 							 				name="parameterValue_<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"
 							 				class='<%=validation.replaceAll(","," ") +" "+regexClass %> form-control'
 							 				id="outputDataId<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>"/>
 									<button id="search-button_<%=serviceOptionIndex %>_<%=serviceParameter.getParameterName()%>" name="search" type="button"
                                     onClick="openCUGLISTPopup('<%=serviceOptionElementName+"_"+serviceParameter.getParameterName()%>');"
-                                    class="btn btn-outline-primary input-search-icon"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
-								</td>
-							</tr>
-						</table>
+                                    class="btn btn-outline-primary input-search-icon mr-4"><i class="fa-solid fa-magnifying-glass pt-4"></i></button>
 					<%
 				    }else if(valueInputControl==11 && "PackageList".equalsIgnoreCase(externalProcessor) ){ 
 						String[] optionElementName = serviceOptionElementName.split("_");
@@ -344,7 +329,7 @@
 					}%>
 			  	</td>
 			  	
-				<td width="25%" id="viewDetails">
+				<td class="bdr-none" width="25%" id="viewDetails">
 					<%if(StringUtils.isNotEmpty(serviceParameter.getDefaultValue()) && "PackageList".equalsIgnoreCase(externalProcessor)){%>
 						<input type="button" class="button" value="Show" id="show-button" onclick="viewDetailsChannelList('<%=packageName%>');">
 					<%}%>

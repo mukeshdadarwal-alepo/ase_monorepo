@@ -126,7 +126,7 @@
 			<label><font color="red"><liferay-ui:message key="FINALIZING_SUBSCRIBER_HAS_CHILD" /></font></label>
 		</alepo-core:div>
 		
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:div class="actions alepo-card-footer p-2 mx-2">
 			<alepo-core:submit id="update-button" class="submitbutton" languageKey='FINALISE_USER'/>
 			<alepo-core:button class="cancel-button"  languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/> 
 		</alepo-core:div>

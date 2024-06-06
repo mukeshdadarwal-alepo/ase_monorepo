@@ -565,7 +565,7 @@
 	function openPopUp(type, _width=450, _height=300){
 		var blockUnBlockSubscriberURL="<%=blockUnblockURL%>";
 		 blockUnBlockSubscriberURL=blockUnBlockSubscriberURL.replace('replace',type);
-		 modalPopup( type+" Customer Account",blockUnBlockSubscriberURL,500,350);
+		 modalPopup( type+" Customer Account",blockUnBlockSubscriberURL,400,250);
 	}
 
 	function freezeUnFreezePopUp(type, _width, _height)
@@ -577,7 +577,7 @@
 	function approveAccountPopUp()
 	{
 		var approveAccountURL = "<%=approveAccountURL%>";
-		modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', approveAccountURL, '500', '300');
+		modalPopup('<liferay-ui:message key="APPROVE_ACCOUNT" />', approveAccountURL, '500', '260');
 	}
 	function approvePaymentPendingPopUp()
 	{
@@ -587,7 +587,7 @@
 	function revokeSuspendDunningPopup()
 	{
 		var revokeSuspendDunningURL = "<%=revokeSuspendDunningURL%>";
-		modalPopup('<liferay-ui:message key="REVOKE_SUSPEND_DUNNING" />', revokeSuspendDunningURL,500,450);
+		modalPopup('<liferay-ui:message key="REVOKE_SUSPEND_DUNNING" />', revokeSuspendDunningURL,500,430);
 	}
 	function resumeDunningPopup()
 	{
@@ -730,7 +730,7 @@
 		<%}%>
 	}
 	
-	function confirmFreezeDialog(ele, _width=450, _height=550) {
+	function confirmFreezeDialog(ele, _width=430, _height=365) {
 	<%	if(childSubscribers.length > 0) { %>
 			if(confirm('<liferay-ui:message key="FREEZE_CONFIRM_MSG" />')) {
 	<%		}	%>

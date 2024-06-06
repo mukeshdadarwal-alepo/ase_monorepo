@@ -26,7 +26,7 @@ $(document).ready(function(){
    $(".buttonFinish").click(function(){
 		if(validator.valid()){
         $("a", $('#releaseId').find('.actionBar')).hide();
-		$('#releaseId').find('.actionBar').append($("<div class='processingdiv'>"+'<span class="processing">&nbsp;</span>'+"</div>"));
+		$('#releaseId').find('.actionBar').append($("<div class='processingdiv'>"+'<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>'+"</div>"));
 		}
     });	
 	$(".stepContainer",".content").each(function(){

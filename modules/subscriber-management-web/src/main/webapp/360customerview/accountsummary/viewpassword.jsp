@@ -26,7 +26,7 @@
 			        </alepo-core:div>
 		        </alepo-core:div>
 		  </alepo-core:div> 
-		   <alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		   <alepo-core:div class="actions alepo-card-footer p-1 mx-2">
 		            <alepo-core:button class="cancel-button float-right" languageKey="CANCEL" onClick="Liferay.Popup.close(this);"/>
 		    </alepo-core:div>
 		

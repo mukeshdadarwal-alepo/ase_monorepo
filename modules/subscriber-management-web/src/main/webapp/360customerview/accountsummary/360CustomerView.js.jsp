@@ -43,7 +43,7 @@
         var currentTabURL = $currentTabAnchor.attr("href"); // Assuming the href contains the URL or selector
         if (!currentTabURL.startsWith("#")) {
             var $currentTabPanel = $(tabs.find(".ui-tabs-panel").get(currentTabIndex));
-            $currentTabPanel.html('<span class="processing">&nbsp;</span>');
+            $currentTabPanel.html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
             $.ajax({
                 url: currentTabURL,
                 success: function(data) {
@@ -136,6 +136,6 @@
 		smsUrl.setWindowState(LiferayWindowState.POP_UP);
 		%>
 		var url = '<%=smsUrl %>' + '&_' + '<%=smsName%>' + '_userIndex=' + '<%=recId%>' + '&' + 'isFromCustomerList=true';
-		modalPopup('<liferay-ui:message key="SEND_SMS" />', url,'450','465');
+		modalPopup('<liferay-ui:message key="SEND_SMS" />', url,'450','490');
 	}
 </script>

@@ -63,7 +63,7 @@
 								<label><alepo-core:message key="SELECT_SUBSCRIPTION" /> <font color="red">*</font></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:select name="subscriptionIdentifier" class="required">
+								<alepo-core:select name="subscriptionIdentifier" class=" w-100 required">
 										<option value="">--Select Subscription--</option>
 										<c:forEach items="${idMap}" var="identifier">
 											<option value="${identifier.key}">${identifier.value}</option>
@@ -80,7 +80,7 @@
 									<alepo-core:message key="SCRATCH_CARD"  /></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:input name="pin"  id="pin"   />
+								<alepo-core:input name="pin"  id="pin"  class="w-100" />
 								 <input type="hidden" name="<portlet:namespace/>voucherId"  id="voucherId"   />
 							</alepo-core:div>
 						</alepo-core:div>
@@ -92,7 +92,7 @@
 									<alepo-core:message key="PREPAID_CARD_ID"  /></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:input name="voucherId"  id="voucherId"   />
+								<alepo-core:input name="voucherId"  id="voucherId"  class="w-100" />
 							</alepo-core:div>
 						</alepo-core:div>
 						<alepo-core:div class="col-sm-12 pb-2">
@@ -101,7 +101,7 @@
 									<alepo-core:message key="CARD_PASSWORD" /></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:input name="pin" id="pin" />
+								<alepo-core:input name="pin" id="pin" class="w-100" />
 							</alepo-core:div>
 						</alepo-core:div>
 					 </c:when>
@@ -111,7 +111,7 @@
 								<label><alepo-core:message key="COMMENTS" /><font color="red">*</font></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:textarea name="operationComment" class="required" maxchars="750"></alepo-core:textarea>
+								<alepo-core:textarea name="operationComment" class=" w-100 required" maxchars="750"></alepo-core:textarea>
 							</alepo-core:div>
 						</alepo-core:div>
 	</alepo-core:div>

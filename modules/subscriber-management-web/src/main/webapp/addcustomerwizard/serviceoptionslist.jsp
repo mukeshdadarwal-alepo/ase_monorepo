@@ -191,17 +191,17 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                         if (!oldServiceName.equalsIgnoreCase(newServiceName))
                         {%>
                             <tr class='<%=isMandatoryServiceOption?"mandatory":"header" %>'>
-                                <td width="5%">
+                                <td class="bdr-none" width="5%">
                                     <input name='services' type='checkbox' <%=isMandatoryServiceOption?"checked":"" %> optionval='<%=serviceOptionConf.getServiceName()%>'
                                         onclick="return enabledServiceOption('<%=isMandatoryServiceOption%>','<%=serviceOptionConf.getServiceIndex()%>');" 
                                         value="<%=serviceOptionConf.getServiceIndex()%>" serviceid='services<%=serviceOptionConf.getServiceIndex()%>'/>
                                 </td>
-                                <td width="50%"><%=serviceOptionConf.getServiceDisplayName()%>
+                                <td class="bdr-none" width="50%"><%=serviceOptionConf.getServiceDisplayName()%>
                                 </td>
-                                <td width="15%">
+                                <td class="bdr-none" width="15%">
                                     
                                 </td>
-                                <td width="30%" colspan="3" class="serviceMessage" id="serviceMessage<%=serviceOptionConf.getServiceIndex()%>"></td>
+                                <td class="bdr-none" width="30%" colspan="3" class="serviceMessage" id="serviceMessage<%=serviceOptionConf.getServiceIndex()%>"></td>
                             </tr>
                         <%}
                         //Change Http parameter name if purchase count > 1 
@@ -214,7 +214,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                         %>
                         <tbody id="<%=serviceOptionElementName%>">
                             <tr>
-                                <td width="5%">
+                                <td class="bdr-none" width="5%">
                                     <input  name='<%=serviceOptionElementName%>' type="radio" <%=isMandatoryServiceOption?"checked":"" %>  id="<%=serviceOptionConf.getServiceName() +"@"+ serviceOptionConf.getServiceOptionName() %>" optionname="<%=serviceOptionConf.getServiceDisplayName() +"@"+ serviceOptionConf.getServiceOptionDisplayName() %>"
                                             optionval='<%=serviceOptionConf.getServiceIndex()%>' counterval='<%=serviceOptionConf.getServiceOptionIndex()%>'
                                             onclick="return checkIfServiceIsChecked('<%=serviceOptionConf.getServiceIndex()%>','<%=serviceOptionConf.getServiceOptionIndex()%>','<%=serviceOptionElementName%>',this);"
@@ -225,14 +225,14 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                                </script>
                                             <%}%>
                                 </td>
-                                <td width='50%'><%=serviceOptionConf.getServiceOptionDisplayName()%>&nbsp;&nbsp;<%=serviceOptionConf.getDescription()%></td>
-                                <td width='15%'>   
+                                <td class="bdr-none" width='50%'><%=serviceOptionConf.getServiceOptionDisplayName()%>&nbsp;&nbsp;<%=serviceOptionConf.getDescription()%></td>
+                                <td class="bdr-none" width='15%'>
                                 </td>
-                                <td width='15%'>
+                                <td class="bdr-none" width='15%'>
                                 </td>
-                                <td width='15%'>
+                                <td class="bdr-none" width='15%'>
                                 </td>
-                                <td width="5%">
+                                <td class="bdr-none" width="5%">
                                     <%if(serviceOptionConf.getAvailableCount() >1){%>
                                         <!-- 
                                         <input  type='button' name='<%=serviceOptionElementName%>' value="Add"  class="add-button"
@@ -242,11 +242,11 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                 </td>
                             </tr>
                             <tr >
-                                <td width="5%">&nbsp;</td>
-                                <td width='50%'>
+                                <td class="bdr-none" width="5%">&nbsp;</td>
+                                <td class="bdr-none" width='50%'>
                                     <div style="display:none;table-layout: fixed" class='parametersview' id="optionview<%=serviceOptionElementName%>"></div>
                                 </td>
-                                <td width="15%" style="vertical-align:top;">
+                                <td class="bdr-none" width="15%" style="vertical-align:top;">
                                     <table id="periodfeesData" style="border:none;width:100%;table-layout: fixed;">
                                         <%
                                             JSONArray periodFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getPeriodFees());
@@ -265,19 +265,12 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                                 <input type="hidden" class='<%="Actual_PeriodFee_"+serviceOptionConf.getServiceOptionIndex()%>' id='<%="Actual_PeriodFee_"+serviceOptionConf.getServiceOptionIndex()+"_"+feeName%>' value="<%=feeAmount%>">
                                             </td>
                                         </tr>
-                                        <tr>
-                                            <td>
-                                            </td>
-                                            <td>
-                                                <br>
-                                            </td>
-                                        </tr>
                                         <%}%>
                                     </table>
                                 </td>
                                 <input type="hidden" id="currency" value="<%=serviceOptionConf.getServiceOptionCurrency() %>">
 								<input type="hidden" id="decimalPlaces" value="<%=SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "currencyFormat") %>">
-                                <td width="15%" style="vertical-align:top;">
+                                <td class="bdr-none" width="15%" style="vertical-align:top;">
                                     <table id="setupfeesData" style="border:none;width:100%;table-layout: fixed;">
                                         <%
                                             JSONArray setupFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getSetupFees());
@@ -302,7 +295,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                                 <%if(isShowable("SetupFeeWaiverAmount") || isSupervisorRoleAssigned) { 
                                                     if(serviceOptionConf.getSetupFees() != "" && "1".equals(serviceOptionConf.getSetupFeeInstalmentPeriod())){ %>
                                                         <input type="text" placeholder="<liferay-ui:message key="SETUPFEE_WAIVER"/>" id="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" 
-                                                            name="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" class="SetupFeeWaiverAmount number" style="width: 110px;" oninput="validateDecimalInput(event)"
+                                                            name="<%=serviceOptionConf.getServiceName()%>_SetupFeeWaiverAmount_<%=setupfeeName%>" class="SetupFeeWaiverAmount form-control number" style="width: 110px;" oninput="validateDecimalInput(event)"
                                                             <% if (getReadonly("SetupFeeWaiverAmount") != "") { %>
                                                                 readonly="readonly"
                                                             <% } %> />               
@@ -313,7 +306,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                         <%}%>
                                     </table>
                                 </td>
-                                <td width="15%" style="vertical-align:top;">
+                                <td class="bdr-none" width="15%" style="vertical-align:top;">
                                     <table id="depositfeesData" style="border:none;width:100%;table-layout: fixed;">
                                         <%
                                             JSONArray depositFeesArray = JSONFactoryUtil.createJSONArray(serviceOptionConf.getServiceOptionDeposit());
@@ -339,7 +332,7 @@ function checkIfServiceIsChecked(serviceIndex, serviceOptionIndex, serviceOption
                                                     if(serviceOptionConf.getServiceOptionDeposit() != ""){ %>
                                                     <input type="text" placeholder="<liferay-ui:message key="WAIVER_AMOUNT"/>" 
                                                             id="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" style="width: 110px"
-                                                            name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" class="waiverDepositAmount number" size="12px" oninput="validateDecimalInput(event)"
+                                                            name="<%=serviceOptionConf.getServiceName()%>_DepositWaiverAmount_<%=depositfeeName%>" class="waiverDepositAmount form-control number" size="12px" oninput="validateDecimalInput(event)"
                                                             <% if (getReadonly("DepositWaiverAmount") != "") { %>
                                                                 readonly="readonly"
                                                             <% } %> />

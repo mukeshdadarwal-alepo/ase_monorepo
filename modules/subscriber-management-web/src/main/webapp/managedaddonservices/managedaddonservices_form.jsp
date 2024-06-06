@@ -81,7 +81,7 @@ function onSuccessExecute(data){
 <form id="alepo-manageservice-fm" name="<portlet:namespace/>mangeservice-fm" action="<%=updateURL%>" method="POST">
 	
 	<%@ include file="addonservices_content.jsp"%>
-	<div class="actions alepo-card-footer pt-3 mr-0 pr-0">
+	<div class="actions alepo-card-footer pt-2 mr-0 pr-0">
 		<input type="submit" id="savebutton" class="save-button" value="<liferay-ui:message key="UPDATE"/>" />
 		<input type="button" class="cancel-button" 	value="<liferay-ui:message key="CANCEL"/>" onclick="Liferay.Popup.close(this);"/>
 	</div>

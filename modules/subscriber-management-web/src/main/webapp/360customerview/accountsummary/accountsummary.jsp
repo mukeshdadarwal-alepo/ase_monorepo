@@ -8,7 +8,7 @@
 
 <script type="text/javascript">
 function openDeletePopupLink() {
-	modalPopup('Delete User', '<%=openDeletePopup.toString() %>','450','340');
+	modalPopup('Delete User', '<%=openDeletePopup.toString() %>','440','310');
 }
 </script>
 <form id="alepo-acountSummary-fm" name="<portlet:namespace/>fm" action="<%= actionURL %>" method="POST">
@@ -17,7 +17,7 @@ function openDeletePopupLink() {
 	<alepo-core:div class="row" style="padding:5px">
 		
   		<c:if test="${quickLinksEnabled}">
-			<alepo-core:div class="col-auto">
+			<alepo-core:div class="col-auto quicklink px-0 mx-2">
 					<%@ include file="accountsummary_includes/quickLink.jsp"%>
 			</alepo-core:div>
   		</c:if> 

@@ -65,7 +65,7 @@
 			</div>
 
 	</div>
-		<div class="actions alepo-card-footer p-3 mx-2"> 
+		<div class="actions alepo-card-footer p-2 mx-2">
 			
 			<input id="update-button" type="submit" value="<liferay-ui:message key="SAVE"/>">
 			

@@ -69,7 +69,7 @@ jQuery(document).ready(function() {
 		<%}}%>
 		</alepo-core:div>
 
-		<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
+		<alepo-core:div class="actions alepo-card-footer p-2 mx-2">
 			<%if(send) {%>
 			<input type="submit" class="update-button" value="<liferay-ui:message key="SEND"/>" />
 			<%}%>

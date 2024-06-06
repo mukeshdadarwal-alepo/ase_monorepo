@@ -186,7 +186,7 @@
 				
 				if($('#alepo-postpayments-fm').valid() && checkCurrency(true)) {
 					actionHTML = $('#alepo-postpayments-fm').find('.actions').html();
-					$('#alepo-postpayments-fm').find('.actions').html('<span class="processing">&nbsp;</span>');
+					$('#alepo-postpayments-fm').find('.actions').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
 					return true;
 				}
 				$('#changePlanTbl').css('display','none');

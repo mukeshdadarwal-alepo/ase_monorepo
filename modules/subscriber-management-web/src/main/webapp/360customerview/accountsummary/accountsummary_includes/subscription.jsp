@@ -7,15 +7,15 @@
 		$('.subscriptionCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('changeProduct')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','<%=changePlanURL%>',800,600);
+		    	modalPopup('<liferay-ui:message key="CHANGE_PRODUCT" />','<%=changePlanURL%>',800,410);
 		    }else if($(this).parent().attr('class').indexOf('changePlanEOP')>-1){
-		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','<%=changeEOP_URL%>', 600, 600);
+		    	modalPopup('<liferay-ui:message key="CHANGE_PLAN_EOP" />','<%=changeEOP_URL%>', 600, 410);
 		    }else if($(this).parent().attr('class').indexOf('manualRenewal')>-1){
-		    	modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/manualRenew.jsp&CMD=manualrenew&autoRenew=1', 500, 450);
+		    	modalPopup('<liferay-ui:message key="MANUAL_RENEW" />','${openPageUrl}&mvcPath=/360customerview/accountsummary/manualRenew.jsp&CMD=manualrenew&autoRenew=1', 500, 250);
 		    }else if($(this).parent().attr('class').indexOf('manageServices')>-1){
 		    	return openTab(<%=((Map)session.getAttribute("tabsMap")).get("SERVICES") %>);
 		    }else if($(this).parent().attr('class').indexOf('purchaseContract')>-1){
-		    	modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />','<%=purchaseContractURL%>', 600, 600);
+		    	modalPopup('<liferay-ui:message key="PURCHASE_CONTRACT" />','<%=purchaseContractURL%>', 550, 370);
 		    }
 		 });
 		$('.contractCard ul.dropdown-menu a').click(function(event) {
@@ -29,13 +29,13 @@
 		$('.usagebalanceCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('refillByPhysicalVoucher')>-1){
-		    	modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','<%=refillByPhysicalVoucherURL%>', 800,650);
+		    	modalPopup('<liferay-ui:message key="REFILL_BY_PHYSICAL_VOUCHER" />','<%=refillByPhysicalVoucherURL%>', 650,430);
 		    }else if($(this).parent().attr('class').indexOf('vocuherRefillByOfferURL')>-1){
 		    	modalPopup('<liferay-ui:message key="REFILL_BY_OFFER" />','<%=vocuherRefillByOfferURL%>', 800, 800);
 // 		    }else if($(this).parent().attr('class').indexOf('refillByDynamicBalanceURL')>-1){
 // 		    	modalPopup('<liferay-ui:message key="REFILL_DYNAMIC_BALANCE" />','${refillByDynamicBalanceURL}', 600, 600);
 		    }else if($(this).parent().attr('class').indexOf('expiredBanks')>-1){
-		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','<%=showExpiredBanks%>', 900, 450);
+		    	modalPopup('<liferay-ui:message key="EXPIRED_BANKS" />','<%=showExpiredBanks%>', 900, 380);
 	 		}else if($(this).parent().attr('class').indexOf('createStatementLink')>-1){
 	 			createStatementLink();
 	 		}else if($(this).parent().attr('class').indexOf('createValidityStatementLink')>-1){
@@ -45,7 +45,7 @@
 	 		}else if($(this).parent().attr('class').indexOf('manageSharing')>-1){
 		    	modalPopup('<liferay-ui:message key="MANAGE_SHARING" />','<%=manageSharingURL%>', 900, 600);
 	 		}else if($(this).parent().attr('class').indexOf('recurringGiftDetails')>-1){
-		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','<%=recurringGift%>', 900, 450);
+		    	modalPopup('<liferay-ui:message key="RECURRING_GIFT_TRANSFER_DETAILS" />','<%=recurringGift%>', 900, 380);
 	 		}
 		 });
 		$(".bank-block").hide();
@@ -92,7 +92,7 @@
                 'subscriberIndex':${cusPojo.subscriber.subscriberIndex},
             },
             beforeSend: function() {
-                $('#subscriptionBanksTabular').html('<span class="processing">&nbsp;</span>');
+                $('#subscriptionBanksTabular').html('<span class="processing"><i class="fa fa-spinner fa-spin"></i></span>');
             },
             success: function(data) {
                 $('#subscriptionBanksTabular').html(data);
