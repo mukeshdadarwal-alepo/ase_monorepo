@@ -100,6 +100,9 @@ public class ImportExecutor implements Runnable
                 // call Method
                 ctx = prepareContext(importHeader, value, ctx, index);
             }
+            if (!ctx.containsKey("apiversion")) {
+				ctx.setValue("apiversion", "12.0");
+			}
             if(IsOperationLimitNotConsider.equals("true")){
                 ctx.setValue("skipOperationLimitCheck",true);
             }    
