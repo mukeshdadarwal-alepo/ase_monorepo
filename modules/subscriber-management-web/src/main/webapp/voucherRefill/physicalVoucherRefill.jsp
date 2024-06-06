@@ -28,10 +28,9 @@
 		 makeAjaxSubmit('alepo-physicalvoucherrefill-fm', true, true);
 	 	 $('#subscriptionIdentifier').change(function(){
 	 		 if($(this).val() && $(this).val()!=''){
-	 			console.log('selected value : '+$(this).val());
 	 			var identifier=$(this).val().split("-");
 		 		$('#identifier').attr("name",identifier[1]);
-		 		$('#identifier').val(identifier[2]);
+		 		$('#identifier').val(identifier[0]);
 	 		 }else{
 	 			console.log('selected value in else : '+$(this).val());
 	 		 }
