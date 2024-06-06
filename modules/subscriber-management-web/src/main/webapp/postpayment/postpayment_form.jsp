@@ -238,6 +238,7 @@
 					$("#paymentCurrency").removeAttr('disabled');
 					var message = data.statusText + '<a href="#" onclick="getPaymentReciept('+ data.additional.paymentNumber +',this)">'+data.additional.paymentNumber +'</a>';
 					var sendEmail = '<a href="#" style="float:right;" onclick="send_Email('+ data.additional.paymentNumber +',this)"><liferay-ui:message key="SEND_EMAIL" /></a>';
+					parent.$('#reload-account-summary').click();
 					transactionTypeChange();
 					clearAndHidePromotionDiv();
 					showSuccessAlertMessageDisappear('alepo-postpayments-fm', message + sendEmail,10000,true);
@@ -361,9 +362,6 @@
 		}
 		return true;
 	}
-	function onSuccessExecute(data){
-		parent.$('#reload-account-summary').click();
-	}	
 	function addBanks(Op,Src,Dst,Cdt) 
 	{
 		if(document.getElementById("paymentMethod").value=="4")
