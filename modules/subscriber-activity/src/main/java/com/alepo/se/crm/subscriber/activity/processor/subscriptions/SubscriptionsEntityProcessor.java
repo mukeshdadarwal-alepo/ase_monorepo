@@ -13,8 +13,6 @@ import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.portal.kernel.exception.SystemException;
 import com.liferay.portal.kernel.util.GetterUtil;
 
-import java.lang.reflect.InvocationTargetException;
-
 import org.osgi.service.component.annotations.Component;
 
 
@@ -48,6 +46,10 @@ public class SubscriptionsEntityProcessor extends RequestProcessorAbstract
             // Subscription Object set after ManageSubscriptionProcessor
             Subscriptions subscriptionFromRequest = (Subscriptions) UIHelper.getObjectByType(ctx.getKeyparamMap(),
                     UIHelper.returnEntityIMPL(Subscriptions.class));
+            if (GetterUtil.getBoolean(ctx.getValue("subscriptionActive")))
+            {
+                subscriptionFromRequest.setSubscriptionActive(1);
+            }
             // Subscription set in ManageSubscriptionProcessor
             Subscriptions existingDBObj = (Subscriptions) ctx.getValue(Subscriptions.class.getName());
             UIHelper.copyBean(existingDBObj, subscriptionFromRequest, ctx.getKeyparamMap().keySet().toArray(new String[]{}));
