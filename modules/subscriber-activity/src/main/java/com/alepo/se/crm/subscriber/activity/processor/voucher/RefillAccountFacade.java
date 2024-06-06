@@ -14,6 +14,7 @@ import com.alepo.se.workflow.helper.ContextHelperUtil;
 import com.alepo.se.workflow.utils.UIHelper;
 import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
+import com.liferay.portal.kernel.json.JSONObject;
 import com.liferay.portal.kernel.log.Log;
 import com.liferay.portal.kernel.log.LogFactoryUtil;
 import com.liferay.portal.kernel.util.GetterUtil;
@@ -147,11 +148,12 @@ public class RefillAccountFacade
                 + "recharge" + StringPool.FORWARD_SLASH + "voucher");
         int statusCode = restResponse.getStatusCode();
         String statusMessage = StringPool.BLANK;
+        JSONObject restResponseDetails = restResponse.getResponseObject().getJSONObject("details");
         try
         {
-            if (!(statusCode == 200 || statusCode == 0))
+            if (!(statusCode == 200 || statusCode == 0) && restResponseDetails != null)
             {
-                statusMessage = GetterUtil.getString(restResponse.getResponseObject().getJSONObject("details").getString("errorMessage"),
+                statusMessage = GetterUtil.getString(restResponseDetails.getString("errorMessage"),
                         StringPool.BLANK);
             }
         }
