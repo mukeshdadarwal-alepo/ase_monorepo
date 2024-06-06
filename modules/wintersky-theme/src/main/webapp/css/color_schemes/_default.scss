@@ -2765,3 +2765,10 @@ padding-right: 10px !important;
 .moon .accordion-toggle.generic-text-color{
     color: var(--alepo-color1000) !important;
 }
+
+@media (max-width: 1399px) {
+    .dropdown-menu-left {
+        left: auto !important;
+        right: 100%;
+    }
+}
