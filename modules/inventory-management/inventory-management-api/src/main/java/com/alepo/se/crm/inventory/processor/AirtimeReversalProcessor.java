@@ -259,7 +259,7 @@ public class AirtimeReversalProcessor extends RequestProcessor
     }
 
 
-    private void createAirtimeReversal(DispatchOrderDetail dipatchOrderDetails, DispatchOrder dispatchOrder, String remarks, DelegateContext ctx)
+    private void createAirtimeReversal(DispatchOrderDetail dispatchOrderDetails, DispatchOrder dispatchOrder, String remarks, DelegateContext ctx)
             throws SystemException
     {
         try
@@ -274,9 +274,9 @@ public class AirtimeReversalProcessor extends RequestProcessor
             long counter = CounterLocalServiceUtil.increment(AirtimeReversals.class.getName());
             AirtimeReversals airtimereversals = AirtimeReversalsLocalServiceUtil.createAirtimeReversals(counter);
             airtimereversals.setAffiliateIndex(dispatchOrder.getAffiliateIndex());
-            airtimereversals.setDispatchOrderDetailIndex(dipatchOrderDetails.getDispatchOrderDetailIndex());
+            airtimereversals.setDispatchOrderDetailIndex(dispatchOrderDetails.getDispatchOrderDetailIndex());
             airtimereversals.setSalesOrderIndex(dispatchOrder.getSalesOrderIndex());
-            airtimereversals.setSerialNumber(dipatchOrderDetails.getSerialNumber());
+            airtimereversals.setSerialNumber(dispatchOrderDetails.getSerialNumber());
             airtimereversals.setSystemUserIndex(dispatchOrder.getSystemUserIndex());
             airtimereversals.setTransactionDate(new Date());
             airtimereversals.setComments(remarks);
@@ -291,11 +291,19 @@ public class AirtimeReversalProcessor extends RequestProcessor
             String currencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencySymbol");
             ctx.setValue("currencySymbol", currencySymbol);
             AirtimeReversalsLocalServiceUtil.addAirtimeReversals(airtimereversals);
+            markAsReturnedAndUpdateDetail(dispatchOrderDetails);
         }
         catch (PortalException e)
         {
             logger.error(e);
         }
+    }
+
+
+    private void markAsReturnedAndUpdateDetail(DispatchOrderDetail dispatchOrderDetail)
+    {
+        dispatchOrderDetail.setIsReturned(true);
+        DispatchOrderDetailLocalServiceUtil.updateDispatchOrderDetail(dispatchOrderDetail);
     }
 
 
