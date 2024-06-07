@@ -102,7 +102,7 @@ System.out.println("mode---" + mode);
 	 });
 
 	 function onSuccessExecute(data){
-		oTableApplicationRole.draw(true);
+		parent.oTableApplicationRole.draw(true);
 	 }
 	 function showHideIPRange(val){
 			if(val == 'STATICIP'){
