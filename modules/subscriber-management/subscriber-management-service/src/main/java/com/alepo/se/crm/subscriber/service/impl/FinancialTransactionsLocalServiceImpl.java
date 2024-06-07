@@ -67,7 +67,7 @@ public class FinancialTransactionsLocalServiceImpl extends FinancialTransactions
         FinancialTransactions.setTotalInPreferredCurrency(totalInPreferredCurrency);
         FinancialTransactions.setRemark(remark);
         FinancialTransactions.setReference(referenceNumber);
-        FinancialTransactions.setIsActive(true);
+        FinancialTransactions.setStatus(1);
         FinancialTransactions.setLastUpdateDate(new Date());
         super.addFinancialTransactions(FinancialTransactions);
     }

@@ -117,8 +117,8 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
         sb.append(customDate4);
         sb.append(", customDate5=");
         sb.append(customDate5);
-        sb.append(", isActive=");
-        sb.append(isActive);
+        sb.append(", status=");
+        sb.append(status);
         sb.append(", lastUpdateDate=");
         sb.append(lastUpdateDate);
         sb.append("}");
@@ -247,7 +247,7 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
         {
             financialTransactionsImpl.setCustomDate5(new Date(customDate5));
         }
-        financialTransactionsImpl.setIsActive(isActive);
+        financialTransactionsImpl.setStatus(status);
         if (lastUpdateDate == Long.MIN_VALUE)
         {
             financialTransactionsImpl.setLastUpdateDate(null);
@@ -290,7 +290,7 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
         customDate3 = objectInput.readLong();
         customDate4 = objectInput.readLong();
         customDate5 = objectInput.readLong();
-        isActive = objectInput.readBoolean();
+        status = objectInput.readInt();
         lastUpdateDate = objectInput.readLong();
     }
 
@@ -373,7 +373,7 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
         objectOutput.writeLong(customDate3);
         objectOutput.writeLong(customDate4);
         objectOutput.writeLong(customDate5);
-        objectOutput.writeBoolean(isActive);
+        objectOutput.writeInt(status);
         objectOutput.writeLong(lastUpdateDate);
     }
 
@@ -403,6 +403,6 @@ public class FinancialTransactionsCacheModel implements CacheModel<FinancialTran
     public long customDate3;
     public long customDate4;
     public long customDate5;
-    public boolean isActive;
+    public int status;
     public long lastUpdateDate;
 }

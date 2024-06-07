@@ -70,7 +70,7 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
         attributes.put("customDate3", getCustomDate3());
         attributes.put("customDate4", getCustomDate4());
         attributes.put("customDate5", getCustomDate5());
-        attributes.put("isActive", isIsActive());
+        attributes.put("status", getStatus());
         attributes.put("lastUpdateDate", getLastUpdateDate());
         return attributes;
     }
@@ -209,10 +209,10 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
         {
             setCustomDate5(customDate5);
         }
-        Boolean isActive = (Boolean) attributes.get("isActive");
-        if (isActive != null)
+        Integer status = (Integer) attributes.get("status");
+        if (status != null)
         {
-            setIsActive(isActive);
+            setStatus(status);
         }
         Date lastUpdateDate = (Date) attributes.get("lastUpdateDate");
         if (lastUpdateDate != null)
@@ -439,18 +439,6 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
 
 
     /**
-     * Returns the is active of this financial transactions.
-     *
-     * @return the is active of this financial transactions
-     */
-    @Override
-    public boolean getIsActive()
-    {
-        return model.getIsActive();
-    }
-
-
-    /**
      * Returns the last update date of this financial transactions.
      *
      * @return the last update date of this financial transactions
@@ -523,6 +511,18 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
 
 
     /**
+     * Returns the status of this financial transactions.
+     *
+     * @return the status of this financial transactions
+     */
+    @Override
+    public int getStatus()
+    {
+        return model.getStatus();
+    }
+
+
+    /**
      * Returns the subscriber index of this financial transactions.
      *
      * @return the subscriber index of this financial transactions
@@ -567,19 +567,6 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
     public long getTransType()
     {
         return model.getTransType();
-    }
-
-
-    /**
-     * Returns <code>true</code> if this financial transactions is is active.
-     *
-     * @return <code>true</code> if this financial transactions is is active;
-     *         <code>false</code> otherwise
-     */
-    @Override
-    public boolean isIsActive()
-    {
-        return model.isIsActive();
     }
 
 
@@ -808,18 +795,6 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
 
 
     /**
-     * Sets whether this financial transactions is is active.
-     *
-     * @param isActive the is active of this financial transactions
-     */
-    @Override
-    public void setIsActive(boolean isActive)
-    {
-        model.setIsActive(isActive);
-    }
-
-
-    /**
      * Sets the last update date of this financial transactions.
      *
      * @param lastUpdateDate the last update date of this financial transactions
@@ -888,6 +863,18 @@ public class FinancialTransactionsWrapper extends BaseModelWrapper<FinancialTran
     public void setRemark(String remark)
     {
         model.setRemark(remark);
+    }
+
+
+    /**
+     * Sets the status of this financial transactions.
+     *
+     * @param status the status of this financial transactions
+     */
+    @Override
+    public void setStatus(int status)
+    {
+        model.setStatus(status);
     }
 
 

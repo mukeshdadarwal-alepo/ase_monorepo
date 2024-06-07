@@ -279,7 +279,7 @@ create table financialTransactions (
 	customDate3 DATE null,
 	customDate4 DATE null,
 	customDate5 DATE null,
-	IsActive BOOLEAN,
+	Status INTEGER,
 	LastUpdateDate DATE null
 );
 

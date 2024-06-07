@@ -758,7 +758,7 @@
 		<column name="customDate3" type="Date" db-name="customDate3" />
 		<column name="customDate4" type="Date" db-name="customDate4" />
 		<column name="customDate5" type="Date" db-name="customDate5" />
-		<column name="isActive" type="boolean" db-name="IsActive" />
+		<column name="status" type="int" db-name="Status" />
 		<column name="lastUpdateDate" type="Date" db-name="LastUpdateDate" />
 	</entity>
 		<entity name="BillTestTarget" table="billTestTarget" local-service="true" cache-enabled="false">

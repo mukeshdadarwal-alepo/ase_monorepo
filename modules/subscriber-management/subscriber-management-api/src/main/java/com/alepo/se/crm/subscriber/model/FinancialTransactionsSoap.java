@@ -58,7 +58,7 @@ public class FinancialTransactionsSoap implements Serializable
         soapModel.setCustomDate3(model.getCustomDate3());
         soapModel.setCustomDate4(model.getCustomDate4());
         soapModel.setCustomDate5(model.getCustomDate5());
-        soapModel.setIsActive(model.isIsActive());
+        soapModel.setStatus(model.getStatus());
         soapModel.setLastUpdateDate(model.getLastUpdateDate());
         return soapModel;
     }
@@ -434,21 +434,15 @@ public class FinancialTransactionsSoap implements Serializable
     }
 
 
-    public boolean getIsActive()
+    public int getStatus()
     {
-        return _isActive;
+        return _status;
     }
 
 
-    public boolean isIsActive()
+    public void setStatus(int status)
     {
-        return _isActive;
-    }
-
-
-    public void setIsActive(boolean isActive)
-    {
-        _isActive = isActive;
+        _status = status;
     }
 
 
@@ -489,6 +483,6 @@ public class FinancialTransactionsSoap implements Serializable
     private Date _customDate3;
     private Date _customDate4;
     private Date _customDate5;
-    private boolean _isActive;
+    private int _status;
     private Date _lastUpdateDate;
 }

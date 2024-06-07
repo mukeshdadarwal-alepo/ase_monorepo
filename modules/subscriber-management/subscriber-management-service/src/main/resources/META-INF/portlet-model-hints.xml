@@ -206,7 +206,7 @@
 		<field name="customDate3" type="Date" />
 		<field name="customDate4" type="Date" />
 		<field name="customDate5" type="Date" />
-		<field name="isActive" type="boolean" />
+		<field name="status" type="int" />
 		<field name="lastUpdateDate" type="Date" />
 	</model>
 	<model name="com.alepo.se.crm.subscriber.model.FreezeRequests">
