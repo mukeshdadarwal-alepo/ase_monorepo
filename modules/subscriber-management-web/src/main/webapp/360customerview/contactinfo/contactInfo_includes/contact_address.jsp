@@ -73,7 +73,10 @@
 			$("#shippingzip").val($("#zip").val());
 			$('#shippingzip').prop("readonly", true);
 			$("#<portlet:namespace/>shippingcountry").val($("#<portlet:namespace/>country").val());
-			$("#<portlet:namespace/>shippingstate").val($("#<portlet:namespace/>state").val());
+			setShippingState($("#<portlet:namespace/>country").val());
+			setTimeout(function() {
+	            $("#<portlet:namespace/>shippingstate").val($("#<portlet:namespace/>state").val());
+	        }, 100);
 		}
 		else
 		{
@@ -89,6 +92,29 @@
 			$("#<portlet:namespace/>shippingcountry").val("");
 			$("#<portlet:namespace/>shippingstate").val("");
 		}
+	}
+	
+	function setShippingState(countryId) {
+	    Liferay.Address.getRegions(
+	        function(stateTable) {
+	            var $stateSelect = $('#<portlet:namespace/>shippingstate');
+
+	            // Clear existing options
+	            $stateSelect.empty();
+
+	            // Add the default empty option
+	            $stateSelect.append('<option selected value="0"></option>');
+
+	            // Add each state as an option
+	            stateTable.forEach(function(state) {
+	                $stateSelect.append(
+	                    $('<option></option>')
+	                    .val(state.regionId)
+	                    .text(state.name)
+	                );
+	            });
+	        },
+	        countryId);
 	}
 </script>
 
