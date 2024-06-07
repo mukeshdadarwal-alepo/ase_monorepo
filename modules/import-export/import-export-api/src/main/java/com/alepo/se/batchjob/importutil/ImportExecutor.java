@@ -36,6 +36,7 @@ public class ImportExecutor implements Runnable
     private static Log logger = LogFactoryUtil.getLog(ImportExecutor.class);
     //
     UserThreadObject userThreadObject;
+    private static final String apiversion = "12.0";
 
 
     /**
@@ -101,7 +102,7 @@ public class ImportExecutor implements Runnable
                 ctx = prepareContext(importHeader, value, ctx, index);
             }
             if (!ctx.containsKey("apiversion")) {
-                ctx.setValue("apiversion", "12.0");
+                ctx.setValue("apiversion", apiversion);
             }
             if(IsOperationLimitNotConsider.equals("true")){
                 ctx.setValue("skipOperationLimitCheck",true);
