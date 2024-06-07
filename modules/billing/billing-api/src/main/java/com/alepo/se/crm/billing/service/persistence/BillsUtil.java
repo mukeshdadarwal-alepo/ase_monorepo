@@ -18,6 +18,7 @@ import com.liferay.portal.kernel.service.ServiceContext;
 import com.liferay.portal.kernel.util.OrderByComparator;
 
 import java.io.Serializable;
+
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -44,13 +45,13 @@ import org.osgi.util.tracker.ServiceTracker;
  */
 public class BillsUtil
 {
-
     /*
      * NOTE FOR DEVELOPERS:
      *
      * Never modify this class directly. Modify <code>service.xml</code> and rerun
      * ServiceBuilder to regenerate this class.
      */
+
     /**
      * @see com.liferay.portal.kernel.service.persistence.BasePersistence#clearCache()
      */
@@ -405,22 +406,22 @@ public class BillsUtil
 
     /**
      * Returns all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
-     * isActive = &#63;.
+     * status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @return the matching billses
      */
-    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive)
+    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status)
     {
-        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, isActive);
+        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status);
     }
 
 
     /**
      * Returns a range of all the billses where userIndex = &#63; and unpaidAmount &gt;
-     * &#63; and isActive = &#63;.
+     * &#63; and status = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -435,20 +436,20 @@ public class BillsUtil
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @return the range of matching billses
      */
-    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive, int start, int end)
+    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end)
     {
-        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, isActive, start, end);
+        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, start, end);
     }
 
 
     /**
      * Returns an ordered range of all the billses where userIndex = &#63; and
-     * unpaidAmount &gt; &#63; and isActive = &#63;.
+     * unpaidAmount &gt; &#63; and status = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -463,23 +464,23 @@ public class BillsUtil
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
      *            <code>null</code>)
      * @return the ordered range of matching billses
      */
-    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive, int start, int end,
+    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end,
             OrderByComparator<Bills> orderByComparator)
     {
-        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, isActive, start, end, orderByComparator);
+        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, start, end, orderByComparator);
     }
 
 
     /**
      * Returns an ordered range of all the billses where userIndex = &#63; and
-     * unpaidAmount &gt; &#63; and isActive = &#63;.
+     * unpaidAmount &gt; &#63; and status = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -494,7 +495,7 @@ public class BillsUtil
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -502,133 +503,133 @@ public class BillsUtil
      * @param useFinderCache whether to use the finder cache
      * @return the ordered range of matching billses
      */
-    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive, int start, int end,
+    public static List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end,
             OrderByComparator<Bills> orderByComparator, boolean useFinderCache)
     {
-        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, isActive, start, end, orderByComparator, useFinderCache);
+        return getPersistence().findByUnPaidAmount(userIndex, unpaidAmount, status, start, end, orderByComparator, useFinderCache);
     }
 
 
     /**
      * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and isActive = &#63;.
+     * &gt; &#63; and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bills
      * @throws NoSuchBillsException if a matching bills could not be found
      */
-    public static Bills findByUnPaidAmount_First(long userIndex, double unpaidAmount, boolean isActive, OrderByComparator<Bills> orderByComparator)
+    public static Bills findByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
             throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByUnPaidAmount_First(userIndex, unpaidAmount, isActive, orderByComparator);
+        return getPersistence().findByUnPaidAmount_First(userIndex, unpaidAmount, status, orderByComparator);
     }
 
 
     /**
      * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and isActive = &#63;.
+     * &gt; &#63; and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bills, or <code>null</code> if a matching bills could
      *         not be found
      */
-    public static Bills fetchByUnPaidAmount_First(long userIndex, double unpaidAmount, boolean isActive, OrderByComparator<Bills> orderByComparator)
+    public static Bills fetchByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
     {
-        return getPersistence().fetchByUnPaidAmount_First(userIndex, unpaidAmount, isActive, orderByComparator);
+        return getPersistence().fetchByUnPaidAmount_First(userIndex, unpaidAmount, status, orderByComparator);
     }
 
 
     /**
      * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and isActive = &#63;.
+     * &gt; &#63; and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bills
      * @throws NoSuchBillsException if a matching bills could not be found
      */
-    public static Bills findByUnPaidAmount_Last(long userIndex, double unpaidAmount, boolean isActive, OrderByComparator<Bills> orderByComparator)
+    public static Bills findByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
             throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByUnPaidAmount_Last(userIndex, unpaidAmount, isActive, orderByComparator);
+        return getPersistence().findByUnPaidAmount_Last(userIndex, unpaidAmount, status, orderByComparator);
     }
 
 
     /**
      * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and isActive = &#63;.
+     * &gt; &#63; and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bills, or <code>null</code> if a matching bills could not
      *         be found
      */
-    public static Bills fetchByUnPaidAmount_Last(long userIndex, double unpaidAmount, boolean isActive, OrderByComparator<Bills> orderByComparator)
+    public static Bills fetchByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
     {
-        return getPersistence().fetchByUnPaidAmount_Last(userIndex, unpaidAmount, isActive, orderByComparator);
+        return getPersistence().fetchByUnPaidAmount_Last(userIndex, unpaidAmount, status, orderByComparator);
     }
 
 
     /**
      * Returns the billses before and after the current bills in the ordered set where
-     * userIndex = &#63; and unpaidAmount &gt; &#63; and isActive = &#63;.
+     * userIndex = &#63; and unpaidAmount &gt; &#63; and status = &#63;.
      *
      * @param billIndex the primary key of the current bills
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bills
      * @throws NoSuchBillsException if a bills with the primary key could not be found
      */
-    public static Bills[] findByUnPaidAmount_PrevAndNext(long billIndex, long userIndex, double unpaidAmount, boolean isActive,
+    public static Bills[] findByUnPaidAmount_PrevAndNext(long billIndex, long userIndex, double unpaidAmount, int status,
             OrderByComparator<Bills> orderByComparator) throws com.alepo.se.crm.billing.exception.NoSuchBillsException
     {
-        return getPersistence().findByUnPaidAmount_PrevAndNext(billIndex, userIndex, unpaidAmount, isActive, orderByComparator);
+        return getPersistence().findByUnPaidAmount_PrevAndNext(billIndex, userIndex, unpaidAmount, status, orderByComparator);
     }
 
 
     /**
      * Removes all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
-     * isActive = &#63; from the database.
+     * status = &#63; from the database.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      */
-    public static void removeByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive)
+    public static void removeByUnPaidAmount(long userIndex, double unpaidAmount, int status)
     {
-        getPersistence().removeByUnPaidAmount(userIndex, unpaidAmount, isActive);
+        getPersistence().removeByUnPaidAmount(userIndex, unpaidAmount, status);
     }
 
 
     /**
      * Returns the number of billses where userIndex = &#63; and unpaidAmount &gt; &#63;
-     * and isActive = &#63;.
+     * and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @return the number of matching billses
      */
-    public static int countByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive)
+    public static int countByUnPaidAmount(long userIndex, double unpaidAmount, int status)
     {
-        return getPersistence().countByUnPaidAmount(userIndex, unpaidAmount, isActive);
+        return getPersistence().countByUnPaidAmount(userIndex, unpaidAmount, status);
     }
 
 

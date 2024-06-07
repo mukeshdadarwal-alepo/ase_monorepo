@@ -45,10 +45,10 @@ public final class InvoicePathUtil
         {
             Map<String, String> configMap = ConfUtil.getInstance().getKeyValues("[Misc]", "rbs.conf");
             String webInvoicePath = configMap.get("GlobalFileBasePath");
-            String mainquery = "select bills.IsActive from bills where billIndex=" + invoiceNumber;
-            List<Object> IsActive = CustomQueryLocalServiceUtil.queryResultSet(mainquery, 1000);
+            String mainquery = "select bills.Status from bills where billIndex=" + invoiceNumber;
+            List<Object> status = CustomQueryLocalServiceUtil.queryResultSet(mainquery, 1000);
             String fileName = "";
-            if (IsActive.contains(false))
+            if (status.contains(0))
             {
                 fileName = (cal.get(Calendar.MONTH) + 1) + "-" + cal.get(Calendar.DAY_OF_MONTH) + "-" + "cancelledinvoice-" + invoiceNumber + ".pdf";
             }

@@ -156,6 +156,6 @@ public class BillsLocalServiceImpl extends BillsLocalServiceBaseImpl
 
     public List<Bills> getUnPaidBills(long subscriberIndex) throws SystemException
     {
-        return billsPersistence.findByUnPaidAmount(subscriberIndex, 0d, true);
+        return billsPersistence.findByUnPaidAmount(subscriberIndex, 0d, 1);
     }
 }

@@ -547,27 +547,19 @@ public interface BillsModel extends BaseModel<Bills>
 
 
     /**
-     * Returns the is active of this bills.
+     * Returns the status of this bills.
      *
-     * @return the is active of this bills
+     * @return the status of this bills
      */
-    public boolean getIsActive();
+    public int getStatus();
 
 
     /**
-     * Returns <code>true</code> if this bills is is active.
+     * Sets the status of this bills.
      *
-     * @return <code>true</code> if this bills is is active; <code>false</code> otherwise
+     * @param status the status of this bills
      */
-    public boolean isIsActive();
-
-
-    /**
-     * Sets whether this bills is is active.
-     *
-     * @param isActive the is active of this bills
-     */
-    public void setIsActive(boolean isActive);
+    public void setStatus(int status);
 
 
     /**

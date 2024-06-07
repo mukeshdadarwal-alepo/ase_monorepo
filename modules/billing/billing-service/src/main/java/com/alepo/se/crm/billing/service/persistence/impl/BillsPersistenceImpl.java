@@ -92,7 +92,6 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private FinderPath _finderPathFetchByBills;
     private FinderPath _finderPathCountByBills;
 
-
     /**
      * Returns the bills where billIndex = &#63; and userIndex = &#63; or throws a
      * <code>NoSuchBillsException</code> if it could not be found.
@@ -298,7 +297,6 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private FinderPath _finderPathWithPaginationFindByBillsBySubscriberIndex;
     private FinderPath _finderPathWithoutPaginationFindByBillsBySubscriberIndex;
     private FinderPath _finderPathCountByBillsBySubscriberIndex;
-
 
     /**
      * Returns all the billses where userIndex = &#63;.
@@ -776,26 +774,25 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     private FinderPath _finderPathWithPaginationFindByUnPaidAmount;
     private FinderPath _finderPathWithPaginationCountByUnPaidAmount;
 
-
     /**
      * Returns all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
-     * isActive = &#63;.
+     * status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @return the matching billses
      */
     @Override
-    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive)
+    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status)
     {
-        return findByUnPaidAmount(userIndex, unpaidAmount, isActive, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
+        return findByUnPaidAmount(userIndex, unpaidAmount, status, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null);
     }
 
 
     /**
      * Returns a range of all the billses where userIndex = &#63; and unpaidAmount &gt;
-     * &#63; and isActive = &#63;.
+     * &#63; and status = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -810,21 +807,21 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @return the range of matching billses
      */
     @Override
-    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive, int start, int end)
+    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end)
     {
-        return findByUnPaidAmount(userIndex, unpaidAmount, isActive, start, end, null);
+        return findByUnPaidAmount(userIndex, unpaidAmount, status, start, end, null);
     }
 
 
     /**
      * Returns an ordered range of all the billses where userIndex = &#63; and
-     * unpaidAmount &gt; &#63; and isActive = &#63;.
+     * unpaidAmount &gt; &#63; and status = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -839,7 +836,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -847,16 +844,16 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
      * @return the ordered range of matching billses
      */
     @Override
-    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive, int start, int end,
+    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end,
             OrderByComparator<Bills> orderByComparator)
     {
-        return findByUnPaidAmount(userIndex, unpaidAmount, isActive, start, end, orderByComparator, true);
+        return findByUnPaidAmount(userIndex, unpaidAmount, status, start, end, orderByComparator, true);
     }
 
 
     /**
      * Returns an ordered range of all the billses where userIndex = &#63; and
-     * unpaidAmount &gt; &#63; and isActive = &#63;.
+     * unpaidAmount &gt; &#63; and status = &#63;.
      *
      * <p>
      * Useful when paginating results. Returns a maximum of <code>end - start</code>
@@ -871,7 +868,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param start the lower bound of the range of billses
      * @param end the upper bound of the range of billses (not inclusive)
      * @param orderByComparator the comparator to order the results by (optionally
@@ -880,13 +877,13 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
      * @return the ordered range of matching billses
      */
     @Override
-    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive, int start, int end,
+    public List<Bills> findByUnPaidAmount(long userIndex, double unpaidAmount, int status, int start, int end,
             OrderByComparator<Bills> orderByComparator, boolean useFinderCache)
     {
         FinderPath finderPath = null;
         Object[] finderArgs = null;
         finderPath = _finderPathWithPaginationFindByUnPaidAmount;
-        finderArgs = new Object[]{userIndex, unpaidAmount, isActive, start, end, orderByComparator};
+        finderArgs = new Object[]{userIndex, unpaidAmount, status, start, end, orderByComparator};
         List<Bills> list = null;
         if (useFinderCache)
         {
@@ -895,7 +892,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
             {
                 for (Bills bills : list)
                 {
-                    if ((userIndex != bills.getUserIndex()) || (unpaidAmount >= bills.getUnpaidAmount()) || (isActive != bills.isIsActive()))
+                    if ((userIndex != bills.getUserIndex()) || (unpaidAmount >= bills.getUnpaidAmount()) || (status != bills.getStatus()))
                     {
                         list = null;
                         break;
@@ -917,7 +914,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
             sb.append(_SQL_SELECT_BILLS_WHERE);
             sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2);
             sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2);
-            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_ISACTIVE_2);
+            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2);
             if (orderByComparator != null)
             {
                 appendOrderByComparator(sb, _ORDER_BY_ENTITY_ALIAS, orderByComparator);
@@ -935,7 +932,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(unpaidAmount);
-                queryPos.add(isActive);
+                queryPos.add(status);
                 list = (List<Bills>) QueryUtil.list(query, getDialect(), start, end);
                 cacheResult(list);
                 if (useFinderCache)
@@ -958,21 +955,21 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
 
     /**
      * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and isActive = &#63;.
+     * &gt; &#63; and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bills
      * @throws NoSuchBillsException if a matching bills could not be found
      */
     @Override
-    public Bills findByUnPaidAmount_First(long userIndex, double unpaidAmount, boolean isActive, OrderByComparator<Bills> orderByComparator)
+    public Bills findByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
             throws NoSuchBillsException
     {
-        Bills bills = fetchByUnPaidAmount_First(userIndex, unpaidAmount, isActive, orderByComparator);
+        Bills bills = fetchByUnPaidAmount_First(userIndex, unpaidAmount, status, orderByComparator);
         if (bills != null)
         {
             return bills;
@@ -983,8 +980,8 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
         sb.append(userIndex);
         sb.append(", unpaidAmount>");
         sb.append(unpaidAmount);
-        sb.append(", isActive=");
-        sb.append(isActive);
+        sb.append(", status=");
+        sb.append(status);
         sb.append("}");
         throw new NoSuchBillsException(sb.toString());
     }
@@ -992,20 +989,20 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
 
     /**
      * Returns the first bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and isActive = &#63;.
+     * &gt; &#63; and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the first matching bills, or <code>null</code> if a matching bills could
      *         not be found
      */
     @Override
-    public Bills fetchByUnPaidAmount_First(long userIndex, double unpaidAmount, boolean isActive, OrderByComparator<Bills> orderByComparator)
+    public Bills fetchByUnPaidAmount_First(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
     {
-        List<Bills> list = findByUnPaidAmount(userIndex, unpaidAmount, isActive, 0, 1, orderByComparator);
+        List<Bills> list = findByUnPaidAmount(userIndex, unpaidAmount, status, 0, 1, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1016,21 +1013,21 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
 
     /**
      * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and isActive = &#63;.
+     * &gt; &#63; and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bills
      * @throws NoSuchBillsException if a matching bills could not be found
      */
     @Override
-    public Bills findByUnPaidAmount_Last(long userIndex, double unpaidAmount, boolean isActive, OrderByComparator<Bills> orderByComparator)
+    public Bills findByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
             throws NoSuchBillsException
     {
-        Bills bills = fetchByUnPaidAmount_Last(userIndex, unpaidAmount, isActive, orderByComparator);
+        Bills bills = fetchByUnPaidAmount_Last(userIndex, unpaidAmount, status, orderByComparator);
         if (bills != null)
         {
             return bills;
@@ -1041,8 +1038,8 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
         sb.append(userIndex);
         sb.append(", unpaidAmount>");
         sb.append(unpaidAmount);
-        sb.append(", isActive=");
-        sb.append(isActive);
+        sb.append(", status=");
+        sb.append(status);
         sb.append("}");
         throw new NoSuchBillsException(sb.toString());
     }
@@ -1050,25 +1047,25 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
 
     /**
      * Returns the last bills in the ordered set where userIndex = &#63; and unpaidAmount
-     * &gt; &#63; and isActive = &#63;.
+     * &gt; &#63; and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the last matching bills, or <code>null</code> if a matching bills could not
      *         be found
      */
     @Override
-    public Bills fetchByUnPaidAmount_Last(long userIndex, double unpaidAmount, boolean isActive, OrderByComparator<Bills> orderByComparator)
+    public Bills fetchByUnPaidAmount_Last(long userIndex, double unpaidAmount, int status, OrderByComparator<Bills> orderByComparator)
     {
-        int count = countByUnPaidAmount(userIndex, unpaidAmount, isActive);
+        int count = countByUnPaidAmount(userIndex, unpaidAmount, status);
         if (count == 0)
         {
             return null;
         }
-        List<Bills> list = findByUnPaidAmount(userIndex, unpaidAmount, isActive, count - 1, count, orderByComparator);
+        List<Bills> list = findByUnPaidAmount(userIndex, unpaidAmount, status, count - 1, count, orderByComparator);
         if (!list.isEmpty())
         {
             return list.get(0);
@@ -1079,19 +1076,19 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
 
     /**
      * Returns the billses before and after the current bills in the ordered set where
-     * userIndex = &#63; and unpaidAmount &gt; &#63; and isActive = &#63;.
+     * userIndex = &#63; and unpaidAmount &gt; &#63; and status = &#63;.
      *
      * @param billIndex the primary key of the current bills
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @param orderByComparator the comparator to order the set by (optionally
      *            <code>null</code>)
      * @return the previous, current, and next bills
      * @throws NoSuchBillsException if a bills with the primary key could not be found
      */
     @Override
-    public Bills[] findByUnPaidAmount_PrevAndNext(long billIndex, long userIndex, double unpaidAmount, boolean isActive,
+    public Bills[] findByUnPaidAmount_PrevAndNext(long billIndex, long userIndex, double unpaidAmount, int status,
             OrderByComparator<Bills> orderByComparator) throws NoSuchBillsException
     {
         Bills bills = findByPrimaryKey(billIndex);
@@ -1100,9 +1097,9 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
         {
             session = openSession();
             Bills[] array = new BillsImpl[3];
-            array[0] = getByUnPaidAmount_PrevAndNext(session, bills, userIndex, unpaidAmount, isActive, orderByComparator, true);
+            array[0] = getByUnPaidAmount_PrevAndNext(session, bills, userIndex, unpaidAmount, status, orderByComparator, true);
             array[1] = bills;
-            array[2] = getByUnPaidAmount_PrevAndNext(session, bills, userIndex, unpaidAmount, isActive, orderByComparator, false);
+            array[2] = getByUnPaidAmount_PrevAndNext(session, bills, userIndex, unpaidAmount, status, orderByComparator, false);
             return array;
         }
         catch (Exception exception)
@@ -1116,7 +1113,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
     }
 
 
-    protected Bills getByUnPaidAmount_PrevAndNext(Session session, Bills bills, long userIndex, double unpaidAmount, boolean isActive,
+    protected Bills getByUnPaidAmount_PrevAndNext(Session session, Bills bills, long userIndex, double unpaidAmount, int status,
             OrderByComparator<Bills> orderByComparator, boolean previous)
     {
         StringBundler sb = null;
@@ -1132,7 +1129,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
         sb.append(_SQL_SELECT_BILLS_WHERE);
         sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2);
         sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2);
-        sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_ISACTIVE_2);
+        sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2);
         if (orderByComparator != null)
         {
             String[] orderByConditionFields = orderByComparator.getOrderByConditionFields();
@@ -1208,7 +1205,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
         QueryPos queryPos = QueryPos.getInstance(query);
         queryPos.add(userIndex);
         queryPos.add(unpaidAmount);
-        queryPos.add(isActive);
+        queryPos.add(status);
         if (orderByComparator != null)
         {
             for (Object orderByConditionValue : orderByComparator.getOrderByConditionValues(bills))
@@ -1230,16 +1227,16 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
 
     /**
      * Removes all the billses where userIndex = &#63; and unpaidAmount &gt; &#63; and
-     * isActive = &#63; from the database.
+     * status = &#63; from the database.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      */
     @Override
-    public void removeByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive)
+    public void removeByUnPaidAmount(long userIndex, double unpaidAmount, int status)
     {
-        for (Bills bills : findByUnPaidAmount(userIndex, unpaidAmount, isActive, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
+        for (Bills bills : findByUnPaidAmount(userIndex, unpaidAmount, status, QueryUtil.ALL_POS, QueryUtil.ALL_POS, null))
         {
             remove(bills);
         }
@@ -1248,18 +1245,18 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
 
     /**
      * Returns the number of billses where userIndex = &#63; and unpaidAmount &gt; &#63;
-     * and isActive = &#63;.
+     * and status = &#63;.
      *
      * @param userIndex the user index
      * @param unpaidAmount the unpaid amount
-     * @param isActive the is active
+     * @param status the status
      * @return the number of matching billses
      */
     @Override
-    public int countByUnPaidAmount(long userIndex, double unpaidAmount, boolean isActive)
+    public int countByUnPaidAmount(long userIndex, double unpaidAmount, int status)
     {
         FinderPath finderPath = _finderPathWithPaginationCountByUnPaidAmount;
-        Object[] finderArgs = new Object[]{userIndex, unpaidAmount, isActive};
+        Object[] finderArgs = new Object[]{userIndex, unpaidAmount, status};
         Long count = (Long) dummyFinderCache.getResult(finderPath, finderArgs);
         if (count == null)
         {
@@ -1267,7 +1264,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
             sb.append(_SQL_COUNT_BILLS_WHERE);
             sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2);
             sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2);
-            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_ISACTIVE_2);
+            sb.append(_FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2);
             String sql = sb.toString();
             Session session = null;
             try
@@ -1277,7 +1274,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
                 QueryPos queryPos = QueryPos.getInstance(query);
                 queryPos.add(userIndex);
                 queryPos.add(unpaidAmount);
-                queryPos.add(isActive);
+                queryPos.add(status);
                 count = (Long) query.uniqueResult();
                 dummyFinderCache.putResult(finderPath, finderArgs, count);
             }
@@ -1295,8 +1292,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
 
     private static final String _FINDER_COLUMN_UNPAIDAMOUNT_USERINDEX_2 = "bills.userIndex = ? AND ";
     private static final String _FINDER_COLUMN_UNPAIDAMOUNT_UNPAIDAMOUNT_2 = "bills.unpaidAmount > ? AND ";
-    private static final String _FINDER_COLUMN_UNPAIDAMOUNT_ISACTIVE_2 = "bills.isActive = ?";
-
+    private static final String _FINDER_COLUMN_UNPAIDAMOUNT_STATUS_2 = "bills.status = ?";
 
     public BillsPersistenceImpl()
     {
@@ -1328,7 +1324,7 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
         dbColumnNames.put("unpaidAmount", "UnpaidAmount");
         dbColumnNames.put("payBydate", "PayBydate");
         dbColumnNames.put("sendForAllocation", "SendForAllocation");
-        dbColumnNames.put("isActive", "IsActive");
+        dbColumnNames.put("status", "Status");
         dbColumnNames.put("referenceBillIndex", "ReferenceBillIndex");
         dbColumnNames.put("customField1", "CustomField1");
         dbColumnNames.put("customField2", "CustomField2");
@@ -1897,11 +1893,11 @@ public class BillsPersistenceImpl extends BasePersistenceImpl<Bills> implements 
                 new String[]{Long.class.getName()}, new String[]{"UserIndex"}, false);
         _finderPathWithPaginationFindByUnPaidAmount = new FinderPath(
                 FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "findByUnPaidAmount", new String[]{Long.class.getName(), Double.class.getName(),
-                        Boolean.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
-                new String[]{"UserIndex", "UnpaidAmount", "IsActive"}, true);
+                        Integer.class.getName(), Integer.class.getName(), Integer.class.getName(), OrderByComparator.class.getName()},
+                new String[]{"UserIndex", "UnpaidAmount", "Status"}, true);
         _finderPathWithPaginationCountByUnPaidAmount = new FinderPath(FINDER_CLASS_NAME_LIST_WITH_PAGINATION, "countByUnPaidAmount",
-                new String[]{Long.class.getName(), Double.class.getName(), Boolean.class.getName()},
-                new String[]{"UserIndex", "UnpaidAmount", "IsActive"}, false);
+                new String[]{Long.class.getName(), Double.class.getName(), Integer.class.getName()},
+                new String[]{"UserIndex", "UnpaidAmount", "Status"}, false);
     }
 
 

@@ -78,7 +78,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
             {"Exported3", Types.INTEGER}, {"DueDate", Types.TIMESTAMP}, {"InvoicePath", Types.VARCHAR}, {"PreferredCurrency", Types.VARCHAR},
             {"TotalForeignCurrencyCharge", Types.FLOAT}, {"ToForeignCurrencyExchRate", Types.FLOAT}, {"FromForeignCurrencyExchRate", Types.FLOAT},
             {"ForeignCurrencyTotal", Types.DOUBLE}, {"ForeignCurrencySubTotal", Types.DOUBLE}, {"UnpaidAmount", Types.DOUBLE},
-            {"PayBydate", Types.TIMESTAMP}, {"SendForAllocation", Types.BOOLEAN}, {"IsActive", Types.BOOLEAN}, {"ReferenceBillIndex", Types.INTEGER},
+            {"PayBydate", Types.TIMESTAMP}, {"SendForAllocation", Types.BOOLEAN}, {"Status", Types.INTEGER}, {"ReferenceBillIndex", Types.INTEGER},
             {"CustomField1", Types.VARCHAR}, {"CustomField2", Types.VARCHAR}, {"CustomField3", Types.VARCHAR}, {"CustomField4", Types.VARCHAR},
             {"CustomField5", Types.VARCHAR}, {"LastUpdateDate", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
@@ -111,7 +111,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         TABLE_COLUMNS_MAP.put("UnpaidAmount", Types.DOUBLE);
         TABLE_COLUMNS_MAP.put("PayBydate", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("SendForAllocation", Types.BOOLEAN);
-        TABLE_COLUMNS_MAP.put("IsActive", Types.BOOLEAN);
+        TABLE_COLUMNS_MAP.put("Status", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("ReferenceBillIndex", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("CustomField1", Types.VARCHAR);
         TABLE_COLUMNS_MAP.put("CustomField2", Types.VARCHAR);
@@ -136,7 +136,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
     @Deprecated
-    public static final long ISACTIVE_COLUMN_BITMASK = 2L;
+    public static final long STATUS_COLUMN_BITMASK = 2L;
     /**
      * @deprecated As of Athanasius (7.3.x), replaced by {@link #getColumnBitmask(String)}
      */
@@ -214,7 +214,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         model.setUnpaidAmount(soapModel.getUnpaidAmount());
         model.setPayBydate(soapModel.getPayBydate());
         model.setSendForAllocation(soapModel.isSendForAllocation());
-        model.setIsActive(soapModel.isIsActive());
+        model.setStatus(soapModel.getStatus());
         model.setReferenceBillIndex(soapModel.getReferenceBillIndex());
         model.setCustomField1(soapModel.getCustomField1());
         model.setCustomField2(soapModel.getCustomField2());
@@ -422,8 +422,8 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         attributeSetterBiConsumers.put("payBydate", (BiConsumer<Bills, Date>) Bills::setPayBydate);
         attributeGetterFunctions.put("sendForAllocation", Bills::getSendForAllocation);
         attributeSetterBiConsumers.put("sendForAllocation", (BiConsumer<Bills, Boolean>) Bills::setSendForAllocation);
-        attributeGetterFunctions.put("isActive", Bills::getIsActive);
-        attributeSetterBiConsumers.put("isActive", (BiConsumer<Bills, Boolean>) Bills::setIsActive);
+        attributeGetterFunctions.put("status", Bills::getStatus);
+        attributeSetterBiConsumers.put("status", (BiConsumer<Bills, Integer>) Bills::setStatus);
         attributeGetterFunctions.put("referenceBillIndex", Bills::getReferenceBillIndex);
         attributeSetterBiConsumers.put("referenceBillIndex", (BiConsumer<Bills, Integer>) Bills::setReferenceBillIndex);
         attributeGetterFunctions.put("customField1", Bills::getCustomField1);
@@ -1053,28 +1053,20 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
 
     @JSON
     @Override
-    public boolean getIsActive()
+    public int getStatus()
     {
-        return _isActive;
-    }
-
-
-    @JSON
-    @Override
-    public boolean isIsActive()
-    {
-        return _isActive;
+        return _status;
     }
 
 
     @Override
-    public void setIsActive(boolean isActive)
+    public void setStatus(int status)
     {
         if (_columnOriginalValues == Collections.EMPTY_MAP)
         {
             _setColumnOriginalValues();
         }
-        _isActive = isActive;
+        _status = status;
     }
 
 
@@ -1083,9 +1075,9 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
      *             {@link #getColumnOriginalValue(String)}
      */
     @Deprecated
-    public boolean getOriginalIsActive()
+    public int getOriginalStatus()
     {
-        return GetterUtil.getBoolean(this.<Boolean> getColumnOriginalValue("IsActive"));
+        return GetterUtil.getInteger(this.<Integer> getColumnOriginalValue("Status"));
     }
 
 
@@ -1336,7 +1328,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         billsImpl.setUnpaidAmount(getUnpaidAmount());
         billsImpl.setPayBydate(getPayBydate());
         billsImpl.setSendForAllocation(isSendForAllocation());
-        billsImpl.setIsActive(isIsActive());
+        billsImpl.setStatus(getStatus());
         billsImpl.setReferenceBillIndex(getReferenceBillIndex());
         billsImpl.setCustomField1(getCustomField1());
         billsImpl.setCustomField2(getCustomField2());
@@ -1504,7 +1496,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
             billsCacheModel.payBydate = Long.MIN_VALUE;
         }
         billsCacheModel.sendForAllocation = isSendForAllocation();
-        billsCacheModel.isActive = isIsActive();
+        billsCacheModel.status = getStatus();
         billsCacheModel.referenceBillIndex = getReferenceBillIndex();
         billsCacheModel.customField1 = getCustomField1();
         String customField1 = billsCacheModel.customField1;
@@ -1628,7 +1620,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
     private double _unpaidAmount;
     private Date _payBydate;
     private boolean _sendForAllocation;
-    private boolean _isActive;
+    private int _status;
     private int _referenceBillIndex;
     private String _customField1;
     private String _customField2;
@@ -1694,7 +1686,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         _columnOriginalValues.put("UnpaidAmount", _unpaidAmount);
         _columnOriginalValues.put("PayBydate", _payBydate);
         _columnOriginalValues.put("SendForAllocation", _sendForAllocation);
-        _columnOriginalValues.put("IsActive", _isActive);
+        _columnOriginalValues.put("Status", _status);
         _columnOriginalValues.put("ReferenceBillIndex", _referenceBillIndex);
         _columnOriginalValues.put("CustomField1", _customField1);
         _columnOriginalValues.put("CustomField2", _customField2);
@@ -1735,7 +1727,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         attributeNames.put("UnpaidAmount", "unpaidAmount");
         attributeNames.put("PayBydate", "payBydate");
         attributeNames.put("SendForAllocation", "sendForAllocation");
-        attributeNames.put("IsActive", "isActive");
+        attributeNames.put("Status", "status");
         attributeNames.put("ReferenceBillIndex", "referenceBillIndex");
         attributeNames.put("CustomField1", "customField1");
         attributeNames.put("CustomField2", "customField2");
@@ -1784,7 +1776,7 @@ public class BillsModelImpl extends BaseModelImpl<Bills> implements BillsModel
         columnBitmasks.put("UnpaidAmount", 16777216L);
         columnBitmasks.put("PayBydate", 33554432L);
         columnBitmasks.put("SendForAllocation", 67108864L);
-        columnBitmasks.put("IsActive", 134217728L);
+        columnBitmasks.put("Status", 134217728L);
         columnBitmasks.put("ReferenceBillIndex", 268435456L);
         columnBitmasks.put("CustomField1", 536870912L);
         columnBitmasks.put("CustomField2", 1073741824L);

@@ -108,7 +108,7 @@
 		<column name="unpaidAmount" type="double" db-name="UnpaidAmount"></column>
 		<column name="payBydate" type="Date" db-name="PayBydate" />
 		<column name="sendForAllocation" type="boolean" db-name="SendForAllocation" />
-		<column name="isActive" type="boolean" db-name="IsActive" />
+		<column name="status" type="int" db-name="Status" />
 		<column name="referenceBillIndex" type="int" db-name="ReferenceBillIndex" />
 		<column name="customField1" type="String" db-name="CustomField1" />
 		<column name="customField2" type="String" db-name="CustomField2" />
@@ -136,7 +136,7 @@
 		<finder return-type="Collection" name="UnPaidAmount">
 			<finder-column name="userIndex" />
 			<finder-column name="unpaidAmount" comparator="&gt;"/>
-			<finder-column name="isActive" />
+			<finder-column name="status" />
 		</finder>
 	</entity>
 	<entity name="BillsSections" table="billssections"
