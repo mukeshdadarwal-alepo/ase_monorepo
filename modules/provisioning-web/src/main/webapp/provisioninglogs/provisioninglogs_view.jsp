@@ -26,6 +26,27 @@
 	{
 	    targetOption += ","+provTargets.getProvisioningTargetIndex() +"="+provTargets.getProvisioningTargetName();
 	}
+	//CRMUP-1595: Failed error code are not listing all data other than 9999.
+	Set<Integer> failedValuesSet = new HashSet<>();
+	List<Object> IpList = ProvisioningLogsLocalServiceUtil.dynamicQuery(ProvisioningLogsLocalServiceUtil.dynamicQuery());
+
+	for (Object obj : IpList) {
+	    ProvisioningLogs ProvisioningLogsObj = (ProvisioningLogs) obj;
+	    int errorCode = ProvisioningLogsObj.getErrorCode();    
+	    if (errorCode != 0 && errorCode != -1) {
+	        failedValuesSet.add(errorCode);
+	    }
+	}
+	// Build the @string of failed values as comma seperated values gets split in appFilter criteria result
+	StringBuilder failedValuesBuilder = new StringBuilder();
+	for (Integer value : failedValuesSet) {
+	    if (failedValuesBuilder.length() > 0) {
+	        failedValuesBuilder.append("@");
+	    }
+	    failedValuesBuilder.append(value);
+	}
+	// Convert StringBuilder to String for failed values and for passing it to appFilter
+	String failedValues = failedValuesBuilder.toString();
 	String errorCodeOption = "=All,0=Passed,-1=Pending,9999=Failed";
 	String title = LanguageUtil.get(themeDisplay.getLocale(), "EXECUTE_PROVISIONING");
 	//
@@ -205,6 +226,13 @@
 		<%if(isFromCust360){%>
 			data['appFilter']= "table.ProvisioningLogs.userIndex:<%=userIndex%>";
 		<%}%>
+		var errorCodeSelectEl = document.querySelector('select[name="table.ProvisioningLogs.errorCode"]');
+		  var selectedErrorCodeValue = errorCodeSelectEl.value;
+		  var failedValues = "<%=failedValues %>";
+		  if (selectedErrorCodeValue === '9999') {
+		  	  data['appFilter'] = "table.ProvisioningLogs.errorCode:("+failedValues+"):in";
+		  	$('select[name="table.ProvisioningLogs.errorCode"]').removeClass('search');
+		  }
 	}
 </script>
 <alepo-datatable:datatable tableIdentifier="oTableProvisioningLogs"	
@@ -252,7 +280,7 @@
             eq=Equals
     </searchColumnCriterias>
     <searchColumnValues columnName="table.ProvisioningLogs.errorCode">
-          <%=errorCodeOption %>
+		  <%=errorCodeOption %>
 	 </searchColumnValues>
 	 <searchColumnCriterias columnName="table.ProvisioningLogs.errorCode">
             eq=Equals
