@@ -1,6 +1,5 @@
 <%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
-<%@page import="com.alepo.se.taglib.datatable.*"%>
 <%@ include file="../init.jsp"%>
 <%
 
