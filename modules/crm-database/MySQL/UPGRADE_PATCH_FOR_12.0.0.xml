@@ -1457,5 +1457,44 @@
 	<changeSet author='lovish.kalra' id='06June2024_14:45:00_tag'>
 		<tagDatabase tag='12.0.0_06June2024_14:45:00' />
 	</changeSet>
+    <changeSet author='rimjhim.agarwal' id='07May2024_20:00:54'>
+        <comment>CRMUP-1745:Invoice status for Transferred Invoices to be marked as 'Transferred'(SER-11433:Confirm the utility of the database view and deprecate if it has no utility)</comment>
+        <sql>
+            <![CDATA[
+                ALTER TABLE bills CHANGE COLUMN ISACTIVE  STATUS INT(11) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is cancelled, transferred or active ';
+				ALTER TABLE financialtransactions CHANGE COLUMN ISACTIVE  STATUS INT(11) DEFAULT 1 COMMENT 'Flag used to decide whether record is cancelled, transferred or active ';
+				ALTER TABLE financialtransactionshistory CHANGE COLUMN ISACTIVE  STATUS INT(11) DEFAULT 1 COMMENT 'Flag used to decide whether record is cancelled, transferred or active ';
+				ALTER TABLE billshistory CHANGE COLUMN ISACTIVE  STATUS INT(11) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is cancelled, transferred or active ';
+				UPDATE sqlquery SET sqlquery='SELECT SELECT_CLAUSE from Bills a, users b where a.userindex=b.userindex and a.unpaidamount > 0 and  a.status != 0 and WHERE_CLAUSE' where QueryId='BILLSALLOCATION.LIST';
+                DROP VIEW bills_section_combine;
+            ]]>
+        </sql>
+        <rollback>
+            <sql>
+                <![CDATA[
+                ALTER TABLE bills CHANGE COLUMN  STATUS ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is active or not';
+				ALTER TABLE financialtransactions CHANGE COLUMN  STATUS ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether record is active or not';
+				ALTER TABLE financialtransactionshistory CHANGE COLUMN  STATUS ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether record is active or not';
+				ALTER TABLE billshistory CHANGE COLUMN  STATUS ISACTIVE TINYINT(1) DEFAULT 1 COMMENT 'Flag used to decide whether invoice is active or not';
+				UPDATE sqlquery SET sqlquery='SELECT SELECT_CLAUSE from Bills a, users b where a.userindex=b.userindex and a.unpaidamount > 0 and  a.isActive != 0 and WHERE_CLAUSE' where QueryId='BILLSALLOCATION.LIST';
+                CREATE VIEW bills_section_combine AS
+				SELECT b.BILLINDEX as billindex,b.BILLTYPE as BILLTYPE,b.USERINDEX as USERINDEX,b.BILLSTARTDATE as BILLSTARTDATE,b.BILLENDDATE as BILLENDDATE,b.CREATEDATE as CREATEDATE,b.EMAILED as EMAILED,
+				b.CHARGED as CHARGED,b.EMAILEDSESSIONS as EMAILEDSESSIONS,b.paymentnumber as paymentnumber,b.EXPORTED1 as EXPORTED1,b.EXPORTED2 as EXPORTED2,b.EXPORTED3 as EXPORTED3,b.PAYMENTBALANCE as PAYMENTBALANCE,
+				b.TOTAL as TOTAL,b.SUBTOTAL as SUBTOTAL,b.DUEDATE as DUEDATE,b.INVOICEPATH as INVOICEPATH,b.PREFERREDCURRENCY as PREFERREDCURRENCY,b.TOTALFOREIGNCURRENCYCHARGE as TOTALFOREIGNCURRENCYCHARGE,b.TOFOREIGNCURRENCYEXCHRATE as TOFOREIGNCURRENCYEXCHRATE,
+				b.FROMFOREIGNCURRENCYEXCHRATE as FROMFOREIGNCURRENCYEXCHRATE,b.FOREIGNCURRENCYTOTAL as FOREIGNCURRENCYTOTAL,b.FOREIGNCURRENCYSUBTOTAL as FOREIGNCURRENCYSUBTOTAL,b.EXTERNALREFNO as EXTERNALREFNO,b.USAGEPERIODSTARTDATE as USAGEPERIODSTARTDATE,
+				b.USAGEPERIODENDDATE as USAGEPERIODENDDATE,b.SRCACCTINDEX as SRCACCTINDEX,b.DESTACCTINDEX as DESTACCTINDEX,b.UNPAIDAMOUNT as UNPAIDAMOUNT,b.PAYBYDATE as PAYBYDATE,b.SENDFORALLOCATION as SENDFORALLOCATION,b.BILLINGFUNCTIONCODE as BILLINGFUNCTIONCODE,
+				b.BILLTESTTARGETINDEX as BILLTESTTARGETINDEX,b.ISACTIVE as ISACTIVE,b.referenceBillIndex as referenceBillIndex,b.lastUpdateDate as lastUpdateDate,b.customfield1 as billsCustomField1,b.customfield2 as billsCustomField2,b.customfield3 as billsCustomField3,
+				b.customfield4 as billsCustomField4,b.customfield5 as billsCustomField5,bs.BILLINDEX as billsectionbillindex,bs.BILLSECTIONINDEX as BILLSECTIONINDEX,bs.SERVICEOPTIONINDEX as SERVICEOPTIONINDEX,bs.TYPE as TYPE,bs.CHARGE as CHARGE,bs.INFO1 as INFO1,
+				bs.INFO2 as INFO2,bs.INFO3 as INFO3,bs.REMARK as REMARK,bs.GLCODE as GLCODE,bs.FOREIGNCURRENCYCHARGE as FOREIGNCURRENCYCHARGE,bs.PRODUCTINDEX as PRODUCTINDEX,bs.ServiceIdentifier as ServiceIdentifier,
+				bs.customfield1 as billsectionsCustomField1,bs.customfield2 as billsectionsCustomField2,bs.customfield3 as billsectionsCustomField3,bs.customfield4 as billsectionsCustomField4,bs.customfield5 as billsectionsCustomField5
+				FROM bills b
+				JOIN billssections bs ON b.billindex = bs.billindex;
+              ]]>
+            </sql>
+        </rollback>
+    </changeSet>
+    <changeSet author='rimjhim.agarwal' id='07May2024_20:00:54_tag'>
+        <tagDatabase tag='12.0.0_07May2024_20:00:54' />
+    </changeSet>
     
 </databaseChangeLog>
