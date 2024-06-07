@@ -73,7 +73,7 @@ create table bills (
 	UnpaidAmount DOUBLE,
 	PayBydate DATE null,
 	SendForAllocation BOOLEAN,
-	IsActive BOOLEAN,
+	Status INTEGER,
 	ReferenceBillIndex INTEGER,
 	CustomField1 VARCHAR(75) null,
 	CustomField2 VARCHAR(75) null,
