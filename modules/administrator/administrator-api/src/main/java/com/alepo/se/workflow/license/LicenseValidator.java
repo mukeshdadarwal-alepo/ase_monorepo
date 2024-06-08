@@ -155,7 +155,7 @@ public final class LicenseValidator implements Runnable
         {
             try
             {
-                long timeInSecs = 86400;// 1day(time in seconds)
+                long licensetime = getLicenseReqFreq();
                 synchronized (this)
                 {// AAA-777 : As a business user I should be able to configure AAA EMS
                  // to request license info from license server at a regular interval.
@@ -163,11 +163,11 @@ public final class LicenseValidator implements Runnable
                     wait(licenseReqFreq * 1000);
                 }
                 reload();
-                logger.info("Next scheduled license reload time is after " + timeInSecs + " seconds! Current Time"
-                        + Calendar.getInstance().get(Calendar.SECOND));
+                logger.info("Next scheduled license reload time is after " + licensetime + " seconds!");
             }
             catch (Throwable t)
             {
+                logger.error("An error occurred during license reload", t);
             }
         }
     }
