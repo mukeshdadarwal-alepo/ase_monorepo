@@ -32,14 +32,28 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
+/**
+ * The DataTableAjaxProcessor class is responsible for handling AJAX requests for
+ * DataTables. It extends the TableAjaxProcessor to provide specific functionalities such
+ * as parsing request parameters, building and executing queries, and formatting the
+ * results as JSON for DataTables. This class plays a pivotal role in server-side
+ * processing of DataTables, enabling efficient pagination, searching, and sorting of
+ * large datasets.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class DataTableAjaxProcessor extends TableAjaxProcessor
 {
 
     /**
-     * Instantiates a new SQL table Ajax processor.
-     * 
-     * @param propertyFile the property file
-     * @throws Exception the exception
+     * Constructs a new DataTableAjaxProcessor. This constructor is protected to prevent
+     * direct instantiation and is typically called by the getInstance() method to create
+     * the singleton instance. It initializes any necessary resources or state needed by
+     * the processor.
+     *
+     * @throws Exception If there is an error during initialization. @AIGeneratedComment.
      */
     protected DataTableAjaxProcessor() throws Exception
     {
@@ -48,11 +62,13 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Returns the single instance of SQL table Ajax processor.
-     * 
-     * @param propertyFile the property file
-     * @return single instance of SQLTableAjaxProcessor
-     * @throws Exception the exception
+     * Provides a thread-safe way to obtain a singleton instance of the
+     * DataTableAjaxProcessor. This method ensures that only one instance of the processor
+     * is created and used throughout the application, which is essential for managing
+     * shared resources and maintaining state.
+     *
+     * @return The singleton instance of the DataTableAjaxProcessor.
+     * @throws Exception If there is an error creating the instance. @AIGeneratedComment.
      */
     public static synchronized DataTableAjaxProcessor getInstance() throws Exception
     {
@@ -61,11 +77,16 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Processes the request.
-     * 
-     * @param request the request
-     * @param queryId the query id
-     * @return the JSON object
+     * Handles the incoming request for a DataTable and processes it to return the JSON
+     * response. The method extracts parameters from the request, builds a query with
+     * filters and ordering, executes the query to fetch the data, and formats the data
+     * into a JSON object that is compatible with the DataTables plugin expectations.
+     *
+     * @param request The HTTP request object containing the DataTable parameters.
+     * @param queryId An identifier for the specific DataTable query to be executed.
+     * @return A JSONObject representing the data to be displayed in the DataTable along
+     *         with additional meta-information like records total and records filtered
+     *         count. @AIGeneratedComment.
      */
     // TODO modify this method to get the query from map
     public JSONObject processRequest(HttpServletRequest request, String queryId)
@@ -156,6 +177,20 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
     }
 
 
+    /**
+     * Calculates the total number of records that match the conditions specified in the
+     * newQuery. This count is used for pagination purposes in a DataTable, to inform the
+     * client about the total number of items available for navigation. It is called
+     * internally after applying filters to the base query to determine the count of
+     * filtered results.
+     *
+     * @param startIndex The index of the first record to consider in the count.
+     * @param amount The number of records to include in the count from the startIndex.
+     * @param itemsSize The total number of items before filtering.
+     * @param queryId An identifier for the query, used for caching or logging purposes.
+     * @param newQuery The query string with filters applied.
+     * @return The count of records that match the filter conditions. @AIGeneratedComment.
+     */
     private long getTotalMatchedRecordsCount(int startIndex, int amount, int itemsSize, String queryId, String newQuery)
     {
         long totalRecords = 0;
@@ -197,15 +232,19 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Builds the query.
-     * 
-     * @param request the request
-     * @param columns the columns
-     * @param query the query
-     * @param dataTableRequest
-     * @param pagination
-     * @return the string
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructs a query string for the DataTable by incorporating additional filters and
+     * ordering. It takes into account the columns that are searchable, the global search
+     * value, individual column search values, and the ordering of columns as specified by
+     * the DataTableRequest. This method ensures that the resulting query string reflects
+     * the state of the DataTable as manipulated by the user.
+     *
+     * @param request The HTTP request object containing the DataTable parameters.
+     * @param columns The list of column names that can be searched.
+     * @param query The base query string to which filtering and ordering will be applied.
+     * @param dataTableRequest The DataTableRequest object containing the search and order
+     *            parameters.
+     * @return The modified query string that includes the necessary filters and
+     *         ordering. @AIGeneratedComment.
      */
     public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest)
             throws AlepoCustomException
@@ -232,12 +271,15 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Adds the column ordering.
-     * 
-     * @param request the request
-     * @param sColumns the s columns
-     * @param dataTableRequest
-     * @return the string
+     * Constructs a string representing the SQL ORDER BY clause based on the column
+     * ordering specified in the DataTableRequest. This method is used to maintain the
+     * state of column ordering between client and server, ensuring that the data is
+     * sorted correctly when presented to the user.
+     *
+     * @param dataTableRequest The DataTableRequest object containing the ordering
+     *            information.
+     * @return A string that represents the SQL ORDER BY clause to sort the query
+     *         results. @AIGeneratedComment.
      */
     protected String addColumnOrdering(DataTableRequest dataTableRequest)
     {
@@ -255,13 +297,18 @@ public class DataTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Returns the JSON array.
-     * 
-     * @param request the request
-     * @param sColumns the s columns
-     * @param items the items
-     * @return the JSONO array
-     * @throws Exception the exception
+     * Converts a list of items into a JSONArray, where each item corresponds to a row in
+     * a DataTable. This method utilizes the column names provided in sColumns to map
+     * values from the items list to their respective columns in the JSON array. It is
+     * intended for preparing the server response for a DataTables ajax request.
+     *
+     * @param request The HTTP request object containing the DataTable parameters.
+     * @param sColumns The list of column names to be included in the JSON array.
+     * @param items The list of data objects to be converted into the JSON array.
+     * @param dataColumnName The list of data object field names corresponding to the
+     *            column names.
+     * @return A JSONArray where each element is a JSONObject representing a row in the
+     *         DataTable. @AIGeneratedComment.
      */
     @SuppressWarnings("rawtypes")
     protected JSONArray getJSONOArray(HttpServletRequest request, List<String> sColumns, List items, List<String> dataColumnName)

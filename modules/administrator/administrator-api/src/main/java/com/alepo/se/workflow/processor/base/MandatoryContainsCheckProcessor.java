@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import static com.alepo.se.utils.constants.BasicErrorCodes.KEY_SUCCESS;
@@ -14,18 +11,32 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class MandatoryContainsCheckProcessor verifies whether the input request contains
- * mandatory check parameters.
+ * The MandatoryContainsCheckProcessor class, an extension of RequestProcessorAbstract, is
+ * designed to enforce mandatory checks.
+ *
+ * This class is responsible for ensuring that certain mandatory conditions are met before
+ * processing requests. It typically checks for the presence of required parameters or
+ * values within the request context and validates them against a predefined set of rules
+ * or configurations. The class acts as a gatekeeper, preventing the progression of
+ * invalid or incomplete requests further into the system.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class MandatoryContainsCheckProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new mandatory contain check processor.
+     * Constructs a new MandatoryContainsCheckProcessor with the provided configuration
+     * parameter. This constructor initializes the processor with specific configuration
+     * settings required for its operation. It throws an exception if the configuration
+     * parameter is invalid or if any initialization error occurs.
      *
-     * @param configurationParam the configuration param
-     * @throws Exception the exception
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws Exception If an initialization error occurs or the configuration parameter
+     *             is invalid. @AIGeneratedComment.
      */
     public MandatoryContainsCheckProcessor(String configurationParam) throws Exception
     {
@@ -33,11 +44,16 @@ public class MandatoryContainsCheckProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(
-     * com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes a delegate request within a given context and returns a response. This
+     * method handles the execution of a delegate action by taking in the context of the
+     * request, performing the necessary business logic, and returning the resulting
+     * DelegateResponse object.
+     *
+     * @param ctx The DelegateContext containing information about the request being
+     *            processed.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing. @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

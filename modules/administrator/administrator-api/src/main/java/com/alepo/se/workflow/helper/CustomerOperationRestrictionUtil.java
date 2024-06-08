@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.workflow.helper;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -19,18 +16,32 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * @author kailas.chougule
+ * The CustomerOperationRestrictionUtil class provides utility functions to check if a
+ * customer is allowed to perform certain operations within the system.
  *
+ * This class encapsulates the logic for operation restriction based on customer profiles
+ * and operation limits. It is designed to be used across various parts of the application
+ * to enforce business rules related to customer operations.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class CustomerOperationRestrictionUtil
 {
 
-    /** The LOGGER. */
     private Log logger = LogFactoryUtil.getLog(CustomerOperationRestrictionUtil.class);
-    /** For end subscriber limit type value */
     private static int FOR_SUBSCRIBER = 1;
 
 
+    /**
+     * Provides a singleton instance of the CustomerOperationRestrictionUtil class. This
+     * static method ensures that only one instance of the utility is used throughout the
+     * application, following the singleton design pattern.
+     *
+     * @return The singleton instance of
+     *         CustomerOperationRestrictionUtil. @AIGeneratedComment.
+     */
     public static CustomerOperationRestrictionUtil getInstances()
     {
         return new CustomerOperationRestrictionUtil();
@@ -38,16 +49,15 @@ public class CustomerOperationRestrictionUtil
 
 
     /**
-     * This method check the current operation is allowed or not on the basis of below
-     * criteria.
-     * 
-     * @see 0 : Is not permitted to perform this operation.
-     * @see 1 : Can perform this operation any number of times.
-     * @see 2 : Can perform this operations with limits.
-     * 
-     * @param ctx
-     * @param operationsEvent
-     * @throws AlepoCustomException
+     * Public wrapper method that determines if a customer is permitted to carry out an
+     * operation. It calls the private method isCustomerAllowedToPerformOperation to
+     * perform the actual checks. If the operation is not permitted, an
+     * AlepoCustomException is thrown.
+     *
+     * @param ctx The delegate context containing customer and operation information.
+     * @param operationsEvent The event representing the operation being performed.
+     * @throws AlepoCustomException if the operation is not permitted for the
+     *             customer. @AIGeneratedComment.
      */
     public void isAllowed(DelegateContext ctx, OperationsEvent operationsEvent) throws AlepoCustomException
     {
@@ -81,13 +91,16 @@ public class CustomerOperationRestrictionUtil
 
 
     /**
-     * This method check the limit configuration is available for CUSTOMER or not and if
-     * it is available then call the role operations counts.
-     * 
-     * @param ctx
-     * @param operationsEvent
-     * @param operationLimitObj
-     * @throws AlepoCustomException
+     * Checks if a customer is allowed to perform a specific operation based on the
+     * operation limits. This method evaluates the conditions defined in the
+     * OperationLimits object for a given customer context and operation event. If the
+     * customer exceeds any limit, an appropriate exception is thrown.
+     *
+     * @param ctx The delegate context containing customer and operation information.
+     * @param operationsEvent The event representing the operation being performed.
+     * @param operationLimitObj The operation limits to check against.
+     * @throws AlepoCustomException if the customer is not allowed to perform the
+     *             operation. @AIGeneratedComment.
      */
     private void isCustomerAllowedToPerformOperation(DelegateContext ctx, OperationsEvent operationsEvent, OperationLimits operationLimitObj)
             throws AlepoCustomException

@@ -30,14 +30,25 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 
 
+/**
+ * The SQLTableAjaxProcessor class extends the functionality of TableAjaxProcessor to
+ * handle SQL-specific AJAX table requests. This class provides methods to process
+ * requests, build queries, and format the results as JSON objects for client-side
+ * consumption. It is designed to work with SQL databases and integrates with the
+ * DataTables JavaScript library.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class SQLTableAjaxProcessor extends TableAjaxProcessor
 {
 
     /**
-     * Instantiates a new SQL table Ajax processor.
-     * 
-     * @param propertyFile the property file
-     * @throws Exception the exception
+     * Constructor for SQLTableAjaxProcessor. It is protected to prevent direct
+     * instantiation and is typically called by the getInstance() method.
+     *
+     * @throws Exception If the processor initialization fails. @AIGeneratedComment.
      */
     protected SQLTableAjaxProcessor() throws Exception
     {
@@ -46,11 +57,12 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Returns the single instance of SQL table Ajax processor.
-     * 
-     * @param propertyFile the property file
-     * @return single instance of SQLTableAjaxProcessor
-     * @throws Exception the exception
+     * Provides access to the singleton instance of SQLTableAjaxProcessor, ensuring
+     * synchronized access in a multithreaded environment. If the instance does not exist,
+     * it is created.
+     *
+     * @return The singleton instance of SQLTableAjaxProcessor.
+     * @throws Exception If the instance creation fails. @AIGeneratedComment.
      */
     public static synchronized SQLTableAjaxProcessor getInstance() throws Exception
     {
@@ -59,11 +71,15 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Processes the request.
-     * 
-     * @param request the request
-     * @param queryId the query id
-     * @return the JSON object
+     * Processes an AJAX request for a table by constructing and executing a SQL query
+     * based on the given queryId and request parameters. The results are then formatted
+     * into a JSONObject to be sent back to the client.
+     *
+     * @param request The HttpServletRequest object, containing the client's request
+     *            parameters.
+     * @param queryId The identifier for the query to be executed.
+     * @return A JSONObject containing the result set of the SQL query in a format
+     *         suitable for the AJAX response. @AIGeneratedComment.
      */
     // TODO modify this method to get the query from map
     public JSONObject processRequest(HttpServletRequest request, String queryId)
@@ -145,13 +161,18 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Builds the query.
-     * 
-     * @param request the request
-     * @param columns the columns
-     * @param query the query
-     * @return the string
-     * @throws AlepoCustomException the alepo custom exception
+     * Builds a complete SQL query by appending filters and ordering to the base query
+     * based on the request parameters. It utilizes the DataTableRequest object to apply
+     * pagination and other data table specific features.
+     *
+     * @param request The HttpServletRequest object, containing the client's request
+     *            parameters.
+     * @param columns The list of database column names to be used in the query.
+     * @param query The base SQL query to which filters and ordering will be applied.
+     * @param dataTableRequest An object encapsulating DataTable parameters like offset,
+     *            limit, and search criteria.
+     * @return A String representing the complete SQL query after applying the filters and
+     *         ordering. @AIGeneratedComment.
      */
     public String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest)
             throws AlepoCustomException
@@ -178,11 +199,15 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Adds the column ordering.
-     * 
-     * @param request the request
-     * @param sColumns the s columns
-     * @return the string
+     * Constructs a SQL 'ORDER BY' clause using the column information provided by the
+     * client's request. This method reads the request parameters to determine how the
+     * results should be sorted.
+     *
+     * @param request The HttpServletRequest object, containing the client's request
+     *            parameters.
+     * @param sColumns The list of column names that can be ordered.
+     * @return A String representing the 'ORDER BY' clause of a SQL
+     *         query. @AIGeneratedComment.
      */
     protected String addColumnOrdering(HttpServletRequest request, List<String> sColumns)
     {
@@ -203,13 +228,18 @@ public class SQLTableAjaxProcessor extends TableAjaxProcessor
 
 
     /**
-     * Returns the JSON array.
-     * 
-     * @param request the request
-     * @param sColumns the s columns
-     * @param items the items
-     * @return the JSONO array
-     * @throws Exception the exception
+     * Converts a list of items into a JSONArray, mapping each item's fields to the
+     * corresponding column names provided. This method is typically used to prepare the
+     * data for a JSON response in an AJAX request.
+     *
+     * @param request The HttpServletRequest object, providing information about the
+     *            client's request.
+     * @param sColumns The list of column names that are used to map the item fields to
+     *            the JSON object.
+     * @param items The list of items to be converted to a JSONArray.
+     * @return A JSONArray where each item is represented as a JSONObject with key-value
+     *         pairs matching the column names and item fields.
+     * @throws RuntimeException If the conversion to JSONArray fails. @AIGeneratedComment.
      */
     @SuppressWarnings("rawtypes")
     protected JSONArray getJSONOArray(HttpServletRequest request, List<String> sColumns, List items) throws RuntimeException

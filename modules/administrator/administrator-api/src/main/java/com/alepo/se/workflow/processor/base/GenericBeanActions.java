@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -20,17 +17,26 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class GenericBeanActions is used to create, update and delete the generic bean
- * actions.
+ * The GenericBeanActions class extends RequestProcessorAbstract to provide functionality
+ * for performing create, read, update, and delete (CRUD) actions on generic entity beans.
+ * It serves as a central component for managing the lifecycle of entities within the
+ * system.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class GenericBeanActions extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new generic bean action.
-     * 
-     * @throws Exception the exception
+     * Default constructor for GenericBeanActions. It initializes a new instance capable
+     * of performing actions on generic beans. The constructor may throw an Exception if
+     * the initialization encounters problems.
+     *
+     * @throws Exception if there is an issue during the initialization
+     *             process. @AIGeneratedComment.
      */
     public GenericBeanActions() throws Exception
     {
@@ -39,10 +45,14 @@ public class GenericBeanActions extends RequestProcessorAbstract
 
 
     /**
-     * Instantiates a new generic bean action.
-     * 
-     * @param entityClassName the entity class name
-     * @throws Exception the exception
+     * Constructs a new GenericBeanActions instance for a specific entity class name. This
+     * constructor allows initialization with the name of the entity class that this
+     * instance will act upon. It may throw an Exception if initialization fails.
+     *
+     * @param entityClassName The name of the entity class this instance is associated
+     *            with.
+     * @throws Exception if there is an issue during the initialization
+     *             process. @AIGeneratedComment.
      */
     public GenericBeanActions(String entityClassName) throws Exception
     {
@@ -50,11 +60,15 @@ public class GenericBeanActions extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(
-     * com.alepo .delegate.handler.DelegateContext)
+    /**
+     * The method processRequest serves as a general entry point for processing various
+     * types of requests within the system. It uses the provided DelegateContext to
+     * interact with system resources and perform the necessary request processing.
+     *
+     * @param ctx The DelegateContext containing environmental data and services for
+     *            request processing.
+     * @return A DelegateResponse object representing the outcome of the
+     *         processing. @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -107,12 +121,17 @@ public class GenericBeanActions extends RequestProcessorAbstract
 
 
     /**
-     * Creates the process.
-     * 
-     * @param ctx the ctx
-     * @param entity the entity
-     * @return the delegate response
-     * @throws Exception the exception
+     * The method processCreate is responsible for handling the creation of a new entity.
+     * It uses the DelegateContext for accessing required services and data, and it
+     * requires the class type of the entity being created. The method may throw an
+     * Exception if any issues arise during the creation process.
+     *
+     * @param ctx The context associated with the delegate, providing access to necessary
+     *            resources.
+     * @param entity The class type of the entity to be created.
+     * @return A DelegateResponse encapsulating the result of the creation operation.
+     * @throws Exception if there are any issues executing the create
+     *             operation. @AIGeneratedComment.
      */
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws Exception
     {
@@ -137,12 +156,16 @@ public class GenericBeanActions extends RequestProcessorAbstract
 
 
     /**
-     * Updates the process.
-     * 
-     * @param ctx the ctx
-     * @param entity the entity
-     * @return the delegate response
-     * @throws Exception the exception
+     * The method processUpdate manages the update request for an entity. It leverages the
+     * DelegateContext to obtain required resources and expects the class type of the
+     * entity to update. Any issues during the update process may result in an Exception.
+     *
+     * @param ctx The delegate's context with necessary data and services for the
+     *            operation.
+     * @param entity The class type of the entity to update.
+     * @return A DelegateResponse with the outcome of the update process.
+     * @throws Exception if an error occurs during the update
+     *             process. @AIGeneratedComment.
      */
     public DelegateResponse processUpdate(DelegateContext ctx, Class<?> entity) throws Exception
     {
@@ -175,12 +198,16 @@ public class GenericBeanActions extends RequestProcessorAbstract
 
 
     /**
-     * Deletes the process.
-     * 
-     * @param ctx the ctx
-     * @param entity the entity
-     * @return the delegate response
-     * @throws Exception the exception
+     * The method processDelete handles the request to delete an entity in the system. It
+     * uses the provided DelegateContext to access necessary data and services, and
+     * expects the entity's class type to be specified. If the operation encounters
+     * issues, it may throw an Exception.
+     *
+     * @param ctx The context of the delegate containing environmental data and services.
+     * @param entity The class type of the entity to be deleted.
+     * @return A DelegateResponse object containing the result of the delete operation.
+     * @throws Exception if there is a problem executing the delete
+     *             operation. @AIGeneratedComment.
      */
     public DelegateResponse processDelete(DelegateContext ctx, Class<?> entity) throws Exception
     {

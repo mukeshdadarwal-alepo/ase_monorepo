@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.utils;
 
 import java.util.ArrayList;
@@ -11,17 +8,29 @@ import java.util.regex.Pattern;
 
 
 /**
- * The class SQLQueryPlaceHolderUtil is a utility class to extract, parse, replace and
- * manage the SQL query place holder variables.
+ * Utility class for handling SQL query placeholders.
+ *
+ * This class provides static methods to parse SQL queries, extract placeholders, and
+ * replace them with actual values from a given input map. It is designed to facilitate
+ * the construction and execution of dynamic SQL queries where the actual values are
+ * determined at runtime.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public final class SQLQueryPlaceHolderUtil
 {
 
     /**
-     * Extracts the variable.
-     * 
-     * @param contents the contents
-     * @return the list
+     * Extracts variables from a given string content. This method is used to identify
+     * placeholders within a string (typically an SQL query) that are to be replaced with
+     * actual values. It helps in dynamically constructing the query by identifying the
+     * parts that need substitution.
+     *
+     * @param contents The string from which variables are to be extracted.
+     * @return A list of variables (placeholders) found within the
+     *         contents. @AIGeneratedComment.
      */
     public static List<String> extractVariables(String contents)
     {
@@ -33,11 +42,16 @@ public final class SQLQueryPlaceHolderUtil
 
 
     /**
-     * Parses the query place holder.
+     * Parses the SQL query and replaces its placeholders with values from the input map.
+     * This method takes a query containing placeholders in a specific format and uses the
+     * input map to substitute those placeholders with corresponding values. It is an
+     * essential part of preparing dynamic SQL queries for execution.
      *
-     * @param inputMap the input map
-     * @param query the query
-     * @return the string
+     * @param inputMap A map with keys corresponding to placeholders in the query and
+     *            their respective values.
+     * @param query The SQL query containing placeholders to be parsed.
+     * @return The SQL query with placeholders replaced by values from the input
+     *         map. @AIGeneratedComment.
      */
     public static String parseQueryPlaceHolders(Map<String, String> inputMap, String query)
     {
@@ -47,12 +61,18 @@ public final class SQLQueryPlaceHolderUtil
 
 
     /**
-     * Replaces the variables from input map.
+     * Replaces placeholders in the given SQL query with corresponding values from the
+     * input map. This method searches the query for placeholders, matches them with keys
+     * in the input map, and replaces them with the associated values. It is used to
+     * dynamically construct SQL queries with variable data.
      *
-     * @param query the query
-     * @param inputMap the input map
-     * @param extractVariables the extract variables
-     * @return the string
+     * @param query The SQL query with placeholders to be replaced.
+     * @param inputMap A map containing keys that match the placeholders in the query and
+     *            values that should replace them.
+     * @param extractVariables A list of placeholder variables extracted from the SQL
+     *            query.
+     * @return The modified SQL query with placeholders replaced by actual values from the
+     *         input map. @AIGeneratedComment.
      */
     public static String replaceVariablesFromInputMap(String query, Map<String, String> inputMap, List<String> extractVariables)
     {
@@ -70,9 +90,11 @@ public final class SQLQueryPlaceHolderUtil
 
 
     /**
-     * Returns the string builder.
+     * Provides a new instance of StringBuilder. This method is a utility function to get
+     * a fresh StringBuilder instance to be used for constructing strings efficiently in
+     * other methods of this utility class.
      *
-     * @return the string builder
+     * @return A new instance of StringBuilder. @AIGeneratedComment.
      */
     private static StringBuilder getStringBuilder()
     {

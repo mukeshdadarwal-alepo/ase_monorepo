@@ -26,17 +26,32 @@ import java.util.List;
 import org.json.JSONObject;
 
 
+/**
+ * The PipelineImportHelper class is responsible for assisting in the import of pipeline
+ * configurations and data into the system.
+ *
+ * It provides methods to initialize the pipeline, import the pipeline, and retrieve
+ * database-specific export folder paths. This class is intended to be used when there is
+ * a need to import pipeline settings or data from external sources into the application's
+ * environment.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class PipelineImportHelper
 {
 
-    /** The _log. */
     private static final Log _log = LogFactoryUtil.getLog(PipelineImportHelper.class);
-    /** The ase home. */
     String ASE_HOME;
 
 
     /**
-     * Instantiates a new pipeline workflow import hook.
+     * Constructor for the PipelineImportHelper class. This constructor initializes a new
+     * instance of the PipelineImportHelper, setting up any necessary internal structures
+     * or variables needed for the import process.
+     *
+     * @AIGeneratedComment.
      */
     public PipelineImportHelper()
     {
@@ -44,6 +59,14 @@ public class PipelineImportHelper
     }
 
 
+    /**
+     * Handles the import of a pipeline configuration or data into the system. This method
+     * is responsible for reading from an external source or file and importing the
+     * pipeline data into the application's context, ensuring that the pipeline is
+     * correctly configured and ready to be executed.
+     *
+     * @AIGeneratedComment.
+     */
     public void importPipeline()
     {
         try
@@ -133,6 +156,15 @@ public class PipelineImportHelper
     }
 
 
+    /**
+     * Retrieves the database-specific folder path where pipeline export files are stored.
+     * This method constructs the path based on the database configuration and ensures
+     * that the export files are organized in a manner specific to the database being
+     * used.
+     *
+     * @return The folder path as a String where pipeline export files should be
+     *         stored. @AIGeneratedComment.
+     */
     private String getDBSpecificPipelineExportFolder()
     {
         DBType dbType = DBManagerUtil.getDB().getDBType();
@@ -149,6 +181,14 @@ public class PipelineImportHelper
     }
 
 
+    /**
+     * Initializes the pipeline by setting up necessary configurations and pre-requisites
+     * for pipeline operations. This method might involve tasks such as loading
+     * configuration parameters, setting up connections, or ensuring that the environment
+     * is ready for pipeline processing.
+     *
+     * @AIGeneratedComment.
+     */
     public void initializePipeline()
     {
         DelegateHandler.getInstance().initializePipeline();

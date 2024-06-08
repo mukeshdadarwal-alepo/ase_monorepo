@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.helper;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -24,8 +21,16 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class ContextHelperUtil contains the utility methods to perform and maintain the
- * context operation.
+ * The ContextHelperUtil class provides utility methods for dealing with delegate
+ * contexts.
+ *
+ * This class includes methods to validate and check for mandatory parameters required for
+ * delegate execution. It is designed to improve code reusability and ensure that
+ * delegates have the necessary data to perform their tasks.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class ContextHelperUtil
 {
@@ -34,11 +39,16 @@ public class ContextHelperUtil
 
 
     /**
-     * Verifies whether the incoming request contains passed given parameters.
-     * 
-     * @param ctx the ctx
-     * @param mandatoryParameters the mandatory parameters
-     * @throws AlepoCustomException the alepo custom exception
+     * Checks for the presence of mandatory parameters in the delegate context. This
+     * method is a utility function that is used to ensure that all required parameters
+     * are present before a delegate's execution. If a mandatory parameter is missing, an
+     * AlepoCustomException is thrown.
+     *
+     * @param ctx The delegate context to check for mandatory parameters.
+     * @param mandatoryParameters A comma-separated string containing the names of the
+     *            mandatory parameters.
+     * @throws AlepoCustomException if any mandatory parameter is missing from the
+     *             context. @AIGeneratedComment.
      */
     public static void checkMandatoryParam(DelegateContext ctx, String mandatoryParameters) throws AlepoCustomException
     {
@@ -62,6 +72,17 @@ public class ContextHelperUtil
     }
 
 
+    /**
+     * Validates if the mandatory parameter specified is accessible within the delegate
+     * context. This method throws an AlepoCustomException if the parameter is not found
+     * or inaccessible, ensuring that the processing logic has all the required parameters
+     * before proceeding.
+     *
+     * @param ctx The delegate context in which the parameter should be validated.
+     * @param mandatoryParamter The name of the mandatory parameter to validate.
+     * @throws AlepoCustomException if the mandatory parameter is not accessible in the
+     *             context. @AIGeneratedComment.
+     */
     private static void validateManatoryParameterAccess(DelegateContext ctx, String mandatoryParamter) throws AlepoCustomException
     {
         if (ctx.containsKey("removedKeySet"))
@@ -77,11 +98,15 @@ public class ContextHelperUtil
 
 
     /**
-     * Throws exception if key string does not contains mandatory parameters.
-     * 
-     * @param ctx the ctx
-     * @param mandatoryParam the mandatory param
-     * @throws AlepoCustomException the alepo custom exception
+     * Verifies that the delegate context contains the specified mandatory parameter. If
+     * the parameter is missing, an AlepoCustomException is thrown. This method is crucial
+     * for validating the presence of required data before an operation is executed.
+     *
+     * @param ctx The delegate context to check for the presence of the mandatory
+     *            parameter.
+     * @param mandatoryParam The name of the mandatory parameter to check.
+     * @throws AlepoCustomException if the mandatory parameter is not present in the
+     *             context. @AIGeneratedComment.
      */
     public static void checkContains(DelegateContext ctx, String mandatoryParam) throws AlepoCustomException
     {
@@ -112,6 +137,16 @@ public class ContextHelperUtil
     }
 
 
+    /**
+     * Checks if the mandatory parameter in the context is invalid and throws an exception
+     * if it is. This method is used to ensure that required parameters for an operation
+     * are present and valid before proceeding.
+     *
+     * @param ctx The delegate context containing the parameters of the current operation.
+     * @param mandatoryParam The name of the mandatory parameter to validate.
+     * @throws AlepoCustomException if the mandatory parameter is
+     *             invalid. @AIGeneratedComment.
+     */
     public static void checkInvalidValue(DelegateContext ctx, String mandatoryParam) throws AlepoCustomException
     {
         String[] mandatoryParams = mandatoryParam.split(",");
@@ -129,10 +164,12 @@ public class ContextHelperUtil
 
 
     /**
-     * Returns the string.
-     * 
-     * @param obj the obj
-     * @return the string
+     * Converts the provided object to its string representation. If the object is null, a
+     * default string indicating the absence of value is returned.
+     *
+     * @param obj The object to be converted to a string.
+     * @return A string representation of the object or a default string if the object is
+     *         null. @AIGeneratedComment.
      */
     public static String getString(Object obj)
     {
@@ -141,11 +178,12 @@ public class ContextHelperUtil
 
 
     /**
-     * Returns the logged in user id if call is internal i.e call from self-care and then
-     * returns the subscriber index.
-     * 
-     * @param subscriberIndex the subscriber index
-     * @return the operation performed by
+     * Determines the type of actor who performed the operation based on the subscriber
+     * index. This method is typically used to distinguish between different kinds of
+     * users or systems that initiate operations.
+     *
+     * @param subscriberIndex The index of the subscriber to check.
+     * @return An integer representing the type of actor. @AIGeneratedComment.
      */
     @Deprecated
     public static int getOperationPerformedBy(Long subscriberIndex)
@@ -157,10 +195,11 @@ public class ContextHelperUtil
 
 
     /**
-     * Returns the screen name.
-     * 
-     * @param subscriberId
-     * @return
+     * Returns the identifier of the actor who is performing the current operation. This
+     * could be a user name, system account, or any other identifier used to track
+     * operation sources.
+     *
+     * @return The identifier of the actor as a string. @AIGeneratedComment.
      */
     public static String getActor()
     {
@@ -172,26 +211,25 @@ public class ContextHelperUtil
 
 
     /**
-     * Returns the actor ip.
-     * 
-     * @return the actor ip
+     * Gets the IP address of the actor who initiated the current operation. This is used
+     * for security and auditing purposes to track who is performing operations within the
+     * system.
+     *
+     * @return A string containing the IP address of the actor. @AIGeneratedComment.
      */
     public static String getActorIP()
     {
         // TODO: get client ip
-        /*
-         * if (StringUtils.isNotEmpty(UserObjectThreadLocal.getObject().getRemoteIp())) {
-         * return UserObjectThreadLocal.getObject().getRemoteIp(); }
-         */
         return "";
     }
 
 
     /**
-     * Returns the subsystem.
-     * 
-     * @param ctx the ctx
-     * @return the subsystem
+     * Retrieves the name of the subsystem where the operation is being executed. This
+     * information is valuable for logging and to determine the source of the operation
+     * within a complex system.
+     *
+     * @return The name of the subsystem as a string. @AIGeneratedComment.
      */
     public static String getSubsystem()
     {
@@ -205,9 +243,11 @@ public class ContextHelperUtil
 
 
     /**
-     * Returns the context date.
-     * 
-     * @return
+     * Fetches the current context date, typically used for setting timestamps on
+     * operations or records. This date may be used for validation, logging, or as a
+     * reference point within the application.
+     *
+     * @return The current context date as a Date object. @AIGeneratedComment.
      */
     public static Date getContextDate()
     {
@@ -216,9 +256,10 @@ public class ContextHelperUtil
 
 
     /**
-     * Returns the operation event index.
-     * 
-     * @return the opereation index
+     * Obtains the index associated with the current operation. This index serves as a
+     * unique identifier for operations and is used to reference them in the system.
+     *
+     * @return The operation index as a long value. @AIGeneratedComment.
      */
     public static long getOpereationIndex()
     {
@@ -232,9 +273,12 @@ public class ContextHelperUtil
 
 
     /**
-     * Returns the operation code.
-     * 
-     * @return the opereation index
+     * Retrieves the operation code that uniquely identifies the current operation being
+     * processed. This code is used for logging and auditing purposes to track the flow of
+     * operations.
+     *
+     * @return A string representing the operation code of the current
+     *         operation. @AIGeneratedComment.
      */
     public static String getOpereationCode()
     {

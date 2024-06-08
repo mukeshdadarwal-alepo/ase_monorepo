@@ -1,22 +1,39 @@
-/**
- * KeyParamArray.java
- *
- * This file was auto-generated from WSDL by the Apache Axis 1.4 Apr 22, 2006 (06:55:48
- * PDT) WSDL2Java emitter.
- */
 package com.alepo.se.workflow.pojo;
 
+/**
+ * The KeyParamArray class represents a serializable array of KeyParam objects. It is
+ * designed to hold a collection of parameters that can be used across various parts of
+ * the system where a serializable form of parameter collection is required.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class KeyParamArray implements java.io.Serializable
 {
 
     private com.alepo.se.workflow.pojo.KeyParam[] keyParam;
 
 
+    /**
+     * Constructs a new, empty KeyParamArray instance. This default constructor
+     * initializes the KeyParamArray with no KeyParams.
+     *
+     * @AIGeneratedComment.
+     */
     public KeyParamArray()
     {
     }
 
 
+    /**
+     * Constructs a new KeyParamArray instance with the specified array of KeyParam
+     * objects. This constructor initializes the KeyParamArray with a predefined set of
+     * KeyParams.
+     *
+     * @param keyParam the array of KeyParam objects to initialize the
+     *            KeyParamArray. @AIGeneratedComment.
+     */
     public KeyParamArray(com.alepo.se.workflow.pojo.KeyParam[] keyParam)
     {
         this.keyParam = keyParam;
@@ -24,9 +41,11 @@ public class KeyParamArray implements java.io.Serializable
 
 
     /**
-     * Returns the key parameter value for this key parameter array.
-     * 
-     * @return keyParam
+     * Retrieves the array of KeyParam objects from this KeyParamArray instance. This
+     * method provides access to the internal array of KeyParams.
+     *
+     * @return the array of KeyParam objects contained in this
+     *         KeyParamArray. @AIGeneratedComment.
      */
     public com.alepo.se.workflow.pojo.KeyParam[] getKeyParam()
     {
@@ -35,9 +54,10 @@ public class KeyParamArray implements java.io.Serializable
 
 
     /**
-     * Sets the key parameter value for this key parameter array.
-     * 
-     * @param keyParam
+     * Sets the array of KeyParam objects for this KeyParamArray instance. This method
+     * allows updating the internal array of KeyParams.
+     *
+     * @param keyParam the array of KeyParam objects to set. @AIGeneratedComment.
      */
     public void setKeyParam(com.alepo.se.workflow.pojo.KeyParam[] keyParam)
     {
@@ -47,6 +67,16 @@ public class KeyParamArray implements java.io.Serializable
     private java.lang.Object __equalsCalc = null;
 
 
+    /**
+     * Compares this KeyParamArray instance with the specified object for equality. The
+     * method is synchronized to avoid inconsistent behavior in a multi-threaded scenario.
+     * It checks if the provided object is an instance of KeyParamArray and then compares
+     * the internal data structures for equality.
+     *
+     * @param obj the object to be compared with this KeyParamArray instance.
+     * @return true if the specified object is equal to this KeyParamArray, false
+     *         otherwise. @AIGeneratedComment.
+     */
     public synchronized boolean equals(java.lang.Object obj)
     {
         if (!(obj instanceof KeyParamArray))
@@ -77,6 +107,13 @@ public class KeyParamArray implements java.io.Serializable
     private boolean __hashCodeCalc = false;
 
 
+    /**
+     * Calculates and returns the hash code for the KeyParamArray object. This method is
+     * synchronized to make it thread-safe, ensuring that the hash code computation is
+     * consistent even in a multi-threaded environment.
+     *
+     * @return the computed hash code of the KeyParamArray object. @AIGeneratedComment.
+     */
     public synchronized int hashCode()
     {
         if (__hashCodeCalc)

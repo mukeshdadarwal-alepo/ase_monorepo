@@ -13,26 +13,75 @@ import java.util.List;
 import java.util.Map;
 
 
+/**
+ * The CustomQueryHelper class is a utility class that provides methods to execute custom
+ * queries with dynamic filters and pagination. It implements the singleton design pattern
+ * to ensure a single instance is used throughout the application.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public final class CustomQueryHelper
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(CustomQueryHelper.class);
+    /**
+     * The static instance of the CustomQueryHelper class that is initialized at the time
+     * of class loading. This is part of the singleton pattern to ensure that only one
+     * instance of CustomQueryHelper exists.
+     *
+     * @AIGeneratedComment.
+     */
     // please create a single instance of this class
     private static CustomQueryHelper instance = new CustomQueryHelper();
 
 
+    /**
+     * A private constructor for the CustomQueryHelper class to prevent instantiation.
+     * This constructor is part of the singleton pattern implementation. It ensures that
+     * CustomQueryHelper cannot be instantiated from outside the class.
+     *
+     * @AIGeneratedComment.
+     */
     private CustomQueryHelper()
     {
     }
 
 
+    /**
+     * Provides access to the singleton instance of the CustomQueryHelper class. This
+     * static method ensures that only one instance of CustomQueryHelper is used
+     * throughout the application.
+     *
+     * @return The singleton instance of CustomQueryHelper. @AIGeneratedComment.
+     */
     public static CustomQueryHelper getInstance()
     {
         return instance;
     }
 
 
+    /**
+     * Executes a custom query based on the provided queryString and applies filters to
+     * it. This method maps the result set to the specified entities and supports
+     * pagination through startCount and maxCount.
+     *
+     * @param queryString The StringBuilder containing the HQL query to be executed.
+     * @param filters An array of Strings representing the filters to be applied to the
+     *            query.
+     * @param entityMap A Map that associates entity names with their corresponding Class
+     *            objects.
+     * @param filterClause A Map containing specific filter criteria to be applied to the
+     *            query.
+     * @param startCount The starting index for result set pagination.
+     * @param maxCount The maximum number of results to return.
+     * @param session The Hibernate Session within which the query is executed.
+     * @return A List of Objects representing the query result set, mapped to the
+     *         specified entity classes.
+     * @throws SystemException if there is an issue executing the query within the given
+     *             session. @AIGeneratedComment.
+     */
     public List<Object> queryResultSet(StringBuilder queryString, String[] filters, Map<String, Class<?>> entityMap, Map<String, Object> filterClause,
             int startCount, int maxCount, Session session) throws SystemException
     {

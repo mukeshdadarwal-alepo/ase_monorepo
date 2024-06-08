@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.utils;
 
 import java.util.Set;
@@ -11,28 +8,28 @@ import org.osgi.framework.FrameworkUtil;
 
 
 /**
- * The class GenericEntityHelper creates a entity in the form of a generic value and write
- * it to the database.
+ * Utility class providing static methods for generic entity operations. This class
+ * includes methods for key generation, primary key handling, and identifying specific
+ * entity fields. It is a helper class designed to be used throughout the application
+ * wherever such utility functions are required.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 public final class GenericEntityHelper
 {
 
     /**
-     * Instantiates a new generic entity helper.
+     * Private constructor to prevent instantiation of this utility class. The
+     * GenericEntityHelper class provides static utility methods and is not meant to be
+     * instantiated. @AIGeneratedComment.
      */
     private GenericEntityHelper()
     {
     }
 
 
-    /**
-     * Returns the valid entity class.
-     *
-     * @param configurationParam the configuration param
-     * @return the class
-     * @throws ClassNotFoundException the class not found exception
-     */
     public static Class<?> validEntityClass(String configurationParam) throws ClassNotFoundException
     {
         Bundle appBundle = FrameworkUtil.getBundle(GenericEntityHelper.class);
@@ -42,10 +39,14 @@ public final class GenericEntityHelper
 
 
     /**
-     * Checks whether the primary key is generated.
+     * Determines whether the primary key should be generated for an entity based on the
+     * provided parameter. This method typically checks a configuration or a naming
+     * convention that indicates whether an entity's primary key is to be auto-generated.
      *
-     * @param primaryKeyParam the primary key param
-     * @return true, if is primary key generate
+     * @param primaryKeyParam The parameter or configuration that dictates primary key
+     *            generation policy.
+     * @return true if the primary key should be generated; false
+     *         otherwise. @AIGeneratedComment.
      */
     public static boolean isPrimaryKeyGenerate(String primaryKeyParam)
     {
@@ -58,10 +59,13 @@ public final class GenericEntityHelper
 
 
     /**
-     * Returns the finders key.
+     * Constructs a key that represents all finder methods for a given entity. This key is
+     * used to identify and retrieve all finder method names associated with an entity,
+     * which are methods used to locate entities based on certain criteria.
      *
-     * @param string the string
-     * @return the all finders key
+     * @param string The entity name for which the finder methods key is to be generated.
+     * @return A string representing the key for all finder methods associated with the
+     *         entity. @AIGeneratedComment.
      */
     public static String getAllFindersKey(String string)
     {
@@ -70,10 +74,13 @@ public final class GenericEntityHelper
 
 
     /**
-     * Returns the field that starts with new key.
+     * Retrieves the first field name from the provided set that starts with 'new'. This
+     * method is useful for identifying fields that are intended to represent new values
+     * in a collection of fields, typically used in update operations.
      *
-     * @param keySet the key set
-     * @return the field starts with new
+     * @param keySet The set of field names to search through.
+     * @return The first field name starting with 'new', or null if no such field is
+     *         found. @AIGeneratedComment.
      */
     public static String getFieldStartsWithNew(Set<String> keySet)
     {

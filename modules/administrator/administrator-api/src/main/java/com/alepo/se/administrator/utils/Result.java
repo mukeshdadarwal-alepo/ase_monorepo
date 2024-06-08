@@ -1,19 +1,27 @@
 package com.alepo.se.administrator.utils;
 
+/**
+ * The Result class is a container for capturing the state of an object at two distinct
+ * points: the original state and the current state after modifications. It is typically
+ * used to track changes or to perform comparisons between the two states.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class Result
 {
 
-    /** The original value_. */
     private final Object originalValue_;
-    /** The current value_. */
     private final Object currentValue_;
 
 
     /**
-     * Instantiates a new result.
-     * 
-     * @param originalValue the original value
-     * @param currentValue the current value
+     * Constructs a new Result object with specified original and current values. This is
+     * used to represent the state of an object before and after certain operations.
+     *
+     * @param originalValue The initial value before any changes.
+     * @param currentValue The value after changes have been applied. @AIGeneratedComment.
      */
     public Result(Object originalValue, Object currentValue)
     {
@@ -24,9 +32,10 @@ public class Result
 
 
     /**
-     * Returns the original value.
-     * 
-     * @return the original value
+     * Retrieves the original value stored in this Result object. This value is the
+     * initial state before any modifications.
+     *
+     * @return The original value held within the Result object. @AIGeneratedComment.
      */
     public Object getOriginalValue()
     {
@@ -35,9 +44,10 @@ public class Result
 
 
     /**
-     * Returns the current value.
-     * 
-     * @return the current value
+     * Retrieves the current value stored in this Result object. This value is expected to
+     * be the updated state, after any modifications have been applied.
+     *
+     * @return The current value held within the Result object. @AIGeneratedComment.
      */
     public Object getCurrentValue()
     {
@@ -45,10 +55,12 @@ public class Result
     }
 
 
-    /*
-     * (non-Javadoc)
-     * 
-     * @see java.lang.Object#toString()
+    /**
+     * Converts the state of this Result object into a human-readable string
+     * representation. This typically includes the string representation of both original
+     * and current value.
+     *
+     * @return A string representation of the Result object's state. @AIGeneratedComment.
      */
     public String toString()
     {

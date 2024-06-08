@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.security;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -12,16 +9,34 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class EncoderFactory acts as a factory for creating encoder objects.
+ * The EncoderFactory class, serves as a factory for creating instances of EncoderAlgo.
+ *
+ * This class provides various factory methods to instantiate encoder algorithm objects
+ * based on different criteria such as object type and encryption type. It abstracts the
+ * creation details of EncoderAlgo objects, allowing for loose coupling and easier
+ * maintenance of the encryption process.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 public class EncoderFactory
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(EncoderFactory.class);
 
 
+    /**
+     * Overloaded factory method that creates an instance of the EncoderAlgo based on the
+     * specified encryption object type. This method provides a simplified interface for
+     * cases where the encryption type can be inferred from the object type alone. It
+     * ensures that the correct encryption algorithm is used for the given object type
+     * without requiring explicit specification of the encryption type.
+     *
+     * @param encryptObjectType The type of the object to be encrypted.
+     * @return An instance of EncoderAlgo that is appropriate for the given object
+     *         type. @AIGeneratedComment.
+     */
     public static EncoderAlgo createAlgoFactory(String encryptObjectType)
     {
         String encryptionType = EncoderFactory.getEncryptionMethod(encryptObjectType);
@@ -30,10 +45,16 @@ public class EncoderFactory
 
 
     /**
-     * Creates a new encoder object.
-     * 
-     * @param encryptObjectType the encrypt object type
-     * @return the encoder algo
+     * Creates an instance of the EncoderAlgo corresponding to the specified encryption
+     * object type and encryption type. This factory method is responsible for
+     * instantiating the correct encryption algorithm based on the provided parameters. It
+     * abstracts the instantiation logic and provides a simple interface to obtain the
+     * necessary EncoderAlgo object.
+     *
+     * @param encryptObjectType The type of the object to be encrypted.
+     * @param encryptionType The type of encryption to be applied.
+     * @return An instance of EncoderAlgo suitable for the specified
+     *         parameters. @AIGeneratedComment.
      */
     public static EncoderAlgo createAlgoFactory(String encryptObjectType, String encryptionType)
     {
@@ -78,10 +99,14 @@ public class EncoderFactory
 
 
     /**
-     * Returns the encryption method.
-     * 
-     * @param objectType the object type
-     * @return the encryption method
+     * Determines the encryption method to be used for a given object type. This method
+     * maps the object type to its corresponding encryption algorithm name. If no specific
+     * method is found for the object type, a default encryption method may be returned.
+     *
+     * @param objectType The type of the object for which the encryption method is
+     *            required.
+     * @return The name of the encryption method applicable to the given object
+     *         type. @AIGeneratedComment.
      */
     public static String getEncryptionMethod(String objectType)
     {
@@ -96,10 +121,13 @@ public class EncoderFactory
 
 
     /**
-     * Formats the object type name.
-     * 
-     * @param objectType the object type
-     * @return the string
+     * Formats the object type name to match the encryption algorithm's expected input.
+     * This method may perform operations such as capitalizing the first letter, removing
+     * spaces, or other formatting rules as required by the encryption algorithms.
+     *
+     * @param objectType The unformatted name of the object type.
+     * @return The formatted object type name suitable for encryption
+     *         algorithms. @AIGeneratedComment.
      */
     private static String formatObjectTypeName(String objectType)
     {
@@ -115,6 +143,13 @@ public class EncoderFactory
     }
 
 
+    /**
+     * Retrieves a salt string to be used in password encryption. This method generates a
+     * random salt for each call, which is used to enhance the security of the password
+     * encryption process.
+     *
+     * @return A string representing a unique salt. @AIGeneratedComment.
+     */
     public static String getPasswordSalt()
     {
         String passwordSalt = "";

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -17,18 +14,29 @@ import java.util.Properties;
 
 
 /**
- * The class KeyMappingProcessor is used to map the key process request and return the
- * processed map.
+ * The KeyMappingProcessor class, extends the RequestProcessorAbstract to provide specific
+ * implementations for processing key mapping logic. It is responsible for transforming
+ * incoming request data based on defined key mappings and handling any related processing
+ * logic. This class may interact with other components and services to fulfill its role.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class KeyMappingProcessor extends RequestProcessorAbstract
 {
 
     /**
-     * Instantiates a new key mapping processor.
+     * Constructor for KeyMappingProcessor that initializes the processor with the given
+     * configuration parameter. The parameter is used to set up the processor according to
+     * the specified configuration, which may include setting up field mappings,
+     * validation rules, and other necessary setup.
      *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * @param configurationParam The configuration parameter used to initialize the
+     *            processor.
+     * @throws AlepoCustomException If the initialization fails due to invalid
+     *             configuration or other issues. @AIGeneratedComment.
      */
     public KeyMappingProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -37,10 +45,12 @@ public class KeyMappingProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the processed map.
-     * 
-     * @param requestMap the request map
-     * @return the processed map
+     * Transforms the input request map into a processed map with the necessary
+     * modifications applied. This may involve altering key names, converting values, or
+     * adding new key-value pairs based on the business logic defined.
+     *
+     * @param requestMap The original map of request data to be processed.
+     * @return A new map with the processed data. @AIGeneratedComment.
      */
     private Map<String, Object> getProcessedMap(Map<String, Object> requestMap)
     {
@@ -60,9 +70,12 @@ public class KeyMappingProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Returns the field properties.
-     * 
-     * @return the field properties
+     * Retrieves the field properties for the processor. This method is typically used to
+     * obtain configuration details such as field mappings or validation rules which are
+     * necessary for processing requests.
+     *
+     * @return Properties object containing field-specific
+     *         configuration. @AIGeneratedComment.
      */
     private Properties getFieldProperties()
     {
@@ -89,12 +102,17 @@ public class KeyMappingProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com.
-     * alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming delegate request and returns a response. The method utilizes
+     * the context provided to determine the necessary actions to be taken and to extract
+     * any required information. It may involve operations such as data validation,
+     * transformation, and interaction with other services or databases.
+     *
+     * @param ctx The delegate context containing request data and other relevant
+     *            information.
+     * @return DelegateResponse containing the result of the request processing.
+     * @throws AlepoCustomException if any issue arises during the request
+     *             processing. @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

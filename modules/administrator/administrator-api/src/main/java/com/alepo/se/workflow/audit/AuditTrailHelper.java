@@ -26,24 +26,55 @@ import javax.portlet.ActionRequest;
 import org.apache.commons.lang.StringUtils;
 
 
+/**
+ * The AuditTrailHelper class is a utility class that provides methods for logging audit
+ * trails. It follows the singleton design pattern to ensure that only one instance of the
+ * class is used throughout the application. It includes methods for logging add, update,
+ * delete, and custom audit trails.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class AuditTrailHelper
 {
 
-    /** The Constant ADD. */
     public static final int ADD = 1;
-    /** The Constant UPDATE. */
     public static final int UPDATE = 2;
-    /** The Constant DELETE. */
     public static final int DELETE = 3;
-    /** The logger. */
     static Log logger = LogFactoryUtil.getLog(AuditTrailHelper.class);
-    /** The instance. */
+    /**
+     * The singleton instance of the AuditTrailHelper class, initialized on class loading.
+     * This instance is used to provide a global point of access to the AuditTrailHelper
+     * functionality.
+     *
+     * @AIGeneratedComment.
+     */
     private static AuditTrailHelper instance = new AuditTrailHelper();
-    /** Tables to skip action log */
+    /**
+     * A list of default table names to be skipped for audit trail logging. This static
+     * list contains predefined table names that are to be excluded from audit logging by
+     * default.
+     *
+     * @AIGeneratedComment.
+     */
+    /**
+     * A list of table names to be skipped during audit trail logging. This static list is
+     * used to hold the names of tables that do not require audit trails.
+     *
+     * @AIGeneratedComment.
+     */
     private static List<String> defaultSkipTableNames = new ArrayList<>();
     private static List<String> skipTableList = new ArrayList<>();
 
 
+    /**
+     * Private constructor for the AuditTrailHelper class to prevent instantiation. This
+     * class follows the singleton pattern and should be accessed via the getInstance()
+     * method.
+     *
+     * @AIGeneratedComment.
+     */
     private AuditTrailHelper()
     {
         try
@@ -67,9 +98,11 @@ public class AuditTrailHelper
 
 
     /**
-     * Returns the single instance of audit trail helper.
-     * 
-     * @return single instance of AuditTrailHelper
+     * Retrieves the singleton instance of the AuditTrailHelper class. This method
+     * provides access to the methods for logging audit trails without needing to
+     * instantiate a new object each time.
+     *
+     * @return The singleton instance of the AuditTrailHelper class. @AIGeneratedComment.
      */
     public static AuditTrailHelper getInstance()
     {
@@ -78,9 +111,10 @@ public class AuditTrailHelper
 
 
     /**
-     * Logs and adds the audit trail.
-     * 
-     * @param objectToLog the object to log
+     * Logs an audit trail entry for an add operation. This method should be used when a
+     * new record is inserted into the database to document the creation of new data.
+     *
+     * @param objectToLog The object that was added to the database. @AIGeneratedComment.
      */
     public void logAddAuditTrail(Object objectToLog)
     {
@@ -89,9 +123,10 @@ public class AuditTrailHelper
 
 
     /**
-     * Logs and updates the audit trail.
-     * 
-     * @param objectToLog the object to log
+     * Logs an audit trail entry for an update operation. This method should be invoked
+     * whenever a record is modified in the database to keep track of changes over time.
+     *
+     * @param objectToLog The object that was updated. @AIGeneratedComment.
      */
     public void logUpdateAuditTrail(Object objectToLog)
     {
@@ -100,9 +135,10 @@ public class AuditTrailHelper
 
 
     /**
-     * Logs and deletes the audit trail.
-     * 
-     * @param objectToLog the object to log
+     * Logs an audit trail entry for a delete operation. This method should be called
+     * whenever a record is deleted from the database to maintain a history of deletions.
+     *
+     * @param objectToLog The object that was deleted. @AIGeneratedComment.
      */
     public void logDeleteAuditTrail(Object objectToLog)
     {
@@ -111,10 +147,15 @@ public class AuditTrailHelper
 
 
     /**
-     * Logs and adds the audit trail for entity records with custom requirement or for the
-     * rows added using customExecute .
-     * 
-     * @param objectToLog the object to log
+     * Logs a custom audit trail synchronously with the provided details. This method
+     * captures the event details such as what was changed, when it was changed, the
+     * reason for the change, and the type of operation.
+     *
+     * @param objectToLog The object that was affected by the operation.
+     * @param actionTime The timestamp when the action occurred.
+     * @param reason A description of why the operation was performed.
+     * @param operation An integer representing the type of operation (e.g., create,
+     *            update, delete). @AIGeneratedComment.
      */
     public void logCustomAuditTrailSync(Object objectToLog, Date actionTime, String reason, int operation)
     {
@@ -124,10 +165,16 @@ public class AuditTrailHelper
 
 
     /**
-     * Logs and adds the audit trail for entity records with custom requirement or for the
-     * rows added using customExecute .
-     * 
-     * @param objectToLog the object to log
+     * Synchronously logs a custom audit trail entry based on the provided action request
+     * details. This method is used when a standard audit trail does not suffice and a
+     * custom log entry is required.
+     *
+     * @param req The action request object containing the details of the action
+     *            performed.
+     * @param tableName The name of the table associated with the action.
+     * @param recordId The record identifier for the entry being audited.
+     * @param operation The operation code indicating the type of action
+     *            performed. @AIGeneratedComment.
      */
     public void logCustomAuditTrailSync(ActionRequest req, String tableName, String recordId, int operation)
     {
@@ -154,13 +201,14 @@ public class AuditTrailHelper
 
 
     /**
-     * Adds the action log.
-     * 
-     * @param screenName the screen name
-     * @param operation the operation
-     * @param obj the obj
-     * @return the action log
-     * @throws Exception the exception
+     * Records an action log entry for the specified operation on the provided entity
+     * object. The operation is represented by an integer code and the entity object
+     * contains the data relevant to the operation.
+     *
+     * @param operation The operation code indicating the type of action performed (e.g.,
+     *            create, update, delete).
+     * @param obj The entity object on which the operation was
+     *            performed. @AIGeneratedComment.
      */
     public void addActionLog(int operation, Object obj)
     {
@@ -195,6 +243,14 @@ public class AuditTrailHelper
     }
 
 
+    /**
+     * Retrieves the action log data from the provided entity object. This data is used to
+     * populate the audit log with the relevant information regarding the operation
+     * performed.
+     *
+     * @param obj The entity object containing the action log data.
+     * @return The action log data as a string. @AIGeneratedComment.
+     */
     @Deprecated
     private String getActionLogData(Object obj)
     {
@@ -208,6 +264,14 @@ public class AuditTrailHelper
     }
 
 
+    /**
+     * Converts the action log data contained in the provided entity object into a JSON
+     * string. This is used for creating a human-readable representation of the audit log
+     * data.
+     *
+     * @param obj The entity object containing the action log data.
+     * @return A JSON string representation of the action log data. @AIGeneratedComment.
+     */
     // TODO: For storing the audited object to elastic search;
     private String getActionLogDataAsJSONString(Object obj)
     {
@@ -223,6 +287,15 @@ public class AuditTrailHelper
     }
 
 
+    /**
+     * Extracts the record identifier from the provided entity object for the specified
+     * table. This identifier is used in audit logging to reference the specific record
+     * that was operated on.
+     *
+     * @param obj The entity object from which to extract the record ID.
+     * @param tableName The name of the table associated with the entity object.
+     * @return The extracted record ID as a string. @AIGeneratedComment.
+     */
     private String getRecordId(Object obj, String tableName)
             throws NoSuchMethodException, SecurityException, IllegalAccessException, IllegalArgumentException, InvocationTargetException
     {
@@ -241,12 +314,28 @@ public class AuditTrailHelper
     }
 
 
+    /**
+     * Determines whether the primary key for a given table should be derived from the
+     * entity object. Some tables may have their primary keys generated differently and
+     * this method helps to identify such cases.
+     *
+     * @param tableName The name of the table for which the primary key derivation
+     *            strategy needs to be determined.
+     * @return A string indicating the primary key derivation strategy for the specified
+     *         table. @AIGeneratedComment.
+     */
     private String shouldDerivePromaryKeyFromEntiryObject(String tableName)
     {
         return SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "AuditTrailURLConfigurations", "ActionLog." + tableName);
     }
 
 
+    /**
+     * Retrieves the IP address of the remote client initiating the database operation.
+     * This method is used for audit purposes to record the source of the operation.
+     *
+     * @return The IP address of the remote client as a long value. @AIGeneratedComment.
+     */
     private long getRemoteIP()
     {
         if (!StringUtils.isEmpty(UserObjectThreadLocal.getObject().getRemoteIp()))
@@ -259,10 +348,12 @@ public class AuditTrailHelper
 
 
     /**
-     * Skips to audit log.
-     * 
-     * @param tableName the table name
-     * @return true, if successful
+     * Determines if a particular table can be skipped for audit logging based on its
+     * name. This method checks the table name against a set of criteria to decide if
+     * logging should be bypassed.
+     *
+     * @param tableName The name of the table to check for exclusion from audit logging.
+     * @return true if the table should be skipped, false otherwise. @AIGeneratedComment.
      */
     private static boolean canSkipToAuditLog(String tableName)
     {
@@ -271,12 +362,28 @@ public class AuditTrailHelper
     }
 
 
+    /**
+     * Provides a default list of table names to be skipped for audit logging. This list
+     * is predefined and serves as a base configuration for tables that are commonly
+     * excluded.
+     *
+     * @return A list containing the default table names to be excluded from audit
+     *         logging. @AIGeneratedComment.
+     */
     public static List<String> getDefaultSkipTableNames()
     {
         return defaultSkipTableNames;
     }
 
 
+    /**
+     * Retrieves a list of table names that should be skipped during the audit logging
+     * process. This method is typically used to filter out tables that do not require
+     * audit logging.
+     *
+     * @return A list of table names that are to be excluded from audit
+     *         logging. @AIGeneratedComment.
+     */
     public static List<String> getSkipTableList()
     {
         return skipTableList;

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.utils.constants.BasicErrorCodes;
@@ -18,23 +15,35 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class SetResponseProcessor is used to set response for the input entity.
+ * The SetResponseProcessor class is responsible for processing sets of responses based on
+ * predefined keys.
+ *
+ * This class extends RequestProcessorAbstract and provides a specialized implementation
+ * for handling sets of responses. It is used to process and manipulate the
+ * DelegateResponse based on the DelegateContext provided during the request handling
+ * phase.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SetResponseProcessor extends RequestProcessorAbstract
 {
 
-    /** The keys_. */
     String[] keys_ = new String[]{};
-    /** The check contains_. */
     boolean checkContains_ = false;
 
 
     /**
-     * Instantiates and sets a new response processor.
-     * 
-     * @param responseKeys the response keys
-     * @throws Exception the exception
+     * Constructor for SetResponseProcessor, initializing the processor with the specified
+     * response keys. The response keys are used to identify which entities in the
+     * DelegateContext should be processed.
+     *
+     * @param responseKeys A string containing keys that determine the scope of processing
+     *            within the DelegateContext.
+     * @throws Exception if there is an issue with initializing the processor, such as
+     *             invalid response keys. @AIGeneratedComment.
      */
     public SetResponseProcessor(String responseKeys) throws Exception
     {
@@ -48,12 +57,16 @@ public class SetResponseProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes a request using the provided DelegateContext and returns a
+     * DelegateResponse. This method serves as the entry point for handling a delegation
+     * request and is responsible for orchestrating the overall request processing flow,
+     * including invoking processEntityKey.
+     *
+     * @param ctx The context containing request details and relevant data required for
+     *            processing.
+     * @return The processed DelegateResponse containing the outcome of the request
+     *         handling. @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -97,11 +110,15 @@ public class SetResponseProcessor extends RequestProcessorAbstract
 
 
     /**
-     * Processes the entity key.
+     * Processes the entity key by executing corresponding business logic defined in the
+     * DelegateContext. This method is typically used to modify the DelegateResponse based
+     * on the key and context provided.
      *
-     * @param keyPassed the key passed
-     * @param ctx the ctx
-     * @param response the response
+     * @param keyPassed The specific key associated with the entity to be processed.
+     * @param ctx The context containing information and state for the current delegation
+     *            process.
+     * @param response The response object where the results of the processing are to be
+     *            stored. @AIGeneratedComment.
      */
     private void processEntityKey(String keyPassed, DelegateContext ctx, DelegateResponse response)
     {

@@ -14,25 +14,35 @@ import java.util.Map.Entry;
 
 
 /**
- * @author hussain.rana
- * @SetUpdatedValueInContext sets a Map in the context of the modified values only if one
- *                           or more values are modified It fetches Object from DB and
- *                           compares it with the values in the context of the entity
- *                           class passed as an arguments
+ * The SetUpdatedValueInContext class, a subclass of ConvertContextKeyProcessor, is
+ * designed to update context values.
+ *
+ * This class provides functionality to manage and update the values stored in a context
+ * based on certain keys. It is typically used in scenarios where context data needs to be
+ * transformed or updated before further processing. It extends the
+ * ConvertContextKeyProcessor class, leveraging its context key conversion capabilities.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class SetUpdatedValueInContext extends ConvertContextKeyProcessor
 {
 
-    /**
-     * Map of getter methods of the entity class
-     */
     private Map<String, Method> getterMethods;
     private Class entityClass;
 
 
     /**
-     * @param configurationParam
-     * @throws AlepoCustomException
+     * Constructs an instance of SetUpdatedValueInContext with the specified configuration
+     * parameter. This constructor initializes the object with a configuration parameter
+     * that can influence its behavior. The parameter is typically used to tailor the
+     * processing logic to different environments or requirements.
+     *
+     * @param configurationParam The configuration parameter that affects the instance's
+     *            processing logic.
+     * @throws AlepoCustomException If the configuration parameter is invalid or if
+     *             there's an error during initialization. @AIGeneratedComment.
      */
     public SetUpdatedValueInContext(String configurationParam) throws AlepoCustomException
     {
@@ -49,11 +59,16 @@ public class SetUpdatedValueInContext extends ConvertContextKeyProcessor
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(
-     * com.alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes a request within the delegate context and returns a response. This method
+     * is a key part of the request handling lifecycle. It takes a context that includes
+     * the request details and applies business logic to process the request. The result
+     * of the processing is encapsulated in a DelegateResponse object that is returned to
+     * the caller.
+     *
+     * @param ctx The delegate context that contains the request to be processed.
+     * @return The response resulting from processing the request within the
+     *         context. @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)
@@ -73,8 +88,14 @@ public class SetUpdatedValueInContext extends ConvertContextKeyProcessor
 
 
     /**
-     * @param ctx
-     * @throws AlepoCustomException sets a Map in the context of the modified values
+     * Sets the updated values of an object in the context after processing. This method
+     * is responsible for updating the context with the new values of an object that has
+     * been processed. It ensures that subsequent operations within the same transaction
+     * can work with the most recent data.
+     *
+     * @param ctx The context to update with the processed object's new values.
+     * @throws AlepoCustomException If any error occurs while setting the updated values
+     *             in the context. @AIGeneratedComment.
      */
     private void setUpdatedValuesObjInContext(DelegateContext ctx) throws AlepoCustomException
     {
@@ -110,10 +131,18 @@ public class SetUpdatedValueInContext extends ConvertContextKeyProcessor
 
 
     /**
-     * @param dbObject
-     * @param ctx
-     * @return modifiedAttributes
-     * @throws Exception
+     * Retrieves a map of attributes that have been modified in the context compared to
+     * the database object. This method compares the current state of an object in the
+     * context with its persisted state in the database and identifies which attributes
+     * have been changed. It is useful for tracking changes and updating only modified
+     * attributes in the database, optimizing the update operations.
+     *
+     * @param dbObject The object from the database to compare against.
+     * @param ctx The context containing the current state of the object.
+     * @return A map where keys are the attribute names and values are the modified
+     *         attributes from the context.
+     * @throws Exception If any error occurs during the comparison
+     *             process. @AIGeneratedComment.
      */
     private Map<String, Object> getModifiedAttributes(Object dbObject, DelegateContext ctx) throws Exception
     {

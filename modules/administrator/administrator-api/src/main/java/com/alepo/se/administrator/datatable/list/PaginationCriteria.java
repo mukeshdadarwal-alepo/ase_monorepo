@@ -6,27 +6,31 @@ import java.util.Map.Entry;
 
 
 /**
- * The Class PaginationCriteria.
+ * The PaginationCriteria class, used to encapsulate pagination parameters.
+ *
+ * This class provides methods to set and get pagination details such as page number and
+ * page size. It is commonly used in services that require pagination functionality to
+ * handle large sets of data efficiently.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class PaginationCriteria
 {
 
-    /** The page number. */
     private Integer pageNumber;
-    /** The page size. */
     private Integer pageSize;
-    /** The total records. */
     private Integer totalRecords;
-    /** The sort by. */
     private SortBy sortBy;
-    /** The filter by. */
     private FilterBy filterBy;
 
 
     /**
-     * Gets the page number.
+     * Retrieves the current page number. This method returns the page number that is
+     * currently being viewed in a paginated list.
      *
-     * @return the pageNumber
+     * @return The current page number. @AIGeneratedComment.
      */
     public Integer getPageNumber()
     {
@@ -35,9 +39,10 @@ public class PaginationCriteria
 
 
     /**
-     * Sets the page number.
+     * Sets the current page number to the specified value. This method is used in
+     * pagination to navigate to a particular page in a list of items.
      *
-     * @param pageNumber the pageNumber to set
+     * @param pageNumber The page number to navigate to. @AIGeneratedComment.
      */
     public void setPageNumber(Integer pageNumber)
     {
@@ -46,9 +51,10 @@ public class PaginationCriteria
 
 
     /**
-     * Gets the page size.
+     * Retrieves the current page size. This method returns the number of items that are
+     * set to be displayed on a single page of a paginated list.
      *
-     * @return the pageSize
+     * @return The number of items per page. @AIGeneratedComment.
      */
     public Integer getPageSize()
     {
@@ -57,9 +63,11 @@ public class PaginationCriteria
 
 
     /**
-     * Sets the page size.
+     * Sets the size of the page to the specified number of items. This method is used to
+     * define how many records should be displayed on a single page of a paginated list.
      *
-     * @param pageSize the pageSize to set
+     * @param pageSize The number of items that should be displayed on one
+     *            page. @AIGeneratedComment.
      */
     public void setPageSize(Integer pageSize)
     {
@@ -68,9 +76,11 @@ public class PaginationCriteria
 
 
     /**
-     * Gets the total records.
+     * Retrieves the total number of records. This method is used to obtain the total
+     * record count which is utilized for paginating query results.
      *
-     * @return the totalRecords
+     * @return The total number of records as an Integer, which may be null if not
+     *         set. @AIGeneratedComment.
      */
     public Integer getTotalRecords()
     {
@@ -79,9 +89,11 @@ public class PaginationCriteria
 
 
     /**
-     * Sets the total records.
+     * Sets the total number of records for pagination purposes. This method is used to
+     * define the total record count which is often used in conjunction with limit and
+     * offset parameters for paginating query results.
      *
-     * @param totalRecords the totalRecords to set
+     * @param totalRecords The total number of records as an Integer. @AIGeneratedComment.
      */
     public void setTotalRecords(Integer totalRecords)
     {
@@ -90,9 +102,11 @@ public class PaginationCriteria
 
 
     /**
-     * Gets the sort by.
+     * Retrieves the current sorting criteria. This method returns the SortBy object which
+     * contains the sort parameters currently set for the SQL query.
      *
-     * @return the sortBy
+     * @return The current SortBy object, which may be null if no sort criteria are
+     *         set. @AIGeneratedComment.
      */
     public SortBy getSortBy()
     {
@@ -101,9 +115,10 @@ public class PaginationCriteria
 
 
     /**
-     * Sets the sort by.
+     * Sets the sorting criteria for the query. This method allows setting the sort
+     * parameters which will be used to construct the ORDER BY clause of an SQL query.
      *
-     * @param sortBy the sortBy to set
+     * @param sortBy The SortBy object containing the sort criteria. @AIGeneratedComment.
      */
     public void setSortBy(SortBy sortBy)
     {
@@ -112,9 +127,11 @@ public class PaginationCriteria
 
 
     /**
-     * Gets the filter by.
+     * Retrieves the current filter criteria. This method returns the FilterBy object
+     * which contains the filter parameters currently set for the SQL query.
      *
-     * @return the filterBy
+     * @return The current FilterBy object, which may be null if no filter criteria are
+     *         set. @AIGeneratedComment.
      */
     public FilterBy getFilterBy()
     {
@@ -123,9 +140,11 @@ public class PaginationCriteria
 
 
     /**
-     * Sets the filter by.
+     * Sets the filter criteria for the query. This method allows setting the filter
+     * parameters which will be used to construct the WHERE clause of an SQL query.
      *
-     * @param filterBy the filterBy to set
+     * @param filterBy The FilterBy object containing the filter
+     *            criteria. @AIGeneratedComment.
      */
     public void setFilterBy(FilterBy filterBy)
     {
@@ -134,9 +153,11 @@ public class PaginationCriteria
 
 
     /**
-     * Checks if is filter by empty.
+     * Checks if the filter criteria are empty. This method is used to determine whether
+     * any filter parameters have been set before constructing the WHERE clause.
      *
-     * @return true, if is filter by empty
+     * @return true if no filter criteria have been set, false
+     *         otherwise. @AIGeneratedComment.
      */
     public boolean isFilterByEmpty()
     {
@@ -149,9 +170,11 @@ public class PaginationCriteria
 
 
     /**
-     * Checks if is sort by empty.
+     * Checks if the sorting criteria are empty. This method is used to determine whether
+     * any sort parameters have been set before constructing the ORDER BY clause.
      *
-     * @return true, if is sort by empty
+     * @return true if no sorting criteria have been set, false
+     *         otherwise. @AIGeneratedComment.
      */
     public boolean isSortByEmpty()
     {
@@ -164,9 +187,13 @@ public class PaginationCriteria
 
 
     /**
-     * Gets the filter by clause.
+     * Constructs the WHERE clause for SQL queries based on the current filter
+     * configuration. This method generates the necessary SQL query part to filter the
+     * results according to the specified filter criteria. If no filters are defined, an
+     * empty string is returned.
      *
-     * @return the filter by clause
+     * @return The WHERE clause of an SQL query, or an empty string if filter criteria are
+     *         not set. @AIGeneratedComment.
      */
     public String getFilterByClause()
     {
@@ -197,9 +224,13 @@ public class PaginationCriteria
 
 
     /**
-     * Gets the order by clause.
+     * Retrieves the ORDER BY clause for SQL queries based on the current sorting
+     * configuration. The method constructs a part of the SQL query that orders the
+     * results according to the specified sort criteria. If no sorting is defined, an
+     * empty string is returned.
      *
-     * @return the order by clause
+     * @return The ORDER BY clause of an SQL query, or an empty string if sorting criteria
+     *         are not set. @AIGeneratedComment.
      */
     public String getOrderByClause()
     {
@@ -224,28 +255,17 @@ public class PaginationCriteria
         return (null == sbsb) ? BLANK : sbsb.toString();
     }
 
-    /** The Constant BLANK. */
     private static final String BLANK = "";
-    /** The Constant SPACE. */
     private static final String SPACE = " ";
-    /** The Constant LIKE_PREFIX. */
     private static final String LIKE_PREFIX = " LIKE '%";
-    /** The Constant LIKE_SUFFIX. */
     private static final String LIKE_SUFFIX = "%' ";
-    /** The Constant AND. */
     private static final String AND = " AND ";
-    /** The Constant OR. */
     private static final String OR = " OR ";
-    /** The Constant ORDER_BY. */
     private static final String ORDER_BY = " ORDER BY ";
     private static final String BRKT_OPN = " ( ";
     private static final String BRKT_CLS = " ) ";
-    /** The Constant COMMA. */
     private static final String COMMA = " , ";
-    /** The Constant PAGE_NO. */
     public static final String PAGE_NO = "start";
-    /** The Constant PAGE_SIZE. */
     public static final String PAGE_SIZE = "length";
-    /** The Constant DRAW. */
     public static final String DRAW = "draw";
 }

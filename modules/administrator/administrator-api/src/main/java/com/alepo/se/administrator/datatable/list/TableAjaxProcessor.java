@@ -27,38 +27,89 @@ import com.liferay.petra.string.StringPool;
 import com.liferay.portal.kernel.exception.SystemException;
 
 
+/**
+ * Provides an abstract base for AJAX request processors that handle DataTables-related
+ * operations. Subclasses of TableAjaxProcessor are expected to implement methods for
+ * processing requests, building queries, and other DataTables-specific logic.
+ *
+ * @AIGeneratedComment.
+ */
 public abstract class TableAjaxProcessor
 {
 
-    /** The logger. */
     protected static final Log logger = LogFactoryUtil.getLog(DataTableAjaxProcessor.class);
-    /** The processor map. */
+    /**
+     * A concurrent hash map to hold instances of DataTableAjaxProcessor associated with
+     * their respective keys. This map acts as a registry or cache to store and retrieve
+     * processor instances for handling AJAX requests in a thread-safe manner.
+     *
+     * @AIGeneratedComment.
+     */
     protected static final Map<String, DataTableAjaxProcessor> processorMap = new ConcurrentHashMap<String, DataTableAjaxProcessor>();
-    /** The is db type. */
     private static boolean isDbType = true;
 
 
+    /**
+     * Retrieves the current database type flag set in the processor. This flag is used to
+     * determine the processor's behavior based on the type of database.
+     *
+     * @return The current state of the database type flag. @AIGeneratedComment.
+     */
     public static boolean getIsDbType()
     {
         return isDbType;
     }
 
 
+    /**
+     * Sets the database type flag used by the processor. This method allows for dynamic
+     * adjustment of the processor's behavior based on the type of database being
+     * interacted with.
+     *
+     * @param isDbType The flag indicating the type of database (true for one type, false
+     *            for another). @AIGeneratedComment.
+     */
     public static void setDbType(boolean isDbType)
     {
         TableAjaxProcessor.isDbType = isDbType;
     }
 
 
+    /**
+     * Processes an incoming HTTP request to perform operations based on a specified query
+     * ID. The method should handle the request, execute the associated query, and return
+     * the result as a JSONObject.
+     *
+     * @param request The HTTP request to process.
+     * @param queryId The identifier of the query to be executed.
+     * @return A JSONObject containing the result of processing the
+     *         request. @AIGeneratedComment.
+     */
     public abstract JSONObject processRequest(HttpServletRequest request, String queryId);
 
 
+    /**
+     * Constructs a SQL query based on the parameters provided by the DataTableRequest and
+     * the HttpServletRequest. This method should be implemented to translate the web
+     * request parameters into a valid SQL query that can be executed to fetch the
+     * required data.
+     *
+     * @param request The HTTP request containing parameters for the query construction.
+     * @param columns The list of column names to be included in the query.
+     * @param query The base query to be augmented.
+     * @param dataTableRequest The DataTableRequest object containing additional
+     *            information for query construction.
+     * @return The fully constructed SQL query string. @AIGeneratedComment.
+     */
     public abstract String buildQuery(HttpServletRequest request, List<String> columns, String query, DataTableRequest dataTableRequest)
             throws AlepoCustomException;
 
 
     /**
-     * Clears the data.
+     * Clears any internal state or cached data within the processor. This method should
+     * be called to reset the processor's state before starting a new processing task.
+     *
+     * @AIGeneratedComment.
      */
     protected void clear()
     {
@@ -67,10 +118,13 @@ public abstract class TableAjaxProcessor
 
 
     /**
-     * Replaces the comma.
-     * 
-     * @param value the value
-     * @return the string
+     * Replaces commas in the input string with a safe delimiter to prevent issues in SQL
+     * queries. This method is typically used to sanitize input that will be used in a
+     * comma-separated context within SQL statements.
+     *
+     * @param value The string to be sanitized by replacing commas.
+     * @return A string with commas replaced by a predefined safe
+     *         delimiter. @AIGeneratedComment.
      */
     protected String replaceCOMMA(String value)
     {
@@ -84,11 +138,14 @@ public abstract class TableAjaxProcessor
 
 
     /**
-     * Replaces the parameters.
-     * 
-     * @param request the request
-     * @param query the query
-     * @return the string
+     * Substitutes parameters in a SQL query with values from an HTTP request. This method
+     * scans the provided query for placeholders and replaces them with actual values from
+     * the request parameters, effectively customizing the query before execution.
+     *
+     * @param request The HTTP request containing parameters to replace in the query.
+     * @param query The SQL query with placeholders for parameters.
+     * @return The query with parameters replaced by actual values from the request.
+     * @throws AlepoCustomException If parameter replacement fails. @AIGeneratedComment.
      */
     public String replaceParameters(HttpServletRequest request, String query)
     {
@@ -115,12 +172,17 @@ public abstract class TableAjaxProcessor
 
 
     /**
-     * Returns the filter criteria.
-     * 
-     * @param request the request
-     * @param columns the columns
-     * @param criteria the criteria
-     * @return the filter criteria
+     * Generates filter criteria for SQL queries based on HTTP request parameters and a
+     * predefined set of columns. This method interprets the request to extract filter
+     * conditions and appends them to the existing criteria string, ensuring that the
+     * resulting SQL query reflects the specified filters.
+     *
+     * @param request The HTTP request containing filter parameters.
+     * @param columns The list of columns to consider for filtering.
+     * @param criteria The initial filter criteria to be augmented.
+     * @return The enhanced filter criteria as a String.
+     * @throws AlepoCustomException If there is an error in generating the filter
+     *             criteria. @AIGeneratedComment.
      */
     protected String getFilterCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
     {
@@ -199,6 +261,14 @@ public abstract class TableAjaxProcessor
     }
 
 
+    /**
+     * Executes a predefined operation on the provided value and derives a new value. This
+     * method may involve calling external services, applying algorithms, or performing
+     * calculations based on the input value to produce the derived value.
+     *
+     * @param value The input value to be processed.
+     * @return The derived value as a result of the operation. @AIGeneratedComment.
+     */
     private String executeAndDerive(String value)
     {
         try
@@ -219,13 +289,18 @@ public abstract class TableAjaxProcessor
 
 
     /**
-     * Returns the advanced search criteria.
-     * 
-     * @param request the request
-     * @param columns the columns
-     * @param criteria the criteria
-     * @return the advanced search criteria
-     * @throws AlepoCustomException
+     * Builds a complex search criteria string for SQL queries based on HTTP request
+     * parameters and a list of columns. This method is used to construct advanced search
+     * conditions, combining user inputs from the request with the specified columns to
+     * form a comprehensive search criteria.
+     *
+     * @param request The HTTP request containing advanced search parameters.
+     * @param columns The list of database columns to be included in the search.
+     * @param criteria The initial search criteria to which the advanced conditions will
+     *            be appended.
+     * @return The complete search criteria as a String.
+     * @throws AlepoCustomException If there is an issue constructing the search
+     *             criteria. @AIGeneratedComment.
      */
     protected String getAdvancedSearchCriteria(HttpServletRequest request, List<String> columns, String criteria) throws AlepoCustomException
     {
@@ -323,6 +398,18 @@ public abstract class TableAjaxProcessor
     }
 
 
+    /**
+     * Creates a SQL condition to search for records where a date column falls between two
+     * dates. This method is used to generate the 'BETWEEN' clause for date columns based
+     * on a range specified by the valueToSearch.
+     *
+     * @param columnName The name of the date column in the database.
+     * @param valueToSearch The range of dates to search between, typically in the format
+     *            'startDate to endDate'.
+     * @return A SQL 'BETWEEN' clause as a String.
+     * @throws AlepoCustomException If the input format is incorrect or the clause cannot
+     *             be constructed. @AIGeneratedComment.
+     */
     private String getDateInBetween(String columnName, String valueToSearch) throws AlepoCustomException
     {
         String[] values = valueToSearch.split("&&");
@@ -334,11 +421,16 @@ public abstract class TableAjaxProcessor
 
 
     /**
-     * Searches the value.
-     * 
-     * @param key the key
-     * @param value the value
-     * @return the string
+     * Transforms a value into a format suitable for search operations in the database.
+     * This method takes user input and converts it into a standardized format that can be
+     * used to perform search queries against the database, potentially applying
+     * validation and conversion logic.
+     *
+     * @param key The key representing the type of the value to be transformed.
+     * @param value The user input value to be transformed for search.
+     * @return The transformed value as a String.
+     * @throws AlepoCustomException If the transformation process
+     *             fails. @AIGeneratedComment.
      */
     protected String valueToSearch(String key, String value) throws AlepoCustomException
     {
@@ -393,11 +485,14 @@ public abstract class TableAjaxProcessor
 
 
     /**
-     * Displays the value.
-     * 
-     * @param key the key
-     * @param value the value
-     * @return the string
+     * Formats a value for display based on the key provided. This method applies
+     * formatting rules to the value parameter to prepare it for presentation to the user.
+     * Formatting may include localization, applying display templates, or other
+     * transformations.
+     *
+     * @param key The key that determines how the value should be formatted.
+     * @param value The value to be formatted for display.
+     * @return The formatted value as a String. @AIGeneratedComment.
      */
     protected String valueToDisplay(String key, String value)
     {
@@ -439,10 +534,13 @@ public abstract class TableAjaxProcessor
 
 
     /**
-     * Returns the search column.
-     * 
-     * @param coumnName the coumn name
-     * @return the search column
+     * Retrieves the corresponding database column name for a given search field. This
+     * method is used to map user-friendly search field names to their actual database
+     * column names.
+     *
+     * @param coumnName The name of the search field.
+     * @return The database column name associated with the search
+     *         field. @AIGeneratedComment.
      */
     protected String getSearchColumn(String coumnName)
     {
@@ -491,11 +589,14 @@ public abstract class TableAjaxProcessor
 
 
     /**
-     * Creates the bulk processing query.
-     * 
-     * @param request the request
-     * @return the string
-     * @throws Exception the exception
+     * Generates a bulk processing SQL query based on parameters provided within an HTTP
+     * request. This method parses the request to extract relevant query parameters and
+     * constructs a SQL query to perform bulk operations on database records.
+     *
+     * @param request The HTTP request containing query parameters.
+     * @return A SQL query string for bulk processing.
+     * @throws Exception If there is an error in parsing the request or constructing the
+     *             query. @AIGeneratedComment.
      */
     protected String createBulkProcesingQuery(HttpServletRequest request) throws Exception
     {
@@ -535,6 +636,17 @@ public abstract class TableAjaxProcessor
     }
 
 
+    /**
+     * Constructs an 'ORDER BY' clause for SQL queries based on the entity attribute, sort
+     * direction, and a default order. This method ensures that the resulting SQL query
+     * will order the results according to the specified parameters. If 'orderBy' is not
+     * provided or is empty, it defaults to ordering by the entity attribute.
+     *
+     * @param entityAttr The entity attribute to sort by.
+     * @param sSortDir The direction of sorting ('asc' or 'desc').
+     * @param orderBy The default order by clause if no entityAttr is provided.
+     * @return The constructed 'ORDER BY' clause for SQL queries. @AIGeneratedComment.
+     */
     protected String getOrderBy(String entityAttr, String sSortDir, String orderBy)
     {
         if (entityAttr.startsWith("table.") || entityAttr.startsWith("[ip]table.") || entityAttr.startsWith("[aip]table.")

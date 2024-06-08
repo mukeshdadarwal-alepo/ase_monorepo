@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.helper;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -25,24 +22,35 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class DependentCheckUtil is used to validate the dependent check query ids from the
- * database records.
+ * Provides utility functions for checking dependencies and constraints within the
+ * system's configuration. This class encapsulates the logic required to validate entity
+ * dependencies against system-defined rules. It is designed to be used as a singleton to
+ * ensure consistent application of validation logic throughout the system.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class DependentCheckUtil
 {
 
-    /** The instance. */
+    /**
+     * The singleton instance of the DependentCheckUtil class. Initialized eagerly to
+     * ensure thread safety and simplicity of the instance access
+     * method. @AIGeneratedComment.
+     */
     private static DependentCheckUtil instance = new DependentCheckUtil();
-    /** The depentent entity check confgroup. */
     private static final String DEPENTENT_ENTITY_CHECK_CONFGROUP = "DependentCheckQueryIds";
-    /** The Constant LOG. */
     protected static final Log LOG = LogFactoryUtil.getLog(DependentCheckUtil.class);
 
 
     /**
-     * Returns the single instance of dependent check util.
-     * 
-     * @return single instance of DependentCheckUtil
+     * Provides access to the singleton instance of the DependentCheckUtil class. This
+     * method ensures that only one instance of the utility class is created and provides
+     * a global point of access to that instance.
+     *
+     * @return The singleton instance of the DependentCheckUtil
+     *         class. @AIGeneratedComment.
      */
     public static DependentCheckUtil getInstance()
     {
@@ -51,14 +59,17 @@ public class DependentCheckUtil
 
 
     /**
-     * Validates the dependencies of database records. This method accepts the system
-     * configuration key from dependentCheckQueryIds, splits it with comma and validates
-     * query.
-     * 
-     * @param systemConfigurationKey the system configuration key
-     * @param entityIdentifier the entity identifier
-     * @param entity the entity
-     * @throws AlepoRollBackException the alepo roll back exception
+     * Validates the dependencies of a given entity against system configuration rules.
+     * This method checks if the entity is compliant with the dependencies defined in the
+     * system configuration. If not, it throws an AlepoRollBackException to indicate a
+     * validation failure.
+     *
+     * @param systemConfigurationKey The key from the system configuration that contains
+     *            dependency rules.
+     * @param entityIdentifier The identifier of the entity being validated.
+     * @param entity The actual entity object that needs to be validated.
+     * @throws AlepoRollBackException If validation fails due to unsatisfied
+     *             dependencies. @AIGeneratedComment.
      */
     public void validateDependencies(String systemConfigurationKey, String entityIdentifier, Object entity) throws AlepoRollBackException
     {
@@ -101,6 +112,15 @@ public class DependentCheckUtil
     }
 
 
+    /**
+     * Retrieves the message key associated with a given query identifier. This is
+     * typically used to fetch user-friendly error or information messages that correspond
+     * to specific queries executed within the system.
+     *
+     * @param queryId The identifier of the query for which the message key is required.
+     * @return The message key as a String, which can be used to lookup localized
+     *         messages. @AIGeneratedComment.
+     */
     private String getMessageKey(String queryId)
     {
         final String KEYENTITYDEPENDENCY = queryId + StringPool.UNDERLINE + AdminErrorCodes.KEY_DEPENDENT_ENTITY_CHECK;
@@ -114,11 +134,15 @@ public class DependentCheckUtil
 
 
     /**
-     * Translates the query.
-     * 
-     * @param queryId the query id
-     * @param filterMap the filter map
-     * @return the string
+     * Translates a query identifier into an executable SQL query. This method uses the
+     * provided queryId to fetch the corresponding SQL template, then replaces
+     * placeholders in the template with actual values from filterMap.
+     *
+     * @param queryId The identifier of the query to be translated.
+     * @param filterMap A map containing the key-value pairs to replace placeholders in
+     *            the SQL query.
+     * @return The translated SQL query with placeholders substituted by actual
+     *         values. @AIGeneratedComment.
      */
     private String translateQuery(String queryId, Map<String, Object> filterMap)
     {
@@ -140,10 +164,13 @@ public class DependentCheckUtil
 
 
     /**
-     * Extracts the variable.
-     * 
-     * @param query the query
-     * @return the list
+     * Extracts the list of placeholder variables from a given SQL query string. The
+     * method searches for patterns within the query that match SQL variable placeholders
+     * (e.g., :variableName) and adds them to a list.
+     *
+     * @param query The SQL query string containing placeholder variables.
+     * @return A List of strings, each representing a variable name found in the
+     *         query. @AIGeneratedComment.
      */
     protected List<String> extractQueryVariables(String query)
     {

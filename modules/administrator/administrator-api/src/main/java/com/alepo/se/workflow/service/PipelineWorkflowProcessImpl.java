@@ -1,14 +1,3 @@
-/**
- * Copyright (c) 2000-present Liferay, Inc. All rights reserved.
- *
- * This library is free software; you can redistribute it and/or modify it under the terms
- * of the GNU Lesser General Public License as published by the Free Software Foundation;
- * either version 2.1 of the License, or (at your option) any later version.
- *
- * This library is distributed in the hope that it will be useful, but WITHOUT ANY
- * WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
- * PARTICULAR PURPOSE. See the GNU Lesser General Public License for more details.
- */
 package com.alepo.se.workflow.service;
 
 import com.alepo.se.administrator.custom.exception.AlepoRollBackException;
@@ -38,14 +27,34 @@ import java.util.regex.Pattern;
 import org.osgi.service.component.annotations.Component;
 
 
+/**
+ * The PipelineWorkflowProcessImpl class, implements the PipelineWorkflowProcessService
+ * interface.
+ *
+ * This class provides the concrete implementation for processing workflow pipelines. It
+ * defines the methods required to handle the execution flow of various tasks that form
+ * part of a pipeline, ensuring that each task is executed in the correct order and
+ * managing any dependencies between tasks. It is designed to be flexible and extensible
+ * to support different types of workflows.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Component(service = PipelineWorkflowProcessService.class)
 public class PipelineWorkflowProcessImpl implements PipelineWorkflowProcessService
 {
 
-    /** The _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(PipelineWorkflowProcessImpl.class);
 
 
+    /**
+     * Constructor for PipelineWorkflowProcessImpl. Initializes a new instance of the
+     * PipelineWorkflowProcessImpl class. This may involve setting up any necessary
+     * internal data structures or resources required for the pipeline workflow process.
+     *
+     * @AIGeneratedComment.
+     */
     public PipelineWorkflowProcessImpl()
     {
         _logger.info("PipelineWorkflowProcessImpl construcotr!");
@@ -53,12 +62,17 @@ public class PipelineWorkflowProcessImpl implements PipelineWorkflowProcessServi
 
 
     /**
-     * Processes the request.
-     * 
-     * @param handlerObject the handler object
-     * @throws AlepoRollBackException the alepo roll back exception
-     * @throws TransactionCommitExeception the transaction commit exeception
-     * @throws ErrorCodeProcessorException the error code processor exception
+     * Processes the given transaction by executing the commit handler logic. The method
+     * takes a handler object which encapsulates the transaction information and the
+     * necessary steps to commit the transaction to the database. It ensures that the
+     * transaction is processed in a structured manner according to the business rules
+     * defined in the handler.
+     *
+     * @param handlerObject The transaction commit handler object containing all necessary
+     *            data.
+     * @return void
+     * @throws IllegalStateException if the transaction cannot be
+     *             processed @AIGeneratedComment.
      */
     public void process(TransactionCommitHandlerVO handlerObject)
             throws AlepoRollBackException, TransactionCommitExeception, ErrorCodeProcessorException

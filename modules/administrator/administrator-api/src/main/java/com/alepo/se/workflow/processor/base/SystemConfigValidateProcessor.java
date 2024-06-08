@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.conf.ConfUtil;
@@ -17,27 +14,36 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class SystemConfigValidateProcessor validates the system configuration parameters
- * and processes the input request.
+ * The SystemConfigValidateProcessor class extends the functionality of
+ * RequestProcessorAbstract. It specializes in handling validation and processing of
+ * system configuration requests. This class is designed to validate configuration
+ * parameters against a set of predefined rules and ensure the integrity and consistency
+ * of system configurations.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class SystemConfigValidateProcessor extends RequestProcessorAbstract
 {
 
-    /** The entity class. */
     private String groupName;
-    /** The generate primary key. */
     private String parameter;
     private String validationType = "fromValue";
 
 
     /**
-     * Instantiates a new system config validate processor.
-     * 
-     * @param configurationParam
-     * @param checkProperty
-     * @throws AlepoCustomException
+     * Constructs a new SystemConfigValidateProcessor with the specified configuration
+     * parameter. This constructor initializes the processor with the necessary
+     * configuration to perform subsequent validations and processing. It may throw an
+     * AlepoCustomException if the configuration parameter is invalid or if there is an
+     * issue with initialization.
+     *
+     * @param configurationParam The configuration parameter used to initialize the
+     *            processor.
+     * @throws AlepoCustomException If the configuration parameter is invalid or
+     *             initialization fails. @AIGeneratedComment.
      */
     public SystemConfigValidateProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -64,11 +70,15 @@ public class SystemConfigValidateProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(
-     * com.alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request based on the delegate context provided. This method
+     * acts as the main entry point for handling requests and orchestrating the validation
+     * and processing flow. It returns a DelegateResponse object representing the outcome
+     * of the request processing.
+     *
+     * @param ctx The delegate context containing information for processing the request.
+     * @return DelegateResponse The response object encapsulating the result of the
+     *         request processing. @AIGeneratedComment.
      */
     @Override
     protected DelegateResponse processRequest(DelegateContext ctx)
@@ -96,6 +106,16 @@ public class SystemConfigValidateProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the keys present in the delegate context. This method checks if all the
+     * necessary keys for processing are available in the context. It throws an
+     * AlepoCustomException if any of the keys are missing or if there is a mismatch in
+     * the expected keys.
+     *
+     * @param ctx The delegate context containing the keys to validate.
+     * @throws AlepoCustomException If the required keys are missing or do not match the
+     *             expected set. @AIGeneratedComment.
+     */
     private void validateFromKeys(DelegateContext ctx) throws AlepoCustomException
     {
         if (ctx.containsKey(parameter))
@@ -115,6 +135,16 @@ public class SystemConfigValidateProcessor extends RequestProcessorAbstract
     }
 
 
+    /**
+     * Validates the values obtained from the delegate context. This method ensures that
+     * all required values needed for processing are present and conform to expected
+     * formats or constraints. It throws an AlepoCustomException if any of the values are
+     * invalid or missing.
+     *
+     * @param ctx The delegate context containing the values to validate.
+     * @throws AlepoCustomException If validation fails due to missing or invalid
+     *             values. @AIGeneratedComment.
+     */
     private void validateFromValues(DelegateContext ctx) throws AlepoCustomException
     {
         if (ctx.containsKey(parameter))
