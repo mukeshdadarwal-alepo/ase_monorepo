@@ -37,7 +37,7 @@
                 </a>
 
                 <#if nav_item.hasChildren()>
-                <ul class="dropdown-menu" aria-labelledby="layout_${nav_item.getLayoutId()}">
+                 <ul class="dropdown-menu" aria-labelledby="layout_${nav_item.getLayoutId()}">
 
                     <#list nav_item.getChildren() as nav_child>
                         <#assign
@@ -61,10 +61,10 @@
                         </#if>
 
                         <li class="${nav_child_item_dropdown_css} ${nav_child_css_class}" id="layout_${nav_child.getLayoutId()}">
-                            <a class="dropdown-item" href="${nav_child.getURL()}" ${nav_child.getTarget()}>${nav_child.getName()}<span class="float-right">${nav_child.hasChildren()?string('<i class="fa-solid fa-caret-right fa-xs"></i>', '')}</span></a>
+                            <a class="dropdown-item" href="${nav_child.getURL()}" ${nav_child.getTarget()}>${nav_child.getName()}<span class="float-right">${nav_child.hasChildren()?string('<i class="fa-solid fa-caret-down fa-xs"></i>', '')}</span></a>
 
                             <#if nav_child.hasChildren()>
-                                <ul class="dropdown-menu" aria-labelledby="layout_${nav_child.getLayoutId()}">
+                                <ul class="dropdown-menu <#if nav_item?index gte 5>dropdown-menu-left</#if>" aria-labelledby="layout_${nav_child.getLayoutId()}">
                                     <#list nav_child.getChildren() as nav_level1_child>
                                         <#assign
                                             nav_level1_child_css_class = "navlevel1"
@@ -90,7 +90,7 @@
                                             <a class="dropdown-item" href="${nav_level1_child.getURL()}" ${nav_level1_child.getTarget()}>${nav_level1_child.getName()} <span class="float-right">${nav_level1_child.hasChildren()?string('<i class="fa-solid fa-caret-right fa-xs"></i>', '')}</span></a>
 
                                             <#if nav_level1_child.hasChildren()>
-                                                <ul class="dropdown-menu" aria-labelledby="layout_${nav_level1_child.getLayoutId()}">
+                                                <ul class="dropdown-menu <#if nav_item?index gte 5>dropdown-menu-left</#if>" aria-labelledby="layout_${nav_level1_child.getLayoutId()}">
                                                     <#list nav_level1_child.getChildren() as nav_level2_child>
                                                         <#assign
                                                             nav_level2_child_css_class = "navlevel2"
@@ -116,7 +116,7 @@
                                                             <a class="dropdown-item" href="${nav_level2_child.getURL()}" ${nav_level2_child.getTarget()}>${nav_level2_child.getName()}</a>
 
                                                             <#if nav_level2_child.hasChildren()>
-                                                                <ul class="dropdown-menu" aria-labelledby="layout_${nav_level2_child.getLayoutId()}">
+                                                                <ul class="dropdown-menu <#if nav_item?index gte 5>dropdown-menu-left</#if>" aria-labelledby="layout_${nav_level2_child.getLayoutId()}">
                                                                     <#list nav_level2_child.getChildren() as nav_level3_child>
                                                                         <#assign
                                                                             nav_level3_child_css_class = "navlevel3"
