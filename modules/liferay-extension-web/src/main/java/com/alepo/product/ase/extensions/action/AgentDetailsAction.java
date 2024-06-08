@@ -150,11 +150,6 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             {
                 e = ex;
             }
-            if (e.getCause().getMessage().contains("UQ_systemuserextended_mobile"))
-            {
-                throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
-                        LanguageUtil.get(PortalUtil.getLocale(request), LiferayExtensionErrorKeys.KEY_MOBILE_NUMBER_ALREADY_EXISTS_ERROR));
-            }
             if (e instanceof UserScreenNameException.MustNotBeDuplicate)
             {
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
@@ -184,6 +179,11 @@ public class AgentDetailsAction extends GenericCRUDPortlet
             {
                 throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
                         LanguageUtil.get(PortalUtil.getLocale(request), "please-enter-a-valid-email-address"));
+            }
+            else if (e.getCause().getMessage().contains("UQ_systemuserextended_mobile"))
+            {
+                throw new AlepoCustomException("", ADD_AGENT_FAILED, e,
+                        LanguageUtil.get(PortalUtil.getLocale(request), LiferayExtensionErrorKeys.KEY_MOBILE_NUMBER_ALREADY_EXISTS_ERROR));
             }
             else if (e instanceof ContactNameException.MustHaveFirstName)
             {
