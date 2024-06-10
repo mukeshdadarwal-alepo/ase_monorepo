@@ -1,5 +1,7 @@
 <%@page import="com.liferay.portal.kernel.language.LanguageUtil"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
+<%@ page import="java.util.stream.Collectors" %>
+<%@ page import="java.util.stream.Stream" %>
 <%@ include file="../init.jsp"%>
 <%
 
@@ -26,27 +28,23 @@
 	{
 	    targetOption += ","+provTargets.getProvisioningTargetIndex() +"="+provTargets.getProvisioningTargetName();
 	}
+	
 	//CRMUP-1595: Failed error code are not listing all data other than 9999.
-	Set<Integer> failedValuesSet = new HashSet<>();
-	List<Object> IpList = ProvisioningLogsLocalServiceUtil.dynamicQuery(ProvisioningLogsLocalServiceUtil.dynamicQuery());
+	// Retrieve the failed error codes from ProvisioningLogs using streams
+	Set<Integer> failedValuesSet = ProvisioningLogsLocalServiceUtil.dynamicQuery(ProvisioningLogsLocalServiceUtil.dynamicQuery())
+	        .stream()
+	        .map(obj -> (ProvisioningLogs) obj)
+	        .mapToInt(ProvisioningLogs::getErrorCode)
+	        .filter(errorCode -> errorCode != 0 && errorCode != -1)
+	        .boxed()
+	        .collect(Collectors.toSet());
 
-	for (Object obj : IpList) {
-	    ProvisioningLogs ProvisioningLogsObj = (ProvisioningLogs) obj;
-	    int errorCode = ProvisioningLogsObj.getErrorCode();    
-	    if (errorCode != 0 && errorCode != -1) {
-	        failedValuesSet.add(errorCode);
-	    }
-	}
-	// Build the @string of failed values as comma seperated values gets split in appFilter criteria result
-	StringBuilder failedValuesBuilder = new StringBuilder();
-	for (Integer value : failedValuesSet) {
-	    if (failedValuesBuilder.length() > 0) {
-	        failedValuesBuilder.append("@");
-	    }
-	    failedValuesBuilder.append(value);
-	}
-	// Convert StringBuilder to String for failed values and for passing it to appFilter
-	String failedValues = failedValuesBuilder.toString();
+	// Build the "@" separated string of failed values as it gets split in the appFilter criteria result
+	// If failedValuesSet is empty, assign "9999" as the default value
+	String failedValues = failedValuesSet.isEmpty() ? "9999" : String.join("@", failedValuesSet.stream()
+	        .map(String::valueOf)
+	        .collect(Collectors.toList()));
+	
 	String errorCodeOption = "=All,0=Passed,-1=Pending,9999=Failed";
 	String title = LanguageUtil.get(themeDisplay.getLocale(), "EXECUTE_PROVISIONING");
 	//
