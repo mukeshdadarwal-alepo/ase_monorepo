@@ -1457,7 +1457,27 @@
 	<changeSet author='lovish.kalra' id='06June2024_14:45:00_tag'>
 		<tagDatabase tag='12.0.0_06June2024_14:45:00' />
 	</changeSet>
-    <changeSet author='rimjhim.agarwal' id='07May2024_20:00:54'>
+	<changeSet author='Adarsh.Kotian' id='06June2024_15:00:00'>
+		<comment>CRMUP-1728: Insert missing configuration for LicenseReqFreq</comment>
+		<sql>
+			<![CDATA[
+				INSERT INTO systemconfigurations (CONFIGKEY, CONFIGVALUE, VALUETYPE, SUBSYSTEMINDEX, CONFIGGROUP, DESCRIPTION, LISTVALUE, DISABLED, WhoCanUpdate)
+				VALUES ('LicenseReqFreq', '86400', 'text', 1, 'Periodic', '', '', 0, '0');
+			]]>
+		</sql>
+		<rollback>
+			<sql>
+				<![CDATA[
+					DELETE FROM systemconfigurations
+					WHERE CONFIGKEY = 'LicenseReqFreq';
+				]]>
+			</sql>
+		</rollback>
+	</changeSet>
+	<changeSet author='Adarsh.Kotian' id='06June2024_15:00:00_tag'>
+		<tagDatabase tag='12.0.0_06June2024_15:00:00' />
+	</changeSet>
+	 <changeSet author='rimjhim.agarwal' id='10June2024_13:00:54'>
         <comment>CRMUP-1745:Invoice status for Transferred Invoices to be marked as 'Transferred'(SER-11433:Confirm the utility of the database view and deprecate if it has no utility)</comment>
         <sql>
             <![CDATA[
@@ -1493,8 +1513,8 @@
             </sql>
         </rollback>
     </changeSet>
-    <changeSet author='rimjhim.agarwal' id='07May2024_20:00:54_tag'>
-        <tagDatabase tag='12.0.0_07May2024_20:00:54' />
+    <changeSet author='rimjhim.agarwal' id='10June2024_13:00:54_tag'>
+        <tagDatabase tag='12.0.0_10June2024_13:00:54' />
     </changeSet>
     
 </databaseChangeLog>
