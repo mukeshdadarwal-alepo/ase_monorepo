@@ -271,8 +271,8 @@ public class ValidateAndDebitAffiliateBalance extends RequestProcessorAbstract
         if (ctx.containsKey("invoiceNumber") && StringUtils.isNotBlank(ctx.getStringValue("invoiceNumber")))
         {
             Bills bills = BillsLocalServiceUtil.getBills(Long.parseLong(ctx.getStringValue("invoiceNumber")));
-            boolean isActive = bills.getIsActive();
-            if (!ctx.containsKey("settleCancelledInvoice") && !isActive)
+            int status = bills.getStatus();
+            if (!ctx.containsKey("settleCancelledInvoice") && status  == 0)
             {
                 throw new AlepoRollBackException(BillingErrorKeys.KEY_PAYMENT_AGAINST_CANCEL_INVOICE);
             }

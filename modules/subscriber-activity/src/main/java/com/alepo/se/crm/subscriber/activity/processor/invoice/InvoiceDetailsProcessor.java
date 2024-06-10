@@ -87,7 +87,7 @@ public class InvoiceDetailsProcessor extends RequestProcessorAbstract
                 billsjson.put("sendforallocation", values[31] != null ? values[31] : "");
                 billsjson.put("billngfunctioncode", values[32] != null ? values[32] : "");
                 billsjson.put("billtesttargetindex", values[33] != null ? values[33] : "");
-                billsjson.put("isactive", (values[34] != null && (Boolean) values[34]) ? 1 : 0);
+                billsjson.put("status", values[34] != null ? values[34] :"");
                 billsjson.put("referencebillindex:", values[35] != null ? values[35] : "");
                 billsjson.put("customfield1", values[36] != null ? values[36] : "");
                 billsjson.put("customfield2", values[37] != null ? values[37] : "");
