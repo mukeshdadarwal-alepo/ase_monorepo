@@ -66,7 +66,7 @@
 <script type="text/javascript">
  jQuery(document).ready(function() {
 	 	$(".imagefiles").hide();
-	 	makeAjaxSubmit("alepo-userdocuments-fm",true,true);
+	 	makeAjaxSubmit("alepo-userdocuments-fm",false,true);
 		$.validator.addMethod("documentFile", function(value, element) {
 			var param1 = '<%=extensionsToValidate%>'.replace(/,/g, '|');
 			return this.optional(element) || value.match(new RegExp("(.(" + param1 + "))$", "i"));				
@@ -74,7 +74,6 @@
 	jQuery.validator.addClassRules("documentFile", {
 		documentFile: true
 	});
-	
 	$("#user_document").change(function(){
 		//alert("called");
 			if($(this).val()=="Subscriber photograph"){
@@ -83,16 +82,24 @@
 			}else{
 				$(".imagefiles").hide();
 				$(".allfiles").show();
-			}
-		
-		
+			}	
 	});
+	$("#alepo-userdocuments-fm").submit(function(event) {
+		event.preventDefault(); 
+		resetDocument();
+    });	
  }); 
  
- function onSuccessExecute(data){		
+ function onSuccessExecute(data){
 		$('.save-button').hide();
-	}
+ }
   
+ function resetDocument(){
+	        $('#documentType').val('');
+	        $('#user_document').val('');
+	        $('#uploadDocument').val('');
+	        $('#description').val('');
+ }
  
  function populateDocument(field){
 	var val = $(field).val();
@@ -207,7 +214,7 @@
 									<label><alepo-core:message key="USERDOCUMENTS_FILE" dependson="dataFile"/> <font color="red">*</font></label>
 								</alepo-core:div>
 								<alepo-core:div class="row">
-									 <input type="file" name="_<%= pName %>_dataFile" class="documentFile required"/>
+									 <input type="file" name="_<%= pName %>_dataFile" id="uploadDocument" class="documentFile required"/>
 								</alepo-core:div>
 								<alepo-core:div class="row" colspan="2">
 									<%if(uploadPhoto != null){%>
@@ -259,7 +266,7 @@
 			</div>
 		</div>
 		<div class='actions alepo-card-footer p-3 mx-2'>
-			<input class="save-button" type="submit"  value="<liferay-ui:message key="SAVE" />" />		
+			<input class="save-button" type="submit" value="<liferay-ui:message key="SAVE" />" />		
 			<input class="reset-button" type="reset" onclick="removeLabels()" value="<liferay-ui:message key="RESET" />">			
 			<input type="button" class="cancel-button" value="<liferay-ui:message key="CANCEL" />" onclick="Liferay.Popup.close(this);">
 		</div>
