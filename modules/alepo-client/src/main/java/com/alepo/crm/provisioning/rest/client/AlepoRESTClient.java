@@ -1072,11 +1072,11 @@ public class AlepoRESTClient
     {
         String serviceTokens = this.getParameter("SERVICE_TOKENS");
         String oldServiceTokens = this.getParameter("OLD_SERVICE_TOKENS");
+        logger.info("Managing subscription tokens. Current service tokens: " + serviceTokens + ", Previous service tokens: " + oldServiceTokens);
         // In case of adding a subscriber or purchasing a new service
-        logger.debug("manageSubscriptionsToken SERVICE_TOKENS : " + serviceTokens + ", OLD_SERVICE_TOKENS : " + oldServiceTokens);
         if (StringUtils.isNotEmpty(serviceTokens) && StringUtils.isEmpty(oldServiceTokens))
         {
-            logger.debug("Old tokens not found, will add token");
+            logger.debug("Old tokens not found, adding new tokens");
             RestResponse addServiceTokenResponse = new RestResponse(999, "failed to update token");
             String[] tokens = serviceTokens.split(",");
             for (String token : tokens)
@@ -1090,7 +1090,7 @@ public class AlepoRESTClient
         else if (StringUtils.isNotEmpty(serviceTokens) && StringUtils.isNotEmpty(oldServiceTokens)
                 && serviceTokens.equalsIgnoreCase(oldServiceTokens))
         {
-            logger.debug("Old tokens and new tokens are the same, will skip updating token");
+            logger.debug("Old tokens and new tokens are the same, skipping token update");
             return new RestResponse(0, "TOKENS not updated, skipping provisioning call!");
         }
         // In case of switching product or purchasing a service option under the same
@@ -1098,13 +1098,13 @@ public class AlepoRESTClient
         else if (StringUtils.isNotEmpty(serviceTokens) && StringUtils.isNotEmpty(oldServiceTokens)
                 && !serviceTokens.equalsIgnoreCase(oldServiceTokens))
         {
-            logger.debug("Old tokens and new tokens are different");
+            logger.debug("Old tokens and new tokens are different, updating tokens");
             RestResponse tokenRestResponse = new RestResponse(999, "failed to update token");
             String tokenToAdd = this.getTokenToAdd();
             String tokenToRemove = this.getTokenToRemove();
             if (StringUtils.isNotEmpty(tokenToAdd))
             {
-                logger.debug("New token found, will add " + tokenToAdd);
+                logger.debug("New tokens to add: " + tokenToAdd);
                 String[] addTokens = tokenToAdd.split(",");
                 for (String addToken : addTokens)
                 {
@@ -1114,7 +1114,7 @@ public class AlepoRESTClient
             }
             if (StringUtils.isNotEmpty(tokenToRemove))
             {
-                logger.debug("Old token found, will remove " + tokenToRemove);
+                logger.debug("Old tokens to remove: " + tokenToRemove);
                 String[] tokensToRemove = tokenToRemove.split(",");
                 for (String removeToken : tokensToRemove)
                 {
@@ -1128,7 +1128,7 @@ public class AlepoRESTClient
         // In case of canceling service
         else if (StringUtils.isEmpty(serviceTokens) && StringUtils.isNotEmpty(oldServiceTokens))
         {
-            logger.debug("In cancel service, will remove token " + oldServiceTokens);
+            logger.debug("Canceling service, removing old tokens: " + oldServiceTokens);
             String[] tokens = oldServiceTokens.split(",");
             RestResponse restResponse = new RestResponse(999, "failed to update token");
             for (String token : tokens)
@@ -1139,6 +1139,7 @@ public class AlepoRESTClient
             }
             return restResponse;
         }
+        logger.warn("No condition matched for token provisioning!");
         return new RestResponse(0, "No condition matched for token provisioning!");
     }
 
