@@ -614,6 +614,15 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     {
         return model.getSendForAllocation();
     }
+    /**
+     * Returns the status of this bills.
+     *
+     * @return the status of this bills
+     */
+    @Override
+    public int getStatus() {
+        return model.getStatus();
+    }
 
 
     /**
