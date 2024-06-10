@@ -46,7 +46,7 @@
 	    failedValuesBuilder.append(value);
 	}
 	// Convert StringBuilder to String for failed values and for passing it to appFilter
-	String failedValues = failedValuesBuilder.toString();
+	String failedValues = failedValuesBuilder.length() > 0 ? failedValuesBuilder.toString() : "9999";
 	String errorCodeOption = "=All,0=Passed,-1=Pending,9999=Failed";
 	String title = LanguageUtil.get(themeDisplay.getLocale(), "EXECUTE_PROVISIONING");
 	//
