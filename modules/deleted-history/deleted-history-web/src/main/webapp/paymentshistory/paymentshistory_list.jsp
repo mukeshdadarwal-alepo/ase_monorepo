@@ -3,6 +3,13 @@
 <%
 	Map<String, String> userCategoryMap = ConfUtil.getInstance().getConfiguration("admin","", "UserCategory");
 %>
+<script type="text/javascript">
+$(window).on('load', function() {
+	$('.buttons-collection').on('click', function() {
+        $('input[type="checkbox"][name="table.UserCategory.ConfigValue"].searchCheckbox').prop('checked', true).prop('disabled', true);
+    } );
+});
+</script>
 
 <alepo-datatable:datatable tableIdentifier="oTablePaymentsHistoryDetails"
     datatableColumns="
