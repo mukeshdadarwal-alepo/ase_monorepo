@@ -92,7 +92,7 @@ public class ProvisioningUtil
         catch (PortalException | SystemException e)
         {
             // skipped to handle exception , as this is very rare condition. If found null
-            // the other part of code is assigining blank string values
+            // the other part of code is assigning blank string values
         }
     }
 
@@ -113,13 +113,12 @@ public class ProvisioningUtil
         }
         catch (SystemException e)
         {
-            logger.warn("No correlation id already exists , will be created at the end of the provisioning!");
+            logger.warn("No correlation ID already exists, will be created at the end of provisioning: " + e.getMessage());
         }
     }
 
 
     /**
-     * 
      * @param provisioningHook
      * @return
      */
@@ -159,7 +158,7 @@ public class ProvisioningUtil
     {
         try
         {
-            // TODO: Remove this Commnet : Subscriber will probably exist in case the call
+            // TODO: Remove this Comment : Subscriber will probably exist in case the call
             // is triggered from
             // SubscriberProvisioning advice. If subscriber does not exist in the context
             // fetch it from database
@@ -232,13 +231,9 @@ public class ProvisioningUtil
             provisioningParameterMap.put("CRM_CORRELATION_INDEX", String.valueOf(subscriber.getSubscriberIndex()));
             provisioningParameterMap.put("CRM_CORRELATION_ID", subscriber.getSubscriberId());
         }
-        catch (PortalException e)
+        catch (PortalException | SystemException e)
         {
-            logger.error(e);
-        }
-        catch (SystemException e)
-        {
-            logger.error(e);
+            logger.error("Error occurred while adding parent subscriber IDs to context: " + e.getMessage());
         }
     }
 
@@ -272,7 +267,7 @@ public class ProvisioningUtil
             }
             catch (SystemException e)
             {
-                logger.error(e);
+                logger.error("Error occurred while getting MBR user correlation: " + e.getMessage());
             }
         }
         return null;
@@ -309,6 +304,7 @@ public class ProvisioningUtil
         }
         catch (SystemException e)
         {
+            logger.error("Error occurred while transforming service parameters: " + e.getMessage());
             throw new AlepoCustomException("transformServiceParameters", ProvisioningErrorKeys.KEY_FAIL_TO_PROCESS_PROVISIONING_TARGETS_PARAMETER);
         }
     }
@@ -329,10 +325,15 @@ public class ProvisioningUtil
         // in this case control will come here only when the pre-parsing is disabled .
         if (shouldPreParseTransformServiceParameter() ^ postListenerCall)
         {
+            if (addOldServiceTransactionParsing)
+            {
+                addOldServiceTransactionAndTokensToEntityMap(provisioningParameterMap.get(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX),
+                        entityMap);
+            }
             if (addOldServiceTransactionParsing && dbStoreEntity.equalsIgnoreCase("ServicesTransactions"))
             {
                 parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, "OLD_" + dbStoreEntity, dbStoreColumn, entityMap,
-                        objectAsMap);
+                        getMapOfEntityObjectAsMap(entityMap).getOrDefault("OLD_" + dbStoreEntity, Collections.emptyMap()));
                 provisioningParameterMap.put("OLD_" + targetParameterName, parameterValue);
             }
             else if (dbStoreEntity.equalsIgnoreCase("Tokens") && SERVICE_TOKEN_KEY_SET.contains(dbStoreColumn))
@@ -349,6 +350,40 @@ public class ProvisioningUtil
             parameterValue = getEntityWiseParameterValue(targetParameterName, defaultValue, dbStoreEntity, dbStoreColumn, entityMap, objectAsMap);
         }
         provisioningParameterMap.put(targetParameterName, parameterValue);
+    }
+
+
+    private Map<String, Object> addOldServiceTransactionAndTokensToEntityMap(String lastHistoryIndex, Map<String, Object> entityMap)
+    {
+        String oldServicesTransactionsKey = "OLD_" + ServicesTransactions.class.getSimpleName();
+        String oldTokensKey = "OLD_" + Tokens.class.getSimpleName();
+        if (entityMap.containsKey(oldServicesTransactionsKey) && entityMap.containsKey(oldTokensKey))
+        {
+            logger.info("Old ServicesTransactions and Tokens are already present in the entity map.");
+            return entityMap;
+        }
+        ServicesTransactionsUpdateHistory oldTransactionHistory = null;
+        try
+        {
+            oldTransactionHistory = ServicesTransactionsUpdateHistoryLocalServiceUtil
+                    .getServicesTransactionsUpdateHistory(Long.valueOf(lastHistoryIndex));
+        }
+        catch (NumberFormatException | PortalException e)
+        {
+            logger.warn("Failed to retrieve old ServicesTransactionsUpdateHistory: " + e.getMessage());
+        }
+        if (!entityMap.containsKey(oldServicesTransactionsKey))
+        {
+            logger.debug("Adding old ServicesTransactions to the entity map.");
+            entityMap.put(oldServicesTransactionsKey, oldTransactionHistory != null ? oldTransactionHistory : Collections.emptyMap());
+        }
+        if (!entityMap.containsKey(oldTokensKey))
+        {
+            logger.debug("Adding old Tokens to the entity map.");
+            Tokens oldServiceTokens = TokensProvisioningUtil.getTokens(this.provisioningTargets.getProvisioningTargetIndex(), oldTransactionHistory);
+            entityMap.put(oldTokensKey, oldServiceTokens);
+        }
+        return entityMap;
     }
 
 
@@ -372,7 +407,7 @@ public class ProvisioningUtil
         }
         catch (Exception e)
         {
-            logger.warn("Valid value not found, assigning a default value !");
+            logger.warn("Valid value not found, assigning a default value: " + e.getMessage());
         }
         return value;
     }
@@ -389,7 +424,7 @@ public class ProvisioningUtil
         }
         catch (PortalException | SystemException e)
         {
-            logger.warn("No parameter mapping configuration found!");
+            logger.warn("No parameter mapping configuration found: " + e.getMessage());
         }
         return targetParameterName;
     }
@@ -491,26 +526,25 @@ public class ProvisioningUtil
             {
                 SubscriberDetail subscriberDetail = SubscriberDetailLocalServiceUtil.getSubscriberDetail(servicesTransactions.getUserIndex());
                 entityMap.put(SubscriberDetail.class.getSimpleName(), subscriberDetail);
+                logger.debug("Adding SubscriberDetail to entity map");
             }
             if (list.contains("Tokens"))
             {
                 Tokens tokens = TokensProvisioningUtil.getTokens(this.provisioningTargets.getProvisioningTargetIndex(), servicesTransactions);
                 entityMap.put(Tokens.class.getSimpleName(), tokens);
-                logger.debug("Added the following tokens to the entity Map - " + tokens);
+                logger.debug("Adding Tokens to entity map");
             }
-            if (servicesTransactions.getLastHistoryIndex() > 0)
+            long lastHistoryIndex = servicesTransactions.getLastHistoryIndex();
+            if (lastHistoryIndex > 0)
             {
-                provisioningParameterMap.put(ProvisioningConstants.OLDSERVICETRANSACTIONINDEX,
-                        String.valueOf(servicesTransactions.getLastHistoryIndex()));
-                ServicesTransactionsUpdateHistory servicesTransactionsHistory = ServicesTransactionsUpdateHistoryLocalServiceUtil
-                        .getServicesTransactionsUpdateHistory(servicesTransactions.getLastHistoryIndex());
-                Tokens oldTokens = TokensProvisioningUtil.getTokens(this.provisioningTargets.getProvisioningTargetIndex(),
-                        servicesTransactionsHistory);
-                entityMap.put("OLD_" + Tokens.class.getSimpleName(), oldTokens);
+                entityMap = addOldServiceTransactionAndTokensToEntityMap(String.valueOf(lastHistoryIndex), entityMap);
+                logger.debug("Adding old ServicesTransactions and old Tokens to the entity map for service transaction history index: "
+                        + lastHistoryIndex);
             }
         }
         catch (PortalException | SystemException e)
         {
+            logger.error("Error occurred while populating entity map: " + e.getMessage());
             throw new AlepoCustomException("populateEntity", e.getMessage());
         }
     }
@@ -534,8 +568,7 @@ public class ProvisioningUtil
         }
         catch (Exception e)
         {
-            // TODO: handle exception
-            logger.warn("Could not convert the map to string");
+            logger.warn("Could not convert the provisioning parameter map to string: " + e.getMessage());
         }
         // TODO:CRM - to be tested
         ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil
@@ -551,8 +584,7 @@ public class ProvisioningUtil
         proLog.setRetryCount(provisioningCommandVO.getRetryCount());
         proLog.setCommandName(provisioningCommandVO.getProvisioningHook());
         // ProvisioningLogIdentifier is same for multiple ProvisioningLog belonging to
-        // the
-        // same operation event
+        // the same operation event
         proLog.setProvisioningLogIdentifier(UIHelper.getNonNullStringValue(MDC.get("RequestId")));
         proLog.setServiceTransactionIndex(provisioningCommandVO.getServiceTransactionIndex());
         proLog.setProvisioningTargetIndex(provisioningCommandVO.getProvisioningTargetIndex());
@@ -588,8 +620,7 @@ public class ProvisioningUtil
             }
             catch (Exception e)
             {
-                // TODO: handle exception
-                logger.warn("Could not convert the map to string");
+                logger.warn("Could not convert the provisioning parameter map to string: " + e.getMessage());
             }
             //
             ProvisioningLogs proLog = ProvisioningLogsLocalServiceUtil.getProvisioningLogs(provisioningCommandVO.getProvisioningLogIndex());
@@ -638,7 +669,7 @@ public class ProvisioningUtil
                     }
                     catch (Exception e)
                     {
-                        logger.warn("Error occurred while getting value: " + e.getMessage());
+                        logger.warn("Error occurred while getting value for property " + key + ": " + e.getMessage());
                     }
                 }
                 else
