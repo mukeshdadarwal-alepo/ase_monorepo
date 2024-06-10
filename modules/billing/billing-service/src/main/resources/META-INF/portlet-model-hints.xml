@@ -42,7 +42,7 @@
 		<field name="unpaidAmount" type="double" />
 		<field name="payBydate" type="Date" />
 		<field name="sendForAllocation" type="boolean" />
-		<field name="isActive" type="boolean" />
+		<field name="status" type="int" />
 		<field name="referenceBillIndex" type="int" />
 		<field name="customField1" type="String" />
 		<field name="customField2" type="String" />

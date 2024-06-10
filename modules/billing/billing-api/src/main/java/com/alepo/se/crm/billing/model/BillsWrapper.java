@@ -68,7 +68,7 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
         attributes.put("unpaidAmount", getUnpaidAmount());
         attributes.put("payBydate", getPayBydate());
         attributes.put("sendForAllocation", isSendForAllocation());
-        attributes.put("isActive", isIsActive());
+        attributes.put("status", getStatus());
         attributes.put("referenceBillIndex", getReferenceBillIndex());
         attributes.put("customField1", getCustomField1());
         attributes.put("customField2", getCustomField2());
@@ -218,10 +218,10 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
         {
             setSendForAllocation(sendForAllocation);
         }
-        Boolean isActive = (Boolean) attributes.get("isActive");
-        if (isActive != null)
+        Integer status = (Integer) attributes.get("status");
+        if (status != null)
         {
-            setIsActive(isActive);
+            setStatus(status);
         }
         Integer referenceBillIndex = (Integer) attributes.get("referenceBillIndex");
         if (referenceBillIndex != null)
@@ -521,18 +521,6 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
 
 
     /**
-     * Returns the is active of this bills.
-     *
-     * @return the is active of this bills
-     */
-    @Override
-    public boolean getIsActive()
-    {
-        return model.getIsActive();
-    }
-
-
-    /**
      * Returns the last update date of this bills.
      *
      * @return the last update date of this bills
@@ -765,18 +753,6 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public boolean isExported2()
     {
         return model.isExported2();
-    }
-
-
-    /**
-     * Returns <code>true</code> if this bills is is active.
-     *
-     * @return <code>true</code> if this bills is is active; <code>false</code> otherwise
-     */
-    @Override
-    public boolean isIsActive()
-    {
-        return model.isIsActive();
     }
 
 
@@ -1054,18 +1030,6 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
 
 
     /**
-     * Sets whether this bills is is active.
-     *
-     * @param isActive the is active of this bills
-     */
-    @Override
-    public void setIsActive(boolean isActive)
-    {
-        model.setIsActive(isActive);
-    }
-
-
-    /**
      * Sets the last update date of this bills.
      *
      * @param lastUpdateDate the last update date of this bills
@@ -1158,6 +1122,19 @@ public class BillsWrapper extends BaseModelWrapper<Bills> implements Bills, Mode
     public void setSendForAllocation(boolean sendForAllocation)
     {
         model.setSendForAllocation(sendForAllocation);
+    }
+
+
+
+    /**
+     * Sets the status of this bills.
+     *
+     * @param status the status of this bills
+     */
+    @Override
+    public void setStatus(int status)
+    {
+        model.setStatus(status);
     }
 
 

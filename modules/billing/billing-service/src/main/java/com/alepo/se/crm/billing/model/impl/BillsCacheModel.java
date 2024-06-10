@@ -64,7 +64,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     @Override
     public String toString()
     {
-        StringBundler sb = new StringBundler(71);
+        StringBundler sb = new StringBundler(85);
         sb.append("{billIndex=");
         sb.append(billIndex);
         sb.append(", billType=");
@@ -119,8 +119,8 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
         sb.append(payBydate);
         sb.append(", sendForAllocation=");
         sb.append(sendForAllocation);
-        sb.append(", isActive=");
-        sb.append(isActive);
+        sb.append(", status=");
+        sb.append(status);
         sb.append(", referenceBillIndex=");
         sb.append(referenceBillIndex);
         sb.append(", customField1=");
@@ -220,7 +220,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
             billsImpl.setPayBydate(new Date(payBydate));
         }
         billsImpl.setSendForAllocation(sendForAllocation);
-        billsImpl.setIsActive(isActive);
+        billsImpl.setStatus(status);
         billsImpl.setReferenceBillIndex(referenceBillIndex);
         if (customField1 == null)
         {
@@ -305,7 +305,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
         unpaidAmount = objectInput.readDouble();
         payBydate = objectInput.readLong();
         sendForAllocation = objectInput.readBoolean();
-        isActive = objectInput.readBoolean();
+        status = objectInput.readInt();
         referenceBillIndex = objectInput.readInt();
         customField1 = objectInput.readUTF();
         customField2 = objectInput.readUTF();
@@ -360,7 +360,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
         objectOutput.writeDouble(unpaidAmount);
         objectOutput.writeLong(payBydate);
         objectOutput.writeBoolean(sendForAllocation);
-        objectOutput.writeBoolean(isActive);
+        objectOutput.writeInt(status);
         objectOutput.writeInt(referenceBillIndex);
         if (customField1 == null)
         {
@@ -432,7 +432,7 @@ public class BillsCacheModel implements CacheModel<Bills>, Externalizable
     public double unpaidAmount;
     public long payBydate;
     public boolean sendForAllocation;
-    public boolean isActive;
+    public int status;
     public int referenceBillIndex;
     public String customField1;
     public String customField2;

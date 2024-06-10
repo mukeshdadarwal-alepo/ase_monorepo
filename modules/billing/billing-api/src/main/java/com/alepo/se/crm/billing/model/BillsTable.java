@@ -61,7 +61,7 @@ public class BillsTable extends BaseTable<BillsTable>
     public final Column<BillsTable, Double> unpaidAmount = createColumn("UnpaidAmount", Double.class, Types.DOUBLE, Column.FLAG_DEFAULT);
     public final Column<BillsTable, Date> payBydate = createColumn("PayBydate", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<BillsTable, Boolean> sendForAllocation = createColumn("SendForAllocation", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
-    public final Column<BillsTable, Boolean> isActive = createColumn("IsActive", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+    public final Column<BillsTable, Integer> status = createColumn("Status", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<BillsTable, Integer> referenceBillIndex = createColumn("ReferenceBillIndex", Integer.class, Types.INTEGER,
             Column.FLAG_DEFAULT);
     public final Column<BillsTable, String> customField1 = createColumn("CustomField1", String.class, Types.VARCHAR, Column.FLAG_DEFAULT);

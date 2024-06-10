@@ -12,6 +12,7 @@
 package com.alepo.se.crm.billing.model;
 
 import java.io.Serializable;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -59,7 +60,7 @@ public class BillsSoap implements Serializable
         soapModel.setUnpaidAmount(model.getUnpaidAmount());
         soapModel.setPayBydate(model.getPayBydate());
         soapModel.setSendForAllocation(model.isSendForAllocation());
-        soapModel.setIsActive(model.isIsActive());
+        soapModel.setStatus(model.getStatus());
         soapModel.setReferenceBillIndex(model.getReferenceBillIndex());
         soapModel.setCustomField1(model.getCustomField1());
         soapModel.setCustomField2(model.getCustomField2());
@@ -489,21 +490,15 @@ public class BillsSoap implements Serializable
     }
 
 
-    public boolean getIsActive()
+    public int getStatus()
     {
-        return _isActive;
+        return _status;
     }
 
 
-    public boolean isIsActive()
+    public void setStatus(int status)
     {
-        return _isActive;
-    }
-
-
-    public void setIsActive(boolean isActive)
-    {
-        _isActive = isActive;
+        _status = status;
     }
 
 
@@ -617,7 +612,7 @@ public class BillsSoap implements Serializable
     private double _unpaidAmount;
     private Date _payBydate;
     private boolean _sendForAllocation;
-    private boolean _isActive;
+    private int _status;
     private int _referenceBillIndex;
     private String _customField1;
     private String _customField2;
