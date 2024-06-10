@@ -159,295 +159,259 @@
 	    $("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
 	});
 </script>
-<style>
-.stc .aleposewrapper #alepo-liferay-tabs{
-      border-color:#e6e6ea !important;
-  }
-</style>
 
-	<div class="card-body">
-		<alepo-core:div class="taglib-search-iterator">
-			<alepo-core:div class="row px-4 ">
-				<alepo-core:div class="col-md-9 pb-2">
-					<alepo-core:div class="taglib-search-iterator">
-						<alepo-core:div class="row">
-							<alepo-core:div class="col-md-4 pb-2">						
-								<label><liferay-ui:message key="USER_ID" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">	
-											<select id="userId" class="customer-search-input-group" >
-												<option value="eq">Is</option>
-												<option value="sw">StartsWith</option>
-												<option value="ew">EndsWith</option>
-												<option value="like">Contains</option>
-											</select>
-										</alepo-core:div>	
-										<input class="search userId" type="text" size="16" name="table.Users.userID" searchCondition="userId">
-									</alepo-core:div>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2">	
-								<label><liferay-ui:message key="MOBILE" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">		
-											<select id="mobile" class="customer-search-input-group">
-												<option value="eq">Is</option>
-												<option value="sw">StartsWith</option>
-												<option value="ew">EndsWith</option>
-												<option value="like">Contains</option>
-											</select>
-										</alepo-core:div>	
-										<input class="search mobile" type="text" size="16" name="table.userDetails.mobile" searchCondition="mobile">
-									</alepo-core:div>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2">	
-								<label><liferay-ui:message key="USER_ACTIVE" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
-											<select id="userActive" class="customer-search-input-group">
-												<option value="eq" >Is</option>
-												<option value="like" >Contains</option>
-											</select>
-										</alepo-core:div>	
-											<select class="search customer-search-select select-full-width" name="table.users.userActive" searchCondition="userActive" >
-												<option value="" >Both</option>
-												<option value="1" >Active</option>
-												<option value="0" >Inactive</option>
-											</select>
-											
-									</alepo-core:div>	
-								</alepo-core:div>		
-							</alepo-core:div>
-						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:div class="col-md-4 pb-2">	
-								<label><liferay-ui:message key="FIRST_NAME" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">		
-											<select id="firstName" class="customer-search-input-group">
-												<option value="eq">Is</option>
-												<option value="sw">StartsWith</option>
-												<option value="ew">EndsWith</option>
-												<option value="like">Contains</option>
-											</select>
-										</alepo-core:div>	
-										<input class="search firstName" type="text" size="16" name="table.userDetails.firstName" searchCondition="firstName">
-									</alepo-core:div>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2">	
-								<label><liferay-ui:message key="LAST_NAME" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
-											<select id="lastName" class="customer-search-input-group" >
-												<option value="eq">Is</option>
-												<option value="sw">StartsWith</option>
-												<option value="ew">EndsWith</option>
-												<option value="like">Contains</option>
-											</select>
-										</alepo-core:div>	
-										<input class="search lastName" type="text" size="16" name="table.userDetails.lastName" searchCondition="lastName">
-									</alepo-core:div>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2">	
-								<label><liferay-ui:message key="ACCOUNT_STATUS" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
-											<select id="accountStatus" class="customer-search-input-group">
-												<option value="eq" >Is</option>
-												<option value="like" >Contains</option>
-											</select>
-										</alepo-core:div>	
-											<select class="search customer-search-select select-full-width" name="table.users.accountStatus" searchCondition="accountStatus" >
-												<option value="" >All</option>
-												<option value="6" >Blocked</option>
-												<option value="8" >Freeze</option>
-												<option value="9" >Dunning</option>
-												<option value="5" >Finalized</option>
-											</select>											
-									</alepo-core:div>	
-								</alepo-core:div>		
-							</alepo-core:div>
-						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:div class="col-md-4 pb-2">	
-								<label><liferay-ui:message key="EMAIL_ADDRESS" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
-											<select id="email" class="customer-search-input-group">
-												<option value="eq" >Is</option>
-												<option value="sw">StartsWith</option>
-												<option value="ew">EndsWith</option>
-												<option value="like" >Contains</option>
-											</select>
-										</alepo-core:div>	
-										<input class="search email" type="text" size="16" name="table.userDetails.email" searchCondition="email">
-									</alepo-core:div>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2">						
-								<label><liferay-ui:message key="NATIONALID_PASSPORT" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
-											<select id="userIdentificationNo" class="customer-search-input-group">
-												<option value="eq">Is</option>
-												<option value="sw">StartsWith</option>
-												<option value="ew">EndsWith</option>
-												<option value="like">Contains</option>
-											</select>
-										</alepo-core:div>	
-										<input class="search userIdentificationNo" type="text" size="16" name="table.userDetails.userIdentificationNo" searchCondition="userIdentificationNo">
-									</alepo-core:div>
-								</alepo-core:div>
-							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2">	
-								<label><liferay-ui:message key="USE_MANUAL_EXPIRATION_ACCOUNT" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">							
-											<select id="useManualExpiration" class="customer-search-input-group">
-												<option value="eq" >Is</option>								
-											</select>
-										</alepo-core:div>	
-											<select class="search customer-search-select select-full-width" name="table.billingpolicies.ISPREPAID" searchCondition="useManualExpiration" >
-												<option value="" >Both</option>
-												<option value="1" >Prepaid</option>
-												<option value="0" >Postpaid</option>
-											</select>
-									</alepo-core:div>
-								</alepo-core:div>			
-							</alepo-core:div>												
-						</alepo-core:div>
-						<alepo-core:div class="row">
-							<alepo-core:div class="col-md-4 pb-2">	
-								<label><liferay-ui:message key="CUSTOMER_TYPE"  /></label><br/>
-									<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
-											<select id="userCategory" class="customer-search-input-group" >
-												<option value="eq" >Is</option>
-											</select>
-										</alepo-core:div>							
-											<select class="search customer-search-select select-full-width" name="table.userDetails.userCategory"  searchCondition="userCategory">
-											<option value="" selected="selected">All</option>
-											<%
-												Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin","", "UserCategory");
-												Iterator<Map.Entry<String, String>> itr = paramOption1.entrySet().iterator();
-													while (itr.hasNext())
-													{
-														Map.Entry<String, String> e = itr.next();
-											%>
-											<option value="<%=e.getKey()%>"><%=e.getValue()%></option>
-											<%
-												}
-											%>
-											</select>
-											
-									</alepo-core:div>
-								</alepo-core:div>										
-							</alepo-core:div>
-							<alepo-core:div class="col-md-4 pb-2">	
-								<label><liferay-ui:message key="SEARCH_IS_MBR" /></label><br/>
-								<alepo-core:div class="row">
-									<alepo-core:div class="row input-group">
-										<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">							
-											<select id="isMbr" class="customer-search-input-group">
-												<option value="eq" >Is</option>								
-											</select>
-										</alepo-core:div>	
-											<select id="isMBR" class="search customer-search-select select-full-width" name="table.userhierarchy.isroot" searchCondition="isroot" >
-												<option value="" >Both</option>
-												<option value="1" >Root</option>
-												<option value="0" >Child</option>
-											</select>
-									</alepo-core:div>
-								</alepo-core:div>			
-							</alepo-core:div>
-
-
-							<alepo-core:div class="col-md-4 pb-2">
-								<% if(enableAffiliateSearch) { %>	
-									<label><liferay-ui:message key="AFFILIATE" /></label><br/>
-									<alepo-core:div class="row">
-										<alepo-core:div class="row input-group">
-											<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
-												<select id="checkAffiliateIndex" class="customer-search-input-group">
-													<option value="eq">Is</option>
-												</select>
-											</alepo-core:div>	
-											<input id="checkAffiliateIndexValue" class="search" type="hidden"  name="table.userDetails.affiliateIndex" searchCondition="checkAffiliateIndex"/>
-											<input id="checkAffiliateIndexName" class="search" type="text" style="width: 110px;" />
-											<button  id="affiliate-assign-search" type="button" name="search" class="btn input-search-icon btn-outline-primary mr-0"
-                  onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=affListURL%>',800,600,'affiliatesPopup');"><i class="fa-solid fa-magnifying-glass pt-2"></i></button>
-
-										</alepo-core:div>
-									</alepo-core:div>
-								<% } %>	
-							</alepo-core:div>
-						</alepo-core:div>
-					</alepo-core:div>
-				</alepo-core:div>			
-				<alepo-core:div class="col-md-3 pb-2">	
-					<alepo-core:div  class="row px-4taglib-search-iterator">
-						<alepo-core:div class="col-md-12 pb-2">
-							<alepo-core:div class="row">
-								<label><liferay-ui:message key="PRODUCT" /></label><br/>
-							</alepo-core:div>
-							<alepo-core:div class="row">
-							<input type="hidden" id="productIndex" value="in" / >
-							<select class="search" name="table.users.planIndex"  searchCondition="productIndex" style="min-width: 250px; max-width: 250px" size='6' multiple="multiple">
-								<option value="" selected="selected">All</option>
-									<% 
-										List<Plan> listAutoregAccounts = PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
-										Map<String,String> autoregAccountsMap=new TreeMap<String,String>(String.CASE_INSENSITIVE_ORDER);
-										for(Plan autoRegAccounts :listAutoregAccounts){
-											autoregAccountsMap.put(autoRegAccounts.getPlanName(),String.valueOf(autoRegAccounts.getPlanIndex()));
-											}
-											for(String str:autoregAccountsMap.keySet()){
-												String key = str;
-												String value = (String)autoregAccountsMap.get(key);
-									%>
-								<option value="<%=value%>"><%=str%></option>
-									<%} %>
-							</select>
-						</alepo-core:div>
-						</alepo-core:div>										
-						<alepo-core:div class="col-md-12 pb-2">
-							<alepo-core:div class="row">
-								<label><liferay-ui:message key="ACCOUNT_TYPE" /></label><br/>
-							</alepo-core:div>
-							<alepo-core:div class="row">	
-								<input type="hidden" id="checkAccountIndex" value="in" / >
-								<select class="search select-full-width" name="table.users.BILLINGPOLICYINDEX" size='6' style="min-width: 250px; max-width: 250px" searchCondition="checkAccountIndex" multiple="multiple">
-									<option value="" selected="selected">All</option>
-									<%
-		
-										List<BillingPolicy> listAccountTypes = BillingPolicyLocalServiceUtil.getBillingPolicies(0,BillingPolicyLocalServiceUtil.getBillingPoliciesCount());
-										for(BillingPolicy accountTypes :listAccountTypes){
-									%>
-									<option value="<%=accountTypes.getBillingPolicyIndex()%>"><%=accountTypes.getBillingPolicyName()%></option>
-									<%
-		
-										}
-									%>
-								</select>
-						</alepo-core:div>
-						</alepo-core:div>			
-					</alepo-core:div>
-				</alepo-core:div>
-			</alepo-core:div>				
-		</alepo-core:div>
+<div class="card-body">
+   <div class="row">
+      <!-- First Part: 3/4 of the page -->
+      <div class="col-md-9">
+         <div class="row">
+            <alepo-core:div class="col-md-4" dependson="USERID">
+               <label>
+                  <liferay-ui:message key="USER_ID" />
+               </label>
+               <br> 
+               <div class="form-group search-field-group input-group ">
+                  <div class="input-group-prepend">
+                     <select id="userId" class="search-condition-select form-control">
+                        <option value="eq">Is</option>
+                        <option value="sw">StartsWith</option>
+                        <option value="ew">EndsWith</option>
+                        <option value="like">Contains</option>
+                        <option value="ne">Not Equals</option>
+                     </select>
+                  </div>
+                  <input class="search userId" type="text" size="16" name="table.Users.userID" searchCondition="userId">
+               </div>
+            </alepo-core:div>
+            <alepo-core:div class="col-md-4" dependson="MOBILE">
+               <label>
+                  <liferay-ui:message key="MOBILE" />
+               </label>
+               <br> 
+               <div class="form-group search-field-group input-group ">
+                  <div class="input-group-prepend">
+                     <select id="mobile" class="search-condition-select form-control">
+                        <option value="eq">Is</option>
+                        <option value="sw">StartsWith</option>
+                        <option value="ew">EndsWith</option>
+                        <option value="like">Contains</option>
+                        <option value="ne">Not Equals</option>
+                     </select>
+                  </div>
+                  <input class="search mobile" type="text" size="16" name="table.userDetails.mobile" searchCondition="mobile">
+               </div>
+            </alepo-core:div>
+            <alepo-core:div class="col-md-4" dependson="USERACTIVE">
+               <label>
+                  <liferay-ui:message key="USER_ACTIVE" />
+               </label>
+               <br> 
+               <select class="search" name="table.users.userActive" searchCondition="userActive" >
+                  <option value="" >Both</option>
+                  <option value="1" >Active</option>
+                  <option value="0" >Inactive</option>
+               </select>
+            </alepo-core:div>
+         </div>
+         <div class="row">
+            <alepo-core:div class="col-md-4" dependson="FIRSTNAME">
+               <label>
+                  <liferay-ui:message key="FIRST_NAME" />
+               </label>
+               <br> 
+               <div class="form-group search-field-group input-group ">
+                  <div class="input-group-prepend">
+                     <select id="firstName" class="search-condition-select form-control">
+                        <option value="eq">Is</option>
+                        <option value="sw">StartsWith</option>
+                        <option value="ew">EndsWith</option>
+                        <option value="like">Contains</option>
+                        <option value="ne">Not Equals</option>
+                     </select>
+                  </div>
+                  <input class="search firstName" type="text" size="16" name="table.userDetails.firstName" searchCondition="firstName">
+               </div>
+            </alepo-core:div>
+            <alepo-core:div class="col-md-4" dependson="LASTNAME">
+               <label>
+                  <liferay-ui:message key="LAST_NAME" />
+               </label>
+               <br> 
+               <div class="form-group search-field-group input-group ">
+                  <div class="input-group-prepend">
+                     <select id="lastName" class="search-condition-select form-control">
+                        <option value="eq">Is</option>
+                        <option value="sw">StartsWith</option>
+                        <option value="ew">EndsWith</option>
+                        <option value="like">Contains</option>
+                        <option value="ne">Not Equals</option>
+                     </select>
+                  </div>
+                  <input class="search lastName" type="text" size="16" name="table.userDetails.lastName" searchCondition="lastName">
+               </div>
+            </alepo-core:div>
+            <alepo-core:div class="col-md-4" dependson="ACCOUNTSTATUS">
+               <label>
+                  <liferay-ui:message key="ACCOUNT_STATUS" />
+               </label>
+               <br> 
+               <select class="search" name="table.users.accountStatus" searchCondition="accountStatus" >
+                  <option value="" >All</option>
+                  <option value="6" >Blocked</option>
+                  <option value="8" >Freeze</option>
+                  <option value="9" >Dunning</option>
+                  <option value="5" >Finalized</option>
+               </select>
+            </alepo-core:div>
+         </div>
+         <div class="row">
+            <alepo-core:div class="col-md-4" dependson="EMAILADDRESS">
+               <label>
+                  <liferay-ui:message key="EMAIL_ADDRESS" />
+               </label>
+               <br> 
+               <div class="form-group search-field-group input-group ">
+                  <div class="input-group-prepend">
+                     <select id="email" class="search-condition-select form-control">
+                        <option value="eq">Is</option>
+                        <option value="sw">StartsWith</option>
+                        <option value="ew">EndsWith</option>
+                        <option value="like">Contains</option>
+                        <option value="ne">Not Equals</option>
+                     </select>
+                  </div>
+                  <input class="search email" type="text" size="16" name="table.userDetails.email" searchCondition="email">
+               </div>
+            </alepo-core:div>
+            <alepo-core:div class="col-md-4" dependson="NATIONALIDPASSPORT">
+               <label>
+                  <liferay-ui:message key="NATIONALID_PASSPORT" />
+               </label>
+               <br> 
+               <div class="form-group search-field-group input-group ">
+                  <div class="input-group-prepend">
+                     <select id="userIdentificationNo" class="search-condition-select form-control">
+                        <option value="eq">Is</option>
+                        <option value="sw">StartsWith</option>
+                        <option value="ew">EndsWith</option>
+                        <option value="like">Contains</option>
+                        <option value="ne">Not Equals</option>
+                     </select>
+                  </div>
+                  <input type="text" name="table.userDetails.userIdentificationNo"  size="16" class="search"  searchCondition="userIdentificationNo" />
+               </div>
+            </alepo-core:div>
+            <alepo-core:div class="col-md-4" dependson="USEMANUALEXPIRATIONACCOUNT">
+               <label>
+                  <liferay-ui:message key="USE_MANUAL_EXPIRATION_ACCOUNT" />
+               </label>
+               <br> 
+               <select class="search" name="table.billingpolicies.ISPREPAID" searchCondition="useManualExpiration" >
+                  <option value="" >Both</option>
+                  <option value="1" >Prepaid</option>
+                  <option value="0" >Postpaid</option>
+               </select>
+            </alepo-core:div>
+         </div>
+         <div class="row">
+            <alepo-core:div class="col-md-4" dependson="CUSTOMERTYPE">
+               <label>
+                  <liferay-ui:message key="CUSTOMER_TYPE" />
+               </label>
+               <br> 
+               <select class="search" name="table.userDetails.userCategory" searchCondition="userCategory">
+                  <option value="" selected="selected">All</option>
+                  <%
+                     Map<String, String> paramOption1 = ConfUtil.getInstance().getConfiguration("admin","", "UserCategory");
+                     Iterator<Map.Entry<String, String>> itr = paramOption1.entrySet().iterator();
+                         while (itr.hasNext())
+                         {
+                             Map.Entry<String, String> e = itr.next();
+                     %>
+                  <option value="<%=e.getKey()%>"><%=e.getValue()%></option>
+                  <%
+                     }
+                     %>
+               </select>
+            </alepo-core:div>
+            <alepo-core:div class="col-md-4" dependson="SEARCHISMBR">
+               <label>
+                  <liferay-ui:message key="SEARCH_IS_MBR" />
+               </label>
+               <br> 
+               <select id="isMBR" class="search" name="table.userhierarchy.isroot" searchCondition="isroot" >
+                  <option value="">Both</option>
+                  <option value="1" >Root</option>
+                  <option value="0" >Child</option>
+               </select>
+            </alepo-core:div>
+            <% if(enableAffiliateSearch) { %>
+            <alepo-core:div class="col-md-4" dependson="AFFILIATE">
+               <label>
+                  <liferay-ui:message key="AFFILIATE" />
+               </label>
+               <br> 
+               <input id="checkAffiliateIndexValue" type="text" class="search" name="table.userDetails.affiliateIndex" searchCondition="checkAffiliateIndex" style="display: none;"/>
+               <input id="checkAffiliateIndexName" class="search" type="text"/>
+               <button  id="affiliate-assign-search" type="button" name="search" class="btn input-search-icon btn-outline-primary mt-4"
+                  onclick="modalPopup('<liferay-ui:message key="SELECT_AFFILIATE" />','<%=affListURL%>',800,600,'affiliatesPopup');"><i class="fa-solid fa-magnifying-glass pt-3"></i></button>
+            </alepo-core:div>
+            <% } %>
+         </div>
+      </div>
+      <div class="col-md-3">
+         <div class="row">
+         	 <alepo-core:div class="col-md-12" dependson="PRODUCT">
+               <label>
+                  <liferay-ui:message key="PRODUCT" />
+               </label>
+               <br> 
+			   <div class="form-group search-field-group input-group ">
+			   <input type="hidden" id="productIndex" value="in" />
+               <select class="search form-control" name="table.users.planIndex" searchCondition="productIndex" size='6' multiple="multiple">
+                  <option value="" selected="selected">All</option>
+                  <% 
+                     List<Plan> listAutoregAccounts = PlanLocalServiceUtil.getPlans(0,PlanLocalServiceUtil.getPlansCount());
+                     Map<String,String> autoregAccountsMap=new TreeMap<String,String>(String.CASE_INSENSITIVE_ORDER);
+                     for(Plan autoRegAccounts :listAutoregAccounts){
+                     	autoregAccountsMap.put(autoRegAccounts.getPlanName(),String.valueOf(autoRegAccounts.getPlanIndex()));
+                     	}
+                     	for(String str:autoregAccountsMap.keySet()){
+                     		String key = str;
+                     		String value = (String)autoregAccountsMap.get(key);
+                     %>
+                  <option value="<%=value%>"><%=str%></option>
+                  <%} %>
+               </select>
+			   </div>
+            </alepo-core:div>
+         </div>
+         <div class="row">
+            <alepo-core:div class="col-md-12" dependson="ACCOUNTTYPE">
+               <label>
+                  <liferay-ui:message key="ACCOUNT_TYPE" />
+               </label>
+               <br> 
+			   <div class="form-group search-field-group input-group ">
+			   <input type="hidden" id="checkAccountIndex" value="in" />
+               <select class="search form-control" name="table.users.BILLINGPOLICYINDEX" size='6' searchCondition="checkAccountIndex" multiple="multiple">
+                  <option value="" selected="selected">All</option>
+                  <%
+                     List<BillingPolicy> listAccountTypes = BillingPolicyLocalServiceUtil.getBillingPolicies(0,BillingPolicyLocalServiceUtil.getBillingPoliciesCount());
+                     for(BillingPolicy accountTypes :listAccountTypes){
+                     %>
+                  <option value="<%=accountTypes.getBillingPolicyIndex()%>"><%=accountTypes.getBillingPolicyName()%></option>
+                  <%
+                     }
+                     %>
+               </select>
+			   </div>
+            </alepo-core:div>
+         </div>
+      </div>
+   </div>
 </div>
+
 <alepo-core:div class="taglib-search-iterator">
 	<alepo-core:div class="row px-2">
 		<alepo-core:div class="col-md-12 pb-2" id="alepo-liferay-tabs">
@@ -459,32 +423,18 @@
 							<alepo-core:div class="col-md-4 pb-2" style="padding-left: 2em;">
 								<label><liferay-ui:message key="COUNTRY" /></label><br/>
 									<alepo-core:div class="row">
-												<alepo-core:div class="row input-group">
-													<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
-														<select id="country" class="customer-search-input-group">
-															<option value="eq">Is</option>
-														</select>
-													</alepo-core:div>	
-													<select name="<portlet:namespace/>country" style="min-width: 50%; max-width: 100%" id="<portlet:namespace/>country">
-												       <option value="">-- Select --</option>       
-												    </select>
-													<input type="hidden" name="table.userDetails.country" id="countryValue"  size="16" class="search"  searchCondition="country" /> 
-												</alepo-core:div>
+										<select name="<portlet:namespace/>country" style="min-width: 50%; max-width: 100%" id="<portlet:namespace/>country">
+									       <option value="">-- Select --</option>       
+									    </select>
+										<input type="hidden" name="table.userDetails.country" id="countryValue"  size="16" class="search"  searchCondition="country" /> 
 									</alepo-core:div>
 							</alepo-core:div>
 
 							<alepo-core:div class="col-md-4 pb-2">
 								<label><liferay-ui:message key="STATE" /></label><br/>
 								<alepo-core:div class="row">
-												<alepo-core:div class="row input-group">
-													<alepo-core:div class="input-group-prepend" style="padding-left: 1em;">
-														<select id="state" class="customer-search-input-group">
-															<option value="eq">Is</option>
-														</select>
-													</alepo-core:div>	
-													<select id="<portlet:namespace/>state" style="min-width: 50%; max-width: 100%"  name="<portlet:namespace/>state"></select>
-													<input type="hidden" name="table.userDetails.state" id="stateValue"  size="16" class="search countryName"  searchCondition="state" />
-												</alepo-core:div>
+									<select id="<portlet:namespace/>state" style="min-width: 50%; max-width: 100%"  name="<portlet:namespace/>state"></select>
+									<input type="hidden" name="table.userDetails.state" id="stateValue"  size="16" class="search countryName"  searchCondition="state" />
 								</alepo-core:div>					
 							</alepo-core:div>
 							<alepo-core:div class="col-md-4 pb-2">
