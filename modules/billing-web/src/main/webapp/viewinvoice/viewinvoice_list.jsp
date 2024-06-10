@@ -14,14 +14,15 @@
     Map<String, String> statusMap = new HashMap<String,String>();
     statusMap.put("0","Cancelled");
     statusMap.put("1","Others");
+    statusMap.put("2","Transferred");
     
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
     if(!isFromCust360){
-        searchColumns += "table.b.UserId,table.a.BillIndex,[d]table.a.CreateDate,table.a.isactive";
+        searchColumns += "table.b.UserId,table.a.BillIndex,[d]table.a.CreateDate,table.a.status";
         
     }else{
     	isFromCust360=true;	
-    	searchColumns += "table.a.BillIndex,[d]table.a.CreateDate,table.a.isactive";
+    	searchColumns += "table.a.BillIndex,[d]table.a.CreateDate,table.a.status";
     }
     
     ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
@@ -79,14 +80,14 @@
                     "PreferredCurrency", bill.getPreferredCurrency()));
             JSONObject billJson = JSONFactoryUtil.createJSONObject();
             billJson.put("billIndex", bill.getBillIndex());
-            billJson.put("Isactive",bill.getIsActive());
+            billJson.put("status",bill.getStatus());
             billsJsonArray.put(billJson);
         }
+        request.setAttribute("billsJsonArray", billsJsonArray.toString());
         request.setAttribute("preferredCurrencyInvoiceAmountMap", preferredCurrencyInvoiceAmountMap);
         request.setAttribute("preferredCurrencyUnpaidAmountMap", preferredCurrencyUnpaidAmountMap);
         request.setAttribute("preferredCurrencyPaidAmountMap", preferredCurrencyPaidAmountMap);
         request.setAttribute("preferredCurrencyMap", preferredCurrencyMap);
-        request.setAttribute("billsJsonArray", billsJsonArray.toString());
     }
     catch (Exception e)
     {
@@ -174,11 +175,12 @@ function sendEmail(billIndex, ele) {
 	   var selectedBill;
        var renderUrl = "<%=sendEmailURL%>";
        var finalUrl;
+       console.log("parsedbilljsonrray",parsedBillsJsonArray);
        for (var i = 0; i < parsedBillsJsonArray.length; i++) {
            var bill = parsedBillsJsonArray[i];
            if(parseInt(bill.billIndex) == billIndex){
                selectedBill = bill;
-               if (selectedBill.Isactive) {
+               if (selectedBill.status) {
                    finalUrl='<%=sendEmailURL%>'+'&templateName=invoice.rptdesign'+
                    '&billIndex='+billIndex;
                }
@@ -242,7 +244,7 @@ function openInvoicePopUp(billIndex, ele) {
         var bill = parsedBillsJsonArray[i];
         if(parseInt(bill.billIndex) == billIndex){
             selectedBill = bill;
-            if (selectedBill.Isactive) {
+            if (selectedBill.status) {
                 console.log("select bill is active");
                 finalUrl='<%=downloadURL%>'+'&templateName=invoice.rptdesign'+
                 '&billIndex='+billIndex;
@@ -325,7 +327,7 @@ function openInvoicePopUp(billIndex, ele) {
          {
            DueDate = new Date(newDUEDATE.replace(/<\/?[^>]+(>|$)/g, ''));
          }
-		 if(status == 'true'){
+		 if(status == '1'){
             if(DueDate == '--')
             {
                 return 'Overdue';
@@ -350,9 +352,14 @@ function openInvoicePopUp(billIndex, ele) {
                 }
             }
 		 }
-		 else{
-			return 'Cancelled';
-		 }
+		  else if (status =="0"){
+         			return 'Cancelled';
+          }
+          else if(status =="2")
+          {
+              return "Transferred";
+           }
+
 	}
 
     function loadDataTable(row){
@@ -616,7 +623,7 @@ function openInvoicePopUp(billIndex, ele) {
 		[d]table.a.createdate,
 	    table.ud.userCategory,
 		[d]table.a.DUEDATE,
-        table.a.isactive@Status,
+        table.a.status,
 		viewInvoice@InvoiceAction,
 		table.b.UserIndex,
 		null" 
@@ -638,7 +645,7 @@ function openInvoicePopUp(billIndex, ele) {
 	usePostMethod="true">
 	
     <searchColumnValues columnName="table.b.userIndex"><%=ParamUtil.getString(request,"userIndex") %>=<%=ParamUtil.getString(request,"userIndex")  %></searchColumnValues>
-    <searchColumnValues columnName="table.a.isactive">
+    <searchColumnValues columnName="table.a.status">
      <%=SearchCriteriasHelper.getCriteriaByMap(statusMap, true) %>
     </searchColumnValues> 
      
@@ -665,7 +672,7 @@ function openInvoicePopUp(billIndex, ele) {
 </fnrender>
 
     <fnrender columnIndex="15">
-    	return showStatus(row["total@InvoiceAmount"],getPaidAmount(row),row["DUEDATE"],row["isactive@Status"]);
+    	return showStatus(row["total@InvoiceAmount"],getPaidAmount(row),row["DUEDATE"],row["status"]);
   	</fnrender>
     <fnrender columnIndex="16">
     	return returnMenu(row["BillIndex@InvoiceNumber"]);
