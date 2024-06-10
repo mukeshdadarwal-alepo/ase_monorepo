@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.utils;
 
 import com.alepo.se.administrator.cache.ClusteredCacheManager;
@@ -23,23 +20,39 @@ import org.osgi.util.tracker.ServiceTracker;
 
 
 /**
- * The class SqlQueriesUtil contains the utility methods to manage the Sql statements run
- * by the Sql query.
+ * The SqlQueriesUtil class serves as a utility for managing SQL query strings.
+ *
+ * This class provides a centralized repository for commonly used SQL queries and related
+ * operations. It is designed to ensure consistency and reusability of SQL code throughout
+ * the application. Methods within this class are expected to return pre-formatted SQL
+ * query strings that can be directly used or further modified by the calling code.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 public final class SqlQueriesUtil
 {
 
-    /** The Constant _logger. */
     private static final Log _logger = LogFactoryUtil.getLog(SqlQueriesUtil.class);
-    /** The query map. */
+    /**
+     * A thread-safe map that holds the SQL queries with their corresponding identifiers.
+     * The map is ordered by the natural ordering of its keys, or by a Comparator provided
+     * at map creation time, depending on which constructor is used. In this case, the
+     * String.CASE_INSENSITIVE_ORDER is used to allow case-insensitive query lookups.
+     *
+     * @AIGeneratedComment.
+     */
     private Map<String, String> queryMap = new ConcurrentSkipListMap<String, String>(String.CASE_INSENSITIVE_ORDER);
-    /** Clustered Cache Manager **/
     ClusteredCacheManager clusteredCacheManager;
 
 
     /**
-     * Instantiates a new Sql queries util.
+     * Private constructor for SqlQueriesUtil. This constructor is private to prevent
+     * instantiation of the class from outside, ensuring that the class is a singleton. It
+     * typically contains initialization logic for the instance.
+     *
+     * @AIGeneratedComment.
      */
     private SqlQueriesUtil()
     {
@@ -56,6 +69,13 @@ public final class SqlQueriesUtil
     }
 
 
+    /**
+     * Initializes the clustered cache manager which is responsible for managing the
+     * distributed cache for SQL queries. This method sets up the necessary configurations
+     * for the cache to function across multiple instances in a clustered environment.
+     *
+     * @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private void initializeClusteredCacheManager()
     {
@@ -76,20 +96,30 @@ public final class SqlQueriesUtil
     }
 
     /**
-     * The class SqlQueryInstanceHolder.
+     * A static inner class to hold the singleton instance of SqlQueriesUtil. This holder
+     * pattern is used to create thread-safe singletons in Java.
+     *
+     * @AIGeneratedComment.
      */
     private static class SqlQueryInstanceHolder
     {
 
-        /** The Constant instance. */
+        /**
+         * The single instance of SqlQueriesUtil class that is initialized at class
+         * loading time. This static instance is returned by the getInstance() method.
+         *
+         * @AIGeneratedComment.
+         */
         private static final SqlQueriesUtil instance = new SqlQueriesUtil();
     }
 
 
     /**
-     * Returns the single instance of Sql Queries Util.
-     * 
-     * @return single instance of SqlQueriesUtil
+     * Provides the singleton instance of the SqlQueriesUtil class. This method ensures
+     * that only one instance of the SqlQueriesUtil is created and provides a global point
+     * of access to it.
+     *
+     * @return The singleton instance of the SqlQueriesUtil class. @AIGeneratedComment.
      */
     public static SqlQueriesUtil getInstance()
     {
@@ -98,9 +128,12 @@ public final class SqlQueriesUtil
 
 
     /**
-     * Fetches the queries from database.
-     * 
-     * @return Map of sql queries
+     * Fetches all SQL queries from the database and stores them in the internal query
+     * map. This method is typically called during initialization to populate the query
+     * map with all available queries.
+     *
+     * @return A map of query identifiers to their corresponding SQL query
+     *         strings. @AIGeneratedComment.
      */
     public Map<String, String> fetchQueriesFromDataBase()
     {
@@ -118,10 +151,13 @@ public final class SqlQueriesUtil
 
 
     /**
-     * Returns the query.
-     * 
-     * @param _queryId the _query id
-     * @return Sql Query from database corresponding to the _query
+     * Retrieves the SQL query string associated with the given query identifier. If the
+     * identifier does not exist in the query map, a null value is returned. This method
+     * is typically used to fetch a query to execute against the database.
+     *
+     * @param _queryId The unique identifier for the query to retrieve.
+     * @return The SQL query string, or null if the identifier is not
+     *         found. @AIGeneratedComment.
      */
     public String getQuery(String _queryId)
     {
@@ -149,7 +185,11 @@ public final class SqlQueriesUtil
 
 
     /**
-     * Clears the query map.
+     * Completely clears all queries from the internal query map. This method is used to
+     * reset the state of the query map, typically for cleanup purposes or when
+     * reinitializing the query store is required.
+     *
+     * @AIGeneratedComment.
      */
     public void clearAllQueries()
     {
@@ -173,6 +213,13 @@ public final class SqlQueriesUtil
     }
 
 
+    /**
+     * Clears all cached queries from the internal cache. This method should be called
+     * when the cache needs to be refreshed, for example, when the underlying database
+     * queries have been updated and the cache should reflect these changes.
+     *
+     * @AIGeneratedComment.
+     */
     public void clearCacheQueries()
     {
         if (queryMap != null)

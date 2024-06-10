@@ -1,18 +1,21 @@
-/**
- * Response.java
- *
- * This file was auto-generated from WSDL by the Apache Axis 1.4 Apr 22, 2006 (06:55:48
- * PDT) WSDL2Java emitter.
- */
 package com.alepo.se.workflow.pojo;
 
+/**
+ * The Response class is designed to encapsulate the response information in a structured
+ * format. It implements Serializable to allow response objects to be easily passed
+ * between different layers of an application or to be serialized for network
+ * transmission. The class provides constructors to create response objects with various
+ * levels of detail, from simple acknowledgements to detailed error reports with
+ * additional context.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 @Deprecated
 public class Response implements java.io.Serializable
 {
 
-    /**
-     * 
-     */
     private static final long serialVersionUID = 1L;
     private java.lang.String errorCode;
     private java.lang.String errorMessage;
@@ -20,11 +23,30 @@ public class Response implements java.io.Serializable
     private com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray;
 
 
+    /**
+     * Default constructor for the Response class. This constructor initializes a new
+     * instance of Response with default values. It is used when a response without any
+     * error or additional data is required.
+     *
+     * @AIGeneratedComment.
+     */
     public Response()
     {
     }
 
 
+    /**
+     * Constructs a Response object with detailed error information and additional
+     * parameters. This constructor is typically used when an error occurs, and it is
+     * necessary to provide an error code, a descriptive message, and additional context
+     * in the form of key-value pairs.
+     *
+     * @param errorCode The unique code representing the specific error.
+     * @param errorMessage The human-readable message describing the error.
+     * @param keyParam Array of KeyParam objects providing additional error context.
+     * @param keyParamArray Array of KeyParamArray objects for complex error context
+     *            involving multiple values. @AIGeneratedComment.
+     */
     public Response(java.lang.String errorCode, java.lang.String errorMessage, com.alepo.se.workflow.pojo.KeyParam[] keyParam,
             com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray)
     {
@@ -36,9 +58,11 @@ public class Response implements java.io.Serializable
 
 
     /**
-     * Returns the error code value for this response.
+     * Retrieves the error code from this instance. This method is used to get the error
+     * code that has been set to indicate the nature of any problem that occurred.
      * 
-     * @return errorCode
+     * @return The error code as a string, or null if no error code was
+     *         set. @AIGeneratedComment.
      */
     public java.lang.String getErrorCode()
     {
@@ -47,9 +71,11 @@ public class Response implements java.io.Serializable
 
 
     /**
-     * Sets the error code value for this response.
+     * Sets an error code to this instance. This method is used to specify an error code
+     * corresponding to the problem that occurred. The error code can be used for error
+     * handling and logging purposes.
      * 
-     * @param errorCode
+     * @param errorCode The error code as a string. @AIGeneratedComment.
      */
     public void setErrorCode(java.lang.String errorCode)
     {
@@ -58,9 +84,11 @@ public class Response implements java.io.Serializable
 
 
     /**
-     * Returns the error message value for this response.
+     * Retrieves the error message from this instance. This method is used to access the
+     * error message that may have been set during processing.
      * 
-     * @return errorMessage
+     * @return The error message as a string, or null if no error message was
+     *         set. @AIGeneratedComment.
      */
     public java.lang.String getErrorMessage()
     {
@@ -69,9 +97,10 @@ public class Response implements java.io.Serializable
 
 
     /**
-     * Sets the error message value for this response.
+     * Assigns an error message to this instance. This method is used to set an error
+     * message indicating the nature of any problem that occurred during processing.
      * 
-     * @param errorMessage
+     * @param errorMessage The error message to set. @AIGeneratedComment.
      */
     public void setErrorMessage(java.lang.String errorMessage)
     {
@@ -80,9 +109,11 @@ public class Response implements java.io.Serializable
 
 
     /**
-     * Returns the key parameter value for this response.
+     * Retrieves the array of KeyParam objects from this instance. This method provides
+     * access to the individual key parameters currently set in this instance.
      * 
-     * @return keyParam
+     * @return An array of KeyParam objects representing the individual key
+     *         parameters. @AIGeneratedComment.
      */
     public com.alepo.se.workflow.pojo.KeyParam[] getKeyParam()
     {
@@ -91,9 +122,10 @@ public class Response implements java.io.Serializable
 
 
     /**
-     * Sets the key parameter value for this response.
+     * Sets the array of KeyParam objects to this instance. Similar to setKeyParamArray,
+     * this method is used to define individual key parameters.
      * 
-     * @param keyParam
+     * @param keyParam The array of KeyParam objects to set. @AIGeneratedComment.
      */
     public void setKeyParam(com.alepo.se.workflow.pojo.KeyParam[] keyParam)
     {
@@ -102,9 +134,11 @@ public class Response implements java.io.Serializable
 
 
     /**
-     * Returns the key parameter array value for this response.
+     * Retrieves the array of KeyParamArray objects from this instance. This method
+     * provides access to the batch of key parameters currently set in this instance.
      * 
-     * @return keyParamArray
+     * @return An array of KeyParamArray objects representing the key
+     *         parameters. @AIGeneratedComment.
      */
     public com.alepo.se.workflow.pojo.KeyParamArray[] getKeyParamArray()
     {
@@ -113,9 +147,12 @@ public class Response implements java.io.Serializable
 
 
     /**
-     * Sets the key parameter array value for this response.
+     * Sets the array of KeyParamArray objects to this instance. This method allows the
+     * modification of key parameters in batch, providing a way to set multiple key
+     * parameters at once.
      * 
-     * @param keyParamArray
+     * @param keyParamArray The array of KeyParamArray objects to
+     *            set. @AIGeneratedComment.
      */
     public void setKeyParamArray(com.alepo.se.workflow.pojo.KeyParamArray[] keyParamArray)
     {
@@ -125,6 +162,16 @@ public class Response implements java.io.Serializable
     private java.lang.Object __equalsCalc = null;
 
 
+    /**
+     * Compares this object with the specified object for equality. This method is
+     * synchronized to prevent concurrent modification issues in a multi-threaded
+     * environment. It checks if the other object is of the same class and then compares
+     * the relevant fields.
+     * 
+     * @param obj The object to be compared with this instance.
+     * @return true if the specified object is equal to this instance; false
+     *         otherwise. @AIGeneratedComment.
+     */
     public synchronized boolean equals(java.lang.Object obj)
     {
         if (!(obj instanceof Response))
@@ -158,6 +205,15 @@ public class Response implements java.io.Serializable
     private boolean __hashCodeCalc = false;
 
 
+    /**
+     * Calculates the hash code for this object using the attributes that define its
+     * state. This method is synchronized to prevent concurrent modification issues in a
+     * multi-threaded environment. The hash code is primarily used for bucketing in Hash
+     * collections such as HashMap, HashSet, etc.
+     * 
+     * @return An integer representing the hash code value for the
+     *         object. @AIGeneratedComment.
+     */
     public synchronized int hashCode()
     {
         if (__hashCodeCalc)

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.service.executor;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -18,22 +15,35 @@ import groovy.lang.Script;
 
 
 /**
- * The class BeanShellExecutionProcessor extends a request processor abstract class to
- * initialize and execute the bean shell operation.
+ * The BeanShellExecutionProcessor class extends the functionality of
+ * RequestProcessorAbstract to execute custom scripts written in the BeanShell scripting
+ * language.
+ *
+ * This class provides a flexible mechanism to add custom business logic without modifying
+ * the existing codebase. It interprets and runs scripts that can interact with the rest
+ * of the application, allowing for dynamic changes in behavior based on the scripts
+ * provided.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class BeanShellExecutionProcessor extends RequestProcessorAbstract
 {
 
-    /** The bean shell script. */
     private final Script script;
 
 
     /**
-     * Instantiates a new bean shell execution processor.
-     * 
-     * @param beanShellScript the bean shell script
-     * @throws Exception the exception
+     * Constructs a new BeanShellExecutionProcessor with the provided BeanShell script.
+     * This constructor initializes the processor with a script that can be executed to
+     * perform custom logic in a flexible manner. If the script is invalid or cannot be
+     * loaded, an AlepoCustomException is thrown.
+     *
+     * @param beanShellScript The BeanShell script as a String to be used for processing.
+     * @throws AlepoCustomException If the script is invalid or cannot be
+     *             loaded. @AIGeneratedComment.
      */
     public BeanShellExecutionProcessor(String beanShellScript) throws AlepoCustomException
     {
@@ -55,11 +65,16 @@ public class BeanShellExecutionProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see com.alepo.delegate.processor.base.RequestProcessorAbstract#processRequest(com
-     * .alepo .delegate.handler.DelegateContext)
+    /**
+     * Processes the incoming request and returns a response based on the execution
+     * context. This method uses the DelegateContext to determine the necessary actions
+     * and constructs a DelegateResponse object encapsulating the result of the request
+     * processing. It is responsible for the execution flow control within the delegate
+     * system.
+     *
+     * @param ctx The context of the delegate request containing necessary data.
+     * @return A DelegateResponse object representing the outcome of the request
+     *         processing. @AIGeneratedComment.
      */
     public DelegateResponse processRequest(DelegateContext ctx)
     {

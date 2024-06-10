@@ -21,14 +21,28 @@ import java.util.concurrent.ConcurrentSkipListMap;
 import java.util.stream.Collectors;
 
 
+/**
+ * The LogHelper class provides static utility methods for logging.
+ * 
+ * This class contains methods for logging various types of information and is typically
+ * used throughout the application to maintain a consistent logging approach. It may
+ * include methods for logging exceptions, context states, and general debug information.
+ * 
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class LogHelper
 {
 
     /**
-     * Logs the context.
+     * Logs the current state of the DelegateContext to the provided logger instance. This
+     * method is typically used for debugging or auditing purposes, where the internal
+     * state of the DelegateContext needs to be recorded.
      * 
-     * @param ctx the ctx
-     * @param logger_
+     * @param ctx The DelegateContext whose state is to be logged.
+     * @param logger_ The logger instance where the context state will be
+     *            logged. @AIGeneratedComment.
      */
     public static void logContext(DelegateContext ctx, Log logger_)
     {
@@ -75,6 +89,17 @@ public class LogHelper
     }
 
 
+    /**
+     * Creates a clone of the provided map using a ConcurrentSkipListMap to ensure
+     * thread-safe access. This method is used to duplicate the contents of a given map
+     * into a new ConcurrentSkipListMap, which is a concurrent variant of TreeMap. The
+     * resulting map is sorted according to the natural ordering of its keys and can be
+     * safely accessed by multiple threads.
+     * 
+     * @param keyparamMap the map to be cloned.
+     * @return a ConcurrentSkipListMap containing all entries from the input
+     *         map. @AIGeneratedComment.
+     */
     @SuppressWarnings({"unchecked", "rawtypes"})
     private static ConcurrentSkipListMap<String, Object> cloneMap(Map<String, Object> keyparamMap)
     {
@@ -109,10 +134,14 @@ public class LogHelper
 
 
     /**
-     * Logs the response.
+     * Logs the provided DelegateResponse using the given Log instance. This method is
+     * responsible for outputting the contents of a DelegateResponse object to a log,
+     * allowing for monitoring and debugging of responses in the system. It utilizes the
+     * provided logger to perform the actual logging.
      * 
-     * @param response the response
-     * @param logger_
+     * @param response the DelegateResponse object to log.
+     * @param logger_ the Log instance to use for logging the
+     *            response. @AIGeneratedComment.
      */
     public static void logResponse(DelegateResponse response, Log logger_)
     {
@@ -129,10 +158,15 @@ public class LogHelper
 
 
     /**
-     * Appends the map difference.
+     * Creates a JSON object that represents the differences between entries in two maps.
+     * This method takes a map of differences, where each entry contains the differing
+     * values from two original maps, and converts it into a JSON object. This can be
+     * useful for highlighting changes or inconsistencies between two data sets.
      * 
-     * @param buff the buff
-     * @param entriesDiffering the entries differing
+     * @param entriesDiffering the map containing the differences to be appended to the
+     *            JSON object.
+     * @return a JSONObject representing the differences between map
+     *         entries. @AIGeneratedComment.
      */
     private static JSONObject appendMapDiffence(Map<String, ValueDifference<Object>> entriesDiffering)
     {
@@ -149,10 +183,12 @@ public class LogHelper
 
 
     /**
-     * Appends the map string.
+     * Converts a map into a JSON object by appending each map entry as a key-value pair.
+     * This method is used to serialize a map into a JSON format, which can be useful for
+     * logging or transferring data in a structured form.
      * 
-     * @param buff the buff
-     * @param printMap the print map
+     * @param printMap the map to be converted to JSON.
+     * @return a JSONObject representing the contents of the map. @AIGeneratedComment.
      */
     private static JSONObject appendMapString(Map<String, Object> printMap)
     {
@@ -161,11 +197,15 @@ public class LogHelper
 
 
     /**
-     * Creates the map difference.
+     * Creates a map that contains the differences between two other maps. This method
+     * compares the entries of two maps and produces a MapDifference object that
+     * encapsulates the differences between them, including entries that are only present
+     * in one map or the other, and entries that are present in both but differ in value.
      * 
-     * @param left the left
-     * @param right the right
-     * @return the map difference
+     * @param left the first map to compare.
+     * @param right the second map to compare.
+     * @return a MapDifference object representing the differences between the two input
+     *         maps. @AIGeneratedComment.
      */
     public static MapDifference<String, Object> createDifferenceMap(Map<String, Object> left, Map<String, Object> right)
     {
@@ -182,22 +222,34 @@ public class LogHelper
     }
 
     /**
-     * The class Equals.
+     * A subclass of Equivalence that provides a basic equivalence strategy for any
+     * Object. This class defines the strategy for determining the equivalence of two
+     * objects and calculating their hash code. It is marked as Serializable to allow
+     * instances of this class to be serialized. @AIGeneratedComment.
      */
     static final class Equals extends Equivalence<Object> implements Serializable
     {
 
-        /** The Constant INSTANCE. */
+        /**
+         * The singleton instance of the Equals class which provides a basic object
+         * equivalence strategy. This instance is used to provide a standard object
+         * equivalence check, typically based on the equals method of the objects being
+         * compared. @AIGeneratedComment.
+         */
         static final Equals INSTANCE = new Equals();
-        /** The Constant serialVersionUID. */
         private static final long serialVersionUID = 1L;
 
 
-        /*
-         * (non-Javadoc)
+        /**
+         * Determines whether two objects are considered equivalent under this equivalence
+         * strategy. This method is called to compare two objects for equivalence. The
+         * actual equivalence logic is implemented here and can vary between different
+         * implementations of the Equivalence class.
          * 
-         * @see com.google.common.base.Equivalence#doEquivalent(java.lang.Object,
-         * java.lang.Object)
+         * @param a the first object to compare.
+         * @param b the second object to compare.
+         * @return true if the objects are considered equivalent; false
+         *         otherwise. @AIGeneratedComment.
          */
         protected boolean doEquivalent(Object a, Object b)
         {
@@ -205,10 +257,14 @@ public class LogHelper
         }
 
 
-        /*
-         * (non-Javadoc)
+        /**
+         * Computes the hash code for the provided object according to the equivalence
+         * strategy. This method is used to calculate the hash code for an object in a way
+         * that is consistent with the equivalence relation defined by the Equivalence
+         * class.
          * 
-         * @see com.google.common.base.Equivalence#doHash(java.lang.Object)
+         * @param o the object to compute the hash code for.
+         * @return the computed hash code. @AIGeneratedComment.
          */
         public int doHash(Object o)
         {
@@ -217,9 +273,13 @@ public class LogHelper
 
 
         /**
-         * Reads and resolves.
+         * Ensures that the serialization mechanism always returns the same instance,
+         * maintaining the singleton property. This method is invoked when the Equals
+         * instance is deserialized to ensure that the deserialized instance replaces
+         * itself with the static INSTANCE to maintain the singleton pattern.
          * 
-         * @return the object
+         * @return the instance corresponding to the serialized
+         *         object. @AIGeneratedComment.
          */
         private Object readResolve()
         {

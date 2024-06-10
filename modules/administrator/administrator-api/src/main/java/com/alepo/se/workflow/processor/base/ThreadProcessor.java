@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import static com.alepo.se.utils.constants.BasicErrorCodes.KEY_SUCCESS;
@@ -18,23 +15,30 @@ import org.osgi.service.component.annotations.Component;
 
 
 /**
- * The class ThreadProcessor instantiates and processes the thread object.
+ * The ThreadProcessor class is responsible for managing and processing multiple
+ * concurrent requests in a multi-threaded environment. It extends the
+ * RequestProcessorAbstract class, inheriting its request handling capabilities and
+ * providing additional threading logic to handle tasks efficiently and concurrently.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Component(service = RequestProcessorAbstract.class)
 public class ThreadProcessor extends RequestProcessorAbstract
 {
 
-    /** The processor_. */
     RequestProcessorAbstract processor_ = null;
-    /** The delay_. */
     long delay_ = 0;
 
 
     /**
-     * Instantiates a new thread processor.
+     * Constructs a new ThreadProcessor with the specified configuration. This constructor
+     * initializes the processor with the provided configuration settings, preparing it
+     * for processing requests.
      *
-     * @param configuration the configuration
-     * @throws Exception the exception
+     * @param configuration The configuration settings to initialize the ThreadProcessor.
+     * @throws Exception If there is an error during initialization. @AIGeneratedComment.
      */
     public ThreadProcessor(String configuration) throws Exception
     {
@@ -48,11 +52,14 @@ public class ThreadProcessor extends RequestProcessorAbstract
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(
-     * com.alepo.delegate.handler.DelegateContext)
+    /**
+     * Processes an individual request within the delegate context. This method is
+     * responsible for handling the request logic and returning the appropriate response
+     * based on the delegate's execution result.
+     *
+     * @param ctx The delegate context containing all necessary information to process the
+     *            request.
+     * @return The processed response from the delegate. @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(final DelegateContext ctx)
@@ -79,6 +86,17 @@ class SubTask implements Runnable
     String subscriberId = null;
 
 
+    /**
+     * Constructs a SubTask with the specified parameters for deferred execution. This
+     * constructor is responsible for initializing a subtask with a delay, the processor
+     * context, request identifier, and user thread context.
+     *
+     * @param delay The time delay before the task should be executed.
+     * @param processor_ The processor instance that will handle the task execution.
+     * @param delegateContext The context containing delegate information.
+     * @param requestId The unique identifier for the request.
+     * @param userThreadObject The user-specific thread context. @AIGeneratedComment.
+     */
     public SubTask(long delay, RequestProcessorAbstract processor_, DelegateContext delegateContext, String requestId,
             UserThreadObject userThreadObject)
     {
@@ -92,6 +110,14 @@ class SubTask implements Runnable
     }
 
 
+    /**
+     * Executes the main processing logic of the ThreadProcessor. This method is the entry
+     * point for the processing thread and will continuously listen for tasks to execute.
+     * It handles task execution, error handling, and retry mechanisms as per the defined
+     * business logic.
+     *
+     * @AIGeneratedComment.
+     */
     @Override
     public void run()
     {

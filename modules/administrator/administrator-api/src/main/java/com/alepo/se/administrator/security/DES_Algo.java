@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.security;
 
 import java.io.UnsupportedEncodingException;
@@ -20,27 +17,36 @@ import com.liferay.portal.kernel.log.LogFactoryUtil;
 
 
 /**
- * The class DES_Algo is used for the purpose of encryption.
+ * The DES_Algo class extends the EncoderAlgo class and provides DES encryption and
+ * decryption functionalities.
+ *
+ * It encapsulates the logic for the Data Encryption Standard (DES) algorithm, allowing
+ * for secure encryption and decryption of strings. This class is typically used for
+ * protecting sensitive information like passwords or personal data.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class DES_Algo extends EncoderAlgo
 {
 
-    /** The Constant UNICODE_FORMAT. */
     // private static Log _log = LogFactoryUtil.getLog(DES_Algo.class);
     private static final String UNICODE_FORMAT = "UTF-8";
-    /** The key part1. */
     private final byte[] keyPart1 = {0x61, 0x6c, 0x65, 0x70, 0x6f, 0x31, 0x32, 0x33};
-    /** The cipher. */
     private final Cipher cipher;
-    /** The key. */
     private final SecretKey key;
 
 
     /**
-     * Instantiates a new DES algo.
+     * Constructor for the DES_Algo class, initializes the encryption algorithm with a
+     * specific object type. It sets up the necessary parameters based on the object type
+     * for the DES encryption operations.
      *
-     * @param objectType the object type
-     * @throws Exception the exception
+     * @param objectType The type of object that determines the configuration of the DES
+     *            algorithm.
+     * @throws Exception If there is an error during the initialization of the encryption
+     *             parameters. @AIGeneratedComment.
      */
     public DES_Algo(String objectType) throws Exception
     {
@@ -54,10 +60,13 @@ public class DES_Algo extends EncoderAlgo
     }
 
 
-    /*
-     * Encrypts the string.
-     * 
-     * @see com.alepo.security.EncoderAlgoIntf#encrypt(java.lang.String)
+    /**
+     * Encrypts a plaintext string and returns the encrypted result. This method applies
+     * the DES encryption algorithm using the encryption key to transform the plaintext
+     * into an encrypted format.
+     *
+     * @param plainText The original text that needs to be encrypted.
+     * @return The encrypted string representation of the plaintext. @AIGeneratedComment.
      */
     public String encrypt(String plainText)
     {
@@ -91,10 +100,14 @@ public class DES_Algo extends EncoderAlgo
     }
 
 
-    /*
-     * Decrypts the string.
-     * 
-     * @see com.alepo.security.EncoderAlgoIntf#decrypt(java.lang.String)
+    /**
+     * Decrypts an encrypted string and returns the original plaintext. This method uses
+     * the encryption key and the DES algorithm to convert the encrypted string back to
+     * its original form.
+     *
+     * @param encryptedString The string that was previously encrypted and is to be
+     *            decrypted.
+     * @return The decrypted plaintext string. @AIGeneratedComment.
      */
     public String decrypt(String encryptedString)
     {
@@ -118,10 +131,14 @@ public class DES_Algo extends EncoderAlgo
 
 
     /**
-     * Returns the password encryption key.
-     * 
-     * @param userDefinedKey the user defined key
-     * @return the password encryption key
+     * Generates a byte array to be used as an encryption key based on the user-defined
+     * key. This method is used internally to convert the user-defined key into a format
+     * suitable for the encryption algorithm.
+     *
+     * @param userDefinedKey The key provided by the user that will be transformed into an
+     *            encryption key.
+     * @return A byte array representing the encryption key derived from the user-defined
+     *         key. @AIGeneratedComment.
      */
     private byte[] getPasswordEncryptionKey(String userDefinedKey)
     {

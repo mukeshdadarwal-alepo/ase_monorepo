@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.administrator.processor.list;
 
 import com.alepo.se.administrator.datatable.list.DataTableAjaxProcessor;
@@ -30,22 +27,32 @@ import org.json.JSONObject;
 
 
 /**
- * The class WebServiceTableAjaxProcessor is used to process the web service Ajax table
- * request and display the result.
+ * Handles AJAX requests for web service tables by extending the DataTableAjaxProcessor.
+ *
+ * This class provides functionality to process AJAX requests specific to web service
+ * tables. It includes methods for filtering parameters, processing requests, and
+ * generating JSON responses. It follows the singleton pattern to ensure a consistent
+ * state across the application.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
 {
 
-    /** The logger. */
     protected static final Log logger = LogFactoryUtil.getLog(WebServiceTableAjaxProcessor.class);
-    /** The instance_. */
     protected static WebServiceTableAjaxProcessor instance_ = null;
 
 
     /**
-     * Instantiates a new web service table Ajax processor.
-     * 
-     * @throws Exception the exception
+     * Constructor for the WebServiceTableAjaxProcessor. This constructor initializes the
+     * processor and is designed to throw an exception if the initialization fails. It is
+     * part of the singleton pattern and should not be called directly; use getInstance()
+     * instead.
+     *
+     * @throws Exception If an error occurs during the initialization of the
+     *             processor. @AIGeneratedComment.
      */
     public WebServiceTableAjaxProcessor() throws Exception
     {
@@ -54,10 +61,13 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
 
 
     /**
-     * Returns the single instance of web service table Ajax processor.
-     * 
-     * @return single instance of WebServiceTableAjaxProcessor
-     * @throws Exception the exception
+     * Retrieves the singleton instance of the WebServiceTableAjaxProcessor. This method
+     * ensures that only one instance of the processor is used throughout the application,
+     * following the singleton design pattern.
+     *
+     * @return The singleton instance of the WebServiceTableAjaxProcessor.
+     * @throws Exception If an error occurs during the creation or retrieval of the
+     *             singleton instance. @AIGeneratedComment.
      */
     public static WebServiceTableAjaxProcessor getInstance() throws Exception
     {
@@ -66,12 +76,17 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
-    /*
-     * Processes the request.
-     * 
-     * @see
-     * com.alepo.se.administrator.processor.list.SQLTableAjaxProcessor#processRequest(
-     * javax.servlet.http .HttpServletRequest, java.lang.String)
+    /**
+     * Processes an incoming HTTP request and performs the specified operation. This
+     * method is the entry point for handling AJAX requests for a web service table. It
+     * parses the request, applies necessary filters, and then delegates to the
+     * appropriate operation handler.
+     *
+     * @param request The HttpServletRequest object containing the client's request.
+     * @param operation The specific operation to be performed on the datatable.
+     * @return A JSONObject representing the response to be sent back to the client.
+     * @throws JSONException if there is an error in processing the request or generating
+     *             the JSON response. @AIGeneratedComment.
      */
     public JSONObject processRequest(HttpServletRequest request, String operation)
     {
@@ -87,9 +102,6 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
             List<Object> items = new ArrayList<Object>();
             int startIndex = pagination.getPageNumber();
             int amount = pagination.getPageSize();
-            /**
-             * Calling Loopback processor
-             */
             DelegateContext context = new DelegateContext();
             context.setOperationCode(operation);
             Map<String, String> parameterMap = filterOutDataTableParameter(CommonUtils.convertStringArrayTOString(request.getParameterMap()));
@@ -130,6 +142,16 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
+    /**
+     * Filters out parameters from the provided map that should not be included in the
+     * datatable. It utilizes the canFilterOutParameter method to determine which
+     * parameters to exclude. The resulting map contains only the parameters that are
+     * relevant for the datatable.
+     *
+     * @param parameterMap The original map of parameters to be filtered.
+     * @return A map containing only the parameters that are necessary for the
+     *         datatable. @AIGeneratedComment.
+     */
     private static Map<String, String> filterOutDataTableParameter(Map<String, String> parameterMap)
     {
         Map<String, String> map = new HashMap<>();
@@ -145,6 +167,15 @@ public class WebServiceTableAjaxProcessor extends DataTableAjaxProcessor
     }
 
 
+    /**
+     * Determines if a given parameter entry should be filtered out based on specific
+     * criteria. This method checks the entry against certain conditions to decide whether
+     * it should be included or excluded from further processing.
+     *
+     * @param entry The parameter entry to be evaluated.
+     * @return true if the parameter entry meets the filter criteria and should be
+     *         excluded; false otherwise. @AIGeneratedComment.
+     */
     private static boolean canFilterOutParameter(Entry<String, String> entry)
     {
         Pattern pattern = Pattern.compile("^columns\\[\\d+\\]\\[search\\]\\[value\\]$", Pattern.CASE_INSENSITIVE);

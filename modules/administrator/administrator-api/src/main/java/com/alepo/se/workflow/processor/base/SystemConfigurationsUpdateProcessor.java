@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.processor.base;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -16,18 +13,29 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class GenericEntityProcessor instantiate a new generic entity processor and
- * performs add, update and delete operation.
+ * The SystemConfigurationsUpdateProcessor class, responsible for processing system
+ * configuration update requests.
+ *
+ * This class extends GenericEntityRequest, indicating it deals with requests related to
+ * entity operations. It provides functionality to handle updates to system
+ * configurations, which may include validating and applying configuration changes, and
+ * ensuring system stability post-update.
+ *
+ * @AIGeneratedComment.
  * 
+ * @author jitendra.jaware
  */
 public class SystemConfigurationsUpdateProcessor extends GenericEntityRequest
 {
 
     /**
-     * Instantiates a new generic entity processor.
-     *
-     * @param configurationParam the configuration param
-     * @throws AlepoCustomException the alepo custom exception
+     * Constructor for SystemConfigurationsUpdateProcessor with a configuration parameter.
+     * Initializes the processor with the given parameter, which may dictate its behavior.
+     * Throws an exception if the initialization with the provided parameter fails.
+     * 
+     * @param configurationParam The configuration parameter used to set up the processor.
+     * @throws AlepoCustomException If there is an error during
+     *             initialization. @AIGeneratedComment.
      */
     public SystemConfigurationsUpdateProcessor(String configurationParam) throws AlepoCustomException
     {
@@ -36,10 +44,12 @@ public class SystemConfigurationsUpdateProcessor extends GenericEntityRequest
 
 
     /**
-     * Returns the operation command.
+     * Retrieves the operation command associated with the current delegate context. This
+     * command is used to determine the action that needs to be taken for the request. The
+     * method abstracts the logic of command retrieval to facilitate code reuse.
      * 
-     * @param ctx the ctx
-     * @return the operation command
+     * @param ctx The DelegateContext from which to extract the operation command.
+     * @return A String representing the operation command. @AIGeneratedComment.
      */
     protected String getOperationCommand(DelegateContext ctx)
     {
@@ -52,11 +62,14 @@ public class SystemConfigurationsUpdateProcessor extends GenericEntityRequest
     }
 
 
-    /*
-     * Processes the request.
+    /**
+     * Processes a delegate request within the given context and returns the response.
+     * This method serves as the core business logic handler for incoming requests. It may
+     * involve validation, data transformation, and interaction with other services.
      * 
-     * @see com.alepo.se.workflow.processor.base.RequestProcessorAbstract#processRequest(
-     * com.alepo .delegate.handler.DelegateContext)
+     * @param ctx The DelegateContext containing information about the request.
+     * @return The DelegateResponse containing the result of the request
+     *         processing. @AIGeneratedComment.
      */
     @Override
     public DelegateResponse processRequest(DelegateContext ctx)

@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.service.executor;
 
 import com.alepo.se.administrator.specs.PipelineExecutorIntf;
@@ -14,23 +11,37 @@ import java.util.List;
 
 
 /**
- * The class PipelineAbstractExecutor is used to initialize and execute the pipeline
- * processor.
+ * The PipelineAbstractExecutor class serves as an abstract base for classes that execute
+ * a series of pipeline operations. Implementations of this class are responsible for
+ * orchestrating the execution flow of pipeline processors, ensuring that each processor
+ * in the pipeline is initialized and executed in a defined sequence.
+ *
+ * Classes extending PipelineAbstractExecutor must implement the methods defined in the
+ * PipelineExecutorIntf interface to facilitate the execution of pipeline operations.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
 {
 
-    /** The _logger. */
     public Log _logger = LogFactoryUtil.getLog(this.getClass());
 
 
     /**
-     * Initializes the processor.
+     * Initializes and returns a list of pipeline processors for a specified operation.
+     * This protected method can be accessed by subclasses and is used to prepare
+     * processors for execution. It may throw an exception if initialization fails.
      *
-     * @param processors the processors
-     * @param operationName the operation name
-     * @return the list
-     * @throws Exception the exception
+     * @param processors A list of PipelineProcessorVO objects that need to be
+     *            initialized.
+     * @param operationName The name of the operation for which the processors are to be
+     *            initialized.
+     * @return A list of PipelineExecutorIntf instances that have been initialized and are
+     *         ready for use.
+     * @throws Exception if any error occurs during the initialization of the
+     *             processors. @AIGeneratedComment.
      */
     protected List<PipelineExecutorIntf> initializeProcessors(List<PipelineProcessorVO> processors, String operationName) throws Exception
     {
@@ -39,13 +50,16 @@ public abstract class PipelineAbstractExecutor implements PipelineExecutorIntf
 
 
     /**
-     * Initializes the processor.
+     * Initializes a list of pipeline processors for a given operation. This private
+     * method is used internally to set up processors with additional control based on the
+     * 'internal' flag, which determines if the operation is internal.
      *
-     * @param processors the processors
-     * @param operationName the operation name
-     * @param internal the internal
-     * @return the list
-     * @throws Exception the exception
+     * @param processors A list of PipelineProcessorVO objects representing the processors
+     *            to be initialized.
+     * @param operationName The name of the operation for which processors are being
+     *            initialized.
+     * @param internal A boolean flag indicating if the operation is internal.
+     * @return A list of initialized PipelineExecutorIntf instances. @AIGeneratedComment.
      */
     private List<PipelineExecutorIntf> initializeProcessors(List<PipelineProcessorVO> processors, String operationName, boolean internal)
             throws Exception

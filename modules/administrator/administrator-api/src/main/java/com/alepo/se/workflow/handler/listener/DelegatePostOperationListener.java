@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.handler.listener;
 
 import com.alepo.se.workflow.handler.DelegateContext;
@@ -10,17 +7,19 @@ import org.osgi.annotation.versioning.ProviderType;
 
 
 /**
- * This is the interface for DelegatePostOperationListener.
+ * The DelegatePostOperationListener interface defines the contract for callback methods
+ * after certain operations.
+ *
+ * Implementations of this interface are expected to provide logic that will be executed
+ * after a specific operation is completed. This is commonly used in scenarios where
+ * post-processing or additional actions are required once an operation such as a data
+ * update, user action, or network call has concluded.
+ *
+ * @AIGeneratedComment.
  */
 @ProviderType
 public interface DelegatePostOperationListener
 {
 
-    /**
-     * Processes the response.
-     * 
-     * @param ctx the ctx
-     * @param response the response
-     */
     void processResponse(DelegateContext ctx, DelegateResponse response);
 }

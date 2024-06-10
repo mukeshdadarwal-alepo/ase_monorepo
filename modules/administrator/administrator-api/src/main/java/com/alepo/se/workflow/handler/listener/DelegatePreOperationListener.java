@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.workflow.handler.listener;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -10,17 +7,19 @@ import org.osgi.annotation.versioning.ProviderType;
 
 
 /**
- * This is the interface for DelegatePreOperationListener.
+ * The DelegatePreOperationListener interface defines the contract for pre-operation
+ * callback methods.
+ *
+ * Implementations of this interface are intended to be used for intercepting and
+ * performing actions prior to the main operation in a delegated processing workflow. This
+ * allows for pre-validation, logging, or modification of context before the primary logic
+ * is executed.
+ *
+ * @AIGeneratedComment.
  */
 @ProviderType
 public interface DelegatePreOperationListener
 {
 
-    /**
-     * Processes the context.
-     *
-     * @param ctx the ctx
-     * @throws AlepoCustomException the alepo custom exception
-     */
     void processContext(DelegateContext ctx) throws AlepoCustomException;
 }

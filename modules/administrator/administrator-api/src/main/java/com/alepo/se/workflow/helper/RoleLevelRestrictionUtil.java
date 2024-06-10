@@ -1,6 +1,3 @@
-/**
- * 
- */
 package com.alepo.se.workflow.helper;
 
 import com.alepo.se.administrator.custom.exception.AlepoCustomException;
@@ -19,18 +16,30 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * @author kailas.chougule
+ * The RoleLevelRestrictionUtil class is a utility class that provides methods to check
+ * role-based access restrictions for various operations within the application. It serves
+ * as a central point to manage and enforce role-level security constraints, helping to
+ * keep the authorization logic consistent and maintainable.
  *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class RoleLevelRestrictionUtil
 {
 
-    /** The LOGGER. */
     private Log logger = LogFactoryUtil.getLog(RoleLevelRestrictionUtil.class);
-    /** For end subscriber limit type value */
     private static int FOR_SYSTEM_USER_ROLE = 0;
 
 
+    /**
+     * Provides a singleton instance of the RoleLevelRestrictionUtil class. This method
+     * ensures that only one instance of the utility class is used throughout the
+     * application, which is a common pattern for utility classes that provide a stateless
+     * set of functions or a cache of objects.
+     *
+     * @return An instance of the RoleLevelRestrictionUtil class. @AIGeneratedComment.
+     */
     public static RoleLevelRestrictionUtil getInstances()
     {
         return new RoleLevelRestrictionUtil();
@@ -38,16 +47,17 @@ public class RoleLevelRestrictionUtil
 
 
     /**
-     * This method check the current operation is allowed or not on the basis of below
-     * criteria.
-     * 
-     * @see 0 : Is not permitted to perform this operation.
-     * @see 1 : Can perform this operation any number of times.
-     * @see 2 : Can perform this operations with limits.
-     * 
-     * @param ctx
-     * @param operationsEvent
-     * @throws AlepoCustomException
+     * Public method to determine if a specific role identified by roleId is allowed to
+     * perform the operation described by operationsEvent. It acts as a gateway to enforce
+     * role-based access control within the system by throwing an exception when the
+     * operation is not permitted.
+     *
+     * @param ctx The delegate context which provides runtime data for the current
+     *            operation.
+     * @param operationsEvent The event that encapsulates the operation to be authorized.
+     * @param roleId The unique identifier of the role to be checked for permission.
+     * @throws AlepoCustomException if the role is not allowed to perform the
+     *             operation. @AIGeneratedComment.
      */
     public void isAllowed(DelegateContext ctx, OperationsEvent operationsEvent, Long roleId) throws AlepoCustomException
     {
@@ -81,13 +91,16 @@ public class RoleLevelRestrictionUtil
 
 
     /**
-     * This method check the limit configuration is available for ROLE or not and if it is
-     * available then call the role operations counts.
-     * 
-     * @param ctx
-     * @param operationsEvent
-     * @param operationLimitObj
-     * @throws AlepoCustomException
+     * Checks if the role associated with the current operation is allowed to perform the
+     * given operation. This method evaluates the operation limits against the role's
+     * permissions within the context. It is a key part of the authorization mechanism,
+     * ensuring that roles with insufficient privileges cannot execute operations beyond
+     * their scope.
+     *
+     * @param ctx The delegate context containing user and role information.
+     * @param operationsEvent The event that represents the operation being performed.
+     * @param operationLimitObj The object containing the operation limits to be checked
+     *            against the role's permissions. @AIGeneratedComment.
      */
     private void isRoleAllowedToPerformOperation(DelegateContext ctx, OperationsEvent operationsEvent, OperationLimits operationLimitObj)
             throws AlepoCustomException

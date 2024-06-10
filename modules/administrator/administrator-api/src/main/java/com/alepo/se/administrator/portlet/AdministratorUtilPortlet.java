@@ -1,16 +1,3 @@
-/**
- * Copyright 2000-present Liferay, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this
- * file except in compliance with the License. You may obtain a copy of the License at
- *
- * http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software distributed under
- * the License is distributed on an "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
- * KIND, either express or implied. See the License for the specific language governing
- * permissions and limitations under the License.
- */
 package com.alepo.se.administrator.portlet;
 
 import javax.portlet.Portlet;
@@ -31,12 +18,33 @@ import org.osgi.service.component.annotations.Component;
         immediate = true, property = {"com.liferay.portlet.display-category=category.sample", "com.liferay.portlet.instanceable=true",
                 "javax.portlet.security-role-ref=power-user,user", "javax.portlet.display-name=AdministratorUtil Portlet"},
         service = Portlet.class)
+/**
+ * The AdministratorUtilPortlet class provides administrative utilities within a portlet
+ * context.
+ *
+ * It extends the GenericPortlet class, allowing it to interact with the portlet container
+ * and handle requests for rendering, action, and resource serving phases. This class may
+ * include methods for managing users, content, and system settings specific to the
+ * portlet's purpose.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
+ */
 public class AdministratorUtilPortlet extends GenericPortlet
 {
 
     static BundleContext bundleContext;
 
 
+    /**
+     * Activates this component by registering it with the provided bundle context. This
+     * method is called when the OSGi framework starts the component. It's typically used
+     * to perform initialization tasks.
+     * 
+     * @param bundleContext The execution context of the bundle being
+     *            activated. @AIGeneratedComment.
+     */
     @Activate
     protected void activate(BundleContext bundleContext)
     {
@@ -44,12 +52,32 @@ public class AdministratorUtilPortlet extends GenericPortlet
     }
 
 
+    /**
+     * Retrieves an array of all active bundles in the system. This static method is
+     * typically used for administrative purposes to get a snapshot of the bundle states
+     * within the OSGi environment.
+     * 
+     * @return An array of Bundle objects representing all the currently active
+     *         bundles. @AIGeneratedComment.
+     */
     public static Bundle[] getBundles()
     {
         return AdministratorUtilPortlet.bundleContext.getBundles();
     }
 
 
+    /**
+     * Renders the portlet's view mode by generating the appropriate HTML output for the
+     * user interface. This method is called by the portlet container to allow the portlet
+     * to respond to a render request in view mode.
+     * 
+     * @param request The render request object representing the client's request.
+     * @param response The render response object used to define the output sent to the
+     *            client.
+     * @throws IOException if an input or output exception occurs.
+     * @throws PortletException if the portlet has trouble fulfilling the rendering
+     *             request. @AIGeneratedComment.
+     */
     @Override
     protected void doView(RenderRequest request, RenderResponse response) throws IOException, PortletException
     {
