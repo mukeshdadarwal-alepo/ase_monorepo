@@ -359,7 +359,6 @@
             <% } %>
          </div>
       </div>
-      <!-- Second Part: 1/4 of the page -->
       <div class="col-md-3">
          <div class="row">
          	 <alepo-core:div class="col-md-12" dependson="PRODUCT">
