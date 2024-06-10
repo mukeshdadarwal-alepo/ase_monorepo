@@ -85,13 +85,12 @@ public class FinancialTransactionsPersistenceImpl extends BasePersistenceImpl<Fi
     private FinderPath _finderPathWithoutPaginationFindAll;
     private FinderPath _finderPathCountAll;
 
-
     public FinancialTransactionsPersistenceImpl()
     {
         Map<String, String> dbColumnNames = new HashMap<String, String>();
         dbColumnNames.put("subscriberIndex", "userIndex");
         dbColumnNames.put("totalInPreferredCurrency", "totalinpreferredcurrency");
-        dbColumnNames.put("isActive", "IsActive");
+        dbColumnNames.put("status", "Status");
         dbColumnNames.put("lastUpdateDate", "LastUpdateDate");
         setDBColumnNames(dbColumnNames);
         setModelClass(FinancialTransactions.class);
@@ -673,8 +672,7 @@ public class FinancialTransactionsPersistenceImpl extends BasePersistenceImpl<Fi
     private static final String _NO_SUCH_ENTITY_WITH_PRIMARY_KEY = "No FinancialTransactions exists with the primary key ";
     private static final Log _log = LogFactoryUtil.getLog(FinancialTransactionsPersistenceImpl.class);
     private static final Set<String> _badColumnNames = SetUtil
-            .fromArray(new String[]{"subscriberIndex", "totalInPreferredCurrency", "isActive", "lastUpdateDate"});
-
+            .fromArray(new String[]{"subscriberIndex", "totalInPreferredCurrency", "status", "lastUpdateDate"});
 
     @Override
     protected FinderCache getFinderCache()

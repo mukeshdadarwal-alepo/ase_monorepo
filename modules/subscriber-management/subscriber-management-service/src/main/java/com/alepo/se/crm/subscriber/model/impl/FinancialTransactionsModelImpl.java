@@ -74,7 +74,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
             {"customInfo4", Types.VARCHAR}, {"customInfo5", Types.VARCHAR}, {"customNumField1", Types.BIGINT}, {"customNumField2", Types.BIGINT},
             {"customNumField3", Types.BIGINT}, {"customNumField4", Types.BIGINT}, {"customNumField5", Types.BIGINT}, {"customDate1", Types.TIMESTAMP},
             {"customDate2", Types.TIMESTAMP}, {"customDate3", Types.TIMESTAMP}, {"customDate4", Types.TIMESTAMP}, {"customDate5", Types.TIMESTAMP},
-            {"IsActive", Types.BOOLEAN}, {"LastUpdateDate", Types.TIMESTAMP}};
+            {"Status", Types.INTEGER}, {"LastUpdateDate", Types.TIMESTAMP}};
     public static final Map<String, Integer> TABLE_COLUMNS_MAP = new HashMap<String, Integer>();
     static
     {
@@ -104,10 +104,10 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         TABLE_COLUMNS_MAP.put("customDate3", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("customDate4", Types.TIMESTAMP);
         TABLE_COLUMNS_MAP.put("customDate5", Types.TIMESTAMP);
-        TABLE_COLUMNS_MAP.put("IsActive", Types.BOOLEAN);
+        TABLE_COLUMNS_MAP.put("Status", Types.INTEGER);
         TABLE_COLUMNS_MAP.put("LastUpdateDate", Types.TIMESTAMP);
     }
-    public static final String TABLE_SQL_CREATE = "create table financialTransactions (financialTransactionIndex LONG not null primary key,createDate DATE null,userIndex LONG,operationEventIndex LONG,balance DOUBLE,totalinpreferredcurrency DOUBLE,transType LONG,reference LONG,total DOUBLE,remark VARCHAR(75) null,performedBy VARCHAR(75) null,customInfo1 VARCHAR(75) null,customInfo2 VARCHAR(75) null,customInfo3 VARCHAR(75) null,customInfo4 VARCHAR(75) null,customInfo5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,IsActive BOOLEAN,LastUpdateDate DATE null)";
+    public static final String TABLE_SQL_CREATE = "create table financialTransactions (financialTransactionIndex LONG not null primary key,createDate DATE null,userIndex LONG,operationEventIndex LONG,balance DOUBLE,totalinpreferredcurrency DOUBLE,transType LONG,reference LONG,total DOUBLE,remark VARCHAR(75) null,performedBy VARCHAR(75) null,customInfo1 VARCHAR(75) null,customInfo2 VARCHAR(75) null,customInfo3 VARCHAR(75) null,customInfo4 VARCHAR(75) null,customInfo5 VARCHAR(75) null,customNumField1 LONG,customNumField2 LONG,customNumField3 LONG,customNumField4 LONG,customNumField5 LONG,customDate1 DATE null,customDate2 DATE null,customDate3 DATE null,customDate4 DATE null,customDate5 DATE null,Status INTEGER,LastUpdateDate DATE null)";
     public static final String TABLE_SQL_DROP = "drop table financialTransactions";
     public static final String ORDER_BY_JPQL = " ORDER BY financialTransactions.financialTransactionIndex ASC";
     public static final String ORDER_BY_SQL = " ORDER BY financialTransactions.financialTransactionIndex ASC";
@@ -119,7 +119,6 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
      */
     @Deprecated
     public static final long FINANCIALTRANSACTIONINDEX_COLUMN_BITMASK = 1L;
-
 
     /**
      * @deprecated As of Athanasius (7.3.x), with no direct replacement
@@ -313,14 +312,13 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         attributeSetterBiConsumers.put("customDate4", (BiConsumer<FinancialTransactions, Date>) FinancialTransactions::setCustomDate4);
         attributeGetterFunctions.put("customDate5", FinancialTransactions::getCustomDate5);
         attributeSetterBiConsumers.put("customDate5", (BiConsumer<FinancialTransactions, Date>) FinancialTransactions::setCustomDate5);
-        attributeGetterFunctions.put("isActive", FinancialTransactions::getIsActive);
-        attributeSetterBiConsumers.put("isActive", (BiConsumer<FinancialTransactions, Boolean>) FinancialTransactions::setIsActive);
+        attributeGetterFunctions.put("status", FinancialTransactions::getStatus);
+        attributeSetterBiConsumers.put("status", (BiConsumer<FinancialTransactions, Integer>) FinancialTransactions::setStatus);
         attributeGetterFunctions.put("lastUpdateDate", FinancialTransactions::getLastUpdateDate);
         attributeSetterBiConsumers.put("lastUpdateDate", (BiConsumer<FinancialTransactions, Date>) FinancialTransactions::setLastUpdateDate);
         _attributeGetterFunctions = Collections.unmodifiableMap(attributeGetterFunctions);
         _attributeSetterBiConsumers = Collections.unmodifiableMap((Map) attributeSetterBiConsumers);
     }
-
 
     @Override
     public long getFinancialTransactionIndex()
@@ -840,27 +838,20 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
 
 
     @Override
-    public boolean getIsActive()
+    public int getStatus()
     {
-        return _isActive;
+        return _status;
     }
 
 
     @Override
-    public boolean isIsActive()
-    {
-        return _isActive;
-    }
-
-
-    @Override
-    public void setIsActive(boolean isActive)
+    public void setStatus(int status)
     {
         if (_columnOriginalValues == Collections.EMPTY_MAP)
         {
             _setColumnOriginalValues();
         }
-        _isActive = isActive;
+        _status = status;
     }
 
 
@@ -960,7 +951,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         financialTransactionsImpl.setCustomDate3(getCustomDate3());
         financialTransactionsImpl.setCustomDate4(getCustomDate4());
         financialTransactionsImpl.setCustomDate5(getCustomDate5());
-        financialTransactionsImpl.setIsActive(isIsActive());
+        financialTransactionsImpl.setStatus(getStatus());
         financialTransactionsImpl.setLastUpdateDate(getLastUpdateDate());
         financialTransactionsImpl.resetOriginalValues();
         return financialTransactionsImpl;
@@ -1172,7 +1163,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         {
             financialTransactionsCacheModel.customDate5 = Long.MIN_VALUE;
         }
-        financialTransactionsCacheModel.isActive = isIsActive();
+        financialTransactionsCacheModel.status = getStatus();
         Date lastUpdateDate = getLastUpdateDate();
         if (lastUpdateDate != null)
         {
@@ -1264,9 +1255,8 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
     private Date _customDate3;
     private Date _customDate4;
     private Date _customDate5;
-    private boolean _isActive;
+    private int _status;
     private Date _lastUpdateDate;
-
 
     public <T> T getColumnValue(String columnName)
     {
@@ -1323,7 +1313,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         _columnOriginalValues.put("customDate3", _customDate3);
         _columnOriginalValues.put("customDate4", _customDate4);
         _columnOriginalValues.put("customDate5", _customDate5);
-        _columnOriginalValues.put("IsActive", _isActive);
+        _columnOriginalValues.put("Status", _status);
         _columnOriginalValues.put("LastUpdateDate", _lastUpdateDate);
     }
 
@@ -1333,12 +1323,11 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         Map<String, String> attributeNames = new HashMap<>();
         attributeNames.put("userIndex", "subscriberIndex");
         attributeNames.put("totalinpreferredcurrency", "totalInPreferredCurrency");
-        attributeNames.put("IsActive", "isActive");
+        attributeNames.put("Status", "status");
         attributeNames.put("LastUpdateDate", "lastUpdateDate");
         _attributeNames = Collections.unmodifiableMap(attributeNames);
     }
     private transient Map<String, Object> _columnOriginalValues;
-
 
     public static long getColumnBitmask(String columnName)
     {
@@ -1375,7 +1364,7 @@ public class FinancialTransactionsModelImpl extends BaseModelImpl<FinancialTrans
         columnBitmasks.put("customDate3", 8388608L);
         columnBitmasks.put("customDate4", 16777216L);
         columnBitmasks.put("customDate5", 33554432L);
-        columnBitmasks.put("IsActive", 67108864L);
+        columnBitmasks.put("Status", 67108864L);
         columnBitmasks.put("LastUpdateDate", 134217728L);
         _columnBitmasks = Collections.unmodifiableMap(columnBitmasks);
     }

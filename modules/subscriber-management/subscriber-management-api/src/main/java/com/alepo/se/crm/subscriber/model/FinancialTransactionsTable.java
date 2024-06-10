@@ -70,10 +70,9 @@ public class FinancialTransactionsTable extends BaseTable<FinancialTransactionsT
     public final Column<FinancialTransactionsTable, Date> customDate3 = createColumn("customDate3", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<FinancialTransactionsTable, Date> customDate4 = createColumn("customDate4", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
     public final Column<FinancialTransactionsTable, Date> customDate5 = createColumn("customDate5", Date.class, Types.TIMESTAMP, Column.FLAG_DEFAULT);
-    public final Column<FinancialTransactionsTable, Boolean> isActive = createColumn("IsActive", Boolean.class, Types.BOOLEAN, Column.FLAG_DEFAULT);
+    public final Column<FinancialTransactionsTable, Integer> status = createColumn("Status", Integer.class, Types.INTEGER, Column.FLAG_DEFAULT);
     public final Column<FinancialTransactionsTable, Date> lastUpdateDate = createColumn("LastUpdateDate", Date.class, Types.TIMESTAMP,
             Column.FLAG_DEFAULT);
-
 
     private FinancialTransactionsTable()
     {

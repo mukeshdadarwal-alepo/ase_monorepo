@@ -489,28 +489,19 @@ public interface FinancialTransactionsModel extends BaseModel<FinancialTransacti
 
 
     /**
-     * Returns the is active of this financial transactions.
+     * Returns the status of this financial transactions.
      *
-     * @return the is active of this financial transactions
+     * @return the status of this financial transactions
      */
-    public boolean getIsActive();
+    public int getStatus();
 
 
     /**
-     * Returns <code>true</code> if this financial transactions is is active.
+     * Sets the status of this financial transactions.
      *
-     * @return <code>true</code> if this financial transactions is is active;
-     *         <code>false</code> otherwise
+     * @param status the status of this financial transactions
      */
-    public boolean isIsActive();
-
-
-    /**
-     * Sets whether this financial transactions is is active.
-     *
-     * @param isActive the is active of this financial transactions
-     */
-    public void setIsActive(boolean isActive);
+    public void setStatus(int status);
 
 
     /**
