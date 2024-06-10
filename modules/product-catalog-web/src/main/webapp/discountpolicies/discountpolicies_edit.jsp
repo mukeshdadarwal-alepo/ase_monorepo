@@ -135,7 +135,8 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 							<alepo-core:select id="promotionOfferId" name="promotionOfferId" onchange="loadDescription()">
 								<option value="">--select offer--</option>
 							</alepo-core:select>
-							<span class="offerDescription"></span>
+							<i id="offerDescription" class="fa-solid fa-circle-question pt-2" title="This shows the description of promotional offer." style="color: black;"></i>
+							<alepo-core:textarea name="offerdetails" id="offerdetails" class="" style="display:none;">${discountPolicies.offerDetails}</alepo-core:textarea>
 						</alepo-core:div>
 				</alepo-core:div>
 		
@@ -259,14 +260,6 @@ postRequest.setWindowState(LiferayWindowState.NORMAL);
 							<%=capAmount_%><%=" "+currencySymbol%>
 						</alepo-core:div>
 				  </alepo-core:div>
-				  	
-				  <alepo-core:div class="col-md-6 pb-2">
-					<alepo-core:div class="row" style="display:none;">
-						<alepo-core:textarea name="offerdetails" id="offerdetails" class="" >${discountPolicies.offerDetails}</alepo-core:textarea>
-					</alepo-core:div>
-				</alepo-core:div>
-
-
 				</alepo-core:div>
 			</alepo-core:div>
         </div>

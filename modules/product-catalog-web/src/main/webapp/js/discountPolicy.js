@@ -202,12 +202,11 @@ function validateTheDates()
         return true;
 	}
 
-
-var offerDec = {};
-var offerDetails = {};
+var offerDescription = new Map();
+var offerDetails = new Map();
 function getPromotionOffers(selectedOfferId)
 {   
-	if(typeof selectedOfferId=="undefine"){
+	if(typeof selectedOfferId=="undefined"){
 		selectedOfferId="";
 	}
 	var postData = {"CMD": "getPCPromotionOffers"};
@@ -224,10 +223,9 @@ function getPromotionOffers(selectedOfferId)
 			$.each(offerMap, function(index, value){
 				var offerName=value.name;
 				var offerId=value.id;
-				offerDec[offerId] = value.description;
-				offerDetails[offerId] = JSON.stringify(value);
-			    var option = $('<option />');
-			    option.attr('value',offerId).text(offerName);
+				offerDescription.set(offerId, value.description);
+				offerDetails.set(offerId, JSON.stringify(value));
+				var option = $('<option></option>').val(offerId).text(offerName);
 			    if(selectedOfferId != '' && selectedOfferId == offerId)
 			    {
 			    	option.attr("selected", "selected");
@@ -245,12 +243,15 @@ function loadDescription()
 	var offerId=$("#promotionOfferId").val();
 	if(offerId != "")
 	{
-        $('.offerDescription').html(offerDec[offerId]);
-        $('.screenHelp').css("display","");
-        document.getElementById("offerdetails").value = offerDetails[offerId];
+		var message = offerDescription.get(offerId);
+		if(message == '')
+		{
+			message = 'No description for selected promotional offer.'
+		}
+		$('#offerDescription').attr('title', message);
+        $('#offerdetails').val(offerDetails.get(offerId));
 	} else {
-		$('.offerDescription').html(' ');
-		document.getElementById("offerdetails").value = ' ';
-		
+		$('#offerDescription').attr('title', 'This shows the description of promotional offer.');
+		$('#offerdetails').val(' ');
    }
 }
