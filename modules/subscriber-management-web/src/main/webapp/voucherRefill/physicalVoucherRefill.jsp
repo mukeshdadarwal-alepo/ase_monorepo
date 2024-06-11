@@ -89,10 +89,10 @@
 					    <alepo-core:div class="col-sm-12 pb-2">
 							<alepo-core:div class="row">
 								<label>
-									<alepo-core:message key="PREPAID_CARD_ID"  /></label>
+									<alepo-core:message key="PREPAID_CARD_ID"  /><font color="red">*</font></label>
 							</alepo-core:div>
 							<alepo-core:div class="row">
-								<alepo-core:input name="voucherId"  id="voucherId"  class="w-100" />
+								<alepo-core:input name="voucherId"  id="voucherId"  class="required w-100" />
 							</alepo-core:div>
 						</alepo-core:div>
 						<alepo-core:div class="col-sm-12 pb-2">
