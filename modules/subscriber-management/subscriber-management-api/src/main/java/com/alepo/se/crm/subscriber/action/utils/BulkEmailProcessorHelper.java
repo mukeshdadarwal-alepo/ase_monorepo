@@ -32,12 +32,14 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
 
     private Log logger = LogFactoryUtil.getLog(BulkEmailProcessorHelper.class);
     private ActionRequest req;
+    private HttpSession session;
 
 
-    public BulkEmailProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode) throws Exception
+    public BulkEmailProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode, HttpSession session) throws Exception
     {
         super();
         this.req = req;
+        this.session = session;
         logger.debug("Bulk Email Processing Helper Created");
     }
 
@@ -78,8 +80,6 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
 
     private void processIndividualEmailSend(String eventName)
     {
-        HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
-        HttpSession session = request.getSession();
         String emailSubject = GetterUtil.getString(req.getParameter("subject"));
         String emailBody = GetterUtil.getString(req.getParameter("body"));
         String emailFrom = req.getParameter("from");
@@ -162,23 +162,22 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
 
     private void processEmailSend(String eventName)
     {
-        HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
         String emailTo = "";
         emailTo = GetterUtil.getString(req.getParameter("to")).replaceAll(";", ",");
         if (StringUtils.isEmpty(emailTo))
         {
-            emailTo = (String) request.getSession().getAttribute("to");
+            emailTo = (String) session.getAttribute("to");
         }
         String emailCc = "";
         emailCc = GetterUtil.getString(req.getParameter("cc")).replaceAll(";", ",");
         if (StringUtils.isEmpty(emailCc))
         {
-            emailCc = (String) request.getSession().getAttribute("cc");
+            emailCc = (String) session.getAttribute("cc");
         }
         String emailBcc = GetterUtil.getString(req.getParameter("bcc")).replaceAll(";", ",");
         if (StringUtils.isEmpty(emailBcc))
         {
-            emailBcc = (String) request.getSession().getAttribute("bcc");
+            emailBcc = (String) session.getAttribute("bcc");
         }
         String emailSubject = GetterUtil.getString(req.getParameter("subject"));
         String emailBody = GetterUtil.getString(req.getParameter("body"));
@@ -201,7 +200,6 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
         DataItem dataItem5 = new DataItem("EMAIL_BODY", emailBody);
         try
         {
-            HttpSession session = request.getSession();
             String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
             DataItem dataItem6 = new DataItem("CALLERUSER", GetterUtil.getString(loggedUser));
             DataItem[] dataItems = {dataItem, dataItem1, dataItem2, dataItem3, dataItem4, dataItem5, dataItem6};
@@ -288,7 +286,6 @@ public class BulkEmailProcessorHelper extends SQLTableAjaxProcessor implements R
                             DataItem dataItem6 = new DataItem("BCC", emailBcc);
                             DataItem dataItem4 = new DataItem("EMAIL_SUBJECT", emailSubject);
                             DataItem dataItem5 = new DataItem("EMAIL_BODY", emailBody);
-                            HttpSession session = request.getSession();
                             String loggedUser = (String) session.getAttribute(RoleBasedAccessConstants.LOGGEDINUSER);
                             DataItem dataItem7 = new DataItem("CALLERUSER", GetterUtil.getString(loggedUser));
                             DataItem dataItem8 = new DataItem("USERINDEX", userIndex);

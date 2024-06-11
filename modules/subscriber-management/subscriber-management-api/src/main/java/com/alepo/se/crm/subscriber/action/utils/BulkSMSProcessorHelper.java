@@ -36,12 +36,14 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
 
     private Log logger = LogFactoryUtil.getLog(BulkSMSProcessorHelper.class);
     private ActionRequest req;
+    private HttpSession session;
 
 
-    public BulkSMSProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode) throws Exception
+    public BulkSMSProcessorHelper(ActionRequest req, String propertyFile, boolean blockMode, HttpSession session) throws Exception
     {
         super();
         this.req = req;
+        this.session = session;
         logger.debug("Bulk SMS Processing Helper Created");
     }
 
@@ -111,8 +113,6 @@ public class BulkSMSProcessorHelper extends SQLTableAjaxProcessor implements Run
 
     private void processMobileSMSSend(String eventName)
     {
-        HttpServletRequest request = PortalUtil.getHttpServletRequest(req);
-        HttpSession session = request.getSession();
         String smsTo = req.getParameter("toMobile");
         if (StringUtils.isEmpty(smsTo))
         {
