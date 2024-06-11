@@ -45,17 +45,13 @@ $(document).ready(function(){
 				{
 					
 					console.log('Success');
-					if(data.statusCode == 0){	
-							console.log('Code 0');
-							oTableDispatchOrder.draw(true);
-							
-							showSuccessAlert('#oTableDispatchOrder-list',data.statusText);
-							$('.cancel-button').click();
+					if(data.statusCode == 0){
+					   parent.oTableDispatchOrder.draw(true);
+					   showSuccessAlert('#return-inventory-fm',data.statusText);
 					}
 					else{
 						showErrorAlert("#return-inventory-fm",data.statusText);
 					}
-					
 				},
 				error: function(data)
 				{
