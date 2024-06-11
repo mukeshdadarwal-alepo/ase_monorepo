@@ -179,6 +179,7 @@ public class ProcessSmsAction extends GenericPortlet
 
     private ActionResponseClass processBulkSMS(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
+        HttpSession session= PortalUtil.getHttpServletRequest(req).getSession();
         String propertyFile = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + req.getContextPath()
                 + File.separator + "WEB-INF" + File.separator + "sql" + File.separator + "vanilla-module.properties";
         String eventType = req.getParameter("eventType");
@@ -222,7 +223,7 @@ public class ProcessSmsAction extends GenericPortlet
         {
             if (type.equals("user"))
             {
-                BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false);
+                BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false, session);
                 dataSize = helper.getUserBulkSMSCount();
             }
             else if (type.equals("mobile"))
@@ -246,7 +247,7 @@ public class ProcessSmsAction extends GenericPortlet
         {
             return new ActionResponseClass(2, "" + dataSize);
         }
-        new Thread(new BulkSMSProcessorHelper(req, propertyFile, false)).start();
+        new Thread(new BulkSMSProcessorHelper(req, propertyFile, false, session)).start();
         return new ActionResponseClass(0, "Send SMS Request is queued for processing");
     }
 }
