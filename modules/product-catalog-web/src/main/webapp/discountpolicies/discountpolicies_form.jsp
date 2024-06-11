@@ -75,7 +75,6 @@ $("#reset-button").click(function(){
 		onChangeDiscountType($("#type").val());
 		
 		showProrateCheckBox();
-		$('.screenHelp').css("display","none");
 	});
 	
 	function showProrateCheckBox(){
@@ -154,12 +153,11 @@ $("#reset-button").click(function(){
 				            </label>
 				        </alepo-core:div>
 				        <alepo-core:div class="row">
-				            <alepo-core:select id="offerDescription" name="promotionOfferId" onchange="loadDescription()">
+				            <alepo-core:select id="promotionOfferId" name="promotionOfferId" onchange="loadDescription()">
 				                <option value="">--select offer--</option>
 				            </alepo-core:select>
-				            <span class="offerDescription px-1">
-				            </span>
-				            <span class="screenHelp"><liferay-ui:icon-help message="This is the description of promotional offer"/><span>
+				            <i id="offerDescription" class="fa-solid fa-circle-question pt-2" title="This shows the description of promotional offer." style="color: black;"></i>
+				            <alepo-core:textarea name="offerdetails" id="offerdetails" class="" style="display:none;"></alepo-core:textarea>
 				        </alepo-core:div>
 				    </alepo-core:div>
 				    
