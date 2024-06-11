@@ -167,6 +167,7 @@ public class ProcessEmailAction extends GenericPortlet
 
     private ActionResponseClass processBulkEmail(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
+        HttpSession session= PortalUtil.getHttpServletRequest(req).getSession();
         String propertyFile = System.getProperty("catalina.base") + File.separator + "webapps" + File.separator + req.getContextPath()
                 + File.separator + "WEB-INF" + File.separator + "sql" + File.separator + "vanilla-module.properties";
         String type = GetterUtil.getString(req.getParameter("type"));
@@ -213,7 +214,7 @@ public class ProcessEmailAction extends GenericPortlet
                 }
                 else
                 {
-                    BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false);
+                    BulkSMSProcessorHelper helper = new BulkSMSProcessorHelper(req, propertyFile, false, session);
                     dataSize = helper.getUserBulkSMSCount();
                 }
             }
@@ -238,7 +239,7 @@ public class ProcessEmailAction extends GenericPortlet
                 return new ActionResponseClass(2, "" + dataSize);
             }
         }
-        new Thread(new BulkEmailProcessorHelper(req, propertyFile, false)).start();
+        new Thread(new BulkEmailProcessorHelper(req, propertyFile, false, session)).start();
         return new ActionResponseClass(0, "Email Send Request is Queued for Processing");
     }
 }
