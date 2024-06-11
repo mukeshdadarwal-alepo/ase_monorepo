@@ -48,8 +48,7 @@ function processRefund(){
 			{
 				if(data.statusCode == 0){												
 			            parent.oTableDispatchOrder.draw(true);
-						parent.showSuccessAlert('#oTableDispatchOrder-list', data.statusText);
-						$('#return-inventory-fm').find('#cancel-button').click();
+						showSuccessAlert('#return-inventory-fm', data.statusText);
 				}
 				else{
 					showErrorAlert('#return-inventory-fm', data.statusText);
@@ -91,6 +90,26 @@ function clearTheError(){
 .flipbox{
 	padding:0px 0px 20px 20px;
 }
+.col-sm-2
+{
+  border-bottom : 1px solid #000000;
+  border-right: 1px solid #000000;
+  border-collapse : collapse;
+}
+.bordered-row
+{
+border-top : 1px solid #000000;
+border-left: 1px solid #000000;
+}
+.col-sm-4
+{
+ border-right: 1px solid #000000;
+}
+.total-row{
+ border:1px solid #000000;
+ border-top:none;
+}
+
 </style>
 <%
 try{
@@ -106,7 +125,7 @@ try{
 
 <div class="container-fluid">
 <form id="return-inventory-fm" name="<portlet:namespace/>fm" class="crudform" action='<%=actionURL %>' method="POST" >
-			<div class="row px-4">
+			<div class="row mx-4 bordered-row">
 				<div class="col-sm-2 pb-2">
 					<div class="row"><b>Inventory Item</b></div>
 				</div>
@@ -147,14 +166,17 @@ try{
                     </div>
 				</c:forEach>
 			</div>
-			<div class="row px-4">
-				<div class="col-sm-12 pb-2">
-					<div class="row">Total: </div>
-					<div class="row"><label><alepo-core:span currencyFormat="true" >${total}</alepo-core:span></div>
-				<div>
+			<div class="row mx-4 total-row">
+                        <div class="col-sm-4 pb-2">
+                            <label style= "text-align:center">Total:</label></div>
+                            <div class="col-sm-8 pb-2">
+                              <alepo-core:span currencyFormat="true" class="pl-2">${total}</alepo-core:span>
+                            </div>
+            </div>
+			<div class="row pt-3 mx-2">
 				<div class="col-sm-12 pb-2">
                 	<div class="row"><label>Remark<font color="red">*</font></label></div>
-                	<div class="row"><textarea name="remark" id="remark"  maxchars="750" oninput="clearTheError(); "required></textarea>
+                	<div class="row"><textarea name="remark" id="remark"  maxchars="750" oninput="clearTheError(); " class =" w-100 mr-1"required></textarea>
                 	<b id="remarkError" class="error" style="display: none;"><br>Field is required.</b></div>
                 </div>
 			</div>

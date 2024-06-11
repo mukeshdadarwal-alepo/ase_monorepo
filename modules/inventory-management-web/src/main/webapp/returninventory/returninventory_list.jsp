@@ -53,7 +53,7 @@ function goToReturn(){
 	//alert(dispatchOrderItems);
 	url = url.replace('replaceDispatchOrderItems', dispatchOrderItems);
 	//alert(url);
-	modalPopup('Return Inventory', url , 600 ,400);
+	modalPopup('Return Inventory', url , 600 ,350);
 }
 	function getTable(row) {
         var str = "";
