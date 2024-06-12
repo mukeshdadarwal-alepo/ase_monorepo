@@ -137,6 +137,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
                     MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
                     defaultSkipOperationName);
             executor.execute(thread);
+            threadObect.clearList();
         }
         else
         {
@@ -205,6 +206,7 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
                     MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
                     defaultSkipOperationName);
             executor.execute(thread);
+            threadObect.clearList();
         }
         else
         {

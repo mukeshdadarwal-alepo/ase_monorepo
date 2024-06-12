@@ -465,6 +465,8 @@ public class DelegateHandler implements DelegateHandlerService
                 response = DelegateHandlerThreadLocal.getThreadObect().getErrorResponse();
             }
             decrementRecurrence();
+            ctx.getKeyparamMap().clear();
+            ctx.getLastLoggedKeyParamMap().clear();
             _logger.info("Operation successfully!" + response.getStatusMessage());
         }
         // if thread object queue is not empty, execute provisioning executor
