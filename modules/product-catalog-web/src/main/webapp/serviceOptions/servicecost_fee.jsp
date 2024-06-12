@@ -401,7 +401,6 @@
 		<input type="hidden" name=serviceOptionName value="<%=serviceOptionName %>">
 <%	}	%>
 
-<input type="hidden" name=serviceOptionIndex value="<%=serviceOptionIndex %>">
 <div class="table-responsive">
 <table class="taglib-search-iterator">
 	<alepo-core:tr>

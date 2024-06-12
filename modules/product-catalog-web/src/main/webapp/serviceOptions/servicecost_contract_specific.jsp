@@ -54,7 +54,6 @@
 	}
 </style>
 <script src="${pageContext.request.contextPath}/js/service_helper.js?<%=new Date()%>"></script>
-<input type="hidden" name="serviceOptionIndex" value="<%=serviceOptionIndex %>" />
 <input type="hidden" name="serviceOptionContractFeeJSON" id="serviceOptionContractFeeJSON" value="" />
 <fieldset>
 	<legend><label><alepo-core:message key="FEES"/></label></legend>
