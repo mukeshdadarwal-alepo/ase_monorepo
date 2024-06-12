@@ -195,6 +195,7 @@ public class ScriptExecutor
             soapResponse.setStatusMessage(e.getMessage());
         }
         logger.fatal("Processing time - ProvisioningScriptExecuter.execute():" + (System.currentTimeMillis() - startTime) + " mills.");
+        provisioningCommandVO = null;
         return soapResponse;
     }
 
