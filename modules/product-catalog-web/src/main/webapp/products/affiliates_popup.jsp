@@ -36,7 +36,7 @@ function selectAffiliates()
 	 }
   parent.window.$(eleSelector).val(values);
   parent.window.$(displaySelector).val(names);
-  Liferay.Util.getWindow('affiliatesPopup').destroy();
+  Liferay.Popup.close(this);
 }
 
 function addNoSelect(formId, data)
