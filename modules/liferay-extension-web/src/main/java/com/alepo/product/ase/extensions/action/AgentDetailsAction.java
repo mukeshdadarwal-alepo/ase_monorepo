@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.product.ase.extensions.action;
 
 import static com.alepo.se.extension.constants.LiferayExtensionErrorKeys.ADD_AGENT_FAILED;
@@ -82,27 +79,34 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class AgentDetailsAction allows the system administrators and agents to perform
- * action (add, update, delete) on system users.
+ * The AgentDetailsAction class is responsible for handling CRUD (Create, Read, Update,
+ * Delete) operations for agent details within a portlet environment. It extends the
+ * GenericCRUDPortlet class, leveraging its generic capabilities while providing
+ * additional logic specific to agents.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 @Transactional(isolation = Isolation.PORTAL, rollbackFor = {PortalException.class, SystemException.class})
 public class AgentDetailsAction extends GenericCRUDPortlet
 {
 
     /**
-     * Processes the specific action request.
+     * Processes a specific type of action request for a given entity and constructs a
+     * response. This method is designed to handle specialized requests that are tailored
+     * to the needs of the specific entity class provided.
      *
-     * @param req the req
-     * @param url the url
-     * @param entity the entity
-     * @return the action response class
-     * @throws Exception the exception
-     */
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
-     * javax.portlet.PortletURL, java.lang.Class)
+     * @param req The action request object containing the data pertinent to the specific
+     *            action.
+     * @param url The PortletURL to which the user may be redirected after the action is
+     *            processed.
+     * @param entity The Class object representing the type of entity the action is
+     *            targeted at.
+     * @return An instance of ActionResponseClass containing the response to the action
+     *         request.
+     * @throws Exception If any error occurs during the processing of the action
+     *             request. @AIGeneratedComment.
      */
     @Override
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
@@ -316,11 +320,16 @@ public class AgentDetailsAction extends GenericCRUDPortlet
 
 
     /**
-     * Processes the change password action request.
-     * 
-     * @param req the Action request
-     * @return the action response class
-     * @throws Exception the exception
+     * Handles the action request to change a user's password. This method includes
+     * validation of the current password, enforcement of password policies, and updating
+     * the password.
+     *
+     * @param req The action request object containing the user's current and new password
+     *            information.
+     * @return An instance of ActionResponseClass indicating the success or failure of the
+     *         password change.
+     * @throws Exception If an error occurs during the password change
+     *             process. @AIGeneratedComment.
      */
     private ActionResponseClass processChangePassword(ActionRequest req) throws Exception
     {
@@ -345,10 +354,14 @@ public class AgentDetailsAction extends GenericCRUDPortlet
 
 
     /**
-     * Processes the otp and ip binding settings.
-     * 
-     * @param req the Action request
-     * @return the action response class
+     * Processes the one-time password (OTP) and IP binding settings for a user based on
+     * the action request data. This private method is used to update security settings
+     * related to OTP and IP restrictions.
+     *
+     * @param req The action request object containing the OTP and IP binding
+     *            configuration data.
+     * @return An instance of ActionResponseClass reflecting the result of the
+     *         processing. @AIGeneratedComment.
      */
     private ActionResponseClass processOtpAndIPBindingSettings(ActionRequest req)
     {
@@ -423,11 +436,16 @@ public class AgentDetailsAction extends GenericCRUDPortlet
 
 
     /**
-     * Processes the delete user action request.
-     * 
-     * @param req the req
-     * @return the action response class
-     * @throws Exception the exception
+     * Initiates the process of deleting a user from the system based on the information
+     * provided in the action request. This method encapsulates the business logic for
+     * removing a user and handling any associated cleanup tasks.
+     *
+     * @param req The action request object containing the necessary information to delete
+     *            the user.
+     * @return An instance of ActionResponseClass indicating the outcome of the delete
+     *         operation.
+     * @throws Exception If the deletion process encounters any
+     *             issues. @AIGeneratedComment.
      */
     public ActionResponseClass processDeleteUser(ActionRequest req) throws Exception
     {
@@ -448,11 +466,15 @@ public class AgentDetailsAction extends GenericCRUDPortlet
 
 
     /**
-     * Updates the user.
-     * 
-     * @param actionRequest the action request
-     * @return the object[]
-     * @throws Exception the exception
+     * Processes the action request to update a user's information in the system. This
+     * method handles the logic for updating user details based on the data provided in
+     * the actionRequest.
+     *
+     * @param actionRequest The action request object containing the user's update
+     *            information.
+     * @return An array of Objects containing the results of the update operation.
+     * @throws Exception If an error occurs during the update
+     *             process. @AIGeneratedComment.
      */
     @SuppressWarnings("deprecation")
     protected Object[] updateUser(ActionRequest actionRequest) throws Exception
@@ -648,11 +670,15 @@ public class AgentDetailsAction extends GenericCRUDPortlet
 
 
     /**
-     * Returns the long array.
-     * 
-     * @param portletRequest the portlet request
-     * @param name the name
-     * @return the long array
+     * Extracts an array of long values from the portlet request parameters. The method
+     * looks for a parameter with the given name and attempts to parse it into an array of
+     * longs.
+     *
+     * @param portletRequest The request object representing the client's request to the
+     *            portlet.
+     * @param name The name of the parameter to retrieve from the request.
+     * @return An array of long values parsed from the request
+     *         parameter. @AIGeneratedComment.
      */
     @SuppressWarnings("deprecation")
     protected long[] getLongArray(PortletRequest portletRequest, String name)
@@ -672,10 +698,14 @@ public class AgentDetailsAction extends GenericCRUDPortlet
 
 
     /**
-     * Returns the announcement deliveries.
-     * 
-     * @param actionRequest the action request
-     * @return the announcements deliveries
+     * Obtains a list of AnnouncementsDelivery objects for the user associated with the
+     * provided action request. These objects contain information about how announcements
+     * are delivered to the user.
+     *
+     * @param actionRequest The action request object containing data from the client's
+     *            request.
+     * @return A list of AnnouncementsDelivery objects for the current
+     *         user. @AIGeneratedComment.
      */
     protected List<AnnouncementsDelivery> getAnnouncementsDeliveries(ActionRequest actionRequest)
     {
@@ -685,12 +715,16 @@ public class AgentDetailsAction extends GenericCRUDPortlet
 
 
     /**
-     * Returns the user group roles.
-     * 
-     * @param portletRequest the portlet request
-     * @return the user group roles
-     * @throws SystemException the system exception
-     * @throws PortalException the portal exception
+     * Retrieves a list of UserGroupRole objects associated with the user making the
+     * portlet request. This method is typically used to determine the roles and
+     * permissions of the user within the portal.
+     *
+     * @param portletRequest The request object representing the client's request to the
+     *            portlet.
+     * @return A List of UserGroupRole objects representing the roles assigned to the user
+     *         of the portlet request.
+     * @throws SystemException If a system-level error occurs.
+     * @throws PortalException If a portal-level error occurs. @AIGeneratedComment.
      */
     public static List<UserGroupRole> getUserGroupRoles(PortletRequest portletRequest) throws SystemException, PortalException
     {

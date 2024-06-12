@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.product.ase.extensions.action;
 
 import java.io.File;
@@ -34,29 +31,38 @@ import com.liferay.portal.kernel.util.WebKeys;
 
 
 /**
- * The class UsersImportAction is used to perform a user import data operation.
+ * The UsersImportAction class extends the GenericPortlet and is responsible for handling
+ * the importation of user data into the system. This may involve parsing file uploads,
+ * validating data formats, and ensuring that user records are correctly inserted or
+ * updated in the database.
+ *
+ * This class typically interacts with services for user management and data persistence,
+ * and may also handle error reporting and transaction management for the import process.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class UsersImportAction extends GenericPortlet
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(UsersImportAction.class);
 
 
     /**
-     * Processes the specific action request.
+     * Processes a specific action request for a portlet and returns an appropriate
+     * response object. This method is designed to handle custom business logic associated
+     * with the action request, such as updating user data, initiating workflows, or
+     * redirecting to different views. It also constructs a URL for client-side
+     * redirection if needed.
      *
-     * @param req the req
-     * @param url the url
-     * @param entity the entity
-     * @return the action response class
-     * @throws Exception the exception
-     */
-    /*
-     * (non-Javadoc)
-     * 
-     * @see com.alepo.action.GenericAction#processSpecific(javax.portlet.ActionRequest,
-     * javax.portlet.PortletURL, java.lang.Class)
+     * @param req The action request object containing data from the client.
+     * @param url The portlet URL to which the client may be redirected.
+     * @param entity The class of the entity associated with this action.
+     * @return An instance of ActionResponseClass containing the result of the action
+     *         processing.
+     * @throws Exception If any error occurs during the processing of the action
+     *             request. @AIGeneratedComment.
      */
     public ActionResponseClass processSpecific(ActionRequest req, PortletURL url, Class<?> entity) throws Exception
     {
