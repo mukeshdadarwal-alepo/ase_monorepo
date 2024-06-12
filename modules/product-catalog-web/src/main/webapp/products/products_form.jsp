@@ -94,9 +94,10 @@
 		<%	if(clone != null) { %>
 			$("#planName_to_display_on_tab").val("");
 		<%	}	%>
-	 	makeAjaxSubmit('alepo-products-fm', false, true);
+	 	makeAjaxSubmit('alepo-products-fm', false, true); 
 		$("select[multiple]").multiSelect({ oneOrMoreSelected: '*',showTooltip:true });
-		checkDaysValues('<%=availableOnDay %>');
+		checkDaysValues('<%=availableOnDay %>');		
+		datepickerDestroyandRecreate();
 	});
 
 	
@@ -390,7 +391,7 @@
 						<% 	if (mode.equals("form") || mode.equals("360")) { %>
 								<alepo-core:div dependson="productAffiliates" class="row">
 									<input readonly id="checkAffiliateNames" type="text" value="All">
-										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',700, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5 searchBtn" ><i class="fa-solid fa-magnifying-glass"></i></button>
+										<button type="button" name="searchAffiliate" onclick="var acWindow = modalPopup('Select Affiliate','<%=affListURL%>',800, 600); acWindow.focus();" class="btn btn-outline-primary input-search-icon mt-4 mx-5 searchBtn" ><i class="fa-solid fa-magnifying-glass"></i></button>
 										<input id="checkAffiliateIndexValue"  name="<portlet:namespace/>productAffiliates" type="hidden" value="All"/>
 								</alepo-core:div>
 						<%	} else { %>
