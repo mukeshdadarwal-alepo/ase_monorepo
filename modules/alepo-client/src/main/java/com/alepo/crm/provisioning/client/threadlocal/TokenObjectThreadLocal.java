@@ -56,6 +56,14 @@ public class TokenObjectThreadLocal
         }
         _threadLocal.set(threadObject);
     }
+    
+    /**
+     * Removes the TokenThreadObject for the current thread. @AIGeneratedComment.
+     */
+    public static void remove()
+    {
+        _threadLocal.remove();
+    }
 
     /**
      * ThreadLocal container for TokenThreadObject instances.
