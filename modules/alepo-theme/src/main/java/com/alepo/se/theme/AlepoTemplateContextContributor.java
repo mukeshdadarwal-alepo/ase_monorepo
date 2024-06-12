@@ -1,6 +1,7 @@
 package com.alepo.se.theme;
 
 import com.alepo.se.administrator.service.SystemConfigurationsLocalService;
+import com.alepo.se.utils.constants.StringPoolExt;
 import com.alepo.se.workflow.license.LicenseUtil;
 import com.alepo.se.workflow.utils.AjaxHelper;
 import com.liferay.petra.string.StringPool;
@@ -14,15 +15,21 @@ import com.liferay.portal.kernel.theme.ThemeDisplay;
 import com.liferay.portal.kernel.util.GetterUtil;
 import com.liferay.portal.kernel.util.WebKeys;
 import com.liferay.portal.util.PropsUtil;
-import org.osgi.service.component.annotations.Activate;
-import org.osgi.service.component.annotations.Component;
-import org.osgi.service.component.annotations.Reference;
+
+import java.text.SimpleDateFormat;
+import java.util.Arrays;
+import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpSession;
-import java.text.SimpleDateFormat;
-import java.util.*;
-import java.util.stream.Collectors;
+
+import org.osgi.service.component.annotations.Activate;
+import org.osgi.service.component.annotations.Component;
+import org.osgi.service.component.annotations.Reference;
 
 
 @Component(immediate = true, property = "type=" + TemplateContextContributor.TYPE_THEME, service = TemplateContextContributor.class)
@@ -63,6 +70,7 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         contextObjects.put("calendarDateFormat", calendarDateFormat());
         contextObjects.put("user_roles", getRoles(themeDisplay.getUser()));
         contextObjects.put("last_login_time", getLastLogin(themeDisplay.getUser()));
+        contextObjects.put("toastTimeProperty", getToastTimeProperty());
         // If the user is logged in , then read the session varible which was set in
         // LicenseInfoTrackerOnLoginEvent, else read it directly from LicenseUtil. As
         // LicenseUtil.getMessageToSend() is heavy operation to perform which adversaly
@@ -249,6 +257,19 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
         {
             return "";
         }
+    }
+
+
+    /**
+     * Retrieves the toast time duration from properties.
+     * 
+     * @return the toast time duration as a {@link String}, or an empty string if property
+     *         not found.
+     */
+    private String getToastTimeProperty()
+    {
+        String toastTime = PropsUtil.get("toaster.message.duration");
+        return toastTime != null ? toastTime : (String) StringPoolExt.EMPTY;
     }
 
     /** The Constant logger. */
