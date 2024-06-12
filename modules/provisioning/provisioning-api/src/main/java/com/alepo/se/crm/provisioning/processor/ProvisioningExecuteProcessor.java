@@ -348,6 +348,7 @@ public class ProvisioningExecuteProcessor extends RequestProcessorAbstract
         // As this is the manual retry request, we are setting it as sync forcefully.
         IExecutor executor = ExecutorFactory.getInstance(false);
         executor.execute(provisioningCommandVO);
+        provisioningCommandVO = null;
     }
 
 

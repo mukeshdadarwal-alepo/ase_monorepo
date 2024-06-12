@@ -35,26 +35,40 @@ public class AsyncProvisioningThreadExecutor implements Runnable
     @Override
     public void run()
     {
-        MDC.put("RequestId", requestId);
-        TokenObjectThreadLocal.setObject(this.tokenThreadObject);
-        while (!commandList.isEmpty())
+        try
         {
-            try
+            MDC.put("RequestId", requestId);
+            TokenObjectThreadLocal.setObject(this.tokenThreadObject);
+            while (!commandList.isEmpty())
             {
-                ProvisioningCommandVO provisioningCommandVO = commandList.poll();
-                MDC.put("subscriberIndex", provisioningCommandVO.getSubscriberIndex());
-                MDC.put("instanceId", Subsystem.INSTANCE_ID + StringPool.DASH + provisioningCommandVO.getProvisioningTargetName());
-                logger.debug("Triggering script for command, provisioningCommandVO :" + provisioningCommandVO);
-                ScriptExecutor.getInstance(provisioningCommandVO.getScriptFilePath()).executeProvisioning(provisioningCommandVO);
-                MDC.remove("instanceId");
-                MDC.remove("subscriberIndex");
-            }
-            catch (RuntimeException e)
-            {
-                logger.error(e);
+                ProvisioningCommandVO provisioningCommandVO = null;
+                try
+                {
+                    provisioningCommandVO = commandList.poll();
+                    MDC.put("subscriberIndex", provisioningCommandVO.getSubscriberIndex());
+                    MDC.put("instanceId", Subsystem.INSTANCE_ID + StringPool.DASH + provisioningCommandVO.getProvisioningTargetName());
+                    logger.debug("Triggering script for command, provisioningCommandVO :" + provisioningCommandVO);
+                    ScriptExecutor.getInstance(provisioningCommandVO.getScriptFilePath()).executeProvisioning(provisioningCommandVO);
+                    MDC.remove("instanceId");
+                    MDC.remove("subscriberIndex");
+                }
+                catch (RuntimeException e)
+                {
+                    logger.error(e);
+                }
+                finally
+                {
+                    provisioningCommandVO = null;
+                }
             }
         }
-        MDC.remove("RequestId");
-        requestId = null;
+        finally
+        {
+            MDC.remove("RequestId");
+            requestId = null;
+            commandList = null;
+            tokenThreadObject = null;
+            TokenObjectThreadLocal.remove();
+        }
     }
 }
