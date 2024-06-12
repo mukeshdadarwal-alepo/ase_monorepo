@@ -38,7 +38,7 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
     {
         String bankName = "";
         boolean isPrepaid = false;
-        boolean IsAllowUpfrontRecoveryFlag = false;
+        boolean isAllowUpfrontRecoveryFlag = false;
         boolean isMainWalletBalance = false;
         double balance = 0;
         if (ctx.containsKey("bankName"))
@@ -50,9 +50,9 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
                 isPrepaid = subscriber.isPrepaid();
                 BankInstances bankInstance = BankInstancesLocalServiceUtil.getBankInstancesByBankTypeName(bankName, subscriber.getSubscriberIndex());
                 ctx.setValue("bankInstanceIndex", bankInstance.getBankInstanceIndex());
-                String allowUpfrontRecoveryFlag = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "RecoverCreditLine",
-                        "AllowUpfrontRecovery");
-                IsAllowUpfrontRecoveryFlag = GetterUtil.getBoolean(allowUpfrontRecoveryFlag, false);
+                isAllowUpfrontRecoveryFlag = GetterUtil.getBoolean(
+                        SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "RecoverCreditLine", "AllowUpfrontRecovery"),
+                        false);
                 BankTypes banktype = BankTypesLocalServiceUtil.getBankTypes(bankInstance.getBankTypeIndex());
                 if (bankInstance.getValidityDate().after(ContextHelperUtil.getContextDate())
                         || (banktype.isWalletBank() && "UBP".equalsIgnoreCase(banktype.getCreditLimitTokenLabel())))
@@ -75,19 +75,19 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
         {
             ctx.setValue("reset", true);
         }
-        if (!IsAllowUpfrontRecoveryFlag && isPrepaid)
+        if (!isAllowUpfrontRecoveryFlag && isPrepaid)
         {
-            logger_.info("feeRecovered will happen in next recharge : ");
+            logger_.info("fee recovery will happen in next recharge");
             ctx.setValue("feeRecovered", false);
             ctx.setValue("chargeToRecover", ctx.getValue("charge"));
         }
         else
         {
-            logger_.info("feeRecovered already from subscriber : ");
+            logger_.info("fee is already recovered from subscriber");
             ctx.setValue("feeRecovered", true);
             ctx.setValue("chargeToRecover", 0);
         }
-        int seconds = GetterUtil.getInteger(ctx.getValue("validity").toString(), 0);
+        int seconds = GetterUtil.getInteger(ctx.getValue("validity", "0").toString(), 0);
         int diffDays = seconds / (24 * 3600);
         ctx.setValue("validity", diffDays + " Day(s)");
         if (isMainWalletBalance && ctx.containsKey("oldMainWalletBalance") && ctx.getValue("oldMainWalletBalance") != null)
@@ -96,8 +96,6 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
             originalAttributes.put("MAINWALLETBALANCE", ctx.getValue("oldMainWalletBalance"));
             ctx.setValue("originalAttributes", originalAttributes);
             ctx.setValue("MAINWALLETBALANCE", balance);
-            // double newBalance = balance +
-            // GetterUtil.getDouble(ctx.getValue("creditLine").toString(), 0);
         }
         ctx.setValue("transactionId", MDCHelper.get("RequestId"));
         return super.processCreate(ctx, entity);
