@@ -207,7 +207,9 @@
 						amount = $('#amount').val();
 					}
 					var bal = $('#affbalance').text();
-					var tbalance = $('#afftotalBalance').text();
+					var affiliateBalance=parent.$('#afftotalBalance').text();
+					var formatAffiliateBalance = affiliateBalance.replace(/[^\d.-]/g, '');
+					var tbalance = parseFloat(formatAffiliateBalance);
 					var transactionType = $('[name=_customerview_WAR_subscribermanagement_transactionType]').val();
 					var balance;
 					var totalBalance;
@@ -227,7 +229,7 @@
 						totalBalance = parseFloat(tbalance) - parseFloat(amount) ;
 					}
 					$('#affbalance').html(balance);
-					$('#afftotalBalance').html(totalBalance);
+					parent.$('#afftotalBalance').html(totalBalance);
 					//end of code
 					$('#alepo-postpayments-fm').find('.actions').html(actionHTML);
 					$('#reload-account-summary').click();
@@ -239,6 +241,7 @@
 					var message = data.statusText + '<a href="#" onclick="getPaymentReciept('+ data.additional.paymentNumber +',this)">'+data.additional.paymentNumber +'</a>';
 					var sendEmail = '<a href="#" style="float:right;" onclick="send_Email('+ data.additional.paymentNumber +',this)"><liferay-ui:message key="SEND_EMAIL" /></a>';
 					parent.$('#reload-account-summary').click();
+									
 					transactionTypeChange();
 					clearAndHidePromotionDiv();
 					showSuccessAlertMessageDisappear('alepo-postpayments-fm', message + sendEmail,10000,true);
