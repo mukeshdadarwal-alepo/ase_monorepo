@@ -3,6 +3,7 @@
  */
 package com.alepo.se.batchjob.importutil;
 
+import com.alepo.se.administrator.custom.exception.AlepoCustomException;
 import com.alepo.se.batchjob.importutil.vo.BatchImportData;
 import com.alepo.se.batchjob.model.BatchImportLogs;
 import com.alepo.se.batchjob.service.BatchImportLogsLocalServiceUtil;
@@ -154,7 +155,7 @@ public class ImportFileProcessor implements Runnable
                             {
                                 if (templateDataList_.size() != columns.length)
                                 {
-                                    throw new Exception("Template column size does not match with template data size.");
+                                    throw new AlepoCustomException("Template column size does not match with template data size.");
                                 }
                                 Runnable execturorThread = new ImportExecutor(columns, importData.getCommandName(), this, this.userThreadObject);
                                 importExecutor.execute(execturorThread);
@@ -194,7 +195,7 @@ public class ImportFileProcessor implements Runnable
             else
             {
                 logger_.error("File [" + importData.getImportFile().getAbsolutePath() + "].. Does not exists");
-                throw new Exception("File [" + importData.getImportFile().getAbsolutePath() + "].. Does not exists");
+                throw new AlepoCustomException("File [" + importData.getImportFile().getAbsolutePath() + "].. Does not exists");
             }
         }
         catch (Exception e)
