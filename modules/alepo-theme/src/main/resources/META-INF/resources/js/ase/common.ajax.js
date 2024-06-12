@@ -393,7 +393,7 @@ function showSuccessAlert(formId, statusText, toastTime) {
 		title: 'Success:',
 		message: statusText,
 		toastProps: {
-			autoClose: toastTime || toastTimeProperty
+			autoClose: toastTime || toastTimeProperty || 10000
 		},
 		type: 'success',
 	});
@@ -404,7 +404,7 @@ function showSuccessAlertMessageDisappear(formId, statusText, toastTime, disable
 		title: 'Success:',
 		message: statusText,
 		toastProps: {
-			autoClose: disableAutoClose ? false : (toastTime || 10000),
+			autoClose: disableAutoClose ? false : (toastTime || toastTimeProperty || 10000)
 		},
 		type: 'success',
 	});
@@ -420,7 +420,7 @@ function showErrorAlert(formId, statusText, toastTime) {
 		title: 'Error:',
 		message: statusText,
 		toastProps: {
-			autoClose: toastTime || toastTimeProperty,
+			autoClose: toastTime || toastTimeProperty || 10000
 		},
 		type: 'danger',
 	});
@@ -431,7 +431,7 @@ function showWarningAlert(statusText, toastTime) {
 		title: 'Warning:',
 		message: statusText,
 		toastProps: {
-			autoClose: toastTime || 5000,
+			autoClose: toastTime || toastTimeProperty || 10000
 		},
 		type: 'warning',
 	});

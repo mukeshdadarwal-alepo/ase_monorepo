@@ -260,6 +260,12 @@ public class AlepoTemplateContextContributor implements TemplateContextContribut
     }
 
 
+    /**
+     * Retrieves the toast time duration from properties.
+     * 
+     * @return the toast time duration as a {@link String}, or an empty string if property
+     *         not found.
+     */
     private String getToastTimeProperty()
     {
         String toastTime = PropsUtil.get("toaster.message.duration");
