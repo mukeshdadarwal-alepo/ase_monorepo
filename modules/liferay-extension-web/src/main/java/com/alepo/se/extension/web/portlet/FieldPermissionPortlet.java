@@ -1,6 +1,3 @@
-/*
- * Alepo Copyright
- */
 package com.alepo.se.extension.web.portlet;
 
 import com.alepo.se.administrator.portlet.GenericCRUDPortlet;
@@ -39,26 +36,35 @@ import org.apache.commons.lang.StringUtils;
 
 
 /**
- * The class FieldPermissionAction is used for assigning field permission to various
- * roles.
+ * The FieldPermissionPortlet class, a specialized portlet for managing field permissions.
+ *
+ * This class extends the GenericCRUDPortlet and is designed to handle CRUD (Create, Read,
+ * Update, Delete) operations specifically for field permissions within a portlet. It
+ * provides additional functionality to manage access control at the field level in a user
+ * interface.
+ *
+ * @AIGeneratedComment.
+ * 
+ * @author jitendra.jaware
  */
 public class FieldPermissionPortlet extends GenericCRUDPortlet
 {
 
-    /** The logger. */
     private static Log logger = LogFactoryUtil.getLog(FieldPermissionPortlet.class);
-    /** The Constant PORTLET_NAME. */
     private static final String PORTLET_NAME = "portletName";
-    /** The Constant ROLE_NAME. */
     private static final String ROLE_NAME = "roleName";
 
 
     /**
-     * Processes the action request.
+     * Processes an update request for a given entity class. This method is responsible
+     * for handling the business logic associated with updating records of the specified
+     * entity type. It takes an ActionRequest containing the update parameters, and the
+     * entity class to be updated.
      *
-     * @param req the req
-     * @param entityClass the entity class
-     * @return the action response class
+     * @param req The ActionRequest object containing the update parameters.
+     * @param entityClass The class of the entity that is to be updated.
+     * @return An instance of ActionResponseClass containing the result of the update
+     *         operation. @AIGeneratedComment.
      */
     @SuppressWarnings("unchecked")
     public ActionResponseClass processUpdate(ActionRequest req, Class<?> entityClass)
@@ -174,14 +180,16 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
 
 
     /**
-     * Operation on portlet fields permission.
+     * Performs operations related to the permissions of fields within a portlet. This
+     * method takes the request, the name of the portlet, and an array of field IDs, and
+     * applies permission-related logic to these fields, such as enabling or disabling
+     * access.
      *
-     * @param request the request
-     * @param portletName the portlet name
-     * @param fieldIds the field ids
-     * @throws NumberFormatException the number format exception
-     * @throws PortalException the portal exception
-     * @throws SystemException the system exception
+     * @param request The HttpServletRequest object containing the client's request data.
+     * @param portletName The name of the portlet for which the field permissions are
+     *            being managed.
+     * @param fieldIds An array of field identifiers on which the permission operations
+     *            are to be performed. @AIGeneratedComment.
      */
     private void operationOnPortletFieldsPermission(HttpServletRequest request, String portletName, String[] fieldIds)
             throws NumberFormatException, PortalException, SystemException
@@ -258,11 +266,13 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
 
 
     /**
-     * Checks whether the given id is present in array.
-     * 
-     * @param id the id
-     * @param arr the arr
-     * @return true, if is exist
+     * Checks if the given id exists within the provided array. This method iterates
+     * through the array to determine if the specified id is present. It is typically used
+     * to verify the existence of an element before performing operations.
+     *
+     * @param id The id to search for within the array.
+     * @param arr The array of string identifiers to be searched.
+     * @return true if the id is found in the array, false otherwise. @AIGeneratedComment.
      */
     private boolean isExist(long id, String[] arr)
     {
@@ -283,6 +293,18 @@ public class FieldPermissionPortlet extends GenericCRUDPortlet
     }
 
 
+    /**
+     * Renders the specific view for a portlet request. This method handles the rendering
+     * logic for a particular portlet based on the RenderRequest and RenderResponse
+     * provided. It is responsible for generating the correct output to the user's browser
+     * or portlet window.
+     *
+     * @param request The render request object containing the client's request
+     *            information.
+     * @param response The render response object used to send data to the client.
+     * @throws IOException If an input or output exception occurs.
+     * @throws PortletException If a portlet processing error occurs. @AIGeneratedComment.
+     */
     @Override
     public void renderSpecific(RenderRequest request, RenderResponse response) throws IOException, PortletException
     {
