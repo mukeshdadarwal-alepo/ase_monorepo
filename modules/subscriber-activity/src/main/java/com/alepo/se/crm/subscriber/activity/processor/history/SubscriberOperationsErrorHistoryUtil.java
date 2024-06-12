@@ -166,6 +166,7 @@ public class SubscriberOperationsErrorHistoryUtil implements Runnable
             UserObjectThreadLocal.setObject(this.userThreadObject);
             // find out if we have to write operation history...
             writeErrorHistory(ctx, response);
+            UserObjectThreadLocal.remove();
         }
     }
 }

@@ -102,6 +102,7 @@ public class SubscriberOperationsHistoryUtil implements Runnable
             validateIpAddress();
             UserObjectThreadLocal.setObject(this.userThreadObject);
             SubscriberOperationsHistoryUtil.writeOperationsHistory(operationsEvent.getCommandName(), ctx);
+            UserObjectThreadLocal.remove();
         }
     }
 
