@@ -148,13 +148,11 @@ public class RefillAccountFacade
                 + "recharge" + StringPool.FORWARD_SLASH + "voucher");
         int statusCode = restResponse.getStatusCode();
         String statusMessage = StringPool.BLANK;
-        JSONObject restResponseDetails = restResponse.getResponseObject().getJSONObject("details");
         try
         {
-            if (!(statusCode == 200 || statusCode == 0) && restResponseDetails != null)
+            if (!(statusCode == 200 || statusCode == 0))
             {
-                statusMessage = GetterUtil.getString(restResponseDetails.getString("errorMessage"),
-                        StringPool.BLANK);
+                statusMessage = GetterUtil.getString(restResponse.getStatusMessage(), StringPool.BLANK);
             }
         }
         catch (JSONException e)
@@ -183,7 +181,7 @@ public class RefillAccountFacade
         }
         else if (statusCode == 500)
         {
-            throw new AlepoCustomException(operation, SubscriberActivityErrorKeys.KEY_TARGET_SYSTEM_ERROR, statusMessage);
+            throw new AlepoCustomException(operation, statusMessage);
         }
         else
         {
