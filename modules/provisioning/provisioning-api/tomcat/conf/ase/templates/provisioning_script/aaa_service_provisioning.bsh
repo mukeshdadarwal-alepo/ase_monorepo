@@ -33,18 +33,24 @@ aaaclient.addParameter("TRANSACTIONID",provisioningParam.get("transactionId"));
 
 if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onAddCommand"))
 {
-	addUser=true;
+	addUser = true;
 	HOOK_OPERATION = "add";
 }
 else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onUpdateCommand"))
 {
-	addUser=true;
+	addUser = true;
 	HOOK_OPERATION = "update";
 }
 else if(provisioningParam.get("PROVISIONING_HOOK").equalsIgnoreCase("Services.onRemoveCommand"))
 {
-	deleteUser=true;
+	deleteUser = true;
 	HOOK_OPERATION = "delete";
+}
+logger.info("Hook operation called for " + operationName + ": " + HOOK_OPERATION);
+
+if ("finalizeSubscriber".equalsIgnoreCase(operationName)) 
+{
+    deleteUser = true;
 }
 
 logger.info("Current State of Subscriber: " + SUBSCRIBERSTATE);
@@ -52,18 +58,21 @@ if(SERVICESTATE.equalsIgnoreCase("-1") && !SUBSCRIBERSTATE.equalsIgnoreCase("NOT
 {
 	response.setStatusCode(0);
 	response.setStatusMessage("Provisioning Skipped as service is in PENDING state");
+	logger.debug("Provisioning Skipped as service is in PENDING state");
 }
 //SER-8534 : Unapproved User Provisioning should not happen on AAA EMS
 else if("deleteSubscriber".equalsIgnoreCase(operationName) && SUBSCRIBERSTATE.equalsIgnoreCase("UNAPPROVED"))
 {
 	response.setStatusCode(0);
-    response.setStatusMessage("Provisioning Skipped as Subscriber is in Unapproved state");
+	response.setStatusMessage("Provisioning Skipped as Subscriber is in Unapproved state");
+	logger.debug("Provisioning Skipped as Subscriber is in Unapproved state");
 }
 //SER-4902:cancelNotActivatedService operation should skip provisioning
 else if(("cancelNotActivatedService".equalsIgnoreCase(operationName)) ||("blockSubscriberService".equalsIgnoreCase(operationName)) || ("unblockSubscriberService".equalsIgnoreCase(operationName)) || ("ScheduledFreezeJob".equalsIgnoreCase(operationName)) || ("ScheduledUnfreezeJob".equalsIgnoreCase(operationName)))
 {
 	response.setStatusCode(0);
-	response.setStatusMessage("Provisioning is skipped for " + operationName+ " service operation");
+	response.setStatusMessage("Provisioning is skipped for " + operationName + " service operation");
+	logger.debug("Provisioning is skipped for " + operationName + " service operation");
 }
 else
 {
