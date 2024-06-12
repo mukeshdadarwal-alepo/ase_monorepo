@@ -23,6 +23,7 @@
 	globalTimeFormat = "HH:mm:ss";
 	globalServerDateTime = null;
 	calendarDateFormat = "dd-M-yy";
+	toastTimeProperty = '${toastTimeProperty}';
 	alepoColor50 = '${alepoColor50}';
 	alepoColor100 = '${alepoColor100}';
 	alepoColor200 = '${alepoColor200}';
