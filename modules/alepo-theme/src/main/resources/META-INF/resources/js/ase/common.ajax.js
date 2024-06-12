@@ -19,6 +19,7 @@ var globalDateFormat = "dd-MMM-yyyy";
 var globalTimeFormat = "HH:mm:ss";
 var globalServerDateTime;
 var calendarDateFormat = "dd-M-yy";
+var toastTimeProperty;
 function getSearchDateFormat(){
 	var searchDateFormat ;
 	try {
@@ -177,7 +178,7 @@ function validateAndPopup(formId,title, url, _width=450, _height=630, dialogId){
 		modalPopup(title, url, _width,_height,dialogId);
 	}
 }
-function modalPopup(_title, _url, _width=450, _height=630, dialogId) {
+function modalPopup(_title, _url, _width=450, _height=630, dialogId) {	
 	if(!dialogId){
 		dialogId =  'dialog-'+Liferay.ThemeDisplay.getPlid();
 	}
@@ -388,18 +389,11 @@ function resetProgressAlert(formId){
  * @returns
  */
 function showSuccessAlert(formId, statusText, toastTime) {
-	/*console.log('showSuccessAlert',formId, statusText);
-	$(formId)
-			.before(
-					'<div class="alert alert-dismissible alert-success" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg class="lexicon-icon lexicon-icon-check-circle-full" role="presentation"><use xlink:href="/o/admin-theme/images/clay/icons.svg#check-circle-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Success:</strong>'
-							+ statusText
-							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
-	$('.alert').fadeOut(10000);*/
 	Liferay.Util.openToast({
 		title: 'Success:',
 		message: statusText,
 		toastProps: {
-			autoClose: toastTime || 10000,
+			autoClose: toastTime || toastTimeProperty
 		},
 		type: 'success',
 	});
@@ -422,17 +416,11 @@ function showSuccessAlertMessageDisappear(formId, statusText, toastTime, disable
  * @returns
  */
 function showErrorAlert(formId, statusText, toastTime) {
-	/*$(formId)
-			.before(
-					'<div class="alert alert-dismissible alert-danger" role="alert"><div class="alert-autofit-row autofit-row"><div class="autofit-col"><div class="autofit-section"><span class="alert-indicator"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-exclamation-full"><use xlink:href="/o/admin-theme/images/clay/icons.svg#exclamation-full"></use></svg></span></div></div><div class="autofit-col autofit-col-expand"><div class="autofit-section"><div><strong class="lead">Error:</strong>'
-							+ statusText
-							+ '</div></div></div></div><button aria-label="Close" class="close" data-dismiss="liferay-alert" type="button" onClick="clearAlert()"><span class="c-inner" tabindex="-1" id="qfkd____"><svg aria-hidden="true" class="lexicon-icon lexicon-icon-times" focusable="false"><use href="/o/wintersky-theme/images/clay/icons.svg#times"></use></svg></span><span class="sr-only">Close</span></button></div>');
-	$('.alert').fadeOut(10000);*/
 	Liferay.Util.openToast({
 		title: 'Error:',
 		message: statusText,
 		toastProps: {
-			autoClose: toastTime || 5000,
+			autoClose: toastTime || toastTimeProperty,
 		},
 		type: 'danger',
 	});
