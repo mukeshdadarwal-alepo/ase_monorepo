@@ -323,7 +323,7 @@ function openInvoicePopUp(billIndex, ele) {
         var currAmount ='<%=currencyPattern%>'.replace(/#/g, '0');
         var currentDate = new Date();
         var DueDate = '--';
-         if(newDUEDATE != '--')
+         if(newDUEDATE)
          {
            DueDate = new Date(newDUEDATE.replace(/<\/?[^>]+(>|$)/g, ''));
          }
