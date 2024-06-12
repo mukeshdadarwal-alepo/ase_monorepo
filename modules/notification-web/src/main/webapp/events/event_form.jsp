@@ -119,14 +119,6 @@
 	});
 	
 	$("#eventtype").change(function(){	
-		    if ($(this).val() === '1') {
-		      $('#fromText').addClass('email');
-		      $('#custom1').addClass('email');
-		    } else {
-		      $('#fromText').removeClass('email');
-		      $('#custom1').removeClass('email');
-		    }
-
 		if(eventTypesSupported.get($("#eventtype option:selected").text()))
 		{
 			setDisplayForNotPreferences("");

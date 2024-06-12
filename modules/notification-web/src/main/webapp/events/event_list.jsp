@@ -63,7 +63,7 @@ var titleLength = '';
 
 	jQuery(document).ready(function() {	
 		jQuery("#eventtype").change(function(){
-				loadFieldInfo(jQuery(this).val());			
+				loadFieldInfo(jQuery(this).val());
 		});
 	});
 	var tinymceid = 'contents';
@@ -114,6 +114,13 @@ var titleLength = '';
 				jQuery("input[type=submit]",$("#event-fm")).val("Update");
 				jQuery("input[name=<portlet:namespace/>CMD]").val('updateNotificationEvent');
 			//});
+				 if ($("#eventtype").val() === 'email') {
+				      $('#fromText').addClass('email');
+				      $('#custom1').addClass('email');
+				    } else {
+				      $('#fromText').removeClass('email');
+				      $('#custom1').removeClass('email');
+				    }
 			
 			
 		});
