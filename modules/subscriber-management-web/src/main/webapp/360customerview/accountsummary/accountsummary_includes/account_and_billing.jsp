@@ -427,13 +427,10 @@
 		<%}
 	%>
 	var currSymbol = CurrrMap.get("<%=payment.getPaymentCurrency()%>");
-	console.log("currSymbol *********************" + currSymbol);
 	if(CurrrMap.has("<%= payment.getPaymentCurrency()%>")){
-		console.log("In HAS");
 		$('#currencySymbolCls').text(currSymbol);
 	}
 	else{
-		console.log("In NOT HAS");
 		$('#currencySymbolCls').text("<%=currencySymbol%>");
 	}
 	
