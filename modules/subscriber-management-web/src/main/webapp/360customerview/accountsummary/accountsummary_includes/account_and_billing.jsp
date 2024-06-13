@@ -1,13 +1,12 @@
 <%@page import="com.alepo.se.crm.pc.model.FreezeAccountPolicy"%>
 <%@page import="com.alepo.se.crm.subscriber.exception.NoSuchSubscriberException"%>
 <%@page import="org.apache.commons.lang.time.DateUtils"%>
-<%@page import="com.alepo.se.crm.billing.service.CurrencyExchangeRatesLocalServiceUtil"%>
+<%@page import="com.alepo.se.crm.billing.service.*"%>
 <%@page import="java.text.DateFormat"%>
 <%@page import="java.text.SimpleDateFormat"%>
 <%@page import="com.alepo.se.crm.subscriber.enums.SubscriberState"%>
 <%@page import="com.liferay.petra.string.StringPool"%>
 <%@page import="com.alepo.se.crm.billing.model.Payments"%>
-<%@page import="com.alepo.se.crm.billing.service.PaymentsLocalServiceUtil"%>	
 <%
     FreezeAccountPolicy freezeAccountPolicy = null;
 	boolean isActive = false;
@@ -64,11 +63,13 @@
     String invoicePreference = invoicePreferenceMap.get(invoicePreferenceIndex);
 	int onExpireAction=subscriberDetail.getOnExpireAction();
 	
+	double lastBillTotal = BillsLocalServiceUtil.getLastBill(subscriberObj.getSubscriberIndex()).getTotal();
+	
 	String CurrencyName = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencyName");
 	String preferredCurrencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PreferredCurrency", subscriberDetail.getPreferredCurrency());
-	double exhangeRate=1f;
+	double exchangeRate=1f;
 	if(!subscriberDetail.getPreferredCurrency().equalsIgnoreCase(CurrencyName)){
-		exhangeRate=CurrencyExchangeRatesLocalServiceUtil.getCurrencyExchangeRate(CurrencyName,subscriberDetail.getPreferredCurrency()).getExchangeRate();
+		exchangeRate=CurrencyExchangeRatesLocalServiceUtil.getCurrencyExchangeRate(CurrencyName,subscriberDetail.getPreferredCurrency()).getExchangeRate();
 	}
     request.setAttribute("invoicePreference", invoicePreference);
     request.setAttribute("isActive", isActive);
@@ -81,10 +82,13 @@
 	request.setAttribute("currencySymbol", currencySymbol);
     request.setAttribute("CurrencyName", CurrencyName);
     request.setAttribute("preferredCurrencySymbol", preferredCurrencySymbol);
+    request.setAttribute("lastBillTotal", lastBillTotal);
     request.setAttribute("subscriberMainWalletBalance", subscriberMainWalletBalance);
-    request.setAttribute("mainWalletBalanceBasedOnPreferredCurrency", subscriberMainWalletBalance*exhangeRate);
-    request.setAttribute("outstandingBalanceBasedOnPreferredCurrency", subscriberObj.getUserPaymentBalance()*exhangeRate);
-    request.setAttribute("maxdebitBalanceBasedOnPreferredCurrency", subscriberObj.getMaxDebt()*exhangeRate);
+    request.setAttribute("mainWalletBalanceBasedOnPreferredCurrency", subscriberMainWalletBalance*exchangeRate);
+    request.setAttribute("outstandingBalanceBasedOnPreferredCurrency", subscriberObj.getUserPaymentBalance()*exchangeRate);
+    request.setAttribute("maxdebitBalanceBasedOnPreferredCurrency", subscriberObj.getMaxDebt()*exchangeRate);
+    request.setAttribute("lastBillTotalBasedOnPreferredCurrency", lastBillTotal*exchangeRate);
+    
     String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
     String subscriberAccountStatus = "";
     String accountIndex = "0";
@@ -168,9 +172,16 @@
     viewTransferredInvoicesURL.setParameter("userIndex", recId);
 
 	Map<String,String> currenciesMap = ConfUtil.getInstance().getKeyValues("[PreferredCurrency]", "admin.conf");
+	
 	Payments payment = PaymentsLocalServiceUtil.getLastPayment(subscriberObj.getSubscriberIndex());
-	request.setAttribute("lastPaidAmount",payment.getAmount()*exhangeRate);
+	double exchangeRate1 = 1f;
+	if(StringUtils.isNotEmpty(payment.getPaymentCurrency()) && !subscriberDetail.getPreferredCurrency().equalsIgnoreCase(payment.getPaymentCurrency())){
+		exchangeRate1 = CurrencyExchangeRatesLocalServiceUtil.getCurrencyExchangeRate(payment.getPaymentCurrency(),subscriberDetail.getPreferredCurrency()).getExchangeRate();
+	}
+	request.setAttribute("lastPaidAmount", payment.getAmount());
+	request.setAttribute("lastPaidAmountBasedOnPreferredCurrency", payment.getAmount()*exchangeRate1);
 %>
+
 <link href="<%=ctxPath %>/360customerview/css/toggle-switch.css?t=<%=timeStamp %>" rel="stylesheet">
 <script type="text/javascript">
 	jQuery(document).ready(function()
@@ -387,6 +398,10 @@
 			$("#block2_isPrepaid_PreferredCurrency").show();
 			$("#block2_allowedOutstanding").hide();
 			$("#block2_allowedOutstanding_PreferredCurrency").show();
+			$("#block2_lastInvoiceAmount").hide();
+			$("#block2_lastInvoiceAmount_PreferredCurrency").show();
+			$("#block2_lastPaidAmount").hide();
+			$("#block2_lastPaidAmount_PreferredCurrency").show();
 		} else {
 			$("#block2_mainWalletBalance").show();
 			$("#block2_mainWalletBalance_PreferredCurrency").hide();
@@ -396,7 +411,10 @@
 			$("#block2_isPrepaid_PreferredCurrency").hide();
 			$("#block2_allowedOutstanding").show();
 			$("#block2_allowedOutstanding_PreferredCurrency").hide();
-
+			$("#block2_lastInvoiceAmount").show();
+			$("#block2_lastInvoiceAmount_PreferredCurrency").hide();
+			$("#block2_lastPaidAmount").show();
+			$("#block2_lastPaidAmount_PreferredCurrency").hide();
 		}
 	}
 
@@ -408,9 +426,12 @@
 			CurrrMap.set("<%=entry.getKey()%>","<%=entry.getValue()%>");
 		<%}
 	%>
-	var currSymbol = CurrrMap.get(<%= payment.getPaymentCurrency()%>);
-	if(typeof currSymbol !== 'undefined'){
-		document.getElementById('currencySymbolCls').innerHTML=currSymbol;
+	var currSymbol = CurrrMap.get("<%=payment.getPaymentCurrency()%>");
+	if(CurrrMap.has("<%= payment.getPaymentCurrency()%>")){
+		$('#currencySymbolCls').text(currSymbol);
+	}
+	else{
+		$('#currencySymbolCls').text("<%=currencySymbol%>");
 	}
 	
 	function showMore(section, collapse) {
@@ -1237,7 +1258,16 @@
 						<label class="pull-text-right"><liferay-ui:message key="LAST_INVOICE_AMOUNT"/></label>
 					</div>
 					<div class="col-lg-6 col-md-6 col-xs-6">
-						<label for="allowedOutstanding">${billingInfo.lastBill.totalString }</label>
+						<label for="allowedOutstanding">${currencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${lastBillTotal}</alepo-core:span></label>
+					</div>
+				</alepo-core:div>
+				
+				<alepo-core:div class="row nowrap" id="block2_lastInvoiceAmount_PreferredCurrency" dependson="lastInvoiceAmount" style="display: none;">
+					<div class="col-lg-6 col-md-6 col-xs-6">
+						<label class="pull-text-right"><liferay-ui:message key="LAST_INVOICE_AMOUNT"/></label>
+					</div>
+					<div class="col-lg-6 col-md-6 col-xs-6">
+						<label for="allowedOutstanding">${preferredCurrencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${lastBillTotalBasedOnPreferredCurrency}</alepo-core:span></label>
 					</div>
 				</alepo-core:div>
 			</c:if>
@@ -1312,9 +1342,16 @@
 					<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
 				</div>
 				<div class="col-lg-6 col-md-6 col-xs-6">
-					<label for="allowedOutstanding">${currencySymbol}&nbsp;<alepo-core:span id="currencySymbolCls" currencyFormat="true" >${lastPaidAmount}
-					</alepo-core:span>
-					</label>
+					<label for="allowedOutstanding"><span id="currencySymbolCls"></span>&nbsp;<alepo-core:span currencyFormat="true" >${lastPaidAmount}</alepo-core:span></label>
+				</div>
+			</alepo-core:div>
+			
+			<alepo-core:div class="row nowrap" id="block2_lastPaidAmount_PreferredCurrency" dependson="lastPaidAmount" style="display: none;">
+				<div class="col-lg-6 col-md-6 col-xs-6">
+					<label class="pull-text-right"><liferay-ui:message key="LAST_PAID_AMOUNT"/></label>
+				</div>
+				<div class="col-lg-6 col-md-6 col-xs-6">
+					<label for="allowedOutstanding">${preferredCurrencySymbol}&nbsp;<alepo-core:span currencyFormat="true" >${lastPaidAmountBasedOnPreferredCurrency}</alepo-core:span></label>
 				</div>
 			</alepo-core:div>
 		
