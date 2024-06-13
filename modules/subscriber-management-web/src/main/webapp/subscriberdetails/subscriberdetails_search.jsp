@@ -43,6 +43,10 @@ jQuery(document).ready(function()
 	}
 });
 
+function clearErrorMessage()
+{
+	$("#oTableCustomerDetails-search").validate().resetForm();
+}
 </script>
 
 <%-- TODO: Review the usage of isGlobalSearchEnabled
@@ -80,7 +84,7 @@ jQuery(document).ready(function()
 				</alepo-core:div>
 				<alepo-core:div class="actions alepo-card-footer p-3 mx-2">
 					<input id="search-button" class="search-button" TYPE="submit"	value="<liferay-ui:message key="SEARCH_BUTTON"/>" onclick="callSearch(); toggleSearch('#oTableCustomerDetails-search','#oTableCustomerDetails-list'); return false;"/>
-					<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableCustomerDetails,'oTableCustomerDetails-search');"/>
+					<input class="reset-button" TYPE="button"	value="<liferay-ui:message key="RESET"/>" onclick="doReset(oTableCustomerDetails,'oTableCustomerDetails-search');clearErrorMessage();"/>
 				</alepo-core:div>
 				</div>
 			</div>	
