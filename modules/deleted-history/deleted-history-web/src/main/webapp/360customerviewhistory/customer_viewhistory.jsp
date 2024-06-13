@@ -72,6 +72,7 @@ jQuery(document).ready(function()
                     historyPortletURL.setParameter("userId", userHistory.getUserId());
                     historyPortletURL.setParameter("displayActive", String.valueOf(false));
                     historyPortletURL.setParameter("displayDeleted", String.valueOf(true));
+                    historyPortletURL.setParameter("isFromCust360","true");
                     historyPortletURL.setParameter("refreshTime", String.valueOf(System.currentTimeMillis()));
                     historyPortletURL.setWindowState(LiferayWindowState.POP_UP);
                 %>
