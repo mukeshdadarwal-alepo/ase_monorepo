@@ -92,20 +92,28 @@ public class AuditTrailPostListener implements DelegatePostOperationListener
     {
         String operation = ctx.getOperationCode();
         AuditTrailThreadObject threadObect = AuditTrailThreadLocal.getThreadObect();
-        if (response.isSucceeded() && threadObect.getList().size() > 0)
+        LinkedList<Map<Integer, Object>> auditObjectList = null;
+        try
         {
-            LinkedList<Map<Integer, Object>> auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
-            Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
-            Runnable thread = new AuditTrailAsyncDBWriterThread(new LinkedList<Map<Integer, Object>>(auditObjectList), operation,
-                    MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
-                    defaultSkipOperationName);
-            executor.execute(thread);
-            threadObect.clearList();
+            if (response.isSucceeded() && threadObect.getList().size() > 0)
+            {
+                auditObjectList = AuditTrailThreadLocal.getThreadObect().getList();
+                Map<String, String> keyparamMap = CommonUtils.convertObjectMapTOStringMap(ctx.getKeyparamMap());
+                Runnable thread = new AuditTrailAsyncDBWriterThread(new LinkedList<Map<Integer, Object>>(auditObjectList), operation,
+                        MDCHelper.get("RequestId"), keyparamMap, UserObjectThreadLocal.getObject(), defaultSkipTableNames, skipTableList,
+                        defaultSkipOperationName);
+                executor.execute(thread);
+            }
+            else
+            {
+                _logger.warn("Skipping audit log writing :" + response.getStatusMessage());
+            }
         }
-        else
+        finally
         {
-            _logger.warn("Skipping audit log writing :" + response.getStatusMessage());
             threadObect.clearList();
+            threadObect = null;
+            auditObjectList = null;
         }
     }
 
