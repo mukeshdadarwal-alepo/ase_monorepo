@@ -22,9 +22,11 @@
 		    event.preventDefault();
 		    if($(this).parent().attr('class').indexOf('terminateContract')>-1){
 		    	modalPopup('<liferay-ui:message key="TERMINATE_CONTRACT" />','<%=terminateContractURL%>',800,800);
-		    }else if($(this).parent().attr('class').indexOf('updateContract')>-1){
-		    	modalPopup('<liferay-ui:message key="UPDATE_CONTRACT" />',' ', 600, 600);
 		    }
+// 		    CRMUP-1748: Update Contract Pop-up show the main menu(There is not renderURL link provided for Update Contract Popup.)
+// 		    else if($(this).parent().attr('class').indexOf('updateContract')>-1){
+// 		    	modalPopup('<liferay-ui:message key="UPDATE_CONTRACT" />',' ', 600, 600);
+// 		    }
 		 });
 		$('.usagebalanceCard ul.dropdown-menu a').click(function(event) {
 		    event.preventDefault();
@@ -124,11 +126,12 @@
 								<liferay-ui:icon  message="TERMINATE_CONTRACT" target="_blank" id="terminateContract" cssClass="terminateContract" url="#"/>
 						<%} %>
 					</c:if>
-					<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }">
-						<%if(isShowable("updateContract")) {%>
-								<liferay-ui:icon  message="UPDATE_CONTRACT" target="_blank" id="updateContract" cssClass="updateContract" url="#"/>
-						<%} %>
-					</c:if>
+					<!--CRMUP-1748: Update Contract Pop-up show the main menu(There is not renderURL link provided for Update Contract Popup.) -->
+<%-- 					<c:if test="${_currentState ne 'FINALIZED' && cusPojo.subscriber.contractIndex ne 0 }"> --%>
+<%-- 						<%if(isShowable("updateContract")) {%> --%>
+<!-- 								<liferay-ui:icon  message="UPDATE_CONTRACT" target="_blank" id="updateContract" cssClass="updateContract" url="#"/> -->
+<%-- 						<%} %> --%>
+<!-- 					</c:if> -->
 					
 				</liferay-ui:icon-menu>
 				</div>
