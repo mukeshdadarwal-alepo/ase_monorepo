@@ -36,7 +36,6 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
     @Override
     public DelegateResponse processCreate(DelegateContext ctx, Class<?> entity) throws AlepoCustomException
     {
-        String bankName = "";
         boolean isPrepaid = false;
         boolean isAllowUpfrontRecoveryFlag = false;
         boolean isMainWalletBalance = false;
@@ -44,7 +43,7 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
         if (ctx.containsKey("bankName"))
         {
             Subscriber subscriber = (Subscriber) ctx.getValue(Subscriber.class.getName());
-            bankName = GetterUtil.getString(String.valueOf(ctx.getValue("bankName")));
+            String bankName = GetterUtil.getString(String.valueOf(ctx.getValue("bankName")));
             try
             {
                 isPrepaid = subscriber.isPrepaid();
@@ -54,8 +53,9 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
                         SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "RecoverCreditLine", "AllowUpfrontRecovery"),
                         false);
                 BankTypes banktype = BankTypesLocalServiceUtil.getBankTypes(bankInstance.getBankTypeIndex());
+                final String CREDIT_LIMIT_TOKEN_LABEL = "UBP";
                 if (bankInstance.getValidityDate().after(ContextHelperUtil.getContextDate())
-                        || (banktype.isWalletBank() && "UBP".equalsIgnoreCase(banktype.getCreditLimitTokenLabel())))
+                        || (banktype.isWalletBank() && banktype.getCreditLimitTokenLabel().equalsIgnoreCase(CREDIT_LIMIT_TOKEN_LABEL)))
                 {
                     isMainWalletBalance = true;
                     balance = bankInstance.getBalance();
@@ -70,7 +70,7 @@ public class LogCreditLineProcessor extends GenericEntityProcessor
                 throw new AlepoCustomException(ctx.getOperationCode(), BasicErrorCodes.KEY_PRINTMESSAGE, exception, exception.getMessage());
             }
         }
-        int isRecovery = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("RecoverCreditLine", "Recovery", "Message.properties"));
+        int isRecovery = GetterUtil.getInteger(ConfUtil.getInstance().getKeyValue("RecoverCreditLine", "Recovery", "Message.properties"), 0);
         if (isRecovery == 0)
         {
             ctx.setValue("reset", true);
