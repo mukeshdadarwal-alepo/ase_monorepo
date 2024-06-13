@@ -4,10 +4,13 @@
 	Map<String, String> userCategoryMap = ConfUtil.getInstance().getConfiguration("admin","", "UserCategory");
 %>
 <script type="text/javascript">
-$(window).on('load', function() {
-	$('.buttons-collection').on('click', function() {
-        $('input[type="checkbox"][name="table.UserCategory.ConfigValue"].searchCheckbox').prop('checked', true).prop('disabled', true);
-    } );
+var checkboxSelector = 'input[type="checkbox"][name="table.UserCategory.ConfigValue"]';
+
+// Use event delegation for the "Columns" button click event
+$(document).off('click', '.buttons-collection');
+$(document).on('click', '.buttons-collection', function() {
+	
+    $(checkboxSelector).prop('checked', true).prop('disabled', true);
 });
 </script>
 
