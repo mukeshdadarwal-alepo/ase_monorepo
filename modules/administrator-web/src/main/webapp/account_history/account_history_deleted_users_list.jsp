@@ -83,6 +83,12 @@ $(document).ready(function()
 			tr.addClass('shown');
 		}
 	});
+     <%if(isFromCust360 ){%>
+     $("[for='table.UsersHistory.UserId']").parent().css("display", "none");
+     <%}else{%>
+     $("[for='table.UsersHistory.UserId']").parent().css("display", "");
+     <%}%>
+
 });
 </script>
 
