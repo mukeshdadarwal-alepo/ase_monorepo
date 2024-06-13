@@ -67,9 +67,9 @@
 	
 	String CurrencyName = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "Constants", "CurrencyName");
 	String preferredCurrencySymbol = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "PreferredCurrency", subscriberDetail.getPreferredCurrency());
-	double exhangeRate=1f;
+	double exchangeRate=1f;
 	if(!subscriberDetail.getPreferredCurrency().equalsIgnoreCase(CurrencyName)){
-		exhangeRate=CurrencyExchangeRatesLocalServiceUtil.getCurrencyExchangeRate(CurrencyName,subscriberDetail.getPreferredCurrency()).getExchangeRate();
+		exchangeRate=CurrencyExchangeRatesLocalServiceUtil.getCurrencyExchangeRate(CurrencyName,subscriberDetail.getPreferredCurrency()).getExchangeRate();
 	}
     request.setAttribute("invoicePreference", invoicePreference);
     request.setAttribute("isActive", isActive);
@@ -84,10 +84,10 @@
     request.setAttribute("preferredCurrencySymbol", preferredCurrencySymbol);
     request.setAttribute("lastBillTotal", lastBillTotal);
     request.setAttribute("subscriberMainWalletBalance", subscriberMainWalletBalance);
-    request.setAttribute("mainWalletBalanceBasedOnPreferredCurrency", subscriberMainWalletBalance*exhangeRate);
-    request.setAttribute("outstandingBalanceBasedOnPreferredCurrency", subscriberObj.getUserPaymentBalance()*exhangeRate);
-    request.setAttribute("maxdebitBalanceBasedOnPreferredCurrency", subscriberObj.getMaxDebt()*exhangeRate);
-    request.setAttribute("lastBillTotalBasedOnPreferredCurrency", lastBillTotal*exhangeRate);
+    request.setAttribute("mainWalletBalanceBasedOnPreferredCurrency", subscriberMainWalletBalance*exchangeRate);
+    request.setAttribute("outstandingBalanceBasedOnPreferredCurrency", subscriberObj.getUserPaymentBalance()*exchangeRate);
+    request.setAttribute("maxdebitBalanceBasedOnPreferredCurrency", subscriberObj.getMaxDebt()*exchangeRate);
+    request.setAttribute("lastBillTotalBasedOnPreferredCurrency", lastBillTotal*exchangeRate);
     
     String[] statusList = SystemConfigurationsLocalServiceUtil.getSystemConfigurationValue("admin", "DirectDebit", "Status").split(",");
     String subscriberAccountStatus = "";
