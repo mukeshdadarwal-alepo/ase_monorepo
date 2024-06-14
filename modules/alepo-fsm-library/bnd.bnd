@@ -1,6 +1,6 @@
 Bundle-Name: Alepo FSM Library
 Bundle-SymbolicName: com.alepo.stateful
-Bundle-Version: 12.2.1
+Bundle-Version: 12.3.0
 Export-Package: com.alepo.stateful.api
 Export-Package: \
 	com.alepo.stateful,\
