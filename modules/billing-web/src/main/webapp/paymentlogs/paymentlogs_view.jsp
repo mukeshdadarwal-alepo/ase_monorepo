@@ -2,7 +2,8 @@
 <%@page import="com.alepo.se.crm.reseller.model.Affiliates"%>
 <%@page import="com.alepo.se.crm.reseller.service.AffiliatesLocalServiceUtil"%>
 <%
-	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
+	boolean isFromAff360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
+	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
 	Map<String, String> paymentMethodMap = SystemConfigurationsLocalServiceUtil.getConfiguration("admin", "paymentMethods");
 	String userId = ParamUtil.getString(request,"userId");
 	String userIndex = ParamUtil.getString(request,"userIndex");
@@ -19,11 +20,7 @@
 	downloadResource.setParameter("design-file", "paymentreceipt.rptdesign");
 	downloadResource.setParameter("downloadRequest", "downloadRequest");
 
-	String searchColumns = "table.Payments.paymentNumber,table.Payments.paymentReceiver,table.Payments.paymentMethod,[d]table.Payments.createDate";
-	if(!isFromCust360){
-	    searchColumns = "table.users.userId,table.Payments.paymentNumber,table.Payments.paymentReceiver,table.Payments.paymentMethod,[d]table.Payments.createDate";
-	}
-
+	String searchColumns = "table.users.userId,table.Payments.paymentNumber,table.Payments.paymentReceiver,table.Payments.paymentMethod,[d]table.Payments.createDate";
 	String pushVariables="";
   	long affiliateIndex=LiferayExtensionHelper.getLoggedInAffiliateIndex();
   	if(affiliateIndex>0){
@@ -180,11 +177,11 @@
 	}
 	
 	jQuery(document).ready(function() {
-		<%if(StringUtils.isNotEmpty(userId)){%>
-			$("[name='table.users.userId']").val('<%=userId%>');
-			$("[name='table.users.userId']").attr('readonly', 'readonly');
-		<%}%>
-
+		<%if(isFromAff360 || isFromCust360 ){%>
+			$("[for='table.users.userId']").parent().css("display", "none");
+		<%}else{%>
+		 $("[for='table.users.userId']").parent().css("display", "");
+        <%}%>
 	});
 
 	

@@ -17,13 +17,7 @@
     statusMap.put("2","Transferred");
     
 	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "from360"),false);
-    if(!isFromCust360){
-        searchColumns += "table.b.UserId,table.a.BillIndex,[d]table.a.CreateDate,table.a.status";
-        
-    }else{
-    	isFromCust360=true;	
-    	searchColumns += "table.a.BillIndex,[d]table.a.CreateDate,table.a.status";
-    }
+        searchColumns = "table.b.UserId,table.a.BillIndex,[d]table.a.CreateDate,table.a.status";
     
     ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadURL.setParameter("CMD", "downloadFile");
@@ -157,16 +151,11 @@ jQuery(document).ready(function() {
 				%>
 		pcMap.set('<%=key%>','<%=value%>');
 	<%}%>
-	if(document.getElementsByName("table.b.UserId")[0] != undefined){
-		if(<%=isFromCust360%> == true)
-		{
-			document.getElementsByName("table.b.UserId")[0].setAttribute('readonly', true);
-		}
-		else
-		{
-			document.getElementsByName("table.b.UserId")[0].removeAttribute('readonly');
-		}
-	}
+	<%if(isFromCust360 ){%>
+           $("[for='table.u.userId']").parent().css("display", "none");
+    <%}else{%>
+          $("[for='table.u.userId']").parent().css("display", "");
+    <%}%>
 	
 });
 
