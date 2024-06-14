@@ -63,27 +63,39 @@ public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
             Map<String, String> filteredBaseMap = new HashMap<>(baseParameterMap);
             Map<String, String> filteredSuperMap = new HashMap<>(mapInSuper);
             Set<String> keysToRemove = new HashSet<>();
-            // Remove keys "serviceState", "oldServiceTransactionIndex" and any
-            // key with value "TO_BE_REPLACED" from the maps
-            filteredBaseMap.keySet().forEach(key -> {
-                if (key.equalsIgnoreCase("serviceState") || key.equalsIgnoreCase("oldServiceTransactionIndex")
-                        || filteredBaseMap.get(key).contains("TO_BE_REPLACED"))
-                {
-                    keysToRemove.add(key);
-                }
-            });
-            // Removing the unwanted keys from both the base map and the super
-            // map
-            filteredBaseMap.keySet().removeAll(keysToRemove);
-            filteredSuperMap.keySet().removeAll(keysToRemove);
-            if (filteredBaseMap.equals(filteredSuperMap))
+            try
             {
-                // If a duplicate request is found, then overwrite the
-                // provisioning list object with the new one
-                itemInSuper.setProvisioningParameterMap(provisioningItem.getProvisioningParameterMap());
-                return false;
+                // Remove keys "serviceState", "oldServiceTransactionIndex" and any
+                // key with value "TO_BE_REPLACED" from the maps
+                filteredBaseMap.keySet().forEach(key -> {
+                    if (key.equalsIgnoreCase("serviceState") || key.equalsIgnoreCase("oldServiceTransactionIndex")
+                            || filteredBaseMap.get(key).contains("TO_BE_REPLACED"))
+                    {
+                        keysToRemove.add(key);
+                    }
+                });
+                // Removing the unwanted keys from both the base map and the super
+                // map
+                filteredBaseMap.keySet().removeAll(keysToRemove);
+                filteredSuperMap.keySet().removeAll(keysToRemove);
+                if (filteredBaseMap.equals(filteredSuperMap))
+                {
+                    // If a duplicate request is found, then overwrite the
+                    // provisioning list object with the new one
+                    itemInSuper.setProvisioningParameterMap(provisioningItem.getProvisioningParameterMap());
+                    return false;
+                }
+            }
+            finally
+            {
+                mapInSuper = null;
+                filteredBaseMap.clear();
+                filteredSuperMap = null;
+                itemInSuper = null;
             }
         }
+        baseParameterMap = null;
+        provListMap = null;
         return true;
     }
 }
