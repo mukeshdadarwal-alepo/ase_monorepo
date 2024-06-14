@@ -394,7 +394,7 @@ optionMap['<%=key%>'] = optionArray;
 						<br />
 						<input id="search-button" class="search-button btn btn-primary" type="submit" value="Search" onclick="oTableInventory.draw(true);return false;"
 						/>
-						<input class="reset-button btn btn-outline-secondary" TYPE="button" value="<liferay-ui:message key=" RESET "/>" onclick="resetForm('oTableInventory-search');oTableInventory.draw(true);"
+						<input class="reset-button btn btn-outline-secondary" TYPE="button" value="Reset" onclick="resetForm('oTableInventory-search');oTableInventory.draw(true);"
 						/>
 					</alepo-core:div>
 				</div>
