@@ -54,7 +54,6 @@ public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
         Map<String, String> provListMap = provisioningItem.getProvisioningParameterMap();
         Map<String, String> baseParameterMap = new HashMap<>();
         baseParameterMap.putAll(provListMap);
-        provListMap = null;
         Iterator<ProvisioningCommandVO> iterator = super.iterator();
         while (iterator.hasNext())
         {
@@ -96,6 +95,7 @@ public class ProvisioningList extends LinkedList<ProvisioningCommandVO>
             }
         }
         baseParameterMap = null;
+        provListMap = null;
         return true;
     }
 }
