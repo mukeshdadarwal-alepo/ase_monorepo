@@ -1,6 +1,6 @@
 Bundle-Name: Alepo Customfields Taglib
 Bundle-SymbolicName: com.alepo.se.taglib.customfields
-Bundle-Version: 12.2.1
+Bundle-Version: 12.3.0
 Revision: HEAD
 Branch: main
 Export-Package: com.alepo.se.taglib.customfields
