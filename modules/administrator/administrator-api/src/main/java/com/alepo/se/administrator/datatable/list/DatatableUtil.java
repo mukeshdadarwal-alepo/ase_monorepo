@@ -20,7 +20,7 @@ import java.util.regex.Pattern;
  * consistent manner.
  *
  * @AIGeneratedComment.
- * 
+ *
  * @author jitendra.jaware
  */
 public class DatatableUtil
@@ -92,6 +92,14 @@ public class DatatableUtil
             // Pattern to match the GROUP BY clause and optional subsequent clauses.
             Pattern groupByPattern = Pattern.compile("group\\s+by(.*?)(order by|having|limit|$)", Pattern.CASE_INSENSITIVE);
             Matcher groupByMatcher = groupByPattern.matcher(resultQuery);
+            // Pattern to match the UNION clause and optional subsequent clauses.
+            Pattern selectByColumns = Pattern.compile("UNION select(.*?)from ", Pattern.CASE_INSENSITIVE);
+            Matcher selectClauseByCoulmnsMatcher = selectByColumns.matcher(resultQuery);
+            if (selectClauseByCoulmnsMatcher.find())
+            {
+                String rowCountSubquery = "SELECT COUNT(*) FROM (" + resultQuery + ") AS subquery";
+                return rowCountSubquery;
+            }
             if (groupByMatcher.find())
             {
                 // Extract the columns listed in the GROUP BY clause.

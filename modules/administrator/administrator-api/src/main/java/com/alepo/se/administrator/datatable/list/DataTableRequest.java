@@ -465,7 +465,10 @@ public class DataTableRequest
             Integer key = entry.getKey();
             String value = entry.getValue();
             columnName = request.getParameter("columns[" + key + "][name]");
-            mapOfColumnOrdering.put(columnName, value);
+            if(columnName != null)
+            {
+                mapOfColumnOrdering.put(columnName, value);
+            }
         }
         return mapOfColumnOrdering;
     }
