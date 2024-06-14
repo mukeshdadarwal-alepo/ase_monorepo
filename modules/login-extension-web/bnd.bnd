@@ -1,7 +1,7 @@
 Bundle-Name: Alepo Login Extension
 Bundle-Description: JSP to override the liferay login funcitonality
 Bundle-SymbolicName: com.alepo.se.login.jsp.override
-Bundle-Version: 12.0.0
+Bundle-Version: 12.3.0
 Fragment-Host: com.liferay.login.web;bundle-version="6.0.4"
 Portal-Bundle-Version: 7.4.1
 Import-Package: !com.liferay.portal.search.web.internal.*,*
