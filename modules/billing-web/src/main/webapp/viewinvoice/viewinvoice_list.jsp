@@ -152,9 +152,9 @@ jQuery(document).ready(function() {
 		pcMap.set('<%=key%>','<%=value%>');
 	<%}%>
 	<%if(isFromCust360 ){%>
-           $("[for='table.u.userId']").parent().css("display", "none");
+           $("[for='table.b.UserId']").parent().css("display", "none");
     <%}else{%>
-          $("[for='table.u.userId']").parent().css("display", "");
+          $("[for='table.b.UserId']").parent().css("display", "");
     <%}%>
 	
 });
