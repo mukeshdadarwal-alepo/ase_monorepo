@@ -438,29 +438,29 @@ function sendStockNoteMail(noteIndex,ele){
 			'columns': [{
 	            'data': 'id',
 	            'name': 'table.stockTransferHistory.id',
-	            'title': 'mapping_id'
+	            'title': 'Sr.No.'
 	        },
 	        {
 	            'data': 'stockTransferid',
 	            'name': 'table.stockTransferHistory.stockTransferid',
-	            'title': 'mapping_stockTransferid'
+	            'title': 'StockTransferId'
 	        },
 	        {
 	            'data': 'status',
 	            'name': 'table.stockTransferHistory.status',
-	            'title': 'mapping_status',
+	            'title': 'Status',
 				'render': function (  data, type, row  ) { return getTransferStatus(data); }
 	            
 	        },
 	        {
 	            'data': 'transactionDate',
 	            'name': 'table.stockTransferHistory.transactionDate',
-	            'title': 'mapping_transactionDate',
+	            'title': 'Transaction Date',
 	        },
 	        {
 	            'data': 'SERVICEOPTIONNAME',
 	            'name': 'table.stockTransferHistory.performedBy',
-	            'title': 'mapping_performedBy',
+	            'title': 'Performed By',
 	        }]
 	    });
 	}
