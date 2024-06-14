@@ -13,6 +13,7 @@
 	String checkBox1 = "<input type='checkbox' name='check' onClick='" + "checkAll(this);'/>";
 	
 	String userIndex = request.getParameter("recId");
+	boolean isFromCust360 = GetterUtil.getBoolean(ParamUtil.getString(request, "isFromCust360"),false);
 	
 	ResourceURL downloadURL = PortletURLFactoryUtil.create(request, themeDisplay.getPortletDisplay().getId(), themeDisplay.getPlid(), PortletRequest.RESOURCE_PHASE);
 	downloadURL.setParameter("CMD", "downloadFile");
@@ -43,6 +44,12 @@
                 tr.addClass('shown');
             }
         });
+        <%if(isFromCust360 ){%>
+        	 $("[for='table.u.userId']").parent().css("display", "none");
+        <%}else{%>
+             $("[for='table.u.userId']").parent().css("display", "");
+        <%}%>
+
     });
 	$("select[name='table.ud.documentType']").change(function(){
 		var val = $(this).val();
