@@ -131,7 +131,7 @@
 <%-- 						<%if(isShowable("updateContract")) {%> --%>
 <!-- 								<liferay-ui:icon  message="UPDATE_CONTRACT" target="_blank" id="updateContract" cssClass="updateContract" url="#"/> -->
 <%-- 						<%} %> --%>
-<!-- 					</c:if> -->
+<%-- 					</c:if> --%>
 					
 				</liferay-ui:icon-menu>
 				</div>
