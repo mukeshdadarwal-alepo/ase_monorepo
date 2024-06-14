@@ -465,15 +465,14 @@ public class DelegateHandler implements DelegateHandlerService
                 response = DelegateHandlerThreadLocal.getThreadObect().getErrorResponse();
             }
             decrementRecurrence();
-            ctx.getKeyparamMap().clear();
-            ctx.getLastLoggedKeyParamMap().clear();
             _logger.info("Operation successfully!" + response.getStatusMessage());
         }
         // if thread object queue is not empty, execute provisioning executor
         if (DelegateHandlerThreadLocal.getThreadObect().isInitialState() && !"OPERATION_NOT_SUPPORTED".equalsIgnoreCase(response.getStatusKey()))
         {
             // invoke notifiers here...
-            executePostListeners(ctx, response);
+            DelegateContext postListenersCtx = ctx.deepClone();
+            executePostListeners(postListenersCtx, response);
             _logger.trace("DelegateHandler thread is in its original state [" + DelegateHandlerThreadLocal.getThreadObect().getRecurrence() + "]");
             long processTime = System.currentTimeMillis() - startTime;
             PerformanceLogger.logPerformance(this.getClass(), ctx.getOperationCode(), ctx.getValue("subscriberIndex"), processTime,
@@ -483,6 +482,8 @@ public class DelegateHandler implements DelegateHandlerService
             UserObjectThreadLocal.remove();
             AuditTrailThreadLocal.remove();
         }
+        ctx.getKeyparamMap().clear();
+        ctx.getLastLoggedKeyParamMap().clear();
         return response;
     }
 
