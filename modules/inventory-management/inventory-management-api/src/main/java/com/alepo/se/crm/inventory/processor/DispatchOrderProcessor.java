@@ -78,10 +78,9 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
 
     private DelegateResponse processDispatchOrder(DelegateContext ctx)
     {
-        DelegateResponse delegateResponse = DelegateResponse.createResponse();
-        delegateResponse.setStatusKey(operation, InventoryErrorKeys.KEY_SUCCESS);
+        DelegateResponse response = DelegateResponse.createResponse();
+        response.setStatusKey(operation, InventoryErrorKeys.KEY_SUCCESS);
         Long salesOrderIndex = GetterUtil.getLong(ctx.getValue("orderIndex").toString());
-        //
         try
         {
             SalesOrder salesOrder = SalesOrderLocalServiceUtil.getSalesOrder(salesOrderIndex);
@@ -90,23 +89,27 @@ public class DispatchOrderProcessor extends RequestProcessorAbstract
             addDispatchOrderDetails(ctx, dispatchOrder, downloadFilePath);
             markSalesOrderAsDispatched(salesOrder);
             setParametersForCashRegisterTransaction(ctx, dispatchOrder);
-            delegateResponse.setValue("dispatchOrderIndex", dispatchOrder.getDispatchOrderIndex());
-            delegateResponse.setValue("downloadFilePath", downloadFilePath);
-            logger_.debug("DispatchOrder processed successfully!");
+            response.setValue("dispatchOrderIndex", dispatchOrder.getDispatchOrderIndex());
+            response.setValue("downloadFilePath", downloadFilePath);
+            logger_.debug("DispatchOrder processed successfully. SalesOrderIndex: " + salesOrderIndex + ", DispatchOrderIndex: "
+                    + dispatchOrder.getDispatchOrderIndex());
         }
         catch (NoSuchSalesOrderException e)
         {
-            delegateResponse.setStatusKey(operation, InventoryErrorKeys.KEY_NO_SUCH_SALES_ORDER, e.getMessage());
+            logger_.error("No such sales order found. SalesOrderIndex: " + salesOrderIndex, e);
+            response.setStatusKey(operation, InventoryErrorKeys.KEY_NO_SUCH_SALES_ORDER, e.getMessage());
         }
         catch (SystemException | PortalException e)
         {
-            delegateResponse.setStatusKey(operation, InventoryErrorKeys.KEY_FAILED_TO_ADD_ITEM_TO_CART, e.getMessage());
+            logger_.error("Failed to add item to cart. SalesOrderIndex: " + salesOrderIndex, e);
+            response.setStatusKey(operation, InventoryErrorKeys.KEY_FAILED_TO_ADD_ITEM_TO_CART, e.getMessage());
         }
         catch (AlepoRollBackException e)
         {
-            delegateResponse.setStatus(operation, e);
+            logger_.error("Alepo rollback exception occurred. SalesOrderIndex: " + salesOrderIndex, e);
+            response.setStatus(operation, e);
         }
-        return delegateResponse;
+        return response;
     }
 
 
